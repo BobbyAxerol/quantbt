@@ -158,7 +158,7 @@ def _funding_roots(pages, fees, bill_by_event, account, settlement):
 
 
 def _payments(pages, dispatch, moves, fees, source, *, account, instrument, opening,
-              position_side="net", settlement=0):
+              position_side="net", settlement=0, visits=None):
     entitlements = {row["entitlement_id"]:row for row in pages.rows("carry.entitlements")
                     if (row["account"], row["instrument"]) == (account, instrument)
                     and row.get("position_side", "net") == position_side}
@@ -180,11 +180,23 @@ def _payments(pages, dispatch, moves, fees, source, *, account, instrument, open
             raise OutcomeUnavailable("native funding bill and fixing need their complete source clocks")
         same_tick = any(economic == boundary["economic_at"] for economic, _, _, _ in moves)
         fix = dispatch.fixing(boundary, same_tick=same_tick)
+        episode = None if visits is None else visits[event_id]
+        if episode is not None and (
+            episode["account"], episode["instrument"], episode["position_side"],
+            episode["settlement_currency"], episode["eligible_lots"]
+        ) != (account, instrument, position_side, settlement, entitlement["lots"]):
+            raise OutcomeInvalid("BAR funding belongs to another physical book")
         held = dict(opening)
         for economic, available, ordinal, lots in moves:
-            if (economic < fix.economic_at or (economic == fix.economic_at and fix.includes_economic_tick)) and (
-                available <= fix.available_at and fix.observed(available, ordinal)
-            ):
+            # Modeled postings share the close timestamp. Only the staged
+            # exchange visit orders fills, fixing and maintenance inside it.
+            if episode is not None:
+                eligible = ordinal < episode["fixing"]["visit_dispatch"]
+            else:
+                eligible = (economic < fix.economic_at or (
+                    economic == fix.economic_at and fix.includes_economic_tick
+                )) and available <= fix.available_at and fix.observed(available, ordinal)
+            if eligible:
                 for owner, delta in lots:
                     held[owner] += delta
         native_lots = entitlement["lots"]
@@ -195,9 +207,15 @@ def _payments(pages, dispatch, moves, fees, source, *, account, instrument, open
                   dispatch.events.get(corrections.get((event_id, bill["revision"]))))
         if latest is None:
             raise OutcomeUnavailable("latest booked funding revision has no native dispatch")
+        booked, received = latest["economic_at"], latest["received_at"]
+        if episode is not None:
+            payment = episode["settlement"]
+            if payment["source_event_id"] != latest["event_id"]:
+                raise OutcomeInvalid("BAR funding settlement differs from its revision")
+            booked, received = payment["booked_at"], payment["received_at"]
         weights = tuple(sorted(held.items()))
-        allocations.append(NettedFundingAllocationV1(event_id, fixing_id, fix.economic_at, latest["economic_at"],
-            latest["received_at"], bill["revision"], weights, split_counts(amounts[event_id], weights, native_lots),
+        allocations.append(NettedFundingAllocationV1(event_id, fixing_id, fix.economic_at, booked,
+            received, bill["revision"], weights, split_counts(amounts[event_id], weights, native_lots),
             split_counts(fee_counts[event_id], weights, native_lots)))
     return tuple(allocations)
 

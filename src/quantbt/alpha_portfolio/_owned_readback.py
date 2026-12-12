@@ -8,6 +8,7 @@ from fractions import Fraction
 from ..core.financial_funding_dispatch import FundingDispatch
 from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .netted_risk_attribution import NettedFundingAllocationV1, _audit, _payments
+from ._owned_funding_visits import funding_visits
 from ._reduction_rights import OwnerPortion, forced_lots, portions, validate_received_rights
 from .order_feedback import ReceivedOrderReport
 
@@ -282,6 +283,7 @@ def allocate(plan, result, roots, owners, initial, limits, reductions):
     if any(sum(held.get(key, {}).values()) != terminal.get(key, 0) for key in held.keys() | terminal.keys()):
         raise OutcomeInvalid("owner positions do not reconcile to the native terminal book")
     source = () if component.carry_bundle is None else component.carry_bundle.events
+    visits = funding_visits(plan.financial_request, result.native, dispatch, pages)
     funding = []
     for key, book in sorted(opening.items()):
         account, instrument, side = key
@@ -297,6 +299,7 @@ def allocate(plan, result, roots, owners, initial, limits, reductions):
             position_side=side,
             settlement=currency,
             opening=book,
+            visits=visits,
         ):
             funding.append(OwnedFunding(*key, currency, bill))
     if len(funding) != len(pages.rows("carry.funding_payments")):

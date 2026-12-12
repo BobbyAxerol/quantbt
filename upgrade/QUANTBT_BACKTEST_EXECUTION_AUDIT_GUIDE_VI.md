@@ -1351,3 +1351,31 @@ fallback. Không dùng nó làm bằng chứng wick hoặc thanh lý nội nến
 Giữ phạm vi AUD-30 và giới hạn FOK, BB, TS. [Cleanup](../.maturin/backtest-execution-audit-r8/aud-31/cleanup.json)
 giữ 71 tệp, tăng 434.429.952 byte trống. Phải cài lại khi chạy tiếp.
 Không chạy hosted CI, push hay phát hành.
+
+## Vòng 9 · Rủi ro tại biên sự kiện
+
+Bobby duyệt kiểm tiếp trên 3b25951. AUD-32 đối chiếu tổ hợp chưa có
+trong AUD-30/31, sửa sai lệch tái hiện và tự kiểm. AUD-33 dùng lại ELF
+đúng hash khi Rust không đổi, xác minh hai vai trò installed trên roster
+bị ảnh hưởng. Mỗi pha một worker primus-build 3 CPU, 8 GiB, tăng tối đa
+1 GiB, dự phòng 5 GiB và 100.000 inode. Thu hồi scratch sau kiểm hash,
+giữ nguyên log lỗi, nguồn và artifact. Nếu cần đổi Rust, lập thêm
+inventory trước khi build. Không hosted CI, không public.
+
+MAC kiểm quyền giảm khi có inventory được bảo vệ và thanh lý. Q121
+kiểm sửa lệnh trên partial, fixing, payment, receipt, commission và
+checkpoint qua điểm ngắt. OMA kiểm trailing, book FOK sau partial
+và stress BAR1M. RI đối chiếu cutoff người đọc. Exit phải đối chiếu
+mốc trước và sau, posting, quyền và khả năng khôi phục với kỳ vọng
+độc lập. Không tính lại cùng ca là bằng chứng mới. Data/TS kiểm thay
+đổi đầu vào trước khi xác nhận thêm claim.
+
+### AUD-32a · Attribution BAR1M
+
+[Reproduction sur wheel AUD-31](../.maturin/backtest-execution-audit-r9/aud-32/receipts/read1.log).
+MAC đã so giờ nguồn của fixing với giờ chốt fill. Với 10 lot
+mở trước fixing, 4 thanh lý sau, readback từ chối tài khoản hợp lệ.
+Ca khác trả funding ở C5+25 thay vì C5+26. MAC/RI nay dùng visit
+native đã liên kết clock, giữ revision và kiểm lại từng posting.
+[65 ca](../.maturin/backtest-execution-audit-r9/aud-32/receipts/fund1.xml)
+đạt gồm 13 ca mới. Giữ scratch hoạt động tới exit AUD-32.

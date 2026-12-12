@@ -92638,3 +92638,15 @@ chỉ giao ở mục giữ release trong unified plan. Không nhập lại
 receipt cũ để thay bằng chứng ứng viên. Giữ nợ AUD-30 theo claim.
 Maintainer giữ CI và phát hành dừng. Bàn giao sau kiểm chỉ đổi
 hai tài liệu, không thay runtime hoặc artifact.
+
+#### AUD-32–33 · Vòng chín
+
+[Phạm vi, kiểm, owner, budget và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-9--rủi-ro-tại-biên-sự-kiện).
+Trên 3b25951, đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Chỉ MAC có commit riêng ở unified plan
+về giữ phát hành. Giữ Q121 booking, OMA risk, MAC phân bổ rồi RI đọc
+receipt. Kế thừa AUD-31 đúng phạm vi, không suy rộng parity sàn.
+
+AUD-32a đã sửa [phân bổ theo visit và mốc nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32a--attribution-bar1m).
+65 ca đạt. Giữ clock nguồn cho hồ sơ gốc và clock chốt, nhận của
+ledger cho thanh toán mô phỏng. AUD-32 tiếp tục trên cùng cặp native.

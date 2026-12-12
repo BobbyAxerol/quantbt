@@ -360,3 +360,15 @@ strategy used only information available at its decision.
   linear positions, separate hedge books, two FX-valued settlement wallets,
   venue linear admission and a joint scenario pool. Each uses the native
   capability checks of its own request. No venue queue parity is implied.
+
+For BAR1M shared orders, `payment.fixing_at` is the economic fixing
+time. `payment.economic_at` is the modeled posting seal and
+`payment.received_at` is the native publication frontier. The latter may
+be later than the payment source receipt when another side or a correction
+shares that seal. Allocate lots using the native fixing visit. For example,
+an entry of ten, a fixing and a liquidation of four can post at one close.
+The first fixing still covers ten, the next covers six. A correction to
+the first bill keeps the first fixing. The completed allocation contains
+the effective revision only. Use the retained native funding episodes for
+historical revisions. Reject missing or inconsistent visit evidence.
+See the [shared funding regressions](../tests/q12116/test_owned_bar_funding.py).
