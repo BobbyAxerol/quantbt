@@ -92317,3 +92317,35 @@ JUnit hai vai trò, origin cùng artifact, đối chiếu source
 và cleanup. Ngân sách một worker 3 CPU/8 GiB,
 tối đa 300 giây mỗi lượt, 1 GiB tăng thêm và dự phòng
 5 GiB/100.000 inode.
+
+#### AUD-12 · Exit cài đặt và kết sổ Goal
+
+Trạng thái `PASS_LOCAL_SCOPED`. Core runtime từ
+`e36ea043498bd04dd096e7d6a59e51344cd9f7f4`, tree
+`a2de81d4a12f72b2addb9fb3fec950056a59bffb`. Core
+`1.4.0` direct và sdist-rebuilt cùng hash. Hai bản cài
+ghim đúng companion `0.4.6` với ELF `19792fc2926f`.
+Đối chiếu **889** tệp core mỗi bản. Fixture readback APF
+tại `263084e` xác minh reader theo import origin và byte.
+Lượt APF cũ đã lưu riêng.
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-12--nghiệm-thu-hai-bản-cài)
+· [Biên nhận ứng viên](../.maturin/backtest-execution-audit-r2/aud-12-installed/review.json).
+
+Mỗi bản cài đạt **708 + 70 + 20** lượt kiểm. Census gắn
+**51** API, **7** engine và **18** workload tới phần tử
+source, owner, profile và ca kiểm. **16** workload đạt
+theo scope. Hai mục V3 fresh ingress đạt ca từ chối trước
+thực thi. W3 xác nhận cùng core/ELF và phép từ chối fork
+threaded, sau đó chạy đủ profile COW một luồng. Dùng hai
+seed hoán vị mới và thử lại sát biên, causal prefix và
+restore. **10 nhóm lỗi runtime đã sửa**, với **0 phát hiện
+đã xác nhận còn mở** trong ma trận local.
+[Census và disposition](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/verified-census.json)
+· [Manifest artifact](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/artifacts.sha256).
+
+Cleanup chỉ thu hồi scratch đã kiểm, thêm **429.305.856
+byte** và **16.715 inode**, giữ **81** tệp cùng hash. Ghim
+điều kiện đối chứng riêng ở guide cho execution nội nến,
+parity venue và cutoff bên sinh intent. Hosted CI và phát
+hành tiếp tục tạm dừng.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-12-installed/cleanup.json).

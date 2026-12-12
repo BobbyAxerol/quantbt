@@ -532,3 +532,65 @@ byte** và **1.181 inode**, giữ **74 tệp** bằng chứng với
 hash. AUD-12 dựng core từ commit này và nghiệm thu hai bản
 cài bằng đúng native lineage.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-11-wfo/cleanup.json).
+
+### AUD-12 · Nghiệm thu hai bản cài
+
+**Exit `PASS_LOCAL_SCOPED`.** Core `1.4.0` dựng offline từ
+`e36ea043498bd04dd096e7d6a59e51344cd9f7f4`, tree
+`a2de81d4a12f72b2addb9fb3fec950056a59bffb`. Wheel trực tiếp
+và wheel dựng từ sdist có chung SHA-256
+`6b1bb342aa27383dfd56fe5d2d5270db9c8eeb9b64055f49b9bfb5871bcde8d4`.
+Bản cài độc lập trên mỗi vai trò dùng native `0.4.6`, ELF
+`19792fc2926f8bb42561b96ab3d9a4b4d8e09cd5ee1d97166f66e54430ff5866`.
+Đã so byte của **889** tệp core giữa source, hai wheel và hai
+bản đã cài. Ghim test tại `263084e450ea49acb7a647ed372eb3082d21d97f`.
+[Artifact manifest](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/artifacts.sha256)
+· [Biên nhận ứng viên](../.maturin/backtest-execution-audit-r2/aud-12-installed/review.json).
+
+| Roster | Wheel trực tiếp | Wheel từ sdist | Đối chứng |
+|---|---:|---:|---|
+| Hồi quy công khai và oracle vòng hai | 708/708 | 708/708 | Clock và target thưa đổi hai seed. Kiểm phản chứng prefix, matching V4/V5, BAR1M, phí, ledger theo side và checkpoint, portfolio, sản phẩm, WFO và archive APF. |
+| Profile và capability | 70/70 | 70/70 | Profile R1/R2/R3, IR, shared target, package và options. V3 fresh ingress bị từ chối theo hợp đồng. Worker WFO kiểm core/ELF của tiến trình cha và từ chối fork khi có luồng nền. |
+| Worker W3 một luồng | 20/20 | 20/20 | COW, reuse, reset-flat, hủy worker và đối chiếu batched/scalar. Origin trùng với đúng vai trò core và ELF đã ghim. |
+
+**798** lượt kiểm cho mỗi vai trò, gồm **795** ca theo tên
+phân biệt. Cả **51** API công khai, **7** engine tương thích và
+**18** hàng registry có disposition và ca kiểm trên từng
+bản cài. Registry, bảng capability sinh tự động và handshake
+khớp nhau. **16** hàng đạt theo workload đã công bố và **2**
+hàng V3 được xác nhận từ chối fresh ingress. Ghi owner,
+source, hợp đồng, test và digest chứng cứ theo từng hàng.
+[Census đối chiếu](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/verified-census.json)
+· [JUnit wheel trực tiếp](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/direct.xml)
+· [JUnit wheel từ sdist](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/rebuilt.xml)
+· [Handshake](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/rebuilt-capabilities.json).
+
+Lượt installed đầu có **707 ca đạt** và dừng ở đối chứng
+APF yêu cầu reader nằm trong checkout. Chuyển phép kiểm sang
+import trong đúng cây package và so byte với reader đã ghim.
+Năm ca APF đạt riêng trên source và wheel. Test sửa nằm ngoài
+hai artifact core đã dựng. Giữ JUnit lượt đầu và chạy lại đủ
+roster trên cả hai vai trò. Vòng phản chứng chốt **10 nhóm
+phát hiện đã sửa** và **0 nhóm lỗi runtime xác nhận còn mở**
+trong ma trận.
+[Lượt chưa đạt](../.maturin/backtest-execution-audit-r2/aud-12-installed/first-attempt/receipts/direct.xml)
+· [Oracle đã sửa trên wheel](../.maturin/backtest-execution-audit-r2/aud-12-installed/first-attempt/reader-fixture-installed.xml).
+
+| Phạm vi theo dõi | Owner | Khi nào cần đối chứng thêm |
+|---|---|---|
+| Thứ tự khớp trong một nến và BAR1M opt-in | Q121/OMA | OHLC/OLHC là các kịch bản giá. Claim tái hiện thứ tự thực tế cần chuỗi event theo clock phù hợp với route. |
+| Khớp theo profile và parity venue | OMA | L2 Nautilus có cùng semantics đã đối chiếu. Claim queue, latency, fee tier hoặc reconnect trên venue cần quan sát tương ứng của chính profile đó. |
+| Cutoff do bên sinh intent và lịch WFO | Q121/RI | Mode 4 fold-local có bằng chứng cắt prefix. Global calibration là hồi cứu. Claim về alpha sinh tape tĩnh cần clock availability của dữ liệu và thời điểm phát intent. |
+
+[Cách công bố giả định thực thi](../docs/execution_validation.md)
+· [Causal portfolio conformance](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+Hosted CI và phát hành giữ trạng thái tạm dừng.
+
+Ngân sách một worker, 3 CPU và 8 GiB, trần 300 giây mỗi
+lượt, 1 GiB tăng thêm và dự phòng 5 GiB/100.000 inode.
+AUD-12 đã thu hồi **429.305.856 byte** và **16.715 inode**,
+giữ **81 tệp**. Sau cleanup đã xác minh hash của artifact,
+log, fixture, JUnit và năm manifest phase trước. Tổng cả
+sáu phase tăng **688.263.168 byte** đĩa trống quan sát được.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-12-installed/cleanup.json)
+· [Manifest giữ lại](../.maturin/backtest-execution-audit-r2/aud-12-installed/retained.sha256).
