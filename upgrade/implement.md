@@ -92555,3 +92555,20 @@ GTC bảo vệ nhiều chủ. OMA/Q121 giữ clock và order effect. RI đọc
 sổ native. Alpha/TS giữ G4 đủ kỳ và G5 theo bằng chứng quan sát.
 Cleanup tăng trống 433.987.584 byte. Commit cuối chỉ sửa tài liệu.
 Bobby giữ lệnh tạm dừng CI và public.
+
+#### AUD-26–27 · Goal quantbt-backtest-execution-audit-round-6
+
+Bobby duyệt [quyền theo lệnh và kiểm toàn census](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-6--quyền-trên-lệnh-native-dùng-chung-tài-khoản).
+Dùng ledger native hiện có, mở phân bổ theo parent, side và đồng
+tiền, kiểm lại P0 và các lỗi mới. Ghi chủ sở hữu, bằng chứng, độ
+phủ và cleanup. CI/public tiếp tục tạm dừng.
+
+#### AUD-26 · PASS_LOCAL_SCOPED
+
+[Hợp đồng, ma trận và debt theo owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-26--phân-bổ-theo-lệnh-và-sổ-native).
+MAC mở SharedNettingV1.from_orders cho GTC và cây bracket riêng,
+hedge, settlement theo ví và margin native. Ghim caller digest khi
+restore. OMA/Q121 giữ khớp lệnh và tài khoản. 416 ca đạt, giữ 6 sai
+khác Nautilus FOK phục vụ đối chứng. Alpha/TS giữ G4 đủ kỳ và G5
+quan sát thực. Thu hồi scratch 47.312.896 byte theo chênh lệch đĩa.
+AUD-27 kiểm hai vai trò trên commit này. Không CI hoặc public.

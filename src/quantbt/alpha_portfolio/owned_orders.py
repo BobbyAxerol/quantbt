@@ -1,0 +1,211 @@
+"""Owner binding for native scheduled orders, bracket trees and maintenance.
+
+The only ledger is the one in the financial request. This module does not
+construct fills, net pending orders, reserve money or prorate portfolio IM.
+"""
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+from ..contracts._shared import content_digest
+from ..core.financial_execution_binding import prepare_financial_binding
+from ..core.financial_hedge import hedge_setup
+from ..core.financial_transport import FinancialExecutionRequestV1
+from ..core.order_algorithms import AlgorithmBracket, ActualFillBracket
+from ..core.order_execution import OrderExecutionBundle
+from ..core.order_maintenance import HEDGE_KIND, KIND
+from ._owned_readback import SharedOrderResultV1, allocate
+
+
+@dataclass(frozen=True, slots=True)
+class _Root:
+    first: int
+    last: int
+    task: int
+    symbol: int
+    key: tuple[int, int, str]  # account, instrument, position side
+    owner: str
+    forced: bool
+
+
+def _owners(rows, width):
+    if type(rows) is not tuple or any(
+        type(row) is not tuple
+        or len(row) != width
+        or type(row[-1]) is not str
+        or not row[-1].strip()
+        or row[-1].strip() != row[-1]
+        or any(type(key) is not int or key < 0 for key in row[:-1])
+        for row in rows
+    ):
+        raise ValueError("bind immutable integer IDs and nonempty alpha names")
+    result = {row[:-1]: row[-1] for row in rows}
+    if len(result) != len(rows):
+        raise ValueError("duplicate owner binding")
+    return result
+
+
+def _bind(component, commands, openings):
+    book = component.order_bundle
+    if (
+        component.retention != "audit"
+        or component.operations
+        or type(book) is not OrderExecutionBundle
+        or component.admission != "model_proposal"
+        or component.product_bundle is not None
+        or book.initial_risk is None
+        or component.risk_request is None
+    ):
+        raise ValueError("owned orders require audited native order risk without external postings")
+    bindings = {item.symbol: item.instrument for item in book.instruments}
+    if (
+        len(bindings) != len(book.instruments)
+        or len(set(bindings.values())) != len(bindings)
+        or set(bindings.values()) != set(range(len(component.instruments)))
+        or any(item.kind != "position" for item in book.instruments)
+        or any(item.product != "linear" for item in component.instruments)
+    ):
+        raise ValueError("bind each linear position instrument to exactly one native symbol")
+
+    sides = {}
+    hedge = set()
+    for marker in hedge_setup(component):
+        account, symbol, *pairs = marker.payload
+        hedge.add((account, symbol))
+        for order, code in zip(pairs[::2], pairs[1::2], strict=True):
+            sides[account, symbol, order] = {1: "long", 2: "short"}[code]
+    owners = defaultdict(set)
+    directions = defaultdict(set)
+    exclusive = set()
+    initial = {}
+    for account, instrument, lots, *_ in component.opening_positions:
+        key = (account, instrument, "net")
+        owner = openings.pop((account, instrument), None)
+        if owner is None or key in initial or sides:
+            raise ValueError("bind exactly one owner per opening NET position")
+        initial[key] = (owner, lots)
+        owners[key].add(owner)
+        if lots:
+            directions[key].add(1 if lots > 0 else -1)
+    roots = {}
+    command_ranges = []
+
+    def consume(command_id, count=0):
+        owner = commands.pop((command_id,), None)
+        if owner is None:
+            raise ValueError("missing or reused command owner")
+        command_ranges.append((command_id, command_id + count))
+        return owner
+
+    def register(order, task, account, symbol, owner, *, count=0, forced=False, direction=None):
+        if order in roots or symbol not in bindings or account not in component.accounts:
+            raise ValueError("invalid or duplicate order root")
+        side = sides.get((account, symbol, order), "net")
+        if (account, symbol) in hedge and side == "net":
+            raise ValueError("hedge order is missing an explicit position side")
+        key = (account, bindings[symbol], side)
+        roots[order] = _Root(order, order + count, task, symbol, key, owner, forced)
+        owners[key].add(owner)
+        if direction is None:
+            exclusive.add(key)
+        else:
+            directions[key].add(direction)
+
+    controls = []
+    for row in book.scheduled_commands:
+        cmd = row.command
+        owner = consume(cmd.command_id)
+        if cmd.action != "place":
+            controls.append((cmd.order_id, owner))
+        else:
+            register(
+                cmd.order_id,
+                cmd.task_id,
+                cmd.account,
+                cmd.symbol,
+                owner,
+                direction=None if cmd.reduce_only else cmd.side,
+            )
+    if any(order not in roots or roots[order].owner != owner for order, owner in controls):
+        raise ValueError("amend/cancel must belong to the scheduled parent owner")
+    if book.algorithm_bundle is not None:
+        for task in book.algorithm_bundle.tasks:
+            cmd = task.template
+            if not isinstance(task.policy, (AlgorithmBracket, ActualFillBracket)) or cmd.reduce_only:
+                raise ValueError("only independent native entry bracket policies are supported")
+            owner = consume(task.command_id_base, task.maximum_actions)
+            register(
+                cmd.order_id,
+                cmd.task_id,
+                cmd.account,
+                cmd.symbol,
+                owner,
+                count=task.maximum_actions,
+                direction=cmd.side,
+            )
+    for event in () if component.carry_bundle is None else component.carry_bundle.events:
+        if event.kind in (KIND, HEDGE_KIND):
+            account, symbol, order, task, command = event.payload[:5]
+            register(order, task, account, symbol, consume(command), forced=True)
+    if not roots or commands or openings:
+        raise ValueError("expected exact command and opening owner rosters")
+    for intervals in (sorted(command_ranges), sorted((row.first, row.last) for row in roots.values())):
+        if any(left[1] >= right[0] for left, right in zip(intervals, intervals[1:])):
+            raise ValueError("overlapping native identity ranges")
+    for key, roster in owners.items():
+        if len(roster) > 1 and (key in exclusive or len(directions[key]) != 1):
+            raise ValueError("independent owners cannot consume each other's lots on the same book")
+    return roots, owners, initial
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class SharedOrderPlanV1:
+    """Freeze ownership by scheduled command ID, bracket command base and mandate ID."""
+
+    financial_request: FinancialExecutionRequestV1
+    command_owners: tuple[tuple[int, str], ...]
+    opening_owners: tuple[tuple[int, int, str], ...] = ()
+    identity: str = field(init=False)
+
+    def _prepare(self):
+        request = self.financial_request
+        if type(request) is not FinancialExecutionRequestV1:
+            raise TypeError("expected FinancialExecutionRequestV1")
+        request.validate()
+        binding = prepare_financial_binding(request)
+        bound = _bind(request.financial, _owners(self.command_owners, 2), _owners(self.opening_owners, 3))
+        identity = content_digest(
+            (
+                "shared_orders.v1",
+                binding.request_identity,
+                binding.transport_identity,
+                sorted(self.command_owners),
+                sorted(self.opening_owners),
+            )
+        )
+        return identity, bound
+
+    def __post_init__(self):
+        object.__setattr__(self, "identity", self._prepare()[0])
+
+    def simulate(self) -> SharedOrderResultV1:
+        """Replay once via the public orders route. Return physical result plus owner receipts."""
+        from .. import QuantBTEndpoint
+
+        identity, bound = self._prepare()
+        if identity != self.identity:
+            raise ValueError("owned order plan changed after binding")
+        result = QuantBTEndpoint.event_driven(
+            input_mode="orders",
+            backend="rust",
+            profile="audit",
+            accounting_backend="native_currency_v1",
+        ).simulate(financial_request=self.financial_request)
+        return allocate(self, result, *bound)
+
+    def reconcile(self, result, *, expected_plan_identity: str) -> SharedOrderResultV1:
+        """Replay attribution from a full audit using the saved caller's plan digest."""
+        identity, bound = self._prepare()
+        if identity != self.identity or identity != expected_plan_identity:
+            raise ValueError("saved ownership identity differs from the shared order plan")
+        return allocate(self, result, *bound)

@@ -263,3 +263,67 @@ Old caller packets without that binding require replay from the original
 inputs. The native checkpoint format is unchanged. This profile excludes
 independent scheduled order producers, hedge-mode offsets, shared resting
 GTC brackets, multiple settlement currencies and venue portfolio margin.
+
+### Shared native order ownership
+
+Use `SharedNettingV1.from_orders` when alphas issue independent orders.
+This opt-in adapter uses the audited native currency `event_driven`
+orders route. The target-based IOC actor above remains available for
+netting opposing intents. Both routes keep financial decisions in native.
+
+```python
+from quantbt.alpha_portfolio import SharedNettingV1
+
+def replay_owned_brackets(request):
+    # Two GTC parents with command_id_base 1000 and 1100.
+    plan = SharedNettingV1.from_orders(
+        financial_request=request,
+        command_owners=((1000, "breakout"), (1100, "grid")),
+    )
+    run = plan.simulate()
+    return plan.identity, run.received_lots(19), run.receipts, run.physical
+```
+
+[Executable examples and independent expected counts](../tests/q12116/test_shared_owned_orders.py)
+include the request builder `twins()`. Use native nanoseconds for cutoffs.
+The caller must submit a causally generated tape. Keep the source clock,
+calendar, plan digest and inputs. An accepted tape cannot prove that the
+strategy used only information available at its decision.
+
+* Bind **every** scheduled command ID, including amendments and cancellations.
+  Each bracket uses its generated command base, each maintenance mandate its
+  command ID. All children inherit the parent's owner through its reserved
+  order range. Policy ID, task ID and order ID have separate meanings.
+  For opening NET positions supply `opening_owners=((account, instrument,
+  "alpha"), ...)`. An opening book has one owner. Same-direction entries
+  may share the book. Free-form reductions, reversals and maintenance
+  require a sole owner on the affected account, instrument and side.
+  Independent brackets can close their own filled quantity.
+* Use the request's explicit hedge side bindings. A buy can close a Short.
+  Keep the [OKX position mode](https://www.okx.com/docs-v5/en/) and
+  [Binance hedge order parameters](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order)
+  separate when adapting a venue. Internal reduce-only intent does not
+  imply that the Binance hedge wire request accepts that flag.
+* `received_lots(t)` is the signed client view keyed by
+  `(account, instrument, position_side, owner)`. A fill at t6 received at
+  t9 first appears at t9. Receipts include order, root, reason, actual
+  fill price, working quantity, clocks and signed costs. Apply the receipt
+  cutoff to any funding readback too. Full audit and risk outputs belong
+  to post-run analysis. Corrections expose the effective funding vintage.
+* Retain native counts by currency. In the two-wallet example the correct
+  NAV is `1001 + 2 × 19997 = 40995`. Use physical portfolio risk for
+  admission and liquidation. Its offsets can change when another order
+  arrives. Per-alpha isolated margin or NAV cannot be inferred from it.
+  `physical_realized_count` is the change to the physical average-cost
+  book attributed to the closing order. It can differ from standalone
+  alpha PnL. Adding it again to marked trade PnL would duplicate cash.
+* Save the complete plan identity in caller state before execution.
+  Restore against the matching native checkpoint and verify the resulting
+  full audit with `plan.reconcile(result, expected_plan_identity=saved)`.
+  A digest rebuilt after relabeling orders cannot establish prior ownership.
+  A plan using only original orders with available-wallet cash settlement
+  is required. External postings, product bundles and unbound fill
+  corrections need their own accounting contract. The tested profiles are
+  linear positions, separate hedge books, two FX-valued settlement wallets,
+  venue linear admission and a joint scenario pool. Each uses the native
+  capability checks of its own request. No venue queue parity is implied.

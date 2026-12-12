@@ -30,6 +30,14 @@ class NettedMarketV1:
 class SharedNettingV1(RequestBoundOrders):
     """Submit staged IOC deltas in ascending symbol order on one native session."""
 
+    @staticmethod
+    def from_orders(*, financial_request, command_owners, opening_owners=()):
+        """Bind independently owned native orders instead of merging target deltas."""
+        from .owned_orders import SharedOrderPlanV1
+
+        return SharedOrderPlanV1(financial_request=financial_request, command_owners=command_owners,
+                                 opening_owners=opening_owners)
+
     def __init__(self, *, financial_request, markets, first_order_id=200_000):
         component = financial_component(financial_request)
         orders = component.order_bundle

@@ -133,10 +133,10 @@ def _native_movements(pages, clock, fills, transfers, *, account, instrument, pr
     return dispatch, movements, fees, closeouts
 
 
-def _funding_roots(pages, fees, bill_by_event, account):
+def _funding_roots(pages, fees, bill_by_event, account, settlement):
     posts = defaultdict(list)
     for row in pages.rows("account.cash_postings"):
-        if row["account"] == account and row["currency"] == 0 and row["bucket"] == "Available":
+        if row["account"] == account and row["currency"] == settlement and row["bucket"] == "Available":
             posts[row["operation_id"]].append(row["after_count"] - row["before_count"])
     amount_by_bill, fees_by_bill = defaultdict(int), defaultdict(int)
     for row in pages.rows("account.operations"):
@@ -145,21 +145,23 @@ def _funding_roots(pages, fees, bill_by_event, account):
             continue
         posting = posts[row["operation_id"]]
         if row["kind"] == "SettledCashflow" and row["channel"] == "Funding":
-            if row["currency"] != 0 or posting != [row["count"]]:
+            if row["currency"] != settlement or posting != [row["count"]]:
                 raise OutcomeInvalid("native funding cash does not reconcile to its posting")
             amount_by_bill[bill_id] += row["count"]
         elif row["kind"] == "Fee":
             costs = fees[row["row"]]
             count = sum(value for _, value in costs)
-            if any(currency != 0 for currency, _ in costs) or sum(posting) != -count:
+            if any(currency != settlement for currency, _ in costs) or sum(posting) != -count:
                 raise OutcomeInvalid("native funding fee does not reconcile to its posting")
             fees_by_bill[bill_id] += count
     return amount_by_bill, fees_by_bill
 
 
-def _payments(pages, dispatch, moves, fees, source, *, account, instrument, opening):
+def _payments(pages, dispatch, moves, fees, source, *, account, instrument, opening,
+              position_side="net", settlement=0):
     entitlements = {row["entitlement_id"]:row for row in pages.rows("carry.entitlements")
-                    if (row["account"], row["instrument"]) == (account, instrument)}
+                    if (row["account"], row["instrument"]) == (account, instrument)
+                    and row.get("position_side", "net") == position_side}
     payments = tuple(row for row in pages.rows("carry.funding_payments") if row["entitlement"] in entitlements)
     payment_ids = {row["payment_id"] for row in payments}
     original_bills = {event.event_id for event in source if event.kind == "funding_payment"
@@ -168,7 +170,7 @@ def _payments(pages, dispatch, moves, fees, source, *, account, instrument, open
                    if event.kind == "funding_correction" and event.payload[0] in payment_ids}
     bill_by_event = {**{item: item for item in original_bills},
                      **{correction: bill for (bill, _), correction in corrections.items()}}
-    amounts, fee_counts = _funding_roots(pages, fees, bill_by_event, account)
+    amounts, fee_counts = _funding_roots(pages, fees, bill_by_event, account, settlement)
     allocations = []
     for bill in payments:
         event_id, fixing_id = bill["payment_id"], bill["entitlement"]

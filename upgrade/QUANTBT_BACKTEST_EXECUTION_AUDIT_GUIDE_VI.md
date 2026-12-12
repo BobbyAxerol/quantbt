@@ -1107,3 +1107,59 @@ khai báo 0 và chạy lại đủ 34 ca trên từng vai trò.
 Cleanup AUD-25 tăng trống 433.987.584 byte, giữ 89 tệp, kiểm lại SHA
 cả AUD-24 và AUD-23. Không còn phản chứng engine chưa xử lý trong
 ma trận chạy lần này. CI, PR, tag và phát hành giữ tạm dừng.
+
+## Vòng 6 · Quyền trên lệnh native dùng chung tài khoản
+
+Goal `quantbt-backtest-execution-audit-round-6` từ `5b93d48`.
+Theo [P0 và Dynamic Grid](#vòng-5--shared-account-và-dynamic-grid),
+[profile HP1–14](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+và [sổ G0–G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+Không có commit mới ngoài HEAD trên alpha_portfolio, financial_hedge
+và order_algorithms ở 95d4679, 3000958, 26aaa56, d05872d, bcf5a33.
+
+AUD-26. MAC gắn owner cho từng lệnh và cây bracket trước khi chạy
+qua event_driven. OMA/Q121 giữ matcher và ledger, RI đối chiếu
+receipt và audit. Kiểm GTC cùng mã nhiều chủ, partial, hedge theo
+side, nhiều đồng settlement và portfolio margin trong từng profile
+native. Đối chứng lỗi phải chặn phân bổ không có quyền, khớp từng
+lot, phí nguyên theo currency, trạng thái lệnh, thanh toán và margin.
+Kiểm lại dữ liệu G4/G5. Không giả định tape tự dựng là quan sát sàn.
+AUD-27. Kiểm toàn census hai vai trò, thêm kiểm cạnh biên BAR1M,
+V4/V5, book và Dynamic Grid. Ghim source, JUnit, wheel, sdist,
+ELF và các giới hạn. Một worker primus-build, 3 CPU, 8 GiB RAM,
+512 MiB cho AUD-26, 1 GiB cho AUD-27, dự phòng 5 GiB và 100.000
+inode. Chỉ thu hồi scratch đã kiểm inactive, giữ lại log và artifact.
+
+### AUD-26 · Phân bổ theo lệnh và sổ native
+
+[API và ví dụ](../docs/alpha_portfolio.md#shared-native-order-ownership) ·
+[31 ca cho lớp mới](../tests/q12116/test_shared_owned_orders.py) ·
+[416 ca PASS](../.maturin/backtest-execution-audit-r6/aud-26/receipts/final.xml) ·
+[Đối chứng trước khi sửa oracle](../.maturin/backtest-execution-audit-r6/aud-26/review.json).
+
+MAC khóa owner bằng command ID, dải ID của từng bracket, opening
+và digest của request. Q121 giữ native matcher, cash và margin. OMA giữ
+profile và clock. RI dùng projection tại receipt. Mỗi fill nối một
+report và một posting, đối chiếu cả biến động tiền từng ví. Ledger dùng
+giá vốn chung. Phân bổ bút toán realized cho chủ lệnh đóng không tạo
+được PnL riêng như khi chạy một alpha độc lập.
+
+| Ca | Oracle và kết quả |
+|---|---|
+| Hai GTC cùng mã | A khớp 5, B khớp 3 ở t6 và cùng nhận tại t9. TP của A thoát 2 ở 110. Stop của B thoát đúng 3 ở 85, A còn 3. NAV 19.975. Với OCO trigger, TP 101 bị hủy ở t23, stop 102 hết hạn t90. Với fill, 101 hết hạn t90. Hai assert đầu kỳ vọng sai ID, giữ [trace](../.maturin/backtest-execution-audit-r6/aud-26/receipts/trace.log) và sửa oracle theo hợp đồng từng chế độ. |
+| Hedge | Long và Short có funding −1.000/+600 count, NAV cuối 1.066. Restore trước payment và trước receipt giữ nguyên cả hai phía. Thanh lý chỉ giảm hai lot ở bên có mandate. Sai owner bị chặn. |
+| Hai settlement | Hai ví còn 1.001 và 19.997 sau phí, funding. FX 1 và 2 cho NAV 40.995. Thử sửa riêng cash, phí, số lot, link, closing wallet và thay mapping sau restore đều bị từ chối. |
+| Margin | Native OKX/Binance linear giữ capacity GTC trước khi khớp. Lệnh B bị từ chối, chỉ A trả phí. Pool scenario hai tài khoản cho phép IOC giảm stress, từ chối chiều làm tăng stress. |
+| Lệnh | AMEND sau partial đặt tổng 3, đã khớp 2 nên còn 1. Kiểm hai chiều, phí và rebate. Chặn amend/cancel sai owner, chồng dải ID và reduce-only lấy số lot của alpha khác. |
+| V4/V5, BAR1M | 112 ca đi từng tick qua entry, TP, SL, đối xứng buy/sell trên Python và Rust, gồm mức đã chạm trước khi vào lệnh. 72 ca hai clock feedback với cursor hữu tỉ và biên ±1 ns. Hai đường OHLC/OLHC chỉ là kịch bản. |
+| L2 | [OKX FOK](https://www.okx.com/docs-v5/en/) yêu cầu đủ lượng tại mức cho phép. 12/12 khớp oracle QuantBT. [Nautilus](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/) 1.230.0 khớp 6/12. Khi từ chối 5, 6 hoặc 8 lot mà chỉ có 4 lot trong limit, cả hai chiều trên bản đối chứng bật consumption chỉ còn 3 cho IOC sau. QuantBT giữ 7. [6 sai khác giữ nguyên](../.maturin/backtest-execution-audit-r6/aud-26/receipts/extrema.log) và test riêng đặc tính này. |
+| G4/G5 | Kiểm [manifest 06:29 UTC và 25.766 dòng funding](../.maturin/backtest-execution-audit-r6/aud-26/receipts/hmd-rebind.json) qua SDK. BTC, ETH, SOL, DOGE, BNB đều 0 khoảng mark 1m. Chưa thấy bộ TriCore 4h/6h và H01/H02 tương ứng. 16 checksum G97 đúng, 4 cặp capture simulated continuous/cold khớp. Chưa có bản xuất giao dịch TS gốc đủ so khớp độc lập. |
+
+ZIP Dynamic Grid chạy lại 21 fixture theo [phân loại vòng 5](#vòng-5--shared-account-và-dynamic-grid).
+Cảnh báo unordered là chủ ý của đối chứng legacy. Giữ các giới hạn A16,
+clock dữ liệu, queue, phí thực và reconnect. API mới không suy ra
+nguồn tape nhân quả. Giới hạn hiện tại là linear, owner riêng cho
+reduce thủ công và maintenance theo book, phân bổ theo native profile
+đã hỗ trợ. Không gộp các profile thành claim venue đầy đủ.
+[Cleanup](../.maturin/backtest-execution-audit-r6/aud-26/cleanup.json)
+tăng trống 47.312.896 byte, bảo toàn 75 tệp.
