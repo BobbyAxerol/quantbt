@@ -435,3 +435,37 @@ và 100.000 inode. Thu hồi **48.988.160 byte** và **1.012 inode**,
 giữ **29 tệp**.
 [Biên nhận](../.maturin/backtest-execution-audit-r2/aud-08-matching/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r2/aud-08-matching/cleanup.json).
+
+### AUD-09 · Tiền theo từng side và receipt qua restore
+
+**19/19** kiểm trên native ledger cho Long 10 và Short 6
+cùng mã, lượng tử **0,01** và `half_even`. Rate có hai
+dấu và hai mốc nửa cent. Với rate **0,013755**, funding
+ghi **−13,76** và **+8,25** theo từng side. Cash thực
+**998 → 992,49** tại t15. Client nhận cash mới tại t19.
+Sau hai lệnh giảm vị thế, cash **1.014,49**, NAV **1.064,49**,
+IM **52,5** và MM **10,5**. Đảo dấu rate đổi cả hai bút toán,
+và NAV cuối khớp oracle **1.075,51**. Warm và cold ở bốn
+cutoff có cùng lịch receipt, bút toán, phí và vị thế.
+[Oracle theo cutoff](../.maturin/backtest-execution-audit-r2/aud-09-ledger/receipts/signed-hedge-oracle.json)
+· [Quy tắc dấu funding OKX](https://www.okx.com/help/perps-funding-fee-mechanism).
+
+Thử đổi rate của payment đã ghi sổ tại t15, t18 và t19.
+Engine từ chối sửa sự kiện đã nhận diện, giữ nguyên ledger,
+generation và byte checkpoint, rồi xử lý được suffix đúng.
+**352** ca hồi quy đạt trên native ứng viên, gồm isolated,
+cross, funding BAR1M, reserve, thanh lý, FX, kỳ hạn và
+replay nguồn cash. Ca kiểm capability **0.4.5** đạt riêng
+trên đúng ELF phát hành. Lượt rộng hết thời gian được lưu.
+Ba roster nhỏ đều đạt và có JUnit riêng.
+[Review và đếm theo roster](../.maturin/backtest-execution-audit-r2/aud-09-ledger/review.json)
+· [Đối chứng ELF phát hành](../.maturin/backtest-execution-audit-r2/aud-09-ledger/receipts/released-native.xml).
+
+**Exit AUD-09 `PASS_LOCAL_SCOPED`.** Q121/OMA không xác nhận
+lỗi runtime mới trong ma trận ledger. Đối chứng nghiệp vụ
+dùng rate và mark đã khai báo của mô hình. Một worker,
+3 CPU/8 GiB, trần 512 MiB tăng thêm, dự phòng 5 GiB và
+100.000 inode. Thu hồi **48.865.280 byte** và **1.006 inode**,
+giữ **48 tệp**. AUD-10 nối sizing, phí và PnL giữa scalar,
+portfolio và các sản phẩm có ledger chuyên biệt.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-09-ledger/cleanup.json).

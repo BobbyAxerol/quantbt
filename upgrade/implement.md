@@ -92251,3 +92251,22 @@ và **1.012 inode**. AUD-09 kiểm tiếp sign và lượng tử tiền,
 fixing/receipt theo side, pending reserve và restore đúng
 owner.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-08-matching/cleanup.json).
+
+#### AUD-09 · Exit ledger và restore
+
+Q121/OMA đạt `PASS_LOCAL_SCOPED` trên `d13057d`. **19**
+ca mới theo side và cutoff, gồm ba lần từ chối đổi payment
+đã ghi mà checkpoint giữ nguyên. **352** hồi quy trên ELF
+ứng viên và **1** ca từ chối capability trên native phát
+hành 0.4.5. Ca cent có cash thực **992,49** từ t15 và client
+nhận ở t19. Cash/NAV cuối là **1.014,49/1.064,49**. Runtime
+khớp oracle cho các ngưỡng và luật đã ghi. Giữ lượt rộng hết
+budget, tách ba roster rồi chạy đạt. Thu hồi **48.865.280 byte**
+và **1.006 inode** với ngân sách một worker, 3 CPU/8 GiB,
+512 MiB tăng thêm và 5 GiB/100.000 inode dự phòng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-09--tiền-theo-từng-side-và-receipt-qua-restore)
+· [Review và trace](../.maturin/backtest-execution-audit-r2/aud-09-ledger/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-09-ledger/cleanup.json).
+
+AUD-10 tiếp tục strategy, sizing theo multiplier và lot,
+portfolio một ledger, package, arbitrage, DCA/grid và options.
