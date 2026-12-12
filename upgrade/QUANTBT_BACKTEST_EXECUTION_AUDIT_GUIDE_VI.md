@@ -1256,3 +1256,32 @@ Thu hồi 646.012.928 byte thực đo và giữ 355 tệp.
   tương ứng. Tự khớp TS cần intent, ACK, amend, fill, phí, funding
   và snapshot sau reconnect chung tài khoản và clock. Không thay mark
   bằng trade close, không nâng đối chiếu cùng fill thành parity.
+
+### AUD-29 · PASS_LOCAL_SCOPED
+
+Ứng viên `3ff0d30fba2559b75bbea88d443f12e8549075f6`,
+tree `9fa128b678c87ee479b2dd218c5e4c81ebfd378d`.
+[Hai bản cài](../.maturin/backtest-execution-audit-r7/aud-29/review.json)
+có cùng SHA wheel `8207edcfcb1877de2ff5a97b29f696c893d380cc0e9e1223f64cbb281db7773b`
+và ELF `0df692b62b74cce288769f9c17a8a753fe225a6b31c215e6cdf474a388c36cf9`.
+Mỗi vai trò đạt 3.868 ca chính, 70 biến thể, 20 ca WFO.
+Sau khử trùng còn 3.955. Đã đối chiếu 895 file mỗi wheel và ghi nhận
+51/51 method, bảy engine tương thích và 18 workload native. Đây là
+độ phủ gọi, không bao hàm mọi cấu hình. Giữ sáu khác biệt L2 FOK
+với Nautilus 1.230.0 của AUD-26 trong phép kiểm hồi quy.
+
+[13 ca bổ sung](../.maturin/backtest-execution-audit-r7/aud-29/supplemental.json)
+đưa tổng lên 3.968 ca phân biệt mỗi vai trò. [Test ghép](../tests/q12116/test_shared_joint_split.py)
+chia lệnh Long 4 thành 1+3, 2+2 hoặc 3+1, đổi thứ tự khai báo
+hai owner. Cộng trước đúng một phí cố định phát sinh vào ví thứ hai.
+So vị thế, tiền từng ví và stress pool với lệnh gốc. Kiểm riêng nhánh
+funding và nhánh thanh lý một lot. Chạy lại cả 12 ca sau format,
+không cộng lần hai. Ví dụ lấy trực tiếp từ hướng dẫn endpoint đã chạy
+với cảnh báo retired nâng thành lỗi, gồm callback V4 và DCA có chủ.
+Commit bàn giao chỉ giữ tài liệu và test đã chạy, không thay runtime.
+
+[Cleanup](../.maturin/backtest-execution-audit-r7/aud-29/cleanup.json)
+giữ 96 tệp, thu hồi thực đo 434.302.976 byte. Cần cài mới để chạy lại.
+Kiểm hash tài liệu cũ với checkout ứng viên và tài liệu cập nhật với
+supplemental.json. Giữ điều kiện dữ liệu và quyền giảm vị thế AUD-28.
+Không chạy CI, push hay phát hành.

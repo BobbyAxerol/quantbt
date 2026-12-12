@@ -92598,3 +92598,12 @@ phân bổ. Q121/OMA kiểm joint hedge, hai ví và stress, RI kiểm
 readback. 578 Python, 1.258 Rust, cleanup +646.012.928 byte.
 Công bố RETIRED trên tài liệu, cảnh báo và metadata. BB/TS vẫn thiếu
 nguồn riêng. Tiếp AUD-29 hai bản cài trên cùng ELF. Không CI hoặc public.
+
+AUD-29 · PASS_LOCAL_SCOPED trên 3ff0d30, tree 9fa128b.
+[Biên nhận và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-29--pass_local_scoped).
+Hai wheel đồng nhất, chung ELF, 3.968 ca phân biệt mỗi bản cài.
+51/51 method, bảy engine tương thích và 18 workload native.
+MAC/OMA đã đối chiếu tách lệnh, phí và mandate trên pool hedge hai ví.
+Q121 giữ sáu sai khác FOK của Nautilus trong đối chứng. Khóa hướng
+dẫn retired cùng ví dụ đã kiểm. Cleanup +434.302.976 byte. Còn
+phạm vi quyền động và Data/TS ở AUD-28. CI và public vẫn dừng.

@@ -176,14 +176,17 @@ result = bt.simulate(
 bt.show_metrics()
 ```
 
-This example uses the V2 next-bar-close clock. For chronological next-open
-execution on a supported route, pass `ChronologicalOHLCV1` explicitly to
-`event_driven_chronological(..., chronology=...)`. The typed request requires
-verified `opening_ns` and an explicit OHLC or OLHC path.
+The example uses V4 next-open execution with a modeled OLHC path.
+Keep the verified opening times aligned to the close labels. You can also
+pass this clock as `chronology=clock` to `event_driven_chronological()`.
+For close ingress use the supported V5 clock. Omitting the clock on the
+candle facade selects the RETIRED V2 compatibility default.
 See [OHLCV execution](ohlcv_execution.md).
 
 ### Profiles
 
+For explicit V4, audit uses single-pass matching with a native trace.
+The table shows the base profile options before clock-specific overrides.
 The profile is an explicit retention and execution policy. It does not change
 fill or accounting semantics:
 
@@ -212,6 +215,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     profile="audit",
     backend="auto",
+    execution_contract=clock,
     runtime_budget=RuntimeBudgetV1(
         max_bars=100_000,
         max_commands=200_000,
@@ -248,7 +252,7 @@ class MyStrategy:
     def finalize(self, context):
         return ()
 
-bt = QuantBTEndpoint.event_driven(profile="audit", backend="python")
+bt = QuantBTEndpoint.event_driven_chronological(chronology=clock, profile="audit", backend="python")
 result = bt.simulate(data=df, strategy=MyStrategy(), symbols=["BTCUSDT"])
 ```
 
@@ -270,6 +274,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     profile="audit",
     backend="python",
+    execution_contract=clock,
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -320,6 +325,7 @@ instruments = QuantBTEndpoint.prepare_instruments(
     leverage={"BTCUSDT": 3.0, "ETHUSDT": 2.0},
     fee_rate=0.0005,
 )
+# RETIRED V2 clock for reproducing archived results only.
 plan = QuantBTEndpoint.prepare_execution_plan(
     market=market,
     instruments=instruments,
@@ -401,7 +407,7 @@ bt = QuantBTEndpoint.event_driven(
     profile="audit",
     backend="rust",
     native_static_abi="0.5",  # default
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -1548,7 +1554,13 @@ result = bt.simulate(data=df)
 result.metadata["command_report"]
 result.metadata["order_events"]
 
-grid_bt = QuantBTEndpoint.native_event_dca_grid(spec=dca_grid_spec)
+# Bind the actual owner, base size, safety sizes and price reference in advance.
+# Use a DcaGridSpec with cycle_policy="owned_actual_fill_v2" and a strategy_id.
+grid_bt = QuantBTEndpoint.native_event_dca_grid(
+    spec=dca_grid_spec,
+    execution_contract=ChronologicalOHLCV1(tuple(opening_ns), path="OHLC"),
+    native_backend="python",
+)
 grid_result = grid_bt.simulate(data=df)
 ```
 
@@ -1754,7 +1766,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     initial_capital=20_000,
     leverage=4,
     fee_rate=0.0004,
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
 )
 result = bt.simulate(data=df, strategy=NumericGridR1(), symbols=["BTCUSDT"])
 ```
@@ -1921,7 +1933,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     reactive_runtime="numeric_sparse_wake_v1",
     reactive_kernel_mode="single_pass",
     audit_sink="memory",
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
 )
 result = bt.simulate(data=df, strategy=CertifiedSparseStrategy(), symbols=["BTCUSDT"])
 ```
@@ -2014,12 +2026,12 @@ for a particular implementation language:
 
 | Need | Public route | Current execution authority |
 |---|---|---|
-| Default arbitrary per-bar Python logic or dynamic reactive state | `QuantBTEndpoint.event_driven(input_mode="strategy", ...)` | Python |
+| Default arbitrary per-bar Python logic or dynamic reactive state | `QuantBTEndpoint.event_driven_chronological(input_mode="strategy", chronology=clock)` | Python |
 | Explicit numeric every-bar callback | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | Rust simulation/accounting; Python strategy decision |
 | Certified sparse numeric callback | `native_event_strategy(..., reactive_runtime="numeric_sparse_wake_v1", native_backend="rust")` | Rust simulation/accounting; Python decision only at declared wakes |
 | Certified bounded block intents | `native_event_strategy(..., reactive_runtime="numeric_block_intent_v1", native_backend="rust")` | Rust simulation/accounting; Python supplies bounded future commands |
 | Prepared candidate-batch reactive workload | `RustReactiveCandidateBatchCoRuntime` | Rust shared tape/session state; Python batch decision callback |
-| Pre-built deterministic order timeline | `QuantBTEndpoint.event_driven(input_mode="orders", ...)` | Python auto; explicit Rust remains capability-gated |
+| Pre-built deterministic order timeline | `QuantBTEndpoint.event_driven_chronological(input_mode="orders", chronology=clock)` | Python default; explicit Rust remains capability-gated |
 | Signal target, structural grid level, periodic DCA, or fixed bracket template | `NativeEventBackend.prepare_native_strategy_ir(...)` | Rust auto only for matching one-symbol `score` at >= 2,000 bars; otherwise Python |
 | Generic portfolio, basket, or arbitrage plan | Existing portfolio/arbitrage endpoint | Python/native-portfolio contract |
 | Legacy all-or-none `target_units` market target or one same-bar all-or-none package | `run_portfolio_target_market(...)` or `run_atomic_package_market(...)` | Explicit bounded Rust helper |

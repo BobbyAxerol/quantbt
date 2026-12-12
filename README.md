@@ -358,11 +358,11 @@ implementation language.
 | Causal SL/TP/trailing | `intrabar_bracket(...)` | intent tape or columns | native intrabar / Numba |
 | Explicit Rust intrabar bracket | `intrabar_bracket_rust(...)` | one-symbol `IntrabarIntentTape` | typed whole-tape Rust, explicit-only |
 | Explicit fill/funding accounting audit | `fill_replay(accounting_backend="rust_v2")` | typed fill + funding tapes | Rust linear account authority |
-| Stateful event strategy (default) | `event_driven(input_mode="strategy")` | strategy protocol | Python callback engine |
+| Chronological candle strategy | `event_driven_chronological(input_mode="strategy", chronology=clock)` | strategy protocol | Python callback engine |
 | Higher-timeframe signals with minute execution | `event_driven(input_mode="strategy", backend="rust", accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` | qualified parent signal and separate trade minutes | explicit BAR1M for the supported account and order profiles |
 | Numeric every-bar reactive strategy (explicit) | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | numeric context + primitive command writer | Rust simulation/accounting; Python decision |
 | Stateful reactive WFO (explicit) | `endpoint.prepare_reactive_walk_forward(...)` | prepared R1/R2/R3 strategy factory | Rust account scoring with reset-flat fold accounts; Python decision |
-| Canonical command tape | `event_driven(input_mode="orders")` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
+| Chronological command tape | `event_driven_chronological(input_mode="orders", chronology=clock)` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
 | Legacy explicit orders | `orders(...)` | `OrderIntent` list | native event |
 | Structural DCA/grid levels | `dca_ladder(...)` | ladder signal + OHLC | compatibility engine |
 | Multi-symbol portfolio | `portfolio(...)` | target matrix | native portfolio / Numba |
@@ -496,7 +496,7 @@ For the source candidate's explicit chronology, provide verified UTC
 `opening_times` in the same order/length as the close-labelled `df.index`:
 
 ```python
-from quantbt import ChronologicalOHLCV1
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
 
 clock = ChronologicalOHLCV1(
     opening_ns=tuple(int(value) for value in opening_times.as_unit("ns").asi8),
@@ -578,7 +578,10 @@ instruments = QuantBTEndpoint.prepare_instruments(
     fee_rate=0.0005,
 )
 
-bt = QuantBTEndpoint.event_driven(input_mode="orders", backend="auto")
+# Bind verified opens in the exact order of this prepared calendar.
+from quantbt import ChronologicalOHLCV1
+clock = ChronologicalOHLCV1(tuple(map(int, opening_times.as_unit("ns").asi8)), "OLHC")
+bt = QuantBTEndpoint.event_driven_chronological(input_mode="orders", chronology=clock)
 result = bt.backtest(
     data=None,
     order_commands=commands,
