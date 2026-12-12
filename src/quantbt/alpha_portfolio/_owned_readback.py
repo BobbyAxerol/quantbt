@@ -8,12 +8,13 @@ from fractions import Fraction
 from ..core.financial_funding_dispatch import FundingDispatch
 from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .netted_risk_attribution import NettedFundingAllocationV1, _audit, _payments
+from ._reduction_rights import OwnerPortion, forced_lots, portions
 from .order_feedback import ReceivedOrderReport
 
 
 @dataclass(frozen=True, slots=True)
 class OwnedReceipt:
-    owner: str
+    owner: str | None
     root_order_id: int
     order_id: int
     instrument: int
@@ -23,6 +24,7 @@ class OwnedReceipt:
     report: ReceivedOrderReport
     reason: str | None
     physical_realized_count: int = 0
+    portions: tuple[OwnerPortion, ...] = ()
 
     @property
     def signed_lots(self):
@@ -58,7 +60,8 @@ class SharedOrderResultV1:
         held = {row[:4]: row[4] for row in self.opening}
         for row in self.receipts:
             if row.report.received_at <= at_ns:
-                held[row.report.account, row.instrument, row.position_side, row.owner] += row.signed_lots
+                for part in row.portions:
+                    held[row.report.account, row.instrument, row.position_side, part.owner] += part.signed_lots
         return held
 
 
@@ -174,7 +177,7 @@ def _wallets(component, pages):
         raise OutcomeInvalid("nonzero wallet missing from terminal balances")
 
 
-def _match_posts(component, pages, dispatch, reports, held):
+def _match_posts(component, pages, dispatch, reports, held, limits, reductions):
     fees = defaultdict(list)
     for row in pages.rows("account.fees"):
         fees[row["operation_row"]].append((row["currency"], row["count"]))
@@ -220,19 +223,26 @@ def _match_posts(component, pages, dispatch, reports, held):
             or post["after_lots"] != post["before_lots"] + lots
         ):
             raise OutcomeInvalid("order, side, price, clock or lots disagree with the physical posting")
-        before = held[key][receipt.owner]
-        if (receipt.forced or receipt.order_id != receipt.root_order_id) and (
-            before * lots >= 0 or abs(lots) > abs(before)
-        ):
-            raise OutcomeInvalid("protective fill would consume another owner's lots")
+        if receipt.owner is None:
+            assigned = forced_lots(lots, held[key])
+        else:
+            assigned = ((receipt.owner, lots),)
+            before = held[key][receipt.owner]
+            if (
+                receipt.forced or receipt.order_id in reductions or receipt.order_id != receipt.root_order_id
+            ) and (before * lots >= 0 or abs(lots) > abs(before)):
+                raise OutcomeInvalid("protective fill would consume another owner's lots")
+            if receipt.order_id in reductions and key in limits:
+                limits[key][receipt.owner] -= abs(lots)
+                if limits[key][receipt.owner] < 0:
+                    raise OutcomeInvalid("fill exceeds manual reduction authority")
         parent = tree_lots[receipt.root_order_id]
         if receipt.order_id != receipt.root_order_id and (parent * lots >= 0 or abs(lots) > abs(parent)):
             raise OutcomeInvalid("protective fill exceeds its own parent remainder")
         tree_lots[receipt.root_order_id] += lots
-        held[key][receipt.owner] += lots
-        moves[key].append(
-            (report.economic_at, report.available_at, dispatch.ordinals[op], ((receipt.owner, lots),))
-        )
+        for owner, delta in assigned:
+            held[key][owner] += delta
+        moves[key].append((report.economic_at, report.available_at, dispatch.ordinals[op], assigned))
         realized = post["after_realized_native_count"] - post["before_realized_native_count"]
         wallet = cash[op]
         wallet[receipt.settlement] -= realized
@@ -241,7 +251,10 @@ def _match_posts(component, pages, dispatch, reports, held):
         if any(wallet.values()):
             raise OutcomeInvalid("realized cash and signed fees disagree with the native wallet")
         reports[rid] = replace(
-            receipt, report=replace(report, fees=tuple(fees[row["row"]])), physical_realized_count=realized
+            receipt,
+            report=replace(report, fees=tuple(fees[row["row"]])),
+            physical_realized_count=realized,
+            portions=portions(lots, assigned, realized, fees[row["row"]]),
         )
         used.add(rid)
     if postings or used != {rid for rid, item in reports.items() if item.signed_lots}:
@@ -249,17 +262,17 @@ def _match_posts(component, pages, dispatch, reports, held):
     return moves, fees
 
 
-def allocate(plan, result, roots, owners, initial):
+def allocate(plan, result, roots, owners, initial, limits, reductions):
     component = plan.financial_request.financial
     identity, pages, clock = _audit(result, plan.financial_request)
     _wallets(component, pages)
     dispatch = FundingDispatch(clock)
     reports = _reports(result.native.order_execution, roots, component)
     opening = {key: dict.fromkeys(sorted(roster), 0) for key, roster in owners.items()}
-    for key, (owner, lots) in initial.items():
-        opening[key][owner] = lots
+    for key, book in initial.items():
+        opening[key].update(book)
     held = {key: book.copy() for key, book in opening.items()}
-    moves, fees = _match_posts(component, pages, dispatch, reports, held)
+    moves, fees = _match_posts(component, pages, dispatch, reports, held, limits, reductions)
     terminal = {
         (row["account"], row["instrument"], row.get("position_side", "net")): row["lots"]
         for row in pages.rows("account.terminal_positions")

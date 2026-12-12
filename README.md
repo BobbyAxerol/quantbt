@@ -10,6 +10,11 @@ QuantBT is a transparent backtesting engine for systematic research,
 event-driven execution, multi-symbol portfolios, arbitrage, options, and
 walk-forward validation.
 
+**RETIRED for new strategies** — unordered OHLC, legacy static DCA,
+and vectorized portfolio rebalancing. See [migration and strict
+checks](docs/ohlcv_execution.md#retired-execution-profiles) before
+selecting an endpoint.
+
 The public API stays Pythonic. NumPy and Numba power portable research paths,
 while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
@@ -482,32 +487,10 @@ registered alpha/window/objective/comparison scope.
 
 ## Event-Driven Facade
 
-New order-sensitive integrations should use `event_driven(...)`. Its three
-profiles change result retention, not fill or accounting semantics.
-V2 keeps the legacy next-bar-close market fill clock and close-risk ordering.
-The V3 ID, its aliases and code `3` raise `EVENT_V3_RETIRED` on execution
-and planning. Historical V3 results retain their original contract identity.
-For next-open execution on the supported chronological routes, explicitly
-provide the V4 input shown below.
-
-```python
-bt = QuantBTEndpoint.event_driven(
-    input_mode="strategy",          # strategy | orders
-    profile="research",             # research | optimize | audit
-    backend="auto",                 # auto | python | rust
-    execution_contract="event_lifecycle_v2_next_bar_close",
-    initial_capital=20_000,
-    leverage=5,
-    fee_rate=0.0005,
-    slippage_bps=2.0,
-)
-
-result = bt.simulate(
-    data=df,
-    strategy=strategy,
-    symbols=["BTCUSDT"],
-)
-```
+Use an explicit V4 or V5 clock for new candle strategies. The
+[RETIRED profiles and strict guard](docs/ohlcv_execution.md#retired-execution-profiles)
+cover unordered candles, static legacy DCA and compatibility portfolio
+routes. V3 raises `EVENT_V3_RETIRED`. Historical results retain their IDs.
 
 For the source candidate's explicit chronology, provide verified UTC
 `opening_times` in the same order/length as the close-labelled `df.index`:

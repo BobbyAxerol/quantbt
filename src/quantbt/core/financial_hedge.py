@@ -9,6 +9,7 @@ from .financial_replay import FinancialOperation
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+JOINT_HEDGE_CAPABILITY = "financial_joint_hedge_margin_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
 COIN_M_HEDGE_CAPABILITY = "financial_binance_coin_m_hedge_v1"
 MAX_HEDGE_SCOPES = 64
@@ -97,12 +98,14 @@ def _ordinary_liquidity(bundle) -> bool:
     return type(bundle) is LiquidityExecutionBundle and not modeled_bar_path_capabilities(bundle)
 
 
-def _cross_pool(request, accounts):
-    from .risk import CrossMarginRiskProfileV1
+def _cross_pool(request, accounts, *, joint=False):
+    from .risk import CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1
 
-    if (request is None or request.scenarios or request.planner is not None or request.factor_bands
+    policy = PortfolioMarginRiskProfileV1 if joint else CrossMarginRiskProfileV1
+
+    if (request is None or bool(request.scenarios) != joint or request.planner is not None or request.factor_bands
             or len(request.profiles) != len(accounts)
-            or any(type(profile) is not CrossMarginRiskProfileV1 for profile in request.profiles)
+            or any(type(profile) is not policy for profile in request.profiles)
             or {profile.account for profile in request.profiles} != set(accounts)):
         raise ContractError("UNSUPPORTED_FINANCIAL_HEDGE", "financial",
                             "cross-pool hedge requires a shared gross profile for every declared account")
@@ -263,9 +266,17 @@ def required_capabilities(financial) -> tuple[str, ...]:
                 capabilities.append(BAR1M_POOL_MULTI_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.
     if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
+        from .risk import uses_portfolio_margin
+
+        stress = uses_portfolio_margin(initial_risk)
+        if stress:
+            if bar1m or financial.risk_request is None:
+                raise invalid("joint hedge requires ordinary orders and matching terminal stress")
+            capabilities.extend((JOINT_HEDGE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,
-                                 financial.accounts)
-        if financial.risk_request is not None and _cross_pool(financial.risk_request, financial.accounts) != owner_pool:
+                                 financial.accounts, joint=stress)
+        if (financial.risk_request is not None and
+                _cross_pool(financial.risk_request, financial.accounts, joint=stress) != owner_pool):
             raise invalid("terminal hedge risk must retain the settlement pool identity")
         capabilities.append(CROSS_POOL_CAPABILITY)
     elif len(financial.accounts) == 1:

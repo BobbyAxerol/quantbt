@@ -1,5 +1,11 @@
 # Validate execution assumptions before using a backtest
 
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
 Choose the execution contract from the alpha's order behavior and data.
 Record the resolved backend, execution contract, wheel/ELF identity,
 instrument units, account profile, calendar and fee/funding schedule with

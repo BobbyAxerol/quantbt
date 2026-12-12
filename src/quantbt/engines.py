@@ -831,6 +831,9 @@ class PortfolioBacktestEngine:
             validate_portfolio_backend_mode(self.mode,self.backend)
             validate_portfolio_configuration(self.account, self.execution)
         if self.backend in {"legacy", "legacy_portfolio", "portfolio"}:
+            from .core.ohlcv_sequence_notice import RetiredExecutionWarning
+            warnings.warn("RETIRED legacy portfolio. Use native_portfolio for new portfolio targets.",
+                          RetiredExecutionWarning, stacklevel=2)
             asset_type = self.asset_type.lower()
             default_fee = 0.0004 if asset_type == "crypto" else 0.0001
             fee_oneway = self.fee_rate if self.fee_rate is not None else default_fee / 2.0
@@ -871,13 +874,15 @@ class PortfolioBacktestEngine:
             self.result.fees = self.result.metadata["fee_series"].rename("fees")
             self.result.funding = self.result.metadata["funding_cost_series"].rename("funding")
             self.result.metadata["backend"] = "legacy_portfolio"
+            self.result.metadata["retired_execution_model"] = "legacy_portfolio"
             return self.result
 
         if self.backend == "native_vectorized":
+            from .core.ohlcv_sequence_notice import RetiredExecutionWarning
             warnings.warn(
-                "native_vectorized portfolio uses sequential symbol-order admission; "
+                "RETIRED for new strategies. native_vectorized portfolio uses sequential symbol-order admission; "
                 "a rebalance can accept only some targets. Use native_portfolio for portfolio rebalance admission.",
-                RuntimeWarning,
+                RetiredExecutionWarning,
                 stacklevel=2,
             )
             engine = BacktestEngineV2(
@@ -906,6 +911,7 @@ class PortfolioBacktestEngine:
                 min_notional=self.min_notional,
             )
             self.result = engine.result
+            self.result.metadata["retired_execution_model"] = "portfolio_native_vectorized"
             equity = self.result.equity
             self.result.returns = pd.Series(
                 capital_prefix_returns(equity.to_numpy(dtype=float)), index=equity.index, name=self.result.returns.name,

@@ -418,10 +418,13 @@ class EndpointConfig:
                     require_chronological_owner(self.execution_contract,self.native_backend,self.reactive_runtime)
                     if self.mode.lower().strip()!='native_event_dca_grid':
                         raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
-            from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
+            from .core.ohlcv_sequence_notice import RetiredDcaWarning,structured_dca_protection_assumptions
             assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
             if assumptions is not None and assumptions['can_reopen_after_exit']:
-                warnings.warn(assumptions['summary'],ConditionalProtectionWarning,stacklevel=3)
+                warnings.warn(assumptions['summary'],RetiredDcaWarning,stacklevel=3)
+            elif getattr(self.structured_order_spec, 'cycle_policy', None) == 'static_legacy':
+                warnings.warn("RETIRED static_legacy DCA. Use owned_actual_fill_v2 with V4 for new cycles.",
+                              RetiredDcaWarning, stacklevel=3)
 
     @property
     def v2_fee_rate(self) -> float:
@@ -4138,6 +4141,8 @@ class QuantBTEndpoint:
             "package_metadata": plan.metadata,
             "order_count_input": len(plan.orders),
         }
+        if isinstance(spec, DcaGridSpec) and spec.cycle_policy == "static_legacy":
+            params["retired_execution_model"] = "static_legacy"
         backend = _resolve_backend(self.config)
         if backend == "native_event":
             from .core.ohlcv_sequence_notice import structured_dca_protection_assumptions

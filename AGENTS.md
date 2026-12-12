@@ -48,6 +48,12 @@
 
 ## Event Execution Clocks
 
+- **RETIRED for new work** — unordered V1/V2 candles, V3, legacy DCA
+  ladders and `static_legacy`, legacy portfolio and `portfolio` with
+  `native_vectorized`. Use [the strict warning guard and replacements](docs/ohlcv_execution.md#retired-execution-profiles)
+  when designing new alphas. Keep historical reproduction explicit.
+  Use `native_portfolio` for close target portfolios.
+
 - For new next-open event simulations, use `QuantBTEndpoint.event_driven_chronological`
   with `ChronologicalOHLCV1`, verified UTC opening clocks and an explicit
   `OHLC` or `OLHC` modeled path. New V3 execution, aliases, and code 3 fail

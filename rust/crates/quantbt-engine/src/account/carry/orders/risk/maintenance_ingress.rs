@@ -251,7 +251,9 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || profile.submit_latency_ns != 0
                 || !matches!(
                     owner.method,
-                    RiskMethodV1::Gross | RiskMethodV1::CrossGross(_)
+                    RiskMethodV1::Gross
+                        | RiskMethodV1::CrossGross(_)
+                        | RiskMethodV1::CrossScenario(_)
                 )
             {
                 return invalid(

@@ -14,6 +14,7 @@ from ..core.financial_transport import FinancialExecutionRequestV1
 from ..core.order_algorithms import AlgorithmBracket, ActualFillBracket
 from ..core.order_execution import OrderExecutionBundle
 from ..core.order_maintenance import HEDGE_KIND, KIND
+from ._reduction_rights import opening_books, reduction_limits
 from ._owned_readback import SharedOrderResultV1, allocate
 
 
@@ -24,7 +25,7 @@ class _Root:
     task: int
     symbol: int
     key: tuple[int, int, str]  # account, instrument, position side
-    owner: str
+    owner: str | None
     forced: bool
 
 
@@ -45,7 +46,16 @@ def _owners(rows, width):
     return result
 
 
-def _bind(component, commands, openings):
+def _bind(component, commands, openings, splits, mandates):
+    if (
+        type(mandates) is not tuple
+        or any(type(i) is not int or i < 0 for i in mandates)
+        or len(set(mandates)) != len(mandates)
+    ):
+        raise ValueError("bind each pooled mandate command exactly once")
+    pending = set(mandates)
+    budgets = defaultdict(int)
+    reductions, maxima = {}, {}
     book = component.order_bundle
     if (
         component.retention != "audit"
@@ -81,10 +91,15 @@ def _bind(component, commands, openings):
     for account, instrument, lots, *_ in component.opening_positions:
         key = (account, instrument, "net")
         owner = openings.pop((account, instrument), None)
-        if owner is None or key in initial or sides:
-            raise ValueError("bind exactly one owner per opening NET position")
-        initial[key] = (owner, lots)
-        owners[key].add(owner)
+        parts = splits.pop((account, instrument), None)
+        if (owner is None) == (parts is None) or key in initial or sides:
+            raise ValueError("bind a sole owner or explicit splits for each opening NET position")
+        if parts is None:
+            parts = {owner: lots}
+        elif sum(parts.values()) != lots or any(n * lots <= 0 for n in parts.values()):
+            raise ValueError("opening splits must conserve the signed NET position without offsets")
+        initial[key] = parts
+        owners[key].update(parts)
         if lots:
             directions[key].add(1 if lots > 0 else -1)
     roots = {}
@@ -105,11 +120,13 @@ def _bind(component, commands, openings):
             raise ValueError("hedge order is missing an explicit position side")
         key = (account, bindings[symbol], side)
         roots[order] = _Root(order, order + count, task, symbol, key, owner, forced)
-        owners[key].add(owner)
-        if direction is None:
-            exclusive.add(key)
-        else:
+        if owner is not None:
+            owners[key].add(owner)
+            if forced:
+                exclusive.add(key)
+        if direction is not None:
             directions[key].add(direction)
+        return key
 
     controls = []
     for row in book.scheduled_commands:
@@ -117,7 +134,11 @@ def _bind(component, commands, openings):
         owner = consume(cmd.command_id)
         if cmd.action != "place":
             controls.append((cmd.order_id, owner))
+            if cmd.action == "amend":
+                maxima.setdefault(cmd.order_id, []).append(cmd)
         else:
+            if cmd.reduce_only:
+                reductions[cmd.order_id] = cmd
             register(
                 cmd.order_id,
                 cmd.task_id,
@@ -146,8 +167,14 @@ def _bind(component, commands, openings):
     for event in () if component.carry_bundle is None else component.carry_bundle.events:
         if event.kind in (KIND, HEDGE_KIND):
             account, symbol, order, task, command = event.payload[:5]
-            register(order, task, account, symbol, consume(command), forced=True)
-    if not roots or commands or openings:
+            if command in pending:
+                pending.remove(command)
+                command_ranges.append((command, command))
+                key = register(order, task, account, symbol, None, forced=True)
+                budgets[key] += event.payload[5]
+            else:
+                register(order, task, account, symbol, consume(command), forced=True)
+    if not roots or commands or openings or splits or pending:
         raise ValueError("expected exact command and opening owner rosters")
     for intervals in (sorted(command_ranges), sorted((row.first, row.last) for row in roots.values())):
         if any(left[1] >= right[0] for left, right in zip(intervals, intervals[1:])):
@@ -155,7 +182,22 @@ def _bind(component, commands, openings):
     for key, roster in owners.items():
         if len(roster) > 1 and (key in exclusive or len(directions[key]) != 1):
             raise ValueError("independent owners cannot consume each other's lots on the same book")
-    return roots, owners, initial
+    ceilings = {}
+    for order, cmd in reductions.items():
+        versions = [cmd, *maxima.get(order, ())]
+        if all(item.demand_unit == "lots" for item in versions):
+            ceilings[order] = max(item.demand_count for item in versions)
+    limits = reduction_limits(roots, owners, initial, reductions, ceilings)
+    for key, total in budgets.items():
+        if not owners.get(key) or key in exclusive:
+            raise ValueError("pooled maintenance needs owners and a single allocation policy")
+        # A forced fill can precede any future amend. Reserve the worst case per
+        # owner at preflight without changing how already executed fills split.
+        if any(n + total > abs(initial[key][alpha]) for alpha, n in limits.get(key, {}).items()):
+            raise ValueError("maintenance and manual reductions overcommit opening exposure")
+        if any(row.key == key and row.first != row.last for row in roots.values()):
+            raise ValueError("pooled maintenance cannot consume a live bracket entitlement")
+    return roots, owners, initial, limits, frozenset(reductions)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -165,6 +207,8 @@ class SharedOrderPlanV1:
     financial_request: FinancialExecutionRequestV1
     command_owners: tuple[tuple[int, str], ...]
     opening_owners: tuple[tuple[int, int, str], ...] = ()
+    opening_splits: tuple[tuple[int, int, str, int], ...] = ()
+    pooled_maintenance: tuple[int, ...] = ()
     identity: str = field(init=False)
 
     def _prepare(self):
@@ -173,7 +217,13 @@ class SharedOrderPlanV1:
             raise TypeError("expected FinancialExecutionRequestV1")
         request.validate()
         binding = prepare_financial_binding(request)
-        bound = _bind(request.financial, _owners(self.command_owners, 2), _owners(self.opening_owners, 3))
+        bound = _bind(
+            request.financial,
+            _owners(self.command_owners, 2),
+            _owners(self.opening_owners, 3),
+            opening_books(self.opening_splits),
+            self.pooled_maintenance,
+        )
         identity = content_digest(
             (
                 "shared_orders.v1",
@@ -183,6 +233,10 @@ class SharedOrderPlanV1:
                 sorted(self.opening_owners),
             )
         )
+        if self.opening_splits or self.pooled_maintenance:
+            identity = content_digest(
+                ("shared_reductions.v1", identity, sorted(self.opening_splits), sorted(self.pooled_maintenance))
+            )
         return identity, bound
 
     def __post_init__(self):

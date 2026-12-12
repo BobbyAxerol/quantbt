@@ -91,6 +91,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.COIN_M_HEDGE_CAPABILITY,
     financial_hedge.CROSS_POOL_CAPABILITY,
     financial_hedge.POOL_ROSTER_CAPABILITY,
+    financial_hedge.JOINT_HEDGE_CAPABILITY,
     financial_hedge.BAR1M_CAPABILITY,
     financial_hedge.BAR1M_CROSS_MARKET_CAPABILITY,
     financial_hedge.BAR1M_DELAY_CAPABILITY,

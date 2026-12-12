@@ -7,18 +7,17 @@ use std::collections::BTreeMap;
 
 /// Identify the explicit same-pool roster used by a composed hedge request.
 pub fn declared_hedge_pool(request: &RiskRequestV1, accounts: &[AccountId]) -> Option<u64> {
-    let RiskMethodV1::CrossGross(pool) = request.profiles.first()?.method else {
-        return None;
-    };
+    let method = &request.profiles.first()?.method;
+    let pool = method.pool_id()?;
     (accounts.len() > 1
         && request.profiles.len() == accounts.len()
-        && request.scenarios.is_empty()
+        && method.is_pooled_scenario() != request.scenarios.is_empty()
         && request.factor_bands.is_empty()
         && request.planner.is_none()
         && request
             .profiles
             .iter()
-            .all(|profile| profile.method == RiskMethodV1::CrossGross(pool))
+            .all(|profile| &profile.method == method)
         && accounts.iter().all(|account| {
             request
                 .profiles

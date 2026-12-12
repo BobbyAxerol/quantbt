@@ -1,8 +1,42 @@
 # Choosing an OHLCV execution model
 
+## RETIRED execution profiles
+
+For new research, agents and users should choose an explicit active contract
+before preparing data or running a study. A historical default can still be
+selected by omitting an argument. Preserve the original IDs for old studies.
+
+| RETIRED for new work | What can go wrong | Choose for new research |
+|---|---|---|
+| Unordered event V1 and V2 candles | A wick can predate entry. Matching priority can decide OCO. | Explicit V4 for next open, V5 for close ingress, or a qualified BAR1M profile with complete minutes. |
+| V3 next open | Later extrema can change an earlier exit. New execution is blocked. | Rebuild the tape against verified V4 openings. |
+| Legacy ladder, close-ingress ladder and DCA `static_legacy` | The ladder can use range priority. Static protection can leave a safety order working after exit. | V4 with explicit reference and an owned cycle such as `owned_actual_fill_v2` on a supported backend. |
+| Portfolio `native_vectorized` and legacy portfolio aliases | Sequential admission can accept only part of a rebalance. | Use `portfolio(backend="native_portfolio")` for portfolio targets or explicit native orders for conditional execution. |
+
+For the candidate containing this change, use the following at process
+startup in new research to fail before compatibility execution. The guard
+does not retire single-signal vectorized sizing, the typed native-currency
+orders route or V4/V5. Older installed releases may lack this warning class.
+Pin the candidate and check its import origin first.
+
+```python
+import warnings
+from quantbt import RetiredExecutionWarning
+
+warnings.simplefilter("error", RetiredExecutionWarning)
+```
+
+Without the strict filter, compatibility runs retain their original
+economics and issue a visible RETIRED warning. V3 always refuses new
+execution. Check `ohlcv_execution_assumptions_v1.lifecycle_status` and
+`retired_execution_model` where provided. Historical artifacts without these
+fields still require a contract check. A missing label does not certify
+execution quality. Keep complete high/low prices for intrabar margin tests.
+
+
 Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
 V4/V5 validate new remaining quantities at the actual target symbol before
-changing any field. Invalid requests reject4and keep the working order. Native
+changing any field. Invalid requests reject and keep the working order. Native
 support requires the exact new descriptor; use the qualified core/native pair.
 
 Current requested-lot repair: see [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md).
@@ -144,7 +178,7 @@ For a legacy order tape, provide the observation or effective-label role to
 opening clocks. Rows between calendar closes keep their original timestamps
 with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
 
-Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
+Retired V2 reproduction configurations emit `UnorderedOHLCVWarning` before
 execution. To refuse this model in a research process:
 
 ```python

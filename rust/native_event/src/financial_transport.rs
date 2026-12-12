@@ -55,10 +55,12 @@ fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(false)
 }
 
+const JOINT_HEDGE: &str = "financial_joint_hedge_margin_v1";
 const CAPABILITIES: &[&str] = &[
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
     "financial_cross_pool_hedge_v1",
+    JOINT_HEDGE,
     "financial_cross_pool_hedge_roster_v1",
     "bar1m_physical_hedge_v1",
     "bar1m_physical_hedge_delayed_maintenance_v1",
@@ -387,6 +389,7 @@ pub(crate) fn component<'py>(
     if !caps.is_exact_instance_of::<PyTuple>() {
         return Err(error("capabilities must be a tuple"));
     }
+    let mut joint_hedge = false;
     let mut committed_risk = false;
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
@@ -404,6 +407,7 @@ pub(crate) fn component<'py>(
         if !CAPABILITIES.contains(&cap.as_str()) {
             return Err(error(format!("unsupported capability {cap}")));
         }
+        joint_hedge |= cap == JOINT_HEDGE;
         committed_risk |= cap == COMMITTED_STREAM_RISK;
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
@@ -425,6 +429,11 @@ pub(crate) fn component<'py>(
         ));
     }
     let component = envelope.getattr("financial")?;
+    if has_hedge_rows(&component)? && has_joint_margin_profile(&component)? && !joint_hedge {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: financial_joint_hedge_margin_v1",
+        ));
+    }
     let (lifecycle, protection, maintenance, cross_market) = modeled_bar_features(&component)?;
     if lifecycle && !maintenance && !modeled_lifecycle {
         return Err(error(

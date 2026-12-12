@@ -221,6 +221,27 @@ pub(crate) fn lower_request(
                 initial.as_ref()
             };
             let pool = owner_risk.and_then(|request| declared_hedge_pool(request, accounts));
+            if [initial.as_ref(), risk.as_ref()]
+                .into_iter()
+                .flatten()
+                .any(|r| r.uses_joint_portfolio_margin())
+            {
+                let matches = initial.as_ref().zip(risk.as_ref()).is_some_and(|(a, b)| {
+                    a.profiles == b.profiles
+                        && !a.scenarios.is_empty()
+                        && a.scenarios.len() == b.scenarios.len()
+                        && a.scenarios.iter().zip(&b.scenarios).all(|(x, y)| {
+                            let mut x = x.clone();
+                            x.frame.as_of = y.frame.as_of;
+                            x == *y && y.frame.as_of == b.frame.as_of
+                        })
+                });
+                if modeled || !committed_stream_risk || !matches || audit.is_none() {
+                    return Err(PyValueError::new_err(
+                        "UNSUPPORTED_FINANCIAL_HEDGE: joint hedge requires identical scenario pools and committed risk",
+                    ));
+                }
+            }
             if pool.is_none()
                 || risk
                     .as_ref()

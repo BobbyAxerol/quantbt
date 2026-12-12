@@ -248,3 +248,16 @@ certified row, or has only historical measurement evidence. `QUANTBT_DISABLE_NAT
 For the exact installed-wheel release gate, core-only fallback behavior,
 rollback procedure, and release-owner checklist, read the
 [native release handoff](../migration/native_release_handoff.md).
+
+### Joint stress for shared hedge orders
+
+The optional transport capability `financial_joint_hedge_margin_v1`
+binds ordinary scheduled hedge orders to a declared cross-scenario pool.
+Use committed native risk, retained audit, explicit position sides, and
+matching pool membership, profiles and scenario grids at entry and exit.
+The tested combination covers two linear markets, two settlement wallets
+with distinct FX, funding, partial maintenance and checkpoint recovery.
+The margin oracle uses the declared stress grid. This scope excludes
+exchange-internal formulas and combining this mode with BAR1M. Requiring
+the capability prevents silent fallback to gross margin on an older ELF.
+See [ownership and reconciliation](../alpha_portfolio.md#shared-native-order-ownership).

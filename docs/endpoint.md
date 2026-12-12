@@ -1,6 +1,12 @@
 # QuantBT Endpoint Contract
 
-For the unreleased 1.2.1 candidate, read the
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
+Read the
 [conditional execution guide](conditional_execution.md) before choosing an
 OHLCV route. Target/portfolio routes execute at close and have no conditional
 order matcher. Unsupported order inputs and ignored execution clocks now reject
@@ -146,13 +152,15 @@ the existing lifecycle engine, matching rules, accounting, and audit artifacts
 unchanged underneath.
 
 ```python
-from quantbt import QuantBTEndpoint
+from quantbt import QuantBTEndpoint, ChronologicalOHLCV1
 
+# Use verified UTC opening times aligned with the close-labelled input.
+clock = ChronologicalOHLCV1(tuple(map(int, opening_times.as_unit("ns").asi8)), "OLHC")
 bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",
     profile="research",
-    backend="auto",
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    backend="python",
+    execution_contract=clock,
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,       # canonical one-way fee
@@ -347,7 +355,7 @@ the full policy and rounding rules.
 
 ### Event clock contracts
 
-The compatibility default is `event_lifecycle_v2_next_bar_close`. A market
+The RETIRED compatibility default is `event_lifecycle_v2_next_bar_close`. A market
 order effective on bar `t` executes at `close[t]`. Execution and planning
 requests for `event_lifecycle_v3_next_open`, its aliases `event_v3` and
 `lifecycle_v3`, or numeric code `3` raise `EVENT_V3_RETIRED`. Historical

@@ -1204,3 +1204,55 @@ phạm vi từng profile và điều kiện dữ liệu G4/G5 giữ như AUD-26.
 tăng trống 434.196.480 byte, giữ 82 tệp. Cả vòng tăng trống 481.509.376
 byte qua hai lần cleanup. Muốn chạy lại cần cài mới từ artifact đã giữ.
 Không CI, push, tag hoặc phát hành.
+
+## Vòng 7 · Quyền giảm vị thế và stress chung
+
+Bobby duyệt xử lý các giới hạn vòng 6 và công bố retired cho mô hình
+legacy. Cùng nhánh trên dbf272e. Đối chiếu 95d4679, 3000958, 26aaa56,
+d05872d, bcf5a33 không có commit riêng thay đổi shared orders,
+financial_hedge, financial_replay hay ohlcv_sequence_notice ngoài HEAD.
+Theo [hợp đồng AUD-26](#aud-26--phân-bổ-theo-lệnh-và-sổ-native)
+và [clock và nguồn dữ liệu](../docs/execution_validation.md).
+
+AUD-28. Q121/OMA kiểm joint stress theo profile declared trên hedge
+nhiều ví. MAC khóa quyền thủ công theo số lot thực có và phân bổ IOC
+bắt buộc theo vị thế trước fill. RI kiểm receipt, biến động từng ví và
+restore. Kiểm các hoán vị, partial, sai profile và đối chứng không đủ
+hạn mức. Công bố đường cũ retired cho công việc mới, giữ khả năng đọc
+và tái lập nghiên cứu. Kiểm nguồn G4/G5 hiện có. AUD-29 kiểm bản cài
+từ wheel và sdist. Mỗi pha một worker primus-build giới hạn 3 CPU,
+8 GiB RAM, tăng đĩa tối đa 6 GiB và 1 GiB, dự phòng 5 GiB và 100k
+inode. Chỉ thu hồi scratch sau kiểm tra. Giữ artifacts, log, SHA và
+ca thất bại. CI và public vẫn dừng.
+
+### AUD-28 · PASS_SOURCE_SCOPED
+
+[Biên nhận](../.maturin/backtest-execution-audit-r7/aud-28/review.json)
+và [cleanup](../.maturin/backtest-execution-audit-r7/aud-28/cleanup.json).
+578/578 ca Python, trong đó 58 ca phân bổ. Rust đạt 1.076 ca, 12 ca
+chạy riêng bằng fixture kiểm soát và 170 ca execution. Giữ log vòng
+đầu có một lỗi thuộc tính trong test và mười mẫu kỳ vọng thiếu cờ
+`pnl_bounds_established=False`. Kiểm lại với so sánh đủ trường.
+Thu hồi 646.012.928 byte thực đo và giữ 355 tệp.
+
+- MAC khóa quyền giảm từ `opening_splits`. Kiểm 6.240 cấu hình nguyên
+  signed gồm 2–4 alpha, mọi lượng đóng, đổi thứ tự, thêm owner rỗng,
+  phí và rebate. Ép thanh lý 4 trên 6/4 cho 2/2. Đổi lệnh ở t9
+  không đổi cách chia tại t5. Giới hạn theo tổng amend lớn nhất.
+  Không dùng fill dự kiến làm quyền giảm, không cấp mandate chung
+  trên inventory có bracket cần bảo vệ. Cần hợp đồng cấp quyền
+  theo fill động cho hai trường hợp này.
+- Q121/OMA dùng `financial_joint_hedge_margin_v1` cho ordinary
+  orders với pool stress khai báo. Bốn vị thế hai chiều trên hai mã,
+  hai ví FX 1 và 2, NAV 1734 → 1726 khi có funding, IM/MM 120/80.
+  Kiểm cold restore và thanh lý một phần đúng phía. Giữ gate riêng
+  cho tổ hợp này với BAR1M và công thức riêng của sàn.
+- [Công bố RETIRED](../docs/ohlcv_execution.md#retired-execution-profiles)
+  cho OHLC unordered, DCA tĩnh và portfolio vectorized cũ. V3 tiếp tục
+  từ chối. Mọi nghiên cứu mới nên bật lỗi từ RetiredExecutionWarning.
+- Data/TS kiểm lại 83 đầu vào alpha và 16 tệp G97. Manifest HMD
+  2026-12-12T08:18:51Z khớp 25.766 dòng funding, năm mã đều thiếu
+  mark 1m. BB đủ kỳ cần dữ liệu mark đúng nguồn, bộ frozen và lịch
+  tương ứng. Tự khớp TS cần intent, ACK, amend, fill, phí, funding
+  và snapshot sau reconnect chung tài khoản và clock. Không thay mark
+  bằng trade close, không nâng đối chiếu cùng fill thành parity.

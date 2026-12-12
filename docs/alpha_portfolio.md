@@ -294,11 +294,29 @@ strategy used only information available at its decision.
   Each bracket uses its generated command base, each maintenance mandate its
   command ID. All children inherit the parent's owner through its reserved
   order range. Policy ID, task ID and order ID have separate meanings.
-  For opening NET positions supply `opening_owners=((account, instrument,
-  "alpha"), ...)`. An opening book has one owner. Same-direction entries
-  may share the book. Free-form reductions, reversals and maintenance
-  require a sole owner on the affected account, instrument and side.
-  Independent brackets can close their own filled quantity.
+  For opening NET positions use one of these bindings per book.
+  Use `opening_owners=((account, instrument, "alpha"), ...)` for a sole
+  owner. For shared inventory use signed integer
+  `opening_splits=((0, 0, "a", 6), (0, 0, "b", 4))`. All shares must
+  have the same sign and sum to the physical opening position of 10 lots.
+  Same-direction entries can share a book. Each bracket can only close
+  quantity actually acquired through that parent.
+* Reserve manual reduce-only rights against the owner's opening share.
+  Count the largest requested total across revisions once per order.
+  Sum separate orders even if a cancellation is scheduled. A projected
+  entry or future cancellation cannot pre-fund another reduction. Keep
+  reversals on single-owner books.
+* For collective mandatory reductions, place the mandate command ID in
+  `pooled_maintenance=(50,)` instead of `command_owners`. Reserve the
+  sum of mandate caps alongside each manual owner's limit. The joint
+  policy rejects overlapping bracket rights. A pooled fill has
+  `owner=None` and an immutable `portions` breakdown. Actual exposure
+  immediately before that fill supplies weights in sorted alpha order.
+  Cumulative signed quotas truncate toward zero. Split physical realized
+  counts and each fee by the assigned lots. Read the parent totals or
+  sum its portions once. Repeated small fills can concentrate rounding
+  on one owner. This rule guarantees conservation, not execution priority.
+  See the [manual, shared liquidation and hedge examples](../tests/q12116/test_shared_reduction_authority.py).
 * Use the request's explicit hedge side bindings. A buy can close a Short.
   Keep the [OKX position mode](https://www.okx.com/docs-v5/en/) and
   [Binance hedge order parameters](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/New-Order)

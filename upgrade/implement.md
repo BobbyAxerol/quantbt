@@ -92584,3 +92584,17 @@ và ledger, MAC giữ quyền cấp lệnh và phân bổ, RI dùng clock receip
 khớp paper/live giữ giới hạn dữ liệu. Cleanup AUD-27 tăng trống
 434.196.480 byte. Chỉ cập nhật tài liệu sau SHA ứng viên.
 CI và phát hành tiếp tục tạm dừng.
+
+#### AUD-28–29 · Tiếp phần còn mở sau vòng 6
+
+[Phạm vi, owner, exit và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-7--quyền-giảm-vị-thế-và-stress-chung).
+Bobby duyệt mở quyền giảm và maintenance nhiều chủ, kết hợp hedge,
+nhiều settlement và PM, công bố retired và tìm sai lệch bằng test
+đối chứng. Giữ giới hạn quan sát thật của G4/G5. Local only.
+
+AUD-28 · PASS_SOURCE_SCOPED. [Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-28--pass_source_scoped).
+MAC kiểm quyền giảm cùng book, lệnh tương lai và 6.240 cấu hình
+phân bổ. Q121/OMA kiểm joint hedge, hai ví và stress, RI kiểm
+readback. 578 Python, 1.258 Rust, cleanup +646.012.928 byte.
+Công bố RETIRED trên tài liệu, cảnh báo và metadata. BB/TS vẫn thiếu
+nguồn riêng. Tiếp AUD-29 hai bản cài trên cùng ELF. Không CI hoặc public.
