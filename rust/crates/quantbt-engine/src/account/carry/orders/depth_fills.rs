@@ -369,7 +369,12 @@ impl CarrySessionV1 {
         next.reservation_id = None;
         let mut working_credit = None;
         if next.lifecycle.lifecycle().is_working() {
-            let mut resources = self.order_required_resources_after(&next, event, &operations)?;
+            let mut resources = self.order_required_resources_after_fill(
+                &next,
+                event,
+                &operations,
+                staged_volume.as_ref().map(|(_, volume)| volume),
+            )?;
             working_credit =
                 match self.derivative_credit_remainder(&next, &operations, &mut resources) {
                     Ok(value) => value,

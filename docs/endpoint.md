@@ -378,6 +378,23 @@ the final explicit bar remains executable. For reactive strategies, commands
 emitted after observing close `t` are retimed to the next bar, while finalize
 commands after the last bar are retained only as outside-tape audit intent.
 
+### Fee tiers while a GTC order is working
+
+For native order replay with an explicit `OrderExecutionFeeProfile`,
+the current fill uses committed volume before that fill. Its unfilled
+quantity uses the resulting volume tier when reserving cash for possible
+future fills. For example, buying two lots at 100 in a single fill with
+a minimum fee of 3 costs 203. If that fill changes the minimum to 1,
+three remaining lots at 100 can require 303 in reserve. A later maker
+rebate becomes spendable only after it posts.
+
+A failed financial preview earns no volume and leaves depth available
+for the next eligible order. Recheck available and reserved balances
+when replaying older results that crossed a tier during a partial fill.
+A schedule change must be both effective and available at execution.
+See the [effective rule contract](upgrades/q121-08/effective-rule-contract.md#fees-and-committed-volume)
+for account scope and the definition change policy.
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

@@ -3,14 +3,14 @@
 use super::financial::{PreparedOrderFinancialV1, required_spending};
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::execution_v1::*,
+    orders::execution_v1::{effective_rules::CommittedFeeVolumeV1, *},
 };
 
 mod linear;
 
 #[derive(Clone, Copy)]
 enum ReservationProjectionV1<'a> {
-    Ordinary,
+    Ordinary(Option<&'a CommittedFeeVolumeV1>),
     CorrectionGroup(Option<&'a [FinancialOperationV1]>),
     SpotReductionCorrection,
 }
@@ -32,11 +32,23 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_after_fill(order, event, prefix, None)
+    }
+
+    // The execution is priced before it earns volume. Its leaves belong to
+    // the next execution, using only volume staged in this atomic preview.
+    pub(super) fn order_required_resources_after_fill(
+        &self,
+        order: &NativeOrderV1,
+        event: &CarryEventV1,
+        prefix: &[FinancialOperationV1],
+        volume: Option<&CommittedFeeVolumeV1>,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
         self.order_required_resources_at_prefix(
             order,
             (event.economic_at, event.available_at),
             prefix,
-            ReservationProjectionV1::Ordinary,
+            ReservationProjectionV1::Ordinary(volume),
         )
     }
 
@@ -79,7 +91,7 @@ impl CarrySessionV1 {
             order,
             (at, at),
             prefix,
-            ReservationProjectionV1::Ordinary,
+            ReservationProjectionV1::Ordinary(None),
         )
     }
 
@@ -95,7 +107,11 @@ impl CarrySessionV1 {
             ReservationProjectionV1::CorrectionGroup(Some(adjustments)) => adjustments,
             _ => &[],
         };
-        let binding = self.effective_order_binding(order)?;
+        let volume = match projection {
+            ReservationProjectionV1::Ordinary(volume) => volume,
+            _ => None,
+        };
+        let binding = self.order_binding_with_volume(order, volume)?;
         let ticks = order.reserve_price_ticks;
         let mut worst = std::collections::BTreeMap::new();
         let inherited = if !grouped
@@ -199,7 +215,7 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        let roles: &[_] = if matches!(projection, ReservationProjectionV1::Ordinary)
+        let roles: &[_] = if matches!(projection, ReservationProjectionV1::Ordinary(_))
             && self.reserves_as_working_maker(order)?
         {
             &[OrderLiquidityRoleV1::Maker]
@@ -214,11 +230,11 @@ impl CarrySessionV1 {
                 &self.account.plan,
             )?;
             let price = binding.price_quantum.amount(ticks)?;
-            let mut lots = self.demand_lots(order, ticks, role, cap)?;
+            let mut lots = self.demand_lots_with_binding(order, &binding, ticks, role, cap)?;
             if let Some((base, capacity)) = spot_reduction {
                 let funded =
                     math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
-                if !matches!(projection, ReservationProjectionV1::Ordinary) {
+                if !matches!(projection, ReservationProjectionV1::Ordinary(_)) {
                     let working = i64::try_from(order.lifecycle.quantities().working)
                         .map_err(|_| FinancialErrorV1::Overflow)?;
                     if lots != working {

@@ -166,9 +166,15 @@ impl CarrySessionV1 {
                 )
                 .map_err(order_error)?;
         }
+        let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         let mut working_credit = None;
         let resources = if next.lifecycle.lifecycle().is_working() {
-            let mut required = self.order_required_resources_after(&next, event, &operations)?;
+            let mut required = self.order_required_resources_after_fill(
+                &next,
+                event,
+                &operations,
+                next_volume.as_ref().map(|(_, volume)| volume),
+            )?;
             if let Some(base) = quota {
                 match self.order_quota_reservation(
                     &next,
@@ -305,7 +311,6 @@ impl CarrySessionV1 {
         };
         self.preflight_order_install(reports.len(), operations.len())?;
         self.preflight_order_reports(event.event_id, &reports)?;
-        let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         if old.place.tif == OrderTimeInForceV1::Fok
             && let Some(budget) = next.quote_budget
             && budget.remaining()? > 0

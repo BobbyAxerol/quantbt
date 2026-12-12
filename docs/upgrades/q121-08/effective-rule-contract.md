@@ -45,6 +45,16 @@ uses ONLY the pre-execution committed count. The threshold-crossing execution
 uses the old tier; only a subsequent execution can use the new tier. Acceptance,
 intended demand, reserve, preview, future fills and client receipt earn no volume.
 
+For a partial execution, preview the working remainder with the volume
+that would result from committing the fill. A depth walk includes all
+staged price levels. Select the same fee binding for the remainder’s
+affordable lot count and its split-fee reserve. The candidate volume stays
+private until the financial packet commits. If funding the new hold fails,
+the modeled match fails, releases the canceled order’s prior hold and
+leaves the consumed quantity at zero. Other working orders retain their
+existing holds until their own revalidation. See the [cash and volume
+examples](../../../tests/q12116/test_fee_tier_working_cash.py).
+
 Volume is cumulative gross executed quote-notional in the scope currency's
 existing native quantum, excluding fees/rebates. Only bindings whose quote or
 settlement currency matches that scope may select from it. No implicit FX,

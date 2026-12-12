@@ -2179,3 +2179,68 @@ khai báo 51 method và 18 workload. Giữ giới hạn đã nêu ở AUD-50.
 tăng 98.131.968 byte trống và 2.030 inode. Giữ 33 tệp, kiểm lại
 hash của bằng chứng và artifact sau khi dọn. Cần cài lại môi trường
 tạm nếu chạy lại. CI và phát hành vẫn tạm dừng.
+
+## Vòng 19 · Đổi điều kiện trong khi lệnh còn hiệu lực
+
+Bobby duyệt từ 1117bf4. AUD-52 kiểm Q121 ở effective_rules,
+resources, fills và depth_fills. OMA giữ policy thị trường và
+risk. MAC nhận số dư sau từng lệnh, RI theo receipt. Dùng dữ liệu
+tổng hợp và hợp đồng đã khai báo của từng route. Tách thay đổi
+definition, tier theo volume, lịch phí có hai clock, mất và cấp lại
+depth, sửa lệnh, biến động collateral, funding và tier margin.
+Đối chiếu số học độc lập, prefix, biến đổi dữ liệu tương lai,
+checkpoint khi route cho phép. Ghi rõ tổ hợp nào phải từ chối.
+Sửa lỗi tái hiện, giữ đối chứng trước và sau, chạy hồi quy liên quan.
+
+AUD-53 kiểm hai bản cài offline với cùng ELF, gọi đúng ID và kiểm
+origin, byte package, capability và hash. Dùng lại artifact khi đầu
+vào không đổi. Một worker primus-build 3 CPU, 8 GiB. Dự trù 6 GiB
+cho AUD-52 và 1 GiB cho AUD-53, giữ 5 GiB và 100.000 inode. Chỉ
+dọn scratch đã kiểm kê và ngừng dùng của từng phase trong
+.maturin/backtest-execution-audit-r19. Giữ artifact, log, biên
+nhận và lỗi. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-52 · Số dư sau khi vượt bậc phí
+
+**PASS_LOCAL_SCOPED.** [55/175 ca mới thất bại trên ELF cũ](../.maturin/backtest-execution-audit-r19/aud-52/receipts/baseline.xml).
+Đó là một lỗi Q121 ở hai đường khớp. Sau khi mua 2 lot giá 100
+và chịu phí 3, volume đạt 200. Phí tối thiểu tiếp theo giảm còn 1.
+Ba lot còn lại từng giữ 309 thay vì 303. Với 607 ban đầu, lệnh
+kế tiếp cần 101, chỉ thấy 95 và bị từ chối sai. Khi phí tăng từ 1
+lên 3 với 612 ban đầu, lệnh cần 103 lại được nhận dù chỉ còn 102.
+Sai lệch này có thể xuất hiện cả khi NAV chưa đổi.
+
+[Quote](../rust/crates/quantbt-engine/src/account/carry/orders/fills.rs)
+và [depth](../rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs)
+chuyển volume dự kiến sau fill cho [reserve](../rust/crates/quantbt-engine/src/account/carry/orders/resources.rs)
+và [lot theo ngân sách](../rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs).
+Dùng bậc trước từng fill cho phí thực, cả các mức giá trong cùng lượt.
+Chỉ ghi volume nếu giao dịch được ghi sổ. Các lệnh khác giữ reserve
+đến lần xét lại của từng lệnh. [Hướng dẫn chạy lại](../docs/endpoint.md#fee-tiers-while-a-gtc-order-is-working)
+và [hợp đồng](../docs/upgrades/q121-08/effective-rule-contract.md#fees-and-committed-volume).
+
+- [74 ca phí](../tests/q12116/test_fee_tier_working_cash.py).
+  Kiểm volume ngay dưới, bằng và trên ngưỡng, nhiều mức depth,
+  ngân sách gồm phí, rebate maker, lịch phí và cold restore.
+  Nếu 509 không đủ cho 201 đã dự tính và 309 giữ lại, lệnh bị
+  hủy, FOK sau vẫn dùng 2 lot với đúng phí và volume.
+- [55 ca rule và queue](../tests/q12116/test_definition_queue_transition.py).
+  Định nghĩa mới hủy phần chờ tại lúc khả dụng. Kiểm tick, min/max
+  lot, notional, gap, halt, epoch mới, amend và thứ tự sau partial.
+  Đổi quantum phải bị chặn. Ca 0,5 vi phạm lưới tiền trước guard
+  rebase. Giữ lần kiểm sai thông báo và tách hai nhánh từ chối.
+- [46 ca margin](../tests/q12116/test_working_venue_funding.py).
+  GTC tại 2.999, 3.000 và 3.001 lot kiểm MM Binance trước đổi
+  FX, kiểm collateral OKX và Binance. Giữ lần thử ghép funding
+  bị chặn. Venue linear chỉ nhận mark và FX. Hai ca âm kiểm guard.
+  Gross margin kiểm riêng funding trước hoặc sau partial, cạnh
+  tranh IM trước receipt và khôi phục. Không chứng nhận tổ hợp
+  venue linear với funding hoặc thay bảng tier trong phiên.
+
+[Biên nhận](../.maturin/backtest-execution-audit-r19/aud-52/review.json)
+và [JUnit](../.maturin/backtest-execution-audit-r19/aud-52/receipts/candidate.xml)
+ghi 175 mới và 423 hồi quy đạt trên source cùng ELF e956e4364203.
+Rust engine và execution đạt 1.249 ca và 12 đối chứng chạy riêng,
+Ruff đạt. Clippy đạt với cảnh báo manifest native chưa kế thừa lints.
+[Cleanup](../.maturin/backtest-execution-audit-r19/aud-52/cleanup.json)
+tăng 681.091.072 byte trống và 1.832 inode, giữ 382 file.

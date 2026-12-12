@@ -92877,3 +92877,21 @@ trùng ID và bản ghi gọi hàm, 897 file khớp source. Gọi 10 method
 công khai trong danh mục 51 method. Không có sai lệch mới cần sửa
 trên roster này. [Cleanup](../.maturin/backtest-execution-audit-r18/aud-51/cleanup.json)
 tăng 98.131.968 byte trống. Giữ giới hạn AUD-50, CI và phát hành tạm dừng.
+
+#### AUD-52–53 · Vòng mười chín
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-19--đổi-điều-kiện-trong-khi-lệnh-còn-hiệu-lực).
+Bobby duyệt từ 1117bf4. Rà Q121 95d4679, OMA 26aaa56, RI 3000958,
+NEXT d05872d và MAC bcf5a33. Kiểm thay đổi rule, phí, thanh khoản,
+priority, margin và funding khi GTC đang chờ, gồm restore và clock.
+Dựng oracle cho fill, quyền dùng vốn và báo cáo. Sửa lỗi tái hiện,
+kiểm trên source và hai vai trò cài, ghi nợ và cleanup từng phase.
+
+**AUD-52 PASS_LOCAL_SCOPED.** [Phản chứng và bản sửa](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-52--số-dư-sau-khi-vượt-bậc-phí).
+55/175 ca mới thất bại trên runtime cũ. Q121 sửa hold và lot khả
+dụng của phần chờ theo bậc phí sau fill ở quote và depth. OMA kiểm
+đổi rule, queue, halt, reset và margin. Venue linear chỉ mark/FX,
+funding theo gross riêng. Giữ giới hạn rebase, không có parity venue.
+[598/598 trên source](../.maturin/backtest-execution-audit-r19/aud-52/review.json),
+Rust 1.249 và 12 đối chứng. Cleanup tăng 681.091.072 byte trống.
+AUD-53 ghim native mới và kiểm hai bản cài core đã xác minh hash.
