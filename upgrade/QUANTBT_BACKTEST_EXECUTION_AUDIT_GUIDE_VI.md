@@ -883,3 +883,24 @@ ghi cả lần sai cấu hình 100 ca chronology. Tách đúng môi trường,
 và 12 ca checkpoint riêng đạt, Clippy thư viện đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r4/aud-19/cleanup.json)
 giữ 2.743 tệp. Bước kế là đối chứng BAR1M và depth.
+
+### AUD-20 · Điểm chạm BAR1M và sổ lệnh L2
+
+[Oracle phân số](../tests/q12116/test_bar1m_rational_frontier.py)
+đếm từng tick, so thời điểm hủy, đến và amend lệch −1/0/+1 ns,
+cả hai path và feedback. 72 ca đạt. Lượt 144 ca trước đó
+gồm 60 ca trùng, 76 đối chứng cũ và 8 ca L2 mới, ba mức,
+hai phía, ba lệnh nối tiếp. NautilusTrader 1.230.0 khớp
+fill và account cho tám ca đó. Giữ sai khác đã biết khi Nautilus
+bật tiêu thụ depth và FOK thất bại ngoài limit. Kiểm riêng từ
+chối native cũ trên 0.4.5 đạt. [Review](../.maturin/backtest-execution-audit-r4/aud-20/review.json)
+ghi lượt BAR1M quá 300 giây và 13/28 lỗi kiểm maintenance.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-20/cleanup.json)
+tăng trống 50.421.760 byte.
+
+AUD-20b do Q121/OMA xử lý trước khi đóng AUD-20. Sau admission
+đúng IM, đoạn giá phẳng vẫn thanh lý vốn cao hơn MM một bước.
+Intrabar còn mở lệnh tại MM. Kiểm lại equity sau phí và mark,
+cả hai hướng, lịch V4/V5 và ordered bracket, rebuild cùng trần
+Rust AUD-19, chạy lại roster BAR1M với 600 giây và kiểm legacy
+trên ELF riêng. Giữ hợp đồng cũ của route không tuần tự.

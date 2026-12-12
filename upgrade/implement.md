@@ -92483,3 +92483,10 @@ native, 166 pure, 1.258 Rust và Clippy thư viện. Giữ giới hạn
 binary64 ngoài miền thập phân hỗ trợ và cảnh báo DCA legacy.
 [Cleanup](../.maturin/backtest-execution-audit-r4/aud-19/cleanup.json)
 tăng trống 850.804.736 byte. Chuyển AUD-20, chưa chứng nhận installed.
+
+#### AUD-20 · PARTIAL
+
+[Oracle BAR1M và depth đạt, mở lại maintenance](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-20--điểm-chạm-bar1m-và-sổ-lệnh-l2).
+Q121/OMA xử lý 13/28 ca MM sai ở AUD-20b. Giữ log timeout và
+chạy lại BAR1M, native, hồi quy hai vai trò. Cleanup tăng
+50.421.760 byte trống. Giữ CI và public tạm dừng.
