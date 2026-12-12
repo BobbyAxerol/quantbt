@@ -2152,3 +2152,30 @@ khoảng chờ giải phóng TP trước khi dùng lại inventory cho stop.
 Đối chiếu venue cần trace đúng profile. BAR1M chỉ theo đường giá
 đã khai báo. MAC dùng tài khoản linear và phí cố định trong ca
 tranh chấp. Không mở rộng sang parity thật hoặc mọi profile risk.
+
+### AUD-51 · Hai bản cài vòng 18
+
+**PASS_LOCAL_SCOPED.** Ứng viên kiểm thử `ff8ce7d3e32654fc058ed5640c8c7542b8aedee1`,
+tree `5ff1ea74309c6afb1097e1bf5c841a5f6922cb52`.
+[Những file thay đổi](../.maturin/backtest-execution-audit-r18/aud-51/receipts/changed-from-producer.txt)
+từ `b477733f1296fb582b5724bb9f063ca623b8aa12` chỉ gồm kiểm thử và tài liệu.
+Đã kiểm lại hash trước khi cài mới offline core 1.4.0 và native 0.4.6
+từ artifact giữ lại của vòng 17. Hai wheel có cùng SHA-256 bắt đầu
+bằng `55c915fe54c9`, cùng ELF `d26bc3cf3775`. Kiểm nguồn import độc lập
+và 897 file trong mỗi package khớp cả wheel lẫn source.
+
+[Wheel trực tiếp](../.maturin/backtest-execution-audit-r18/aud-51/receipts/direct.xml)
+và [wheel dựng từ sdist](../.maturin/backtest-execution-audit-r18/aud-51/receipts/rebuilt.xml)
+đều đạt 931/931. Cùng 246 ca mới và 685 hồi quy, trùng ID với AUD-50.
+Mỗi vai trò có hai cảnh báo dự kiến từ V2 unordered OHLC đã retired.
+Kiểm thuộc tính depth_ledger trên cả ba JUnit, số dư cuối của ca
+đối chứng là 19.085 quote và 9 base, không còn giữ tài sản.
+[Bản ghi gọi hàm](../.maturin/backtest-execution-audit-r18/aud-51/receipts/direct-method-calls.json)
+khớp giữa hai vai trò. 838 ca gọi tổng cộng 10 method công khai khác
+nhau của QuantBTEndpoint. [Danh mục](../.maturin/backtest-execution-audit-r18/aud-51/review.json)
+khai báo 51 method và 18 workload. Giữ giới hạn đã nêu ở AUD-50.
+
+[Cleanup](../.maturin/backtest-execution-audit-r18/aud-51/cleanup.json)
+tăng 98.131.968 byte trống và 2.030 inode. Giữ 33 tệp, kiểm lại
+hash của bằng chứng và artifact sau khi dọn. Cần cài lại môi trường
+tạm nếu chạy lại. CI và phát hành vẫn tạm dừng.

@@ -92868,3 +92868,12 @@ và [tra cứu 58 commit, 181 file vòng 1–17](QUANTBT_EXECUTION_AUDIT_CHANGEL
 246 mới, 685 hồi quy, 7 đối chứng âm đạt. Không đổi runtime b477733.
 Giữ giới hạn queue mô phỏng và khoảng chờ fill-OCO. Cleanup tăng
 49.078.272 byte trống. AUD-51 kiểm lại hai vai trò bằng artifact đã ghim.
+
+**AUD-51 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 18](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-51--hai-bản-cài-vòng-18)
+trên `ff8ce7d3e32654fc058ed5640c8c7542b8aedee1`, tree
+`5ff1ea74309c6afb1097e1bf5c841a5f6922cb52`. Tái dùng artifact
+b477733 đã kiểm hash, cài mới mỗi vai trò. [Cả hai đạt 931/931](../.maturin/backtest-execution-audit-r18/aud-51/review.json),
+trùng ID và bản ghi gọi hàm, 897 file khớp source. Gọi 10 method
+công khai trong danh mục 51 method. Không có sai lệch mới cần sửa
+trên roster này. [Cleanup](../.maturin/backtest-execution-audit-r18/aud-51/cleanup.json)
+tăng 98.131.968 byte trống. Giữ giới hạn AUD-50, CI và phát hành tạm dừng.
