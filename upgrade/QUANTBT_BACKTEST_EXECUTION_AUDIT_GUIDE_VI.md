@@ -496,3 +496,39 @@ và 8 GiB, trần 512 MiB tăng thêm, dự phòng 5 GiB/100.000
 inode. AUD-11 kiểm calendar WFO ở đầu callback và đường
 đọc lại report có cutoff.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-10-products/cleanup.json).
+
+### AUD-11 · Clock WFO, tính nhân quả và đọc lại kết quả
+
+| Phát hiện | Đối chứng trước sửa | Kết quả trên route công khai |
+|---|---|---|
+| AUD-11.1 · Q121 | Lịch Exact từ chối cùng instants khi index lưu độ chính xác microsecond. | UTC-ns và UTC-us giữ cùng lịch, vị thế, NAV và fold. |
+| AUD-11.2 · Q121 | WFO dùng index vị trí như clock epoch, bỏ qua timestamp hoặc lịch khai báo. Khi index và cột mâu thuẫn, callback đã chạy trước lúc endpoint từ chối. | Cột timestamp và các alias đã công bố được đối chiếu theo hàng. Lịch tường minh có thể cấp clock cho index vị trí. Ca xung đột có **0** callback. |
+| AUD-11.3 · Q121 | Reindex Intersection trước khi chuẩn hóa timezone làm mất **87** giá hợp lệ của một mã. | Chuẩn hóa nguồn trước khi chiếu về lịch chung. Cả hai mã giữ đủ **87** quan sát trong fixture. |
+| AUD-11.4 · Q121/RI | Trong Mode 4 `per_fold_causal`, mã có nhãn ISO đưa cả giá tháng 3 vào callback tháng 12. Đổi một giá tháng 3 làm vị thế trong prefix đến hết tháng 1 đổi **0 → 0,982318**. | Khóa clock từng mã trước khi cắt theo fold. Prepared và đường trực tiếp giữ toàn bộ prefix vị thế và equity giống nhau. |
+| AUD-11.5 · Q121/MAC | Tài khoản cuối của Intersection vẫn xét wick ngoài lịch và bị thanh lý. Trên split price, giá ngoài lịch còn được carry qua nến thiếu làm NAV trung gian **60 → 40**. | Dùng lịch chung cho cả scorer và tài khoản cuối. Thay wick hoặc giá ngoài lịch giữ NAV trung gian **60**, NAV cuối **70** và không có thanh lý. |
+| AUD-11.6 · Q121 | Split price truyền nhãn ISO qua được callback rồi lỗi kiểu timestamp khi thực thi hoặc chấm trên giá gốc. | Ghim cùng clock cho `closes/highs/lows` trên Exact và Intersection. Proxy, scorer prepared và scorer trực tiếp khớp NAV cuối **65** với đối chứng index UTC. |
+
+[Trace cutoff trước sửa](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/strict-before-clock-probe.json)
+· [Trace sau sửa](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/final-r2-clock-probe.json)
+· [Tái hiện thanh lý](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/intersection-before.xml)
+· [Tái hiện split price và alias](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/wfo-clock-edges-before.xml)
+· [Publication cho WFO](../docs/endpoint.md#phase-64-causality-and-lifecycle-contracts).
+
+**Exit AUD-11 `PASS_LOCAL_SCOPED`.** **169** lượt kiểm,
+gồm **60** ca calendar và vòng đời fold, **42** ca WFO
+native và trial, **60** ca readback và archive, **7** ca
+phản chứng về clock nguồn. Phép so alias dùng cùng instants và
+NAV. Lượt thử so cả tên index lưu hai lỗi vì cột timestamp
+đặt tên trục theo hợp đồng. Lượt chạy đã sửa oracle và đạt.
+Global calibration tiếp tục có nghĩa hồi cứu theo cấu hình
+đã công bố. Cả core và native được xác minh lại tại AUD-12.
+[Review](../.maturin/backtest-execution-audit-r2/aud-11-wfo/review.json)
+· [JUnit calendar](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/wfo-calendar-final.xml)
+· [JUnit readback](../.maturin/backtest-execution-audit-r2/aud-11-wfo/receipts/wfo-readback-final.xml).
+
+Ngân sách một worker, 3 CPU và 8 GiB, trần 512 MiB tăng
+thêm và dự phòng 5 GiB/100.000 inode. Thu hồi **54.321.152
+byte** và **1.181 inode**, giữ **74 tệp** bằng chứng với
+hash. AUD-12 dựng core từ commit này và nghiệm thu hai bản
+cài bằng đúng native lineage.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-11-wfo/cleanup.json).

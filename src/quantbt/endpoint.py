@@ -4433,6 +4433,8 @@ class QuantBTEndpoint:
         from .walkforward import WalkForwardConfig
 
         wf_config = self.config.walkforward_config or WalkForwardConfig(target_mode=self.config.walkforward_target_mode)
+        if wf_config.calendar_contract != "legacy_v1":
+            closes, highs, lows = (_walkforward_price_series(prices) for prices in (closes, highs, lows))
         target_mode = self.config.walkforward_target_mode.lower().strip()
         if target_mode in {"pct_equity", "%_equity", "dca_ladder", "signal_notional", "single_signal", "unit", "notional"}:
             scalar_config = _walkforward_scoring_config(self.config, target_mode)
@@ -4491,7 +4493,7 @@ class QuantBTEndpoint:
         self, data, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges,
         *, wf_config, target_mode, scorer, native_proxy_scorer_required, meta_history,
     ):
-        from .walkforward import WalkForwardEngine
+        from .walkforward import WalkForwardEngine, _align_data_to_datetime_index
 
         engine = WalkForwardEngine(
             strategy=self.config.strategy_class,
@@ -4519,6 +4521,18 @@ class QuantBTEndpoint:
                 scope.require_scored_index(stitched.index)
                 data = _slice_wf_data_to_index(data, scope.scored_index)
                 datetime_index = scope.scored_index
+        if wf_config.calendar_contract != "legacy_v1":
+            indexed = next(iter(stitched.values())) if isinstance(stitched, dict) else stitched
+            positional_clock = indexed.index if datetime_index is not None else None
+            datetime_index = indexed.index
+            data = _align_data_to_datetime_index(
+                data, datetime_index, calendar_contract=wf_config.calendar_contract,
+                positional_clock=positional_clock,
+            )
+            if wf_config.calendar_contract == "intersection_v2":
+                closes, highs, lows = (
+                    _walkforward_price_series(prices, datetime_index) for prices in (closes, highs, lows)
+                )
         account_policy = str(wf_result.metadata.get("fold_account_policy", "carry_position"))
         account_plan = dict(wf_result.metadata.get("account_execution_plan", {}) or {})
         if account_policy == "reset_flat":
@@ -6048,6 +6062,24 @@ class _WalkForwardEndpointScorer:
                 "prepared_witness": "qualified_same_pass_native_support_only",
             }
 
+    def validate_walkforward_plan(self, index, folds) -> None:
+        """Use the study's market calendar before any prepared or fallback score."""
+        if self.wf_config is None or self.wf_config.calendar_contract == "legacy_v1":
+            return
+        from .walkforward import _align_data_to_datetime_index
+
+        positional_clock = index if self.market_datetime_index is not None else None
+        self.market_data = _align_data_to_datetime_index(
+            self.market_data, index, calendar_contract=self.wf_config.calendar_contract,
+            positional_clock=positional_clock,
+        )
+        self.market_datetime_index = index
+        if self.wf_config.calendar_contract == "intersection_v2":
+            self.market_closes, self.market_highs, self.market_lows = (
+                _walkforward_price_series(prices, index)
+                for prices in (self.market_closes, self.market_highs, self.market_lows)
+            )
+
     def bind_walkforward_context(self, context) -> None:
         """Bind one run-local prepared WFO snapshot to this scorer instance."""
         self.market_data = context.data
@@ -6249,8 +6281,14 @@ class _WalkForwardEndpointScorer:
         score_config = (self._execution_trial_config if report_level is None
             else replace(self.score_config, report_level=report_level))
         temp = QuantBTEndpoint(score_config)
-        sliced_data = _slice_wf_data_to_index(data, index)
         symbol_list = self._symbol_list(output)
+        if self.market_closes is not None and score_config.mode in {"portfolio", "arbitrage", "basket"}:
+            inputs = dict(closes=self.market_closes, highs=self.market_highs, lows=self.market_lows,
+                          datetime_index=index, symbols=symbol_list)
+            if score_config.mode == "portfolio":
+                return temp.backtest(positions=output, **inputs)
+            return temp.backtest(signal=output, **inputs)
+        sliced_data = _slice_wf_data_to_index(data, index)
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if self.target_mode in EXECUTION_ROUTES:
             return execute_window(score_config, sliced_data, output.slice(index), symbols=symbol_list)
@@ -6768,6 +6806,22 @@ def _intrabar_fills_to_frame(fills) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def _walkforward_price_series(prices, index: Optional[pd.DatetimeIndex] = None):
+    """Normalize split price inputs and keep only eligible source observations."""
+    if prices is None:
+        return None
+    normalized = {}
+    for symbol, series in prices.items():
+        if isinstance(series, pd.Series):
+            clock = market_utc_index(series.index)
+            if not clock.equals(series.index):
+                series = series.set_axis(clock)
+            if index is not None:
+                series = series.loc[clock.isin(index)]
+        normalized[symbol] = series
+    return normalized
 
 
 def _slice_wf_data_to_index(data, index: pd.DatetimeIndex):

@@ -3955,6 +3955,17 @@ own indicators without intra-fold look-ahead. The legacy Series adapter is
 recorded as timing-unverified. Global schedules remain retrospective unless
 explicitly marked as a trusted strategy-global workflow.
 
+WFO binds every timestamped market frame or series to the calendar
+before passing it to a strategy. This includes ISO labels and UTC
+timestamps stored at a different resolution. A timestamp column and
+a labeled index must agree per row. Frames with positional row IDs
+need a timestamp column or an explicit `datetime_index` covering
+every row. For a fold-local schedule, each symbol's data is restricted
+to that callback's window cutoff after clock normalization. An
+Intersection study uses the common clock for both scoring and final
+account replay. With split price inputs, only observations on that
+clock can contribute to marks or fills.
+
 ### Prepared WFO performance lifecycle
 
 Phase 49B enables three compatible defaults for endpoint-backed optimization:

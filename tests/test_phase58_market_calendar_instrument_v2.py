@@ -69,6 +69,231 @@ def _two_frames() -> dict[str, pd.DataFrame]:
     }
 
 
+@pytest.mark.parametrize("layout", ("microseconds", "timestamp", "Datetime", "Date", "explicit"))
+def test_public_holdout_uses_the_same_market_clock_across_representations(layout):
+    clock = _index(*range(12))
+    bars = _frame(clock, 100.)
+    bars.loc[:, ["open", "high", "low", "close"]] = 100.
+    bars.loc[clock[-1], ["open", "high", "low", "close"]] = 110.
+    explicit_clock = {}
+    if layout == "microseconds":
+        bars.index = clock.as_unit("us")
+    elif layout == "explicit":
+        bars = bars.reset_index(drop=True)
+        explicit_clock["datetime_index"] = clock
+    else:
+        bars = bars.reset_index(drop=True).assign(**{layout: clock})
+
+    def strategy(data, params, train_index, test_index, fold):
+        assert data.index.equals(clock)
+        targets = pd.Series(1., index=test_index)
+        targets.iloc[-1] = 0.
+        return targets
+
+    bt = QuantBTEndpoint.train_test_split(
+        strategy_class=strategy, test_start=clock[5], initial_capital=1000.,
+        leverage=2., fee_rate=0., use_funding=False, alloc_per_trade=100.,
+    )
+    result = bt.simulate(data=bars, symbols=["A"], params={}, **explicit_clock)
+    assert result.positions.loc[clock[5], "Position_A"] == 1.
+    assert result.positions.loc[clock[-1], "Position_A"] == 0.
+    assert result.equity.iloc[-1] == 1010.
+
+
+def test_public_holdout_refuses_conflicting_row_clocks_before_calling_strategy():
+    clock = _index(*range(12))
+    bars = _frame(clock, 100.).assign(timestamp=clock - pd.Timedelta("1ns"))
+
+    def strategy(*args, **kwargs):
+        pytest.fail("a conflicting OHLC clock reached the strategy")
+
+    bt = QuantBTEndpoint.train_test_split(strategy_class=strategy, test_start=clock[5])
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        bt.simulate(data=bars, symbols=["A"], params={})
+
+
+def test_holdout_wont_infer_a_positional_symbols_clock_from_another_symbol():
+    clock = _index(*range(12))
+    frames = {"A": _frame(clock, 100.), "B": _frame(clock, 200.).reset_index(drop=True)}
+    calls = []
+
+    def strategy(data, params, train_index, test_index, fold):
+        calls.append(data["B"].index)
+        return pd.DataFrame(0., index=test_index, columns=["A", "B"])
+
+    bt = QuantBTEndpoint.train_test_split(
+        strategy_class=strategy, test_start=clock[5], target_mode="portfolio", use_funding=False,
+    )
+    with pytest.raises(ValueError, match="exact explicit datetime_index"):
+        bt.simulate(data=frames, symbols=["A", "B"], params={})
+    assert not calls
+
+    result = bt.simulate(data=frames, symbols=["A", "B"], params={}, datetime_index=clock)
+    assert calls and all(index.equals(clock) for index in calls)
+    pd.testing.assert_index_equal(result.equity.index, clock)
+
+
+def test_intersection_aligns_naive_source_prices_before_the_strategy_runs():
+    clock = _index(*range(12))
+    primary = _frame(clock.tz_localize(None), 100.)
+    second = _frame(clock[3:].tz_localize(None), 200.)
+    primary.loc[:, ["open", "high", "low", "close"]] = 100.
+    primary.loc[primary.index[-1], ["open", "high", "low", "close"]] = 110.
+
+    def strategy(data, params, train_index, test_index, fold):
+        assert data["A"].index.equals(data["B"].index)
+        enabled = data["A"].close.notna().all() and data["B"].close.notna().all()
+        out = pd.DataFrame({"A": float(enabled), "B": 0.}, index=test_index)
+        out.iloc[-1] = 0.
+        return out
+
+    bt = QuantBTEndpoint.train_test_split(
+        strategy_class=strategy, calendar_contract="intersection_v2",
+        target_mode="portfolio", test_start=clock[5], initial_capital=1000.,
+        leverage=2., fee_rate=0., use_funding=False, alloc_per_trade=100.,
+    )
+    result = bt.simulate(data={"A": primary, "B": second}, symbols=["A", "B"], params={})
+    assert result.positions.loc[clock[5], "Position_A"] == 1.
+    assert result.equity.iloc[-1] == 1010.
+
+
+@pytest.mark.parametrize("as_dict", (False, True))
+def test_wfo_final_portfolio_uses_only_the_common_market_clock(as_dict):
+    clock = _index(*range(12))
+    common = clock.delete(8)
+    primary = _frame(clock, 100.)
+    second = _frame(common, 200.)
+    primary.loc[:, ["open", "high", "low", "close"]] = 100.
+    primary.loc[clock[-1], ["open", "high", "low", "close"]] = 110.
+    rejected_wick = primary.copy()
+    rejected_wick.loc[clock[8], "low"] = 20.
+
+    def strategy(data, params, train_index, test_index, fold):
+        out = pd.DataFrame({"A": 1., "B": 0.}, index=test_index)
+        out.iloc[-1] = 0.
+        return {symbol: out[symbol] for symbol in out} if as_dict else out
+
+    def deploy(market):
+        bt = QuantBTEndpoint.train_test_split(
+            strategy_class=strategy, calendar_contract="intersection_v2",
+            target_mode="portfolio", test_start=clock[5], initial_capital=60.,
+            leverage=2., fee_rate=0., use_funding=False, alloc_per_trade=100.,
+        )
+        return bt.simulate(data={"A": market, "B": second}, symbols=["A", "B"], params={})
+
+    control, tested = deploy(primary), deploy(rejected_wick)
+    assert not tested.liquidated
+    assert tested.equity.iloc[-1] == control.equity.iloc[-1] == 70.
+    pd.testing.assert_index_equal(tested.equity.index, common)
+    pd.testing.assert_series_equal(tested.equity, control.equity)
+
+
+@pytest.mark.parametrize("calendar", ("exact_v2", "intersection_v2"))
+@pytest.mark.parametrize("scoring", ("proxy", "prepared_account", "uncached_account"))
+def test_wfo_binds_split_price_series_for_scoring_and_deployment(calendar, scoring):
+    clock = _index(*range(12))
+    common = clock.delete(8) if calendar == "intersection_v2" else clock
+    first = pd.Series(100., index=clock)
+    second = pd.Series(200., index=common)
+    second.iloc[-1] = 210.
+
+    def strategy(data, params, train_index, test_index, fold):
+        assert data["A"].index.equals(data["B"].index)
+        targets = pd.DataFrame({"A": 0., "B": 1.}, index=test_index)
+        targets.iloc[-1] = 0.
+        return targets
+
+    def deploy(labels):
+        prices = {"A": first, "B": second.set_axis(labels)}
+        bt = QuantBTEndpoint.train_test_split(
+            strategy_class=strategy, calendar_contract=calendar, target_mode="portfolio",
+            test_start=clock[5], initial_capital=60., leverage=2., fee_rate=0.,
+            use_funding=False, alloc_per_trade=100.,
+            optimization_config={
+                "scoring_backend": "proxy" if scoring == "proxy" else "endpoint",
+                "use_prepared_wfo_context": scoring != "uncached_account",
+                "use_prepared_scoring_cache": scoring != "uncached_account",
+            },
+        )
+        return bt.simulate(closes=prices, highs=prices, lows=prices, symbols=["A", "B"], params={})
+
+    control = deploy(common)
+    text_labels = common.tz_convert("Asia/Singapore").map(lambda stamp: stamp.isoformat())
+    actual = deploy(text_labels)
+    pd.testing.assert_index_equal(actual.equity.index, common)
+    pd.testing.assert_series_equal(actual.equity, control.equity)
+    assert actual.equity.iloc[-1] == 65.
+    pd.testing.assert_frame_equal(actual.metadata["walk_forward"]["fold_table"], control.metadata["walk_forward"]["fold_table"])
+
+
+def test_wfo_intersection_does_not_carry_an_excluded_split_price_to_a_missing_mark():
+    clock = _index(*range(12))
+    primary = pd.Series(100., index=clock)
+    primary.loc[clock[9]] = np.nan
+    primary.iloc[-1] = 110.
+    second = pd.Series(200., index=clock.delete(8))
+
+    def strategy(data, params, train_index, test_index, fold):
+        targets = pd.DataFrame({"A": 1., "B": 0.}, index=test_index)
+        targets.iloc[-1] = 0.
+        return targets
+
+    def deploy(excluded_close):
+        candidate = primary.copy()
+        candidate.loc[clock[8]] = excluded_close
+        prices = {"A": candidate, "B": second}
+        bt = QuantBTEndpoint.train_test_split(
+            strategy_class=strategy, calendar_contract="intersection_v2",
+            target_mode="portfolio", test_start=clock[5], initial_capital=60.,
+            leverage=2., fee_rate=0., use_funding=False, alloc_per_trade=100.,
+            optimization_config={"scoring_backend": "endpoint"},
+        )
+        return bt.simulate(closes=prices, highs=prices, lows=prices, symbols=["A", "B"], params={})
+
+    control, actual = deploy(100.), deploy(80.)
+    pd.testing.assert_series_equal(actual.equity, control.equity)
+    assert actual.equity.loc[clock[9]] == 60.
+    assert actual.equity.iloc[-1] == 70.
+
+
+@pytest.mark.parametrize("prepared", (False, True))
+def test_mode4_temporal_cutoff_applies_to_a_symbol_with_iso_index_labels(prepared):
+    clock = pd.date_range("2025-12-14", periods=90, freq="D", tz="UTC")
+    cutoff = pd.Timestamp("2026-01-31", tz="UTC")
+    first = _frame(clock, 100.)
+    second = _frame(clock, 200.)
+    observed = []
+
+    def strategy(data, params, train_index, test_index, fold):
+        observed.append((pd.Timestamp(data["B"].index[-1]), test_index[-1]))
+        trade = float(data["B"].close.iloc[-1] > 500.)
+        return pd.DataFrame({"A": trade, "B": 0.}, index=test_index)
+
+    def run(market):
+        text_labels = clock.tz_convert("Asia/Singapore").map(lambda ts: ts.isoformat())
+        bt = QuantBTEndpoint.walk_forward(
+            strategy_class=strategy, split_mode="2026-01-01", split_frequency="monthly",
+            target_mode="portfolio", calendar_contract="exact_v2", optuna_trials=2,
+            optimization_mode="mode_4_is_only_robust", optimization_schedule="per_fold_causal",
+            optimization_config={"use_prepared_wfo_context": prepared}, initial_capital=1000.,
+            leverage=2., fee_rate=0., use_funding=False, alloc_per_trade=100.,
+        )
+        return bt.simulate(
+            data={"A": first, "B": market.set_axis(text_labels)}, symbols=["A", "B"],
+            param_ranges={"candidate": [1, 2]},
+        )
+
+    expected = run(second)
+    revised = second.copy()
+    revised.loc[clock[-1], ["open", "high", "low", "close"]] = 1000.
+    actual = run(revised)
+    assert observed and all(latest <= window_end for latest, window_end in observed)
+    pd.testing.assert_frame_equal(actual.positions.loc[:cutoff], expected.positions.loc[:cutoff])
+    pd.testing.assert_series_equal(actual.equity.loc[:cutoff], expected.equity.loc[:cutoff])
+    assert not actual.positions.loc[:cutoff].to_numpy().any()
+    assert actual.positions.loc[clock[-1], "Position_A"] > 0.
+
+
 def _run_static_lifecycle(
     frame: pd.DataFrame,
     *,

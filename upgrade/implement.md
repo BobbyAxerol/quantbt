@@ -92287,3 +92287,33 @@ tăng thêm, 5 GiB/100.000 inode dự phòng, một worker với
 
 AUD-11 kiểm cùng clock theo độ chính xác khác nhau, lịch
 Intersection, dữ liệu đa mã tại cutoff và quyền đọc archive.
+
+#### AUD-11 · Exit WFO và readback
+
+Q121/RI/MAC đạt `PASS_LOCAL_SCOPED` trên nền `67ff8ad`.
+Đã sửa sáu nhóm lỗi về clock và calendar. Lịch UTC-us và
+UTC-ns cho cùng kết quả. Clock tường minh và timestamp theo
+hàng được xác thực trước callback. Intersection giữ đủ
+**87** quan sát và dùng lịch chung ở scorer, prepared và
+tài khoản cuối. Sửa look-ahead khi giá tháng 3 làm vị thế
+tháng 1 lệch **0,982318**. Wick ngoài lịch không làm phát
+sinh thanh lý. Giá tách `closes/highs/lows` dùng đúng
+clock tại các đường proxy, scorer prepared và scorer trực
+tiếp, NAV cuối của các ca đối chứng là **65** và **70**.
+Đạt **60 + 42 + 60 + 7** lượt kiểm calendar, native WFO,
+readback và oracle bổ sung. Có lưu lượt lỗi tên index của
+fixture và lượt kiểm lại. Thu hồi **54.321.152 byte** và
+**1.181 inode** trong budget 512 MiB, một worker 3 CPU,
+8 GiB và 5 GiB/100.000 inode dự phòng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-11--clock-wfo-tính-nhân-quả-và-đọc-lại-kết-quả)
+· [Review và trace](../.maturin/backtest-execution-audit-r2/aud-11-wfo/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-11-wfo/cleanup.json).
+
+AUD-12 tiếp tục trên commit AUD-11 với cặp core wheel
+trực tiếp và wheel từ sdist. Giữ ELF native đúng hash.
+Ghim census **51 phương thức**, **7 engine**, **18
+workload**, ca hồi quy và hai seed mới. Exit yêu cầu
+JUnit hai vai trò, origin cùng artifact, đối chiếu source
+và cleanup. Ngân sách một worker 3 CPU/8 GiB,
+tối đa 300 giây mỗi lượt, 1 GiB tăng thêm và dự phòng
+5 GiB/100.000 inode.
