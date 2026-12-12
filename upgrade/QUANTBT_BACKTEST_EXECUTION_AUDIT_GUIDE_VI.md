@@ -931,3 +931,29 @@ Hai lần đóng gói cuối khác đúng nguồn test Rust và có cùng ELF
 0d4eeb409d36b8c446d1cf132dd4479510a1b471b7eb0c7f7884d8260cb67040.
 [Cleanup](../.maturin/backtest-execution-audit-r4/aud-20b/cleanup.json)
 tăng trống 650.752.000 byte. Tiếp theo kiểm census trên hai bản cài.
+
+### AUD-21 · Hai bản cài trên a58e8fa
+
+[Review](../.maturin/backtest-execution-audit-r4/aud-21/review.json)
+và [census](../.maturin/backtest-execution-audit-r4/aud-21/receipts/verified-census.json)
+ghi 2.181 + 70 + 20 ca mỗi vai trò, 2.268 tên khác nhau.
+51/51 method public, 7 engine tương thích và 18 workload khai
+báo. Hai wheel trùng hash, 890 member đối chiếu source.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-21/cleanup.json)
+tăng trống 433.745.920 byte. Sau kiểm tra mới, kết quả này là
+nền đối chứng cho AUD-22. Chưa đủ cho cờ listed_mask.
+
+### AUD-22 và AUD-23 · Kiểm các giả thuyết từ alpha
+
+Theo yêu cầu bổ sung của Bobby dùng alpha thật tại
+[BB Standalone](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md)
+và fixture tổng hợp. Giữ nguyên nguồn frozen. So cả Python thuần
+và JIT, actor BB hiện hành qua restore, đối chiếu drawdown
+theo clock, năm mã gap đồng thời, quyền dùng giá giả khi
+đã có vị thế, TWAP lúc stop, cash và participation. Q121/Data
+kiểm listed_mask ở cổng candle chung trước mọi khớp. OMA/MAC
+kiểm stop, receipt, liquidation và công bố giới hạn. AUD-22
+512 MiB tăng thêm, AUD-23 1 GiB cho hai bản cài và census sau
+sửa, cùng giới hạn tài nguyên và nguyên tắc cleanup AUD-19–21.
+Exit cần có ca thất bại cũ, đối chứng hợp lệ, result và artifact
+đúng SHA. Giữ CI và public tạm dừng.

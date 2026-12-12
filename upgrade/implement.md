@@ -92499,3 +92499,11 @@ riêng, 166 pure, 1.258 Rust và Clippy. Giữ khác biệt FOK khi
 Nautilus bật consumption và giới hạn mô hình giá. Cleanup
 tăng trống 650.752.000 byte. Chuyển AUD-21, hai bản cài
 dùng cùng ELF 0d4eeb40, một worker, 650 giây mỗi roster chính.
+
+#### AUD-21 · PASS local trên a58e8fa, mở AUD-22–23
+
+[Hai bản cài và phép phản chứng mới từ alpha](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-21--hai-bản-cài-trên-a58e8fa).
+2.268 tên test mỗi vai trò, 51 method, 7 engine, 18 workload.
+Cleanup tăng trống 433.745.920 byte. Bobby bổ sung kiểm risk,
+missing, TWAP từ alpha hiện có. Q121/Data và OMA/MAC chốt
+[điều kiện và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-22-và-aud-23--kiểm-các-giả-thuyết-từ-alpha).
