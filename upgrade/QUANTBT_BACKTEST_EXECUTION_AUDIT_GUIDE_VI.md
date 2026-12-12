@@ -771,3 +771,60 @@ giữ **35 tệp**.
 · [Trace scorer](../.maturin/backtest-execution-audit-r3/aud-17-wfo/receipts/scorer-before.log)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-17-wfo/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-17-wfo/cleanup.json).
+
+### AUD-18 · Cài hai vai trò và chốt census
+
+**Goal `quantbt-backtest-execution-audit-round-3` đạt
+`PASS_LOCAL_SCOPED`.** Ứng viên
+`8647078b3bb2f49d8f9fde6bcee1d5ad9c94a3a2`, tree
+`f1b1ca209924b73db34c1aea805dd2445964243b`, đóng **12**
+nhóm lỗi đã xác nhận. Core **1.4.0** được dựng offline từ
+Git archive của ứng viên. Wheel trực tiếp và wheel dựng
+từ sdist trùng SHA-256
+`503809a09d18859e9744529243a108f1765aa0864e3b9b5b49b85ce5b95d0200`.
+Sdist có SHA-256
+`a505fdda541a2424d4239c9f95fe96b32c7a44452bb58021576734f0168924b1`.
+So **889** tệp core giữa source đã ghim, wheel và bản đã cài.
+
+Hai vai trò dùng native **0.4.6** từ producer `ce61ec9`,
+ELF `19792fc2926f8bb42561b96ab3d9a4b4d8e09cd5ee1d97166f66e54430ff5866`.
+Đã kiểm nguồn Rust, lock và cấu hình đóng gói native bằng
+diff cùng hash artifact. Import origin trỏ vào mỗi bản cài.
+Rust, Python, clock, tài khoản và reader đều được đối chiếu
+trên roster tương ứng.
+[Artifact manifest](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/artifacts.sha256)
+· [Biên nhận nguồn native](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/native-source-binding.log).
+
+| Roster | Wheel trực tiếp | Wheel từ sdist |
+|---|---:|---:|
+| API và oracle vòng ba, gồm hồi quy vòng hai | 985/985 | 985/985 |
+| Capability, profile, route cũ và từ chối có chủ đích | 70/70 | 70/70 |
+| Worker WFO W3 single-thread COW và reset-flat | 20/20 | 20/20 |
+| Tổng lượt kiểm | **1.075/1.075** | **1.075/1.075** |
+
+Census có **51 API**, gồm property, **7 engine tương thích**
+và **18 workload**. Có **16** hàng thực thi theo profile
+công bố và **2** hàng V3 xác nhận từ chối fresh ingress.
+Mỗi hàng có test và danh tính artifact cho hai vai trò.
+Bảng capability sinh tự động và native handshake cùng đạt.
+Trong ma trận đã kiểm còn **0 nhóm lỗi runtime xác nhận mở**.
+[Ma trận theo từng hàng](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/verified-census.json)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-18-installed/review.json)
+· [JUnit wheel trực tiếp](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/direct.xml)
+· [JUnit wheel từ sdist](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/rebuilt.xml).
+
+| Điều kiện theo phạm vi công bố | Owner | Bằng chứng tương ứng |
+|---|---|---|
+| Intrabar và BAR1M opt-in | Q121/OMA | OHLC và OLHC mô tả kịch bản. Dữ liệu event cung cấp thứ tự thực ở ca cần đối chiếu thực tế. |
+| Venue, độ sâu, latency, reconnect và fee tier | OMA | Sáu ca cùng semantics L2 có đối chứng Nautilus. Hai ca khác biệt FOK giữ trace. Phiên paper/live thuộc profile và clock quan sát của venue. |
+| Cutoff do producer và WFO | Q121/RI | Fold-local có oracle prefix. Global dùng lịch hồi cứu đã khai báo. Alpha dùng tape tĩnh khai báo clock của dữ liệu và intent. |
+
+AUD-18 thu hồi **429.096.960 byte** và **16.649 inode**.
+Tổng sáu phase thu hồi **689.618.944 byte** quan sát được.
+Giữ wheel, sdist, biên nhận và log trước/sau. Toàn bộ hash
+artifact và manifest của năm phase trước được kiểm lại
+sau cleanup. Ngân sách cuối 1 GiB, một worker 3 CPU/8 GiB,
+300 giây mỗi lượt và dự phòng 5 GiB/100.000 inode.
+Hosted CI và phát hành ở trạng thái tạm dừng.
+[Cleanup](../.maturin/backtest-execution-audit-r3/aud-18-installed/cleanup.json)
+· [Manifest giữ lại](../.maturin/backtest-execution-audit-r3/aud-18-installed/retained.sha256).

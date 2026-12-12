@@ -92443,3 +92443,22 @@ census trên cùng ELF đã ghim.
 [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-17--cutoff-wfo-và-cùng-economics-giữa-scorer-và-deployment)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-17-wfo/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-17-wfo/cleanup.json).
+
+#### AUD-18 · Exit cài mới và đối chiếu toàn census
+
+**Goal `quantbt-backtest-execution-audit-round-3` đạt
+`PASS_LOCAL_SCOPED`** trên `8647078b3bb2f49d8f9fde6bcee1d5ad9c94a3a2`
+và tree `f1b1ca209924b73db34c1aea805dd2445964243b`.
+Q121/OMA/RI/MAC đóng **12 nhóm lỗi** trong ma trận.
+Hai core wheel dựng từ cùng source có byte trùng nhau,
+dùng cùng native **0.4.6**. Mỗi vai trò đạt **985 + 70
++ 20** lượt. Census có **51 API**, **7 engine** và **18
+workload** với **16** disposition thực thi và **2**
+disposition V3 từ chối fresh ingress. Theo dõi phần
+queue/latency/venue, path BAR1M và producer cutoff theo
+đúng claim. Thu hồi **689.618.944 byte** qua sáu phase.
+Giữ chứng cứ, hosted CI và phát hành tạm dừng.
+[Guide và sổ phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-18--cài-hai-vai-trò-và-chốt-census)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-18-installed/review.json)
+· [Census](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/verified-census.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-18-installed/cleanup.json).
