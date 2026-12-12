@@ -109,7 +109,7 @@ def prepare_market_tape(
         if datetime_index is not None or check_funding:
             index = pd.to_datetime(data.timestamps_ns, utc=True)
             if datetime_index is not None:
-                _require_same_clock(index, _strict_index(
+                require_same_market_clock(index, _strict_index(
                     datetime_index, name="datetime_index", source_timezone=source_timezone,
                 ))
             if check_funding:
@@ -356,23 +356,23 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
         }
     )
     has_column_clock = "timestamp" in frame.columns
-    index_clock = (_compatibility_index_clock(frame.index)
+    index_clock = (labeled_market_index(frame.index)
                    if datetime_index is not None or has_column_clock else None)
     if datetime_index is not None:
-        explicit = pd.DatetimeIndex(pd.to_datetime(datetime_index, utc=True)).as_unit("ns")
+        explicit = market_utc_index(datetime_index)
         if has_column_clock:
-            column_clock = pd.DatetimeIndex(pd.to_datetime(frame["timestamp"], utc=True)).as_unit("ns")
-            _require_same_clock(column_clock, explicit)
+            require_same_market_clock(market_utc_index(frame["timestamp"]), explicit)
         if index_clock is not None:
-            _require_same_clock(index_clock, explicit)
+            require_same_market_clock(index_clock, explicit)
         frame.index = explicit
     elif has_column_clock:
-        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
+        column_clock = market_utc_index(frame["timestamp"], allow_missing=index_clock is None)
         if index_clock is not None:
-            _require_same_clock(index_clock, pd.DatetimeIndex(frame["timestamp"]).as_unit("ns"))
+            require_same_market_clock(index_clock, column_clock)
+        frame["timestamp"] = column_clock
         frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
     else:
-        frame.index = pd.DatetimeIndex(pd.to_datetime(frame.index, utc=True))
+        frame.index = market_utc_index(frame.index)
     frame = frame[~frame.index.duplicated(keep="first")].sort_index()
     if "close" not in frame.columns:
         raise ValueError("data must contain close/Close")
@@ -386,11 +386,28 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
     return frame
 
 
-def _compatibility_index_clock(index: pd.Index) -> Optional[pd.DatetimeIndex]:
+def market_utc_index(values, *, allow_missing: bool = False) -> pd.DatetimeIndex:
+    """Parse the clock, including ISO timestamps written with different formats."""
+    clock = pd.DatetimeIndex(pd.to_datetime(values, utc=True, errors="coerce"))
+    if clock.hasnans and not isinstance(values, pd.DatetimeIndex):
+        iso_clock = pd.to_datetime(values, utc=True, errors="coerce", format="ISO8601")
+        clock = clock.where(clock.notna(), pd.DatetimeIndex(iso_clock))
+    if clock.hasnans and not allow_missing:
+        raise ValueError("market calendar must not contain missing or invalid timestamps")
+    return clock.as_unit("ns")
+
+
+def is_positional_market_index(index: pd.Index) -> bool:
+    return pd.api.types.is_numeric_dtype(index.dtype) or index.inferred_type in {
+        "integer", "floating", "mixed-integer-float",
+    }
+
+
+def labeled_market_index(index: pd.Index) -> Optional[pd.DatetimeIndex]:
     """Recognize a market clock stored as timestamp labels, including text."""
     if isinstance(index, pd.DatetimeIndex):
-        return pd.to_datetime(index, utc=True).as_unit("ns")
-    if pd.api.types.is_numeric_dtype(index.dtype):
+        return market_utc_index(index)
+    if is_positional_market_index(index):
         return None
     try:
         parsed = pd.to_datetime(index, utc=True, errors="coerce", format="mixed")
@@ -417,12 +434,12 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
         }
     )
     require_executable_candles(frame, source="strict market tape")
-    positional_index = pd.api.types.is_numeric_dtype(frame.index.dtype)
+    positional_index = is_positional_market_index(frame.index)
     if "timestamp" in frame.columns:
         source = _strict_index(frame["timestamp"], name="timestamp", source_timezone=source_timezone)
         if not positional_index:
-            _require_same_clock(source, _strict_index(frame.index, name="source market index",
-                                                     source_timezone=source_timezone))
+            require_same_market_clock(source, _strict_index(frame.index, name="source market index",
+                                                           source_timezone=source_timezone))
     elif datetime_index is None or not positional_index:
         source = _strict_index(frame.index, name="source market", source_timezone=source_timezone)
     else:
@@ -430,7 +447,7 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
     if datetime_index is not None:
         explicit = _strict_index(datetime_index, name="datetime_index", source_timezone=source_timezone)
         if source is not None:
-            _require_same_clock(source, explicit)
+            require_same_market_clock(source, explicit)
         frame.index = explicit
     else:
         frame.index = source
@@ -445,7 +462,7 @@ def _standard_frame(data: pd.DataFrame, datetime_index=None, *, source_timezone:
     return frame
 
 
-def _require_same_clock(source: pd.DatetimeIndex, explicit: pd.DatetimeIndex) -> None:
+def require_same_market_clock(source: pd.DatetimeIndex, explicit: pd.DatetimeIndex) -> None:
     if not source.equals(explicit):
         raise ValueError("datetime_index must exactly match the source market calendar")
 

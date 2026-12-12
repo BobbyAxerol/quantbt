@@ -10,8 +10,14 @@ from numbers import Integral
 import numpy as np
 import pandas as pd
 
-from .ohlcv_observations import require_executable_candles
 from .generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT, CHRONOLOGY_CLOCK_SPEC_JSON
+from .market_tape import (
+    is_positional_market_index,
+    labeled_market_index,
+    market_utc_index,
+    require_same_market_clock,
+)
+from .ohlcv_observations import require_executable_candles
 
 
 EVENT_LIFECYCLE_V4_CHRONOLOGICAL = "event_lifecycle_v4_chronological"
@@ -180,8 +186,11 @@ def chronological_market_frames(data, *, symbols=None, datetime_index=None):
         clock = next((name for name in ("timestamp", "datetime", "date") if name in columns), None)
         if clock is not None:
             index = _chronological_index(item[clock])
+            labeled = labeled_market_index(item.index)
+            if labeled is not None:
+                require_same_market_clock(labeled, index)
             item = item.drop(columns=clock)
-        elif pd.api.types.is_numeric_dtype(item.index.dtype):
+        elif is_positional_market_index(item.index):
             if datetime_index is None:
                 raise ValueError(f"chronology requires a market calendar for {symbol!r}")
             index = _chronological_index(datetime_index)
@@ -201,7 +210,7 @@ def chronological_market_frames(data, *, symbols=None, datetime_index=None):
 
 
 def _chronological_index(source):
-    index = pd.DatetimeIndex(pd.to_datetime(source, utc=True)).as_unit("ns")
+    index = market_utc_index(source, allow_missing=True)
     if len(index) == 0 or index.hasnans or not index.is_unique:
         raise ValueError("chronology market calendar requires nonempty, unique timestamps without NaT")
     return index

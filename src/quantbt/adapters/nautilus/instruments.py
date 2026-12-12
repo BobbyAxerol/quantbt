@@ -10,6 +10,8 @@ from typing import Sequence
 
 import pandas as pd
 
+from ...core.market_tape import labeled_market_index, market_utc_index, require_same_market_clock
+
 
 @dataclass(frozen=True)
 class BinancePerpSpec:
@@ -265,6 +267,7 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
     rename = {
         "Date": "timestamp",
         "Datetime": "timestamp",
+        "Timestamp": "timestamp",
         "Open": "open",
         "High": "high",
         "Low": "low",
@@ -272,15 +275,16 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
         "Volume": "volume",
     }
     df = df.rename(columns=rename)
+    labeled = labeled_market_index(df.index)
     if "timestamp" in df.columns:
-        df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
-        df = df.set_index("timestamp")
-    if not isinstance(df.index, pd.DatetimeIndex):
+        clock = market_utc_index(df["timestamp"])
+        if labeled is not None:
+            require_same_market_clock(labeled, clock)
+        df.index = clock
+    elif labeled is None:
         raise ValueError("data must have a DatetimeIndex or timestamp column")
-    if df.index.tz is None:
-        df.index = df.index.tz_localize("UTC")
     else:
-        df.index = df.index.tz_convert("UTC")
+        df.index = labeled
 
     required = ["open", "high", "low", "close", "volume"]
     missing = [c for c in required if c not in df.columns]

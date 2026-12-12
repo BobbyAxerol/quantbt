@@ -92209,3 +92209,25 @@ gian trộn offset/độ chính xác cùng clock từ index và cột.
 Ngân sách AUD-07 dự kiến một worker trong `primus-build`,
 3 CPU, 8 GiB RAM, 384 MiB tăng thêm, 5 GiB/100.000 inode
 dự phòng. Hosted CI và phát hành đang tạm dừng.
+
+#### AUD-07 · Exit clock và chuẩn bị market
+
+Trạng thái `PASS_LOCAL_SCOPED`. Q121, OMA và MAC đã xử lý
+bốn lỗi đã tái hiện. Giữ nến bị mất do ISO trộn kiểu, phân biệt
+ID hàng số nguyên kiểu object với clock, từ chối cột clock
+đổi nhãn V4/V5 và Nautilus, rồi ghim đúng cột timestamp khi
+chuẩn bị market có index vị trí. Ca chính giữ NAV **1.010**.
+Ca đổi nhãn từng báo **1.030** trên V4/V5, nay từ chối trước
+thực thi. Các ca đã duyệt chạy **248 + 360** kiểm trên source
+với đúng ELF và **100** ca Python thuần. Giữ cả biên nhận lỗi
+tham chiếu helper đã sửa và lỗi môi trường test trước khi tách
+roster. Thu hồi **57.069.568 byte** và **1.188 inode**.
+[Guide và trace](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-07--so-clock-theo-từng-hàng)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/cleanup.json).
+
+AUD-08 mở theo phạm vi Goal đã duyệt, tập trung ngưỡng
+maintenance so với stop, gap và hành vi working order qua
+phần đường giá còn lại của nến. Fixture market sau sửa vẫn
+đi qua cả Python và Rust. Phần cài lại từ artifact cuối
+theo AUD-12.

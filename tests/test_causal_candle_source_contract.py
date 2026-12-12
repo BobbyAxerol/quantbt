@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from quantbt import BacktestEngineV2, ChronologicalOHLCV1, CloseIngressOHLCV1, QuantBTEndpoint
+from quantbt import AccountConfig, BacktestEngineV2, ChronologicalOHLCV1, CloseIngressOHLCV1, QuantBTEndpoint
 from quantbt.core.market_tape import prepare_market_tape
 from quantbt.core.orders import OrderCommand, OrderSide, OrderType
 
@@ -170,3 +170,127 @@ def test_disabling_funding_on_a_prepared_tape_does_not_post_its_sealed_bill(back
     assert actual.funding.sum() == 0. and actual.equity.iloc[-1] == 1000.
     assert observed.funding.sum() == 1. and observed.equity.iloc[-1] == 999.
     assert prepared.funding_event_mask.tolist() == [False, False, True, False]
+
+
+def _clock_price_fixture():
+    base = pd.date_range("2026-03-08", periods=5, freq="h", tz="UTC")
+    clock = base + pd.to_timedelta([0, 0, 1, 0, 0], unit="ns")
+    prices = [100., 100., 120., 130., 130.]
+    frame = pd.DataFrame(
+        {**dict.fromkeys(("open", "high", "low", "close"), prices), "volume": 10000.},
+        index=clock,
+    )
+    return frame, base
+
+
+@pytest.mark.parametrize("kind", ("scalar", "portfolio", "engine"))
+@pytest.mark.parametrize("layout", ("iso_index", "iso_column", "explicit_dates", "integer_ids"))
+def test_mixed_market_clock_representation_preserves_entry_price(kind, layout):
+    frame, _ = _clock_price_fixture()
+    clock = frame.index
+    labels = [
+        clock[0].isoformat(),
+        clock[1].tz_convert("Asia/Singapore").isoformat(),
+        f"{clock[2]:%Y-%m-%d %H:%M:%S}.000000001Z",
+        clock[3].isoformat(),
+        clock[4].isoformat(),
+    ]
+    settings = dict(initial_capital=1000., leverage=2., fee_rate=0., use_funding=False)
+    options = {"symbols": ["ETHUSDT"]}
+    if layout == "iso_index":
+        frame.index = labels
+    elif layout == "iso_column":
+        frame = frame.reset_index(drop=True).assign(timestamp=labels)
+    elif layout == "explicit_dates":
+        if kind == "portfolio":
+            frame.index = labels
+        else:
+            frame = frame.reset_index(drop=True)
+        options["datetime_index"] = labels
+    elif kind == "portfolio":
+        frame = frame.set_axis(pd.Index([41, 12, 73, 4, 95], dtype=object)).assign(timestamp=clock)
+    else:
+        frame.index = pd.Index([41, 12, 73, 4, 95], dtype=object)
+        options["datetime_index"] = clock
+
+    signal = pd.Series([0., 1., 0.], index=clock[[4, 2, 0]].tz_convert("Asia/Singapore"))
+    if kind == "engine":
+        actual = BacktestEngineV2(
+            data=frame, signals=signal, backend="native_vectorized", alloc_per_trade=120.,
+            account=AccountConfig(initial_capital=1000., leverage=2.), use_funding=False, fee_rate=0.,
+            **options,
+        ).result
+        results = [actual]
+    else:
+        if kind == "scalar":
+            endpoint = QuantBTEndpoint.signal_notional(alloc_per_trade=120., **settings)
+            data, targets = frame, {"signal": signal}
+        else:
+            endpoint = QuantBTEndpoint.portfolio(alloc_per_trade=120., **settings)
+            data, targets = {"ETHUSDT": frame}, {"positions": {"ETHUSDT": signal}}
+        results = [
+            endpoint.simulate(data=data, **options, **targets),
+            endpoint.prepare_service_context(data=data, **options).simulate(**targets),
+        ]
+    for result in results:
+        pd.testing.assert_index_equal(result.equity.index, clock, check_names=False)
+        assert result.positions.iloc[:, 0].tolist() == [0., 0., 1., 1., 0.]
+        assert result.equity.iloc[-1] == 1010.
+
+
+@pytest.mark.parametrize("backend", ("python", "rust"))
+@pytest.mark.parametrize("contract", (ChronologicalOHLCV1, CloseIngressOHLCV1))
+def test_chronology_rejects_row_relabeling_even_with_the_same_calendar(backend, contract):
+    if backend == "rust":
+        pytest.importorskip("_quantbt_native")
+    frame, base = _clock_price_fixture()
+    clock = frame.index
+    opening = tuple((base - pd.Timedelta("45min")).asi8)
+    endpoint = QuantBTEndpoint.event_driven_chronological(
+        chronology=contract(opening, "OLHC"), input_mode="orders", backend=backend,
+        initial_capital=1000., leverage=2., fee_rate=0., slippage_bps=0., use_funding=False,
+    )
+    command = OrderCommand(
+        timestamp=clock[2], order_id="buy", symbol="ETHUSDT",
+        side=OrderSide.BUY, order_type=OrderType.MARKET, qty=1.,
+    )
+    settings = dict(datetime_index=clock, symbols=["ETHUSDT"], order_commands=[command])
+    altered = frame.assign(timestamp=clock[[0, 2, 1, 3, 4]])
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        endpoint.simulate(data=altered, **settings)
+    assert endpoint.result is None
+    agreeing = frame.assign(timestamp=clock.tz_convert("Asia/Singapore").map(lambda dt: dt.isoformat()))
+    result = endpoint.simulate(data=agreeing.iloc[::-1], **settings)
+    assert [(fill.timestamp, fill.price, fill.qty) for fill in result.fills] == [(clock[2], 120., 1.)]
+    assert result.equity.iloc[-1] == 1010.
+
+
+def test_canonical_market_binds_timestamp_rows_before_freezing_tape():
+    frame, _ = _clock_price_fixture()
+    clock = frame.index
+    expected = QuantBTEndpoint.prepare_market(frame, symbols=["ETHUSDT"]).execution_view()
+    timestamp_only = frame.reset_index(drop=True).assign(Timestamp=clock)
+    actual = QuantBTEndpoint.prepare_market(timestamp_only, symbols=["ETHUSDT"]).execution_view()
+    assert actual.timestamps_ns.tolist() == expected.timestamps_ns.tolist() == clock.asi8.tolist()
+    assert actual.closes.tolist() == expected.closes.tolist()
+    altered = frame.assign(timestamp=clock[[0, 2, 1, 3, 4]])
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        QuantBTEndpoint.prepare_market(altered, symbols=["ETHUSDT"])
+
+
+def test_direct_nautilus_rejects_timestamp_column_that_relabels_bars():
+    pytest.importorskip("nautilus_trader")
+    frame, _ = _clock_price_fixture()
+    clock = frame.index
+    signal = pd.Series([0., 0., 1., 1., 0.], index=clock)
+    settings = dict(
+        symbols=["ETHUSDT"], signals=signal, backend="nautilus", alloc_per_trade=120.,
+        account=AccountConfig(initial_capital=1000., leverage=2.), use_funding=False,
+    )
+    with pytest.raises(ValueError, match="exactly match the source market calendar"):
+        BacktestEngineV2(data=frame.assign(timestamp=clock[[0, 2, 1, 3, 4]]), **settings)
+    result = BacktestEngineV2(data=frame.assign(timestamp=clock), **settings).result
+    assert [(fill.timestamp, fill.price, fill.qty) for fill in result.fills] == [
+        (clock[2], 120., 1.), (clock[4], 130., 1.),
+    ]
+    assert result.equity.iloc[-1] == pytest.approx(1009.9)

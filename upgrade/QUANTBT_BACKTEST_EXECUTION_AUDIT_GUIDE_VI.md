@@ -364,3 +364,36 @@ Giữ một ledger và các route, clock, profile đã công bố. Hosted
 CI và phát hành đang tạm dừng.
 [Handoff ba nhánh](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
 · [Kiểm giả định thực thi](../docs/execution_validation.md).
+
+### AUD-07 · So clock theo từng hàng
+
+| Phát hiện | Đối chứng trên artifact đầu vào | Bản sửa và xác nhận |
+|---|---|---|
+| AUD-07.1 · Q121 | Trong cột ISO trộn offset và độ chính xác, nến 02:00 bị bỏ. Direct và prepared khớp muộn, NAV **1.000** thay vì **1.010**. | Chuẩn hóa cả hai cách biểu diễn về UTC-ns. Fixture mới có mốc lệch 1 ns thực, target thưa đảo thứ tự, khớp đúng **1 @120** và NAV **1.010**. |
+| AUD-07.2 · Q121 | Index số nguyên bị ép kiểu `object` được hiểu thành thời gian epoch, gây từ chối một calendar hợp lệ. | Nhận diện ID hàng theo kiểu giá trị. Đối chiếu direct và prepared với cùng dữ liệu có cột timestamp hoặc lịch tường minh đúng hợp đồng. |
+| AUD-07.3 · Q121/OMA | Hoán đổi hai timestamp giữ nguyên tập lịch, nhưng V4/V5 cả Python lẫn Rust khớp **1 @100** thay vì **1 @120**, NAV **1.030** thay vì **1.010**. Nautilus trực tiếp cũng đổi fill và NAV **1.009,90 → 1.035,8896**. | Ghép và đối chiếu index với cột timestamp theo từng hàng trước khi sắp xếp hoặc tạo tape. Ca sai bị từ chối. Ca nhãn đúng giữ fill, phí và NAV. |
+| AUD-07.4 · Q121/MAC | Chuẩn bị market có cột timestamp và index vị trí từng ghi clock **0–4 ns** thay cho lịch nến. | Dùng timestamp làm authority khi index là ID hàng. So cả timestamp và mảng Close với bản có DatetimeIndex. |
+
+[Probe chuẩn hóa trước và sau](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/receipts/baseline-probe.json)
+· [Oracle độc lập về đổi nhãn](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/receipts/baseline-authority.json)
+· [Kết quả sửa](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/receipts/source-authority.json)
+· [Quy tắc dữ liệu public](../docs/endpoint.md#data-contract).
+
+**Exit AUD-07 `PASS_LOCAL_SCOPED`.** **248/248** ca clock,
+nguồn nến và chuẩn bị, **360/360** ca ở các caller dùng chung
+với ELF `19792fc2926f`, và **100/100** ca Python không import
+native. Lượt hồi quy đầu bắt được một tham chiếu tên cũ ở
+nhánh strict prepared, đã sửa và chạy lại. Roster Python thuần
+chạy riêng khi module test yêu cầu tắt JIT và chặn native.
+Giữ log của cả hai lượt chưa đạt. Không còn phát hiện runtime
+mở trong scope AUD-07. Kiểm lại cặp wheel và sdist ở AUD-12.
+[Biên nhận](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/review.json)
+· [JUnit clock](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/receipts/clock-qualified.xml)
+· [JUnit caller](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/receipts/clock-callers-qualified.xml).
+
+Một worker, 3 CPU/8 GiB RAM, trần 384 MiB tăng thêm,
+dự phòng 5 GiB/100.000 inode. Thu hồi **57.069.568 byte**
+và **1.188 inode**, giữ **495 tệp** có hash. AUD-08 tiếp
+tục kiểm đường giá và thứ tự matching ở sát điểm kích hoạt
+lệnh và maintenance.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/cleanup.json).

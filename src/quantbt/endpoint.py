@@ -69,7 +69,7 @@ from .core.fill_replay_v2 import (
     FundingReplayTapeV2,
     run_fill_replay_v2_native,
 )
-from .core.market_tape import PreparedMarketTape, prepare_market_tape
+from .core.market_tape import PreparedMarketTape, market_utc_index, prepare_market_tape
 from .core.market_tape import standardize_compatibility_frame as _standardize_frame
 from .core.ohlcv_observations import require_executable_candles
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
@@ -7257,7 +7257,7 @@ def _infer_index(data, datetime_index):
 
 
 def _ensure_utc_index(index) -> pd.DatetimeIndex:
-    return pd.DatetimeIndex(pd.to_datetime(index, utc=True))
+    return market_utc_index(index)
 
 
 def _align_series(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:

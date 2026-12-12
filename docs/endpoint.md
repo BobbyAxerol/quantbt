@@ -601,6 +601,13 @@ Volume -> volume
 Date/Datetime/Timestamp -> timestamp
 ```
 
+When a bar has both a timestamp index and a timestamp column, they
+must identify the same instant on each row. This also applies to V4/V5,
+the Nautilus adapter and canonical market preparation. A timestamp column
+can bind observations that have a positional row index. Equivalent ISO
+timestamps with different offsets or fractional precision bind to the
+same UTC clock on the compatibility routes.
+
 Signal can be supplied as a series:
 
 ```python
