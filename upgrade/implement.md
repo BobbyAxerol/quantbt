@@ -92386,3 +92386,19 @@ giữ trace nền, oracle và các JUnit chưa đạt cùng lần sửa.
 
 AUD-14 tiếp tục kiểm partial theo capacity, quyền ưu tiên
 và protection OCO trong V4/V5, BAR1M và book đối chứng.
+
+#### AUD-14 · Exit matching và lifecycle
+
+Q121/OMA đạt `PASS_LOCAL_SCOPED` trên `c3d5e9f`. Có **76**
+oracle V4/V5, BAR1M và L2, **268** hồi quy working order
+cùng **166** ca Python thuần. Partial OCO giữ đúng phần dư
+của winner. FOK hụt giữ depth cho IOC trong QuantBT.
+BAR1M exact touch ở phút sau giữ prefix phút trước. Nautilus
+cùng kinh tế ở sáu ca L2 và tái hiện hai ca khác biệt FOK
+theo mô hình depth. Các lượt harness chưa đạt được giữ.
+Thu hồi **47.206.400 byte**, còn **0** lỗi runtime xác nhận
+mới trong scope. AUD-15 nối settlement, funding theo side,
+thay đổi bill, receipt và restore.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-14--capacity-partial-oco-và-quyền-thực-thi)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-14-matching/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-14-matching/cleanup.json).

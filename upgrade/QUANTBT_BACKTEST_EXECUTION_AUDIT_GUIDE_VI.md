@@ -653,3 +653,37 @@ worker 3 CPU và 8 GiB RAM, dự phòng 5 GiB/100.000 inode.
 · [JUnit clock](../.maturin/backtest-execution-audit-r3/aud-13-input/receipts/clock-qualified.xml)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-13-input/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-13-input/cleanup.json).
+
+### AUD-14 · Capacity, partial OCO và quyền thực thi
+
+**76** oracle mới trên Python, Rust và API native-currency.
+Trong fixture OCO, vị thế ba lot giảm hai lot ở lần chạm đầu.
+Lệnh còn lại bị hủy, winner giữ đúng một lot cho cơ hội kế tiếp.
+Cả hai phía và hai đường OHLC/OLHC khớp giá, phí và NAV tính
+bằng Decimal. Tại ngưỡng capacity 0,25 đến 2,25 lot, FOK hụt
+giữ depth cho IOC, rồi GTC mang phần dư sang bar sau. Đổi Low
+phút kế tiếp từ 95 thành 94 làm phát sinh **1 @94** đúng phút đó,
+giữ nguyên mọi fill và receipt của phút trước trên hai chế độ
+phản hồi BAR1M.
+[JUnit oracle](../.maturin/backtest-execution-audit-r3/aud-14-matching/receipts/matching-qualified.xml).
+
+**6** ca L2 có cùng fill, phí, cash và vị thế trên QuantBT và
+NautilusTrader. Hai ca FOK thiếu depth tại giới hạn tái hiện khác
+biệt tiêu thụ depth đã ghi. QuantBT giữ một lot tại mức gần.
+Nautilus với liquidity consumption bật mất lot đó cho IOC kế
+tiếp dù FOK không có fill. Control chạy với consumption tắt khớp
+oracle. Cả hai chỉ dùng giá hợp lệ theo limit.
+[Trace FOK phía buy](../.maturin/backtest-execution-audit-r3/aud-14-matching/receipts/l2-1-fok-outside-limit.json)
+· [Trace phía sell](../.maturin/backtest-execution-audit-r3/aud-14-matching/receipts/l2--1-fok-outside-limit.json)
+· [Quy tắc OKX](https://www.okx.com/en-us/help/x-basic-order-types)
+· [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
+
+**Exit `PASS_LOCAL_SCOPED`.** Ngoài 76 oracle có **268** ca
+lifecycle và **166** ca Python thuần. Giữ lượt thử dùng nhầm
+entry CLI của oracle L2 và lượt gom fixture Python thuần với
+native, rồi tách đúng môi trường và chạy đạt. Q121/OMA có **0**
+lỗi runtime xác nhận mới trong ma trận. Ngân sách một worker
+3 CPU/8 GiB, 512 MiB, dự phòng 5 GiB/100.000 inode. Thu hồi
+**47.206.400 byte** và **962 inode**, giữ **696 tệp**.
+[Review](../.maturin/backtest-execution-audit-r3/aud-14-matching/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-14-matching/cleanup.json).
