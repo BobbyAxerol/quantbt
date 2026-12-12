@@ -89,8 +89,8 @@ def test_simultaneous_immediate_orders_use_their_own_fee_roles(tif, roles, cash,
     assert (balance["available"], balance["reserved"]) == (cash - sum(expected_fees), 0)
 
 
-def run(request, market, *, resume=False, slices=1):
-    policy = BBExecution(maker_timeout_ns=5, signal_lifetime_ns=20, quote_age_ns=20, child_interval_ns=1,
+def run(request, market, *, resume=False, slices=1, interval=1):
+    policy = BBExecution(maker_timeout_ns=5, signal_lifetime_ns=20, quote_age_ns=20, child_interval_ns=interval,
                          maximum_slices=slices)
     actor = BBNativeIntents((market,), policy)
     owner = actor.open(request)
@@ -280,3 +280,31 @@ def test_actual_frozen_signal_graph_and_native_intent_conserve_prefix():
     commands, _ = run(native, inputs)
     assert commands[0][0] == 3
     assert commands[0][1].demand_count == min(100, int(Fraction(400 * 10_000, entry.stop_ticks)))
+
+
+@pytest.mark.parametrize("side", (-1, 1))
+@pytest.mark.parametrize("gap", (False, True))
+@pytest.mark.parametrize("resume", (False, True))
+def test_bb_partial_entry_stop_preempts_next_child(side, gap, resume):
+    history = tuple(CompletedMinute(at, at, PX, "100000") for at in range(-22, 0))
+    mark = PX - side * 200_000 if gap else PX
+    direction = -side if gap else side
+    depth = tuple(
+        replace(_opportunity(seq, at=at, symbol=0, side=sign, price=price, lots=qty), maximum_age_ns=2)
+        for seq, at, sign, price, qty in ((1, 14, side, PX, 10), (2, 22, direction, mark, 40))
+    )
+    envelope = native_request(times=(3, 8, 13, 21, 26, 31), opportunities=depth)
+    for future in (PX, PX + side * 150_000):
+        market = source(BBSignal(1, 2, side, 50_000), (
+            Quote(1, 1, 2, PX, PX, PX), Quote(11, 11, 11, PX, PX, PX),
+            Quote(19, 19, 19, mark, mark, mark), Quote(25, 25, 25, future, future, future),
+        ), history)
+        commands, result = run(envelope, market, resume=resume, slices=3, interval=8)
+        prefix = [(at, row.side, row.demand_count, row.reduce_only)
+                  for at, row in commands if at < 25 and row.action == "place"]
+        assert prefix == [(3, side, 80, False), (13, side, 26, False),
+                          (21, direction, 10 if gap else 35, gap)]
+        assert [row[1:] for row in fill_rows(result)] == [
+            (15, side * 10, Fraction(100)),
+            (23, direction * (10 if gap else 35), Fraction(mark, 10_000)),
+        ]

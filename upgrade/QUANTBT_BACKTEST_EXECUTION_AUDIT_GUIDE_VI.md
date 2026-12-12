@@ -957,3 +957,25 @@ kiểm stop, receipt, liquidation và công bố giới hạn. AUD-22
 sửa, cùng giới hạn tài nguyên và nguyên tắc cleanup AUD-19–21.
 Exit cần có ca thất bại cũ, đối chứng hợp lệ, result và artifact
 đúng SHA. Giữ CI và public tạm dừng.
+
+#### AUD-22 · Kết quả kiểm định từ alpha
+
+Dùng giả thuyết trong báo cáo và xây fixture mới. Không suy diễn
+kết quả Core-5/S7 gốc. Alpha BB Standalone có SHA 3e42616d
+vẫn là bản frozen. [Python và JIT](../.maturin/backtest-execution-audit-r4/aud-22/receipts/bb.json)
+và [wrapper có rolling](../.maturin/backtest-execution-audit-r4/aud-22/receipts/wrapper.json)
+cho cùng kết quả theo từng fixture.
+
+| Chủ thể | Kết quả và giới hạn |
+|---|---|
+| Q121/Data | 14/43 ca sai trước sửa. Cả bảy tổ hợp reference/Numba/Rust và V4/V5 Python/Rust nhận nến 50 với listed_mask=False rồi đóng Long 200. Bổ sung kiểm cờ nguồn ở cổng chung, kể cả khi tradable=True. Cờ rời khỏi frame vẫn cần upstream truyền vào. |
+| Q121/RI | Short 200 @100, High 120 trước TP 90 cho mức giảm 20% theo OHLC. max_drawdown_pct trên chuỗi equity là 0%, tách mốc NAV tại High thì đúng 20%. OLHC có thể thoát trước High. Không có trường true_1m_worst_intrabar_mdd_pct trên các route này. |
+| MAC/OMA | Hai chiều, hai path và hai thứ tự năm mã trên tài khoản 20.000, gross 29.000. Gap 88 điểm cho equity −5.520 trước thanh lý, năm closeout, NAV báo cáo 0. Test kiểm cả vị thế và MM. |
+| BB frozen | Đổi volume từ phút 2 làm lượng đầu từ 3,2 thành 16 do bfill. Thay close từ phút 3 làm giá đầu từ 100,01 thành 100,16729085. Gap qua stop mua thêm 8 rồi bán 16. Chỉ đổi High sau Open làm giá mua thêm từ 97,50975 thành 102,51025. Ca stress tái dựng từ fills cho −29.089,79 dù NAV bị chặn ở 1, liquidated=False. Không dùng đường tự khớp này cho quyết định capacity hoặc pilot. |
+| OMA/alpha | [BB native](../.maturin/backtest-execution-audit-r4/aud-22/receipts/native-bb-direct.json) qua 16 biến thể. Sau receipt 10 lot, gap đã nhận khiến owner giảm đúng 10 thay vì gửi tiếp 35. Kiểm cả restore và đổi quote tương lai. [20 ca spot](../.maturin/backtest-execution-audit-r4/aud-22/receipts/twap-cash.json) không chi vượt cash. 2% dùng để chọn lịch. Claim cap cứng cần budget thanh khoản từng cursor, quyền chia sẻ, audit phần dư và reserve theo profile. |
+
+[Trước sửa](../.maturin/backtest-execution-audit-r4/aud-22/receipts/held-before.xml)
+· [189/189 sau sửa](../.maturin/backtest-execution-audit-r4/aud-22/receipts/all-after.xml)
+· [Hướng dẫn cho người dùng](../docs/conditional_execution.md#minute-risk-and-scheduled-entries)
+· [Cleanup](../.maturin/backtest-execution-audit-r4/aud-22/cleanup.json).
+Tăng trống 39.120.896 byte. Chạy lại census AUD-23 trên SHA mới.

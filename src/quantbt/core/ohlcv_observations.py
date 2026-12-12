@@ -4,7 +4,13 @@ from __future__ import annotations
 import numpy as np
 
 
-_REQUIRED_FLAGS = {"observed": True, "tradable": True, "is_final": True, "synthetic": False}
+_REQUIRED_FLAGS = {
+    "observed": True,
+    "tradable": True,
+    "listed_mask": True,
+    "is_final": True,
+    "synthetic": False,
+}
 
 
 def require_executable_candles(frame, *, source: str) -> None:

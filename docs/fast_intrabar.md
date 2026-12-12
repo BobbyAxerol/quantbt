@@ -12,6 +12,9 @@ It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,
 and defaults to audit without forced terminal close. The historical examples
 below preserve their original factory/default reproduction contract.
 
+For drawdown, compare the sampling clock to the execution clock. See
+[the short position example and TWAP limits](conditional_execution.md#minute-risk-and-scheduled-entries).
+
 ### First mark and maintenance
 
 For new chronological bracket entries and native multi-TP, the proposed

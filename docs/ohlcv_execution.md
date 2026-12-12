@@ -255,8 +255,13 @@ calendars are rejected before execution. A prepared market requires its
 canonical calendar to be ordered on input.
 
 Keep source eligibility columns through candle preparation. Where supplied,
-`observed`, `tradable` and `is_final` must be true, and `synthetic` must be
-false on executable rows. The strict candle tape, chronological events,
+`observed`, `tradable`, `listed_mask` and `is_final` must be true, and
+`synthetic` must be false on executable rows. A false `listed_mask`
+vetoes even a row marked tradable, including while managing an existing
+position. Preserve this flag as a column for each instrument. A detached
+mask cannot protect a frame that contains invented prices. A true listing
+flag alone does not establish coverage. Validate the expected minute
+calendar and mark any missing observation before preparing the tape. The strict candle tape, chronological events,
 prepared markets and compatibility candle routes reject a flagged row before
 matching. A zero-volume
 observed row is still eligible under its declared execution model. If an

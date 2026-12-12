@@ -92507,3 +92507,12 @@ dùng cùng ELF 0d4eeb40, một worker, 650 giây mỗi roster chính.
 Cleanup tăng trống 433.745.920 byte. Bobby bổ sung kiểm risk,
 missing, TWAP từ alpha hiện có. Q121/Data và OMA/MAC chốt
 [điều kiện và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-22-và-aud-23--kiểm-các-giả-thuyết-từ-alpha).
+
+#### AUD-22 · PASS local có phạm vi, sửa cờ nguồn
+
+[Giả thuyết từ alpha và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-22--kết-quả-kiểm-định-từ-alpha).
+Q121/Data chặn 14 ca nến đệm khi đang giữ lệnh, 189 ca sau
+sửa đạt. MAC/OMA đối soát năm mã gap, BB native và TWAP spot.
+RI giữ drawdown theo mẫu. BB frozen giữ bằng chứng lỗi, loại
+khỏi claim rủi ro, participation và pilot. Cleanup tăng trống
+39.120.896 byte. Chuyển AUD-23, kiểm lại hai vai trò đầy đủ.

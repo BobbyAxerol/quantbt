@@ -40,7 +40,8 @@ def test_padded_wick_cannot_execute_a_resting_order(clock, backend):
 
 
 @pytest.mark.parametrize(("column", "bad"), [
-    ("observed", False), ("tradable", False), ("is_final", False), ("synthetic", True),
+    ("observed", False), ("tradable", False), ("listed_mask", False),
+    ("listed_mask", pd.NA), ("listed_mask", 2), ("is_final", False), ("synthetic", True),
     ("observed", pd.NA), ("is_final", "0"), ("tradable", 2),
 ])
 @pytest.mark.parametrize("prepared", [False, True])
@@ -81,11 +82,12 @@ def test_timestamp_column_cannot_hide_a_conflicting_market_index():
         prepare_market_tape(data=raw, symbols=[SYMBOL], use_funding=False)
 
 
-def test_close_target_does_not_trade_a_declared_synthetic_candle():
-    raw = market().assign(synthetic=[False, False, True, False])
+@pytest.mark.parametrize("column,bad", [("synthetic", True), ("listed_mask", False)])
+def test_close_target_does_not_trade_an_ineligible_candle(column, bad):
+    raw = market().assign(**{column: [not bad, not bad, bad, not bad]})
     endpoint = QuantBTEndpoint.portfolio(initial_capital=1000., use_funding=False)
     targets = pd.DataFrame({SYMBOL: [0., 0., 1., 1.]}, index=INDEX)
-    with pytest.raises(ValueError, match="synthetic.*observed FINAL"):
+    with pytest.raises(ValueError, match=column + ".*observed FINAL"):
         endpoint.backtest(data={SYMBOL: raw}, positions=targets)
     assert endpoint.engine is None and endpoint.result is None
 

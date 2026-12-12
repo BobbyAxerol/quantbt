@@ -1,5 +1,43 @@
 # Conditional orders and portfolio execution assumptions
 
+## Minute risk and scheduled entries
+
+* Use [chronological candles](ohlcv_execution.md) for modeled order
+  priority. Preserve the source flags including `listed_mask` on **every**
+  row, even when the position already has a stop. Reject a gap or use
+  an explicit non-executable interval. Never pad from the first price.
+* `max_drawdown_pct` measures drawdown on the reported equity samples.
+  A short of 200 at 100 on 20,000 equity sees 16,000 at a high of 120
+  before taking profit at 90 under OHLC. If the next sample is 22,000,
+  sampled drawdown can be zero despite a modeled 20% excursion. Under
+  OLHC that high arrives after exit. Measure path risk on ordered marks
+  while inventory is active, including the mark before each close.
+  Candle extrema alone cannot identify a venue's actual worst drawdown.
+* Check `liquidated`, liquidation time, fills and the account adjustment.
+  With the supported chronological full-closeout policy, read
+  `chronological_liquidation_v1` for equity **before** closeout and MM.
+  A zero terminal NAV can follow a signed deficit. It conveys neither
+  the size of the deficit nor the price of an actual closeout.
+* Feed a TWAP child only information available at its own decision.
+  Use a completed history for impact. Do not backfill the beginning
+  of a rolling series from future minutes or post OHLC4 at the Open.
+  Check protection against actual inventory before increasing exposure.
+  An exit must account for pending orders, late fills and cancel receipts.
+  A schedule alone does not attach stop management to independent tasks.
+* In the BB session example, 2% of historical turnover estimates the
+  number of slices. This is **not a participation limit**. If a hard
+  cap is required, supply separately authorized executable quantities
+  per opportunity, with causal availability, shared consumption and
+  a completion audit. In the tested native spot profile each market
+  child reserves at the instrument's upper price bound. This does
+  not guarantee the parent will complete or fund its full remaining size.
+
+Use the BB signal adapter and native account session for execution
+experiments. The frozen standalone alpha's impact and adaptive TWAP
+simulators are historical research controls. In stress tests their
+reported equity floor and constant liquidation flag can hide deficits.
+Do not rely on those modes for pilot risk or capacity claims.
+
 **Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
 qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
 perpetual closeout through static, callback and conditional-portfolio owners.
