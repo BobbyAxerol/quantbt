@@ -113,6 +113,7 @@ def risk_crossing_fraction(
     risk_end: Sequence[Real],
     multipliers: Sequence[Real],
     maintenance_ratios: Sequence[Real],
+    *, quantity_steps: Sequence[Real] | None = None,
 ) -> float | None:
     """First E-MM crossing while inventory is constant and prices are linear.
 
@@ -125,14 +126,23 @@ def risk_crossing_fraction(
     quantity, v = _aligned(positions, valuation_start=valuation_start, valuation_end=valuation_end,
         risk_start=risk_start, risk_end=risk_end, multipliers=multipliers,
         maintenance_ratios=maintenance_ratios)
+    if quantity_steps is not None and len(quantity_steps) != len(quantity):
+        raise ValueError("quantity_steps must align with positions")
     equity_end = equity_start
     mm_start = mm_end = 0.0
     for i, position in enumerate(quantity):
         multiplier = v["multipliers"][i]
         pnl = _checked(position * (v["valuation_end"][i] - v["valuation_start"][i]) * multiplier)
         equity_end = _checked(equity_end + pnl)
-        mm_start = _checked(mm_start + abs(position) * v["risk_start"][i] * multiplier * v["maintenance_ratios"][i])
-        mm_end = _checked(mm_end + abs(position) * v["risk_end"][i] * multiplier * v["maintenance_ratios"][i])
+        step = 0.0 if quantity_steps is None else quantity_steps[i]
+        start = abs(position) * v["risk_start"][i] * multiplier
+        end = abs(position) * v["risk_end"][i] * multiplier
+        if step > 0.0:
+            from .quantity_lattice import grid_notional
+            start = grid_notional(abs(position), step, v["risk_start"][i], multiplier)
+            end = grid_notional(abs(position), step, v["risk_end"][i], multiplier)
+        mm_start = _checked(mm_start + start * v["maintenance_ratios"][i])
+        mm_end = _checked(mm_end + end * v["maintenance_ratios"][i])
     head_start = _checked(equity_start - mm_start)
     head_end = _checked(equity_end - mm_end)
     if head_start <= 0.0:

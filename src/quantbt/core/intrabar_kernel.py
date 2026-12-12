@@ -30,7 +30,7 @@ from .schema import AccountConfig
 from .quantity_lattice import below_grid_minimum, grid_notional
 from .price_offset import offset_price
 from .intrabar_primitives import _tick_value
-from .intrabar_ordered_numba import _snap_protective_touch_numba, ordered_intrabar_boundary_numba
+from .intrabar_ordered_numba import _notional, _snap_protective_touch_numba, _ordered_boundary_impl
 from .quantity_request import requested_quantity_metadata
 
 
@@ -893,7 +893,7 @@ def _engine_intrabar_bracket_v1(
             equity += position * (open_ref - closes[t - 1]) * contract_size
 
         if position != 0.0 and (
-            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio)
+            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio, qty_step if ordered_risk else 0.)
             or (ordered_risk and equity <= 0.0)
         ):
             side = -1 if position > 0.0 else 1
@@ -920,7 +920,7 @@ def _engine_intrabar_bracket_v1(
                 outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
-        if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
+        if ordered_risk and position != 0.0 and equity <= _notional(abs(position), open_ref, contract_size, qty_step)*maintenance_ratio:
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
@@ -1003,8 +1003,10 @@ def _engine_intrabar_bracket_v1(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
-                                             margin_buffer, qty_step if ordered_risk else 0.):
+            marked = admission_equity + side * qty * (open_ref - price) * contract_size
+            if (not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
+                                              margin_buffer, qty_step if ordered_risk else 0.)
+                    or (ordered_risk and marked <= _notional(qty, open_ref, contract_size, qty_step) * maintenance_ratio)):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -1026,11 +1028,11 @@ def _engine_intrabar_bracket_v1(
 
         if position != 0.0:
             if ordered_risk:
-                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = ordered_intrabar_boundary_numba(
+                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = _ordered_boundary_impl(
                     equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
                     active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
                     bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
-                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size)
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size, qty_step)
                 funding_arr[t] += cost
                 if funded:
                     if record_fills:
@@ -1119,8 +1121,8 @@ def _engine_intrabar_bracket_v1(
         avg_arr[t] = avg_entry
         stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
         tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
-        init_margin[t] = abs(position) * close_ref * contract_size / leverage
-        maint_margin[t] = abs(position) * close_ref * contract_size * maintenance_ratio
+        init_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) / leverage
+        maint_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) * maintenance_ratio
 
     if close_on_last_bar and position != 0.0 and not liquidated:
         t = n - 1
@@ -1286,7 +1288,7 @@ def _engine_intrabar_session_bracket_v1(
         protective_exit_on_previous_bar = False
 
         if position != 0.0 and (
-            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio)
+            _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio, qty_step if ordered_risk else 0.)
             or (ordered_risk and equity <= 0.0)
         ):
             side = -1 if position > 0.0 else 1
@@ -1313,7 +1315,7 @@ def _engine_intrabar_session_bracket_v1(
                 outcome_events[t, 0] = fill_count
             flags_arr[t] |= FLAG_FUNDING
 
-        if ordered_risk and position != 0.0 and equity <= abs(position)*open_ref*contract_size*maintenance_ratio:
+        if ordered_risk and position != 0.0 and equity <= _notional(abs(position), open_ref, contract_size, qty_step)*maintenance_ratio:
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
@@ -1417,8 +1419,8 @@ def _engine_intrabar_session_bracket_v1(
                 avg_arr[t] = avg_entry
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
-                init_margin[t] = abs(position) * close_ref * contract_size / leverage
-                maint_margin[t] = abs(position) * close_ref * contract_size * maintenance_ratio
+                init_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) / leverage
+                maint_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) * maintenance_ratio
                 continue
 
             qty = _compile_entry_quantity_numba(
@@ -1448,8 +1450,10 @@ def _engine_intrabar_session_bracket_v1(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
-                                             margin_buffer, qty_step if ordered_risk else 0.):
+            marked = admission_equity + side * qty * (open_ref - price) * contract_size
+            if (not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
+                                              margin_buffer, qty_step if ordered_risk else 0.)
+                    or (ordered_risk and marked <= _notional(qty, open_ref, contract_size, qty_step) * maintenance_ratio)):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -1475,11 +1479,11 @@ def _engine_intrabar_session_bracket_v1(
 
         if position != 0.0:
             if ordered_risk:
-                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = ordered_intrabar_boundary_numba(
+                equity, last_ref, exit_reason, limit, cost, ambiguous, funded = _ordered_boundary_impl(
                     equity, position, last_ref, open_ref, highs[t], lows[t], close_ref, active_stop,
                     active_tp, contract_size, maintenance_ratio, same_bar_policy == SAME_BAR_OHLC_PATH,
                     bar_timestamp_semantics == BAR_TS_CLOSE and funding_mask[t], funding_rates[t],
-                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size)
+                    tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT, tick_size, qty_step)
                 funding_arr[t] += cost
                 if funded:
                     if record_fills:
@@ -1570,8 +1574,8 @@ def _engine_intrabar_session_bracket_v1(
         avg_arr[t] = avg_entry
         stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
         tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
-        init_margin[t] = abs(position) * close_ref * contract_size / leverage
-        maint_margin[t] = abs(position) * close_ref * contract_size * maintenance_ratio
+        init_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) / leverage
+        maint_margin[t] = _notional(abs(position), close_ref, contract_size, qty_step if ordered_risk else 0.) * maintenance_ratio
 
     if close_on_last_bar and position != 0.0 and not liquidated:
         t = n - 1
@@ -1699,8 +1703,8 @@ def _has_initial_margin_numba(equity, qty, price, contract_size, leverage, margi
 
 
 @njit(cache=True, nogil=True)
-def _maintenance_breached_numba(equity, position, price, contract_size, maintenance_ratio):
-    maintenance = abs(position) * price * contract_size * maintenance_ratio
+def _maintenance_breached_numba(equity, position, price, contract_size, maintenance_ratio, step=0.):
+    maintenance = _notional(abs(position), price, contract_size, step) * maintenance_ratio
     return maintenance > 0.0 and equity <= maintenance
 
 

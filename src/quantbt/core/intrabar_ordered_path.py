@@ -20,7 +20,7 @@ class OrderedIntrabarBoundaryV1:
 def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
                              high, low, close, stop, target, contract_size,
                              maintenance_ratio, high_first, close_funding_rate=None,
-                             improve_tp_gap=False, tick_size=0.):
+                             improve_tp_gap=False, tick_size=0., qty_step=0.):
     """Find the first exit, or return the post-settlement closing mark.
 
     The caller still owns actual execution price/fees/position mutations. A bar
@@ -40,7 +40,7 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
 
     def risk(start, end):
         return risk_crossing_fraction(equity, [position], [start], [end], [start],
-            [end], [contract_size], [maintenance_ratio])
+            [end], [contract_size], [maintenance_ratio], quantity_steps=[qty_step])
 
     for segment in range(4):
         end = points[segment+1]

@@ -178,3 +178,40 @@ def test_fok_replacement_margin_changes_only_if_full_volume_is_admitted(runtime,
     assert [(f.order_id, f.price) for f in result.fills] == (
         [("replace", 100.)] if funded else [("rest", 90.)])
     assert result.equity.iloc[-1] == pytest.approx(30. if funded else 31.)
+
+
+@pytest.mark.parametrize("runtime", [*RUNTIMES, "reference", "numba", "rust"])
+@pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("funded", [False, True])
+@pytest.mark.parametrize("qty,step,slip_bps,rate", [
+    (.29, .01, 0, 0.), (.3, .1, 0, 0.), (1., 1., 100, 1/64),
+])
+def test_first_mark_must_survive_maintenance(runtime, side, funded, qty, step, slip_bps, rate):
+    """A flat candle cannot move a funded account into liquidation by changing math."""
+    q = Decimal(str(qty))
+    trade_price = Decimal(100) + Decimal(side * slip_bps) / 100
+    mm = q * 100 / 8
+    fee = trade_price * q * Decimal(rate)
+    required = float(mm + fee + side * q * (trade_price - 100))
+    cash = math.nextafter(required, math.inf) if funded else required
+    config = dict(initial_capital=cash, leverage=10., maintenance_ratio=.125, fee_rate=rate,
+                  slippage_bps=slip_bps, use_funding=False, qty_step=step)
+    data = pd.DataFrame(100., index=CALENDAR, columns=["open", "high", "low", "close", "volume"])
+    if isinstance(runtime, tuple):
+        backend, clock = runtime
+        endpoint = QuantBTEndpoint.event_driven_chronological(
+            chronology=clock(OPENS, "OLHC"), input_mode="orders", backend=backend,
+            profile="audit", **config)
+        entry = OrderCommand(timestamp=CALENDAR[1], symbol=SYMBOL, order_id="mm-edge",
+                             side=OrderSide.BUY if side > 0 else OrderSide.SELL,
+                             order_type=OrderType.MARKET, qty=qty)
+        result = endpoint.simulate(data=data, order_commands=[entry], symbols=[SYMBOL])
+    else:
+        endpoint = QuantBTEndpoint.intrabar_bracket_chronological(path="OLHC", backend=runtime, **config)
+        intent = IntrabarIntentTape.from_arrays(entry_side=[side,0,0,0,0], entry_size=[qty,0,0,0,0])
+        result = endpoint.simulate(data=data, symbols=[SYMBOL], intent=intent)
+    assert len(result.fills) == int(funded)
+    assert result.fees.sum() == (float(fee) if funded else 0.)
+    expected = cash - float(fee) - float(side*q*(trade_price-100)) if funded else cash
+    assert result.equity.iloc[-1] == expected
+    assert expected > float(mm) if funded else expected == required

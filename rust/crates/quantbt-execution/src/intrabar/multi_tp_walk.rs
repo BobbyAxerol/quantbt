@@ -1,6 +1,6 @@
 //! Ordered multi-target exits that post only through IntrabarStateV1.
 
-use quantbt_engine::chronology::risk_crossing_fraction;
+use quantbt_engine::chronology::risk_crossing_fraction_with_steps;
 
 use super::multi_tp::{MultiTpCampaignV1, grid_value};
 use super::*;
@@ -273,7 +273,7 @@ impl IntrabarRequestV1 {
         start: f64,
         end: f64,
     ) -> Result<Option<f64>, String> {
-        risk_crossing_fraction(
+        risk_crossing_fraction_with_steps(
             state.equity,
             &[state.position],
             &[start],
@@ -282,6 +282,7 @@ impl IntrabarRequestV1 {
             &[end],
             &[self.account.contract_size],
             &[self.account.maintenance_ratio],
+            Some(&[self.account.qty_step]),
         )
     }
 
@@ -368,10 +369,7 @@ impl IntrabarRequestV1 {
         let fee = self.fee(qty, price);
         let pre_fill_equity = state.equity;
         let maintenance_margin = if reason == INTRABAR_FILL_LIQUIDATION {
-            state.position.abs()
-                * reference
-                * self.account.contract_size
-                * self.account.maintenance_ratio
+            self.margin_at(state.position, reference).1
         } else {
             0.0
         };

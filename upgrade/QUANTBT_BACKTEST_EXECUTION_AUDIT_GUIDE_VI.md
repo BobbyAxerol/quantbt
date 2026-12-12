@@ -904,3 +904,30 @@ Intrabar còn mở lệnh tại MM. Kiểm lại equity sau phí và mark,
 cả hai hướng, lịch V4/V5 và ordered bracket, rebuild cùng trần
 Rust AUD-19, chạy lại roster BAR1M với 600 giây và kiểm legacy
 trên ELF riêng. Giữ hợp đồng cũ của route không tuần tự.
+
+### AUD-20b · Maintenance tại Open và trên đoạn giá
+
+Q121/OMA chốt nhóm lỗi thứ sáu. Với giá phẳng 100, 0,3 đơn vị
+và MMR 12,5%, mức 3,75 cộng một bước binary64 vẫn thanh lý
+về 0 trên bảy tổ hợp. Admission đã dùng lưới, còn bộ tìm điểm
+chạm MM nhân trực tiếp lượng binary64. Ba backend bracket còn
+nhận vị thế mới tại đúng MM cho cả 0,29 và 0,3.
+[13/28 lỗi trước sửa](../.maturin/backtest-execution-audit-r4/aud-20/receipts/maintenance-counter.xml).
+
+V4/V5 và bracket tính MM trên cùng lưới cho các đầu đoạn.
+Bracket chronological và multi-TP kiểm mark tại Open sau phí
+và trượt giá trước commit. [Quy tắc và cách đọc lại kết quả](../docs/fast_intrabar.md#first-mark-and-maintenance).
+Hai test Rust từng đòi fill không đủ tài trợ đã được cập nhật.
+Giữ ca tranh ưu tiên với stop trên đường giá và ca funding đưa
+equity từ 1.000 xuống 820, MM 900, sau thanh lý còn 640 trước
+điều chỉnh tài khoản. Không thay đổi thứ tự funding.
+
+[Review AUD-20b](../.maturin/backtest-execution-audit-r4/aud-20b/review.json).
+Đạt 28/28 và 228 ca hình học, 1.563 ca margin và intrabar
+gồm 84 ca độc lập cho hai chiều và chi phí, 942 ca BAR1M/L2/portfolio
+sau timeout, 166 pure và 1.258 Rust, Clippy thư viện đạt.
+Các lượt có ca trùng. Ca legacy 0.4.5 chạy riêng ở AUD-20.
+Hai lần đóng gói cuối khác đúng nguồn test Rust và có cùng ELF
+0d4eeb409d36b8c446d1cf132dd4479510a1b471b7eb0c7f7884d8260cb67040.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-20b/cleanup.json)
+tăng trống 650.752.000 byte. Tiếp theo kiểm census trên hai bản cài.

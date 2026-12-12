@@ -49,6 +49,15 @@ fn vector(values: &[f64], length: usize, name: &str, allow_zero: bool) -> Result
     Ok(())
 }
 
+fn risk_notional(qty: f64, price: f64, multiplier: f64, steps: Option<&[f64]>, i: usize) -> f64 {
+    match steps {
+        Some(grid) if grid[i] > 0.0 => {
+            crate::session::owned_execution::grid_notional(qty.abs(), grid[i], price, multiplier)
+        }
+        _ => qty.abs() * price * multiplier,
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn mark_boundary(
     equity: f64,
@@ -59,6 +68,31 @@ pub fn mark_boundary(
     multipliers: &[f64],
     leverages: &[f64],
     maintenance_ratios: &[f64],
+) -> Result<BoundaryAccountV1, String> {
+    mark_boundary_with_steps(
+        equity,
+        positions,
+        previous_valuation_prices,
+        valuation_prices,
+        risk_prices,
+        multipliers,
+        leverages,
+        maintenance_ratios,
+        None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn mark_boundary_with_steps(
+    equity: f64,
+    positions: &[f64],
+    previous_valuation_prices: &[f64],
+    valuation_prices: &[f64],
+    risk_prices: &[f64],
+    multipliers: &[f64],
+    leverages: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
 ) -> Result<BoundaryAccountV1, String> {
     let mut equity = finite(equity, "equity")?;
     let length = quantities(positions)?;
@@ -72,13 +106,22 @@ pub fn mark_boundary(
         vector(values, length, name, false)?;
     }
     vector(maintenance_ratios, length, "maintenance_ratios", true)?;
+    if let Some(steps) = steps {
+        vector(steps, length, "quantity_steps", true)?;
+    }
     let (mut initial, mut maintenance, mut gross) = (0.0, 0.0, 0.0);
     for i in 0..length {
         let pnl = checked(
             positions[i] * (valuation_prices[i] - previous_valuation_prices[i]) * multipliers[i],
         )?;
         equity = checked(equity + pnl)?;
-        let notional = checked(positions[i].abs() * risk_prices[i] * multipliers[i])?;
+        let notional = checked(risk_notional(
+            positions[i],
+            risk_prices[i],
+            multipliers[i],
+            steps,
+            i,
+        ))?;
         gross = checked(gross + notional)?;
         initial = checked(initial + notional / leverages[i])?;
         maintenance = checked(maintenance + notional * maintenance_ratios[i])?;
@@ -137,6 +180,31 @@ pub fn risk_crossing_fraction(
     multipliers: &[f64],
     maintenance_ratios: &[f64],
 ) -> Result<Option<f64>, String> {
+    risk_crossing_fraction_with_steps(
+        equity_start,
+        positions,
+        valuation_start,
+        valuation_end,
+        risk_start,
+        risk_end,
+        multipliers,
+        maintenance_ratios,
+        None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn risk_crossing_fraction_with_steps(
+    equity_start: f64,
+    positions: &[f64],
+    valuation_start: &[f64],
+    valuation_end: &[f64],
+    risk_start: &[f64],
+    risk_end: &[f64],
+    multipliers: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+) -> Result<Option<f64>, String> {
     let equity_start = finite(equity_start, "equity_start")?;
     let length = quantities(positions)?;
     for (values, name) in [
@@ -149,15 +217,22 @@ pub fn risk_crossing_fraction(
         vector(values, length, name, false)?;
     }
     vector(maintenance_ratios, length, "maintenance_ratios", true)?;
+    if let Some(steps) = steps {
+        vector(steps, length, "quantity_steps", true)?;
+    }
     let (mut equity_end, mut mm_start, mut mm_end) = (equity_start, 0.0, 0.0);
     for i in 0..length {
         let pnl = checked(positions[i] * (valuation_end[i] - valuation_start[i]) * multipliers[i])?;
         equity_end = checked(equity_end + pnl)?;
         mm_start = checked(
-            mm_start + positions[i].abs() * risk_start[i] * multipliers[i] * maintenance_ratios[i],
+            mm_start
+                + risk_notional(positions[i], risk_start[i], multipliers[i], steps, i)
+                    * maintenance_ratios[i],
         )?;
         mm_end = checked(
-            mm_end + positions[i].abs() * risk_end[i] * multipliers[i] * maintenance_ratios[i],
+            mm_end
+                + risk_notional(positions[i], risk_end[i], multipliers[i], steps, i)
+                    * maintenance_ratios[i],
         )?;
     }
     let head_start = checked(equity_start - mm_start)?;

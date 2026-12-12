@@ -12,6 +12,24 @@ It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,
 and defaults to audit without forced terminal close. The historical examples
 below preserve their original factory/default reproduction contract.
 
+### First mark and maintenance
+
+For new chronological bracket entries and native multi-TP, the proposed
+fill must pass initial margin and survive the Open mark after fees and
+execution slippage. An account at or below maintenance on that first
+mark rejects the entry before posting its fee. A previously accepted
+position can still liquidate on a later price move, opening gap or
+funding debit. A reversal's closing fill remains committed even if
+the new exposure fails admission.
+
+For example, 0.3 units at 100 with multiplier 1 and a modeled 12.5%
+maintenance ratio require 3.75 maintenance. With leverage 10 and no
+costs, exactly 3.75 rejects the new entry. A representable balance
+strictly above 3.75 survives a flat price path. This synthetic boundary
+deliberately makes maintenance more restrictive than initial margin.
+When comparing older runs, check rejected entries as well as liquidation
+counts. An older build could admit and immediately liquidate this entry.
+
 Optional meta-enabled WFO uses the existing financial endpoint through
 `QuantBTEndpoint.walk_forward(execution_endpoint=financial, target_mode="intrabar", ...)`.
 The [stable typed call and fold-account contract](meta_selection/EXECUTION_WFO.md)

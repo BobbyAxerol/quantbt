@@ -5,8 +5,10 @@ from numba import njit
 from numba.extending import register_jitable
 
 from .intrabar_primitives import _snap_protective_touch
+from .quantity_lattice import grid_notional
 
 
+_grid_notional_numba = register_jitable(grid_notional)
 _snap_protective_touch_numba = register_jitable(_snap_protective_touch)
 
 # Frozen admission codes; importing intrabar_kernel here would create a cycle.
@@ -70,11 +72,18 @@ def _first_passage(start, end, level, above, tick_size):
 
 
 @register_jitable
-def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio):
+def _notional(amount, price, multiplier, step):
+    if step > 0.0:
+        return _grid_notional_numba(amount, step, price, multiplier)
+    return amount * price * multiplier
+
+
+@register_jitable
+def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio, qty_step):
     pnl = _checked(position * (end - start) * contract_size)
     equity_end = _checked(equity + pnl)
-    mm_start = _checked(abs(position) * start * contract_size * maintenance_ratio)
-    mm_end = _checked(abs(position) * end * contract_size * maintenance_ratio)
+    mm_start = _checked(_notional(abs(position), start, contract_size, qty_step) * maintenance_ratio)
+    mm_end = _checked(_notional(abs(position), end, contract_size, qty_step) * maintenance_ratio)
     head_start = _checked(equity - mm_start)
     head_end = _checked(equity_end - mm_end)
     if head_start <= 0.0:
@@ -89,6 +98,20 @@ def ordered_intrabar_boundary_numba(
     equity, position, last_reference, open_price, high, low, close, stop, target,
     contract_size, maintenance_ratio, high_first, has_close_funding,
     close_funding_rate, improve_tp_gap, tick_size=0.,
+):
+    """Scalar geometry for inventory without an instrument lattice."""
+    return _ordered_boundary_impl(
+        equity, position, last_reference, open_price, high, low, close, stop, target,
+        contract_size, maintenance_ratio, high_first, has_close_funding,
+        close_funding_rate, improve_tp_gap, tick_size, 0.,
+    )
+
+
+@register_jitable
+def _ordered_boundary_impl(
+    equity, position, last_reference, open_price, high, low, close, stop, target,
+    contract_size, maintenance_ratio, high_first, has_close_funding,
+    close_funding_rate, improve_tp_gap, tick_size=0., qty_step=0.,
 ):
     """Return (equity, reference, reason, limit, funding, ambiguous, applied).
 
@@ -134,7 +157,7 @@ def ordered_intrabar_boundary_numba(
 
     for segment in range(4):
         end = points[segment + 1]
-        fraction = _risk_fraction(equity, position, current, end, contract_size, maintenance_ratio)
+        fraction = _risk_fraction(equity, position, current, end, contract_size, maintenance_ratio, qty_step)
         reason = REASON_NONE if np.isnan(fraction) else REASON_LIQUIDATION
         if np.isfinite(stop):
             crossed = _first_passage(current, end, stop, side < 0, tick_size)
@@ -165,7 +188,7 @@ def ordered_intrabar_boundary_numba(
             # A close credit cannot rescue arrival insolvency; settlement can
             # still cause insolvency before a protective event at the close.
             if not np.isnan(_risk_fraction(
-                equity, position, current, current, contract_size, maintenance_ratio,
+                equity, position, current, current, contract_size, maintenance_ratio, qty_step,
             )):
                 return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False
             if has_close_funding:
@@ -173,7 +196,7 @@ def ordered_intrabar_boundary_numba(
                 equity = _checked(equity - funding)
             funding_applied = bool(has_close_funding)
             if not np.isnan(_risk_fraction(
-                equity, position, current, current, contract_size, maintenance_ratio,
+                equity, position, current, current, contract_size, maintenance_ratio, qty_step,
             )):
                 return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, funding_applied
             if reason != REASON_NONE:

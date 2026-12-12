@@ -92490,3 +92490,12 @@ tăng trống 850.804.736 byte. Chuyển AUD-20, chưa chứng nhận installed.
 Q121/OMA xử lý 13/28 ca MM sai ở AUD-20b. Giữ log timeout và
 chạy lại BAR1M, native, hồi quy hai vai trò. Cleanup tăng
 50.421.760 byte trống. Giữ CI và public tạm dừng.
+
+#### AUD-20 và AUD-20b · PASS local có phạm vi
+
+[Q121/OMA sửa MM, đối chứng sau sửa và thay đổi oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-20b--maintenance-tại-open-và-trên-đoạn-giá).
+Đạt 1.563 ca margin, 942 BAR1M/L2/portfolio và ca từ chối 0.4.5
+riêng, 166 pure, 1.258 Rust và Clippy. Giữ khác biệt FOK khi
+Nautilus bật consumption và giới hạn mô hình giá. Cleanup
+tăng trống 650.752.000 byte. Chuyển AUD-21, hai bản cài
+dùng cùng ELF 0d4eeb40, một worker, 650 giây mỗi roster chính.

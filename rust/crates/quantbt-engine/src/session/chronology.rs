@@ -1,7 +1,10 @@
 //! Explicit modeled OHLC phases on the existing account and lifecycle owner.
 
 use super::*;
-use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
+use crate::chronology::{
+    first_passage_fraction, mark_boundary, mark_boundary_with_steps,
+    risk_crossing_fraction_with_steps,
+};
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
@@ -1253,7 +1256,7 @@ impl FullSession {
         let prices: Vec<_> = (0..self.market.n_symbols)
             .map(|symbol| self.open(bar, symbol))
             .collect();
-        let row = mark_boundary(
+        let row = mark_boundary_with_steps(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1262,6 +1265,7 @@ impl FullSession {
             &self.contract_sizes,
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
+            self.owned_execution.as_ref().map(|o| o.quantity_steps()),
         )?;
         let liquidated = self.positions.iter().any(|quantity| *quantity != 0.0)
             && row.equity <= row.maintenance_margin;
@@ -1323,7 +1327,7 @@ impl FullSession {
             }
         }
         let risk = if self.positions.iter().any(|quantity| *quantity != 0.0) {
-            risk_crossing_fraction(
+            risk_crossing_fraction_with_steps(
                 self.equity,
                 &self.positions,
                 &state.prices,
@@ -1332,6 +1336,7 @@ impl FullSession {
                 end,
                 &self.contract_sizes,
                 &vec![self.maintenance_ratio; self.market.n_symbols],
+                self.owned_execution.as_ref().map(|o| o.quantity_steps()),
             )?
         } else {
             None

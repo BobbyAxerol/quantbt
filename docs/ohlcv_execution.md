@@ -299,8 +299,11 @@ A 10.099999999 budget leaves zero executable lots after that fill.
 Use the instrument's actual quantity step, multiplier and minimum. On
 these chronological routes a minimum is inclusive. For example, 29 lots
 of 0.01 at 100 with multiplier 1 meet a minimum notional of 29. The
-same grid calculation applies at initial margin admission. Execution
-costs still apply, and a maintenance breach can take priority. The bar
+same grid calculation applies at initial margin admission and the two
+ends of each price segment for maintenance. New exposure must leave
+equity strictly above positive maintenance after costs. This check is
+separate from forced closeout of existing exposure. See the
+[bracket example](fast_intrabar.md#first-mark-and-maintenance). The bar
 budget is an explicit model input. End-of-bar volume cannot establish
 queue position or the executable budget at an earlier decision time.
 

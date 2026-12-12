@@ -373,7 +373,8 @@ def run_intrabar_reference(
             protective_exit_on_previous_bar = False
 
         if position != 0.0 and (
-            _maintenance_breached(equity, position, open_ref, contract_size, account.maintenance_ratio)
+            _maintenance_breached(equity, position, open_ref, contract_size, account.maintenance_ratio,
+                                  qty_step if ordered_risk else 0.)
             or (ordered_risk and equity <= 0.0)
         ):
             side = -1 if position > 0.0 else 1
@@ -406,7 +407,7 @@ def run_intrabar_reference(
             flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
 
         if ordered_risk and position != 0.0 and (
-            equity <= abs(position)*open_ref*contract_size*account.maintenance_ratio
+            equity <= _maintenance(position, open_ref, contract_size, account.maintenance_ratio, qty_step)
         ):
             side = -1 if position > 0 else 1
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
@@ -560,8 +561,11 @@ def run_intrabar_reference(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage,
-                                       account.margin_buffer, qty_step if ordered_risk else 0.):
+            marked = admission_equity + side * qty * (open_ref - price) * contract_size
+            if (not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage,
+                                        account.margin_buffer, qty_step if ordered_risk else 0.)
+                    or (ordered_risk and marked <= _maintenance(qty, open_ref, contract_size,
+                                                               account.maintenance_ratio, qty_step))):
                 flags_arr[t] |= int(IntrabarEventFlag.REJECTED)
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -595,7 +599,7 @@ def run_intrabar_reference(
                 high_first=contract.same_bar_policy is IntrabarSameBarPolicy.OHLC_PATH,
                 close_funding_rate=(float(funding_rates[t]) if not funding_at_open and funding_mask[t] else None),
                 improve_tp_gap=contract.take_profit_gap_policy is TakeProfitGapPolicy.OPEN_PRICE_IMPROVEMENT,
-                tick_size=tick_size)
+                tick_size=tick_size, qty_step=qty_step)
             equity, last_ref = boundary.equity, boundary.reference
             if boundary.ambiguous:
                 flags_arr[t] |= int(IntrabarEventFlag.AMBIGUOUS)
@@ -818,8 +822,14 @@ def _has_initial_margin(equity: float, qty: float, price: float, contract_size: 
     return bool(equity >= required * (1.0 + margin_buffer))
 
 
-def _maintenance_breached(equity: float, position: float, price: float, contract_size: float, maintenance_ratio: float) -> bool:
-    maintenance = abs(position) * price * contract_size * maintenance_ratio
+def _maintenance(position, price, multiplier, rate, step):
+    notional = (grid_notional(abs(position), step, price, multiplier) if step > 0.
+                else abs(position) * price * multiplier)
+    return notional * rate
+
+
+def _maintenance_breached(equity, position, price, contract_size, maintenance_ratio, step=0.):
+    maintenance = _maintenance(position, price, contract_size, maintenance_ratio, step)
     return bool(maintenance > 0.0 and equity <= maintenance)
 
 

@@ -981,7 +981,17 @@ impl IntrabarRequestV1 {
                     .then(|| self.fee(qty, price));
                 let fee_admitted = proposed_entry_fee
                     .is_none_or(|fee| self.has_initial_margin(state.equity - fee, qty, price));
-                if qty <= 0.0 || !self.has_initial_margin(state.equity, qty, price) || !fee_admitted
+                // A new entry must survive its first mark before any fill or fee posts.
+                let fails_maintenance = (ordered_risk || self.multi_tp.is_some()) && qty > 0.0 && {
+                    let marked = state.equity
+                        - proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price))
+                        + f64::from(side) * qty * (open_ref - price) * self.account.contract_size;
+                    marked <= self.margin_at(qty, open_ref).1
+                };
+                if qty <= 0.0
+                    || !self.has_initial_margin(state.equity, qty, price)
+                    || !fee_admitted
+                    || fails_maintenance
                 {
                     flags |= INTRABAR_FLAG_REJECTED;
                     result.rejected_count += 1;
