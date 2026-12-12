@@ -92626,3 +92626,15 @@ joint stress BAR1M hai account một market cùng FX đã nhận. Giữ
 giới hạn quyền động, G4/G5, venue và FOK. Đã kiểm lại năm nhánh
 trước commit. Thu hồi 741.085.184 byte. AUD-31 chạy lại hai vai trò
 trên cùng SHA/tree, giữ CI và phát hành dừng.
+
+#### AUD-31 · PASS_LOCAL_SCOPED
+
+[Ứng viên, hash và JUnit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-31--pass_local_scoped).
+`b652fcf775f62c34ca760fab412eda2eba9f46d9` tree
+`d4550fe6729bb1ada579d0250cc9331a260fe776` đạt 4.064 ca phân biệt
+mỗi vai trò, 51/51 method, 7 engine và 18 workload. Hai wheel
+đồng nhất và cùng ELF. Thu hồi thêm 434.429.952 byte. MAC bcf5a33
+chỉ giao ở mục giữ release trong unified plan. Không nhập lại
+receipt cũ để thay bằng chứng ứng viên. Giữ nợ AUD-30 theo claim.
+Maintainer giữ CI và phát hành dừng. Bàn giao sau kiểm chỉ đổi
+hai tài liệu, không thay runtime hoặc artifact.

@@ -1324,3 +1324,30 @@ giữ 406 tệp, thu hồi thực đo 741.085.184 byte.
 Rollback dùng lại cặp core/native AUD-29 và profile cũ, giữ nguyên
 artifact đã ghim. Không gửi profile mới cho ELF cũ. Giữ chứng cứ thử
 lỗi và cài lại môi trường khi chạy tiếp.
+
+### AUD-31 · PASS_LOCAL_SCOPED
+
+[Hồ sơ cài đặt](../.maturin/backtest-execution-audit-r8/aud-31/review.json)
+trên source `b652fcf775f62c34ca760fab412eda2eba9f46d9`,
+tree `d4550fe6729bb1ada579d0250cc9331a260fe776`.
+Wheel trực tiếp và wheel từ sdist cùng SHA-256
+`b4e22862c02b0e033d3bf8e6f522ce94ce7f25b5ca88e239edd6931ef2e929e1`.
+Đã đối chiếu import, 895 tệp và ELF
+`1dcedfdb3d0079ef962e65c3901336330d9d9436d9bac39a8093a8bae1c8a1ed`.
+Bản local vẫn dùng tên 1.4.0/0.4.6. Không suy hỗ trợ từ số phiên bản.
+Kiểm `bar1m_joint_hedge_margin_v1` trên cặp đã ghim. Quyết định
+version mới và xuất bản thuộc maintainer khi mở lại release.
+
+| Vai trò CPython 3.12.13 | Chính | Biến thể | WFO | Ca phân biệt |
+|---|---:|---:|---:|---:|
+| [Wheel](../.maturin/backtest-execution-audit-r8/aud-31/receipts/direct.xml) | 3.977 | 70 | 20 | 4.064 |
+| [Từ sdist](../.maturin/backtest-execution-audit-r8/aud-31/receipts/rebuilt.xml) | 3.977 | 70 | 20 | 4.064 |
+
+Trùng roster từng suite, không bỏ ca. [Census](../.maturin/backtest-execution-audit-r8/aud-31/receipts/verified-census.json)
+ghi nhận 51/51 method, 7 engine tương thích và 18 workload native.
+Ví dụ endpoint chạy với cảnh báo retired nâng thành lỗi. Fixture
+stat-arb Phase H về atomic admission thiếu High/Low, chỉ kiểm close
+fallback. Không dùng nó làm bằng chứng wick hoặc thanh lý nội nến.
+Giữ phạm vi AUD-30 và giới hạn FOK, BB, TS. [Cleanup](../.maturin/backtest-execution-audit-r8/aud-31/cleanup.json)
+giữ 71 tệp, tăng 434.429.952 byte trống. Phải cài lại khi chạy tiếp.
+Không chạy hosted CI, push hay phát hành.
