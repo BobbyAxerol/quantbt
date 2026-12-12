@@ -397,3 +397,41 @@ và **1.188 inode**, giữ **495 tệp** có hash. AUD-08 tiếp
 tục kiểm đường giá và thứ tự matching ở sát điểm kích hoạt
 lệnh và maintenance.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/cleanup.json).
+
+### AUD-08 · Ngưỡng stop, gap và vòng đời qua nến
+
+**128/128** ca mới trên V4/V5 Python/Rust. Oracle Decimal đặt
+maintenance tại **90** cho Long và **110** cho Short, rồi thử
+stop ở hai phía ngưỡng, đúng ngưỡng và gap ở Open. Với Long,
+stop **90,01** thoát tại trigger và NAV còn **17,91999** sau
+phí. Stop đúng **90** gặp thanh lý trước theo contract. Hai
+đường OHLC/OLHC cho cùng kết quả trong các ca một mức stop.
+
+Stop-limit kích hoạt ở nến trước, rồi dùng giá tốt hơn tại
+Open hoặc giá chạm limit ở nến sau. IOC/FOK kết thúc khi lần
+kích hoạt chưa có giá eligible. GTD đúng mốc Open hết hạn
+trước cơ hội khớp. GTD ở Close có thể khớp khi cơ hội đã đến
+tại Open. Lượt đầu dùng nhầm tên journal trong fixture, đã
+giữ log rồi chạy lại cả **48** ca stop-limit.
+[JUnit ngưỡng và lifecycle](../.maturin/backtest-execution-audit-r2/aud-08-matching/receipts/path-qualified.xml)
+· [Oracle Decimal](../.maturin/backtest-execution-audit-r2/aud-08-matching/test_path_boundaries.py).
+
+**315/315** hồi quy BAR1M, các ca OCO/bracket, amend/cancel,
+reserve, depth, chase và TIF. Replay event-driven trên
+NautilusTrader 1.230.0 có **11** ca cùng kết quả kinh tế. Ba
+ca mới đổi sang phía sell, kiểm IOC, FOK và post-only với
+lệnh đối chứng **2 @101 và 3 @100**. Còn bốn khác biệt đã
+ghim về FOK hụt, tie cancel và bổ sung depth từ snapshot.
+[So ledger theo từng ca L2](../.maturin/backtest-execution-audit-r2/aud-08-matching/receipts/event-differential.json)
+· [Quy tắc TIF OKX](https://www.okx.com/en-gb/help/x-basic-order-types)
+· [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
+
+**Exit AUD-08 `PASS_LOCAL_SCOPED`.** Q121/OMA không xác nhận
+lỗi runtime mới trong ma trận này. Phạm vi gồm đường giá đã
+khai báo và các case L2 có cùng semantics. AUD-09 nối các
+đối chứng sang cash, phí, funding theo side và restore. Một
+worker, 3 CPU/8 GiB, trần 512 MiB tăng thêm, dự phòng 5 GiB
+và 100.000 inode. Thu hồi **48.988.160 byte** và **1.012 inode**,
+giữ **29 tệp**.
+[Biên nhận](../.maturin/backtest-execution-audit-r2/aud-08-matching/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-08-matching/cleanup.json).

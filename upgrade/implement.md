@@ -92231,3 +92231,23 @@ maintenance so với stop, gap và hành vi working order qua
 phần đường giá còn lại của nến. Fixture market sau sửa vẫn
 đi qua cả Python và Rust. Phần cài lại từ artifact cuối
 theo AUD-12.
+
+#### AUD-08 · Exit matching
+
+Q121/OMA chốt `PASS_LOCAL_SCOPED` trên nền `8a4359f`.
+**128/128** oracle V4/V5 Python/Rust cho stop trước, đúng
+và sau maintenance, mở phiên qua gap, cùng stop-limit/GTD
+qua nến kế tiếp. **315/315** ca lifecycle và BAR1M đạt.
+Nautilus L2 đạt **11** ca kinh tế chung, gồm ba replay mới
+phía sell, và tái hiện **4** khác biệt chính sách đã ghi.
+Giữ lượt lỗi tên journal trong fixture trước khi kiểm lại.
+Không có lỗi runtime xác nhận mới tại AUD-08.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-08--ngưỡng-stop-gap-và-vòng-đời-qua-nến)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-08-matching/review.json).
+
+Ngân sách một worker, 3 CPU/8 GiB, 512 MiB tăng thêm và
+dự phòng 5 GiB/100.000 inode. Thu hồi **48.988.160 byte**
+và **1.012 inode**. AUD-09 kiểm tiếp sign và lượng tử tiền,
+fixing/receipt theo side, pending reserve và restore đúng
+owner.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-08-matching/cleanup.json).
