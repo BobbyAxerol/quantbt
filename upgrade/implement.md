@@ -92895,3 +92895,11 @@ funding theo gross riêng. Giữ giới hạn rebase, không có parity venue.
 [598/598 trên source](../.maturin/backtest-execution-audit-r19/aud-52/review.json),
 Rust 1.249 và 12 đối chứng. Cleanup tăng 681.091.072 byte trống.
 AUD-53 ghim native mới và kiểm hai bản cài core đã xác minh hash.
+
+**AUD-53 PASS_LOCAL_SCOPED.** [Nghiệm thu hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-53--hai-bản-cài-vòng-19)
+trên `475345eb8dd0adf76a935f61437d89ec4e14afaa`, tree
+`8cbcfed3d645a5bd03c572b0e2bd38e617f1cd99`. Hai wheel core b477733
+và native mới e956e4364203, [598/598 mỗi vai trò](../.maturin/backtest-execution-audit-r19/aud-53/review.json).
+Kiểm RECORD và 897 file package, 5 method thực gọi.
+[Cleanup](../.maturin/backtest-execution-audit-r19/aud-53/cleanup.json)
+tăng 94.838.784 byte trống. Giữ nợ theo AUD-52. CI và phát hành tạm dừng.
