@@ -92821,3 +92821,10 @@ ELF b5ea9f64 đạt 203 mới, 1.402 hồi quy, 7 đối chứng âm, 2 checkpoi
 và 1.260 ca Rust. Cleanup tăng 721.182.720 byte trống. Không thay
 đổi default hay giả định queue. AUD-47 dùng lại đúng 34 module
 của ELF cuối. Còn giới hạn binary64 và chi phí quét danh mục.
+
+**AUD-47 PASS_LOCAL_SCOPED** trên aeaa715, tree 72fa7b9.
+[Biên nhận hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-47--đối-chiếu-hai-bản-cài)
+xác nhận 1.605/1.605 mỗi vai trò, cùng ID, ELF b5ea9f64,
+897 tệp khớp source và 930 ca ghi nhận lời gọi trùng nhau.
+Cleanup tăng 397.508.608 byte trống. Đóng vòng 16 local theo
+giới hạn AUD-46. CI và phát hành vẫn tạm dừng theo yêu cầu.

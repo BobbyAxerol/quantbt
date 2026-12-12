@@ -1959,3 +1959,22 @@ OMA và MAC chỉ xác nhận các profile đã kiểm, ngắt theo callback
 hoặc bar hợp lệ. Thứ tự nội bộ giao dịch nguyên tử và queue sàn
 thực không nằm trong phép thử. RI chỉ dùng kết quả theo phiên bản.
 AUD-47 đã duyệt, cần xác minh artifact trên commit runtime.
+
+### AUD-47 · Đối chiếu hai bản cài
+
+**PASS_LOCAL_SCOPED** trên aeaa715cad6c086c48644ec20e8883342831a3d3,
+tree 72fa7b9b40a53ca28d3f93f9efcd1d09b2fe39a8.
+[Biên nhận](../.maturin/backtest-execution-audit-r16/aud-47/review.json)
+ghi hai wheel core 1.4.0 giống nhau từng byte, SHA-256 849a4f9c…,
+native 0.4.6 dùng cùng ELF b5ea9f64…, import đúng thư mục cài.
+897 tệp package khớp source. [Wheel trực tiếp](../.maturin/backtest-execution-audit-r16/aud-47/receipts/direct.xml)
+và [wheel dựng từ sdist](../.maturin/backtest-execution-audit-r16/aud-47/receipts/rebuilt.xml)
+đạt cùng 1.605 ID, gồm 203 ca mới và 1.402 hồi quy trên
+[34 module](../.maturin/backtest-execution-audit-r16/aud-47/receipts/roster.txt).
+Hai cảnh báo retired cho OHLC unordered. Lời gọi qua điểm đo khớp
+trên 930 ca. Có kiểm khai báo 51 method, 18 workload. Một số
+kiểm thử thuần nạp thẳng file nguồn để cô lập phép tính.
+[Cleanup](../.maturin/backtest-execution-audit-r16/aud-47/cleanup.json)
+tăng 397.508.608 byte trống, giữ 37 tệp và kiểm lại hash.
+Cần cài mới để chạy lại. Đóng vòng theo giới hạn AUD-46.
+Không mở CI, publish hay chứng nhận parity venue.
