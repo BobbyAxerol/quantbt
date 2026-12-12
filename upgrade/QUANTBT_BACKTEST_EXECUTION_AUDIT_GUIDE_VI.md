@@ -1163,3 +1163,44 @@ reduce thủ công và maintenance theo book, phân bổ theo native profile
 đã hỗ trợ. Không gộp các profile thành claim venue đầy đủ.
 [Cleanup](../.maturin/backtest-execution-audit-r6/aud-26/cleanup.json)
 tăng trống 47.312.896 byte, bảo toàn 75 tệp.
+
+### AUD-27 · Hai bản cài và kết luận vòng 6
+
+Ứng viên `da6e69c110f65181758d2bf3250af1682749236b`, tree
+`0e264fff6acd23250d67bab136be508581cd8326`. Local Linux CPython 3.12.13,
+core 1.4.0 và native 0.4.6. Wheel trực tiếp và từ sdist trùng SHA-256
+`15f2609e431d53c2559e823bc6f6fa99e846b4de4788c4bece9f0e70336323a4`,
+đối chiếu 894 thành viên mỗi bản. ELF
+`0d4eeb409d36b8c446d1cf132dd4479510a1b471b7eb0c7f7884d8260cb67040`
+được kế thừa sau kiểm hash nguồn native và điều kiện build.
+
+| Đối chứng | Wheel trực tiếp | Từ sdist |
+|---|---:|---:|
+| [Danh sách chính](../.maturin/backtest-execution-audit-r6/aud-27/receipts/roster.txt) | 3.365 | 3.365 |
+| Cấu hình endpoint | 70 | 70 |
+| WFO một luồng | 20 | 20 |
+| [Ngắt và restore khi có hai bracket](../.maturin/backtest-execution-audit-r6/aud-27/extra/test_bracket_resume.py) | 16 | 16 |
+| Tổng sau loại ba tên trùng | 3.468 | 3.468 |
+
+[Biên nhận artifact và ba bộ chính](../.maturin/backtest-execution-audit-r6/aud-27/review.json)
+· [Đối chiếu cả bốn bộ, import và ELF](../.maturin/backtest-execution-audit-r6/aud-27/receipts/checked-extra.json)
+· [Census chi tiết](../.maturin/backtest-execution-audit-r6/aud-27/receipts/verified-census.json).
+Toàn bộ JUnit của hai vai trò không có failure, error hoặc skip.
+Restore tại t8, t18, t24, t27 cho hai chế độ feedback và hai quy tắc OCO
+giữ nguyên từng receipt, vị thế đã nhận và số dư cuối. Kiểm 51/51 method
+public, 7 engine tương thích và 18 workload native. Hai workload preflight
+portfolio và package xác nhận từ chối V3. Việc một method đã chạy
+không chứng nhận mọi tổ hợp tham số của method đó.
+
+Cảnh báo còn hiệu lực trên cả hai wheel. Tránh suy ra thứ tự khi dùng
+OHLC unordered. DCA tĩnh có thể còn safety order sau khi thoát.
+Portfolio vectorized có thể nhận từng mã theo thứ tự. Nên dùng
+native_portfolio khi cần admission cho lần tái cân bằng. Close fallback
+khi thiếu high/low không chứng nhận thanh lý nội bar. Chưa thấy sai
+lệch QuantBT chưa xử lý trong ma trận này. Sáu khác biệt đối chứng L2,
+phạm vi từng profile và điều kiện dữ liệu G4/G5 giữ như AUD-26.
+
+[Cleanup](../.maturin/backtest-execution-audit-r6/aud-27/cleanup.json)
+tăng trống 434.196.480 byte, giữ 82 tệp. Cả vòng tăng trống 481.509.376
+byte qua hai lần cleanup. Muốn chạy lại cần cài mới từ artifact đã giữ.
+Không CI, push, tag hoặc phát hành.

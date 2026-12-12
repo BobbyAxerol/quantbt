@@ -92572,3 +92572,15 @@ restore. OMA/Q121 giữ khớp lệnh và tài khoản. 416 ca đạt, giữ 6 s
 khác Nautilus FOK phục vụ đối chứng. Alpha/TS giữ G4 đủ kỳ và G5
 quan sát thực. Thu hồi scratch 47.312.896 byte theo chênh lệch đĩa.
 AUD-27 kiểm hai vai trò trên commit này. Không CI hoặc public.
+
+#### AUD-27 · PASS_LOCAL_SCOPED, đóng vòng 6
+
+[SHA, tree, hash và sổ giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-27--hai-bản-cài-và-kết-luận-vòng-6).
+Ứng viên da6e69c, tree 0e264ff. Mỗi vai trò 3.468 ca riêng đạt,
+0 skip, gồm 16 restore với hai bracket. 51 method, 7 engine,
+18 workload gồm 2 xác nhận từ chối V3. Q121/OMA giữ matcher
+và ledger, MAC giữ quyền cấp lệnh và phân bổ, RI dùng clock receipt.
+Đối chiếu G4/G5 đủ cho mô phỏng đã nêu. Replay BB đủ kỳ và tự
+khớp paper/live giữ giới hạn dữ liệu. Cleanup AUD-27 tăng trống
+434.196.480 byte. Chỉ cập nhật tài liệu sau SHA ứng viên.
+CI và phát hành tiếp tục tạm dừng.
