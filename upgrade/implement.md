@@ -92349,3 +92349,23 @@ byte** và **16.715 inode**, giữ **81** tệp cùng hash. Ghim
 parity venue và cutoff bên sinh intent. Hosted CI và phát
 hành tiếp tục tạm dừng.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-12-installed/cleanup.json).
+
+### Vòng ba · Goal `quantbt-backtest-execution-audit-round-3`
+
+Goal đã duyệt từ `a91a51d060844530cbb421bbfa63c68bf0b77a8c`.
+Thực hiện AUD-13 clock/direct/prepared, AUD-14 matching,
+AUD-15 ledger và restore, AUD-16 các sản phẩm, AUD-17 WFO
+và đọc lại kết quả, AUD-18 nghiệm thu cài mới và đối chiếu
+census. Sau mỗi lỗi tái hiện, sửa đúng owner, kiểm lại route
+liên quan và bổ sung phản chứng độc lập. Phạm vi giữ đúng
+những contract và profile đã công bố.
+[Scope, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-ba--2026-12-12).
+
+AUD-13 bắt đầu với alias clock giữa các chủ thể chuẩn hóa,
+index vị trí, trường High/Low/Close truyền riêng và điều
+kiện nguồn trước chuẩn bị. Đối chiếu Q121, RI, OMA, MAC
+và NEXT-07 tại checkpoint đã ghi trong guide. Dùng một
+worker 3 CPU và 8 GiB trong `primus-build`, ngân sách 512
+MiB, dự phòng 5 GiB/100.000 inode. Thử trên source và đúng
+ELF đã ghim, giữ trước/sau cùng cleanup. Hosted CI và phát
+hành tiếp tục tạm dừng.

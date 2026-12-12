@@ -594,3 +594,39 @@ log, fixture, JUnit và năm manifest phase trước. Tổng cả
 sáu phase tăng **688.263.168 byte** đĩa trống quan sát được.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-12-installed/cleanup.json)
 · [Manifest giữ lại](../.maturin/backtest-execution-audit-r2/aud-12-installed/retained.sha256).
+
+## Vòng phản chứng thứ ba · 2026-12-12
+
+Goal `quantbt-backtest-execution-audit-round-3` bắt đầu từ
+`a91a51d060844530cbb421bbfa63c68bf0b77a8c`, tree
+`7cff0e115b1c9d63a0621dafd349a3aa596dbb6e`, trên
+`feat/causal-execution-conformance`. Ghim core và native
+đã qua AUD-12 để tái hiện lỗi trước sửa. Đối chiếu bằng
+phản chứng khác dữ liệu vòng hai và giữ số tiền, vị thế,
+ID, clock cùng dấu vết trước/sau. Kế thừa từng hàng khi
+source, hợp đồng, đầu vào và artifact còn khớp.
+[Biên nhận nền](../.maturin/backtest-execution-audit-r2/aud-12-installed/review.json)
+· [Census nền](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/verified-census.json).
+
+| Phase | Owner và phạm vi | Điều kiện đóng |
+|---|---|---|
+| AUD-13 | Q121/OMA, row clock, alias, exact/as-of, cờ nến và direct/prepared. Thay cách biểu diễn từng field và cố ý mâu thuẫn hai nguồn clock. | Input hợp lệ giữ đúng thời điểm và giá. Ca mâu thuẫn từ chối trước matching. Bản sửa vòng hai còn giữ causal prefix. |
+| AUD-14 | Q121/OMA, ưu tiên và order lifecycle V4/V5, BAR1M và venue/book ở phần semantics chung. Đối chứng long/short, nhiều lệnh, capacity, stop, parent/sibling và sửa/hủy. | Đối chiếu lượng khớp, giá, phí, lệnh dư và trạng thái tại đúng clock. Chạy lại ca lân cận và so Nautilus/OKX trong phạm vi chung. |
+| AUD-15 | Q121/OMA/RI, funding, phí, margin, cash, FX, ghi sổ và nhận receipt qua restore. | Oracle số độc lập, replay cắt trước và sau mốc receipt, warm/cold giữ đúng thứ tự và khoản đã ghi. |
+| AUD-16 | Q121/MAC/OMA, strategy, sizing, portfolio, package, arbitrage và options. | Thay multiplier/lot, đổi thứ tự mã và thử lỗi một chân, đối chiếu actual fills, cash, NAV và rollback. |
+| AUD-17 | Q121/RI, WFO và readback. Đổi giá ngoài cutoff hoặc hàng ngoài lịch, kiểm cả scorer prepared/trực tiếp và quyền đọc archive. | Cùng economics với input tương đương và cùng clock cho scorer/replay. Core và ELF đúng nguồn, báo cáo giữ chính xác ID và giá trị. |
+| AUD-18 | Q121/OMA/RI/MAC, đối chiếu toàn census và cài mới. | Từng API, engine, workload có ca local hoặc từ chối theo hợp đồng. Ghim hai vai trò wheel, ghi nợ có điều kiện, thu hồi scratch và commit. |
+
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và NEXT-07
+`d05872d` đã nằm trong lịch sử ứng viên. MAC `bcf5a33`
+giao tại unified plan từ nền chung `c4e5169`. Sửa tại
+owner hiện hữu, rồi chạy lại các caller và nhóm đọc kết
+quả. Một worker qua `primus-build`, trần 3 CPU và 8 GiB.
+Mỗi phase có inventory và dự phòng 5 GiB/100.000 inode.
+Ngân sách ban đầu 512 MiB scratch cho từng phase probe,
+1 GiB cho đóng gói hai vai trò. Giữ log lỗi, SHA và artifact.
+Hosted CI và phát hành tiếp tục tạm dừng.
+[Giao thức bàn giao](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+· [Quy tắc OKX cho lệnh limit](https://www.okx.com/en-us/help/x-basic-order-types)
+· [OKX funding](https://www.okx.com/en-us/help/perps-funding-fee-mechanism)
+· [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/).
