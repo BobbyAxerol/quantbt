@@ -1285,3 +1285,42 @@ giữ 96 tệp, thu hồi thực đo 434.302.976 byte. Cần cài mới để ch
 Kiểm hash tài liệu cũ với checkout ứng viên và tài liệu cập nhật với
 supplemental.json. Giữ điều kiện dữ liệu và quyền giảm vị thế AUD-28.
 Không chạy CI, push hay phát hành.
+
+## Vòng 8 · Kiểm bất biến kinh tế
+
+Bobby duyệt trên 4ee9527. AUD-30 kiểm tại nguồn, AUD-31 kiểm
+wheel trực tiếp và wheel từ sdist. Mỗi pha một worker primus-build
+3 CPU và 8 GiB RAM, tăng tối đa 6 GiB rồi 1 GiB, dự phòng 5 GiB
+và 100.000 inode. Thu hồi đúng scratch bị ignore đã kiểm sau khi
+khóa SHA. Giữ log lỗi, trace, JUnit, artifact và hồ sơ nguồn.
+
+Q121 kiểm prefix khi đổi tương lai, chuỗi lệnh nhiều trạng thái,
+đường giá hữu hạn cùng OHLC, lỗi chủ động cài vào bản thử, đối chiếu
+Python/Rust, Nautilus và oracle số nguyên, checkpoint từng biên
+event và tái dựng ledger. OMA kiểm maintenance, joint stress BAR1M
+và sáu khác biệt FOK. MAC kiểm quyền động theo fill và bảo vệ
+bracket cùng mã, RI kiểm receipt. Đối chiếu nguồn BB và TS.
+Exit từng phần cần chỉ rõ ca bị chặn, sai khác thực, ca sửa và
+giới hạn dữ liệu. Không nâng parity từ kết quả dùng chung fill.
+Không đổi mặc định, không CI, phát hành hoặc giao dịch thật.
+
+### AUD-30 · PASS_LOCAL_SCOPED
+
+[Biên nhận](../.maturin/backtest-execution-audit-r8/aud-30/review.json)
+và [JUnit](../.maturin/backtest-execution-audit-r8/aud-30/receipts/final.xml).
+301 ca Python trên source và native8b, 1.076 engine, 170 execution,
+12 control chạy riêng, Clippy hai thư viện. Không cộng lại các lượt
+định vị lỗi. [Cleanup](../.maturin/backtest-execution-audit-r8/aud-30/cleanup.json)
+giữ 406 tệp, thu hồi thực đo 741.085.184 byte.
+
+| Trách nhiệm | Oracle và kết quả | Biên sử dụng |
+|---|---|---|
+| Q121 chronology | [16 đường unit tick](../tests/q12116/test_path_and_receipt_oracles.py) đủ 10 bước với cùng O/H/L/C, 128 replay hai chiều Python/Rust V4/V5. Sau entry có 15 đường SL và một TP trên mỗi cấu hình. Đối chiếu thời điểm, giá, phí, OCO và NAV | Không suy xác suất hoặc biên PnL từ nến |
+| MAC/RI | [35 chuỗi có seed](../tests/q12116/test_owner_receipt_rights.py), STP, partial, amend tổng, cancel và thay depth tương lai. Fill tại 6 nhận 9 chỉ cấp quyền từ sau 9. Mỗi lệnh giữ tổng lớn nhất qua các revision | `received_fills_v1` tùy chọn, chặn kết quả replay sai trước readback. Không cấp quyền live, tái cấp sau cancel hay kết hợp quyền động với mandate và bracket |
+| Q121/OMA | [Bốn mutant](../tests/q12116/test_economic_mutants.py) đều bị bắt sau đối chứng sạch. Đảo ưu tiên liquidation, đảo dấu funding, xóa phí và dùng quyền trước cutoff. Cold restore tại 32 biên trailing và 20 mốc funding/cancel. Dựng lại từng posting ví, reserve và vị thế ra NAV 1.726 | Mutant Python cô lập, chưa đại diện toàn bộ Rust. L2 giữ sáu khác biệt Nautilus đã ghi ở AUD-26 |
+| OMA | [Joint BAR1M](../tests/q12116/test_bar1m_joint_margin.py) hai account hedge, một linear market, unit collateral, stress mark, FX V2. Phát hiện trong bản thử đầu khi FX đổi 1→2, stress cũ khiến SELL bị từ chối sau hủy bảo vệ. Native8b dùng cùng FX tại cursor. IOC 2 @83, NAV 44, MM 15. Hồi phục thì không IOC. Khớp cả hai feedback sau restore | Chặn FX shock và haircut. Không suy công thức riêng của sàn. Thanh lý chung chỉ chồng bracket khi agenda BAR1M thu hồi bảo vệ trước IOC. Chia lot theo tồn thực, phí và realized theo lot đã giao |
+| Data/TS | [HMD](../.maturin/backtest-execution-audit-r8/aud-30/receipts/hmd-rebind.json) manifest mới, 25.766 dòng funding giữ nguyên, năm mã chưa có mark 1m. Đúng hash 83 đầu vào alpha và 17 tệp G97 gồm manifest | Replay BB đầy đủ và parity tự khớp cần dữ liệu tương ứng. Không thay thế bằng close hoặc dùng fills chung để xác nhận |
+
+Rollback dùng lại cặp core/native AUD-29 và profile cũ, giữ nguyên
+artifact đã ghim. Không gửi profile mới cho ELF cũ. Giữ chứng cứ thử
+lỗi và cài lại môi trường khi chạy tiếp.

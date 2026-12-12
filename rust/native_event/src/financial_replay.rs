@@ -232,11 +232,23 @@ pub(crate) fn lower_request(
                         && a.scenarios.len() == b.scenarios.len()
                         && a.scenarios.iter().zip(&b.scenarios).all(|(x, y)| {
                             let mut x = x.clone();
+                            if x.frame.as_of != a.frame.as_of
+                                || (modeled
+                                    && (x.frame.fx_to_reporting != a.frame.fx_to_reporting
+                                        || y.frame.fx_to_reporting != b.frame.fx_to_reporting
+                                        || x.collateral_factors.iter().any(|value| *value != 1.0)))
+                            {
+                                return false;
+                            }
                             x.frame.as_of = y.frame.as_of;
                             x == *y && y.frame.as_of == b.frame.as_of
                         })
                 });
-                if modeled || !committed_stream_risk || !matches || audit.is_none() {
+                if (modeled && (cross_market || accounts.len() != 2))
+                    || !committed_stream_risk
+                    || !matches
+                    || audit.is_none()
+                {
                     return Err(PyValueError::new_err(
                         "UNSUPPORTED_FINANCIAL_HEDGE: joint hedge requires identical scenario pools and committed risk",
                     ));

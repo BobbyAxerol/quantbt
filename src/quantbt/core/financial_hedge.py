@@ -9,6 +9,7 @@ from .financial_replay import FinancialOperation
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+BAR_JOINT_CAPABILITY = "bar1m_joint_hedge_margin_v1"
 JOINT_HEDGE_CAPABILITY = "financial_joint_hedge_margin_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
 COIN_M_HEDGE_CAPABILITY = "financial_binance_coin_m_hedge_v1"
@@ -270,8 +271,12 @@ def required_capabilities(financial) -> tuple[str, ...]:
 
         stress = uses_portfolio_margin(initial_risk)
         if stress:
-            if bar1m or financial.risk_request is None:
-                raise invalid("joint hedge requires ordinary orders and matching terminal stress")
+            if bar1m:
+                if len(financial.accounts) != 2 or len(orders.instruments) != 1:
+                    raise invalid("joint BAR1M hedge requires two accounts and one instrument")
+                capabilities.append(BAR_JOINT_CAPABILITY)
+            if financial.risk_request is None:
+                raise invalid("joint hedge requires matching terminal stress")
             capabilities.extend((JOINT_HEDGE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,
                                  financial.accounts, joint=stress)

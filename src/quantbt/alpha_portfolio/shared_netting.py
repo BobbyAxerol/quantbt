@@ -32,13 +32,13 @@ class SharedNettingV1(RequestBoundOrders):
 
     @staticmethod
     def from_orders(*, financial_request, command_owners, opening_owners=(), opening_splits=(),
-                    pooled_maintenance=()):
+                    pooled_maintenance=(), reduction_policy="opening_only"):
         """Bind independently owned native orders instead of merging target deltas."""
         from .owned_orders import SharedOrderPlanV1
 
         return SharedOrderPlanV1(financial_request=financial_request, command_owners=command_owners,
                                  opening_owners=opening_owners, opening_splits=opening_splits,
-                                 pooled_maintenance=pooled_maintenance)
+                                 pooled_maintenance=pooled_maintenance, reduction_policy=reduction_policy)
 
     def __init__(self, *, financial_request, markets, first_order_id=200_000):
         component = financial_component(financial_request)

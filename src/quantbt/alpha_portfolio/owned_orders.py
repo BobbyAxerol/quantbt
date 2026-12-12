@@ -46,13 +46,15 @@ def _owners(rows, width):
     return result
 
 
-def _bind(component, commands, openings, splits, mandates):
+def _bind(component, commands, openings, splits, mandates, reduction_policy):
     if (
         type(mandates) is not tuple
         or any(type(i) is not int or i < 0 for i in mandates)
         or len(set(mandates)) != len(mandates)
     ):
         raise ValueError("bind each pooled mandate command exactly once")
+    if type(reduction_policy) is not str or reduction_policy not in ("opening_only", "received_fills_v1"):
+        raise ValueError("unsupported reduction policy")
     pending = set(mandates)
     budgets = defaultdict(int)
     reductions, maxima = {}, {}
@@ -187,7 +189,15 @@ def _bind(component, commands, openings, splits, mandates):
         versions = [cmd, *maxima.get(order, ())]
         if all(item.demand_unit == "lots" for item in versions):
             ceilings[order] = max(item.demand_count for item in versions)
-    limits = reduction_limits(roots, owners, initial, reductions, ceilings)
+    dynamic = reduction_policy == "received_fills_v1"
+    if dynamic:
+        if mandates or book.algorithm_bundle is not None or any(r.forced for r in roots.values()):
+            raise ValueError("received rights require independent scheduled orders")
+        for order, cmd in reductions.items():
+            key = roots[order].key
+            if order not in ceilings or directions[key] != {-cmd.side}:
+                raise ValueError("received rights require lot demand against same-direction inventory")
+    limits = reduction_limits(roots, owners, initial, reductions, ceilings, dynamic=dynamic)
     for key, total in budgets.items():
         if not owners.get(key) or key in exclusive:
             raise ValueError("pooled maintenance needs owners and a single allocation policy")
@@ -196,7 +206,13 @@ def _bind(component, commands, openings, splits, mandates):
         if any(n + total > abs(initial[key][alpha]) for alpha, n in limits.get(key, {}).items()):
             raise ValueError("maintenance and manual reductions overcommit opening exposure")
         if any(row.key == key and row.first != row.last for row in roots.values()):
-            raise ValueError("pooled maintenance cannot consume a live bracket entitlement")
+            from ..core.liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
+
+            # The native BAR agenda retires protection on the affected side
+            # before the IOC. Ordinary mandates have no such authority.
+            profile = getattr(book.liquidity_bundle, "profile", None)
+            if getattr(profile, "fidelity", None) not in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES:
+                raise ValueError("pooled maintenance cannot consume a live bracket entitlement")
     return roots, owners, initial, limits, frozenset(reductions)
 
 
@@ -209,6 +225,7 @@ class SharedOrderPlanV1:
     opening_owners: tuple[tuple[int, int, str], ...] = ()
     opening_splits: tuple[tuple[int, int, str, int], ...] = ()
     pooled_maintenance: tuple[int, ...] = ()
+    reduction_policy: str = "opening_only"
     identity: str = field(init=False)
 
     def _prepare(self):
@@ -223,6 +240,7 @@ class SharedOrderPlanV1:
             _owners(self.opening_owners, 3),
             opening_books(self.opening_splits),
             self.pooled_maintenance,
+            self.reduction_policy,
         )
         identity = content_digest(
             (
@@ -237,6 +255,8 @@ class SharedOrderPlanV1:
             identity = content_digest(
                 ("shared_reductions.v1", identity, sorted(self.opening_splits), sorted(self.pooled_maintenance))
             )
+        if self.reduction_policy != "opening_only":
+            identity = content_digest((self.reduction_policy, identity))
         return identity, bound
 
     def __post_init__(self):

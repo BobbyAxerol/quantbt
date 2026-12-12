@@ -419,6 +419,11 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
             account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_SHARED_GROSS_POOL
             provenance.update(scope="EXECUTION_LINEAR_SHARED_GROSS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
                               native_margin_pool_id=pool, native_trading_account=component.accounts[0])
+            from ..core.financial_hedge import BAR_JOINT_CAPABILITY
+            if BAR_JOINT_CAPABILITY in required:
+                account_model = AccountModelRef.NATIVE_CURRENCY_LINEAR_SHARED_STRESS_POOL
+                provenance.update(scope="EXECUTION_LINEAR_SHARED_STRESS_POOL_MODELED_PATH_ACTIVE_MAINTENANCE",
+                                  native_joint_hedge_margin=BAR_JOINT_CAPABILITY)
             if traders is None and BAR1M_POOL_ROSTER_CAPABILITY not in required:
                 provenance["native_collateral_only_account"] = component.accounts[1]
             if getattr(inputs, "additional_collateral_accounts", ()):

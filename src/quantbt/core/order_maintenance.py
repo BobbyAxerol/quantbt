@@ -366,7 +366,7 @@ def required_capabilities(request):
         if active_bar:
             _validate_modeled_point_authority(carry, orders, event, binding.instrument, settlements, collateral)
         portfolio = type(profile) is PortfolioMarginRiskProfileV1
-        if portfolio and (active_bar or orders.profile.submit_latency_ns or plan is not None):
+        if portfolio and ((active_bar and not hedge_setup(request)) or orders.profile.submit_latency_ns or plan is not None):
             raise ValueError("joint portfolio maintenance requires an immediate ordinary IOC")
         if (profile.method in ("binance_account_margin", "okx_options_margin", "okx_account_margin")
                 and (active_bar or orders.profile.submit_latency_ns or plan is not None)):
@@ -411,7 +411,7 @@ def required_capabilities(request):
         if len(seen_events) > MAX_BAR1M_MAINTENANCE_CHECKS:
             raise ValueError("modeled BAR maintenance exceeds the mandate bound")
         hedge = hedge_setup(request)
-        pooled = any(type(rule) is CrossMarginRiskProfileV1 for rule in rules.values())
+        pooled = any(type(rule) in (CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1) for rule in rules.values())
         delayed = bind_bar1m_delayed_checks(
             tuple(seen_events.values()), orders.opportunities,
             execution_open_at=orders.liquidity_bundle.profile.execution_open_at,

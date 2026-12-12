@@ -226,6 +226,13 @@ impl CarrySessionV1 {
         else {
             return Ok(());
         };
+        let projected;
+        let risk = if self.modeled_maintenance_enabled() && risk.uses_joint_portfolio_margin() {
+            projected = self.current_order_risk_request(risk, self.frame.as_of)?;
+            &projected
+        } else {
+            risk
+        };
         let quote = self.order_quote_currency(binding)?;
         for profile in risk
             .profiles

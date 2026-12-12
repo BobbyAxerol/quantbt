@@ -301,15 +301,30 @@ strategy used only information available at its decision.
   have the same sign and sum to the physical opening position of 10 lots.
   Same-direction entries can share a book. Each bracket can only close
   quantity actually acquired through that parent.
-* Reserve manual reduce-only rights against the owner's opening share.
+* By default reserve manual reduce-only rights against the owner's opening share.
   Count the largest requested total across revisions once per order.
   Sum separate orders even if a cancellation is scheduled. A projected
   entry or future cancellation cannot pre-fund another reduction. Keep
   reversals on single-owner books.
+* For a scheduled replay, pass `reduction_policy="received_fills_v1"`
+  to `SharedNettingV1.from_orders` to include new same-direction fills.
+  The reconciliation guard checks receipts strictly before each command's
+  economic time. For example, a fill received at t9 can authorize a t10
+  reduction. It cannot authorize t9 itself. An amendment from two lots
+  to five needs three additional confirmed lots. Cancellation never
+  refunds that authorization in this version. This mode requires lot
+  quantities and independent scheduled orders without brackets or
+  mandates. Invalid histories raise `OutcomeInvalid` before the result
+  is returned. Live order admission still belongs to the execution system.
+  See the [receipt and STP tests](../tests/q12116/test_owner_receipt_rights.py).
 * For collective mandatory reductions, place the mandate command ID in
   `pooled_maintenance=(50,)` instead of `command_owners`. Reserve the
   sum of mandate caps alongside each manual owner's limit. The joint
-  policy rejects overlapping bracket rights. A pooled fill has
+  policy rejects overlapping bracket rights except on the native BAR1M
+  maintenance agenda that retires affected protection before the IOC.
+  A cancellation alone consumes no inventory. After partial liquidation
+  check surviving positions and remaining protection separately.
+  A pooled fill has
   `owner=None` and an immutable `portions` breakdown. Actual exposure
   immediately before that fill supplies weights in sorted alpha order.
   Cumulative signed quotas truncate toward zero. Split physical realized

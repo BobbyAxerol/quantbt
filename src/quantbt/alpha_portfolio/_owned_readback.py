@@ -8,7 +8,7 @@ from fractions import Fraction
 from ..core.financial_funding_dispatch import FundingDispatch
 from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .netted_risk_attribution import NettedFundingAllocationV1, _audit, _payments
-from ._reduction_rights import OwnerPortion, forced_lots, portions
+from ._reduction_rights import OwnerPortion, forced_lots, portions, validate_received_rights
 from .order_feedback import ReceivedOrderReport
 
 
@@ -268,6 +268,8 @@ def allocate(plan, result, roots, owners, initial, limits, reductions):
     _wallets(component, pages)
     dispatch = FundingDispatch(clock)
     reports = _reports(result.native.order_execution, roots, component)
+    if plan.reduction_policy == "received_fills_v1":
+        validate_received_rights(component.order_bundle.scheduled_commands, roots, initial, reports, reductions)
     opening = {key: dict.fromkeys(sorted(roster), 0) for key, roster in owners.items()}
     for key, book in initial.items():
         opening[key].update(book)

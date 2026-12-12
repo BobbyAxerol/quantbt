@@ -265,7 +265,9 @@ def _at(prepared, horizon):
         risk = component.risk_request
         changes.update(carry_bundle=replace(carry, events=tuple(
             row for row in carry.events if row.available_at <= horizon)),
-            risk_request=replace(risk, frame=replace(risk.frame, as_of=horizon)))
+            risk_request=replace(risk, frame=replace(risk.frame, as_of=horizon),
+                                 scenarios=tuple(replace(s, frame=replace(s.frame, as_of=horizon))
+                                                 for s in risk.scenarios)))
     # The full handshake remains the contract even before a detection is available.
     return replace(prepared.request, financial=replace(component, as_of=horizon, order_bundle=cut_orders, **changes))
 

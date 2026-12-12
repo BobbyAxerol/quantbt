@@ -92607,3 +92607,22 @@ MAC/OMA đã đối chiếu tách lệnh, phí và mandate trên pool hedge hai 
 Q121 giữ sáu sai khác FOK của Nautilus trong đối chứng. Khóa hướng
 dẫn retired cùng ví dụ đã kiểm. Cleanup +434.302.976 byte. Còn
 phạm vi quyền động và Data/TS ở AUD-28. CI và public vẫn dừng.
+
+#### AUD-30–31 · Vòng tám
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-8--kiểm-bất-biến-kinh-tế).
+Goal đã duyệt cho cả hai pha trên 4ee9527. Đã so checkpoint 95d4679,
+3000958, 26aaa56, d05872d, bcf5a33 với HEAD, không có commit riêng
+trên shared orders, financial_hedge, financial_replay hoặc carry
+orders. Q121 giữ native, OMA profile, MAC phân bổ rồi RI đọc lại.
+Giữ nguyên giới hạn G4/G5 của AUD-28 khi thiếu bằng chứng.
+
+#### AUD-30 · PASS_LOCAL_SCOPED
+
+[Oracle, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-30--pass_local_scoped).
+301 ca nguồn, 1.258 Rust, Clippy, 4/4 mutation bị bắt. Đã kiểm
+quyền giảm trên replay theo receipt, thu hồi bracket trước IOC,
+joint stress BAR1M hai account một market cùng FX đã nhận. Giữ
+giới hạn quyền động, G4/G5, venue và FOK. Đã kiểm lại năm nhánh
+trước commit. Thu hồi 741.085.184 byte. AUD-31 chạy lại hai vai trò
+trên cùng SHA/tree, giữ CI và phát hành dừng.

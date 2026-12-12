@@ -305,7 +305,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             }
             RiskMethodV1::CrossGross(id) => (true, id),
             RiskMethodV1::CrossScenario(id)
-                if modeled_bounds.is_none()
+                if (modeled_bounds.is_none()
+                    || (shared_pool && physical_hedge && joint.is_none()))
                     && business_plan.is_none()
                     && profile.submit_latency_ns == 0 =>
             {
@@ -360,7 +361,10 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 (joint.map_or(check.account == request.plan.accounts[0], |markets| {
                     markets.trades(check.account, request.plan.accounts[0])
                 }) || hedge_scopes.contains_key(&(check.account, check.symbol)))
-                    && matches!(owner.method, RiskMethodV1::CrossGross(_))
+                    && matches!(
+                        owner.method,
+                        RiskMethodV1::CrossGross(_) | RiskMethodV1::CrossScenario(_)
+                    )
             } else {
                 matches!(owner.method, RiskMethodV1::Gross)
             };

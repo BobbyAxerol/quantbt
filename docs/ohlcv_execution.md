@@ -948,3 +948,25 @@ the latest required receipt. This input needs
 publication contract for those inputs requires a fresh run from its
 original source. Other funded plans retain their existing contract.
 Use episode rows alongside the existing financial outcome APIs.
+
+### BAR1M joint hedge stress
+
+Opt in with two audited accounts in a single declared
+`PortfolioMarginRiskProfileV1` pool, one linear instrument, explicit
+hedge sides and active maintenance. Keep pool membership and the mark
+scenario grid fixed. Use V2 point observations, linear unit collateral
+and identical base and scenario FX. The ledger applies the committed FX
+at each cursor to both valuations. An independent FX shock or haircut
+is outside this profile. A stressed mark is never an executable quote.
+At IOC arrival, recheck the pool and consume only eligible depth.
+Read the physical postings and the later client receipts separately.
+See the [executable example](../tests/q12116/test_bar1m_joint_margin.py)
+for price recovery, a two-lot partial close and checkpoint recovery.
+This grid models declared stresses. It cannot establish venue parity.
+
+When only OHLC is known, report the path and the cost model with each
+outcome. In the [bounded tick example](../tests/q12116/test_path_and_receipt_oracles.py),
+a resting buy at 99 with SL 98 and TP 101 can exit either way for
+O/H/L/C of 100/102/98/100. The 16 admissible ten-step unit walks include
+one profit exit and 15 stop exits. Those counts carry no probability
+interpretation and impose no bound on other paths or execution models.

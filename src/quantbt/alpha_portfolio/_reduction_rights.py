@@ -30,11 +30,14 @@ def opening_books(rows):
     return books
 
 
-def reduction_limits(roots, owners, initial, commands, maxima):
+def reduction_limits(roots, owners, initial, commands, maxima, *, dynamic=False):
     """Reserve the highest requested TOTAL once per order, never add amend leaves."""
     limits = defaultdict(lambda: defaultdict(int))
     for order, cmd in commands.items():
         root = roots[order]
+        if dynamic:
+            limits[root.key][root.owner] += maxima[order]
+            continue
         if len(owners[root.key]) < 2:
             continue
         owned = initial.get(root.key, {}).get(root.owner, 0)
@@ -71,3 +74,36 @@ def portions(lots, assigned, realized, fees):
         for alpha, amount in split_counts(count, weights, abs(lots)):
             charges[alpha].append((currency, amount))
     return tuple(OwnerPortion(alpha, size, values[alpha], tuple(charges[alpha])) for alpha, size in assigned)
+
+
+def validate_received_rights(commands, roots, initial, reports, reductions):
+    """Validate a sealed replay before exposing its result to any consumer.
+
+    Reserve each order's highest requested total, even if later canceled.
+    An amend can acquire extra rights only from fills already received
+    strictly before that command. New receipts cannot repair past deficits.
+    """
+    inventory = defaultdict(int)
+    for key, book in initial.items():
+        for alpha, lots in book.items():
+            inventory[key, alpha] = abs(lots)
+    events = []
+    for receipt in reports.values():
+        if receipt.signed_lots and receipt.order_id not in reductions:
+            root = roots[receipt.root_order_id]
+            events.append((receipt.report.received_at, 1, receipt.order_id, abs(receipt.signed_lots)))
+    for row in commands:
+        cmd = row.command
+        if cmd.order_id in reductions and cmd.action in ("place", "amend"):
+            events.append((row.economic_at, 0, cmd.order_id, cmd.demand_count))
+    maximum = defaultdict(int)
+    for at, entry, order, amount in sorted(events):
+        root = roots[order]
+        key = root.key, root.owner
+        if entry:
+            inventory[key] += amount
+        elif amount > maximum[order]:
+            inventory[key] -= amount - maximum[order]
+            maximum[order] = amount
+            if inventory[key] < 0:
+                raise OutcomeInvalid(f"insufficient received owner lots for order {order} at {at}")
