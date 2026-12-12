@@ -1580,3 +1580,51 @@ tăng 414.478.336 byte trống, bảo toàn 37 tệp. Muốn chạy lại cần 
 mới. Không đổi điều kiện về quyền giảm động của MAC, stress BAR1M
 của OMA, sáu sai khác FOK Nautilus của Q121 hay bằng chứng BB và TS.
 Không suy ra parity venue hoặc chuyển chứng nhận từ local sang CI.
+
+## Vòng 12 · Vốn chung và thanh khoản hữu hạn
+
+Bobby duyệt từ 912a8aa. AUD-38 kiểm cùng tài khoản linear với nhiều
+alpha, giới hạn IM và khối lượng. Q121 quyết định khả năng nhận lệnh,
+giữ chỗ, sửa, khớp và bút toán. OMA xác định thứ tự fixing, payment
+và kiểm maintenance. MAC phân bổ theo lượng thực, RI chỉ đọc đến
+receipt. Kiểm ngay dưới, tại và trên ngưỡng, dư lệnh sau partial,
+sửa bị từ chối, lệnh đến sau, phân bổ funding và thanh lý có giới hạn.
+Dùng số nguyên hoặc phân số độc lập, đối chứng đuôi và khôi phục lạnh.
+Giữ phản ví dụ, sửa lỗi có thể lặp lại trong phạm vi, không nới quyền.
+AUD-39 chạy lại roster ảnh hưởng trên hai bản cài, dùng lại bộ AUD-37
+nếu đầu vào không đổi. Exit cần đối chiếu từng posting và số dư, quyền
+owner, trạng thái rủi ro, nêu rõ khác biệt và nợ. Mỗi pha một worker
+primus-build, 3 CPU, 8 GiB RAM, tối đa 1 GiB đĩa tăng thêm hoặc 6 GiB
+ở AUD-38 nếu phải dựng lại native. Dự phòng 5 GiB và 100.000 inode.
+Chỉ dọn scratch sau kiểm hash, giữ log lỗi và artifact. Không CI,
+phát hành, dữ liệu mới hoặc suy rộng sang venue.
+
+### AUD-38 · PASS_LOCAL_SCOPED
+
+[346 ca nguồn](../.maturin/backtest-execution-audit-r12/aud-38/review.json)
+gồm 120 ca mới và 226 hồi quy. Không còn sai lệch runtime đã tái
+hiện trong ma trận này. Giữ nguyên mã thực thi df5b12b.
+
+- [60 ca lệnh nhiều chủ](../tests/q12116/test_shared_capital_pressure.py).
+  IM 20%, MM 5%, phí 1%, một ví quote. Long và short kiểm ngay dưới,
+  tại và trên ngưỡng. Ba alpha dùng chung giới hạn khối lượng. Sau khi
+  khớp 3/5, giảm tổng xuống 4 chỉ giữ 1 lot. Tăng bị từ chối giữ 2 lot
+  và ưu tiên cũ. Tăng được nhận mất ưu tiên. Kiểm từng posting, phí,
+  vị thế, funding, dự trữ, NAV và phần thiếu IM/MM. Fixing t12 đứng
+  trước hai fill cùng mốc, tính 3 lot. Tại t13 tính 9 lot. Hạch toán
+  t16, client nhận t25. Kiểm chia IOC bắt buộc theo lượng thực,
+  giới hạn 5 lot và depth 1, 4, 7. Khôi phục lạnh sau từng lần
+  giao phản hồi, so sáu trang audit với lượt liên tục.
+- [60 ca IOC hai mã](../tests/q12116/test_shared_ioc_capacity_clock.py).
+  Phân biệt chuyển nội bộ và khớp ngoài. Hai cam kết 10 lot tại giá
+  100 cần 402. Sau partial 7/10 và giải phóng dư, cần 342, hoặc 349
+  nếu đã trả 7 funding. Kiểm cả funding credit và thay thứ tự khai báo.
+  [Hướng dẫn](../docs/alpha_portfolio.md#shared-net-targets-across-instruments).
+
+[Sáu đối chứng âm](../.maturin/backtest-execution-audit-r12/aud-38/test_sensitivity.py)
+đạt riêng khi thay depth, fixing, tổng amend, giờ hủy, dấu funding
+hoặc vốn. Giữ cả log thử nghiệm sai handshake, thay đổi risk frame
+khi append và phép so sánh ID xuyên hai lịch lệnh. Dùng cùng root khi
+restore. ID báo cáo thay đổi theo vị trí phản hồi trong dòng chung,
+kiểm riêng với giá, lượng và clock. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-38/cleanup.json)
+tăng 47.333.376 byte. Chuyển AUD-39 trên đúng bộ AUD-37.

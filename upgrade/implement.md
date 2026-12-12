@@ -92713,3 +92713,18 @@ cùng ELF và 896 tệp khớp source. [Cleanup](../.maturin/backtest-execution-
 đạt. Duy trì phạm vi chứng minh riêng theo clock, thanh khoản và
 valuation FX. Không thay đổi các giới hạn của vòng 10. CI và phát
 hành tiếp tục tạm dừng.
+
+#### AUD-38–39 · Vòng mười hai
+
+[Guide, owner, phép kiểm và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-12--vốn-chung-và-thanh-khoản-hữu-hạn).
+Bobby duyệt kiểm tài khoản chung dưới giới hạn vốn và thanh khoản.
+Nền 912a8aa đã so với Q121 95d4679, OMA 26aaa56, RI 3000958, NEXT
+d05872d và MAC bcf5a33. Chỉ MAC có ghi chú riêng trong plan về dừng
+phát hành. Q121 và OMA giữ contract lệnh, risk và posting trước MAC
+phân bổ và RI đọc. Không ghép nhánh hay khởi động CI.
+
+**AUD-38 PASS_LOCAL_SCOPED**. [Kết quả, đối chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-38--pass_local_scoped).
+346 ca source, 6 đối chứng âm riêng. Không phát hiện sai lệch cần
+sửa runtime. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-38/cleanup.json)
+đã giữ log và hash. AUD-39 dùng lại artifact df5b12b, cài mới từng
+vai trò và kiểm lại roster theo đúng quyền đã duyệt.

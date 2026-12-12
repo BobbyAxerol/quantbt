@@ -256,6 +256,16 @@ and `outstanding_target_times`. A terminal partial IOC can leave a target
 gap. Replan at the next eligible slot. Reconcile the final audit before
 using these quantities as executed exposures.
 
+In the [shared IOC example](../tests/q12116/test_shared_ioc_capacity_clock.py),
+each symbol requests ten physical lots at 100 with 20% initial margin
+and one quote unit of fees per fill. Before either order matches, admission
+for both requires 402. Once the first IOC fills seven lots and releases
+three, the same second request needs starting capital of 342, assuming
+no other postings. If funding debits seven before that request, the
+threshold rises to 349 even if the client has yet to receive the bill.
+Use delivered NAV for strategy decisions. An order sized from that NAV
+can still fail admission on the actual account.
+
 Use a fresh actor and the same financial request for each run. Restore only
 with its matching native checkpoint and caller state. The stronger cohort
 binding includes opening funds, fees, units, risk and request identity.
@@ -339,6 +349,14 @@ strategy used only information available at its decision.
   A check skipped at t5 cannot reuse a t10 quote after cancellation at
   t6. Supply a later explicit check and fresh executable depth if your
   model requires a retry. See the [timing cases](../tests/q12116/test_seeded_pool_race.py).
+  The [three-owner example](../tests/q12116/test_shared_capital_pressure.py)
+  checks the separate gross NET profile. An amendment specifies total
+  quantity including prior fills. Reducing five to four after three fills
+  leaves one working lot. A rejected increase keeps the prior remainder
+  and priority. In this profile, equality with maintenance leaves zero
+  shortfall. A forced IOC may leave a deficit when depth is limited.
+  Inspect the actual remaining lots and maintenance shortfall after each
+  attempt before assuming that the account has recovered.
   BAR1M protection retirement follows its own agenda.
   A pooled fill has
   `owner=None` and an immutable `portions` breakdown. Actual exposure
