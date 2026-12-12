@@ -954,7 +954,9 @@ Use episode rows alongside the existing financial outcome APIs.
 Opt in with two audited accounts in a single declared
 `PortfolioMarginRiskProfileV1` pool, one linear instrument, explicit
 hedge sides and active maintenance. Keep pool membership and the mark
-scenario grid fixed. Use V2 point observations, linear unit collateral
+scenario grid fixed. Each member must declare exactly one collateral
+schedule for the settlement currency. The engine checks this before
+admission. Use V2 point observations, linear unit collateral
 and identical base and scenario FX. The ledger applies the committed FX
 at each cursor to both valuations. An independent FX shock or haircut
 is outside this profile. A stressed mark is never an executable quote.

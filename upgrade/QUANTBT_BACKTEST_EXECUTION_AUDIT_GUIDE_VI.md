@@ -1372,7 +1372,7 @@ mốc trước và sau, posting, quyền và khả năng khôi phục với kỳ
 
 ### AUD-32a · Attribution BAR1M
 
-[Reproduction sur wheel AUD-31](../.maturin/backtest-execution-audit-r9/aud-32/receipts/read1.log).
+[Tái hiện trên wheel AUD-31](../.maturin/backtest-execution-audit-r9/aud-32/receipts/read1.log).
 MAC đã so giờ nguồn của fixing với giờ chốt fill. Với 10 lot
 mở trước fixing, 4 thanh lý sau, readback từ chối tài khoản hợp lệ.
 Ca khác trả funding ở C5+25 thay vì C5+26. MAC/RI nay dùng visit
@@ -1394,3 +1394,25 @@ risk chặn cover. Chỉ đối soát sau replay, không dùng để gửi lện
 ghép partial, amend, cancel, funding, correction, phí, rebate và
 trailing qua cold restore. Kiểm fixing ngay trước fill cùng tick và
 sau partial, so posting, receipt và tài khoản. Q121 giữ native.
+
+### AUD-32c · PASS_LOCAL_SCOPED
+
+[JUnit source](../.maturin/backtest-execution-audit-r9/aud-32/receipts/final.xml)
+đạt 140 ca, gồm [93 ca mới](../.maturin/backtest-execution-audit-r9/aud-32/review.json)
+và 47 hồi quy. OMA chặn cấu hình thiếu bảng collateral settlement
+của từng thành viên trước khi mở phiên. Trước sửa, phiên mở nhưng
+từ chối lệnh vì không định giá được. Kiểm hai hướng stress, đảo
+thứ tự, khôi phục và IOC. FX shock và haircut chỉ nghiệm thu ở
+định giá trên dữ kiện cố định. BAR1M chủ động chỉ stress mark.
+
+Q121 kiểm spot với cả hai phía và ca thiếu vốn. Trên sổ linear,
+sau IOC ăn một phần, post-only bị từ chối rồi FOK và IOC kế tiếp,
+QuantBT đúng oracle độc lập 12/12. Sáu ca thiếu một lot trong limit
+khác Nautilus ở depth cho lệnh kế. Giữ sai khác có kiểm chứng,
+không tính là parity hoặc thêm sáu nguyên nhân mới.
+
+[Manifest HMD](../.maturin/backtest-execution-audit-r9/aud-32/receipts/hmd-sync.json)
+giữ digest AUD-30. Kế thừa 25.766 dòng funding, năm mã BB thiếu
+mark 1m. Hash gói G97 giữ nguyên. Chưa chứng nhận tự khớp độc lập.
+[Cleanup](../.maturin/backtest-execution-audit-r9/aud-32/cleanup.json)
+giữ 96 tệp, tăng dung lượng trống 47.325.184 byte.

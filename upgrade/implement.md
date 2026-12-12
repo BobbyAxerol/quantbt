@@ -92654,3 +92654,9 @@ ledger cho thanh toán mô phỏng. AUD-32 tiếp tục trên cùng cặp native
 AUD-32b đạt [tape phối hợp](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32b--quyền-giảm-và-trạng-thái-qua-ngắt-phiên).
 37 ca mới và bốn đối chứng mutation. Quyền trên replay ghi nhận
 đúng book và reserve. Còn kiểm độ sâu, stress, cleanup và installed.
+
+AUD-32c đạt [140 ca, 93 mới](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32c--pass_local_scoped).
+OMA chặn thiếu collateral trước phiên. Q121 kiểm depth còn lại của
+chuỗi IOC, post-only, FOK, IOC. Giữ sai khác Nautilus và giới hạn
+dữ liệu theo từng claim. Đã thu hồi scratch AUD-32. AUD-33 kiểm lại
+hai vai trò installed trên roster bị ảnh hưởng, cùng native AUD-30.

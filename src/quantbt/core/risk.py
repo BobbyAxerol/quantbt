@@ -657,6 +657,11 @@ def required_portfolio_margin_capabilities(financial):
                     or any(type(p) is not PortfolioMarginRiskProfileV1 for p in initial.profiles)
                     or len({p.pool_id for p in initial.profiles}) != 1):
             raise ValueError("joint BAR1M requires two audited accounts in a single stress pool")
+        if bar and any(
+            sum(c.currency == instrument.settlement for c in profile.collateral) != 1
+            for profile in initial.profiles for instrument in financial.instruments
+        ):
+            raise ValueError("joint BAR1M requires one settlement collateral schedule per member")
         if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
                 or orders.recorded_reports or orders.package_bundle is not None
                 or (orders.algorithm_bundle is not None and not bar) or financial.product_bundle is not None
