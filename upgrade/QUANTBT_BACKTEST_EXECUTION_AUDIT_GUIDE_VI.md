@@ -2344,3 +2344,27 @@ ngoài roster installed. Rust engine và execution đạt 1.249 ca cộng
 [Cleanup](../.maturin/backtest-execution-audit-r20/aud-54/cleanup.json)
 tăng 681.320.448 byte trống và 1.832 inode. Kiểm lại 399 file giữ
 lại và các manifest vòng 17–19. Phải cài lại khi chạy tiếp.
+
+### AUD-55 · Hai bản cài vòng 20
+
+**PASS_LOCAL_SCOPED** trên `b4819dc2b137797010d35396525c9baa4a5285db`,
+tree `b62815de9508ae23b311a9768c98a7909f5186a9`. [Đối chiếu đầu vào core](../.maturin/backtest-execution-audit-r20/aud-55/receipts/changed-from-producer.txt)
+với b477733 cho phép dùng lại wheel trực tiếp và wheel từ sdist
+1.4.0 cùng SHA-256 55c915fe54c9… của AUD-49. Cài mới từng vai trò
+offline, cùng native 0.4.6 dựng ở AUD-54 với dev profile, SHA-256
+wheel 71f3ac09e7a7… và ELF fba05dd56418….
+
+[Trực tiếp](../.maturin/backtest-execution-audit-r20/aud-55/receipts/direct.xml)
+và [từ sdist](../.maturin/backtest-execution-audit-r20/aud-55/receipts/rebuilt.xml)
+đều đạt 895/895 ca, gồm 195 mới và 700 hồi quy. ID khớp source.
+Hai bản cài trùng trace gọi hàm. [Kiểm RECORD và method](../.maturin/backtest-execution-audit-r20/aud-55/receipts/installed-records.json)
+xác nhận 901 file core và 5 file native trong mỗi bản. 897 file
+package khớp source. Năm method QuantBTEndpoint thực gọi gồm
+backtest, event_driven, event_driven_chronological,
+native_event_lifecycle và simulate. [Danh mục](../.maturin/backtest-execution-audit-r20/aud-55/review.json)
+khai báo 51 method và 18 workload. Phạm vi nghiệp vụ theo AUD-54.
+
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-55/cleanup.json)
+tăng 94.855.168 byte trống và 1.942 inode. Giữ 34 file, kiểm lại
+hash và trạng thái Git. Cần cài lại nếu chạy tiếp. CI và phát hành
+vẫn tạm dừng.

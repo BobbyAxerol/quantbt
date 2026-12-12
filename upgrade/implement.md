@@ -92922,3 +92922,12 @@ probe phí tăng 24/24 riêng, Rust 1.249 và 12 đối chứng.
 [Cleanup](../.maturin/backtest-execution-audit-r20/aud-54/cleanup.json)
 tăng 681.320.448 byte trống. Giữ giới hạn venue, BB và paper/live.
 AUD-55 kiểm hai bản cài từ cùng đầu vào core và ELF mới.
+
+**AUD-55 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 20](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-55--hai-bản-cài-vòng-20)
+trên `b4819dc2b137797010d35396525c9baa4a5285db`, tree
+`b62815de9508ae23b311a9768c98a7909f5186a9`. Hai wheel core b477733
+và ELF fba05dd56418 đạt [895/895 mỗi vai trò](../.maturin/backtest-execution-audit-r20/aud-55/review.json).
+Trùng trace, kiểm RECORD và 897 file package, 5 method thực gọi.
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-55/cleanup.json)
+tăng 94.855.168 byte trống. Giữ giới hạn theo AUD-54. CI và phát
+hành vẫn tạm dừng.
