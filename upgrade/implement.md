@@ -92429,3 +92429,17 @@ AUD-17 chuyển sang cutoff theo fold, scorer và readback.
 [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-16--multiplier-lot-và-clock-hedge-options)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-16-products/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-16-products/cleanup.json).
+
+#### AUD-17 · Exit cutoff và scorer
+
+Q121/RI đạt `PASS_LOCAL_SCOPED` với **50 + 91** ca.
+Mỗi market member có clock trước khi tạo view fold-local.
+Scorer package dùng universe, multiplier và as-of hedge
+ratio theo đúng route, có đối chứng IS từ ledger trực
+tiếp. Cả frame và split prices đạt. Archive và WFO
+prepared đã kiểm lại. Thu hồi **53.329.920 byte** và
+**1.113 inode**. AUD-18 cài hai vai trò core và kiểm
+census trên cùng ELF đã ghim.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-17--cutoff-wfo-và-cùng-economics-giữa-scorer-và-deployment)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-17-wfo/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-17-wfo/cleanup.json).

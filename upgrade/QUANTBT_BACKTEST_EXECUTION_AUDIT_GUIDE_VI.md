@@ -739,3 +739,35 @@ byte** và **1.032 inode**, giữ **30 tệp**.
 · [Tự kiểm biên](../.maturin/backtest-execution-audit-r3/aud-16-products/receipts/decimal-before.log)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-16-products/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-16-products/cleanup.json).
+
+### AUD-17 · Cutoff WFO và cùng economics giữa scorer và deployment
+
+**Exit `PASS_LOCAL_SCOPED`.** Q121/RI khóa clock cho từng
+market member trước khi callback chạy ở lịch fold-local.
+Ở wheel nền, chỉ sửa phần tử cuối tháng 6 trong một
+array không timestamp đã đảo vị thế quý trước từ **+0,5**
+sang **−0,5**, objective **3,945 → −3,947**. Ca đầu chỉ
+kiểm được input lọt qua với account phẳng. Nhân chứng kinh
+tế kế tiếp dùng sizing theo đơn vị và giữ cả hai lần chạy.
+Exact và legacy, prepared và direct cùng chặn input đó.
+Khi feature có clock, đổi suffix giữ nguyên vị thế, NAV
+và tham số đã chọn trên fold đã hoàn thành.
+
+Scorer và deployment dùng cùng instrument và tỷ lệ hedge
+as-of ở arbitrage. Trước sửa, scorer dùng tỷ lệ mặc định
+và Sharpe IS **+16,548**, trong khi chạy đúng đầu vào cho
+**−9,490**. Hai dạng frame/split price nay cùng kết quả
+với oracle trực tiếp. Đối chứng bổ sung dùng multiplier
+**2/0,5**, giữ **+1/−8 hợp đồng**, chặn ảnh hưởng tỷ lệ
+tương lai lên IS và so lại Sharpe. WFO basket lấy các mã
+từ spec và báo lỗi nếu nhận override tỷ lệ ngoài contract.
+
+Đạt **50** ca cutoff, package và selection cùng **91** ca
+scorer/readback gồm W1/W2, archive, APF và tài khoản fold.
+Theo dõi riêng claim global hồi cứu và các adapter meta có
+hợp đồng riêng. Thu hồi **53.329.920 byte** và **1.113 inode**,
+giữ **35 tệp**.
+[Trace prefix](../.maturin/backtest-execution-audit-r3/aud-17-wfo/receipts/clockless-economic-before.log)
+· [Trace scorer](../.maturin/backtest-execution-audit-r3/aud-17-wfo/receipts/scorer-before.log)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-17-wfo/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-17-wfo/cleanup.json).

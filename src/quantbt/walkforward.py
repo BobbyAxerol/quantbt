@@ -1155,6 +1155,7 @@ class WalkForwardEngine:
                 calendar_contract=self.config.calendar_contract,
                 calendar_plan=calendar_plan,
                 positional_clock=positional_clock,
+                require_clock=self.config.optimization_schedule != "global",
             )
             account_index = idx
             if self.config.mode5_calibration is not None:
@@ -5248,6 +5249,7 @@ def _align_data_to_datetime_index(
     calendar_contract: str = "exact_v2",
     calendar_plan: Optional[CalendarPlanV2] = None,
     positional_clock: Optional[pd.DatetimeIndex] = None,
+    require_clock: bool = False,
 ):
     """
     Return a data view/copy whose timestamp index matches WFO fold indices.
@@ -5264,8 +5266,10 @@ def _align_data_to_datetime_index(
 
     def normalize_item(value, label: str):
         if not isinstance(value, (pd.DataFrame, pd.Series)):
+            if require_clock and value is not None:
+                raise ValueError(f"walk-forward {label} requires a timestamped DataFrame or Series for fold-local evaluation")
             return value
-        if legacy and not isinstance(value.index, pd.DatetimeIndex):
+        if legacy and not require_clock and not isinstance(value.index, pd.DatetimeIndex):
             return value
         source_index = _walkforward_market_index(value, label=label, positional_clock=positional_clock)
         out = value.copy(deep=False)
@@ -5280,7 +5284,7 @@ def _align_data_to_datetime_index(
                     )
                 return out.reindex(idx)
             row, expected, actual = divergence
-            if not legacy:
+            if not legacy or require_clock:
                 raise ValueError(
                     "walk-forward CalendarPlanV2 Exact mismatch: "
                     f"{label} diverges from canonical clock at row {row}: {expected} != {actual}"
@@ -5292,16 +5296,9 @@ def _align_data_to_datetime_index(
         out.index = idx
         return out
 
-    if isinstance(data, pd.DataFrame):
-        return normalize_item(data, "data")
-    if isinstance(data, pd.Series):
-        return normalize_item(data, "data")
-    if isinstance(data, dict):
-        out = {}
-        for key, value in data.items():
-            out[key] = normalize_item(value, f"data[{key!r}]")
-        return out
-    return data
+    if isinstance(data, Mapping):
+        return {key: normalize_item(value, f"data[{key!r}]") for key, value in data.items()}
+    return normalize_item(data, "data")
 
 
 def _slice_strategy_data_through(data, end: pd.Timestamp):

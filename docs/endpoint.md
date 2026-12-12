@@ -3971,11 +3971,19 @@ before passing it to a strategy. This includes ISO labels and UTC
 timestamps stored at a different resolution. A timestamp column and
 a labeled index must agree per row. Frames with positional row IDs
 need a timestamp column or an explicit `datetime_index` covering
-every row. For a fold-local schedule, each symbol's data is restricted
-to that callback's window cutoff after clock normalization. An
+every row. For a fold-local schedule, every market member must have a
+row clock. QuantBT rejects bare arrays and slices timestamped features
+at the callback cutoff. Put per-bar strategy features in a timestamped
+Series or DataFrame, and keep static inputs in the strategy parameters. An
 Intersection study uses the common clock for both scoring and final
 account replay. With split price inputs, only observations on that
 clock can contribute to marks or fills.
+
+With `scoring_backend="endpoint"`, arbitrage scoring uses the same leg
+universe, contract multipliers and as-of `hedge_ratios` as deployment.
+Basket and arbitrage runs infer their instrument list from the declared
+package when symbols are omitted. WFO accepts external `hedge_ratios`
+for the arbitrage target.
 
 ### Prepared WFO performance lifecycle
 

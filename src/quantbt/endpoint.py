@@ -2535,6 +2535,8 @@ class QuantBTEndpoint:
             validate_meta_route(wf_config)
         sizing = kwargs.pop("sizing", kwargs.pop("hedge_type", default_sizing))
         backend = kwargs.pop("backend", "auto")
+        if target_mode == "arbitrage":
+            kwargs.setdefault("contract_size", None)
         if wf_config.meta_selection is not None and target_mode == "single_signal" and sizing == "single_signal":
             sizing = "signal_notional"
         endpoint = cls(
@@ -4451,6 +4453,12 @@ class QuantBTEndpoint:
                 raise ValueError("META_METHODOLOGY_UNSUPPORTED: optimizing param_ranges required")
             if target_mode in {"basket", "arbitrage"} and hedge_ratios is not None:
                 raise ValueError("META_ROUTE_UNSUPPORTED: external dynamic hedge ratios are not bound to IS/observer package scoring")
+        if hedge_ratios is not None and target_mode != "arbitrage":
+            raise ValueError("walk-forward hedge_ratios require target_mode='arbitrage'")
+        if not (symbols or self.config.symbols):
+            package_spec = {"arbitrage": self.config.arbitrage_spec, "basket": self.config.basket}.get(target_mode)
+            if package_spec is not None:
+                symbols = tuple(leg.symbol for leg in package_spec.legs)
         native_proxy_scorer_required = (
             wf_config.scoring_backend == "proxy"
             and str(wf_config.proxy_validation_mode).lower().strip() != "off"
@@ -4466,6 +4474,7 @@ class QuantBTEndpoint:
                 market_highs=highs,
                 market_lows=lows,
                 market_datetime_index=datetime_index,
+                market_hedge_ratios=hedge_ratios,
                 meta_metric_support=meta_enabled or wf_config.flat_selector == "feasible_support_projection_v1",
             )
             if wf_config.scoring_backend == "endpoint" or native_proxy_scorer_required
@@ -5683,6 +5692,7 @@ def _make_walkforward_endpoint_scorer(
     market_lows=None,
     market_datetime_index=None,
     meta_metric_support=False,
+    market_hedge_ratios=None,
 ):
     if config.wfo_financial_provider is not None:
         from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
@@ -5698,6 +5708,7 @@ def _make_walkforward_endpoint_scorer(
         market_highs=market_highs,
         market_lows=market_lows,
         market_datetime_index=market_datetime_index,
+        market_hedge_ratios=market_hedge_ratios,
         **({"meta_metric_support": True} if meta_metric_support else {}),
     )
 
@@ -5948,6 +5959,7 @@ class _WalkForwardEndpointScorer:
         market_lows=None,
         market_datetime_index=None,
         *,
+        market_hedge_ratios=None,
         meta_metric_support=False,
     ):
         self.config = config
@@ -5963,6 +5975,7 @@ class _WalkForwardEndpointScorer:
         self.market_highs = market_highs
         self.market_lows = market_lows
         self.market_datetime_index = market_datetime_index
+        self.market_hedge_ratios = market_hedge_ratios
         self.meta_metric_support = bool(meta_metric_support)
         self.mode5_metric_policy = None
         if wf_config is not None and wf_config.mode5_calibration is not None:
@@ -6245,6 +6258,7 @@ class _WalkForwardEndpointScorer:
         self.market_highs = None
         self.market_lows = None
         self.market_datetime_index = None
+        self.market_hedge_ratios = None
         self._single_market_maps.clear()
         self._single_market_cache.clear()
         self._single_full_market_cache.clear()
@@ -6286,14 +6300,16 @@ class _WalkForwardEndpointScorer:
                           datetime_index=index, symbols=symbol_list)
             if score_config.mode == "portfolio":
                 return temp.backtest(positions=output, **inputs)
-            return temp.backtest(signal=output, **inputs)
+            return temp.backtest(signal=output, hedge_ratios=self.market_hedge_ratios, **inputs)
         sliced_data = _slice_wf_data_to_index(data, index)
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if self.target_mode in EXECUTION_ROUTES:
             return execute_window(score_config, sliced_data, output.slice(index), symbols=symbol_list)
         if self.score_config.mode == "portfolio":
             return temp.backtest(data=sliced_data, positions=output, symbols=symbol_list)
-        return temp.backtest(data=sliced_data, signal=output, symbols=symbol_list)
+        return temp.backtest(
+            data=sliced_data, signal=output, symbols=symbol_list, hedge_ratios=self.market_hedge_ratios,
+        )
 
     def _score_single_vectorized_prepared(
         self,
