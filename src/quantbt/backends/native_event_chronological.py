@@ -8,8 +8,8 @@ from __future__ import annotations
 import numpy as np
 
 from ..core.equity_accumulation import post_equity, post_fill
-from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
-from ..core.quantity_lattice import below_grid_minimum, grid_notional, signed_grid_value
+from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction, simultaneous_sum
+from ..core.quantity_lattice import below_grid_minimum, signed_grid_value
 from ..core.event import (
     LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED, REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN, REJECT_MIN_NOTIONAL_AT_FILL, REJECT_NONE,
@@ -33,6 +33,21 @@ def point_fill(order_type, side, price, trigger, armed, current, slippage):
     return bool(touched), float(execution) if touched else 0.0, bool(armed), 0, 0
 
 
+def chronological_margins(owner, changed=None, proposed=0.0):
+    """Value the whole proposed book before rounding either margin total."""
+    initial, maintenance = [], []
+    for symbol, held in enumerate(owner.current_pos):
+        qty = proposed if symbol == changed else held
+        if qty == 0.0:
+            continue
+        value = signed_grid_value(abs(qty), owner._chronology_prices[symbol],
+                                  owner.contract_sizes[symbol], owner.constraints.qty_step[symbol])
+        initial.append(value / owner.leverages[symbol])
+        maintenance.append(value * owner.maintenance_ratio)
+    label = "chronological post-fill margin"
+    return simultaneous_sum(initial, label), simultaneous_sum(maintenance, label)
+
+
 def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     """Admit against post-fill equity and margin at the current valuation point."""
     current = owner.current_pos[symbol]
@@ -45,17 +60,7 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     reduction = current * delta < 0.0 and abs(delta) <= abs(current)
     if reduce_only and reduction:
         return bool(projected_equity >= 0.0)
-    initial, maintenance = owner._refresh_close_margin(bar)
-    step = float(owner.constraints.qty_step[symbol])
-    if step > 0.:
-        notional_change = (grid_notional(abs(current + delta), step, point, multiplier)
-                           - grid_notional(abs(current), step, point, multiplier))
-    else:
-        notional_change = abs(current + delta) * point * multiplier - abs(current) * point * multiplier
-    projected_initial = initial + notional_change / owner.leverages[symbol]
-    projected_maintenance = maintenance + notional_change * owner.maintenance_ratio
-    if not np.isfinite(projected_initial) or not np.isfinite(projected_maintenance):
-        raise ValueError("chronological post-fill margin arithmetic overflow")
+    projected_initial, projected_maintenance = chronological_margins(owner, symbol, current + delta)
     return bool(projected_equity >= projected_initial
                 and (reduction or projected_maintenance <= 0.0
                      or projected_equity > projected_maintenance))
@@ -303,7 +308,7 @@ def process_bar(owner, bar):
                         owner.current_pos, owner._chronology_prices, owner.contract_sizes,
                         owner.constraints.qty_step, strict=True)
                 ]) * owner.market_arrays.funding[bar]
-                cost = float(np.sum(costs))
+                cost = simultaneous_sum(costs, 'chronological funding')
             if not all(np.isfinite(value) for value in (cost, owner.equity - cost, owner.total_funding + cost)):
                 raise ValueError("chronological funding arithmetic overflow")
             if getattr(owner,'strategy_inventory',None) is not None:

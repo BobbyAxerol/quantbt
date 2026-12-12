@@ -255,7 +255,6 @@ impl EventOutcomeJournalV1 {
 
     fn funding(&mut self, bar: usize, symbol: usize, position: f64, cost: f64) {
         self.state.invalid |= self.state.positions[symbol] != position;
-        self.state.funding += cost;
         self.append(EventOutcomeFactV1 {
             sequence: self.state.events,
             bar,
@@ -474,17 +473,16 @@ impl FullSession {
         }
     }
 
-    pub(super) fn observe_executed_funding(
-        &mut self,
-        bar: usize,
-        symbol: usize,
-        position: f64,
-        cost: f64,
-    ) {
-        if let Some(journal) = &mut self.executed_outcomes
-            && (position != 0.0 || cost != 0.0)
-        {
-            journal.funding(bar, symbol, position, cost);
+    pub(super) fn observe_executed_funding(&mut self, bar: usize, costs: &[f64], net: f64) {
+        if let Some(journal) = &mut self.executed_outcomes {
+            // Retain each entitlement but record exactly one account posting.
+            journal.state.funding += net;
+            for (symbol, &cost) in costs.iter().enumerate() {
+                let position = self.positions[symbol];
+                if position != 0.0 || cost != 0.0 {
+                    journal.funding(bar, symbol, position, cost);
+                }
+            }
         }
     }
 

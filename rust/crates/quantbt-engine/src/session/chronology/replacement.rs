@@ -26,11 +26,7 @@ impl FullSession {
             ) || self.chronological_fill_decision(order).triggered)
     }
 
-    fn fok_replacement_fill_reject(
-        &mut self,
-        bar: usize,
-        order: &OrderState,
-    ) -> Result<i64, String> {
+    fn fok_replacement_fill_reject(&self, order: &OrderState) -> Result<i64, String> {
         let point = self.chronology.as_ref().expect("chronological owner").point;
         let clock = if point.phase == ChronologyPhaseV1::Open {
             point.opening_ns
@@ -81,20 +77,16 @@ impl FullSession {
             return Ok(REJECT_FOK_INSUFFICIENT_QUANTITY);
         };
         self.price_grid_fill(symbol, &mut fill);
-        let (initial, maintenance) = self.close_margin(bar);
         self.chronological_fill_reject(
             order,
             fill.quantity * f64::from(order.side),
             fill.price,
             fill.fee,
-            initial,
-            maintenance,
         )
     }
 
     pub(in crate::session) fn match_fok_replacement(
         &mut self,
-        bar: usize,
         replacement: DeferredFokReplacement,
         sink: &mut DetailSink<'_>,
     ) -> Result<Option<OrderHandle>, String> {
@@ -113,7 +105,7 @@ impl FullSession {
             {
                 REJECT_UNKNOWN_ORDER
             } else {
-                self.fok_replacement_fill_reject(bar, &order)?
+                self.fok_replacement_fill_reject(&order)?
             };
         }
         if let Some(terminal) = &mut self.terminal_capture {

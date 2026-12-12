@@ -194,7 +194,7 @@ class StrategyInventoryBook:
             tolerance=max(8*math.ulp(scale) if scale else 0.0,step*1e-8)
             if not math.isclose(actual,expected,rel_tol=0.0,abs_tol=tolerance):
                 raise ValueError('owned strategy quantity does not reconcile to account')
-        pnl = sum(row['net_pnl'] for row in rows)
+        pnl = math.fsum(row['net_pnl'] for row in rows)
         if not math.isclose(pnl,account_pnl,rel_tol=1e-10,abs_tol=1e-9):
             raise ValueError('owned strategy PnL does not reconcile to account NAV')
         return dict(schema='strategy-inventory-result-v1',account_model='NETTING',

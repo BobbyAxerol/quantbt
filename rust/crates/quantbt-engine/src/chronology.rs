@@ -1,6 +1,9 @@
 //! Boundary and first-passage math for the chronological clock correction.
 //! No account mutation or public execution capability is implemented here.
 
+mod sum;
+pub(crate) use sum::SimultaneousSum;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BoundaryAccountV1 {
     pub equity: f64,
@@ -169,7 +172,8 @@ pub(crate) fn mark_with_residual(
     if let Some(steps) = steps {
         vector(steps, length, "quantity_steps", true)?;
     }
-    let (mut initial, mut maintenance, mut gross) = (0.0, 0.0, 0.0);
+    let [mut initial, mut maintenance, mut gross] =
+        std::array::from_fn(|_| SimultaneousSum::default());
     for i in 0..length {
         let pnl = checked(signed_grid_value(
             positions[i],
@@ -185,10 +189,13 @@ pub(crate) fn mark_with_residual(
             steps,
             i,
         ))?;
-        gross = checked(gross + notional)?;
-        initial = checked(initial + notional / leverages[i])?;
-        maintenance = checked(maintenance + notional * maintenance_ratios[i])?;
+        gross.add(notional);
+        initial.add(notional / leverages[i]);
+        maintenance.add(notional * maintenance_ratios[i]);
     }
+    let gross = checked(gross.total())?;
+    let initial = checked(initial.total())?;
+    let maintenance = checked(maintenance.total())?;
     Ok(BoundaryAccountV1 {
         equity,
         initial_margin: initial,
@@ -283,7 +290,9 @@ pub fn risk_crossing_fraction_with_steps(
     if let Some(steps) = steps {
         vector(steps, length, "quantity_steps", true)?;
     }
-    let (mut equity_end, mut mm_start, mut mm_end) = (equity_start, 0.0, 0.0);
+    let [mut equity_end, mut mm_start, mut mm_end] =
+        std::array::from_fn(|_| SimultaneousSum::default());
+    equity_end.add(equity_start);
     for i in 0..length {
         let pnl = checked(signed_grid_value(
             positions[i],
@@ -291,18 +300,19 @@ pub fn risk_crossing_fraction_with_steps(
             multipliers[i],
             steps.map_or(0.0, |grid| grid[i]),
         ))?;
-        equity_end = checked(equity_end + pnl)?;
-        mm_start = checked(
-            mm_start
-                + risk_notional(positions[i], risk_start[i], multipliers[i], steps, i)
-                    * maintenance_ratios[i],
-        )?;
-        mm_end = checked(
-            mm_end
-                + risk_notional(positions[i], risk_end[i], multipliers[i], steps, i)
-                    * maintenance_ratios[i],
-        )?;
+        equity_end.add(pnl);
+        mm_start.add(
+            risk_notional(positions[i], risk_start[i], multipliers[i], steps, i)
+                * maintenance_ratios[i],
+        );
+        mm_end.add(
+            risk_notional(positions[i], risk_end[i], multipliers[i], steps, i)
+                * maintenance_ratios[i],
+        );
     }
+    let equity_end = checked(equity_end.total())?;
+    let mm_start = checked(mm_start.total())?;
+    let mm_end = checked(mm_end.total())?;
     let head_start = checked(equity_start - mm_start)?;
     let head_end = checked(equity_end - mm_end)?;
     if head_start <= 0.0 {

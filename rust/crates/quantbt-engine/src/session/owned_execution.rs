@@ -674,7 +674,7 @@ impl NativeOwnerBookV1 {
         }
         let mut quantities = vec![0.0; prices.len()];
         let mut rows = Vec::with_capacity(self.lots.len());
-        let mut pnl = 0.0;
+        let mut owner_total = crate::chronology::SimultaneousSum::default();
         for lot in &self.lots {
             let unrealized =
                 lot.quantity * (prices[lot.symbol] - lot.basis) * self.multipliers[lot.symbol];
@@ -684,7 +684,7 @@ impl NativeOwnerBookV1 {
                 return Err("native owner PnL arithmetic overflow".to_owned());
             }
             quantities[lot.symbol] += lot.quantity;
-            pnl += net_pnl;
+            owner_total.add(net_pnl);
             rows.push(OwnedLotMarkV1 {
                 lot: lot.clone(),
                 unrealized,
@@ -702,7 +702,10 @@ impl NativeOwnerBookV1 {
                 return Err("native owner quantities do not reconcile to account".to_owned());
             }
         }
-        if (pnl - account_pnl).abs() > 1e-9 + 1e-10 * pnl.abs().max(account_pnl.abs()) {
+        let pnl = owner_total.total();
+        if !pnl.is_finite()
+            || (pnl - account_pnl).abs() > 1e-9 + 1e-10 * pnl.abs().max(account_pnl.abs())
+        {
             return Err("native owner PnL does not reconcile to account NAV".to_owned());
         }
         Ok(OwnedMarkV1 {

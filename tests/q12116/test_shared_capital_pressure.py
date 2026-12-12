@@ -115,7 +115,7 @@ def rows(out, page):
     return out.physical.financial_audit_page(page, 0)["rows"]
 
 
-def check_book(out, side, cash, entries, eligible, closed, *, reserve=0, credit=False):
+def check_book(out, side, cash, entries, eligible, closed, *, reserve=0, credit=False, payment_at=16):
     """Replay signed lots, cash and risk from the input schedule and integer oracles."""
     end = 100 - 20 * side
     total = sum(n for _, n in entries)
@@ -131,10 +131,10 @@ def check_book(out, side, cash, entries, eligible, closed, *, reserve=0, credit=
         for f in trades
     ] == expected
     assert all(f.report.received_at == f.report.economic_at + 3 for f in trades)
-    # Funding cost at t16 is economic even though the receipt arrives at t25.
+    # Funding cost is economic even though the receipt arrives at t25.
     (payment,) = out.funding
     bill = payment.payment
-    assert (bill.economic_at, bill.received_at) == (16, 25)
+    assert (bill.economic_at, bill.received_at) == (payment_at, 25)
     assert (bill.payment_id, bill.entitlement_id, bill.revision) == (502, 501, 0)
     assert bill.entitled_lots == tuple(
         zip("abc", (side * n for n in eligible), strict=True)
@@ -165,7 +165,7 @@ def check_book(out, side, cash, entries, eligible, closed, *, reserve=0, credit=
     assert {t: v for t, v in changes.items() if v} == {
         6: -3,
         12: 3 - total,
-        16: bill_delta,
+        payment_at: bill_delta,
         **({22: -20 * closed - close_fee} if closed else {}),
     }
     assert led == {"Available": balance - reserve, "Reserved": reserve}

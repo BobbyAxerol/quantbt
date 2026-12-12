@@ -60,6 +60,17 @@ def _checked(value: float) -> float:
     return value
 
 
+def simultaneous_sum(values: Sequence[Real], label: str = "boundary") -> float:
+    """Round a finite set of simultaneous legs once at its account boundary."""
+    try:
+        total = math.fsum(values)
+    except (OverflowError, ValueError) as exc:
+        raise ValueError(f"{label} arithmetic overflow") from exc
+    if not math.isfinite(total):
+        raise ValueError(f"{label} arithmetic overflow")
+    return total
+
+
 def mark_boundary(
     equity: Real,
     positions: Sequence[Real],
@@ -83,7 +94,7 @@ def mark_boundary(
         leverages=leverages, maintenance_ratios=maintenance_ratios)
     if quantity_steps is not None and len(quantity_steps) != len(quantity):
         raise ValueError("quantity_steps must align with positions")
-    initial = maintenance = gross = 0.0
+    im, mm, notionals = [], [], []
     for i, position in enumerate(quantity):
         step = 0.0 if quantity_steps is None else quantity_steps[i]
         change = v["valuation_prices"][i] - v["previous_valuation_prices"][i]
@@ -91,9 +102,10 @@ def mark_boundary(
         equity, residual = post_equity(equity, residual, pnl)
         _checked(equity)
         notional = _checked(signed_grid_value(abs(position), v["risk_prices"][i], v["multipliers"][i], step))
-        gross = _checked(gross + notional)
-        initial = _checked(initial + notional / v["leverages"][i])
-        maintenance = _checked(maintenance + notional * v["maintenance_ratios"][i])
+        notionals.append(notional)
+        im.append(notional / v["leverages"][i])
+        mm.append(notional * v["maintenance_ratios"][i])
+    initial, maintenance, gross = map(simultaneous_sum, (im, mm, notionals))
     return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial), residual)
 
 
@@ -138,18 +150,18 @@ def risk_crossing_fraction(
         maintenance_ratios=maintenance_ratios)
     if quantity_steps is not None and len(quantity_steps) != len(quantity):
         raise ValueError("quantity_steps must align with positions")
-    equity_end = equity_start
-    mm_start = mm_end = 0.0
+    balances, before, after = [equity_start], [], []
     for i, position in enumerate(quantity):
         multiplier = v["multipliers"][i]
         step = 0.0 if quantity_steps is None else quantity_steps[i]
         change = v["valuation_end"][i] - v["valuation_start"][i]
         pnl = _checked(signed_grid_value(position, change, multiplier, step))
-        equity_end = _checked(equity_end + pnl)
+        balances.append(pnl)
         start = signed_grid_value(abs(position), v["risk_start"][i], multiplier, step)
         end = signed_grid_value(abs(position), v["risk_end"][i], multiplier, step)
-        mm_start = _checked(mm_start + start * v["maintenance_ratios"][i])
-        mm_end = _checked(mm_end + end * v["maintenance_ratios"][i])
+        before.append(start * v["maintenance_ratios"][i])
+        after.append(end * v["maintenance_ratios"][i])
+    equity_end, mm_start, mm_end = map(simultaneous_sum, (balances, before, after))
     head_start = _checked(equity_start - mm_start)
     head_end = _checked(equity_end - mm_end)
     if head_start <= 0.0:

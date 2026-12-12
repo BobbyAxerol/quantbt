@@ -92801,3 +92801,23 @@ Hai vai trò đạt cùng 2.258 ID trên ELF 2b080ee1…, wheel giống từng
 byte. Dọn hai pha tăng tổng 1.105.960.960 byte trống tại lúc đo.
 Đóng vòng 15 ở mức local theo giới hạn AUD-44. Giữ CI và phát hành
 tạm dừng. Vòng tiếp theo cần phạm vi và phê duyệt riêng.
+
+#### AUD-46–47 · Vòng mười sáu
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-16--sự-kiện-cạnh-tranh-cùng-timestamp).
+Bobby duyệt từ 83f6d02. Đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT d05872d, MAC bcf5a33. Giữ owner ledger Q121,
+clock OMA, phân bổ MAC và readback RI. Kiểm bằng oracle độc lập,
+hoán vị và restore theo biên hợp lệ, sửa lỗi, lưu baseline và hồi quy,
+nghiệm thu cùng roster trên hai wheel, cleanup riêng từng bước.
+Giữ CI và phát hành tạm dừng.
+
+**AUD-46 PASS_LOCAL_SCOPED**. [Bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-46--kết-quả-đối-chiếu-nền).
+Q121 sửa funding đồng thời, IM/MM danh mục, biên rủi ro và readback
+PnL theo owner. MAC và OMA kiểm các clock trùng nhau trên hai ví,
+lệnh, partial và maintenance. 70/203 ca mới thất bại trên vòng 15.
+Bản trung gian qua 2.486 ca và còn lỗi ở ca báo cáo bổ sung.
+ELF b5ea9f64 đạt 203 mới, 1.402 hồi quy, 7 đối chứng âm, 2 checkpoint
+và 1.260 ca Rust. Cleanup tăng 721.182.720 byte trống. Không thay
+đổi default hay giả định queue. AUD-47 dùng lại đúng 34 module
+của ELF cuối. Còn giới hạn binary64 và chi phí quét danh mục.

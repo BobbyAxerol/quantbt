@@ -1,5 +1,6 @@
 """Attach committed bar audit observers to existing execution owners."""
 import hashlib
+import math
 
 from ..core.bar_outcome_journal import BarOutcomeJournalV1
 from ..core.bar_outcome_source import bind_bar_outcome_source
@@ -23,7 +24,7 @@ def capture_python_funding(owner, bar, costs, total):
     journal = getattr(owner, "_bar_outcome_journal", None)
     if journal is None:
         return
-    near(float(costs.sum()), total, "Python funding entitlement total")
+    near(math.fsum(costs), total, "Python funding entitlement total")
     for symbol, (position, cost) in enumerate(zip(owner.current_pos, costs)):
         if position or cost:
             journal.funding(bar=bar, symbol=symbol, position=float(position), cost=float(cost))

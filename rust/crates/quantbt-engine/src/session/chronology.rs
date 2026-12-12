@@ -999,14 +999,37 @@ impl FullSession {
         }
     }
 
+    // Revalue the proposed book before rounding. Adding a delta to an
+    // already rounded basket loses the contribution of other symbols.
+    pub(super) fn chronological_margins(&self, proposed: Option<(usize, f64)>) -> (f64, f64) {
+        let prices = &self
+            .chronology
+            .as_ref()
+            .expect("chronological owner")
+            .prices;
+        let mut initial = crate::chronology::SimultaneousSum::default();
+        let mut maintenance = crate::chronology::SimultaneousSum::default();
+        for (symbol, &price) in prices.iter().enumerate() {
+            let qty = match proposed {
+                Some((leg, qty)) if leg == symbol => qty,
+                _ => self.positions[symbol],
+            };
+            if qty == 0.0 {
+                continue;
+            }
+            let value = self.margin_notional(symbol, qty, price);
+            initial.add(value / self.leverages[symbol]);
+            maintenance.add(value * self.maintenance_ratio);
+        }
+        (initial.total(), maintenance.total())
+    }
+
     pub(super) fn chronological_fill_reject(
         &self,
         order: &OrderState,
         delta: f64,
         execution: f64,
         fee: f64,
-        initial: f64,
-        maintenance: f64,
     ) -> Result<i64, String> {
         let state = self.chronology.as_ref().expect("chronological owner");
         let symbol = order.symbol as usize;
@@ -1033,10 +1056,8 @@ impl FullSession {
             self.signed_exposure(symbol, delta, point - execution),
         );
         let equity = crate::chronology::post_equity(marked, &mut residual, -fee);
-        let notional_change = self.margin_notional(symbol, current + delta, point)
-            - self.margin_notional(symbol, current, point);
-        let projected_im = initial + notional_change / self.leverages[symbol];
-        let projected_maintenance = maintenance + notional_change * self.maintenance_ratio;
+        let (projected_im, projected_maintenance) =
+            self.chronological_margins(Some((symbol, current + delta)));
         if !equity.is_finite() || !projected_im.is_finite() || !projected_maintenance.is_finite() {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
@@ -1662,6 +1683,7 @@ impl FullSession {
                 self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
                 if self.use_funding && self.has_funding_event(bar) {
                     let mut costs = Vec::with_capacity(self.market.n_symbols);
+                    let mut net = crate::chronology::SimultaneousSum::default();
                     for symbol in 0..self.market.n_symbols {
                         let position = self.positions[symbol];
                         let cost = self.signed_exposure(
@@ -1669,18 +1691,17 @@ impl FullSession {
                             position,
                             self.valuation_price(bar, symbol),
                         ) * self.funding(bar, symbol);
-                        funding += cost;
+                        net.add(cost);
                         costs.push(cost);
                     }
+                    funding = net.total();
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
                     }
                     for (symbol, &cost) in costs.iter().enumerate() {
                         self.owned_observe_funding(symbol, cost)?;
                     }
-                    for (symbol, cost) in costs.into_iter().enumerate() {
-                        self.observe_executed_funding(bar, symbol, self.positions[symbol], cost);
-                    }
+                    self.observe_executed_funding(bar, &costs, funding);
                     self.equity = crate::chronology::post_equity(
                         self.equity,
                         &mut self.equity_residual,

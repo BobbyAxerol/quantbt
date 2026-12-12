@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 
-from ..core.quantity_lattice import below_grid_minimum, grid_notional, signed_grid_value
+from ..core.quantity_lattice import below_grid_minimum, signed_grid_value
 from ..core.event import (
     FILL_REASON_LIMIT_OPEN_IMPROVEMENT,
     FILL_REASON_LIMIT_TRIGGER,
@@ -86,7 +86,7 @@ from .linear_package_preflight import apply_package_margin_policy
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
-    ChronologicalOHLCV1, apply_ingress_command, check_risk, margin_allows_fill, point_fill,
+    ChronologicalOHLCV1, apply_ingress_command, check_risk, chronological_margins, margin_allows_fill, point_fill,
     process_bar as process_chronological_bar, replacement_is_due, replacement_reject_reason,
 )
 from ..core.event_chronology_contract import (
@@ -2101,18 +2101,15 @@ class _NativeEventReactiveSession:
         bar = int(bar)
         if not self.margin_dirty and self.margin_bar == bar:
             return self.last_initial_margin, self.last_maintenance_margin
-        init_margin = 0.0
-        maint_margin = 0.0
-        for s in range(len(self.symbols)):
-            p = self.current_pos[s]
-            if p != 0.0:
-                mark = self.market_arrays.closes[bar, s] if self._chronology_prices is None else self._chronology_prices[s]
-                if self.chronology is not None and self.constraints.qty_step[s] > 0.:
-                    notional = grid_notional(abs(p), self.constraints.qty_step[s], mark, self.contract_sizes[s])
-                else:
-                    notional = abs(p) * mark * self.contract_sizes[s]
-                init_margin += notional / self.leverages[s]
-                maint_margin += notional * self.maintenance_ratio
+        if self.chronology is not None and self._chronology_prices is not None:
+            init_margin, maint_margin = chronological_margins(self)
+        else:
+            init_margin = maint_margin = 0.0
+            for s, p in enumerate(self.current_pos):
+                if p != 0.0:
+                    notional = abs(p) * self.market_arrays.closes[bar, s] * self.contract_sizes[s]
+                    init_margin += notional / self.leverages[s]
+                    maint_margin += notional * self.maintenance_ratio
         self.last_initial_margin = float(init_margin)
         self.last_maintenance_margin = float(maint_margin)
         self.margin_bar = bar

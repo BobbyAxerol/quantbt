@@ -1868,3 +1868,94 @@ khai báo 51 method và 18 workload, chỉ nghiệm thu phần có test.
 tăng 417.865.728 byte trống, giữ 37 tệp và xác minh hash. Cài lại
 khi chạy mới. Giữ giới hạn AUD-44 về binary64, phiên bản checkpoint
 và dữ liệu tổng hợp. Chưa mở hosted CI hoặc phát hành.
+
+## Vòng 16 · Sự kiện cạnh tranh cùng timestamp
+
+- AUD-46 từ 83f6d02. Q121 giữ matcher và ledger, OMA giữ clock và
+  maintenance, MAC giữ phân bổ, RI đọc kết quả. Kiểm hoán vị các
+  khoản đồng thời độc lập và đối chứng thứ tự có ưu tiên, funding,
+  partial, amend/cancel, reserve, bracket OCO, trailing và thanh lý.
+  Dùng fixture tổng hợp, oracle Decimal hoặc số nguyên và ngắt ở
+  biên checkpoint được phép. Ghi thất bại trên nền, sửa gap tái hiện,
+  chạy lại ca mới và các module chịu ảnh hưởng, kiểm đối chứng âm.
+- AUD-47 kiểm cùng roster trên wheel trực tiếp và dựng từ sdist,
+  cùng ELF, đối chiếu nguồn, ID, hash, JUnit và biên nhận cleanup.
+  Mỗi lượt một worker qua primus-build, tối đa 3 CPU, 8 GiB RAM.
+  Đĩa tăng thêm 6 GiB cho AUD-46, 1 GiB cho AUD-47, dự phòng 5 GiB
+  và 100.000 inode. Chỉ thu hồi scratch đã kiểm trong từng thư mục
+  .maturin/backtest-execution-audit-r16. Giữ logs, JUnit, script và
+  artifact. Giữ nguyên profile, clock, tạm dừng CI và phát hành.
+
+### AUD-46 · Ma trận sự kiện và đối chứng
+
+- [Giá trị sát biên](../tests/q12116/test_simultaneous_account.py) dùng
+  cả sáu hoán vị ba mã, hai clock V4/V5, Python và Rust. Trước sửa,
+  funding 0,009 + 7/1024 − 0,009 cho ra 0,006835937500000002 ở hai
+  thứ tự. Khi vốn cao hơn 31/1024 đúng một bước binary64, hai thứ
+  tự này làm NAV về 0 thay vì 0,023437500000000003. Sổ ba vị thế
+  tại giá 1, 0,1 và 0,1 còn có lỗi từ chối chân thứ ba hoặc thanh lý
+  sau payment do cộng dồn MM. Kiểm cả MM bằng equity và thấp hơn.
+- [Phản hồi](../tests/q12116/test_same_tick_feedback.py) ngắt sau
+  từng callback, kiểm lại theo chuỗi, kể cả cùng thời điểm. Profile
+  có amend ngay và cancel trễ hai nhịp. So lệnh đến 11/12/13 với
+  quote tại 12. Fixing ở 12 chỉ tính 3 lot trước quote, ở 13 tính
+  10 lot. Với 10 lot, NAV trước payment cao hơn MM một đơn vị.
+  Payment 19 hoặc 20 dẫn tới thanh lý 4 lot theo depth tại 22.
+  Payment 21 không thay đổi lần kiểm tại 20. Receipt cùng đến ở 25.
+  Kiểm chiều long/short, từng reserve, fee, posting và shortfall.
+  Kiểm hai chủ bracket OCO trigger/fill và trailing khớp từng phần.
+- [Hai ví](../tests/q12116/test_same_tick_wallets.py) đảo ưu tiên
+  quote, payment và danh sách owner. Hai chủ, hai mã, hai settlement,
+  hai đợt fill tại 8 và 12. Báo cáo funding và fill cùng đến ở 15.
+  NAV dùng FX 1 và 2. Không giả định hai ví có cùng đơn vị.
+- [Báo cáo](../tests/q12116/test_simultaneous_funding_report.py)
+  kiểm khoản 0,01 nằm giữa hai khoản đối ứng 85.899.345,92.
+  Từng entitlement phải còn nguyên, tổng tài khoản chỉ post một lần.
+  Trên bản đầu, ledger đã sửa nhưng Python vẫn kiểm tổng cũ và
+  Rust còn cộng tuần tự PnL các owner. Phải kiểm cả báo cáo sau đóng.
+
+### AUD-46 · Kết quả đối chiếu nền
+
+- [179 ca đầu](../.maturin/backtest-execution-audit-r16/aud-46/receipts/baseline.xml)
+  trên hai wheel vòng 15 có 64 ca thất bại, gồm 24 về funding, 32
+  về margin, 4 sau restore qua bar và 4 về định giá biên. Cộng
+  [16 ca hai ví](../.maturin/backtest-execution-audit-r16/aud-46/receipts/wallet-old.xml)
+  và [8 ca báo cáo](../.maturin/backtest-execution-audit-r16/aud-46/receipts/large-old.xml)
+  thành 70 ca thất bại trên 203 ca mới. Đây là số ca theo biến thể.
+- Q121 sửa phép cộng cùng thời điểm bằng math.fsum và phần dư
+  không chồng lấn trong Rust. Tính lại IM và MM của danh mục
+  dự kiến, kể cả FOK replacement. Xét lần lượt từng fill theo
+  ưu tiên sẵn có. Áp dụng cùng cách cộng cho biên giá và đường
+  cắt MM. Không thêm epsilon vào điều kiện cấp vốn hay thanh lý.
+- [Bản đầu 07bc11e9](../.maturin/backtest-execution-audit-r16/aud-46/receipts/final.xml)
+  qua 2.486 ca. Thử tiếp [quy mô chênh lệch](../.maturin/backtest-execution-audit-r16/aud-46/receipts/large.xml)
+  còn 6 ca lỗi. Q121 sửa tổng PnL chủ lệnh và bút toán tổng
+  trong journal, giữ từng leg để bộ đọc đối chiếu độc lập.
+  [Ca báo cáo](../.maturin/backtest-execution-audit-r16/aud-46/receipts/scale.xml)
+  trên ELF b5ea9f64 xác nhận đủ sáu fill, funding ròng 0,01,
+  PnL đã đóng −0,01 và sai số reconcile bằng 0.
+- Giữ nhật ký biên dịch đầu lỗi quyền truy cập trường prices
+  và hai lần kiểm thử có giả định fixture sai. Đã sửa clock
+  amend/cancel và mức cash để tách tác động của short MM.
+  Packet từ vòng 15 có QBTEQ001. Kiểm mới yêu cầu đúng tag này.
+  Các lần đầu vẫn giữ trạng thái lỗi trong thư mục receipts.
+
+**AUD-46 PASS_LOCAL_SCOPED** theo [biên nhận](../.maturin/backtest-execution-audit-r16/aud-46/review.json).
+[Roster cuối](../.maturin/backtest-execution-audit-r16/aud-46/receipts/candidate.xml)
+đạt 1.605/1.605, gồm 203 mới và 1.402 hồi quy. Hai cảnh báo
+RetiredSequenceWarning cho profile cũ. Rust đạt 1.078 engine,
+170 execution và 12 ca có bộ kiểm soát riêng. Clippy đạt. Bảy
+[đối chứng âm](../.maturin/backtest-execution-audit-r16/aud-46/receipts/controls.xml)
+bắt cộng tuần tự, post trễ, sai dấu và nhân đôi phí.
+[Restore](../.maturin/backtest-execution-audit-r16/aud-46/receipts/restore.xml)
+đọc đúng hai packet V4/V5 vòng 15 với partial và cancel đang chờ.
+[Cleanup](../.maturin/backtest-execution-audit-r16/aud-46/cleanup.json)
+tăng 721.182.720 byte trống, giữ 758 tệp. Cần cài lại để tái kiểm.
+
+Giới hạn do Q121 theo dõi gồm binary64 từng leg, chi phí quét qua
+instrument để tính lại margin sau thay đổi inventory, và replay dữ
+liệu cũ nếu bản cũ làm tròn mất một leg. Không suy diễn tốc độ.
+OMA và MAC chỉ xác nhận các profile đã kiểm, ngắt theo callback
+hoặc bar hợp lệ. Thứ tự nội bộ giao dịch nguyên tử và queue sàn
+thực không nằm trong phép thử. RI chỉ dùng kết quả theo phiên bản.
+AUD-47 đã duyệt, cần xác minh artifact trên commit runtime.

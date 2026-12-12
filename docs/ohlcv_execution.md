@@ -509,6 +509,31 @@ reconstruct remaining lots independently. Older results without the
 field retain their original quantity arithmetic. Use binary64 precision
 limits when interpreting very large products or long decimal expansions.
 
+At a V4/V5 funding cutoff, the account nets the signed funding legs
+before checking maintenance. Changing the order of symbol columns must
+preserve that net when the same positions are held. The engine sums
+the contributions of the projected book for initial and maintenance
+margin on each proposed fill. This requires a scan across instruments.
+Equality with positive maintenance still blocks an increase in exposure.
+For example, three unit longs at 1 with rates 0.009, 7/1024 and -0.009
+owe exactly 7/1024. The [permutation tests](../tests/q12116/test_simultaneous_account.py)
+cover a solvent account one representable increment above maintenance.
+The [reporting example](../tests/q12116/test_simultaneous_funding_report.py)
+checks that two offsetting debits and credits still leave the smaller
+funding cost of 0.01 in closed PnL. Keep each symbol's entitlement and
+use the net posting per bar when reconstructing cash. Re-run on a matched
+core and native pair if a prior build rounded away a leg. Preserve the
+original archive for comparison.
+
+Keep actual order priority fixed in that comparison. Two commands
+competing for capital or liquidity can change each other's outcome.
+Use effective arrival times from the selected profile, and distinguish
+fixing, payment and client receipt. The [shared account examples](../tests/q12116/test_same_tick_feedback.py)
+rebuild cash and inventory across cold resumes. For example, a payment
+at a scheduled maintenance check can trigger a partial close even when
+the client receives the bill later. A payment after that check cannot
+retroactively trigger it. Resume at supported bar or callback boundaries.
+
 For long chronological V4/V5 studies, retain the entire checkpoint.
 A nonzero equity rounding remainder travels in a tagged `QBTEQ001`
 body extension on the native full-session and bar-stream routes.

@@ -1961,6 +1961,9 @@ impl FullSession {
     }
 
     fn compute_close_margin(&self, bar: usize) -> (f64, f64) {
+        if self.chronology.is_some() {
+            return self.chronological_margins(None);
+        }
         let mut initial = 0.0;
         let mut maintenance = 0.0;
         for symbol in 0..self.market.n_symbols {
@@ -1976,8 +1979,8 @@ impl FullSession {
     }
 
     /// Return margin at the bar-close valuation without scanning symbols more
-    /// than once per bar. A fill updates the cached symbol contribution in
-    /// O(1); liquidation invalidates the cache because all positions reset.
+    /// than once per bar. Legacy fills update the cached symbol contribution in
+    /// O(1). Chronological fills invalidate it to avoid rounded delta drift.
     fn close_margin(&mut self, bar: usize) -> (f64, f64) {
         if self.margin_cache.valid && self.margin_cache.bar == bar {
             return (
@@ -2003,6 +2006,10 @@ impl FullSession {
         old_position: f64,
         new_position: f64,
     ) {
+        if self.chronology.is_some() {
+            self.margin_cache.valid = false;
+            return;
+        }
         if !(self.margin_cache.valid && self.margin_cache.bar == bar) {
             let (initial_margin, maintenance_margin) = self.compute_close_margin(bar);
             self.margin_cache = MarginCache {
@@ -3739,7 +3746,7 @@ impl FullSession {
             }
             let handle = if due {
                 let replacement = replacements.pop_front().expect("due replacement");
-                let Some(handle) = self.match_fok_replacement(bar, replacement, sink)? else {
+                let Some(handle) = self.match_fok_replacement(replacement, sink)? else {
                     rejected += 1;
                     continue;
                 };
@@ -3998,17 +4005,10 @@ impl FullSession {
             self.price_grid_fill(symbol, &mut fill);
             let notional = fill.turnover;
             let fee = fill.fee;
-            let (cur_initial, cur_maintenance) = self.close_margin(bar);
             let reject_code = if self.chronology.is_some() {
-                self.chronological_fill_reject(
-                    &order,
-                    delta,
-                    exec_price,
-                    fee,
-                    cur_initial,
-                    cur_maintenance,
-                )?
+                self.chronological_fill_reject(&order, delta, exec_price, fee)?
             } else {
+                let (cur_initial, cur_maintenance) = self.close_margin(bar);
                 let old_initial = current.abs() * close * cs / self.leverages[symbol];
                 let new_initial =
                     (current + delta).abs() * exec_price * cs / self.leverages[symbol];
@@ -4158,7 +4158,7 @@ impl FullSession {
         }
 
         for replacement in replacements.drain(..) {
-            self.match_fok_replacement(bar, replacement, sink)?;
+            self.match_fok_replacement(replacement, sink)?;
             rejected += 1;
         }
         canceled += self.owned_synchronize(sink)?;
