@@ -92415,3 +92415,17 @@ chuyển sang sizing và đối soát product.
 [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-15--funding-correction-và-cold-restore)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-15-ledger/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-15-ledger/cleanup.json).
+
+#### AUD-16 · Exit sizing và product
+
+Q121/MAC/OMA đạt `PASS_LOCAL_SCOPED` với **680** ca.
+Sửa multiplier và kích thước lô tại arbitrage planner,
+dùng cùng đơn vị từ sizing đến ledger. Sửa thêm hai ca
+tự kiểm qty/min-notional tại biên thập phân. Options dùng
+cùng clock cho hedge và chặn nanosecond/sequence bị làm
+tròn ở ingress. Thu hồi **52.088.832 byte** và **1.032
+inode**, giữ 20 ca lỗi nền cùng hai ca tự kiểm lỗi.
+AUD-17 chuyển sang cutoff theo fold, scorer và readback.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-16--multiplier-lot-và-clock-hedge-options)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-16-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-16-products/cleanup.json).

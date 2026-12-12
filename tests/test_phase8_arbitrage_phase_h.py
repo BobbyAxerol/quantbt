@@ -17,6 +17,7 @@ from quantbt import (
     NativeVectorizedBackend,
     NativeVectorizedConfig,
     PackageExecutionKind,
+    QuantBTEndpoint,
     SizingPolicy,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
@@ -290,8 +291,8 @@ def test_phase_h_precision_contract_size_and_timezone_alignment_are_explicit():
     )
 
     assert str(plan.target_units.index.tz) == "UTC"
-    assert plan.target_units.loc[pd.Timestamp("2024-01-01 08:00:00", tz="UTC"), PERP] == pytest.approx(-9.9)
-    assert plan.orders[0].qty == pytest.approx(9.9)
+    assert plan.target_units.loc[pd.Timestamp("2024-01-01 08:00:00", tz="UTC"), PERP] == pytest.approx(-0.9)
+    assert plan.orders[0].qty == pytest.approx(0.9)
     assert plan.rejections == ()
 
     with pytest.raises(ValueError, match="missing closes"):
@@ -311,6 +312,55 @@ def test_phase_h_precision_contract_size_and_timezone_alignment_are_explicit():
             signal=pd.Series([0.0, 1.0, 1.0, 0.0], index=idx_naive),
             closes=bad_closes,
         )
+
+
+@pytest.mark.parametrize("backend", ["native_event", "native_vectorized"])
+@pytest.mark.parametrize("use_override", [False, True])
+def test_linear_basis_uses_a_common_base_quantity_and_executable_lot_grid(backend, use_override):
+    index = _idx(4)
+    sizes = {PERP: 2., QUARTERLY: 3.}
+    spec = BasisArbitrageSpec(
+        arb_id="different-contract-grids",
+        legs=tuple(
+            ArbitrageLeg(symbol, ratio, qty_step=1., contract_size=1. if use_override else sizes[symbol])
+            for symbol, ratio in ((QUARTERLY, -1.), (PERP, 1.))
+        ),
+        hedge_policy=HedgePolicy(HedgePolicyKind.BASE_QTY_EQUAL),
+        sizing_policy=SizingPolicy(SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY,
+                                   notional=1_000., reference_symbol=PERP),
+    )
+    prices = {PERP: [100., 100., 105., 110.], QUARTERLY: [110., 110., 105., 100.]}
+    data = {
+        symbol: pd.DataFrame({"close": price, "high": price, "low": price}, index=index)
+        for symbol, price in prices.items()
+    }
+    endpoint = QuantBTEndpoint.arbitrage(
+        "basis", spec, backend=backend, initial_capital=1_000., leverage=5., fee_rate=0.,
+        use_funding=False, **({"contract_size": sizes} if use_override else {}),
+    )
+    result = endpoint.simulate(data=data, signal=pd.Series([0., 1., 1., 0.], index=index))
+    # A ten-unit budget rounds to six physical units, the common step of two and three.
+    assert result.positions[f"Position_{PERP}"].tolist() == [0., 3., 3., 0.]
+    assert result.positions[f"Position_{QUARTERLY}"].tolist() == [0., -2., -2., 0.]
+    assert result.equity.tolist() == pytest.approx([1_000., 1_000., 1_060., 1_120.])
+
+
+@pytest.mark.parametrize("sizes, lots, notional", [((.07, .03), (3., 7.), 21.), ((.29, .29), (1., 1.), 29.)])
+def test_common_lot_grid_accepts_exact_minimums(sizes, lots, notional):
+    index = _idx(2)
+    legs = (
+        ArbitrageLeg(PERP, 1., contract_size=sizes[0], qty_step=1., min_qty=lots[0], min_notional=notional),
+        ArbitrageLeg(QUARTERLY, -1., contract_size=sizes[1], qty_step=1., min_qty=lots[1], min_notional=notional),
+    )
+    plan = build_arbitrage_order_plan(
+        index,
+        BasisArbitrageSpec("exact-package-minimum", legs, HedgePolicy(HedgePolicyKind.BASE_QTY_EQUAL),
+                           SizingPolicy(SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY, notional=notional)),
+        pd.Series([0., 1.], index=index),
+        {leg.symbol: pd.Series(100., index=index) for leg in legs},
+    )
+    assert plan.rejections == ()
+    assert plan.target_units.iloc[1].to_dict() == {PERP: lots[0], QUARTERLY: -lots[1]}
 
 
 def test_phase_h_inverse_quanto_contract_sizing_fails_explicitly_until_supported():

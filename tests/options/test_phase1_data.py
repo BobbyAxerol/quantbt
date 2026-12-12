@@ -89,3 +89,18 @@ def test_phase1_validate_option_chain_rejects_duplicate_snapshot_rows():
     frame = pd.concat([_chain(), _chain().iloc[[0]]], ignore_index=True)
     with pytest.raises(ValueError, match="duplicate"):
         validate_option_chain_frame(frame)
+
+
+@pytest.mark.parametrize("field", ["timestamp_ns", "expiry_ns", "sequence_id", "source_latency_ns"])
+def test_option_chain_integer_input_preserves_exact_identity(field):
+    chain = _chain()
+    chain[field] = chain[field].astype(float)
+    if field not in {"timestamp_ns", "expiry_ns"}:
+        chain[field] += .25
+    with pytest.raises(ValueError, match=rf"{field}.*exact.*integer"):
+        validate_option_chain_frame(chain)
+
+    exact = _chain()
+    exact["timestamp_ns"] += 1
+    canonical = validate_option_chain_frame(exact.assign(timestamp_ns=exact["timestamp_ns"].astype(str)))
+    assert canonical["timestamp_ns"].tolist() == exact["timestamp_ns"].tolist()

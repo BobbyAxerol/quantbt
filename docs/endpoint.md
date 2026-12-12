@@ -2682,6 +2682,14 @@ result.metadata["spread_report"]
 result.metadata["package_rejection_report"]
 ```
 
+Linear package orders and positions are in contracts. With `base_qty_equal`,
+the leg weights apply to base exposure. A leg that represents two base units
+per contract uses one contract for two base units. The effective multiplier
+comes from the leg specification unless `contract_size` explicitly overrides
+it. `target_notional_to_base_qty` sizes the reference leg at its observed close
+and rounds down to a quantity all active legs can trade on their lot grids.
+Gross notional uses `abs(contracts) * contract_size * close` for each leg.
+
 Routing:
 
 - `native_vectorized`: fastest path for supported package specs;

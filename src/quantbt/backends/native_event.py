@@ -7950,6 +7950,7 @@ class NativeEventBackend:
             hedge_ratios=hedge_ratios,
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
         plan = self._apply_atomic_package_margin_policy(
             idx, plan, close_dict, contract_sizes, fee_rates, leverage,
@@ -8048,6 +8049,7 @@ class NativeEventBackend:
             hedge_ratios=hedge_ratios,
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
         plan = self._apply_atomic_package_margin_policy(
             idx, plan, close_dict, contract_sizes, fee_rates, leverage,

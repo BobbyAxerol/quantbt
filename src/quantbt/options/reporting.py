@@ -8,9 +8,11 @@ from typing import Dict, Iterable, Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from ..core.market_tape import is_positional_market_index, labeled_market_index, market_utc_index, require_same_market_clock
 from ..core.results import OptionBacktestResult
 from ..core.schema import AccountConfig
 from .capabilities import OptionCapabilityError
+from .data import _exact_int64_series
 from .hedging import OptionHedgeConfig, run_delta_hedge_path
 from .ledger import OptionLedger
 from .margin import OptionLiquidationAudit, OptionMarginRequirement
@@ -452,21 +454,21 @@ def _normalize_underlying_prices(
         return _align_price_series(series, index), "underlying_series"
     if not isinstance(underlying, pd.DataFrame):
         raise TypeError("underlying must be a pandas Series or DataFrame")
-    frame = underlying.copy()
+    frame = underlying
+    clocks = []
     if "timestamp_ns" in frame.columns:
-        idx = pd.to_datetime(
-            frame["timestamp_ns"].astype("int64"), utc=True
-        ).dt.tz_convert(None)
-    elif "time" in frame.columns:
-        idx = pd.to_datetime(
-            frame["time"], utc=True, errors="coerce"
-        ).dt.tz_convert(None)
-    elif isinstance(frame.index, pd.DatetimeIndex):
-        idx = pd.DatetimeIndex(pd.to_datetime(frame.index, utc=True)).tz_convert(None)
-    else:
+        clocks.append(market_utc_index(_exact_int64_series(frame["timestamp_ns"], "timestamp_ns")))
+    if "time" in frame.columns:
+        clocks.append(_option_series_clock(frame["time"], "time"))
+    label_clock = labeled_market_index(frame.index)
+    if label_clock is not None:
+        clocks.append(label_clock)
+    if not clocks:
         raise ValueError(
-            "underlying DataFrame requires timestamp_ns, time, or DatetimeIndex"
+            "underlying DataFrame requires timestamp_ns, time, or a timestamp index"
         )
+    for clock in clocks[1:]:
+        require_same_market_clock(clocks[0], clock)
     column = (
         "close"
         if "close" in frame.columns
@@ -476,7 +478,7 @@ def _normalize_underlying_prices(
         raise ValueError("underlying DataFrame requires close or price column")
     series = pd.Series(
         pd.to_numeric(frame[column], errors="raise").to_numpy(dtype=np.float64),
-        index=idx,
+        index=clocks[0].tz_convert(None),
         name="underlying_price",
     )
     return _align_price_series(series, index), f"underlying_dataframe:{column}"
@@ -495,14 +497,17 @@ def _align_price_series(
 
 def _coerce_series_index(series: pd.Series, name: str) -> pd.Series:
     out = series.copy()
-    if not isinstance(out.index, pd.DatetimeIndex):
-        out.index = pd.to_datetime(out.index, utc=True)
-    else:
-        out.index = pd.DatetimeIndex(pd.to_datetime(out.index, utc=True))
-    out.index = out.index.tz_convert(None)
+    out.index = _option_series_clock(out.index, name).tz_convert(None)
     out = pd.to_numeric(out, errors="raise").astype("float64")
     out.name = name
     return out
+
+
+def _option_series_clock(values, name: str) -> pd.DatetimeIndex:
+    index = pd.Index(values)
+    if is_positional_market_index(index):
+        return market_utc_index(_exact_int64_series(pd.Series(index), name))
+    return market_utc_index(index)
 
 
 def _datetime_index_from_ns(timestamps_ns: np.ndarray) -> pd.DatetimeIndex:

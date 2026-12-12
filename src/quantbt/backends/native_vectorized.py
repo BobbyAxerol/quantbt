@@ -1111,6 +1111,7 @@ class NativeVectorizedBackend:
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
+        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
@@ -1119,8 +1120,8 @@ class NativeVectorizedBackend:
             hedge_ratios=hedge_ratios,
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
-        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         basis_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         funding_dict = prepare_funding(basis_funding, symbols, idx)
@@ -1301,6 +1302,7 @@ class NativeVectorizedBackend:
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
+        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         plan = build_arbitrage_order_plan(
             datetime_index=idx,
             spec=spec,
@@ -1309,8 +1311,8 @@ class NativeVectorizedBackend:
             hedge_ratios=hedge_ratios,
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
-        contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
         package_funding = self._funding_for_spec(spec, funding_rate if self.config.use_funding else 0.0)
         funding_dict = prepare_funding(package_funding, symbols, idx)

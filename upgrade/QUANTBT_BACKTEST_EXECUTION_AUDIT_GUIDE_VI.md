@@ -708,3 +708,34 @@ inode**, giữ **36 tệp** cùng ELF đã ghim.
 [JUnit hồi quy](../.maturin/backtest-execution-audit-r3/aud-15-ledger/receipts/ledger-qualified.xml)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-15-ledger/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-15-ledger/cleanup.json).
+
+### AUD-16 · Multiplier, lot và clock hedge options
+
+**Exit `PASS_LOCAL_SCOPED` với 680 ca.** Q121/MAC dùng cùng
+multiplier hiệu lực cho sizing, gross notional, mức tối thiểu,
+phí và ledger. Basis dùng cân theo lượng tài sản cơ sở và
+quy đổi riêng từng chân. Fixture **+1/−4 hợp đồng** cho
+gross **420** và NAV **1.040**. Với hai step cơ sở **2/3**,
+budget **10** cho **+3/−2 hợp đồng**, thể hiện **6** đơn vị
+mỗi phía và NAV **1.120**. Calendar, funding và index basket
+đi qua cùng planner trên cả hai backend. Stat-arb, triangle
+và shared-account sizing có ca hồi quy theo owner hiện hữu.
+
+Lượt tự kiểm bản sửa đầu tiếp tục phát hiện hai sai lệch ở
+ngưỡng. Khối lượng **3** bị biểu diễn thành **2,9999999999999996**
+và notional **29** thành **28,999999999999996**, làm package
+bị từ chối. Tính grid, qty đích và min-notional bằng số hữu tỉ
+từ tham số thập phân. Đã chạy lại cả hai ca và toàn bộ roster.
+
+OMA đối chiếu clock hedge từ cột với nhãn index, dùng chung
+parser UTC và từ chối integer không còn chính xác ở chain
+và giá hedge. Trace nền từng chọn **100.000/99.000/102.000**
+theo clock mâu thuẫn. Khi quan sát thứ hai đến muộn **1 ns**,
+overlay đúng giữ **100.000/100.000/99.000**. Giữ bằng chứng
+trước sửa, cả lượt trước khi sửa biên số. Thu hồi **52.088.832
+byte** và **1.032 inode**, giữ **30 tệp**.
+[Quy ước số hợp đồng OKX](https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-place-order)
+· [Trace nền](../.maturin/backtest-execution-audit-r3/aud-16-products/receipts/products-before.log)
+· [Tự kiểm biên](../.maturin/backtest-execution-audit-r3/aud-16-products/receipts/decimal-before.log)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-16-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-16-products/cleanup.json).

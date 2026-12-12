@@ -12,8 +12,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from math import floor, isfinite
-from typing import Dict, Optional, Tuple
+from fractions import Fraction
+from math import floor, gcd, isfinite, lcm
+from typing import Dict, Mapping, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -517,6 +518,7 @@ def build_arbitrage_order_plan(
     *,
     defer_missing_closes: bool = False,
     first_executable_bar: int = 0,
+    contract_sizes: Optional[Mapping[str, float]] = None,
 ) -> ArbitragePlan:
     """
     Convert a scalar arbitrage signal into package leg orders.
@@ -535,6 +537,10 @@ def build_arbitrage_order_plan(
 
     idx = validate_datetime(datetime_index)
     symbols = [leg.symbol for leg in spec.legs]
+    overrides = contract_sizes or {}
+    sizes = {leg.symbol: float(overrides.get(leg.symbol, leg.contract_size)) for leg in spec.legs}
+    if any(not isfinite(size) or size <= 0.0 for size in sizes.values()):
+        raise ValueError("arbitrage contract sizes must be finite and > 0")
     if not set(symbols).issubset(closes.keys()):
         missing = sorted(set(symbols) - set(closes.keys()))
         raise ValueError(f"missing closes for arbitrage legs: {missing}")
@@ -572,8 +578,8 @@ def build_arbitrage_order_plan(
             ))
             changed = False
         if changed:
-            target_units = _compute_target_units(spec, raw_signal, symbols, ts, close_dict, ratio_dict)
-            failed = _validate_target_units(spec, target_units, ts, close_dict)
+            target_units = _compute_target_units(spec, raw_signal, sizes, ts, close_dict, ratio_dict)
+            failed = _validate_target_units(spec, target_units, ts, close_dict, sizes)
             if failed:
                 rejections.append(
                     PackageRejection(
@@ -635,6 +641,7 @@ def build_arbitrage_order_plan(
             "execution_policy": spec.execution_policy.kind.value,
             "hedge_policy": spec.hedge_policy.kind.value,
             "sizing_policy": spec.sizing_policy.kind.value,
+            "contract_sizes": sizes,
         },
     )
 
@@ -685,40 +692,44 @@ def _build_ratio_series(
 def _compute_target_units(
     spec: ArbitrageSpec,
     signal_value: float,
-    symbols: list[str],
+    sizes: Mapping[str, float],
     timestamp,
     closes: Dict[str, pd.Series],
     ratios: Dict[str, pd.Series],
 ) -> Dict[str, float]:
     if signal_value == 0.0:
-        return {symbol: 0.0 for symbol in symbols}
+        return dict.fromkeys(sizes, 0.0)
 
-    side = 1.0 if signal_value > 0.0 else -1.0
-    magnitude = abs(signal_value)
+    side = 1 if signal_value > 0.0 else -1
+    magnitude = Fraction(str(abs(signal_value)))
+    multipliers = {symbol: Fraction(str(size)) for symbol, size in sizes.items()}
+    weights = {symbol: Fraction(str(float(ratios[symbol].loc[timestamp]))) for symbol in sizes}
+    contracts_per_unit = {
+        symbol: weight / multipliers[symbol] if spec.hedge_policy.kind is HedgePolicyKind.BASE_QTY_EQUAL else weight
+        for symbol, weight in weights.items()
+    }
+    notional_per_unit = {
+        symbol: abs(contracts_per_unit[symbol]) * Fraction(str(float(closes[symbol].loc[timestamp]))) * multiplier
+        for symbol, multiplier in multipliers.items()
+    }
     if spec.sizing_policy.kind is SizingPolicyKind.TARGET_BASE_QTY:
-        base_qty = float(spec.sizing_policy.base_qty) * magnitude
+        base_qty = Fraction(str(spec.sizing_policy.base_qty)) * magnitude
     elif spec.sizing_policy.kind is SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY:
-        reference_symbol = spec.sizing_policy.reference_symbol or symbols[0]
-        reference_price = float(closes[reference_symbol].loc[timestamp])
-        if reference_price <= 0.0:
-            base_qty = 0.0
-        else:
-            raw_qty = float(spec.sizing_policy.notional) * magnitude / reference_price
-            base_qty = _round_to_common_step(raw_qty, spec.legs)
+        reference = spec.sizing_policy.reference_symbol or next(iter(sizes))
+        if not notional_per_unit[reference]:
+            raise ValueError("arbitrage reference leg must have a nonzero sizing ratio")
+        budget = Fraction(str(spec.sizing_policy.notional)) * magnitude
+        base_qty = _round_to_common_step(budget / notional_per_unit[reference], spec.legs, contracts_per_unit)
     elif spec.sizing_policy.kind is SizingPolicyKind.TARGET_GROSS_NOTIONAL:
-        gross_unit_notional = 0.0
-        for symbol in symbols:
-            gross_unit_notional += abs(float(ratios[symbol].loc[timestamp])) * float(closes[symbol].loc[timestamp])
-        if gross_unit_notional <= 0.0:
-            base_qty = 0.0
-        else:
-            base_qty = float(spec.sizing_policy.notional) * magnitude / gross_unit_notional
+        gross_unit_notional = sum(notional_per_unit.values())
+        budget = Fraction(str(spec.sizing_policy.notional)) * magnitude
+        base_qty = budget / gross_unit_notional if gross_unit_notional else Fraction(0)
     else:
         raise NotImplementedError("equity_fraction sizing is reserved for engine phase")
 
     return {
-        symbol: base_qty * float(ratios[symbol].loc[timestamp]) * side
-        for symbol in symbols
+        symbol: float(base_qty * contracts_per_unit[symbol] * side)
+        for symbol in sizes
     }
 
 
@@ -748,11 +759,23 @@ def _reject_unsupported_contract_sizing(spec: ArbitrageSpec) -> None:
         )
 
 
-def _round_to_common_step(value: float, legs: Tuple[ArbitrageLeg, ...]) -> float:
-    out = value
+def _round_to_common_step(
+    value: Fraction,
+    legs: Tuple[ArbitrageLeg, ...],
+    contracts_per_unit: Mapping[str, Fraction],
+) -> Fraction:
+    """Project onto the intersection of the active legs' quantity grids."""
+    common = Fraction(0)
     for leg in legs:
-        out = round_down_to_step(out, leg.qty_step)
-    return out
+        weight = abs(contracts_per_unit[leg.symbol])
+        if not leg.qty_step or not weight:
+            continue
+        step = Fraction(str(leg.qty_step)) / weight
+        if common:
+            common = Fraction(lcm(common.numerator, step.numerator), gcd(common.denominator, step.denominator))
+        else:
+            common = step
+    return (value // common) * common if common else value
 
 
 def _validate_target_units(
@@ -760,6 +783,7 @@ def _validate_target_units(
     target_units: Dict[str, float],
     timestamp,
     closes: Dict[str, pd.Series],
+    sizes: Mapping[str, float],
 ) -> Dict[str, Dict[str, float]]:
     failed: Dict[str, Dict[str, float]] = {}
     for leg in spec.legs:
@@ -767,11 +791,11 @@ def _validate_target_units(
         if qty == 0.0:
             continue
         price = float(closes[leg.symbol].loc[timestamp])
-        notional = qty * price * leg.contract_size
+        notional = Fraction(str(qty)) * Fraction(str(price)) * Fraction(str(sizes[leg.symbol]))
         reasons = {}
         if leg.min_qty > 0.0 and qty < leg.min_qty:
             reasons["min_qty"] = leg.min_qty
-        if leg.min_notional > 0.0 and notional < leg.min_notional:
+        if leg.min_notional > 0.0 and notional < Fraction(str(leg.min_notional)):
             reasons["min_notional"] = leg.min_notional
         if leg.qty_step > 0.0:
             rounded = round_down_to_step(qty, leg.qty_step)
@@ -779,6 +803,6 @@ def _validate_target_units(
                 reasons["qty_step"] = leg.qty_step
         if reasons:
             reasons["qty"] = qty
-            reasons["notional"] = notional
+            reasons["notional"] = float(notional)
             failed[leg.symbol] = reasons
     return failed
