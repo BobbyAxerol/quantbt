@@ -92270,3 +92270,20 @@ và **1.006 inode** với ngân sách một worker, 3 CPU/8 GiB,
 
 AUD-10 tiếp tục strategy, sizing theo multiplier và lot,
 portfolio một ledger, package, arbitrage, DCA/grid và options.
+
+#### AUD-10 · Exit sizing và sản phẩm
+
+Q121/MAC đạt `PASS_LOCAL_SCOPED` trên `7bd52cd`. **20**
+oracle đối chiếu đổi multiplier/lot giữ giá trị kinh tế ở
+scalar, portfolio, legacy và prepared. Phí **1,0203125**,
+NAV **1.097,4171875**. **331** ca hồi quy gồm BB, DCA/grid,
+multi-alpha, chuyển vốn, package và options. Thu hồi
+**49.713.152 byte** và **1.006 inode** trong budget 512 MiB
+tăng thêm, 5 GiB/100.000 inode dự phòng, một worker với
+3 CPU và 8 GiB. Sổ AUD-10 không có phát hiện runtime mới.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-10--sizing-danh-mục-và-sản-phẩm)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-10-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-10-products/cleanup.json).
+
+AUD-11 kiểm cùng clock theo độ chính xác khác nhau, lịch
+Intersection, dữ liệu đa mã tại cutoff và quyền đọc archive.

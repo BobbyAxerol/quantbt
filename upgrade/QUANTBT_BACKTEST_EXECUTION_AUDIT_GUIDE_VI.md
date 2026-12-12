@@ -469,3 +469,30 @@ dùng rate và mark đã khai báo của mô hình. Một worker,
 giữ **48 tệp**. AUD-10 nối sizing, phí và PnL giữa scalar,
 portfolio và các sản phẩm có ledger chuyên biệt.
 [Cleanup](../.maturin/backtest-execution-audit-r2/aud-09-ledger/cleanup.json).
+
+### AUD-10 · Sizing, danh mục và sản phẩm
+
+**20/20** oracle Decimal đổi cặp multiplier/lot từ
+**2,5/0,25** sang **1,25/0,5** với cùng số vốn. Năm đường
+scalar, portfolio, legacy và prepared giữ PnL gộp **98,4375**,
+phí **1,0203125** và NAV **1.097,4171875**. Kiểm Long rồi Short,
+giá sát bước lot, nến ISO trộn cách biểu diễn, signal thưa đảo
+thứ tự và lần chạy flat kế tiếp trên cùng prepared context.
+[Phép kiểm đổi đơn vị](../.maturin/backtest-execution-audit-r2/aud-10-products/test_scalar_portfolio_equivalence.py).
+
+**331/331** hồi quy sản phẩm gồm **172** sizing và shared
+capital, **121** ca BB intent, DCA actual-fill, atomic/hedge
+package và triangle, **38** ca options và Nautilus. Các ca
+chiến lược kiểm prefix của signal frozen, dùng NAV đã nhận,
+tỷ lệ theo actual fill, rollback và settlement. Phép thử
+options dùng fixture quote và exercise đã ghim.
+[Review](../.maturin/backtest-execution-audit-r2/aud-10-products/review.json)
+· [JUnit package và chiến lược](../.maturin/backtest-execution-audit-r2/aud-10-products/receipts/package.xml).
+
+**Exit AUD-10 `PASS_LOCAL_SCOPED`.** Q121/MAC không xác nhận
+lỗi mới trong phạm vi. Thu hồi **49.713.152 byte** và
+**1.006 inode**, giữ **28 tệp**. Ngân sách một worker, 3 CPU
+và 8 GiB, trần 512 MiB tăng thêm, dự phòng 5 GiB/100.000
+inode. AUD-11 kiểm calendar WFO ở đầu callback và đường
+đọc lại report có cutoff.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-10-products/cleanup.json).
