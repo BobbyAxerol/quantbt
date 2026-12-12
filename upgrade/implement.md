@@ -92845,3 +92845,11 @@ reset qua zero, mang theo qua checkpoint. Nền trượt 120/148 ca mới.
 chứng âm và 4 readback cũ. Cleanup tăng 721.285.120 byte trống.
 Giới hạn theo binary64 và fixture. Giữ đúng archive cũ khi rollback.
 AUD-49 xác minh cùng roster trên hai vai trò cài offline.
+
+**AUD-49 PASS_LOCAL_SCOPED.** Runtime b477733f1296fb582b5724bb9f063ca623b8aa12,
+tree f144b3acc290fd77bec27856f3ba4eac4134ab0c.
+[Biên nhận hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-49--hai-vai-trò-cài-offline).
+Mỗi vai trò đạt 1.856/1.856, cùng ID, wheel 55c915fe54c9, ELF
+d26bc3cf3775, 897 tệp khớp source. Cleanup tăng 417.128.448 byte
+trống. Đóng vòng 17 local theo giới hạn AUD-48. Giữ CI và phát
+hành tạm dừng theo yêu cầu.

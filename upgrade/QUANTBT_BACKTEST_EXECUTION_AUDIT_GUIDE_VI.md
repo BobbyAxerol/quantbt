@@ -2064,3 +2064,22 @@ tăng 721.285.120 byte trống, giữ 734 tệp. Cần cài mới để chạy l
 Q121 giữ giới hạn binary64 với số lượng, giá và multiplier bất kỳ.
 OMA, MAC và RI giữ giới hạn profile, FX cố định và nguồn chứng cứ.
 Chưa suy rộng sang đối soát tài khoản thật hoặc mọi đường thực thi.
+
+### AUD-49 · Hai vai trò cài offline
+
+**PASS_LOCAL_SCOPED** trên b477733f1296fb582b5724bb9f063ca623b8aa12,
+tree f144b3acc290fd77bec27856f3ba4eac4134ab0c.
+[Biên nhận](../.maturin/backtest-execution-audit-r17/aud-49/review.json)
+ghim wheel core 1.4.0 SHA-256 55c915fe54c9…, native 0.4.6 ELF
+d26bc3cf3775…, CPython 3.12, import và 897 tệp trùng source.
+[Trực tiếp](../.maturin/backtest-execution-audit-r17/aud-49/receipts/direct.xml)
+và [dựng từ sdist](../.maturin/backtest-execution-audit-r17/aud-49/receipts/rebuilt.xml)
+đều đạt cùng 1.856 ID, gồm 148 mới và 1.708 hồi quy trên
+[39 module](../.maturin/backtest-execution-audit-r17/aud-49/receipts/roster.txt).
+Hai cảnh báo retired ở mỗi vai trò. Danh mục có 51 phương thức
+và 18 workload. Trace trùng nhau trên 800 ca có lời gọi được ghi
+nhận, bao gồm 18 phương thức public QuantBTEndpoint. Một số phép
+kiểm thuần dùng source trực tiếp. Phạm vi theo AUD-48.
+[Cleanup](../.maturin/backtest-execution-audit-r17/aud-49/cleanup.json)
+tăng 417.128.448 byte trống, giữ 37 tệp, đã kiểm hash. Cần cài
+lại trước khi chạy lại. Đóng vòng 17 local. CI và phát hành tạm dừng.
