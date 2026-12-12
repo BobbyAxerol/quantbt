@@ -1,4 +1,5 @@
 """Protection lifecycle on the existing chronological owner and inventory book."""
+from ..core.price_offset import offset_price
 from dataclasses import dataclass,field,replace
 import math
 from ..core.orders import OrderAction
@@ -159,7 +160,7 @@ def synchronize(owner,bar):
             state.policy_disabled=eligible and pct is None
             state.active=eligible and pct is not None
             if pct is not None:
-                price=basis*(1+sign*pct if c.order_type is OrderType.LIMIT else 1-sign*pct)
+                price = offset_price(basis, sign * pct if c.order_type is OrderType.LIMIT else -sign * pct, True)
                 if not math.isfinite(price) or price<=0:raise ValueError('owned protection price arithmetic overflow')
                 if c.order_type is OrderType.LIMIT:state.working_price=price
                 else:state.working_trigger=price

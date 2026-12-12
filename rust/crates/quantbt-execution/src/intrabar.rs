@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::chronology::first_passage_fraction;
+use quantbt_engine::session::owned_execution::{below_grid_minimum, grid_notional, offset_price};
 use quantbt_engine::{
     ExecutionModelPlanV1, FullMarketData, MetricContractV2, MetricFinishInputV2,
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
@@ -1419,8 +1420,21 @@ impl IntrabarRequestV1 {
         qty * price * self.account.contract_size * self.account.fee_rate
     }
 
+    fn margin_notional(&self, qty: f64, price: f64) -> f64 {
+        if self.requested_quantity_rule_v2().is_some() && self.account.qty_step > 0.0 {
+            grid_notional(
+                qty.abs(),
+                self.account.qty_step,
+                price,
+                self.account.contract_size,
+            )
+        } else {
+            qty.abs() * price * self.account.contract_size
+        }
+    }
+
     fn has_initial_margin(&self, equity: f64, qty: f64, price: f64) -> bool {
-        let required = qty.abs() * price * self.account.contract_size / self.account.leverage;
+        let required = self.margin_notional(qty, price) / self.account.leverage;
         equity >= required * (1.0 + self.account.margin_buffer)
     }
 
@@ -1446,9 +1460,10 @@ impl IntrabarRequestV1 {
     }
 
     fn margin_at(&self, position: f64, price: f64) -> (f64, f64) {
+        let notional = self.margin_notional(position, price);
         (
-            position.abs() * price * self.account.contract_size / self.account.leverage,
-            position.abs() * price * self.account.contract_size * self.account.maintenance_ratio,
+            notional / self.account.leverage,
+            notional * self.account.maintenance_ratio,
         )
     }
 
@@ -1511,7 +1526,15 @@ impl IntrabarRequestV1 {
                 qty.abs(),
                 self.account.qty_step,
             )?;
-            if amount == 0.0 || amount < self.account.min_qty {
+            if amount == 0.0
+                || below_grid_minimum(
+                    amount,
+                    self.account.qty_step,
+                    1.0,
+                    1.0,
+                    self.account.min_qty,
+                )
+            {
                 return Ok(0.0);
             }
             if self.account.min_notional > 0.0 {
@@ -1519,7 +1542,13 @@ impl IntrabarRequestV1 {
                 if !notional.is_finite() {
                     return Err("requested notional arithmetic overflow".to_owned());
                 }
-                if notional < self.account.min_notional {
+                if below_grid_minimum(
+                    amount,
+                    self.account.qty_step,
+                    price,
+                    self.account.contract_size,
+                    self.account.min_notional,
+                ) {
                     return Ok(0.0);
                 }
             }
@@ -1678,7 +1707,7 @@ impl IntrabarRequestV1 {
         };
         Some(IntrabarExitV1 {
             side: exit_side,
-            price: quantize_price(raw, exit_side, self.account.tick_size),
+            price: legacy_tp_price(raw, exit_side, self.account.tick_size),
             reason: INTRABAR_FILL_TAKE_PROFIT,
             ambiguous,
         })
@@ -2103,6 +2132,42 @@ fn quantize_price(price: f64, side: i8, tick_size: f64) -> f64 {
     if tick_size <= 0.0 || !price.is_finite() {
         return price;
     }
+    let units = price / tick_size;
+    let nearest = tick_value(units.round_ties_even(), tick_size);
+    if snap_protective_touch(price, nearest, tick_size) == nearest {
+        return nearest;
+    }
+    let ticks = if side > 0 {
+        (units - 1e-12).ceil()
+    } else {
+        (units + 1e-12).floor()
+    };
+    tick_value(ticks, tick_size)
+}
+
+// A decimal tick can be smaller than the ULP cap in snap_protective_touch.
+// Reconstruct its value without widening the admissible touch distance.
+fn tick_value(units: f64, tick: f64) -> f64 {
+    let mut scale = 1.0;
+    while scale <= 1e22 {
+        let digits = (tick * scale).round_ties_even();
+        if digits / scale == tick {
+            let numerator = units * digits;
+            if numerator.abs() <= 9_007_199_254_740_991.0 {
+                return numerator / scale;
+            }
+            break;
+        }
+        scale *= 10.0;
+    }
+    units * tick
+}
+
+// The legacy TP exit contract explicitly retains the historical second rounding.
+fn legacy_tp_price(price: f64, side: i8, tick_size: f64) -> f64 {
+    if tick_size <= 0.0 || !price.is_finite() {
+        return price;
+    }
     if side > 0 {
         ((price / tick_size) - 1e-12).ceil() * tick_size
     } else {
@@ -2152,8 +2217,8 @@ fn level_price(
     };
     let raw = match level_mode {
         INTRABAR_LEVEL_ABSOLUTE_PRICE => value,
-        INTRABAR_LEVEL_PRICE_DISTANCE => price + direction * value,
-        _ => price * (1.0 + direction * value),
+        INTRABAR_LEVEL_PRICE_DISTANCE => offset_price(price, direction * value, false),
+        _ => offset_price(price, direction * value, true),
     };
     quantize_price(raw, -side, tick_size)
 }

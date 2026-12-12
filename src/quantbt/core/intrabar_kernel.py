@@ -15,6 +15,7 @@ from typing import Dict, Optional, Sequence
 import numpy as np
 import pandas as pd
 from numba import njit
+from numba.extending import register_jitable
 
 from .execution_contract import (
     EntryMarginPolicy,
@@ -26,6 +27,9 @@ from .intrabar_reference import IntrabarFill, IntrabarFillReason, IntrabarIntent
 from .intrabar_session import EntryPositionPolicy, IntrabarSessionTape, ProtectiveExitReentryPolicy, SessionCounterBasis, SessionExecutionPolicy
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig
+from .quantity_lattice import below_grid_minimum, grid_notional
+from .price_offset import offset_price
+from .intrabar_primitives import _tick_value
 from .intrabar_ordered_numba import _snap_protective_touch_numba, ordered_intrabar_boundary_numba
 from .quantity_request import requested_quantity_metadata
 
@@ -999,7 +1003,8 @@ def _engine_intrabar_bracket_v1(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage, margin_buffer):
+            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
+                                             margin_buffer, qty_step if ordered_risk else 0.):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -1443,7 +1448,8 @@ def _engine_intrabar_session_bracket_v1(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage, margin_buffer):
+            if not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
+                                             margin_buffer, qty_step if ordered_risk else 0.):
                 flags_arr[t] |= FLAG_REJECTED
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -1682,9 +1688,13 @@ def _sign_numba(value):
     return 0
 
 
+_grid_notional_numba = register_jitable(grid_notional)
+
+
 @njit(cache=True, nogil=True)
-def _has_initial_margin_numba(equity, qty, price, contract_size, leverage, margin_buffer):
-    required = abs(qty) * price * contract_size / leverage
+def _has_initial_margin_numba(equity, qty, price, contract_size, leverage, margin_buffer, step=0.):
+    required = (_grid_notional_numba(abs(qty), step, price, contract_size) if step > 0.
+                else abs(qty) * price * contract_size) / leverage
     return equity >= required * (1.0 + margin_buffer)
 
 
@@ -1721,14 +1731,18 @@ def _initial_bracket_numba(stop_value, tp_value, trailing_value, side, fill_pric
     return stop, tp
 
 
+_tick_value_numba = njit(cache=True, nogil=True)(_tick_value)
+_offset_price_numba = njit(cache=True, nogil=True)(offset_price)
+
+
 @njit(cache=True, nogil=True)
 def _level_price_numba(price, side, value, level_mode, is_stop, tick_size):
     direction = -1.0 if (side > 0 and is_stop) or (side < 0 and not is_stop) else 1.0
     if level_mode == LEVEL_ABSOLUTE_PRICE:
         return _quantize_price_numba(value, -side, tick_size)
     if level_mode == LEVEL_PRICE_DISTANCE:
-        return _quantize_price_numba(price + direction * value, -side, tick_size)
-    return _quantize_price_numba(price * (1.0 + direction * value), -side, tick_size)
+        return _quantize_price_numba(_offset_price_numba(price, direction * value, False), -side, tick_size)
+    return _quantize_price_numba(_offset_price_numba(price, direction * value, True), -side, tick_size)
 
 
 @njit(cache=True, nogil=True)
@@ -1765,7 +1779,7 @@ def _resolve_intrabar_exit_numba(side, open_price, high, low, stop_price, tp_pri
         return exit_side, _market_price_numba(price, exit_side, slippage_rate, tick_size), FILL_STOP_LOSS, ambiguous
     if tp_hit:
         price = open_price if tp_gap and tp_gap_policy == TP_OPEN_PRICE_IMPROVEMENT else tp_price
-        return exit_side, _quantize_price_numba(price, exit_side, tick_size), FILL_TAKE_PROFIT, ambiguous
+        return exit_side, _legacy_tp_price_numba(price, exit_side, tick_size), FILL_TAKE_PROFIT, ambiguous
     return 0, 0.0, 0, False
 
 
@@ -1782,6 +1796,18 @@ def _update_trailing_numba(trailing_value, position, close_price, current_stop, 
 
 @njit(cache=True, nogil=True)
 def _quantize_price_numba(price, side, tick_size):
+    if tick_size <= 0.0 or not np.isfinite(price):
+        return price
+    units = price / tick_size
+    nearest = _tick_value_numba(round(units, 0), tick_size)
+    if _snap_protective_touch_numba(price, nearest, tick_size) == nearest:
+        return nearest
+    ticks = np.ceil(units - 1e-12) if side > 0 else np.floor(units + 1e-12)
+    return _tick_value_numba(ticks, tick_size)
+
+
+@njit(cache=True, nogil=True)
+def _legacy_tp_price_numba(price, side, tick_size):
     if tick_size <= 0.0 or not np.isfinite(price):
         return price
     if side > 0:
@@ -1828,6 +1854,7 @@ def _quantize_signed_quantity_numba(qty, price, contract_size, qty_step, min_qty
     return sign * abs_q
 
 
+_below_grid_minimum_numba = njit(cache=True, nogil=True)(below_grid_minimum)
 from .capacity_quantity import capacity_quantity_floor_scalar_v2
 _requested_lot_floor_numba=njit(cache=True,nogil=True)(capacity_quantity_floor_scalar_v2)
 
@@ -1839,11 +1866,11 @@ def _quantize_requested_quantity_numba(qty,price,contract_size,qty_step,min_qty,
         or price<=0. or contract_size<=0. or qty_step<0. or min_qty<0. or min_notional<0.):
         raise ValueError('finite requested quantity, positive price/multiplier and nonnegative lot/minima required')
     amount=_requested_lot_floor_numba(abs(qty),qty_step)
-    if amount==0. or amount<min_qty:return 0.
+    if amount==0. or _below_grid_minimum_numba(amount, qty_step, 1., 1., min_qty):return 0.
     if min_notional>0.:
         notional=amount*price*contract_size
         if not np.isfinite(notional):raise ValueError('requested notional arithmetic overflow')
-        if notional<min_notional:return 0.
+        if _below_grid_minimum_numba(amount, qty_step, price, contract_size, min_notional):return 0.
     return amount if qty>=0. else -amount
 
 

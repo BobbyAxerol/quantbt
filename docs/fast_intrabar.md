@@ -121,6 +121,12 @@ trailing prices are quantized conservatively to the exchange tick.
 Protective comparisons treat binary encodings within two floating-point
 steps and one hundred-millionth of a declared tick as the same touch.
 This preserves inclusive trigger semantics at decimal tick boundaries.
+For example, on a 0.001 grid a stored chronological TP at 68123.002
+cannot be hit by 68123.001. The price-grid conversion uses integer
+decimal factors when representable, including for percentage and
+distance offsets. The legacy TP exit retains its historical second
+rounding. Use the chronological bracket for new path-sensitive tests.
+[Lot and margin examples](ohlcv_execution.md#decimal-lots-and-exact-touches).
 
 ### Fixed-Notional Units And Zero-Fill Diagnostics
 

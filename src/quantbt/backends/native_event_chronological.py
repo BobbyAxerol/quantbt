@@ -8,6 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
+from ..core.quantity_lattice import below_grid_minimum, grid_notional
 from ..core.event import (
     LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED, REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN, REJECT_MIN_NOTIONAL_AT_FILL, REJECT_NONE,
@@ -43,7 +44,12 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     if reduce_only and reduction:
         return bool(projected_equity >= 0.0)
     initial, maintenance = owner._refresh_close_margin(bar)
-    notional_change = (abs(current + delta) - abs(current)) * point * multiplier
+    step = float(owner.constraints.qty_step[symbol])
+    if step > 0.:
+        notional_change = (grid_notional(abs(current + delta), step, point, multiplier)
+                           - grid_notional(abs(current), step, point, multiplier))
+    else:
+        notional_change = abs(current + delta) * point * multiplier - abs(current) * point * multiplier
     projected_initial = initial + notional_change / owner.leverages[symbol]
     projected_maintenance = maintenance + notional_change * owner.maintenance_ratio
     if not np.isfinite(projected_initial) or not np.isfinite(projected_maintenance):
@@ -99,9 +105,10 @@ def replacement_reject_reason(owner, bar, command, symbol):
         return REJECT_FOK_INSUFFICIENT_QUANTITY
     notional = eligible * execution * owner.contract_sizes[symbol]
     if not command.reduce_only:
-        if configured(owner) and eligible < owner.constraints.min_qty[symbol]:
+        if configured(owner) and below_grid_minimum(eligible, step, 1., 1., owner.constraints.min_qty[symbol]):
             return 13  # modeled capacity is below the minimum lot quantity
-        if notional < owner.constraints.min_notional[symbol]:
+        if below_grid_minimum(eligible, step, execution, owner.contract_sizes[symbol],
+                              owner.constraints.min_notional[symbol]):
             return REJECT_MIN_NOTIONAL_AT_FILL
     fee = notional * owner.fee_rates[symbol]
     if not margin_allows_fill(owner, bar, symbol, eligible * command.side.sign, execution, fee, command.reduce_only):

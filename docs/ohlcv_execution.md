@@ -288,6 +288,31 @@ observation series keep their recurring UTC settlement schedule. A disabled
 funding policy produces zero postings. Event flags accept booleans or exact 0/1
 values.
 
+### Decimal lots and exact touches
+
+For V4/V5 candle capacity, the engine floors the declared bar budget
+once to whole lots and subtracts the lots already consumed. For example,
+with a 0.1 step and a 10.1 budget, an earlier fill of 10 leaves one
+executable lot. FOK checks the entire remaining request at its turn.
+A 10.099999999 budget leaves zero executable lots after that fill.
+
+Use the instrument's actual quantity step, multiplier and minimum. On
+these chronological routes a minimum is inclusive. For example, 29 lots
+of 0.01 at 100 with multiplier 1 meet a minimum notional of 29. The
+same grid calculation applies at initial margin admission. Execution
+costs still apply, and a maintenance breach can take priority. The bar
+budget is an explicit model input. End-of-bar volume cannot establish
+queue position or the executable budget at an earlier decision time.
+
+For conditional portfolio and DCA orders, a 10% upward offset from 100
+sets the level to 110. A high of 110 visits it. A high strictly below
+110 does not visit it on the unquantized event path. Compact decimal
+levels and grid products use exactly representable integer factors
+and a single final division. Values beyond that representation retain
+binary64 arithmetic. This preserves the modeled touch rule without
+rounding the source candle. See [intrabar tick rules](fast_intrabar.md)
+for the distinct bracket adapter.
+
 A due FOK replacement is checked at its own matching priority, after
 any earlier fills, against full executable quantity, size minima, fees
 and post-fill margin. The working order retains its standing priority and

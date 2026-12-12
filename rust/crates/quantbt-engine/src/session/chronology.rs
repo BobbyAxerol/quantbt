@@ -1010,14 +1010,23 @@ impl FullSession {
         let symbol = order.symbol as usize;
         let multiplier = self.contract_sizes[symbol];
         if !order.reduce_only()
-            && delta.abs() * execution * multiplier < state.identity.minimum_notionals[symbol]
+            && owned_execution::below_grid_minimum(
+                delta.abs(),
+                self.owned_execution
+                    .as_ref()
+                    .map_or(0.0, |s| s.quantity_steps()[symbol]),
+                execution,
+                multiplier,
+                state.identity.minimum_notionals[symbol],
+            )
         {
             return Ok(8);
         }
         let current = self.positions[symbol];
         let point = state.prices[symbol];
         let equity = self.equity + delta * (point - execution) * multiplier - fee;
-        let notional_change = ((current + delta).abs() - current.abs()) * point * multiplier;
+        let notional_change = self.margin_notional(symbol, current + delta, point)
+            - self.margin_notional(symbol, current, point);
         let projected_im = initial + notional_change / self.leverages[symbol];
         let projected_maintenance = maintenance + notional_change * self.maintenance_ratio;
         if !equity.is_finite() || !projected_im.is_finite() || !projected_maintenance.is_finite() {

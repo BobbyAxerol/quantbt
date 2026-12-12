@@ -594,12 +594,8 @@ impl FullSession {
                     lease.policy.stop_loss_pct
                 };
                 let price = if let Some(pct) = pct {
-                    let price = basis
-                        * (if tp {
-                            1.0 + f64::from(sign) * pct
-                        } else {
-                            1.0 - f64::from(sign) * pct
-                        });
+                    let direction = if tp { sign } else { -sign };
+                    let price = offset_price(basis, f64::from(direction) * pct, true);
                     if !price.is_finite() || price <= 0.0 {
                         return Err("native owned protection price arithmetic overflow".to_owned());
                     }

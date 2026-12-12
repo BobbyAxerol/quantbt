@@ -12,6 +12,10 @@ mod input_extension;
 #[cfg(test)]
 mod integration_tests;
 mod lifecycle;
+mod minimum;
+mod price;
+pub use minimum::{below_grid_minimum, grid_notional};
+pub use price::offset_price;
 mod observed_sources;
 mod runtime;
 mod state;
@@ -95,7 +99,7 @@ pub fn updated_entry_basis_v1(before: f64, basis: f64, added: f64, price: f64, a
 }
 
 pub fn target_limit_price_v1(price: f64, side: i8, offset: f64) -> Result<f64, String> {
-    let actual = price * (1.0 - f64::from(side) * offset);
+    let actual = offset_price(price, -f64::from(side) * offset, true);
     if !price.is_finite()
         || price <= 0.0
         || ![-1, 1].contains(&side)

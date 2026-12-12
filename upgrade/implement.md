@@ -92474,3 +92474,12 @@ Q121 chốt chronology và ledger trước, OMA kiểm BAR1M và TIF,
 MAC và RI kiểm portfolio, caller và readback sau cùng. Tái hiện
 trước sửa, kiểm lại biến thể khác, lưu debt theo owner và chỉ
 đóng sau cleanup cùng kiểm chứng hai vai trò cài đặt.
+
+#### AUD-19 · PASS local có phạm vi
+
+[Q121/OMA, năm sai lệch và phép phản chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-19--biên-khớp-và-ký-quỹ).
+Đã sửa capacity, minima, điểm chạm, tick và IM. Đạt 890 ca với
+native, 166 pure, 1.258 Rust và Clippy thư viện. Giữ giới hạn
+binary64 ngoài miền thập phân hỗ trợ và cảnh báo DCA legacy.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-19/cleanup.json)
+tăng trống 850.804.736 byte. Chuyển AUD-20, chưa chứng nhận installed.

@@ -1,4 +1,5 @@
 """Targets reuse the actual account, lot book, margin and fill ledger."""
+from ..core.price_offset import offset_price
 from dataclasses import replace
 import math
 from ..core.schema import OrderSide,OrderType
@@ -58,7 +59,7 @@ def resolve(owner,bar,state):
     owner._chronology_source_commands.append((actual,root));state.command=actual;state.working_qty=abs(delta)
     if first and actual.order_type is OrderType.LIMIT:
         offset=float(target.limit_offset_pct)
-        state.working_price=price*(1-offset if side.sign>0 else 1+offset)
+        state.working_price=offset_price(price, -side.sign * offset, True)
         if not math.isfinite(state.working_price) or state.working_price<=0.:
             raise ValueError('target limit price arithmetic overflow or underflow')
     owner._active_snapshot_dirty=True

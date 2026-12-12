@@ -25,7 +25,10 @@ from .execution_contract import (
 )
 from .constraints import quantize_signed_quantity
 from .quantity_request import requested_quantity_metadata
+from .quantity_lattice import grid_notional
+from .price_offset import offset_price
 from .intrabar_primitives import (
+    _legacy_tp_price,
     _market_price, _optional_bool_array, _optional_float_array, _quantize_price, _snap_protective_touch,
 )
 from .intrabar_session import (
@@ -557,7 +560,8 @@ def run_intrabar_reference(
                 continue
             fee = qty * price * contract_size * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            if not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage, account.margin_buffer):
+            if not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage,
+                                       account.margin_buffer, qty_step if ordered_risk else 0.):
                 flags_arr[t] |= int(IntrabarEventFlag.REJECTED)
                 rejected_count += 1
                 equity_arr[t] = equity
@@ -807,8 +811,10 @@ def _fill(bar, seq, ts, side, qty, price, fee, reason) -> IntrabarFill:
     )
 
 
-def _has_initial_margin(equity: float, qty: float, price: float, contract_size: float, leverage: float, margin_buffer: float) -> bool:
-    required = abs(qty) * price * contract_size / leverage
+def _has_initial_margin(equity: float, qty: float, price: float, contract_size: float, leverage: float, margin_buffer: float,
+                        step: float = 0.) -> bool:
+    required = (grid_notional(abs(qty), step, price, contract_size) if step > 0.
+                else abs(qty) * price * contract_size) / leverage
     return bool(equity >= required * (1.0 + margin_buffer))
 
 
@@ -855,9 +861,9 @@ def _level_price(price: float, side: int, value: float, mode: IntrabarLevelMode,
     if mode is IntrabarLevelMode.ABSOLUTE_PRICE:
         return _quantize_price(float(value), -side, tick_size)
     if mode is IntrabarLevelMode.PRICE_DISTANCE:
-        return _quantize_price(float(price + direction * value), -side, tick_size)
+        return _quantize_price(offset_price(price, direction * value, False), -side, tick_size)
     if mode is IntrabarLevelMode.PERCENT_DISTANCE:
-        return _quantize_price(float(price * (1.0 + direction * value)), -side, tick_size)
+        return _quantize_price(offset_price(price, direction * value, True), -side, tick_size)
     raise NotImplementedError(f"unsupported level mode={mode!r}")
 
 
@@ -910,7 +916,7 @@ def _resolve_intrabar_exit(
             price = open_price
         else:
             price = tp_price
-        return exit_side, _quantize_price(float(price), exit_side, tick_size), IntrabarFillReason.TAKE_PROFIT, ambiguous
+        return exit_side, _legacy_tp_price(float(price), exit_side, tick_size), IntrabarFillReason.TAKE_PROFIT, ambiguous
     return None
 
 

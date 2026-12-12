@@ -326,10 +326,17 @@ impl NativeOwnedExecutionV1 {
         let Some(bar) = self.capacity_bar else {
             return 0.0;
         };
-        let remaining =
-            (capacity[bar * self.symbols + symbol] - self.capacity_used[symbol]).max(0.0);
-        capacity_quantity_floor_v2(remaining, self.steps[symbol])
-            .expect("pristine and restored capacity lattice must be validated before trading")
+        let cap = capacity[bar * self.symbols + symbol];
+        let used = self.capacity_used[symbol];
+        let step = self.steps[symbol];
+        if step == 0.0 {
+            return (cap - used).max(0.0);
+        }
+        // Floor the original budget once. Subtracting floats before flooring
+        // would lose an entire remaining lot for 10.1 - 10.0 at step 0.1.
+        let budget = capacity_quantity_floor_v2(cap, step)
+            .expect("pristine and restored capacity lattice must be validated before trading");
+        ((budget / step).round_ties_even() - (used / step).round_ties_even()).max(0.0) * step
     }
 
     fn prospective_capacity_v2(

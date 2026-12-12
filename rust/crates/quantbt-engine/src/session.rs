@@ -1935,13 +1935,30 @@ impl FullSession {
         }
     }
 
+    fn margin_notional(&self, symbol: usize, position: f64, price: f64) -> f64 {
+        if self.chronology.is_some()
+            && let Some(owned) = &self.owned_execution
+            && owned.quantity_steps()[symbol] > 0.0
+        {
+            return owned_execution::grid_notional(
+                position.abs(),
+                owned.quantity_steps()[symbol],
+                price,
+                self.contract_sizes[symbol],
+            );
+        }
+        position.abs() * price * self.contract_sizes[symbol]
+    }
+
     fn compute_close_margin(&self, bar: usize) -> (f64, f64) {
         let mut initial = 0.0;
         let mut maintenance = 0.0;
         for symbol in 0..self.market.n_symbols {
-            let notional = self.positions[symbol].abs()
-                * self.valuation_price(bar, symbol)
-                * self.contract_sizes[symbol];
+            let notional = self.margin_notional(
+                symbol,
+                self.positions[symbol],
+                self.valuation_price(bar, symbol),
+            );
             initial += notional / self.leverages[symbol];
             maintenance += notional * self.maintenance_ratio;
         }
@@ -1988,10 +2005,9 @@ impl FullSession {
             return;
         }
         let close = self.valuation_price(bar, symbol);
-        let contract_size = self.contract_sizes[symbol];
         let leverage = self.leverages[symbol];
-        let old_notional = old_position.abs() * close * contract_size;
-        let new_notional = new_position.abs() * close * contract_size;
+        let old_notional = self.margin_notional(symbol, old_position, close);
+        let new_notional = self.margin_notional(symbol, new_position, close);
         self.margin_cache.initial_margin += (new_notional - old_notional) / leverage;
         self.margin_cache.maintenance_margin +=
             (new_notional - old_notional) * self.maintenance_ratio;

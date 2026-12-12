@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 
+from ..core.quantity_lattice import below_grid_minimum, grid_notional
 from ..core.event import (
     FILL_REASON_LIMIT_OPEN_IMPROVEMENT,
     FILL_REASON_LIMIT_TRIGGER,
@@ -1753,7 +1754,7 @@ class _NativeEventReactiveSession:
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                 continue
             if (capacity_configured(self) and not reducing
-                    and qty<self.constraints.min_qty[state.symbol_col]):
+                    and below_grid_minimum(qty, step, 1., 1., self.constraints.min_qty[state.symbol_col])):
                 state.status=ORDER_STATUS_REJECTED;state.reject_code=13
                 self._event(bar,command,'reject',state.status,reject_code=13);self._terminalize_state(state)
                 continue
@@ -1766,7 +1767,8 @@ class _NativeEventReactiveSession:
                           else self._chronology_prices[state.symbol_col])
             trade_notional = abs(delta) * float(exec_price) * cs
             if (self.chronology is not None and not reducing
-                and trade_notional < self.constraints.min_notional[state.symbol_col]):
+                and below_grid_minimum(qty, step, float(exec_price), cs,
+                                           self.constraints.min_notional[state.symbol_col])):
                 state.status = ORDER_STATUS_REJECTED
                 state.reject_code = REJECT_MIN_NOTIONAL_AT_FILL
                 self._event(bar, command, "reject", state.status, reject_code=state.reject_code)
@@ -2104,7 +2106,10 @@ class _NativeEventReactiveSession:
             p = self.current_pos[s]
             if p != 0.0:
                 mark = self.market_arrays.closes[bar, s] if self._chronology_prices is None else self._chronology_prices[s]
-                notional = abs(p) * mark * self.contract_sizes[s]
+                if self.chronology is not None and self.constraints.qty_step[s] > 0.:
+                    notional = grid_notional(abs(p), self.constraints.qty_step[s], mark, self.contract_sizes[s])
+                else:
+                    notional = abs(p) * mark * self.contract_sizes[s]
                 init_margin += notional / self.leverages[s]
                 maint_margin += notional * self.maintenance_ratio
         self.last_initial_margin = float(init_margin)

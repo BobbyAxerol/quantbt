@@ -855,3 +855,31 @@ cho phép kiểm tính tức thời của IOC, toàn bộ lượng FOK và
 hiệu lực GTC. [Nautilus matching](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/)
 cần cùng kiểu book và chính sách tiêu thụ depth. OHLC/OLHC
 là kịch bản đã khai báo. Không suy ra queue từ nến.
+
+### AUD-19 · Biên khớp và ký quỹ
+
+Q121/OMA đã sửa năm nhóm trên V4/V5, intrabar, DCA và
+portfolio theo route trong [roster](../.maturin/backtest-execution-audit-r4/aud-19/receipts/final-margin-roster.txt).
+
+| Sai lệch tái hiện | Phép kiểm sau sửa |
+|---|---|
+| FOK mất 0,1 sau fill 10 trên budget 10,1 | Trừ số lot đã dùng, đối chứng 10,099999999 và chia fill. |
+| Min quantity/notional bỏ điểm bằng hoặc nhận thiếu | 0,29 × 100 đạt 29 và 0,03 × 11 đạt 0,33. Tăng minimum một bước binary64 để kiểm từ chối. |
+| Mức tăng 10% từ 100 vượt 110 | Chạm đúng và sát cạnh cho TP/SL, limit, DCA và repricing cả hai phía. |
+| Giá tick lớn bị lệch một bước | Sweep Decimal sau sửa lần đầu bắt thêm 68123,002 bị kéo về 68123,001. Kiểm lại reference, Numba và Rust. |
+| IM sau phí từ chối đủ vốn hoặc nhận thiếu | 28/56 sai trước sửa, sau sửa kiểm cả phí, FOK replace và quyền của lệnh cũ. |
+
+Đối chiếu [OKX instruments](https://www.okx.com/docs-v5/en/)
+và [Binance Spot filters](https://developers.binance.com/en/docs/products/spot/filters)
+cho lưới và minimum. Mô hình IM theo hợp đồng QuantBT.
+[Phạm vi số học](../docs/ohlcv_execution.md#decimal-lots-and-exact-touches)
+giới hạn ở tích nguyên biểu diễn chính xác và mẫu số thập phân
+hỗ trợ, ngoài miền này còn binary64. Q121 giữ cảnh báo DCA tĩnh
+về safety có thể mở lại sau TP/SL và quy tắc làm tròn TP legacy.
+
+[Review](../.maturin/backtest-execution-audit-r4/aud-19/review.json)
+ghi cả lần sai cấu hình 100 ca chronology. Tách đúng môi trường,
+166 ca pure và 890 ca với native mới đạt. Rust 1.246 mặc định
+và 12 ca checkpoint riêng đạt, Clippy thư viện đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-19/cleanup.json)
+giữ 2.743 tệp. Bước kế là đối chứng BAR1M và depth.
