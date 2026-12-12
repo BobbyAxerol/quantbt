@@ -92734,3 +92734,17 @@ Chốt kiểm thử 5b90138, runtime df5b12b. Wheel trực tiếp và wheel từ
 sdist cùng đạt 346/346. Đã [thu hồi môi trường tạm](../.maturin/backtest-execution-audit-r12/aud-39/cleanup.json)
 và xác minh lại hash. Hai pha tăng tổng 141.979.648 byte trống.
 Không mở thêm phase, CI hoặc phát hành.
+
+#### AUD-40–41 · Vòng mười ba
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-13--độ-phân-giải-và-thứ-tự-trong-nến).
+Từ 34a6322 đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT
+d05872d và MAC bcf5a33. Chỉ MAC có ghi chú riêng trong plan về dừng
+phát hành. Q121 giữ matching và risk, OMA giữ contract mô phỏng
+phút, MAC và RI đọc kết quả theo clock. Giữ CI và phát hành tạm dừng.
+
+**AUD-40 PASS_LOCAL_SCOPED**. [Lỗi, oracle, test, rollback và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-40--sửa-ưu-tiên-maintenance-đúng-tại-stop).
+Đã sửa thứ tự maintenance khi hòa stop ở intrabar reference, Numba
+và Rust đơn/nhiều TP. Cặp cũ trượt 8/24, sau sửa 24/24. Tổng nguồn
+753/753, sáu đối chứng âm, 1.258 Rust và Clippy đạt. AUD-41 cần
+dựng lại cả hai vai trò do có thay đổi runtime. Không đổi version.

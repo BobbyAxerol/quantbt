@@ -45,9 +45,6 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
     for segment in range(4):
         end = points[segment+1]
         events = []
-        crossed = risk(current, end)
-        if crossed is not None:
-            events.append((crossed, 0, "liquidation"))
         for level, above, priority, reason in ((stop, side < 0, 1, "stop_loss"),
                                               (target, side > 0, 2, "take_profit")):
             if math.isfinite(level):
@@ -55,9 +52,22 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
                 if crossed is not None:
                     events.append((crossed, priority, reason))
         event = min(events) if events else None
-        if event is not None and (segment != 3 or event[0] < 1. or event[2] == "liquidation"):
+        # Evaluate maintenance at the actual first protective price. Two
+        # independently interpolated fractions can reverse an exact tie.
+        reference = end
+        if event is not None:
             fraction, _, reason = event
-            reference = current if fraction == 0. else end if fraction == 1. else current+(end-current)*fraction
+            if fraction == 0.:
+                reference = current
+            elif fraction < 1.:
+                reference = stop if reason == "stop_loss" else target
+        crossed = risk(current, reference)
+        if crossed is not None:
+            if crossed < 1.:
+                reference = current + (reference-current)*crossed
+            equity += position*(reference-current)*contract_size
+            return OrderedIntrabarBoundaryV1(equity, reference, "liquidation", None, funding, ambiguous)
+        if event is not None and (segment != 3 or event[0] < 1.):
             equity += position*(reference-current)*contract_size
             limit = target if reason == "take_profit" else None
             if limit is not None and segment == 0 and improve_tp_gap:

@@ -211,6 +211,15 @@ existing reference, compiled Numba (scalar/session) and explicit Rust routes. An
 `OLHC_PATH` is mandatory. It uses post-entry-fee admission, checks genuine
 opening maintenance before ordinary exits, rechecks after funding, and orders
 maintenance/SL/TP by first passage along the declared path (risk first at ties).
+Risk is evaluated up to the first protective price on each segment. For
+example, one long unit bought at 100 with 19 cash, no fees and 10% maintenance
+has equity 9 at 90, exactly equal to maintenance. A stop at 90 loses that
+tie to liquidation even if the price later reaches 79. Earlier builds could
+report a stop instead on the longer segment. Rerun threshold-sensitive
+studies with the corrected core and native pair and a fresh Numba cache.
+[Resolution and maintenance tests](../tests/q12116/test_resolution_chronology.py)
+cover both sides and the next representable cash amount above the tie.
+
 The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
 older wheels before execute. Numba executes this single-TP contract with actual
 nopython kernels; multi-TP remains explicitly unsupported there. The legacy

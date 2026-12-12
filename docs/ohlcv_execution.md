@@ -497,6 +497,17 @@ independent mark/FX for derivatives risk and an eligible executable quote for
 liquidation. For venue calibration, compare the modeled fill, fee, receipt and
 state to a trace from the corresponding venue and account profile.
 
+When changing resolution, pin the strategy and trailing update clocks and
+preserve the opening discontinuities. Compare the first eligible trigger,
+then the executable price under the chosen order type. For example, a long
+entered at 100 with TP 105 and SL 98 can reach 105 in minute one, then trade
+97, 106 and 101 in minute two. Replacing those minutes with one OLHC bar
+loses the earlier 105 and selects the stop. A gap from 100 to 94 can also
+turn a stop-market fill at 94 into an interpolated touch at 98 on a merged
+bar. Keep both outcomes labeled by resolution and path in sensitive studies.
+The [minute tests](../tests/q12116/test_resolution_bar1m.py) also show why
+the actual-fill bracket's trigger and its next eligible fill are separate.
+
 The example below uses the existing strategy endpoint. BAR1M is selected by
 passing the typed `market_inputs`. Default strategy, WFO, and RI/APF calls keep
 their existing market preparation. The [runnable cash-spot fixture](../tests/q12116/test_oma_bar1m_public_close.py)

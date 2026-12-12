@@ -157,8 +157,8 @@ def _ordered_boundary_impl(
 
     for segment in range(4):
         end = points[segment + 1]
-        fraction = _risk_fraction(equity, position, current, end, contract_size, maintenance_ratio, qty_step)
-        reason = REASON_NONE if np.isnan(fraction) else REASON_LIQUIDATION
+        fraction = 1.0
+        reason = REASON_NONE
         if np.isfinite(stop):
             crossed = _first_passage(current, end, stop, side < 0, tick_size)
             if not np.isnan(crossed) and (reason == REASON_NONE or crossed < fraction):
@@ -170,12 +170,20 @@ def _ordered_boundary_impl(
                 fraction = crossed
                 reason = REASON_TP
 
+        # Bound the risk segment by the exact first touch, as in the reference.
+        reference = end
+        if fraction == 0.0:
+            reference = current
+        elif fraction < 1.0:
+            reference = stop if reason == REASON_STOP else target
+        crossed = _risk_fraction(equity, position, current, reference, contract_size, maintenance_ratio, qty_step)
+        if not np.isnan(crossed):
+            if crossed < 1.0:
+                reference = _checked(current + (reference - current) * crossed)
+            reason = REASON_LIQUIDATION
         if reason != REASON_NONE and (
             segment != 3 or fraction < 1.0 or reason == REASON_LIQUIDATION
         ):
-            reference = current if fraction == 0.0 else end if fraction == 1.0 else _checked(
-                current + (end - current) * fraction
-            )
             equity = _checked(equity + _checked(position * (reference - current) * contract_size))
             limit = target if reason == REASON_TP else np.nan
             if reason == REASON_TP and segment == 0 and improve_tp_gap:

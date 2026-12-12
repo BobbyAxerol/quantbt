@@ -1648,3 +1648,54 @@ lượt kiểm t20, hủy t21 không cấp lại quyền dùng quote t22. MAC gi
 kiểm quyền giảm động ở replay. OMA giữ phạm vi BAR1M và stress riêng.
 Không bổ sung bằng chứng BB, parity TS hoặc thay đổi kết luận FOK
 Nautilus. CI và phát hành tiếp tục tạm dừng.
+
+## Vòng 13 · Độ phân giải và thứ tự trong nến
+
+Bobby duyệt từ 34a6322. AUD-40 dùng giá tổng hợp có thứ tự, giữ
+clock chiến lược, lot, lượng khả dụng và điều kiện phí cố định trong
+từng phép so. Q121 kiểm bracket, OCO, trailing, gap và thứ tự với
+maintenance trên event V4/V5 và intrabar. OMA kiểm riêng cursor,
+trigger, quyền khớp và posting BAR1M, MAC đối soát NAV, RI giữ cutoff.
+So chuỗi tick với nến phút và nến gộp khi cùng lần chạm đủ điều kiện.
+Dùng đối chứng mất thứ tự hoặc đổi clock để thể hiện giới hạn.
+Không nội suy các mức giữa hai phút có gap. Không dùng OHLC trade
+thay mark hay depth. Lưu phản ví dụ, sửa lỗi tái hiện trong phạm vi.
+AUD-41 cài lại hai vai trò, kế thừa artifact đã ghim khi nguồn trùng.
+Exit cần giá, thứ tự, phí, NAV hoặc lý do khác biệt được giải trình,
+có đối chứng âm, kiểm lại các route bị ảnh hưởng và lưu hash.
+Mỗi pha một worker primus-build, 3 CPU, 8 GiB RAM, tăng tối đa
+1 GiB đĩa hoặc 6 GiB AUD-40 khi cần dựng native. Dự phòng 5 GiB và
+100.000 inode. Dọn đúng scratch, giữ log và artifact. Không CI,
+phát hành, thay đổi profile, dữ liệu mới hoặc chứng nhận venue.
+
+### AUD-40 · Sửa ưu tiên maintenance đúng tại stop
+
+**PASS_LOCAL_SCOPED** trên nguồn và ELF 430f3cbd. Cặp cũ AUD-37
+[trượt 8/24](../.maturin/backtest-execution-audit-r13/aud-40/receipts/before.log).
+Một lot ở 100, phí 0, MM 10%, vốn Long 19 hoặc Short 21. Tại 90
+hoặc 110, equity bằng maintenance 9 hoặc 11. Đổi đoạn cuối tới 79
+hoặc 119 khiến hai tỷ lệ nội suy lệch một bước số thực. Stop thắng
+sai khi gộp nến, NAV 9 hoặc 11 thay vì 0 theo chính sách thanh lý
+của profile. Q121 chặn đoạn tính risk tại mức bảo vệ đầu tiên.
+Cùng oracle [đạt 24/24](../.maturin/backtest-execution-audit-r13/aud-40/receipts/fix.log),
+kể cả vốn vừa đủ vượt ngưỡng. V4 và V5 đã đúng ở ca hòa. Giữ
+nguyên giao diện và clock. Khi tái hiện cần ghép đúng core và ELF,
+làm mới cache Numba. Rollback cả cặp về AUD-37 chỉ để đối chứng lỗi.
+
+- [104 ca chronology](../tests/q12116/test_resolution_chronology.py)
+  dùng bước giá nguyên dưới dạng bar phẳng từng giây, tổng hợp 60
+  và 120 giây. Đối chiếu Long/Short, giá, phí, NAV, OCO, gap, cập
+  nhật trailing, ưu tiên risk và Rust nhiều TP. Tín hiệu V5 dùng
+  Close trước phút đầu. Probe đầu gửi tại quan sát mở đã bị từ chối.
+- [30 ca native](../tests/q12116/test_resolution_bar1m.py) tách
+  quan sát trigger khỏi quote, đối chiếu stop-limit qua gap và
+  cold restore trước receipt, hai chế độ feedback, mark và depth
+  của pool. Dịch 5 tick cả trục giá để khớp fixture BAR1M 95/92/105.
+  So cùng trigger, giữ điều kiện khớp lệnh con theo profile.
+- [Kết quả](../.maturin/backtest-execution-audit-r13/aud-40/review.json)
+  134 mới và 619 hồi quy đạt, sáu đối chứng âm bắt đủ sai lệch.
+  Rust 1.076 + 170 và 12 control chạy riêng đạt, Clippy đạt.
+  [Cleanup](../.maturin/backtest-execution-audit-r13/aud-40/cleanup.json)
+  tăng 687.575.040 byte trống. Giữ log, hash và artifact.
+- Mất đảo chiều, gap hoặc mốc trailing khi gộp có thể đổi kết quả
+  hợp lệ. Không suy ra đường tick thật, parity venue, BB hay paper/live.

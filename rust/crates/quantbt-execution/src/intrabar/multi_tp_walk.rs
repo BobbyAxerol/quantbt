@@ -73,9 +73,7 @@ impl IntrabarRequestV1 {
             let mut close_boundary = false;
             while state.position != 0.0 {
                 // Negative indices establish risk, stop, then stable target tie order.
-                let mut event = self
-                    .multi_tp_risk_fraction(state, *last_ref, end)?
-                    .map(|fraction| (fraction, -2_i16));
+                let mut event = None;
                 choose_event(
                     &mut event,
                     protective_crossing(
@@ -101,12 +99,19 @@ impl IntrabarRequestV1 {
                         );
                     }
                 }
+                let event = self.risk_before_protection(
+                    state,
+                    *last_ref,
+                    end,
+                    event,
+                    &campaign.target_prices,
+                )?;
                 // Ordered risk checks price arrival before settlement; legacy keeps
                 // its funding-first endpoint. Protection follows settlement in both.
                 if segment == 3
                     && !close_boundary
                     && (event.is_none()
-                        || event.is_some_and(|(fraction, _)| fraction == 1.0)
+                        || event.is_some_and(|(fraction, _, _)| fraction == 1.0)
                         || *last_ref == end)
                 {
                     self.multi_tp_mark(state, last_ref, end)?;
@@ -130,16 +135,9 @@ impl IntrabarRequestV1 {
                     }
                     continue;
                 }
-                let Some((fraction, index)) = event else {
+                let Some((_, index, reference)) = event else {
                     self.multi_tp_mark(state, last_ref, end)?;
                     break;
-                };
-                let reference = if fraction == 0.0 {
-                    *last_ref
-                } else if fraction == 1.0 {
-                    end
-                } else {
-                    *last_ref + (end - *last_ref) * fraction
                 };
                 self.multi_tp_mark(state, last_ref, reference)?;
                 if index == -2 {
@@ -265,6 +263,37 @@ impl IntrabarRequestV1 {
             work,
         )?;
         Ok(true)
+    }
+
+    // Stop the linear risk calculation at the first executable threshold.
+    // Comparing two fractions over a longer segment can reverse an exact
+    // maintenance tie by one ULP when only the later extreme moves.
+    pub(super) fn risk_before_protection(
+        &self,
+        state: &IntrabarStateV1,
+        start: f64,
+        end: f64,
+        protection: Option<(f64, i16)>,
+        targets: &[f64],
+    ) -> Result<Option<(f64, i16, f64)>, String> {
+        let (span, boundary) = match protection {
+            None => (1.0, end),
+            Some((0.0, _)) => (0.0, start),
+            Some((1.0, _)) => (1.0, end),
+            Some((span, -1)) => (span, state.active_stop),
+            Some((span, index)) => (span, targets[index as usize]),
+        };
+        if let Some(fraction) = self.multi_tp_risk_fraction(state, start, boundary)? {
+            let reference = if fraction == 0.0 {
+                start
+            } else if fraction == 1.0 {
+                boundary
+            } else {
+                start + (boundary - start) * fraction
+            };
+            return Ok(Some((span * fraction, -2, reference)));
+        }
+        Ok(protection.map(|(fraction, index)| (fraction, index, boundary)))
     }
 
     pub(super) fn multi_tp_risk_fraction(
