@@ -4,6 +4,14 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## Unreleased
 
+- Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
+  across linear instruments using delivered NAV and a single native account.
+  Reconcile virtual trades, fees and funding against retained physical fills.
+  Create a fresh actor per run and replay old netting caller checkpoints
+  from their original inputs to establish the stronger account binding.
+- Disclose modeled opening-gap priority in V4 and V5 when competing OCO
+  levels may be executable at the same quote.
+
 - Document endpoint selection, causal minute inputs, path ambiguity, reserve
   and order-effect assumptions, with a read-only normalized Paper/venue
   receipt comparison. [Execution validation](docs/execution_validation.md)

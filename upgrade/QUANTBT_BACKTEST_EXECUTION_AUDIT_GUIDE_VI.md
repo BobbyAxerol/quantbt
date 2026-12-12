@@ -1073,3 +1073,37 @@ cutoff. MAC giữ scope IOC tuyến tính cùng quote, chưa ghép nhiều
 bracket GTC khác chủ trên một mã. Dùng lại actor cũ cần replay caller
 từ request gốc. G5 tự khớp paper/live và H01/H02 đủ kỳ giữ điều kiện
 dữ liệu riêng. Không có yêu cầu gửi lệnh sàn.
+
+### AUD-25 · Hai bản cài và kết luận vòng 5
+
+`PASS_LOCAL_SCOPED` trên source/test
+`e30156b8af9f8caccef6743ab6c068d62c9a9305`, tree
+`c1d1b18907a44984599c1c529f7d84b98d00952e`.
+[Build và import](../.maturin/backtest-execution-audit-r5/aud-25/review.json)
+· [Từng route](../.maturin/backtest-execution-audit-r5/aud-25/receipts/verified-census.json)
+· [Các lượt bổ sung và tổng hợp](../.maturin/backtest-execution-audit-r5/aud-25/receipts/checked-extra.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r5/aud-25/cleanup.json).
+
+Core 1.4.0 trực tiếp và dựng từ sdist cùng SHA-256
+`c2861033baf0273c004d7fed1f6553f9adf09a52ea09c558b70ffb8873819431`.
+Native 0.4.6 dùng lại ELF dev
+`0d4eeb409d36b8c446d1cf132dd4479510a1b471b7eb0c7f7884d8260cb67040`
+sau đối chiếu Rust, lock, wheel và import Python 3.12.13. Mỗi vai trò
+đạt 3.031 ca chính, 70 biến thể, 20 ca W3 và 34 ca bổ sung.
+3.155 lượt, 3.152 tên riêng, 0 skip, tập tên khớp nhau. Có 51/51
+method public, 7 engine tương thích, 18 workload trong đó hai ca
+kiểm từ chối V3. Giữ cảnh báo về hợp đồng legacy. 12 ca rebate ở
+lượt bổ sung đầu thiếu minimum_count trong fixture. Đã giữ log,
+khai báo 0 và chạy lại đủ 34 ca trên từng vai trò.
+
+| Gate | Kết luận |
+|---|---|
+| G0 | Ghim đầu vào AUD-24, SHA/tree, nguồn cài và bộ đối chiếu. Chỉ dùng mô phỏng offline. |
+| G1 | Mark từ 100 lên 200 ở t8 nhận t22. Tại t12 lượng vẫn 20, t28 thành 22. Khi nhận t11, t12 đã là 22. Đổi vốn 1x thành 4x với 7 lot khả dụng vẫn chỉ khớp 7, không nhân phí theo vốn. |
+| G2 | Đạt ma trận public theo từng hợp đồng. Opening gap có hai bid 95/98 tại 92 có thể chọn sibling khác nhau theo priority. Di chuyển liên tục từ 100 chạm 98 trước. Chạy lại L2 và thứ tự hủy G97, giữ giới hạn dữ liệu nến và độ sâu. |
+| G3 | Đạt hai mã, cùng một tài khoản linear quote NET, cả mục tiêu đối ứng, phân bổ theo receipt, cold restore, funding và kiểm số nguyên với 1/3/15/20 owner. Đọc NAV từ số thực native rồi chia theo tỷ lệ hữu tỉ. Vẫn tách grant/recall của alpha_portfolio và IOC của SharedNettingV1. |
+| G4/G5 | Chưa nghiệm thu lịch sử BB đủ kỳ hoặc tự khớp paper/live. Dữ liệu lịch sử, latency, queue, biểu phí tài khoản thật và receipt reconnect thuộc các claim này. |
+
+Cleanup AUD-25 tăng trống 433.987.584 byte, giữ 89 tệp, kiểm lại SHA
+cả AUD-24 và AUD-23. Không còn phản chứng engine chưa xử lý trong
+ma trận chạy lần này. CI, PR, tag và phát hành giữ tạm dừng.

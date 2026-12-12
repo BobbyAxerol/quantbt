@@ -92545,3 +92545,13 @@ debt theo claim và cleanup. CI/public vẫn tạm dừng.
 Đạt 867 ca riêng sau sửa ba lỗi về phí, vốn khi restore và actor
 tái dùng. SharedNettingV1 giữ một ledger native cho nhiều mã NET.
 Cleanup tăng trống 49.008.640 byte. Chuyển AUD-25 theo cùng Goal.
+
+#### AUD-25 · PASS_LOCAL_SCOPED, đóng vòng 5
+
+[Biên nhận cài đặt, census, G0–G5 và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-25--hai-bản-cài-và-kết-luận-vòng-5).
+Ứng viên e30156b, tree c1d1b18, đạt 3.152 ca riêng trên mỗi wheel,
+0 skip. MAC giữ phân bổ IOC NET một đồng quote và giới hạn trên
+GTC bảo vệ nhiều chủ. OMA/Q121 giữ clock và order effect. RI đọc
+sổ native. Alpha/TS giữ G4 đủ kỳ và G5 theo bằng chứng quan sát.
+Cleanup tăng trống 433.987.584 byte. Commit cuối chỉ sửa tài liệu.
+Bobby giữ lệnh tạm dừng CI và public.
