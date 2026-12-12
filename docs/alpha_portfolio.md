@@ -333,6 +333,13 @@ strategy used only information available at its decision.
   maintenance agenda that retires affected protection before the IOC.
   A cancellation alone consumes no inventory. After partial liquidation
   check surviving positions and remaining protection separately.
+  On the ordinary scheduled joint stress route, a working order or
+  pending change on the same account, instrument and position side
+  blocks that maintenance check. Use the effective cancellation clock.
+  A check skipped at t5 cannot reuse a t10 quote after cancellation at
+  t6. Supply a later explicit check and fresh executable depth if your
+  model requires a retry. See the [timing cases](../tests/q12116/test_seeded_pool_race.py).
+  BAR1M protection retirement follows its own agenda.
   A pooled fill has
   `owner=None` and an immutable `portions` breakdown. Actual exposure
   immediately before that fill supplies weights in sorted alpha order.

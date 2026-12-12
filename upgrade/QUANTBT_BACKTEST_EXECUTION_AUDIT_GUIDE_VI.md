@@ -1444,3 +1444,44 @@ dữ liệu BB và TS. Không suy ra parity paper/live hoặc công thức
 riêng của venue. [Cleanup](../.maturin/backtest-execution-audit-r9/aud-33/cleanup.json)
 giữ 37 tệp, tăng dung lượng trống 407.638.016 byte. Cần cài mới
 trước khi chạy lại. CI và phát hành vẫn dừng.
+
+## Vòng 10 · Tranh chấp thanh khoản và khôi phục
+
+Bobby duyệt kiểm tiếp từ a57d267. AUD-34 sinh tape có seed cố định
+và kiểm chứng độc lập. MAC đối soát từng chủ, Q121 kiểm volume và
+posting, OMA kiểm thay đổi lệnh sát maintenance, RI kiểm receipt.
+So kết quả sau đổi phần đuôi, hoán vị owner, đặt lại phiên ở ranh giới
+bút toán. Giữ seed, ca thu nhỏ và log lỗi nếu phát hiện sai khác.
+AUD-35 kiểm installed direct và rebuilt trên roster chịu ảnh hưởng.
+Dùng lại cặp AUD-33 khi đầu vào và hash không đổi. Exit yêu cầu
+không lệch oracle trong tập đã công bố, nêu rõ nợ và nguồn còn thiếu.
+Mỗi pha một worker primus-build 3 CPU, 8 GiB, tăng tối đa 1 GiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi scratch sau khi giữ
+hash và JUnit. Không CI, phát hành hay suy rộng ra venue.
+
+### AUD-34 · PASS_LOCAL_SCOPED
+
+[136 ca source](../.maturin/backtest-execution-audit-r10/aud-34/receipts/final.xml)
+và [sáu đối chứng](../.maturin/backtest-execution-audit-r10/aud-34/receipts/control.xml).
+Dùng ID pytest cùng seed từng hàm để tái hiện. Mỗi seed khởi tạo
+Random riêng. Các lần chạy lại cùng tình huống chỉ đếm một lần.
+
+| Phạm vi | Ca | Điều kiện đối chiếu |
+| --- | ---: | --- |
+| [Bốn alpha](../tests/q12116/test_seeded_owner_priority.py) | 24 | Seed 100–111, hai phía, giảm total giữ ưu tiên, tăng mất ưu tiên, fill khi cancel chờ, phí hoặc rebate, nhận từng phần hoặc lũy kế, đổi depth cuối và thứ tự khai chủ |
+| [Pool](../tests/q12116/test_seeded_pool_race.py) | 24 | Sửa hoặc hủy có hiệu lực trước, đúng, sau t5. Với hủy tại t5, IOC có quyền dùng depth. Hủy tại t6 bỏ lượt t5, chỉ thử lại nếu có mandate và quote t12. Đối soát shortfall, từng phần sở hữu và cold restore |
+| [BAR1M](../tests/q12116/test_seeded_bar1m_funding_arrival.py) | 32 | Seed 20261212 đến 20261227, hai feedback, dùng Decimal kiểm breach lúc phát hiện và lúc IOC tới sau funding, giữ số dư và vị thế cũ trước công bố |
+| [Sổ L2](../tests/liquidity_q12109/test_seeded_depth_replay.py) | 16 | Seed 740–755, 384 lệnh IOC/FOK xen hai phía, snapshot, absolute và delta. Tính lại phí mỗi mức, cả hai ví và NAV, 80 lần khôi phục theo request gốc |
+| [V4/V5](../tests/q12116/test_seeded_bracket_walks.py) | 8 | Seed 711–722, 192 replay Python/Rust có gap, đi từng tick OHLC và OLHC, hai phía, một exit và một sibling bị hủy |
+| [Trailing](../tests/q12116/test_seeded_trailing_retry.py) | 32 | Seed 9137–9152, hai phía, bật khi vượt ngưỡng, khớp một phần, hồi giá, fixing cùng tick hoặc sau fill và thanh toán nhận muộn |
+
+[Đối chứng âm](../.maturin/backtest-execution-audit-r10/aud-34/test_sensitivity.py)
+đổi từng đầu vào sau lần chạy sạch. Cả sáu bị bắt bởi assertion
+trong ca đích khi bỏ phí, hủy muộn, đảo funding, đổi path, đổi FOK
+thành IOC hoặc dời partial. Không sửa binary. Các log fifo0, depth0–2
+và trail0 giữ lỗi fixture gồm thiếu trường, thiếu CarryBundle, hạn
+mức callback của helper, sai root khi restore và ID trùng.
+Không tìm thấy lỗi runtime mới trong tập này. Giữ quyền giảm động
+ở replay. Không suy rộng quy tắc maintenance trên GTC thông thường
+sang BAR1M. [Cleanup](../.maturin/backtest-execution-audit-r10/aud-34/cleanup.json)
+tăng 47.329.280 byte, giữ 70 tệp.

@@ -92668,3 +92668,17 @@ trên `49de2ffa42ffe72751f52a45d5c7e4cd1bf36719`, tree
 đúng đầu vào AUD-30. Đã thu hồi scratch, giữ artifact và bằng chứng.
 Giới hạn MAC, OMA, đối chứng Q121, Data/TS theo AUD-32c và AUD-33.
 Không thay phạm vi AUD-31. CI và phát hành tiếp tục dừng.
+
+#### AUD-34–35 · Vòng mười
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-10--tranh-chấp-thanh-khoản-và-khôi-phục).
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT d05872d
+và MAC bcf5a33 với a57d267. Chỉ MAC có commit riêng trong plan về
+giữ phát hành. Q121 giữ booking và checkpoint, OMA giữ maintenance,
+MAC phân bổ, RI đọc theo clock. Thiết kế kiểm có seed, đối chứng
+khác dữ liệu tương lai và restore, giữ CI và public dừng.
+
+AUD-34 đạt [136 ca mới và sáu đối chứng âm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-34--pass_local_scoped).
+Đã ghi rõ tương tác giữa hủy và mandate thông thường. Đã kiểm hash
+và thu hồi scratch. Giữ runtime 49de2ff. AUD-35 cài lại hai wheel
+AUD-33, kiểm các ca mới và hồi quy liên quan.
