@@ -60,7 +60,7 @@ impl FullSession {
             .ok_or("forced closeout policy missing")?;
         for (_, symbol, quantity) in self.closeout_lots_v1() {
             let side = if quantity > 0.0 { SIDE_SELL } else { SIDE_BUY };
-            let fill = self
+            let mut fill = self
                 .execution_model
                 .preview_fill(
                     FillCostInputV1 {
@@ -76,7 +76,8 @@ impl FullSession {
                     &self.liquidity_ledger,
                 )?
                 .ok_or("mandatory closeout projection requires an actual full fill")?;
-            equity += -quantity * (prices[symbol] - fill.price) * self.contract_sizes[symbol]
+            self.price_grid_fill(symbol, &mut fill);
+            equity += self.signed_exposure(symbol, -quantity, prices[symbol] - fill.price)
                 - (fill.fee + fill.turnover * rate);
         }
         if !equity.is_finite() {
@@ -192,6 +193,7 @@ impl FullSession {
                     "native mandatory full closeout left unqualified partial quantity".to_owned(),
                 );
             }
+            self.price_grid_fill(symbol, &mut fill);
             let ordinary_fee = fill.fee;
             let additional_fee = fill.turnover * rate;
             fill.fee += additional_fee;

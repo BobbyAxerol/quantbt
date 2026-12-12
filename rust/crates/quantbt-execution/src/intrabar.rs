@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::chronology::first_passage_fraction;
-use quantbt_engine::session::owned_execution::{below_grid_minimum, grid_notional, offset_price};
+use quantbt_engine::session::owned_execution::{below_grid_minimum, offset_price};
 use quantbt_engine::{
     ExecutionModelPlanV1, FullMarketData, MetricContractV2, MetricFinishInputV2,
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
@@ -595,8 +595,7 @@ impl IntrabarRequestV1 {
             let mut sequence = 0_i64;
 
             if state.position != 0.0 {
-                state.equity +=
-                    state.position * (open_ref - self.close(t - 1)) * self.account.contract_size;
+                state.equity += self.signed_exposure(state.position, open_ref - self.close(t - 1));
             }
 
             let mut reentry_block_from_previous_bar = false;
@@ -627,8 +626,7 @@ impl IntrabarRequestV1 {
                     .as_ref()
                     .map(|_| (state.equity, self.margin_at(state.position, open_ref).1));
                 let fee = self.fee(qty, price);
-                state.equity +=
-                    state.position * (price - open_ref) * self.account.contract_size - fee;
+                state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -718,8 +716,7 @@ impl IntrabarRequestV1 {
                 && state.position != 0.0
                 && self.market.funding_mask[t]
             {
-                let cost =
-                    state.position * open_ref * self.account.contract_size * self.market.funding[t];
+                let cost = self.signed_exposure(state.position, open_ref) * self.market.funding[t];
                 if ordered_risk
                     && (!cost.is_finite()
                         || !(state.equity - cost).is_finite()
@@ -793,8 +790,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(open_ref, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity +=
-                        state.position * (price - open_ref) * self.account.contract_size - fee;
+                    state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -869,8 +865,7 @@ impl IntrabarRequestV1 {
                 let price = self.market_price(open_ref, side);
                 let qty = state.position.abs();
                 let fee = self.fee(qty, price);
-                state.equity +=
-                    state.position * (price - open_ref) * self.account.contract_size - fee;
+                state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -985,7 +980,7 @@ impl IntrabarRequestV1 {
                 let fails_maintenance = (ordered_risk || self.multi_tp.is_some()) && qty > 0.0 && {
                     let marked = state.equity
                         - proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price))
-                        + f64::from(side) * qty * (open_ref - price) * self.account.contract_size;
+                        + self.signed_exposure(f64::from(side) * qty, open_ref - price);
                     marked <= self.margin_at(qty, open_ref).1
                 };
                 if qty <= 0.0
@@ -1128,8 +1123,7 @@ impl IntrabarRequestV1 {
                 }
                 let qty = state.position.abs();
                 let fee = self.fee(qty, exit.price);
-                state.equity +=
-                    state.position * (exit.price - last_ref) * self.account.contract_size - fee;
+                state.equity += self.signed_exposure(state.position, exit.price - last_ref) - fee;
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -1186,8 +1180,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(worst, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity +=
-                        state.position * (price - last_ref) * self.account.contract_size - fee;
+                    state.equity += self.signed_exposure(state.position, price - last_ref) - fee;
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -1220,8 +1213,7 @@ impl IntrabarRequestV1 {
                     state.equity = 0.0;
                     state.clear_position();
                 } else {
-                    state.equity +=
-                        state.position * (close_ref - last_ref) * self.account.contract_size;
+                    state.equity += self.signed_exposure(state.position, close_ref - last_ref);
                     state.active_stop =
                         self.update_trailing(t, state.position, close_ref, state.active_stop);
                 }
@@ -1296,8 +1288,7 @@ impl IntrabarRequestV1 {
             let price = self.market_price(self.close(t), side);
             let qty = state.position.abs();
             let fee = self.fee(qty, price);
-            state.equity +=
-                state.position * (price - self.close(t)) * self.account.contract_size - fee;
+            state.equity += self.signed_exposure(state.position, price - self.close(t)) - fee;
             result.total_fee += fee;
             result.add_final_fee(fee);
             result.record_fill(
@@ -1427,20 +1418,20 @@ impl IntrabarRequestV1 {
     }
 
     fn fee(&self, qty: f64, price: f64) -> f64 {
-        qty * price * self.account.contract_size * self.account.fee_rate
+        self.margin_notional(qty, price) * self.account.fee_rate
+    }
+
+    fn signed_exposure(&self, qty: f64, price: f64) -> f64 {
+        let step = if self.requested_quantity_rule_v2().is_some() {
+            self.account.qty_step
+        } else {
+            0.0
+        };
+        quantbt_engine::chronology::signed_grid_value(qty, price, self.account.contract_size, step)
     }
 
     fn margin_notional(&self, qty: f64, price: f64) -> f64 {
-        if self.requested_quantity_rule_v2().is_some() && self.account.qty_step > 0.0 {
-            grid_notional(
-                qty.abs(),
-                self.account.qty_step,
-                price,
-                self.account.contract_size,
-            )
-        } else {
-            qty.abs() * price * self.account.contract_size
-        }
+        self.signed_exposure(qty.abs(), price)
     }
 
     fn has_initial_margin(&self, equity: f64, qty: f64, price: f64) -> bool {
@@ -2148,9 +2139,9 @@ fn quantize_price(price: f64, side: i8, tick_size: f64) -> f64 {
         return nearest;
     }
     let ticks = if side > 0 {
-        (units - 1e-12).ceil()
+        units.ceil()
     } else {
-        (units + 1e-12).floor()
+        units.floor()
     };
     tick_value(ticks, tick_size)
 }

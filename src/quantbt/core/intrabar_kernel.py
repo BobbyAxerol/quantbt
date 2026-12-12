@@ -30,7 +30,7 @@ from .schema import AccountConfig
 from .quantity_lattice import below_grid_minimum, grid_notional
 from .price_offset import offset_price
 from .intrabar_primitives import _tick_value
-from .intrabar_ordered_numba import _notional, _snap_protective_touch_numba, _ordered_boundary_impl
+from .intrabar_ordered_numba import _signed_grid_value, _notional, _snap_protective_touch_numba, _ordered_boundary_impl
 from .quantity_request import requested_quantity_metadata
 
 
@@ -856,6 +856,7 @@ def _engine_intrabar_bracket_v1(
     outcome_events,
 ):
     n = closes.shape[0]
+    value_step = qty_step if ordered_risk else 0.0
     equity_arr = np.zeros(n, dtype=np.float64)
     pos_arr = np.zeros(n, dtype=np.float64)
     avg_arr = np.zeros(n, dtype=np.float64)
@@ -890,7 +891,7 @@ def _engine_intrabar_bracket_v1(
         last_ref = open_ref
 
         if position != 0.0:
-            equity += position * (open_ref - closes[t - 1]) * contract_size
+            equity += _signed_grid_value(position, open_ref - closes[t - 1], contract_size, value_step)
 
         if position != 0.0 and (
             _maintenance_breached_numba(equity, position, open_ref, contract_size, maintenance_ratio, qty_step if ordered_risk else 0.)
@@ -899,8 +900,8 @@ def _engine_intrabar_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty * price * contract_size * fee_rate
-            equity += position * (price - open_ref) * contract_size - fee
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+            equity += _signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
@@ -913,7 +914,7 @@ def _engine_intrabar_bracket_v1(
             continue
 
         if bar_timestamp_semantics == BAR_TS_OPEN and position != 0.0 and funding_mask[t]:
-            funding_cost = position * open_ref * contract_size * funding_rates[t]
+            funding_cost = _signed_grid_value(position, open_ref, contract_size, value_step) * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
             if record_fills:
@@ -924,14 +925,14 @@ def _engine_intrabar_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty*price*contract_size*fee_rate
+            fee = _signed_grid_value(qty, price, contract_size, value_step)*fee_rate
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
             if record_fills:
-                outcome_events[t, 1] = -(equity + position*(price-open_ref)*contract_size-fee)
+                outcome_events[t, 1] = -(equity + _signed_grid_value(position, price-open_ref, contract_size, value_step)-fee)
             equity = position = avg_entry = 0.0
             active_stop = active_tp = np.nan
             equity_arr[t] = 0.0
@@ -947,8 +948,8 @@ def _engine_intrabar_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty * price * contract_size * fee_rate
-            equity += position * (price - open_ref) * contract_size - fee
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+            equity += _signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
@@ -1001,9 +1002,9 @@ def _engine_intrabar_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            fee = qty * price * contract_size * fee_rate
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            marked = admission_equity + side * qty * (open_ref - price) * contract_size
+            marked = admission_equity + _signed_grid_value(side * qty, open_ref - price, contract_size, value_step)
             if (not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
                                               margin_buffer, qty_step if ordered_risk else 0.)
                     or (ordered_risk and marked <= _notional(qty, open_ref, contract_size, qty_step) * maintenance_ratio)):
@@ -1052,8 +1053,8 @@ def _engine_intrabar_bracket_v1(
                     flags_arr[t] |= FLAG_AMBIGUOUS
                     ambiguity_count += 1
                 qty = abs(position)
-                fee = qty * exit_price * contract_size * fee_rate
-                equity += position * (exit_price - last_ref) * contract_size - fee
+                fee = _signed_grid_value(qty, exit_price, contract_size, value_step) * fee_rate
+                equity += _signed_grid_value(position, exit_price - last_ref, contract_size, value_step) - fee
                 fee_arr[t] += fee
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 seq += 1
@@ -1082,8 +1083,8 @@ def _engine_intrabar_bracket_v1(
                 worst = lows[t] if position > 0.0 else highs[t]
                 price = _market_price_numba(worst, side, slippage_rate, tick_size)
                 qty = abs(position)
-                fee = qty * price * contract_size * fee_rate
-                equity += position * (price - last_ref) * contract_size - fee
+                fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+                equity += _signed_grid_value(position, price - last_ref, contract_size, value_step) - fee
                 fee_arr[t] += fee
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
@@ -1097,7 +1098,7 @@ def _engine_intrabar_bracket_v1(
                 active_stop = np.nan
                 active_tp = np.nan
             else:
-                equity += position * (close_ref - last_ref) * contract_size
+                equity += _signed_grid_value(position, close_ref - last_ref, contract_size, value_step)
                 active_stop = _update_trailing_numba(trailing_value[t], position, close_ref, active_stop, level_mode, tick_size)
 
         if liquidated:
@@ -1109,7 +1110,7 @@ def _engine_intrabar_bracket_v1(
             continue
 
         if not ordered_risk and bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
-            funding_cost = position * close_ref * contract_size * funding_rates[t]
+            funding_cost = _signed_grid_value(position, close_ref, contract_size, value_step) * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
             if record_fills:
@@ -1129,8 +1130,8 @@ def _engine_intrabar_bracket_v1(
         side = -1 if position > 0.0 else 1
         price = _market_price_numba(closes[t], side, slippage_rate, tick_size)
         qty = abs(position)
-        fee = qty * price * contract_size * fee_rate
-        equity += position * (price - closes[t]) * contract_size - fee
+        fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+        equity += _signed_grid_value(position, price - closes[t], contract_size, value_step) - fee
         fee_arr[t] += fee
         fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
         position = 0.0
@@ -1227,6 +1228,7 @@ def _engine_intrabar_session_bracket_v1(
     outcome_events,
 ):
     n = closes.shape[0]
+    value_step = qty_step if ordered_risk else 0.0
     equity_arr = np.zeros(n, dtype=np.float64)
     pos_arr = np.zeros(n, dtype=np.float64)
     avg_arr = np.zeros(n, dtype=np.float64)
@@ -1274,7 +1276,7 @@ def _engine_intrabar_session_bracket_v1(
         last_ref = open_ref
 
         if position != 0.0:
-            equity += position * (open_ref - closes[t - 1]) * contract_size
+            equity += _signed_grid_value(position, open_ref - closes[t - 1], contract_size, value_step)
 
         reentry_block_from_previous_bar = False
         if session_id[t] != current_session_id:
@@ -1294,8 +1296,8 @@ def _engine_intrabar_session_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty * price * contract_size * fee_rate
-            equity += position * (price - open_ref) * contract_size - fee
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+            equity += _signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
@@ -1308,7 +1310,7 @@ def _engine_intrabar_session_bracket_v1(
             continue
 
         if bar_timestamp_semantics == BAR_TS_OPEN and position != 0.0 and funding_mask[t]:
-            funding_cost = position * open_ref * contract_size * funding_rates[t]
+            funding_cost = _signed_grid_value(position, open_ref, contract_size, value_step) * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
             if record_fills:
@@ -1319,14 +1321,14 @@ def _engine_intrabar_session_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty*price*contract_size*fee_rate
+            fee = _signed_grid_value(qty, price, contract_size, value_step)*fee_rate
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
             liquidated = True
             liquidation_bar = t
             if record_fills:
-                outcome_events[t, 1] = -(equity + position*(price-open_ref)*contract_size-fee)
+                outcome_events[t, 1] = -(equity + _signed_grid_value(position, price-open_ref, contract_size, value_step)-fee)
             equity = position = avg_entry = 0.0
             active_stop = active_tp = np.nan
             equity_arr[t] = 0.0
@@ -1337,8 +1339,8 @@ def _engine_intrabar_session_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty * price * contract_size * fee_rate
-            equity += position * (price - open_ref) * contract_size - fee
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+            equity += _signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_SESSION_FORCED_EXIT, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
@@ -1373,8 +1375,8 @@ def _engine_intrabar_session_bracket_v1(
             side = -1 if position > 0.0 else 1
             price = _market_price_numba(open_ref, side, slippage_rate, tick_size)
             qty = abs(position)
-            fee = qty * price * contract_size * fee_rate
-            equity += position * (price - open_ref) * contract_size - fee
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+            equity += _signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
             fee_arr[t] += fee
             fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
             seq += 1
@@ -1448,9 +1450,9 @@ def _engine_intrabar_session_bracket_v1(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            fee = qty * price * contract_size * fee_rate
+            fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
             admission_equity = equity - fee if entry_margin_post_fee else equity
-            marked = admission_equity + side * qty * (open_ref - price) * contract_size
+            marked = admission_equity + _signed_grid_value(side * qty, open_ref - price, contract_size, value_step)
             if (not _has_initial_margin_numba(admission_equity, qty, price, contract_size, leverage,
                                               margin_buffer, qty_step if ordered_risk else 0.)
                     or (ordered_risk and marked <= _notional(qty, open_ref, contract_size, qty_step) * maintenance_ratio)):
@@ -1503,8 +1505,8 @@ def _engine_intrabar_session_bracket_v1(
                     flags_arr[t] |= FLAG_AMBIGUOUS
                     ambiguity_count += 1
                 qty = abs(position)
-                fee = qty * exit_price * contract_size * fee_rate
-                equity += position * (exit_price - last_ref) * contract_size - fee
+                fee = _signed_grid_value(qty, exit_price, contract_size, value_step) * fee_rate
+                equity += _signed_grid_value(position, exit_price - last_ref, contract_size, value_step) - fee
                 fee_arr[t] += fee
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, exit_side, qty, exit_price, fee, exit_reason, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 seq += 1
@@ -1535,8 +1537,8 @@ def _engine_intrabar_session_bracket_v1(
                 worst = lows[t] if position > 0.0 else highs[t]
                 price = _market_price_numba(worst, side, slippage_rate, tick_size)
                 qty = abs(position)
-                fee = qty * price * contract_size * fee_rate
-                equity += position * (price - last_ref) * contract_size - fee
+                fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+                equity += _signed_grid_value(position, price - last_ref, contract_size, value_step) - fee
                 fee_arr[t] += fee
                 fill_count = _record_fill_numba(record_fills, fill_count, t, seq, side, qty, price, fee, FILL_LIQUIDATION, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
                 flags_arr[t] |= FLAG_EXIT_FILLED | FLAG_LIQUIDATION
@@ -1550,7 +1552,7 @@ def _engine_intrabar_session_bracket_v1(
                 active_stop = np.nan
                 active_tp = np.nan
             else:
-                equity += position * (close_ref - last_ref) * contract_size
+                equity += _signed_grid_value(position, close_ref - last_ref, contract_size, value_step)
                 active_stop = _update_trailing_numba(trailing_value[t], position, close_ref, active_stop, level_mode, tick_size)
 
         if liquidated:
@@ -1562,7 +1564,7 @@ def _engine_intrabar_session_bracket_v1(
             continue
 
         if not ordered_risk and bar_timestamp_semantics == BAR_TS_CLOSE and position != 0.0 and funding_mask[t]:
-            funding_cost = position * close_ref * contract_size * funding_rates[t]
+            funding_cost = _signed_grid_value(position, close_ref, contract_size, value_step) * funding_rates[t]
             equity -= funding_cost
             funding_arr[t] = funding_cost
             if record_fills:
@@ -1582,8 +1584,8 @@ def _engine_intrabar_session_bracket_v1(
         side = -1 if position > 0.0 else 1
         price = _market_price_numba(closes[t], side, slippage_rate, tick_size)
         qty = abs(position)
-        fee = qty * price * contract_size * fee_rate
-        equity += position * (price - closes[t]) * contract_size - fee
+        fee = _signed_grid_value(qty, price, contract_size, value_step) * fee_rate
+        equity += _signed_grid_value(position, price - closes[t], contract_size, value_step) - fee
         fee_arr[t] += fee
         fill_count = _record_fill_numba(record_fills, fill_count, t, 99, side, qty, price, fee, FILL_FINAL_CLOSE, fill_bar, fill_seq, fill_side, fill_qty, fill_price, fill_fee, fill_reason, outcome_fills, position, avg_entry, contract_size)
         position = 0.0
@@ -1806,7 +1808,7 @@ def _quantize_price_numba(price, side, tick_size):
     nearest = _tick_value_numba(round(units, 0), tick_size)
     if _snap_protective_touch_numba(price, nearest, tick_size) == nearest:
         return nearest
-    ticks = np.ceil(units - 1e-12) if side > 0 else np.floor(units + 1e-12)
+    ticks = np.ceil(units) if side > 0 else np.floor(units)
     return _tick_value_numba(ticks, tick_size)
 
 

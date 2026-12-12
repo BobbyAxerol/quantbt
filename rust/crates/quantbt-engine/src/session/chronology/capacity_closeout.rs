@@ -295,6 +295,7 @@ impl FullSession {
             if fill.quantity != quantity {
                 return Err("mandatory capacity quantity changed after preview".to_owned());
             }
+            self.price_grid_fill(symbol, &mut fill);
             let ordinary_fee = fill.fee;
             let additional_fee = fill.turnover * rate;
             fill.fee += additional_fee;

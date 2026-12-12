@@ -321,8 +321,7 @@ impl IntrabarRequestV1 {
         reference: &mut f64,
         price: f64,
     ) -> Result<(), String> {
-        let equity =
-            state.equity + state.position * (price - *reference) * self.account.contract_size;
+        let equity = state.equity + self.signed_exposure(state.position, price - *reference);
         if !price.is_finite()
             || price <= 0.0
             || !reference.is_finite()
@@ -351,7 +350,7 @@ impl IntrabarRequestV1 {
         {
             return Ok(());
         }
-        let cost = state.position * reference * self.account.contract_size * self.market.funding[t];
+        let cost = self.signed_exposure(state.position, reference) * self.market.funding[t];
         let equity = state.equity - cost;
         let funding = *bar_funding + cost;
         let total = result.total_funding + cost;
@@ -404,10 +403,7 @@ impl IntrabarRequestV1 {
         };
         // Only the closed quantity sees execution slippage; residual stays at reference.
         let equity = state.equity
-            + f64::from(sign(state.position))
-                * qty
-                * (price - reference)
-                * self.account.contract_size
+            + self.signed_exposure(f64::from(sign(state.position)) * qty, price - reference)
             - fee;
         let next_sequence = sequence
             .checked_add(1)

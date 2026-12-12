@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
-from ..core.quantity_lattice import below_grid_minimum, grid_notional
+from ..core.quantity_lattice import below_grid_minimum, grid_notional, signed_grid_value
 from ..core.event import (
     LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED, REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN, REJECT_MIN_NOTIONAL_AT_FILL, REJECT_NONE,
@@ -37,7 +37,8 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     current = owner.current_pos[symbol]
     point = owner._chronology_prices[symbol]
     multiplier = owner.contract_sizes[symbol]
-    projected_equity = owner.equity + delta * (point - execution) * multiplier - fee
+    projected_equity = owner.equity + signed_grid_value(
+        delta, point - execution, multiplier, owner.constraints.qty_step[symbol]) - fee
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
     reduction = current * delta < 0.0 and abs(delta) <= abs(current)
@@ -103,7 +104,7 @@ def replacement_reject_reason(owner, bar, command, symbol):
         requested = normalize_lot_quantity(requested, step)
     if eligible <= 0.0 or eligible < requested:
         return REJECT_FOK_INSUFFICIENT_QUANTITY
-    notional = eligible * execution * owner.contract_sizes[symbol]
+    notional = signed_grid_value(eligible, execution, owner.contract_sizes[symbol], step)
     if not command.reduce_only:
         if configured(owner) and below_grid_minimum(eligible, step, 1., 1., owner.constraints.min_qty[symbol]):
             return 13  # modeled capacity is below the minimum lot quantity
@@ -146,7 +147,7 @@ def _order_crossings(owner, end):
 def _mark(owner, prices):
     result = mark_boundary(owner.equity, owner.current_pos, owner._chronology_prices,
         prices, prices, owner.contract_sizes, owner.leverages,
-        [owner.maintenance_ratio] * owner.n_symbols)
+        [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step)
     owner.equity = result.equity
     owner._chronology_prices = np.array(prices, dtype=float, copy=True)
     owner.margin_dirty = True
@@ -294,7 +295,12 @@ def process_bar(owner, bar):
         _expire(owner, bar, owner.idx[bar].as_unit("ns").value)
         if owner.use_funding and owner.market_arrays.is_funding_bar[bar]:
             with np.errstate(over="ignore", invalid="ignore"):
-                costs = owner.current_pos * owner._chronology_prices * owner.contract_sizes * owner.market_arrays.funding[bar]
+                costs = np.array([
+                    signed_grid_value(q, price, multiplier, step)
+                    for q, price, multiplier, step in zip(
+                        owner.current_pos, owner._chronology_prices, owner.contract_sizes,
+                        owner.constraints.qty_step, strict=True)
+                ]) * owner.market_arrays.funding[bar]
                 cost = float(np.sum(costs))
             if not all(np.isfinite(value) for value in (cost, owner.equity - cost, owner.total_funding + cost)):
                 raise ValueError("chronological funding arithmetic overflow")

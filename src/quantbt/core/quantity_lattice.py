@@ -49,3 +49,11 @@ def grid_notional(amount, step, price, multiplier):
                 return fallback
             scale *= 10.0
     return numerator / denominator
+
+
+def signed_grid_value(quantity, price, multiplier, step):
+    """Value a committed lot quantity at a signed price or price change."""
+    if step <= 0.0 or price == 0.0 or quantity == 0.0:
+        return quantity * price * multiplier
+    value = grid_notional(abs(quantity), step, abs(price), multiplier)
+    return -value if (quantity < 0.0) != (price < 0.0) else value

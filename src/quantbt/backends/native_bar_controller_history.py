@@ -56,6 +56,7 @@ def validate_history(owner):
     metadata = dict(observed_total_fill_count=owner.fill_count)
     if owner.liquidation_execution is not None:
         from ..core.capacity_closeout import is_capacity_closeout
+        metadata['liquidation_quantity_steps_v1'] = tuple(map(float, owner.constraints.qty_step))
         metadata['liquidation_execution_v1'] = owner.liquidation_execution.to_metadata()
         if is_capacity_closeout(owner.liquidation_execution):
             from .native_capacity_closeout import snapshot

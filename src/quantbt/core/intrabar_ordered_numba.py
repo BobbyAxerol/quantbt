@@ -5,10 +5,11 @@ from numba import njit
 from numba.extending import register_jitable
 
 from .intrabar_primitives import _snap_protective_touch
-from .quantity_lattice import grid_notional
+from .quantity_lattice import grid_notional, signed_grid_value
 
 
 _grid_notional_numba = register_jitable(grid_notional)
+_signed_grid_value = register_jitable(signed_grid_value)
 _snap_protective_touch_numba = register_jitable(_snap_protective_touch)
 
 # Frozen admission codes; importing intrabar_kernel here would create a cycle.
@@ -80,7 +81,7 @@ def _notional(amount, price, multiplier, step):
 
 @register_jitable
 def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio, qty_step):
-    pnl = _checked(position * (end - start) * contract_size)
+    pnl = _checked(_signed_grid_value(position, end - start, contract_size, qty_step))
     equity_end = _checked(equity + pnl)
     mm_start = _checked(_notional(abs(position), start, contract_size, qty_step) * maintenance_ratio)
     mm_end = _checked(_notional(abs(position), end, contract_size, qty_step) * maintenance_ratio)
@@ -142,7 +143,7 @@ def _ordered_boundary_impl(
         raise TypeError("improve_tp_gap requires a boolean")
 
     side = 1 if position > 0.0 else -1
-    equity = _checked(equity + _checked(position * (open_price - last_reference) * contract_size))
+    equity = _checked(equity + _checked(_signed_grid_value(position, open_price - last_reference, contract_size, qty_step)))
     current = open_price
     funding = 0.0
     stop_point = _snap_protective_touch_numba(low if side > 0 else high, stop, tick_size)
@@ -184,13 +185,13 @@ def _ordered_boundary_impl(
         if reason != REASON_NONE and (
             segment != 3 or fraction < 1.0 or reason == REASON_LIQUIDATION
         ):
-            equity = _checked(equity + _checked(position * (reference - current) * contract_size))
+            equity = _checked(equity + _checked(_signed_grid_value(position, reference - current, contract_size, qty_step)))
             limit = target if reason == REASON_TP else np.nan
             if reason == REASON_TP and segment == 0 and improve_tp_gap:
                 limit = max(open_price, target) if side > 0 else min(open_price, target)
             return equity, reference, reason, limit, funding, ambiguous, False
 
-        equity = _checked(equity + _checked(position * (end - current) * contract_size))
+        equity = _checked(equity + _checked(_signed_grid_value(position, end - current, contract_size, qty_step)))
         current = end
         if segment == 3:
             # A close credit cannot rescue arrival insolvency; settlement can
@@ -200,7 +201,7 @@ def _ordered_boundary_impl(
             )):
                 return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False
             if has_close_funding:
-                funding = _checked(position * current * contract_size * close_funding_rate)
+                funding = _checked(_signed_grid_value(position, current, contract_size, qty_step) * close_funding_rate)
                 equity = _checked(equity - funding)
             funding_applied = bool(has_close_funding)
             if not np.isnan(_risk_fraction(

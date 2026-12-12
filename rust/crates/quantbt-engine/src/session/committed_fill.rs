@@ -25,7 +25,7 @@ impl FullSession {
         let current = self.positions[symbol];
         let delta = fill.quantity * f64::from(order.side);
         let close = self.valuation_price(bar, symbol);
-        self.equity += delta * (close - fill.price) * self.contract_sizes[symbol] - fill.fee;
+        self.equity += self.signed_exposure(symbol, delta, close - fill.price) - fill.fee;
         let next = self.owned_normalize_quantity(current + delta, symbol)?;
         self.positions[symbol] = next;
         self.update_margin_cache_after_fill(bar, symbol, current, next);

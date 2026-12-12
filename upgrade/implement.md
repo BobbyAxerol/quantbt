@@ -92754,3 +92754,19 @@ dựng lại cả hai vai trò do có thay đổi runtime. Không đổi version
 Wheel trực tiếp và wheel từ sdist đạt 753/753 mỗi vai trò. Hai lần
 cleanup tăng tổng 1.104.969.728 byte trống tại thời điểm dọn, đã
 kiểm hash sau thu hồi. Chỉ công bố phạm vi local, không mở CI hay phát hành.
+
+#### AUD-42–43 · Vòng mười bốn
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-14--độ-chính-xác-tại-ngưỡng-kinh-tế).
+Từ 2a4faba giữ checkpoint Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. MAC chỉ có ghi chú dừng phát hành trong
+plan. Q121 và OMA kiểm matcher, ledger trước khi đối soát MAC và
+RI. Tách ca mới khỏi hồi quy. CI và phát hành tạm dừng.
+
+**AUD-42 PASS_LOCAL_SCOPED**.
+[Sửa runtime, oracle, giới hạn và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-42--đối-chứng-ngưỡng-và-sửa-runtime).
+Đã tái hiện 130/196 ca mới sai hai lần trên cặp AUD-41.
+Sau sửa đạt 196 mới, 1.720 hồi quy, tám đối chứng và 1.258 ca Rust.
+Q121 sửa tick và giá trị lot, OMA đối soát phí và thanh lý từng phần.
+MAC giữ chính sách reserve cũ. Cần AUD-43 trên cùng ELF 2b2536ff…,
+không suy rộng quá giới hạn binary64 hoặc parity với sàn.

@@ -83,6 +83,12 @@ def build_native_accounting_audit(
     if np.any(~np.isfinite(contract_size)) or np.any(contract_size <= 0.0):
         raise ValueError("contract_sizes must be finite and > 0")
 
+    # A completed liquidation must be exactly flat in lots. Keep historical
+    # packets without a declared grid on their original quantity contract.
+    grid = (getattr(result, "metadata", {}) or {}).get("liquidation_quantity_steps_v1")
+    steps = np.zeros(n_symbols) if grid is None else np.asarray(grid, dtype=float)
+    if steps.shape != (n_symbols,) or not np.all(np.isfinite(steps)) or np.any(steps < 0.):
+        raise ValueError("liquidation quantity steps must align with symbols and be finite and nonnegative")
     closes = _close_matrix(result.closes, index, symbols)
     actual_positions = _position_matrix(result.positions, index, symbols)
     fees = _series_values(result.fees, index)
@@ -121,7 +127,7 @@ def build_native_accounting_audit(
             delta = float(fill.signed_qty)
             fill_delta[bar, col] += delta
             qty[col], average_entry[col], realized = _apply_linear_fill(
-                qty[col], average_entry[col], delta, float(fill.price), contract_size[col]
+                qty[col], average_entry[col], delta, float(fill.price), contract_size[col], steps[col]
             )
             cumulative_realized[col] += realized
         start = bar
@@ -386,7 +392,18 @@ def _apply_linear_fill(
     delta: float,
     fill_price: float,
     contract_size: float,
+    step: float = 0.0,
 ) -> tuple[float, float, float]:
+    if step > 0.0:
+        # Reconstruct from the signed fills themselves. Never round away
+        # an unexecuted final lot or use the engine's reported position.
+        previous = round(position / step)
+        change = round(delta / step)
+        if ((delta != 0. and change == 0)
+                or abs(delta - change * step) > min(8 * np.spacing(abs(delta)), step * 1e-8)):
+            raise ValueError("liquidation fill outside declared quantity grid")
+        lots, basis, pnl = _apply_linear_fill(previous, average_entry, change, fill_price, contract_size * step)
+        return lots * step, basis, pnl
     if delta == 0.0:
         return position, average_entry, 0.0
     new_position = position + delta

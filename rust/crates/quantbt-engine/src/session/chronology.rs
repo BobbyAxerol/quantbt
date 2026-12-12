@@ -2,8 +2,7 @@
 
 use super::*;
 use crate::chronology::{
-    first_passage_fraction, mark_boundary, mark_boundary_with_steps,
-    risk_crossing_fraction_with_steps,
+    first_passage_fraction, mark_boundary_with_steps, risk_crossing_fraction_with_steps,
 };
 mod capacity_closeout;
 mod forced_closeout;
@@ -1027,7 +1026,7 @@ impl FullSession {
         }
         let current = self.positions[symbol];
         let point = state.prices[symbol];
-        let equity = self.equity + delta * (point - execution) * multiplier - fee;
+        let equity = self.equity + self.signed_exposure(symbol, delta, point - execution) - fee;
         let notional_change = self.margin_notional(symbol, current + delta, point)
             - self.margin_notional(symbol, current, point);
         let projected_im = initial + notional_change / self.leverages[symbol];
@@ -1073,7 +1072,7 @@ impl FullSession {
 
     fn chronological_mark(&mut self, prices: &[f64]) -> Result<(), String> {
         let state = self.chronology.as_ref().expect("chronological owner");
-        let result = mark_boundary(
+        let result = mark_boundary_with_steps(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1082,6 +1081,7 @@ impl FullSession {
             &self.contract_sizes,
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
+            self.owned_execution.as_ref().map(|o| o.quantity_steps()),
         )?;
         self.equity = result.equity;
         self.chronology
@@ -1655,10 +1655,11 @@ impl FullSession {
                     let mut costs = Vec::with_capacity(self.market.n_symbols);
                     for symbol in 0..self.market.n_symbols {
                         let position = self.positions[symbol];
-                        let cost = position
-                            * self.valuation_price(bar, symbol)
-                            * self.contract_sizes[symbol]
-                            * self.funding(bar, symbol);
+                        let cost = self.signed_exposure(
+                            symbol,
+                            position,
+                            self.valuation_price(bar, symbol),
+                        ) * self.funding(bar, symbol);
                         funding += cost;
                         costs.push(cost);
                     }

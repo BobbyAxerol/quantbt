@@ -10,6 +10,8 @@ import math
 from numbers import Real
 from typing import Sequence
 
+from quantbt.core.quantity_lattice import signed_grid_value
+
 
 @dataclass(frozen=True, slots=True)
 class BoundaryAccountV1:
@@ -65,6 +67,7 @@ def mark_boundary(
     multipliers: Sequence[Real],
     leverages: Sequence[Real],
     maintenance_ratios: Sequence[Real],
+    *, quantity_steps: Sequence[Real] | None = None,
 ) -> BoundaryAccountV1:
     """Mark actual inventory and compute gross-cross margins at one boundary.
 
@@ -75,12 +78,15 @@ def mark_boundary(
     quantity, v = _aligned(positions, previous_valuation_prices=previous_valuation_prices,
         valuation_prices=valuation_prices, risk_prices=risk_prices, multipliers=multipliers,
         leverages=leverages, maintenance_ratios=maintenance_ratios)
+    if quantity_steps is not None and len(quantity_steps) != len(quantity):
+        raise ValueError("quantity_steps must align with positions")
     initial = maintenance = gross = 0.0
     for i, position in enumerate(quantity):
-        pnl = _checked(position * (v["valuation_prices"][i] - v["previous_valuation_prices"][i])
-                       * v["multipliers"][i])
+        step = 0.0 if quantity_steps is None else quantity_steps[i]
+        change = v["valuation_prices"][i] - v["previous_valuation_prices"][i]
+        pnl = _checked(signed_grid_value(position, change, v["multipliers"][i], step))
         equity = _checked(equity + pnl)
-        notional = _checked(abs(position) * v["risk_prices"][i] * v["multipliers"][i])
+        notional = _checked(signed_grid_value(abs(position), v["risk_prices"][i], v["multipliers"][i], step))
         gross = _checked(gross + notional)
         initial = _checked(initial + notional / v["leverages"][i])
         maintenance = _checked(maintenance + notional * v["maintenance_ratios"][i])
@@ -132,15 +138,12 @@ def risk_crossing_fraction(
     mm_start = mm_end = 0.0
     for i, position in enumerate(quantity):
         multiplier = v["multipliers"][i]
-        pnl = _checked(position * (v["valuation_end"][i] - v["valuation_start"][i]) * multiplier)
-        equity_end = _checked(equity_end + pnl)
         step = 0.0 if quantity_steps is None else quantity_steps[i]
-        start = abs(position) * v["risk_start"][i] * multiplier
-        end = abs(position) * v["risk_end"][i] * multiplier
-        if step > 0.0:
-            from .quantity_lattice import grid_notional
-            start = grid_notional(abs(position), step, v["risk_start"][i], multiplier)
-            end = grid_notional(abs(position), step, v["risk_end"][i], multiplier)
+        change = v["valuation_end"][i] - v["valuation_start"][i]
+        pnl = _checked(signed_grid_value(position, change, multiplier, step))
+        equity_end = _checked(equity_end + pnl)
+        start = signed_grid_value(abs(position), v["risk_start"][i], multiplier, step)
+        end = signed_grid_value(abs(position), v["risk_end"][i], multiplier, step)
         mm_start = _checked(mm_start + start * v["maintenance_ratios"][i])
         mm_end = _checked(mm_end + end * v["maintenance_ratios"][i])
     head_start = _checked(equity_start - mm_start)

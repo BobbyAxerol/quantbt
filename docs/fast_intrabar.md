@@ -220,6 +220,17 @@ studies with the corrected core and native pair and a fresh Numba cache.
 [Resolution and maintenance tests](../tests/q12116/test_resolution_chronology.py)
 cover both sides and the next representable cash amount above the tie.
 
+For a declared lot grid, the chronological route values the committed
+lot count for entry fees, initial margin, funding, price changes and exits.
+For example, three lots of 0.1 at 100 have notional 30. At leverage 32
+and a fee rate of 1/32, cash 1.875 exactly covers the fee and initial
+margin. Equality at maintenance still triggers liquidation when enabled.
+For market prices the reconciliation window is at most two upward ULPs
+of the grid level and at most 1e-8 of a tick. Outside that window buys
+round up and sells round down. See the [boundary tests](../tests/q12116/test_intrabar_economic_frontiers.py).
+Valuations use binary64 if the decimal factors exceed the reconstruction
+limits. Prices, rates, changes and account balances retain binary64 precision.
+
 The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
 older wheels before execute. Numba executes this single-TP contract with actual
 nopython kernels; multi-TP remains explicitly unsupported there. The legacy

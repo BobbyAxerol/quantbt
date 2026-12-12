@@ -1935,19 +1935,26 @@ impl FullSession {
         }
     }
 
-    fn margin_notional(&self, symbol: usize, position: f64, price: f64) -> f64 {
-        if self.chronology.is_some()
-            && let Some(owned) = &self.owned_execution
-            && owned.quantity_steps()[symbol] > 0.0
-        {
-            return owned_execution::grid_notional(
-                position.abs(),
-                owned.quantity_steps()[symbol],
-                price,
-                self.contract_sizes[symbol],
-            );
+    fn signed_exposure(&self, symbol: usize, quantity: f64, price: f64) -> f64 {
+        let step = if self.chronology.is_some() {
+            self.owned_execution
+                .as_ref()
+                .map_or(0.0, |o| o.quantity_steps()[symbol])
+        } else {
+            0.0
+        };
+        crate::chronology::signed_grid_value(quantity, price, self.contract_sizes[symbol], step)
+    }
+
+    fn price_grid_fill(&self, symbol: usize, fill: &mut crate::execution_model::ExecutionFillV1) {
+        if self.chronology.is_some() {
+            fill.turnover = self.margin_notional(symbol, fill.quantity, fill.price);
+            fill.fee = fill.turnover * self.fee_rates[symbol];
         }
-        position.abs() * price * self.contract_sizes[symbol]
+    }
+
+    fn margin_notional(&self, symbol: usize, position: f64, price: f64) -> f64 {
+        self.signed_exposure(symbol, position.abs(), price)
     }
 
     fn compute_close_margin(&self, bar: usize) -> (f64, f64) {
@@ -3917,7 +3924,7 @@ impl FullSession {
             let symbol = order.symbol as usize;
             let cs = self.contract_sizes[symbol];
             let close = self.valuation_price(bar, symbol);
-            let Some(fill) = self.execution_model.preview_fill(
+            let Some(mut fill) = self.execution_model.preview_fill(
                 FillCostInputV1 {
                     symbol,
                     side: order.side,
@@ -3984,6 +3991,7 @@ impl FullSession {
             let qty = fill.quantity;
             let delta = qty * order.side as f64;
             let exec_price = fill.price;
+            self.price_grid_fill(symbol, &mut fill);
             let notional = fill.turnover;
             let fee = fill.fee;
             let (cur_initial, cur_maintenance) = self.close_margin(bar);

@@ -1712,3 +1712,60 @@ ELF 0.4.6 cùng hash 430f3cbd…. Đã đối chiếu danh mục 51 method và
 [Cleanup](../.maturin/backtest-execution-audit-r13/aud-41/cleanup.json)
 tăng 417.394.688 byte trống, giữ artifact và log. Cần cài lại khi chạy mới.
 Giữ các giới hạn dữ liệu và parity của AUD-40. CI và phát hành vẫn dừng.
+
+## Vòng 14 · Độ chính xác tại ngưỡng kinh tế
+
+Duyệt từ 2a4faba. AUD-42 lập ca mới độc lập trước khi sửa. Q121
+đối chiếu làm tròn giá hai chiều, lot, phí và ký quỹ sau phí.
+OMA kiểm reserve và funding theo đơn vị sổ, ngưỡng thanh lý.
+MAC đối chiếu tài khoản, RI giữ clock đọc lại. Dùng số nguyên hoặc
+Decimal, thay đổi quy mô vốn, so sát dưới, bằng và trên ngưỡng,
+ghi kết quả trước và sau. Giữ dung sai đã công bố và profile cũ.
+Exit cần ca mới bắt lỗi thực hoặc đối chứng âm, chạy lại hồi quy
+chịu ảnh hưởng, giữ log lỗi và hash. AUD-43 kiểm cả hai vai trò
+installed với cùng ELF, đối chiếu danh sách test và nguồn. Mỗi
+pha một worker primus-build, 3 CPU, 8 GiB RAM, đĩa tăng tối đa
+6 GiB AUD-42 và 1 GiB AUD-43, dự phòng 5 GiB và 100.000 inode.
+Chỉ dọn scratch đã kiểm kê. Không mở CI, phát hành hay data mới.
+
+### AUD-42 · Đối chứng ngưỡng và sửa runtime
+
+**PASS_LOCAL_SCOPED**. [Đối chiếu](../.maturin/backtest-execution-audit-r14/aud-42/review.json)
+dùng 196 ID mới, 130 ca sai trên cặp của AUD-41 và 66 ca đối chứng
+đạt. [Lần đầu](../.maturin/backtest-execution-audit-r14/aud-42/receipts/baseline.xml)
+hoàn thành JUnit nhưng tiến trình kết thúc 143 trước khi lưu exit.
+[Lặp lại](../.maturin/backtest-execution-audit-r14/aud-42/receipts/replication.xml)
+xác nhận đúng từng ID và mã lỗi pytest 1. Các biến thể cùng nguyên nhân
+được đếm theo ca kiểm.
+
+- Q121 [108 ca intrabar](../tests/q12116/test_intrabar_economic_frontiers.py)
+  trên reference, Numba và Rust, long/short. Scale giá 1, 1.024 và
+  1.048.576. Bỏ phần bù 1e-12 khi làm tròn giá thị trường sau khi
+  kiểm cửa sổ tối đa 2 ULP và 1e-8 tick. Với tick 1, giá mua cao hơn
+  100 đúng 3 ULP cần khớp 101. Kiểm lượng 7 lot ở −9, −8, 0, +8 ULP
+  và ba ngưỡng min notional. Dùng lot đã khớp cho phí, biến thiên
+  giá và funding. Ba lot 0,1 tại 100, đòn bẩy 32 và phí 1/32 đủ
+  IM khi vốn bằng 1,875. Với giá 10, debit 3/32 và MM 3/128, vốn
+  cao hơn 15/128 một ULP phải giữ vị thế. Bằng MM sau trừ thì thanh lý.
+- Q121/OMA [40 ca V4/V5](../tests/q12116/test_event_economic_frontiers.py)
+  kiểm preview và ghi sổ qua kết quả thực, cả hai hướng. Tính lại
+  phí theo lot tại thanh lý V1/V2. Khi thanh lý 0,1 rồi 0,2, đối soát
+  tự dựng vị thế từ fill theo bước lượng trong metadata, tránh dư lẻ
+  khi đã đóng hết. Giữ cách đọc cũ nếu thiếu bước. Lần thử đầu sai
+  mốc funding đã được sửa về 08:00 UTC. Kiểm lại cũng bắt lỗi bản
+  sửa trả phí kiểu scalar NumPy. Đã chuyển về float và giữ log lỗi.
+- MAC/OMA [48 ca vốn](../tests/q12116/test_reserve_economic_frontiers.py)
+  kiểm hai owner GTC, partial, hủy, phí tối thiểu và chênh một đơn vị
+  vốn, gồm checkpoint phía controller quanh 2^53 và tới 2^60.
+  Cả 48 ca đã đạt trên bản cũ. Không đổi chính sách phân bổ.
+- [Sau sửa](../.maturin/backtest-execution-audit-r14/aud-42/receipts/final.xml)
+  đạt 196 mới và 1.720 hồi quy. [Tám đối chứng](../.maturin/backtest-execution-audit-r14/aud-42/receipts/challenge.xml)
+  gồm sáu thay đổi độc lập ở đầu vào và hai fill sai lưới. Rust
+  engine 1.076, execution 170 và 12 ca chạy riêng đạt, Clippy đạt.
+  Còn cảnh báo cấu hình manifest lúc dựng. Các tỷ lệ, giá và tổng số
+  dư vẫn có giới hạn binary64. Khi thừa số vượt miền tái dựng thập
+  phân, dùng phép nhân binary64. Chưa chứng nhận venue hoặc dữ liệu mới.
+
+[Cleanup](../.maturin/backtest-execution-audit-r14/aud-42/cleanup.json)
+tăng 686.026.752 byte trống, giữ 390 tệp và xác minh hash.
+AUD-43 cài mới hai vai trò từ commit đã kiểm.

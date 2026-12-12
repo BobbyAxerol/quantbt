@@ -129,6 +129,7 @@ def project_result(result, *, session, commands, report_level):
     from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
     metadata['quantity_amendment_rule_v1']=QUANTITY_AMENDMENT_RULE_V1
     if getattr(session,'liquidation_execution',None) is not None:
+        metadata['liquidation_quantity_steps_v1'] = tuple(map(float, session.constraints.qty_step))
         metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
         from ..core.capacity_closeout import is_capacity_closeout
         if is_capacity_closeout(session.liquidation_execution):

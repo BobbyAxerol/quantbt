@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 
-from ..core.quantity_lattice import below_grid_minimum, grid_notional
+from ..core.quantity_lattice import below_grid_minimum, grid_notional, signed_grid_value
 from ..core.event import (
     FILL_REASON_LIMIT_OPEN_IMPROVEMENT,
     FILL_REASON_LIMIT_TRIGGER,
@@ -1765,7 +1765,7 @@ class _NativeEventReactiveSession:
             cs = float(self.contract_sizes[state.symbol_col])
             close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
                           else self._chronology_prices[state.symbol_col])
-            trade_notional = abs(delta) * float(exec_price) * cs
+            trade_notional = signed_grid_value(abs(delta), float(exec_price), cs, step if self.chronology is not None else 0.)
             if (self.chronology is not None and not reducing
                 and below_grid_minimum(qty, step, float(exec_price), cs,
                                            self.constraints.min_notional[state.symbol_col])):

@@ -497,6 +497,18 @@ independent mark/FX for derivatives risk and an eligible executable quote for
 liquidation. For venue calibration, compare the modeled fill, fee, receipt and
 state to a trace from the corresponding venue and account profile.
 
+On chronological V4/V5, provide the actual quantity step per symbol.
+Rebuild both core and native together before comparing results near fee,
+funding and maintenance thresholds. Three 0.1 lots at 10 with a debit
+rate of 1/32 should cost exactly 0.09375. At this scale an extra floating
+point increment can move a solvent position to the liquidation boundary.
+The [event tests](../tests/q12116/test_event_economic_frontiers.py)
+also close 0.3 in slices of 0.1 and 0.2. For liquidation readback, preserve
+`liquidation_quantity_steps_v1` with the fill history so the audit can
+reconstruct remaining lots independently. Older results without the
+field retain their original quantity arithmetic. Use binary64 precision
+limits when interpreting very large products or long decimal expansions.
+
 When changing resolution, pin the strategy and trailing update clocks and
 preserve the opening discontinuities. Compare the first eligible trigger,
 then the executable price under the chosen order type. For example, a long

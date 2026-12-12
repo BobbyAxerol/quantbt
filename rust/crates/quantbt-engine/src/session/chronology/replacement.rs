@@ -77,9 +77,10 @@ impl FullSession {
             },
             &self.liquidity_ledger,
         )?;
-        let Some(fill) = fill.filter(|fill| fill.quantity >= requested) else {
+        let Some(mut fill) = fill.filter(|fill| fill.quantity >= requested) else {
             return Ok(REJECT_FOK_INSUFFICIENT_QUANTITY);
         };
+        self.price_grid_fill(symbol, &mut fill);
         let (initial, maintenance) = self.close_margin(bar);
         self.chronological_fill_reject(
             order,

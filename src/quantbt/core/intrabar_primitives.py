@@ -29,7 +29,7 @@ def _quantize_price(price: float, side: int, tick_size: float) -> float:
     nearest = _tick_value(round(units, 0), tick)
     if _snap_protective_touch(price, nearest, tick) == nearest:
         return nearest
-    ticks = np.ceil(units - 1e-12) if side > 0 else np.floor(units + 1e-12)
+    ticks = np.ceil(units) if side > 0 else np.floor(units)
     return float(_tick_value(ticks, tick))
 
 

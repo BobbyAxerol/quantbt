@@ -49,6 +49,25 @@ fn vector(values: &[f64], length: usize, name: &str, allow_zero: bool) -> Result
     Ok(())
 }
 
+/// Signed exposure for a price move or funding basis on committed lots.
+/// Use the same decimal factors as margin, retaining the no-grid fallback.
+pub fn signed_grid_value(quantity: f64, price: f64, multiplier: f64, step: f64) -> f64 {
+    if step <= 0.0 || price == 0.0 || quantity == 0.0 {
+        return quantity * price * multiplier;
+    }
+    let value = crate::session::owned_execution::grid_notional(
+        quantity.abs(),
+        step,
+        price.abs(),
+        multiplier,
+    );
+    if (quantity < 0.0) != (price < 0.0) {
+        -value
+    } else {
+        value
+    }
+}
+
 fn risk_notional(qty: f64, price: f64, multiplier: f64, steps: Option<&[f64]>, i: usize) -> f64 {
     match steps {
         Some(grid) if grid[i] > 0.0 => {
@@ -111,9 +130,12 @@ pub fn mark_boundary_with_steps(
     }
     let (mut initial, mut maintenance, mut gross) = (0.0, 0.0, 0.0);
     for i in 0..length {
-        let pnl = checked(
-            positions[i] * (valuation_prices[i] - previous_valuation_prices[i]) * multipliers[i],
-        )?;
+        let pnl = checked(signed_grid_value(
+            positions[i],
+            valuation_prices[i] - previous_valuation_prices[i],
+            multipliers[i],
+            steps.map_or(0.0, |grid| grid[i]),
+        ))?;
         equity = checked(equity + pnl)?;
         let notional = checked(risk_notional(
             positions[i],
@@ -222,7 +244,12 @@ pub fn risk_crossing_fraction_with_steps(
     }
     let (mut equity_end, mut mm_start, mut mm_end) = (equity_start, 0.0, 0.0);
     for i in 0..length {
-        let pnl = checked(positions[i] * (valuation_end[i] - valuation_start[i]) * multipliers[i])?;
+        let pnl = checked(signed_grid_value(
+            positions[i],
+            valuation_end[i] - valuation_start[i],
+            multipliers[i],
+            steps.map_or(0.0, |grid| grid[i]),
+        ))?;
         equity_end = checked(equity_end + pnl)?;
         mm_start = checked(
             mm_start

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 
+from .quantity_lattice import signed_grid_value
 from .event_chronology import first_passage_fraction, risk_crossing_fraction
 from .intrabar_primitives import _snap_protective_touch
 
@@ -27,7 +28,7 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
     label is not an observed intrabar fill timestamp.
     """
     side = 1 if position > 0 else -1
-    equity += position * (open_price-last_reference) * contract_size
+    equity += signed_grid_value(position, open_price-last_reference, contract_size, qty_step)
     current = open_price
     funding = 0.
     stop_point = _snap_protective_touch(low if side > 0 else high, stop, tick_size)
@@ -65,22 +66,22 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
         if crossed is not None:
             if crossed < 1.:
                 reference = current + (reference-current)*crossed
-            equity += position*(reference-current)*contract_size
+            equity += signed_grid_value(position, reference-current, contract_size, qty_step)
             return OrderedIntrabarBoundaryV1(equity, reference, "liquidation", None, funding, ambiguous)
         if event is not None and (segment != 3 or event[0] < 1.):
-            equity += position*(reference-current)*contract_size
+            equity += signed_grid_value(position, reference-current, contract_size, qty_step)
             limit = target if reason == "take_profit" else None
             if limit is not None and segment == 0 and improve_tp_gap:
                 limit = max(open_price, target) if side > 0 else min(open_price, target)
             return OrderedIntrabarBoundaryV1(equity, reference, reason, limit, funding, ambiguous)
-        equity += position*(end-current)*contract_size
+        equity += signed_grid_value(position, end-current, contract_size, qty_step)
         current = end
         if segment == 3:
             # Price-arrival risk precedes settlement; a credit cannot rescue it.
             if risk(current, current) is not None:
                 return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous)
             if close_funding_rate is not None:
-                funding = position*current*contract_size*close_funding_rate
+                funding = signed_grid_value(position, current, contract_size, qty_step)*close_funding_rate
                 equity -= funding
             if risk(current, current) is not None:
                 return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous, close_funding_rate is not None)
