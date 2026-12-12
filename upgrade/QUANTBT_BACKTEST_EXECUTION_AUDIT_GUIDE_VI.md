@@ -1851,3 +1851,20 @@ Sáu cảnh báo là DCA tĩnh đã retired. Rust engine 1.077, execution
   Q121 giữ giới hạn binary64 cho giá, tỷ lệ, NAV và quyết định dưới
   độ phân giải NAV. RI không nhận thêm claim về parity từ các ca
   tổng hợp. Không đổi lịch funding, default, venue hay mở CI.
+
+### AUD-45 · Nghiệm thu hai bản cài dài hạn
+
+**PASS_LOCAL_SCOPED** trên e1e86319087972ba790889bf6921bc865252cc4f,
+tree e4f47be0da07500f35c66f1561888f912d51b3ab. [Biên nhận](../.maturin/backtest-execution-audit-r15/aud-45/review.json)
+xác minh core 1.4.0 trực tiếp và dựng lại từ sdist cùng SHA-256
+07453648…, native 0.4.6 cùng ELF 2b080ee1…, đúng import và 897 tệp
+package khớp source. [Wheel trực tiếp](../.maturin/backtest-execution-audit-r15/aud-45/receipts/direct.xml)
+và [wheel từ sdist](../.maturin/backtest-execution-audit-r15/aud-45/receipts/rebuilt.xml)
+đều đạt cùng 2.258 ID, gồm 52 mới và 2.206 hồi quy, sáu cảnh báo
+retired DCA. [Roster](../.maturin/backtest-execution-audit-r15/aud-45/receipts/roster.txt)
+có 58 module. So khớp lời gọi trong 1.195 ca có qua điểm đo. Kiểm
+khai báo 51 method và 18 workload, chỉ nghiệm thu phần có test.
+[Cleanup](../.maturin/backtest-execution-audit-r15/aud-45/cleanup.json)
+tăng 417.865.728 byte trống, giữ 37 tệp và xác minh hash. Cài lại
+khi chạy mới. Giữ giới hạn AUD-44 về binary64, phiên bản checkpoint
+và dữ liệu tổng hợp. Chưa mở hosted CI hoặc phát hành.

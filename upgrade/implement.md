@@ -92794,3 +92794,10 @@ thay đổi riêng của worktree khác. CI và phát hành vẫn dừng.
 Q121 giữ phần dư trong ledger và checkpoint, OMA đối soát chi phí
 từng phần, MAC kiểm lại phân bổ ba owner. Đã sửa cả hồi quy do
 bản thử tạo ra. Cần AUD-45 với ELF 2b080ee1… trước khi đóng vòng.
+
+**AUD-45 PASS_LOCAL_SCOPED** trên e1e8631, tree e4f47be.
+[Biên nhận installed và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-45--nghiệm-thu-hai-bản-cài-dài-hạn).
+Hai vai trò đạt cùng 2.258 ID trên ELF 2b080ee1…, wheel giống từng
+byte. Dọn hai pha tăng tổng 1.105.960.960 byte trống tại lúc đo.
+Đóng vòng 15 ở mức local theo giới hạn AUD-44. Giữ CI và phát hành
+tạm dừng. Vòng tiếp theo cần phạm vi và phê duyệt riêng.
