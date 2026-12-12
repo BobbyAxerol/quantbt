@@ -92660,3 +92660,11 @@ OMA chặn thiếu collateral trước phiên. Q121 kiểm depth còn lại củ
 chuỗi IOC, post-only, FOK, IOC. Giữ sai khác Nautilus và giới hạn
 dữ liệu theo từng claim. Đã thu hồi scratch AUD-32. AUD-33 kiểm lại
 hai vai trò installed trên roster bị ảnh hưởng, cùng native AUD-30.
+
+AUD-33 đạt [nghiệm thu installed vòng chín](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-33--pass_local_scoped)
+trên `49de2ffa42ffe72751f52a45d5c7e4cd1bf36719`, tree
+`67fae83645b8dc064f9f6023f8f21cbb71028d91`. Hai vai trò đạt cùng
+432 ca, gồm 93 mới và 339 hồi quy. Wheel đồng nhất, native giữ
+đúng đầu vào AUD-30. Đã thu hồi scratch, giữ artifact và bằng chứng.
+Giới hạn MAC, OMA, đối chứng Q121, Data/TS theo AUD-32c và AUD-33.
+Không thay phạm vi AUD-31. CI và phát hành tiếp tục dừng.

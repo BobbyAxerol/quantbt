@@ -1416,3 +1416,31 @@ giữ digest AUD-30. Kế thừa 25.766 dòng funding, năm mã BB thiếu
 mark 1m. Hash gói G97 giữ nguyên. Chưa chứng nhận tự khớp độc lập.
 [Cleanup](../.maturin/backtest-execution-audit-r9/aud-32/cleanup.json)
 giữ 96 tệp, tăng dung lượng trống 47.325.184 byte.
+
+### AUD-33 · PASS_LOCAL_SCOPED
+
+Ứng viên `49de2ffa42ffe72751f52a45d5c7e4cd1bf36719`, tree
+`67fae83645b8dc064f9f6023f8f21cbb71028d91`. CPython 3.12, core
+1.4.0, native 0.4.6 local. Đã đối chiếu đầu vào Rust với AUD-30,
+giữ ELF `1dcedfdb3d0079ef962e65c3901336330d9d9436d9bac39a8093a8bae1c8a1ed`.
+[Hai wheel và sdist](../.maturin/backtest-execution-audit-r9/aud-33/receipts/artifacts.sha256)
+được dựng từ ứng viên. Hai wheel có chung SHA-256
+`f0ca9874d157f4c465831d4ef1052daa7609ac7d19ae7ba850ad12796c8a688b`.
+
+[Direct](../.maturin/backtest-execution-audit-r9/aud-33/receipts/direct.xml)
+và [dựng lại từ sdist](../.maturin/backtest-execution-audit-r9/aud-33/receipts/rebuilt.xml)
+cùng đạt 432/432 ca, không bỏ qua. Mỗi lượt gồm 81 ca mới trong
+Git, 12 ca đối chứng mới bằng harness local, 339 hồi quy. Đã so
+từng ID, dấu vết gọi API được theo dõi, import, ELF và 896 tệp
+trong mỗi gói với source và bản cài. [Biên nhận](../.maturin/backtest-execution-audit-r9/aud-33/review.json).
+Kiểm danh mục 51 method và 18 workload. Phạm vi chạy theo
+[24 tệp](../.maturin/backtest-execution-audit-r9/aud-33/receipts/roster.txt)
+chịu ảnh hưởng. 4.064 ca AUD-31 giữ nguyên trên SHA cũ.
+
+MAC tiếp tục giới hạn quyền theo receipt ở replay, giữ chỗ cho
+toàn bộ mandate cùng phía, loại inventory đang bảo vệ. OMA giữ
+giới hạn stress BAR1M nêu ở AUD-32c. Giữ sai khác FOK, điều kiện
+dữ liệu BB và TS. Không suy ra parity paper/live hoặc công thức
+riêng của venue. [Cleanup](../.maturin/backtest-execution-audit-r9/aud-33/cleanup.json)
+giữ 37 tệp, tăng dung lượng trống 407.638.016 byte. Cần cài mới
+trước khi chạy lại. CI và phát hành vẫn dừng.
