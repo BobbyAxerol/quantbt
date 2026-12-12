@@ -92187,3 +92187,25 @@ hành đang tạm dừng. Ngân sách một worker, 3 CPU, 8 GiB RAM, trần
 artifact, log cả lượt không đạt, và sáu manifest phase trước.
 [Cleanup](../.maturin/backtest-execution-audit/aud-06-installed/cleanup.json)
 · [Các tệp giữ lại](../.maturin/backtest-execution-audit/aud-06-installed/retained.sha256).
+
+### Vòng hai · Goal `quantbt-backtest-execution-audit-round-2`
+
+Bắt đầu trên `feat/causal-execution-conformance` tại
+`9a77eb511367b4736c6892b4070a77b2ed17101f`. Audit độc lập
+chỗ đã sửa trước, rồi chạy các phản chứng mới theo thứ tự
+AUD-07 clock, AUD-08 matching, AUD-09 ledger và restore,
+AUD-10 sản phẩm và portfolio, AUD-11 WFO/readback, AUD-12
+cài mới và đóng census. Dùng lại evidence khi khớp source,
+hợp đồng và đầu vào. Mỗi phát hiện ghi owner, trace tối thiểu,
+oracle trước/sau, kiểm lại các route dùng chung và điều kiện
+đóng nợ nếu phát sinh.
+[Guide và exit từng phase](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-hai--2026-12-12).
+
+Q121, RI, OMA và NEXT-07 là ancestor của nền. MAC giao ở
+unified plan và hợp đồng target/account. Q121 sở hữu chuẩn
+hóa clock, OMA giữ timing theo profile, MAC giữ allocation,
+RI giữ cutoff và readback. Bắt đầu bằng kiểm biểu diễn thời
+gian trộn offset/độ chính xác cùng clock từ index và cột.
+Ngân sách AUD-07 dự kiến một worker trong `primus-build`,
+3 CPU, 8 GiB RAM, 384 MiB tăng thêm, 5 GiB/100.000 inode
+dự phòng. Hosted CI và phát hành đang tạm dừng.

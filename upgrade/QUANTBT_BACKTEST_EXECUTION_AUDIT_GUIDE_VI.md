@@ -332,3 +332,35 @@ Giữ **72 tệp** artifact, log và chứng cứ, kiểm lại hash cùng
 sáu manifest phase trước. Khi chạy lại cần cài mới từ artifact.
 [Biên nhận cleanup](../.maturin/backtest-execution-audit/aud-06-installed/cleanup.json)
 · [Manifest bằng chứng](../.maturin/backtest-execution-audit/aud-06-installed/retained.sha256).
+
+## Vòng phản chứng thứ hai · 2026-12-12
+
+Goal `quantbt-backtest-execution-audit-round-2` dùng worktree
+`feat/causal-execution-conformance`. Ghim đầu vào
+`9a77eb511367b4736c6892b4070a77b2ed17101f`, tree
+`2b3f562d961dcf4f780b3f1f365472c3a82f1cc5`. Core và native
+đầu vào giữ nguyên hash của AUD-06. Kiểm lại danh sách
+**51** phương thức public, **7** engine tương thích và **18**
+workload native. Giữ bằng chứng đã ghim cho hàng không bị
+ảnh hưởng và chạy lại tại public entry nếu source, contract
+hoặc input của hàng thay đổi.
+[Census gốc](../.maturin/backtest-execution-audit/aud-06-installed/receipts/verified-census.json)
+· [Ghim artifact](../.maturin/backtest-execution-audit/aud-06-installed/review.json).
+
+| Phase | Owner và trọng tâm | Điều kiện đóng |
+|---|---|---|
+| AUD-07 | Q121 kiểm lại ba bản sửa clock. Đổi kiểu index, độ chính xác timestamp, time zone, thứ tự và cách ghim calendar. | Direct và prepared giữ cùng instants, fills và NAV khi input tương đương. Nguồn clock xung đột hoặc thiếu authority cho kết quả đúng hợp đồng. |
+| AUD-08 | Q121/OMA kiểm price-time, liquidity, amend/cancel, protection, V4/V5, BAR1M và Nautilus. | Đối chứng độc lập cho exact touch, open gap, partial, path và cùng tick. Thay dữ liệu tương lai giữ nguyên prefix. |
+| AUD-09 | Q121/OMA kiểm ledger, reserve, fee, margin, funding, liquidation và restore. | Kiểm số nguyên hoặc Decimal cho bút toán có dấu và cutoff. So account, journal và suffix qua checkpoint. |
+| AUD-10 | Q121/MAC kiểm sizing, portfolio một ledger, packages, arbitrage, DCA/grid và options. | So scalar với portfolio một mã, nhiễu input không đủ điều kiện, đối chứng trạng thái gốc và rollback của thực thi nhiều chân. |
+| AUD-11 | Q121/RI kiểm cutoff, WFO, retention, archive và report. | Worker dùng đúng core/ELF, ca threaded từ chối đúng lúc. Cùng economics qua retention và cutoff theo dữ liệu nhận. |
+| AUD-12 | Hội tụ và kiểm lại ma trận local. | Cả hai vai trò core dùng native đúng lineage. Mỗi hàng có ca kiểm, artifact và disposition. Giữ trace trước/sau, thử thêm phản chứng rồi cleanup và commit local. |
+
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56` và NEXT-07
+`d05872d` là ancestor. MAC `bcf5a33` phân nhánh từ `c4e5169`,
+với phần giao trên nhánh MAC nằm ở `implement.md`. Thứ tự sửa
+dùng ownership ở bảng trên và chạy lại các đường đọc phụ thuộc.
+Giữ một ledger và các route, clock, profile đã công bố. Hosted
+CI và phát hành đang tạm dừng.
+[Handoff ba nhánh](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+· [Kiểm giả định thực thi](../docs/execution_validation.md).
