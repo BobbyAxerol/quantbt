@@ -395,6 +395,13 @@ A schedule change must be both effective and available at execution.
 See the [effective rule contract](upgrades/q121-08/effective-rule-contract.md#fees-and-committed-volume)
 for account scope and the definition change policy.
 
+For a resting `quote_fee_inclusive` buy on the depth route, a fill on
+another symbol can change its affordable size if both share the same
+account and quote currency. An increase puts the order behind existing
+makers at its price. A print already qualified keeps its original size
+allocation. See [maker priority](upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers)
+when comparing fills across engine revisions.
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

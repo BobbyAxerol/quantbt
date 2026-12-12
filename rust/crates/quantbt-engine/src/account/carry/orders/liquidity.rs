@@ -217,6 +217,7 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let before = self.queue_fee_volumes();
         let handles = state.indexes.active_priority_handles();
         let synthetic_stp = self.synthetic_stp_accounts().is_some();
         for handle in handles {
@@ -316,7 +317,7 @@ impl CarrySessionV1 {
             let (_, next) = self.order_snapshot(order.place.order_id)?;
             self.rest_liquidity_order(event, &next)?;
         }
-        Ok(())
+        self.refresh_fee_queues(event, before)
     }
 }
 

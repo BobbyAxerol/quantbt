@@ -2267,3 +2267,80 @@ có 51 method và 18 workload. Phạm vi nghiệp vụ theo AUD-52.
 [Cleanup](../.maturin/backtest-execution-audit-r19/aud-53/cleanup.json)
 giữ 34 tệp, tăng 94.838.784 byte trống và 1.942 inode, kiểm lại
 hash sau dọn. Phải cài lại nếu chạy tiếp. CI và phát hành tạm dừng.
+
+## Vòng 20 · Các lệnh cùng tranh chấp tài khoản
+
+Bobby duyệt từ 47c216d. AUD-54 kiểm các lệnh còn hiệu lực khi
+một lệnh khác thay đổi phí theo volume, giá vốn, collateral,
+inventory hoặc khả năng cấp margin. Q121 sở hữu reserve, matching
+và posting, OMA sở hữu OCO và maintenance, MAC sở hữu phân bổ
+alpha, RI theo receipt. Đối chiếu quote và depth trên các hợp đồng
+hỗ trợ, nhiều instrument, amend, cancel, funding, thanh lý và cold
+restore. Dùng oracle số nguyên hoặc Decimal trên fixture tổng hợp.
+Kiểm thứ tự và số dư ở từng mốc, thay đổi dữ kiện tương lai,
+tách giữ tiền hiện tại khỏi lần đánh giá lại theo rule đang hiệu lực.
+Nếu tìm được lỗi, giữ phản chứng, sửa tại owner và kiểm hồi quy.
+
+AUD-55 cài độc lập wheel trực tiếp và wheel từ sdist, kiểm cùng
+ELF, nguồn import, hash, ID, số liệu và phạm vi. Dùng lại artifact
+nếu đúng đầu vào. Một worker primus-build, 3 CPU, 8 GiB. Ngân sách
+tăng thêm 6 GiB cho AUD-54, 1 GiB cho AUD-55, giữ 5 GiB và 100.000
+inode. Chỉ thu hồi scratch của từng phase sau kiểm kê trong
+.maturin/backtest-execution-audit-r20. Giữ log, artifact và biên
+nhận. CI và phát hành vẫn tạm dừng.
+
+### AUD-54 · Thứ tự maker sau giao dịch cùng tài khoản
+
+[Ma trận 63 ca](../tests/q12116/test_sibling_fee_priority.py).
+Trên native e956e4364203 của vòng 19, lệnh mua post-only tại 100,
+ngân sách 202 gồm phí, xếp hàng một lot khi phí tối thiểu là 3.
+Một lệnh FOK khác mua 1 tại 101, trả 3 và vượt ngưỡng volume 100.
+Bậc mới giảm phí xuống 1. Hai lot đã vừa ngân sách nhưng slot maker
+vẫn chỉ có một. Thêm snapshot không đổi có thể làm kết quả khác đi.
+[Phản chứng](../.maturin/backtest-execution-audit-r20/aud-54/receipts/baseline.xml)
+ghi nhận 16 ca về snapshot, hai ca phần dư sau print, hai ca FIFO.
+Đây là 20 biến thể của một lỗi. Thử nghiệm queue-new còn nạp ELF
+cũ nên bị loại, queue-20 kiểm lại đúng ELF.
+
+Q121 sửa [đường khớp depth](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs)
+và [hàng đợi](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs).
+So volume thực ghi trước và sau khi duyệt depth hoặc kết thúc print.
+Tính lại số lot maker của limit đang chờ có ngân sách gồm phí trong
+cùng account và đồng quote, kể cả khác mã. Số lot tăng thì lấy vị
+trí mới sau các lệnh đã chờ. Không cấp thêm trên print đã xét, kể
+cả print thứ hai cùng timestamp đã chốt quyền. FOK thất bại giữ
+nguyên volume và ưu tiên. Kiểm biên ngưỡng 100/101/102, ngân sách
+200/201/202, hủy và restore. [Hướng dẫn dùng](../docs/upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers).
+Tiền giữ theo vòng đời tài chính của từng lệnh. Không tự chuyển
+tiền giữa các lệnh khi cập nhật hàng đợi.
+
+[96 ca giá vốn](../tests/q12116/test_shared_basis_competition.py).
+5 tại 92 và 3 tại 100 trên một sổ có giá vốn 95. Đóng từng phần
+tại 110 tạo lãi 15 mỗi lot, đóng 3 tại 85 lỗ 30. Kiểm OCO theo
+trigger và fill, funding trước và sau thoát, độ trễ receipt. Ba
+alpha có giá vốn 97 hoặc 103 sau amend. Với profile này thiếu một
+đơn vị so với MM mới phát mandate IOC, tại đúng MM vẫn giữ vị thế.
+Đối chiếu depth 1/3/4/7, giới hạn giảm 5, phí, reserve, NAV, số
+lot phân bổ và các mốc nhận khi chạy lại từ checkpoint.
+
+[36 ca hai ví](../tests/q12116/test_shared_wallet_competition.py).
+Đối chiếu từng cash posting. Xét thời điểm kinh tế của funding t16
+riêng với lúc client nhận t20. Vốn lớn ở ví A không cấp được phí
+thiếu ở B. Khi đủ tiền khả dụng ở từng ví, thử tổng vốn quy đổi
+170/171/172 quanh IM 160 cộng chi phí đã ghi 5 và dự phòng phí 6.
+Oracle đầu bỏ hàng phân bổ 0 của C chưa khớp. Sửa oracle để kiểm
+đúng owner và số tiền 0, giữ cả hai log. Các fixture tuyến tính
+và depth có hợp đồng riêng, chưa chứng nhận công thức sàn, hàng
+đợi thực, BB đủ kỳ hay parity tự khớp paper/live.
+
+**PASS_LOCAL_SCOPED.** [Source](../.maturin/backtest-execution-audit-r20/aud-54/review.json)
+đạt 895/895 ca gồm 195 mới và 700 hồi quy trên ELF fba05dd56418.
+Cùng ID cho 20 ca từng thất bại, không bỏ qua. [Probe riêng](../.maturin/backtest-execution-audit-r20/aud-54/receipts/shrink.xml)
+đạt 24/24 khi phí tăng từ 1 lên 3, ngân sách 201–204, print 2–4
+lot, có hoặc không có snapshot lặp, warm và restore. Giữ probe
+ngoài roster installed. Rust engine và execution đạt 1.249 ca cộng
+12 đối chứng chạy riêng. Clippy đạt, còn cảnh báo kế thừa lints
+ở manifest native. Ruff đạt trên ba file mới.
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-54/cleanup.json)
+tăng 681.320.448 byte trống và 1.832 inode. Kiểm lại 399 file giữ
+lại và các manifest vòng 17–19. Phải cài lại khi chạy tiếp.

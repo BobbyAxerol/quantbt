@@ -75,3 +75,20 @@ coefficients, reference, fit cutoff and permitted cohort. Spread/depth already i
 fill price is not charged again as flat slippage; native fees remain cashflows.
 No live-impact coefficient or confidence claim is inferred from tiny synthetic
 fixtures. The owner/data handoff remains required for the relevant qualification.
+
+## Maker priority across fee tiers
+
+A resting buy with a fee-inclusive budget of 202 at 100 can afford one
+lot with a minimum fee of 3. If a sibling execution lowers the minimum
+to 1, two lots fit. The depth matcher refreshes affected maker sizes
+after the depth walk or print completes. An increase rejoins the queue
+behind the existing orders and displayed depth at that price, including
+when the trade crossed the fee threshold on another symbol in the same
+account and quote currency. An unchanged size keeps its place.
+
+A failed FOK adds no volume. A print qualified before the refresh cannot
+spend the increased size. No extra snapshot is required before the next
+eligible print. This refresh updates queue eligibility. Cash holds and
+actual fee postings still follow the financial lifecycle of each order.
+Re-run the original input tape when comparing old results across a fee
+threshold. A saved historical fill ledger preserves the original fills.

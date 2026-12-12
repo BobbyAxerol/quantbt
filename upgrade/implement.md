@@ -92903,3 +92903,22 @@ và native mới e956e4364203, [598/598 mỗi vai trò](../.maturin/backtest-exe
 Kiểm RECORD và 897 file package, 5 method thực gọi.
 [Cleanup](../.maturin/backtest-execution-audit-r19/aud-53/cleanup.json)
 tăng 94.838.784 byte trống. Giữ nợ theo AUD-52. CI và phát hành tạm dừng.
+
+#### AUD-54–55 · Vòng hai mươi
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-20--các-lệnh-cùng-tranh-chấp-tài-khoản).
+Bobby duyệt từ 47c216d. Rà refs Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Kiểm nhiều lệnh cùng tài khoản, phí,
+reserve, inventory, collateral, margin, OCO, funding và liquidation
+trên route phù hợp. Tái hiện, sửa, kiểm lại trên source và hai bản
+cài. Giữ biên nhận, cleanup từng phase, không chạy CI hoặc phát hành.
+
+**AUD-54 PASS_LOCAL_SCOPED.** [Thứ tự maker sau giao dịch cùng tài khoản](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-54--thứ-tự-maker-sau-giao-dịch-cùng-tài-khoản).
+20/195 ca mới thất bại trên native vòng 19. Q121 cập nhật slot maker
+khi giao dịch khác làm đổi khả năng mua theo bậc phí, giữ cutoff
+cho print đã xét. Kiểm cả OCO theo owner, giá vốn, amend, funding,
+thanh lý và hai ví trên từng profile. [Source 895/895](../.maturin/backtest-execution-audit-r20/aud-54/review.json),
+probe phí tăng 24/24 riêng, Rust 1.249 và 12 đối chứng.
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-54/cleanup.json)
+tăng 681.320.448 byte trống. Giữ giới hạn venue, BB và paper/live.
+AUD-55 kiểm hai bản cài từ cùng đầu vào core và ELF mới.

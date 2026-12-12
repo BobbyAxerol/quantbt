@@ -2,7 +2,7 @@
 //! financial journal. Source qualification never captures a second book.
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::*, liquidity_v1::*},
+    orders::{budget_v1::OrderQuoteBudgetModeV1, execution_v1::*, liquidity_v1::*},
 };
 
 impl CarrySessionV1 {
@@ -132,6 +132,54 @@ impl CarrySessionV1 {
         Ok(queue)
     }
 
+    // A sibling fill can change the affordable maker lots on another
+    // symbol sharing this account and quote currency. Compare committed
+    // volume only. A failed preview must never move another order in FIFO.
+    pub(super) fn queue_fee_volumes(&self) -> Vec<(BalanceKeyV1, i64)> {
+        self.order_execution
+            .as_ref()
+            .expect("orders")
+            .fee_rules
+            .iter()
+            .map(|(&key, (_, volume))| (key, volume.count()))
+            .collect()
+    }
+
+    pub(super) fn refresh_fee_queues(
+        &mut self,
+        event: &CarryEventV1,
+        mut before: Vec<(BalanceKeyV1, i64)>,
+    ) -> FinancialResult<()> {
+        let state = self.order_execution.as_ref().expect("orders");
+        before.retain(|(key, count)| state.fee_rules[key].1.count() != *count);
+        if before.is_empty() {
+            return Ok(());
+        }
+        // Only after closing the source cursor may a larger lot estimate
+        // rejoin at the back. Previously qualified prints retain their cutoff.
+        for handle in state.indexes.active_priority_handles() {
+            let state = self.order_execution.as_ref().expect("orders");
+            let Some(order) = state.orders.get(handle) else {
+                continue;
+            };
+            if !matches!(order.quote_budget, Some(budget) if budget.mode == OrderQuoteBudgetModeV1::FeeInclusive)
+                || !matches!(order.place.style, OrderStyleV1::Limit { .. })
+                || state.liquidity_arrivals.contains(&order.place.order_id)
+                || !order.lifecycle.lifecycle().is_working()
+            {
+                continue;
+            }
+            let key = (
+                order.place.account,
+                self.order_quote_currency(self.order_binding(order)?)?,
+            );
+            if before.iter().any(|(scope, _)| *scope == key) {
+                self.rest_liquidity_order(event, &order.clone())?;
+            }
+        }
+        Ok(())
+    }
+
     pub(super) fn execute_liquidity_print(
         &mut self,
         event: &CarryEventV1,
@@ -150,7 +198,9 @@ impl CarrySessionV1 {
         if !valid {
             return Ok(());
         }
-        self.match_liquidity_print(event, &print)
+        let before = self.queue_fee_volumes();
+        self.match_liquidity_print(event, &print)?;
+        self.refresh_fee_queues(event, before)
     }
 
     fn match_liquidity_print(
