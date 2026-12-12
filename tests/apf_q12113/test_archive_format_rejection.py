@@ -4,6 +4,7 @@ import pickle
 
 import pytest
 
+import quantbt
 from quantbt.diagnostics.apf import safe_io, sources
 from quantbt.diagnostics.apf.errors import EvidenceError
 from quantbt.diagnostics.apf.sources import DirectoryEvidenceSource
@@ -66,7 +67,10 @@ def test_json_positive_control_uses_current_reader_and_same_public_route(tmp_pat
     _directory(root, bundle)
     decoder_calls = _forbid_pickle(monkeypatch)
     current = Path(__file__).resolve().parents[2] / "src/quantbt/diagnostics/apf/sources.py"
-    assert Path(sources.__file__).resolve() == current
+    package = Path(quantbt.__file__).resolve().parent
+    reader = Path(sources.__file__).resolve()
+    assert reader == package / "diagnostics/apf/sources.py"
+    assert reader.read_bytes() == current.read_bytes()
     loaded, = DirectoryEvidenceSource(root).catalog(20).snapshot((bundle.manifest.key,))
     assert loaded.identity == bundle.identity
     assert decoder_calls == []
