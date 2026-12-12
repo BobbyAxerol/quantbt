@@ -92748,3 +92748,9 @@ phút, MAC và RI đọc kết quả theo clock. Giữ CI và phát hành tạm 
 và Rust đơn/nhiều TP. Cặp cũ trượt 8/24, sau sửa 24/24. Tổng nguồn
 753/753, sáu đối chứng âm, 1.258 Rust và Clippy đạt. AUD-41 cần
 dựng lại cả hai vai trò do có thay đổi runtime. Không đổi version.
+
+**AUD-41 PASS_LOCAL_SCOPED** trên fb0a59a, tree f0f0fe2.
+[Hai vai trò installed và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-41--kiểm-lại-hai-bản-cài).
+Wheel trực tiếp và wheel từ sdist đạt 753/753 mỗi vai trò. Hai lần
+cleanup tăng tổng 1.104.969.728 byte trống tại thời điểm dọn, đã
+kiểm hash sau thu hồi. Chỉ công bố phạm vi local, không mở CI hay phát hành.

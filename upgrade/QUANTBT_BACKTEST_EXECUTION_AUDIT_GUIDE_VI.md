@@ -1699,3 +1699,16 @@ làm mới cache Numba. Rollback cả cặp về AUD-37 chỉ để đối chứ
   tăng 687.575.040 byte trống. Giữ log, hash và artifact.
 - Mất đảo chiều, gap hoặc mốc trailing khi gộp có thể đổi kết quả
   hợp lệ. Không suy ra đường tick thật, parity venue, BB hay paper/live.
+
+### AUD-41 · Kiểm lại hai bản cài
+
+**PASS_LOCAL_SCOPED** trên fb0a59ac950c1fcd4ca5462ee0376f67364f5b01,
+tree f0f0fe2e74edd6b532fda11d597570646ad8d2e4.
+[Biên nhận hai vai trò](../.maturin/backtest-execution-audit-r13/aud-41/review.json)
+ghi 753/753 mỗi vai trò, không bỏ qua, cùng ID và dấu vết gọi endpoint.
+Hai wheel core 1.4.0 có cùng SHA-256 f0961c2c…, 896 tệp khớp source.
+ELF 0.4.6 cùng hash 430f3cbd…. Đã đối chiếu danh mục 51 method và
+18 workload. Chỉ nghiệm thu các ca trong [danh sách](../.maturin/backtest-execution-audit-r13/aud-41/receipts/roster.txt).
+[Cleanup](../.maturin/backtest-execution-audit-r13/aud-41/cleanup.json)
+tăng 417.394.688 byte trống, giữ artifact và log. Cần cài lại khi chạy mới.
+Giữ các giới hạn dữ liệu và parity của AUD-40. CI và phát hành vẫn dừng.
