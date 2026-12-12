@@ -4,6 +4,7 @@ import json
 import math
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
+from .entry_basis import COST_POLICY
 from .bar_outcome_journal import BarOutcomeJournalV1
 from .bar_outcome_source import BarOutcomeSourceV1, bar_closes_identity, bar_fills_identity, digest
 from .event_outcome_source import event_calendar, fill_timestamp_ns
@@ -119,6 +120,7 @@ def produce_bar_outcomes(result, source):
         raise OutcomeInvalid("committed bar complete fill population mismatch")
     episodes = PositionEpisodesV1(source)
     basis = BarOutcomeJournalV1(source.symbols, source.multipliers,
+        carry_cost=metadata.get("bar_outcome_policy_v1", {}).get("basis_arithmetic") == COST_POLICY,
         quantity_steps=metadata.get('bar_outcome_policy_v1',{}).get('native_quantity_steps')
         if source.backend=='nautilus' else metadata.get('bar_outcome_policy_v1',{}).get('quantity_steps'))
     cursor = fill_cursor = 0
@@ -178,8 +180,8 @@ def produce_bar_outcomes(result, source):
                 near(before, basis.positions[symbol], "bar terminated inventory", quantity=True)
                 for value in (after, quantity, gross, fee, cost, writeoff):
                     near(value, 0., "bar termination cannot invent a fill")
-                terminated_unrealized += before * (price - basis.basis[symbol]) * source.multipliers[symbol]
-                basis.positions[symbol] = 0.
+                terminated_unrealized += basis.mark(symbol, price)
+                basis.positions[symbol] = basis.remainders[symbol] = 0.
                 terminations += 1
             else:
                 if (not source.liquidated or adjustments or symbol != -1 or index != -1

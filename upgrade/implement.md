@@ -92828,3 +92828,20 @@ xác nhận 1.605/1.605 mỗi vai trò, cùng ID, ELF b5ea9f64,
 897 tệp khớp source và 930 ca ghi nhận lời gọi trùng nhau.
 Cleanup tăng 397.508.608 byte trống. Đóng vòng 16 local theo
 giới hạn AUD-46. CI và phát hành vẫn tạm dừng theo yêu cầu.
+
+#### AUD-48–49 · Vòng mười bảy
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-17--đóng-vị-thế-và-đối-soát-lịch-sử).
+Bobby duyệt từ 7b04e8f. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d, MAC bcf5a33 đã đối chiếu. Ưu tiên ledger Q121, cơ chế
+phí và risk OMA, phân bổ MAC và readback RI. Kiểm các chuỗi đóng
+phức tạp từ fill tới báo cáo, oracle độc lập, sửa sai lệch, hồi quy,
+nghiệm thu hai bản cài, cleanup từng bước. Chỉ local.
+
+**AUD-48 PASS_LOCAL_SCOPED.** [Sổ lỗi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-48--đối-soát-từ-fill-đến-kết-quả-đóng).
+Giữ phần dư giá vốn khi tăng vị thế và sai số khi đóng từng phần,
+reset qua zero, mang theo qua checkpoint. Nền trượt 120/148 ca mới.
+Ứng viên đạt 148 mới và 1.708 hồi quy, 1.261 Rust, Clippy, 6 đối
+chứng âm và 4 readback cũ. Cleanup tăng 721.285.120 byte trống.
+Giới hạn theo binary64 và fixture. Giữ đúng archive cũ khi rollback.
+AUD-49 xác minh cùng roster trên hai vai trò cài offline.

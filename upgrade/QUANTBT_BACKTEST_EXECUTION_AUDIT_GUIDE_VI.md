@@ -1978,3 +1978,89 @@ kiểm thử thuần nạp thẳng file nguồn để cô lập phép tính.
 tăng 397.508.608 byte trống, giữ 37 tệp và kiểm lại hash.
 Cần cài mới để chạy lại. Đóng vòng theo giới hạn AUD-46.
 Không mở CI, publish hay chứng nhận parity venue.
+
+## Vòng 17 · Đóng vị thế và đối soát lịch sử
+
+AUD-48 do Bobby duyệt từ 7b04e8f. Q121 giữ matcher, cash và outcome,
+MAC giữ phân bổ, OMA giữ funding và liquidation, RI đọc báo cáo.
+Đối chiếu fill thực, tài khoản và kết quả theo episode. Tạo fixture mới
+cho đảo chiều qua zero, scale-in, partial exit, chuyển inventory giữa
+alpha, correction sau đóng, maker rebate, phí nhiều đồng tiền, thanh
+lý và restore. Dùng oracle độc lập từ dòng tiền, kiểm chiều đối xứng,
+đối chứng âm và readback. Tái hiện trên cặp vòng 16 trước khi sửa.
+Ghi lỗi, kiểm lại các route bị ảnh hưởng và giữ riêng phần chưa hỗ trợ.
+
+AUD-49 kiểm SHA/tree, core trực tiếp và dựng từ sdist trên cùng ELF,
+import, hash, roster, JUnit, source và cleanup. Một worker primus-build,
+3 CPU, 8 GiB, đĩa tăng thêm tối đa 6 GiB AUD-48 và 1 GiB AUD-49.
+Giữ dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch của từng bước
+trong .maturin/backtest-execution-audit-r17 sau kiểm kê, giữ artifact,
+log và chứng cứ. Giữ CI và phát hành tạm dừng.
+
+### AUD-48 · Đối soát từ fill đến kết quả đóng
+
+Trên cặp đã cài vòng 16, [148 ca mới](../.maturin/backtest-execution-audit-r17/aud-48/receipts/before.xml)
+cho 28 đạt, 96 sai số so với oracle chính xác và 24 lần Rust dừng
+ở đối chiếu PnL theo chủ lệnh với NAV. Phân nhóm theo nguyên nhân
+để tránh đếm một lỗi nhiều lần.
+
+1. **Q121 · Giá vốn.** Mua 1 ở L, thêm 2 ở L+1, bán 1 ở L+2,
+   bán 4 ở L+3 rồi mua lại 2 ở L+2. Dòng tiền khớp cho hai episode
+   là +6 và +2. Với L bằng 2^34, việc nhân lại VWAP đã làm tròn
+   cho ra +5,999996185302734 ở episode đầu trên Python. Giữ phần dư
+   theo lượng tuyệt đối trước multiplier, giải phóng theo số lượng
+   thực đóng và hết phần cũ tại zero hoặc khi đổi chiều. Áp dụng cho
+   journal và từng owner, bao gồm mark, termination và forced fill.
+2. **Q121 và RI · Cộng PnL khi chia nhỏ.** Bản sửa đầu còn sai
+   [24 ca](../.maturin/backtest-execution-audit-r17/aud-48/receipts/slices.xml)
+   với 5, 6, 9 lần thoát một lot. Giá mua và bán có cùng tổng giá
+   trị nhưng PnL còn lệch khoảng 10⁻¹⁶. Giữ cả phần mất khi trừ và
+   khi cộng PnL đã thực hiện vào lần phân bổ sau. Kiểm hòa vốn và
+   hai phía cách đúng 1/16, không dùng ngưỡng ép về zero.
+   [Oracle dòng tiền](../tests/q12116/test_closed_book_invariance.py)
+   dùng Fraction, các mức biểu diễn được chính xác và hai chiều trên
+   V4/V5 Python/Rust. Hai lần thanh lý có phí thường 1/512 và phí
+   bổ sung 1/256 phải khớp lỗ gộp 94 và tổng phí thực.
+3. **MAC và OMA · Lịch sử tài khoản.** [28 ca](../tests/q12116/test_closure_history.py)
+   giữ kết quả đúng từ nền. Giao 7 lot từ A sang B tại 110 rồi trả
+   lại 1, 3 hoặc 6 tại 95. Toàn tài khoản chỉ có hai fill bên ngoài
+   tại 100 và 103, phí 4, NAV 20.017. Đổi thứ tự owner vẫn giữ đúng
+   sổ. Hai ví có rebate maker, phí taker và funding trái dấu kết thúc
+   ở 1.034 và 20.019, NAV 41.072 với FX cố định 1 và 2. Kiểm cả hai
+   vai trò vào và ra qua cold restore từng callback. Tách thời điểm
+   đặt để lệnh chờ khác mã không còn vai trò phí chưa xác định.
+   Hợp đồng đó vẫn từ chối dự phóng mơ hồ. Với V6 isolated và pooled
+   cross, funding đổi từ −1 lên +2 chỉ ghi thêm +3. Hai biến thể còn
+   lại xóa debit và tăng credit. Receipt t33 quyết định đưa alpha vào
+   báo cáo, kiểm riêng quan sát t32 và t35 qua ba mốc checkpoint.
+4. **Q121 · Restore và rollback.** [16 ca](../tests/q12116/test_entry_cost_restore.py)
+   so toàn bộ snapshot owner và outcome khi ngắt sau từng bar với
+   phiên chạy liền. Native durable và bar stream ghi QBTAC001 khi
+   còn dư giá vốn hoặc PnL đóng một phần cần mang theo, có thể đi
+   cùng QBTEQ001. Reader cũ cần dùng packet cũ cùng artifact. Hai
+   checkpoint vòng 16 đọc lại được. Hai archive trước sửa giữ số
+   liệu lịch sử. Chạy lại từ trước fill bị ảnh hưởng để tính lại.
+   [Hướng dẫn người dùng](../docs/ohlcv_execution.md) nêu giới hạn
+   và cách đối chiếu. Python lưu weighted_entry_cost_remainder_v1
+   cho observer chronological. Không thay matcher hay quyền cấp vốn.
+
+Giữ mọi lượt lỗi. Lượt đầu vướng Clippy ở cách đọc khối 8 byte và
+các lỗi fixture về đơn vị tick, clock quan sát, so mảng, latency,
+vai trò phí chờ và thụt dòng. Lượt collection đầu thiếu Hypothesis
+trong môi trường consumer. Dùng dependency 6.164.0 đúng lock từ
+venv repo sau đường dẫn core và native trong cả hai vai trò.
+
+**PASS_LOCAL_SCOPED** theo [biên nhận](../.maturin/backtest-execution-audit-r17/aud-48/review.json).
+[JUnit](../.maturin/backtest-execution-audit-r17/aud-48/receipts/candidate2.xml)
+đạt 1.856/1.856 trên 39 module, gồm 148 ca mới, 1.708 hồi quy và
+hai cảnh báo retired cho OHLC unordered. Rust đạt 1.079 engine,
+170 execution, 12 ca kiểm riêng và Clippy. [Sáu phép thử âm](../.maturin/backtest-execution-audit-r17/aud-48/receipts/challenge.xml)
+đều bắt được sai số cố ý. [Bốn lần đọc lịch sử](../.maturin/backtest-execution-audit-r17/aud-48/receipts/readback.xml)
+khớp producer vòng 16. Ruff đạt trên ba module mới và entry_basis.
+Kiểm F401 toàn file còn import cũ EVENT_LIFECYCLE_V4_CHRONOLOGICAL
+trong native_event.py từ nền, ngoài diff nghiệp vụ.
+[Cleanup](../.maturin/backtest-execution-audit-r17/aud-48/cleanup.json)
+tăng 721.285.120 byte trống, giữ 734 tệp. Cần cài mới để chạy lại.
+Q121 giữ giới hạn binary64 với số lượng, giá và multiplier bất kỳ.
+OMA, MAC và RI giữ giới hạn profile, FX cố định và nguồn chứng cứ.
+Chưa suy rộng sang đối soát tài khoản thật hoặc mọi đường thực thi.

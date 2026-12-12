@@ -129,9 +129,10 @@ fn decode_packet(
             "schema, root, length or full packet SHA256 differs",
         ));
     }
-    let (mut packet, residual) =
+    let (mut packet, residual, costs) =
         equity_body::decode::<Packet>(&bytes[HEADER..bytes.len() - 32]).map_err(invalid)?;
     packet.data.state.equity_residual = residual;
+    equity_body::apply(&mut packet.data, costs).map_err(invalid)?;
     if packet.stream.root_identity.as_slice() != &bytes[16..48] {
         return Err(invalid("root envelope/body differs"));
     }
@@ -194,7 +195,7 @@ impl FullSession {
                 owner_schema,
                 owner_metadata,
             },
-            checkpoint.data.state.equity_residual,
+            &checkpoint.data,
         )
         .map_err(invalid)?;
         let mut bytes = Vec::with_capacity(HEADER + body.len() + 32);

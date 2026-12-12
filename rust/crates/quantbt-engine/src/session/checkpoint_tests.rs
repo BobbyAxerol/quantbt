@@ -60,6 +60,10 @@ fn metadata(source: i64) -> OwnedCommandPolicyV1 {
 }
 
 fn step(s: &mut FullSession, bar: usize, side: i64) {
+    step_size(s, bar, side, 1.);
+}
+
+fn step_size(s: &mut FullSession, bar: usize, side: i64, size: f64) {
     let n = usize::from(side != 0);
     let mut codes = vec![0; CODE_WIDTH * n];
     let mut values = vec![0.; VALUE_WIDTH * n];
@@ -69,7 +73,7 @@ fn step(s: &mut FullSession, bar: usize, side: i64) {
         codes[6] = bar as i64;
         codes[7..11].fill(-1);
         codes[12] = bar as i64;
-        values[0] = 1.;
+        values[0] = size;
     }
     let result = s
         .step_with_mask(bar, &codes, &values, &vec![-1; n], n, OUTPUT_ALL)
@@ -388,4 +392,35 @@ fn sub_ulp_fee_survives_durable_resume_and_reset() {
     }
     cold.reset();
     assert_eq!(cold.equity_residual, 0.);
+}
+
+#[test]
+fn restore_open_weighted_cost_before_flattening() {
+    for owned in [false, true] {
+        let mut live = owner(tape(), owned, 32, 1.);
+        if owned {
+            live.register_owned_commands_v1(2, vec![metadata(1), metadata(2), metadata(3)])
+                .unwrap();
+        }
+        step(&mut live, 0, 0);
+        step(&mut live, 1, 1);
+        step_size(&mut live, 2, 1, 2.);
+        let bytes = snap(&live).durable_bytes().unwrap();
+        assert_eq!(&bytes[48..56], b"QBTAC001");
+        let mut cold = owner(tape(), owned, 32, 1.);
+        cold.restore_durable_session(&bytes, "history.fixture.v1")
+            .unwrap();
+        for session in [&mut live, &mut cold] {
+            step_size(session, 3, -1, 3.);
+            let audit = session.executed_outcome_snapshot().unwrap().unwrap();
+            assert_eq!(audit.total_realized, 40.);
+            assert_eq!(audit.terminal_positions, [0.]);
+            if owned {
+                let lot = &session.owned_execution_view_v1().unwrap().book.lots[0];
+                assert_eq!((lot.realized, lot.cost_remainder), (40., 0.));
+            }
+            assert_ne!(&snap(session).durable_bytes().unwrap()[48..56], b"QBTAC001");
+        }
+        assert_eq!(live.equity, cold.equity);
+    }
 }

@@ -1167,7 +1167,7 @@ class _NativeEventReactiveSession:
         self.actual_fill_groups = {}
         from ..core.strategy_inventory import StrategyInventoryBook
         self.strategy_inventory = (None if chronology is None else StrategyInventoryBook(
-            symbols,contract_sizes,retain_details=self.retain_fill_ledger,quantity_steps=constraints.qty_step))
+            symbols,contract_sizes,retain_details=self.retain_fill_ledger,quantity_steps=constraints.qty_step,carry_cost=True))
         self.inventory_order_owners = {}
         self.owned_protection_groups = {}
         self._capacity_bar=-1

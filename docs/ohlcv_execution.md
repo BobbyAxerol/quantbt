@@ -537,8 +537,8 @@ retroactively trigger it. Resume at supported bar or callback boundaries.
 For long chronological V4/V5 studies, retain the entire checkpoint.
 A nonzero equity rounding remainder travels in a tagged `QBTEQ001`
 body extension on the native full-session and bar-stream routes.
-With zero remainder the existing body layout is preserved. Earlier
-packets start with zero remainder. Re-run the prefix to recover charges
+With zero equity remainder this extension is omitted. Earlier
+packets start with zero equity remainder. Re-run the prefix to recover charges
 lost in earlier builds. Use the same corrected build for restore and
 keep the old packet and matching artifact for rollback. Older readers
 cannot be assumed to accept the extension. A NAV scalar alone cannot
@@ -547,6 +547,30 @@ cover eight successive resumes per path. The engine retains binary64
 rates and charges. On capacity liquidation it rounds each fee component
 and posts their sum. Audit the actual posted amounts alongside the
 [ideal decimal tariff](../tests/q12116/test_long_ledger_decimal.py).
+
+When auditing a V4/V5 exit, compare signed fill cash flows over the
+whole position, including both sides of a reversal. For example, buy
+one at 100 and two at 101, then sell one at 102 and two at 100.
+The realized gross is exactly zero in this fixture. Rounding the
+displayed average entry before allocating the two exits can turn
+a break-even trade into a win or loss. The chronological observers
+carry the unallocated cost through partial closes. A reversal exhausts
+the preceding position's share and opens the residual at the fill price.
+The [cash-flow checks](../tests/q12116/test_closed_book_invariance.py)
+also cover liquidation fees. Prices and monetary outputs remain binary64.
+
+Keep the full native packet for a [cold resume](../tests/q12116/test_entry_cost_restore.py).
+An open entry cost remainder or partial episode gross can add a
+`QBTAC001` prefix before the equity extension. Use a compatible reader.
+Untagged legacy packets lack the lost entry cost. Historical reports
+preserve the amounts recorded by their original producer. To correct
+a past study, replay from before the first affected fill and retain the
+old artifact with its report. For shared accounts, reconcile internal
+transfers separately from external fills. Check each wallet in its own
+units before applying FX. A late correction posts the difference from
+the previous funding amount and has its own receipt clock.
+[Examples with two owners and signed fees](../tests/q12116/test_closure_history.py)
+use declared maker and taker roles and a fixed FX frame.
 
 When changing resolution, pin the strategy and trailing update clocks and
 preserve the opening discontinuities. Compare the first eligible trigger,
