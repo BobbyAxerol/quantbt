@@ -1379,3 +1379,18 @@ Ca khác trả funding ở C5+25 thay vì C5+26. MAC/RI nay dùng visit
 native đã liên kết clock, giữ revision và kiểm lại từng posting.
 [65 ca](../.maturin/backtest-execution-audit-r9/aud-32/receipts/fund1.xml)
 đạt gồm 13 ca mới. Giữ scratch hoạt động tới exit AUD-32.
+
+### AUD-32b · Quyền giảm và trạng thái qua ngắt phiên
+
+[16 ca](../.maturin/backtest-execution-audit-r9/aud-32/receipts/mixed2.xml)
+gồm 12 tổ hợp mới và bốn mutant. MAC cho phép nhận quyền từ
+entry độc lập trên cùng tape với bracket và mandate theo pool.
+Giữ cap toàn phần trên đúng book. Không cấp quyền từ parent, exit,
+IOC cưỡng bức hoặc receipt đồng thời. Với Long có bracket và Short
+cùng mã, tại +25 chặn cover, +26 qua kiểm quyền. Mark 100 cho cash
+93 và +10/−4. Mark 65 thanh lý hai Long, giữ −6 và cash 41 do
+risk chặn cover. Chỉ đối soát sau replay, không dùng để gửi lệnh.
+[25 ca khác](../.maturin/backtest-execution-audit-r9/aud-32/receipts/tape2.xml)
+ghép partial, amend, cancel, funding, correction, phí, rebate và
+trailing qua cold restore. Kiểm fixing ngay trước fill cùng tick và
+sau partial, so posting, receipt và tài khoản. Q121 giữ native.

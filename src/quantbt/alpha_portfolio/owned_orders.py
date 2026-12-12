@@ -191,10 +191,10 @@ def _bind(component, commands, openings, splits, mandates, reduction_policy):
             ceilings[order] = max(item.demand_count for item in versions)
     dynamic = reduction_policy == "received_fills_v1"
     if dynamic:
-        if mandates or book.algorithm_bundle is not None or any(r.forced for r in roots.values()):
-            raise ValueError("received rights require independent scheduled orders")
         for order, cmd in reductions.items():
             key = roots[order].key
+            if key in exclusive:
+                raise ValueError("received reductions sharing a mandate require pooled maintenance")
             if order not in ceilings or directions[key] != {-cmd.side}:
                 raise ValueError("received rights require lot demand against same-direction inventory")
     limits = reduction_limits(roots, owners, initial, reductions, ceilings, dynamic=dynamic)
@@ -203,7 +203,7 @@ def _bind(component, commands, openings, splits, mandates, reduction_policy):
             raise ValueError("pooled maintenance needs owners and a single allocation policy")
         # A forced fill can precede any future amend. Reserve the worst case per
         # owner at preflight without changing how already executed fills split.
-        if any(n + total > abs(initial[key][alpha]) for alpha, n in limits.get(key, {}).items()):
+        if not dynamic and any(n + total > abs(initial[key][alpha]) for alpha, n in limits.get(key, {}).items()):
             raise ValueError("maintenance and manual reductions overcommit opening exposure")
         if any(row.key == key and row.first != row.last for row in roots.values()):
             from ..core.liquidity_execution import MODELED_BAR_PATH_MAINTENANCE_FIDELITIES
@@ -213,7 +213,7 @@ def _bind(component, commands, openings, splits, mandates, reduction_policy):
             profile = getattr(book.liquidity_bundle, "profile", None)
             if getattr(profile, "fidelity", None) not in MODELED_BAR_PATH_MAINTENANCE_FIDELITIES:
                 raise ValueError("pooled maintenance cannot consume a live bracket entitlement")
-    return roots, owners, initial, limits, frozenset(reductions)
+    return roots, owners, initial, limits, frozenset(reductions), dict(budgets)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

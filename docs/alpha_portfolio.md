@@ -313,8 +313,17 @@ strategy used only information available at its decision.
   reduction. It cannot authorize t9 itself. An amendment from two lots
   to five needs three additional confirmed lots. Cancellation never
   refunds that authorization in this version. This mode requires lot
-  quantities and independent scheduled orders without brackets or
-  mandates. Invalid histories raise `OutcomeInvalid` before the result
+  quantities. Only received ordinary entries supply new manual rights.
+  Protect both the bracket parent and its children from reuse. Keep a
+  reserve equal to the sum of pooled mandate caps on that physical
+  account, instrument and side for each reducing owner. Never release it
+  on the assumption that a future forced fill will be small. A dedicated
+  mandate cannot share its side with a dynamic manual reduction.
+  For a [BAR1M hedge tape](../tests/q12116/test_received_rights_composition.py)
+  bind the scheduled orders and use explicit strategy feedback followed
+  by `plan.reconcile`. A fill received at seal +25 cannot grant a
+  command at +25. A command at +26 still needs risk admission.
+  Invalid histories raise `OutcomeInvalid` before an allocation
   is returned. Live order admission still belongs to the execution system.
   See the [receipt and STP tests](../tests/q12116/test_owner_receipt_rights.py).
 * For collective mandatory reductions, place the mandate command ID in

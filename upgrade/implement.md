@@ -92650,3 +92650,7 @@ receipt. Kế thừa AUD-31 đúng phạm vi, không suy rộng parity sàn.
 AUD-32a đã sửa [phân bổ theo visit và mốc nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32a--attribution-bar1m).
 65 ca đạt. Giữ clock nguồn cho hồ sơ gốc và clock chốt, nhận của
 ledger cho thanh toán mô phỏng. AUD-32 tiếp tục trên cùng cặp native.
+
+AUD-32b đạt [tape phối hợp](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32b--quyền-giảm-và-trạng-thái-qua-ngắt-phiên).
+37 ca mới và bốn đối chứng mutation. Quyền trên replay ghi nhận
+đúng book và reserve. Còn kiểm độ sâu, stress, cleanup và installed.

@@ -76,7 +76,7 @@ def portions(lots, assigned, realized, fees):
     return tuple(OwnerPortion(alpha, size, values[alpha], tuple(charges[alpha])) for alpha, size in assigned)
 
 
-def validate_received_rights(commands, roots, initial, reports, reductions):
+def validate_received_rights(commands, roots, initial, reports, reductions, budgets):
     """Validate a sealed replay before exposing its result to any consumer.
 
     Reserve each order's highest requested total, even if later canceled.
@@ -89,8 +89,11 @@ def validate_received_rights(commands, roots, initial, reports, reductions):
             inventory[key, alpha] = abs(lots)
     events = []
     for receipt in reports.values():
-        if receipt.signed_lots and receipt.order_id not in reductions:
-            root = roots[receipt.root_order_id]
+        root = roots[receipt.root_order_id]
+        # Protected parents and their exits stay in their own tree. Neither
+        # a mandatory close nor a manual close grants new ordinary rights.
+        if (receipt.signed_lots and root.first == root.last
+                and not root.forced and receipt.order_id not in reductions):
             events.append((receipt.report.received_at, 1, receipt.order_id, abs(receipt.signed_lots)))
     for row in commands:
         cmd = row.command
@@ -105,5 +108,7 @@ def validate_received_rights(commands, roots, initial, reports, reductions):
         elif amount > maximum[order]:
             inventory[key] -= amount - maximum[order]
             maximum[order] = amount
-            if inventory[key] < 0:
+            # Keep headroom for all committed mandates on this physical
+            # side, even when their future depth or final allocation is zero.
+            if inventory[key] < budgets.get(root.key, 0):
                 raise OutcomeInvalid(f"insufficient received owner lots for order {order} at {at}")
