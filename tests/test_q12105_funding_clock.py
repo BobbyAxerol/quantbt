@@ -371,3 +371,33 @@ def test_empty_and_single_timestamp_default_clocks_have_no_settlements():
     for clock in (index, index[:0]):
         np.testing.assert_array_equal(make_funding_mask(clock), np.zeros(len(clock), dtype=bool))
         assert len(prepare_funding(0.01, ["A"], clock)["A"]) == len(clock)
+
+
+@pytest.mark.parametrize("backend", ("native_portfolio", "legacy", "native_vectorized"))
+@pytest.mark.parametrize("side", (1, -1), ids=("long", "short"))
+@pytest.mark.parametrize("settled", (True, False), ids=("settled", "observations"))
+def test_funding_keeps_amounts_when_rate_timestamps_use_mixed_offsets(backend, side, settled):
+    clock = pd.date_range("2026-03-08", periods=4, freq="8h", tz="UTC")
+    # Rates arrive in reverse order under different offset and precision spellings.
+    labels = [
+        clock[3].tz_convert("America/New_York").isoformat(),
+        f"{clock[2].tz_convert('Asia/Singapore'):%Y-%m-%dT%H:%M:%S}.000000000+08:00",
+    ]
+    series = pd.Series([-0.00625, 0.0175], index=labels)
+    if not settled:
+        series.loc[clock[0].isoformat()] = 0.
+    rates = FundingEventRates(series) if settled else series
+    held = [0., 3. * side, 2. * side, 0.]
+    result = _portfolio(clock, held, rates, backend=backend, hedge_type="unit", alloc_per_trade=100.)
+    assert result.positions.iloc[:, 0].tolist() == held
+    assert result.funding.to_list() == pytest.approx([0., 0., 5.25 * side, -1.25 * side])
+    assert result.equity.iloc[-1] == pytest.approx(1000. - 4. * side)
+
+
+def test_funding_rates_refuse_duplicate_instants_across_offsets():
+    clock = pd.date_range("2026-03-08", periods=4, freq="8h", tz="UTC")
+    instant = clock[2]
+    labels = [instant.isoformat(), instant.tz_convert("America/New_York").isoformat()]
+    rates = FundingEventRates(pd.Series([0.02, -0.02], index=labels))
+    with pytest.raises(ValueError, match="funding rate timestamps must be unique"):
+        _portfolio(clock, [0., 1., 1., 0.], rates)

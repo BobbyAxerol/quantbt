@@ -687,3 +687,24 @@ lỗi runtime xác nhận mới trong ma trận. Ngân sách một worker
 **47.206.400 byte** và **962 inode**, giữ **696 tệp**.
 [Review](../.maturin/backtest-execution-audit-r3/aud-14-matching/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-14-matching/cleanup.json).
+
+### AUD-15 · Funding, correction và cold restore
+
+**Exit `PASS_LOCAL_SCOPED`.** Q121 chuẩn hóa chuỗi funding về
+cùng instant UTC trước exact/as-of và kiểm trùng. Lượt nền
+tái hiện **12** ca lệch offset trên legacy, native vectorized
+và native portfolio. Cùng fixing, long có tổng chi phí **4**,
+NAV **996**, còn short có NAV **1.004**. Bản sửa giữ cả dấu
+bill và thời điểm settlement qua biểu diễn cột khác nhau.
+
+Trên net isolated và cross, bill gốc **−1**, bill sửa **+2**
+và bút toán bổ sung **+3** đúng một lần. Cold restore ở hai
+phía receipt gốc giữ cùng trace và cash **110**, available
+cash **92**. Scheduled Hedge cùng instrument tiếp tục trả
+lỗi rõ với correction ngoài profile đã công bố. Đã tách lỗi
+fixture allocation và callback khỏi sai lệch runtime xác nhận.
+**362 + 190** ca đạt. Thu hồi **51.277.824 byte** và **1.040
+inode**, giữ **36 tệp** cùng ELF đã ghim.
+[JUnit hồi quy](../.maturin/backtest-execution-audit-r3/aud-15-ledger/receipts/ledger-qualified.xml)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-15-ledger/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-15-ledger/cleanup.json).

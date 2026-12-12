@@ -92402,3 +92402,16 @@ thay đổi bill, receipt và restore.
 [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-14--capacity-partial-oco-và-quyền-thực-thi)
 · [Review](../.maturin/backtest-execution-audit-r3/aud-14-matching/review.json)
 · [Cleanup](../.maturin/backtest-execution-audit-r3/aud-14-matching/cleanup.json).
+
+#### AUD-15 · Exit settlement và receipt
+
+Q121/OMA/RI đạt `PASS_LOCAL_SCOPED`, **362 + 190** ca.
+Sửa clock UTC của chuỗi rate tại preprocessor chung, giữ
+exact và as-of theo từng contract. Bill đảo dấu qua cold
+restore giữ bút toán **−1/+3** và client nhận theo receipt.
+Scheduled Hedge correction tiếp tục từ chối theo profile.
+Thu hồi **51.277.824 byte** và **1.040 inode**. AUD-16
+chuyển sang sizing và đối soát product.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-15--funding-correction-và-cold-restore)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-15-ledger/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-15-ledger/cleanup.json).

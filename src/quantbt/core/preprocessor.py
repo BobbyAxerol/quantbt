@@ -323,7 +323,7 @@ def _funding_rate_series(value) -> pd.Series:
         raise TypeError("funding rates must be scalar, Series or FundingEventRates")
     source = value.copy(deep=False)
     # Sorting observations is compatible; duplicate instants are not an event ID.
-    source.index = pd.DatetimeIndex(source.index)
+    source.index = market_utc_index(source.index)
     source = source.sort_index()
     source.index = funding_index(source.index, name="funding rate timestamps")
     values = source.to_numpy(dtype=float)
