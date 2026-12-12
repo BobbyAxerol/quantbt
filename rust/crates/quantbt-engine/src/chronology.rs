@@ -101,6 +101,20 @@ pub fn mark_boundary(
     )
 }
 
+/// TwoSum followed by renormalization keeps charges smaller than one
+/// account ULP available for later postings. Never use an epsilon for cash.
+#[inline]
+pub fn post_equity(balance: f64, residual: &mut f64, delta: f64) -> f64 {
+    let sum = balance + delta;
+    let part = sum - balance;
+    let error = (balance - (sum - part)) + (delta - part);
+    let correction = error + *residual;
+    let value = sum + correction;
+    let low = value - sum;
+    *residual = (sum - (value - low)) + (correction - low);
+    value
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn mark_boundary_with_steps(
     equity: f64,
@@ -112,6 +126,33 @@ pub fn mark_boundary_with_steps(
     leverages: &[f64],
     maintenance_ratios: &[f64],
     steps: Option<&[f64]>,
+) -> Result<BoundaryAccountV1, String> {
+    mark_with_residual(
+        equity,
+        positions,
+        previous_valuation_prices,
+        valuation_prices,
+        risk_prices,
+        multipliers,
+        leverages,
+        maintenance_ratios,
+        steps,
+        &mut 0.0,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn mark_with_residual(
+    equity: f64,
+    positions: &[f64],
+    previous_valuation_prices: &[f64],
+    valuation_prices: &[f64],
+    risk_prices: &[f64],
+    multipliers: &[f64],
+    leverages: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+    residual: &mut f64,
 ) -> Result<BoundaryAccountV1, String> {
     let mut equity = finite(equity, "equity")?;
     let length = quantities(positions)?;
@@ -136,7 +177,7 @@ pub fn mark_boundary_with_steps(
             multipliers[i],
             steps.map_or(0.0, |grid| grid[i]),
         ))?;
-        equity = checked(equity + pnl)?;
+        equity = checked(post_equity(equity, residual, pnl))?;
         let notional = checked(risk_notional(
             positions[i],
             risk_prices[i],

@@ -1785,3 +1785,69 @@ là số khai báo được đối chiếu. Giới hạn bằng chứng theo AUD
 [Cleanup](../.maturin/backtest-execution-audit-r14/aud-43/cleanup.json)
 tăng 417.550.336 byte trống, giữ 37 tệp và kiểm lại hash. Cần cài
 lại cho lần chạy sau. Giữ CI và phát hành ở trạng thái tạm dừng.
+
+## Vòng 15 · Sai số tích lũy và đối soát dài hạn
+
+Từ 25ad128, AUD-44 dùng sổ Decimal độc lập trên dữ kiện tổng hợp,
+so từng mốc fill, vị thế, phí, funding, NAV và quyết định kinh tế.
+Kiểm hàng nghìn fill, chia lệnh, đảo chiều, funding nhiều kỳ, thanh
+lý từng phần, tranh chấp vốn nhiều owner và restore với seed cố định.
+Phản chứng trên cặp AUD-43 trước sửa và kiểm độ nhạy bằng đầu vào sai.
+Q121 giữ vai trò ghi sổ, OMA sở hữu funding và thanh lý, MAC reserve
+và phân bổ, RI chỉ đọc. Không thêm ledger sản xuất hay đổi profile.
+Exit cần tách test mới và hồi quy, ghi nguyên nhân, giới hạn, hash,
+cleanup. AUD-45 xác minh hai vai trò cài offline cùng ELF, provenance,
+JUnit và roster. Một worker primus-build 3 CPU, 8 GiB RAM, dự phòng
+5 GiB và 100.000 inode, tăng tối đa 6 GiB AUD-44, 1 GiB AUD-45.
+Chỉ xóa scratch thuộc từng pha sau kiểm tra. Giữ log lỗi, artifact,
+bằng chứng. Không mở CI, phát hành hay dùng dữ liệu mới.
+
+### AUD-44 · Ghi nhận phần dư và đối soát
+
+**PASS_LOCAL_SCOPED**. [Trước sửa](../.maturin/backtest-execution-audit-r15/aud-44/receipts/before.xml)
+có 34/52 ca mới thất bại trên cặp AUD-43. Các ID gồm nhiều biến thể
+của cùng nguyên nhân. [Sau sửa](../.maturin/backtest-execution-audit-r15/aud-44/review.json)
+đạt 52 mới và 2.206 hồi quy trong [58 module](../.maturin/backtest-execution-audit-r15/aud-44/receipts/final-roster.txt).
+Sáu cảnh báo là DCA tĩnh đã retired. Rust engine 1.077, execution
+170 và 12 ca riêng đạt, Clippy đạt, còn cảnh báo cấu hình manifest.
+
+- Q121 [đối chứng Decimal](../tests/q12116/test_long_ledger_decimal.py).
+  14 ca quanh hạn mức vốn. Mỗi phí 1/16.384 bằng một phần tư ULP
+  ở vốn 2^40 + 2^26 cộng 0,0625 hoặc 0,125. Sau 2.048 fill, chi
+  phí đúng là 0,125. Trước sửa có lệnh thiếu 0,0625 vẫn được nhận
+  hoặc Rust dừng ở đối soát owner. Giữ sai số cộng bằng TwoSum khi
+  đánh dấu, ghi phí, funding và preview, theo cùng trạng thái sổ.
+  Đã đối chiếu intrabar reference, Numba và Rust, V4/V5 Python và Rust.
+- Tám ca đảo chiều trong 1.200 bar sau mốc đầu, seed 731. Theo dõi
+  bằng tiền mua bán cơ sở cộng tồn kho theo mark, 1.051 hoặc 2.102
+  fill, 150 mốc funding. Sửa oracle thử ban đầu ở mốc cuối. V4 khớp
+  về flat trước fixing, V5 nhận lệnh sau fixing. Debit hoặc credit
+  khác 0 ở 149 hoặc 150 mốc tương ứng.
+- OMA kiểm tám ca thanh lý 128 lot trong 44 phần long hoặc 43 phần
+  short. NAV khớp từng bar với Decimal dựng từ phí sau làm tròn từng
+  thành phần binary64. So biểu phí thập phân lý tưởng, có chênh tối
+  đa một ULP trong mẫu. Giữ cả hai kiểm tra riêng.
+- MAC có 18 đối chứng đạt từ đầu. Ba owner cạnh tranh vốn sát biên,
+  giữ và nhả reserve, partial, amend, funding nhận muộn, cưỡng chế
+  khớp theo depth. Khôi phục nhiều lần theo seed 13, 41, 97, so từng
+  posting, sáu trang audit, receipts, tồn kho và NAV.
+- [Bốn đường stream](../tests/q12116/test_residual_stream_restore.py)
+  kiểm V4/V5 qua tám lần cold restore mỗi chuỗi, seed 75 và 96.
+  Trạng thái giao dịch, reset và checkpoint native giữ phần dư.
+  Dùng tiền tố QBTEQ001 trong body nếu phần dư khác 0. Không thêm
+  byte khi phần dư bằng 0. [Kiểm đọc tiếp](../.maturin/backtest-execution-audit-r15/aud-44/receipts/readback.xml)
+  trên hai packet do ELF vòng 14 tạo đạt. Dùng cặp đã ghim cho
+  checkpoint mới. Rollback cần packet cùng bản cũ, replay lại prefix
+  nếu cần phục hồi các phí đã mất từ trước.
+- Tự kiểm bắt lỗi đọc PnL từ phép trừ hai NAV đã làm tròn, lỗi cộng
+  dồn riêng phí và funding ở audit, và [tám lỗi portfolio](../.maturin/backtest-execution-audit-r15/aud-44/receipts/portfolio-regression.xml)
+  do bản sửa thử đọc trường Python trên adapter Rust. Đã trả snapshot
+  về đúng owner, kiểm phép chiếu ngược và dùng fsum khi ULP vốn lớn
+  hơn dung sai. [Bảy đối chứng](../.maturin/backtest-execution-audit-r15/aud-44/receipts/sensitivity.xml)
+  bắt bỏ phần dư, đảo dấu funding, giảm vốn, bỏ phí và thay NAV ±1 ULP.
+  [Kết quả cuối](../.maturin/backtest-execution-audit-r15/aud-44/receipts/final.xml).
+- [Cleanup](../.maturin/backtest-execution-audit-r15/aud-44/cleanup.json)
+  tăng 688.095.232 byte trống, giữ 401 tệp. Cần AUD-45 trên cùng ELF.
+  Q121 giữ giới hạn binary64 cho giá, tỷ lệ, NAV và quyết định dưới
+  độ phân giải NAV. RI không nhận thêm claim về parity từ các ca
+  tổng hợp. Không đổi lịch funding, default, venue hay mở CI.

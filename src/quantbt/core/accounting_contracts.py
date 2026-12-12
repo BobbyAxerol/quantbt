@@ -8,6 +8,7 @@ the reported equity path without reusing the matcher's accounting state.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from math import fsum, ulp
 from typing import Mapping, Sequence
 
 import numpy as np
@@ -183,9 +184,9 @@ def build_native_accounting_audit(
         terminal_symbol_pnl = position_path[liquidation_bar] * (prices - average_entry_path[liquidation_bar]) * contract_size
         terminal_position_pnl = np.zeros(n_bars, dtype=np.float64)
         terminal_position_pnl[liquidation_bar] = terminal_symbol_pnl.sum()
-        liquidation_cost[liquidation_bar] = (float(result.initial_capital)
-            + realized_path[liquidation_bar].sum() + terminal_symbol_pnl.sum()
-            - cumulative_fees[liquidation_bar] - cumulative_funding[liquidation_bar])
+        liquidation_cost[liquidation_bar] = fsum((
+            float(result.initial_capital), *realized_path[liquidation_bar], *terminal_symbol_pnl,
+            -cumulative_fees[liquidation_bar], -cumulative_funding[liquidation_bar]))
         if point is not None and not np.isclose(liquidation_cost[liquidation_bar],
                                               point["pre_liquidation_equity"], rtol=0, atol=tolerance):
             raise ValueError("chronological pre-liquidation equity fails independent accounting")
@@ -208,19 +209,26 @@ def build_native_accounting_audit(
         )
 
     cumulative_liquidation = np.cumsum(liquidation_cost)
-    expected_equity = (
-        float(result.initial_capital)
-        + realized_path.sum(axis=1)
-        + unrealized_path.sum(axis=1)
-        - cumulative_fees
-        - cumulative_funding
-        - np.cumsum(borrow_carry)
-        - cumulative_liquidation
-    )
+    # Keep the audit independent of the runtime posting accumulator.
+    # A sequence of sub-ULP fees and funding can move a large cash balance
+    # even when subtracting the two components separately rounds both away.
+    capital = float(result.initial_capital)
+    adjustments = -np.cumsum(borrow_carry) - cumulative_liquidation
     if terminal_position_pnl is not None:
-        expected_equity += np.cumsum(terminal_position_pnl)
+        adjustments += np.cumsum(terminal_position_pnl)
     if executed_closeout:
-        expected_equity += np.cumsum(insolvency_writeoff)
+        adjustments += np.cumsum(insolvency_writeoff)
+    if ulp(capital) > tolerance:
+        expected_equity = np.fromiter(
+            (fsum((capital, *realized, *floating, -fee, -bill, adjustment))
+             for realized, floating, fee, bill, adjustment in zip(
+                 realized_path, unrealized_path, cumulative_fees, cumulative_funding,
+                 adjustments, strict=True)),
+            dtype=np.float64, count=n_bars,
+        )
+    else:
+        expected_equity = (capital + realized_path.sum(axis=1) + unrealized_path.sum(axis=1)
+                           - cumulative_fees - cumulative_funding + adjustments)
 
     signed_notional = position_path * closes * contract_size.reshape(1, -1)
     long_notional = np.where(signed_notional > 0.0, signed_notional, 0.0).sum(axis=1)

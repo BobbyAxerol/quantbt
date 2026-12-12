@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ..contracts.intrabar_multi_tp import IntrabarMultiTpPlanV1
+from .equity_accumulation import post_fill
 from .execution_contract import (
     EntryMarginPolicy,
     ExecutionContract,
@@ -312,6 +313,7 @@ def run_intrabar_reference(
     flags_arr = np.zeros(n, dtype=np.uint32)
 
     equity = float(account.initial_capital)
+    residual = 0.0
     position = 0.0
     avg_entry = 0.0
     active_stop = np.nan
@@ -358,7 +360,7 @@ def run_intrabar_reference(
         close_ref = float(closes[t])
         last_ref = open_ref
         if position != 0.0:
-            equity += signed_grid_value(position, open_ref - float(closes[t - 1]), contract_size, value_step)
+            equity, residual = post_fill(equity, residual, signed_grid_value(position, open_ref - float(closes[t - 1]), contract_size, value_step), 0.0, ordered_risk)
 
         reentry_block_from_previous_bar = False
         if session_enabled:
@@ -381,7 +383,7 @@ def run_intrabar_reference(
             side = -1 if position > 0.0 else 1
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
             fee = signed_grid_value(abs(position), price, contract_size, value_step) * fee_rate
-            equity += signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
+            equity, residual = post_fill(equity, residual, signed_grid_value(position, price - open_ref, contract_size, value_step), fee, ordered_risk)
             fee_arr[t] += fee
             fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
             flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.LIQUIDATION)
@@ -402,7 +404,7 @@ def run_intrabar_reference(
 
         if funding_at_open and position != 0.0 and funding_mask[t]:
             funding_cost = signed_grid_value(position, open_ref, contract_size, value_step) * funding_rates[t]
-            equity -= funding_cost
+            equity, residual = post_fill(equity, residual, 0.0, funding_cost, ordered_risk)
             funding_arr[t] = funding_cost
             funding_cursor[t] = len(fills)
             flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
@@ -428,7 +430,7 @@ def run_intrabar_reference(
             side = -1 if position > 0.0 else 1
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
             fee = signed_grid_value(abs(position), price, contract_size, value_step) * fee_rate
-            equity += signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
+            equity, residual = post_fill(equity, residual, signed_grid_value(position, price - open_ref, contract_size, value_step), fee, ordered_risk)
             fee_arr[t] += fee
             fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.SESSION_FORCED_EXIT))
             seq += 1
@@ -475,7 +477,7 @@ def run_intrabar_reference(
             side = -1 if position > 0.0 else 1
             price = _market_price(open_ref, side, slippage_rate, tick_size=tick_size)
             fee = signed_grid_value(abs(position), price, contract_size, value_step) * fee_rate
-            equity += signed_grid_value(position, price - open_ref, contract_size, value_step) - fee
+            equity, residual = post_fill(equity, residual, signed_grid_value(position, price - open_ref, contract_size, value_step), fee, ordered_risk)
             fee_arr[t] += fee
             fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, reason))
             seq += 1
@@ -561,8 +563,9 @@ def run_intrabar_reference(
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
             fee = signed_grid_value(qty, price, contract_size, value_step) * fee_rate
-            admission_equity = equity - fee if entry_margin_post_fee else equity
-            marked = admission_equity + signed_grid_value(side * qty, open_ref - price, contract_size, value_step)
+            admission_equity, projected_residual = post_fill(
+                equity, residual, 0.0, fee if entry_margin_post_fee else 0.0, ordered_risk)
+            marked, _ = post_fill(admission_equity, projected_residual, signed_grid_value(side * qty, open_ref - price, contract_size, value_step), 0.0, ordered_risk)
             if (not _has_initial_margin(admission_equity, qty, price, contract_size, account.leverage,
                                         account.margin_buffer, qty_step if ordered_risk else 0.)
                     or (ordered_risk and marked <= _maintenance(qty, open_ref, contract_size,
@@ -575,7 +578,7 @@ def run_intrabar_reference(
                 stop_arr[t] = 0.0 if not np.isfinite(active_stop) else active_stop
                 tp_arr[t] = 0.0 if not np.isfinite(active_tp) else active_tp
                 continue
-            equity -= fee
+            equity, residual = post_fill(equity, residual, 0.0, fee, ordered_risk)
             fee_arr[t] += fee
             position = qty * side
             avg_entry = price
@@ -600,8 +603,8 @@ def run_intrabar_reference(
                 high_first=contract.same_bar_policy is IntrabarSameBarPolicy.OHLC_PATH,
                 close_funding_rate=(float(funding_rates[t]) if not funding_at_open and funding_mask[t] else None),
                 improve_tp_gap=contract.take_profit_gap_policy is TakeProfitGapPolicy.OPEN_PRICE_IMPROVEMENT,
-                tick_size=tick_size, qty_step=qty_step)
-            equity, last_ref = boundary.equity, boundary.reference
+                tick_size=tick_size, qty_step=qty_step, residual=residual)
+            equity, last_ref, residual = boundary.equity, boundary.reference, boundary.residual
             if boundary.ambiguous:
                 flags_arr[t] |= int(IntrabarEventFlag.AMBIGUOUS)
                 ambiguity_count += 1
@@ -620,7 +623,7 @@ def run_intrabar_reference(
                     improved = _quantize_price(boundary.limit_price, side, tick_size)
                     price = max(active_tp, improved) if position > 0 else min(active_tp, improved)
                 fee = signed_grid_value(qty, price, contract_size, value_step)*fee_rate
-                equity += signed_grid_value(position, price-last_ref, contract_size, value_step)-fee
+                equity, residual = post_fill(equity, residual, signed_grid_value(position, price-last_ref, contract_size, value_step), fee, ordered_risk)
                 fee_arr[t] += fee
                 fills.append(captured_fill(t, seq, idx[t], side, qty, price, fee, reason))
                 seq += 1
@@ -658,7 +661,7 @@ def run_intrabar_reference(
                     ambiguity_count += 1
                 qty = abs(position)
                 fee = signed_grid_value(qty, exit_price, contract_size, value_step) * fee_rate
-                equity += signed_grid_value(position, exit_price - last_ref, contract_size, value_step) - fee
+                equity, residual = post_fill(equity, residual, signed_grid_value(position, exit_price - last_ref, contract_size, value_step), fee, ordered_risk)
                 fee_arr[t] += fee
                 fills.append(captured_fill(t, seq, idx[t], exit_side, qty, exit_price, fee, reason))
                 seq += 1
@@ -690,7 +693,7 @@ def run_intrabar_reference(
                 worst = float(lows[t]) if position > 0.0 else float(highs[t])
                 price = _market_price(worst, side, slippage_rate, tick_size=tick_size)
                 fee = signed_grid_value(abs(position), price, contract_size, value_step) * fee_rate
-                equity += signed_grid_value(position, price - last_ref, contract_size, value_step) - fee
+                equity, residual = post_fill(equity, residual, signed_grid_value(position, price - last_ref, contract_size, value_step), fee, ordered_risk)
                 fee_arr[t] += fee
                 fills.append(captured_fill(t, seq, idx[t], side, abs(position), price, fee, IntrabarFillReason.LIQUIDATION))
                 flags_arr[t] |= int(IntrabarEventFlag.EXIT_FILLED | IntrabarEventFlag.LIQUIDATION)
@@ -703,7 +706,7 @@ def run_intrabar_reference(
                 active_stop = np.nan
                 active_tp = np.nan
             else:
-                equity += signed_grid_value(position, close_ref - last_ref, contract_size, value_step)
+                equity, residual = post_fill(equity, residual, signed_grid_value(position, close_ref - last_ref, contract_size, value_step), 0.0, ordered_risk)
                 active_stop = _update_trailing(intent, t, position, close_ref, active_stop, tick_size=tick_size)
 
         if liquidated:
@@ -716,7 +719,7 @@ def run_intrabar_reference(
 
         if not ordered_risk and not funding_at_open and position != 0.0 and funding_mask[t]:
             funding_cost = signed_grid_value(position, close_ref, contract_size, value_step) * funding_rates[t]
-            equity -= funding_cost
+            equity, residual = post_fill(equity, residual, 0.0, funding_cost, ordered_risk)
             funding_arr[t] = funding_cost
             funding_cursor[t] = len(fills)
             flags_arr[t] |= int(IntrabarEventFlag.FUNDING)
@@ -732,7 +735,7 @@ def run_intrabar_reference(
         side = -1 if position > 0.0 else 1
         price = _market_price(float(closes[t]), side, slippage_rate, tick_size=tick_size)
         fee = signed_grid_value(abs(position), price, contract_size, value_step) * fee_rate
-        equity += signed_grid_value(position, price - float(closes[t]), contract_size, value_step) - fee
+        equity, residual = post_fill(equity, residual, signed_grid_value(position, price - float(closes[t]), contract_size, value_step), fee, ordered_risk)
         fee_arr[t] += fee
         fills.append(captured_fill(t, 99, idx[t], side, abs(position), price, fee, IntrabarFillReason.FINAL_CLOSE))
         position = 0.0

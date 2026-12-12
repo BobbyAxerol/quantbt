@@ -69,6 +69,7 @@ def execute_closeout(owner, bar, reason):
         if book is not None:
             book.terminate(prices, pre_writeoff)
         owner.equity += writeoff
+        owner._equity_residual = 0.0
     owner.liquidated = True
     owner.liquidation_bar = int(bar)
     owner.liquidation_reason = int(reason)

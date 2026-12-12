@@ -145,8 +145,14 @@ def project_result(result, *, session, commands, report_level):
     metadata["chronological_liquidation_v1"] = session._chronology_liquidation
     inventory=getattr(session,'strategy_inventory',None)
     if inventory is not None and inventory.enabled:
-        metadata['strategy_inventory_v1']=inventory.snapshot(prices=session._chronology_prices,
-            account_positions=session.current_pos,account_pnl=session.equity-session.initial_capital)
+        if execution_backend == 'rust':
+            # The native inventory already reconciles against the unrounded account.
+            metadata['strategy_inventory_v1'] = inventory.snapshot()
+        else:
+            metadata['strategy_inventory_v1'] = inventory.snapshot(
+                prices=session._chronology_prices, account_positions=session.current_pos,
+                account_pnl=(session.equity - session.initial_capital) + session._equity_residual,
+            )
     if any(command.owned_protection is not None for command in commands):
         metadata['owned_protection_v2']=dict(schema='owned-protection-result-v2',
             inventory='strategy_symbol_netted',basis='actual_owner_entry_vwap',

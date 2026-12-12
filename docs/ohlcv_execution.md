@@ -509,6 +509,20 @@ reconstruct remaining lots independently. Older results without the
 field retain their original quantity arithmetic. Use binary64 precision
 limits when interpreting very large products or long decimal expansions.
 
+For long chronological V4/V5 studies, retain the entire checkpoint.
+A nonzero equity rounding remainder travels in a tagged `QBTEQ001`
+body extension on the native full-session and bar-stream routes.
+With zero remainder the existing body layout is preserved. Earlier
+packets start with zero remainder. Re-run the prefix to recover charges
+lost in earlier builds. Use the same corrected build for restore and
+keep the old packet and matching artifact for rollback. Older readers
+cannot be assumed to accept the extension. A NAV scalar alone cannot
+resume an account. [Seeded cold cuts](../tests/q12116/test_residual_stream_restore.py)
+cover eight successive resumes per path. The engine retains binary64
+rates and charges. On capacity liquidation it rounds each fee component
+and posts their sum. Audit the actual posted amounts alongside the
+[ideal decimal tariff](../tests/q12116/test_long_ledger_decimal.py).
+
 When changing resolution, pin the strategy and trailing update clocks and
 preserve the opening discontinuities. Compare the first eligible trigger,
 then the executable price under the chosen order type. For example, a long

@@ -53,6 +53,7 @@ impl FullSession {
     pub(super) fn project_closeout_equity_v1(
         &self,
         mut equity: f64,
+        mut residual: f64,
         prices: &[f64],
     ) -> Result<f64, String> {
         let rate = self
@@ -77,8 +78,16 @@ impl FullSession {
                 )?
                 .ok_or("mandatory closeout projection requires an actual full fill")?;
             self.price_grid_fill(symbol, &mut fill);
-            equity += self.signed_exposure(symbol, -quantity, prices[symbol] - fill.price)
-                - (fill.fee + fill.turnover * rate);
+            equity = crate::chronology::post_equity(
+                equity,
+                &mut residual,
+                self.signed_exposure(symbol, -quantity, prices[symbol] - fill.price),
+            );
+            equity = crate::chronology::post_equity(
+                equity,
+                &mut residual,
+                -(fill.fee + fill.turnover * rate),
+            );
         }
         if !equity.is_finite() {
             return Err("nonfinite forced closeout projection".to_owned());
@@ -274,6 +283,7 @@ impl FullSession {
             self.owned_observe_termination(bar)?;
             self.observe_executed_closeout_adjustment_v1(bar, writeoff);
             self.equity += writeoff;
+            self.equity_residual = 0.0;
         }
         self.owned_finish_closeout_v1();
         self.liquidated = true;

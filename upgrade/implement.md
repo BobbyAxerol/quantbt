@@ -92777,3 +92777,20 @@ Wheel trực tiếp và wheel dựng lại từ sdist giống từng byte. Đạ
 1.916 ID mỗi vai trò trên native 2b2536ff…. Hai lần dọn tăng tổng
 1.103.577.088 byte trống tại thời điểm đo. Giữ nguyên giới hạn
 AUD-42 và các điều kiện dữ liệu trước đó. CI và phát hành vẫn dừng.
+
+#### AUD-44–45 · Vòng mười lăm
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-15--sai-số-tích-lũy-và-đối-soát-dài-hạn).
+Trên 25ad128, các mốc Q121 95d4679, RI 3000958, OMA 26aaa56
+và NEXT d05872d đã trong lineage. MAC bcf5a33 chỉ giao plan dừng
+phát hành. Kiểm chung equity, posting, checkpoint từ Q121 và OMA
+trước khi đối chiếu phân bổ MAC và readback RI. Không đồng bộ
+thay đổi riêng của worktree khác. CI và phát hành vẫn dừng.
+
+**AUD-44 PASS_LOCAL_SCOPED**.
+[Ma trận, lỗi, kiểm tra và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-44--ghi-nhận-phần-dư-và-đối-soát).
+34/52 ca mới sai trên AUD-43. Sau sửa đạt 52 mới, 2.206 hồi quy,
+1.259 ca Rust, bảy đối chứng và hai lần đọc packet V4/V5 cũ.
+Q121 giữ phần dư trong ledger và checkpoint, OMA đối soát chi phí
+từng phần, MAC kiểm lại phân bổ ba owner. Đã sửa cả hồi quy do
+bản thử tạo ra. Cần AUD-45 với ELF 2b080ee1… trước khi đóng vòng.

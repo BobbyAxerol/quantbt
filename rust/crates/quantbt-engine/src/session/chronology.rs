@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::chronology::{
-    first_passage_fraction, mark_boundary_with_steps, risk_crossing_fraction_with_steps,
+    first_passage_fraction, mark_with_residual, risk_crossing_fraction_with_steps,
 };
 mod capacity_closeout;
 mod forced_closeout;
@@ -1026,7 +1026,13 @@ impl FullSession {
         }
         let current = self.positions[symbol];
         let point = state.prices[symbol];
-        let equity = self.equity + self.signed_exposure(symbol, delta, point - execution) - fee;
+        let mut residual = self.equity_residual;
+        let marked = crate::chronology::post_equity(
+            self.equity,
+            &mut residual,
+            self.signed_exposure(symbol, delta, point - execution),
+        );
+        let equity = crate::chronology::post_equity(marked, &mut residual, -fee);
         let notional_change = self.margin_notional(symbol, current + delta, point)
             - self.margin_notional(symbol, current, point);
         let projected_im = initial + notional_change / self.leverages[symbol];
@@ -1072,7 +1078,7 @@ impl FullSession {
 
     fn chronological_mark(&mut self, prices: &[f64]) -> Result<(), String> {
         let state = self.chronology.as_ref().expect("chronological owner");
-        let result = mark_boundary_with_steps(
+        let result = mark_with_residual(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1082,6 +1088,7 @@ impl FullSession {
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
             self.owned_execution.as_ref().map(|o| o.quantity_steps()),
+            &mut self.equity_residual,
         )?;
         self.equity = result.equity;
         self.chronology
@@ -1256,7 +1263,8 @@ impl FullSession {
         let prices: Vec<_> = (0..self.market.n_symbols)
             .map(|symbol| self.open(bar, symbol))
             .collect();
-        let row = mark_boundary_with_steps(
+        let mut residual = self.equity_residual;
+        let row = mark_with_residual(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1266,13 +1274,14 @@ impl FullSession {
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
             self.owned_execution.as_ref().map(|o| o.quantity_steps()),
+            &mut residual,
         )?;
         let liquidated = self.positions.iter().any(|quantity| *quantity != 0.0)
             && row.equity <= row.maintenance_margin;
         Ok(PreCommandAccountProjectionV1 {
             equity: if liquidated {
                 if self.forced_closeout_fee_v1().is_some() {
-                    self.project_closeout_equity_v1(row.equity, &prices)?
+                    self.project_closeout_equity_v1(row.equity, residual, &prices)?
                 } else {
                     0.0
                 }
@@ -1672,7 +1681,11 @@ impl FullSession {
                     for (symbol, cost) in costs.into_iter().enumerate() {
                         self.observe_executed_funding(bar, symbol, self.positions[symbol], cost);
                     }
-                    self.equity -= funding;
+                    self.equity = crate::chronology::post_equity(
+                        self.equity,
+                        &mut self.equity_residual,
+                        -funding,
+                    );
                     let state = self.chronology.as_mut().unwrap();
                     state.records.push(ChronologyRecordV1::Funding {
                         point: state.point,

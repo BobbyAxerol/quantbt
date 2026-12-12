@@ -384,6 +384,7 @@ impl FullSession {
             self.owned_observe_termination(bar)?;
             self.observe_executed_closeout_adjustment_v1(bar, writeoff);
             self.equity += writeoff;
+            self.equity_residual = 0.0;
         }
         self.liquidated = true;
         self.liquidation_bar = bar as i64;

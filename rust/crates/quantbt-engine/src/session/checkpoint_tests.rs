@@ -359,3 +359,33 @@ fn durable_checkpoint_continues_partial_pending_order_without_replaying_prefix_f
     assert_eq!(facts.total_funding, 2.2);
     assert!(!facts.invalid);
 }
+
+#[test]
+fn sub_ulp_fee_survives_durable_resume_and_reset() {
+    let market = tape();
+    let make = || {
+        let mut s = owner(Arc::clone(&market), false, 32, 0.);
+        s.fee_rates[0] = 2_f64.powi(-45) / 100.;
+        s
+    };
+    let mut a = make();
+    step(&mut a, 0, 0);
+    assert_ne!(&snap(&a).durable_bytes().unwrap()[48..56], b"QBTEQ001");
+    step(&mut a, 1, 1);
+    assert_eq!(a.equity, 1000.);
+    assert_eq!(a.equity_residual, -2_f64.powi(-45));
+    let bytes = snap(&a).durable_bytes().unwrap();
+    assert_eq!(&bytes[48..56], b"QBTEQ001");
+    let mut cold = make();
+    cold.restore_durable_session(&bytes, "history.fixture.v1")
+        .unwrap();
+    assert_eq!(cold.equity_residual, a.equity_residual);
+    for bar in 2..=3 {
+        step(&mut a, bar, -1);
+        step(&mut cold, bar, -1);
+        assert_eq!(cold.equity, a.equity);
+        assert_eq!(cold.equity_residual, a.equity_residual);
+    }
+    cold.reset();
+    assert_eq!(cold.equity_residual, 0.);
+}

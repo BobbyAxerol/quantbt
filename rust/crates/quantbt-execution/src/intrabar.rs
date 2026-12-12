@@ -525,6 +525,7 @@ impl IntrabarRequestV1 {
         result.risk_order_policy_id = self.risk_order_policy.name();
         let ordered_risk = self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1;
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
+        state.compensated = ordered_risk || self.multi_tp.is_some();
         let mut campaign: Option<MultiTpCampaignV1> = None;
         if self.multi_tp.is_some() {
             result.multi_tp_policy_id = Some("intrabar_multi_tp_v1");
@@ -595,7 +596,10 @@ impl IntrabarRequestV1 {
             let mut sequence = 0_i64;
 
             if state.position != 0.0 {
-                state.equity += self.signed_exposure(state.position, open_ref - self.close(t - 1));
+                state.post(
+                    self.signed_exposure(state.position, open_ref - self.close(t - 1)),
+                    0.,
+                );
             }
 
             let mut reentry_block_from_previous_bar = false;
@@ -626,7 +630,7 @@ impl IntrabarRequestV1 {
                     .as_ref()
                     .map(|_| (state.equity, self.margin_at(state.position, open_ref).1));
                 let fee = self.fee(qty, price);
-                state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
+                state.post(self.signed_exposure(state.position, price - open_ref), fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -666,6 +670,7 @@ impl IntrabarRequestV1 {
                     outcomes.record_zero_equity_adjustment(t, state.equity);
                 }
                 state.equity = 0.0;
+                state.residual = 0.0;
                 state.clear_position();
                 result.snapshot(
                     self.output,
@@ -725,7 +730,7 @@ impl IntrabarRequestV1 {
                 {
                     return Err("ordered intrabar opening funding is nonfinite".to_owned());
                 }
-                state.equity -= cost;
+                state.post(0., cost);
                 bar_funding += cost;
                 result.total_funding += cost;
                 if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -790,7 +795,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(open_ref, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
+                    state.post(self.signed_exposure(state.position, price - open_ref), fee);
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -865,7 +870,7 @@ impl IntrabarRequestV1 {
                 let price = self.market_price(open_ref, side);
                 let qty = state.position.abs();
                 let fee = self.fee(qty, price);
-                state.equity += self.signed_exposure(state.position, price - open_ref) - fee;
+                state.post(self.signed_exposure(state.position, price - open_ref), fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -974,13 +979,21 @@ impl IntrabarRequestV1 {
                 let proposed_entry_fee = (self.entry_margin_policy
                     == IntrabarEntryMarginPolicyV1::PostEntryFeeV1)
                     .then(|| self.fee(qty, price));
-                let fee_admitted = proposed_entry_fee
-                    .is_none_or(|fee| self.has_initial_margin(state.equity - fee, qty, price));
+                let fee_admitted = proposed_entry_fee.is_none_or(|fee| {
+                    self.has_initial_margin(state.projected(0., fee).equity, qty, price)
+                });
                 // A new entry must survive its first mark before any fill or fee posts.
                 let fails_maintenance = (ordered_risk || self.multi_tp.is_some()) && qty > 0.0 && {
-                    let marked = state.equity
-                        - proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price))
-                        + self.signed_exposure(f64::from(side) * qty, open_ref - price);
+                    let marked = state
+                        .projected(
+                            0.,
+                            proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price)),
+                        )
+                        .projected(
+                            self.signed_exposure(f64::from(side) * qty, open_ref - price),
+                            0.,
+                        )
+                        .equity;
                     marked <= self.margin_at(qty, open_ref).1
                 };
                 if qty <= 0.0
@@ -1019,7 +1032,7 @@ impl IntrabarRequestV1 {
                     None
                 };
                 let fee = proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price));
-                state.equity -= fee;
+                state.post(0., fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 state.position = qty * f64::from(side);
@@ -1123,7 +1136,10 @@ impl IntrabarRequestV1 {
                 }
                 let qty = state.position.abs();
                 let fee = self.fee(qty, exit.price);
-                state.equity += self.signed_exposure(state.position, exit.price - last_ref) - fee;
+                state.post(
+                    self.signed_exposure(state.position, exit.price - last_ref),
+                    fee,
+                );
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -1180,7 +1196,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(worst, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity += self.signed_exposure(state.position, price - last_ref) - fee;
+                    state.post(self.signed_exposure(state.position, price - last_ref), fee);
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -1211,9 +1227,13 @@ impl IntrabarRequestV1 {
                         outcomes.record_zero_equity_adjustment(t, state.equity);
                     }
                     state.equity = 0.0;
+                    state.residual = 0.0;
                     state.clear_position();
                 } else {
-                    state.equity += self.signed_exposure(state.position, close_ref - last_ref);
+                    state.post(
+                        self.signed_exposure(state.position, close_ref - last_ref),
+                        0.,
+                    );
                     state.active_stop =
                         self.update_trailing(t, state.position, close_ref, state.active_stop);
                 }
@@ -1246,7 +1266,7 @@ impl IntrabarRequestV1 {
                     * close_ref
                     * self.account.contract_size
                     * self.market.funding[t];
-                state.equity -= cost;
+                state.post(0., cost);
                 bar_funding += cost;
                 result.total_funding += cost;
                 if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -1288,7 +1308,10 @@ impl IntrabarRequestV1 {
             let price = self.market_price(self.close(t), side);
             let qty = state.position.abs();
             let fee = self.fee(qty, price);
-            state.equity += self.signed_exposure(state.position, price - self.close(t)) - fee;
+            state.post(
+                self.signed_exposure(state.position, price - self.close(t)),
+                fee,
+            );
             result.total_fee += fee;
             result.add_final_fee(fee);
             result.record_fill(
@@ -1726,6 +1749,8 @@ struct IntrabarExitV1 {
 #[derive(Clone, Copy, Debug)]
 struct IntrabarStateV1 {
     equity: f64,
+    residual: f64,
+    compensated: bool,
     position: f64,
     average_entry: f64,
     active_stop: f64,
@@ -1735,9 +1760,28 @@ struct IntrabarStateV1 {
 }
 
 impl IntrabarStateV1 {
+    fn post(&mut self, pnl: f64, fee: f64) {
+        if self.compensated {
+            self.equity =
+                quantbt_engine::chronology::post_equity(self.equity, &mut self.residual, pnl);
+            self.equity =
+                quantbt_engine::chronology::post_equity(self.equity, &mut self.residual, -fee);
+        } else {
+            self.equity += pnl - fee;
+        }
+    }
+
+    fn projected(&self, pnl: f64, fee: f64) -> Self {
+        let mut next = *self;
+        next.post(pnl, fee);
+        next
+    }
+
     fn new(equity: f64) -> Self {
         Self {
             equity,
+            residual: 0.0,
+            compensated: false,
             position: 0.0,
             average_entry: 0.0,
             active_stop: f64::NAN,

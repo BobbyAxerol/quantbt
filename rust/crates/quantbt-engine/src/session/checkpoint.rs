@@ -11,6 +11,7 @@ use crate::{ExecutionModelPlanV1, MetricContractV2};
 use std::sync::Arc;
 mod bar_stream;
 mod durable;
+mod equity_body;
 pub use bar_stream::{
     BarStreamCheckpointV1, BarStreamInspectionV1, DURABLE_BAR_STREAM_SCHEMA_V1,
     inspect_bar_input_stream_checkpoint_v1,

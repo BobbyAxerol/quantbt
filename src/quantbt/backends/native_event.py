@@ -1138,6 +1138,7 @@ class _NativeEventReactiveSession:
 
         self.current_pos = np.zeros(len(symbols), dtype=np.float64)
         self.equity = float(initial_capital)
+        self._equity_residual = 0.0
         self.liquidated = False
         self.liquidation_bar = -1
         self.liquidation_reason = LIQ_NONE
@@ -1322,7 +1323,7 @@ class _NativeEventReactiveSession:
             strategy_positions=(self.strategy_inventory.positions() if self.strategy_inventory is not None
                                 and self.strategy_inventory.enabled else {}),
             strategy_inventory=(self.strategy_inventory.context_view(prices=self._chronology_prices,
-                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                account_positions=self.current_pos,account_pnl=(self.equity-self.initial_capital)+self._equity_residual)
                 if self.strategy_inventory is not None and self.strategy_inventory.enabled else {}),
             _timestamp_is_ns=True,
         )
@@ -1398,7 +1399,7 @@ class _NativeEventReactiveSession:
     def _record_bar(self, bar: int) -> None:
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             self.strategy_inventory.record(bar=bar,prices=self._chronology_prices,
-                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                account_positions=self.current_pos,account_pnl=(self.equity-self.initial_capital)+self._equity_residual)
         local_bar = self.window.local(bar)
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.equity_path is not None:
@@ -2171,6 +2172,7 @@ class _NativeEventReactiveSession:
         self.liquidation_bar = int(bar)
         self.liquidation_reason = int(reason)
         self.equity = 0.0
+        self._equity_residual = 0.0
         self.current_pos[:] = 0.0
         self.actual_fill_groups.clear()
         self.owned_protection_groups.clear()

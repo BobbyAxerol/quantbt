@@ -102,7 +102,7 @@ impl FullSession {
             bar,
             &prices,
             &self.positions,
-            self.equity - self.initial_capital,
+            (self.equity - self.initial_capital) + self.equity_residual,
         )?))
     }
 
@@ -300,7 +300,7 @@ impl FullSession {
                 bar,
                 &prices,
                 &self.positions,
-                self.equity - self.initial_capital,
+                (self.equity - self.initial_capital) + self.equity_residual,
             )?;
         }
         Ok(())

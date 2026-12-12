@@ -5,9 +5,12 @@ from numba import njit
 from numba.extending import register_jitable
 
 from .intrabar_primitives import _snap_protective_touch
+from .equity_accumulation import post_equity, post_fill
 from .quantity_lattice import grid_notional, signed_grid_value
 
 
+register_jitable(post_equity)
+register_jitable(post_fill)
 _grid_notional_numba = register_jitable(grid_notional)
 _signed_grid_value = register_jitable(signed_grid_value)
 _snap_protective_touch_numba = register_jitable(_snap_protective_touch)
@@ -104,17 +107,17 @@ def ordered_intrabar_boundary_numba(
     return _ordered_boundary_impl(
         equity, position, last_reference, open_price, high, low, close, stop, target,
         contract_size, maintenance_ratio, high_first, has_close_funding,
-        close_funding_rate, improve_tp_gap, tick_size, 0.,
-    )
+        close_funding_rate, improve_tp_gap, tick_size, 0., 0.,
+    )[:7]
 
 
 @register_jitable
 def _ordered_boundary_impl(
     equity, position, last_reference, open_price, high, low, close, stop, target,
     contract_size, maintenance_ratio, high_first, has_close_funding,
-    close_funding_rate, improve_tp_gap, tick_size=0., qty_step=0.,
+    close_funding_rate, improve_tp_gap, tick_size=0., qty_step=0., residual=0.,
 ):
-    """Return (equity, reference, reason, limit, funding, ambiguous, applied).
+    """Return (equity, reference, reason, limit, funding, ambiguous, applied, residual).
 
     Stop/target and an absent limit use NaN. The funding rate must be finite
     even when its explicit presence flag is false. Quantities are actual signed
@@ -143,7 +146,8 @@ def _ordered_boundary_impl(
         raise TypeError("improve_tp_gap requires a boolean")
 
     side = 1 if position > 0.0 else -1
-    equity = _checked(equity + _checked(_signed_grid_value(position, open_price - last_reference, contract_size, qty_step)))
+    equity, residual = post_equity(equity, residual, _checked(_signed_grid_value(position, open_price - last_reference, contract_size, qty_step)))
+    _checked(equity)
     current = open_price
     funding = 0.0
     stop_point = _snap_protective_touch_numba(low if side > 0 else high, stop, tick_size)
@@ -185,13 +189,15 @@ def _ordered_boundary_impl(
         if reason != REASON_NONE and (
             segment != 3 or fraction < 1.0 or reason == REASON_LIQUIDATION
         ):
-            equity = _checked(equity + _checked(_signed_grid_value(position, reference - current, contract_size, qty_step)))
+            equity, residual = post_equity(equity, residual, _checked(_signed_grid_value(position, reference - current, contract_size, qty_step)))
+            _checked(equity)
             limit = target if reason == REASON_TP else np.nan
             if reason == REASON_TP and segment == 0 and improve_tp_gap:
                 limit = max(open_price, target) if side > 0 else min(open_price, target)
-            return equity, reference, reason, limit, funding, ambiguous, False
+            return equity, reference, reason, limit, funding, ambiguous, False, residual
 
-        equity = _checked(equity + _checked(_signed_grid_value(position, end - current, contract_size, qty_step)))
+        equity, residual = post_equity(equity, residual, _checked(_signed_grid_value(position, end - current, contract_size, qty_step)))
+        _checked(equity)
         current = end
         if segment == 3:
             # A close credit cannot rescue arrival insolvency; settlement can
@@ -199,20 +205,21 @@ def _ordered_boundary_impl(
             if not np.isnan(_risk_fraction(
                 equity, position, current, current, contract_size, maintenance_ratio, qty_step,
             )):
-                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False
+                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False, residual
             if has_close_funding:
                 funding = _checked(_signed_grid_value(position, current, contract_size, qty_step) * close_funding_rate)
-                equity = _checked(equity - funding)
+                equity, residual = post_equity(equity, residual, -funding)
+                _checked(equity)
             funding_applied = bool(has_close_funding)
             if not np.isnan(_risk_fraction(
                 equity, position, current, current, contract_size, maintenance_ratio, qty_step,
             )):
-                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, funding_applied
+                return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, funding_applied, residual
             if reason != REASON_NONE:
                 limit = target if reason == REASON_TP else np.nan
-                return equity, current, reason, limit, funding, ambiguous, funding_applied
+                return equity, current, reason, limit, funding, ambiguous, funding_applied, residual
 
-    return equity, current, REASON_NONE, np.nan, funding, ambiguous, bool(has_close_funding)
+    return equity, current, REASON_NONE, np.nan, funding, ambiguous, bool(has_close_funding), residual
 
 
 __all__ = ["ordered_intrabar_boundary_numba"]

@@ -1079,6 +1079,7 @@ pub struct FullSession {
     pub output_mask: u8,
     pub positions: Vec<f64>,
     pub equity: f64,
+    equity_residual: f64,
     pub liquidated: bool,
     pub liquidation_bar: i64,
     pub liquidation_reason: i64,
@@ -1217,6 +1218,7 @@ impl FullSession {
             output_mask: OUTPUT_ALL,
             positions: vec![0.0; n_symbols],
             equity: initial_capital,
+            equity_residual: 0.0,
             liquidated: false,
             liquidation_bar: -1,
             liquidation_reason: LIQ_NONE,
@@ -1295,6 +1297,7 @@ impl FullSession {
         self.positions.resize(self.market.n_symbols, 0.0);
         self.positions.fill(0.0);
         self.equity = self.initial_capital;
+        self.equity_residual = 0.0;
         self.liquidated = false;
         self.liquidation_bar = -1;
         self.liquidation_reason = LIQ_NONE;
@@ -2048,6 +2051,7 @@ impl FullSession {
         self.liquidation_bar = bar as i64;
         self.liquidation_reason = reason;
         self.equity = 0.0;
+        self.equity_residual = 0.0;
         self.positions.fill(0.0);
         self.margin_cache.valid = false;
         self.bump_derived_versions(DerivedAccountInvalidationV1 {

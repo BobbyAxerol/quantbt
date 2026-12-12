@@ -1,4 +1,5 @@
 """The one committed-fill path for ordinary and forced linear executions."""
+from ..core.equity_accumulation import post_fill
 from ..core.quantity_lattice import signed_grid_value
 from ..core.event import ORDER_STATUS_FILLED
 from ..core.reactive import NativeFillEvent
@@ -16,8 +17,10 @@ def commit_execution(owner, bar, state, *, qty, exec_price, fee_cost, close,
         owner._bar_outcome_journal.fill(bar=bar, symbol=state.symbol_col,
             before=float(owner.current_pos[state.symbol_col]), quantity=float(delta),
             price=float(exec_price), fee=float(fee_cost), reason=fill_reason)
-    owner.equity += signed_grid_value(
-        delta, close - float(exec_price), cs, step if owner.chronology is not None else 0.) - fee_cost
+    pnl = signed_grid_value(
+        delta, close - float(exec_price), cs, step if owner.chronology is not None else 0.)
+    owner.equity, owner._equity_residual = post_fill(
+        owner.equity, owner._equity_residual, float(pnl), float(fee_cost), owner.chronology is not None)
     owner.current_pos[state.symbol_col] += delta
     if owner.chronology is not None and step>0.:
         from ..core.quantity_lattice import normalize_lot_quantity

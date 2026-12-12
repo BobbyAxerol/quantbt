@@ -104,6 +104,7 @@ def advance(owner, bar, reason):
         if owner.strategy_inventory is not None:
             owner.strategy_inventory.terminate(owner._chronology_prices, raw)
         owner.equity += credit
+        owner._equity_residual = 0.0
     state.update(complete=True, completed_bar=int(bar), insolvency_writeoff=credit,
                  equity_after_final_fills=raw)
     owner.liquidated = True

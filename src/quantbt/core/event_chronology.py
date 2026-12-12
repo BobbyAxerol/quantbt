@@ -10,6 +10,7 @@ import math
 from numbers import Real
 from typing import Sequence
 
+from quantbt.core.equity_accumulation import post_equity
 from quantbt.core.quantity_lattice import signed_grid_value
 
 
@@ -20,6 +21,7 @@ class BoundaryAccountV1:
     maintenance_margin: float
     gross_notional: float
     free_initial_margin: float
+    residual: float = 0.0
 
 
 def _finite(value: Real, name: str) -> float:
@@ -68,6 +70,7 @@ def mark_boundary(
     leverages: Sequence[Real],
     maintenance_ratios: Sequence[Real],
     *, quantity_steps: Sequence[Real] | None = None,
+    residual: float = 0.0,
 ) -> BoundaryAccountV1:
     """Mark actual inventory and compute gross-cross margins at one boundary.
 
@@ -85,12 +88,13 @@ def mark_boundary(
         step = 0.0 if quantity_steps is None else quantity_steps[i]
         change = v["valuation_prices"][i] - v["previous_valuation_prices"][i]
         pnl = _checked(signed_grid_value(position, change, v["multipliers"][i], step))
-        equity = _checked(equity + pnl)
+        equity, residual = post_equity(equity, residual, pnl)
+        _checked(equity)
         notional = _checked(signed_grid_value(abs(position), v["risk_prices"][i], v["multipliers"][i], step))
         gross = _checked(gross + notional)
         initial = _checked(initial + notional / v["leverages"][i])
         maintenance = _checked(maintenance + notional * v["maintenance_ratios"][i])
-    return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial))
+    return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial), residual)
 
 
 def first_passage_fraction(start: Real, end: Real, threshold: Real, at_or_above: bool) -> float | None:

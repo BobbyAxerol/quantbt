@@ -321,7 +321,8 @@ impl IntrabarRequestV1 {
         reference: &mut f64,
         price: f64,
     ) -> Result<(), String> {
-        let equity = state.equity + self.signed_exposure(state.position, price - *reference);
+        let next = state.projected(self.signed_exposure(state.position, price - *reference), 0.);
+        let equity = next.equity;
         if !price.is_finite()
             || price <= 0.0
             || !reference.is_finite()
@@ -330,7 +331,7 @@ impl IntrabarRequestV1 {
         {
             return Err("multi-TP mark produced a nonfinite or invalid price/equity".to_owned());
         }
-        state.equity = equity;
+        *state = next;
         *reference = price;
         Ok(())
     }
@@ -351,13 +352,14 @@ impl IntrabarRequestV1 {
             return Ok(());
         }
         let cost = self.signed_exposure(state.position, reference) * self.market.funding[t];
-        let equity = state.equity - cost;
+        let next = state.projected(0., cost);
+        let equity = next.equity;
         let funding = *bar_funding + cost;
         let total = result.total_funding + cost;
         if !cost.is_finite() || !equity.is_finite() || !funding.is_finite() || !total.is_finite() {
             return Err("multi-TP close funding produced nonfinite accounting".to_owned());
         }
-        state.equity = equity;
+        *state = next;
         *bar_funding = funding;
         result.total_funding = total;
         if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -402,9 +404,11 @@ impl IntrabarRequestV1 {
             0.0
         };
         // Only the closed quantity sees execution slippage; residual stays at reference.
-        let equity = state.equity
-            + self.signed_exposure(f64::from(sign(state.position)) * qty, price - reference)
-            - fee;
+        let next = state.projected(
+            self.signed_exposure(f64::from(sign(state.position)) * qty, price - reference),
+            fee,
+        );
+        let equity = next.equity;
         let next_sequence = sequence
             .checked_add(1)
             .ok_or_else(|| "multi-TP sequence overflow".to_owned())?;
@@ -445,7 +449,7 @@ impl IntrabarRequestV1 {
             fill.target_index = target_index;
         }
         let position_before = state.position;
-        state.equity = equity;
+        *state = next;
         state.position = residual;
         *bar_fee = next_bar_fee;
         result.total_fee = total_fee;
@@ -483,6 +487,7 @@ impl IntrabarRequestV1 {
                     outcomes.record_zero_equity_adjustment(t, state.equity);
                 }
                 state.equity = 0.0;
+                state.residual = 0.;
             }
             _ => unreachable!("multi-TP emits only protective exits and liquidation"),
         }

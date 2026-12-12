@@ -231,6 +231,14 @@ round up and sells round down. See the [boundary tests](../tests/q12116/test_int
 Valuations use binary64 if the decimal factors exceed the reconstruction
 limits. Prices, rates, changes and account balances retain binary64 precision.
 
+Chronological intrabar runs carry forward the rounding remainder of
+equity postings. For example, 2,048 fees of 1/16,384 cost 0.125 in
+total even if each subtraction alone would leave the reported NAV
+unchanged. Position sizing and admission use the updated account.
+Re-run long studies near admission thresholds with a fresh Numba
+cache and matching core and native builds. See the
+[long-run Decimal checks](../tests/q12116/test_long_ledger_decimal.py).
+
 The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
 older wheels before execute. Numba executes this single-TP contract with actual
 nopython kernels; multi-TP remains explicitly unsupported there. The legacy

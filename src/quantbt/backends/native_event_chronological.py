@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from ..core.equity_accumulation import post_equity, post_fill
 from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
 from ..core.quantity_lattice import below_grid_minimum, grid_notional, signed_grid_value
 from ..core.event import (
@@ -37,8 +38,8 @@ def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     current = owner.current_pos[symbol]
     point = owner._chronology_prices[symbol]
     multiplier = owner.contract_sizes[symbol]
-    projected_equity = owner.equity + signed_grid_value(
-        delta, point - execution, multiplier, owner.constraints.qty_step[symbol]) - fee
+    pnl = signed_grid_value(delta, point - execution, multiplier, owner.constraints.qty_step[symbol])
+    projected_equity, _ = post_fill(owner.equity, owner._equity_residual, float(pnl), float(fee), True)
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
     reduction = current * delta < 0.0 and abs(delta) <= abs(current)
@@ -147,8 +148,9 @@ def _order_crossings(owner, end):
 def _mark(owner, prices):
     result = mark_boundary(owner.equity, owner.current_pos, owner._chronology_prices,
         prices, prices, owner.contract_sizes, owner.leverages,
-        [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step)
-    owner.equity = result.equity
+        [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step,
+        residual=owner._equity_residual)
+    owner.equity, owner._equity_residual = result.equity, result.residual
     owner._chronology_prices = np.array(prices, dtype=float, copy=True)
     owner.margin_dirty = True
 
@@ -309,7 +311,7 @@ def process_bar(owner, bar):
                     owner.strategy_inventory.funding(symbol=symbol,cost=float(amount))
             from .bar_outcome_binding import capture_python_funding
             capture_python_funding(owner, bar, costs, cost)
-            owner.equity -= cost
+            owner.equity, owner._equity_residual = post_equity(owner.equity, owner._equity_residual, -cost)
             owner.total_funding += cost
             owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,
                 entitlement_positions=tuple(map(float, owner.current_pos)),

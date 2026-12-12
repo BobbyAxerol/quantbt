@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import math
 
+from .equity_accumulation import post_equity
 from .quantity_lattice import signed_grid_value
 from .event_chronology import first_passage_fraction, risk_crossing_fraction
 from .intrabar_primitives import _snap_protective_touch
@@ -16,19 +17,20 @@ class OrderedIntrabarBoundaryV1:
     funding: float
     ambiguous: bool
     funding_applied: bool = False
+    residual: float = 0.0
 
 
 def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
                              high, low, close, stop, target, contract_size,
                              maintenance_ratio, high_first, close_funding_rate=None,
-                             improve_tp_gap=False, tick_size=0., qty_step=0.):
+                             improve_tp_gap=False, tick_size=0., qty_step=0., residual=0.):
     """Find the first exit, or return the post-settlement closing mark.
 
     The caller still owns actual execution price/fees/position mutations. A bar
     label is not an observed intrabar fill timestamp.
     """
     side = 1 if position > 0 else -1
-    equity += signed_grid_value(position, open_price-last_reference, contract_size, qty_step)
+    equity, residual = post_equity(equity, residual, signed_grid_value(position, open_price-last_reference, contract_size, qty_step))
     current = open_price
     funding = 0.
     stop_point = _snap_protective_touch(low if side > 0 else high, stop, tick_size)
@@ -66,30 +68,30 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
         if crossed is not None:
             if crossed < 1.:
                 reference = current + (reference-current)*crossed
-            equity += signed_grid_value(position, reference-current, contract_size, qty_step)
-            return OrderedIntrabarBoundaryV1(equity, reference, "liquidation", None, funding, ambiguous)
+            equity, residual = post_equity(equity, residual, signed_grid_value(position, reference-current, contract_size, qty_step))
+            return OrderedIntrabarBoundaryV1(equity, reference, "liquidation", None, funding, ambiguous, residual=residual)
         if event is not None and (segment != 3 or event[0] < 1.):
-            equity += signed_grid_value(position, reference-current, contract_size, qty_step)
+            equity, residual = post_equity(equity, residual, signed_grid_value(position, reference-current, contract_size, qty_step))
             limit = target if reason == "take_profit" else None
             if limit is not None and segment == 0 and improve_tp_gap:
                 limit = max(open_price, target) if side > 0 else min(open_price, target)
-            return OrderedIntrabarBoundaryV1(equity, reference, reason, limit, funding, ambiguous)
-        equity += signed_grid_value(position, end-current, contract_size, qty_step)
+            return OrderedIntrabarBoundaryV1(equity, reference, reason, limit, funding, ambiguous, residual=residual)
+        equity, residual = post_equity(equity, residual, signed_grid_value(position, end-current, contract_size, qty_step))
         current = end
         if segment == 3:
             # Price-arrival risk precedes settlement; a credit cannot rescue it.
             if risk(current, current) is not None:
-                return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous)
+                return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous, residual=residual)
             if close_funding_rate is not None:
                 funding = signed_grid_value(position, current, contract_size, qty_step)*close_funding_rate
-                equity -= funding
+                equity, residual = post_equity(equity, residual, -funding)
             if risk(current, current) is not None:
-                return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous, close_funding_rate is not None)
+                return OrderedIntrabarBoundaryV1(equity, current, "liquidation", None, funding, ambiguous, close_funding_rate is not None, residual=residual)
             if event is not None:
                 reason = event[2]
                 return OrderedIntrabarBoundaryV1(equity, current, reason,
-                    target if reason == "take_profit" else None, funding, ambiguous, close_funding_rate is not None)
-    return OrderedIntrabarBoundaryV1(equity, current, None, None, funding, ambiguous, close_funding_rate is not None)
+                    target if reason == "take_profit" else None, funding, ambiguous, close_funding_rate is not None, residual=residual)
+    return OrderedIntrabarBoundaryV1(equity, current, None, None, funding, ambiguous, close_funding_rate is not None, residual=residual)
 
 
 def _protection_crossing(start, end, level, above, tick_size):
