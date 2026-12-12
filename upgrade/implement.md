@@ -92682,3 +92682,9 @@ AUD-34 đạt [136 ca mới và sáu đối chứng âm](QUANTBT_BACKTEST_EXECUT
 Đã ghi rõ tương tác giữa hủy và mandate thông thường. Đã kiểm hash
 và thu hồi scratch. Giữ runtime 49de2ff. AUD-35 cài lại hai wheel
 AUD-33, kiểm các ca mới và hồi quy liên quan.
+
+AUD-35 đạt [nghiệm thu local hai vai trò](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-35--pass_local_scoped)
+trên bộ kiểm 011c8b4, runtime 49de2ff. Mỗi vai trò 190/190 ca,
+trong đó 136 mới. Thu hồi scratch hai pha, tăng tổng cộng
+141.971.456 byte. Giữ giới hạn Q121, OMA, MAC và Data/TS theo
+guide. Không mở CI hoặc phát hành.

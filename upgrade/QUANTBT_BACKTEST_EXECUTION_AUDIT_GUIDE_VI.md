@@ -1473,7 +1473,7 @@ Random riêng. Các lần chạy lại cùng tình huống chỉ đếm một l�
 | [BAR1M](../tests/q12116/test_seeded_bar1m_funding_arrival.py) | 32 | Seed 20261212 đến 20261227, hai feedback, dùng Decimal kiểm breach lúc phát hiện và lúc IOC tới sau funding, giữ số dư và vị thế cũ trước công bố |
 | [Sổ L2](../tests/liquidity_q12109/test_seeded_depth_replay.py) | 16 | Seed 740–755, 384 lệnh IOC/FOK xen hai phía, snapshot, absolute và delta. Tính lại phí mỗi mức, cả hai ví và NAV, 80 lần khôi phục theo request gốc |
 | [V4/V5](../tests/q12116/test_seeded_bracket_walks.py) | 8 | Seed 711–722, 192 replay Python/Rust có gap, đi từng tick OHLC và OLHC, hai phía, một exit và một sibling bị hủy |
-| [Trailing](../tests/q12116/test_seeded_trailing_retry.py) | 32 | Seed 9137–9152, hai phía, bật khi vượt ngưỡng, khớp một phần, hồi giá, fixing cùng tick hoặc sau fill và thanh toán nhận muộn |
+| [Trailing](../tests/q12116/test_seeded_trailing_retry.py) | 32 | Seed 9137–9152, hai phía, kích hoạt khi chạm hoặc vượt ngưỡng, khớp một phần, hồi giá, fixing cùng tick hoặc sau fill và thanh toán nhận muộn |
 
 [Đối chứng âm](../.maturin/backtest-execution-audit-r10/aud-34/test_sensitivity.py)
 đổi từng đầu vào sau lần chạy sạch. Cả sáu bị bắt bởi assertion
@@ -1485,3 +1485,25 @@ Không tìm thấy lỗi runtime mới trong tập này. Giữ quyền giảm đ
 ở replay. Không suy rộng quy tắc maintenance trên GTC thông thường
 sang BAR1M. [Cleanup](../.maturin/backtest-execution-audit-r10/aud-34/cleanup.json)
 tăng 47.329.280 byte, giữ 70 tệp.
+
+### AUD-35 · PASS_LOCAL_SCOPED
+
+Mã kiểm `011c8b415fe5a778b5eda61c9c183445c01185d2`, tree
+`63d68cb8323bfae9ca26268a0a3854bec2b19883`. Source runtime, cấu hình
+đóng gói và Rust không đổi từ 49de2ff. Dùng lại cặp AUD-33, cài
+offline riêng hai vai trò. [Wheel trực tiếp](../.maturin/backtest-execution-audit-r10/aud-35/receipts/direct.xml)
+và [wheel dựng từ sdist](../.maturin/backtest-execution-audit-r10/aud-35/receipts/rebuilt.xml)
+mỗi bên đạt 190/190 gồm 136 mới và 54 hồi quy, không skip.
+[Đối chiếu](../.maturin/backtest-execution-audit-r10/aud-35/review.json)
+khớp ID ca, dấu vết API được theo dõi, import, wheel, ELF và 896
+tệp mỗi gói với source. 51 method và 18 workload là kiểm danh mục.
+Không cộng lượt chạy lặp hoặc sáu đối chứng âm vào độ phủ mới.
+
+Q121 giữ sáu sai khác FOK với Nautilus khi thiếu một lot. MAC kiểm
+quyền ở replay, OMA giữ stress mark ở BAR1M chủ động. Data/TS
+đối chiếu hash các đầu vào đã ghim. [Manifest](../.maturin/backtest-execution-audit-r10/aud-34/receipts/hmd-sync.json)
+trùng AUD-32, giữ bằng chứng cũ và giới hạn mark 1m của BB,
+không xác nhận tự khớp paper/live. [Cleanup](../.maturin/backtest-execution-audit-r10/aud-35/cleanup.json)
+tăng 94.642.176 byte, giữ 30 tệp. Đã dừng hai bản cài tạm.
+Không cần quyết định xử lý lỗi runtime trong tập này. Duy trì
+tạm dừng CI và phát hành theo quyết định của Bobby.
