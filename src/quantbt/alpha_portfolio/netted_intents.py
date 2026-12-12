@@ -3,9 +3,11 @@ from dataclasses import asdict, dataclass
 from fractions import Fraction
 from hashlib import sha256
 
+from ..backends._financial_callback import RequestBoundOrders
 from ..contracts._shared import ContractError, canonical_json, require_identifier, strict_json, timestamp_ns
 from ..contracts.numeric import checked_count
 from ..core.order_execution import OrderExecutionCommand
+from .nav_targets import NettedNavBatchV1
 from .netted_risk_attribution import NettedFillAllocationV1, funding_and_closeout_attribution, split_counts
 from .order_feedback import received_order_reports
 
@@ -61,7 +63,7 @@ class NettedOwnerLotsV1:
         return self.trade_value_tick_lots + self.lots * checked_count(mark_ticks)
 
 
-class NettedAlphaIntentsV1:
+class NettedAlphaIntentsV1(RequestBoundOrders):
     """One target cohort driven by received fills on an existing native session.
 
     Internal transfers are attribution at a declared reference price, with no
@@ -93,8 +95,12 @@ class NettedAlphaIntentsV1:
         definition = component.instruments[self._instrument]
         if definition.product != "linear" or definition.settlement != 0:
             raise ValueError("virtual allocation uses one linear quote-settled physical position")
+        self._quote_per_tick_lot = (Fraction(binding.price_quantum) * Fraction(definition.quantity_quantum)
+                                    * Fraction(definition.multiplier))
         self._base = self._next = checked_count(first_order_id)
+        self._sizing = {}
         self._request = financial_request
+        self._bind_request(financial_request)
         events = () if component.carry_bundle is None else component.carry_bundle.events
         self._maintenance = self._bind_maintenance(events)
         fixings = {row.event_id for row in events if row.kind == "funding_entitlement"
@@ -105,7 +111,7 @@ class NettedAlphaIntentsV1:
             declared_wakes.update(row.received_at for row in payments.values() if row.received_at is not None)
             declared_wakes.update(row.received_at for row in events if row.kind == "funding_correction"
                                   and row.payload[0] in payments and row.received_at is not None)
-        self._retain_lots = bool(self._maintenance or fixings)
+        self._retain_lots = bool(self._maintenance or fixings or component.retention == "audit")
         self._allocations = {}
         self._risk_interrupted = False
         self._maintenance_terminal = set()
@@ -113,6 +119,7 @@ class NettedAlphaIntentsV1:
                or row.command.command_id >= self._base for row in orders.scheduled_commands):
             raise ValueError("scheduled commands overlap the netting symbol or order namespace")
         opening_mark = checked_count(opening_mark_ticks)
+        self._opening_mark = opening_mark
         self._cap = checked_count(gross_lot_cap)
         if opening_mark <= 0 or self._cap <= 0:
             raise ValueError("netting needs positive quote mark and virtual gross limit")
@@ -132,18 +139,20 @@ class NettedAlphaIntentsV1:
         self._schedules = tuple(batches)
         self._at = {}
         for batch in self._schedules:
-            if type(batch) is not NettedTargetBatchV1:
-                raise TypeError("exact NettedTargetBatchV1 required")
+            if type(batch) not in (NettedTargetBatchV1, NettedNavBatchV1):
+                raise TypeError("exact NettedTargetBatchV1 or NettedNavBatchV1 required")
+            weighted = type(batch) is NettedNavBatchV1
+            declared = batch.weights_bps if weighted else batch.targets
             if (batch.decision_at in self._at or batch.decision_at not in declared_wakes
-                    or set(dict(batch.targets)) != set(self._owners)):
+                    or set(dict(declared)) != set(self._owners)):
                 raise ValueError("each native decision must identify every bound virtual book")
-            if sum(abs(lots) for _, lots in batch.targets) > self._cap:
+            if not weighted and sum(abs(lots) for _, lots in batch.targets) > self._cap:
                 raise ContractError("VIRTUAL_GROSS_CAP", "targets", "target cohort exceeds its gross lots limit")
             self._at[batch.decision_at] = batch
         if sum(abs(book.lots) for book in self._books.values()) > self._cap:
             raise ContractError("VIRTUAL_GROSS_CAP", "opening", "opening cohort exceeds its gross lots limit")
         self._binding = sha256(canonical_json({
-            "schema": "quantbt.netted_alpha_intents.v1", "account": account, "symbol": symbol,
+            "schema": "quantbt.netted_alpha_intents.v2", "request": self._request_key, "account": account, "symbol": symbol,
             "instrument": asdict(binding), "product": asdict(definition), "opening": opening,
             "opening_mark": opening_mark, "gross_cap": self._cap,
             "batches": [asdict(row) for row in self._schedules], "first_order_id": first_order_id,
@@ -171,6 +180,21 @@ class NettedAlphaIntentsV1:
         """Target slots that have yet to reach a native terminal disposition."""
         return tuple(sorted(self._at.keys() - self._completed))
 
+    def needs_received_nav(self, at):
+        return type(self._at.get(at)) is NettedNavBatchV1 and at not in self._completed
+
+    @property
+    def sizing_receipts(self):
+        """Decision, delivered NAV (decimal display) and signed target lots."""
+        return tuple((at, nav, self._at[at].resolve(float(nav), self._quote_per_tick_lot))
+                     for at, nav in sorted(self._sizing.items()))
+
+    @property
+    def fill_allocations(self):
+        if not self._retain_lots:
+            raise ValueError("retain audit for complete virtual fill attribution")
+        return tuple(self._allocations.values())
+
     def _bind_maintenance(self, events):
         from ..core.order_maintenance import BAR1M_DETECTION_KIND, KIND, validate_maintenance_check
 
@@ -190,7 +214,11 @@ class NettedAlphaIntentsV1:
         """Project received virtual ownership onto the exact completed native audit."""
         if not self._retain_lots:
             raise ValueError("financial attribution requires a bound funding or maintenance source")
+        return self._reconcile(result)
+
+    def _reconcile(self, result, audit=None):
         return funding_and_closeout_attribution(self._request, result, account=self._account,
+            opening_mark=self._opening_mark, audit=audit,
             instrument=self._instrument, opening=self._opening, closing=self.accounts,
             fills=tuple(self._allocations.values()), transfers=self.internal_transfers)
 
@@ -202,8 +230,13 @@ class NettedAlphaIntentsV1:
             checked_count(row.quote_fee_counts + fee),
         )
 
-    def _plan(self, batch, decision_event_id):
-        targets = dict(batch.targets)
+    def _plan(self, batch, decision_event_id, nav):
+        if type(batch) is NettedNavBatchV1:
+            targets = dict(batch.resolve(nav, self._quote_per_tick_lot))
+            if sum(map(abs, targets.values())) > self._cap:
+                raise ContractError("VIRTUAL_GROSS_CAP", "targets", "sized cohort exceeds its gross lots limit")
+        else:
+            targets = dict(batch.targets)
         pending = {owner: checked_count(targets[owner] - self._books[owner].lots) for owner in self._owners}
         positions = {owner: self._books[owner].lots for owner in self._owners}
         buys = [owner for owner, lots in pending.items() if lots > 0]
@@ -231,6 +264,8 @@ class NettedAlphaIntentsV1:
         for row in transfers:
             self._post(row.buyer, row.lots, row.price_ticks)
             self._post(row.seller, -row.lots, row.price_ticks)
+        if type(batch) is NettedNavBatchV1:
+            self._sizing[batch.decision_at] = str(nav)
         self._transfers.extend(transfers)
         self._batch, self._pending = batch.decision_at, pending
 
@@ -334,7 +369,8 @@ class NettedAlphaIntentsV1:
             if any(due <= context.received_at and order not in self._maintenance_terminal
                    for order, (_, due) in self._maintenance.items()):
                 return
-            self._plan(batch, context.observations.event_id)
+            nav = context.received_nav if type(batch) is NettedNavBatchV1 else None
+            self._plan(batch, context.observations.event_id, nav)
         batch = self._at[self._batch]
         delta = sum(self._pending.values())
         if not delta or context.received_at >= batch.expires_at:
@@ -356,6 +392,7 @@ class NettedAlphaIntentsV1:
 
     def snapshot_state(self):
         return canonical_json({"binding": self._binding, "next": self._next,
+            "sizing": sorted(self._sizing.items()),
             "books": {owner: asdict(row) for owner, row in self._books.items()},
             "transfers": [asdict(row) for row in self._transfers],
             "outstanding": self._outstanding, "filled": self._filled, "receipts": sorted(self._receipts),
@@ -366,11 +403,27 @@ class NettedAlphaIntentsV1:
         }).encode("ascii")
 
     def restore_state(self, packet):
+        from copy import copy
+        from .netted_risk_attribution import validate_books
+
+        restored = copy(self)
+        restored._load_state(packet)
+        if restored._retain_lots:
+            validate_books(restored._opening, restored._opening_mark, restored.accounts,
+                           restored.fill_allocations, restored.internal_transfers)
+        self.__dict__.update(restored.__dict__)
+
+    def _load_state(self, packet):
         data = strict_json(packet.decode("ascii"))
         if (data["binding"] != self._binding or set(data["books"]) != set(self._owners)
                 or data["batch"] not in (None, *self._at) or set(data["pending"]) - set(self._owners)
                 or set(data["completed"]) - self._at.keys() or data["next"] < self._base):
             raise ContractError("NETTING_CHECKPOINT_MISMATCH", "checkpoint", "state does not bind the prepared cohort")
+        self._sizing = dict(data["sizing"])
+        planned = set(data["completed"]) | {data["batch"]}
+        weighted = {at for at in planned if type(self._at.get(at)) is NettedNavBatchV1}
+        if set(self._sizing) != weighted or len(data["sizing"]) != len(weighted):
+            raise ContractError("NETTING_CHECKPOINT_MISMATCH", "sizing", "missing or duplicate sizing receipts")
         self._books = {owner: NettedOwnerLotsV1(**data["books"][owner]) for owner in self._owners}
         self._transfers = [InternalLotTransferV1(**row) for row in data["transfers"]]
         self._outstanding = data["outstanding"]

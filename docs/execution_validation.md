@@ -212,3 +212,17 @@ fill policy, price path, capacity and clocks match. A fixed-fact ledger
 match establishes accounting for those fills. Execution claims depend on
 the order effects, realistic liquidity and clock evidence from the tested
 environment. [Nautilus backtesting](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
+## Shared portfolio and gap controls
+
+- Route overlapping linear targets through [one shared NET session](alpha_portfolio.md#shared-net-targets-across-instruments).
+  Test the same decision before and after a delayed funding receipt.
+  Compare allocated lots, signed fee counts, fixing ownership and physical
+  margin separately. A net flat wallet can still have opposite virtual lots.
+- When a gap crosses multiple eligible OCO limits at the opening quote,
+  the path after Open cannot order their first touch. Record priority and
+  run both admissible placements. With bids at 95 and 98 and Open at 92,
+  the earlier eligible sibling can change the filled size. A continuous
+  decline from 100 visits 98 first. Read `open_gap_priority` in V4/V5
+  assumptions and keep these [scenarios](../tests/q12116/test_limit_bracket_tick_walk.py)
+  distinct from an observed book.

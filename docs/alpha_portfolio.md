@@ -180,3 +180,86 @@ receipt wake after a maintenance order has finished. These rules preserve
 scope through an explicit caller checkpoint alongside the native stream.
 See the [execution validation checklist](execution_validation.md) for
 market, account and venue evidence requirements.
+
+## Shared NET targets across instruments
+
+Use `SharedNettingV1` when several signals can own the **same** linear
+instrument. It is a strategy on the existing native event endpoint. Use
+`alpha_portfolio()` for separate instrument mandates, grants and recalls.
+Keep one physical account. Never scale independent histories of fills to
+a common end-of-hour NAV.
+
+The example assumes an audited committed-risk request with two quote-settled
+linear symbols, one gross margin profile, a decision at 3 ns and quotes
+eligible after order arrival. Both symbols start flat. Use the actual native
+symbol numbers, timestamps and ticks of your request.
+
+```python
+from quantbt import QuantBTEndpoint
+from quantbt.alpha_portfolio import NettedMarketV1, NettedNavBatchV1, SharedNettingV1
+
+def simulate_shared(request):
+    def market(symbol, weights):
+        target = NettedNavBatchV1(
+            decision_at=3, expires_at=12, reference_ticks=1_000_000,
+            reference_received_at=2, maximum_age_ns=1, limit_ticks=1_000_000,
+            weights_bps=weights,
+        )
+        return NettedMarketV1(
+            symbol=symbol, opening=(("A", 0), ("B", 0)), opening_mark_ticks=1_000_000,
+            gross_lot_cap=250, batches=(target,),
+        )
+
+    actor = SharedNettingV1(financial_request=request, markets=(
+        market(0, (("A", 1000), ("B", -500))),
+        market(1, (("A", 500), ("B", 500))),
+    ))
+    result = QuantBTEndpoint.event_driven(
+        input_mode="strategy", profile="audit", backend="rust",
+        accounting_backend="native_currency_v1",
+    ).simulate(financial_request=request, strategy=actor, feedback_policy="SEQUENTIAL_FEEDBACK")
+    return result, actor, actor.financial_attribution(result)
+```
+
+[Executable request, fee and funding tests](../tests/q12116/test_shared_netting.py)
+exercise these targets. A batch names every owner on that instrument.
+Use `NettedTargetBatchV1` for fixed signed lots, including a flat target.
+Use `NettedNavBatchV1` for signed basis points of **delivered NAV**.
+The adapter reads one native valuation per required frontier, without
+exposing the actual account or its future events to a sizing callback.
+Sizing uses the decimal representation of that native float, then rational
+arithmetic and truncation toward zero. Divide the signed quote budget by
+reference price × quantity quantum × contract multiplier. Provide a
+reference whose receipt strictly precedes the decision and meets the age
+limit. The caller must prove the origin and availability of signal inputs.
+Missing or nonpositive NAV fails weighted sizing. Use fixed lots for
+explicit risk reduction. Expiry limits new child submissions. A submitted
+IOC follows the modeled transport latency and venue effect.
+
+At NAV 20,000 and price 100 with unit multiplier and lot size, A targets
+20 lots and B targets −10 on symbol 0. Ten lots cross internally at the
+declared reference. With seven external lots available, A owns 17 and B
+owns −10. Physical inventory is seven. Native fees apply only to those
+seven. Internal transfers change cost attribution without moving physical
+cash. Books expose gross mark PnL in tick-lots. Convert each symbol with
+its own price quantum, quantity quantum and multiplier before summing.
+Fees and funding use quote currency counts. Never add a physical realized
+cash attribution to virtual mark PnL a second time.
+
+Ascending symbol ID determines submission priority. Stable owner ID orders
+internal transfers and external fill allocation. The virtual gross limit
+is per symbol. The native ledger checks capacity and fees on the physical
+orders, including earlier commitments. A later symbol can be refused. There
+is no guarantee of all-or-none portfolio execution. Inspect `sizing_receipts`,
+`fill_allocations`, `accounts`, `internal_transfers`, native rejection rows
+and `outstanding_target_times`. A terminal partial IOC can leave a target
+gap. Replan at the next eligible slot. Reconcile the final audit before
+using these quantities as executed exposures.
+
+Use a fresh actor and the same financial request for each run. Restore only
+with its matching native checkpoint and caller state. The stronger cohort
+binding includes opening funds, fees, units, risk and request identity.
+Old caller packets without that binding require replay from the original
+inputs. The native checkpoint format is unchanged. This profile excludes
+independent scheduled order producers, hedge-mode offsets, shared resting
+GTC brackets, multiple settlement currencies and venue portfolio margin.

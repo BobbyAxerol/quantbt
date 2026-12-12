@@ -9,7 +9,7 @@ from ..core.financial_replay import FinancialReplayRequest, native_financial_mod
 from ..core.order_contingent import validate_modeled_bar_path_protection_feedback
 from ..core.order_execution import FEEDBACK_POLICIES, OrderExecutionCommand
 from .financial_replay_adapter import adapt_native_financial_result
-from ._financial_callback import dispatch_callback
+from ._financial_callback import RequestBoundOrders, dispatch_callback
 from ..optimization.work_capture import _safe_note
 
 def require_feedback_delivery(factory, policy):
@@ -34,6 +34,7 @@ class FinancialOrderContext:
     observations: Any
     _maximum: int
     _commands: list[OrderExecutionCommand] = field(default_factory=list, repr=False)
+    received_nav: float | None = field(default=None, kw_only=True)
     _information: Any = field(default=None, repr=False, kw_only=True)
 
     @property
@@ -137,9 +138,14 @@ def _feedback_execution(request, module, strategy, callback, component, command_
             information = None if information_view is None else information_view.bind_client(
                 received_at_ns=observation.received_at, decision_id=observation.decision_id,
                 event_id=observation.event_id)
-            context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback,
-                **({"_information": information} if information is not None else {}))
             try:
+                nav = None
+                if isinstance(strategy, RequestBoundOrders) and strategy.needs_received_nav(observation.received_at):
+                    if not committed_stream or feedback_policy != "SEQUENTIAL_FEEDBACK":
+                        raise ValueError("received NAV sizing requires sequential committed risk")
+                    nav = session.received_nav_at_pending_decision(observation.decision_id, observation.event_id)
+                context = FinancialOrderContext(observation, component.order_bundle.profile.maximum_commands_per_callback,
+                    _information=information, received_nav=nav)
                 returned = dispatch_callback(strategy, callback, context, work)
                 commands = context._finished_commands(returned)
                 if command_validator is not None:
@@ -240,6 +246,8 @@ def run_native_financial_orders(request, *, strategy, input_mode, report_level, 
         venue_metadata = {key: venue_binding.to_metadata()}
     from ..core.financial_execution_binding import prepare_financial_binding
     binding = prepare_financial_binding(request)
+    if isinstance(strategy, RequestBoundOrders):
+        strategy.claim_execution(binding, component)
     calls = 0
     from ..optimization.financial_work_capture import financial_execution_work
 

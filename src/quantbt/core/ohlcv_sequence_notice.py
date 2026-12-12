@@ -129,6 +129,10 @@ def sequence_assumptions(contract_id, *, path=None):
         joint_sequence_certified=contract_id in (V4,'event_lifecycle_v5_close_chronological', 'intrabar_bracket_chronological_v1','nautilus_candle_vertices_v1','nautilus_candle_liquidity_v2'),
         certification_scope='DECLARED_MODEL_ONLY', supports_limit_entry=limit_entry,
         individual_fill_ambiguity_is_joint_sequence_proof=False, pnl_bounds_established=False, summary=summary)
+    if contract_id in (V4, 'event_lifecycle_v5_close_chronological'):
+        result['open_gap_priority'] = 'MODELED_SAME_POINT_PRIORITY'
+        result['summary'] += (' At an opening gap, simultaneous executable OCO legs can depend on order priority.'
+                              ' Replay alternate priorities when the actual sequence is unknown.')
     if contract_id == 'close_target_v2':
         result['target_admission'] = 'sequential_symbol_order'
     return result

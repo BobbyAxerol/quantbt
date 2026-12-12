@@ -92530,3 +92530,18 @@ intrabar MDD. Q121/Data giữ cờ quan sát, OMA/MAC giữ phạm vi
 lifecycle và tài khoản, RI giữ clock báo cáo. Cleanup AUD-23
 tăng trống 433.770.496 byte, xác minh lại các manifest. Commit
 bàn giao chỉ thay guide và unified plan. CI/public vẫn tạm dừng.
+
+#### AUD-24–25 · Goal quantbt-backtest-execution-audit-round-5
+
+Từ fe68cdf, [phạm vi, owner, guide P0 và điều kiện nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-5--shared-account-và-dynamic-grid).
+Bobby duyệt kiểm sâu toàn bộ endpoint, sửa lỗi tái hiện được và dùng
+chung account cho alpha. MAC mở rộng actor, Q121/OMA kiểm native và
+lifecycle, RI kiểm bằng chứng. Ghi phản chứng, kiểm lại hai bản cài,
+debt theo claim và cleanup. CI/public vẫn tạm dừng.
+
+#### AUD-24 · PASS_LOCAL_SCOPED
+
+[Ma trận P0 và A01–A19, lỗi tái hiện, owner và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-24--tài-khoản-chung-và-các-ca-phản-chứng).
+Đạt 867 ca riêng sau sửa ba lỗi về phí, vốn khi restore và actor
+tái dùng. SharedNettingV1 giữ một ledger native cho nhiều mã NET.
+Cleanup tăng trống 49.008.640 byte. Chuyển AUD-25 theo cùng Goal.

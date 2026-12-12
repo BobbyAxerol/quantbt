@@ -1015,3 +1015,61 @@ tăng trống 433.770.496 byte. Sáu lần thu hồi ghi tổng biến động
 trống +2.458.615.808 byte và +44.275 inode tại các thời điểm đo.
 Giữ manifest, log, thất bại đầu, wheel và sdist. Cần cài lại
 khi chạy tiếp.
+
+## Vòng 5 · Shared account và Dynamic Grid
+
+Goal `quantbt-backtest-execution-audit-round-5` từ `fe68cdf`.
+Đọc [P0 causal](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md)
+và [P0 trust](../../../QUANTBT_P0_EXECUTION_TRUST_AUDIT_2026_12_11_VI.md),
+[Dynamic Grid](../../../alphas/quantbt-dynamic-grid-audit-20261211.zip)
+và [phân loại theo hợp đồng](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+Bản gốc giữ nguyên. Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07
+d05872d và MAC bcf5a33 không có commit mới ngoài HEAD trên adapter và
+alpha_portfolio. MAC sở hữu intent, attribution và snapshot. Q121/OMA
+giữ matcher, reservation, fee, gross margin và một ledger vật lý. RI đọc
+audit đã đóng. Giữ nguyên các mặc định, ưu tiên hợp đồng hiện có.
+
+* AUD-24 kiểm prefix, native NET nhiều alpha, cùng tick nhận terminal và
+  quyết định mới, đảo chiều, partial, funding, phí, margin, caller restore,
+  đồng thời nhiều mã và sizing từ NAV đã nhận. Mở rộng actor opt-in trên
+  event_driven cho linear quote. Đối chiếu ZIP A01–A19 với ngữ nghĩa
+  từng route. Exit cần phản chứng và hồi quy trên nguồn, truy được từng
+  khoản phân bổ về receipt và audit gốc hoặc từ chối có lý do.
+* AUD-25 chạy lại census trên hai bản cài cùng ELF, thêm ca về lệnh,
+  intrabar, BAR1M, portfolio và Dynamic Grid. Đối chiếu Nautilus trên book
+  chung, OKX và Binance theo đúng profile. Exit cần nguồn, artifact, roster,
+  JUnit, import, ledger và bản ghi giới hạn. CI và public giữ tạm dừng.
+
+Một worker primus-build, tối đa 3 CPU và 8 GiB RAM, 512 MiB cho AUD-24,
+1 GiB cho AUD-25. Dự phòng 5 GiB và 100.000 inode. Mỗi lane chỉ thu hồi
+scratch sau kiểm inactive, giữ cả log lỗi, manifest, artifact và bằng chứng.
+
+### AUD-24 · Tài khoản chung và các ca phản chứng
+
+[Biên nhận](../.maturin/backtest-execution-audit-r5/aud-24/review.json)
+· [Bảng băm đầu vào](../.maturin/backtest-execution-audit-r5/aud-24/receipts/bind.sha256)
+· [Hướng dẫn tích hợp](../docs/alpha_portfolio.md#shared-net-targets-across-instruments).
+Trên bản cài AUD-23, 305 ca nền đạt. Ba ca mới trước sửa tái hiện
+actor chấp nhận fee khác (NAV 19.998 thành 20.080), đổi vốn mở
+20.000 thành 1.000 khi restore caller, và tái dùng actor NET flat còn
+vị thế ảo. Chặn cả ba tại binding, caller và vòng đời strategy.
+Giữ các lỗi harness lúc thu thập ZIP, tick nguyên và so ULP trong log.
+Sau sửa đạt 867 tên riêng, gồm chạy ví dụ trong docs, 128 đường giá
+V4/V5, 16 kiểm gap, 24 so book NautilusTrader 1.230.0, 60 kiểm
+BAR1M sát touch. Cleanup tăng trống 49.008.640 byte.
+
+| Yêu cầu | Đường kiểm và giới hạn |
+|---|---|
+| S01–05, N01–03, X01, X04, X07 | SharedNettingV1 trên event_driven. Cùng một snapshot NAV từ native cho mọi mã cần sizing tại frontier. 20.000 ở t3, 19.996 ở t12 khi payment t10 nhận t22, 19.986 hoặc 20.006 ở t28. Hai mã, hai owner, multiplier 1/10, bước lot 1/0,5. Nội bộ chuyển 10, bên ngoài chỉ mua 7, attribution 17/−10. Cạnh tranh margin 250 chỉ nhận một lệnh cần 200. CapitalController kiểm 700 dùng, 200 pending, 80+20 hoặc 80+0, partial và cancel qua restore. |
+| A01–05, A11, A15, A17–19 | V4/V5 có đường giá, priority gap Open khai báo rõ trong report. V2 là đối chứng unordered. Stop-limit đã arm có thể chờ, GTD giữa bar bị từ chối, OCO nguyên tử tách khỏi hủy do client. |
+| A06–10, A12–13 | DOGE crossed placement, effect, reserve, G97, depth và TIF có kiểm riêng. V4 không chứng nhận reserve, liquidity hoặc ACK sàn. OKX newSz gồm đã khớp. Binance USDⓈ-M có thể hủy khi quantity sau sửa không vượt executedQty trên partial. [OKX](https://www.okx.com/docs-v5/en/) · [Binance](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order) · [Nautilus L2](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/). |
+| A14, A16, X02–03, X05–06, X08–10 | Giữ phạm vi [trust P0](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md). Replay accounting cần facts, producer phải giữ cờ observed và FINAL. A16 xóa provenance trước khi gọi engine. OHLC hợp lệ, volume 0 tự nó không chứng minh bar được đệm. Không dùng tape này cho claim execution. |
+
+Bảy hash thành viên ZIP đạt. Chạy nguyên 21 kết quả. 20 trùng tuyệt
+đối. A06 chỉ khác IM/MM ở một ULP, giữ đúng số thập phân 0,270993
+và 0,006774825. Đây là đối chiếu mô hình, gồm cả hạn chế đã biết.
+Alpha owner còn phải chứng minh tín hiệu và giá tham chiếu có thật tại
+cutoff. MAC giữ scope IOC tuyến tính cùng quote, chưa ghép nhiều
+bracket GTC khác chủ trên một mã. Dùng lại actor cũ cần replay caller
+từ request gốc. G5 tự khớp paper/live và H01/H02 đủ kỳ giữ điều kiện
+dữ liệu riêng. Không có yêu cầu gửi lệnh sàn.

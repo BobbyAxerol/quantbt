@@ -200,21 +200,43 @@ def _payments(pages, dispatch, moves, fees, source, *, account, instrument, open
     return tuple(allocations)
 
 
-def funding_and_closeout_attribution(request, result, *, account, instrument, opening, closing, fills, transfers):
+def validate_books(opening, opening_mark, closing, fills, transfers):
+    """Rebuild owner quantities and cost flows independently of mutable balances."""
+    held = dict(opening)
+    traded = {owner: -opening_mark * lots for owner, lots in opening.items()}
+    charged = dict.fromkeys(opening, 0)
+    for transfer in transfers:
+        held[transfer.seller] -= transfer.lots
+        held[transfer.buyer] += transfer.lots
+        value = transfer.lots * transfer.price_ticks
+        traded[transfer.seller] += value
+        traded[transfer.buyer] -= value
+    for fill in fills:
+        for owner, lots, fee in fill.portions:
+            held[owner] += lots
+            traded[owner] -= fill.price_ticks * lots
+            charged[owner] += fee
+    if any((book.trade_value_tick_lots, book.quote_fee_counts) != (traded[owner], charged[owner])
+           for owner, book in closing.items()):
+        raise OutcomeInvalid("virtual trade value or signed fees differ from the allocation history")
+    if held != {owner: row.lots for owner, row in closing.items()}:
+        raise OutcomeInvalid("virtual positions differ from the allocation history")
+    return held
+
+
+def funding_and_closeout_attribution(request, result, *, account, instrument, opening, closing, fills, transfers,
+                                     opening_mark, audit=None):
     """Read the ledger once. All resulting amounts are virtual attribution."""
-    identity, pages, clock = _audit(result, request)
+    identity, pages, clock = _audit(result, request) if audit is None else audit
     component = financial_component(request)
     source = () if component.carry_bundle is None else component.carry_bundle.events
     binding = next(row for row in component.order_bundle.instruments if row.instrument == instrument)
     dispatch, moves, fees, closeouts = _native_movements(pages, clock, fills, transfers, account=account,
         instrument=instrument, price_quantum=Fraction(binding.price_quantum))
-    held = dict(opening)
-    for _, _, _, lots in moves:
-        for owner, delta in lots:
-            held[owner] += delta
+    held = validate_books(opening, opening_mark, closing, fills, transfers)
     native_close = sum(row["lots"] for row in pages.rows("account.terminal_positions")
                        if (row["account"], row["instrument"]) == (account, instrument))
-    if held != {owner: row.lots for owner, row in closing.items()} or sum(held.values()) != native_close:
+    if sum(held.values()) != native_close:
         raise OutcomeInvalid("attributed terminal lots do not reconcile to the physical position")
     funding = _payments(pages, dispatch, moves, fees, source, account=account, instrument=instrument, opening=opening)
     return NettedRiskAttributionV1(identity, pages.identity, clock.identity, funding, tuple(closeouts))
