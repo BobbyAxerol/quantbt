@@ -3605,3 +3605,62 @@ Không còn lỗi tái hiện chưa xử lý trong ma trận. Giữ giới hạn
 IOC khi một lệnh giảm thủ công khớp trước, nhất là đảo chiều, hết quyền
 reduce-only và trùng depth. Q121 giữ quyền khớp và risk, OMA giữ
 lifecycle, RI kiểm báo cáo qua restore. Chờ duyệt riêng.
+
+### AUD-86–87 · Vòng 35 · Quyền giảm khi vị thế thay đổi
+
+Duyệt local từ `e7bb6f6`. Dùng source Git, ELF AUD-84 và fixture
+tổng hợp, không thay dữ liệu, default hoặc quyền venue. Giữ hợp đồng
+[delayed IOC](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+kiểm lại mandate khi đến và [kiểm execution](../docs/execution_validation.md).
+
+| Owner và route | Rủi ro | Oracle và exit |
+|---|---|---|
+| Q121 · event_driven orders, maintenance_place và admission | Thoát thủ công giữa dispatch và arrival, lệnh cũ sau khi flat hoặc đảo phía | Chỉ khớp theo vị thế và quyền thực, từ chối mandate đã đổi, đối chiếu cash, fee và realized |
+| OMA · matching IOC, FOK, GTC và reduce-only | Dùng chung depth hoặc đóng vượt quyền | Kiểm lượng còn lại tại từng fill, reserve và thứ tự, không chi hai lần |
+| RI và Q121 · NativeFinancialStreamSessionV2 | Mất hoặc ghi trùng báo cáo qua reconnect | So audit, số dư và cutoff trước/sau receipt với phiên liên tục |
+
+AUD-86 khóa ca mới trước sửa, sửa sai lệch tái hiện, kiểm lại và hồi quy.
+AUD-87 xác minh wheel trực tiếp và từ sdist trên cùng ELF, test riêng
+với native 0.4.5. Giữ 5 GiB và 100.000 inode, trần tăng thêm 8/2 GiB,
+một primus-build. Chỉ thu hồi scratch đã kiểm từng bước. Giữ artifact,
+JUnit, log lỗi và cleanup. Rollback AUD-85. Dừng CI và phát hành.
+
+#### AUD-86 · PASS_LOCAL_SCOPED · Quyền giảm và thời điểm có hiệu lực
+
+Nền `e7bb6f65c37897729d61af7c4d66e2a75fc6f167`, tree
+`296a005b5047a4fd7b6c7fb09ba64324db903564`. Q121 kiểm lại quyền IOC
+khi số lot còn lại, phía vị thế hoặc sức chịu lỗ thay đổi. Từ long 4 @100,
+mark 60, fixing 4 lot, funding −40, bán thủ công 2 @60. Tại t11 tài khoản
+riêng còn equity 16 so với MM 60, khớp thêm 1 @50, cash 45. Pool cộng
+96 + 10/3 và MM 30 của thành viên thứ hai, đủ margin, từ chối IOC cũ,
+cash của thành viên đầu là 96. Bán 3 để lại 1 lot khiến quyền 2 lot
+không còn hợp lệ ở cả hai profile. Bán 5 có thể đảo phía trên pool.
+Kiểm lại theo lượng thực khớp, kể cả FOK không khớp, IOC khớp thiếu.
+
+- [128 ca manual và ACK](../tests/q12116/test_manual_exit_before_maintenance.py).
+  Trong 40 ca ACK có thời điểm riêng, IOC đến t11, thoát t12, ACK có
+  hiệu lực t13, client nhận lần lượt t15 và t16. Không dùng trạng thái
+  đã gửi về client để quyết định vị thế thực. Đối chiếu số dư, fee,
+  PnL đã thực hiện, vị thế, thời điểm và audit trước/sau cold restore.
+- [108 ca depth](../tests/q12116/test_reduce_only_depth_reversal.py).
+  OMA đối chiếu hai phía, GTC, IOC, FOK đúng và vượt quyền, bảy lot
+  trên ba mức, lệnh sau quét phần còn lại. Tính lại giá từng fill,
+  phí mỗi mức, realized +2, tồn kho ngược 3 lot, NAV và reserve.
+- RI giữ [lần đầu lệch 88/196](../.maturin/backtest-execution-audit-r35/aud-86/receipts/baselineDraft.log).
+  [So tĩnh với feedback](../.maturin/backtest-execution-audit-r35/aud-86/receipts/diff-native34.log)
+  khác nhãn sự kiện nội bộ. [Hai stream](../.maturin/backtest-execution-audit-r35/aud-86/receipts/warm-native34.log)
+  trùng nguyên bản. Theo [hợp đồng feedback](../docs/upgrades/q121-16/RECORDED_FEEDBACK_CUSTODY_SOURCE_REPORT.md#L78),
+  chỉ ánh xạ song ánh ID sinh trong miền nội bộ ở causation và correlation
+  giữa hai cách chạy. Giữ nguyên ID ngoài và kiểm toàn bộ raw operations
+  giữa stream chạy liền và cold restore. Không sửa runtime.
+
+[Biên nhận](../.maturin/backtest-execution-audit-r35/aud-86/review.json)
+ghi 236/236 trên baseline sau hiệu chỉnh phép so, 4.537/4.537 source
+trên 81 module, gồm 4.301 hồi quy. Giữ 127 cảnh báo trên roster,
+control native 0.4.5 chạy riêng đạt 1/1. Ruff đạt. Kế thừa 1.266 ca
+Rust AUD-84 sau xác nhận hash và ELF. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-86/cleanup.json)
+tăng 67.584.000 byte trống. Chuyển AUD-87 kiểm đúng hai artifact AUD-85.
+Phạm vi chỉ bao gồm profile mô phỏng đã nêu. Hedge gross có latency
+submit dương bị chặn ở ingress trong [probe](../.maturin/backtest-execution-audit-r35/aud-86/receipts/same-native34.log).
+Q121/OMA cần hợp đồng quyền theo side và kiểm cả hai chân qua ACK
+trước khi mở profile này. Không suy ra thứ tự queue hay parity venue.

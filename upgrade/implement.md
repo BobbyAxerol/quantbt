@@ -93354,3 +93354,23 @@ riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-85/cleanup.json)
 tăng 435.982.336 byte trống. Giữ giới hạn AUD-84. Đề xuất vòng 35
 kiểm quyền giảm khi inventory đổi giữa dispatch và arrival. Chưa
 duyệt vòng mới. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-86–87 · Vòng 35 · Quyền giảm khi vị thế thay đổi
+
+Duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8687--vòng-35--quyền-giảm-khi-vị-thế-thay-đổi)
+từ AUD-85. [Overlap](../.maturin/backtest-execution-audit-r35/aud-86/receipts/overlap.txt)
+giữ nguyên nhánh song song. Q121 chốt quyền khi đến và ledger, OMA
+kiểm tranh chấp depth, RI xác minh receipt và restore. Chạy ca mới
+trước/sau, hồi quy và kiểm hai bản cài, ghi nợ theo owner. Budget
+8/2 GiB, giữ 5 GiB và 100.000 inode. Không CI hoặc phát hành.
+
+#### AUD-86 · PASS_LOCAL_SCOPED
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-86--pass_local_scoped--quyền-giảm-và-thời-điểm-có-hiệu-lực)
+và [kết quả](../.maturin/backtest-execution-audit-r35/aud-86/review.json).
+Trên `e7bb6f6`, 236 ca mới đạt, tổng 4.537 source và control native
+0.4.5 đạt riêng. Giữ lần đầu lệch 88 ca do so nhãn ID nội bộ giữa
+replay tĩnh và feedback. Hai stream giữ nguyên raw audit sau restore.
+Không đổi engine. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-86/cleanup.json)
+tăng 67.584.000 byte trống. AUD-87 cài lại artifact đã ghim, kiểm
+cùng roster. Nợ Q121/OMA về delayed hedge theo side giữ riêng.
