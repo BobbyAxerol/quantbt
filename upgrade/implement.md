@@ -93149,3 +93149,12 @@ AUD-69 trượt 294/444 ca mới, sau sửa 444/444 và 773 hồi quy đạt sau
 khi chạy lại 33 ca Q121-10. Thêm 18 restore, Rust 1.250 + 12, Clippy
 và Ruff đạt. Giữ lịch sử lỗi và tăng 681.574.400 byte trống. AUD-71
 được duyệt cùng vòng này, yêu cầu chạy trọn 1.217 ID mỗi bản cài.
+
+AUD-71 [PASS_LOCAL_SCOPED và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-71--hai-bản-cài-và-bàn-giao-vòng-28).
+Ứng viên 4b1257785e7cdd66c4ddee65cf50fd44136414da, tree
+e48a09898c0d07ff079ad59319ded34767845b6d. Hai bản cài đạt 1.217/1.217
+mỗi bản, cùng ID, trace, wheel và ELF. 10/51 method thực gọi, 18 workload
+đối chiếu registry. Cleanup tăng 408.674.304 byte trống. Không có lỗi
+mở trong ma trận. Lịch sử retry cần được giữ khi restore. G97 tổng hợp
+không chứng nhận paper/live. CI và phát hành vẫn dừng. Vòng 29 đề xuất
+đối chiếu correction qua nhiều revision và đảo vị thế, chờ Bobby duyệt.

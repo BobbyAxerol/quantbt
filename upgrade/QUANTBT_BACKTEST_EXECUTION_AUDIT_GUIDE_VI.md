@@ -3011,3 +3011,30 @@ observer phút dùng nhầm cho depth và oracle bỏ sót tiền giữ lệnh x
 ghi 1.250 Rust và 12 control đạt, Clippy đạt với cảnh báo kế thừa lint
 của manifest native, Ruff qua bốn tệp mới. [Cleanup](../.maturin/backtest-execution-audit-r28/aud-70/cleanup.json)
 tăng 681.574.400 byte trống, giữ 424 tệp. Cần cài lại để chạy tiếp.
+
+### AUD-71 · Hai bản cài và bàn giao vòng 28
+
+[Review hai bản cài](../.maturin/backtest-execution-audit-r28/aud-71/review.json)
+PASS_LOCAL_SCOPED trên 4b1257785e7cdd66c4ddee65cf50fd44136414da,
+tree e48a09898c0d07ff079ad59319ded34767845b6d. Wheel trực tiếp và
+wheel dựng từ sdist đều đạt 1.217/1.217 trong một lượt mỗi bản, gồm
+444 mới và 773 hồi quy. Trùng từng ID và trace gọi method, SHA-256 wheel
+8a1f3054ae329bf1077de31039f91f694589df67f59e6d4c9fdeeff3114e76b4.
+ELF 239f03b09d879de7cb21390ba0c180e4bd01d124b2ed37883c26f5c67bffe1f5.
+[RECORD và phạm vi](../.maturin/backtest-execution-audit-r28/aud-71/receipts/installed-records.json)
+đủ 901 core và 5 native mỗi bản. 897 tệp package khớp source.
+Roster gọi 10/51 method public, kiểm danh mục 18 workload. Không suy ra
+đã chạy toàn bộ 51 method. [Cleanup](../.maturin/backtest-execution-audit-r28/aud-71/cleanup.json)
+tăng 408.674.304 byte trống, giữ 40 tệp. Cần cài lại để chạy tiếp.
+
+Không còn lỗi tái hiện chưa xử lý trong ma trận. Quy tắc retry dựa trên
+lịch sử còn lưu của cùng phiên hoặc checkpoint tương thích. Phiên độc lập
+không tự biết lệnh của phiên trước. G97 dùng book tổng hợp. OMA và TS
+vẫn cần trace venue nếu yêu cầu đối chứng tự khớp paper/live. Không
+chạy CI, push hay phát hành.
+
+Đề xuất vòng 29 cho Q121, OMA và RI kiểm correction nhiều revision với
+partial fill trước và sau amend, hủy phần dư rồi đảo vị thế. Kiểm từng
+member so với report tổng hợp, phí hoàn lại, giá vốn, PnL, reserve và
+số dư client qua từng lần khôi phục. Dùng oracle tái dựng từ posting
+độc lập, đổi thứ tự nhận và thử gửi lại sau correction. Chờ duyệt.
