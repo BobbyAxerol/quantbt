@@ -2550,3 +2550,22 @@ Giới hạn còn lại theo profile. V4/V5 bảo vệ inventory NET theo
 chủ và mã. BAR1M kiểm checkpoint quanh seal và receipt, không chèn
 lệnh vào giữa các bước nguyên tử. Không suy ra ACK mạng thật, thứ
 tự giá trong nến, công thức venue, BB đủ kỳ hoặc parity paper/live.
+
+### AUD-59 · Hai bản cài vòng 22
+
+**PASS_LOCAL_SCOPED** trên `b2a2e2999cea2b07c4fbe757310a6abd938b1b3a`,
+tree `9f40098341379709aecd960bf77e2b3a6ba5d16f`. Dựng offline từ
+git archive trên CPython 3.12. [Hai wheel core](../.maturin/backtest-execution-audit-r22/aud-59/receipts/artifacts.sha256)
+trực tiếp và qua sdist giống từng byte, SHA-256 bắt đầu 033411e0f672,
+cùng native ELF 21a1118eb50a. Đã kiểm đường dẫn import tại từng nơi cài.
+
+- [Mỗi bản cài](../.maturin/backtest-execution-audit-r22/aud-59/review.json)
+  đạt 556 ca mới và 1.058 hồi quy. Thêm 96 phép kiểm đúng Open và
+  8 phép kiểm snapshot riêng. Cùng sáu cảnh báo từ DCA retired.
+- [Kiểm RECORD](../.maturin/backtest-execution-audit-r22/aud-59/receipts/installed-records.json)
+  cho 901 mục core và 5 native mỗi vai trò. 897 tệp package trùng
+  source. Trùng ID ca và trace lời gọi. Kiểm khai báo 51 method,
+  18 workload. Roster thực gọi 13 method công khai.
+- [Cleanup](../.maturin/backtest-execution-audit-r22/aud-59/cleanup.json)
+  tăng 412.983.296 byte trống, giữ 42 tệp. Cần cài lại để chạy tiếp.
+  Giữ các giới hạn AUD-58. CI và phát hành vẫn tạm dừng.

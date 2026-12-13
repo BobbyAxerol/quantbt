@@ -92977,3 +92977,12 @@ sau khi 26 ca hồi quy báo lỗi provenance. [Source đạt 1.614/1.614](../.m
 [Cleanup](../.maturin/backtest-execution-audit-r22/aud-58/cleanup.json)
 tăng 685.801.472 byte trống. AUD-59 dựng lại hai bản cài với ELF
 21a1118eb50a. Giới hạn ACK, giá nội nến, BB và venue theo guide.
+
+**AUD-59 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 22](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-59--hai-bản-cài-vòng-22)
+trên `b2a2e2999cea2b07c4fbe757310a6abd938b1b3a`, tree
+`9f40098341379709aecd960bf77e2b3a6ba5d16f`. Hai wheel trùng byte
+với cùng ELF. [Đạt 1.614 ca và 104 phép kiểm riêng mỗi vai trò](../.maturin/backtest-execution-audit-r22/aud-59/review.json).
+13 method thực gọi, 897 tệp package trùng source.
+[Cleanup](../.maturin/backtest-execution-audit-r22/aud-59/cleanup.json)
+tăng 412.983.296 byte trống. Giới hạn theo AUD-58. CI và phát hành
+vẫn tạm dừng.
