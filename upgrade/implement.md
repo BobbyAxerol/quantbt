@@ -92950,3 +92950,12 @@ sau khi đối chiếu 20 kỳ vọng cũ về reserve, chạy lại module 90/9
 Rust 1.249 và 12 đối chứng, 0.4.5 riêng. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-56/cleanup.json)
 tăng 683.282.432 byte trống. AUD-57 kiểm lại toàn bộ roster trên
 hai bản cài. Giữ giới hạn parity và dữ liệu theo guide.
+
+**AUD-57 PASS_LOCAL_SCOPED.** [Nghiệm thu vòng 21](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-57--hai-bản-cài-vòng-21)
+trên `17b1de2a0b8a5dfdbcd08348e8090b49068103f4`, tree
+`453a720efe69c5485bc4cef2986954aa63be3499`. Hai wheel core b477733
+cùng ELF 946ea3420d60 đạt [1.868/1.868 mỗi vai trò](../.maturin/backtest-execution-audit-r21/aud-57/review.json).
+13 method thực gọi, trùng trace và hai tệp kịch bản. Giữ biên nhận
+sửa bước tổng hợp JUnit. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-57/cleanup.json)
+tăng 98.680.832 byte trống. Giới hạn theo AUD-56. CI và phát hành
+vẫn tạm dừng. Vòng mới cần duyệt riêng.

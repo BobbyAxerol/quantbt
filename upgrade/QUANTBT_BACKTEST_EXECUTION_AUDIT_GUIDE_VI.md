@@ -2438,3 +2438,32 @@ lượng lệnh. Giữ nguyên kỳ vọng fill, cash và NAV của 20 hàng.
 và 12 đối chứng riêng đạt. Clippy còn cảnh báo kế thừa lints ở
 manifest native. Ruff đạt. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-56/cleanup.json)
 giữ 400 file, tăng 683.282.432 byte trống và 1.893 inode.
+
+### AUD-57 · Hai bản cài vòng 21
+
+**PASS_LOCAL_SCOPED** trên `17b1de2a0b8a5dfdbcd08348e8090b49068103f4`,
+tree `453a720efe69c5485bc4cef2986954aa63be3499`. So đầu vào core
+với b477733 rồi dùng lại [artifact](../.maturin/backtest-execution-audit-r21/aud-57/receipts/artifacts.sha256)
+core 1.4.0 của AUD-49. Hai wheel cùng hash 55c915fe54c9…,
+native 0.4.6 mới từ AUD-56 dựng offline ở dev profile, wheel
+1b512fd67a87…, ELF 946ea3420d60….
+
+[Wheel trực tiếp](../.maturin/backtest-execution-audit-r21/aud-57/receipts/direct.xml)
+và [wheel dựng từ sdist](../.maturin/backtest-execution-audit-r21/aud-57/receipts/rebuilt.xml)
+đạt 1.868/1.868 mỗi vai trò trong một lượt đầy đủ, gồm 504 mới,
+1.364 hồi quy. Ca bắt buộc ELF 0.4.5 đã chạy riêng ở AUD-56.
+[Đối chiếu](../.maturin/backtest-execution-audit-r21/aud-57/review.json)
+kiểm từng ID với source, trace gọi hàm giữa hai bản cài, hai tệp
+kịch bản BAR1M trùng byte với source. [RECORD và danh sách gọi](../.maturin/backtest-execution-audit-r21/aud-57/receipts/installed-records.json)
+gồm 901 tệp core và 5 tệp native từng vai trò, 897 file package
+khớp source. Thực gọi 13 method QuantBTEndpoint trong danh mục
+51 method. 18 workload được kiểm theo registry.
+
+Bộ tổng hợp đầu yêu cầu thuộc tính depth_ledger cả trong JUnit
+riêng của module 90 ca. Giữ [lỗi kiểm tra](../.maturin/backtest-execution-audit-r21/aud-57/receipts/first-review.log)
+và các XML gốc. [Bộ đối chiếu](../.maturin/backtest-execution-audit-r21/aud-57/verify-joined.py)
+kiểm riêng 90 ID, vẫn buộc đối chiếu depth_ledger ở ba lượt đầy đủ.
+[Cleanup](../.maturin/backtest-execution-audit-r21/aud-57/cleanup.json)
+giữ 41 file, tăng 98.680.832 byte trống và 2.056 inode. Lần sau
+phải cài mới. Không còn lỗi tái hiện chưa xử lý trong tập này.
+Giữ giới hạn của AUD-56, CI và phát hành tạm dừng.
