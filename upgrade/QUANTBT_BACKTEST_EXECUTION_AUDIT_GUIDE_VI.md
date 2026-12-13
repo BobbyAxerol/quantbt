@@ -2782,3 +2782,20 @@ giữ log, artifact và bằng chứng. CI và phát hành vẫn tạm dừng.
   [Cleanup](../.maturin/backtest-execution-audit-r25/aud-64/cleanup.json)
   tăng 683.646.976 byte trống, giữ 377 tệp. PASS_LOCAL_SCOPED.
   Kiểm theo hợp đồng mô phỏng, chưa chứng nhận parity sàn.
+
+### AUD-65 · Hai bản cài offline
+
+- [Nghiệm thu](../.maturin/backtest-execution-audit-r25/aud-65/review.json)
+  trên commit 19c758a29c9b68e1f3db782b54dc0efba8fc2ca3, tree
+  0a1b279d8151cc7083768acbf3fffcdc95becb96. Wheel trực tiếp và
+  dựng lại từ sdist giống từng byte (f20b8b3f6f56). Cùng ELF
+  ffe2d0b391f0, native dev build, CPython 3.12. Mỗi vai trò đạt
+  1.850/1.850. ID ca kiểm khớp source, trace gọi method giữa hai
+  vai trò trùng nhau. Không đo hiệu năng.
+- [Đối chiếu cài đặt](../.maturin/backtest-execution-audit-r25/aud-65/receipts/installed-records.json)
+  kiểm RECORD 901 tệp core và 5 native, 897 tệp package khớp
+  source. Danh mục 51 method, 18 workload. Có 11 method
+  QuantBTEndpoint thực gọi trong roster. Phạm vi theo AUD-64.
+- [Cleanup](../.maturin/backtest-execution-audit-r25/aud-65/cleanup.json)
+  tăng 412.995.584 byte trống, giữ 40 tệp. Cài lại khi chạy tiếp.
+  PASS_LOCAL_SCOPED. CI, push và phát hành vẫn tạm dừng.

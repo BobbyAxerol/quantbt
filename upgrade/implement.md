@@ -93067,3 +93067,11 @@ cập nhật [cách dùng](../docs/conditional_execution.md#changing-a-protected
 Đạt 1.850/1.850 source cùng ELF ffe2d0b391f0, 1.250+12 Rust,
 Clippy và Ruff phạm vi mới. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-64/cleanup.json)
 tăng 683.646.976 byte trống. Giới hạn và oracle ghi ở [AUD-64](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-64--quyền-giữ-lệnh-khi-qua-0).
+
+AUD-65 PASS_LOCAL_SCOPED. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-65--hai-bản-cài-offline).
+Nguồn 19c758a29c9b68e1f3db782b54dc0efba8fc2ca3, tree
+0a1b279d8151cc7083768acbf3fffcdc95becb96. [Hai bản cài](../.maturin/backtest-execution-audit-r25/aud-65/review.json)
+đạt 1.850/1.850 mỗi vai trò, trùng wheel, ELF, ID và trace.
+897 tệp package khớp source, 11 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-65/cleanup.json)
+tăng 412.995.584 byte trống. Không còn lỗi đã tái hiện chưa xử lý
+trong ma trận này. Giữ giới hạn AUD-64 và tạm dừng CI, phát hành.
