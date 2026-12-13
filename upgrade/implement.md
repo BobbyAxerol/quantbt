@@ -93048,3 +93048,22 @@ khớp source, 12 method thực gọi trong 51 method đã kiểm khai báo.
 [Cleanup](../.maturin/backtest-execution-audit-r24/aud-63/cleanup.json)
 tăng 412.078.080 byte trống. Không còn sai lệch đã tái hiện chưa
 xử lý trong ma trận. Giữ giới hạn AUD-62. CI và phát hành tạm dừng.
+
+#### AUD-64–65 · Vòng hai mươi lăm
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-25--đổi-quyết-định-khi-lệnh-còn-chờ).
+Bobby duyệt từ 8f1a40f sạch. Q121 95d4679, RI 3000958, OMA 26aaa56
+và NEXT d05872d trong lineage. MAC bcf5a33 từ c4e5169c chỉ giao
+plan. Giữ thay đổi riêng của Q121 gốc. Q121 sở hữu matching,
+restore và ledger, OMA kiểm bảo vệ và margin, MAC đối chiếu alpha
+và target, RI đọc sau receipt. AUD-64 kiểm và sửa, AUD-65 nghiệm
+thu installed và dọn scratch. CI, push và phát hành tạm dừng.
+
+AUD-64 PASS_LOCAL_SCOPED. [Biên nhận](../.maturin/backtest-execution-audit-r25/aud-64/review.json)
+và [phân loại](../.maturin/backtest-execution-audit-r25/aud-64/receipts/failure_classes.json).
+Một lỗi kết thúc chu kỳ khi fill qua đúng 0 gây 72 sai lệch trên 588
+ca mới. Sửa ở owner Python/Rust cho nhóm đảo chiều riêng GTC/GTD,
+cập nhật [cách dùng](../docs/conditional_execution.md#changing-a-protected-target-during-a-partial-fill).
+Đạt 1.850/1.850 source cùng ELF ffe2d0b391f0, 1.250+12 Rust,
+Clippy và Ruff phạm vi mới. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-64/cleanup.json)
+tăng 683.646.976 byte trống. Giới hạn và oracle ghi ở [AUD-64](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-64--quyền-giữ-lệnh-khi-qua-0).

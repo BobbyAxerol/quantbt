@@ -3,7 +3,7 @@ from ..core.price_offset import offset_price
 from dataclasses import dataclass,field,replace
 import math
 from ..core.orders import OrderAction
-from ..core.schema import OrderSide,OrderType
+from ..core.schema import OrderSide,OrderType,TimeInForce
 from ..core.event import ORDER_STATUS_CANCELED,ORDER_STATUS_FILLED
 
 REJECT_OWNED_PROTECTION=12
@@ -68,7 +68,7 @@ def after_fill(owner,bar,state):
         if lease is not None and (state.command.order_type is OrderType.STOP_MARKET
                                  or not lease.policy.refill_after_partial_tp):
             entries_stop(owner,bar,state)
-    synchronize(owner,bar)
+    synchronize(owner,bar,filled=state)
 
 
 def ready_to_fill(owner,state):
@@ -125,7 +125,24 @@ def amend_policy(owner,bar,command):
     return True
 
 
-def synchronize(owner,bar):
+def _continuing_reversal(owner, identity, lease, filled):
+    """Only the fill that closed this book can carry its own new group."""
+    if filled is None or not lease.policy.allow_reversal or lease.closing:
+        return None
+    c = filled.command
+    if (key(c) != identity or c.owned_protection is None or c.reduce_only
+            or c.tif not in (TimeInForce.GTC, TimeInForce.GTD)
+            or not owner._is_pending(filled) or filled.working_qty <= 0
+            or c.side.sign == lease.sign or len(lease.groups) < 2):
+        return None
+    children = [s.command for s in owner.pending if owner._is_pending(s)
+                and managed(s) and key(s.command) == identity and s.command.group_id == c.group_id]
+    if len(children) != 2 or any(child.parent_order_id != c.order_id for child in children):
+        return None
+    return c
+
+
+def synchronize(owner,bar,*,filled=None):
     """Actual inventory is the only quantity/basis authority, never a ladder."""
     groups=_groups(owner)
     if not groups:return
@@ -144,14 +161,39 @@ def synchronize(owner,bar):
         quantity=owner.strategy_inventory.quantity(strategy,column)
         if quantity==0:
             if lease.entered:
+                new = _continuing_reversal(owner, identity, lease, filled)
                 for state in tuple(owner.pending):
-                    if key(state.command)==identity and owner._is_pending(state):
-                        if state.command.group_id is not None:lease.groups.add(state.command.group_id)
-                        owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,state.command)
+                    c = state.command
+                    if key(c) != identity or not owner._is_pending(state):
+                        continue
+                    if new is not None:
+                        if state is filled:
+                            continue
+                        if managed(state) and c.parent_order_id == new.order_id:
+                            # No inventory to protect until the next execution.
+                            state.active = False
+                            state.policy_disabled = True
+                            owner._active_snapshot_dirty = True
+                            continue
+                    if c.group_id is not None:
+                        lease.groups.add(c.group_id)
+                    owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,c)
+                if new is not None:
+                    lease.groups.discard(new.group_id)
                 owner.closed_order_groups.update((symbol,strategy,group) for group in lease.groups)
-                del groups[identity]
-            elif not any(key(s.command)==identity and owner._is_pending(s) and not s.command.reduce_only for s in owner.pending):
-                del groups[identity]
+                if new is None:
+                    del groups[identity]
+                else:
+                    lease.groups = {new.group_id}
+                    lease.entered = False
+                    lease.sign = new.side.sign
+            else:
+                for state in tuple(owner.pending):
+                    if (key(state.command) == identity and managed(state) and state.policy_disabled
+                            and owner._is_pending(state) and owner._lookup_pending(state.command.parent_order_id) is None):
+                        owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,state.command)
+                if not any(key(s.command)==identity and owner._is_pending(s) and not s.command.reduce_only for s in owner.pending):
+                    del groups[identity]
             continue
         sign=1 if quantity>0 else -1;lease.entered=True
         if sign!=lease.sign:

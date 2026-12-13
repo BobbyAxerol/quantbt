@@ -2730,3 +2730,55 @@ binary64. AUD-63 cần cùng roster trên hai bản cài.
 - [Cleanup](../.maturin/backtest-execution-audit-r24/aud-63/cleanup.json)
   tăng 412.078.080 byte trống, giữ 45 tệp. Cần cài lại để chạy tiếp.
   PASS_LOCAL_SCOPED. Giữ giới hạn AUD-62. CI và phát hành tạm dừng.
+
+## Vòng 25 · Đổi quyết định khi lệnh còn chờ
+
+Bobby duyệt từ 8f1a40f. AUD-64 kiểm cancel/replace sau partial,
+đảo chiều lúc SL đã kích hoạt, amend sát margin, DCA sau TP partial,
+nhiều alpha đổi target và checkpoint giữa các quyết định. Theo
+[hợp đồng quản lý vị thế](../docs/upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md)
+và [clock, capacity](../docs/ohlcv_execution.md). Dựng lại lượng,
+giá, phí, tồn kho, reserve và cash theo từng profile. Kiểm ca mới
+trên bản cài vòng 24, sửa sai lệch ở owner, chạy lại hồi quy.
+AUD-65 nghiệm thu hai bản cài offline cùng roster, ELF, import,
+trace và RECORD. Dùng lại artifact khi đầu vào trùng hash. Mỗi
+phase một worker primus-build, 3 CPU, 8 GiB RAM, tăng đĩa tối đa
+8 và 2 GiB tương ứng. Giữ 5 GiB và 100.000 inode. Chỉ dọn scratch
+đã kiểm kê từng phase trong .maturin/backtest-execution-audit-r25,
+giữ log, artifact và bằng chứng. CI và phát hành vẫn tạm dừng.
+
+### AUD-64 · Quyền giữ lệnh khi qua 0
+
+- Baseline 8f1a40f, core và ELF cài từ AUD-63. [Probe không phí](../.maturin/backtest-execution-audit-r25/aud-64/receipts/rev.log)
+  cho thấy bán 8 từ Long 5 tại 100, mark cuối 97. Bán được đúng 5
+  ở lượt đầu làm mất 3 lot còn lại, NAV 1.000 thay vì 1.009. Bán
+  được 2 hoặc 8 đi đúng. Đây là một lỗi ở bước kết thúc chu kỳ.
+- [588 ca mới trên bản cũ](../.maturin/backtest-execution-audit-r25/aud-64/receipts/baseline.xml)
+  có 72 sai lệch, 36 mỗi backend. Mất fill 48, hủy sớm thay vì
+  hết hạn 16, từ chối hủy 8. Đã giữ log thăm dò flat0. Oracle đầu
+  hiểu sai 16 ca V5 vì SL đứng từ trước có thể kết thúc tại Open
+  trước khi nhận quyết định mới tại Close. Đã sửa oracle và đo
+  lại baseline. Không cộng số lỗi của các lần thăm dò.
+- [Đảo chiều](../tests/q12116/test_target_flat_bridge.py) có 208 ca.
+  Python và Rust giữ đúng parent còn chờ của nhóm mới có hai chân
+  bảo vệ riêng, cho phép đảo chiều và TIF GTC/GTD. Đóng nhóm cũ,
+  tắt bảo vệ khi flat, định giá lại khi có fill mới. Giữ quyền
+  cancel, hết hạn, đổi target. IOC, cùng nhóm và SL đang đóng
+  vẫn theo giới hạn cũ. [Hướng dẫn](../docs/conditional_execution.md#changing-a-protected-target-during-a-partial-fill).
+- [224 ca partial](../tests/q12116/test_partial_decision_accounting.py)
+  đổi quyết định sau TP/SL, DCA chờ sẵn và đặt sau, bật/tắt refill,
+  hủy, thay lệnh và FOK thiếu sức khớp. Tính phí 1/256 theo từng
+  fill và dựng NAV từ lượng có dấu, giá, mark và vốn ban đầu.
+- [156 ca cạnh tranh](../tests/q12116/test_owner_decision_frontier.py)
+  gồm 96 ca hai owner đổi target và 60 ca amend trong margin gross.
+  IM 20 mỗi lot, tăng tổng lên 10 lot cần 200. Vốn 199 giữ lệnh
+  và ưu tiên cũ. 200/201 nhận tăng lượng và xếp sau peer. Kiểm
+  quyền tại receipt +3, số dư và cold restore ở mười điểm cắt.
+  Kiểm sức chứa qua quyết định, thứ tự fill và số dư cuối.
+  Không suy ra mọi số dư reserve trung gian hay mọi mô hình margin.
+- [Kết quả source](../.maturin/backtest-execution-audit-r25/aud-64/review.json)
+  588 mới và 1.262 hồi quy đạt, Rust 1.250 và 12 đối chứng riêng,
+  Ruff ba tệp mới và Clippy đạt với cảnh báo manifest native có sẵn.
+  [Cleanup](../.maturin/backtest-execution-audit-r25/aud-64/cleanup.json)
+  tăng 683.646.976 byte trống, giữ 377 tệp. PASS_LOCAL_SCOPED.
+  Kiểm theo hợp đồng mô phỏng, chưa chứng nhận parity sàn.

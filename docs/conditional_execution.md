@@ -6,6 +6,25 @@ Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-ex
 Examples using these profiles are historical compatibility examples.
 
 
+## Changing a protected target during a partial fill
+
+For chronological V4/V5 with `OwnedProtectionV2`, use a fresh group ID
+for a new cycle and set `allow_reversal=True` explicitly for reversals.
+Use the actual per-strategy inventory to size the remaining change.
+For example, moving from +5 to −3 requires selling 8. If only 5 execute,
+the old protection ends at zero. The reversing GTC or unexpired GTD
+order retains 3 lots when it has its own group and both bracket legs.
+The legs stay inactive while flat. After the next fill, protection uses
+the new quantity and cost basis. A cancel, expiry or superseding target
+can still retire those leaves. IOC cannot carry them forward.
+
+A partial stop exit locks out new exposure while it is closing. A partial
+take profit also blocks additions unless the policy explicitly enables
+`refill_after_partial_tp`. On V5 a standing stop can finish at Open before
+a fresh decision enters at Close. Do not interpret a zero inventory sample
+as either an order cancellation or permission to repeat an 8-lot sale.
+Check the [fill, fee and lifecycle examples](../tests/q12116/test_target_flat_bridge.py).
+
 ## Minute risk and scheduled entries
 
 * Use [chronological candles](ohlcv_execution.md) for modeled order

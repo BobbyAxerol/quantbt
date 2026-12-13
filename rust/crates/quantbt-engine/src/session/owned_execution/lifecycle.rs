@@ -498,9 +498,53 @@ impl FullSession {
         Ok(canceled)
     }
 
+    fn continuing_reversal(
+        &self,
+        lease: &OwnedCycleV1,
+        filled: Option<&OrderState>,
+    ) -> Option<OrderState> {
+        let fill = filled?;
+        if !lease.policy.allow_reversal
+            || lease.closing
+            || lease.groups.len() < 2
+            || !self.owned_same(fill, lease.owner, lease.symbol)
+            || fill.reduce_only()
+            || fill.side == lease.sign
+            || !matches!(i64::from(fill.tif), TIF_GTC | TIF_GTD)
+            || self.owned_meta(fill.command_index)?.protection.is_none()
+        {
+            return None;
+        }
+        let live = self.orders.get(self.find_pending(fill.order_id)?)?;
+        if live.qty <= 0.0 || live.command_index != fill.command_index {
+            return None;
+        }
+        let mut legs = 0;
+        for (_, child) in self.owned_live() {
+            if child.group_id == fill.group_id
+                && self.owned_same(&child, lease.owner, lease.symbol)
+                && self.owned_managed(&child)
+            {
+                if child.parent_id != fill.order_id {
+                    return None;
+                }
+                legs += 1;
+            }
+        }
+        (legs == 2).then_some(*live)
+    }
+
     pub(in crate::session) fn owned_synchronize(
         &mut self,
         sink: &mut DetailSink<'_>,
+    ) -> Result<i64, String> {
+        self.owned_sync_after(sink, None)
+    }
+
+    fn owned_sync_after(
+        &mut self,
+        sink: &mut DetailSink<'_>,
+        filled: Option<&OrderState>,
     ) -> Result<i64, String> {
         if self.owned_execution.is_none() {
             return Ok(0);
@@ -536,8 +580,24 @@ impl FullSession {
                 .quantity(lease.owner, lease.symbol);
             if quantity == 0.0 {
                 if lease.entered {
+                    // A partial reversal can close the old book exactly.
+                    // Preserve only that live parent and its own two legs.
+                    let next = self.continuing_reversal(&lease, filled);
                     for (handle, order) in self.owned_live() {
                         if self.owned_same(&order, lease.owner, lease.symbol) {
+                            if let Some(parent) = next {
+                                if order.order_id == parent.order_id {
+                                    continue;
+                                }
+                                if order.parent_id == parent.order_id && self.owned_managed(&order)
+                                {
+                                    let child = self.orders.get_mut(handle).unwrap();
+                                    child.active = false;
+                                    child.policy_disabled = true;
+                                    self.lifecycle_indexes.set_activation(handle, false, false);
+                                    continue;
+                                }
+                            }
                             if !lease.groups.contains(&order.group_id) {
                                 lease.groups.push(order.group_id);
                             }
@@ -546,21 +606,42 @@ impl FullSession {
                     }
                     let state = self.owned_execution.as_mut().unwrap();
                     for group in &lease.groups {
+                        if next.is_some_and(|parent| parent.group_id == *group) {
+                            continue;
+                        }
                         state.close_group(lease.symbol, lease.owner, *group)?;
                     }
                     state
                         .cycles
                         .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
-                } else if !self
-                    .owned_live()
-                    .iter()
-                    .any(|(_, o)| self.owned_same(o, lease.owner, lease.symbol) && !o.reduce_only())
-                {
-                    self.owned_execution
-                        .as_mut()
-                        .unwrap()
-                        .cycles
-                        .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
+                    if let Some(parent) = next {
+                        lease.groups = vec![parent.group_id];
+                        lease.entered = false;
+                        lease.sign = parent.side;
+                        state.cycles.push(lease);
+                    }
+                } else {
+                    let mut pending = false;
+                    for (handle, order) in self.owned_live() {
+                        if !self.owned_same(&order, lease.owner, lease.symbol) {
+                            continue;
+                        }
+                        if !order.reduce_only() {
+                            pending = true;
+                        } else if order.policy_disabled
+                            && self.owned_managed(&order)
+                            && self.find_pending(order.parent_id).is_none()
+                        {
+                            canceled += self.owned_cancel_handle(handle, sink)?;
+                        }
+                    }
+                    if !pending {
+                        self.owned_execution
+                            .as_mut()
+                            .unwrap()
+                            .cycles
+                            .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
+                    }
                 }
                 continue;
             }
@@ -721,7 +802,7 @@ impl FullSession {
                 )?;
             }
         }
-        canceled += self.owned_synchronize(sink)?;
+        canceled += self.owned_sync_after(sink, Some(order))?;
         Ok(canceled)
     }
 
