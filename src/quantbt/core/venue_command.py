@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
-from dataclasses import fields
+from dataclasses import dataclass, fields
 from decimal import Decimal
 from functools import cached_property
 
 import pandas as pd
 
-from ..contracts._shared import content_digest
+from ..contracts._shared import ContractError, content_digest
+from ..contracts.numeric import DecimalQuantumV1
 from .constraints import _instrument_map
+from .orders import OrderAction
 from .schema import MarginMode, OmsMode
 
 MAPPING = "venue_execution_mapping_v1"
@@ -51,6 +53,36 @@ def calendar_digest(index, chronology):
                                opening_ns=list(map(int, chronology.opening_ns))))
 
 
+@dataclass(frozen=True, slots=True)
+class _RevisionGrid:
+    symbol: str
+    price: DecimalQuantumV1
+    quantity: DecimalQuantumV1
+    minimum_lots: int
+    valid_until_ns: int | None
+
+    @classmethod
+    def from_placement(cls, cmd):
+        binding = cmd.metadata[BINDING]
+        return cls(cmd.symbol, DecimalQuantumV1(binding["price_quantum"]),
+                   DecimalQuantumV1(binding["quantity_quantum"]), binding["minimum_lots"],
+                   binding.get("valid_until_ns"))
+
+    def validate(self, cmd):
+        from ..contracts.legacy_validation import _grid_value
+
+        if cmd.symbol is not None and cmd.symbol != self.symbol:
+            raise ValueError("venue revision cannot change the target instrument")
+        for field in ("price", "trigger_price"):
+            value = getattr(cmd, field)
+            if value is not None:
+                _grid_value(self.price, value, "venue revision " + field)
+        if cmd.qty is not None:
+            quantity = _grid_value(self.quantity, cmd.qty, "venue revision qty")
+            if quantity < self.quantity.amount(self.minimum_lots):
+                raise ContractError("MIN_QTY", "venue revision qty", "below the instrument minimum")
+
+
 class VenueExecutionCheck:
     """Validate only mapped commands. Cache the calendar once per run."""
 
@@ -65,6 +97,7 @@ class VenueExecutionCheck:
         self.constraints = constraints
         self.ticks = ticks
         self.instruments = instruments
+        self._grids: dict[str, _RevisionGrid] = {}
 
     @cached_property
     def calendar(self):
@@ -79,9 +112,32 @@ class VenueExecutionCheck:
         return _instrument_map(self.instruments)
 
     def validate(self, commands, *, effective_bar=None):
+        revisions = []
         for cmd in commands:
             if bound(cmd):
                 self._validate(cmd, effective_bar)
+                revisions.append(cmd)
+            elif cmd.action in (OrderAction.AMEND, OrderAction.REPLACE):
+                revisions.append(cmd)
+        if effective_bar is None and any(cmd.venue_digest is not None for cmd in revisions):
+            # Static input may arrive out of order. Keep equal-time source order.
+            self.validate_revisions(sorted(revisions, key=lambda cmd: pd.Timestamp(cmd.timestamp).value))
+
+    def validate_revisions(self, commands):
+        """Retain only the immutable grid, never working lots or fill state."""
+        for cmd in commands:
+            if cmd.venue_digest is not None and cmd.order_id:
+                self._grids[cmd.order_id] = _RevisionGrid.from_placement(cmd)
+            elif cmd.action in (OrderAction.AMEND, OrderAction.REPLACE):
+                grid = self._grids.get(cmd.target_order_id)
+                if grid is not None:
+                    if grid.valid_until_ns is not None:
+                        bar = self.index.get_indexer([pd.Timestamp(cmd.timestamp)])[0]
+                        if bar < 0 or self.chronology.opening_ns[bar] >= grid.valid_until_ns:
+                            raise ValueError("venue revision requires a current instrument and profile")
+                    grid.validate(cmd)
+                    if cmd.action is OrderAction.REPLACE and cmd.order_id:
+                        self._grids[cmd.order_id] = grid
 
     def _validate(self, cmd, effective_bar):
         from .event_chronology_contract import ChronologicalOHLCV1

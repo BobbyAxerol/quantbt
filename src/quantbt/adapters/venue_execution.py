@@ -413,13 +413,15 @@ class VenueOrderMappingV1:
         if opening<self.context.decision_ns:
             raise ValueError("mapped decision is after the actual opening; command cannot be backdated")
         context = self.context
-        if context.profile.policy is not None and any(
+        if any(
             not record.window.permits(opening, context.known_at_ns,
                                       allow_counterfactual=context.allow_counterfactual)
             for record in (context.profile, context.definition)
         ):
             raise ContractError("POLICY_CHANGED_BEFORE_OPEN", "effective_opening_ns",
                                 "resolve the applicable policy and definition again before lowering")
+        ends = [record.window.effective_to_ns for record in (context.profile, context.definition)
+                if record.window.effective_to_ns is not None]
         expiry=self.order.expires_at_ns
         if expiry is not None:
             if expiry<=opening:
@@ -432,7 +434,8 @@ class VenueOrderMappingV1:
         digest = calendar_digest(index, profile)
         return dict(schema="quantbt.venue-modeled-execution-binding.v2",bar_index=row,
             command_timestamp_semantics="effective_bar_close_label",effective_opening_ns=opening,
-            closing_label_ns=int(index.asi8[row]),calendar_fingerprint=digest)
+            closing_label_ns=int(index.asi8[row]), calendar_fingerprint=digest,
+            **({"valid_until_ns": min(ends)} if ends else {}))
 
     def _validate_execution_config(self, config):
         from ..endpoint import EndpointConfig

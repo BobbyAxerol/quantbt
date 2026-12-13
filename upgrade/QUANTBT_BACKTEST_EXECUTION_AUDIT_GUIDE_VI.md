@@ -3353,3 +3353,67 @@ hash Rust và ELF `db93d59459fe57a79fbfc3420961e720a771053e5c14aaf278927c2eb5d34
 tăng 423.903.232 byte trống, giữ 40 tệp. Khi chạy lại cần cài mới.
 Giữ phạm vi và cách quay lui AUD-78. Không xác nhận parity paper/live.
 CI và phát hành vẫn tạm dừng.
+
+### AUD-80–81 · Vòng 32 sau khi lệnh đã được nhận
+
+Bobby duyệt từ 187d784, tree 01ad723c372d9d32e6fdd280e1818c393feb1360.
+[Đối chiếu refs và dirty](../.maturin/backtest-execution-audit-r32/aud-80/receipts/overlap.txt).
+Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT d05872d đã có trong nền.
+RI và OMA kiểm trên ref. MAC bcf5a33 chỉ còn tài liệu sau base
+c4e5169. Giữ nguyên tài liệu và dữ liệu riêng của Q121.
+
+| Yêu cầu | Route và symbol | Owner và thứ tự | Exit |
+| --- | --- | --- | --- |
+| Giữ quyền sửa sau partial | adapter và VenueExecutionCheck V4 | OMA kiểm lệnh, Q121 giữ matcher | Đối chiếu quantity total và leaves, AMEND, CANCEL, REPLACE, thay đổi tick, lot, minimum |
+| Kế toán theo thứ tự hiệu lực | native_currency_v1, OrderExecutionDefinition, NativeFinancialStreamSessionV2 | Q121 ghi sổ, OMA kiểm reserve, RI kiểm receipt | Oracle riêng cho phí, funding, vị thế, reduce-only, IM và cold restore |
+| Kiểm bản cài | AUD-81 | Sau AUD-80 | Trùng test ID, RECORD, ELF, import và trace hai vai trò |
+
+Dùng input tổng hợp và chạy phản chứng trước sửa. Giữ chính sách
+cancel_all của definition và đơn vị lượng bất biến theo contract.
+Mỗi pha tối đa 2 GiB đĩa tăng thêm, giữ 5 GiB và 100.000 inode,
+một slot primus-build 3 CPU, 8 GiB RAM. Chỉ dọn scratch đã kiểm kê.
+Quay lui bằng artifact AUD-79 và tape tương thích. Không đổi mặc
+định, mở venue live, CI hay phát hành.
+
+### AUD-80 · Sửa lệnh và khôi phục tại ranh giới hiệu lực
+
+**PASS_LOCAL_SCOPED.** [Source](../.maturin/backtest-execution-audit-r32/aud-80/review.json)
+đạt 2.980/2.980 trên 49 module, gồm 504 ca mới và 2.476 hồi quy
+với toàn bộ 2.138 ID vòng 31. Trên nền 187d784, 156/504 ca mới
+thất bại, gồm 155 ca không từ chối và một ca score REPLACE Python
+báo lỗi muộn ở kiểm lot sau khớp. Đây là số ca theo biến thể.
+
+* **OMA và Q121.** [Probe](../.maturin/backtest-execution-audit-r32/aud-80/receipts/probe.log)
+  ghi Python và Rust khớp 4 @99,95 trên tick 0,1 và lot 1 khi yêu
+  cầu 4,7. [128 ca](../tests/q12116/test_venue_revision_grid.py),
+  [80 ca clock](../tests/q12116/test_revision_window.py) và
+  [16 ca score](../tests/q12116/test_venue_revision_score.py)
+  kiểm lưới gốc qua AMEND, REPLACE, alias, ID tự sinh, thứ tự tape,
+  callback, prepared và cold tape. Kiểm hiệu lực tại Open dù không
+  có policy override. Hết quyền sửa vẫn giữ đường hủy.
+* **OMA và RI.** [50 ca](../tests/q12116/test_venue_amend_custody.py)
+  ràng buộc nội dung yêu cầu với payload. Tổng cũ 4, đề nghị 8,
+  khớp 3, từ chối tăng thì không thể giữ 5. Kiểm cutoff trước và
+  sau receipt, fill cũ đua với sửa lệnh và quyền của revision mới.
+  [OKX amend](https://www.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
+  và [Binance USDⓈ-M](https://developers.binance.com/docs/derivatives/usds-margined-futures/trade/rest-api/Modify-Order)
+  là tham chiếu. Revision nội bộ thuộc contract mô phỏng.
+* **Q121.** [230 ca](../tests/q12116/test_revision_ledger_boundaries.py)
+  đạt cả trước và sau sửa. Hai partial trước t12, sửa tổng 5 về 3,
+  lên 7 hoặc hủy. Funding t11/12/13 trên lượng tại fixing t10,
+  đối chiếu từng cutoff, reserve phí, IM, cash, NAV và reduce-only.
+  Khi definition đổi sau amend, cancel_all hoàn đúng phần dư trước
+  khi áp dụng bước giá và minimum mới. Lần đầu 180 ca lỗi oracle.
+  Giữ [log](../.maturin/backtest-execution-audit-r32/aud-80/receipts/baselineLedger.log)
+  và [probe](../.maturin/backtest-execution-audit-r32/aud-80/receipts/cold.log).
+  Phí giữ theo cận giá hợp lệ, buy 100, sell 10.000, phí ghi theo
+  fill 100. Số thứ tự đếm cả dispatch feedback. So đầy đủ ordinal
+  giữa stream liên tục và cold restore, so clock, lệnh, report và
+  tiền giữa batch và stream. Không sửa Rust hay ledger.
+
+[Giới hạn](../docs/venue_execution_profiles.md#editing-a-working-order).
+V4 giữ lưới cố định. Lệnh cũ thiếu thời hạn cần hạ lại từ typed
+input. Thay quy tắc nội phiên dùng native definition cancel_all.
+Không tự quy đổi đơn vị lot, không chứng nhận queue hoặc live.
+[Cleanup](../.maturin/backtest-execution-audit-r32/aud-80/cleanup.json)
+giữ 76 tệp, tăng 55.701.504 byte trống. AUD-81 kiểm đúng commit này.

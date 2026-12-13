@@ -98,6 +98,8 @@ onto an amendment or replacement, convert the command into an
 keeps a separate copy of both adapter records. Independent `mark_px`
 columns are rejected at market preparation as well as execution.
 
+For mapped AMEND and REPLACE, follow the [working-order grid and expiry checks](venue_execution_profiles.md#editing-a-working-order).
+
 Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
 V4/V5 validate new remaining quantities at the actual target symbol before
 changing any field. Invalid requests reject and keep the working order. Native

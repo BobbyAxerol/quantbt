@@ -9,14 +9,14 @@ from quantbt.core.preprocessor import build_event_market_arrays
 from tests.q12116.test_venue_command_custody import lowered, market
 
 
-def score(config, command):
+def score(config, command, *edits):
     frame = market()
     idx = frame.index
     engine = NativeEventBackend(NativeEventConfig(
         account=config.account, execution=config.execution, native_backend=config.native_backend,
         execution_contract=config.execution_contract, fee_rate=0., use_funding=False,
     ))
-    compiled = engine.compile_order_commands(idx, [command], ["ETH"])
+    compiled = engine.compile_order_commands(idx, [command, *edits], ["ETH"])
     arrays = build_event_market_arrays(["ETH"], idx, {"ETH": frame.close}, {"ETH": frame.high},
                                       {"ETH": frame.low}, {"ETH": frame.close * 0.})
     return engine.run_compiled_tape_score(

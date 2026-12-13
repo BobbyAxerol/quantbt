@@ -52,6 +52,24 @@ class VenueAmendmentV1:
     route: str
     payload_json: str
 
+    def __post_init__(self):
+        # A reconstructed request must have the same semantics as its wire fields.
+        try:
+            payload = strict_json(self.payload_json)
+            if not isinstance(payload, dict):
+                raise ValueError("expected an object")
+            fields = _amendment_fields(
+                self.context, self.working, request_id=self.request_id,
+                quantity_basis="total", quantity_lots=self.requested_total,
+                new_price_ticks=self.limit_ticks if "newPx" in payload or "price" in payload else None,
+                cancel_on_failure=payload.get("cxlOnFail", False),
+            )
+            if fields == (self.requested_total, checked_count(self.limit_ticks), self.route, self.payload_json):
+                return
+        except (ValueError, TypeError) as exc:
+            raise ValueError("invalid venue amendment payload or binding") from exc
+        raise ValueError("venue amendment differs from its typed request")
+
     @property
     def payload(self):
         return strict_json(self.payload_json)
@@ -68,6 +86,15 @@ class VenueAmendmentV1:
 def compile_venue_amendment(context, working, *, request_id, quantity_basis,
                             quantity_lots, new_price_ticks=None, cancel_on_failure=False):
     """Compile one ordinary-limit wire request against a received working revision."""
+    fields = _amendment_fields(
+        context, working, request_id=request_id, quantity_basis=quantity_basis,
+        quantity_lots=quantity_lots, new_price_ticks=new_price_ticks, cancel_on_failure=cancel_on_failure,
+    )
+    return VenueAmendmentV1(context, working, request_id, *fields)
+
+
+def _amendment_fields(context, working, *, request_id, quantity_basis, quantity_lots,
+                      new_price_ticks, cancel_on_failure):
     if type(context) is not VenueExecutionContextV1 or type(working) is not VenueWorkingLimitV1:
         raise TypeError("exact venue execution context and working limit required")
     venue = context.profile.venue
@@ -115,7 +142,7 @@ def compile_venue_amendment(context, working, *, request_id, quantity_basis,
                        side="BUY" if working.side > 0 else "SELL", quantity=quantity_text, price=price_text)
         if working.reduce_only:
             payload["reduceOnly"] = "true"
-    return VenueAmendmentV1(context, working, request_id, total, limit, route, canonical_json(payload))
+    return total, limit, route, canonical_json(payload)
 
 
 def modeled_amend_quantity(amendment, *, cumulative_at_effect):
@@ -182,7 +209,11 @@ def observed_amend_effect(amendment, effect, *, cutoff_ns):
     total_at_receipt = filled + int(effect.working_lots)
     old_total = int(before.total_lots)
     requested_total = amendment.requested_total
-    if total_at_receipt > max(old_total, requested_total):
+    # A racing fill may still use the old total. Only a newer effective
+    # revision can authorize the additional lots of a requested increase.
+    can_increase = effect.revision > before.revision and effect.state != "REJECTED"
+    maximum = max(old_total, requested_total) if can_increase else old_total
+    if total_at_receipt > maximum:
         raise ContractError("AMEND_EFFECT_QUANTITY", "effect", "effect exceeds the authorized total")
     if effect.state == "FILLED":
         # A racing fill can finish the old order before the amendment takes effect.

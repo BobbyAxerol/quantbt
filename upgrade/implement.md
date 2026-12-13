@@ -93260,3 +93260,19 @@ RECORD, giữ artifact, thu hồi scratch. Giữ các giới hạn AUD-78.
 Đề xuất vòng 32 kiểm vòng đời sau khi đã đặt lệnh, nhất là sửa
 phần dư sau partial, cancel/replace và restore khi thay đổi
 quy tắc instrument. Chờ duyệt. CI và phát hành tạm dừng.
+
+#### AUD-80–81 · Vòng 32
+
+**APPROVED** trên 187d784. [Guide và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8081--vòng-32-sau-khi-lệnh-đã-được-nhận).
+Kiểm partial, sửa tăng giảm, thay thế và hủy sát funding, thay đổi
+quy tắc instrument, reserve, IM, phí, reduce-only và restore. Chốt
+phản chứng, sửa trong hợp đồng, hồi quy source và hai bản cài
+offline, giữ log và cleanup mỗi pha. CI và phát hành tạm dừng.
+
+**AUD-80 · PASS_LOCAL_SCOPED.** [Guide, kết quả và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-80--sửa-lệnh-và-khôi-phục-tại-ranh-giới-hiệu-lực).
+Trên 187d784 có 156/504 ca mới thất bại. Sửa quyền AMEND và
+REPLACE theo lưới và clock, ràng buộc payload và lượng được phép
+sau khi từ chối. [Source](../.maturin/backtest-execution-audit-r32/aud-80/review.json)
+đạt 2.980/2.980, gồm 230 ca reserve, IM, funding và restore sau
+hiệu chỉnh oracle. Giữ giới hạn V4 cố định và native cancel_all.
+Đã kiểm hash và cleanup. Chuyển AUD-81 để xác nhận hai bản cài.

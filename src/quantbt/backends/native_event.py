@@ -4990,6 +4990,8 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
+                # Generated IDs are only known after retiming the validated commands.
+                venue_check.validate_revisions(scheduled)
                 from ..core.order_group_policy import require_explicit_linked_oco_model, validate_fill_group_commands
                 if self.config._require_explicit_linked_oco:
                     require_explicit_linked_oco_model(scheduled)

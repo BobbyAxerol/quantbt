@@ -63,6 +63,39 @@ Mark/index triggers, post-only, TP predicates, dynamic Close-All and attached
 plans refuse this narrower lowering when their semantics are not represented.
 Triggering never becomes a fabricated fill. No legacy/default route changes.
 
+## Editing a working order
+
+Validate the definition and profile at the effective opening even when
+there is no account policy override. For a finite window, new mappings
+store its earliest exclusive end in `valid_until_ns`. Rebuild historical
+commands from typed inputs to recover missing window information.
+
+A V4 AMEND supplies **remaining** quantity. On a mapped order, each
+supplied price, trigger and quantity must already fit the placement grid
+and minimum lots. REPLACE retains this check through the original ID
+and replacement aliases. The callback uses the actual next opening.
+If the opening is outside either window, cancel and resolve a current
+definition before placing again. A malformed mapped edit fails input
+validation. CANCEL remains available. Ordinary unmapped commands retain
+their existing quantity rules. The original mapping in an amended fill
+describes the placement. Inspect the lifecycle and actual fill for the
+revised price and executed size.
+
+V4 models a fixed instrument. It does not automatically cancel a resting
+order or switch grids when a revision becomes available. To replay
+intraday rule changes use an explicit native-currency
+`OrderExecutionDefinition` with `cancel_all`. Represent a new tick as a
+multiple of the underlying price unit. Keep canonical quantity units
+fixed. Check released reserves and refresh depth after the grid changes.
+
+Venue adapter amendments declare `total` or `leaves` at submission.
+A request for six leaves with two filled produces a total of eight.
+If another lot fills before the request takes effect, an accepted increase
+leaves five. A rejected increase on an old total of four can leave at
+most one. Use the received effect and its revision to distinguish these
+cases. A transport ACK alone grants no new quantity.
+[Receipt and venue checks](execution_validation.md#check-orders-and-the-account).
+
 ## Attached And Independent Protection
 
 The adapters preserve ordinary versus conditional routing. Binance Close-All
