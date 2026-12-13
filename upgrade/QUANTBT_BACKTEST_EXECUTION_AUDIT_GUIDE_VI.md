@@ -3224,3 +3224,28 @@ giữ 41 tệp và tăng 95.158.272 byte trống.
   tối đa 2 GiB đĩa, giữ 5 GiB và 100.000 inode. Chỉ thu hồi scratch
   riêng sau khi kiểm tệp đang mở và hash. Giữ artifact và log cả khi lỗi.
   CI, publish, tài khoản thật và quyết định paper/live vẫn tạm dừng.
+
+### AUD-76 · Kết quả funding và năng lực lệnh
+
+[Baseline phát hành](../.maturin/backtest-execution-audit-r30/aud-76/receipts/release-pre2.log)
+và [ứng viên trước sửa](../.maturin/backtest-execution-audit-r30/aud-76/receipts/current-pre2.log)
+dùng fixture tương đương. Không tìm thấy đúng hàm v58 trong nguồn đã rà.
+Hạch toán tuyến tính. Với MMR 0,005, bill 6 tại bar 3 đóng đủ 10
+hợp đồng. QBT-1 ghi Bankrupt 6, NAV −0,9, thiếu chỉ số bar và
+deficit riêng. Tắt MMR thì còn 10 hợp đồng và deficit kinh tế 0,9,
+chưa thanh lý. QBT-5 dùng mô hình NAV sàn 0, thiếu 0,9. Giữ nguyên
+kinh tế, công bố một dòng deficit ở bar thanh lý, phân biệt equity
+âm còn mở. Legacy sau funding đọc lại từ NAV trước, PnL theo hệ số
+và bill ròng. V4/V5 dùng witness trước khi đặt NAV về 0. Audit
+đối chiếu phần thiếu hụt trong phân bổ cuối, tránh trừ tiền hai lần.
+Các profile có lệnh thanh lý thực tiếp tục theo ledger riêng của profile.
+
+QBT-6 có AMEND, đã thay 2 @95 thành 1 @101. Generic stop không kiểm
+51280. Giữ phép kiểm tại adapter OKX với reference có clock. Chặn
+tham số venue bị bỏ qua trên candle, kể cả khi metadata đổi sau lúc
+tạo lệnh. [Giới hạn và hướng sử dụng](../docs/ohlcv_execution.md#funding-insolvency-and-venue-requirements).
+[Source](../.maturin/backtest-execution-audit-r30/aud-76/review.json)
+trượt 60/62 phép kiểm đầu trước sửa, đạt 82 mới và 965 hồi quy
+sau sửa. Ruff đạt trên hai tệp thêm. [Cleanup](../.maturin/backtest-execution-audit-r30/aud-76/cleanup.json)
+tăng 42.700.800 byte trống. AUD-75 đã xác minh lại pytest_exit 0
+ở cả hai monitor. Thiếu mã thoát của shell bọc lượt rebuilt.

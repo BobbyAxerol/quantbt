@@ -3675,6 +3675,7 @@ class QuantBTEndpoint:
             initial_capital=float(self.config.account.initial_capital),
             leverage=float(self.config.account.leverage),
             liquidated=bool(replay.score["liquidated"]),
+            liquidation_bar=replay.metadata["liquidation_bar"],
             fees=replay.fees,
             funding=replay.funding,
             margin=replay.margin if replay.margin is not None else pd.DataFrame(index=replay.equity.index),

@@ -125,6 +125,7 @@ from ..core.order_compiler import (
     compile_order_intents,
 )
 from ..core.orders import Fill, OrderAction, OrderActivationPolicy, OrderCommand, OrderIntent
+from ..core.bankruptcy import disclose_funding_floor
 from ..core.capital_returns import retain_capital_prefix_on_deficit
 from ..core.preprocessor import (
     PreparedMarketArrays,
@@ -4008,6 +4009,7 @@ class NativeEventBackend:
 
                 attach_native_accounting_audit(result, contract_sizes=contract_sizes)
                 attach_canonical_execution_trace(result)
+            disclose_funding_floor(result, contract_sizes)
             return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
         ambiguity_evaluated = np.zeros(compiled_commands.n_commands, dtype=bool) if plan.keep_command_terminal_state else None
@@ -4322,6 +4324,7 @@ class NativeEventBackend:
 
             attach_native_accounting_audit(result, contract_sizes=contract_sizes)
             attach_canonical_execution_trace(result)
+        disclose_funding_floor(result, contract_sizes)
         return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     def run_strategy(
@@ -5870,6 +5873,7 @@ class NativeEventBackend:
                 "liquidation_reason": int(liq_reason),
             },
         )
+        disclose_funding_floor(result, contract_sizes)
         return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     @staticmethod
@@ -6346,6 +6350,8 @@ class NativeEventBackend:
             except BaseException as error:
                 error.quantbt_partial_owner = session
                 raise
+        disclose_funding_floor(result, session.contract_sizes)
+        if getattr(session, 'chronology', None) is not None:
             return result
         return retain_capital_prefix_on_deficit(result, session.maintenance_ratio)
 

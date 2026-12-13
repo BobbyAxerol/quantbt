@@ -8,6 +8,7 @@ Nautilus validation runs.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import replace
 import warnings
 from typing import Dict, List, Optional, Sequence, Tuple, Union
@@ -222,6 +223,13 @@ class BacktestEngineV2:
     def run(self) -> BacktestResultV2:
         reject_retired_event_contract(self.execution_contract)
         reject_retired_event_contract(self.event_engine_version)
+        frames = self.data.values() if isinstance(self.data, Mapping) else (self.data,)
+        if any(isinstance(frame, pd.DataFrame) and any(str(c).lower() == "mark_px" for c in frame.columns)
+               for frame in frames):
+            raise NotImplementedError(
+                "BacktestEngineV2 cannot consume an independent mark_px stream. "
+                "Use native account mark events or explicitly select only the intended OHLCV columns."
+            )
         if self.backend == "native_vectorized":
             self.result = self._run_native_vectorized()
         elif self.backend == "native_event":

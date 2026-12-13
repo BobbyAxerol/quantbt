@@ -269,6 +269,8 @@ def build_native_accounting_audit(
         ledger['insolvency_writeoff'] = insolvency_writeoff
         ledger['cumulative_insolvency_writeoff'] = np.cumsum(insolvency_writeoff)
     if terminal_position_pnl is not None:
+        # Memo only. The signed allocation already reconciles the zero floor.
+        ledger["bankruptcy_deficit"] = np.maximum(0., -liquidation_cost)
         ledger["terminal_position_pnl"] = terminal_position_pnl
         ledger["cumulative_terminal_position_pnl"] = np.cumsum(terminal_position_pnl)
 

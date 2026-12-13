@@ -29,6 +29,7 @@ from ..core.preprocessor import (
     validate_datetime,
 )
 from ..core.constraints import build_quantity_constraints, quantize_target_units_matrix
+from ..core.bankruptcy import disclose_funding_floor
 from ..core.capital_returns import (
     POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
 )
@@ -925,6 +926,7 @@ class NativeVectorizedBackend:
             diagnostics=diagnostics,
             metadata=metadata,
         )
+        disclose_funding_floor(result, contract_sizes)
         if target_kind != "pct_equity_transition":
             return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
         return result

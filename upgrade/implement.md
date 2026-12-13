@@ -93217,3 +93217,10 @@ Cleanup tăng 95.158.272 byte trống.
 RI đọc đúng mốc. Exit gồm oracle mới, hồi quy trên hai bản cài,
 hash, giới hạn và cleanup. Mỗi pha offline một slot, thêm 2 GiB,
 giữ 5 GiB và 100.000 inode. CI và phát hành tạm dừng.
+
+**AUD-76 · PASS_LOCAL_SCOPED.** [QBT-1/5/6](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-76--kết-quả-funding-và-năng-lực-lệnh).
+1.047/1.047 ca, gồm 82 mới. Ghi đúng bar và deficit một lần, giữ
+mapping MMR 0, phân biệt stop mới tại adapter và lệnh đã chờ. AMEND
+có đối chứng trên 1.3.0. Chặn metadata venue không thực thi và cột
+mark_px sai route. Cleanup tăng 42.700.800 byte trống. Hai monitor
+AUD-75 đã xác nhận pytest_exit 0. Chờ AUD-77 trên package mới.

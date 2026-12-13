@@ -34,6 +34,47 @@ fields still require a contract check. A missing label does not certify
 execution quality. Keep complete high/low prices for intrabar margin tests.
 
 
+## Funding insolvency and venue requirements
+
+For the round 30 candidate, inspect the account model before interpreting a
+negative or zero balance. A long of 10 contracts at 100 with multiplier 1
+and a funding rate of 0.006 owes 6. With 5.1 starting equity, zero fees,
+200× leverage and 0.005 maintenance, the shortfall at settlement is 0.9.
+
+* Rust FillReplay V2 closes the exposure at its marks and keeps signed
+  equity of −0.9. Check `liquidated`, `liquidation_bar`, the position path
+  and `diagnostics.liquidation_state` (5 liquidated, 6 bankrupt).
+  An explicit zero maintenance ratio disables this check. In that case
+  `metadata["ending_deficit"]` can be positive while exposure remains open.
+* Legacy zero-equity allocation after funding reports NAV 0. Read
+  `metadata["bankruptcy_ledger_v1"]` on the transition for the bar,
+  timestamp, source, equity before the floor and uncovered loss. Legacy
+  orders and targets reconstruct the transition from the preceding balance,
+  scaled carried PnL and the actual net funding bill. V4/V5 use the
+  chronological point witness, including eligible same-bar fills.
+* For either terminal case, `diagnostics["bankruptcy_deficit"]` reports
+  the amount once. This is a memo in account currency. Never deduct it
+  again or infer an insurance transfer. The independent event audit
+  identifies the deficit within the signed terminal allocation. Executed
+  closeout profiles keep their own fills and insolvency writeoff.
+  Original core 1.3.0 can return bar −1 for a terminal FillReplay result.
+  Inspect its native state path when reading historical evidence.
+
+For OKX, validate a **new** independent stop with
+`OKXSwapExecutionAdapter.translate(..., placement_reference=...)` and
+a timely, instrument-bound `VenuePlacementReferenceV1`. [OKX API v5](https://www.okx.com/docs-v5/en/)
+lists 51280 for a sell SL above last. A resting stop can trigger later.
+Generic candle matching has no fresh-placement verdict. AMEND is available
+through lifecycle commands. Working-order margin needs a funded order
+profile (or the OKX pending-margin projection for admission). Post-only
+needs an eligible book. Independent marks require clocked native account
+events. Candle order metadata cannot enable these features. The engine
+rejects active `post_only`, `working_im`, `placement_reference` and
+`mark_px` metadata, and BacktestEngineV2 rejects a `mark_px` input column.
+If that column is only for research, explicitly select the intended OHLCV
+columns and retain the mark separately. Keep the production placement and
+account checks for paper or live comparisons.
+
 Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
 V4/V5 validate new remaining quantities at the actual target symbol before
 changing any field. Invalid requests reject and keep the working order. Native
