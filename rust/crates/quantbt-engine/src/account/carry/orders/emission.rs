@@ -102,6 +102,38 @@ impl CarrySessionV1 {
         )
     }
 
+    // Command acknowledgements belong to the request. Executions belong
+    // to the accepted terms, even while a later edit is in flight.
+    pub(super) fn execution_report(
+        &self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+        revision_id: u64,
+        kind: OrderReportKindV1,
+        reason: Option<&'static str>,
+    ) -> FinancialResult<OrderReportV1> {
+        let revision = order
+            .lifecycle
+            .revision_history()
+            .iter()
+            .rev()
+            .find(|revision| revision.id.0 == revision_id)
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "execution report lacks accepted revision",
+            ))?;
+        let mut report = self.base_order_report(
+            event,
+            Some(order),
+            order.place.order_id,
+            revision.command.0,
+            kind,
+            reason,
+        )?;
+        // The absolute quantities still describe the ledger at publication.
+        report.revision_id = revision.id.0;
+        Ok(report)
+    }
+
     pub(super) fn fill_report(
         &self,
         event: &CarryEventV1,
@@ -110,11 +142,10 @@ impl CarrySessionV1 {
         fees: &[FinancialFeeV1],
         reason: Option<&'static str>,
     ) -> FinancialResult<OrderReportV1> {
-        let mut report = self.base_order_report(
+        let mut report = self.execution_report(
             event,
-            Some(order),
-            order.place.order_id,
-            order.last_command_id,
+            order,
+            order.place.revision_id,
             OrderReportKindV1::Filled,
             reason,
         )?;
@@ -131,11 +162,10 @@ impl CarrySessionV1 {
         expired: bool,
         reason: &'static str,
     ) -> FinancialResult<OrderReportV1> {
-        self.base_order_report(
+        self.execution_report(
             event,
-            Some(order),
-            order.place.order_id,
-            order.last_command_id,
+            order,
+            order.place.revision_id,
             if expired {
                 OrderReportKindV1::Expired
             } else {

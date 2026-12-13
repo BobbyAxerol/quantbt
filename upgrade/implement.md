@@ -93130,3 +93130,22 @@ tree c6c537848a3e2d29f640031a4be30ef73423c021. [Kết quả installed](../.matur
 tăng 415.567.872 byte trống. Giữ giới hạn AUD-68, CI và phát hành
 tạm dừng. [Vòng 28 đề xuất](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-69--hai-bản-cài-và-bàn-giao-vòng-27)
 kiểm retry sau mất kết nối, chờ duyệt.
+
+#### AUD-70–71 · Vòng hai mươi tám
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-28--gửi-lại-lệnh-và-khôi-phục-trước-ack).
+Bobby duyệt e07050b sạch. Q121 95d4679, RI 3000958, OMA 26aaa56 và
+NEXT d05872d trong lineage, MAC bcf5a33 giao plan. Q121 giữ matching,
+dedup và ledger. OMA kiểm hiệu lực lệnh. MAC và RI đọc receipt sau
+khi công bố. AUD-70 kiểm retry trước ACK, trùng và xung đột ID,
+thứ tự fill với amend/cancel, dòng tiền và restore. AUD-71 kiểm hai
+bản cài rồi cleanup. CI và phát hành vẫn dừng.
+
+AUD-70 PASS_LOCAL_SCOPED. [Oracle, đối chứng và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-70--quyền-sở-hữu-fill-khi-gửi-lại-lệnh).
+Q121 sửa emission, observed và admission để fill theo accepted revision,
+từ chối không gắn nhầm task. OMA giữ thời điểm hiệu lực. Q121-10 kiểm
+lại riêng ACK và fill trên client và native. Không đổi schema hay ABI.
+AUD-69 trượt 294/444 ca mới, sau sửa 444/444 và 773 hồi quy đạt sau
+khi chạy lại 33 ca Q121-10. Thêm 18 restore, Rust 1.250 + 12, Clippy
+và Ruff đạt. Giữ lịch sử lỗi và tăng 681.574.400 byte trống. AUD-71
+được duyệt cùng vòng này, yêu cầu chạy trọn 1.217 ID mỗi bản cài.

@@ -79,6 +79,9 @@ rows do not redefine a historical venue or alter the legacy leaves adapter.
 | Working/partial | Actual eligible fill | Add incremental actual quantity/fees; remaining accepted demand decreases | No overfill/overclose; repeated cumulative observation adds zero |
 | Working/partial | Client cancel request | Pending-cancel overlay; actual order still eligible; reserve retained | Retry is idempotent, not a second release |
 | Pending cancel | Pre-effective fill | Commit fill and only reduce corresponding demand/reserve | Receive after cancel acknowledgement cannot erase an earlier actual fill |
+| Pending cancel | Expiry or completion wins before cancel takes effect | Keep the terminal outcome and acknowledge the outstanding cancel | No second release or change to the original execution identity |
+| Pending amendment | Fill on the prior revision arrives late | Bind the fill to the command that established that revision | Absolute quantities still reflect the state at publication |
+| Unknown target or duplicate placement | Same order ID exists by response time | Reject without borrowing the task or quantities of that order | Keep the request ID for correlation |
 | Pending cancel | Effective cancel | Canceled; release only remaining demand/resources | Terminal remainder and cumulative fills remain visible |
 | Working/partial | Client amend request | Pending-amend overlay; accepted revision remains valid | Request is not acceptance |
 | Pending amend | Effective valid total amendment | New accepted total; filled unchanged; leaves=total-filled | Total below filled rejects and keeps old valid revision |

@@ -64,6 +64,40 @@ strategy state. The actual financial result is unavailable during an active
 client callback. All native/public claims still need the registered actual-route
 receipts, not this description alone.
 
+## Retrying an order after a missing acknowledgement
+
+For native currency sessions, persist the original command and its ID with
+the caller checkpoint. After restore, replay the same command with the same
+ID if delivery is uncertain. Repeating that command in the retained history
+does not create another reservation or extend its latency. A changed payload
+under the same command ID conflicts. A new PLACE with a fresh command ID and
+an existing order ID is rejected. A genuinely new order can spend again.
+The V4/V5 chronological routes require unique order IDs for placements, even
+after a full fill. Do not infer a retry from two identical chronological rows.
+
+Use the report kind to interpret the IDs.
+
+- A command response identifies the request. A rejected duplicate PLACE or
+  a request for an unknown order has no bound task or quantity snapshot.
+  Preserve the validity masks even if another order now has that ID.
+- For a fill, the command and revision identify the accepted terms at
+  execution. An amend requested at t9 and effective at t13 cannot own a t10
+  fill first available at t14. Account totals on that report describe the
+  state at publication. Apply the signed delta once, when received by the
+  client. Do not reapply an absolute filled count as an incremental fill.
+- A correction for one revision keeps that binding. A correction group
+  spanning revisions has one aggregate report under the current accepted
+  terms. Use its constituent records for execution-level attribution.
+- Automatic expiry refers to the accepted revision. A pending cancel may
+  still receive an idempotent acknowledgement after expiry or completion.
+  The acknowledgement alone never proves that a second release occurred.
+  Check the actual release postings and the remaining working quantity.
+
+In recorded replay a late fee or a fill at an earlier price can leave an
+underfunded reservation. Inspect `account.discrepancies` for
+`UnfundedRemainder` and compare required and funded counts. The recorded
+trade remains a fact. Do not assume an implicit transfer from free cash.
+
 ## Typed Inputs And Observations
 
 IDs are exact numeric identities: order IDs fit the existing int64 alias index;

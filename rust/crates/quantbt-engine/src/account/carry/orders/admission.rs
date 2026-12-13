@@ -49,12 +49,12 @@ impl CarrySessionV1 {
         };
         let known = self.order_snapshot(id).ok();
         if let Some(reason) = submitted.early_rejection {
-            return self.emit_command_rejection(
-                event,
-                command,
-                known.as_ref().map(|(_, order)| order),
-                reason,
-            );
+            // A failed place never acquired an order. An unknown target
+            // cannot acquire one retroactively during the latency window.
+            let bound =
+                !matches!(command.kind, OrderCommandKindV1::Place(_)) && reason != "UNKNOWN_ORDER";
+            let target = known.as_ref().filter(|_| bound).map(|(_, order)| order);
+            return self.emit_command_rejection(event, command, target, reason);
         }
         let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
             "admitted command lost order",

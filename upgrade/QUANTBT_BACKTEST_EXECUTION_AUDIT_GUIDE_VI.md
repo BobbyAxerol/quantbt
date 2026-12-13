@@ -2959,3 +2959,55 @@ Giữ giới hạn AUD-68. Không chạy hosted CI, push hoặc phát hành.
 chấp nhận hay chưa. Phân biệt gửi lại cùng ID, thay đổi nội dung,
 lệnh mới và receipt muộn. Kiểm từng lần giữ vốn, fill, phí, trả vốn
 và số dư sau restore theo đúng hợp đồng từng route. Chờ duyệt.
+
+## Vòng 28 · Gửi lại lệnh và khôi phục trước ACK
+
+Bobby duyệt từ e07050b. AUD-70 kiểm [vòng đời](../docs/upgrades/q121-08/order_transition_tables.md)
+khi lệnh gửi lại, sửa hoặc hủy gặp fill trước ACK. Tách ID command,
+order, report, fill và source event. Giữ quy tắc từng profile, phân biệt
+gửi lại cùng nội dung, xung đột, lệnh mới và receipt sai thứ tự.
+Đối chiếu tiền phong tỏa, cash khả dụng, phí, funding, vị thế và NAV
+trước và sau restore. Tạo ca mới trên AUD-69, sửa lỗi có phản chứng,
+chạy hồi quy theo owner. AUD-71 xác nhận wheel và sdist offline, kiểm
+ID, trace, RECORD, import và ELF. Mỗi phase chạy tuần tự qua primus-build,
+3 CPU, 8 GiB RAM, đĩa tăng tối đa 8/2 GiB, dự phòng 5 GiB và 100.000
+inode. Chỉ dọn scratch đã kiểm kê trong .maturin/backtest-execution-audit-r28.
+Giữ log, bằng chứng và artifact. Không mở dữ liệu mới, CI hoặc public.
+
+### AUD-70 · Quyền sở hữu fill khi gửi lại lệnh
+
+[Hợp đồng báo cáo](../docs/upgrades/q121-08/public-order-contract.md#retrying-an-order-after-a-missing-acknowledgement)
+và [bảng chuyển trạng thái](../docs/upgrades/q121-08/order_transition_tables.md).
+Trên wheel AUD-69, [294/444 ca mới thất bại](../.maturin/backtest-execution-audit-r28/aud-70/receipts/baseline.xml).
+Đây là số biến thể, không cộng thành số nguyên nhân độc lập.
+
+| Ca mới | Đối chứng trên bản trước và quyết định |
+| --- | --- |
+| [124 recorded](../tests/q12116/test_retry_recorded_lineage.py) | 112 fill, 4 nhóm correction và 8 expiry sai liên kết. Fill 1 lot giá 1.000 ở t10 phải thuộc PLACE revision 1, kể cả khi khả dụng t14 sau khi amend giá 990 hiệu lực t13. Kiểm ID trên 2^53, phí và rebate, cả hai loại report và bảy điểm restore. Expiry t16 trả vốn đúng một lần dù còn ACK hủy. |
+| [108 ID và receipt](../tests/q12116/test_reconnect_command_ownership.py) | 14 PLACE tái dùng ID và 8 amend/cancel chưa có đích mượn task hoặc số lượng của lệnh khác. Từ chối không gắn order snapshot. Kiểm xung đột payload, trùng fill, hai receipt đảo thứ tự, che số lượng và số dư client. |
+| [96 partial và funding](../tests/q12116/test_retry_modeled_settlement.py) | 96 ca gắn sai ID khi chờ hủy hoặc sửa. Khớp t6 và t9 theo PLACE, fixing t10, sửa hiệu lực t12, thanh toán t13, phần còn lại t17 và receipt t23. Kiểm hai phía, IM, phí, NAV và tám mốc cắt. |
+| [116 ca qua route](../tests/q12116/test_retry_venue_paths.py) | 16 ca maker trong book và 36 ca BAR1M gắn sai command. Đối chiếu G97 tổng hợp, số tiền giữ cho 88 lot chưa khớp, hai feedback, sửa hoặc hủy đúng lúc touch và ngay sau đó. 48 đối chứng V4/V5 Python và Rust từ chối PLACE trùng order ID. |
+
+Q121 lấy command từ lịch sử revision được nhận, dùng revision gốc cho
+fill và correction, revision đang hiệu lực cho terminal tự động. Nhóm
+correction qua nhiều revision trả một snapshot tổng hợp theo revision
+đang hiệu lực. Cần đọc member khi phân bổ chi tiết. ACK giữ command
+của yêu cầu. Giữ lịch, thuật toán matching và quy tắc posting. Trên
+recorded, một fill cũ giá 1.000 phí 5 nhận sau khi dành 3.960 cho amend
+có thể chỉ còn 2.955 so với 2.970 cần giữ. Kiểm [UnfundedRemainder](../.maturin/backtest-execution-audit-r28/aud-70/receipts/shortfall.log)
+và số dư thật. Không tự bù từ tiền khả dụng.
+
+[Source lần đầu](../.maturin/backtest-execution-audit-r28/aud-70/receipts/final.xml)
+đạt 1.215/1.217. Hai ca Q121-10 cũ đòi fill t12 mang ID hủy 9000
+chưa hiệu lực. [Ca sửa](../tests/algorithms_q12110/test_q12110_boundaries.py)
+kiểm cả hai fill theo PLACE 1000, ACK hủy 9000 t15 nhận t17, giữ
+nguyên kiểm tiền và task. [Chạy lại toàn module](../.maturin/backtest-execution-audit-r28/aud-70/receipts/boundary.xml)
+33/33 trên cùng ELF, chỉ đổi file kiểm này. Tổng 1.217 ID đạt,
+444 mới và 773 hồi quy. [18 restore bổ sung](../.maturin/backtest-execution-audit-r28/aud-70/receipts/rejected_cold.log)
+kiểm từ chối không có task xen giữa hai report hợp lệ.
+Giữ log thử ban đầu gồm lỗi handshake của fixture, shape vị thế,
+observer phút dùng nhầm cho depth và oracle bỏ sót tiền giữ lệnh xa.
+[Review](../.maturin/backtest-execution-audit-r28/aud-70/review.json)
+ghi 1.250 Rust và 12 control đạt, Clippy đạt với cảnh báo kế thừa lint
+của manifest native, Ruff qua bốn tệp mới. [Cleanup](../.maturin/backtest-execution-audit-r28/aud-70/cleanup.json)
+tăng 681.574.400 byte trống, giữ 424 tệp. Cần cài lại để chạy tiếp.

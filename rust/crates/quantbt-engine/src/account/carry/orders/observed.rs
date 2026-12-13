@@ -152,11 +152,10 @@ impl CarrySessionV1 {
             .checked_add(delta)
             .filter(|lots| *lots >= 0)
             .ok_or(FinancialErrorV1::Overflow)?;
-        let mut public = self.base_order_report(
+        let mut public = self.execution_report(
             event,
-            Some(&next),
-            next.place.order_id,
-            next.last_command_id,
+            &next,
+            report.order_revision.0,
             if correction {
                 OrderReportKindV1::Corrected
             } else if delta == 0 {
