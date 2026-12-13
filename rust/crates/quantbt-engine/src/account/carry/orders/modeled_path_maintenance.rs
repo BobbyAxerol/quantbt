@@ -385,7 +385,9 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
             {
-                if self.hedge_order_side(order.place.order_id)? != side {
+                if self.hedge_order_side(order.place.order_id)? != side
+                    || self.unadmitted_placement(order)
+                {
                     continue;
                 }
                 let owned = policy_id
@@ -395,7 +397,7 @@ impl CarrySessionV1 {
                     && matches!(order.place.style, OrderStyleV1::Limit { .. });
                 // A pending edit cannot add exposure after the venue retires
                 // its target. Keep its identity for the later command response.
-                // A pending submission still has no working revision to retire.
+                // A placement still in transit was left for its own cursor above.
                 if (!owned && !standing_limit)
                     || (order.lifecycle.pending_action().is_some() && !pending_gtc_edit(order))
                 {

@@ -17,11 +17,34 @@ use crate::{
         },
         risk::{RiskMethodV1, assess_risk_on_modeled_bar, assess_risk_with_working_quota},
     },
-    orders::{execution_v1::*, lifecycle_v1::LifecycleV1},
+    orders::{
+        execution_v1::*,
+        lifecycle_v1::{LifecycleV1, PendingActionV1},
+    },
     session::causal_clock::ActorV1,
 };
 
 impl CarrySessionV1 {
+    // A client PLACE is registered at dispatch, before it acquires any
+    // inventory or collateral. Its own arrival still runs admission against
+    // the then-current book. Never let a competing mandate bypass the lock.
+    pub(in crate::account::carry::orders) fn unadmitted_placement(
+        &self,
+        order: &NativeOrderV1,
+    ) -> bool {
+        let Some(PendingActionV1::Submit(id)) = order.lifecycle.pending_action() else {
+            return false;
+        };
+        order.lifecycle.lifecycle() == LifecycleV1::Submitted
+            && order.reservation_id.is_none()
+            && order.actual_fill_lots == 0
+            && !(order.place.reduce_only && order.place.tif == OrderTimeInForceV1::Ioc
+                && self.economic.values().any(|source| matches!(
+                    &source.action, CarryActionV1::Order(action)
+                    if action.maintenance_authority().is_some_and(|check| check.command_id == id.0)
+                )))
+    }
+
     fn maintenance_place(
         &self,
         authority: &OrderMaintenanceCheckV1,
@@ -96,7 +119,9 @@ impl CarrySessionV1 {
                                 && self.modeled_maintenance_enabled()
                                 && pending_gtc_edit(order))))
             }) {
-                if self.hedge_order_side(order.place.order_id)? == position_side {
+                if self.hedge_order_side(order.place.order_id)? == position_side
+                    && !self.unadmitted_placement(order)
+                {
                     return Ok(None);
                 }
             }

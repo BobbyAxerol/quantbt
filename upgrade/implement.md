@@ -93321,3 +93321,24 @@ tăng 435.933.184 byte trống. Q121/OMA giữ giới hạn pending submit,
 RI giữ cutoff theo effect. Đề xuất vòng 34 kiểm PLACE đang truyền,
 lần thanh lý kế tiếp và tranh chấp vốn qua restore. Chưa duyệt vòng
 mới. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-84–85 · Vòng 34 · PLACE và thanh lý nhiều lần
+
+Đã duyệt [phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8485--vòng-34--place-và-thanh-lý-nhiều-lần)
+từ AUD-83. [Đối chiếu trước sửa](../.maturin/backtest-execution-audit-r34/aud-84/receipts/overlap.txt)
+giữ baseline đã tích hợp, không sửa nhánh song song. Q121 kiểm arrival
+và ledger trước, OMA kiểm retry và depth, RI kiểm kết quả theo receipt.
+Chốt source, hai vai trò installed và cleanup với trần 8/2 GiB. Giữ
+nợ kèm owner và điều kiện đóng, không chạy CI hoặc phát hành.
+
+#### AUD-84 · PASS_LOCAL_SCOPED
+
+[Guide và owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-84--pass_local_scoped--source-và-native)
+và [receipt](../.maturin/backtest-execution-audit-r34/aud-84/review.json).
+Từ `9efb2ec` trượt 102/214 ca mới. Q121 sửa loại PLACE chưa nhận
+khỏi kiểm exposure đang làm việc và thêm nhãn checkpoint pool. OMA
+giữ đúng cursor cho PLACE đến sau mandate. RI kiểm phân bổ qua restore.
+Source 4.272/4.272 trên native34, Rust 1.266/1.266, Clippy và Ruff đạt.
+Control native 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-84/cleanup.json)
+tăng 703.627.264 byte trống. Tiếp AUD-85. Không đổi latency BAR1M
+hoặc quyền của lệnh đã nhận.

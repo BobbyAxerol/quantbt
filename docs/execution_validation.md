@@ -232,3 +232,23 @@ environment. [Nautilus backtesting](https://nautilustrader.io/docs/latest/concep
   decline from 100 visits 98 first. Read `open_gap_priority` in V4/V5
   assumptions and keep these [scenarios](../tests/q12116/test_limit_bracket_tick_walk.py)
   distinct from an observed book.
+
+### PLACE in transit during maintenance
+
+Use the native event orders profile to model positive submit latency.
+An ordinary PLACE can have a local ID before the venue has accepted it.
+An unadmitted submission without fills or a reservation cannot consume
+a maintenance quote or veto an earlier risk check. The engine rechecks
+the mandate at IOC arrival against the current position and committed
+risk inputs. A working order on the affected position can still block
+reduction. Pending maintenance orders retain their own exclusion rules.
+A later rejection cannot release cash twice. Compare the native ledger
+at economic time and the strategy's view at receipt time independently.
+
+On active [BAR1M](ohlcv_execution.md), submit latency must remain zero.
+A callback later in the same minute cannot change which orders were
+eligible at a prior cursor. Check each reduction against its own quote,
+remaining lots, FX and mark. Restore from a committed checkpoint with a
+runtime that supports its diagnostic labels, including pooled margin
+rejections. Test these rules with the [in-flight order cases](../tests/q12116/test_inflight_maintenance_authority.py)
+and [shared account cases](../tests/q12116/test_inflight_shared_capital.py).

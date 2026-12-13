@@ -881,9 +881,14 @@ while maintenance retires the working order. Its response may confirm
 an already canceled order or reject an amendment with
 `ORDER_ALREADY_TERMINAL`. Reconcile each command separately. The terminal
 remainder is cumulative. A second confirmation releases no additional
-funds and cannot suppress the maintenance fill. An unresolved submission
-still fails closed at the feedback frontier. The IOC can use only the
-declared quote depth. Any unfilled
+funds and cannot suppress the maintenance fill.
+
+Active BAR1M requires zero PLACE latency. Orders from a later callback
+can already have an ID in the sealed minute's agenda. A PLACE awaiting its
+own cursor with no fills or reserve cannot block or be canceled by an
+earlier mandate. Admission still evaluates it at its own cursor using the
+book left by prior executions. An outstanding maintenance IOC retains its
+priority. The IOC can use only the declared quote depth. Any unfilled
 position and liabilities stay in the native account. The modeled
 ledger posts at bar close and delivers the ordered receipts at the
 configured publication frontier. Source observations retain their own

@@ -3521,3 +3521,60 @@ Không còn lỗi đã tái hiện chưa xử lý trong ma trận. Giữ giới 
 Đề xuất vòng 34 cho Q121 và OMA kiểm lệnh PLACE còn đang truyền khi
 maintenance bắt đầu, lần kiểm tiếp sau partial và tác động đến vốn của
 nhiều owner. RI đối chiếu thứ tự receipt qua restore. Chờ phê duyệt.
+
+### AUD-84–85 · Vòng 34 · PLACE và thanh lý nhiều lần
+
+Duyệt local từ `9efb2ec`, ELF AUD-82. Kiểm trước sửa trên source Git.
+Phân biệt lệnh đang truyền trên native event với BAR1M active vốn yêu
+cầu submit latency bằng 0. Giữ nguyên profile, clock và quyền hiện có.
+
+| Owner và route | Bất biến | Bằng chứng cần giữ |
+|---|---|---|
+| Q121 · event_driven, maintenance_place | PLACE đang truyền, từ chối tại arrival, quyền IOC, không dùng hai lần depth | Lệnh, fill, phí, reserve và vị thế qua checkpoint |
+| OMA · prepare_bar1m_close, Bar1MCloseStreamV1 | Mỗi mandate dùng lượng thực còn lại, mark/FX và quote của cursor, giữ đúng biên publication | Hai feedback, partial và kiểm lại sau thay đổi giá, cold restore |
+| Q121 và RI · shared account | Quyền alpha đi cùng lệnh và từng posting, tổng ledger trùng tài khoản | Biến đổi owner, vốn và cutoff, đối chiếu sau reconnect |
+
+AUD-84 cần ca mới, sửa sai lệch tái hiện, chạy hồi quy, kiểm Rust khi
+đổi native, chốt source và cleanup. AUD-85 kiểm hai wheel với cùng ELF,
+JUnit, RECORD, import thật và control 0.4.5 riêng. Tối đa 8 rồi 2 GiB
+tăng thêm, giữ 5 GiB và 100.000 inode, một primus-build. Chỉ dọn scratch
+riêng sau xác minh, giữ artifact và mọi lượt lỗi. Rollback AUD-83.
+
+#### AUD-84 · PASS_LOCAL_SCOPED · Source và native
+
+[Đối chiếu trước/sau](../.maturin/backtest-execution-audit-r34/aud-84/review.json)
+từ `9efb2ec`, tree `66c5674b0d020e3f96fb33f51d794ca36f41d107`,
+giữ 3.852 ID AUD-83. Trượt 102 trong 214 ca mới trên ELF trước.
+Sau sửa 4.272/4.272 đạt gồm 4.058 hồi quy. Danh sách gồm 76 module.
+Giữ log baselineFront với lỗi fixture ban đầu. Số trước sửa lấy từ
+baselineAll và baselineExclusion sau khi sửa fixture checkpoint.
+[Control 0.4.5](../.maturin/backtest-execution-audit-r34/aud-84/receipts/rollback-source.log)
+đạt riêng. Ruff, Clippy đạt. Rust engine và execution đạt 1.254 ca
+và 12 control chạy riêng trên cùng source native34.
+
+- [Q121 · PLACE và IOC](../tests/q12116/test_inflight_maintenance_authority.py)
+  trượt 42/76. 30 ca thiếu fill, 12 ca không ghi được checkpoint sau
+  từ chối do thiếu nhãn rủi ro pool. Bổ sung hữu hạn các nhãn từ
+  pool_admission. Lệnh thường đang truyền chưa có fill hoặc reserve
+  không chặn mandate ở t9 và IOC đến t11. Với depth một lot tại 50,
+  còn long 3, realized −50 và cash 126 sau phí và funding. Lệnh đã
+  được nhận có quyền theo trạng thái thật. [Tám ca cạnh tranh](../tests/q12116/test_inflight_mandate_exclusion.py)
+  giữ khóa IOC trước, cả gross và pool, qua restore.
+- [OMA · BAR1M](../tests/q12116/test_bar1m_later_placement.py)
+  trượt 36/60. Một PLACE sau cursor có ID trước khi seal, chưa có
+  quyền phong tỏa vốn. Để admission xử lý ở đúng cursor thay vì dừng
+  phiên khi thanh lý trước đó. Sau bán 4 tại 66 còn 6 lot, cash 160.
+  Retry bán 2 tại 67 còn 4 lot và cash 92. Mark hồi lên 80 thì bỏ
+  retry. Hai feedback và cold trước seal hoặc trước receipt đều đạt.
+- [Q121 và RI · shared](../tests/q12116/test_inflight_shared_capital.py)
+  trượt 24/40. So với cùng book không có lệnh cạnh tranh, giữ đúng
+  fill và phân bổ từng alpha, cash, reserve, bill và quyền xem qua
+  checkpoint tại t25. [30 ca FX](../tests/q12116/test_repeated_mandate_fx_frontier.py)
+  đạt cả hai nền với 2 ví, 5 tỷ giá và 3 mức depth.
+
+[Cleanup](../.maturin/backtest-execution-audit-r34/aud-84/cleanup.json)
+tăng 703.627.264 byte trống, giữ 371 tệp. Cài lại khi chạy tiếp.
+Chỉ dùng đúng native34 cho AUD-85. OMA giữ zero submit latency trên
+BAR1M active. Q121 giữ kiểm lại rủi ro khi lệnh đến và giới hạn đối
+với lệnh thực đang mở. RI không xác nhận mô phỏng ngang venue. Checkpoint
+có nhãn mới cần runtime hỗ trợ, không bảo đảm đọc ngược trên runtime cũ.
