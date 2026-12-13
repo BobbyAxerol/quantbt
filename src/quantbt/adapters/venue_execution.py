@@ -375,7 +375,9 @@ class VenueOrderMappingV1:
         preflight = quantize_signed_quantity(quantity,1.,1.,float(definition.quantity_step.amount(1)),0.,0.)
         if definition.quantity_step.count(preflight,RoundingMode.HALF_EVEN) != self.order.lots:
             raise ValueError("legacy quantity preflight cannot preserve the requested lot count")
-        return OrderCommand(timestamp=timestamp, symbol=definition.instrument_id,
+        from dataclasses import replace
+        from ..core.venue_command import venue_digest
+        command = OrderCommand(timestamp=timestamp, symbol=definition.instrument_id,
             side=OrderSide.BUY if self.order.side == 1 else OrderSide.SELL,
             order_type=OrderType(self.order.kind), qty=quantity,
             price=exact_float(definition.price_tick, self.order.limit_ticks),
@@ -384,6 +386,7 @@ class VenueOrderMappingV1:
             expires_at=None if self.order.expires_at_ns is None else pd.Timestamp(self.order.expires_at_ns,tz="UTC"),
             order_id=self.order.client_id, metadata={"venue_execution_mapping_v1":self.to_metadata(),
                 "venue_modeled_execution_binding_v2":binding})
+        return replace(command, venue_digest=venue_digest(command))
 
     def _opening_binding(self, timestamp, profile, index):
         import pandas as pd
@@ -425,8 +428,8 @@ class VenueOrderMappingV1:
                 raise ValueError("GTD expiry must name an explicit opening or closing boundary")
             if self.context.profile.venue=="binance_usdm" and expiry<=opening+600*10**9:
                 raise ValueError("Binance GTD requires more than 600 seconds after the actual opening")
-        digest=hashlib.sha256(canonical_json(dict(closing_ns=list(map(int,index.asi8)),
-            opening_ns=list(map(int,profile.opening_ns)))).encode()).hexdigest()
+        from ..core.venue_command import calendar_digest
+        digest = calendar_digest(index, profile)
         return dict(schema="quantbt.venue-modeled-execution-binding.v2",bar_index=row,
             command_timestamp_semantics="effective_bar_close_label",effective_opening_ns=opening,
             closing_label_ns=int(index.asi8[row]),calendar_fingerprint=digest)

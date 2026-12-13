@@ -93232,3 +93232,21 @@ với 82 ca QBT-1/5/6, 965 hồi quy. Cùng hash wheel, ELF, 898 tệp
 package khớp. Cleanup tăng 418.308.096 byte trống. Giữ giới hạn
 của profile OKX, dữ liệu paper/live và correction bracket V2.
 Vòng 31 chờ duyệt. CI và phát hành vẫn tạm dừng.
+
+#### AUD-78–79 · Vòng 31
+
+**APPROVED.** [Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-7879--vòng-31-giữ-yêu-cầu-thực-thi-qua-các-lớp).
+Nền 3e8a186. OMA kiểm lệnh adapter và clock. Q121 kiểm truyền
+yêu cầu qua SDK, prepared, AMEND/REPLACE, margin, funding và sổ
+thanh lý. RI kiểm restore và archive. Phản chứng trước sửa,
+hồi quy có đối chứng, cùng roster trên wheel và sdist, một slot
+offline, 2 GiB mỗi pha, giữ 5 GiB và 100.000 inode. CI tạm dừng.
+
+**AUD-78 · PASS_LOCAL_SCOPED.** [Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-78--đối-chiếu-lệnh-v4-và-biên-nhận).
+140/152 ca mới thất bại trên 3e8a186. Đã chặn sai multiplier
+(NAV 1.001 thành 1.010), lưới, clock, sửa hoặc mất provenance,
+nhận sai mark_px, trùng định danh score và alias biên nhận.
+[Source](../.maturin/backtest-execution-audit-r31/aud-78/review.json)
+đạt 2.138/2.138 sau sửa cả fixture adapter, gồm 1.986 hồi quy.
+Đã thu hồi scratch và giữ log lỗi. OMA/Q121/RI giữ giới hạn
+trong guide. AUD-79 chạy lại cùng roster trên đúng commit này.

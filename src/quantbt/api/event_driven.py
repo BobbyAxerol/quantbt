@@ -226,6 +226,7 @@ def execute_native_event_lifecycle(
         opens=opens,
         _prepared_opens_arr=preparation.prepared.market.opens,
         _prepared_contract_sizes=preparation.prepared.instruments.table.contract_size,
+        _prepared_tick_sizes=preparation.prepared.instruments.table.tick_size,
         _prepared_leverages=preparation.prepared.instruments.leverages,
         _prepared_fee_rates=preparation.prepared.instruments.fee_rates,
         _prepared_quantity_constraints=(None if chronology is None else QuantityConstraints(

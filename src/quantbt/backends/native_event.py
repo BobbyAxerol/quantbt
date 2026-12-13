@@ -3575,6 +3575,7 @@ class NativeEventBackend:
         opens: Optional[Dict[str, pd.Series]] = None,
         _prepared_opens_arr: Optional[np.ndarray] = None,
         _prepared_contract_sizes: Optional[np.ndarray] = None,
+        _prepared_tick_sizes: Optional[np.ndarray] = None,
         _prepared_leverages: Optional[np.ndarray] = None,
         _prepared_fee_rates: Optional[np.ndarray] = None,
         _prepared_quantity_constraints=None,
@@ -3753,6 +3754,10 @@ class NativeEventBackend:
             for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
                 if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
                     raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
+        from ..core.venue_command import VenueExecutionCheck
+        VenueExecutionCheck(idx, chronology, self.config.account, self.config.execution,
+                            symbol_list, contract_sizes, constraints, ticks=_prepared_tick_sizes,
+                            instruments=instruments).validate(command_rows)
         if bind_raw_market:
             self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
 
@@ -4860,6 +4865,11 @@ class NativeEventBackend:
             scope_context = context if context is not None else session.context(int(bar))
             return self._expand_scoped_cancel_all_commands(rows, scope_context)
 
+        from ..core.venue_command import VenueExecutionCheck
+        venue_check = VenueExecutionCheck(idx, self.config.chronology, self.config.account,
+                                         self.config.execution, symbol_list, contract_sizes,
+                                         constraints, instruments=instruments)
+
         def quantize_reactive_schedule(commands: Sequence[OrderCommand]) -> tuple[OrderCommand, ...]:
             if not commands:
                 if execution_counters:
@@ -4972,6 +4982,7 @@ class NativeEventBackend:
             if effective_bar >= score_end_bar:
                 command_compile_ns += perf_counter_ns() - compile_started_ns
                 return (), len(commands)
+            venue_check.validate(commands, effective_bar=effective_bar)
             scheduled, ignored = self._retime_reactive_commands(
                 commands=commands,
                 effective_bar=effective_bar,
@@ -5439,11 +5450,18 @@ class NativeEventBackend:
             from .native_event_chronological_score import run_score
             constraints=self._quantity_constraints(symbol_list,instruments=instruments,
                 qty_step=qty_step,lot_size=lot_size,slot_size=slot_size,min_qty=min_qty,min_notional=min_notional)
+            from ..core.venue_command import VenueExecutionCheck
+            VenueExecutionCheck(idx, self.config.chronology, self.config.account, self.config.execution,
+                                symbol_list, contract_sizes, constraints, instruments=instruments).validate(
+                command for _, command in compiled_commands.sorted_commands)
             return run_score(self, idx=idx, symbols=symbol_list, compiled=compiled_commands,
                 market_arrays=market_arrays, opens_arr=opens_arr, contract_sizes=contract_sizes,
                 leverages=leverages, fee_rates=fee_rates, initial=initial, maint=maint, slip=slip,
                 funding_enabled=funding_enabled, trading_days=trading_days,constraints=constraints)
 
+        from ..core.venue_command import bound
+        if any(bound(command) for _, command in compiled_commands.sorted_commands):
+            raise ValueError("venue execution requires the original V4 clock")
         if instruments is not None or any(v is not None for v in (qty_step,lot_size,slot_size,min_qty,min_notional)):
             raise NotImplementedError('compiled legacy score does not transport quantity constraints; use an explicit chronological profile')
 
@@ -6852,7 +6870,16 @@ class NativeEventBackend:
                 if order_id in emitted_order_ids:
                     raise ValueError(f"duplicate reactive order_id={order_id!r}")
                 emitted_order_ids.add(order_id)
-            out.append(replace(command, timestamp=effective_ts, order_id=order_id))
+            scheduled = replace(command, timestamp=effective_ts, order_id=order_id)
+            if command.venue_digest is not None and command.order_id is None and order_id is not None:
+                # Only the generated local ID may change after venue preflight.
+                from ..core.venue_command import check_identity, venue_digest
+                check_identity(replace(scheduled, order_id=None))
+                scheduled = replace(scheduled, venue_digest=venue_digest(scheduled))
+            if command.venue_digest is not None:
+                from ..core.venue_command import snapshot_metadata
+                scheduled = replace(scheduled, metadata=snapshot_metadata(scheduled))
+            out.append(scheduled)
         return tuple(out), ignored
 
     @staticmethod

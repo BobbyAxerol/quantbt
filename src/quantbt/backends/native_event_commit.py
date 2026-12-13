@@ -2,6 +2,7 @@
 from ..core.equity_accumulation import post_fill
 from ..core.quantity_lattice import signed_grid_value
 from ..core.event import ORDER_STATUS_FILLED
+from ..core.venue_command import snapshot_metadata
 from ..core.reactive import NativeFillEvent
 
 
@@ -57,7 +58,7 @@ def commit_execution(owner, bar, state, *, qty, exec_price, fee_cost, close,
             level_id=command.metadata.get("level_id"),
             parent_order_id=command.parent_order_id,
             oco_group_id=command.oco_group_id,
-            metadata={**command.metadata, **owner._chronology_trace,
+            metadata={**snapshot_metadata(command), **owner._chronology_trace,
                       **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),
                       **({"chronological_event_sequence": owner.event_count} if owner.chronology is not None else {})},
         )

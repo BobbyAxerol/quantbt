@@ -150,6 +150,7 @@ class OrderCommand:
     strategy_id: Optional[str] = None
     owned_protection: Optional[OwnedProtectionV2] = None
     portfolio_target: object = None
+    venue_digest: Optional[str] = field(default=None, kw_only=True)
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -214,6 +215,9 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
+        from .venue_command import bound
+        if bound(self):
+            raise ValueError("venue command requires the original V4 lifecycle and binding")
         if (self.close_group_on_flat_fill or self.actual_fill_group is not None
                 or self.strategy_id is not None or self.owned_protection is not None or self.portfolio_target is not None):
             raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group/strategy_id; retain OrderCommand')

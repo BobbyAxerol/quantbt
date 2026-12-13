@@ -4,6 +4,7 @@ from __future__ import annotations
 from ..core.event_contracts import REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.event_chronology_contract import expiry_ns
 from ..core.orders import OrderAction
+from ..core.venue_command import snapshot_metadata
 from ..core.reactive import NativeFillEvent, NativeOrderEvent
 from ..core.schema import OrderSide
 from .native_event_chronology_wire import decode_chronological_step_v1
@@ -404,7 +405,7 @@ class RustChronologyProjection:
                         qty=fill[3], price=fill[4], fee=fill[5], order_id=command.order_id, tag=command.tag,
                         campaign_id=command.metadata.get("campaign_id"), cycle_id=command.metadata.get("cycle_id"),
                         level_id=command.metadata.get("level_id"), parent_order_id=command.parent_order_id,
-                        oco_group_id=command.oco_group_id, metadata={**command.metadata, **_trace(owner, bar, point),
+                        oco_group_id=command.oco_group_id, metadata={**snapshot_metadata(command), **_trace(owner, bar, point),
                             **({'portfolio_target_resolution':resolution} if resolution is not None else {}),
                             'native_source_command_index':fact[21],
                             **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),

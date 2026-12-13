@@ -515,6 +515,9 @@ def prepare_native_event_lifecycle(
         from ..contracts.legacy_validation import validate_canonical_commands
 
         commands = validate_canonical_commands(commands, instrument_registry)
+    from ..core.venue_command import VenueExecutionCheck
+    VenueExecutionCheck(index, chronology, account, execution, symbol_values,
+                        table.contract_size, table, ticks=table.tick_size).validate(commands)
     effective_commands, preflight = _apply_quantity_preflight(
         index=index,
         commands=commands,

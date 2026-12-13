@@ -16,7 +16,8 @@ _SCHEMA = "quantbt.v4-static-producer-tape.v1"
 _MARKET_COLUMNS = ("open", "high", "low", "close", "volume")
 _COMMAND_ENUMS = dict(action=OrderAction, activation_policy=OrderActivationPolicy, side=OrderSide,
                       order_type=OrderType, tif=TimeInForce)
-_COMMAND_FIELDS = tuple(field.name for field in fields(OrderCommand))
+# Keep the canonical V1 representation of ordinary commands byte-identical.
+_COMMAND_FIELDS = tuple(field.name for field in fields(OrderCommand) if field.name != "venue_digest")
 _NESTED = ("actual_fill_group", "owned_protection", "portfolio_target")
 
 
@@ -46,6 +47,8 @@ def _command_record(command):
     if type(command) is not OrderCommand or any(getattr(command, key) is not None for key in _NESTED):
         raise ValueError("causal tape v1 requires ordinary typed V4 lifecycle commands")
     body = {key: getattr(command, key) for key in _COMMAND_FIELDS}
+    if command.venue_digest is not None:
+        body["venue_digest"] = command.venue_digest
     for key in ("timestamp", "expires_at"):
         if body[key] is not None:
             body[key] = _clock(body[key])
@@ -58,7 +61,7 @@ def _command_record(command):
 
 
 def _command(body):
-    if type(body) is not dict or body.keys() != set(_COMMAND_FIELDS):
+    if type(body) is not dict or body.keys() - {"venue_digest"} != set(_COMMAND_FIELDS):
         raise ValueError("causal tape command field mismatch")
     values = dict(body)
     for key in ("timestamp", "expires_at"):

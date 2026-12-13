@@ -3272,3 +3272,63 @@ và báo bar −1. Không lấy bản cũ làm bằng chứng cho các trường
 Chưa nghiệm thu profile sàn trọn gói hay đối chiếu live. Đề xuất
 vòng 31 kiểm khả năng bảo toàn các yêu cầu venue qua prepared,
 chuyển lệnh adapter, amend/replace, restore và đọc archive.
+
+### AUD-78–79 · Vòng 31 giữ yêu cầu thực thi qua các lớp
+
+Bobby duyệt sau 3e8a186593211144b278cb5547e074abcee95ca5, tree
+d8197647753e8ddb476de40fd41a2bbaf5a099b2. Đối chiếu
+[phạm vi](../docs/ohlcv_execution.md#funding-insolvency-and-venue-requirements)
+và [kiến trúc](../docs/architecture/execution-plan.md). Rà Q121
+95d4679, RI 3000958, OMA 26aaa56, NEXT d05872d và MAC bcf5a33.
+Không có thay đổi source chưa ghép từ các mốc này. MAC còn biên nhận
+tài liệu riêng. OMA giữ mapping, policy và preflight. Q121 giữ
+execution, prepared và ledger. RI kiểm lịch sử, cutoff và readback.
+
+AUD-78 dùng definition tổng hợp, trước hết chạy lại trên bản vòng 30.
+Kiểm giữ nguyên instrument, multiplier, quyền và clock từ adapter
+qua SDK đến matcher Python/Rust. Đổi một điều kiện mỗi lần, thử
+đường trực tiếp, prepared, callback, AMEND/REPLACE, post-only,
+reduce-only, working IM, mark_px và stop. So kết quả với số lượng,
+giá và không phát sinh giao dịch khi hợp đồng bị từ chối. Đối chiếu
+funding, deficit, restore và archive theo profile có hỗ trợ. Không
+tự gán khả năng venue cho lệnh nến hay đổi mô hình tài khoản.
+AUD-79 cài mới cả hai vai trò, xác minh source, RECORD, ELF, cùng
+roster và dấu vết. Đóng từng sai lệch bằng phản chứng và hồi quy.
+Mỗi pha dùng một slot primus-build, tối đa 3 CPU, 8 GiB RAM, 2 GiB
+đĩa thêm, giữ 5 GiB và 100.000 inode. Chỉ thu hồi scratch riêng
+đã kiểm kê, giữ log, hash và wheel. CI và phát hành tạm dừng.
+
+### AUD-78 · Đối chiếu lệnh V4 và biên nhận
+
+**PASS_LOCAL_SCOPED.** Nền 3e8a186 có 140 thất bại trong 152 ca mới.
+Đây là các biến thể theo route và backend. Một lệnh 10 hợp đồng,
+giá 100 lên 101, hệ số 0,1 và vốn 1.000 cho NAV 1.001. Tái dùng
+lệnh với hệ số 1 cho 1.010, kể cả đường tính điểm Python và Rust.
+Sau sửa, cùng đầu vào sai bị từ chối. Đối chứng OKX và Binance
+đúng giữ NAV lần lượt 1.001 và 1.000,01.
+
+* [146 ca](../tests/q12116/test_venue_command_custody.py) kiểm lệnh
+  direct, prepared và callback, lịch mở, lưới, tài khoản, sửa lệnh,
+  biên nhận, cold tape và cột mark_px. Đổi payload nguồn sau khớp
+  từng làm mất dữ kiện trong fill. Hai bản ghi adapter nay được
+  sao chép riêng. Cột mark độc lập không được bỏ qua khi chuẩn bị.
+* [6 ca](../tests/q12116/test_venue_compiled_score.py) kiểm lưới
+  thực thi và chữ ký tape khi cùng lượng nhưng khác thời điểm quyết
+  định. [Hợp đồng](../docs/ohlcv_execution.md#reusing-a-modeled-venue-command)
+  giữ dữ kiện adapter khi hạ lệnh. Tạo lại lệnh từ yêu cầu có kiểu
+  nếu mapping cũ thiếu digest. Digest không xác nhận sàn đã nhận lệnh.
+* [Biên nhận](../.maturin/backtest-execution-audit-r31/aud-78/review.json)
+  ghi 2.138/2.138 trên 36 module với ELF AUD-74, gồm 1.986 hồi quy.
+  Giữ log lỗi fixture funding ban đầu và hai lỗi trong suite1 do
+  test tách hàm ra khỏi module, thiếu RequestBoundOrders. Test đã
+  chuyển sang gọi adapter thực, thay hai điểm replay và đọc kết quả.
+  12/12 ca module này đạt trước khi chạy lại toàn bộ suite2.
+  127 cảnh báo từ các đường chạy đã ngừng khuyến nghị.
+  [Cleanup](../.maturin/backtest-execution-audit-r31/aud-78/cleanup.json)
+  tăng 55.672.832 byte trống, giữ 70 tệp.
+
+OMA giữ kiểm định mapping. Q121 giữ thực thi, RI giữ đối chiếu
+lịch sử. Chỉ chấp nhận profile đã khai báo. Không thêm khả năng
+post-only, working IM hoặc stream mark vào candle. Không thay đổi
+Rust hay công thức ledger. Khi quay lui dùng đúng cặp vòng 30 với
+tape gốc tương thích, tránh tái dùng lệnh venue khác ngữ cảnh.

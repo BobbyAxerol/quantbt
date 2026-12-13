@@ -75,6 +75,29 @@ If that column is only for research, explicitly select the intended OHLCV
 columns and retain the mark separately. Keep the production placement and
 account checks for paper or live comparisons.
 
+### Reusing a modeled venue command
+
+Keep the complete `OrderCommand` returned by
+`VenueOrderMappingV1.to_order_command` for the original V4 execution
+calendar. The command carries a `venue_digest` covering its submitted
+fields and the two adapter records. It detects accidental changes.
+It provides no exchange authorization or proof of execution.
+
+Direct, prepared, reactive and compiled-score runs check the effective
+instrument grid, multiplier, order minima, account currency and mode,
+calendar and V4 policy. A callback must target the original opening.
+For example, a ten-contract position with multiplier 0.1 gains one
+quote unit on a one-unit move before costs. Reusing that order with
+multiplier 1 would report ten units and is rejected.
+
+When any bound field changes, validate the typed order again and build
+a new command. This also applies to historical mappings without the
+digest. Preserve the original for audit. Do not copy placement metadata
+onto an amendment or replacement, convert the command into an
+`OrderIntent`, or edit the metadata to bypass a rejection. The fill
+keeps a separate copy of both adapter records. Independent `mark_px`
+columns are rejected at market preparation as well as execution.
+
 Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
 V4/V5 validate new remaining quantities at the actual target symbol before
 changing any field. Invalid requests reject and keep the working order. Native

@@ -18,6 +18,8 @@ def require_executable_candles(frame, *, source: str) -> None:
     flags = {}
     for column in frame.columns:
         name = str(column).lower()
+        if name == "mark_px":
+            raise NotImplementedError(f"{source} cannot consume mark_px. Use native account mark events.")
         if name in _REQUIRED_FLAGS:
             if name in flags:
                 raise ValueError(f"{source} has duplicate {name} candle flags")

@@ -8,7 +8,6 @@ import pytest
 
 from quantbt.adapters.venue_attached import VenueAttachedBindingV1
 from quantbt.core.event_contracts import reject_retired_event_contract
-from quantbt.core.order_contingent import validate_modeled_bar_path_protection_feedback
 from quantbt.endpoint import EndpointConfig, _validate_native_order_ambiguity_config
 from tests.q12116.test_venue_attached_binding import binding, request
 
@@ -16,17 +15,23 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def adapter(log):
-    from quantbt.core.financial_replay import FinancialReplayRequest
-    path = ROOT / "src/quantbt/backends/financial_order_adapter.py"
-    node = next(n for n in ast.parse(path.read_bytes()).body
-                if isinstance(n, ast.FunctionDef) and n.name == "run_native_financial_orders")
-    namespace = dict(__package__="quantbt.backends", FinancialReplayRequest=FinancialReplayRequest,
-        validate_modeled_bar_path_protection_feedback=validate_modeled_bar_path_protection_feedback,
-        run_financial_replay=lambda r: log.append(("registered_stub_not_account", r)) or "raw-stub",
-        adapt_native_financial_result=lambda r, raw, extra_metadata, execution_binding: dict(
-            raw=raw, metadata=extra_metadata, execution_binding=execution_binding))
-    exec(compile(ast.Module(body=[node], type_ignores=[]), str(path), "exec"), namespace)
-    return namespace[node.name]
+    from unittest.mock import patch
+    from quantbt.backends import financial_order_adapter as module
+
+    def replay(request):
+        log.append(("registered_stub_not_account", request))
+        return "raw-stub"
+
+    def adapt(request, raw, *, extra_metadata, execution_binding):
+        return dict(raw=raw, metadata=extra_metadata, execution_binding=execution_binding)
+
+    def run(*args, **kwargs):
+        with patch.object(module, "run_financial_replay", replay), patch.object(
+            module, "adapt_native_financial_result", adapt
+        ):
+            return module.run_native_financial_orders(*args, **kwargs)
+
+    return run
 
 
 def test_adapter_validates_before_any_registered_stub_and_preserves_request():

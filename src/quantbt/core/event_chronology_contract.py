@@ -175,8 +175,6 @@ def chronological_market_frames(data, *, symbols=None, datetime_index=None):
         if not isinstance(frame, pd.DataFrame):
             raise ValueError(f"chronology requires an observed OHLC DataFrame for {symbol!r}")
         columns = frame.columns.map(lambda name: str(name).lower())
-        if "mark_px" in columns:
-            raise NotImplementedError("chronological OHLC cannot consume mark_px. Use native account mark events.")
         if not columns.is_unique:
             raise ValueError(f"chronology requires unique column names for {symbol!r}")
         missing = set(("open", "high", "low", "close")).difference(columns)
