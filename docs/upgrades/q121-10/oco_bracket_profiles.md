@@ -35,3 +35,23 @@ Run-specific amounts, first divergent events and actual accounting checks belong
 to the phase's source-bound receipts and canonical public traces. Downstream
 package atomicity, full family integration and installed/render qualification
 remain Q121-11/12/15/16 responsibilities, not unit-only completion here.
+
+## BAR1M after a partial take-profit
+
+Suppose a cash-spot bracket buys ten lots at 95, targets four lots
+and sells one at 106. Three lots remain committed to the TP. The next
+minute opens at 88, beyond the stop trigger at 92 and the sell limit
+at 91. The first eligible recovery to 91 can sell at most six lots.
+A stop fill requests cancellation of the remaining TP. When the native
+account confirms cancellation, the bracket evaluates the uncommitted
+inventory again at that cursor.
+
+On the modeled one-tick path, if price now reaches 92 and at least
+three lots of capacity remain, the new child sells three at 92.
+If only one lot remains, two stay protected. If the path turns down
+at 91 and never revisits the limit, all three stay protected. Neither
+cancellation nor the creation of a child consumes market liquidity.
+
+Replay historical inputs from before the stop when comparing revisions.
+An older run could leave the released inventory without a new stop
+until another decision event. Historical ledger entries remain as recorded.

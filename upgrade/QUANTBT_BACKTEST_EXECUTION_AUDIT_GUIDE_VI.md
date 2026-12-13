@@ -2368,3 +2368,73 @@ khai báo 51 method và 18 workload. Phạm vi nghiệp vụ theo AUD-54.
 tăng 94.855.168 byte trống và 1.942 inode. Giữ 34 file, kiểm lại
 hash và trạng thái Git. Cần cài lại nếu chạy tiếp. CI và phát hành
 vẫn tạm dừng.
+
+## Vòng 21 · Tranh chấp khi giá nhảy qua nhiều mức
+
+Bobby duyệt từ 75190a9. AUD-56 kiểm giờ mở cửa, STOP chuyển thành
+MARKET và STOP-LIMIT chờ hồi, trailing đảo chiều, OCO partial,
+reduce-only cạnh tranh thanh lý và nhiều alpha thoát khi thiếu
+thanh khoản. Q121 sở hữu ưu tiên khớp và hạch toán, OMA sở hữu
+điều kiện kích hoạt và maintenance, MAC phân bổ inventory, RI đọc
+receipt. So hai phía, hai đường giá, nhiều clock và backend trong
+giao hợp đồng. Biến đổi giá sau cutoff, đổi depth quanh ngưỡng,
+đối chiếu fill, phí, vị thế, NAV bằng oracle độc lập. Thử restore
+khi route hỗ trợ. Lưu ca lệch trên nền cũ và sửa tại owner.
+
+AUD-57 kiểm tập mới và hồi quy chịu ảnh hưởng ở cả hai vai trò cài
+core offline cùng ELF, kiểm ID ca và nguồn import. Tái dùng đúng
+artifact có đầu vào khớp hash. Mỗi phase một worker primus-build
+3 CPU, tối đa 8 GiB RAM. Giới hạn đĩa tăng 8 GiB và 2 GiB tương
+ứng, giữ 5 GiB và 100.000 inode. Kiểm kê và dọn riêng scratch đã
+ngừng dùng trong .maturin/backtest-execution-audit-r21, giữ artifact,
+log và receipt. Không bật CI, phát hành hoặc suy diễn parity sàn.
+
+### AUD-56 · Cấp lại bảo vệ sau hủy TP
+
+**R21-01 · P1 · OMA/Q121.** [Phản chứng ban đầu](../.maturin/backtest-execution-audit-r21/aud-56/receipts/detail.log)
+trên ELF fba05dd56418. Mua 10 tại 95, TP dành 4 lot khớp 1 tại 106.
+Phút kế mở 88, qua ngưỡng stop 92 và dưới limit bán 91. Khi hồi tới
+91 chỉ 6 lot được phép bán vì TP còn giữ 3. Sau fill, hủy TP đã xác
+nhận nhưng dispatcher đi thẳng tới điểm tiếp theo. Dù hồi tới 92
+và còn 6 lot dung lượng, tài khoản vẫn có 3 lot tự do, cash 19.702.
+Sổ dùng FX 100 để định giá, nên NAV cũ là 20.002.
+
+[Native dispatcher](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_protection.rs)
+kiểm nguyên nhân của báo cáo hủy thành công trong cùng lượt duyệt.
+Sau khi hủy có hiệu lực, policy tính lại lượng được bảo vệ từ fill
+và cam kết đang còn trước khi đi tiếp. Lệnh mới không dùng lại giá
+vừa khớp. Kiểm lịch sử checkpoint cho phép quan hệ này khi có chứng
+cứ giải phóng lot. [Ví dụ sử dụng](../docs/upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
+Khi High chỉ 91 rồi giá đi xuống thì 3 lot vẫn được giữ cho stop.
+Khi High đạt 92 với đủ thanh khoản, bán 3 tại 92, cash và NAV đều
+19.978. Tổng dung lượng phút là 7 thì chỉ bán thêm 1 lot.
+
+| Ca mới | Phạm vi oracle |
+| --- | --- |
+| [192 STOP và STOP-LIMIT](../tests/q12116/test_gap_stop_competition.py) | V4/V5 Python và Rust, long/short, vượt trigger và limit ở Open, thiếu một tick, chạm đúng giá hoặc hồi qua. Giữ trigger khi hết dung lượng, kiểm IOC và FOK không dùng lại lần chạm sau. |
+| [120 thanh lý](../tests/q12116/test_gap_owner_liquidation.py) | Hai alpha vào 4 và 6 lot, thứ tự stop ngược với thứ tự nhận inventory. Equity tại Open lệch MM −1/0/+1. Kiểm chủ từng fill, depth 0/3/4/7/10, phí thường, phí thanh lý, chốt hết sau khi giá hồi và dựng lại ledger. |
+| [144 BAR1M](../tests/q12116/test_minute_protection_gap_competition.py) | TP đã khớp 1/3/4, High 90/91/92, depth 2/6/7/12, hai path, hai chế độ feedback. Kiểm thứ tự nhận, số dư, NAV và 48 ca khôi phục ở close +19 ns của phút đầu hoặc phút sau, ngay trước receipt. |
+| [48 trailing](../tests/q12116/test_trailing_gap_reversal.py) | Reference, Numba, Rust và Rust có TP từng phần. Trail cập nhật sau close, không dùng râu cũ, không nới stop khi đảo chiều, giá mở lệch một tick hai phía hoặc bằng stop. |
+
+Lượt minute0 ban đầu gộp stop mới vào lần chạm đầu. Phân tách
+lại theo [hợp đồng OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md).
+Lượt minute1 lấy close 87 thay cho FX 100 khi định giá base. Đối
+chiếu input FX ở minute2 và sửa kỳ vọng riêng phần định giá.
+Giữ log các lượt này. Chỉ tính baseline và candidate trên cùng
+bốn file test cuối. Chưa xác nhận parity hàng đợi và latency thực
+của sàn, BB đủ kỳ hay hai engine paper/live tự khớp.
+
+**PASS_LOCAL_SCOPED.** [Nền](../.maturin/backtest-execution-audit-r21/aud-56/receipts/baseline.xml)
+trượt 64/504 ca mới. Có 48 sai lệch về reserve và 16 thiếu fill.
+[Ứng viên](../.maturin/backtest-execution-audit-r21/aud-56/review.json)
+đạt 504 ca mới và 1.364 hồi quy sau kiểm lại. Giữ nguyên JUnit
+candidate có 20 kỳ vọng reserve cũ từ vòng 18. Tại chính 20 hàng đó,
+[phép tính](../tests/q12116/test_protection_cash_partition.py) bổ
+sung lượng TP hủy phải được cấp lại cho stop, kiểm thứ tự, ID và
+lượng lệnh. Giữ nguyên kỳ vọng fill, cash và NAV của 20 hàng.
+Đối chiếu hash chỉ đổi file này, [chạy lại cả module 90/90](../.maturin/backtest-execution-audit-r21/aud-56/receipts/partition21.xml).
+[Ca riêng cho native phát hành 0.4.5](../.maturin/backtest-execution-audit-r21/aud-56/receipts/released-native.xml)
+đạt trên ELF 99a644fbbcf2, ngoài 1.868 ca ứng viên. Rust 1.249
+và 12 đối chứng riêng đạt. Clippy còn cảnh báo kế thừa lints ở
+manifest native. Ruff đạt. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-56/cleanup.json)
+giữ 400 file, tăng 683.282.432 byte trống và 1.893 inode.

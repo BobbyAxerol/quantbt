@@ -153,7 +153,20 @@ def test_bar1m_priority_partitions_tp_and_independent_order(feedback, volume, la
     cash = 20000 - 950 + sum(n * p for _, n, p, _ in history[1:])
     inventory = 12 - sum(n for _, n, _, _ in history[1:])
     other = sum(n for key, n, _, _ in history if key == z.ORDER)
-    locked = 2 - other + 6 - stop - retry
+    # Only six lots can back the initial stop. The stop fill cancels the
+    # TP and the replacement reserves its released lots at the same cursor.
+    profit = sum(n for key, n, _, _ in history if key == z.ENTRY + 1)
+    released = 4 - profit
+    locked = (2 - other) + (6 - stop - retry) + released
+    changes = [
+        (r["order_id"], r["report_kind"], r["working_count"])
+        for r in z.reports(result)
+        if (r["order_id"] == z.ENTRY + 1 and r["report_kind"] == 7)
+        or r["order_id"] == z.ENTRY + 3
+    ]
+    assert changes == (
+        [(z.ENTRY + 1, 7, 0), (z.ENTRY + 3, 1, released)] if released else []
+    )
     assert z.balances(result)[0, 0] == (cash, *z.ZERO[1:])
     assert z.balances(result)[0, 1] == (inventory - locked, locked, *z.ZERO[2:])
     assert result.nav == cash + inventory * 100

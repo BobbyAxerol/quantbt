@@ -92931,3 +92931,22 @@ Trùng trace, kiểm RECORD và 897 file package, 5 method thực gọi.
 [Cleanup](../.maturin/backtest-execution-audit-r20/aud-55/cleanup.json)
 tăng 94.855.168 byte trống. Giữ giới hạn theo AUD-54. CI và phát
 hành vẫn tạm dừng.
+
+#### AUD-56–57 · Vòng hai mươi mốt
+
+[Guide và điều kiện nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-21--tranh-chấp-khi-giá-nhảy-qua-nhiều-mức).
+Bobby duyệt nền 75190a9. Rà Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d, MAC bcf5a33. MAC chỉ giao phần bàn giao trong plan.
+Q121/OMA kiểm ưu tiên lệnh khi gap, trailing, OCO, liquidation,
+MAC/RI kiểm phân bổ khi cạn depth và đối chiếu receipt. Giữ phản
+chứng, sửa, kiểm lại source và hai bản cài, cleanup từng phase.
+CI và phát hành tạm dừng.
+
+**AUD-56 PASS_LOCAL_SCOPED.** [R21-01](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-56--cấp-lại-bảo-vệ-sau-hủy-tp).
+OMA/Q121 sửa bước sau khi hủy TP có hiệu lực. Chỉ cấp lại lot đã
+giải phóng, phải đợi điểm chạm mới. 64/504 ca mới từng trượt.
+[Đạt 504 mới và 1.364 hồi quy](../.maturin/backtest-execution-audit-r21/aud-56/review.json)
+sau khi đối chiếu 20 kỳ vọng cũ về reserve, chạy lại module 90/90.
+Rust 1.249 và 12 đối chứng, 0.4.5 riêng. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-56/cleanup.json)
+tăng 683.282.432 byte trống. AUD-57 kiểm lại toàn bộ roster trên
+hai bản cài. Giữ giới hạn parity và dữ liệu theo guide.

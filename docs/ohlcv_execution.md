@@ -698,6 +698,13 @@ through a gap below its limit. It can execute on a later eligible touch with
 remaining minute capacity. Posting follows the modeled close and client
 feedback follows the receipt clock.
 
+With BAR1M fill-OCO, a partially filled TP retains its remaining lots
+until cancellation takes effect. Once a stop fill cancels that TP,
+the native bracket rechecks the released lots before advancing the
+path. Any new stop child needs a later eligible price visit and unused
+minute capacity. A single touch cannot fill both the original stop and
+its new child. [Worked gap example](upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
+
 ## Independently timed marks and FX for native orders
 
 `PointRiskMarketInputsV1` is an opt-in for the same static Rust
