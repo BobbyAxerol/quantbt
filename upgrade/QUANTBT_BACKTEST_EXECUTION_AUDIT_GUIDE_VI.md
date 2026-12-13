@@ -3578,3 +3578,30 @@ Chỉ dùng đúng native34 cho AUD-85. OMA giữ zero submit latency trên
 BAR1M active. Q121 giữ kiểm lại rủi ro khi lệnh đến và giới hạn đối
 với lệnh thực đang mở. RI không xác nhận mô phỏng ngang venue. Checkpoint
 có nhãn mới cần runtime hỗ trợ, không bảo đảm đọc ngược trên runtime cũ.
+
+#### AUD-85 · PASS_LOCAL_SCOPED · Installed vòng 34
+
+[Biên nhận](../.maturin/backtest-execution-audit-r34/aud-85/review.json)
+trên `5b21a670ba43c49cfa64997c618ec2b0b08bb1ff`,
+tree `3347a4120c1575836d1bd2b24342161535377122`. Hai vai trò chạy
+cùng 4.272 ID, gồm 214 mới và 4.058 hồi quy. 127 cảnh báo retired
+mỗi lượt. Control từ chối delayed pool trên native công khai 0.4.5
+đạt riêng trên [direct](../.maturin/backtest-execution-audit-r34/aud-85/receipts/rollback-direct.log)
+và [rebuilt](../.maturin/backtest-execution-audit-r34/aud-85/receipts/rollback-rebuilt.log).
+Control chỉ xác nhận cổng capability.
+
+Wheel trực tiếp và từ sdist có cùng SHA-256
+`5be491009a5eed904e112172106e1bc861b40026efe47f981f5d04599bb7fe41`.
+Native34 có ELF `4ac444bba07584876ca785dcebf062768d9e84d63560ca73a6f7eba54888361c`.
+[RECORD và trace](../.maturin/backtest-execution-audit-r34/aud-85/receipts/installed-records.json)
+đối chiếu 903 mục core và 5 mục native có hash, 899 tệp package với
+source, cùng trace trên hai bản cài, 24 trong 51 method được gọi.
+[Cleanup](../.maturin/backtest-execution-audit-r34/aud-85/cleanup.json)
+tăng 435.982.336 byte trống, giữ 44 tệp. Cài lại nếu chạy tiếp.
+[Diff runtime](../.maturin/backtest-execution-audit-r34/history/runtime.diff).
+
+Không còn lỗi tái hiện chưa xử lý trong ma trận. Giữ giới hạn AUD-84.
+Đề xuất vòng 35 kiểm thay đổi vị thế thực giữa dispatch và arrival của
+IOC khi một lệnh giảm thủ công khớp trước, nhất là đảo chiều, hết quyền
+reduce-only và trùng depth. Q121 giữ quyền khớp và risk, OMA giữ
+lifecycle, RI kiểm báo cáo qua restore. Chờ duyệt riêng.

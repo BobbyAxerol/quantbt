@@ -93342,3 +93342,15 @@ Source 4.272/4.272 trên native34, Rust 1.266/1.266, Clippy và Ruff đạt.
 Control native 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-84/cleanup.json)
 tăng 703.627.264 byte trống. Tiếp AUD-85. Không đổi latency BAR1M
 hoặc quyền của lệnh đã nhận.
+
+#### AUD-85 · PASS_LOCAL_SCOPED · Bàn giao vòng 34
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-85--pass_local_scoped--installed-vòng-34)
+và [biên nhận](../.maturin/backtest-execution-audit-r34/aud-85/review.json)
+ghim `5b21a670ba43c49cfa64997c618ec2b0b08bb1ff`,
+tree `3347a4120c1575836d1bd2b24342161535377122`. Mỗi wheel đạt
+4.272 ca trên ELF native34, 24 method có trace, control 0.4.5 đạt
+riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-85/cleanup.json)
+tăng 435.982.336 byte trống. Giữ giới hạn AUD-84. Đề xuất vòng 35
+kiểm quyền giảm khi inventory đổi giữa dispatch và arrival. Chưa
+duyệt vòng mới. CI và phát hành tiếp tục tạm dừng.
