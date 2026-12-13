@@ -2858,3 +2858,18 @@ và artifact. Không mở CI, publish hoặc dữ liệu mới.
   Rust 1.250 và 12 đối chứng riêng. Ruff ba tệp mới và Clippy
   đạt với cảnh báo manifest native có sẵn. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-66/cleanup.json)
   tăng 681.881.600 byte trống, giữ 380 tệp. PASS_LOCAL_SCOPED.
+
+### AUD-67 · Nghiệm thu hai bản cài vòng 26
+
+[Biên nhận](../.maturin/backtest-execution-audit-r26/aud-67/review.json)
+từ c236b59109b47145f90febb1c787f71c525457cd, tree
+ab83c1837b7f0b01d8db3a6b18949c96303ac289. Hai wheel giống
+từng byte 0f01d3968443, cùng ELF 52a7177bb2d3. CPython 3.12,
+native dev build. Cả hai đạt 2.602/2.602, cùng ID với source,
+trace gọi method trùng nhau. [RECORD và method](../.maturin/backtest-execution-audit-r26/aud-67/receipts/installed-records.json)
+kiểm 901 tệp core, 5 native. 897 tệp package khớp source.
+Gọi thực tế 7 method QuantBTEndpoint trong danh mục 51 method,
+18 workload khai báo. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-67/cleanup.json)
+tăng 409.436.160 byte trống, giữ 40 tệp. Cần cài lại khi chạy
+tiếp. PASS_LOCAL_SCOPED. Giới hạn theo AUD-66. Không đo
+tốc độ, không chạy hosted CI hoặc phát hành.

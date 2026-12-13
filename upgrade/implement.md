@@ -93095,3 +93095,11 @@ dấu cần bù NET trước. Lệnh có lượng cố định giữ nguyên gi�
 source sau sửa. Rust 1.250+12 đạt. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-66/cleanup.json)
 tăng 681.881.600 byte trống. Giữ ranh giới NET vật lý và phân
 bổ ảo. AUD-67 nghiệm thu trên đúng commit này.
+
+AUD-67 PASS_LOCAL_SCOPED. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-67--nghiệm-thu-hai-bản-cài-vòng-26).
+Nguồn c236b59109b47145f90febb1c787f71c525457cd, tree
+ab83c1837b7f0b01d8db3a6b18949c96303ac289. [Hai bản cài](../.maturin/backtest-execution-audit-r26/aud-67/review.json)
+đạt 2.602/2.602 mỗi vai trò, trùng wheel, ELF, ID và trace.
+897 tệp package khớp source. 7 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-67/cleanup.json)
+tăng 409.436.160 byte trống. Không còn lỗi đã tái hiện chưa xử lý
+trong ma trận. Giữ giới hạn AUD-66. CI và phát hành tạm dừng.
