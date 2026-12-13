@@ -93374,3 +93374,15 @@ replay tĩnh và feedback. Hai stream giữ nguyên raw audit sau restore.
 Không đổi engine. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-86/cleanup.json)
 tăng 67.584.000 byte trống. AUD-87 cài lại artifact đã ghim, kiểm
 cùng roster. Nợ Q121/OMA về delayed hedge theo side giữ riêng.
+
+#### AUD-87 · PASS_LOCAL_SCOPED · Bàn giao vòng 35
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-87--pass_local_scoped--bàn-giao-vòng-35)
+và [biên nhận](../.maturin/backtest-execution-audit-r35/aud-87/review.json)
+ghim `ca80243471d0b33462eac8c818ed4d89773b93b8`, tree
+`794e47c439afcbf8c89a461e4244071867dbc29c`. Hai wheel AUD-85 cài lại
+đều đạt 4.537 ca với cùng native AUD-84, control 0.4.5 đạt riêng,
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-87/cleanup.json)
+tăng 121.712.640 byte trống. Giữ nợ theo AUD-86. Đề xuất vòng 36 kiểm
+ACK có hiệu lực cùng tick với khớp thủ công, cancel hoặc amend và FOK
+thiếu depth. Chờ duyệt. CI và phát hành tiếp tục tạm dừng.

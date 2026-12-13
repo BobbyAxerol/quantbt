@@ -3664,3 +3664,27 @@ Phạm vi chỉ bao gồm profile mô phỏng đã nêu. Hedge gross có latency
 submit dương bị chặn ở ingress trong [probe](../.maturin/backtest-execution-audit-r35/aud-86/receipts/same-native34.log).
 Q121/OMA cần hợp đồng quyền theo side và kiểm cả hai chân qua ACK
 trước khi mở profile này. Không suy ra thứ tự queue hay parity venue.
+
+#### AUD-87 · PASS_LOCAL_SCOPED · Bàn giao vòng 35
+
+Ứng viên `ca80243471d0b33462eac8c818ed4d89773b93b8`, tree
+`794e47c439afcbf8c89a461e4244071867dbc29c`. Đã kiểm diff với
+`5b21a67` và danh sách sdist. Hai module test mới và hai tài liệu nằm
+ngoài gói. Cài mới offline từ hai wheel AUD-85 đã ghim, một trực tiếp
+và một dựng từ sdist. Native AUD-84 giữ nguyên. Wheel SHA-256
+`5be491009a5eed904e112172106e1bc861b40026efe47f981f5d04599bb7fe41`,
+ELF `4ac444bba07584876ca785dcebf062768d9e84d63560ca73a6f7eba54888361c`.
+
+- [Hai vai trò installed](../.maturin/backtest-execution-audit-r35/aud-87/review.json)
+  đều đạt 4.537/4.537, trùng ID với source. Control 0.4.5 đạt riêng từng
+  vai trò. Giữ log cảnh báo và JUnit. [RECORD và trace](../.maturin/backtest-execution-audit-r35/aud-87/receipts/installed-records.json)
+  trùng 903 mục core và 5 mục native mỗi vai trò, 899 tệp package khớp
+  source. Ghi nhận 24/51 method public có lời gọi ở roster này.
+- [Cleanup](../.maturin/backtest-execution-audit-r35/aud-87/cleanup.json)
+  tăng 121.712.640 byte trống, giữ artifact và biên nhận. Cần cài lại
+  khi chạy lại. Rollback bằng artifact AUD-85 và roster AUD-84.
+- Giữ giới hạn AUD-86. Đề xuất vòng 36 kiểm thứ tự khi ACK có hiệu lực
+  đúng tick khớp thủ công, cancel hoặc amend, đặc biệt lệnh FOK thiếu
+  một lot và phần depth còn lại. Q121/OMA cần khóa microstep, quyền
+  theo side, phí và kiểm hai thứ tự hợp lệ. RI kiểm cutoff sau restore.
+  Chưa mở profile hedge delayed, CI hay phát hành.
