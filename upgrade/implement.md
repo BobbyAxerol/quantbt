@@ -93075,3 +93075,23 @@ Nguồn 19c758a29c9b68e1f3db782b54dc0efba8fc2ca3, tree
 897 tệp package khớp source, 11 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-65/cleanup.json)
 tăng 412.995.584 byte trống. Không còn lỗi đã tái hiện chưa xử lý
 trong ma trận này. Giữ giới hạn AUD-64 và tạm dừng CI, phát hành.
+
+#### AUD-66–67 · Vòng hai mươi sáu
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-26--hai-alpha-ngược-chiều-trên-cùng-mã).
+Bobby duyệt ad16d1d sạch. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage. MAC bcf5a33 chỉ giao plan. Q121 giữ
+matching và ledger, OMA kiểm bảo vệ và risk, MAC đối soát từng
+alpha, RI đọc sau receipt. AUD-66 kiểm và sửa sai lệch, AUD-67
+nghiệm thu hai vai trò cài đặt. CI và public vẫn tạm dừng.
+
+AUD-66 PASS_LOCAL_SCOPED. [Guide chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-66--phân-bổ-theo-chủ-lệnh-và-vị-thế-thực).
+Hai lỗi ở owner V4/V5 Python và Rust. Khi fill chỉ bù vị thế
+alpha khác, TP/SL phải chờ lot của chính mình. Target ngược
+dấu cần bù NET trước. Lệnh có lượng cố định giữ nguyên giới hạn.
+[Cách dùng](../docs/strategy_inventory.md#opposing-owners-on-the-same-symbol).
+[Baseline và kết quả](../.maturin/backtest-execution-audit-r26/aud-66/review.json)
+384/948 ca sai trên AUD-65, đạt 948 mới và 1.654 hồi quy trên
+source sau sửa. Rust 1.250+12 đạt. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-66/cleanup.json)
+tăng 681.881.600 byte trống. Giữ ranh giới NET vật lý và phân
+bổ ảo. AUD-67 nghiệm thu trên đúng commit này.

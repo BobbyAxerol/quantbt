@@ -189,7 +189,8 @@ def synchronize(owner,bar,*,filled=None):
                     lease.sign = new.side.sign
             else:
                 for state in tuple(owner.pending):
-                    if (key(state.command) == identity and managed(state) and state.policy_disabled
+                    if (key(state.command) == identity and managed(state)
+                            and (state.policy_disabled or state.waiting_parent)
                             and owner._is_pending(state) and owner._lookup_pending(state.command.parent_order_id) is None):
                         owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,state.command)
                 if not any(key(s.command)==identity and owner._is_pending(s) and not s.command.reduce_only for s in owner.pending):

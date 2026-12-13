@@ -2631,6 +2631,13 @@ impl FullSession {
                     || (child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL
                         && parent_fully_filled))
             {
+                // A fill against another owner's lots has no inventory to protect.
+                if self.owned_managed(&child)
+                    && self.owned_reduction_position(&child, self.positions[child.symbol as usize])
+                        == 0.0
+                {
+                    continue;
+                }
                 if let Some(child_mut) = self.orders.get_mut(handle) {
                     child_mut.waiting_parent = false;
                     child_mut.active = true;

@@ -47,16 +47,20 @@ def resolve(owner,bar,state):
             owner._cancel_state(bar,state,'closing_target_increase',ORDER_STATUS_CANCELED,c)
             return False
         state.target_reducing=True
+    # A signed owner target must clear opposing lots on the NET book
+    # before acquiring its own. Flat and same-side targets stay owner-local.
+    physical = float(owner.current_pos[col]) if hasattr(owner, "current_pos") else current
+    origin = physical if physical < 0 < desired or desired < 0 < physical else current
     # Both amounts have already been quantized by the target and inventory
     # owners. Subtract lot counts, without rounding arbitrary order requests.
     step = float(owner.constraints.qty_step[col])
     if step > 0.:
-        lots = round(desired / step) - round(current / step)
+        lots = round(desired / step) - round(origin / step)
         if abs(lots) > MAX_QUANTIZED_CAPACITY_COUNT:
             raise ValueError("target delta exceeds exact lot count")
         delta = lots * step
     else:
-        delta = desired - current
+        delta = desired - origin
     if not math.isfinite(delta):
         raise ValueError("target delta overflow")
     if delta==0.:

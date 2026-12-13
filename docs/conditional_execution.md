@@ -8,6 +8,11 @@ Examples using these profiles are historical compatibility examples.
 
 ## Changing a protected target during a partial fill
 
+When multiple strategies share the symbol, check the
+[opposing owner examples](strategy_inventory.md#opposing-owners-on-the-same-symbol).
+A signed reversal target can trade more than its absolute value to clear
+opposing inventory. Protection follows the lots actually acquired.
+
 For chronological V4/V5 with `OwnedProtectionV2`, use a fresh group ID
 for a new cycle and set `allow_reversal=True` explicitly for reversals.
 Use the actual per-strategy inventory to size the remaining change.

@@ -1841,6 +1841,11 @@ class _NativeEventReactiveSession:
                         and parent_fully_filled
                     )
                 ):
+                    # The parent's first execution may only offset other owners.
+                    # A managed exit needs actual inventory for this owner.
+                    if (child.command.owned_protection is not None and child.command.reduce_only
+                            and self.strategy_inventory.quantity(child.command.strategy_id, child.symbol_col) == 0):
+                        continue
                     child.waiting_parent = False
                     child.active = True
                     matching_queue.append(child)

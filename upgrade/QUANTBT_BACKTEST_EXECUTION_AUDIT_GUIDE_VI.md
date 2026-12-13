@@ -2799,3 +2799,62 @@ giữ log, artifact và bằng chứng. CI và phát hành vẫn tạm dừng.
 - [Cleanup](../.maturin/backtest-execution-audit-r25/aud-65/cleanup.json)
   tăng 412.995.584 byte trống, giữ 40 tệp. Cài lại khi chạy tiếp.
   PASS_LOCAL_SCOPED. CI, push và phát hành vẫn tạm dừng.
+
+## Vòng 26 · Hai alpha ngược chiều trên cùng mã
+
+Bobby duyệt từ ad16d1d. AUD-66 so sánh lệnh thoát với lệnh tăng,
+quyền TP/SL khi thiếu thanh khoản, đổi dấu qua 0, phí và rebate,
+funding, margin, thanh lý. Dùng [phân bổ](../docs/alpha_portfolio.md)
+và [kiểm clock](../docs/execution_validation.md). Tách netting
+ảo khỏi lệnh giao dịch vật lý. Oracle số nguyên hoặc phân số dựng
+lại theo owner và kiểm tổng tài khoản. Đổi thứ tự, kiểm clock và
+restore trong profile hỗ trợ. Chạy mới trên bản cài AUD-65, sửa
+sai lệch tái hiện trong phạm vi rồi chạy hồi quy. AUD-67 kiểm lại
+hai bản cài offline, ELF, RECORD, import và ID. Tái dùng artifact
+đã ghim khi input trùng. Mỗi phase một primus-build tại một thời
+điểm, 3 CPU, tối đa 8 GiB RAM. Đĩa tăng tối đa 8/2 GiB theo phase,
+giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm của từng phase
+trong .maturin/backtest-execution-audit-r26. Giữ log, bằng chứng
+và artifact. Không mở CI, publish hoặc dữ liệu mới.
+
+### AUD-66 · Phân bổ theo chủ lệnh và vị thế thực
+
+- Base ad16d1d, bản cài AUD-65. [Probe](../.maturin/backtest-execution-audit-r26/aud-66/receipts/probe_net.log)
+  trên V4/V5, Python/Rust. A Long 5, B bán 8, hai lượt tại 100,
+  mark 88. Nếu bán được 2 hoặc 5 ở lượt đầu, SL của B kích hoạt
+  khi chưa có lot của B, hủy sai phần chờ. Với target B −8, hai
+  mức sức khớp đầu 6 và 8 làm tổng lượng bán là 13 và 8.
+- [Baseline](../.maturin/backtest-execution-audit-r26/aud-66/receipts/baseline.xml)
+  384/948 sai lệch, 192 mỗi backend. [Phân loại](../.maturin/backtest-execution-audit-r26/aud-66/receipts/failure_classes.json)
+  theo tình huống gồm 32 kích hoạt không có lot, 72 mất phần
+  lệnh cố định và 280 target đối chiều. Hai nguyên nhân có thể
+  cùng tác động một target. Giữ log thăm dò owned0, trong đó 80
+  ca dùng sai lịch funding 12 UTC. Đã dời fixture sang 16 UTC,
+  chạy lại baseline và chỉ đếm kết quả cuối.
+- [544 ca](../tests/q12116/test_opposing_owned_execution.py) dựng
+  phí, vị thế, funding và PnL từng owner, so với NAV. Lệnh cố
+  định 8 lot chỉ mở 3 sau khi bù 5. Target Short 8 có quyền
+  đảo chiều phải bán 13 nếu đủ vốn và depth. Tính lại theo
+  vị thế NET hiện tại khi mục tiêu ngược dấu. Tắt kích hoạt
+  TP/SL khi lệnh chỉ bù lot của người khác, thu hồi con khi
+  parent kết thúc mà owner chưa mở vị thế.
+- [256 ca](../tests/q12116/test_owner_exit_add_contention.py)
+  kiểm lệnh tăng cạnh tranh với TP/SL khi gap, nhóm trùng tên,
+  target zero, cùng chiều và đảo chiều, hai clock và nhiều
+  mức sức khớp. Chỉ target ngược dấu cần bù toàn bộ NET.
+- [148 ca native](../tests/q12116/test_cross_owner_cashflows.py)
+  gồm 40 ca maker rebate/taker fee và funding khi A giảm B
+  tăng, 60 ca IOC thanh lý sâu 1–80 lot với gross 200 NET 80
+  và 48 ca chuyển 20 lot tại 97, 120 tại 103, fixing trước,
+  cùng hoặc sau quyết định, correction và cold restore. Chuyển
+  nội bộ cho PnL gộp +420/−420, chỉ tính phí trên fill vật lý.
+  Không cộng lại realized cash vào mark PnL từng alpha.
+- [Hợp đồng sử dụng](../docs/strategy_inventory.md#opposing-owners-on-the-same-symbol).
+  Giữ thứ tự xử lý lệnh và chính sách từng route. Không suy
+  ra hỗ trợ giữ đồng thời Long/Short vật lý từ netting ảo.
+  Chưa chứng nhận mọi tổ hợp hay parity với venue.
+- [Biên nhận AUD-66](../.maturin/backtest-execution-audit-r26/aud-66/review.json)
+  đạt 948 mới, 1.654 hồi quy trên source và ELF 52a7177bb2d3,
+  Rust 1.250 và 12 đối chứng riêng. Ruff ba tệp mới và Clippy
+  đạt với cảnh báo manifest native có sẵn. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-66/cleanup.json)
+  tăng 681.881.600 byte trống, giữ 380 tệp. PASS_LOCAL_SCOPED.

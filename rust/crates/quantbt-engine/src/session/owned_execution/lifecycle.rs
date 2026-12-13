@@ -628,7 +628,7 @@ impl FullSession {
                         }
                         if !order.reduce_only() {
                             pending = true;
-                        } else if order.policy_disabled
+                        } else if (order.policy_disabled || order.waiting_parent)
                             && self.owned_managed(&order)
                             && self.find_pending(order.parent_id).is_none()
                         {
@@ -862,16 +862,24 @@ impl FullSession {
                 })?;
             self.orders.get_mut(handle).unwrap().target_units = Some(desired);
         }
+        // Opposite owner targets must first net all opposing lots. Zero
+        // targets and same-side reductions only address this owner's book.
+        let physical = self.positions[symbol];
+        let origin = if (physical > 0.0 && desired < 0.0) || (physical < 0.0 && desired > 0.0) {
+            physical
+        } else {
+            current
+        };
         // Both endpoints are already on the lot grid. Subtracting raw
         // floats can leave the journal request smaller than its own fill.
         let delta = if step > 0.0 {
-            let lots = (desired / step).round_ties_even() - (current / step).round_ties_even();
+            let lots = (desired / step).round_ties_even() - (origin / step).round_ties_even();
             if lots.abs() > 9_007_199_254_740_991.0 {
                 return Err("target delta exceeds exact lot count".to_owned());
             }
             lots * step
         } else {
-            desired - current
+            desired - origin
         };
         if !delta.is_finite() {
             return Err("native target delta overflow".to_owned());
