@@ -2622,3 +2622,19 @@ chạy riêng. Ruff và Clippy đạt, còn cảnh báo manifest lints của nat
 tăng 687.296.512 byte trống, giữ 391 tệp. Các profile kiểm riêng,
 không suy rộng sang công thức venue hay mọi tổ hợp FX. Số dư vẫn dùng
 binary64. Gate kế là AUD-61 trên đúng commit và ELF này.
+
+### AUD-61 · Nghiệm thu hai bản cài
+
+- Đóng gói từ commit `025bfe8ab4871404a2d33c921c52a56e67bde3bc`,
+  tree `b9d985b81d0c3ba900a463f291edd2b281a2af74`. Hai wheel
+  core 1.4.0 giống từng byte, cùng native 0.4.6 và ELF `1336542c6496`.
+- [Mỗi vai trò](../.maturin/backtest-execution-audit-r23/aud-61/review.json)
+  đạt 271 ca mới và 1.033 hồi quy. Trùng ID và trace lời gọi với
+  nhau, trùng roster và ID với source. Không cộng gộp lượt chạy lại.
+- [Kiểm RECORD](../.maturin/backtest-execution-audit-r23/aud-61/receipts/installed-records.json)
+  đạt 901 mục core và 5 native mỗi bản cài. Đối chiếu import origin
+  và 897 tệp package với source. Catalog khớp 51 method và 18 workload.
+  Roster thực gọi 14 method công khai.
+- [Cleanup](../.maturin/backtest-execution-audit-r23/aud-61/cleanup.json)
+  tăng 413.040.640 byte trống, giữ 38 tệp. Cần cài lại khi chạy tiếp.
+  PASS_LOCAL_SCOPED. Giữ giới hạn AUD-60, CI và phát hành tạm dừng.

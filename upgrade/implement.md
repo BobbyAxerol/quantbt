@@ -93008,3 +93008,12 @@ chuỗi IOC sau định giá lại. [Source](../.maturin/backtest-execution-audi
 launcher bị ngắt, dùng lượt chạy lại đầy đủ. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-60/cleanup.json)
 tăng 687.296.512 byte trống. Không đổi ABI, clock hay mặc định.
 Giữ giới hạn binary64 và các profile tách biệt. Tiếp theo AUD-61.
+
+**AUD-61 · PASS_LOCAL_SCOPED**. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-61--nghiệm-thu-hai-bản-cài).
+Nguồn `025bfe8ab4871404a2d33c921c52a56e67bde3bc`, tree
+`b9d985b81d0c3ba900a463f291edd2b281a2af74`. [Mỗi bản cài](../.maturin/backtest-execution-audit-r23/aud-61/review.json)
+đạt 1.304/1.304, wheel trùng byte, cùng ELF. Kiểm import,
+RECORD, 897 tệp package và 14 method thực gọi trong 51 method
+đã đối chiếu khai báo. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-61/cleanup.json)
+tăng 413.040.640 byte trống. Không còn phản chứng chưa xử lý trong
+ma trận này. Giữ phạm vi AUD-60. CI và phát hành vẫn tạm dừng.
