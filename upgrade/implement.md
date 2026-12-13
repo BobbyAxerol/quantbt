@@ -92986,3 +92986,25 @@ với cùng ELF. [Đạt 1.614 ca và 104 phép kiểm riêng mỗi vai trò](..
 [Cleanup](../.maturin/backtest-execution-audit-r22/aud-59/cleanup.json)
 tăng 412.983.296 byte trống. Giới hạn theo AUD-58. CI và phát hành
 vẫn tạm dừng.
+
+#### AUD-60–61 · Vòng hai mươi ba
+
+[Guide, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-23--định-giá-và-vốn-dùng-chung).
+Bobby duyệt từ 38738bb sạch. HEAD và merge base Q121 95d4679,
+RI 3000958, OMA 26aaa56 và NEXT d05872d trùng từng nhánh. MAC
+bcf5a33 có base c4e5169c, giao tài liệu plan. Q121 gốc có thay đổi
+plan và input riêng, giữ nguyên. Các nhánh còn lại sạch khi kiểm
+qua index. Q121 kiểm vốn và funding ở chronology, OMA kiểm pool và
+IOC trên BAR1M, MAC kiểm phân bổ trên ledger Q121, RI đọc sau receipt.
+AUD-60 sửa sai lệch tái hiện, AUD-61 kiểm hai bản cài và cleanup.
+CI và phát hành tạm dừng.
+
+**AUD-60 · PASS_LOCAL_SCOPED**. [Ma trận, owner và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-60--vốn-khả-dụng-theo-mốc-và-thanh-lý-sát-biên).
+Trên bản vòng 22 có 25/271 ca mới thanh lý nhầm. Q121 đưa phần dư
+ledger vào phép dự báo MM cuối đoạn ở V4/V5 và intrabar. Duy trì
+thanh lý khi bằng ngưỡng. Kiểm lại UPL, funding, mark/FX, GTC và
+chuỗi IOC sau định giá lại. [Source](../.maturin/backtest-execution-audit-r23/aud-60/review.json)
+đạt 271 mới + 1.033 hồi quy, Rust 1.250 + 12 control. Giữ log lượt
+launcher bị ngắt, dùng lượt chạy lại đầy đủ. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-60/cleanup.json)
+tăng 687.296.512 byte trống. Không đổi ABI, clock hay mặc định.
+Giữ giới hạn binary64 và các profile tách biệt. Tiếp theo AUD-61.

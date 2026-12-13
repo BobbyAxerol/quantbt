@@ -43,7 +43,8 @@ def ordered_intrabar_boundary(*, equity, position, last_reference, open_price,
 
     def risk(start, end):
         return risk_crossing_fraction(equity, [position], [start], [end], [start],
-            [end], [contract_size], [maintenance_ratio], quantity_steps=[qty_step])
+            [end], [contract_size], [maintenance_ratio], quantity_steps=[qty_step],
+            residual=residual)
 
     for segment in range(4):
         end = points[segment+1]

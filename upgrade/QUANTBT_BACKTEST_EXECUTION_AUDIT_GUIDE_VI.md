@@ -2569,3 +2569,56 @@ cùng native ELF 21a1118eb50a. Đã kiểm đường dẫn import tại từng n
 - [Cleanup](../.maturin/backtest-execution-audit-r22/aud-59/cleanup.json)
   tăng 412.983.296 byte trống, giữ 42 tệp. Cần cài lại để chạy tiếp.
   Giữ các giới hạn AUD-58. CI và phát hành vẫn tạm dừng.
+
+## Vòng 23 · Định giá và vốn dùng chung
+
+Bobby duyệt trên 38738bb. AUD-60 kiểm nhiều mã, nhiều chủ,
+mark/FX đến muộn hay hết hạn, funding cạnh rebalance, quyền dùng
+lãi chưa thực hiện và chuỗi IOC thanh lý. Đối chiếu [clock V4/V5](../docs/conditional_execution.md#portfolio-sizing-and-risk)
+và [pool nhiều ví](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md)
+theo profile. Oracle số nguyên hoặc Decimal, thay tương lai, dịch
+cutoff, đổi thứ tự mã, kiểm cold restore. Giữ phản chứng, sửa tại
+owner và chạy lại các route chịu tác động. AUD-61 kiểm hai vai trò
+core offline trên đúng ELF, nguồn import, RECORD và cùng roster.
+Tái dùng artifact theo hash nếu đầu vào không đổi. Mỗi lượt một
+worker primus-build, 3 CPU, 8 GiB RAM. Đĩa tăng tối đa 8 GiB và
+2 GiB tương ứng, giữ 5 GiB và 100.000 inode. Dọn riêng scratch đã
+kiểm kê từng phase trong .maturin/backtest-execution-audit-r23, giữ
+log, artifact và biên nhận. Không chạy CI hay phát hành.
+
+### AUD-60 · Vốn khả dụng theo mốc và thanh lý sát biên
+
+| Route và owner | Oracle và ca đối chứng mới | Số ca |
+| --- | --- | ---: |
+| [Q121 V4/V5](../tests/q12116/test_cross_asset_funding_frontier.py) | Hai alpha ETH/BTC, long và short, hoán vị mã, IM ±1/8. V4 cho phép mở tại Open trước fixing, V5 xét sau funding. Thay riêng Close tương lai không đổi admission tại Open. | 90 |
+| [MAC trên ledger Q121](../tests/q12116/test_shared_mark_fx_admission.py) | Ba chủ và hai ví. Đổi độc lập clock mark và FX quanh admission t25 và match t30. Kiểm hết hạn, đổi thứ tự chủ, restore, giữ 4 cho khả năng chia fill và thu 2 khi khớp một lần. | 57 |
+| [OMA BAR1M](../tests/q12116/test_pool_fx_reassessment.py) | Hai đồng settlement, hai chế độ feedback. Tính lại NAV, MM, phí và shortfall sau funding và từng IOC. Dịch mark hoặc FX sau arrival để kiểm từ chối thông tin tương lai. | 40 |
+| [Q121 V4/V5 nhiều mã](../tests/q12116/test_cross_margin_residual.py) | Python và Rust, OHLC và OLHC, đổi thứ tự mã. So khe giá mở cửa với râu chạm cùng mức, tính phí bằng phân số. | 48 |
+| [Q121 intrabar](../tests/q12116/test_intrabar_residual_maintenance.py) | Reference, Numba và Rust. Kiểm ba mức phí trên cùng đường giá, gồm trường hợp bằng MM. | 36 |
+
+[Baseline](../.maturin/backtest-execution-audit-r23/aud-60/receipts/baseline.xml)
+có 25 ca đỏ cùng nguyên nhân, gồm 16 V4/V5 và 9 intrabar. 246 ca còn
+lại đạt. Hai vị thế 1 đơn vị tại 128 và 64, vốn 80,1875 và phí suất
+`1/1024 − 2⁻⁵⁶` cho equity hiển thị 80 và dư `3 × 2⁻⁵⁰`. Khi mã đầu
+chạm 64, ledger cho 16,000000000000004 sau làm tròn. Dự báo cũ bỏ
+phần dư, coi là chạm MM 16 và thanh lý về 0. Ca một mã có MM 8
+và NAV sau hồi 72. Q121 sửa phép dự báo cuối đoạn trên cả hai họ
+endpoint. Cộng dư đúng một lần với PnL trước khi làm tròn. Không
+đổi clock, không nới điều kiện bằng MM, không đổi ABI hay checkpoint.
+Xem [hướng dẫn chạy lại](../docs/conditional_execution.md#portfolio-sizing-and-risk).
+
+Các probe ban đầu đọc sai thứ tự cột và giả định reserve chỉ cho
+một fill. Đã giữ log và sửa oracle trước lượt baseline. Snapshot
+cuối thiếu giá còn hạn có thể trả OutcomeUnavailable. Kiểm thêm
+lượt nhận bản tin mới để phân biệt thiếu định giá với mất vị thế.
+Launcher lượt source đầu trả 143 dù tiến trình pytest ghi đủ JUnit.
+Giữ log và chạy lại trọn roster, chỉ dùng lần có mã thoát đầy đủ.
+
+[Source](../.maturin/backtest-execution-audit-r23/aud-60/review.json)
+đạt 271 ca mới và 1.033 hồi quy trên ELF `1336542c6496`. JUnit hai
+lượt trùng ID. Rust engine/execution đạt 1.080 + 170, thêm 12 control
+chạy riêng. Ruff và Clippy đạt, còn cảnh báo manifest lints của native.
+[Cleanup](../.maturin/backtest-execution-audit-r23/aud-60/cleanup.json)
+tăng 687.296.512 byte trống, giữ 391 tệp. Các profile kiểm riêng,
+không suy rộng sang công thức venue hay mọi tổ hợp FX. Số dư vẫn dùng
+binary64. Gate kế là AUD-61 trên đúng commit và ELF này.

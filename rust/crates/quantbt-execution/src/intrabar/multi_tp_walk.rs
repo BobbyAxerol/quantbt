@@ -1,6 +1,6 @@
 //! Ordered multi-target exits that post only through IntrabarStateV1.
 
-use quantbt_engine::chronology::risk_crossing_fraction_with_steps;
+use quantbt_engine::chronology::risk_crossing_with_residual;
 
 use super::multi_tp::{MultiTpCampaignV1, grid_value};
 use super::*;
@@ -302,8 +302,9 @@ impl IntrabarRequestV1 {
         start: f64,
         end: f64,
     ) -> Result<Option<f64>, String> {
-        risk_crossing_fraction_with_steps(
+        risk_crossing_with_residual(
             state.equity,
+            state.residual,
             &[state.position],
             &[start],
             &[end],

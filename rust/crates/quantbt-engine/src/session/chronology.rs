@@ -1,9 +1,7 @@
 //! Explicit modeled OHLC phases on the existing account and lifecycle owner.
 
 use super::*;
-use crate::chronology::{
-    first_passage_fraction, mark_with_residual, risk_crossing_fraction_with_steps,
-};
+use crate::chronology::{first_passage_fraction, mark_with_residual, risk_crossing_with_residual};
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
@@ -1357,8 +1355,9 @@ impl FullSession {
             }
         }
         let risk = if self.positions.iter().any(|quantity| *quantity != 0.0) {
-            risk_crossing_fraction_with_steps(
+            risk_crossing_with_residual(
                 self.equity,
+                self.equity_residual,
                 &self.positions,
                 &state.prices,
                 end,

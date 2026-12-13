@@ -275,6 +275,36 @@ pub fn risk_crossing_fraction_with_steps(
     maintenance_ratios: &[f64],
     steps: Option<&[f64]>,
 ) -> Result<Option<f64>, String> {
+    risk_crossing_with_residual(
+        equity_start,
+        0.0,
+        positions,
+        valuation_start,
+        valuation_end,
+        risk_start,
+        risk_end,
+        multipliers,
+        maintenance_ratios,
+        steps,
+    )
+}
+
+/// Preview the same carried balance as the next mark without posting it.
+/// The opening snapshot is already rounded. Its low part participates
+/// exactly once when the segment PnL is added.
+#[allow(clippy::too_many_arguments)]
+pub fn risk_crossing_with_residual(
+    equity_start: f64,
+    residual: f64,
+    positions: &[f64],
+    valuation_start: &[f64],
+    valuation_end: &[f64],
+    risk_start: &[f64],
+    risk_end: &[f64],
+    multipliers: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+) -> Result<Option<f64>, String> {
     let equity_start = finite(equity_start, "equity_start")?;
     let length = quantities(positions)?;
     for (values, name) in [
@@ -293,6 +323,7 @@ pub fn risk_crossing_fraction_with_steps(
     let [mut equity_end, mut mm_start, mut mm_end] =
         std::array::from_fn(|_| SimultaneousSum::default());
     equity_end.add(equity_start);
+    equity_end.add(finite(residual, "residual")?);
     for i in 0..length {
         let pnl = checked(signed_grid_value(
             positions[i],
@@ -327,6 +358,28 @@ pub fn risk_crossing_fraction_with_steps(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn segment_end_includes_the_fee_remainder_once() {
+        // 72 - 64 equals MM. Half an ULP of 8 rounds to 8, one ULP survives.
+        for (tail, breach) in [(0., true), (4., true), (8., false), (-8., true)] {
+            let residual = tail * f64::EPSILON;
+            let crossing = risk_crossing_with_residual(
+                72.,
+                residual,
+                &[1.],
+                &[128.],
+                &[64.],
+                &[128.],
+                &[64.],
+                &[1.],
+                &[0.125],
+                Some(&[1.]),
+            )
+            .unwrap();
+            assert_eq!(crossing.is_some(), breach);
+        }
+    }
 
     fn close(actual: f64, expected: f64) {
         assert!((actual - expected).abs() < 1e-10, "{actual} != {expected}");

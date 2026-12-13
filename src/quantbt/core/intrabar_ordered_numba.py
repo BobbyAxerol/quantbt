@@ -83,9 +83,10 @@ def _notional(amount, price, multiplier, step):
 
 
 @register_jitable
-def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio, qty_step):
+def _risk_fraction(equity, position, start, end, contract_size, maintenance_ratio, qty_step, residual=0.):
     pnl = _checked(_signed_grid_value(position, end - start, contract_size, qty_step))
-    equity_end = _checked(equity + pnl)
+    equity_end, _ = post_equity(equity, residual, pnl)
+    _checked(equity_end)
     mm_start = _checked(_notional(abs(position), start, contract_size, qty_step) * maintenance_ratio)
     mm_end = _checked(_notional(abs(position), end, contract_size, qty_step) * maintenance_ratio)
     head_start = _checked(equity - mm_start)
@@ -181,7 +182,7 @@ def _ordered_boundary_impl(
             reference = current
         elif fraction < 1.0:
             reference = stop if reason == REASON_STOP else target
-        crossed = _risk_fraction(equity, position, current, reference, contract_size, maintenance_ratio, qty_step)
+        crossed = _risk_fraction(equity, position, current, reference, contract_size, maintenance_ratio, qty_step, residual)
         if not np.isnan(crossed):
             if crossed < 1.0:
                 reference = _checked(current + (reference - current) * crossed)
@@ -203,7 +204,7 @@ def _ordered_boundary_impl(
             # A close credit cannot rescue arrival insolvency; settlement can
             # still cause insolvency before a protective event at the close.
             if not np.isnan(_risk_fraction(
-                equity, position, current, current, contract_size, maintenance_ratio, qty_step,
+                equity, position, current, current, contract_size, maintenance_ratio, qty_step, residual,
             )):
                 return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, False, residual
             if has_close_funding:
@@ -212,7 +213,7 @@ def _ordered_boundary_impl(
                 _checked(equity)
             funding_applied = bool(has_close_funding)
             if not np.isnan(_risk_fraction(
-                equity, position, current, current, contract_size, maintenance_ratio, qty_step,
+                equity, position, current, current, contract_size, maintenance_ratio, qty_step, residual,
             )):
                 return equity, current, REASON_LIQUIDATION, np.nan, funding, ambiguous, funding_applied, residual
             if reason != REASON_NONE:

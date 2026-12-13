@@ -197,7 +197,8 @@ def _walk_segment(owner, bar, end, segment, closing):
         if np.any(owner.current_pos != 0.0):
             risk_fraction = risk_crossing_fraction(owner.equity, owner.current_pos,
                 start, end, start, end, owner.contract_sizes,
-                [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step)
+                [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step,
+                residual=owner._equity_residual)
         candidates = [value for value in (order_fraction, risk_fraction) if value is not None]
         fraction = min(candidates) if candidates else 1.0
         prices = start + (end - start) * fraction

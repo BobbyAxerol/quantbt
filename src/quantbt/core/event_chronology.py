@@ -136,6 +136,7 @@ def risk_crossing_fraction(
     multipliers: Sequence[Real],
     maintenance_ratios: Sequence[Real],
     *, quantity_steps: Sequence[Real] | None = None,
+    residual: float = 0.0,
 ) -> float | None:
     """First E-MM crossing while inventory is constant and prices are linear.
 
@@ -150,7 +151,9 @@ def risk_crossing_fraction(
         maintenance_ratios=maintenance_ratios)
     if quantity_steps is not None and len(quantity_steps) != len(quantity):
         raise ValueError("quantity_steps must align with positions")
-    balances, before, after = [equity_start], [], []
+    # Only the hypothetical end mark consumes the unposted low part.
+    # The start is already the rounded account snapshot.
+    balances, before, after = [equity_start, _finite(residual, "residual")], [], []
     for i, position in enumerate(quantity):
         multiplier = v["multipliers"][i]
         step = 0.0 if quantity_steps is None else quantity_steps[i]

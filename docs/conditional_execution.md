@@ -301,6 +301,16 @@ A spot BAR1M round trip can share the same terminal quote balance as an
 unleveraged linear simulation when prices, quantities and fees coincide.
 Reserved balances and client receipt times must be checked separately.
 
+V4/V5 and chronological intrabar brackets compare marked equity with
+maintenance along each modeled price segment. The preview includes the
+ledger's carried rounding remainder once, alongside the change in PnL.
+Equality still triggers liquidation. For example, a displayed balance of
+80 before a loss of 64 can leave equity one binary64 step above maintenance
+of 16 after accounting for the carried fraction of the entry fee. Rounding
+each posting separately can turn that surviving position into a liquidation.
+For older runs near the boundary, replay the original inputs with matching
+updated core and native builds. A later price recovery cannot undo an exit.
+
 With candle capacity, the command report's `working_qty` is the remaining
 executable quantity. Fully filled orders have zero working quantity on both
 backends. Superseding a partially filled entry retires its leaves and keeps
