@@ -93276,3 +93276,11 @@ sau khi từ chối. [Source](../.maturin/backtest-execution-audit-r32/aud-80/re
 đạt 2.980/2.980, gồm 230 ca reserve, IM, funding và restore sau
 hiệu chỉnh oracle. Giữ giới hạn V4 cố định và native cancel_all.
 Đã kiểm hash và cleanup. Chuyển AUD-81 để xác nhận hai bản cài.
+
+**AUD-81 · PASS_LOCAL_SCOPED.** [Kết quả, giới hạn và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-81--hai-bản-cài-vòng-32).
+Ứng viên e0065afc2d2d6c3857cb1bbc5acf86a4ca9e0836, tree
+10a78f26d1005d59dbd32dfb3ff78cc41c5d1982. [Cả hai bản cài](../.maturin/backtest-execution-audit-r32/aud-81/review.json)
+đạt 2.980/2.980, cùng 504 ca mới, 899 tệp khớp source và cùng ELF.
+Đã kiểm RECORD, cleanup, giữ log và artifact. OMA/Q121 đề xuất
+vòng 33 kiểm lệnh bảo vệ qua đổi định nghĩa và khôi phục. RI giữ
+điều kiện chứng cứ thực. Chờ duyệt vòng 33. CI và phát hành tạm dừng.

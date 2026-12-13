@@ -3417,3 +3417,29 @@ input. Thay quy tắc nội phiên dùng native definition cancel_all.
 Không tự quy đổi đơn vị lot, không chứng nhận queue hoặc live.
 [Cleanup](../.maturin/backtest-execution-audit-r32/aud-80/cleanup.json)
 giữ 76 tệp, tăng 55.701.504 byte trống. AUD-81 kiểm đúng commit này.
+
+### AUD-81 · Hai bản cài vòng 32
+
+**PASS_LOCAL_SCOPED.** Commit e0065afc2d2d6c3857cb1bbc5acf86a4ca9e0836,
+tree 10a78f26d1005d59dbd32dfb3ff78cc41c5d1982.
+[Biên nhận](../.maturin/backtest-execution-audit-r32/aud-81/review.json)
+và [đối chiếu RECORD](../.maturin/backtest-execution-audit-r32/aud-81/receipts/installed-records.json)
+ghi 2.980/2.980 mỗi vai trò, 504 ca mới và 2.476 hồi quy. Mỗi lượt
+có 127 cảnh báo legacy. Đã đối chiếu import từ hai thư mục cài mới,
+899 tệp package với source, 903 tệp core và 5 tệp native với RECORD.
+Cùng ID và trace, đã gọi 24 trong 51 method public của QuantBTEndpoint.
+Wheel trực tiếp và wheel dựng lại từ sdist có cùng SHA-256
+`803029ec92bbc1fad34615b211f784cd6cdd28b239a37b5c11f9c1c98b35d3c4`.
+Đã kiểm nguồn Rust và tái dùng ELF AUD-74
+`db93d59459fe57a79fbfc3420961e720a771053e5c14aaf278927c2eb5d34f27`.
+
+[Cleanup](../.maturin/backtest-execution-audit-r32/aud-81/cleanup.json)
+giữ 40 tệp, tăng 423.976.960 byte trống. Cần cài mới khi chạy lại.
+[Diff runtime](../.maturin/backtest-execution-audit-r32/history/runtime.diff).
+Giữ phạm vi AUD-80. Không còn lỗi tái hiện chưa xử lý trong ma trận.
+OMA và Q121 còn ranh giới lệnh GTC chờ khi đổi định nghĩa mà chưa có
+yêu cầu sửa, các lệnh con và quyền ưu tiên hàng đợi. Dùng profile native
+đã mô tả cho đổi quy tắc. RI giữ phạm vi bằng chứng receipt, chưa xác
+nhận parity paper/live. Đề xuất vòng 33 kiểm stop-limit đã kích hoạt,
+bracket/OCO và trailing sau khi đổi quy tắc book, nhất là hủy/sửa đang
+chờ và khôi phục khi mới khớp một phần. Chờ duyệt riêng.
