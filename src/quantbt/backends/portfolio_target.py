@@ -63,9 +63,11 @@ def resolve(owner,bar,state):
         owner._cancel_state(bar,state,'target_satisfied',ORDER_STATUS_CANCELED,c)
         return False
     side=OrderSide.BUY if delta>0 else OrderSide.SELL
+    # Account arithmetic can produce NumPy scalars. The public fill
+    # identity accepts built-in binary64 values, just like the native route.
     actual=replace(c,side=side,qty=abs(delta),metadata={**c.metadata,
-        'portfolio_target_resolution':dict(desired_units=desired,actual_owner_units=current,
-            valuation_price=price,account_equity=owner.equity,contract_size=mult)})
+        'portfolio_target_resolution':dict(desired_units=desired,actual_owner_units=float(current),
+            valuation_price=price,account_equity=float(owner.equity),contract_size=mult)})
     sources={id(a):b for a,b in owner._chronology_source_commands};root=c
     while id(root) in sources:root=sources[id(root)]
     owner._chronology_source_commands.append((actual,root));state.command=actual;state.working_qty=abs(delta)

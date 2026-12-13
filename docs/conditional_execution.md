@@ -284,6 +284,14 @@ building a static order tape, subtract lot counts before converting to units.
 A raw floating-point subtraction can fall below the minimum and is still
 subject to the ordinary order quantity rule.
 
+For a conditional target fill, inspect `portfolio_target_resolution`
+in the fill metadata. Its `actual_owner_units` and `account_equity`
+describe the sizing decision before the fill. Read the ledger for the
+post-fill balance. Preserve the built-in numeric types when replaying
+the audit. If an earlier Python build failed with `unsupported native
+event public fill provenance` after resizing, rerun on the corrected
+build with the original inputs.
+
 Compare predeclared close targets with V4 or V5 only after aligning the
 eligible bar, price and funding entitlement. A reversal at the funding bar
 can change which side pays. V4 can trade at the open before fixing. V5

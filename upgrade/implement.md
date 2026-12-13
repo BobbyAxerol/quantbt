@@ -92959,3 +92959,21 @@ cùng ELF 946ea3420d60 đạt [1.868/1.868 mỗi vai trò](../.maturin/backtest-
 sửa bước tổng hợp JUnit. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-57/cleanup.json)
 tăng 98.680.832 byte trống. Giới hạn theo AUD-56. CI và phát hành
 vẫn tạm dừng. Vòng mới cần duyệt riêng.
+
+#### AUD-58–59 · Vòng hai mươi hai
+
+[Guide, trách nhiệm và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-22--sửa-lệnh-và-bảo-vệ-phần-vị-thế-còn-lại).
+Bobby duyệt từ ec8859c. Đối chiếu Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT d05872d, MAC bcf5a33. MAC chỉ còn giao mục bàn giao
+trong plan. Q121/OMA kiểm thay lệnh, bảo vệ sau partial, trigger
+và thanh lý. MAC/RI kiểm chủ, giá vốn và báo cáo. Sửa gap tái hiện,
+kiểm source và hai bản cài, cleanup. CI và phát hành tạm dừng.
+
+**AUD-58 PASS_LOCAL_SCOPED.** [R22-01–03](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-58--đúng-mã-và-phần-stop-đã-kích-hoạt).
+Q121/OMA chặn sửa nhầm mã và gỡ stop đã kích hoạt, kể cả qua TP.
+104/556 ca mới trượt ở vòng 21. MAC/Q121 sửa kiểu snapshot target
+sau khi 26 ca hồi quy báo lỗi provenance. [Source đạt 1.614/1.614](../.maturin/backtest-execution-audit-r22/aud-58/review.json),
+96 ca tại Open và 8 ca định danh riêng. Rust 1.249 và 12 đối chứng.
+[Cleanup](../.maturin/backtest-execution-audit-r22/aud-58/cleanup.json)
+tăng 685.801.472 byte trống. AUD-59 dựng lại hai bản cài với ELF
+21a1118eb50a. Giới hạn ACK, giá nội nến, BB và venue theo guide.

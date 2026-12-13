@@ -2467,3 +2467,86 @@ kiểm riêng 90 ID, vẫn buộc đối chiếu depth_ledger ở ba lượt đ�
 giữ 41 file, tăng 98.680.832 byte trống và 2.056 inode. Lần sau
 phải cài mới. Không còn lỗi tái hiện chưa xử lý trong tập này.
 Giữ giới hạn của AUD-56, CI và phát hành tạm dừng.
+
+## Vòng 22 · Sửa lệnh và bảo vệ phần vị thế còn lại
+
+Bobby duyệt từ ec8859c. AUD-58 rà thay đổi TP/SL sau fill một
+phần, đổi giá vốn, hủy và thay lệnh sát trigger hoặc khi chưa nhận
+báo cáo. Kiểm scale-in, scale-out, đảo chiều, trailing theo đúng
+clock, nhiều chủ cùng mã, ưu tiên thanh lý và khôi phục giữa các
+sự kiện. Q121 sở hữu khớp và ledger, OMA sở hữu bảo vệ và risk,
+MAC sở hữu inventory, RI đọc receipt. Tách hợp đồng từng route theo
+[owned V2](../docs/upgrades/q121-16/OWNED_ADAPTIVE_SOURCE_REPORT.md),
+[fill-OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md) và
+[clock](../docs/ohlcv_execution.md). So số lot, chủ, phí, NAV,
+lệnh còn chờ bằng oracle độc lập. Giữ phản chứng, sửa tại owner và
+kiểm lại biến thể khác với cùng phần hợp đồng.
+
+AUD-59 cài offline hai vai trò core, so nguồn import, ID, ELF,
+artifact và kết quả. Dùng lại đầu vào đã ghim nếu khớp source.
+Mỗi phase một worker primus-build, 3 CPU và tối đa 8 GiB RAM.
+Giới hạn tăng 8 GiB và 2 GiB tương ứng, giữ 5 GiB và 100.000
+inode. Chỉ dọn scratch đã kiểm kê và ngừng dùng của từng phase
+trong .maturin/backtest-execution-audit-r22, giữ artifact, log
+và receipt. Không mở CI hay phát hành.
+
+### AUD-58 · Đúng mã và phần stop đã kích hoạt
+
+Hai lỗi trên [bản vòng 21](../.maturin/backtest-execution-audit-r22/aud-58/receipts/baseline.xml)
+tách theo đúng owner. Các ví dụ NAV dưới đây lấy từ [probe không
+phí](../.maturin/backtest-execution-audit-r22/aud-58/receipts/probe.log).
+Bộ hồi quy mới dùng thêm phí 1/256 trên từng fill.
+
+- **R22-01, Q121.** 8 ca Rust nhận AMEND cho Y nhưng sửa bracket
+  của X. Long 5 ở 100 bán nhầm tại 104, NAV 1.020 thay vì 1.000.
+  Native phải đối chiếu symbol với leg được chỉ định trước khi
+  thay policy. Giữ đối chứng sửa đúng mã và sai chủ.
+- **R22-02, OMA/Q121.** 96 ca Python và Rust. SL ở 95 đã kích hoạt,
+  khớp 2/5. Tắt SL qua một trong hai leg làm 3 lot còn lại bán tại
+  TP 104, NAV 1.002 thay vì 990 khi có sức khớp lại tại 100. Chặn
+  cả sửa đổi nếu gỡ SL đã kích hoạt của cùng strategy và symbol.
+  Thử cả chưa khớp lot nào, sửa trước trigger, sửa vẫn giữ SL và
+  chủ khác trên cùng mã. [Quy tắc sử dụng](../docs/ohlcv_execution.md#amending-a-v4-or-v5-owned-bracket).
+
+| Ca mới | Oracle |
+|---|---|
+| 224 V4/V5 | Khóa chủ và mã, giữ lệnh thoát đã kích hoạt, kiểm giá, phí và NAV khi sức khớp trở lại. |
+| 144 hai chủ | Tăng vị thế ở hai giá, chốt 1–3 lot rồi amend, cancel hoặc replace qua hai leg. Tính lại từng phần theo giá vốn và chủ. |
+| 72 intrabar | Đảo 4 lot sang 2 lot phía ngược, áp trailing tại close mới, phân biệt gap và chạm liên tục trên reference, Numba và Rust. |
+| 36 native | Hai giá vào, hai giá ra, hồi giá sau trigger. So từng report và NAV qua chín điểm khôi phục. |
+| 80 BAR1M | Hủy TP đã kích hoạt trước IOC bắt buộc. Kiểm hai feedback, hai High sau đó và bốn cutoff quanh seal và receipt. Khôi phục phải trùng báo cáo, cash, phí, vị thế và trạng thái callback. |
+
+**Kiểm lại oracle.** Với 10 lot ở 100, mark 65, FX 2, IOC bán
+66, phí tối thiểu 2 mỗi fill và vốn 300, thiếu hụt trước IOC là
+117. Bán một lot làm tăng lên 117,7. Bán 9 lot cần chi vượt cash.
+Hai ca từ chối vẫn giữ việc hủy TP, không thu thêm phí. Depth 2
+và 8 dẫn tới partial. Vốn 350 đủ đóng cả 10. Giữ [quét depth
+1–10](../.maturin/backtest-execution-audit-r22/aud-58/receipts/depth.log)
+và lần thử đầu dùng sai trường số lượng intrabar, chưa xét hai
+điều kiện risk. Không tính lần thử đó vào kết quả đạt.
+
+**R22-03, MAC/Q121.** [Lượt mở rộng](../.maturin/backtest-execution-audit-r22/aud-58/receipts/candidate.xml)
+dừng 26 ca Python khi gắn provenance cho portfolio có điều kiện.
+[Đối chứng ELF vòng 21](../.maturin/backtest-execution-audit-r22/aud-58/receipts/targets21.xml)
+tái hiện 24 ca của module target. Hai ca còn lại thuộc thay mục tiêu
+sau partial trong P08. [Probe](../.maturin/backtest-execution-audit-r22/aud-58/receipts/target-type.log)
+ghi nhận equity 1.000,153 ở dạng numpy.float64. Chuẩn hóa equity và
+inventory lúc [xuất snapshot](../src/quantbt/backends/portfolio_target.py)
+sang float Python. Không đổi ledger, lưới lot hay hàm xác minh
+[định danh](../src/quantbt/core/event_outcome_source.py). Kiểm NAV, giá trị
+trước fill, đổi equity làm đổi digest và sai kiểu vẫn bị từ chối.
+
+**PASS_LOCAL_SCOPED.** [Biên nhận source](../.maturin/backtest-execution-audit-r22/aud-58/review.json)
+và [JUnit cuối](../.maturin/backtest-execution-audit-r22/aud-58/receipts/final.xml)
+đạt 556 mới và 1.058 hồi quy trên đúng 25 module, 6 cảnh báo DCA
+retired. Bổ sung [96 ca cancel/replace đúng Open](../.maturin/backtest-execution-audit-r22/aud-58/receipts/frontier.log)
+và [8 ca provenance](../.maturin/backtest-execution-audit-r22/aud-58/receipts/identity-probe.log).
+Rust 1.249 ca và 12 control chạy riêng. Clippy đạt với cảnh báo
+kế thừa lints của manifest native. Native debug local, không đo tốc độ.
+[Cleanup](../.maturin/backtest-execution-audit-r22/aud-58/cleanup.json)
+tăng 685.801.472 byte trống, giữ 413 tệp. Tiếp tục AUD-59.
+
+Giới hạn còn lại theo profile. V4/V5 bảo vệ inventory NET theo
+chủ và mã. BAR1M kiểm checkpoint quanh seal và receipt, không chèn
+lệnh vào giữa các bước nguyên tử. Không suy ra ACK mạng thật, thứ
+tự giá trong nến, công thức venue, BB đủ kỳ hoặc parity paper/live.

@@ -105,9 +105,25 @@ impl FullSession {
                     return 11;
                 }
                 if !state.cycles.is_empty() && self.owned_managed(target) {
-                    let policy_amend =
-                        action == ACTION_AMEND && meta.is_some_and(|m| m.protection.is_some());
-                    if !policy_amend {
+                    let Some(policy) = meta.and_then(|m| m.protection.as_ref()) else {
+                        return 12;
+                    };
+                    if action != ACTION_AMEND || code[1] != i64::from(target.symbol) {
+                        return 12;
+                    }
+                    // The policy covers both legs. An amendment addressed to
+                    // the TP cannot withdraw a stop already converted to market.
+                    if policy.stop_loss_pct.is_none()
+                        && self.lifecycle_indexes.live_priority_iter().any(|handle| {
+                            self.orders.get(handle).is_some_and(|order| {
+                                order.symbol == target.symbol
+                                    && order.trigger_armed
+                                    && state.metadata(order.command_index).is_some_and(|m| {
+                                        m.owner == actor && m.role == OwnedOrderRoleV1::StopLoss
+                                    })
+                            })
+                        })
+                    {
                         return 12;
                     }
                     if !state.cycles.iter().any(|c| {

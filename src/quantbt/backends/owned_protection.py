@@ -104,6 +104,18 @@ def amend_policy(owner,bar,command):
             or key(target.command)!=key(command) or command.group_id not in lease.groups):
         owner._event(bar,command,'reject',3,reject_code=REJECT_OWNED_PROTECTION)
         return True
+    # A policy edit targets the entire book, even when it names the TP.
+    # An armed stop already owns a market exit waiting for capacity.
+    if command.owned_protection.stop_loss_pct is None and any(
+        owner._is_pending(order)
+        and managed(order)
+        and key(order.command) == key(command)
+        and order.command.order_type is OrderType.STOP_MARKET
+        and order.trigger_armed
+        for order in owner.pending
+    ):
+        owner._event(bar, command, "reject", 3, reject_code=REJECT_OWNED_PROTECTION)
+        return True
     lease.policy=command.owned_protection
     synchronize(owner,bar)
     owner._event(bar,command,'owned_protection_policy_amend',ORDER_STATUS_FILLED,

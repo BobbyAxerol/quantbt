@@ -152,6 +152,23 @@ Use the chronological constructors for a new ordered-bar experiment. They
 select the existing account owners with explicit path assumptions and audit
 retention. They do not infer ticks or order-book liquidity from candles.
 
+## Amending a V4 or V5 owned bracket
+
+Use an explicit `OrderAction.AMEND` on a managed leg with the same
+symbol, strategy and a group in the active cycle. Supply the desired
+`OwnedProtectionV2` policy for **both legs**. The owner uses the actual
+remaining quantity and cost basis after fills. Check rejection events
+before treating an edit as effective.
+
+For example, five lots protected at 95 may sell only two lots when the
+stop triggers. The remaining three have a market exit pending. Setting
+`stop_loss_pct=None` on either leg at that point rejects the whole edit
+(code 12), including a simultaneous TP change. A subsequent fill can be
+at a different price. Before the trigger the same policy change can be
+valid. An edit naming a different symbol also leaves the bracket unchanged.
+Replay affected studies with matching core and native builds. These
+rules apply to managed V4/V5 cycles, not to a venue's asynchronous ACKs.
+
 ## Limit entry and a TP in the same candle
 
 V2 and historical V3 results can reuse a candle's extrema from before a limit
