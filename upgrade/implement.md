@@ -93205,3 +93205,15 @@ chiếu receipt. [Source](../.maturin/backtest-execution-audit-r30/aud-74/review
 tăng 718.548.992 byte trống. Không đổi ABI. Hạn chế còn lại gồm
 correction tự động cho bracket V2 và chi phí dựng lịch sử khi giao
 dịch đến muộn. AUD-75 kiểm cài mới hai vai trò trên runtime này.
+
+**AUD-75 · PASS_LOCAL_SCOPED.** [Hai vai trò](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-75--kiểm-cài-đặt-quyền-thoát)
+trên d086014, mỗi JUnit 1.958/1.958, cùng ELF. Lượt rebuilt có
+log và JUnit đủ, thiếu exit code do tiến trình cha dừng 143.
+Cleanup tăng 95.158.272 byte trống.
+
+**AUD-76–77 · APPROVED.** [Bổ sung vòng 30](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-7677--vòng-30-bổ-sung-theo-yêu-cầu-qbt-156)
+đối chứng QBT-1/5/6 trên 1.3.0 và ứng viên. Q121 đối soát funding
+08:00, thanh lý và deficit. OMA kiểm năng lực và giới hạn lệnh OKX.
+RI đọc đúng mốc. Exit gồm oracle mới, hồi quy trên hai bản cài,
+hash, giới hạn và cleanup. Mỗi pha offline một slot, thêm 2 GiB,
+giữ 5 GiB và 100.000 inode. CI và phát hành tạm dừng.

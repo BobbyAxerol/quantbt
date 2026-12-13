@@ -3192,3 +3192,35 @@ Không đổi ABI, schema checkpoint hay phiên bản. Checkpoint vi phạm
 RI chỉ đọc biên nhận theo cutoff. [Giới hạn bracket](../docs/upgrades/q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
 vẫn tách V2 dùng fill gốc với lệnh reduce-only khai báo tường minh.
 Chưa cấp quyền sửa tự động mọi lệnh con trên bracket V2.
+
+### AUD-75 · Kiểm cài đặt quyền thoát
+
+[Hai vai trò](../.maturin/backtest-execution-audit-r30/aud-75/review.json)
+trên d086014b1a93fcf625fdefe53932cfb3f202e346, tree
+3ddc6e4b15e705b454d3ad8060635c68f5896329 dùng lại core AUD-73
+đã đối chiếu 1.132 tệp sdist và native AUD-74. Mỗi JUnit đạt 1.958
+ca, cùng ID và dấu vết, gồm 350 ca mới. Bốn method chạy thực trong
+51 method công bố. Từng RECORD hợp lệ và 897 tệp package khớp source.
+Tiến trình cha thoát 143, mã thoát con rebuilt không thu được.
+Giữ nguyên tình trạng này trong review cùng JUnit hoàn chỉnh,
+log pytest 1.958 passed và kết quả kiểm độc lập sau khi con kết thúc.
+[Cleanup](../.maturin/backtest-execution-audit-r30/aud-75/cleanup.json)
+giữ 41 tệp và tăng 95.158.272 byte trống.
+
+### AUD-76–77 · Vòng 30 bổ sung theo yêu cầu QBT-1/5/6
+
+- AUD-76 do Q121 và OMA phụ trách. Dựng lại bằng API công khai trên
+  core 1.3.0/native 0.4.5 và ứng viên, với 5,1 vốn, 10 × 100,
+  rate 0,006 tại 08:00 UTC. Ghim leverage 200, phí 0 cho ca gốc,
+  thay đổi MMR, chiều, phí, multiplier, phase và thời điểm. Kiểm
+  trạng thái, bar, fill, funding, NAV có dấu và thiếu hụt sau thanh lý.
+  Giữ quyền ghi sổ ở runtime hiện có. Đối chứng AMEND, stop mới
+  và stop đang chờ, post-only, working IM và mark riêng theo route.
+  [Mã OKX](https://www.okx.com/docs-v5/en/) quy định 51280 cho
+  SL vượt last. Không suy diễn khả năng thực thi từ lớp dịch lệnh.
+- AUD-77 kiểm cài đặt hai vai trò wheel và sdist cùng native,
+  origin, RECORD, hồi quy bị ảnh hưởng và bàn giao giới hạn. Mỗi
+  pha dùng một slot offline primus-build, 3 CPU, 8 GiB RAM, thêm
+  tối đa 2 GiB đĩa, giữ 5 GiB và 100.000 inode. Chỉ thu hồi scratch
+  riêng sau khi kiểm tệp đang mở và hash. Giữ artifact và log cả khi lỗi.
+  CI, publish, tài khoản thật và quyết định paper/live vẫn tạm dừng.
