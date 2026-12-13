@@ -2711,3 +2711,22 @@ tăng 719.790.080 byte trống, giữ 717 tệp. PASS_LOCAL_SCOPED.
 Giá và thứ tự trong gap theo profile đã chọn. OMA giữ giới hạn
 bằng chứng queue và ACK venue thực, Q121 giữ giới hạn số học
 binary64. AUD-63 cần cùng roster trên hai bản cài.
+
+### AUD-63 · Hai bản cài sau sửa
+
+- Nguồn `da498b76f057f3967aa966b092cbebfdc923d382`,
+  tree `88fbbfaa4cd890a79aa414cd870f5f8f38a94ba4`.
+  Hai wheel core 1.4.0 trùng byte, cùng native 0.4.6 và ELF
+  `2fbeac4485ca`. Monitor lượt đầu còn ghim ELF trước sửa tra cứu
+  ID nên dừng trước pytest. Giữ [log dừng](../.maturin/backtest-execution-audit-r24/aud-63/receipts/first-pin/direct.log),
+  xác nhận ELF đã cài trùng artifact cuối và chỉ sửa pin của monitor.
+- [Mỗi bản cài](../.maturin/backtest-execution-audit-r24/aud-63/review.json)
+  đạt 576 mới + 1.345 hồi quy. ID trùng source, hai trace lời gọi
+  trùng nhau. Kiểm danh mục 51 method và 18 workload, thực gọi 12
+  method công khai. [RECORD](../.maturin/backtest-execution-audit-r24/aud-63/receipts/installed-records.json)
+  đối chiếu 901 mục core và 5 native trên mỗi vai trò, 897 tệp
+  package khớp source. Dùng baselineB đủ 576 ID sau khi kiểm số
+  lượng phát hiện baseline đầu chỉ có 560.
+- [Cleanup](../.maturin/backtest-execution-audit-r24/aud-63/cleanup.json)
+  tăng 412.078.080 byte trống, giữ 45 tệp. Cần cài lại để chạy tiếp.
+  PASS_LOCAL_SCOPED. Giữ giới hạn AUD-62. CI và phát hành tạm dừng.

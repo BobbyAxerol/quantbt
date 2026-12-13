@@ -93038,3 +93038,13 @@ trượt 8 hồi quy, đã giữ kết quả và sửa Rust, kiểm lại 464/46
 đạt 576 mới + 1.345 hồi quy, Rust 1.250 + 12. [Cleanup](../.maturin/backtest-execution-audit-r24/aud-62/cleanup.json)
 tăng 719.790.080 byte trống. Không đổi ABI, clock hay mặc định.
 Giới hạn queue, ACK và binary64 theo guide. Tiếp theo AUD-63.
+
+**AUD-63 · PASS_LOCAL_SCOPED**. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-63--hai-bản-cài-sau-sửa).
+Nguồn `da498b76f057f3967aa966b092cbebfdc923d382`, tree
+`88fbbfaa4cd890a79aa414cd870f5f8f38a94ba4`. [Hai bản cài](../.maturin/backtest-execution-audit-r24/aud-63/review.json)
+đạt 1.921/1.921 mỗi vai trò. Đã giữ log dừng trước pytest do pin
+cũ, kiểm lại ELF cuối. Wheel giống từng byte, 897 tệp package
+khớp source, 12 method thực gọi trong 51 method đã kiểm khai báo.
+[Cleanup](../.maturin/backtest-execution-audit-r24/aud-63/cleanup.json)
+tăng 412.078.080 byte trống. Không còn sai lệch đã tái hiện chưa
+xử lý trong ma trận. Giữ giới hạn AUD-62. CI và phát hành tạm dừng.
