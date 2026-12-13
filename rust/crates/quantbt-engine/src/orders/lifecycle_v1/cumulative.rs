@@ -196,24 +196,27 @@ impl CumulativeBook {
         Ok(())
     }
 
+    // A revision without a trade still constrains the carried total.
+    // Revision IDs are opaque. Iterate in acceptance order.
     pub(super) fn validate_revised_limits(
         &self,
-        sequence: u64,
         revisions: &[AcceptedRevisionV1],
     ) -> OrderResultV1<()> {
-        for (_, (report, reported)) in self.snapshots.range(sequence..) {
-            let accepted = revisions
-                .iter()
-                .find(|row| row.id == report.order_revision)
-                .ok_or(OrderErrorV1::UnknownRevision(report.order_revision))?
-                .terms
-                .total;
-            if *reported > accepted {
-                return Err(OrderErrorV1::Overfill {
-                    accepted,
-                    reported: *reported,
-                });
+        let mut snapshots = self.snapshots.values().peekable();
+        let mut reported = 0;
+        for revision in revisions {
+            while let Some((_, total)) =
+                snapshots.next_if(|(row, _)| row.order_revision == revision.id)
+            {
+                reported = *total;
             }
+            let accepted = revision.terms.total;
+            if reported > accepted {
+                return Err(OrderErrorV1::Overfill { accepted, reported });
+            }
+        }
+        if let Some((row, _)) = snapshots.next() {
+            return Err(OrderErrorV1::UnknownRevision(row.order_revision));
         }
         Ok(())
     }

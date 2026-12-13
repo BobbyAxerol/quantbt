@@ -93158,3 +93158,21 @@ mỗi bản, cùng ID, trace, wheel và ELF. 10/51 method thực gọi, 18 workl
 mở trong ma trận. Lịch sử retry cần được giữ khi restore. G97 tổng hợp
 không chứng nhận paper/live. CI và phát hành vẫn dừng. Vòng 29 đề xuất
 đối chiếu correction qua nhiều revision và đảo vị thế, chờ Bobby duyệt.
+
+#### AUD-72–73 · Vòng hai mươi chín
+
+[Scope và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-29--correction-qua-nhiều-revision-và-đảo-vị-thế).
+Bobby duyệt tiếp từ 7642095. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage, MAC bcf5a33 giao tài liệu. Q121 giữ lịch sử
+fill và ledger, OMA kiểm revision và reserve, RI đọc attribution theo
+cutoff. AUD-72 kiểm phản chứng nhiều revision, retry, phí và đảo chiều
+qua restore. AUD-73 nghiệm thu hai bản cài và cleanup. CI và public dừng.
+
+**AUD-72 · PASS_LOCAL_SCOPED.** [Hai lỗi và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-72--kiểm-giới-hạn-từng-lần-sửa-và-mốc-khớp-hết).
+Bản cũ trượt 24 ca quá lượng ở revision trước và 16 ca mất quyền
+sửa giá do lấy mốc của fill đến muộn. Q121 sửa theo tổng có hiệu lực
+từng revision và mốc khớp cuối còn giá trị. OMA kiểm rollback reserve.
+RI đối chiếu PnL hai chiều theo fill và receipt. [Kết quả](../.maturin/backtest-execution-audit-r29/aud-72/review.json)
+494 mới, 870 hồi quy và 1.265 Rust gồm 12 đối chứng đều đạt. Cleanup
+tăng 682.270.720 byte trống. Không đổi ABI. Chờ AUD-73 trên hai bản
+cài, giới hạn theo profile spot và linear đã kiểm.

@@ -139,9 +139,41 @@ parent algorithms10; package/spread execution11 and family closure12 remain
 separate. Supported overlap does not mean every new financial/TIF combination
 has been promoted on every old bar route.
 
-Recorded source corrections currently qualify the terminal lots-denominated,
-latest-cumulative contract in the native owner. Working/quote/nonlatest-source
-combinations reject pending additional reconciliation. Legacy versioned IOC
+Recorded corrections require the original order revision, execution
+identity, economic time, and an explicit predecessor. A later increase in
+order size cannot authorize a larger earlier fill. Compare effective fills
+with the accepted total at each revision, including amendments without a
+trade. For example, when an order moves from 5 lots to 2 and back to 5, an
+earlier fill corrected from 1 to 3 violates the intermediate limit. The
+whole update fails before fees, inventory or collateral can change.
+
+For incremental fills, a delayed report can complete the order. Its
+availability time determines when completion is known. The last effective
+execution determines the economic boundary. A trade at t11 remains eligible
+for a price correction if a t5 trade completes the total on delivery at
+t15. A voided fill contributes no quantity. An already terminal order
+does not resume working after a bust.
+
+The original terminal lots profile has scoped extensions. Ordinary spot
+orders support working quantity changes with reserve reconciliation.
+A single cumulative revision of an earlier price or fee can preserve the
+later total. For changes that shift later quantities supply the authorized
+restatement or correction group and its downstream witness. Use the
+actual quantities of each member for fees and cash. A cumulative snapshot
+is a running total. See the [two-revision spot examples](../../../tests/q12116/test_group_amend_reconciliation.py).
+Working linear corrections have separate reduce-only and observation
+requirements. Do not extrapolate this to arbitrary working positions,
+quote budgets or other products.
+
+[Linear examples](../../../tests/q12116/test_amended_reversal_journal.py)
+compare the signed postings for terminal orders with a replay of the same
+economic fills. Revised episode metrics belong to the current accounting
+vintage. A fill crossing zero splits its fee between the closed and
+remaining lots. Historical decisions must use the receipts known at their
+own cutoff. A later correction does not establish what the client knew
+earlier.
+
+Legacy versioned IOC
 terminal/remainder conventions are not relabeled as the new lifecycle contract.
 Actual quantities and child activation are checked independently.
 

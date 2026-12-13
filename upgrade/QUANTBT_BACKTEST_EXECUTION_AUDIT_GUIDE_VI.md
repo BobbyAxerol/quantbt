@@ -3038,3 +3038,62 @@ partial fill trước và sau amend, hủy phần dư rồi đảo vị thế. K
 member so với report tổng hợp, phí hoàn lại, giá vốn, PnL, reserve và
 số dư client qua từng lần khôi phục. Dùng oracle tái dựng từ posting
 độc lập, đổi thứ tự nhận và thử gửi lại sau correction. Chờ duyệt.
+
+## Vòng 29 · Correction qua nhiều revision và đảo vị thế
+
+Bobby duyệt từ 7642095, tree 8c8f10a84c11cd0f20c001ea6cf1b4931cdc29b3.
+AUD-72 kiểm [quyền sửa và thời điểm báo cáo](../docs/upgrades/q121-08/public-order-contract.md)
+với partial fill, amend, cancel phần dư, đảo chiều và sửa fill cũ.
+So sánh từng member, posting, tiền giữ, phí, giá vốn, PnL, NAV và receipt
+với oracle độc lập. Kiểm đổi thứ tự nhận, retry, sai witness và restore.
+Tái hiện trên AUD-71, sửa sai lệch theo owner và kiểm hồi quy. AUD-73
+kiểm hai bản cài offline, import, RECORD, ELF, case ID và trace. Chỉ dùng
+dữ liệu tổng hợp. Mỗi lượt primus-build tuần tự 3 CPU, RAM 8 GiB,
+đĩa tăng tối đa 8 GiB và 2 GiB theo phase, giữ 5 GiB và 100.000 inode.
+Chỉ dọn scratch đã kiểm kê trong .maturin/backtest-execution-audit-r29,
+giữ log, artifact và biên nhận. Không chạy CI hay phát hành.
+
+### AUD-72 · Kiểm giới hạn từng lần sửa và mốc khớp hết
+
+**Q121 lifecycle và OMA reserve.** [494 ca mới trên AUD-71](../.maturin/backtest-execution-audit-r29/aud-72/receipts/baseline.xml)
+có 40 thất bại thuộc hai lỗi P1. [Ca tái hiện](../tests/q12116/test_historical_revision_demand.py)
+giữ cùng dữ liệu và chỉ thay cách gửi, thứ tự nhận hoặc lượng khớp.
+
+- 24 ca nhận quá số lot. Lệnh 2 lot đã khớp 1 rồi tăng lên 5. Khi
+  sửa fill cũ thành 3, bản trước ghi tiền khả dụng 9.504, giữ 202 và
+  có 3 lot. Bản sửa từ chối cả gói, giữ 9.495, 404 và 1 lot cùng phí
+  cũ. Cả báo cáo từng fill và lũy kế phải tuân thủ từng tổng được chấp
+  nhận theo thứ tự hiệu lực, kể cả bước 5 → 2 → 5 không có giao dịch
+  ở giữa. Kiểm lại khi đọc trạng thái bền vững.
+- 16 ca mất quyền sửa giá. Fill t5 đến ở t15 làm đủ 5 lot. Mốc
+  khớp cuối vẫn là t11. Sửa giá của fill t11 từ 98 về 96 ở t22,
+  nhận ở t26. Với 4 lot giá 97 và 1 lot giá 96, phí 5, tài khoản
+  còn 9.511, dự trữ 0 và NAV 10.011. Giữ thời điểm biết đã khớp hết
+  tách khỏi thời điểm kinh tế. Dùng thứ tự nguồn nếu trùng giờ và
+  bỏ qua fill đã bị hủy.
+
+**Đối soát tài khoản và báo cáo.** 64 ca về hai biên trên, 174 ca
+[nhóm sửa spot](../tests/q12116/test_group_amend_reconciliation.py)
+và 256 ca [đảo chiều linear](../tests/q12116/test_amended_reversal_journal.py).
+Trong đó có 190 ca khôi phục từ checkpoint. Nhóm spot kiểm hai thành viên
+với một báo cáo tổng, cả khi hủy phần dư. Sai revision, sai mốc xác nhận
+hoặc quá lượng đều phải giữ nguyên trạng thái trước nhóm. Với linear,
+dựng lại dòng tiền từng tài khoản, phí theo phân số và giá vốn từ fill.
+Ví dụ mua 2 @100 và 1 @106, bán 5 @112 rồi mua lại 2 @108. Sửa giá bán
+thành 115 và phí bán từ 5 về −1. Chia phí theo tỷ lệ 3/5 và 2/5,
+hai khoản lãi ròng 36,6 và 12,4 cộng thành 49 thay cho 28. Kiểm cả
+hai hướng, sửa kích thước đến 0, thu lại khoản hoàn trước lúc client
+nhận báo cáo hoàn, và số giao dịch đóng sau sửa.
+
+Q121 giữ ledger. RI dùng kết quả đã sửa qua `fill_replay` để đối chiếu
+với posting của `event_driven`. Số liệu tại cutoff của client kiểm qua
+receipt. Không dùng báo cáo tính lại cho quyết định trước đó. Giữ ABI và
+schema checkpoint. Phạm vi theo [hợp đồng](../docs/upgrades/q121-08/public-order-contract.md),
+chưa bao phủ mọi tổ hợp correction với bracket phụ thuộc hoặc venue thực.
+
+[Biên nhận AUD-72](../.maturin/backtest-execution-audit-r29/aud-72/review.json)
+đạt 494 ca mới và 870 hồi quy trên 43 module. Rust 1.253 ca và 12
+đối chứng chạy riêng đều đạt. Ruff và Clippy đạt, còn cảnh báo manifest
+có sẵn. Giữ cả log thử bị trùng mã nguồn sự kiện và sai thứ tự khả dụng.
+[Cleanup](../.maturin/backtest-execution-audit-r29/aud-72/cleanup.json)
+giữ 375 tệp và ghi nhận tăng 682.270.720 byte trống.

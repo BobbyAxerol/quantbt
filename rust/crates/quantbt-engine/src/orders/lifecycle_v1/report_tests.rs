@@ -384,3 +384,91 @@ fn execution_and_knowledge_clocks_are_not_interchangeable() {
     original(&mut order, report);
     assert_eq!(order.report_history()[0].report.times, times(2, 4, 8));
 }
+
+#[test]
+fn delayed_reports_obey_even_an_intervening_revision_without_any_fills() {
+    for mode in [ReportModeV1::Incremental, ReportModeV1::Cumulative] {
+        let mut order = working(mode, 6);
+        for (id, revision, total) in [(2, 800, 2), (3, 4, 7)] {
+            order
+                .request(request(
+                    id,
+                    2 * id as i64,
+                    CommandKindV1::Amend {
+                        revision: OrderRevisionIdV1(revision),
+                        terms: terms(total, 10),
+                    },
+                ))
+                .unwrap();
+            order.resolve(accept(id, 2 * id as i64 + 1)).unwrap();
+        }
+        let before = order.clone();
+        let mut report = match mode {
+            ReportModeV1::Incremental => incremental(1, 1, 3, 2),
+            ReportModeV1::Cumulative => cumulative(1, 1, 3, 2),
+        };
+        report.times = times(2, 9, 12);
+        assert_eq!(
+            order.apply_report(report, ReportAdmissionV1::Original),
+            Err(OrderErrorV1::Overfill {
+                accepted: 2,
+                reported: 3
+            })
+        );
+        assert_eq!(order, before);
+    }
+}
+
+#[test]
+fn completion_uses_last_economic_fill_and_keeps_packet_knowledge() {
+    let mut order = working(ReportModeV1::Incremental, 5);
+    let mut recent = incremental(1, 1, 1, 9);
+    recent.economic_ordinal = Some(EconomicOrdinalV1(30));
+    original(&mut order, recent);
+    let mut late = incremental(2, 2, 4, 9);
+    late.times = times(9, 12, 14);
+    late.economic_ordinal = Some(EconomicOrdinalV1(10));
+    original(&mut order, late);
+    let LifecycleV1::Terminal(end) = order.lifecycle() else {
+        panic!("expected terminal")
+    };
+    assert_eq!(end.times, times(9, 12, 14));
+    assert_eq!(end.economic_ordinal, recent.economic_ordinal);
+    let revised = ExecutionReportV1 {
+        id: ReportIdV1(3),
+        revision: ReportRevisionV1(1),
+        times: times(9, 15, 17),
+        ..recent
+    };
+    assert_eq!(
+        order
+            .apply_report(revised, correction(1))
+            .unwrap()
+            .quantities
+            .filled_delta,
+        0
+    );
+    assert_eq!(order.lifecycle(), LifecycleV1::Terminal(end));
+}
+
+#[test]
+fn voided_fill_is_not_the_last_execution_of_a_later_completion() {
+    let mut order = working(ReportModeV1::Incremental, 5);
+    original(&mut order, incremental(1, 1, 1, 3));
+    original(&mut order, incremental(2, 2, 2, 10));
+    let bust = ExecutionReportV1 {
+        revision: ReportRevisionV1(1),
+        times: times(10, 11, 12),
+        ..incremental(3, 2, 0, 10)
+    };
+    order.apply_report(bust, correction(2)).unwrap();
+    let late = ExecutionReportV1 {
+        times: times(7, 13, 14),
+        ..incremental(4, 3, 4, 7)
+    };
+    original(&mut order, late);
+    let LifecycleV1::Terminal(end) = order.lifecycle() else {
+        panic!("expected terminal")
+    };
+    assert_eq!(end.times, times(7, 13, 14));
+}
