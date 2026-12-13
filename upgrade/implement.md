@@ -93308,3 +93308,16 @@ và funding. Source 3.852/3.852, Rust 1.266/1.266, Clippy và Ruff đạt.
 Control 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r33/aud-82/cleanup.json)
 tăng 738.660.352 byte trống. Tiếp AUD-83 trên native33b, giữ phạm vi
 mô phỏng, không mở pending submit hoặc correction sau terminal.
+
+#### AUD-83 · PASS_LOCAL_SCOPED · Bàn giao vòng 33
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-83--installed-vòng-33--pass_local_scoped)
+và [biên nhận](../.maturin/backtest-execution-audit-r33/aud-83/review.json)
+ghim `c51cbe809da4feafa76dc974fbf25931ec569450`,
+tree `ede9c959cdf67d4c3d059f38d96ea1154a183bc9`. Cả hai wheel đạt
+3.852 ca trên ELF mới AUD-82, có 24 method được gọi, cùng control
+0.4.5 đạt riêng trên mỗi wheel. [Cleanup](../.maturin/backtest-execution-audit-r33/aud-83/cleanup.json)
+tăng 435.933.184 byte trống. Q121/OMA giữ giới hạn pending submit,
+RI giữ cutoff theo effect. Đề xuất vòng 34 kiểm PLACE đang truyền,
+lần thanh lý kế tiếp và tranh chấp vốn qua restore. Chưa duyệt vòng
+mới. CI và phát hành tiếp tục tạm dừng.

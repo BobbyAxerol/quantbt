@@ -3495,3 +3495,29 @@ tăng 738.660.352 byte trống, giữ 394 tệp. Lần so manifest Rust cũ
 dừng trước khi xóa, đã đối chiếu đúng hai file đổi và xác minh manifest
 mới. Cài mới khi chạy lại. Dùng native33b cho AUD-83. Chưa xác nhận
 pending submit, sửa terminal có bút toán correction hay parity live.
+
+#### AUD-83 · Installed vòng 33 · PASS_LOCAL_SCOPED
+
+Ứng viên `c51cbe809da4feafa76dc974fbf25931ec569450`,
+tree `ede9c959cdf67d4c3d059f38d96ea1154a183bc9`. [Hai bản cài](../.maturin/backtest-execution-audit-r33/aud-83/review.json)
+đạt cùng 3.852 ID mỗi bản, gồm 204 mới và 3.648 hồi quy. 127 cảnh báo
+retired mỗi lượt. [Control direct](../.maturin/backtest-execution-audit-r33/aud-83/receipts/rollback-direct.log)
+và [control rebuilt](../.maturin/backtest-execution-audit-r33/aud-83/receipts/rollback-rebuilt.log)
+đạt riêng trên native 0.4.5 cho từ chối delayed pool trước khi tạo owner.
+Control này chỉ kiểm tương thích tại cổng vào.
+
+- Core wheel trực tiếp và dựng từ sdist có SHA-256
+  `262adcf6459ddacba68139247db7369b34ac0499400237cf09aa486934916400`.
+- Native AUD-82 native33b dùng ELF
+  `194211ec2772be673758c95daf75d1ab27806c20b819ac9f4169c7f2f987aa26`.
+- [Kiểm RECORD và trace](../.maturin/backtest-execution-audit-r33/aud-83/receipts/installed-records.json)
+  có 899 tệp package khớp source, 903 mục core và 5 mục native có hash.
+  Hai vai trò có cùng trace, gọi 24 trong 51 method public khai báo.
+- [Cleanup](../.maturin/backtest-execution-audit-r33/aud-83/cleanup.json)
+  tăng 435.933.184 byte trống, giữ 44 tệp. Cài mới khi chạy lại.
+  [Diff runtime](../.maturin/backtest-execution-audit-r33/history/runtime.diff).
+
+Không còn lỗi đã tái hiện chưa xử lý trong ma trận. Giữ giới hạn AUD-82.
+Đề xuất vòng 34 cho Q121 và OMA kiểm lệnh PLACE còn đang truyền khi
+maintenance bắt đầu, lần kiểm tiếp sau partial và tác động đến vốn của
+nhiều owner. RI đối chiếu thứ tự receipt qua restore. Chờ phê duyệt.
