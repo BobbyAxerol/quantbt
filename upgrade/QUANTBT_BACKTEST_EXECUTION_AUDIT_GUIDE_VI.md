@@ -2937,3 +2937,25 @@ gồm 718 mới và 2.079 hồi quy. Rust engine và execution 1.250 ca,
 lint trong native manifest. Ruff qua năm tệp mới.
 [Cleanup](../.maturin/backtest-execution-audit-r27/aud-68/cleanup.json)
 giữ 409 tệp, tăng 719.761.408 byte trống. Cần cài lại khi rerun.
+
+### AUD-69 · Hai bản cài và bàn giao vòng 27
+
+Ứng viên 9a62d3a1742f84470f30360eae171f47bdc3236f, tree
+c6c537848a3e2d29f640031a4be30ef73423c021 đạt PASS_LOCAL_SCOPED.
+[Hai lần chạy độc lập](../.maturin/backtest-execution-audit-r27/aud-69/review.json)
+đều đạt 2.797/2.797 trong một lượt gồm cả 85 ca projection,
+718 ca mới và tổng cộng 2.079 ca hồi quy. Hai cảnh báo V2 retired
+ở đối chứng off-calendar. Wheel trực tiếp và wheel dựng từ sdist trùng
+byte, SHA-256 1189f81bb9b2643a0b49cc71e70850875a8cb4d73853069fd37951f012ad3e5c.
+ELF f6f4325fb6ad67e9be8ccdd53230c9531b84b98375f555f056f3fdd9ba440688.
+[Kiểm RECORD](../.maturin/backtest-execution-audit-r27/aud-69/receipts/installed-records.json)
+đủ 901 tệp core và 5 native, 897 tệp package khớp nguồn. ID và trace
+trùng nhau. Có 17/51 method QuantBTEndpoint thực gọi. Danh mục có
+18 workload. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-69/cleanup.json)
+tăng 415.567.872 byte trống, giữ 40 tệp. Cần cài mới khi chạy lại.
+Giữ giới hạn AUD-68. Không chạy hosted CI, push hoặc phát hành.
+
+Đề xuất vòng 28 kiểm retry sau mất kết nối khi chưa rõ lệnh đã được
+chấp nhận hay chưa. Phân biệt gửi lại cùng ID, thay đổi nội dung,
+lệnh mới và receipt muộn. Kiểm từng lần giữ vốn, fill, phí, trả vốn
+và số dư sau restore theo đúng hợp đồng từng route. Chờ duyệt.

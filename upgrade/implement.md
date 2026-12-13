@@ -93122,3 +93122,11 @@ OCO, funding, thanh lý, checkpoint và biên GTD. [Kết quả](../.maturin/bac
 Rust đạt 1.250 + 12, Clippy qua. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-68/cleanup.json)
 tăng 719.761.408 byte trống. Giữ giới hạn path, biên lịch, lot đã
 cam kết của spot và một TP của profile phút đã kiểm. Chờ hai bản cài.
+
+AUD-69 PASS_LOCAL_SCOPED trên 9a62d3a1742f84470f30360eae171f47bdc3236f,
+tree c6c537848a3e2d29f640031a4be30ef73423c021. [Kết quả installed](../.maturin/backtest-execution-audit-r27/aud-69/review.json)
+2.797/2.797 mỗi vai trò, trùng ID, trace, wheel và ELF. Đã kiểm
+897 tệp package, thực gọi 17/51 method. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-69/cleanup.json)
+tăng 415.567.872 byte trống. Giữ giới hạn AUD-68, CI và phát hành
+tạm dừng. [Vòng 28 đề xuất](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-69--hai-bản-cài-và-bàn-giao-vòng-27)
+kiểm retry sau mất kết nối, chờ duyệt.
