@@ -93250,3 +93250,13 @@ nhận sai mark_px, trùng định danh score và alias biên nhận.
 đạt 2.138/2.138 sau sửa cả fixture adapter, gồm 1.986 hồi quy.
 Đã thu hồi scratch và giữ log lỗi. OMA/Q121/RI giữ giới hạn
 trong guide. AUD-79 chạy lại cùng roster trên đúng commit này.
+
+**AUD-79 · PASS_LOCAL_SCOPED.** [Guide và artifact](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-79--đối-chiếu-hai-bản-cài-vòng-31).
+Ứng viên 04c6dbfbc12223e5ea16abb49fc5d2bc343f677a, tree
+20f8c112e764fcc111c0e7833c0c3d0b9cb70888. [Hai bản cài](../.maturin/backtest-execution-audit-r31/aud-79/review.json)
+đạt 2.138/2.138 mỗi vai trò, cùng wheel, ELF, dấu vết và 899
+tệp package khớp source. 24 method công khai được gọi. Đã kiểm
+RECORD, giữ artifact, thu hồi scratch. Giữ các giới hạn AUD-78.
+Đề xuất vòng 32 kiểm vòng đời sau khi đã đặt lệnh, nhất là sửa
+phần dư sau partial, cancel/replace và restore khi thay đổi
+quy tắc instrument. Chờ duyệt. CI và phát hành tạm dừng.

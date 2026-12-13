@@ -3332,3 +3332,24 @@ lịch sử. Chỉ chấp nhận profile đã khai báo. Không thêm khả năn
 post-only, working IM hoặc stream mark vào candle. Không thay đổi
 Rust hay công thức ledger. Khi quay lui dùng đúng cặp vòng 30 với
 tape gốc tương thích, tránh tái dùng lệnh venue khác ngữ cảnh.
+
+### AUD-79 · Đối chiếu hai bản cài vòng 31
+
+**PASS_LOCAL_SCOPED** trên 04c6dbfbc12223e5ea16abb49fc5d2bc343f677a,
+tree 20f8c112e764fcc111c0e7833c0c3d0b9cb70888.
+[Biên nhận](../.maturin/backtest-execution-audit-r31/aud-79/review.json)
+và [tệp cài, API thực gọi](../.maturin/backtest-execution-audit-r31/aud-79/receipts/installed-records.json)
+ghi hai lượt offline độc lập đạt 2.138/2.138 mỗi lượt, cùng 152 ca
+mới, 1.986 hồi quy và 127 cảnh báo legacy. Danh sách ca và dấu vết
+gọi khớp nhau. Quan sát 24 method công khai của QuantBTEndpoint
+trong 51 method khai báo. Lượt này không nghiệm thu toàn bộ tổ hợp.
+
+Core 1.4.0 trực tiếp và dựng lại từ sdist có SHA-256
+`7acedb79b910651c4624fc4bc00a2bf40e196bbcafee0207e8526a54a29f0b1c`.
+899 tệp package khớp source. Đã kiểm RECORD cho 903 tệp core và
+5 tệp native mỗi vai trò. Tái dùng native 0.4.6 AUD-74 sau kiểm
+hash Rust và ELF `db93d59459fe57a79fbfc3420961e720a771053e5c14aaf278927c2eb5d34f27`.
+[Cleanup](../.maturin/backtest-execution-audit-r31/aud-79/cleanup.json)
+tăng 423.903.232 byte trống, giữ 40 tệp. Khi chạy lại cần cài mới.
+Giữ phạm vi và cách quay lui AUD-78. Không xác nhận parity paper/live.
+CI và phát hành vẫn tạm dừng.
