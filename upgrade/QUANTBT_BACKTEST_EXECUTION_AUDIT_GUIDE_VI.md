@@ -3443,3 +3443,55 @@ yêu cầu sửa, các lệnh con và quyền ưu tiên hàng đợi. Dùng prof
 nhận parity paper/live. Đề xuất vòng 33 kiểm stop-limit đã kích hoạt,
 bracket/OCO và trailing sau khi đổi quy tắc book, nhất là hủy/sửa đang
 chờ và khôi phục khi mới khớp một phần. Chờ duyệt riêng.
+
+### AUD-82–83 · Vòng 33 · Bảo vệ sau khi book thay đổi
+
+Đã duyệt local từ AUD-81 `bd4a435`. Mục tiêu là giữ đúng quyền thoát,
+số dư và trạng thái khi mới khớp một phần, nhận phản hồi muộn hoặc mất
+thanh khoản. Đối chứng trước sửa dùng source lưu từ Git và ELF AUD-74.
+
+| Route và chủ sở hữu | Điểm kiểm | Oracle và điều kiện đạt |
+|---|---|---|
+| OMA, RI · observed_amend_effect, read_protection_pair_v1 | Hiệu lực, revision, receipt, TP/SL | Giữ leaves sau sửa thất bại, chỉ kết thúc theo hiệu lực thật, chặn báo cáo mâu thuẫn |
+| Q121, OMA · event_driven orders và checkpoint | Stop-limit, bracket, OCO, trailing, definition và reset depth | Chỉ dùng thanh khoản có quyền, bảo toàn partial, fee, reserve, cash khi khởi động lại |
+| Q121 · liquidation và quản lý lệnh | Hủy/sửa cạnh tranh với thanh lý | Quyền đóng xác định tại cursor, không đóng hai lần |
+
+AUD-82 ghi JUnit trước/sau, kiểm hồi quy và cleanup. AUD-83 kiểm lại
+trên wheel trực tiếp và wheel từ sdist, cùng ELF, so roster, import và
+hash với source. Mỗi bước 2 GiB tăng thêm, giữ 5 GiB và 100.000 inode,
+một primus-build, chỉ dọn scratch riêng sau xác minh. Nếu sai quay lại
+bộ artifact AUD-81. Không thay policy venue hay chạy CI.
+
+AUD-82 bổ sung build Rust offline do 16 ca hủy hoặc sửa sau mandate dừng phiên. Nâng trần tăng thêm lên 8 GiB trước build, giữ mức dự phòng và chỉ dọn scratch gồm cả target riêng. Giữ wheel native mới, hash source Rust và log test, Clippy. AUD-83 dùng cùng ELF mới cho cả hai vai trò.
+
+#### AUD-82 · Kết quả source
+
+[Đối chiếu](../.maturin/backtest-execution-audit-r33/aud-82/review.json)
+giữ 2.980 ca AUD-80, mở rộng hồi quy lên 3.648 ca và thêm 204 ca
+trong 64 module. Trước sửa trượt 44 ca mới. Sau sửa 3.852/3.852 đạt.
+Ruff đạt. Rust engine và execution đạt 1.254 ca và 12 control chạy
+riêng, Clippy đạt. Một ca yêu cầu native công khai 0.4.5 được pytest
+bỏ qua trên 0.4.6, [chạy riêng đạt](../.maturin/backtest-execution-audit-r33/aud-82/receipts/rollback-source.log).
+
+- [OMA và RI](../tests/q12116/test_protection_revision_cutoff.py) có 24
+  ca sửa thất bại với leaves dương, kể cả báo cáo đảo thứ tự. Giữ
+  trạng thái đang chờ và cho nhận fill tiếp. Bốn ca thay đổi số lượng
+  sau terminal phải bị từ chối. Giữ nguyên effect gốc và cutoff.
+- [Q121 và OMA](../tests/q12116/test_protection_maintenance_race.py)
+  có 16 ca dừng phiên ở +1 ns. Lần sửa đầu vẫn làm mất IOC ở tám ca
+  có depth. Bốn ca khác cần phân biệt xác nhận cancel muộn theo ID với
+  hủy do maintenance. Giữ cả hai receipt và chỉ giải phóng một lần.
+  Native33b đạt 48/48 ở −1, 0, +1 ns và cả hai feedback, cold trước
+  seal và trước receipt. Với 4 lot tại 66, còn 6 lot, cash 160 sau phí.
+  Thiếu depth giữ 10 lot và cash 298. Chỉ bỏ qua quyền sửa/hủy trên
+  GTC limit đã terminal khi kiểm lại IOC trong profile này.
+- [Q121](../tests/q12116/test_protection_book_recovery.py) đạt 128/128
+  trên hai nền. Kiểm stop-limit tái lập sau partial và đổi bước giá,
+  TP sau stop, reset thiếu mức giá hoặc có hàng đợi, trailing hai phía
+  và funding. Không suy rộng thứ tự thực của venue từ snapshot.
+
+[Cleanup](../.maturin/backtest-execution-audit-r33/aud-82/cleanup.json)
+tăng 738.660.352 byte trống, giữ 394 tệp. Lần so manifest Rust cũ
+dừng trước khi xóa, đã đối chiếu đúng hai file đổi và xác minh manifest
+mới. Cài mới khi chạy lại. Dùng native33b cho AUD-83. Chưa xác nhận
+pending submit, sửa terminal có bút toán correction hay parity live.

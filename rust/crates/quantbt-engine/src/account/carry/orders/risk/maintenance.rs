@@ -1,6 +1,9 @@
 //! Immediate native maintenance authority over one explicitly owned position.
 use super::{
-    super::{metadata::event_times, scheduling::SubmissionActor},
+    super::{
+        metadata::event_times, modeled_path_maintenance::pending_gtc_edit,
+        scheduling::SubmissionActor,
+    },
     invalid,
     policy::tolerance,
     pool_admission::{find_pool, pool_id},
@@ -14,7 +17,7 @@ use crate::{
         },
         risk::{RiskMethodV1, assess_risk_on_modeled_bar, assess_risk_with_working_quota},
     },
-    orders::execution_v1::*,
+    orders::{execution_v1::*, lifecycle_v1::LifecycleV1},
     session::causal_clock::ActorV1,
 };
 
@@ -86,7 +89,12 @@ impl CarrySessionV1 {
                             binding.kind == (OrderInstrumentKindV1::Position { instrument })
                         })
                     && (order.lifecycle.lifecycle().is_working()
-                        || order.lifecycle.pending_action().is_some())
+                        || (order.lifecycle.pending_action().is_some()
+                            // BAR maintenance retired the GTC before rechecking its IOC.
+                            // A late amendment or cancel can no longer open a position.
+                            && !(matches!(order.lifecycle.lifecycle(), LifecycleV1::Terminal(_))
+                                && self.modeled_maintenance_enabled()
+                                && pending_gtc_edit(order))))
             }) {
                 if self.hedge_order_side(order.place.order_id)? == position_side {
                     return Ok(None);

@@ -93284,3 +93284,27 @@ hiệu chỉnh oracle. Giữ giới hạn V4 cố định và native cancel_all.
 Đã kiểm RECORD, cleanup, giữ log và artifact. OMA/Q121 đề xuất
 vòng 33 kiểm lệnh bảo vệ qua đổi định nghĩa và khôi phục. RI giữ
 điều kiện chứng cứ thực. Chờ duyệt vòng 33. CI và phát hành tạm dừng.
+
+### AUD-82–83 · Vòng 33 · Bảo vệ khi thanh khoản hoặc quy tắc đổi
+
+Đã duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8283--vòng-33--bảo-vệ-sau-khi-book-thay-đổi).
+Base AUD-81 `bd4a435`. [Đối chiếu](../.maturin/backtest-execution-audit-r33/aud-82/receipts/overlap.txt)
+giữ Q121 phụ trách matcher và sổ tiền, OMA phụ trách vòng đời và RI
+đọc theo receipt. Giữ các nhánh song song nguyên trạng. Chạy ca mới
+cho sửa/hủy sau partial, stop-limit, bracket/OCO, trailing, reset,
+liquidation và khôi phục, kiểm hồi quy rồi kiểm hai wheel cùng ELF.
+Mỗi bước 2 GiB, giữ 5 GiB và 100.000 inode, dọn scratch riêng.
+Bàn giao từng lỗi với oracle và điều kiện còn mở. CI tiếp tục dừng.
+
+AUD-82 bổ sung build Rust offline do 16 ca hủy hoặc sửa sau mandate dừng phiên. Nâng trần tăng thêm lên 8 GiB trước build, giữ mức dự phòng và chỉ dọn scratch gồm cả target riêng. Giữ wheel native mới, hash source Rust và log test, Clippy. AUD-83 dùng cùng ELF mới cho cả hai vai trò.
+
+#### AUD-82 · PASS_LOCAL_SCOPED
+
+[Guide, ca lỗi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-82--kết-quả-source).
+44/204 ca mới trượt trên AUD-81. OMA/RI sửa readback TP/SL sau reject
+và terminal. Q121 sửa hủy GTC và kiểm lại IOC ở BAR1M khi amend/cancel
+đến sau mandate. Đã kiểm hai feedback, cold, stop-limit, reset, trailing
+và funding. Source 3.852/3.852, Rust 1.266/1.266, Clippy và Ruff đạt.
+Control 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r33/aud-82/cleanup.json)
+tăng 738.660.352 byte trống. Tiếp AUD-83 trên native33b, giữ phạm vi
+mô phỏng, không mở pending submit hoặc correction sau terminal.

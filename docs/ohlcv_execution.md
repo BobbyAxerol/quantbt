@@ -875,8 +875,15 @@ at the same modeled cursor, then evaluates the declared maintenance
 mandate. For ordinary and bracket orders, it assesses margin using
 the mark and FX information already committed and still valid at the
 admission or touch cursor. On breach it cancels accepted protection before the IOC.
-Outstanding unrelated or pending exposure fails closed at the feedback
-frontier. The IOC can use only the declared quote depth. Any unfilled
+For a standing GTC limit, a cancel or amend effective at the maintenance
+cursor is processed before the mandate. A later edit keeps its command ID
+while maintenance retires the working order. Its response may confirm
+an already canceled order or reject an amendment with
+`ORDER_ALREADY_TERMINAL`. Reconcile each command separately. The terminal
+remainder is cumulative. A second confirmation releases no additional
+funds and cannot suppress the maintenance fill. An unresolved submission
+still fails closed at the feedback frontier. The IOC can use only the
+declared quote depth. Any unfilled
 position and liabilities stay in the native account. The modeled
 ledger posts at bar close and delivers the ordered receipts at the
 configured publication frontier. Source observations retain their own

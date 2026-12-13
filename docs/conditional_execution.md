@@ -490,6 +490,14 @@ against an observed terminal or working effect with the same order, request
 and clock. The quantity oracle accounts for fills arriving before the
 effect. A protective pair remains pending until both leg effects are known
 and both legs' cumulative fills reconcile to the authorized position.
+In `read_protection_pair_v1`, a `REJECTED` amendment with positive
+`working_lots` leaves the leg active. Inspect the original effect for the
+rejection and use the received leaves when deciding whether to replace
+protection. A rejected leg with zero leaves is terminal. Later reports
+may repeat a terminal state with the same quantities. A change to that
+state or its quantities fails reconciliation. This projection has no
+correction event. A terminal pair can still leave unprotected inventory,
+so check `remaining_lots` before declaring the position flat.
 [OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
 · [Binance Modify Order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order-trade)
 

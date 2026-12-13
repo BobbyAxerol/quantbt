@@ -240,6 +240,11 @@ class ProtectionPairReadbackV1:
     effects: tuple[VenueOrderEffectV1 | None, VenueOrderEffectV1 | None]
 
 
+def _terminal_leg(effect: VenueOrderEffectV1) -> bool:
+    # A rejected edit may leave the previous revision live on the book.
+    return effect.state in ("FILLED", "CANCELED", "REJECTED") and effect.working_lots == 0
+
+
 def read_protection_pair_v1(effects, *, account_id, venue_symbol, order_ids, authorized_lots, cutoff_ns):
     """Project owned residual size and per-order working leaves at a received cutoff."""
     if not isinstance(order_ids, tuple) or len(order_ids) != 2 or len(set(order_ids)) != 2:
@@ -259,7 +264,6 @@ def read_protection_pair_v1(effects, *, account_id, venue_symbol, order_ids, aut
         previous = identities.setdefault(row.event_id, row)
         if previous != row:
             raise ContractError("PROTECTION_EFFECT_CONFLICT", "effects", "effect ID binds different rows")
-    terminal = ("FILLED", "CANCELED", "REJECTED")
     for row in sorted(identities.values(), key=lambda item: (item.economic_at_ns, item.revision, item.available_at_ns)):
         if row.state == "REQUEST_ACCEPTED":
             continue
@@ -268,13 +272,15 @@ def read_protection_pair_v1(effects, *, account_id, venue_symbol, order_ids, aut
             raise ContractError("PROTECTION_EFFECT_REGRESSION", "effects", "decreasing protection revision or cumulative fill")
         if previous is not None and row.economic_at_ns == previous.economic_at_ns and row.revision == previous.revision:
             raise ContractError("PROTECTION_EFFECT_ORDER", "effects", "same-clock effects need an explicit source revision")
-        if previous is not None and previous.state in terminal and row.state != previous.state:
-            raise ContractError("PROTECTION_TERMINAL_REGRESSION", "effects", "terminal leg cannot change venue state")
+        if previous is not None and _terminal_leg(previous) and (
+            row.state != previous.state or row.filled_lots != previous.filled_lots or row.working_lots
+        ):
+            raise ContractError("PROTECTION_TERMINAL_REGRESSION", "effects", "terminal leg cannot change state or quantities")
         known[row.venue_order_id] = row
     filled = sum(int(row.filled_lots) for row in known.values())
     if filled > authorized_lots:
         raise ContractError("PROTECTION_OVERFILL", "effects", "paired cumulative fills exceed authorized position")
-    terminal_count = sum(row.state in terminal for row in known.values())
+    terminal_count = sum(_terminal_leg(row) for row in known.values())
     if len(known) != 2:
         state = "AWAITING_EFFECT"
     elif terminal_count == 2:
