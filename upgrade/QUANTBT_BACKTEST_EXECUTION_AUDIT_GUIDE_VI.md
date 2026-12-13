@@ -3249,3 +3249,26 @@ trượt 60/62 phép kiểm đầu trước sửa, đạt 82 mới và 965 hồi
 sau sửa. Ruff đạt trên hai tệp thêm. [Cleanup](../.maturin/backtest-execution-audit-r30/aud-76/cleanup.json)
 tăng 42.700.800 byte trống. AUD-75 đã xác minh lại pytest_exit 0
 ở cả hai monitor. Thiếu mã thoát của shell bọc lượt rebuilt.
+
+### AUD-77 · Ứng viên local vòng 30
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r30/aud-77/review.json)
+từ 16a57c4c343a90bb0f51cd8c73db3835194ce85d, tree
+7ca106dd7338f02abebac3a1c87a8b8de262d841. Mỗi vai trò đạt 1.047/1.047
+với 82 ca mới và 965 hồi quy, gồm 350 ca AUD-74. Cả hai lượt
+có mã thoát 0 và 55 cảnh báo profile retired. Chín method public
+chạy thực. Kiểm 51 khai báo và 18 workload. JUnit và dấu vết gọi
+khớp theo ID. Hai wheel cùng SHA-256
+`02b3afe19e2fefb0de64446fd6283de51a5891c530c25db5c763de9b9d7bcb45`,
+dùng native AUD-74 với ELF
+`db93d59459fe57a79fbfc3420961e720a771053e5c14aaf278927c2eb5d34f27`.
+Đối chiếu 1.133 nguồn sdist, 898 tệp package, 902 mục RECORD core
+và 5 mục native. [Cleanup](../.maturin/backtest-execution-audit-r30/aud-77/cleanup.json)
+tăng 418.308.096 byte trống và 16.827 inode. Cài mới khi chạy lại.
+
+Khi rollback, quay lại cả cặp artifact đã ghim của pha trước trong
+môi trường riêng. Bản cũ có thể bỏ qua yêu cầu lệnh, thiếu deficit
+và báo bar −1. Không lấy bản cũ làm bằng chứng cho các trường mới.
+Chưa nghiệm thu profile sàn trọn gói hay đối chiếu live. Đề xuất
+vòng 31 kiểm khả năng bảo toàn các yêu cầu venue qua prepared,
+chuyển lệnh adapter, amend/replace, restore và đọc archive.

@@ -93224,3 +93224,11 @@ mapping MMR 0, phân biệt stop mới tại adapter và lệnh đã chờ. AMEN
 có đối chứng trên 1.3.0. Chặn metadata venue không thực thi và cột
 mark_px sai route. Cleanup tăng 42.700.800 byte trống. Hai monitor
 AUD-75 đã xác nhận pytest_exit 0. Chờ AUD-77 trên package mới.
+
+**AUD-77 · PASS_LOCAL_SCOPED.** [Ứng viên vòng 30](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-77--ứng-viên-local-vòng-30)
+16a57c4c343a90bb0f51cd8c73db3835194ce85d, tree
+7ca106dd7338f02abebac3a1c87a8b8de262d841. Mỗi wheel đạt 1.047/1.047
+với 82 ca QBT-1/5/6, 965 hồi quy. Cùng hash wheel, ELF, 898 tệp
+package khớp. Cleanup tăng 418.308.096 byte trống. Giữ giới hạn
+của profile OKX, dữ liệu paper/live và correction bracket V2.
+Vòng 31 chờ duyệt. CI và phát hành vẫn tạm dừng.
