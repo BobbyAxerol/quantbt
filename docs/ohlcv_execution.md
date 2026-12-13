@@ -169,6 +169,21 @@ valid. An edit naming a different symbol also leaves the bracket unchanged.
 Replay affected studies with matching core and native builds. These
 rules apply to managed V4/V5 cycles, not to a venue's asynchronous ACKs.
 
+When an owned V4/V5 stop-market triggers, the take-profit leg for
+that strategy and symbol becomes `POLICY_DISABLED` while the stop awaits
+capacity. A gap back beyond the TP cannot cap market slippage or transfer
+the remaining lots to the TP. The TP ID still addresses the policy for
+amendments. A different strategy on the same symbol keeps its own TP.
+A partial TP alone does not latch the stop.
+
+For example, a five-lot buy at Open 100 with 312.5 bps adverse slippage
+fills at 103.125. A 10% TP is 113.4375. A 5% stop triggers on a gap to
+91 with zero capacity. If the next available Open is 114 with three lots
+of capacity, those three sell at 110.4375 under market slippage. Check
+the SL order ID, quantity, fee and remaining two lots. Replay older
+affected runs with updated core and native builds together. Explicit
+fill-OCO pairs and BAR1M stop-limit children keep their own rules.
+
 ## Limit entry and a TP in the same candle
 
 V2 and historical V3 results can reuse a candle's extrema from before a limit

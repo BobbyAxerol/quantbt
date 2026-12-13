@@ -88,6 +88,18 @@ impl FullSession {
         })
     }
 
+    fn owned_stop_armed(&self, owner: i64, symbol: usize) -> bool {
+        self.lifecycle_indexes.live_priority_iter().any(|handle| {
+            self.orders.get(handle).is_some_and(|order| {
+                order.trigger_armed
+                    && self.owned_same(order, owner, symbol)
+                    && self
+                        .owned_meta(order.command_index)
+                        .is_some_and(|m| m.role == OwnedOrderRoleV1::StopLoss)
+            })
+        })
+    }
+
     pub(in crate::session) fn owned_command_reject(&self, code: &[i64]) -> i64 {
         if self.capacity_closeout_latched_v2() {
             return super::super::chronology::REJECT_LATCHED_LIQUIDATION_V2;
@@ -114,15 +126,7 @@ impl FullSession {
                     // The policy covers both legs. An amendment addressed to
                     // the TP cannot withdraw a stop already converted to market.
                     if policy.stop_loss_pct.is_none()
-                        && self.lifecycle_indexes.live_priority_iter().any(|handle| {
-                            self.orders.get(handle).is_some_and(|order| {
-                                order.symbol == target.symbol
-                                    && order.trigger_armed
-                                    && state.metadata(order.command_index).is_some_and(|m| {
-                                        m.owner == actor && m.role == OwnedOrderRoleV1::StopLoss
-                                    })
-                            })
-                        })
+                        && self.owned_stop_armed(actor, target.symbol as usize)
                     {
                         return 12;
                     }
@@ -591,6 +595,9 @@ impl FullSession {
                 .unwrap()
                 .book
                 .basis(lease.owner, lease.symbol);
+            // A triggered market stop owns the remaining lots through a
+            // rebound. Keep the TP handle for whole-policy amendments.
+            let stop_armed = self.owned_stop_armed(lease.owner, lease.symbol);
             for (handle, order) in self.owned_live() {
                 if !self.owned_same(&order, lease.owner, lease.symbol)
                     || !self.owned_managed(&order)
@@ -605,7 +612,7 @@ impl FullSession {
                 let tp = self.owned_meta(order.command_index).unwrap().role
                     == OwnedOrderRoleV1::TakeProfit;
                 let pct = if tp {
-                    lease.policy.take_profit_pct
+                    lease.policy.take_profit_pct.filter(|_| !stop_armed)
                 } else {
                     lease.policy.stop_loss_pct
                 };

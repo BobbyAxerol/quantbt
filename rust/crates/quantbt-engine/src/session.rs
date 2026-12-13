@@ -2074,7 +2074,11 @@ impl FullSession {
     fn find_pending(&self, order_id: i64) -> Option<OrderHandle> {
         let handle = self.order_aliases.resolve(order_id)?;
         let order = self.orders.get(handle)?;
-        if (order.active || order.waiting_parent) && order.status == STATUS_PENDING {
+        // A disabled owned leg remains a pending policy handle. Matching
+        // still requires an active order and amendments check the owner.
+        if (order.active || order.waiting_parent || order.policy_disabled)
+            && order.status == STATUS_PENDING
+        {
             Some(handle)
         } else {
             None

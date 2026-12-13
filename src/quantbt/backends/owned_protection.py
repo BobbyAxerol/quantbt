@@ -97,6 +97,15 @@ def blocks_mutation(owner,command):
     return target is not None and managed(target)
 
 
+def _stop_armed(owner, identity):
+    return any(
+        order.trigger_armed and managed(order) and owner._is_pending(order)
+        and key(order.command) == identity
+        and order.command.order_type is OrderType.STOP_MARKET
+        for order in owner.pending
+    )
+
+
 def amend_policy(owner,bar,command):
     if command.action is not OrderAction.AMEND or command.owned_protection is None:return False
     target=owner._lookup_pending(command.target_order_id);lease=_groups(owner).get(key(command))
@@ -106,14 +115,7 @@ def amend_policy(owner,bar,command):
         return True
     # A policy edit targets the entire book, even when it names the TP.
     # An armed stop already owns a market exit waiting for capacity.
-    if command.owned_protection.stop_loss_pct is None and any(
-        owner._is_pending(order)
-        and managed(order)
-        and key(order.command) == key(command)
-        and order.command.order_type is OrderType.STOP_MARKET
-        and order.trigger_armed
-        for order in owner.pending
-    ):
+    if command.owned_protection.stop_loss_pct is None and _stop_armed(owner, key(command)):
         owner._event(bar, command, "reject", 3, reject_code=REJECT_OWNED_PROTECTION)
         return True
     lease.policy=command.owned_protection
@@ -160,12 +162,18 @@ def synchronize(owner,bar):
                     owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,c)
         lease.sign=sign
         lot=owner.strategy_inventory.lots[(strategy,column)];basis=lot.basis
+        # Keep the TP addressable for policy edits, but the market stop
+        # already owns the remainder even if no lot has executed yet.
+        stop_armed = _stop_armed(owner, identity)
         for state in tuple(owner.pending):
             c=state.command
             if not owner._is_pending(state) or key(c)!=identity or not managed(state):continue
             facts=owner.parent_outcomes.lookup(c.parent_order_id)
             eligible=bool((facts is not None and facts.ever_filled) or lease.policy.adopt_inventory)
-            pct=lease.policy.take_profit_pct if c.order_type is OrderType.LIMIT else lease.policy.stop_loss_pct
+            if c.order_type is OrderType.LIMIT:
+                pct = None if stop_armed else lease.policy.take_profit_pct
+            else:
+                pct = lease.policy.stop_loss_pct
             old=(state.working_qty,state.working_price,state.working_trigger,state.active,state.waiting_parent,state.policy_disabled,c.side)
             state.working_qty=abs(quantity)
             state.waiting_parent=not eligible

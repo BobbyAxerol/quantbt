@@ -2638,3 +2638,76 @@ binary64. Gate kế là AUD-61 trên đúng commit và ELF này.
 - [Cleanup](../.maturin/backtest-execution-audit-r23/aud-61/cleanup.json)
   tăng 413.040.640 byte trống, giữ 38 tệp. Cần cài lại khi chạy tiếp.
   PASS_LOCAL_SCOPED. Giữ giới hạn AUD-60, CI và phát hành tạm dừng.
+
+## Vòng 24 · Nhiều mức cùng bị vượt tại Open
+
+Bobby duyệt từ ae7b442. AUD-62 kiểm các tổ hợp khác vòng 21–23.
+Đặt lệnh cạnh tranh tại cùng Open với gap qua entry và nhiều mức
+thoát, kiểm ưu tiên, partial, OCO, STOP-LIMIT, trailing, thanh lý
+và cold restore giữa trigger và fill trên route hỗ trợ. So với
+[clock và dung lượng](../docs/ohlcv_execution.md), [bảo vệ](../docs/upgrades/q121-10/oco_bracket_profiles.md)
+và oracle độc lập. Chạy trên bản cài vòng 23 trước, sửa sai lệch
+tái hiện tại owner, kiểm lại hồi quy liên quan. AUD-63 đối chiếu
+hai bản cài offline cùng ELF, roster, nguồn import và RECORD. Dùng
+lại artifact đúng hash khi source tương ứng giữ nguyên. Mỗi phase
+một worker primus-build, 3 CPU, 8 GiB RAM, đĩa tăng tối đa 8 và 2
+GiB tương ứng, giữ 5 GiB và 100.000 inode. Chỉ dọn scratch mỗi
+phase đã kiểm kê trong .maturin/backtest-execution-audit-r24,
+giữ artifact, log và kết quả từng lượt. Không chạy CI hay phát hành.
+
+### AUD-62 · Stop đã kích hoạt và gap ngược chiều
+
+**R24-01 · Q121/OMA.** Trong chu kỳ `OwnedProtectionV2` của V4/V5,
+khi stop đã thành lệnh thị trường nhưng chưa khớp hết, TP vẫn có
+thể nhận lượng chờ thoát trước SL. Thử long 5 lot tại Open 100,
+trượt giá 312,5 bps. Giá vào 103,125, TP 10% là 113,4375. Mở cửa
+91 kích hoạt SL 5% khi không có sức khớp. Lúc giá bật lên 114 với
+3 lot, TP cũ khớp 113,4375 thay vì SL tại 110,4375. Chênh 9 trước
+phí, 8,96484375 sau phí 1/256. Với trượt giá 0, sai ID vẫn có thể
+bị che bởi NAV trùng nhau.
+
+Ở Python và Rust, đồng bộ từng cặp strategy/symbol từ stop thật
+đang chờ. Giữ định danh TP để sửa policy, vô hiệu hóa quyền khớp
+TP cho đến khi hoàn tất thoát. Không dùng riêng cờ closing vì TP
+partial cũng có thể chặn thêm entry. Giữ quyền TP của chủ khác,
+ưu tiên thanh lý, chính sách OCO tường minh và stop-limit BAR1M.
+Không đổi ABI, checkpoint, tham số hay mặc định.
+[Xem hướng dẫn chạy lại](../docs/ohlcv_execution.md#amending-a-v4-or-v5-owned-bracket).
+
+| Ca mới | Oracle |
+| --- | --- |
+| [240 managed](../tests/q12116/test_owned_stop_gap_recovery.py) | Long/short, hai backend V4/V5. Gap xuyên SL, hồi qua TP, sửa policy qua cả hai leg, đổi thứ tự hai alpha, chia depth, so trạng thái đang chờ, ID, giá và NAV. |
+| [160 explicit](../tests/q12116/test_gap_linked_orders.py) | STOP-LIMIT vượt cả hai mức rồi quay lại, child chỉ dùng phần đường sau khi đủ parent. OCO gồm FOK và GTC đổi thứ tự, không dùng capacity của lệnh chưa khớp. |
+| [72 BAR1M](../tests/q12116/test_bar1m_gap_child_carry.py) | Giá mua cải thiện từ limit 95 xuống 88. Hết volume phút đầu, stop-limit 85 chờ Open 84/85/101. Hai feedback và hai path, warm/cold tại seal, +19 và +20 ns. Kiểm cash, NAV, lots, ID, clock và nguồn fill. |
+| [104 risk và trailing](../tests/q12116/test_gap_risk_and_trailing_restart.py) | 56 ca trên bảy route, thêm một lot làm thay đổi quyết định thanh lý ở Open trước râu hồi. 48 ca trailing native nhảy qua stop hoặc thiếu một tick, không dùng quote trước trigger. So báo cáo và fill sau sáu cutoff restore. |
+
+Lượt bar ban đầu gán nhầm mốc nhận lệnh cha bằng mốc seal.
+Lịch task đặt lệnh ở ARRIVAL−1. Chỉ child được nhận tại C3.
+Đã giữ log lỗi và sửa kỳ vọng trước khi ghim roster.
+
+**R24-02 · Q121 Rust.** Việc vô hiệu hóa TP làm lộ thêm lỗi tra
+cứu lệnh chờ. Rust bỏ qua leg có cờ policy_disabled khi tra ID.
+Bản vòng 23 đã từ chối cả việc chủ hợp lệ bật TP vốn tắt từ đầu,
+bỏ lỡ fill 5 lot tại 106 hoặc 94. Python xử lý đúng. Sau R24-01,
+8 ca hồi quy cũng bị từ chối sửa qua ID của TP trong lúc đang chờ
+SL. [Giữ kết quả lỗi](../.maturin/backtest-execution-audit-r24/aud-62/receipts/final.xml).
+Sửa FullSession::find_pending để tìm được leg bị tắt nhưng còn
+pending. Matching vẫn kiểm active và lệnh sửa vẫn kiểm owner, mã,
+group và trạng thái stop. Giữ nguyên kỳ vọng cũ. Bổ sung 16 ca
+bật TP và siết kiểm sự kiện reject khi sửa lúc chờ SL. [Lượt kiểm
+riêng](../.maturin/backtest-execution-audit-r24/aud-62/receipts/targetB.xml)
+đạt 464/464, gồm cả 8 ca trên.
+
+[Nền vòng 23](../.maturin/backtest-execution-audit-r24/aud-62/receipts/baselineB.xml)
+trượt 140/576 ca mới. R24-01 có 72 ca hồi giá, 48 ca hai chủ và
+16 ca trạng thái chờ. R24-02 có 4 ca Rust. Các ca khác đạt.
+
+[Ứng viên](../.maturin/backtest-execution-audit-r24/aud-62/review.json)
+đạt 576 ca mới và 1.345 hồi quy trên ELF `2fbeac4485ca`.
+Rust engine/execution đạt 1.080 + 170 và 12 control chạy riêng,
+Ruff và Clippy đạt, còn cảnh báo manifest lints native.
+[Cleanup](../.maturin/backtest-execution-audit-r24/aud-62/cleanup.json)
+tăng 719.790.080 byte trống, giữ 717 tệp. PASS_LOCAL_SCOPED.
+Giá và thứ tự trong gap theo profile đã chọn. OMA giữ giới hạn
+bằng chứng queue và ACK venue thực, Q121 giữ giới hạn số học
+binary64. AUD-63 cần cùng roster trên hai bản cài.

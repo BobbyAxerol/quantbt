@@ -93017,3 +93017,24 @@ RECORD, 897 tệp package và 14 method thực gọi trong 51 method
 đã đối chiếu khai báo. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-61/cleanup.json)
 tăng 413.040.640 byte trống. Không còn phản chứng chưa xử lý trong
 ma trận này. Giữ phạm vi AUD-60. CI và phát hành vẫn tạm dừng.
+
+#### AUD-62–63 · Vòng hai mươi bốn
+
+[Guide, phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-24--nhiều-mức-cùng-bị-vượt-tại-open).
+Bobby duyệt trên ae7b442 sạch. Q121 95d4679, RI 3000958, OMA
+26aaa56 và NEXT d05872d đã nằm trong lineage. MAC bcf5a33 từ
+c4e5169c chỉ giao plan. Giữ nguyên thay đổi và input ở Q121.
+Q121 giữ matching, ledger và restore, OMA kiểm chính sách lệnh và
+thanh lý, MAC kiểm owner, RI đọc sau receipt. AUD-62 chạy ca mới
+và sửa sai lệch đã tái hiện. AUD-63 đối chiếu hai bản cài và dọn
+scratch. Giữ CI và phát hành tạm dừng.
+
+**AUD-62 · PASS_LOCAL_SCOPED**. [Ma trận, oracle và owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-62--stop-đã-kích-hoạt-và-gap-ngược-chiều).
+Trên vòng 23, 136 ca liên quan TP giành quyền của SL đã kích hoạt
+và 4 ca Rust bỏ qua yêu cầu sửa TP tắt từ đầu. Q121/OMA khóa quyền
+khớp theo strategy và mã, duy trì tra cứu để sửa policy. Bản sửa đầu
+trượt 8 hồi quy, đã giữ kết quả và sửa Rust, kiểm lại 464/464.
+[Ứng viên](../.maturin/backtest-execution-audit-r24/aud-62/review.json)
+đạt 576 mới + 1.345 hồi quy, Rust 1.250 + 12. [Cleanup](../.maturin/backtest-execution-audit-r24/aud-62/cleanup.json)
+tăng 719.790.080 byte trống. Không đổi ABI, clock hay mặc định.
+Giới hạn queue, ACK và binary64 theo guide. Tiếp theo AUD-63.
