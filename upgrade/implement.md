@@ -93176,3 +93176,13 @@ RI đối chiếu PnL hai chiều theo fill và receipt. [Kết quả](../.matur
 494 mới, 870 hồi quy và 1.265 Rust gồm 12 đối chứng đều đạt. Cleanup
 tăng 682.270.720 byte trống. Không đổi ABI. Chờ AUD-73 trên hai bản
 cài, giới hạn theo profile spot và linear đã kiểm.
+
+**AUD-73 · PASS_LOCAL_SCOPED.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-73--hai-bản-cài-với-native-vòng-29)
+và [biên nhận](../.maturin/backtest-execution-audit-r29/aud-73/review.json)
+trên 3a518b00f9f1a84e5f6d08175c6e93b403f1c8e0, tree
+fc8edcd5374b5c982bc0e0dfb12da7afca4feaa6. Hai wheel core kế thừa
+AUD-71 sau đối chiếu đầu vào, cài mới cùng ELF vòng 29. Cả hai đạt
+1.364/1.364, trùng ID, trace, 897 tệp package và RECORD hợp lệ.
+Đã gọi tám method, giữ phạm vi theo từng ca. Cleanup tăng 95.014.912
+byte trống. CI và phát hành dừng. Đề xuất vòng 30 kiểm quyền của lệnh
+con sau correction hoặc bust lệnh mẹ, chờ duyệt.

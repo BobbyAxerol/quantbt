@@ -3097,3 +3097,31 @@ chưa bao phủ mọi tổ hợp correction với bracket phụ thuộc hoặc v
 có sẵn. Giữ cả log thử bị trùng mã nguồn sự kiện và sai thứ tự khả dụng.
 [Cleanup](../.maturin/backtest-execution-audit-r29/aud-72/cleanup.json)
 giữ 375 tệp và ghi nhận tăng 682.270.720 byte trống.
+
+### AUD-73 · Hai bản cài với native vòng 29
+
+**PASS_LOCAL_SCOPED** tại 3a518b00f9f1a84e5f6d08175c6e93b403f1c8e0,
+tree fc8edcd5374b5c982bc0e0dfb12da7afca4feaa6. Q121 kiểm đúng artifact.
+Đầu vào đóng gói core không đổi. Đối chiếu 1.132 tệp nguồn trong sdist
+rồi kế thừa hai wheel core 1.4.0 của AUD-71, bản trực tiếp và bản dựng
+từ sdist. Cài riêng offline bằng CPython 3.12 cùng native 0.4.6 mới.
+[Biên nhận và SHA-256](../.maturin/backtest-execution-audit-r29/aud-73/review.json)
+ghi 1.364/1.364 mỗi bên, trùng tập ID với AUD-72 và trùng trace giữa
+hai bản cài. Cùng ELF và wheel core giống từng byte.
+
+[Đối soát RECORD và đường gọi](../.maturin/backtest-execution-audit-r29/aud-73/receipts/installed-records.json)
+đạt 901 mục core, 5 native mỗi bản. 897 tệp package khớp source.
+Registry có 51 method và 18 workload. Tám method thực sự được gọi gồm
+`backtest`, `event_driven`, `event_driven_chronological`, `fill_replay`,
+`full_report`, `native_event_lifecycle`, `native_event_strategy` và
+`simulate`. Kết quả gắn với các ca đã chạy trên từng route.
+[Cleanup](../.maturin/backtest-execution-audit-r29/aud-73/cleanup.json)
+giữ 40 tệp, tăng 95.014.912 byte trống. Cần cài lại trước khi chạy tiếp.
+Chưa phát hiện lỗi còn tái hiện trong ma trận. CI và phát hành vẫn dừng.
+
+Đề xuất vòng 30 kiểm lượng bảo vệ sau khi sửa hoặc hủy fill của lệnh
+mẹ đã khớp một phần. Đối chiếu quyền bán của TP/SL, OCO và tiền giữ
+khi một lệnh con đã khớp, lệnh kia đang chờ hủy và client mất kết nối.
+Tại từng cutoff, kiểm lot thực còn lại, ngăn tự đảo vị thế và đối soát
+phí sau restore. Với tổ hợp chưa hỗ trợ, kiểm lỗi rõ và tính nguyên tử
+của trạng thái. Chờ Bobby duyệt.
