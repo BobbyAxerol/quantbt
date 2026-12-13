@@ -5,9 +5,7 @@ use crate::{
 };
 use quantbt_domain::ids::CurrencyId;
 
-pub(super) fn reduction_fits(before: i64, signed_lots: i64) -> bool {
-    before.signum() == -signed_lots.signum() && before.unsigned_abs() >= signed_lots.unsigned_abs()
-}
+pub(super) use crate::account::native_currency::reduction_fits;
 
 impl CarrySessionV1 {
     pub(super) fn quote_residual_affordable(

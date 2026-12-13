@@ -57,7 +57,7 @@ impl CarrySessionV1 {
                 .commit(preview, FinancialFaultV1::None)
                 .map(|_| ());
         }
-        self.validate_revised_reduce_only(&preview)?;
+        self.validate_revised_reduce_only(&preview, None)?;
         let feedback = self.prepare_account_feedback(
             source_event_id,
             economic_at,

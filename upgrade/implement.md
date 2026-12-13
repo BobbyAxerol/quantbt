@@ -93186,3 +93186,22 @@ AUD-71 sau đối chiếu đầu vào, cài mới cùng ELF vòng 29. Cả hai �
 Đã gọi tám method, giữ phạm vi theo từng ca. Cleanup tăng 95.014.912
 byte trống. CI và phát hành dừng. Đề xuất vòng 30 kiểm quyền của lệnh
 con sau correction hoặc bust lệnh mẹ, chờ duyệt.
+
+#### AUD-74–75 · Vòng ba mươi
+
+[Phạm vi, ngân sách và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-30--quyền-thoát-sau-khi-thay-đổi-lượng-khớp-lệnh-mẹ).
+Bobby duyệt từ cb9f643. Q121 95d4679, RI 3000958, OMA 26aaa56 và
+NEXT d05872d trong lineage, MAC bcf5a33 giao unified plan. Q121 giữ
+ledger, quyền reduce-only và restore, OMA giữ bracket, OCO và reserve,
+RI kiểm receipt. Thử lượng thoát còn lại, kiểm nguyên tử và sửa lỗi
+tái hiện trước hai bản cài. Không thay profile, CI hay phát hành.
+
+**AUD-74 · PASS_LOCAL_SCOPED.** [Phát hiện và đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-74--hai-mốc-kiểm-quyền-thoát-và-chờ-hủy-sau-stp).
+Bản cũ trượt 34 ca quyền giảm linear, 14 ca phí cơ sở spot và 48 ca
+thử lại SL sau STP. Q121 kiểm lịch sử theo thời điểm giao dịch và
+commit. OMA chờ hủy lệnh mẹ sau STP, kiểm lại lượng thoát. RI đối
+chiếu receipt. [Source](../.maturin/backtest-execution-audit-r30/aud-74/review.json)
+đạt 350 ca mới, 1.608 hồi quy, 1.266 Rust gồm 12 đối chứng. Cleanup
+tăng 718.548.992 byte trống. Không đổi ABI. Hạn chế còn lại gồm
+correction tự động cho bracket V2 và chi phí dựng lịch sử khi giao
+dịch đến muộn. AUD-75 kiểm cài mới hai vai trò trên runtime này.

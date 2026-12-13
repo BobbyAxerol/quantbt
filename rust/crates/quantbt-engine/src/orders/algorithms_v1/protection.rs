@@ -356,6 +356,23 @@ impl AlgorithmStateV1 {
         }
     }
 
+    // The original stop remains eligible. Once STP has canceled it,
+    // resubmitting on its own receipt can consume the entire action budget
+    // before the entry cancel takes effect. Wait for authoritative terminal
+    // entry knowledge, including any additional fills during the cancel.
+    fn stop_waits_for_entry_cancel(&self) -> bool {
+        self.children.iter().any(|child| {
+            child.role == AlgorithmChildRoleV1::Entry && !child.terminal && child.cancel.is_some()
+        }) && self.children.iter().any(|child| {
+            child.role == AlgorithmChildRoleV1::Stop
+                && child.terminal
+                && child
+                    .last_report_key
+                    .and_then(|(_, id)| self.reports.get(&id))
+                    .is_some_and(|row| row.reason == Some("STP_CANCEL_TAKER"))
+        })
+    }
+
     pub(super) fn emit_protection(
         &mut self,
         at: i64,
@@ -375,6 +392,9 @@ impl AlgorithmStateV1 {
             return Ok(());
         }
         if self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
+            if self.stop_waits_for_entry_cancel() {
+                return Ok(());
+            }
             let limit =
                 if let Some(rules) = self.bracket_rules() {
                     rules.stop_limit_ticks

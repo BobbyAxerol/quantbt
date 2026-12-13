@@ -343,7 +343,10 @@ impl CarrySessionV1 {
         }
         self.preflight_order_install(1, generated as usize)?;
         self.preflight_order_report(event.event_id, &public)?;
-        let effects = self.commit_order_financial(packet)?;
+        let reduction = link
+            .filter(|_| old.place.reduce_only && !correction)
+            .map(|(_, root)| root);
+        let effects = self.commit_recorded_financial(packet, reduction)?;
         if generated != 0 {
             self.consume_order_operations(generated as usize)?;
         }

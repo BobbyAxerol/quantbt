@@ -147,6 +147,26 @@ trade. For example, when an order moves from 5 lots to 2 and back to 5, an
 earlier fill corrected from 1 to 3 violates the intermediate limit. The
 whole update fails before fees, inventory or collateral can change.
 
+A recorded reduce-only fill needs sufficient owned quantity both at its
+economic time and when the account commits the report. If publication
+order crosses economic order, the owner checks effective quantities again
+in economic order, preserving committed order for ties. A later entry
+cannot finance a previous sale. For example, if 10 entry lots are corrected
+to 7 and a TP sold 4, only 3 remain. If the entry is revised to 3, that TP
+would reverse the position. Reject the inconsistent update, including
+its fees. The same check applies when the TP arrives after the revision.
+See the [linear cases](../../../tests/q12116/test_reduction_economic_rights.py).
+
+A spot sale requires settled liquid base inventory for both the trade and
+its positive base fees. Neither a later purchase nor newly borrowed base
+can supply an earlier shortfall. The ordinary reservation check still
+applies at commit. See the [fee cases](../../../tests/q12116/test_spot_protection_clock.py).
+A saved stream with an inconsistent economic reduction may now fail
+validation on restore. Replay from a valid prefix with corrected source facts.
+The recorded order examples use separate reduce-only commands. See the
+[bracket authority limits](../q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
+before using algorithm tasks.
+
 For incremental fills, a delayed report can complete the order. Its
 availability time determines when completion is known. The last effective
 execution determines the economic boundary. A trade at t11 remains eligible

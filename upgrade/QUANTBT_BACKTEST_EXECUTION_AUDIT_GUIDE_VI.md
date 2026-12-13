@@ -3125,3 +3125,70 @@ khi một lệnh con đã khớp, lệnh kia đang chờ hủy và client mất 
 Tại từng cutoff, kiểm lot thực còn lại, ngăn tự đảo vị thế và đối soát
 phí sau restore. Với tổ hợp chưa hỗ trợ, kiểm lỗi rõ và tính nguyên tử
 của trạng thái. Chờ Bobby duyệt.
+
+## Vòng 30 · Quyền thoát sau khi thay đổi lượng khớp lệnh mẹ
+
+Bobby duyệt từ cb9f643. AUD-74 kiểm trên dữ liệu tổng hợp theo
+[hợp đồng lệnh](../docs/upgrades/q121-08/public-order-contract.md).
+Dựng lại vị thế, phí, tiền giữ và quyền thoát khi TP đã khớp một phần,
+SL chờ, sửa hoặc hủy fill trước đó, hủy lệnh và khôi phục. Tách
+ActualFillBracket với báo cáo gốc khỏi correction trên lệnh reduce-only.
+Kiểm cả từ chối nguyên tử cho tổ hợp ngoài hợp đồng. Tái hiện trên
+AUD-73 trước khi sửa và chạy hồi quy theo phần giao. AUD-75 kiểm hai
+bản cài offline, RECORD, đường import, ID, trace và ELF. Mỗi lượt
+primus-build tuần tự 3 CPU, RAM 8 GiB. Đĩa tăng tối đa 8 và 2 GiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch của từng phase trong
+.maturin/backtest-execution-audit-r30 theo inventory sau khi kiểm hash.
+Giữ evidence và artifact. CI và phát hành dừng.
+
+### AUD-74 · Hai mốc kiểm quyền thoát và chờ hủy sau STP
+
+**PASS_LOCAL_SCOPED**. [Đối chứng trên AUD-73](../.maturin/backtest-execution-audit-r30/aud-74/receipts/baseline30.xml)
+trượt 96/350 ca. Ba nhóm sai lệch P1 đã được sửa.
+
+- **Q121, 34 ca linear.** [128 ca về quyền giảm](../tests/q12116/test_reduction_economic_rights.py)
+  kiểm hai chiều, gross và cross, báo cáo từng fill và lũy kế. Khi sửa
+  10 lot xuống 7 sau TP bán 4 thì chỉ còn quyền bán 3. Sửa xuống 3
+  sẽ làm giao dịch đã bán 4 đảo chiều. Bản cũ vẫn chấp nhận nếu có
+  thêm 4 lot sau t15 trước khi biết TP. So cặp mua t14 và t16 với
+  cùng TP kinh tế t15, báo t34. Kiểm cả correction đến trước và sau TP.
+  Bản sửa giữ nguyên posting, phí và vị thế trước gói sai.
+- **Q121, 14 ca spot.** [36 ca về phí cơ sở](../tests/q12116/test_spot_protection_clock.py)
+  kiểm debit gốc và sửa phí. Tại t10 cần 1 đơn vị để bán và 1 để trả
+  phí. Mua thêm 1 ở t9 đủ điều kiện, mua ở t11 hoặc t13 không thể bù.
+  Kiểm audit, compact, score và khôi phục. Kiểm tiền có thể chi và
+  reservation tại lúc ghi sổ vẫn giữ nguyên.
+- **OMA, 48 ca bracket.** [186 ca lệnh bảo vệ](../tests/q12116/test_protection_after_parent_change.py)
+  gồm 144 tổ hợp khớp một phần, OCO theo trigger hoặc fill, actor
+  client hoặc native, trễ phản hồi và thanh khoản chia nhỏ. Còn 24 ca
+  restore và 18 ca từ chối correction trực tiếp trên recorded algorithm
+  V2. TP bán 4, SL bị STP chặn ở t22 do còn lệnh mẹ mua. Phản hồi tức
+  thời từng làm thuật toán phát lệnh lặp ngay trước khi biết hủy ở t24.
+  Sau STP, chờ trạng thái kết thúc lệnh mẹ rồi tính lại lượng có thể bán.
+  Giữ lần chặn đầu tiên, phí theo từng fill và chờ thanh khoản hợp lệ.
+
+Trong 96 ca trượt, 24 restore bản cũ chạm giới hạn 32 phản hồi của bộ
+kiểm. Đối chứng riêng tăng giới hạn nhận lên 256 và microstep lên 512
+trên hai bản, không đổi mặc định sản phẩm. [Trước](../.maturin/backtest-execution-audit-r30/aud-74/receipts/fullDrainOld.log)
+dùng 31 hành động và dư 6 hoặc 7 lot. [Sau](../.maturin/backtest-execution-audit-r30/aud-74/receipts/fullDrainNew.log)
+dùng 6–8 hành động, không phát lệnh thay thế trong [22,24) và cuối
+phiên hết vị thế trong cả 24 ca. Giữ log chạy thử, gồm lần build lỗi,
+fixture thiếu clock và lần thử sai đường import. Chỉ tính JUnit của bộ
+cuối cùng. Các phép kiểm tăng giới hạn không cộng thêm vào tổng.
+
+[Biên nhận source](../.maturin/backtest-execution-audit-r30/aud-74/review.json)
+đạt 350 mới, 1.608 hồi quy trong 37 module. Rust 1.254 và 12 đối chứng
+đều đạt, Ruff và Clippy đạt, có cảnh báo Cargo manifest sẵn có.
+[Cleanup](../.maturin/backtest-execution-audit-r30/aud-74/cleanup.json)
+giữ 745 tệp, tăng 718.548.992 byte trống.
+
+Q121 kiểm cả lượng tại mốc kinh tế và quyền tại lúc ghi sổ. Lịch sử
+đảo thứ tự dùng bản sửa mới nhất của từng gốc, cùng giờ giữ thứ tự
+commit. Chỉ đọc chênh lệch posting, không sửa lịch sử quyết định.
+Score và compact dựng lại chênh lệch spot bằng kernel staging hiện có
+khi thiếu posting. Chưa đo chi phí trên lịch sử dài bị đảo thứ tự.
+Không đổi ABI, schema checkpoint hay phiên bản. Checkpoint vi phạm
+điều kiện mới có thể bị từ chối. Dùng prefix hợp lệ và nguồn đã sửa.
+RI chỉ đọc biên nhận theo cutoff. [Giới hạn bracket](../docs/upgrades/q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
+vẫn tách V2 dùng fill gốc với lệnh reduce-only khai báo tường minh.
+Chưa cấp quyền sửa tự động mọi lệnh con trên bracket V2.

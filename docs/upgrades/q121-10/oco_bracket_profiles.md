@@ -25,6 +25,25 @@ residual protection may re-arm through explicit reconciliation/revision; pending
 cancel amounts never become reusable early. A rejected cancel or amendment
 does not pretend protection successfully moved.
 
+### Parent changes and protective retries
+
+With a partly filled entry, the remaining bid or ask can still be working
+when a client stop reaches the matcher. If self-trade prevention cancels
+the stop with `STP_CANCEL_TAKER` while the parent cancellation is outstanding,
+the algorithm waits for terminal entry knowledge before retrying the stop.
+It includes entry fills received during cancellation and deducts actual
+exits and outstanding commitments. It cannot reuse a canceled trade
+opportunity as a guaranteed fill. In the [worked examples](../../../tests/q12116/test_protection_after_parent_change.py),
+10 entry lots and 4 TP lots leave 6 lots to sell. One more entry lot
+before the cancel takes effect increases the remainder to 7. A new stop
+still needs eligible liquidity.
+
+`RecordedAlgorithmOrderBundleV2` with `ActualFillBracket` accepts original
+fill facts. It rejects corrections to parent and child reports at ingress.
+For historical revisions use the [ordinary recorded order contract](../q121-08/public-order-contract.md)
+with explicit source reports for each reduction. This route validates the
+recorded quantities. It does not generate an attached TP/SL pair from them.
+
 The virtual-guard model is deliberately not normalized into optimistic attached
 venue behavior. Historical OKX references in the immutable guide are a research
 dependency, not verified current native mappings in this phase. Hidden reserve,

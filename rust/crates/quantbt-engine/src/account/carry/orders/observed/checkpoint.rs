@@ -469,6 +469,7 @@ impl CarrySessionV1 {
             &roots,
             "recorded spot reduce-only checkpoint execution exceeded owned base",
         )?;
-        self.validate_revised_reduce_only_checkpoint()
+        self.validate_revised_reduce_only_checkpoint()?;
+        self.account.validate_reduction_history(None, &roots)
     }
 }

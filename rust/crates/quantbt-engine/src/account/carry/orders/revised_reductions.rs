@@ -35,12 +35,17 @@ impl CarrySessionV1 {
     pub(super) fn validate_revised_reduce_only(
         &self,
         preview: &FinancialPreviewV1,
+        reduction: Option<u64>,
     ) -> FinancialResult<()> {
         let (fills, unfunded_spot) = self.account.restated_reduction_evidence(preview)?;
-        if fills.is_empty() && unfunded_spot.is_empty() {
+        if fills.is_empty()
+            && unfunded_spot.is_empty()
+            && !preview.revisits_inventory(&self.account)
+        {
             return Ok(());
         }
-        let roots = self.owned_reduction_roots();
+        let mut roots = self.owned_reduction_roots();
+        roots.extend(reduction);
         if unfunded_spot.iter().any(|id| roots.contains(id)) {
             return Err(FinancialErrorV1::InvalidInput(
                 "fill correction would invalidate an owned spot reduce-only execution",
@@ -56,7 +61,8 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        Ok(())
+        self.account
+            .validate_reduction_history(Some(preview), &roots)
     }
 
     pub(super) fn validate_revised_reduce_only_checkpoint(&self) -> FinancialResult<()> {
