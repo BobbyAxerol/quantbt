@@ -52,6 +52,7 @@ from ..core.event import (
     ORDER_TYPE_MARKET,
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
+    REJECT_EXPIRED_REPLACEMENT,
     REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_INVALID_AMEND,
@@ -87,7 +88,8 @@ from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUA
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
     ChronologicalOHLCV1, apply_ingress_command, check_risk, chronological_margins, margin_allows_fill, point_fill,
-    process_bar as process_chronological_bar, replacement_is_due, replacement_reject_reason,
+    process_bar as process_chronological_bar, replacement_expired_at_ingress,
+    replacement_is_due, replacement_reject_reason,
 )
 from ..core.event_chronology_contract import (
     CHRONOLOGICAL_CONTRACT_IDS,
@@ -1590,6 +1592,10 @@ class _NativeEventReactiveSession:
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
                 raise ValueError('strategy inventory order owner capacity exceeded before placement')
+        if replacing is not None and replacement_expired_at_ingress(self, bar, command):
+            self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                        target_order_id=command.target_order_id, reject_code=REJECT_EXPIRED_REPLACEMENT)
+            return None
         if self._parent_attachment_rejected(command, aliases):
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
@@ -1972,6 +1978,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
             if reject_code == 14:
                 chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_EXPIRED_REPLACEMENT:
+                chronology_detail["reject_reason"] = "REPLACEMENT_EXPIRED_AT_INGRESS"
             if reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY:
                 chronology_detail["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
             if reject_code == REJECT_INVALID_AMEND:

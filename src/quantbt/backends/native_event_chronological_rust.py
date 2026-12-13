@@ -1,7 +1,7 @@
 """Public projection over the one Rust chronological account authority."""
 from __future__ import annotations
 
-from ..core.event_contracts import REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.event_chronology_contract import expiry_ns
 from ..core.orders import OrderAction
 from ..core.reactive import NativeFillEvent, NativeOrderEvent
@@ -190,6 +190,8 @@ class RustChronologyProjection:
             metadata["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
         if reason == 14:
             metadata['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+        if reason == REJECT_EXPIRED_REPLACEMENT:
+            metadata["reject_reason"] = "REPLACEMENT_EXPIRED_AT_INGRESS"
         if reason == REJECT_FOK_INSUFFICIENT_QUANTITY:
             metadata["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
         metadata.update(detail or {})

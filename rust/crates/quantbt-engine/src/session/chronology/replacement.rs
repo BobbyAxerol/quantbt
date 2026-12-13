@@ -26,17 +26,25 @@ impl FullSession {
             ) || self.chronological_fill_decision(order).triggered)
     }
 
-    fn fok_replacement_fill_reject(&self, order: &OrderState) -> Result<i64, String> {
+    // Check before mutating the target, including for dormant children.
+    pub(in crate::session) fn replacement_expired_at_ingress(&self, order: &OrderState) -> bool {
+        let Some(expiry) = order.expires_at_ns else {
+            return false;
+        };
         let point = self.chronology.as_ref().expect("chronological owner").point;
         let clock = if point.phase == ChronologyPhaseV1::Open {
             point.opening_ns
         } else {
             point.closing_ns
         };
+        expiry <= clock
+    }
+
+    fn fok_replacement_fill_reject(&self, order: &OrderState) -> Result<i64, String> {
         let decision = self.chronological_fill_decision(order);
         let Some(raw_price) = decision
             .raw_price
-            .filter(|_| order.expires_at_ns.is_none_or(|expiry| expiry > clock))
+            .filter(|_| !self.replacement_expired_at_ingress(order))
         else {
             return Ok(REJECT_FOK_INSUFFICIENT_QUANTITY);
         };

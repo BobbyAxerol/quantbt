@@ -11,7 +11,8 @@ from numba import njit
 from .engine import _allocate_portfolio_liquidation
 
 from .event_contracts import (
-    COMMAND_ACTION_REPLACE, ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY,
+    COMMAND_ACTION_REPLACE, ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED,
+    REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY,
 )
 from .generated_native_event_contracts import CONTRACT_CODES
 

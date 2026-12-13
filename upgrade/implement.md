@@ -93103,3 +93103,22 @@ ab83c1837b7f0b01d8db3a6b18949c96303ac289. [Hai bản cài](../.maturin/backtest-
 897 tệp package khớp source. 7 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-67/cleanup.json)
 tăng 409.436.160 byte trống. Không còn lỗi đã tái hiện chưa xử lý
 trong ma trận. Giữ giới hạn AUD-66. CI và phát hành tạm dừng.
+
+#### AUD-68–69 · Vòng hai mươi bảy
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-27--lệnh-điều-kiện-qua-gián-đoạn-và-mở-cửa-lại).
+Bobby duyệt ac6fcaf sạch. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage. MAC bcf5a33 giao plan. Q121 giữ
+matching và ledger, OMA kiểm protection và risk, MAC kiểm quyền
+lệnh, RI đọc sau receipt. AUD-68 kiểm giả định và sửa lỗi tại owner,
+AUD-69 kiểm hai bản cài và dọn scratch. CI và phát hành tạm dừng.
+
+AUD-68 PASS_LOCAL_SCOPED. [Phản chứng và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-68--tái-hiện-và-quyết-định-nghiệp-vụ).
+AUD-67 sai 88/718 ca mới do REPLACE đã hết hạn vẫn hủy lệnh cũ.
+Q121 từ chối tại Open V4 hoặc Close V5 trước khi hủy, code 16
+qua Python, Rust, wire và báo cáo. Đối soát lệnh khi mở lại, trailing,
+OCO, funding, thanh lý, checkpoint và biên GTD. [Kết quả](../.maturin/backtest-execution-audit-r27/aud-68/review.json)
+2.712 ca đạt lần đầu và 85 ca đạt sau sửa loader cô lập, cùng ELF.
+Rust đạt 1.250 + 12, Clippy qua. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-68/cleanup.json)
+tăng 719.761.408 byte trống. Giữ giới hạn path, biên lịch, lot đã
+cam kết của spot và một TP của profile phút đã kiểm. Chờ hai bản cài.

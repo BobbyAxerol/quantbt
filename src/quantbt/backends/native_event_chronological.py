@@ -79,19 +79,26 @@ def replacement_is_due(owner, command, symbol):
     return armed
 
 
+def replacement_expired_at_ingress(owner, bar, command):
+    """A replacement must be live before it can release the working order."""
+    if owner.chronology is None or command.expires_at is None:
+        return False
+    clock = (owner.chronology.opening_ns[bar] if owner._chronology_trace["phase"] == "OPEN"
+             else owner.idx[bar].as_unit("ns").value)
+    return expiry_ns(command.expires_at) <= clock
+
+
 def replacement_reject_reason(owner, bar, command, symbol):
     """Preview a due FOK at its matching priority without touching the old order."""
     from .chronological_capacity import available, configured
     from .owned_protection import entry_can_fill
     from ..core.quantity_lattice import normalize_lot_quantity
 
-    clock = (owner.chronology.opening_ns[bar] if owner._chronology_trace["phase"] == "OPEN"
-             else owner.idx[bar].as_unit("ns").value)
     touched, execution, *_ = point_fill(
         command.order_type, command.side.sign, command.price, command.trigger_price,
         False, owner._chronology_prices[symbol], owner.slippage,
     )
-    if not touched or (command.expires_at is not None and expiry_ns(command.expires_at) <= clock):
+    if not touched:
         return REJECT_FOK_INSUFFICIENT_QUANTITY
     if not entry_can_fill(owner, command):
         return 12  # owned protection is missing its eligible children

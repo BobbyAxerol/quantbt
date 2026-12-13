@@ -838,7 +838,11 @@ impl FullSession {
             return Ok(());
         };
         let valid_reject = (1..=max_reject).contains(&reject_code)
-            || (code[0] == ACTION_REPLACE && reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY);
+            || (code[0] == ACTION_REPLACE
+                && matches!(
+                    reject_code,
+                    REJECT_FOK_INSUFFICIENT_QUANTITY | REJECT_EXPIRED_REPLACEMENT
+                ));
         if legacy_event_start < 0
             || legacy_event_end <= legacy_event_start
             || canceled_count < 0

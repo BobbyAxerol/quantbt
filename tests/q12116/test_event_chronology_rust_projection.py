@@ -34,8 +34,15 @@ def cold(monkeypatch):
         monkeypatch.setitem(sys.modules, result.__name__, result)
         return result
 
+    # Honor the package under test in an installed run. Standalone cold
+    # collection must still work without importing quantbt.__init__.
+    origin = getattr(sys.modules.get("quantbt"), "__file__", None)
+    core_root = Path(origin).resolve().parent if origin else ROOT / "src/quantbt"
+
     def load(suffix, relative):
-        spec = importlib.util.spec_from_file_location(package + suffix, ROOT / relative)
+        path = (core_root / relative.removeprefix("src/quantbt/")
+                if relative.startswith("src/quantbt/") else ROOT / relative)
+        spec = importlib.util.spec_from_file_location(package + suffix, path)
         result = importlib.util.module_from_spec(spec)
         monkeypatch.setitem(sys.modules, spec.name, result)
         spec.loader.exec_module(result)
@@ -68,6 +75,8 @@ def cold(monkeypatch):
     load(".core.context_snapshot", "src/quantbt/core/context_snapshot.py")
     reactive = load(".core.reactive", "src/quantbt/core/reactive.py")
     generated = load(".core.generated_chronology_contracts", "src/quantbt/core/generated_chronology_contracts.py")
+    load(".core.ohlcv_observations", "src/quantbt/core/ohlcv_observations.py")
+    load(".core.market_tape", "src/quantbt/core/market_tape.py")
     contract = load(".core.event_chronology_contract", "src/quantbt/core/event_chronology_contract.py")
 
     # V4 projection also resolves close-ingress, risk witness and fill helpers.
@@ -87,7 +96,7 @@ def cold(monkeypatch):
 
     # Load the real state record without importing its financial owner module.
     state_module = module(".backends.native_event", dataclass=dataclass, ORDER_STATUS_PENDING=0)
-    path = ROOT / "src/quantbt/backends/native_event.py"
+    path = core_root / "backends/native_event.py"
     tree = ast.parse(path.read_bytes())
     state = next(node for node in tree.body
                  if isinstance(node, ast.ClassDef) and node.name == "_ReactiveOrderState")

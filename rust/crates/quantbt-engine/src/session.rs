@@ -248,6 +248,7 @@ pub const REJECT_REDUCE_ONLY_NO_POSITION: i64 = 5;
 pub const REJECT_UNSUPPORTED_ACTION: i64 = 6;
 pub const REJECT_PARENT_OUTCOME_NOT_ELIGIBLE: i64 = 7;
 pub const REJECT_FOK_INSUFFICIENT_QUANTITY: i64 = 15;
+pub const REJECT_EXPIRED_REPLACEMENT: i64 = 16;
 
 pub const LIQ_NONE: i64 = 0;
 pub const LIQ_INTRABAR: i64 = 1;
@@ -3500,7 +3501,12 @@ impl FullSession {
                             let mut order =
                                 self.build_request_order(code, value, expiry.at(command_index))?;
                             let activation_parent = if valid {
-                                match self.admit_parent_attachment(&mut order, &aliases) {
+                                let admission = if self.replacement_expired_at_ingress(&order) {
+                                    Err(REJECT_EXPIRED_REPLACEMENT)
+                                } else {
+                                    self.admit_parent_attachment(&mut order, &aliases)
+                                };
+                                match admission {
                                     Ok(parent) => parent,
                                     Err(reject_code) => {
                                         rejected += 1;

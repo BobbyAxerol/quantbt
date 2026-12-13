@@ -65,6 +65,12 @@ Current limitation:
 - the default endpoint route executes v1 market and limit orders;
 - stop and linked lifecycle commands require the opt-in v2 lifecycle route.
 
+For chronological V4/V5 use the [GTD replacement rules](ohlcv_execution.md#replacing-an-order-across-a-gap-in-v4-or-v5).
+Check the command disposition before assuming the original protection
+was replaced. On native spot brackets [fill-OCO and trigger-OCO](upgrades/q121-10/policy_examples.md#timing-and-budget-rules)
+can leave different quantities available to a stop. A fully committed
+take-profit ladder may leave no free lots even after a stop triggers.
+
 Lifecycle-v2 rules:
 
 - a carried close can value the account. Matching requires an observed close

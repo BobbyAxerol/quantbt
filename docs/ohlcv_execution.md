@@ -152,6 +152,30 @@ Use the chronological constructors for a new ordered-bar experiment. They
 select the existing account owners with explicit path assumptions and audit
 retention. They do not infer ticks or order-book liquidity from candles.
 
+## Replacing an order across a gap in V4 or V5
+
+For a GTD replacement, choose an explicit opening or closing boundary
+strictly after admission. V4 checks the command at the bar open. V5 checks
+at the close. If the deadline has already passed or equals that instant,
+an otherwise eligible replacement of a working order is rejected with
+code `16` (`REPLACEMENT_EXPIRED_AT_INGRESS`). Inspect the command outcome
+and rejection event. The target retains its priority, aliases and trigger
+state. A valid replacement can expire later without ever finding liquidity.
+A deadline inside a calendar gap without an explicit boundary fails input
+validation. The simulator does not move it to the next open.
+
+For example, a sell stop-limit at trigger 96 and limit 94 can trigger
+at 90 with no available lots. If an expired replacement arrives at 86,
+the old order can still sell three lots at a reopening price of 120 and
+two at 104, given those capacities and zero slippage. An expired original
+order cannot do this. Declare capacity explicitly when modeling a halt
+on observed candles. A missing candle supplies no trigger observations.
+
+Replay affected studies with matching core and native builds. Earlier
+builds could cancel the original order before expiring its replacement.
+This policy models atomic replacement within QuantBT. It makes no claim
+about exchange acknowledgements or the actual path between observations.
+
 ## Amending a V4 or V5 owned bracket
 
 Use an explicit `OrderAction.AMEND` on a managed leg with the same

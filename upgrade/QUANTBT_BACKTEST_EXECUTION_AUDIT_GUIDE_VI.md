@@ -2873,3 +2873,67 @@ Gọi thực tế 7 method QuantBTEndpoint trong danh mục 51 method,
 tăng 409.436.160 byte trống, giữ 40 tệp. Cần cài lại khi chạy
 tiếp. PASS_LOCAL_SCOPED. Giới hạn theo AUD-66. Không đo
 tốc độ, không chạy hosted CI hoặc phát hành.
+
+## Vòng 27 · Lệnh điều kiện qua gián đoạn và mở cửa lại
+
+Bobby duyệt từ ac6fcaf. AUD-68 kiểm stop-market, stop-limit, GTD,
+trailing, OCO và bracket sau TP partial, funding, margin và thanh lý
+khi thanh khoản bị gián đoạn. Tách gap giữa giá quan sát, không có
+sức khớp, thiếu dữ liệu và khoảng trống lịch. Theo [clock và path](../docs/ohlcv_execution.md),
+[quy tắc lệnh](../docs/order_fill_policies.md) và
+[agenda native](../docs/upgrades/q121-10/policy_examples.md).
+Đối soát giá, lot, trạng thái, phí, NAV, quyền sử dụng depth, cutoff
+và cold restore trên route hỗ trợ. Thử ca mới trên bản cài AUD-67,
+sửa sai lệch đã tái hiện và kiểm hồi quy. AUD-69 kiểm hai bản cài
+offline, import, ELF, RECORD, ID và trace. Tái dùng artifact khi trùng
+đầu vào. Mỗi phase một primus-build tại một thời điểm, 3 CPU, 8 GiB
+RAM, tăng đĩa tối đa 8/2 GiB theo phase, giữ 5 GiB và 100.000 inode.
+Chỉ dọn scratch đã kiểm kê từng phase trong .maturin/backtest-execution-audit-r27.
+Giữ log, bằng chứng và artifact. Không mở dữ liệu mới, CI hay public.
+
+### AUD-68 · Tái hiện và quyết định nghiệp vụ
+
+Trên bản cài AUD-67, [718 ca mới](../.maturin/backtest-execution-audit-r27/aud-68/receipts/baseline.xml)
+có 88 ca sai do cùng một lỗi, gồm 80 ca public và 8 ca checkpoint.
+Lệnh bán stop-limit 5 lot, trigger 96, limit 94 đã kích hoạt tại 90
+nhưng thiếu thanh khoản. Tại 86, REPLACE GTD hết hạn ngay hoặc trước
+lúc tiếp nhận vẫn hủy stop gốc. Khi mở lại, lệnh gốc đáng lẽ khớp
+3 × 120 và 2 × 104. Với vốn 1.000, mua 5 × 100, NAV cuối trước phí
+là 1.068. Bản cũ giữ 5 lot theo giá 104 nên NAV chỉ còn 1.020 và
+vị thế mất bảo vệ. [Trace gốc](../.maturin/backtest-execution-audit-r27/aud-68/receipts/greplace.log).
+
+Q121 kiểm hạn trên clock tiếp nhận trước khi thay đổi order và alias.
+[Hợp đồng GTD](../docs/ohlcv_execution.md#replacing-an-order-across-a-gap-in-v4-or-v5)
+dùng Open V4 hoặc Close V5. Lệnh thay thế đã hết hạn bị từ chối với
+`REPLACEMENT_EXPIRED_AT_INGRESS` (16). Mục tiêu còn sống giữ trigger,
+ưu tiên và ID cũ. Lệnh hợp lệ lúc tiếp nhận vẫn có thể hết hạn trước
+giá khớp đầu tiên. Giữ từ chối mốc nằm ngoài biên lịch. Lượt thử đầu
+báo [40 lỗi truyền kết quả Rust](../.maturin/backtest-execution-audit-r27/aud-68/receipts/focus.xml).
+Đã nối mã 16 qua cả hai bộ kiểm disposition và event, chỉ cho phép
+ở nhánh REPLACE hoặc event reject. [Kiểm lại 240 ca](../.maturin/backtest-execution-audit-r27/aud-68/receipts/focus2.xml).
+Dùng core và native đi cùng nhau khi chạy lại.
+
+| Ca mới | Phép kiểm |
+| --- | --- |
+| [240 GTD](../tests/q12116/test_reopen_expiry.py) | Hai phía, V4/V5, Python/Rust, tape và callback cho REPLACE, lịch nghỉ 24h, giá và phí từng fill, lệnh cũ so với lệnh thay thế. |
+| [8 checkpoint](../tests/q12116/test_reopen_stop_checkpoint.py) | Đổi ID trước trigger, dùng alias cũ, kể cả child chờ parent. Ba lần restore sau trigger, reject và partial. |
+| [108 trailing](../tests/q12116/test_halt_trailing_settlement.py) | Lệch một tick, rebound, book cũ, fixing, payment, receipt đến muộn và chín điểm cắt. |
+| [72 funding](../tests/q12116/test_funding_without_depth.py) | Equity tại MM và hai bên biên, hai fixing, không còn depth, hồi giá rồi thanh lý hoặc thoát thường. Kiểm phí, NAV và audit. |
+| [290 OCO](../tests/q12116/test_reopening_profit_commitment.py) | 216 lượt BAR1M qua hai feedback và ba cutoff, hai ca từ chối nhiều TP trên route này, 72 lượt native hai TP theo số lot còn rảnh và ngân sách từng quote. |
+
+Không suy diễn tick thật từ OHLC. BAR1M trong fixture này có một TP.
+Với native spot fill-OCO, khi mọi lot đều đang cam kết cho TP, stop
+có thể chưa khớp được dù có quote. Giữ số dư thật qua hạn lệnh.
+Sổ kiểm không chứng nhận nội quy riêng của sàn hoặc parity paper/live.
+
+[Biên nhận AUD-68](../.maturin/backtest-execution-audit-r27/aud-68/review.json).
+Lượt source đầu đạt 2.712 ca, 85 lỗi setup do fixture projection cô lập
+thiếu market_tape và ohlcv_observations. Giữ [JUnit gốc](../.maturin/backtest-execution-audit-r27/aud-68/receipts/final.xml).
+Chỉ sửa loader của fixture để nạp đủ phụ thuộc và chọn đúng package
+đang kiểm. [Kiểm lại](../.maturin/backtest-execution-audit-r27/aud-68/receipts/cold.xml)
+đạt đúng 85 ID trên cùng source runtime và ELF. Tổng 2.797 ID đạt,
+gồm 718 mới và 2.079 hồi quy. Rust engine và execution 1.250 ca,
+12 đối chứng tách riêng đều đạt. Clippy qua, còn cảnh báo kế thừa
+lint trong native manifest. Ruff qua năm tệp mới.
+[Cleanup](../.maturin/backtest-execution-audit-r27/aud-68/cleanup.json)
+giữ 409 tệp, tăng 719.761.408 byte trống. Cần cài lại khi rerun.
