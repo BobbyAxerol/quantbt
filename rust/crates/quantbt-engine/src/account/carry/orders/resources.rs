@@ -402,7 +402,7 @@ impl CarrySessionV1 {
             return Ok(false);
         };
         if order.place.tif != OrderTimeInForceV1::Gtc
-            || self.okx_derivative_credit_order(order)?.is_none()
+            || (self.okx_derivative_credit_order(order)?.is_none() && !self.pooled_depth_gtc(order))
         {
             return Ok(false);
         }

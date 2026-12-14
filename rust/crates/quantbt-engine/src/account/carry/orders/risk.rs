@@ -434,6 +434,20 @@ impl CarrySessionV1 {
         self.shared_close_rights() && self.pooled_side_mandate(order).is_some()
     }
 
+    // Only the explicit book identifies the taker pass. A quote can
+    // still name either role and modeled bars have separate fee clocks.
+    pub(super) fn pooled_depth_gtc(&self, order: &NativeOrderV1) -> bool {
+        order.place.reduce_only
+            && order.place.tif == OrderTimeInForceV1::Gtc
+            && matches!(order.place.style, OrderStyleV1::Limit { .. })
+            && matches!(order.place.demand, OrderDemandV1::Lots(_))
+            && self
+                .order_execution
+                .as_ref()
+                .is_some_and(|s| s.liquidity.is_some())
+            && self.shared_close_rights()
+    }
+
     // Same-position and multi-wallet reductions require a linear hedge
     // pool with no tier or haircut discontinuity. Keep bar models separate.
     fn shared_close_rights(&self) -> bool {
@@ -532,13 +546,19 @@ impl CarrySessionV1 {
                 None
             };
             let credit_book = orders.liquidity.is_some() && derivative_credit.is_some();
+            // An arriving revision can still take. A retained GTC, including
+            // the remainder after a partial sweep, can only fill on a print.
+            let gtc_book = credit_book || self.pooled_depth_gtc(pending);
             let resting_book =
-                credit_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
+                gtc_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
             let role = if pending.place.post_only || resting_book {
                 OrderLiquidityRoleV1::Maker
             } else if let Some(role) = self.modeled_immediate_fee_role(pending, at) {
                 role
-            } else if credit_book || binding.maker_fees == binding.taker_fees {
+            } else if gtc_book
+                || binding.maker_fees == binding.taker_fees
+                || (orders.liquidity.is_some() && self.pooled_depth_maintenance(pending))
+            {
                 OrderLiquidityRoleV1::Taker
             } else {
                 return invalid("pending order risk completion has ambiguous fee role");

@@ -4206,3 +4206,62 @@ SHA-256 `332ca15b4937616e174d05314aca04a0135e8c8ce666d8514a2eebe3697d2334`.
   OMA đối chiếu phí taker rồi maker, reserve còn lại và tiền thực trả.
   RI kiểm restore trước và sau từng fill và receipt. Exit cần mỗi lot
   chỉ được dùng một lần, đúng vai trò tính phí và không giải tỏa tiền sớm.
+
+### AUD-100–101 · Vòng 42 · GTC từ taker sang maker
+
+Bobby duyệt từ `d801346` theo [AUD-99](#aud-99--pass_local_scoped--bàn-giao-vòng-41).
+Giữ hai ví CrossGross cùng settlement và depth tổng hợp. Q121 kiểm
+partial lúc vào sổ, hàng đợi, từng trade print và amend hoặc cancel
+cạnh IOC thanh lý. OMA dựng lại phí theo vai trò, reserve, số dư,
+funding và margin. RI kiểm receipt và cold restore quanh mỗi lần khớp.
+Đối chiếu [quy tắc phí](../docs/endpoint.md#fee-tiers-while-a-gtc-order-is-working)
+và [hàng đợi](../docs/upgrades/q121-09/queue_latency_limits.md).
+
+AUD-100 chạy ca mới trên nền, sửa sai lệch tái hiện được, kiểm lại
+source, Rust và rollback. AUD-101 kiểm hai bản cài cùng ELF. Exit cần
+mỗi lot dùng đúng một lần, đúng phí và không giải tỏa sớm. Một slot
+primus-build, tối đa 3 CPU và 8 GiB RAM, tăng đĩa 8/2 GiB, giữ 5 GiB
+và 100.000 inode. Chỉ thu hồi scratch đã kiểm kê. CI và phát hành dừng.
+
+#### AUD-100 · PASS_LOCAL_SCOPED · Vai trò phí và tiền giữ sau partial
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r42/aud-100/review.json)
+từ `d801346c7f0c220c49e3140961d83d90413a7e57`, tree
+`53181bf0ec1816b2060c53ae04d1d874cdc73e36`, ELF AUD-98. Trong
+[330 ca mới](../tests/q12116/test_hedge_pool_maker_transition.py),
+[bản gốc](../.maturin/backtest-execution-audit-r42/aud-100/receipts/baselineFinal.xml)
+trượt 244 ID gồm 112 ca queue, 60 ca edit, 36 ca sát cent và 36 ca
+phí maker cao hơn taker. Đây là các biến thể của hai lỗi liên quan.
+
+- Q121 sửa [risk](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs).
+  [Probe](../.maturin/backtest-execution-audit-r42/aud-100/receipts/probe-native41.log)
+  ghi nhận IOC 302 bị từ chối với lý do vai trò phí không rõ dù GTC
+  481 đã nghỉ trên book. Với lệnh limit GTC reduce-only fixed-lot
+  trong pool này, dùng trạng thái arrival của revision để phân biệt
+  lượt taker với phần chờ maker. IOC thanh lý có quyền là taker.
+  Tăng lượng hoặc đổi giá tạo lượt đến mới. Giảm lượng cùng giá giữ
+  ưu tiên. Tách ngân sách print sau hàng đợi ngoài với depth bị quét.
+- OMA sửa [reserve](../rust/crates/quantbt-engine/src/account/carry/orders/resources.rs)
+  cho phần dư sau partial. Giá vốn 100, khớp một lot tại 61 trả cả phí
+  taker là 40. Ví 156,25 sau funding giữ 39,25 cho lot chờ maker và
+  có 77 trả hai lot IOC tại 62. Ví 156,24 thiếu một cent phải từ chối
+  IOC, giữ GTC. Đối chiếu phí từng fill, realized, cash từng ví, NAV,
+  IM, MM, shortfall và lot trên cả hai side. Khi còn SELL phải định giá
+  lại, giữ điều kiện không giảm collateral. Sau IOC, phí 1,60 vừa
+  bù bởi cải thiện giá 1 và giảm MM 0,60, phí 1,61 tăng thiếu hụt
+  nên bị chặn. [Cách dùng](../docs/endpoint.md#L2880).
+- RI đối chiếu báo cáo trễ 4 ns và cold restore quanh t21–26, t28,
+  t29 tùy ca. [Ca mới](../.maturin/backtest-execution-audit-r42/aud-100/receipts/focusFinal.xml)
+  đạt 330/330. [Source](../.maturin/backtest-execution-audit-r42/aud-100/receipts/final.xml)
+  đạt 7.475 ID gồm đủ 7.145 cũ trên 103 module, 127 cảnh báo.
+  [Đối chứng](../.maturin/backtest-execution-audit-r42/aud-100/receipts/rollback-source.xml)
+  native 0.4.5 đạt riêng. Rust engine và execution đạt 1.254 cộng 12
+  ca riêng. Clippy và Ruff đạt. Cargo cảnh báo manifest native chưa
+  kế thừa workspace lints, để chủ gói xem riêng. ELF
+  `0184c14de5c285c807b8b599cb70fb6cb227791a707c436ef2e6e4a21a450f13`.
+- [Cleanup](../.maturin/backtest-execution-audit-r42/aud-100/cleanup.json)
+  tăng 705.777.664 byte trống, giữ 392 tệp. Cài mới khi chạy lại.
+  Sang AUD-101. Phạm vi chứng cứ là depth tổng hợp, giảm Long,
+  phí tối thiểu tĩnh, một mã và hai ví CrossGross cùng settlement.
+  Không đổi quote thiếu vai trò, BAR1M hoặc quy tắc margin. Phí biến
+  thiên và hàng đợi thực cần kiểm riêng trước khi suy rộng.

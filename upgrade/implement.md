@@ -93588,3 +93588,23 @@ Trace 24 method, 899 tệp package khớp source.
 tăng 446.013.440 byte trống. Giữ giới hạn AUD-98. Đề xuất vòng 42
 kiểm chuyển taker sang maker sau partial, giao dịch đối ứng sát edit
 và thanh lý, chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-100–101 · Vòng 42 · GTC từ taker sang maker
+
+[Phạm vi đã duyệt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-100101--vòng-42--gtc-từ-taker-sang-maker)
+trên `d801346`. [Kiểm giao](../.maturin/backtest-execution-audit-r42/aud-100/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt queue,
+partial và edit, OMA kiểm phí và tiền còn giữ khi thanh lý, RI kiểm
+restore. Baseline, hồi quy, Rust, hai bản cài, rollback, cleanup 8/2 GiB.
+Giữ CI và phát hành dừng.
+
+#### AUD-100 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-100--pass_local_scoped--vai-trò-phí-và-tiền-giữ-sau-partial)
+và [biên nhận](../.maturin/backtest-execution-audit-r42/aud-100/review.json).
+Q121 xác định maker sau partial, taker khi đến và IOC thanh lý.
+OMA sửa giữ dư phí, kiểm ví 156,24/156,25, tách ngân sách print với
+depth. RI kiểm cold restore. Bản gốc trượt 244/330 ID mới. Source đạt
+7.475 ca, Rust 1.254 cộng 12, Clippy, Ruff và đối chứng native 0.4.5
+đạt. [Cleanup](../.maturin/backtest-execution-audit-r42/aud-100/cleanup.json)
+tăng 705.777.664 byte trống. Sang AUD-101, giữ profile AUD-100.

@@ -2877,6 +2877,25 @@ With 40 reserved out of 115, the IOC can still close two at 63 for 75.
 With only 114, it cannot spend the missing unit from the GTC reserve.
 See the [depth and fee tests](../tests/q12116/test_hedge_pool_depth_cost.py).
 
+For a fixed-lot reduce-only GTC in this hedge pool, charge a partial
+sweep on arrival as taker. Once the taker pass finishes, a later fill
+of that same resting revision requires an eligible opposing trade and
+pays the maker fee. The reserve recalculated after a partial fill uses
+the maker schedule for the resting lots. A size decrease at the same
+price keeps that role. A reprice or size increase gets a new arrival
+and can take liquidity again. The authorized liquidation IOC is a taker.
+A quote without book state cannot establish this sequence.
+
+For example, a wallet has 156.25 after accounting for funding. Selling
+one lot at 61 against a basis of 100 costs 40 including a taker fee of 1.
+One resting lot holds 39.25 with a maker fee of 0.25. That leaves exactly
+77 to sell two other lots at 62 in one IOC fill. With 156.24 the IOC
+cannot spend the resting order's reserve. A higher maker fee must still
+pass the pool's deficit checks. Replay the original event tape to
+recompute older runs that reported an ambiguous fee role or held a
+taker fee for these resting lots.
+See the [partial fill and print tests](../tests/q12116/test_hedge_pool_maker_transition.py).
+
 A size decrease keeps priority. Increasing the total or changing the
 price gives the amendment new priority at its effective time. At mark
 60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each
