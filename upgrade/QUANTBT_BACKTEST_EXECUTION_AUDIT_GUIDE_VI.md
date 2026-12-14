@@ -3999,3 +3999,29 @@ Không đổi BAR1M, PM, lịch venue hoặc quyền mở vị thế. CI và ph�
   `a89cddff3076c6e880c3a3e99a80abc044d6db90b9efe4bc77e77a3808f1c7c2`.
   [Cleanup](../.maturin/backtest-execution-audit-r39/aud-94/cleanup.json)
   tăng 708.370.432 byte trống, giữ 388 tệp. Chuyển AUD-95.
+
+#### AUD-95 · PASS_LOCAL_SCOPED · Bàn giao vòng 39
+
+[Ứng viên](../.maturin/backtest-execution-audit-r39/aud-95/review.json)
+`5c3562c8251aaaf9cede5726bef3e69365eb9982`, tree
+`ec9d6a01cc7d23a351514a5d53bccbaec66bfb4c`. CPython 3.12,
+core 1.4.0 local và native 0.4.6 từ AUD-94. Hai wheel core trùng byte,
+SHA-256 `e94c04a66af1c260df87beb8dc1afb8249a8891bcef7ea9cae28d39d6512a5ca`.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r39/aud-95/receipts/direct.xml)
+  và [dựng từ sdist](../.maturin/backtest-execution-audit-r39/aud-95/receipts/rebuilt.xml)
+  cùng đạt đúng 6.507 ID, 273 mới và 6.234 cũ. Mỗi lượt có 127 cảnh
+  báo. Đối chứng native 0.4.5 chạy riêng, đạt trên cả hai bản cài.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r39/aud-95/receipts/installed-records.json)
+  kiểm origin, 903 mục core, 5 mục native, cùng ELF và 899 tệp package
+  khớp source. Registry 51 method, 18 workload. Hai bản có cùng dấu vết
+  gọi 24 method public. Khi cần quay lại bản trước dùng cặp AUD-93.
+- [Cleanup](../.maturin/backtest-execution-audit-r39/aud-95/cleanup.json)
+  tăng 445.595.648 byte trống và giữ 75 tệp. Cài lại khi chạy tiếp.
+  Giữ giới hạn AUD-94. CI, push và phát hành tiếp tục dừng.
+- Đề xuất vòng 40, chờ Bobby duyệt. Q121 kiểm GTC giảm ở cả hai ví
+  cùng tranh một phía với IOC trên chính ví đang có lệnh. OMA kiểm
+  giới hạn theo từng chủ, lệnh khớp một phần và hoàn tiền sau hủy.
+  RI kiểm restore trước và sau từng lần ghi sổ. Exit cần oracle từng
+  ví chứng minh cùng một lot không thể bị đóng hai lần và lệnh không
+  lấy quyền của ví khác, kể cả khi thông báo về trễ.

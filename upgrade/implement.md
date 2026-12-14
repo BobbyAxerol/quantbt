@@ -93508,3 +93508,15 @@ Rust 1.254 cộng 12 riêng, Clippy, Ruff và rollback 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r39/aud-94/cleanup.json)
 tăng 708.370.432 byte trống. Chỉ mở rộng hai trader CrossGross cùng
 mã, một đồng và collateral 100%. Sang AUD-95, giữ CI và phát hành dừng.
+
+#### AUD-95 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-95--pass_local_scoped--bàn-giao-vòng-39)
+và [biên nhận](../.maturin/backtest-execution-audit-r39/aud-95/review.json)
+trên `5c3562c8251aaaf9cede5726bef3e69365eb9982`, tree
+`ec9d6a01cc7d23a351514a5d53bccbaec66bfb4c`. Hai wheel trùng byte, cùng
+ELF. Mỗi vai trò đạt 6.507 ID và đối chứng riêng với native 0.4.5.
+Có trace 24 method. [Cleanup](../.maturin/backtest-execution-audit-r39/aud-95/cleanup.json)
+tăng 445.595.648 byte trống. Giữ giới hạn AUD-94. Đề xuất vòng 40
+Q121/OMA/RI kiểm GTC cả hai ví, IOC cùng chủ với một GTC, quyền
+giảm theo lot, hoàn reserve và restore. Chờ duyệt. CI và phát hành dừng.
