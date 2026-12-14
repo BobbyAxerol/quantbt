@@ -2825,8 +2825,8 @@ depth within its original authority.
 
 For a repriced pending SELL in a deficient pool, an authorized delayed
 liquidation IOC can coexist with a fixed-lot reduce-only GTC sale on
-the same symbol in the other wallet. Multiple such GTCs from **one**
-wallet can also coexist, with or without that IOC, for two hedge traders
+the same symbol in the other wallet. Multiple such GTCs from either
+or both wallets can coexist, with or without that IOC, for two hedge traders
 in a delayed linear CrossGross pool with one currency and a single
 100% collateral tier. An ordinary IOC has no liquidation authority.
 The engine checks every subset of up to eight commitments, including
@@ -2834,6 +2834,27 @@ the candidate. Each reduction must respect the position and wallet.
 In each deficient projection it must preserve or improve eligible
 collateral without increasing IM or MM. Other repriced pending sales
 still require deficit-free baselines.
+
+For this two-trader profile, each accepted reduce-only limit GTC
+holds its unfilled lots on its own account, instrument and position side.
+At dispatch, cap the IOC at the remaining free lots and the authored
+limit. For example, Long 4 with three lots held can dispatch at most
+one lot. If that GTC fills one lot, Long 3 with two held still has
+one free. A later cancel cannot enlarge the dispatched IOC. An effective
+increase leaving fewer lots than requested invalidates it. A fully
+filled GTC holds zero even while a late edit awaits resolution.
+If one wallet has no free lots, a separately authorized check may
+still act on the other wallet.
+
+On the quote route, an IOC without a full cash reserve can attempt
+an executable slice. If the whole IOC is already unaffordable on
+its own, that projection cannot displace a funded GTC. Every actual
+fill still has to pay for its own realized loss and fees. At 61 with
+a 100 entry and a fee of 1 per fill, closing one lot costs 40 and a
+separate two-lot close costs 79. A wallet holding 118 can cover the
+first fill and a one-lot IOC slice. It cannot cover the full second
+fill using another trader's cash.
+See [wallet and position examples](../tests/q12116/test_hedge_pool_close_rights.py).
 
 A size decrease keeps priority. Increasing the total or changing the
 price gives the amendment new priority at its effective time. At mark

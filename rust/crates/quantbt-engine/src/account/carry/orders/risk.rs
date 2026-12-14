@@ -266,18 +266,45 @@ impl CarrySessionV1 {
             Some(0),
             posting_at,
         )?;
+        let bounded_sales = repriced_pending
+            && pool.is_some()
+            && request.commitments.len() == reductions.len()
+            && self.pooled_sale_group(candidate, &request);
+        // An immediate liquidation may attempt a smaller executable slice
+        // without a full reserve. Its hypothetical full fill must not evict
+        // an earlier funded GTC. Only skip already-unfundable projections.
+        let unreserved_ioc = if bounded_sales
+            && candidate.place.tif == OrderTimeInForceV1::Gtc
+            && candidate.reservation_id.is_some()
+            && self.shared_close_rights()
+        {
+            self.unreserved_mandate_bit(&request)
+        } else {
+            None
+        };
         let unavailable_baseline = |mask: usize| {
             let baseline = mask & (candidate_bit - 1);
+            let unfunded = |idx: usize| {
+                matches!(
+                    report.completion_paths[idx].rejection,
+                    Some(FinancialErrorV1::InsufficientSpendable)
+                )
+            };
+            if let Some(bit) = unreserved_ioc
+                && baseline & bit != 0
+                && unfunded(bit)
+                && unfunded(baseline)
+                && unfunded(mask)
+                && report.completion_paths[baseline ^ bit].snapshot.is_some()
+            {
+                return true;
+            }
             unavailable_credit.contains(&baseline)
                 && report.completion_paths.get(mask).is_some_and(|path| {
                     matches!(path.rejection, Some(FinancialErrorV1::BorrowCapacity))
                 })
         };
         check_reduce_only_completions(&report, &reductions, unavailable_baseline)?;
-        let bounded_sales = repriced_pending
-            && pool.is_some()
-            && request.commitments.len() == reductions.len()
-            && self.pooled_sale_group(candidate, &request);
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.
         for mask in 0..candidate_bit {
@@ -338,6 +365,22 @@ impl CarrySessionV1 {
         Ok(())
     }
 
+    fn unreserved_mandate_bit(&self, request: &RiskRequestV1) -> Option<usize> {
+        let orders = self.order_execution.as_ref()?;
+        let ioc = orders
+            .indexes
+            .active_priority_iter()
+            .filter_map(|handle| orders.orders.get(handle))
+            .find(|order| {
+                order.reservation_id.is_none() && self.pooled_side_mandate(order).is_some()
+            })?;
+        request
+            .commitments
+            .iter()
+            .position(|packet| packet.commitment_id == ioc.place.order_id)
+            .map(|index| 1 << index)
+    }
+
     // Separate authority from execution order. Siblings may already be
     // working before detection or after the IOC terminates. Never look ahead
     // for a mandate to authorize two manual closes.
@@ -363,7 +406,7 @@ impl CarrySessionV1 {
                 return false;
             }
             match place.tif {
-                OrderTimeInForceV1::Gtc if manual.is_none_or(|a| a == place.account) => {
+                OrderTimeInForceV1::Gtc => {
                     manual = Some(place.account);
                 }
                 OrderTimeInForceV1::Ioc
@@ -375,16 +418,27 @@ impl CarrySessionV1 {
             }
             count += 1;
         }
-        if count != request.commitments.len() || count < 2 || manual == forced {
+        if count != request.commitments.len() || count < 2 || manual.is_none() {
             return false;
         }
         // One manual and one forced sale use independent physical books.
-        if count == 2 && forced.is_some() {
+        if count == 2 && forced.is_some() && manual != forced {
             return true;
         }
-        // Multiple manual sales share a basis. Bound this extension to
-        // linear gross valuation with no tier or haircut discontinuity.
-        // The caller checks strict reductions and raw collateral on every mask.
+        // The caller checks each position and raw collateral on every mask,
+        // including several orders reducing the same physical position.
+        self.shared_close_rights()
+    }
+
+    // Same-position and multi-wallet reductions require a linear hedge
+    // pool with no tier or haircut discontinuity. Keep bar models separate.
+    fn shared_close_rights(&self) -> bool {
+        let Some(state) = &self.order_execution else {
+            return false;
+        };
+        let Some(request) = state.risk.as_deref() else {
+            return false;
+        };
         state.profile.submit_latency_ns > 0
             && self.account.plan.accounts.len() == 2
             && self.account.plan.currencies.len() == 1

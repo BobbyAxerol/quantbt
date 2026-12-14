@@ -101,6 +101,7 @@ impl CarrySessionV1 {
         if lots == 0 {
             return Ok(None);
         }
+        let mut free_lots = lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?;
         if modeled_seal.is_none() && !before_venue_cancel {
             for (_, order) in orders.orders.iter().filter(|(_, order)| {
                 order.place.order_id != authority.order_id
@@ -113,16 +114,33 @@ impl CarrySessionV1 {
                         })
                     && (order.lifecycle.lifecycle().is_working()
                         || (order.lifecycle.pending_action().is_some()
-                            // BAR maintenance retired the GTC before rechecking its IOC.
-                            // A late amendment or cancel can no longer open a position.
+                            // A late edit cannot revive a terminal GTC or hold lots.
                             && !(matches!(order.lifecycle.lifecycle(), LifecycleV1::Terminal(_))
-                                && self.modeled_maintenance_enabled()
-                                && pending_gtc_edit(order))))
+                                && pending_gtc_edit(order)
+                                && (self.modeled_maintenance_enabled()
+                                    || (order.place.reduce_only && self.shared_close_rights())))))
             }) {
                 if self.hedge_order_side(order.place.order_id)? == position_side
                     && !self.unadmitted_placement(order)
                 {
-                    return Ok(None);
+                    // A working GTC owns only its unfilled, accepted lots.
+                    // A pending amendment or cancel has no effect until resolution.
+                    if !order.place.reduce_only
+                        || order.place.tif != OrderTimeInForceV1::Gtc
+                        || order.place.symbol != authority.symbol
+                        || i64::from(order.place.side) != -lots.signum()
+                        || !matches!(order.place.demand, OrderDemandV1::Lots(_))
+                        || !order.lifecycle.lifecycle().is_working()
+                        || !self.shared_close_rights()
+                    {
+                        return Ok(None);
+                    }
+                    let held = i64::try_from(order.lifecycle.quantities().working)
+                        .map_err(|_| FinancialErrorV1::Overflow)?;
+                    if held >= free_lots {
+                        return Ok(None);
+                    }
+                    free_lots -= held;
                 }
             }
         }
@@ -223,9 +241,7 @@ impl CarrySessionV1 {
         if physical.flags.unavailable || !breached {
             return Ok(None);
         }
-        let size = lots
-            .checked_abs()
-            .ok_or(FinancialErrorV1::Overflow)?
+        let size = free_lots
             .min(authority.maximum_lots)
             .min(binding.maximum_lots);
         Ok(Some(OrderPlaceV1 {
@@ -449,9 +465,37 @@ impl CarrySessionV1 {
         let Some(authority) = self.pooled_side_mandate(order) else {
             return Ok(false);
         };
+        self.maintenance_changed(authority, &order.place, at)
+    }
+
+    fn maintenance_changed(
+        &self,
+        authority: &OrderMaintenanceCheckV1,
+        place: &OrderPlaceV1,
+        at: i64,
+    ) -> FinancialResult<bool> {
         let side = self.hedge_order_side(authority.order_id)?;
-        let actual = self.maintenance_place(authority, side, at, None, false)?;
-        Ok(actual.as_ref() != Some(&order.place))
+        let mut bound = authority.clone();
+        // A cancel can free more inventory after dispatch. Keep the original
+        // IOC size in that case. Less free inventory invalidates the mandate.
+        if side != PositionSideV1::Net && self.shared_close_rights() {
+            let sent = self
+                .order_execution
+                .as_ref()
+                .and_then(|orders| orders.commands.get(&authority.command_id));
+            let Some(OrderCommandKindV1::Place(original)) = sent.map(|row| &row.command.kind)
+            else {
+                return Ok(true);
+            };
+            if original != place {
+                return Ok(true);
+            }
+            if let OrderDemandV1::Lots(lots) = original.demand {
+                bound.maximum_lots = bound.maximum_lots.min(lots);
+            }
+        }
+        let actual = self.maintenance_place(&bound, side, at, None, false)?;
+        Ok(actual.as_ref() != Some(place))
     }
 
     pub(in crate::account::carry::orders) fn maintenance_arrival_refusal(
@@ -465,9 +509,9 @@ impl CarrySessionV1 {
         let Some(authority) = self.maintenance_source(event, command.command_id) else {
             return Ok(None);
         };
-        let side = self.hedge_order_side(authority.order_id)?;
-        let actual = self.maintenance_place(authority, side, event.available_at, None, false)?;
-        Ok((actual.as_ref() != Some(place)).then_some("MAINTENANCE_MANDATE_CHANGED"))
+        Ok(self
+            .maintenance_changed(authority, place, event.available_at)?
+            .then_some("MAINTENANCE_MANDATE_CHANGED"))
     }
 
     pub(in crate::account::carry::orders) fn maintenance_source(

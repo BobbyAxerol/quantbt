@@ -4025,3 +4025,67 @@ SHA-256 `e94c04a66af1c260df87beb8dc1afb8249a8891bcef7ea9cae28d39d6512a5ca`.
   RI kiểm restore trước và sau từng lần ghi sổ. Exit cần oracle từng
   ví chứng minh cùng một lot không thể bị đóng hai lần và lệnh không
   lấy quyền của ví khác, kể cả khi thông báo về trễ.
+
+### AUD-96–97 · Vòng 40 · Quyền giảm vị thế của hai ví
+
+Bobby duyệt trên `29ed122`. Giữ [phạm vi AUD-94](#aud-94--pass_local_scoped--ưu-tiên-và-tài-sản-theo-ví),
+[clock](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+và [điều kiện SELL](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md).
+Trên native event_driven, hai trader hedge linear cùng mã và đồng tiền,
+CrossGross collateral 100%, GTC giảm ở cả hai ví và IOC thanh lý có độ trễ.
+
+- Q121 đối chiếu quyền giảm từng phía khi GTC cùng chủ đang giữ một phần
+  vị thế. Chỉ phần còn tự do được cấp cho IOC. Không tăng quyền sau dispatch.
+  Kiểm các tổ hợp, ưu tiên, depth, dừng khi pool hồi phục và cấm đảo chiều.
+- OMA dựng lại tiền từng ví, funding, reserve, phí, realized, NAV và IM/MM.
+  Kiểm hủy, sửa, partial, thiếu tài trợ và hết quyền ở một ví.
+- RI kiểm cold restore hai bên từng mốc thay đổi và trước receipt trễ.
+  So sánh toàn bộ report, posting, vị thế và số dư với lượt liền mạch.
+
+AUD-96 tái hiện trên ELF AUD-94, sửa sai lệch và kiểm source, Rust,
+hồi quy cùng đối chứng native 0.4.5. AUD-97 cài hai wheel và đối chiếu
+trên cùng ELF. Một primus-build tối đa 3 CPU, 8 GiB RAM, tăng đĩa
+8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ thu hồi scratch đã kiểm kê.
+Giữ artifact và biên nhận, không chạy CI, push, phát hành hay đổi BAR1M.
+
+#### AUD-96 · PASS_LOCAL_SCOPED · GTC và IOC cùng ví
+
+- [Ma trận 274 ID](../tests/q12116/test_hedge_pool_close_rights.py)
+  dùng hai ví, hai chiều, GTC của hai chủ, tối đa hai GTC cùng chủ
+  với IOC, quote và depth nhiều mức. [Bản gốc](../.maturin/backtest-execution-audit-r40/aud-96/receipts/baselineFinal.xml)
+  `29ed122` với ELF AUD-94 trượt 206 ca. [Thăm dò](../.maturin/backtest-execution-audit-r40/aud-96/receipts/probe-native39.log)
+  cho thấy GTC bán đến trước bị loại khi ví kia cũng có GTC.
+  Với Short 2 đã giữ 1, engine còn chặn cả IOC trên lot tự do.
+- Q121 sửa [quyền theo vị thế](../rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs#L104)
+  và [tổ hợp SELL](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L387).
+  Tại dispatch trừ phần chưa khớp của GTC đã nhận, theo đúng ví, mã
+  và phía. Kiểm lại tại arrival và trước khớp theo lệnh gốc. Nếu hủy
+  làm tăng phần tự do, vẫn giữ trần đã gửi. Nếu quyền giảm dưới số
+  đã gửi hoặc pool hồi phục, từ chối IOC cũ. Lệnh hết vị thế tự do
+  không lấy lot ví bên cạnh. Ví kia chỉ đóng theo mandate riêng.
+- [Lượt đầu 228 ca](../.maturin/backtest-execution-audit-r40/aud-96/receipts/risk-native40.xml)
+  trượt 35. Trong đó 27 kỳ vọng sai về admission ở t19. Với mark 105,
+  NAV 280, bán 4 ở 61 còn NAV 103 và IM 94,50. Thêm một lần bán sẽ
+  còn NAV 58 dưới IM 89,25. Giữ nguyên từ chối và kiểm lý do, thời điểm.
+  Tám ca còn lại phát hiện edit trễ trên GTC đã khớp hết vẫn chặn IOC.
+  Nay GTC terminal không còn giữ lot dù edit tới t25.
+- [Probe tiền](../.maturin/backtest-execution-audit-r40/aud-96/receipts/boundary-native40.log)
+  trên bản sửa đầu còn thấy IOC chưa được giữ tiền làm mất GTC đủ
+  tiền. Chỉ bỏ dự phóng đã thiếu tiền ngay khi xét riêng toàn IOC,
+  thiếu cả trước và trong tổ hợp, với trạng thái hợp lệ khi bỏ IOC.
+  Giữ kiểm tra từng fill thật. OMA đối chiếu độc lập theo cent,
+  GTC 1 lot tốn 40, IOC 2 lot tốn 79. Ví 118 đủ cho GTC và IOC
+  một lot khi depth còn một, thiếu tiền cho gói hai lot. Ví 119
+  vừa đủ cả hai lần khớp. Phí, funding, reserve, NAV và IM/MM khớp.
+- RI đối chiếu cold restore t21–24, t26, t28–29 tùy ca, cả trước
+  receipt, so posting, phí, báo cáo, hai phía vị thế và số dư từng ví.
+  [Phạm vi công bố](../docs/endpoint.md#L2826) giữ hai trader linear
+  CrossGross, một mã, một đồng, collateral 100%, có submit latency.
+  Không mở rộng sang PM, haircut, BAR1M hay parity venue.
+- [Source](../.maturin/backtest-execution-audit-r40/aud-96/review.json)
+  đạt 6.781 ID, 274 mới và đủ 6.507 cũ, 101 module. Rust đạt
+  1.254 cộng 12 ca riêng, Clippy, Ruff và rollback 0.4.5 đạt.
+  Lưu 127 cảnh báo pytest và cảnh báo Cargo kế thừa lints.
+  ELF `d02063689bb4f5e49b0c1391a670d808546955a390811cb9919feca3b1e86375`.
+  [Cleanup](../.maturin/backtest-execution-audit-r40/aud-96/cleanup.json)
+  tăng 738.951.168 byte trống, giữ 395 tệp. Chuyển AUD-97.

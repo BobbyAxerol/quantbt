@@ -93520,3 +93520,25 @@ Có trace 24 method. [Cleanup](../.maturin/backtest-execution-audit-r39/aud-95/c
 tăng 445.595.648 byte trống. Giữ giới hạn AUD-94. Đề xuất vòng 40
 Q121/OMA/RI kiểm GTC cả hai ví, IOC cùng chủ với một GTC, quyền
 giảm theo lot, hoàn reserve và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-96–97 · Vòng 40 · Quyền giảm vị thế của hai ví
+
+Bobby duyệt trên `29ed122` theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9697--vòng-40--quyền-giảm-vị-thế-của-hai-ví).
+[Đối chiếu giao](../.maturin/backtest-execution-audit-r40/aud-96/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+maintenance_place và pooled_sale_group, OMA kiểm quyền giảm theo ví,
+depth, reserve và tiền, RI kiểm posting và restore. Chạy đối chứng trên
+bản gốc, source, Rust, hai vai trò installed và rollback. Chỉ dọn scratch
+theo ngân sách 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-96 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-96--pass_local_scoped--gtc-và-ioc-cùng-ví)
+và [biên nhận](../.maturin/backtest-execution-audit-r40/aud-96/review.json).
+Q121 sửa quyền IOC còn lại theo ví, giữ ưu tiên SELL và xử lý edit trễ.
+OMA xác minh ranh giới tiền của IOC khi GTC đã giữ tiền. RI kiểm restore.
+Đã sửa kỳ vọng admission ở mark 105 và giữ đầy đủ lượt đầu. Bản gốc
+trượt 206/274 ID chốt. Source đạt 6.781 ca. Rust 1.254 cộng 12 ca
+riêng, Clippy, Ruff, đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r40/aud-96/cleanup.json)
+tăng 738.951.168 byte trống. Sang AUD-97 trong cùng profile.
