@@ -430,6 +430,10 @@ impl CarrySessionV1 {
         self.shared_close_rights()
     }
 
+    pub(super) fn pooled_depth_maintenance(&self, order: &NativeOrderV1) -> bool {
+        self.shared_close_rights() && self.pooled_side_mandate(order).is_some()
+    }
+
     // Same-position and multi-wallet reductions require a linear hedge
     // pool with no tier or haircut discontinuity. Keep bar models separate.
     fn shared_close_rights(&self) -> bool {

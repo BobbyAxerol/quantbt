@@ -68,11 +68,15 @@ impl CarrySessionV1 {
         );
         // Maintenance can attempt the executable slice when the whole-close
         // cash bound cannot fit. Actual risk and fees are checked at matching.
-        let maintenance_quote_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
+        let maintenance_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
             if place.reduce_only && place.tif == OrderTimeInForceV1::Ioc)
             && old.reservation_id.is_none()
-            && (state.liquidity.is_none() || modeled_maintenance_order)
-            && self.maintenance_source(event, command.command_id).is_some();
+            && self.maintenance_source(event, command.command_id).is_some()
+            // Depth may improve the limit and charge one minimum per level.
+            // The actual sweep still has to pass its atomic financial preview.
+            && (state.liquidity.is_none()
+                || modeled_maintenance_order
+                || self.pooled_depth_maintenance(&old));
         let mut next = old.clone();
         let resolution = CommandResolutionV1 {
             command: CommandIdV1(command.command_id),
@@ -136,7 +140,7 @@ impl CarrySessionV1 {
                                 Some(base) => {
                                     self.preview_order_quota(operations, &next, base, event)
                                 }
-                                None if maintenance_quote_ioc && modeled_maintenance_order => self
+                                None if maintenance_ioc && modeled_maintenance_order => self
                                     .check_modeled_maintenance_risk(
                                         &next,
                                         &operations,
@@ -166,7 +170,7 @@ impl CarrySessionV1 {
                         },
                     };
                     if let Err(error) = risk
-                        && !(maintenance_quote_ioc
+                        && !(maintenance_ioc
                             && matches!(error, FinancialErrorV1::InsufficientSpendable))
                     {
                         reason = match error {
@@ -189,7 +193,7 @@ impl CarrySessionV1 {
                         prepared = Some((packet, count));
                     }
                 }
-                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_quote_ioc => {
+                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_ioc => {
                     next.reservation_id = None;
                     let packet =
                         self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;

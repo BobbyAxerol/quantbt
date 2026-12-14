@@ -93554,3 +93554,24 @@ ELF, mỗi lượt đạt 6.781 ID và đối chứng riêng native 0.4.5. Trace
 tăng 438.497.280 byte trống. Giữ phạm vi AUD-96. Đề xuất vòng 41
 Q121/OMA/RI kiểm phí tối thiểu theo fill, thanh khoản chia nhiều mức
 và cập nhật sát IOC sau GTC. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-98–99 · Vòng 41 · Phí tối thiểu và thanh khoản nhiều mức
+
+Bobby duyệt từ `68f917b` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9899--vòng-41--phí-tối-thiểu-và-thanh-khoản-nhiều-mức).
+[Kiểm giao](../.maturin/backtest-execution-audit-r41/aud-98/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+admission, depth và quyền IOC. OMA kiểm phí, funding, tiền từng ví.
+RI kiểm receipt và restore. Chạy baseline, hồi quy, hai bản cài và
+rollback. Dọn scratch theo ngân sách 8/2 GiB. CI và phát hành dừng.
+
+#### AUD-98 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-98--pass_local_scoped--tiền-thực-trả-khi-quét-depth)
+và [biên nhận](../.maturin/backtest-execution-audit-r41/aud-98/review.json).
+Q121 sửa từ chối sớm IOC thanh lý theo side khi cận dự phòng vượt ví.
+OMA kiểm chi phí 115/116 khi cùng 4 lot trị giá 250, giữ tiền GTC và
+từ chối nguyên gói thiếu vốn. RI đối chiếu cold restore và báo cáo trễ.
+Sửa kỳ vọng GTC resting theo quyền khớp thụ động. Bản gốc trượt 146/364
+ca chốt. Source đạt 7.145 ID, Rust 1.254 cộng 12, Clippy, Ruff và đối
+chứng native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r41/aud-98/cleanup.json)
+tăng 707.661.824 byte trống. AUD-99 giữ phạm vi depth tổng hợp AUD-98.

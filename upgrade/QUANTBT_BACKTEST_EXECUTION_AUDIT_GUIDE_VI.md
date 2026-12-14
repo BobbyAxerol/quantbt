@@ -4116,3 +4116,65 @@ SHA-256 `657b1767a54b8577090c305ee7876e1f952fbb64a5717af2c2130965ae514a3a`.
   chiếu phí tối thiểu từng fill, reserve và biên tiền ví. RI kiểm
   restore giữa các cập nhật, trước receipt. Exit cần phân biệt chênh
   lệch do phí thật với khớp trùng hoặc từ chối sai vì dự phóng phí.
+
+### AUD-98–99 · Vòng 41 · Phí tối thiểu và thanh khoản nhiều mức
+
+Bobby duyệt từ `68f917b`. Giữ [hợp đồng AUD-96](#aud-96--pass_local_scoped--gtc-và-ioc-cùng-ví)
+và [giới hạn ví](../docs/endpoint.md#L2826) trên hai trader linear
+CrossGross cùng mã, một đồng, collateral 100% và IOC có độ trễ.
+
+- Q121 kiểm GTC trước IOC, ưu tiên, partial, giới hạn giá và lượng còn lại.
+  So tổng lot và notional cố định trên một hoặc nhiều mức giá, cập nhật
+  trước và sau arrival. Lệnh bị từ chối không tiêu thụ depth.
+- OMA dựng lại từng giao dịch theo cent, phí tối thiểu từng fill,
+  reserve, cash khả dụng, funding, realized và margin. Phân biệt chi phí
+  do nhiều fill với sai lệch do đánh giá dự phóng.
+- RI đối chiếu cold restore giữa các cập nhật và trước khi nhận báo cáo.
+  Không ghi trùng phí, giao dịch hay funding.
+
+AUD-98 đối chiếu baseline, sửa lỗi trong phạm vi, kiểm source, Rust
+và rollback. AUD-99 kiểm hai bản cài offline trên cùng ELF và giữ biên
+nhận. Mỗi lượt một primus-build tối đa 3 CPU, RAM 8 GiB, tăng đĩa 8/2 GiB,
+giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm kê. Giữ CI, push,
+phát hành dừng. Không đổi BAR1M hoặc chính sách venue.
+
+#### AUD-98 · PASS_LOCAL_SCOPED · Tiền thực trả khi quét depth
+
+[Biên nhận](../.maturin/backtest-execution-audit-r41/aud-98/review.json)
+từ `68f917b0ae0a59a2b7ce58714bbd51763841e073`, tree
+`231a4521577277aff845561651191685f710bade`. Dùng core lưu từ Git
+và ELF AUD-96 làm đối chứng. Trên [364 ID mới](../tests/q12116/test_hedge_pool_depth_cost.py),
+[bản gốc](../.maturin/backtest-execution-audit-r41/aud-98/receipts/baselineCost.xml)
+trượt 146, gồm 56 ca ngưỡng, 84 ca thay đổi depth và 6 ca GTC đang giữ tiền.
+
+- Q121 sửa [admission](../rust/crates/quantbt-engine/src/account/carry/orders/admission.rs)
+  và [phạm vi](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs).
+  Lệnh 302 từng bị chặn bởi cận 120 gồm 40 của GTC và 80 cho hai lot IOC.
+  Chỉ IOC thanh lý đúng quyền theo side của profile trên được thử khớp
+  depth khi thiếu tiền cho cận đó. Vẫn kiểm lại mandate, rủi ro và toàn bộ
+  gói bút toán trước khi trừ depth. Không mượn tiền của ví khác hoặc lấy
+  tiền đã giữ. Không thay thuật toán cấp vốn cho lệnh tự nguyện.
+- OMA kiểm [hai sổ lệnh](../docs/endpoint.md#L2859) cùng 4 lot trị giá 250.
+  GTC của ví 7 bán một tại 63 mất 38. IOC hai lot tại 62 mất 77, còn
+  một tại 63 và một tại 61 mất 78 do phí tối thiểu mỗi fill. Tổng chi
+  lần lượt 115 và 116. NAV sau funding và các fill là 13 và 12. Thiếu
+  một đơn vị phải từ chối toàn gói. Chỉ một lot trong giới hạn thì được
+  khớp một và hủy phần dư. Đối chiếu lot tiêu thụ, phí, tiền, realized,
+  IM, MM và việc dừng thanh lý sau khi margin phục hồi.
+- RI kiểm restore ở các mốc t21–25, t28, t29 và sau hủy t35 tùy ca.
+  Lượt đầu thêm năm ca giả định GTC đã nghỉ khớp khi bid mới xuất hiện.
+  [Lưu sai lệch](../.maturin/backtest-execution-audit-r41/aud-98/receipts/risk-native41.log).
+  Đã sửa oracle theo [quy tắc giao dịch đối ứng](../tests/liquidity_q12109/test_public_depth.py#L280)
+  và mở thành 12 ca. Giữ 40 đến khi hủy. Ví 115 có thể trả 75, ví 114
+  phải từ chối. Không thay matcher để khớp với kỳ vọng cũ.
+- [Sau sửa](../.maturin/backtest-execution-audit-r41/aud-98/receipts/focusCost.xml)
+  đạt 364/364. [Hồi quy](../.maturin/backtest-execution-audit-r41/aud-98/receipts/final.xml)
+  đạt 7.145 ID gồm 6.781 cũ trên 102 module, 127 cảnh báo. Ca dùng native
+  0.4.5 đạt [riêng](../.maturin/backtest-execution-audit-r41/aud-98/receipts/rollback-source.xml).
+  Rust engine và execution đạt 1.254 cộng 12 ca kiểm soát riêng. Clippy,
+  Ruff đạt. ELF `b367957d3cc11f0dbf1b1362f4d81bc1d17a184816c67e26134e4ec55ca3319e`.
+  [Cleanup](../.maturin/backtest-execution-audit-r41/aud-98/cleanup.json)
+  tăng 707.661.824 byte trống, giữ 393 tệp. Cài mới khi chạy lại.
+  Sang AUD-99. Giới hạn bằng chứng ở bộ depth tổng hợp, phí cố định
+  tối thiểu mỗi fill, lệnh bán giảm Long. Chưa suy rộng sang biểu phí
+  theo volume, hàng đợi thực hoặc parity venue.

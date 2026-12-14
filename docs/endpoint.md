@@ -2856,6 +2856,27 @@ first fill and a one-lot IOC slice. It cannot cover the full second
 fill using another trader's cash.
 See [wallet and position examples](../tests/q12116/test_hedge_pool_close_rights.py).
 
+On an explicit depth book in the same delayed two-trader profile, an
+authorized side liquidation IOC can also proceed to matching if its
+worst-case cash reserve would exceed the wallet. Recheck the mandate
+and margin, then price the executable levels remaining after earlier
+orders. The wallet must cover the entire resulting packet, including
+each level's fee. Insufficient cash rejects the packet atomically and
+preserves depth. A partial fill can result from limited eligible depth.
+This exception grants no credit or reserve waiver to voluntary orders.
+
+For example, two one-lot GTC sales from different wallets both execute
+on arrival at 63. The second wallet pays 38 including its fee. Its
+two-lot IOC at a limit of 61 may then execute at 62 for 77, or once
+at 63 and once at 61 for 78. Both books trade four lots for 250. The
+second wallet needs 115 or 116 respectively.
+
+A GTC already resting on the book needs an eligible opposing trade
+print to fill. A later bid update alone leaves its reserve intact.
+With 40 reserved out of 115, the IOC can still close two at 63 for 75.
+With only 114, it cannot spend the missing unit from the GTC reserve.
+See the [depth and fee tests](../tests/q12116/test_hedge_pool_depth_cost.py).
+
 A size decrease keeps priority. Increasing the total or changing the
 price gives the amendment new priority at its effective time. At mark
 60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each
