@@ -3915,3 +3915,29 @@ Không thay profile BAR1M hay ACK, không CI, push hoặc phát hành.
   [Cleanup](../.maturin/backtest-execution-audit-r38/aud-92/cleanup.json)
   tăng 738.848.768 byte trống và giữ 392 tệp. Chưa mở ngoại lệ cho nhiều
   GTC, IOC tự nguyện, nhiều mã, lệnh tăng vị thế hoặc PM. Sang AUD-93.
+
+#### AUD-93 · PASS_LOCAL_SCOPED · Bàn giao vòng 38
+
+[Ứng viên](../.maturin/backtest-execution-audit-r38/aud-93/review.json)
+`8fd8af3c2bebc2f71d42bb22f977eafbf9ddc6c2`, tree
+`133f1a0d6087a7090aaae98d5937f6e5feef3d9d`. CPython 3.12.13,
+core 1.4.0 local và native 0.4.6 từ AUD-92. Hai wheel core trùng byte,
+SHA-256 `50102c3e1053450dbfad5210d443cb948002fff7b955babcb39326ebea5cd2e7`.
+Đối chiếu đúng ELF của AUD-92, origin và 899 tệp package với source.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r38/aud-93/receipts/direct.xml)
+  và [từ sdist](../.maturin/backtest-execution-audit-r38/aud-93/receipts/rebuilt.xml)
+  cùng 6.234 ID đạt, gồm 473 mới và đủ 5.761 cũ. 127 cảnh báo mỗi lượt
+  được lưu. Đối chứng cần native công khai 0.4.5 đạt riêng trên cả hai.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r38/aud-93/receipts/installed-records.json)
+  kiểm 903 mục core và 5 mục native. Registry có 51 method, 18 workload.
+  Hai lượt có cùng dấu vết gọi 24 method public.
+- [Cleanup](../.maturin/backtest-execution-audit-r38/aud-93/cleanup.json)
+  tăng 436.015.104 byte trống, giữ 44 tệp. Cài mới khi chạy lại.
+  Để tái hiện hành vi trước vòng này dùng cặp AUD-91 đã ghim.
+- Giữ giới hạn AUD-92. Nhiều GTC có thể làm giá dự phóng SELL thay đổi
+  theo tổ hợp và làm lệnh giảm bị từ chối. Chưa mở rộng ngoại lệ chỉ
+  bằng tổng khối lượng. Đề xuất vòng 39 cho hai GTC và một IOC trong
+  cùng pool. Q121 kiểm từng tổ hợp, ưu tiên sau amend và giá qua nhiều
+  mức. OMA kiểm funding, phí và reserve theo ví. RI kiểm restore sau
+  từng lần khớp và trước receipt. Chờ duyệt, giữ CI và phát hành dừng.

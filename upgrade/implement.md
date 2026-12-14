@@ -93475,3 +93475,15 @@ receipt và cold restore. 6.234 ca source đạt trên 99 module, Rust 1.254
 + 12, Clippy và rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r38/aud-92/cleanup.json)
 tăng 738.848.768 byte trống. Chuyển AUD-93. Giữ giới hạn hai trader,
 một GTC và một IOC thanh lý cùng mã. Chưa chạy CI.
+
+#### AUD-93 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-93--pass_local_scoped--bàn-giao-vòng-38)
+và [biên nhận installed](../.maturin/backtest-execution-audit-r38/aud-93/review.json)
+trên `8fd8af3c2bebc2f71d42bb22f977eafbf9ddc6c2`, tree
+`133f1a0d6087a7090aaae98d5937f6e5feef3d9d`. Hai wheel trùng byte,
+cùng ELF, 6.234 ca mỗi vai trò, đối chứng native 0.4.5 đạt riêng.
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r38/aud-93/cleanup.json)
+tăng 436.015.104 byte trống. Giữ giới hạn AUD-92. Đề xuất vòng 39
+Q121/OMA/RI kiểm hai GTC cùng một IOC, ưu tiên sau amend, nhiều mức
+giá, funding, reserve và restore. Chưa duyệt. CI và phát hành vẫn dừng.
