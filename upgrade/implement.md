@@ -93409,3 +93409,15 @@ amend, REPLACE, FOK và checkpoint. Đạt 341 ca mới, 4.993 hồi quy,
 pool và business ACK theo side cho Q121/OMA.
 [Cleanup](../.maturin/backtest-execution-audit-r36/aud-88/cleanup.json)
 tăng 738.652.160 byte trống. Tiếp AUD-89 trên đúng commit này.
+
+#### AUD-89 · PASS_LOCAL_SCOPED · Bàn giao vòng 36
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-89--pass_local_scoped--bàn-giao-vòng-36)
+và [biên nhận](../.maturin/backtest-execution-audit-r36/aud-89/review.json)
+ghim `fc55728299a7d097eb6f72d876cf174aaaf01d3f`, tree
+`752860af574c59cc4c31917f4e0bbcc2dd2543d9`. Hai bản cài đạt 5.334
+ca mỗi vai trò, cùng ELF, 899 tệp trùng source, 24 method có trace.
+Đối chứng native 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r36/aud-89/cleanup.json)
+tăng 435.912.704 byte trống. Giữ giới hạn AUD-88. Đề xuất vòng 37
+kiểm khóa pool, tính lại margin, phân bổ phí và depth giữa hai trader
+hedge trước IOC tiếp theo. Chờ duyệt. Không CI hoặc phát hành.

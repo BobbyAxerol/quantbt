@@ -3755,3 +3755,26 @@ tăng 738.652.160 byte trống. Chuyển AUD-89. Q121/OMA giữ riêng latency
 theo side trên shared pool và ACK do người dùng khai báo cho hedge.
 Cần kiểm khóa pool, chồng quyền và thời điểm phản hồi trước khi mở.
 Không suy ra parity venue hoặc mọi tổ hợp intrabar.
+
+#### AUD-89 · PASS_LOCAL_SCOPED · Bàn giao vòng 36
+
+[Biên nhận installed](../.maturin/backtest-execution-audit-r36/aud-89/review.json)
+ghim `fc55728299a7d097eb6f72d876cf174aaaf01d3f`, tree
+`752860af574c59cc4c31917f4e0bbcc2dd2543d9`. Hai vai trò cài mới
+offline, mỗi vai trò đạt 5.334/5.334 ca, trùng ID source. Đối chứng
+native 0.4.5 đạt riêng trên cả ba môi trường. Wheel trực tiếp và từ
+sdist trùng SHA-256
+`594ae15f878351b160a5a8538031739e06607d51029742aa5179a3aa0490cb97`,
+ELF `e80dddfe99f8a550985dd078e51b975a95714fe9c1e4d39f99be72c9f3eefe4b`.
+[RECORD và trace](../.maturin/backtest-execution-audit-r36/aud-89/receipts/installed-records.json)
+xác nhận 903 mục core, 5 mục native, 899 tệp package trùng source,
+24/51 method public có lời gọi. [Cleanup](../.maturin/backtest-execution-audit-r36/aud-89/cleanup.json)
+tăng 435.912.704 byte trống, giữ manifest, wheel, sdist và log.
+Cài lại trước khi chạy tiếp. Rollback về cặp AUD-87 chỉ cho các profile
+cũ, gỡ cấu hình delayed hedge trước khi hạ bản.
+
+Giữ giới hạn AUD-88. Đề xuất vòng 37 kiểm quyền thanh lý hedge trong
+shared pool khi hai trader cùng bị thiếu margin. Q121 chốt khóa pool
+đến khi quyền thứ nhất kết thúc, OMA đối chiếu depth và phí theo từng
+ví, RI kiểm receipt và restore sau IOC đầu. Phải tái tính margin trước
+IOC kế tiếp. Chưa mở vòng 37. CI và phát hành tiếp tục tạm dừng.
