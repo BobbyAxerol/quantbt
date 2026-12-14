@@ -3835,3 +3835,28 @@ lại cần check mới, có thể trước khi client nhận receipt đầu ti�
   Native AUD-88 từ chối cả hai phía. Đối chứng native 0.4.5 đạt riêng.
   [Cleanup](../.maturin/backtest-execution-audit-r37/aud-90/cleanup.json)
   giữ 730 tệp, tăng 738.762.752 byte trống. Giới hạn như trên.
+
+#### AUD-91 · PASS_LOCAL_SCOPED · Bàn giao vòng 37
+
+- [Cài mới offline](../.maturin/backtest-execution-audit-r37/aud-91/review.json)
+  tại `076c2fc8a9e997104d25bcbd677bd7f9a1af8c1f`, tree
+  `975c55fd1a02eb88f82c943ba8e3c5f58dc6114b`, CPython 3.12.13.
+  Core 1.4.0 trực tiếp và dựng lại từ sdist có cùng SHA-256
+  `674f58d866ec7bc78dc5948ce4f3f5cf3aac6c930613ddcdcb9d9185c9c342e9`.
+  Hai vai trò dùng đúng native 0.4.6 từ AUD-90.
+- [Direct](../.maturin/backtest-execution-audit-r37/aud-91/receipts/direct.xml)
+  và [rebuilt](../.maturin/backtest-execution-audit-r37/aud-91/receipts/rebuilt.xml)
+  cùng 5.761 ID đạt, gồm 427 mới và 5.334 hồi quy. Ca cần native công
+  khai 0.4.5 đạt riêng trên cả hai. Giữ 127 cảnh báo mỗi lượt trong log.
+  [RECORD và trace](../.maturin/backtest-execution-audit-r37/aud-91/receipts/installed-records.json)
+  xác nhận 903 mục core và 5 mục native, 899 tệp package trùng source.
+  Registry có 51 method và 18 workload. Bộ kiểm trực tiếp gọi 24 method.
+- [Cleanup](../.maturin/backtest-execution-audit-r37/aud-91/cleanup.json)
+  tăng 435.970.048 byte trống. Giữ 44 tệp gồm wheel, sdist, log và hồ sơ.
+  Muốn chạy lại cần cài mới. Rollback ghép đúng cặp AUD-89 cho phạm vi
+  trước vòng 37. Không dùng cặp đó để đọc mandate mới.
+- Giữ phạm vi AUD-90. Chưa kết luận về tổ hợp GTC thủ công của trader
+  kia khớp ngay lúc IOC tới, BAR1M hay stress chung. CI và phát hành dừng.
+  Đề xuất vòng 38 cho GTC tranh depth với IOC ở đúng mốc đến. Đổi thứ
+  tự fill, amend, cancel theo clock khả dụng và khôi phục hai phía mốc
+  này. Đối soát lại quyền, reserve, phí, shortfall từng bước. Chờ duyệt.

@@ -93442,3 +93442,15 @@ lớn hơn MM được nhả, cash và depth. RI kiểm restore giữa hai IOC.
 427 ca mới, 5.334 hồi quy, Rust 1.254 + 12, Clippy và rollback riêng đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r37/aud-90/cleanup.json)
 tăng 738.762.752 byte trống. Chuyển AUD-91. Chưa mở BAR1M hay stress.
+
+#### AUD-91 · PASS_LOCAL_SCOPED
+
+[Hồ sơ installed vòng 37](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-91--pass_local_scoped--bàn-giao-vòng-37)
+và [ứng viên](../.maturin/backtest-execution-audit-r37/aud-91/review.json)
+`076c2fc8a9e997104d25bcbd677bd7f9a1af8c1f`, tree
+`975c55fd1a02eb88f82c943ba8e3c5f58dc6114b`. Hai wheel trùng byte,
+cùng ELF, đạt 5.761 ca mỗi vai trò và đối chứng native 0.4.5 riêng.
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r37/aud-91/cleanup.json)
+tăng 435.970.048 byte trống. Giữ giới hạn AUD-90. Đề xuất vòng 38
+kiểm GTC của trader thứ hai tranh depth tại lúc IOC đến, amend/cancel,
+quyền giảm và khôi phục, Q121/OMA/RI. Chờ duyệt. CI và phát hành dừng.
