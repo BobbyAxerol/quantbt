@@ -93487,3 +93487,24 @@ cùng ELF, 6.234 ca mỗi vai trò, đối chứng native 0.4.5 đạt riêng.
 tăng 436.015.104 byte trống. Giữ giới hạn AUD-92. Đề xuất vòng 39
 Q121/OMA/RI kiểm hai GTC cùng một IOC, ưu tiên sau amend, nhiều mức
 giá, funding, reserve và restore. Chưa duyệt. CI và phát hành vẫn dừng.
+
+### AUD-94–95 · Vòng 39 · Nhiều GTC và một IOC thanh lý
+
+Bobby duyệt từ `7fc0a64` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9495--vòng-39--nhiều-gtc-và-một-ioc-thanh-lý).
+[Kiểm giao](../.maturin/backtest-execution-audit-r39/aud-94/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 giữ khớp,
+thứ tự, admission và quyền thanh lý. OMA kiểm phí, giá, funding và
+reserve. RI đối chiếu receipt và restore. Chạy baseline, source, Rust,
+hồi quy và hai vai trò installed. Cleanup 8/2 GiB, chỉ scratch. Không CI.
+
+#### AUD-94 · PASS_LOCAL_SCOPED
+
+[Guide và ví dụ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-94--pass_local_scoped--ưu-tiên-và-tài-sản-theo-ví)
+và [biên nhận](../.maturin/backtest-execution-audit-r39/aud-94/review.json).
+Q121 sửa guard SELL gây mất ưu tiên và chặn IOC khi có nhiều GTC.
+OMA kiểm depth, hold, phí, funding và quyền theo ví. RI kiểm restore.
+Bản gốc trượt 129/273 ca mới. Sau sửa đạt 273 mới và đủ 6.234 cũ,
+Rust 1.254 cộng 12 riêng, Clippy, Ruff và rollback 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r39/aud-94/cleanup.json)
+tăng 708.370.432 byte trống. Chỉ mở rộng hai trader CrossGross cùng
+mã, một đồng và collateral 100%. Sang AUD-95, giữ CI và phát hành dừng.

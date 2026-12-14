@@ -274,6 +274,10 @@ impl CarrySessionV1 {
                 })
         };
         check_reduce_only_completions(&report, &reductions, unavailable_baseline)?;
+        let bounded_sales = repriced_pending
+            && pool.is_some()
+            && request.commitments.len() == reductions.len()
+            && self.pooled_sale_group(candidate, &request);
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.
         for mask in 0..candidate_bit {
@@ -313,9 +317,7 @@ impl CarrySessionV1 {
                     let margin_deficit = pooled.initial_shortfall != Some(0.0)
                         || pooled.maintenance_shortfall != Some(0.0);
                     deficit |= margin_deficit
-                        && !(request.commitments.len() == 2
-                            && reductions.len() == 2
-                            && self.independent_pool_closes(candidate)
+                        && !(bounded_sales
                             && pool_admission::nonworsening_close(
                                 pooled,
                                 pool_admission::find_pool(after, id)?,
@@ -336,35 +338,66 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    // Exactly one other wallet with a fixed-lot GTC against a delayed
-    // liquidation. Keep every completion mask and every physical cash check.
-    fn independent_pool_closes(&self, candidate: &NativeOrderV1) -> bool {
+    // Separate authority from execution order. Siblings may already be
+    // working before detection or after the IOC terminates. Never look ahead
+    // for a mandate to authorize two manual closes.
+    fn pooled_sale_group(&self, candidate: &NativeOrderV1, request: &RiskRequestV1) -> bool {
         let Some(state) = &self.order_execution else {
             return false;
         };
-        let mut others = state
+        let mut manual = None;
+        let mut forced = None;
+        let mut count = 0;
+        let others = state
             .indexes
             .active_priority_iter()
             .filter_map(|h| state.orders.get(h))
             .filter(|p| p.place.order_id != candidate.place.order_id);
-        let Some(other) = others.next() else {
-            return false;
-        };
-        if others.next().is_some()
-            || candidate.place.account == other.place.account
-            || candidate.place.symbol != other.place.symbol
-            || ![candidate, other].iter().all(|p| {
-                p.place.reduce_only
-                    && p.place.side == -1
-                    && matches!(p.place.demand, OrderDemandV1::Lots(_))
-            })
-        {
+        for order in std::iter::once(candidate).chain(others) {
+            let place = &order.place;
+            if place.symbol != candidate.place.symbol
+                || !place.reduce_only
+                || place.side != -1
+                || !matches!(place.demand, OrderDemandV1::Lots(_))
+            {
+                return false;
+            }
+            match place.tif {
+                OrderTimeInForceV1::Gtc if manual.is_none_or(|a| a == place.account) => {
+                    manual = Some(place.account);
+                }
+                OrderTimeInForceV1::Ioc
+                    if forced.is_none() && self.pooled_side_mandate(order).is_some() =>
+                {
+                    forced = Some(place.account);
+                }
+                _ => return false,
+            }
+            count += 1;
+        }
+        if count != request.commitments.len() || count < 2 || manual == forced {
             return false;
         }
-        (other.place.tif == OrderTimeInForceV1::Gtc
-            && self.pooled_side_mandate(candidate).is_some())
-            || (candidate.place.tif == OrderTimeInForceV1::Gtc
-                && self.pooled_side_mandate(other).is_some())
+        // One manual and one forced sale use independent physical books.
+        if count == 2 && forced.is_some() {
+            return true;
+        }
+        // Multiple manual sales share a basis. Bound this extension to
+        // linear gross valuation with no tier or haircut discontinuity.
+        // The caller checks strict reductions and raw collateral on every mask.
+        state.profile.submit_latency_ns > 0
+            && self.account.plan.accounts.len() == 2
+            && self.account.plan.currencies.len() == 1
+            && self.hedge_scopes().count() == 2
+            && state
+                .liquidity
+                .as_ref()
+                .is_none_or(|book| !book.spec().fidelity.is_bar_model())
+            && request.profiles.iter().all(|profile| {
+                matches!(profile.method, RiskMethodV1::CrossGross(_))
+                    && matches!(profile.collateral.as_slice(), [schedule]
+                        if matches!(schedule.tiers.as_slice(), [tier] if tier.factor == 1.0))
+            })
     }
 
     fn pending_order_risk(

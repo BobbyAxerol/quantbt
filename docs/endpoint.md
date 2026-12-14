@@ -2823,13 +2823,26 @@ better than mark with a fee of 1 brings NAV to 13 and maintenance to
 one tick of improvement NAV stays at 10 and the IOC may consume residual
 depth within its original authority.
 
-The pending SELL price guard has a narrow exception for two independent
-fixed-lot reduce-only sales, one GTC and one authorized delayed IOC on
-the same symbol in different wallets. In each deficient pool projection,
-the close must preserve or improve eligible collateral without increasing
-IM or MM. Native cash checks and all completion subsets still apply.
-Other repriced pending sales remain subject to the deficit-free guard.
-See the [quote and depth cases](../tests/q12116/test_hedge_pool_manual_frontier.py).
+For a repriced pending SELL in a deficient pool, an authorized delayed
+liquidation IOC can coexist with a fixed-lot reduce-only GTC sale on
+the same symbol in the other wallet. Multiple such GTCs from **one**
+wallet can also coexist, with or without that IOC, for two hedge traders
+in a delayed linear CrossGross pool with one currency and a single
+100% collateral tier. An ordinary IOC has no liquidation authority.
+The engine checks every subset of up to eight commitments, including
+the candidate. Each reduction must respect the position and wallet.
+In each deficient projection it must preserve or improve eligible
+collateral without increasing IM or MM. Other repriced pending sales
+still require deficit-free baselines.
+
+A size decrease keeps priority. Increasing the total or changing the
+price gives the amendment new priority at its effective time. At mark
+60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each
+pay a fee of 1. NAV stays at 10 and maintenance falls to 12. A two-lot
+liquidation can use the remaining depth. A funding credit of 2 posted
+before that match brings NAV to 12 and stops liquidation, even if the
+client receives the credit later. See the [single GTC](../tests/q12116/test_hedge_pool_manual_frontier.py)
+and [multiple GTC tests](../tests/q12116/test_hedge_pool_gtc_ladder.py).
 
 BAR1M models its own linked detection and arrival clocks. Separate authored
 business responses and portfolio stress are outside this delayed hedge

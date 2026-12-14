@@ -3941,3 +3941,61 @@ SHA-256 `50102c3e1053450dbfad5210d443cb948002fff7b955babcb39326ebea5cd2e7`.
   cùng pool. Q121 kiểm từng tổ hợp, ưu tiên sau amend và giá qua nhiều
   mức. OMA kiểm funding, phí và reserve theo ví. RI kiểm restore sau
   từng lần khớp và trước receipt. Chờ duyệt, giữ CI và phát hành dừng.
+
+### AUD-94–95 · Vòng 39 · Nhiều GTC và một IOC thanh lý
+
+Bobby duyệt từ `7fc0a64`. Tiếp tục [hợp đồng](../docs/endpoint.md#L2811)
+và [độ trễ](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+trên hai trader CrossGross linear cùng mã, lệnh native event_driven đã
+lên lịch. Dùng [quy tắc phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+và [điều kiện giá SELL](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md).
+
+| Owner | Ca mới | Exit |
+|---|---|---|
+| Q121 | Hai hoặc nhiều GTC giảm cùng phía, IOC của ví kia, amend tổng và giá, cancel | Xét các tổ hợp hoàn tất, ưu tiên đúng khi sửa, không vượt vị thế hoặc thanh khoản, dừng khi pool hồi phục |
+| OMA | Quote, nhiều mức depth, partial, funding xen giữa | Oracle theo lot và từng ví cho phí, reserve, funding, realized, NAV và IM/MM |
+| RI | Ngắt phiên quanh fill, bill và receipt | Cold restore giữ báo cáo, posting và trạng thái cuối, không ghi trùng |
+
+AUD-94 đối chiếu bản gốc với source, Rust và hồi quy chịu ảnh hưởng.
+AUD-95 cài offline hai vai trò trên cùng ELF và kiểm rollback. Mỗi
+lượt một primus-build, tăng thêm tối đa 8/2 GiB, giữ 5 GiB và 100.000
+inode. Chỉ dọn scratch đã kiểm kê. Giữ biên nhận, log và artifact.
+Không đổi BAR1M, PM, lịch venue hoặc quyền mở vị thế. CI và phát hành dừng.
+
+#### AUD-94 · PASS_LOCAL_SCOPED · Ưu tiên và tài sản theo ví
+
+- [Ma trận mới](../tests/q12116/test_hedge_pool_gtc_ladder.py) có
+  273 ID. [Bản gốc](../.maturin/backtest-execution-audit-r39/aud-94/receipts/baselineFinal.xml)
+  `7fc0a64` với ELF AUD-92 trượt 129 ca do cùng một giới hạn khi định
+  giá lại SELL. Giữ cả lượt thăm dò 268 ca trước khi thêm 5 đối chứng.
+  [Ví dụ](../.maturin/backtest-execution-audit-r39/aud-94/receipts/ladder-native38b.log)
+  depth 4 ở 61, phí 1 mỗi fill. Bản gốc hủy GTC 481, từ chối IOC 302,
+  chỉ đóng GTC 401. Hai ví còn 118 và 92, NAV 10, MM 12,6.
+- Q121 sửa [điều kiện xét nhóm bán](../rust/crates/quantbt-engine/src/account/carry/orders/risk.rs#L344).
+  Hai hoặc ba GTC cùng ví trong ma trận có thể giảm Long theo lot,
+  độc lập với việc IOC thanh lý ví kia đã đến hay chưa. Chỉ áp dụng
+  phần mở rộng cho hai trader hedge linear, CrossGross, cùng mã, một
+  đồng tiền, một bậc collateral 100%, lệnh có độ trễ. Xét mọi tập con
+  trong giới hạn tám cam kết. Từng lệnh phải giảm đúng phía. Tại mỗi
+  dự phóng thiếu margin, collateral đủ chuẩn không giảm, IM/MM không
+  tăng. Giữ kiểm tra tiền gốc, giá bất lợi, phí và giới hạn từng ví.
+  Không cấp quyền cho IOC tự nguyện, lệnh mở, haircut hay PM.
+- OMA đối chiếu lại từng fill và dựng sổ theo cent. Ở ví dụ trên,
+  481 rồi 401 mỗi lệnh bán 1, IOC 302 bán 2. Số dư 78 và 13, NAV 11,
+  MM 10,8. Nếu có funding +2 tại t23 thì sau hai GTC, NAV bằng MM
+  tại 12. IOC phải dừng, dù receipt funding tới t29. Đối chứng BUY
+  đóng Short, funding −4, lệnh tăng, giảm, đổi giá, hủy tại t23–25,
+  đảo thứ tự đầu vào và depth 1–3 mức đều đạt. Trong ca partial rồi
+  giảm tổng, reserve ví 0 tại t21–24 đi qua 120, 80, 40, 0.
+- RI kiểm cold restore t22–25, t28–29 theo từng ca, đối chiếu report,
+  posting, hai phía vị thế, tiền, phí và risk với lượt liền mạch.
+  [Hợp đồng](../docs/endpoint.md#L2826) giữ giới hạn mô phỏng, chưa
+  xác nhận thứ tự ngoài sàn hoặc mọi tổ hợp tối đa tám cam kết.
+- [Source](../.maturin/backtest-execution-audit-r39/aud-94/review.json)
+  đạt 6.507 ID duy nhất, đủ 6.234 ID AUD-92, 100 module chia ba nhóm
+  trong một suất primus-build. Rust 1.254 và 12 ca riêng, Clippy,
+  Ruff và đối chứng native 0.4.5 đều đạt. Lưu 127 cảnh báo pytest và
+  cảnh báo Cargo về kế thừa lints. ELF
+  `a89cddff3076c6e880c3a3e99a80abc044d6db90b9efe4bc77e77a3808f1c7c2`.
+  [Cleanup](../.maturin/backtest-execution-audit-r39/aud-94/cleanup.json)
+  tăng 708.370.432 byte trống, giữ 388 tệp. Chuyển AUD-95.
