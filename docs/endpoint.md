@@ -2791,10 +2791,27 @@ depth. An expired dispatch quote cannot fund that fill. Receipt latency
 affects when the client sees the result. With streamed mark revisions use
 the committed risk report and append mark events under a fixed report policy.
 
-Use zero submit latency for side-specific cross-pool maintenance. BAR1M
-models its own linked detection and arrival clocks. Separate authored
-business responses are outside this hedge profile. See the
-[delayed side and restore cases](../tests/q12116/test_delayed_physical_maintenance.py).
+Two scheduled linear traders can share one CrossGross pool with delayed
+side-specific maintenance. Declare one hedge binding per account, each on
+one instrument with at least one order ID bound to Long or Short. Require
+`financial_cross_pool_hedge_maintenance_latency_v1`
+in addition to the physical latency capability. An older native reader
+will refuse this profile. A collateral-only second account does not qualify.
+
+Give checks at the same availability time distinct positive `microstep`
+values. The earliest eligible check submits one IOC. While that IOC is
+pending, competing checks expire. Schedule another check to retry after
+the IOC terminates, even if the client report is still in flight. Each
+attempt revalues the pool and can use only eligible remaining depth.
+Cash and fees stay in the executing owner's settlement wallet. A reduction
+can be refused if fees make the pooled maintenance shortfall worse. For
+example, paying 1 to release 0.60 of maintenance at the mark would increase
+an existing shortfall by 0.40.
+
+BAR1M models its own linked detection and arrival clocks. Separate authored
+business responses and portfolio stress are outside this delayed hedge
+profile. See the [single-account cases](../tests/q12116/test_delayed_physical_maintenance.py)
+and [two-trader examples](../tests/q12116/test_delayed_hedge_pool_race.py).
 
 Read `position_side` in native position, posting and funding-entitlement audit
 rows. Terminal native position arrays expose `position_sides` (1 for Long,

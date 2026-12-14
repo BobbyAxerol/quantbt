@@ -134,7 +134,12 @@ impl CarrySessionV1 {
                 .is_some_and(|plan| !plan.responses.is_empty());
         if let Some(pool) = margin_pool.filter(|_| delayed) {
             let outstanding = self.economic.values().any(|source| {
-                let CarryActionV1::Order(OrderActionV1::MaintenanceCheck(other)) = &source.action
+                let CarryActionV1::Order(
+                    OrderActionV1::MaintenanceCheck(other)
+                    | OrderActionV1::MaintenanceCheckBySide {
+                        authority: other, ..
+                    },
+                ) = &source.action
                 else {
                     return false;
                 };

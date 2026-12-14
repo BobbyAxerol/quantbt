@@ -93421,3 +93421,24 @@ ca mỗi vai trò, cùng ELF, 899 tệp trùng source, 24 method có trace.
 tăng 435.912.704 byte trống. Giữ giới hạn AUD-88. Đề xuất vòng 37
 kiểm khóa pool, tính lại margin, phân bổ phí và depth giữa hai trader
 hedge trước IOC tiếp theo. Chờ duyệt. Không CI hoặc phát hành.
+
+### AUD-90–91 · Vòng 37 · Hai trader hedge tranh quyền thanh lý
+
+Duyệt theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9091--vòng-37--hai-trader-hedge-tranh-quyền-thanh-lý)
+từ `368392c`. [Kiểm giao](../.maturin/backtest-execution-audit-r37/aud-90/receipts/overlap.txt)
+Q121, OMA, RI, NEXT đã tích hợp. MAC còn tài liệu riêng. Chỉ sửa nhánh
+này. Q121 kiểm ingress và khóa pool, OMA đối soát depth và từng ví,
+RI kiểm receipt và restore. Ca mới, source, Rust, hai vai trò installed,
+cleanup 8/2 GiB, giữ 5 GiB và 100.000 inode. Không CI hoặc phát hành.
+
+#### AUD-90 · PASS_LOCAL_SCOPED
+
+[Oracle, thay đổi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-90--source-và-native--pass_local_scoped)
+và [biên nhận](../.maturin/backtest-execution-audit-r37/aud-90/review.json).
+Q121 mở đúng hai trader CrossGross với IOC hedge có độ trễ. Khóa pool
+theo cả hai phía, bỏ check cạnh tranh và yêu cầu microstep rõ khi trùng
+giờ. Chặn đăng ký rỗng ở cả hai lớp sau khi tự kiểm. OMA kiểm lại phí
+lớn hơn MM được nhả, cash và depth. RI kiểm restore giữa hai IOC.
+427 ca mới, 5.334 hồi quy, Rust 1.254 + 12, Clippy và rollback riêng đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r37/aud-90/cleanup.json)
+tăng 738.762.752 byte trống. Chuyển AUD-91. Chưa mở BAR1M hay stress.

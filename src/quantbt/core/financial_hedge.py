@@ -10,6 +10,7 @@ CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
 MAINTENANCE_LATENCY_CAPABILITY = "financial_physical_hedge_maintenance_latency_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+POOL_LATENCY_CAPABILITY = "financial_cross_pool_hedge_maintenance_latency_v1"
 BAR_JOINT_CAPABILITY = "bar1m_joint_hedge_margin_v1"
 JOINT_HEDGE_CAPABILITY = "financial_joint_hedge_margin_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
@@ -225,8 +226,15 @@ def required_capabilities(financial) -> tuple[str, ...]:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
     if orders is not None and orders.profile.submit_latency_ns and any(row.kind == MAINTENANCE for row in events):
-        if bar1m or len(financial.accounts) != 1:
-            raise invalid("delayed hedge IOC requires one gross account outside BAR1M")
+        if bar1m:
+            raise invalid("delayed hedge IOC requires scheduled orders outside BAR1M")
+        if len(financial.accounts) > 1:
+            if (len(financial.accounts) != 2 or len(scope) != 2
+                    or any(len(row.payload) == 2 for row in setup)
+                    or {owner for owner, _ in scope} != set(financial.accounts)):
+                raise invalid("delayed hedge IOC requires one side binding per trader in a two-trader gross pool")
+            _cross_pool(initial_risk, financial.accounts)
+            capabilities.append(POOL_LATENCY_CAPABILITY)
         capabilities.append(MAINTENANCE_LATENCY_CAPABILITY)
     if coin:
         if orders.liquidity_bundle is not None:

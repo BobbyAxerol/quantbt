@@ -3778,3 +3778,60 @@ shared pool khi hai trader cùng bị thiếu margin. Q121 chốt khóa pool
 đến khi quyền thứ nhất kết thúc, OMA đối chiếu depth và phí theo từng
 ví, RI kiểm receipt và restore sau IOC đầu. Phải tái tính margin trước
 IOC kế tiếp. Chưa mở vòng 37. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-90–91 · Vòng 37 · Hai trader hedge tranh quyền thanh lý
+
+Bobby duyệt trên `368392c`. Tuân thủ [phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh),
+[quyền IOC có độ trễ](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+và [profile hiện hành](../docs/endpoint.md#L2811). Fixture tổng hợp trên
+event_driven orders, linear CrossGross, hai trader có vị thế hai chiều,
+một pool, một hoặc hai settlement. Dùng submit latency và receipt hiện
+hành. Không mở BAR1M, stress, ACK khai báo hay parity sàn.
+
+| Owner | Rủi ro và ràng buộc | Exit |
+|---|---|---|
+| Q121 | Hai check cùng giờ, xen lúc IOC đang chờ hoặc sau IOC | Thứ tự rõ theo microstep, từ chối hòa không xác định. Một IOC đang xử lý mỗi pool, đánh giá lại khi đến và trước lần sau |
+| OMA | Dùng trùng depth, phí hoặc chuyển nhầm cash | Oracle theo lot và ví, khớp thiếu, không khớp, mark, FX và funding, dừng khi pool hồi phục |
+| RI | Nhận kết quả muộn, nối phiên giữa hai IOC | So receipt, posting, vị thế mỗi phía và risk với bản chạy liền |
+
+AUD-90 ghim ca mới trên bản gốc, sửa, hồi quy source, Rust và rollback.
+AUD-91 so cài mới hai wheel trên cùng ELF, JUnit, RECORD và origin.
+Giữ 5 GiB và 100.000 inode. Trần tăng thêm 8/2 GiB, một primus-build.
+Chỉ dọn scratch đã kiểm kê, giữ artifact và log. Rollback AUD-89.
+CI và phát hành tiếp tục dừng.
+
+#### AUD-90 · Source và native · PASS_LOCAL_SCOPED
+
+[Fixture](../tests/q12116/test_delayed_hedge_pool_race.py) và
+[profile](../docs/endpoint.md#L2794) dùng lệnh đã lên lịch, hai tài khoản
+linear có ID lệnh gắn với phía vị thế trên một instrument mỗi tài khoản.
+Cả hai thuộc cùng CrossGross. Profile mới cần thêm
+`financial_cross_pool_hedge_maintenance_latency_v1`. Hai yêu cầu cùng
+giờ phải có microstep dương phân biệt. Lệnh đang chờ giữ quyền cho cả
+pool đến terminal tại engine. Check cạnh tranh hết hiệu lực. Muốn thử
+lại cần check mới, có thể trước khi client nhận receipt đầu tiên.
+
+- Trên `368392c`, [426/427 ca không đạt](../.maturin/backtest-execution-audit-r37/aud-90/receipts/baselineReader.xml).
+  Profile bị chặn từ đầu. Đối chứng Python chặn roster rỗng đã đạt.
+  Khóa pool cũ chỉ nhận mandate NET. Bản thử đầu tiên còn nhận đăng ký
+  rỗng của ví góp vốn. [Probe](../.maturin/backtest-execution-audit-r37/aud-90/receipts/scope-native37.log)
+  và [hai ca lỗi](../.maturin/backtest-execution-audit-r37/aud-90/receipts/scopeCheck2.xml)
+  được giữ. Đã chặn tại core và Rust, kiểm cả đường bỏ qua guard Python.
+- 336 ca dùng Long/Short, đổi người ưu tiên, đảo thứ tự đầu vào, depth
+  0–3 và bảy cutoff. IOC t22 đến t24, retry t25 đến t27, receipt t28
+  và t31. NAV 10, MM 13,2. Giảm một lot tại mark 60 chỉ nhả MM 0,6
+  với phí 1 nên phải chặn. [Lần thử đầu](../.maturin/backtest-execution-audit-r37/aud-90/receipts/risk-native37.xml)
+  tính sai kỳ vọng này. Giữ đối chứng và thêm giá tốt hơn một tick.
+  Khớp tốt hơn 5 đưa NAV lên 14, MM 12,6 nên dừng. Năm ca ví thiếu
+  tiền giữ nguyên 30 và để trader khác khớp một lot tại 61.
+- 80 ca hai settlement đối chiếu tỷ giá 1/2/3/6, funding −10 và +1
+  theo ví khi bật, từ chối mandate nếu FX đã phục hồi pool. Dựng lại
+  số dư, giá vốn, PnL, phí, vị thế và margin bằng số nguyên và Decimal.
+  So báo cáo, posting và trạng thái với cold restore. Sáu ca còn lại
+  kiểm hòa priority, thiếu capability và đăng ký rỗng.
+- [Kết quả](../.maturin/backtest-execution-audit-r37/aud-90/review.json)
+  5.761 ca đạt trên 98 module, gồm 427 mới và đủ 5.334 ca cũ. Rust
+  1.254 cộng 12 đối chứng riêng, Clippy đạt. ELF `2f956ded0fcbffbf51437b0c451578e38c85e20e4c15c6b48630b1ac0883546c`.
+  Native AUD-88 từ chối cả hai phía. Đối chứng native 0.4.5 đạt riêng.
+  [Cleanup](../.maturin/backtest-execution-audit-r37/aud-90/cleanup.json)
+  giữ 730 tệp, tăng 738.762.752 byte trống. Giới hạn như trên.

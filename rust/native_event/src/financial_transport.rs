@@ -80,7 +80,9 @@ fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
 const BAR_JOINT: &str = "bar1m_joint_hedge_margin_v1";
 const JOINT_HEDGE: &str = "financial_joint_hedge_margin_v1";
 const HEDGE_LATENCY: &str = "financial_physical_hedge_maintenance_latency_v1";
+const POOL_LATENCY: &str = "financial_cross_pool_hedge_maintenance_latency_v1";
 const CAPABILITIES: &[&str] = &[
+    POOL_LATENCY,
     HEDGE_LATENCY,
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
@@ -418,6 +420,7 @@ pub(crate) fn component<'py>(
     let mut bar_joint = false;
     let mut joint_hedge = false;
     let mut hedge_latency = false;
+    let mut pool_latency = false;
     let mut committed_risk = false;
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
@@ -438,6 +441,7 @@ pub(crate) fn component<'py>(
         bar_joint |= cap == BAR_JOINT;
         joint_hedge |= cap == JOINT_HEDGE;
         hedge_latency |= cap == HEDGE_LATENCY;
+        pool_latency |= cap == POOL_LATENCY;
         committed_risk |= cap == COMMITTED_STREAM_RISK;
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
@@ -460,10 +464,17 @@ pub(crate) fn component<'py>(
     }
     let component = envelope.getattr("financial")?;
     let hedge = has_hedge_rows(&component)?;
-    if hedge && !hedge_latency && has_delayed_side_check(&component)? {
-        return Err(error(format!(
-            "MISSING_REQUIRED_CAPABILITY: {HEDGE_LATENCY}"
-        )));
+    if hedge && (!hedge_latency || !pool_latency) && has_delayed_side_check(&component)? {
+        if !hedge_latency {
+            return Err(error(format!(
+                "MISSING_REQUIRED_CAPABILITY: {HEDGE_LATENCY}"
+            )));
+        }
+        if !pool_latency && component.getattr("accounts")?.len()? > 1 {
+            return Err(error(format!(
+                "MISSING_REQUIRED_CAPABILITY: {POOL_LATENCY}"
+            )));
+        }
     }
     if hedge && !joint_hedge && has_joint_margin_profile(&component)? {
         return Err(error(
