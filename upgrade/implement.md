@@ -93575,3 +93575,16 @@ Sửa kỳ vọng GTC resting theo quyền khớp thụ động. Bản gốc tr�
 ca chốt. Source đạt 7.145 ID, Rust 1.254 cộng 12, Clippy, Ruff và đối
 chứng native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r41/aud-98/cleanup.json)
 tăng 707.661.824 byte trống. AUD-99 giữ phạm vi depth tổng hợp AUD-98.
+
+#### AUD-99 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-99--pass_local_scoped--bàn-giao-vòng-41)
+và [biên nhận](../.maturin/backtest-execution-audit-r41/aud-99/review.json)
+trên `394046820b7ed013b7f83e6223dc1dfb9fe55e97`, tree
+`4d0d7667ccdaaa84f293ae4488b7aa661a592b8a`. Hai wheel trùng byte,
+cùng ELF, mỗi lượt đạt 7.145 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r41/aud-99/cleanup.json)
+tăng 446.013.440 byte trống. Giữ giới hạn AUD-98. Đề xuất vòng 42
+kiểm chuyển taker sang maker sau partial, giao dịch đối ứng sát edit
+và thanh lý, chờ duyệt. CI, push và phát hành dừng.

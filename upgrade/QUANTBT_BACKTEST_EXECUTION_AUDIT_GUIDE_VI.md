@@ -4178,3 +4178,31 @@ trượt 146, gồm 56 ca ngưỡng, 84 ca thay đổi depth và 6 ca GTC đang 
   Sang AUD-99. Giới hạn bằng chứng ở bộ depth tổng hợp, phí cố định
   tối thiểu mỗi fill, lệnh bán giảm Long. Chưa suy rộng sang biểu phí
   theo volume, hàng đợi thực hoặc parity venue.
+
+#### AUD-99 · PASS_LOCAL_SCOPED · Bàn giao vòng 41
+
+[Ứng viên](../.maturin/backtest-execution-audit-r41/aud-99/review.json)
+`394046820b7ed013b7f83e6223dc1dfb9fe55e97`, tree
+`4d0d7667ccdaaa84f293ae4488b7aa661a592b8a`. CPython 3.12,
+core 1.4.0 local và native 0.4.6 AUD-98. Hai wheel core trùng byte,
+SHA-256 `332ca15b4937616e174d05314aca04a0135e8c8ce666d8514a2eebe3697d2334`.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r41/aud-99/receipts/direct.xml)
+  và [từ sdist](../.maturin/backtest-execution-audit-r41/aud-99/receipts/rebuilt.xml)
+  mỗi lượt đạt 7.145 ID đúng tập source, gồm 364 mới và 6.781 hồi quy.
+  Ghi nhận 127 cảnh báo mỗi lượt. Đối chứng native 0.4.5 đạt riêng
+  trên cả hai bản cài. Cặp AUD-97 để tái hiện trước sửa.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r41/aud-99/receipts/installed-records.json)
+  xác nhận 903 mục core, 5 mục native, cùng ELF, origin đúng, 899 tệp
+  package khớp source. Hai lượt ghi cùng dấu vết gọi 24 method public.
+  Registry khai báo 51 method và 18 workload.
+- [Cleanup](../.maturin/backtest-execution-audit-r41/aud-99/cleanup.json)
+  tăng 446.013.440 byte trống, giữ 75 tệp. Cài mới khi chạy lại.
+  Giữ giới hạn AUD-98. Không còn sai lệch đã tái hiện trong ma trận.
+  CI, push và phát hành tiếp tục dừng.
+- Đề xuất vòng 42, chờ duyệt. Kiểm cùng một GTC khớp ngay một phần
+  rồi nghỉ trên book, gặp giao dịch đối ứng khi amend hoặc cancel có
+  hiệu lực sát IOC thanh lý. Q121 kiểm thứ tự và ngân sách từng print.
+  OMA đối chiếu phí taker rồi maker, reserve còn lại và tiền thực trả.
+  RI kiểm restore trước và sau từng fill và receipt. Exit cần mỗi lot
+  chỉ được dùng một lần, đúng vai trò tính phí và không giải tỏa tiền sớm.
