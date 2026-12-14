@@ -93386,3 +93386,26 @@ ghim `ca80243471d0b33462eac8c818ed4d89773b93b8`, tree
 tăng 121.712.640 byte trống. Giữ nợ theo AUD-86. Đề xuất vòng 36 kiểm
 ACK có hiệu lực cùng tick với khớp thủ công, cancel hoặc amend và FOK
 thiếu depth. Chờ duyệt. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-88–89 · Vòng 36 · Hiệu lực cùng tick và thanh lý hedge có độ trễ
+
+Duyệt từ `177bab8` theo [guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8889--vòng-36--hiệu-lực-cùng-tick-và-thanh-lý-hedge-có-độ-trễ).
+[Kiểm giao](../.maturin/backtest-execution-audit-r36/aud-88/receipts/overlap.txt)
+Q121, OMA, RI và NEXT đã vào nền, MAC còn tài liệu riêng. Không sửa
+worktree khác. Q121 chốt ingress và arrival, OMA kiểm cạnh tranh,
+RI kiểm receipt và checkpoint. Ca mới trước/sau, hồi quy, hai vai trò
+installed, cleanup 8/2 GiB, giữ 5 GiB và 100.000 inode. Ghi nợ theo
+owner và điều kiện đóng. CI và release tiếp tục dừng.
+
+#### AUD-88 · PASS_LOCAL_SCOPED
+
+[Guide và điều kiện](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-88--pass_local_scoped--hiệu-lực-và-quyền-hedge)
+và [biên nhận](../.maturin/backtest-execution-audit-r36/aud-88/review.json).
+Từ `177bab8` có 78 ca hedge bị chặn và ba kiểm tra contract thiếu.
+Q121 mở IOC thanh lý theo side có submit latency trên linear gross
+một tài khoản với capability riêng. OMA và RI kiểm thêm ACK, cancel,
+amend, REPLACE, FOK và checkpoint. Đạt 341 ca mới, 4.993 hồi quy,
+1.266 Rust, Clippy, Ruff và control native 0.4.5. Giữ nợ delayed
+pool và business ACK theo side cho Q121/OMA.
+[Cleanup](../.maturin/backtest-execution-audit-r36/aud-88/cleanup.json)
+tăng 738.652.160 byte trống. Tiếp AUD-89 trên đúng commit này.

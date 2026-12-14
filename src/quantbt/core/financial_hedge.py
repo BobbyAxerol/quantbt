@@ -8,6 +8,7 @@ from .financial_replay import FinancialOperation
 
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
+MAINTENANCE_LATENCY_CAPABILITY = "financial_physical_hedge_maintenance_latency_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
 BAR_JOINT_CAPABILITY = "bar1m_joint_hedge_margin_v1"
 JOINT_HEDGE_CAPABILITY = "financial_joint_hedge_margin_v1"
@@ -68,9 +69,9 @@ def funding_entitlement_by_side(event: CarryEvent, position_side: HedgeSide) -> 
 
 
 def maintenance_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEvent:
-    """Bind an immediate maintenance IOC to one side."""
+    """Bind a maintenance IOC to one side through dispatch and arrival."""
     if type(event) is not CarryEvent or event.kind != "order_maintenance_ioc_v1":
-        raise TypeError("expected an immediate order_maintenance_ioc_v1 CarryEvent")
+        raise TypeError("expected an order_maintenance_ioc_v1 CarryEvent")
     return replace(event, kind=MAINTENANCE, payload=(*event.payload, _side(position_side)))
 
 
@@ -223,6 +224,10 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if orders is not None and initial_risk is None:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
+    if orders is not None and orders.profile.submit_latency_ns and any(row.kind == MAINTENANCE for row in events):
+        if bar1m or len(financial.accounts) != 1:
+            raise invalid("delayed hedge IOC requires one gross account outside BAR1M")
+        capabilities.append(MAINTENANCE_LATENCY_CAPABILITY)
     if coin:
         if orders.liquidity_bundle is not None:
             raise invalid("COIN-M hedge requires ordinary scheduled execution")

@@ -3688,3 +3688,70 @@ ELF `4ac444bba07584876ca785dcebf062768d9e84d63560ca73a6f7eba54888361c`.
   một lot và phần depth còn lại. Q121/OMA cần khóa microstep, quyền
   theo side, phí và kiểm hai thứ tự hợp lệ. RI kiểm cutoff sau restore.
   Chưa mở profile hedge delayed, CI hay phát hành.
+
+### AUD-88–89 · Vòng 36 · Hiệu lực cùng tick và thanh lý hedge có độ trễ
+
+Bobby duyệt từ AUD-87 trên `177bab8`. [Handoff song song](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh)
+giữ Q121 quản lý clock và maintenance, OMA quản lý khớp, RI đọc receipt.
+Dùng fixture tổng hợp, [clock native](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+và [checklist](../docs/execution_validation.md). Không thay default, ABI, endpoint, nguồn dữ liệu hay quyền live.
+
+| Owner | Hợp đồng và ca mới | Exit |
+|---|---|---|
+| Q121 | Native linear gross, khai báo hedge theo side, latency submit và feedback, thay inventory hoặc hồi phục mark | Kiểm lại tại arrival, chỉ giảm đúng phía, giữ phía kia, cash và phí. Không mở rộng BAR1M hoặc cross theo suy diễn |
+| OMA | ACK maintenance và fill thủ công cùng tick, cancel/amend lúc chạm, replace ở route có hỗ trợ, FOK đủ và thiếu một lot | So microstep, lượng thực, phần depth còn lại, reserve, PnL và NAV |
+| RI | Cold restore quanh biên hiệu lực và client nhận báo cáo | Audit và receipt khớp phiên liên tục, không lộ sớm hoặc ghi hai lần |
+
+AUD-88 ghim baseline, chạy test mới trước sửa, sửa trong phạm vi, kiểm
+source, Rust và rollback. AUD-89 cài mới hai vai trò trên cùng ELF, so
+RECORD, import, JUnit và trace. Giữ 5 GiB, 100.000 inode, tăng tối đa
+8/2 GiB, một primus-build. Chỉ dọn scratch theo inventory. Giữ log lỗi,
+artifact và biên nhận. Rollback AUD-87, không CI hoặc phát hành.
+
+#### AUD-88 · PASS_LOCAL_SCOPED · Hiệu lực và quyền hedge
+
+Nền `177bab8c91c4fb6e1dd320117a267b1bba55da0b`, tree
+`3fc64d7f4beec1a01cfe85360109455007d1dce1`. [Kết quả source](../.maturin/backtest-execution-audit-r36/aud-88/review.json)
+so đúng ID ca mới trên core và native vòng 35 với ứng viên. Trong
+341 ca, 260 đã đạt từ đầu. [81 ca còn lại](../.maturin/backtest-execution-audit-r36/aud-88/receipts/baselineLatency.log)
+gồm 78 ca trước đây bị ingress chặn và ba kiểm tra hợp đồng chưa có.
+
+- Q121 mở submit latency cho IOC thanh lý Long hoặc Short trên một
+  tài khoản linear gross, lệnh scheduled, risk V2 và báo cáo incremental.
+  [Ingress](../rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance_ingress.rs)
+  vẫn giữ kiểm tra binding theo phía, loại profile ngoài phạm vi.
+  Dùng lại `maintenance_arrival_refusal`, book và ledger chung.
+  [Core](../src/quantbt/core/financial_hedge.py) yêu cầu
+  `financial_physical_hedge_maintenance_latency_v1` khi có mandate
+  theo side và submit latency dương. [Reader](../rust/native_event/src/financial_transport.rs)
+  kiểm riêng quyền này. [ELF cũ](../.maturin/backtest-execution-audit-r36/aud-88/receipts/old-module.log)
+  bị từ chối trước khi tạo owner trên cả hai phía. Không đổi ABI,
+  checkpoint mặc định hoặc profile BAR1M.
+- [81 ca hedge](../tests/q12116/test_delayed_physical_maintenance.py).
+  Long 10 @100 và Short 6 @110, cash sau phí 98, mark 60, NAV −2.
+  Quyền t14 đến t16, client nhận t19. Bán Long 2 @65 còn cash 27.
+  Mua đóng Short 2 @55 còn cash 207. Cả hai cho NAV 7 và MM 8,4.
+  Đối chứng với quote hết hạn, depth thiếu, mark hồi phục và thay đổi
+  Short trước arrival. Khi Short 6 giảm còn 3, quyền 4 lot cũ bị từ
+  chối. Kiểm cả khi Long vẫn được phép giảm. Restore tại t13–16 và t18.
+- OMA và RI kiểm [140 ca cùng tick](../tests/q12116/test_same_tick_mandate_edits.py)
+  gồm cancel/amend, ACK thanh lý và khớp tay. Giữ [lần đầu lệch 44 ca](../.maturin/backtest-execution-audit-r36/aud-88/receipts/baselineTick.log).
+  Quote ở bước 8 thay giá trước lượt khớp GTC hoặc đến sau lượt IOC.
+  Tách đối chứng giá còn hiệu lực ở bước 3 và giá bị thay ở bước 8.
+  [120 ca FOK](../tests/q12116/test_fok_priority_at_touch.py) kiểm phân
+  bổ depth theo thứ tự nguồn, đảo thứ tự hàng, phí và phần còn lại.
+  Khi râu chạm lệnh cũ, V4 xét REPLACE ở Open, V5 sau đường giá ở Close.
+  Python và Rust khớp oracle đúng clock. Không sửa matcher cho các ca này.
+- Giữ thử nghiệm ban đầu với handshake cũ, so nhầm handle giữa hai
+  session và đổi policy khi nối mark. Bộ chốt tạo envelope mới, so
+  posting, giữ policy và dùng mark đã commit cho recovery. Hướng dẫn
+  [endpoint](../docs/endpoint.md#L2776). Các log thử được giữ riêng.
+
+Đạt 5.334 ca source trên 97 module, 341 mới và 4.993 hồi quy, control
+native 0.4.5 đạt riêng. Rust engine/execution đạt 1.254 + 12 ca riêng,
+Clippy và Ruff đạt. Giữ 127 cảnh báo pytest và cảnh báo kế thừa lints
+trong manifest native. [Cleanup](../.maturin/backtest-execution-audit-r36/aud-88/cleanup.json)
+tăng 738.652.160 byte trống. Chuyển AUD-89. Q121/OMA giữ riêng latency
+theo side trên shared pool và ACK do người dùng khai báo cho hedge.
+Cần kiểm khóa pool, chồng quyền và thời điểm phản hồi trước khi mở.
+Không suy ra parity venue hoặc mọi tổ hợp intrabar.

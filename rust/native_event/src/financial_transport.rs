@@ -39,6 +39,28 @@ fn has_hedge_rows(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(false)
 }
 
+fn has_delayed_side_check(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let orders = request.getattr("order_bundle")?;
+    if orders.is_none()
+        || orders
+            .getattr("profile")?
+            .getattr("submit_latency_ns")?
+            .extract::<u64>()?
+            == 0
+    {
+        return Ok(false);
+    }
+    let carry = request.getattr("carry_bundle")?;
+    if !carry.is_none() {
+        for event in carry.getattr("events")?.try_iter()? {
+            if event?.getattr("kind")?.extract::<&str>()? == "order_maintenance_ioc_by_side_v1" {
+                return Ok(true);
+            }
+        }
+    }
+    Ok(false)
+}
+
 fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     let orders = request.getattr("order_bundle")?;
     let mut risks = vec![request.getattr("risk_request")?];
@@ -57,7 +79,9 @@ fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
 
 const BAR_JOINT: &str = "bar1m_joint_hedge_margin_v1";
 const JOINT_HEDGE: &str = "financial_joint_hedge_margin_v1";
+const HEDGE_LATENCY: &str = "financial_physical_hedge_maintenance_latency_v1";
 const CAPABILITIES: &[&str] = &[
+    HEDGE_LATENCY,
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
     "financial_cross_pool_hedge_v1",
@@ -393,6 +417,7 @@ pub(crate) fn component<'py>(
     }
     let mut bar_joint = false;
     let mut joint_hedge = false;
+    let mut hedge_latency = false;
     let mut committed_risk = false;
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
@@ -412,6 +437,7 @@ pub(crate) fn component<'py>(
         }
         bar_joint |= cap == BAR_JOINT;
         joint_hedge |= cap == JOINT_HEDGE;
+        hedge_latency |= cap == HEDGE_LATENCY;
         committed_risk |= cap == COMMITTED_STREAM_RISK;
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
@@ -433,7 +459,13 @@ pub(crate) fn component<'py>(
         ));
     }
     let component = envelope.getattr("financial")?;
-    if has_hedge_rows(&component)? && has_joint_margin_profile(&component)? && !joint_hedge {
+    let hedge = has_hedge_rows(&component)?;
+    if hedge && !hedge_latency && has_delayed_side_check(&component)? {
+        return Err(error(format!(
+            "MISSING_REQUIRED_CAPABILITY: {HEDGE_LATENCY}"
+        )));
+    }
+    if hedge && !joint_hedge && has_joint_margin_profile(&component)? {
         return Err(error(
             "MISSING_REQUIRED_CAPABILITY: financial_joint_hedge_margin_v1",
         ));
@@ -441,7 +473,7 @@ pub(crate) fn component<'py>(
     let (lifecycle, protection, maintenance, cross_market) = modeled_bar_features(&component)?;
     if maintenance
         && has_joint_margin_profile(&component)?
-        && !(bar_joint && protection && !cross_market && has_hedge_rows(&component)?)
+        && !(bar_joint && protection && !cross_market && hedge)
     {
         return Err(error(
             "MISSING_REQUIRED_CAPABILITY: bar1m_joint_hedge_margin_v1",

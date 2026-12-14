@@ -248,7 +248,10 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || scope.position_sides.get(&check.order_id) != Some(position_side)
                 || scope_at > event.available_at
                 || business_plan.is_some()
-                || profile.submit_latency_ns != 0
+                || (profile.submit_latency_ns != 0
+                    && (modeled_bounds.is_some()
+                        || request.plan.accounts.len() != 1
+                        || !matches!(owner.method, RiskMethodV1::Gross)))
                 || !matches!(
                     owner.method,
                     RiskMethodV1::Gross
@@ -257,7 +260,7 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 )
             {
                 return invalid(
-                    "maintenance authority does not match the immediate gross hedge side",
+                    "maintenance authority does not match hedge side or permitted latency",
                 );
             }
         } else if !hedge_scopes.is_empty() {

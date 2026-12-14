@@ -2773,8 +2773,28 @@ A payment consumes that entitlement into the shared cash ledger. Payments
 available at the same ledger clock must cite one source and its ordered
 sequence. Each bill posts in that order. A debit that exceeds spendable cash
 fails under the existing account policy.
-`maintenance_by_side` scopes an immediate maintenance IOC to a declared leg
-and uses the existing live gross-risk and executable-quote authority.
+`maintenance_by_side` binds a maintenance IOC to a declared leg. For
+scheduled linear orders on one gross account, set `submit_latency_ns` on
+the order profile to model time in flight. This applies to entry orders
+too. Positive latency with a side mandate requires
+`financial_physical_hedge_maintenance_latency_v1`. Rebuild the typed
+financial envelope after changing the profile to refresh the handshake.
+An older native wheel without this capability refuses the request.
+
+The exchange rechecks the breach, working orders, direction and authorized
+quantity at arrival. If the mandate has changed, expect
+`MAINTENANCE_MANDATE_CHANGED`. For example, if an IOC was sent to buy
+four lots against Short 6 and an earlier buy leaves Short 3, it cannot
+close three under the stale mandate or consume Long inventory. A valid
+four-lot mandate may still fill only one lot against one lot of current
+depth. An expired dispatch quote cannot fund that fill. Receipt latency
+affects when the client sees the result. With streamed mark revisions use
+the committed risk report and append mark events under a fixed report policy.
+
+Use zero submit latency for side-specific cross-pool maintenance. BAR1M
+models its own linked detection and arrival clocks. Separate authored
+business responses are outside this hedge profile. See the
+[delayed side and restore cases](../tests/q12116/test_delayed_physical_maintenance.py).
 
 Read `position_side` in native position, posting and funding-entitlement audit
 rows. Terminal native position arrays expose `position_sides` (1 for Long,
