@@ -93542,3 +93542,15 @@ trượt 206/274 ID chốt. Source đạt 6.781 ca. Rust 1.254 cộng 12 ca
 riêng, Clippy, Ruff, đối chứng native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r40/aud-96/cleanup.json)
 tăng 738.951.168 byte trống. Sang AUD-97 trong cùng profile.
+
+#### AUD-97 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-97--pass_local_scoped--bàn-giao-vòng-40)
+và [biên nhận](../.maturin/backtest-execution-audit-r40/aud-97/review.json)
+trên `947d7ad1595556b5221219b632ca3638f503d879`, tree
+`157a5b38c54dbd1c4c962e2238edce0a62d76e53`. Hai wheel trùng byte, cùng
+ELF, mỗi lượt đạt 6.781 ID và đối chứng riêng native 0.4.5. Trace
+24 method. [Cleanup](../.maturin/backtest-execution-audit-r40/aud-97/cleanup.json)
+tăng 438.497.280 byte trống. Giữ phạm vi AUD-96. Đề xuất vòng 41
+Q121/OMA/RI kiểm phí tối thiểu theo fill, thanh khoản chia nhiều mức
+và cập nhật sát IOC sau GTC. Chờ duyệt. CI và phát hành dừng.

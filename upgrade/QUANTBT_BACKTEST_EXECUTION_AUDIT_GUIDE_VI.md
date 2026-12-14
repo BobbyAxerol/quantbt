@@ -4089,3 +4089,30 @@ Giữ artifact và biên nhận, không chạy CI, push, phát hành hay đổi 
   ELF `d02063689bb4f5e49b0c1391a670d808546955a390811cb9919feca3b1e86375`.
   [Cleanup](../.maturin/backtest-execution-audit-r40/aud-96/cleanup.json)
   tăng 738.951.168 byte trống, giữ 395 tệp. Chuyển AUD-97.
+
+#### AUD-97 · PASS_LOCAL_SCOPED · Bàn giao vòng 40
+
+[Ứng viên](../.maturin/backtest-execution-audit-r40/aud-97/review.json)
+`947d7ad1595556b5221219b632ca3638f503d879`, tree
+`157a5b38c54dbd1c4c962e2238edce0a62d76e53`. CPython 3.12,
+core 1.4.0 local và native 0.4.6 của AUD-96. Hai wheel core trùng byte,
+SHA-256 `657b1767a54b8577090c305ee7876e1f952fbb64a5717af2c2130965ae514a3a`.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r40/aud-97/receipts/direct.xml)
+  và [từ sdist](../.maturin/backtest-execution-audit-r40/aud-97/receipts/rebuilt.xml)
+  mỗi lượt đạt 6.781 ID, gồm 274 mới và đủ 6.507 cũ. Lưu 127 cảnh báo
+  mỗi lượt. Đối chứng native 0.4.5 đạt riêng trên cả hai bản cài.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r40/aud-97/receipts/installed-records.json)
+  xác nhận 903 mục core, 5 mục native, cùng ELF, origin đúng, 899 tệp
+  package khớp source. Registry có 51 method, 18 workload. Hai lượt
+  ghi nhận cùng dấu vết gọi 24 method public.
+- [Cleanup](../.maturin/backtest-execution-audit-r40/aud-97/cleanup.json)
+  tăng 438.497.280 byte trống, giữ 75 tệp. Cài mới khi chạy lại.
+  Quay về cặp AUD-95 để tái hiện trước sửa. Giữ giới hạn AUD-96.
+  Không còn sai lệch đã tái hiện trong ma trận này. CI và phát hành dừng.
+- Đề xuất vòng 41, chờ duyệt. Kiểm cùng tổng thanh khoản nhưng chia
+  khác mức giá và thời điểm cập nhật. Q121 kiểm ưu tiên, giới hạn giá,
+  partial và depth còn lại khi IOC quét nhiều mức sau GTC. OMA đối
+  chiếu phí tối thiểu từng fill, reserve và biên tiền ví. RI kiểm
+  restore giữa các cập nhật, trước receipt. Exit cần phân biệt chênh
+  lệch do phí thật với khớp trùng hoặc từ chối sai vì dự phóng phí.
