@@ -93608,3 +93608,16 @@ depth. RI kiểm cold restore. Bản gốc trượt 244/330 ID mới. Source đ�
 7.475 ca, Rust 1.254 cộng 12, Clippy, Ruff và đối chứng native 0.4.5
 đạt. [Cleanup](../.maturin/backtest-execution-audit-r42/aud-100/cleanup.json)
 tăng 705.777.664 byte trống. Sang AUD-101, giữ profile AUD-100.
+
+#### AUD-101 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-101--pass_local_scoped--bàn-giao-vòng-42)
+và [biên nhận](../.maturin/backtest-execution-audit-r42/aud-101/review.json)
+trên `aa502be1819fb392c4d38d38f966607210ee6fe3`, tree
+`cb653399942ed70ec1b1a5164a54fcf4809e9640`. Hai wheel trùng byte,
+cùng ELF, mỗi lượt đạt 7.475 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r42/aud-101/cleanup.json)
+tăng 442.003.456 byte trống. Giữ giới hạn AUD-100. Vòng 43 đề xuất
+kiểm hai GTC cùng hàng đợi, phí và volume từng print khi lệnh đầu
+bị sửa, hủy hoặc từ chối. Chờ duyệt. CI, push và phát hành dừng.
