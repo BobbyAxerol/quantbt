@@ -3860,3 +3860,58 @@ lại cần check mới, có thể trước khi client nhận receipt đầu ti�
   Đề xuất vòng 38 cho GTC tranh depth với IOC ở đúng mốc đến. Đổi thứ
   tự fill, amend, cancel theo clock khả dụng và khôi phục hai phía mốc
   này. Đối soát lại quyền, reserve, phí, shortfall từng bước. Chờ duyệt.
+
+### AUD-92–93 · Vòng 38 · GTC và IOC cùng đến trong pool hedge
+
+Bobby duyệt từ `77f25a4`. Áp dụng [hợp đồng vòng 37](../docs/endpoint.md#L2794),
+[độ trễ](../docs/upgrades/q121-16/NATIVE_MAINTENANCE_LATENCY_ADMISSION.md)
+và [phối hợp](QUANTBT_PARALLEL_OMA_HANDOFF_V1_2_VI.md#5-giao-thức-phối-hợp-ba-nhánh).
+Chỉ dùng lịch lệnh synthetic, event_driven orders, CrossGross linear hai
+trader, IOC maintenance theo phía và GTC reduce-only cùng mã.
+
+| Owner | Ca mới và oracle | Exit |
+|---|---|---|
+| Q121 | GTC chờ, amend/cancel trước, đúng và sau arrival, khớp từng phần | Quyền giảm theo phía, xét lại breach và giá, không sử dụng lệnh tương lai |
+| OMA | Hai trader tranh depth, hoán đổi phía và owner, phí và reserve | Tổng khớp không vượt quote, tiền từng ví và NAV/MM khớp sổ độc lập |
+| RI | Ngắt phiên trước và sau hiệu lực, feedback muộn | Receipt và posting trùng bản chạy liền |
+
+AUD-92 chạy bản gốc, kiểm ca mới và hồi quy chịu ảnh hưởng, Rust nếu đổi.
+AUD-93 xác nhận cả wheel trực tiếp và wheel từ sdist với đúng ELF. Kế thừa
+artifact và bằng chứng khi đầu vào tương ứng trùng hash. Giữ rollback
+AUD-91. Trần tăng thêm 8 và 2 GiB, một primus-build, dự phòng 5 GiB và
+100.000 inode. Chỉ dọn scratch đã kiểm, giữ artifact, log và biên nhận.
+Không thay profile BAR1M hay ACK, không CI, push hoặc phát hành.
+
+#### AUD-92 · Source và native · PASS_LOCAL_SCOPED
+
+- [Ca mới](../tests/q12116/test_hedge_pool_manual_frontier.py) trên
+  [baseline](../.maturin/backtest-execution-audit-r38/aud-92/receipts/baselineFinal.xml)
+  `77f25a4` và ELF AUD-90 có 136/473 ca không đạt, 85 phía Long và 51
+  phía Short. Giữ log thử đầu với ID 81 bị bộ đọc fixture lọc. Lượt
+  chốt dùng 401/481, khai báo risk report theo mark đã ghi nhận cho cả
+  hai nguồn thanh khoản. Chỉ so các ID giống hệt trong lượt chốt.
+- Q121 kiểm lại mandate tại lượt khớp của IOC sau các posting có ưu tiên
+  cao hơn, trên quote và depth. [Đối chứng Short](../.maturin/backtest-execution-audit-r38/aud-92/receipts/edges-native37b.log)
+  tại t24, BUY 1 lot ở 56 với mark 60 và phí 1. GTC đưa NAV 10 lên 13
+  và MM 13,2 xuống 12,6. Bản gốc mua thêm 1 lot, NAV 16. Bản sửa dừng
+  tại 13, báo `MAINTENANCE_MANDATE_CHANGED` và giữ depth còn lại.
+  IOC tự nguyện vẫn có thể đóng khi pool hồi phục.
+- Q121/OMA giữ [giới hạn định giá SELL](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md)
+  và thêm [ngoại lệ hẹp](../docs/endpoint.md#L2807). Hai SELL giảm
+  vị thế theo lot, khác ví cùng mã trong pool hedge, một GTC và một IOC
+  thanh lý có độ trễ. Khi có thiếu hụt IM/MM, xét từng tổ hợp hoàn tất
+  với điều kiện collateral đủ chuẩn không giảm và cả IM/MM không tăng.
+  Giữ guard thiếu tiền gốc và kiểm đầy đủ từng tổ hợp. Tại giá 61, GTC
+  đóng 1 lot, NAV 10 vẫn thiếu 2,6. Với depth 2, IOC dùng lot còn lại,
+  hai ví còn 48 và 42. Khi phí làm tăng thiếu hụt, giữ từ chối.
+- RI đối soát thời điểm hiệu lực 23/24/25, receipt trễ 4, tổng sau amend,
+  giữ/hoàn reserve, lệnh khớp từng phần, số dư native, số lot từng phía,
+  giá vốn, phí, PnL, NAV, IM/MM và cold restore. Trong ca bán 2 lot ở
+  61, phần giữ tiền từ 80 còn 40 sau một lot rồi về 0 khi cancel có hiệu lực.
+- [Source](../.maturin/backtest-execution-audit-r38/aud-92/review.json)
+  đạt 6.234 ca, 473 mới và đủ 5.761 ca AUD-90, 99 module. Rust 1.254
+  cộng 12 đối chứng riêng, Clippy và rollback 0.4.5 đạt. ELF
+  `c126b1e3aaf52f0b14460b25a6cae49f542c27e142c3eb9cb6ee5dcd142b0133`.
+  [Cleanup](../.maturin/backtest-execution-audit-r38/aud-92/cleanup.json)
+  tăng 738.848.768 byte trống và giữ 392 tệp. Chưa mở ngoại lệ cho nhiều
+  GTC, IOC tự nguyện, nhiều mã, lệnh tăng vị thế hoặc PM. Sang AUD-93.

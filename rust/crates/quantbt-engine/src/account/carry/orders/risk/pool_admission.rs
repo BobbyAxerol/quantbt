@@ -24,6 +24,24 @@ pub(super) fn find_pool(snapshot: &RiskSnapshotV1, id: u64) -> FinancialResult<&
     )
 }
 
+// A better sibling sell can cure a deficit. For independent physical
+// closes it adds the same collateral to both snapshots. Require the
+// candidate to preserve collateral and reduce requirements even without
+// clipping shortfalls to zero, so it cannot reopen that deficit.
+pub(super) fn nonworsening_close(old: &RiskMarginPoolV1, new: &RiskMarginPoolV1) -> bool {
+    old.eligible_collateral
+        .zip(new.eligible_collateral)
+        .is_some_and(|(a, b)| b >= a)
+        && old
+            .initial_margin
+            .zip(new.initial_margin)
+            .is_some_and(|(a, b)| b <= a)
+        && old
+            .maintenance_margin
+            .zip(new.maintenance_margin)
+            .is_some_and(|(a, b)| b <= a)
+}
+
 pub(super) fn check_pool_transition(
     before: &RiskSnapshotV1,
     after: &RiskSnapshotV1,

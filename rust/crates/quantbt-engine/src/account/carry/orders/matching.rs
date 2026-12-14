@@ -156,6 +156,10 @@ impl CarrySessionV1 {
             {
                 continue;
             }
+            if self.pooled_mandate_changed(&order, event.available_at)? {
+                self.terminate_order(event, order.place.order_id, "MAINTENANCE_MANDATE_CHANGED")?;
+                continue;
+            }
             if !opportunity.is_fresh_at(event.available_at)
                 || (order.place.post_only
                     && opportunity.opportunity.role == OrderLiquidityRoleV1::Taker)

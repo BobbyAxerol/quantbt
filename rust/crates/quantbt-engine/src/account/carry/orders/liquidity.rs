@@ -234,8 +234,13 @@ impl CarrySessionV1 {
             if order.place.symbol != symbol {
                 continue;
             }
+            let changed = self.pooled_mandate_changed(&order, event.available_at)?;
             let state = self.order_execution.as_mut().expect("orders");
             let arrival = state.liquidity_arrivals.remove(&order.place.order_id);
+            if changed {
+                self.terminate_order(event, order.place.order_id, "MAINTENANCE_MANDATE_CHANGED")?;
+                continue;
+            }
             let bar = state
                 .liquidity
                 .as_ref()

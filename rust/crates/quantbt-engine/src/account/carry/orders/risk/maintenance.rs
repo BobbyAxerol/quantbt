@@ -405,6 +405,55 @@ impl CarrySessionV1 {
         )
     }
 
+    // Only an authored, dispatched side mandate has this authority. An
+    // ordinary manual IOC on the same side remains an independent order.
+    pub(super) fn pooled_side_mandate(
+        &self,
+        order: &NativeOrderV1,
+    ) -> Option<&OrderMaintenanceCheckV1> {
+        let orders = self.order_execution.as_ref()?;
+        if !order.place.reduce_only
+            || order.place.tif != OrderTimeInForceV1::Ioc
+            || orders.profile.submit_latency_ns == 0
+            || self.account.plan.accounts.len() != 2
+            || self.hedge_order_sides().is_none()
+        {
+            return None;
+        }
+        // Bind the originating placement, never the last edit command.
+        self.economic.values().find_map(|source| {
+            let CarryActionV1::Order(OrderActionV1::MaintenanceCheckBySide { authority, .. }) =
+                &source.action
+            else {
+                return None;
+            };
+            if authority.order_id != order.place.order_id {
+                return None;
+            }
+            let sent = orders.commands.get(&authority.command_id)?;
+            (source.available_at == sent.requested_at
+                && matches!(&sent.command.kind, OrderCommandKindV1::Place(place)
+                    if place.order_id == authority.order_id))
+            .then_some(authority)
+        })
+    }
+
+    // A resting order may restore the pool in the execution microstep
+    // after the exchange has accepted this IOC. Re-read committed books
+    // before allocating even one lot, without changing the dispatched cap.
+    pub(in crate::account::carry::orders) fn pooled_mandate_changed(
+        &self,
+        order: &NativeOrderV1,
+        at: i64,
+    ) -> FinancialResult<bool> {
+        let Some(authority) = self.pooled_side_mandate(order) else {
+            return Ok(false);
+        };
+        let side = self.hedge_order_side(authority.order_id)?;
+        let actual = self.maintenance_place(authority, side, at, None, false)?;
+        Ok(actual.as_ref() != Some(&order.place))
+    }
+
     pub(in crate::account::carry::orders) fn maintenance_arrival_refusal(
         &self,
         event: &CarryEventV1,

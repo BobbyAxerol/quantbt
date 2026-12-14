@@ -2808,6 +2808,29 @@ can be refused if fees make the pooled maintenance shortfall worse. For
 example, paying 1 to release 0.60 of maintenance at the mark would increase
 an existing shortfall by 0.40.
 
+For two traders competing on one symbol, a GTC reduction can fill after
+the IOC is accepted but before its turn to match. The engine checks the
+mandate again against committed positions and collateral at that turn.
+If the pool has recovered, the IOC ends with `MAINTENANCE_MANDATE_CHANGED`.
+Only actual fills consume depth and incur fill fees. A voluntary IOC
+does not inherit that cancellation rule. Cancel and amend change the
+working order at their effective clock. An amendment specifies the new
+total, including lots already filled.
+
+For example, at NAV 10 and maintenance 13.20, one lot closed four ticks
+better than mark with a fee of 1 brings NAV to 13 and maintenance to
+12.60. A forced close must stop even if two lots of depth remain. With
+one tick of improvement NAV stays at 10 and the IOC may consume residual
+depth within its original authority.
+
+The pending SELL price guard has a narrow exception for two independent
+fixed-lot reduce-only sales, one GTC and one authorized delayed IOC on
+the same symbol in different wallets. In each deficient pool projection,
+the close must preserve or improve eligible collateral without increasing
+IM or MM. Native cash checks and all completion subsets still apply.
+Other repriced pending sales remain subject to the deficit-free guard.
+See the [quote and depth cases](../tests/q12116/test_hedge_pool_manual_frontier.py).
+
 BAR1M models its own linked detection and arrival clocks. Separate authored
 business responses and portfolio stress are outside this delayed hedge
 profile. See the [single-account cases](../tests/q12116/test_delayed_physical_maintenance.py)

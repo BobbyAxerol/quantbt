@@ -310,8 +310,16 @@ impl CarrySessionV1 {
                     });
                 if let Some(id) = pool {
                     let pooled = pool_admission::find_pool(before, id)?;
-                    deficit |= pooled.initial_shortfall != Some(0.0)
+                    let margin_deficit = pooled.initial_shortfall != Some(0.0)
                         || pooled.maintenance_shortfall != Some(0.0);
+                    deficit |= margin_deficit
+                        && !(request.commitments.len() == 2
+                            && reductions.len() == 2
+                            && self.independent_pool_closes(candidate)
+                            && pool_admission::nonworsening_close(
+                                pooled,
+                                pool_admission::find_pool(after, id)?,
+                            ));
                 }
                 // A better pending price can remove a pre-existing deficit,
                 // changing whether the transition predicate admits a candidate.
@@ -327,6 +335,38 @@ impl CarrySessionV1 {
         }
         Ok(())
     }
+
+    // Exactly one other wallet with a fixed-lot GTC against a delayed
+    // liquidation. Keep every completion mask and every physical cash check.
+    fn independent_pool_closes(&self, candidate: &NativeOrderV1) -> bool {
+        let Some(state) = &self.order_execution else {
+            return false;
+        };
+        let mut others = state
+            .indexes
+            .active_priority_iter()
+            .filter_map(|h| state.orders.get(h))
+            .filter(|p| p.place.order_id != candidate.place.order_id);
+        let Some(other) = others.next() else {
+            return false;
+        };
+        if others.next().is_some()
+            || candidate.place.account == other.place.account
+            || candidate.place.symbol != other.place.symbol
+            || ![candidate, other].iter().all(|p| {
+                p.place.reduce_only
+                    && p.place.side == -1
+                    && matches!(p.place.demand, OrderDemandV1::Lots(_))
+            })
+        {
+            return false;
+        }
+        (other.place.tif == OrderTimeInForceV1::Gtc
+            && self.pooled_side_mandate(candidate).is_some())
+            || (candidate.place.tif == OrderTimeInForceV1::Gtc
+                && self.pooled_side_mandate(other).is_some())
+    }
+
     fn pending_order_risk(
         &self,
         request: &mut RiskRequestV1,

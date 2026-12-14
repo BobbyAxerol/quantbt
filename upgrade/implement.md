@@ -93454,3 +93454,24 @@ cùng ELF, đạt 5.761 ca mỗi vai trò và đối chứng native 0.4.5 riêng
 tăng 435.970.048 byte trống. Giữ giới hạn AUD-90. Đề xuất vòng 38
 kiểm GTC của trader thứ hai tranh depth tại lúc IOC đến, amend/cancel,
 quyền giảm và khôi phục, Q121/OMA/RI. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-92–93 · Vòng 38 · GTC và IOC cùng đến trong pool hedge
+
+Duyệt trên `77f25a4` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9293--vòng-38--gtc-và-ioc-cùng-đến-trong-pool-hedge).
+[Kiểm giao](../.maturin/backtest-execution-audit-r38/aud-92/receipts/overlap.txt)
+với Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu. Q121 giữ
+quyền thanh lý và thứ tự khớp, OMA kiểm phí, reserve và depth, RI kiểm
+receipt và cold restore. Chạy baseline, source, hồi quy và hai vai trò
+installed. Cleanup 8/2 GiB, chỉ scratch. Không chạy CI hoặc phát hành.
+
+#### AUD-92 · PASS_LOCAL_SCOPED
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-92--source-và-native--pass_local_scoped)
+và [kết quả](../.maturin/backtest-execution-audit-r38/aud-92/review.json).
+136/473 ca mới không đạt trên bản gốc. Q121 kiểm lại quyền ngay trước
+khớp khi GTC đã làm pool hồi phục. OMA kiểm từng tổ hợp hoàn tất của
+cặp SELL giảm vị thế độc lập, ghi đúng reserve và phí. RI đối soát
+receipt và cold restore. 6.234 ca source đạt trên 99 module, Rust 1.254
++ 12, Clippy và rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r38/aud-92/cleanup.json)
+tăng 738.848.768 byte trống. Chuyển AUD-93. Giữ giới hạn hai trader,
+một GTC và một IOC thanh lý cùng mã. Chưa chạy CI.
