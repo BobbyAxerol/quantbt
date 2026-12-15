@@ -93851,3 +93851,16 @@ sai 133/350 ca trên bản cũ, đạt 350/350 sau sửa. [Source](../.maturin/b
 [Cleanup](../.maturin/backtest-execution-audit-r49/aud-114/cleanup.json)
 tăng 706.932.736 byte trống. Giữ giới hạn về repricing, correction
 và bằng chứng venue. AUD-115 kiểm cài mới trên đúng commit. CI dừng.
+
+#### AUD-115 · PASS_LOCAL_SCOPED · Bàn giao vòng 49
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-115--pass_local_scoped--bàn-giao-vòng-49)
+và [biên nhận](../.maturin/backtest-execution-audit-r49/aud-115/review.json)
+trên `d156b023179850cc2920ab6eb3cdc6705e1d22df`, tree
+`8a95e3983979c3ee3cf25c5d185f9500e100248b`. Hai wheel trùng byte,
+cùng ELF AUD-114, mỗi bản đạt 10.423 ca và đối chứng 0.4.5 riêng.
+Trace khớp, gọi 24 method, 899 tệp khớp source. Giữ giới hạn AUD-114.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-115/cleanup.json)
+tăng 443.453.440 byte trống. Đề xuất vòng 50 kiểm quyền bán và FIFO
+sau hoàn reserve không có fill mới trên các mã dùng chung ví, qua
+amend, cancel, expiry và restore. Chờ duyệt. CI và phát hành dừng.

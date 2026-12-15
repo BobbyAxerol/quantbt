@@ -4836,3 +4836,25 @@ hồi quy bổ sung. Đối chứng native 0.4.5 chạy riêng đạt 1/1. Rust
 tăng 706.932.736 byte trống, bảo toàn 407 tệp. Phạm vi là sổ native
 và hàng chờ mô phỏng. Chưa chứng nhận thứ hạng thật tại sàn, phí
 theo tài khoản thật hoặc mọi tổ hợp correction. Chuyển AUD-115.
+
+#### AUD-115 · PASS_LOCAL_SCOPED · Bàn giao vòng 49
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r49/aud-115/review.json)
+trên `d156b023179850cc2920ab6eb3cdc6705e1d22df`, tree
+`8a95e3983979c3ee3cf25c5d185f9500e100248b`. Wheel trực tiếp và
+wheel dựng từ sdist giống từng byte, SHA-256
+`ba3d17a1a0f90b51d068b3635ff9c29090659d60018bf3401679238e66f65d37`.
+Mỗi bản dùng ELF AUD-114 và đạt 10.423 ca, gồm 350 ca mới. ID khớp
+source, trace hai vai trò giống nhau, đối chứng 0.4.5 riêng đạt cả
+hai. [RECORD](../.maturin/backtest-execution-audit-r49/aud-115/receipts/installed-records.json)
+khớp 903 mục core và 5 native. 899 tệp package khớp source. Có 24
+method được gọi trong 51 method công bố. Giữ giới hạn AUD-114.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-115/cleanup.json)
+tăng 443.453.440 byte trống, giữ 75 tệp. Cần cài mới khi chạy lại.
+Chỉ nghiệm thu local. CI, push và phát hành dừng.
+
+Đề xuất vòng 50 kiểm quyền bán đổi khi hủy, giảm lượng hoặc hết hạn
+một lệnh khác giữ cùng ví, không có fill mới. Đối chiếu một và hai
+mã, partial trước khi hoàn reserve, amend bị từ chối, print đã được
+xếp trước và sau khi hoàn, FIFO và cold restore. Q121 giữ sổ và
+queue, OMA kiểm quyền chi, RI đối soát clock nhận. Chờ Bobby duyệt.
