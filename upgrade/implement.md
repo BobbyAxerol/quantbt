@@ -93816,3 +93816,16 @@ ca, sau sửa đạt 316/316. 480 seed độc lập, ba checkpoint cũ và
 đối chứng native 0.4.5 đạt. Tính lại lệnh bị ảnh hưởng từ trước
 partial đầu. [Cleanup](../.maturin/backtest-execution-audit-r48/aud-112/cleanup.json)
 tăng 708.218.880 byte trống. Sang AUD-113. CI và phát hành dừng.
+
+#### AUD-113 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-113--pass_local_scoped--bàn-giao-vòng-48)
+và [biên nhận](../.maturin/backtest-execution-audit-r48/aud-113/review.json)
+trên `a8c3aa63c4cc2e3bb9c53352c0f8997fc0715911`, tree
+`03d75ff609c657702e32d815f42409ab53b3407f`. Hai wheel trùng byte,
+cùng ELF AUD-112. Mỗi bản đạt 10.005 ID và đối chứng riêng native
+0.4.5. Trace khớp, 899 tệp khớp source, thực gọi 24 method.
+[Cleanup](../.maturin/backtest-execution-audit-r48/aud-113/cleanup.json)
+tăng 446.103.552 byte trống. Giữ phạm vi AUD-112. Đề xuất vòng 49
+kiểm phí base, tài sản thứ ba và quyền bán lại lượng ròng qua
+partial, chuyển bậc phí và restore. Chờ duyệt. CI và phát hành dừng.

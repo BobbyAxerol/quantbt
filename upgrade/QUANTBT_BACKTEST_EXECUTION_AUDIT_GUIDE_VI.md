@@ -4761,3 +4761,25 @@ CI, push và phát hành dừng.
   [Cleanup](../.maturin/backtest-execution-audit-r48/aud-112/cleanup.json)
   tăng 708.218.880 byte trống. Chưa suy rộng sang phí bằng tài sản
   khác, thay quy tắc sàn trong phiên hoặc parity venue. Sang AUD-113.
+
+#### AUD-113 · PASS_LOCAL_SCOPED · Bàn giao vòng 48
+
+[Biên nhận installed](../.maturin/backtest-execution-audit-r48/aud-113/review.json)
+trên `a8c3aa63c4cc2e3bb9c53352c0f8997fc0715911`, tree
+`03d75ff609c657702e32d815f42409ab53b3407f`. Wheel trực tiếp và
+wheel dựng từ sdist trùng SHA-256
+`78fb1f4e335f7ae7f5f0ab43a58cda91fa3c4a22a21a830af3af8da3c55d2b7e`
+và dùng cùng ELF AUD-112. Mỗi bản đạt 10.005 ID gồm 316 mới và 9.689
+hồi quy. Trace gọi method khớp từng ca. [Kiểm RECORD](../.maturin/backtest-execution-audit-r48/aud-113/receipts/installed-records.json)
+đạt 903 mục core và 5 native mỗi vai trò, 899 tệp package khớp
+source. Thực gọi 24 trong 51 method công bố. Đối chứng native 0.4.5
+đạt riêng trên cả hai bản. Giữ giới hạn và rollback AUD-112.
+[Cleanup](../.maturin/backtest-execution-audit-r48/aud-113/cleanup.json)
+tăng 446.103.552 byte trống, giữ log và artifact. Cài mới khi chạy lại.
+CI, push và phát hành dừng.
+
+Đề xuất vòng 49 kiểm lệnh mua bị trừ phí bằng base và tài sản thứ ba,
+số dư ròng có thể bán lại, mức phí tối thiểu, rebate và chuyển bậc
+phí giữa hai lần khớp. Q121 so posting và restore, OMA kiểm reserve
+và sell reduce-only, RI so receipt với tài sản thực nhận. Giữ từ
+chối tường minh với profile không hỗ trợ. Chờ Bobby duyệt.
