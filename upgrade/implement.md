@@ -93656,3 +93656,24 @@ Trace 24 method, 899 tệp package khớp source.
 tăng 439.455.744 byte trống. Giữ giới hạn AUD-102. Đề xuất vòng 44
 kiểm mất đồng bộ depth, nhận lại snapshot, giao dịch trùng và quyền
 khớp của lệnh đang chờ qua restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-104–105 · Vòng 44 · Hàng đợi sau mất đồng bộ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-104105--vòng-44--hàng-đợi-sau-mất-đồng-bộ)
+từ `5f9e5e6`. [Kiểm giao](../.maturin/backtest-execution-audit-r44/aud-104/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt FIFO,
+gap, reset và retry, OMA đối chiếu quyền sử dụng tiền, RI kiểm restore.
+Baseline, source, Rust, hai bản cài, rollback và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+#### AUD-104 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-104--pass_local_scoped--giao-dịch-đến-muộn-qua-reset)
+và [nghiệm thu](../.maturin/backtest-execution-audit-r44/aud-104/review.json).
+Q121 chặn trade có trước ước lượng mới và trước lệnh chờ. OMA kiểm
+hai ví hedge, spot, phí và reserve. RI kiểm restore cả token chờ.
+Bản cũ trượt 61/286 biến thể mới. Source đạt 8.072 ID, Rust 1.257
+cộng 12, Clippy, Ruff và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r44/aud-104/cleanup.json)
+tăng 707.239.936 byte trống. Sang AUD-105. Giữ giới hạn của mô hình
+queue và yêu cầu replay trong guide. CI, push và phát hành dừng.

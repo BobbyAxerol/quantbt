@@ -4389,3 +4389,65 @@ trùng byte, cùng ELF.
   trong đoạn mất đồng bộ. RI khôi phục trước và sau snapshot. Exit
   cần khớp từng fill, phí, reserve và cash với oracle theo từng ví,
   kể cả khi hai phiên dữ liệu dùng chung timestamp.
+
+### AUD-104–105 · Vòng 44 · Hàng đợi sau mất đồng bộ
+
+Bobby duyệt [phạm vi AUD-103](#aud-103--pass_local_scoped--bàn-giao-vòng-43)
+từ `5f9e5e6`. Q121 đối chiếu [quy tắc reset](../docs/upgrades/q121-09/liquidity_replenishment_contract.md)
+và [FIFO](../docs/upgrades/q121-09/queue_latency_limits.md) khi gián đoạn
+sau partial, snapshot mới, retry, trade đến muộn và cutoff cùng clock.
+OMA kiểm tiền, phí và reserve khi amend hoặc cancel trong gap. RI kiểm
+cold restore hai phía snapshot. Dùng depth tổng hợp, không đổi profile.
+
+AUD-104 kiểm bản gốc, sửa sai lệch và kiểm source, Rust. AUD-105 kiểm
+hai bản cài cùng ELF. Exit cần đối chiếu lot, quyền ưu tiên, phí, tiền
+từng ví, rollback và cleanup. Một primus-build tối đa 3 CPU, RAM 8 GiB,
+đĩa tăng 8/2 GiB, giữ 5 GiB và 100.000 inode, chỉ thu hồi scratch
+đã kiểm kê. CI, push và phát hành dừng.
+
+#### AUD-104 · PASS_LOCAL_SCOPED · Giao dịch đến muộn qua reset
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r44/aud-104/review.json)
+từ `5f9e5e68b90d0e7c3f34da361cd3fc92413445a2`, tree
+`28680673a5a726c1e7d7805af3e259653082c36b`, ELF AUD-102.
+Bản cũ trượt [56/274 ca hai ví](../.maturin/backtest-execution-audit-r44/aud-104/receipts/baseline1.xml)
+và [5/12 ca spot](../.maturin/backtest-execution-audit-r44/aud-104/receipts/baselineSpot.xml).
+Cùng một lỗi dùng thời điểm khả dụng để xác định mọi quyền khớp.
+
+- Q121. [Probe](../.maturin/backtest-execution-audit-r44/aud-104/receipts/probe-native43.log)
+  sau một partial tại t24, mất chuỗi t25, snapshot t27 có hai lot
+  ngoài đứng trước. Một giao dịch mua bốn lot xảy ra t24 nhưng gắn
+  epoch mới và đến t28 đã khớp sai mỗi ví một lot tại 61. Ngay cả
+  một lot cũ cũng làm giảm sai lượng đứng trước. [Dispatch](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity.rs)
+  chuyển cả hai clock vào [queue](../rust/crates/quantbt-engine/src/orders/liquidity_v1/queue/qualified.rs).
+  Giới hạn ưu tiên trên token hiện có chỉ cho phép các lệnh đã xếp
+  khi giao dịch xảy ra. Trước lúc reset khả dụng, không cấp lot
+  và không trừ lượng đứng trước của ước lượng mới. Giao dịch hợp lệ
+  ba lot ở t29 phải trừ hai lot rồi cấp đúng một lot cho lệnh đầu.
+  Thứ tự nguồn vẫn chi phối sự kiện cùng clock. Giữ clock thực thi,
+  receipt và định dạng checkpoint.
+- OMA. [Hai ví hedge](../tests/q12116/test_hedge_pool_queue_resync.py)
+  giữ 39,25 và 120 qua gap. Hủy hoặc giảm về lượng đã khớp giải
+  phóng 39,25 khi có hiệu lực. Đổi giá 61 lên 62 giữ 39. Kiểm đảo
+  ví, funding, phí, vị thế, NAV, MM, snapshot thiếu giá, retry
+  snapshot, retry giao dịch, trùng trade ID và mất chuỗi lần hai.
+  [Spot](../tests/liquidity_q12109/test_queue_trade_cutoff.py)
+  kiểm hai lệnh mua. Giao dịch bán sáu lot t7 đến t10 sau snapshot
+  t6 chỉ khớp lệnh cũ, không cấp hai lot cho lệnh vừa đến t8.
+- RI. Cold restore quanh t24–31 tùy ca, so từng báo cáo, pool, phí,
+  tiền và vị thế. [Hai ca Rust](../rust/crates/quantbt-engine/src/orders/liquidity_v1/tests/qualified_oracles.rs)
+  kiểm token chờ qua codec, giới hạn thứ tự và lượng ngoài sau reset.
+  [Source](../.maturin/backtest-execution-audit-r44/aud-104/receipts/final.xml)
+  đạt 8.072 ID trong 106 module gồm 286 mới và 7.786 hồi quy, 127
+  cảnh báo. Chỉ xuống dòng import spot sau lượt source, AST trùng,
+  chạy lại 12 ca trên hai phiên bản giữ nguyên kết quả. Đối chứng
+  native 0.4.5 riêng đạt. Rust 1.257 cộng 12 riêng, Ruff và Clippy
+  đạt. Manifest native còn cảnh báo kế thừa lints.
+- [Cleanup](../.maturin/backtest-execution-audit-r44/aud-104/cleanup.json)
+  tăng 707.239.936 byte trống, giữ 404 tệp. Sang AUD-105 với ELF
+  `1ffd6ad429e286ff7ab70fee8221e866b83e38c815444e92c20bcce71be92cce`.
+  [Cách replay](../docs/upgrades/q121-09/queue_latency_limits.md#delayed-trades-after-a-depth-gap)
+  cần giữ clock và identity nguồn. Ước lượng mới bắt đầu khi snapshot
+  khả dụng, có thể bỏ qua giao dịch trong thời gian chờ snapshot.
+  Muốn tái hiện bản cũ dùng cặp AUD-103. Muốn tính lại phải replay
+  từ trước quan sát sai. Chưa xác nhận thứ tự thật tại sàn.

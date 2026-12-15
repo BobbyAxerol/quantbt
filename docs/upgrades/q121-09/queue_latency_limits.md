@@ -92,3 +92,35 @@ eligible print. This refresh updates queue eligibility. Cash holds and
 actual fee postings still follow the financial lifecycle of each order.
 Re-run the original input tape when comparing old results across a fee
 threshold. A saved historical fill ledger preserves the original fills.
+
+## Delayed trades after a depth gap
+
+On the native order route, use the trade time for `economic_at`, the
+time the exchange simulation can use the message for `available_at`,
+and the client receipt clock for `received_at`. Keep the original
+epoch, sequence, trade ID and payload on retry. A sequence break
+blocks matching on that symbol. Recovery requires an explicit reset
+in a newer epoch. Orders, their remaining quantities and holds survive
+the gap unless an effective command or another lifecycle event changes
+them. An omitted price needs a new observed level before it can queue.
+
+A reset retains relative priority for supported prices and estimates
+external size again when the snapshot becomes available. Suppose the
+snapshot at 27 shows two external lots ahead of two sellers. A trade
+from 24 delivered at 28 cannot consume any of this new queue, even
+if the input labels it with the new epoch. A subsequent three-lot
+trade at 29 removes two external lots and grants the first seller one.
+A trade at 27 delivered at 28 can participate if it follows the reset
+in source order. At a common timestamp the existing priority cutoff
+still excludes arrivals after qualification. A delayed trade can fill
+an older order while leaving a younger order untouched.
+
+The model uses queue availability as the earliest eligible time,
+including when a snapshot itself arrives late. Keep the source trade
+clock intact when adapting a feed. Replaying a historical trade with
+a fabricated current time or a new identity can create false fills.
+Re-run affected tapes from before the first suspect observation.
+A checkpoint with fills already committed preserves those fills.
+See the [two-wallet tests](../../../tests/q12116/test_hedge_pool_queue_resync.py).
+The [spot bid cases](../../../tests/liquidity_q12109/test_queue_trade_cutoff.py)
+also cover a delayed sell that can reach only the older of two bids.

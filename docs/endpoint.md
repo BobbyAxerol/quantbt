@@ -2906,6 +2906,14 @@ inversion. An increase effective on the print loses its old slot and
 cannot use that already qualified print. Replay affected tapes from
 before the level appeared. See the [shared print tests](../tests/q12116/test_hedge_pool_shared_print.py).
 
+After a depth gap, keep the live orders and their holds. Supply an
+explicit reset snapshot in a new epoch. A delayed trade whose
+`economic_at` precedes the new queue estimate cannot consume even one
+lot ahead of your orders. Within a price level, only orders already
+queued when the trade occurred may participate. Execution still waits
+for `available_at`, and a cancellation effective by execution can
+remove a previously eligible order. See [recovery examples](upgrades/q121-09/queue_latency_limits.md#delayed-trades-after-a-depth-gap).
+
 A size decrease keeps priority. Increasing the total or changing the
 price gives the amendment new priority at its effective time. At mark
 60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each

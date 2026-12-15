@@ -98,7 +98,7 @@ impl CarrySessionV1 {
         let print = if applied == LiquidityApplyV1::Applied
             && matches!(row.kind, LiquidityEventKindV1::Trade { .. })
         {
-            Some(queue.qualify_trade(&book, row, event.available_at)?)
+            Some(queue.qualify_trade_at(&book, row, event.economic_at, event.available_at)?)
         } else {
             None
         };

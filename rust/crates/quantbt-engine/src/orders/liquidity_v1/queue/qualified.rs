@@ -110,6 +110,49 @@ impl QueueStateV1 {
         })
     }
 
+    /// A delayed observation can only reach the FIFO prefix that already
+    /// existed when the trade happened. Preserve the observation clock for
+    /// source validation and execution. The fence travels with the token.
+    pub(crate) fn qualify_trade_at(
+        &self,
+        book: &LiquidityStateV1,
+        event: &LiquidityBookEventV1,
+        economic_at: i64,
+        available_at: i64,
+    ) -> FinancialResult<QualifiedQueueTradeV1> {
+        if economic_at > available_at {
+            return invalid("queue trade precedes economic time");
+        }
+        let mut token = self.qualify_trade(book, event, available_at)?;
+        if economic_at == available_at {
+            return Ok(token);
+        }
+        // A reset keeps own priority but replaces the external estimate.
+        // Even a small old print must not advance this new queue.
+        if self
+            .resets
+            .get(&(event.symbol, event.epoch))
+            .is_some_and(|(at, _)| economic_at < *at)
+        {
+            token.priority_cutoff = 0;
+        } else if let Some(group) =
+            self.groups
+                .get(&(event.symbol, -token.fact.side, token.fact.price))
+        {
+            for entry in group {
+                if let Segment::Own {
+                    priority, known_at, ..
+                } = entry
+                    && *known_at > economic_at
+                {
+                    token.priority_cutoff = *priority;
+                    break;
+                }
+            }
+        }
+        Ok(token)
+    }
+
     /// Later source updates in the same valid epoch do not revoke an earlier
     /// qualification. The execution clock, not the source clock, governs cancel
     /// and rejected-grant re-preview while this cursor is active.
