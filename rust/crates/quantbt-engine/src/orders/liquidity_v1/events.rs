@@ -36,16 +36,35 @@ impl LiquidityStateV1 {
         event: &LiquidityBookEventV1,
         known_at: i64,
     ) -> FinancialResult<LiquidityApplyV1> {
-        self.apply_event(event, known_at, Self::apply_new)
+        self.apply_observed(event, known_at, known_at)
+    }
+
+    /// Source time ages each price. Availability still controls when the
+    /// source chain can advance and the book can be queried or matched.
+    pub(crate) fn apply_observed(
+        &mut self,
+        event: &LiquidityBookEventV1,
+        observed_at: i64,
+        available_at: i64,
+    ) -> FinancialResult<LiquidityApplyV1> {
+        if observed_at > available_at {
+            return invalid("liquidity available before its observation");
+        }
+        self.apply_event(event, available_at, |next, row, at| {
+            next.apply_new(row, at, observed_at)
+        })
     }
 
     pub(crate) fn receive(
         &mut self,
         event: &LiquidityBookEventV1,
+        observed_at: i64,
         available_at: i64,
     ) -> FinancialResult<()> {
         if !matches!(event.kind, LiquidityEventKindV1::MarketHalt) {
-            return self.apply(event, available_at).map(|_| ());
+            return self
+                .apply_observed(event, observed_at, available_at)
+                .map(|_| ());
         }
         // The exchange already validated the source frontier. A late status
         // message cannot undo an explicit reset already received by the client.
@@ -295,6 +314,7 @@ impl LiquidityStateV1 {
         &mut self,
         event: &LiquidityBookEventV1,
         known_at: i64,
+        observed_at: i64,
     ) -> FinancialResult<LiquidityApplyV1> {
         increment(
             &mut self.counters.levels_visited,
@@ -363,6 +383,7 @@ impl LiquidityStateV1 {
                     value.displayed = 0;
                     value.consumed = 0;
                     value.known_at = known_at;
+                    value.observed_at = observed_at;
                 }
                 for level in &event.levels {
                     let key = (level.side, level.price_ticks);
@@ -375,6 +396,7 @@ impl LiquidityStateV1 {
                             displayed: level.lots,
                             consumed,
                             known_at,
+                            observed_at,
                         },
                     );
                 }
@@ -391,6 +413,7 @@ impl LiquidityStateV1 {
                             displayed: 0,
                             consumed: 0,
                             known_at,
+                            observed_at,
                         });
                     let displayed = if matches!(event.kind, LiquidityEventKindV1::Delta) {
                         value
@@ -406,6 +429,7 @@ impl LiquidityStateV1 {
                     value.displayed = displayed;
                     value.consumed = value.consumed.min(displayed);
                     value.known_at = known_at;
+                    value.observed_at = observed_at;
                 }
             }
             LiquidityEventKindV1::Trade {

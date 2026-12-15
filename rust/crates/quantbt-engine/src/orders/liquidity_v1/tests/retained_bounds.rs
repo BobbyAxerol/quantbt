@@ -65,6 +65,7 @@ fn retained_zero_tombstones_count_toward_level_capacity_and_cannot_be_pruned_to_
                 displayed: 0,
                 consumed: 0,
                 known_at: 100,
+                observed_at: 100,
             },
         );
     }

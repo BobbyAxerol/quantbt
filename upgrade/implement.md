@@ -93690,3 +93690,24 @@ Trace 24 method, 899 tệp package khớp source.
 tăng 444.706.816 byte trống. Giữ giới hạn AUD-104. Đề xuất vòng 45
 kiểm tuổi từng mức giá và quyền dùng depth sát hạn cho IOC, FOK,
 post-only và thanh lý. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-106–107 · Vòng 45 · Tuổi từng mức giá
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-106107--vòng-45--tuổi-từng-mức-giá)
+từ `4fb8828`. [Kiểm giao](../.maturin/backtest-execution-audit-r45/aud-106/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm hạn
+từng giá, OMA kiểm IOC, FOK, post-only, thanh lý, phí và reserve,
+RI kiểm restore sát hạn. Baseline, source, Rust, hai bản cài,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-106 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-106--pass_local_scoped--hạn-của-từng-mức-giá)
+và [biên nhận](../.maturin/backtest-execution-audit-r45/aud-106/review.json).
+Q121 tính hạn từng mức từ lúc quan sát. OMA kiểm IOC, FOK,
+post-only, reset và thanh lý trên hai ví. RI giữ giờ khả dụng
+và khôi phục clock theo nguồn. Bản cũ trượt 92/345 ca mới.
+Source đạt 8.417 ID, Rust 1.259 cộng 12, Clippy, Ruff và phép
+thử riêng native 0.4.5 đạt. Giữ giới hạn và hướng replay trong guide.
+[Cleanup](../.maturin/backtest-execution-audit-r45/aud-106/cleanup.json)
+tăng 741.793.792 byte trống. Sang AUD-107. CI, push và phát hành dừng.

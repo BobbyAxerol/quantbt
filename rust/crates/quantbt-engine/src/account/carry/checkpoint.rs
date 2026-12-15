@@ -249,6 +249,20 @@ impl CarrySessionV1 {
         restored.restore_bar_publication()?;
         if let Some(order) = &mut restored.order_execution {
             order.rotate_durable_liquidity_authority()?;
+            for book in [&mut order.liquidity, &mut order.received_liquidity]
+                .into_iter()
+                .flatten()
+            {
+                use crate::orders::execution_v1::OrderActionV1;
+                book.rebind_level_clocks(restored.economic.values().filter_map(|source| {
+                    match &source.action {
+                        CarryActionV1::Order(OrderActionV1::Liquidity(row)) => {
+                            Some((row, source.economic_at, source.available_at))
+                        }
+                        _ => None,
+                    }
+                }))?;
+            }
         }
         if let Some(history) = &mut restored.observations {
             history.rebind_checkpoint_cache(restored.account.owner);

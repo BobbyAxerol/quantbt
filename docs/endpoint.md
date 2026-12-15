@@ -2906,6 +2906,12 @@ inversion. An increase effective on the print loses its old slot and
 cannot use that already qualified print. Replay affected tapes from
 before the level appeared. See the [shared print tests](../tests/q12116/test_hedge_pool_shared_print.py).
 
+For native depth, measure each price's age from its own `economic_at`.
+A bid observed at 20 and available at 23 with `maximum_age_ns=3` is
+eligible at 23 and expires at 24. A new ask or trade cannot renew
+that bid. This also applies to the depth used for liquidation.
+[Order examples and replay guidance](upgrades/q121-09/usage.md#depth-age).
+
 After a depth gap, keep the live orders and their holds. Supply an
 explicit reset snapshot in a new epoch. A delayed trade whose
 `economic_at` precedes the new queue estimate cannot consume even one

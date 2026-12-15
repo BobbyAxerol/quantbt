@@ -65,7 +65,7 @@ impl CarrySessionV1 {
             .liquidity
             .clone()
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
-        let applied = book.apply(row, event.available_at)?;
+        let applied = book.apply_observed(row, event.economic_at, event.available_at)?;
         if applied == LiquidityApplyV1::Applied {
             DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol])
                 .validate_source(row)?;
@@ -77,7 +77,13 @@ impl CarrySessionV1 {
         if applied == LiquidityApplyV1::Applied
             && matches!(row.kind, LiquidityEventKindV1::Snapshot { reset: true })
         {
-            let estimates = row.levels.clone();
+            // A delayed reset may restore continuity without proving any
+            // executable size. Do not seed a queue from an expired estimate.
+            let estimates = if book.fresh(event.economic_at, event.available_at)? {
+                row.levels.as_slice()
+            } else {
+                &[]
+            };
             // A reset may not manufacture zero ahead at a truncated/unknown
             // working price. Such orders remain invalid until supported.
             for order in queue
@@ -93,7 +99,7 @@ impl CarrySessionV1 {
                     queue.cancel(order.order_id, event.available_at)?;
                 }
             }
-            queue.reset_symbol(row.symbol, row.epoch, &estimates, event.available_at)?;
+            queue.reset_symbol(row.symbol, row.epoch, estimates, event.available_at)?;
         }
         let print = if applied == LiquidityApplyV1::Applied
             && matches!(row.kind, LiquidityEventKindV1::Trade { .. })
@@ -186,7 +192,7 @@ impl CarrySessionV1 {
             .received_liquidity
             .as_mut()
             .expect("book projection")
-            .receive(row, source.available_at)
+            .receive(row, source.economic_at, source.available_at)
     }
 
     pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {

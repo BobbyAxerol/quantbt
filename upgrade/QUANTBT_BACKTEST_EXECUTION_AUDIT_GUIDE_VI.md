@@ -4479,3 +4479,56 @@ trùng byte, cùng ELF.
   nhiều mức có thời hạn khác nhau, RI kiểm restore sát hạn. Exit
   cần đối chiếu giá, lượng, quyền dùng depth, phí và tiền giữ tại
   ba mốc trước, đúng và sau hạn, theo profile đã khai báo.
+
+### AUD-106–107 · Vòng 45 · Tuổi từng mức giá
+
+Bobby duyệt [phạm vi AUD-105](#aud-105--pass_local_scoped--bàn-giao-vòng-44)
+từ `4fb8828`. Q121 kiểm [quyền dùng từng mức](../docs/upgrades/q121-09/liquidity_replenishment_contract.md)
+trước, đúng và sau hạn khi chỉ một phía cập nhật hoặc có trade.
+OMA kiểm IOC, FOK, post-only, thanh lý, chi phí và reserve. RI
+đối chiếu restore qua hạn. Chỉ dùng fixture tự dựng trên route hiện có.
+
+AUD-106 so bản gốc và oracle từng lot, sửa lỗi tái hiện, kiểm source
+và Rust. AUD-107 kiểm hai bản cài cùng ELF. Exit cần khớp giá,
+lượng, phí, cash, depth, rollback và cleanup. Một primus-build tối đa
+3 CPU, RAM 8 GiB, đĩa tăng 8/2 GiB, giữ 5 GiB và 100.000 inode.
+Chỉ dọn scratch đã kiểm kê. CI, push và phát hành dừng.
+
+#### AUD-106 · PASS_LOCAL_SCOPED · Hạn của từng mức giá
+
+[Oracle](../tests/q12116/test_depth_age_frontier.py) trên event-driven
+native, spot và hedge có hai ví. [Bản vòng 44](../.maturin/backtest-execution-audit-r45/aud-106/receipts/baseline4.xml)
+trượt 92/345 ca. Trong [ví dụ](../.maturin/backtest-execution-audit-r45/aud-106/receipts/probe-native44.log),
+bid quan sát ở 20, khả dụng ở 23, hạn 3 ns. Tại 24 hai GTC mỗi
+lệnh khớp một lot ở 63 và IOC thanh lý khớp hai lot ở 62. Dời
+riêng lúc khả dụng về 20 thì không có fill. Cả hai phải cùng bỏ
+qua các mức đó. Quan sát ở 21 vẫn cho dùng tại 24.
+
+- Q121 tách thời điểm quan sát khỏi lúc khả dụng cho snapshot,
+  absolute và delta. Giới hạn số mức áp dụng trước khi lọc hạn.
+  Thay đổi phía khác và trade không kéo dài tuổi. Từng giá mới
+  có hạn riêng. Reset đã hết hạn không cấp ước lượng hàng đợi.
+- OMA giữ vốn cho GTC còn sống, so phí và cash hai ví, IOC từng
+  phần và FOK nguyên lượng. Hai lot mua chờ ở 100 giữ 202 do mỗi
+  lot có thể phát sinh phí tối thiểu 1. Post-only chỉ xét chéo
+  trên depth đủ điều kiện. Các biến thể trượt gồm 54 ca đi qua
+  depth, 18 thanh lý, 8 FOK rồi IOC, 6 ca trùng lúc khả dụng,
+  4 reset và 2 callback.
+- RI giữ nguyên trường khả dụng và biên nhận phía client. Restore
+  dựng lại clock từ các identity đã áp dụng riêng trên mỗi sổ.
+  Khi trùng thời gian, sequence cuối cập nhật chính giá đó thắng.
+  Không áp lại fill. Xem [quy tắc sử dụng](../docs/upgrades/q121-09/usage.md#depth-age).
+- [Các lượt thử](../.maturin/backtest-execution-audit-r45/aud-106/receipts/attempts.txt)
+  giữ lỗi helper, kỳ vọng nhầm cột, lần chạy dừng 143 và bốn ca
+  sai oracle reserve. Chỉ tính fixture4 trên cùng 345 ID, bản sửa
+  [đạt đủ](../.maturin/backtest-execution-audit-r45/aud-106/receipts/risk-last.xml).
+  [Source](../.maturin/backtest-execution-audit-r45/aud-106/review.json)
+  đạt 8.417 ID trên 107 module gồm 8.072 hồi quy. Rust đạt 1.259
+  cộng 12 ca riêng, Clippy và Ruff đạt. Đối chứng native 0.4.5
+  chạy riêng kiểm từ chối profile ngoài capability.
+- [Cleanup](../.maturin/backtest-execution-audit-r45/aud-106/cleanup.json)
+  tăng 741.793.792 byte trống. Giữ native45b ELF
+  `3e8fb74fcdec545c4148fbb04b7fb47c0d946b6f6a993f188dd46517f71ea8d5`.
+  Có thể tái hiện behavior cũ bằng cặp AUD-105. Replay từ trước
+  dữ kiện bị ảnh hưởng để tính lại lịch sử. Chưa xác nhận hàng
+  đợi thật, chính sách riêng của algo hoặc parity paper/live.
