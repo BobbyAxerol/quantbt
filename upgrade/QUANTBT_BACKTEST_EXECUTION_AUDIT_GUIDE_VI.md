@@ -4687,3 +4687,24 @@ CI, push và phát hành dừng.
   Tính lại từ trước phản hồi bị bỏ qua vì checkpoint sau đó có thể
   đã chứa fill thừa. Không suy ra parity venue, hàng đợi thực, giới
   hạn theo quote hay mọi tổ hợp nhiều alpha. Sang AUD-111.
+
+#### AUD-111 · PASS_LOCAL_SCOPED · Bàn giao vòng 47
+
+[Biên nhận installed](../.maturin/backtest-execution-audit-r47/aud-111/review.json)
+trên `fa0ebe2fb6e15d0acc7ad914b1fdce359e2d8598`, tree
+`5aca954c271212a72c2328f5558b21e9ab63f107`. Wheel trực tiếp và wheel
+dựng từ sdist trùng SHA-256
+`67bb05639615a0159cd57d7da93844911f70e9e27d2a5abfea96e608e15ab995`,
+cùng ELF AUD-110. Mỗi bản đạt 9.598 ID gồm 433 mới và 9.165 hồi quy.
+Trace gọi method khớp từng ca. [Kiểm RECORD](../.maturin/backtest-execution-audit-r47/aud-111/receipts/installed-records.json)
+đạt 903 mục core và 5 native mỗi vai trò. 899 tệp package khớp
+source. Thực gọi 24 trong 51 method công bố. Đối chứng native 0.4.5
+đạt riêng từng bản. Giữ giới hạn và cách tính lại của AUD-110.
+[Cleanup](../.maturin/backtest-execution-audit-r47/aud-111/cleanup.json)
+tăng 415.096.832 byte trống. Giữ artifact và log, cài mới khi chạy lại.
+CI, push và phát hành dừng.
+
+Đề xuất vòng 48 kiểm lệnh con có hạn mức bằng đồng quote. So số
+tiền thực chi, phí tối thiểu trên từng fill, phần dư dưới một lot,
+thay đổi giá và phản hồi trễ qua restore. Phân biệt budget đã gồm
+phí với budget chỉ tính notional. Chờ Bobby duyệt.
