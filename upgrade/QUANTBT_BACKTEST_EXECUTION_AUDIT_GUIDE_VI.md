@@ -4609,3 +4609,29 @@ lúc quan sát khi hạn tham chiếu chặt hơn hạn book.
   replay từ trước quyết định bị ảnh hưởng. API Rust độc lập chỉ có
   một clock vẫn coi quan sát trùng lúc khả dụng. Mô hình latency,
   hàng đợi và policy trong fixture chưa chứng nhận venue hay paper/live.
+
+#### AUD-109 · PASS_LOCAL_SCOPED · Bàn giao vòng 46
+
+[Biên nhận](../.maturin/backtest-execution-audit-r46/aud-109/review.json)
+trên `90cc6098161ab39b5644794f32fb45fc5b1d80d6`, tree
+`0a8f4294a5ccc3b98f3af32b1346b9e83475ef63`. Core 1.4.0 local,
+native 0.4.6 dev từ AUD-108. [Hai wheel và sdist](../.maturin/backtest-execution-audit-r46/aud-109/receipts/artifacts.sha256)
+đã ghim. Hai wheel trùng byte, dùng cùng ELF.
+
+- [Wheel trực tiếp](../.maturin/backtest-execution-audit-r46/aud-109/receipts/direct.xml)
+  và [wheel từ sdist](../.maturin/backtest-execution-audit-r46/aud-109/receipts/rebuilt.xml)
+  đạt cùng 9.165 ID như source, mỗi bản gồm 309 ca mới và 8.856
+  hồi quy. Phép thử native 0.4.5 đạt riêng trên cả hai.
+  [Đối chiếu tệp cài](../.maturin/backtest-execution-audit-r46/aud-109/receipts/installed-records.json)
+  đạt 903 mục core và 5 mục native. 899 tệp package trùng source.
+  Trace gọi API khớp từng ca, thực gọi 24 trong 51 method khai báo.
+- [Cleanup](../.maturin/backtest-execution-audit-r46/aud-109/cleanup.json)
+  tăng 443.105.280 byte trống. Cần cài lại trước khi chạy lại.
+  Giữ giới hạn AUD-108. CI, push và phát hành dừng.
+- Đề xuất vòng 47, chờ duyệt. Q121 kiểm ACK lệnh con, fill và
+  báo cáo amend/cancel đến sát nhịp phát lệnh kế tiếp của chase và
+  TWAP. OMA kiểm tổng lượng đã khớp, còn treo, đang hủy và có thể
+  phát tiếp để phát hiện dùng lại vốn hoặc vượt lượng mục tiêu.
+  RI so actual và known khi ngắt phiên giữa posting và receipt.
+  Exit cần đối chiếu từng revision, thứ tự fill, phí, reserve,
+  cash và lượng chưa thực hiện trên hai bản cài.

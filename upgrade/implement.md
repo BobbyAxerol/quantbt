@@ -93746,3 +93746,16 @@ mới. Source đạt 9.165 ID, Rust 1.261 cộng 12, Clippy, rustfmt, Ruff
 và đối chứng riêng 0.4.5 đạt. Giới hạn và rollback theo guide.
 [Cleanup](../.maturin/backtest-execution-audit-r46/aud-108/cleanup.json)
 tăng 704.905.216 byte trống. Sang AUD-109. CI, push và phát hành dừng.
+
+#### AUD-109 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-109--pass_local_scoped--bàn-giao-vòng-46)
+và [biên nhận](../.maturin/backtest-execution-audit-r46/aud-109/review.json)
+trên `90cc6098161ab39b5644794f32fb45fc5b1d80d6`, tree
+`0a8f4294a5ccc3b98f3af32b1346b9e83475ef63`. Cùng ELF, hai wheel
+trùng byte. Mỗi bản đạt 9.165 ID và đối chứng riêng native 0.4.5.
+899 tệp khớp source, thực gọi 24 method. Giữ giới hạn AUD-108.
+[Cleanup](../.maturin/backtest-execution-audit-r46/aud-109/cleanup.json)
+tăng 443.105.280 byte trống. Đề xuất vòng 47 kiểm hạn mức lệnh con
+của chase và TWAP khi ACK, fill và báo cáo hủy đến muộn. Chờ duyệt.
+CI, push và phát hành dừng.
