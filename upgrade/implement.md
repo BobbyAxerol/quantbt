@@ -93829,3 +93829,25 @@ cùng ELF AUD-112. Mỗi bản đạt 10.005 ID và đối chứng riêng native
 tăng 446.103.552 byte trống. Giữ phạm vi AUD-112. Đề xuất vòng 49
 kiểm phí base, tài sản thứ ba và quyền bán lại lượng ròng qua
 partial, chuyển bậc phí và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-114–115 · Vòng 49 · Phí và quyền bán lượng ròng
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-114115--vòng-49--phí-và-quyền-bán-lượng-ròng)
+từ AUD-113. [Kiểm giao](../.maturin/backtest-execution-audit-r49/aud-114/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121-08 chốt
+posting phí trước Q121-09 đối chiếu queue, OMA so tài sản ròng và
+quyền giảm, RI kiểm clock, funding và restore. Exit cần kiểm gốc, sửa
+gap, source, Rust, hai bản cài, rollback, cleanup 8/2 GiB. CI dừng.
+
+#### AUD-114 · PASS_LOCAL_SCOPED · Quyền bán ròng
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-114--pass_local_scoped--phí-base-và-hàng-chờ-spot)
+từ `843832b`. Q121-08 và OMA chặn chi quá base, dùng lượng giảm sau
+phí để duyệt bán, giữ nguyên mục tiêu FOK. Q121-09 cập nhật hàng chờ
+sau fill làm đổi sức bán, giữ cutoff và ưu tiên. RI so số dư, phí,
+funding và restore. [Oracle](../tests/q12116/test_fee_inventory_rights.py)
+sai 133/350 ca trên bản cũ, đạt 350/350 sau sửa. [Source](../.maturin/backtest-execution-audit-r49/aud-114/review.json)
+đạt 10.423 ca, Rust 1.264 + 12, rollback native 0.4.5 đạt riêng.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-114/cleanup.json)
+tăng 706.932.736 byte trống. Giữ giới hạn về repricing, correction
+và bằng chứng venue. AUD-115 kiểm cài mới trên đúng commit. CI dừng.

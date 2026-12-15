@@ -477,8 +477,17 @@ impl CarrySessionV1 {
         {
             return Ok(Some("NOTIONAL_MINIMUM"));
         }
-        if order.place.reduce_only && self.reducible_order_lots(order)? == 0 {
-            return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
+        if order.place.reduce_only {
+            let cap = self.reducible_order_lots(order)?;
+            if cap == 0 {
+                return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
+            }
+            if self.mode == FinancialAdmissionV1::ModelProposal
+                && matches!(binding.kind, OrderInstrumentKindV1::Spot { .. })
+                && self.funded_demand_lots(order, order.reserve_price_ticks, role, cap)? == 0
+            {
+                return Ok(Some("INSUFFICIENT_NATIVE_CURRENCY"));
+            }
         }
         if order.place.post_only
             && (self.book_would_take(order, event.available_at)?
@@ -559,7 +568,14 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
+        // A modeled reduction spends the fee from the same settled units
+        // as the principal. Keep the requested leaves intact for FOK and
+        // recheck each actual fill (including split minimums) at matching.
+        let lots = if self.mode == FinancialAdmissionV1::ModelProposal {
+            self.funded_demand_lots(order, order.reserve_price_ticks, role, cap)?
+        } else {
+            self.demand_lots(order, order.reserve_price_ticks, role, cap)?
+        };
         let witness = self.order_risk_completion_witness(order, &binding, role, lots)?;
         let mut operation = witness.preview_operation(
             &binding,

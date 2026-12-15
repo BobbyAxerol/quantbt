@@ -402,6 +402,22 @@ makers at its price. A print already qualified keeps its original size
 allocation. See [maker priority](upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers)
 when comparing fills across engine revisions.
 
+### Spot sales after fees on the native order route
+
+For a modeled spot sale with `reduce_only=True`, size the exit from
+settled, spendable base. Include this order's own hold and exclude other
+orders' holds. Base debt and positive fees in base reduce the amount
+available to sell. For example, buying seven lots and paying one lot of
+base leaves six. With another one-lot fee on sale, a single fill can
+sell five. IOC can take that slice. FOK for six cannot. A sweep across
+two prices can incur two minimum fees. A regular fixed sale still needs
+enough funds for the split-fill reserve.
+
+On a depth book, a standing reduction can grow after a sibling purchase,
+even before the next snapshot. Growth loses time priority. Account for
+the fee currency and use posted balances when reconciling fills. See
+[queue and replay rules](upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

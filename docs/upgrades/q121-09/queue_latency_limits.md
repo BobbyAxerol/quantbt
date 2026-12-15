@@ -93,6 +93,28 @@ actual fee postings still follow the financial lifecycle of each order.
 Re-run the original input tape when comparing old results across a fee
 threshold. A saved historical fill ledger preserves the original fills.
 
+## Spot inventory and queue size
+
+After a depth sweep or a trade print completes, the native matcher
+rechecks standing spot reduce-only sales whose spendable base or fee
+volume changed. This includes a purchase on another symbol sharing the
+same base wallet. A debit in quote or a third currency leaves the purchased
+base intact. A posted base rebate adds inventory. An expected rebate
+cannot finance the current fill. Positive base fees and the sale itself
+share one capacity.
+
+For example, a resting sale for six with two available lots starts with
+two eligible lots. Buying four fee-free grows its estimate to six and
+moves it behind the existing queue. An unchanged estimate keeps priority.
+The replacement slot cannot consume a print already qualified before it
+joined. A failed FOK cannot grow the estimate. The matcher still checks
+each grant against actual funds and charges the fee for that fill.
+
+Replay the original events from before the inventory change to compare
+revisions. Restoring a later checkpoint preserves its historical queue.
+Dynamic fee tiers still require a supported completion-price witness.
+These rules describe the modeled depth queue, without a venue rank claim.
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

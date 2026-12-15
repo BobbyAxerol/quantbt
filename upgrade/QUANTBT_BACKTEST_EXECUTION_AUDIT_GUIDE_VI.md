@@ -4783,3 +4783,56 @@ số dư ròng có thể bán lại, mức phí tối thiểu, rebate và chuy�
 phí giữa hai lần khớp. Q121 so posting và restore, OMA kiểm reserve
 và sell reduce-only, RI so receipt với tài sản thực nhận. Giữ từ
 chối tường minh với profile không hỗ trợ. Chờ Bobby duyệt.
+
+### AUD-114–115 · Vòng 49 · Phí và quyền bán lượng ròng
+
+Bobby duyệt từ AUD-113 `843832b`. Giữ [chủ thể tài chính Q121-08](../docs/upgrades/q121-08/effective-rule-contract.md)
+và [ưu tiên Q121-09](../docs/upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers).
+AUD-114 kiểm phí base, quote, đồng thứ ba, rebate và thay đổi bậc
+phí qua partial. So số dư thực nhận, bán reduce-only, tranh inventory,
+reserve, clock và restore. Dùng fixture tổng hợp, oracle nguyên độc lập,
+hồi quy funding sát fill, bản gốc và bản sửa, Rust, source. AUD-115
+cần so hai bản cài, ELF, ID, trace, RECORD và rollback. Một primus-build,
+3 CPU, 8 GiB RAM, đĩa tăng 8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ
+dọn scratch theo kiểm kê, giữ bằng chứng và artifact. CI và phát hành dừng.
+
+#### AUD-114 · PASS_LOCAL_SCOPED · Phí base và hàng chờ spot
+
+Trên `843832b`, hai lot có sẵn cộng bốn lot mua ở 99 cho phép bán
+sáu lot ở 101. Không có snapshot lặp thì chỉ bán hai. Lỗi thứ hai
+nằm ở admission. Khi mua bảy, trả một base, lệnh bán reduce-only
+tám lot IOC bị từ chối dù bán năm và trả thêm một vừa đủ sáu.
+
+Q121-08 và OMA dùng cùng cách tính lượng đủ tài trợ ở admission và
+matcher. Giữ số lượng yêu cầu gốc cho FOK, kiểm lại từng mức giá và
+giữ reserve bảo thủ khi có thể phát sinh nhiều phí tối thiểu. Khi
+dùng lượng giảm do phí để chứng minh an toàn trên nhiều giá, yêu cầu
+bước một lot bất biến. Giữ các từ chối về fee tier và phí phụ thuộc
+giá chưa có chứng minh. Không nới quyền chi từ nợ, rebate dự kiến
+hoặc khoản giữ của lệnh khác. Không đổi RecordedFact hay định dạng
+checkpoint.
+
+Q121-09 so sức bán trước và sau lượt quét depth hoặc trade print.
+Cập nhật sau khi khép cursor kể cả khi khớp trên mã khác dùng chung
+ví. Tăng lượng thì xuống cuối hàng. Lượng không đổi giữ ưu tiên.
+Một print đã đủ điều kiện từ trước không được dùng slot mới.
+[Quy tắc sử dụng](../docs/endpoint.md#spot-sales-after-fees-on-the-native-order-route)
+và [thứ tự](../docs/upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size)
+ghi rõ cần phát lại từ trước mốc thay đổi để so kết quả lịch sử.
+
+[Oracle nguyên](../tests/q12116/test_fee_inventory_rights.py) kiểm
+base, quote, đồng thứ ba, rebate, phí tối thiểu, hai bid, tranh ví,
+đảo ưu tiên giữa hai account, đổi tier, funding và cold restore qua
+các mốc nhận. Giữ các lần thử trước trong log. Fixture 1–3 có giả
+định chưa đúng về reserve tách fill, tự khớp và binding mã thứ hai.
+Chỉ tính cùng fixture 4 trên hai ELF. [Bản gốc](../.maturin/backtest-execution-audit-r49/aud-114/receipts/baseline4.xml)
+sai 133/350 biến thể, [bản sửa](../.maturin/backtest-execution-audit-r49/aud-114/receipts/risk4.xml)
+đạt 350/350. [Đối chiếu ID](../.maturin/backtest-execution-audit-r49/aud-114/review.json)
+đạt 10.423 ca trên 123 module gồm đủ 10.005 ca AUD-112 và 68 ca
+hồi quy bổ sung. Đối chứng native 0.4.5 chạy riêng đạt 1/1. Rust
+1.264 và 12 ca riêng, Clippy, Ruff và rustfmt đạt. ELF
+`252d5855fd681825da5f9efe6f41b9b6925074596f3f4a2cf2a503f1802a0d0f`.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-114/cleanup.json)
+tăng 706.932.736 byte trống, bảo toàn 407 tệp. Phạm vi là sổ native
+và hàng chờ mô phỏng. Chưa chứng nhận thứ hạng thật tại sàn, phí
+theo tài khoản thật hoặc mọi tổ hợp correction. Chuyển AUD-115.

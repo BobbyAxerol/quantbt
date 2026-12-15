@@ -152,8 +152,16 @@ impl CarrySessionV1 {
             .map_err(|_| FinancialErrorV1::Overflow)?;
         // Proving that the already rounded endpoint quantity is valid is not
         // enough: an interior price may admit more of the unrounded leaves.
-        if leaves.min(cap).min(binding.maximum_lots) != lots
-            || self.demand_lots(order, ticks, role, cap)? != lots
+        let raw = leaves.min(cap).min(binding.maximum_lots);
+        let fee_limited = self.mode == FinancialAdmissionV1::ModelProposal
+            && order.place.reduce_only
+            && matches!(binding.kind, OrderInstrumentKindV1::Spot { .. })
+            && math.exact_lot_multiple(step_price)? == 1;
+        // Only a uniform one-lot lattice allows a smaller fee-funded
+        // quantity here. Price-dependent non-quote fees are refused below.
+        if (!fee_limited && raw != lots)
+            || self.demand_lots(order, ticks, role, cap)? != raw
+            || (fee_limited && self.funded_demand_lots(order, ticks, role, cap)? != lots)
         {
             return invalid("SELL risk completion quantity changes with price");
         }
