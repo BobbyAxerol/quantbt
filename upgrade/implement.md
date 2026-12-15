@@ -93677,3 +93677,16 @@ cộng 12, Clippy, Ruff và đối chứng native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r44/aud-104/cleanup.json)
 tăng 707.239.936 byte trống. Sang AUD-105. Giữ giới hạn của mô hình
 queue và yêu cầu replay trong guide. CI, push và phát hành dừng.
+
+#### AUD-105 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-105--pass_local_scoped--bàn-giao-vòng-44)
+và [biên nhận](../.maturin/backtest-execution-audit-r44/aud-105/review.json)
+trên `855cfa986d8a7bf714fb2dcb2265fb0480e52ef8`, tree
+`71b472665120e0ffbe76e788d0a079e4a690573a`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 8.072 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r44/aud-105/cleanup.json)
+tăng 444.706.816 byte trống. Giữ giới hạn AUD-104. Đề xuất vòng 45
+kiểm tuổi từng mức giá và quyền dùng depth sát hạn cho IOC, FOK,
+post-only và thanh lý. Chờ duyệt. CI, push và phát hành dừng.

@@ -4451,3 +4451,31 @@ Cùng một lỗi dùng thời điểm khả dụng để xác định mọi quy
   khả dụng, có thể bỏ qua giao dịch trong thời gian chờ snapshot.
   Muốn tái hiện bản cũ dùng cặp AUD-103. Muốn tính lại phải replay
   từ trước quan sát sai. Chưa xác nhận thứ tự thật tại sàn.
+
+#### AUD-105 · PASS_LOCAL_SCOPED · Bàn giao vòng 44
+
+[Biên nhận](../.maturin/backtest-execution-audit-r44/aud-105/review.json)
+trên `855cfa986d8a7bf714fb2dcb2265fb0480e52ef8`, tree
+`71b472665120e0ffbe76e788d0a079e4a690573a`. Core 1.4.0 local,
+native 0.4.6 dev của AUD-104. Hai [wheel](../.maturin/backtest-execution-audit-r44/aud-105/receipts/artifacts.sha256)
+trùng byte, cùng ELF.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r44/aud-105/receipts/direct.xml)
+  và [dựng từ sdist](../.maturin/backtest-execution-audit-r44/aud-105/receipts/rebuilt.xml)
+  mỗi lượt đạt đúng 8.072 ID source gồm 286 mới và 7.786 hồi quy,
+  127 cảnh báo. Đối chứng native 0.4.5 từ chối profile chưa hỗ trợ
+  chạy riêng đạt trên cả hai bản cài.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r44/aud-105/receipts/installed-records.json)
+  xác nhận 903 mục core và 5 mục native mỗi bản, 899 tệp package
+  khớp source, đúng đường dẫn import. Hai trace trùng nhau trên
+  24 method public. Registry khai báo 51 method và 18 workload.
+- [Cleanup](../.maturin/backtest-execution-audit-r44/aud-105/cleanup.json)
+  tăng 444.706.816 byte trống và giữ 75 tệp. Cần cài lại khi chạy lại.
+  Không còn sai lệch đã tái hiện trong ma trận. Giữ giới hạn AUD-104.
+  CI, push và phát hành dừng.
+- Đề xuất vòng 45, chờ duyệt. Q121 kiểm tuổi dữ liệu tại từng mức
+  bid/ask khi spread thay đổi, một phía mất cập nhật hoặc chỉ có
+  giao dịch. OMA kiểm IOC, FOK, post-only và IOC thanh lý đi qua
+  nhiều mức có thời hạn khác nhau, RI kiểm restore sát hạn. Exit
+  cần đối chiếu giá, lượng, quyền dùng depth, phí và tiền giữ tại
+  ba mốc trước, đúng và sau hạn, theo profile đã khai báo.
