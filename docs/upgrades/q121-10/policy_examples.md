@@ -130,6 +130,32 @@ selected Last/Mark/Index observations; they never substitute a missing feed or
 read candle extrema. Source clocks and book clocks retain their separate roles.
 Triggering a stop-limit does not imply a fill through a gap.
 
+## Reference age and cancel latency
+
+For BBO, chase and reference-priced slices, check both the book's
+maximum age and `BboReference.maximum_age_ns`. Keep each source
+observation's `economic_at`, `available_at` and `received_at`.
+The native controller sees updates on availability. The client sees
+them after receipt. Both evaluate the selected level from its original
+observation time. A fresh second price cannot replace a stale first
+price when the policy asks for level 1.
+
+For example, at 7 ns with a policy limit of 3 ns, a bid observed at
+4 and available at 6 has `source_known_at=6` and `quote_age_ns=3`
+in a successful reference trace. It qualifies exactly at the limit.
+Changing only the observation to 3 makes the price too old. Chase
+stops with `REFERENCE_STALE_OR_UNAVAILABLE` and requests cancellation
+of its live child. With two nanoseconds of client cancel latency,
+a fill at 8 is still possible. Check the actual order reports and
+remaining hold before reusing that capital.
+
+A resolved limit keeps its price in transit. The effective book still
+determines whether a post-only amendment crosses. If it is rejected,
+the previous price and priority survive. See
+[the public route tests](../../../tests/q12116/test_algorithm_depth_age.py).
+Replay older runs from before the affected decision to recompute their
+orders and ledger. Restoring later preserves already posted fills.
+
 ## Timing And Budget Rules
 
 - Decision fixes the first reference at `starts_at`; Refresh resolves at

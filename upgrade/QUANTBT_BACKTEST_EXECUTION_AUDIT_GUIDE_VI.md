@@ -4557,3 +4557,55 @@ trùng byte, cùng ELF.
   giá cũ hết hạn giữa quyết định và thực thi. RI kiểm cả native
   và client qua restore trước và sau từng mốc. Exit cần khớp giá
   tham chiếu, revision, fill, phí, cash và trace trên hai bản cài.
+
+### AUD-108–109 · Vòng 46 · Tuổi tham chiếu và lệnh đuổi giá
+
+Bobby duyệt [đề xuất AUD-107](#aud-107--pass_local_scoped--bàn-giao-vòng-45)
+từ `290c520`. [Hợp đồng Q121-10](../docs/upgrades/q121-10/contract-freeze.md)
+và [guide](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10)
+giữ W01/W04, không đổi locus, cadence hay mặc định. AUD-108 cần
+oracle độc lập cho hạn BBO riêng, độ trễ, thứ tự giá, amend khi
+khớp một phần, cancel, post-only, ưu tiên, phí, tiền giữ và cold
+restore. So với bản gốc, sửa sai lệch, kiểm Rust và hồi quy source.
+AUD-109 cần hai bản cài cùng ELF, so trace, rollback, cleanup.
+Fixture tự dựng, một primus-build, 3 CPU, 8 GiB RAM, đĩa tăng tối
+đa 8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm kê.
+CI, push và phát hành dừng.
+
+#### AUD-108 · PASS_LOCAL_SCOPED · Tuổi giá tại quyết định
+
+[Fixture](../tests/q12116/test_algorithm_depth_age.py) so trực tiếp
+với [vòng 45](../.maturin/backtest-execution-audit-r46/aud-108/receipts/baseline1.xml).
+204/309 biến thể trượt. Theo [assertion đầu](../.maturin/backtest-execution-audit-r46/aud-108/receipts/first-failures.json),
+68 lệch fill, 10 lệch số dư và 126 lệch tuổi trong trace. Các ca
+dùng chung một lỗi. Bản cũ tính tuổi theo lúc khả dụng thay vì
+lúc quan sát khi hạn tham chiếu chặt hơn hạn book.
+
+- Q121 W01/W04, `CarrySessionV1` đưa đúng book của từng actor
+  vào `decide_on_book`. `resolve_reference` tra clock của mức giá
+  đã chọn, giữ rank và giờ khả dụng. Kiểm trước, đúng và sau hạn,
+  cả bid/ask, rank 1/2, BBO, chase và slicing. Trace thành công
+  giữ `source_known_at`, ghi `quote_age_ns` tính từ lúc quan sát.
+  Hạn kiểm tại lúc resolve, giá đã chốt được giữ trong lúc truyền.
+  Rust kiểm cả tuổi vượt miền i64 và hạn bằng 0.
+- OMA, [ví dụ](../docs/upgrades/q121-10/policy_examples.md#reference-age-and-cancel-latency)
+  client đặt mua 5 lot ở 99. Bid mới 100 quan sát ở 3, khả dụng
+  ở 6, hạn 3 ns. Tại 7 phải yêu cầu hủy. Fill ở 3 và 8 mỗi lần
+  một lot ở 99, phí mỗi lần 1. Hủy hiệu lực ở 9. Tại 10, bản cũ
+  mua thêm một lot ở 100, còn 19.497 khả dụng và giữ 202. Bản sửa
+  giữ hai lot, còn 19.800 khả dụng và giữ 0. Khi bid quan sát ở 4,
+  amend hợp lệ. Nếu chéo lúc đến, post-only bị từ chối và lệnh
+  cũ vẫn giữ ưu tiên.
+- RI so lệnh, revision, report, phí, số dư và trace sau cold restore
+  tại 7 mốc, cả native và client. [309 ca mới](../.maturin/backtest-execution-audit-r46/aud-108/receipts/risk-native46.xml)
+  đạt. [Source](../.maturin/backtest-execution-audit-r46/aud-108/review.json)
+  đạt 9.165 ID gồm đủ 8.417 ID vòng trước và 439 ca có sẵn bổ sung.
+  Rust 1.261 cộng 12 ca riêng, Clippy, rustfmt, Ruff đạt. Phép thử
+  từ chối profile trên native 0.4.5 chạy riêng đạt.
+- [Cleanup](../.maturin/backtest-execution-audit-r46/aud-108/cleanup.json)
+  tăng 704.905.216 byte trống. Giữ native46 dev ELF
+  `5a616961293b18bf01f691276d7c4115db946aa9a7548839714d62042ace7a8c`.
+  Rollback bằng cặp AUD-107 để tái hiện lịch sử. Muốn tính lại phải
+  replay từ trước quyết định bị ảnh hưởng. API Rust độc lập chỉ có
+  một clock vẫn coi quan sát trùng lúc khả dụng. Mô hình latency,
+  hàng đợi và policy trong fixture chưa chứng nhận venue hay paper/live.

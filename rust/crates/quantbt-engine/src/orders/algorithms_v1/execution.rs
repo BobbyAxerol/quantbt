@@ -1,14 +1,15 @@
+use super::references::ReferenceLevels;
 use super::{
     state::{Child, Pending},
     validation::*,
     *,
 };
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
-use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
+use crate::orders::execution_v1::*;
 
 struct DecisionContext<'market, 'output> {
     at: i64,
-    levels: &'market [LiquidityLevelViewV1],
+    levels: ReferenceLevels<'market>,
     multiple: i64,
     commands: &'output mut Vec<OrderCommandV1>,
 }
@@ -17,7 +18,7 @@ impl AlgorithmStateV1 {
     pub(super) fn decide_inner(
         &mut self,
         at: i64,
-        levels: &[LiquidityLevelViewV1],
+        levels: ReferenceLevels<'_>,
         multiple: i64,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         if multiple <= 0 {
@@ -140,7 +141,7 @@ impl AlgorithmStateV1 {
         &mut self,
         reference: BboReferenceV1,
         at: i64,
-        levels: &[LiquidityLevelViewV1],
+        levels: ReferenceLevels<'_>,
         multiple: i64,
     ) -> FinancialResult<Option<i64>> {
         match self.resolve_reference(reference, at, levels, multiple) {
@@ -168,7 +169,7 @@ impl AlgorithmStateV1 {
     fn initial_style(
         &mut self,
         at: i64,
-        levels: &[LiquidityLevelViewV1],
+        levels: ReferenceLevels<'_>,
         multiple: i64,
     ) -> FinancialResult<Option<OrderStyleV1>> {
         if let Some(reference) = reference(&self.spec.policy) {

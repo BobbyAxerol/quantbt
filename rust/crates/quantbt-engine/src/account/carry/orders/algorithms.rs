@@ -102,16 +102,15 @@ impl CarrySessionV1 {
         if next.spec().locus != locus {
             return Err(FinancialErrorV1::InvalidInput("algorithm actor mismatch"));
         }
-        let levels = match locus {
+        let book = match locus {
             AlgorithmLocusV1::Native => order.liquidity.as_ref(),
             AlgorithmLocusV1::Client => order.received_liquidity.as_ref(),
-        }
-        .map_or_else(Vec::new, |book| book.snapshots_at(at));
+        };
         let multiple = *order
             .price_tick_multiples
             .get(&next.spec().template.symbol)
             .ok_or(FinancialErrorV1::InvalidInput("algorithm price grid"))?;
-        let decision = next.decide(at, &levels, multiple)?;
+        let decision = next.decide_on_book(at, book, multiple)?;
         let mut extra = Vec::new();
         let wake = decision
             .next_wake_at

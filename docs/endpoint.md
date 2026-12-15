@@ -2912,6 +2912,12 @@ eligible at 23 and expires at 24. A new ask or trade cannot renew
 that bid. This also applies to the depth used for liquidation.
 [Order examples and replay guidance](upgrades/q121-09/usage.md#depth-age).
 
+For a BBO, chase or reference-priced slice on the native event-driven
+route, set `BboReference.maximum_age_ns` to the longest observation
+delay the policy accepts. A price can still be eligible for matching
+while too old for a new chase decision. See
+[reference age and cancel latency](upgrades/q121-10/policy_examples.md#reference-age-and-cancel-latency).
+
 After a depth gap, keep the live orders and their holds. Supply an
 explicit reset snapshot in a new epoch. A delayed trade whose
 `economic_at` precedes the new queue estimate cannot consume even one

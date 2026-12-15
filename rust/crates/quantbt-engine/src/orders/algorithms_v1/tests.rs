@@ -1273,3 +1273,30 @@ fn preflight_signed_time_id_ranges_and_unsupported_quote_protection() {
 
 #[path = "handoff_tests.rs"]
 mod handoff_tests;
+
+#[test]
+fn elapsed_age_beyond_signed_range_is_a_stale_reference() {
+    let mut policy = state(bbo());
+    let action = policy.decide(1, &[row(1, 100, i64::MIN)], 1).unwrap();
+    assert!(action.commands.is_empty());
+    assert_eq!(
+        policy.output().reason,
+        Some("REFERENCE_STALE_OR_UNAVAILABLE")
+    );
+}
+
+#[test]
+fn single_clock_reference_cannot_be_selected_before_availability() {
+    for at in [4, 5, 6] {
+        let mut spec = bbo();
+        spec.policy = AlgorithmPolicyV1::Bbo {
+            reference: BboReferenceV1 {
+                maximum_age_ns: 0,
+                ..reference(ReferenceResolveV1::Refresh)
+            },
+        };
+        let mut policy = state(spec);
+        let action = policy.decide(at, &[row(1, 100, 5)], 1).unwrap();
+        assert_eq!(!action.commands.is_empty(), at == 5);
+    }
+}

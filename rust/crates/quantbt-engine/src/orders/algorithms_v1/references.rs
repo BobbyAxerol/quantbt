@@ -1,6 +1,14 @@
 use super::*;
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
-use crate::orders::liquidity_v1::LiquidityLevelViewV1;
+use crate::orders::liquidity_v1::{LiquidityLevelViewV1, LiquidityStateV1};
+
+/// Borrow the actor's projection for one decision. Only the selected
+/// rank needs its source clock. Neither clock is cached by the policy.
+#[derive(Clone, Copy)]
+pub(super) struct ReferenceLevels<'a> {
+    pub rows: &'a [LiquidityLevelViewV1],
+    pub source: Option<&'a LiquidityStateV1>,
+}
 
 /// Price-encoding counts are quantized passively for the requested order side.
 pub(super) fn quantize(value: i64, side: i8, multiple: i64) -> FinancialResult<i64> {
@@ -28,7 +36,7 @@ impl AlgorithmStateV1 {
         &mut self,
         reference: BboReferenceV1,
         at: i64,
-        levels: &[LiquidityLevelViewV1],
+        levels: ReferenceLevels<'_>,
         multiple: i64,
     ) -> FinancialResult<i64> {
         let side = if reference.same_side {
@@ -39,6 +47,7 @@ impl AlgorithmStateV1 {
         // Selection never consults available/consumed overlay. MAIN supplies
         // actor-visible source rows; invalid/missing ranks cannot be invented.
         let mut selected: Vec<_> = levels
+            .rows
             .iter()
             .filter(|row| {
                 row.symbol == self.spec.template.symbol
@@ -68,12 +77,17 @@ impl AlgorithmStateV1 {
         let row = selected
             .get(reference.level - 1)
             .ok_or(Error::InvalidInput("algorithm reference depth unavailable"))?;
-        let age = at.checked_sub(row.known_at).ok_or(Error::Overflow)?;
+        let observed_at = match levels.source {
+            Some(source) => source.reference_observed_at(row)?,
+            None => row.known_at,
+        };
+        let age = at.abs_diff(observed_at);
         if !row.valid
             || row.price_ticks <= 0
             || row.displayed_lots <= 0
-            || age < 0
-            || age > reference.maximum_age_ns
+            || observed_at > row.known_at
+            || row.known_at > at
+            || age > reference.maximum_age_ns as u64
         {
             return Err(Error::InvalidInput(
                 "algorithm reference invalid/stale/unavailable",
@@ -92,7 +106,7 @@ impl AlgorithmStateV1 {
                 side,
                 level: reference.level,
                 known_at: row.known_at,
-                age_ns: age,
+                age_ns: age as i64, // bounded by the validated signed maximum
                 price_ticks: result,
             },
         );

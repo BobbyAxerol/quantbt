@@ -267,6 +267,24 @@ impl LiquidityStateV1 {
         self.views(Some(known_at))
     }
 
+    /// Use only with a selected row from this immutable actor snapshot.
+    /// Bar capacities are known and observed together at close.
+    pub(crate) fn reference_observed_at(&self, row: &LiquidityLevelViewV1) -> FinancialResult<i64> {
+        let book = self
+            .symbols
+            .get(&row.symbol)
+            .filter(|book| (book.epoch, book.sequence) == (row.epoch, row.sequence))
+            .ok_or(FinancialErrorV1::StalePreview)?;
+        if let Some(bar) = &book.bar {
+            return Ok(bar.close_at);
+        }
+        book.levels
+            .get(&(row.side, row.price_ticks))
+            .filter(|level| level.known_at == row.known_at)
+            .map(|level| level.observed_at)
+            .ok_or(FinancialErrorV1::StalePreview)
+    }
+
     fn views(&self, cutoff: Option<i64>) -> Vec<LiquidityLevelViewV1> {
         let mut output = Vec::new();
         for (&symbol, book) in &self.symbols {

@@ -1,7 +1,11 @@
 use super::fill_bracket::FillBracketStateV1;
+use super::references::ReferenceLevels;
 use super::{types::*, validation::*};
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
-use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
+use crate::orders::{
+    execution_v1::*,
+    liquidity_v1::{LiquidityLevelViewV1, LiquidityStateV1},
+};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -338,6 +342,40 @@ impl AlgorithmStateV1 {
         &mut self,
         at: i64,
         levels: &[LiquidityLevelViewV1],
+        price_tick_multiple: i64,
+    ) -> FinancialResult<AlgorithmDecisionV1> {
+        // Standalone callers supply a single clock for each price.
+        self.decide_with_levels(
+            at,
+            ReferenceLevels {
+                rows: levels,
+                source: None,
+            },
+            price_tick_multiple,
+        )
+    }
+
+    pub(crate) fn decide_on_book(
+        &mut self,
+        at: i64,
+        source: Option<&LiquidityStateV1>,
+        price_tick_multiple: i64,
+    ) -> FinancialResult<AlgorithmDecisionV1> {
+        let rows = source.map_or_else(Vec::new, |book| book.snapshots_at(at));
+        self.decide_with_levels(
+            at,
+            ReferenceLevels {
+                rows: &rows,
+                source,
+            },
+            price_tick_multiple,
+        )
+    }
+
+    fn decide_with_levels(
+        &mut self,
+        at: i64,
+        levels: ReferenceLevels<'_>,
         price_tick_multiple: i64,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         let mut staged = self.clone();

@@ -93724,3 +93724,25 @@ trùng byte. Mỗi bản đạt 8.417 ID và đối chứng riêng native 0.4.5.
 tăng 443.219.968 byte trống. Đề xuất vòng 46 kiểm tuổi tham chiếu
 riêng của lệnh đuổi giá, amend và restore. Chờ duyệt.
 CI, push và phát hành dừng.
+
+### AUD-108–109 · Vòng 46 · Tuổi tham chiếu và lệnh đuổi giá
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-108109--vòng-46--tuổi-tham-chiếu-và-lệnh-đuổi-giá)
+từ `290c520`. [Kiểm giao](../.maturin/backtest-execution-audit-r46/aud-108/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu.
+Q121 W01/W04 kiểm resolve_reference qua event-driven trước.
+OMA so amend, partial, cancel, ưu tiên, cash và reserve. RI kiểm
+clock actor và restore. Exit gồm đối chứng, Rust, source, hai bản
+cài, rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-108 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-108--pass_local_scoped--tuổi-giá-tại-quyết-định)
+và [biên nhận](../.maturin/backtest-execution-audit-r46/aud-108/review.json).
+Q121 W01/W04 sửa tuổi tham chiếu của BBO, chase và slicing. OMA
+kiểm hai lần khớp một phần, amend post-only, cancel, phí và vốn giữ.
+RI đối chiếu trace và ledger qua restore. Bản cũ trượt 204/309 ca
+mới. Source đạt 9.165 ID, Rust 1.261 cộng 12, Clippy, rustfmt, Ruff
+và đối chứng riêng 0.4.5 đạt. Giới hạn và rollback theo guide.
+[Cleanup](../.maturin/backtest-execution-audit-r46/aud-108/cleanup.json)
+tăng 704.905.216 byte trống. Sang AUD-109. CI, push và phát hành dừng.
