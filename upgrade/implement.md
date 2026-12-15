@@ -93643,3 +93643,16 @@ Ruff, Clippy và đối chứng native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r43/aud-102/cleanup.json)
 tăng 704.659.456 byte trống. Sang AUD-103. Cần replay từ trước lần
 xếp sai, giữ giới hạn về queue mô phỏng của guide.
+
+#### AUD-103 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-103--pass_local_scoped--bàn-giao-vòng-43)
+và [biên nhận](../.maturin/backtest-execution-audit-r43/aud-103/review.json)
+trên `37e55d313e2a93cc906ccc2cb70e54f4693b7bfc`, tree
+`02180fe8ea4d9334312ba190a1d3ad511ebb0b28`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 7.786 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r43/aud-103/cleanup.json)
+tăng 439.455.744 byte trống. Giữ giới hạn AUD-102. Đề xuất vòng 44
+kiểm mất đồng bộ depth, nhận lại snapshot, giao dịch trùng và quyền
+khớp của lệnh đang chờ qua restore. Chờ duyệt. CI, push và phát hành dừng.

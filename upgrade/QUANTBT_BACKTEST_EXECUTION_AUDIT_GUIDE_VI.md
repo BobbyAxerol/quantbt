@@ -4360,3 +4360,32 @@ hoặc hủy, 8 ca từ chối tài chính và 8 ca giữ tiền.
   trước lúc mức giá xuất hiện. Không sửa hồi tố checkpoint đã xếp sai.
   Phạm vi là hai GTC bán reduce-only trên depth tổng hợp. Chưa xác nhận
   vị trí thực trên sổ sàn hoặc qua mất đồng bộ nguồn.
+
+#### AUD-103 · PASS_LOCAL_SCOPED · Bàn giao vòng 43
+
+[Biên nhận](../.maturin/backtest-execution-audit-r43/aud-103/review.json)
+trên `37e55d313e2a93cc906ccc2cb70e54f4693b7bfc`, tree
+`02180fe8ea4d9334312ba190a1d3ad511ebb0b28`. Core 1.4.0 local,
+native 0.4.6 dev của AUD-102. Hai [wheel](../.maturin/backtest-execution-audit-r43/aud-103/receipts/artifacts.sha256)
+trùng byte, cùng ELF.
+
+- [Trực tiếp](../.maturin/backtest-execution-audit-r43/aud-103/receipts/direct.xml)
+  và [dựng từ sdist](../.maturin/backtest-execution-audit-r43/aud-103/receipts/rebuilt.xml)
+  mỗi lượt đạt đúng 7.786 ID source, gồm 311 ca mới và 7.475 hồi quy.
+  Có 127 cảnh báo mỗi lượt. Đối chứng từ chối profile chưa hỗ trợ
+  bằng native 0.4.5 chạy riêng đạt trên cả hai bản cài.
+- [RECORD và trace](../.maturin/backtest-execution-audit-r43/aud-103/receipts/installed-records.json)
+  kiểm 903 mục core và 5 mục native mỗi bản, 899 tệp package khớp
+  source, đúng đường dẫn import. Hai trace trùng nhau với 24 method
+  public được gọi. Registry khai báo 51 method và 18 workload.
+- [Cleanup](../.maturin/backtest-execution-audit-r43/aud-103/cleanup.json)
+  tăng 439.455.744 byte trống, giữ 75 tệp. Cần cài mới khi chạy lại.
+  Không còn sai lệch đã tái hiện trong ma trận. Giữ giới hạn AUD-102.
+  CI, push và phát hành dừng.
+- Đề xuất vòng 44, chờ duyệt. Khi mất chuỗi cập nhật depth giữa
+  hai partial, Q121 kiểm ưu tiên sau snapshot mới, giao dịch lặp và
+  giao dịch đến muộn thuộc phiên dữ liệu cũ. OMA kiểm không cấp lại
+  volume, không thu phí hai lần, đối soát số dư giữ khi sửa hoặc hủy
+  trong đoạn mất đồng bộ. RI khôi phục trước và sau snapshot. Exit
+  cần khớp từng fill, phí, reserve và cash với oracle theo từng ví,
+  kể cả khi hai phiên dữ liệu dùng chung timestamp.
