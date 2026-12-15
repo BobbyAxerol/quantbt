@@ -19,7 +19,45 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    pub(super) fn queue_for_order(
+    pub(super) fn queue_at_admission(
+        &self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+        new_priority: bool,
+    ) -> FinancialResult<QueueStateV1> {
+        let projected = self.queue_for_order(event, order, new_priority)?;
+        let state = self.order_execution.as_ref().expect("orders");
+        let queue = &state.liquidity_queue;
+        let id = order.place.order_id;
+        if !projected.has_order(id) || (!new_priority && queue.has_order(id)) {
+            return Ok(projected);
+        }
+        // A previously hidden level can first appear at the same clock as
+        // this admission. Its older resting orders have no estimate yet.
+        // Let the scheduled match install the missing slots in exchange
+        // sequence, after the preflight above. Drop lost priority immediately
+        // so a qualified print cannot reach the replaced revision.
+        let waiting = state
+            .indexes
+            .active_priority_iter()
+            .filter_map(|handle| state.orders.get(handle))
+            .take_while(|other| new_priority || other.sequence < order.sequence)
+            .any(|other| {
+                other.place.order_id != id
+                    && other.place.symbol == order.place.symbol
+                    && other.place.side == order.place.side
+                    && other.place.style == order.place.style
+                    && !queue.has_order(other.place.order_id)
+            });
+        if waiting {
+            let mut deferred = queue.clone();
+            deferred.cancel(id, event.available_at)?;
+            return Ok(deferred);
+        }
+        Ok(projected)
+    }
+
+    fn queue_for_order(
         &self,
         event: &CarryEventV1,
         order: &NativeOrderV1,

@@ -4293,3 +4293,70 @@ SHA-256 `efc8ca4aa6bde8710d1280bab919bb9217df7314497fff72ec02c4c65a0a6148`.
   phí khi một print được chia cho nhiều lệnh. RI kiểm restore giữa
   hai print cùng clock. Exit cần đối chiếu từng lot, thứ tự ưu tiên,
   reserve và không sử dụng lại volume đã khớp.
+
+### AUD-102–103 · Vòng 43 · Hai ví cùng hàng đợi
+
+Bobby duyệt từ `044c6eb` theo [AUD-101](#aud-101--pass_local_scoped--bàn-giao-vòng-42).
+Hai GTC reduce-only chung một mức giá trên depth tổng hợp, hai ví
+CrossGross. Q121 kiểm FIFO, [queue](../docs/upgrades/q121-09/queue_latency_limits.md)
+và volume từng print khi partial, tăng, giảm, đổi giá, hủy hoặc lệnh
+đầu không qua kiểm tra tài chính. OMA kiểm lot, phí và reserve riêng
+từng ví. RI kiểm lại qua cold restore, gồm điểm giữa hai print cùng
+clock tại lớp native. Giữ nguyên hợp đồng priority, không dùng dữ liệu mới.
+
+AUD-102 so baseline với oracle, sửa sai lệch, kiểm source, Rust và
+rollback. AUD-103 kiểm hai bản cài cùng ELF. Exit cần đúng từng lot,
+không khớp lặp, không chuyển tiền giữa ví và không mất thứ tự khi
+restore. Một primus-build tối đa 3 CPU, RAM 8 GiB, tăng đĩa 8/2 GiB,
+giữ 5 GiB và 100.000 inode, chỉ dọn scratch đã kiểm kê. CI, push và
+phát hành tiếp tục dừng.
+
+#### AUD-102 · PASS_LOCAL_SCOPED · FIFO khi mức giá bắt đầu hiển thị
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r43/aud-102/review.json)
+từ `044c6eb2a4ba5835271b8827729b392edc2979e7`, tree
+`da09dc13651904bb216b6d8c062dd92bbd733ead`, ELF AUD-100.
+Trong [311 ca mới](../tests/q12116/test_hedge_pool_shared_print.py),
+[bản gốc](../.maturin/backtest-execution-audit-r43/aud-102/receipts/baseline1.xml)
+trượt 172 biến thể của một lỗi FIFO. Có 84 ca thứ tự đến, 72 ca sửa
+hoặc hủy, 8 ca từ chối tài chính và 8 ca giữ tiền.
+
+- Q121. [Probe đủ vốn](../.maturin/backtest-execution-audit-r43/aud-102/receipts/funded-native42.log)
+  với 123 mỗi ví sau phí mở và funding. Tại t22, lệnh 401 bán một
+  lot giá 61, còn hai lot khi chưa thấy bên bán tại 61. Tại t23,
+  mức này hiện ra đồng thời với lệnh bán 481 ba lot. Trước sửa,
+  admission xếp 481 vào hàng trước khi 401 có ước lượng. Tại t25
+  một giao dịch mua năm lot trừ một lot bên ngoài, chia sai 1/3
+  cho 401/481. [Sửa admission](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs)
+  kiểm trước như cũ. Khi còn lệnh cùng mã, phía và giá ưu tiên hơn
+  chưa có chỗ, bỏ chỗ của revision đã mất ưu tiên và để lượt match
+  xếp các lệnh theo thứ tự sàn mô phỏng. Hai lệnh nhận đúng 2/2.
+  Giảm lượng giữ chỗ. Tăng lượng đúng lúc giao dịch đã được xác nhận
+  không cho revision mới dùng giao dịch đó. Đổi giá và hủy cũng
+  được kiểm trước, đúng và sau t25.
+- OMA. Giá vốn 100, mark 60, phí taker 1 và maker 0,25 mỗi fill.
+  Sau hủy phần dư, cash hai ví đổi từ 43,75/5,75 thành 4,75/44,75.
+  NAV vẫn 9,50. Trước hủy, ví sau có 5,50 khả dụng và 39,25 giữ
+  cho lot cuối. Đảo ví, đảo thứ tự nhập, tách giao dịch cùng hoặc
+  khác clock và đối chiếu vị thế, realized, phí, IM, MM, shortfall.
+  Với phí maker 1,25, lệnh đầu một lot làm giảm collateral khi còn
+  lệnh bán chờ định giá lại. Từ chối lệnh này giữ đủ hai lot cho
+  lệnh sau. Không ghi phí lệnh bị từ chối.
+- RI. Cold restore phiên public ở các cutoff t21–26 và t29 tùy ca,
+  receipt trễ 4 ns. [Kiểm riêng trong Rust](../rust/crates/quantbt-engine/src/orders/liquidity_v1/tests/qualified_oracles.rs)
+  dùng codec checkpoint cho book, queue và giao dịch chờ giữa hai
+  print cùng clock. Khôi phục phải từ chối token cũ, giữ FIFO và chỉ
+  cấp bốn lot sau khi trừ mười lot bên ngoài. API public cắt theo
+  timestamp.
+- [Source](../.maturin/backtest-execution-audit-r43/aud-102/receipts/final.xml)
+  đạt 7.786 ID trong 104 module, gồm 311 mới và 7.475 hồi quy, 127
+  cảnh báo. Đối chứng native 0.4.5 chạy riêng đạt 1/1. Rust đạt
+  1.255 cộng 12 ca riêng, Ruff và Clippy đạt. Manifest native còn
+  cảnh báo kế thừa lints. [Cleanup](../.maturin/backtest-execution-audit-r43/aud-102/cleanup.json)
+  tăng 704.659.456 byte trống và giữ 379 tệp. Cần cài lại để chạy lại.
+  Sang AUD-103 với ELF `9db797df367bcb563d0f355f863e7187bf4726e25d8e85af3e47419f689a1f75`.
+- [Hướng dẫn replay](../docs/endpoint.md#L2899). Dùng lại cặp AUD-101
+  để tái hiện bản cũ. Với lịch sử có thể bị ảnh hưởng, chạy lại từ
+  trước lúc mức giá xuất hiện. Không sửa hồi tố checkpoint đã xếp sai.
+  Phạm vi là hai GTC bán reduce-only trên depth tổng hợp. Chưa xác nhận
+  vị trí thực trên sổ sàn hoặc qua mất đồng bộ nguồn.

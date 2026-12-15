@@ -79,6 +79,9 @@ impl QueueStateV1 {
     pub fn counters(&self) -> QueueCountersV1 {
         self.counters
     }
+    pub(crate) fn has_order(&self, order_id: u64) -> bool {
+        self.active.contains_key(&order_id)
+    }
     pub fn trade_cursor(&self) -> Option<&QueueTradeCursorV1> {
         self.active_cursor.as_ref()
     }

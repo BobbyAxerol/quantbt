@@ -2896,6 +2896,16 @@ recompute older runs that reported an ambiguous fee role or held a
 taker fee for these resting lots.
 See the [partial fill and print tests](../tests/q12116/test_hedge_pool_maker_transition.py).
 
+When a price first appears in the book as another GTC arrives, the
+older resting remainder has priority over that arrival at the same
+price. For example, two sellers have two and three lots left at 61.
+With one external lot ahead, a five-lot buy print grants two lots to
+each seller. Only the second seller retains a one-lot reserve. Check
+fills and cash per wallet because aggregate NAV can hide a priority
+inversion. An increase effective on the print loses its old slot and
+cannot use that already qualified print. Replay affected tapes from
+before the level appeared. See the [shared print tests](../tests/q12116/test_hedge_pool_shared_print.py).
+
 A size decrease keeps priority. Increasing the total or changing the
 price gives the amendment new priority at its effective time. At mark
 60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each

@@ -93621,3 +93621,25 @@ Trace 24 method, 899 tệp package khớp source.
 tăng 442.003.456 byte trống. Giữ giới hạn AUD-100. Vòng 43 đề xuất
 kiểm hai GTC cùng hàng đợi, phí và volume từng print khi lệnh đầu
 bị sửa, hủy hoặc từ chối. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-102–103 · Vòng 43 · Hai ví cùng hàng đợi
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-102103--vòng-43--hai-ví-cùng-hàng-đợi)
+trên `044c6eb`. [Kiểm giao](../.maturin/backtest-execution-audit-r43/aud-102/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt FIFO
+và ngân sách print, OMA kiểm phí, tiền và reserve từng ví, RI kiểm
+checkpoint. Baseline, source, Rust, hai bản cài, rollback và cleanup
+8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-102 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-102--pass_local_scoped--fifo-khi-mức-giá-bắt-đầu-hiển-thị)
+và [nghiệm thu](../.maturin/backtest-execution-audit-r43/aud-102/review.json).
+Q121 sửa FIFO khi mức giá vừa hiện và GTC đến sau tranh chỗ với phần
+dư cũ. OMA chốt 2/2 lot thay cho 1/3, cash 4,75/44,75 dù NAV vẫn
+9,50. RI kiểm cold restore, gồm hai print cùng clock ở lớp queue.
+Trước sửa trượt 172/311 ca mới. Source đạt 7.786, Rust 1.255 cộng 12,
+Ruff, Clippy và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r43/aud-102/cleanup.json)
+tăng 704.659.456 byte trống. Sang AUD-103. Cần replay từ trước lần
+xếp sai, giữ giới hạn về queue mô phỏng của guide.
