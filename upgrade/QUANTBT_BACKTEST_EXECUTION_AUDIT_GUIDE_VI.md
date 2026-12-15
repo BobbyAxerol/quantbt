@@ -4532,3 +4532,28 @@ qua các mức đó. Quan sát ở 21 vẫn cho dùng tại 24.
   Có thể tái hiện behavior cũ bằng cặp AUD-105. Replay từ trước
   dữ kiện bị ảnh hưởng để tính lại lịch sử. Chưa xác nhận hàng
   đợi thật, chính sách riêng của algo hoặc parity paper/live.
+
+#### AUD-107 · PASS_LOCAL_SCOPED · Bàn giao vòng 45
+
+[Biên nhận](../.maturin/backtest-execution-audit-r45/aud-107/review.json)
+trên `2bd8ecea8f7c1226e214131d9bea543f633ca479`, tree
+`c2898a7334e849be6ff2e18e9000b9b33d9a9235`. Core 1.4.0 local,
+native 0.4.6 dev từ AUD-106. Hai [wheel](../.maturin/backtest-execution-audit-r45/aud-107/receipts/artifacts.sha256)
+trùng byte, cùng ELF.
+
+- [Wheel trực tiếp](../.maturin/backtest-execution-audit-r45/aud-107/receipts/direct.xml)
+  và [wheel từ sdist](../.maturin/backtest-execution-audit-r45/aud-107/receipts/rebuilt.xml)
+  mỗi bản đạt cùng 8.417 ID như source. Đối chứng native 0.4.5
+  đạt riêng trên cả hai. [Đối chiếu RECORD](../.maturin/backtest-execution-audit-r45/aud-107/receipts/installed-records.json)
+  đạt, 899 tệp package khớp source. Trace trùng từng ca, thực gọi
+  24 method trong 51 method đã khai báo. Giới hạn theo AUD-106.
+- [Cleanup](../.maturin/backtest-execution-audit-r45/aud-107/cleanup.json)
+  tăng 443.219.968 byte trống. Cần cài lại để chạy lại.
+  CI, push và phát hành dừng.
+- Đề xuất vòng 46, chờ duyệt. Q121 kiểm tuổi tham chiếu bid/ask
+  của lệnh đuổi giá khi hạn riêng của thuật toán ngắn hơn hạn
+  book. Đổi độ trễ nguồn và receipt độc lập, giữ nguyên đường giá.
+  OMA đối chiếu amend, partial, post-only, ưu tiên và tiền giữ khi
+  giá cũ hết hạn giữa quyết định và thực thi. RI kiểm cả native
+  và client qua restore trước và sau từng mốc. Exit cần khớp giá
+  tham chiếu, revision, fill, phí, cash và trace trên hai bản cài.
