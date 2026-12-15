@@ -2924,6 +2924,12 @@ matching command response before reusing the outstanding quantity.
 Check [feedback ordering](upgrades/q121-10/policy_examples.md#feedback-ordering)
 and actual working orders even after the strategy deadline.
 
+For quote-sized orders, `maximum_lots` caps cumulative gross lots per
+order ID across fills and price amendments. A new TWAP child has its own
+lot cap and shares the remaining parent budget. Use the [quote budget
+example](upgrades/q121-10/policy_examples.md#quote-budgets-and-lot-caps)
+to reconcile fee-inclusive and notional demand before reusing cash.
+
 After a depth gap, keep the live orders and their holds. Supply an
 explicit reset snapshot in a new epoch. A delayed trade whose
 `economic_at` precedes the new queue estimate cannot consume even one

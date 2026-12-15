@@ -192,6 +192,35 @@ orders and ledger. Restoring later preserves already posted fills.
   this profile. Quote/third-currency fees still use the financial owner. This
   guard does not restrict ordinary BBO/chase/slicing fee contracts.
 
+## Quote budgets and lot caps
+
+On the modeled order route, track two limits for a quote-sized buy.
+The child can spend its remaining quote and can execute at most
+`maximum_lots - actual_fill_lots` additional gross lots. Repricing
+the same order preserves both counters. Actual fills consume
+notional in `quote_notional` mode and also consume debited quote
+fees in `quote_fee_inclusive` mode. The wallet pays fees in either
+case. Apply the fee minimum to each execution.
+
+For example, set the child lot cap to two and the fee to one quote
+unit per fill. After buying one lot at 100 and one at 101, the wallet
+has paid 203. With target 405 the unfilled demand is 204 in notional
+mode and 202 in fee-inclusive mode. A capped GTC child releases its
+hold and reports the terminal remainder with `NO_TRADABLE_REMAINDER`.
+A smaller amount that cannot buy a lot at today's price alone does
+not exhaust the lot cap. FOK still rejects an affordable remainder
+blocked by the cap.
+
+Chase stops with the unspent amount. TWAP can reuse it for a new
+child when its schedule and feedback allow. The client may still
+issue a cancel before learning that the earlier child terminated.
+Use the financial balances to determine spendable funds.
+
+When upgrading, replay affected orders from before the first partial
+fill. A checkpoint with a working quote order already at its cap or
+an overfill under unchanged definitions is rejected. Older partial
+reserves may reflect the former sizing rule even below the cap.
+
 ## Feedback ordering
 
 The native policy sees reports at availability. The client policy acts

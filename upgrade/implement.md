@@ -93794,3 +93794,25 @@ riêng. Trace khớp, 899 tệp khớp source, thực gọi 24 method.
 tăng 415.096.832 byte trống. Giữ phạm vi AUD-110. Vòng 48 đề xuất
 kiểm hạn mức quote, phí và phần dư của lệnh con qua restore.
 Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-112–113 · Vòng 48 · Hạn mức quote của lệnh con
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-112113--vòng-48--hạn-mức-quote-của-lệnh-con)
+từ AUD-111. [Kiểm giao](../.maturin/backtest-execution-audit-r48/aud-112/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121-08 chốt
+lượng và phí trước Q121-10 kiểm chase/TWAP. OMA đối chiếu reserve,
+tranh vốn và phần dư. RI so known/actual và restore. Exit cần đối
+chứng hai mode, Rust, source, installed trực tiếp và qua sdist,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-112 · PASS_LOCAL_SCOPED
+
+[Guide và rollback](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-112--pass_local_scoped--giới-hạn-lot-theo-lệnh)
+và [biên nhận](../.maturin/backtest-execution-audit-r48/aud-112/review.json).
+Q121-08/10 trừ lot đã mua khi tính reserve và matching qua sửa giá.
+OMA kiểm tranh vốn. RI so clock và restore. Bản cũ trượt 292/316
+ca, sau sửa đạt 316/316. 480 seed độc lập, ba checkpoint cũ và
+9.689 hồi quy đạt. Rust 1.264 + 12, Clippy, rustfmt, Ruff và
+đối chứng native 0.4.5 đạt. Tính lại lệnh bị ảnh hưởng từ trước
+partial đầu. [Cleanup](../.maturin/backtest-execution-audit-r48/aud-112/cleanup.json)
+tăng 708.218.880 byte trống. Sang AUD-113. CI và phát hành dừng.

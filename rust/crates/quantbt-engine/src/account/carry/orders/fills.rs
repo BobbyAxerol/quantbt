@@ -157,7 +157,9 @@ impl CarrySessionV1 {
         let financial_operation_id = operations.last().expect("qualified fill").operation_id;
         let reduce_finished = spot_reduction_finished
             || (next.place.reduce_only && self.reducible_order_lots(&old)? == lots);
-        let terminate = (immediate || reduce_finished) && next.lifecycle.lifecycle().is_working();
+        let cap_reached = next.remaining_lot_capacity(&binding) == 0;
+        let terminate = (immediate || reduce_finished || cap_reached)
+            && next.lifecycle.lifecycle().is_working();
         if terminate {
             next.lifecycle
                 .cancel_effective_with_ordinal(
@@ -298,8 +300,10 @@ impl CarrySessionV1 {
         };
         let terminal_reason = terminate.then_some(if reduce_finished {
             "REDUCE_ONLY_REMAINDER_CANCELED"
-        } else {
+        } else if immediate {
             "IMMEDIATE_REMAINDER_CANCELED"
+        } else {
+            "NO_TRADABLE_REMAINDER"
         });
         let reports = if let Some(filled) = partial_fill {
             vec![

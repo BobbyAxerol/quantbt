@@ -4708,3 +4708,56 @@ CI, push và phát hành dừng.
 tiền thực chi, phí tối thiểu trên từng fill, phần dư dưới một lot,
 thay đổi giá và phản hồi trễ qua restore. Phân biệt budget đã gồm
 phí với budget chỉ tính notional. Chờ Bobby duyệt.
+
+### AUD-112–113 · Vòng 48 · Hạn mức quote của lệnh con
+
+Bobby duyệt từ AUD-111 `3420bc0`. Theo
+[Q121-08 W02/W03](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-08)
+và [Q121-10 W04/W05](../docs/upgrades/q121-10/contract-freeze.md),
+kiểm chase, TWAP, nhiều lệnh tranh vốn, fee-inclusive và notional,
+thay đổi giá, minimum fee mỗi fill, lượng dư, cancel trễ và restore.
+Tính tiền bằng số nguyên độc lập trên fixture tổng hợp. AUD-112 cần
+đối chứng trước sửa, kiểm lại sau sửa, source, Rust và rollback.
+AUD-113 đối chiếu hai bản cài cùng ELF, ID, trace và RECORD. Mỗi lượt
+một primus-build, 3 CPU, 8 GiB RAM, đĩa tăng 8/2 GiB, giữ 5 GiB và
+100.000 inode. Dọn scratch đã kiểm kê, giữ artifact, dữ liệu và log.
+CI, push và phát hành dừng.
+
+#### AUD-112 · PASS_LOCAL_SCOPED · Giới hạn lot theo lệnh
+
+- [Biên nhận](../.maturin/backtest-execution-audit-r48/aud-112/review.json)
+  từ `3420bc0`. Cùng [316 ca](../tests/q12116/test_algorithm_quote_commitments.py)
+  trên event-driven orders, Rust native currency, spot BUY GTC tổng hợp.
+  [Đối chứng](../.maturin/backtest-execution-audit-r48/aud-112/receipts/baseline2.log)
+  trượt 144 trường hợp thanh khoản chia nhỏ, 64 chase sửa giá,
+  60 TWAP và 24 tranh vốn. 24 ca sát biên phí đạt trên cả hai bản.
+  Giữ log lần đầu. 20 ca kiểm TWAP ban đầu quên hai lệnh hủy cần
+  gửi tại 12 và 24 khi client đã nhận ACK nhưng chưa biết fill cuối
+  tới 14 và 26. Đã sửa oracle, chạy lại trên cả hai ELF.
+- Q121-08 dùng [số lot còn lại](../rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs)
+  theo ID qua từng fill và revision. Trước sửa, giới hạn hai lot
+  vẫn mua bốn khi chia thanh khoản. Chase mua một ở 100 rồi hai ở
+  101. Sau sửa mua đúng một ở mỗi giá. OMA kiểm một lot ở 100
+  cộng phí 1 trên vốn 303. Sau fill đầu, giữ 101, còn 101 cho lệnh
+  khác. Thiếu đúng một đơn vị phải từ chối lệnh khác. Đạt trần
+  thì ngừng khớp và giải phóng hold cho dư lượng GTC. Giữ kiểm
+  FOK độc lập với trần theo [hợp đồng](../docs/upgrades/q121-16/DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md).
+- Q121-10 giữ nguyên mục tiêu cha. TWAP chỉ chuyển phần quote còn
+  lại sang ID mới theo cadence và feedback. RI đối chiếu actual và
+  known, fill ID, phí, cash, NAV, command và trace qua cold restore.
+  [480 seed](../.maturin/backtest-execution-audit-r48/aud-112/receipts/property-native48.log)
+  riêng cho hai mode phí và hai mode báo cáo, 32 lần restore.
+  [Hướng dẫn dùng](../docs/upgrades/q121-10/policy_examples.md#quote-budgets-and-lot-caps).
+- [Checkpoint vòng 47](../.maturin/backtest-execution-audit-r48/aud-112/receipts/packet-native48.log)
+  tiếp tục được một prefix hợp lệ. Hai prefix đã chạm trần mà còn
+  working hoặc đã vượt trần bị chặn. Không đổi schema. Với lịch sử
+  đã thay definition, không lấy trần mới xét ngược lệnh terminal.
+  Checkpoint cũ dưới trần vẫn có thể giữ thừa tiền. Q121 cần replay
+  trước partial đầu để tính lại. Giữ AUD-111 nếu cần tái hiện bản cũ.
+- Source 10.005/10.005 gồm đủ 9.598 ID cũ, 91 ca FOK, eligibility và
+  phí lệnh cạnh tranh, 316 mới. Rust 1.264 cộng 12 đối chứng riêng,
+  Clippy, rustfmt, Ruff, rollback từ chối profile trên 0.4.5 đạt.
+  ELF dev `e418c0f54f7ad72cc7c5270ec2c4c2b28cd35bf97a35a3aae3f980d9e143ed16`.
+  [Cleanup](../.maturin/backtest-execution-audit-r48/aud-112/cleanup.json)
+  tăng 708.218.880 byte trống. Chưa suy rộng sang phí bằng tài sản
+  khác, thay quy tắc sàn trong phiên hoặc parity venue. Sang AUD-113.

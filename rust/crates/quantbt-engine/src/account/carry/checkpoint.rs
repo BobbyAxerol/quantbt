@@ -366,7 +366,7 @@ impl CarrySessionV1 {
             self.validate_modeled_immediate_checkpoint()?;
             self.validate_depth_definition_checkpoint()?;
             self.validate_modeled_suffix_checkpoint()?;
-            self.validate_modeled_quote_fok_checkpoint()?;
+            self.validate_modeled_quote_checkpoint()?;
             if order.paused_for_callback {
                 self.order_decision_view()?;
             }

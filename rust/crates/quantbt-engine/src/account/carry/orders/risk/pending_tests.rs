@@ -703,3 +703,32 @@ fn zero_pending_never_makes_an_empty_candidate_packet_valid() {
         Err(FinancialErrorV1::Capacity)
     );
 }
+
+#[test]
+fn quote_completion_cannot_reuse_the_filled_lots_after_repricing() {
+    let (session, _) = fixture(20_000, 0);
+    for mode in [
+        OrderQuoteBudgetModeV1::TradeNotional,
+        OrderQuoteBudgetModeV1::FeeInclusive,
+    ] {
+        let mut order = quote_order(101, mode);
+        let mut binding = session.effective_order_binding(&order).unwrap();
+        binding.maximum_lots = 5;
+        order.quote_budget.as_mut().unwrap().spent_notional_count = 300;
+        order.actual_fill_lots = 3;
+        for ticks in [80, 100] {
+            for (available, expected) in [(1, 1), (2, 2), (7, 2)] {
+                assert_eq!(
+                    session.demand_lots_with_binding(
+                        &order,
+                        &binding,
+                        ticks,
+                        OrderLiquidityRoleV1::Maker,
+                        available
+                    ),
+                    Ok(expected)
+                );
+            }
+        }
+    }
+}

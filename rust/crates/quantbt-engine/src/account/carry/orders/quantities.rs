@@ -7,6 +7,18 @@ use quantbt_domain::ids::CurrencyId;
 
 pub(super) use crate::account::native_currency::reduction_fits;
 
+impl NativeOrderV1 {
+    // Lifecycle leaves for quote demand are money, not lots. A new print,
+    // fee tier or accepted price revision does not start a new order.
+    pub(super) fn remaining_lot_capacity(&self, binding: &OrderInstrumentBindingV1) -> i64 {
+        if self.quote_budget.is_some() {
+            (binding.maximum_lots - self.actual_fill_lots).max(0)
+        } else {
+            binding.maximum_lots
+        }
+    }
+}
+
 impl CarrySessionV1 {
     pub(super) fn quote_residual_affordable(
         &self,
@@ -68,7 +80,7 @@ impl CarrySessionV1 {
         )?;
         let price = binding.price_quantum.amount(ticks)?;
         let step = math.exact_lot_multiple(price)?;
-        let bound = maximum.min(binding.maximum_lots);
+        let bound = maximum.min(order.remaining_lot_capacity(binding));
         match order.quote_budget {
             Some(budget) => math.affordable_lots(budget, bound, price),
             None => {
