@@ -1300,3 +1300,82 @@ fn single_clock_reference_cannot_be_selected_before_availability() {
         assert_eq!(!action.commands.is_empty(), at == 5);
     }
 }
+
+#[test]
+fn late_chase_ack_validates_revision_without_rolling_back_the_fill() {
+    let mut value = spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 5,
+    });
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 10, 0],
+        1,
+    );
+    decide(&mut state, 10, 102);
+    let mut ack = notice(&state, 0, 2, OrderReportKindV1::Amended, [0, 0, 10, 0], 11);
+    ack.received_at = 16;
+    let mut fill = notice(&state, 0, 3, OrderReportKindV1::Filled, [3, 3, 7, 0], 12);
+    fill.revision_id = ack.revision_id;
+    state.on_report(&fill).unwrap();
+    let before = state.output();
+    let mut bad = ack.clone();
+    bad.revision_id += 1;
+    assert!(state.on_report(&bad).is_err());
+    assert_eq!(state.output(), before);
+    state.on_report(&ack).unwrap();
+    let after = state.output();
+    state.on_report(&ack).unwrap();
+    assert_eq!(state.output(), after);
+    let child = &state.children[0];
+    assert_eq!(child.last_report_key, Some((12, 3)));
+    assert_eq!((child.filled, child.working), (3, 7));
+    assert!(child.pending.is_none());
+    assert_eq!(child.place.revision_id, ack.revision_id);
+    assert_eq!(after.children[0].accepted_price_ticks, Some(102));
+    assert!(decide(&mut state, 20, 102).commands.is_empty());
+}
+
+#[test]
+fn delayed_cancel_rejection_only_settles_its_own_command() {
+    let mut value = slicing(false, None);
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 4, 0],
+        1,
+    );
+    decide(&mut state, 10, 100);
+    let mut reject = notice(&state, 0, 2, OrderReportKindV1::Rejected, [0, 0, 4, 0], 11);
+    reject.received_at = 17;
+    let mut fill = notice(&state, 0, 4, OrderReportKindV1::Filled, [2, 2, 2, 0], 12);
+    fill.command_id = 1000;
+    state.on_report(&fill).unwrap();
+    let mut other = reject.clone();
+    other.command_id = 1000;
+    other.report_id = 3;
+    other.received_at = 16;
+    state.on_report(&other).unwrap();
+    assert!(state.children[0].pending.is_some());
+    assert!(state.stopped.is_none());
+    state.on_report(&reject).unwrap();
+    assert_eq!(state.stopped, Some("KNOWN_CANCEL_REJECTED"));
+    let child = &state.children[0];
+    assert!(child.pending.is_none());
+    assert_eq!((child.filled, child.working), (2, 2));
+    assert_eq!(child.last_report_key, Some((12, 4)));
+    assert!(decide(&mut state, 20, 100).commands.is_empty());
+}

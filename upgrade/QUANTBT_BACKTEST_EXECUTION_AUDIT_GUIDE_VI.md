@@ -4635,3 +4635,55 @@ native 0.4.6 dev từ AUD-108. [Hai wheel và sdist](../.maturin/backtest-execut
   RI so actual và known khi ngắt phiên giữa posting và receipt.
   Exit cần đối chiếu từng revision, thứ tự fill, phí, reserve,
   cash và lượng chưa thực hiện trên hai bản cài.
+
+### AUD-110–111 · Vòng 47 · Phản hồi muộn và hạn mức lệnh con
+
+Bobby duyệt [đề xuất AUD-109](#aud-109--pass_local_scoped--bàn-giao-vòng-46)
+từ `23523f3`. [Q121-10 W04/W05](QUANTBT_V1_2_1_UPGRADE_GUIDE_V1_4_16_PHASES_APF_ACCEPTANCE_VI.md#q121-10)
+và [hợp đồng](../docs/upgrades/q121-10/contract-freeze.md) giữ một
+financial owner. AUD-110 kiểm chase, TWAP khi ACK, amend, fill và
+cancel đến sát cadence hoặc deadline. Tách actual khỏi known, đối
+chiếu từng revision, commitment, lượng còn lại, phí, cash và reserve
+qua restore. Dùng fixture tổng hợp trên route hiện có, so với bản cũ,
+sửa lỗi tái hiện, kiểm Rust và source. AUD-111 kiểm hai bản cài,
+trace, rollback và cleanup. Một primus-build, 3 CPU, RAM 8 GiB, đĩa
+tăng 8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm kê.
+CI, push và phát hành dừng.
+
+#### AUD-110 · PASS_LOCAL_SCOPED · Phản hồi đảo thứ tự
+
+- [Biên nhận](../.maturin/backtest-execution-audit-r47/aud-110/review.json)
+  từ `23523f3`. [433 ca](../tests/q12116/test_algorithm_feedback_budget.py)
+  trên `event_driven(input_mode="orders", backend="rust", profile="audit",
+  accounting_backend="native_currency_v1")`. Q121-10 giữ quyền phát
+  lệnh. OMA kiểm phí, reserve, tài sản theo từng fill. RI đọc actual
+  và known. Dùng sổ spot tổng hợp, năm lot, phí một đơn vị mỗi fill.
+- [Đối chứng cũ](../.maturin/backtest-execution-audit-r47/aud-110/receipts/baseline2.log)
+  trượt 96 ca chase và 48 TWAP. Giữ cả lượt baseline1. Trong lượt
+  đó 190 ca so trực tiếp ordinal giữa batch và stream dù stream có
+  thêm dispatch, ba ca yêu cầu batch nhận phản hồi ngoài horizon.
+  Lượt hai so đúng ordinal giữa hai stream, so clock, lệnh, revision,
+  fill và tài sản với batch, đọc prefix bằng phiên chưa finalize.
+- Chase nhận kết quả amend muộn sau partial t8, bỏ hủy ở t12 và
+  khớp thêm t17. Khi amend được chấp nhận t7, nhận t9, sau sửa
+  chỉ mua một lot ở 100, quote khả dụng 19.899, giữ 0 thay vì
+  19.495 và giữ 303. Nếu nhận t13 thì gửi hủy t13, hiệu lực t15,
+  vẫn có rủi ro khớp trong thời gian truyền. Có kiểm từ chối amend,
+  retry, trùng thời điểm, khớp hết và cả hai locus.
+- TWAP đã mua hai lot nhưng ghi một lot chờ hủy sau khi nhận từ
+  chối. Phải giữ một lot working, 101 phong tỏa và 19.697 khả dụng.
+  Kiểm incremental và cumulative, trước và sau deadline. Giữ lý do
+  dừng đầu tiên. [Hợp đồng phản hồi](../docs/upgrades/q121-10/policy_examples.md#feedback-ordering)
+  tách phản hồi đúng command khỏi snapshot lượng. Rust kiểm revision
+  sai, retry trùng và phản hồi khác command. Không đổi ABI, schema
+  checkpoint, quyền ghi sổ hay clock nhận.
+- Source 9.598/9.598 trên 111 module gồm đủ 9.165 ID cũ. 380 seed
+  riêng có cùng phân bố lý do dừng và đạt bất biến tiền, lượng trên
+  hai bản. Rust 1.263 cộng 12 riêng, Clippy, rustfmt và Ruff đạt.
+  Native 0.4.5 từ chối profile theo đối chứng riêng.
+  ELF dev `0684bdd25c293113740bbfecfbb73c7d81f41b6d1046b06fc1eff2f597248ac0`.
+- [Cleanup](../.maturin/backtest-execution-audit-r47/aud-110/cleanup.json)
+  tăng 706.674.688 byte trống. Giữ cặp AUD-109 để tái hiện lịch sử.
+  Tính lại từ trước phản hồi bị bỏ qua vì checkpoint sau đó có thể
+  đã chứa fill thừa. Không suy ra parity venue, hàng đợi thực, giới
+  hạn theo quote hay mọi tổ hợp nhiều alpha. Sang AUD-111.

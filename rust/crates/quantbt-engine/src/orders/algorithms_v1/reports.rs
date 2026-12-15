@@ -118,15 +118,7 @@ impl AlgorithmStateV1 {
         {
             basis.observe_entry_report(report)?;
         }
-        // Catch-up may include a historical now-known notice. Record its retry
-        // identity, but never replace a newer publisher snapshot with that row.
-        let key = (report.available_at, report.report_id);
-        let stale = self.children[index]
-            .last_report_key
-            .is_some_and(|old| key < old);
-        if !stale {
-            self.apply_child_snapshot(index, report, key, at)?;
-        }
+        self.apply_child_report(index, report, at)?;
         self.reports.insert(report.report_id, report.clone());
         self.push_trace(
             at,
@@ -167,15 +159,39 @@ impl AlgorithmStateV1 {
         Ok(())
     }
 
-    fn apply_child_snapshot(
+    fn apply_child_report(
         &mut self,
         index: usize,
         report: &OrderReportV1,
-        key: (i64, u64),
         at: i64,
     ) -> FinancialResult<()> {
         let child = &mut self.children[index];
-        if (report.filled_count < child.filled || report.actual_fill_lots < child.lots)
+        let matching = child
+            .pending
+            .as_ref()
+            .is_some_and(|row| row.command_id == report.command_id);
+        let pending_kind = child.pending.as_ref().map(|row| row.kind);
+        // A fill can overtake the response to a different command. It owns
+        // the newer quantities, but cannot acknowledge that amend or cancel.
+        let key = (report.available_at, report.report_id);
+        let stale = child.last_report_key.is_some_and(|old| key < old);
+        if stale
+            && !(matching
+                && matches!(
+                    (pending_kind, report.kind),
+                    (
+                        Some(AlgorithmPendingV1::Amend),
+                        OrderReportKindV1::Amended | OrderReportKindV1::Rejected
+                    ) | (
+                        Some(AlgorithmPendingV1::Cancel),
+                        OrderReportKindV1::Rejected
+                    )
+                ))
+        {
+            return Ok(());
+        }
+        if !stale
+            && (report.filled_count < child.filled || report.actual_fill_lots < child.lots)
             && !matches!(
                 report.kind,
                 OrderReportKindV1::Corrected | OrderReportKindV1::Reconciled
@@ -185,11 +201,6 @@ impl AlgorithmStateV1 {
                 "algorithm cumulative regression without correction",
             ));
         }
-        let matching = child
-            .pending
-            .as_ref()
-            .is_some_and(|row| row.command_id == report.command_id);
-        let pending_kind = child.pending.as_ref().map(|row| row.kind);
         let place_rejected = matching
             && pending_kind == Some(AlgorithmPendingV1::Submit)
             && report.kind == OrderReportKindV1::Rejected;
@@ -207,21 +218,24 @@ impl AlgorithmStateV1 {
             child.place.revision_id = pending.revision;
         }
         let prior_lots = child.lots;
-        child.accepted = report.accepted_count;
-        child.filled = report.filled_count;
-        child.lots = report.actual_fill_lots;
-        child.working = report.working_count;
-        child.last_report_key = Some(key);
-        let closed = matches!(
-            report.kind,
-            OrderReportKindV1::Canceled | OrderReportKindV1::Expired
-        ) || place_rejected
-            || (report.accepted_count > 0
-                && report.working_count == 0
-                && report.filled_count + report.terminal_unfilled_count == report.accepted_count);
-        // A terminal snapshot is authoritative; a late pending notice must not
-        // resurrect it. Corrections may change fills, never invent new leaves.
-        child.terminal |= closed;
+        if !stale {
+            child.accepted = report.accepted_count;
+            child.filled = report.filled_count;
+            child.lots = report.actual_fill_lots;
+            child.working = report.working_count;
+            child.last_report_key = Some(key);
+            let closed = matches!(
+                report.kind,
+                OrderReportKindV1::Canceled | OrderReportKindV1::Expired
+            ) || place_rejected
+                || (report.accepted_count > 0
+                    && report.working_count == 0
+                    && report.filled_count + report.terminal_unfilled_count
+                        == report.accepted_count);
+            // A terminal snapshot is authoritative; a late pending notice must not
+            // resurrect it. Corrections may change fills, never invent new leaves.
+            child.terminal |= closed;
+        }
         if child.terminal {
             child.pending = None;
             child.working = 0;

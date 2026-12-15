@@ -93759,3 +93759,25 @@ trùng byte. Mỗi bản đạt 9.165 ID và đối chứng riêng native 0.4.5.
 tăng 443.105.280 byte trống. Đề xuất vòng 47 kiểm hạn mức lệnh con
 của chase và TWAP khi ACK, fill và báo cáo hủy đến muộn. Chờ duyệt.
 CI, push và phát hành dừng.
+
+### AUD-110–111 · Vòng 47 · Phản hồi muộn và hạn mức lệnh con
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-110111--vòng-47--phản-hồi-muộn-và-hạn-mức-lệnh-con)
+từ `23523f3`. [Kiểm giao](../.maturin/backtest-execution-audit-r47/aud-110/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu.
+Q121 kiểm chase/TWAP qua báo cáo lệnh con trước. OMA so khối lượng,
+phí, reserve và cash. RI kiểm known, actual và restore giữa posting
+và receipt. Exit cần đối chứng, Rust, source, hai bản cài, rollback
+và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-110 · PASS_LOCAL_SCOPED
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-110--pass_local_scoped--phản-hồi-đảo-thứ-tự)
+và [biên nhận](../.maturin/backtest-execution-audit-r47/aud-110/review.json).
+Q121-10 tách xác nhận command khỏi snapshot lượng để chase vẫn hủy
+khi đến hạn và TWAP ghi đúng lot còn working sau từ chối hủy. OMA và
+RI so tài sản và quyền quan sát. Trước sửa trượt 96 ca chase, 48 TWAP.
+Sau sửa 433/433, hồi quy 9.165/9.165, 380 seed riêng, Rust 1.263 + 12,
+Clippy, rustfmt, Ruff và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r47/aud-110/cleanup.json)
+tăng 706.674.688 byte trống. Sang AUD-111. CI và phát hành dừng.

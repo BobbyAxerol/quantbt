@@ -2918,6 +2918,12 @@ delay the policy accepts. A price can still be eligible for matching
 while too old for a new chase decision. See
 [reference age and cancel latency](upgrades/q121-10/policy_examples.md#reference-age-and-cancel-latency).
 
+For client chase and TWAP, a partial fill can arrive before an amend
+or cancel response. Keep the latest cumulative fill and wait for the
+matching command response before reusing the outstanding quantity.
+Check [feedback ordering](upgrades/q121-10/policy_examples.md#feedback-ordering)
+and actual working orders even after the strategy deadline.
+
 After a depth gap, keep the live orders and their holds. Supply an
 explicit reset snapshot in a new epoch. A delayed trade whose
 `economic_at` precedes the new queue estimate cannot consume even one

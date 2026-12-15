@@ -192,6 +192,26 @@ orders and ledger. Restoring later preserves already posted fills.
   this profile. Quote/third-currency fees still use the financial owner. This
   guard does not restrict ordinary BBO/chase/slicing fee contracts.
 
+## Feedback ordering
+
+The native policy sees reports at availability. The client policy acts
+on receipt. A newer cumulative fill owns the quantity snapshot. A delayed
+response can still settle the matching pending command. An accepted
+amendment updates the revision and price. A rejection keeps the old terms.
+Neither can undo the fill or reopen a completed child.
+
+For example, a client chase amends a five-lot bid from 99 to 100.
+The amendment takes effect at 7, one lot fills at 8 and the amendment
+response arrives at 13. With deadline 12 and cancel latency 2, the
+remaining four lots can still trade until cancellation takes effect
+at 15. The client sends the cancel at 13. No action is backdated to 12.
+
+For TWAP, a rejected cancel after two fills of a three-lot child
+leaves one lot working. Check the working quantity, the financial
+reserve and the stop reason separately. A parent deadline or failed
+cancel cannot release those funds. A late rejection resolves the
+pending count even if the deadline already set the first stop reason.
+
 ## Read The Result
 
 `result.native.order_execution.algorithms` exposes readonly typed buffers with
