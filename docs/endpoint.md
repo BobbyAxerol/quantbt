@@ -425,6 +425,11 @@ the report receipt time for a strategy decision. A larger maker estimate
 joins the tail even when the only change was a released hold. See
 [reserve changes and FIFO](upgrades/q121-09/queue_latency_limits.md#reserve-changes-without-a-fill).
 
+For simultaneous IOC and FOK attempts on different symbols, a temporary
+hold alone leaves the standing spot seller's priority intact. Compare
+fills by account and order even when total NAV matches. See the
+[two-symbol example](upgrades/q121-09/queue_latency_limits.md#simultaneous-orders-against-one-wallet).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

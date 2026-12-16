@@ -5,7 +5,7 @@ use crate::{
     orders::{budget_v1::OrderQuoteBudgetModeV1, execution_v1::*, liquidity_v1::*},
 };
 
-use quantbt_domain::ids::OrderHandle;
+use quantbt_domain::ids::{CurrencyId, OrderHandle};
 use std::collections::BTreeSet;
 
 // Ephemeral inputs for the duration of a single depth visit. No new
@@ -74,7 +74,7 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            let Some(before) = self.spot_order_reduction_capacity(peer, None)? else {
+            let Some(before) = self.queue_spot_capacity(peer, None)? else {
                 continue;
             };
             if !effects
@@ -84,9 +84,7 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            let Some(after) =
-                self.spot_order_reduction_capacity(peer, Some((preview, &effects)))?
-            else {
+            let Some(after) = self.queue_spot_capacity(peer, Some((preview, &effects)))? else {
                 continue;
             };
             if before == after {
@@ -164,16 +162,18 @@ impl CarrySessionV1 {
             queue.cancel(order.place.order_id, event.available_at)?;
             return Ok(queue);
         }
-        let lots = self.funded_demand_lots(
-            order,
-            price_ticks,
-            OrderLiquidityRoleV1::Maker,
-            if order.place.reduce_only {
+        let role = OrderLiquidityRoleV1::Maker;
+        let lots = if let Some(capacity) = self.queue_spot_capacity(order, None)? {
+            let desired = self.demand_lots(order, price_ticks, role, i64::MAX)?;
+            self.funded_spot_demand(order, price_ticks, role, desired, capacity)?
+        } else {
+            let limit = if order.place.reduce_only {
                 self.reducible_order_lots(order)?
             } else {
                 i64::MAX
-            },
-        )?;
+            };
+            self.demand_lots(order, price_ticks, role, limit)?
+        };
         self.queue_at_lots(event, order, new_priority, queue, price_ticks, lots)
     }
 
@@ -303,35 +303,79 @@ impl CarrySessionV1 {
         Ok(before)
     }
 
-    // An IOC/FOK can lock inventory between admission and its immediate
-    // sweep. Observe only the final result when sizing a standing maker.
-    pub(super) fn immediate_holds(&self, symbol: u32) -> BTreeSet<BalanceKeyV1> {
+    // One clock may have several pending symbol sweeps against one wallet.
+    // Visit arrivals only. A completed IOC no longer contributes, even if
+    // its cancel receipt is still in flight.
+    fn immediate_reservations(&self) -> impl Iterator<Item = (u32, &FinancialReservationV1)> {
         let state = self.order_execution.as_ref().expect("orders");
-        let mut keys = BTreeSet::new();
-        if !state.liquidity_arrivals.is_empty() {
-            for handle in state.indexes.active_priority_iter() {
-                let Some(order) = state.orders.get(handle) else {
-                    continue;
-                };
-                if order.place.symbol == symbol
-                    && matches!(
-                        order.place.tif,
-                        OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
-                    )
-                    && state.liquidity_arrivals.contains(&order.place.order_id)
-                    && let Some(hold) = order
-                        .reservation_id
-                        .and_then(|id| self.account.state().reservations.get(&id))
-                {
-                    keys.extend(
-                        hold.remaining
-                            .iter()
-                            .map(|amount| (hold.account, amount.currency)),
-                    );
-                }
+        state.liquidity_arrivals.iter().filter_map(|id| {
+            let handle = state.aliases.resolve(i64::try_from(*id).ok()?)?;
+            let order = state.orders.get(handle)?;
+            if !matches!(
+                order.place.tif,
+                OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+            ) || !order.lifecycle.lifecycle().is_working()
+            {
+                return None;
             }
+            let hold = self
+                .account
+                .state()
+                .reservations
+                .get(&order.reservation_id?)?;
+            Some((order.place.symbol, hold))
+        })
+    }
+
+    // Only for estimating FIFO size. A temporary lock is not a shrink
+    // followed by a new increase. Never use this estimate to grant a print,
+    // admit a command or spend inventory. Those use the actual reservations.
+    fn queue_spot_capacity(
+        &self,
+        order: &NativeOrderV1,
+        projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
+    ) -> FinancialResult<Option<(CurrencyId, i128)>> {
+        let capacity = self.spot_order_reduction_capacity(order, projection)?;
+        let Some((base, units)) = capacity else {
+            return Ok(None);
+        };
+        if order.place.side != -1 {
+            return Ok(capacity);
         }
-        keys
+        let key = (order.place.account, base);
+        let pending: i128 = self
+            .immediate_reservations()
+            .filter(|(_, hold)| hold.account == key.0 && Some(hold.id) != order.reservation_id)
+            .flat_map(|(_, hold)| &hold.remaining)
+            .filter(|amount| amount.currency == base)
+            .map(|amount| i128::from(amount.count))
+            .sum();
+        if pending == 0 {
+            return Ok(capacity);
+        }
+        let balance = projection
+            .and_then(|(_, effects)| effects.balances.iter().find(|row| row.key == key))
+            .map(|row| row.after)
+            .or_else(|| self.account.state().balances.get(&key).copied())
+            .unwrap_or_default();
+        if balance.available < 0 {
+            return Ok(capacity);
+        }
+        let backed = (units + pending)
+            .min(balance.settled_liquid_inventory())
+            .max(0);
+        Ok(Some((base, backed)))
+    }
+
+    pub(super) fn immediate_holds(&self, symbol: u32) -> BTreeSet<BalanceKeyV1> {
+        self.immediate_reservations()
+            .filter(|(s, _)| *s == symbol)
+            .flat_map(|(_, hold)| {
+                hold.remaining
+                    .iter()
+                    .map(|row| (hold.account, row.currency))
+            })
+            .collect()
     }
 
     pub(super) fn deferred_spot_maker(

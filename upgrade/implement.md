@@ -93899,3 +93899,27 @@ gọi 24 method, 899 tệp khớp source. [Cleanup](../.maturin/backtest-executi
 tăng 443.625.472 byte trống. Giữ giới hạn AUD-116. Đề xuất vòng 51
 kiểm nhiều lệnh tranh cùng lượng vừa hoàn trong một timestamp, qua
 IOC partial, GTC, FOK, STP và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-118–119 · Vòng 51 · Tranh tài sản cùng timestamp
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-118119--vòng-51--tranh-tài-sản-cùng-timestamp)
+từ `7f8669e`. [Đối chiếu](../.maturin/backtest-execution-audit-r51/aud-118/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ còn tài liệu. Q121-08 kiểm
+chung ledger, Q121-09 FIFO và depth, OMA kiểm quyền chi cùng STP,
+RI so receipt với effect, restore. Kiểm nhiều alpha và mã giành cùng
+tài sản qua IOC, FOK, GTC, hai print cùng tick. Exit cần đối chứng,
+sửa sai lệch, Rust, source, hai vai trò cài, rollback, cleanup 8/2 GiB.
+CI và phát hành dừng.
+
+#### AUD-118 · PASS_LOCAL_SCOPED · Giữ đúng người bán khi trùng timestamp
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-118--pass_local_scoped--fifo-khi-nhiều-mã-cùng-giữ-tạm-một-ví).
+Q121-09 sửa ước lượng FIFO khi IOC/FOK ở mã khác còn giữ tạm tiền
+cùng ví. Hai FOK trượt vẫn phải giữ lệnh 12 trước 14 dù NAV gộp
+21.002 không đổi. OMA kiểm quyền chi thật, hold GTC, STP và ba
+alpha. RI kiểm thứ tự receipt và cold restore. [Source](../.maturin/backtest-execution-audit-r51/aud-118/review.json)
+đạt 11.644 ca, gồm 482 ca mới với 384 biến thể sai trước sửa.
+48 probe ba mã riêng đạt, Rust 1.264 + 12, native 0.4.5 riêng đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r51/aud-118/cleanup.json)
+tăng 706.637.824 byte trống. Giới hạn mô phỏng theo guide, chưa
+chứng nhận rank venue. Chuyển kiểm hai bản cài AUD-119. CI dừng.

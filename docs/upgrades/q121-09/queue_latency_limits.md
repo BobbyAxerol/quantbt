@@ -139,6 +139,27 @@ print can reach the new size without a duplicate snapshot. Client feedback
 can arrive later. To compare with earlier versions, replay the original
 events from before the first affected hold change.
 
+## Simultaneous orders against one wallet
+
+Continue the eight-unit example. After cancellation, another account
+joins at the same price behind the eight-unit sale. At the next clock,
+two FOK sells each request two units on different symbols. Each symbol
+has only one eligible bid lot. Both attempts expire unfilled. A later
+three-lot buy print clears one external lot and fills two units of the
+older sale. The other account keeps its two units. The same result holds
+if two prints at that clock trade two lots and then one.
+
+Queue sizing ignores pending immediate locks across symbol sweeps for
+the same account and currency. A partial IOC sale reduces inventory by
+the actual execution and any fee charged in base. A GTC remainder still
+reserves funds. Actual grants and new admissions always check spendable
+inventory. The estimate grants no permission to reuse a pending hold.
+
+Check order IDs, balances and fees per account. A change of seller can
+leave aggregate NAV unchanged. Replay from before the simultaneous
+admissions when comparing with older runtimes. See the
+[competition tests](../../../tests/q12116/test_same_tick_reserve_competition.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

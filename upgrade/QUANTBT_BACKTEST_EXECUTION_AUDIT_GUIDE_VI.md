@@ -4929,3 +4929,54 @@ trong cùng timestamp. Hoán vị lệnh khác mã, đối chứng GTC, IOC kh�
 một phần, FOK, STP và hai giao dịch cùng tick. Q121 kiểm thứ tự,
 tổng depth và posting. OMA so quyền chi, RI kiểm thứ tự receipt và
 restore. Chưa chứng nhận các tổ hợp này. Chờ Bobby duyệt.
+
+### AUD-118–119 · Vòng 51 · Tranh tài sản cùng timestamp
+
+Bobby duyệt từ AUD-117 `7f8669e`. Theo [hợp đồng hàng chờ](../docs/upgrades/q121-09/queue_latency_limits.md#reserve-changes-without-a-fill)
+và [đồng hồ](../docs/execution_validation.md), AUD-118 kiểm một ví,
+nhiều lệnh và mã, hoán vị IOC partial, FOK, GTC, hai print cùng tick,
+STP trong profile được hỗ trợ. Dựng lại depth, lô, tiền, phí, hold,
+thứ tự receipt và cold restore. So bản gốc, sửa lỗi trong phạm vi,
+kiểm Rust và source. AUD-119 so hai bản cài, ELF, trace, RECORD và
+rollback. Một primus-build, 3 CPU, 8 GiB RAM, đĩa 8/2 GiB tăng thêm,
+giữ 5 GiB và 100.000 inode. Chỉ dọn scratch có kiểm kê. CI dừng.
+
+#### AUD-118 · PASS_LOCAL_SCOPED · FIFO khi nhiều mã cùng giữ tạm một ví
+
+Q121-09 tái hiện một lỗi trên `7f8669e`. Sau khi lệnh 10 hoàn bốn
+đơn vị, lệnh bán reduce-only 12 được xếp trước 14 ở giá 101. Tại t8,
+hai FOK bán hai lô trên hai mã, mỗi mã chỉ có một lô bid. Cả hai
+FOK không khớp. Tại t11, print ba lô trừ một lô ngoài, bản cũ cấp
+hai lô cho 14. Dời một FOK sang t9 thì 12 khớp. NAV gộp đều 21.002
+khi phí bằng 0. Đối chiếu theo từng ví mới thấy sai tài khoản.
+
+[Matcher](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs)
+đã tính cả khoản giữ tạm của mã chưa xử lý vào lần thu nhỏ maker
+sau khi quét mã đầu. Lúc hoàn lại, maker bị coi là tăng lượng và mất
+ưu tiên. Ước lượng FIFO giờ loại ảnh hưởng giữ tạm IOC/FOK theo đúng
+account và đồng tiền trên các mã, có trần tồn kho đã thanh toán.
+OMA giữ kiểm tra số dư thật khi admission và cấp fill. IOC khớp
+một phần vẫn trừ lượng thực và phí. Hủy phần dư GTC làm lượng tăng
+vẫn đổi ưu tiên. Không đổi ABI, checkpoint hay public endpoint.
+[Hướng dẫn chạy lại](../docs/upgrades/q121-09/queue_latency_limits.md#simultaneous-orders-against-one-wallet).
+
+[482 ca mới](../tests/q12116/test_same_tick_reserve_competition.py)
+kiểm hai thứ tự mã, một hoặc hai print, fee, tiền giữ, hai tài khoản,
+STP với FOK độc lập, ba alpha dùng chung vốn và restore. RI đối chiếu
+effect với receipt. Lượt đầu có 16 ca fixture đặt trần bán quá cao
+hoặc bỏ qua dòng vị thế 0. Đã sửa fixture và giữ riêng log đầu.
+[Fixture 2 trên vòng 50](../.maturin/backtest-execution-audit-r51/aud-118/receipts/baseline2.xml)
+sai 384 biến thể cùng lỗi, [sau sửa](../.maturin/backtest-execution-audit-r51/aud-118/receipts/risk-native51.xml)
+đạt 482/482. [Probe ba mã](../.maturin/backtest-execution-audit-r51/aud-118/receipts/triad-native51.log)
+đạt 48/48 trên source, tính riêng. Giữ log probe đầu lỗi import.
+
+[Source](../.maturin/backtest-execution-audit-r51/aud-118/review.json)
+đạt 11.644 ca trên 135 module, gồm đủ 10.918 ID trước, thêm 244 hồi
+quy và 482 ca mới. Native 0.4.5 đạt đối chứng riêng. Rust 1.264 + 12
+ca riêng, Clippy, Ruff và rustfmt đạt. ELF
+`e1d12538d74ea5c0e01037a71b638258722c15b838d3197941ae78e42280b536`.
+[Cleanup](../.maturin/backtest-execution-audit-r51/aud-118/cleanup.json)
+tăng 706.637.824 byte trống, giữ 390 tệp. Phạm vi FIFO là spot
+depth mô phỏng. STP dùng lệnh thường, ba alpha kiểm linear chung vốn.
+Chưa xác nhận rank sàn, mọi tổ hợp STP với reduce-only hay parity
+paper/live. Chuyển AUD-119.
