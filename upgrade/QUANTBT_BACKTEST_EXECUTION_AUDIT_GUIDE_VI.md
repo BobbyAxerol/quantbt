@@ -4980,3 +4980,25 @@ tăng 706.637.824 byte trống, giữ 390 tệp. Phạm vi FIFO là spot
 depth mô phỏng. STP dùng lệnh thường, ba alpha kiểm linear chung vốn.
 Chưa xác nhận rank sàn, mọi tổ hợp STP với reduce-only hay parity
 paper/live. Chuyển AUD-119.
+
+#### AUD-119 · PASS_LOCAL_SCOPED · Bàn giao vòng 51
+
+[Hai vai trò cài](../.maturin/backtest-execution-audit-r51/aud-119/review.json)
+từ `6645eaaa860737e797fb6f0f125d18f77ee23761`, tree
+`0e0d3d2cfd910b8bbf449124721af54e294f7989`. Wheel trực tiếp và
+wheel dựng từ sdist trùng từng byte, SHA-256
+`6cdf2d253b5479454d412cabc833902286bbd3ba9c959bce202b41b88b4e017e`.
+Cùng ELF AUD-118. Mỗi vai trò đạt 11.644 ca, gồm 482 ca mới và
+11.162 hồi quy. ID trùng source và trace gọi method khớp giữa hai
+bản cài. Kiểm riêng native 0.4.5 đạt trên cả ba vai trò.
+[RECORD](../.maturin/backtest-execution-audit-r51/aud-119/receipts/installed-records.json)
+khớp 903 mục core, 5 native. 899 tệp package khớp source. Thực gọi
+24/51 method công bố. [Cleanup](../.maturin/backtest-execution-audit-r51/aud-119/cleanup.json)
+tăng 442.216.448 byte trống, giữ 75 tệp. Chạy lại cần cài mới.
+Giữ giới hạn AUD-118. CI, push và phát hành vẫn dừng.
+
+Đề xuất vòng 52 kiểm giao dịch đến muộn được xét đúng lúc một mã
+khác đang giữ tạm cùng tài sản. Đổi thứ tự sàn, thời điểm nhận và
+lượng print qua biên khả dụng. Q121 kiểm grant, depth và FIFO khi
+IOC hoặc FOK thành công hay bị hủy. OMA dựng lại từng ví và phí,
+RI đối chiếu receipt qua restore. Chờ Bobby duyệt.

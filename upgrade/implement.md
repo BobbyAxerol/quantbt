@@ -93923,3 +93923,16 @@ alpha. RI kiểm thứ tự receipt và cold restore. [Source](../.maturin/backt
 [Cleanup](../.maturin/backtest-execution-audit-r51/aud-118/cleanup.json)
 tăng 706.637.824 byte trống. Giới hạn mô phỏng theo guide, chưa
 chứng nhận rank venue. Chuyển kiểm hai bản cài AUD-119. CI dừng.
+
+#### AUD-119 · PASS_LOCAL_SCOPED · Bàn giao vòng 51
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-119--pass_local_scoped--bàn-giao-vòng-51).
+[Hai bản cài](../.maturin/backtest-execution-audit-r51/aud-119/review.json)
+trên `6645eaaa860737e797fb6f0f125d18f77ee23761`, tree
+`0e0d3d2cfd910b8bbf449124721af54e294f7989`. Mỗi bản đạt 11.644 ca
+và đối chứng native 0.4.5 riêng. Hai wheel trùng byte, cùng ELF,
+khớp ID, trace và RECORD. Thực gọi 24/51 method, giữ giới hạn AUD-118.
+[Cleanup](../.maturin/backtest-execution-audit-r51/aud-119/cleanup.json)
+tăng 442.216.448 byte trống. Đề xuất vòng 52 kiểm print tới muộn
+trùng lúc giữ tạm tài sản trên mã khác, định lượng quyền khớp sát
+biên và đối chiếu sau restore. Chờ duyệt. CI và phát hành dừng.
