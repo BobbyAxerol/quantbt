@@ -4908,3 +4908,24 @@ qua nhiều sự kiện, 10 ca ưu tiên hai tài khoản. [Bản sửa](../.mat
 tăng 707.108.864 byte trống, giữ 403 tệp. Không còn sai lệch đã
 tái hiện trong ma trận. Giới hạn là queue mô phỏng, chưa xác nhận
 rank sàn, mọi tổ hợp nhiều ví hay điều chỉnh hồi tố. Chuyển AUD-117.
+
+#### AUD-117 · PASS_LOCAL_SCOPED · Bàn giao vòng 50
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r50/aud-117/review.json)
+trên `b4158a46588b0d9dae2f3a077e21c3b964a67a05`, tree
+`aafe42cd5c4e8681521cf977a04d0b028795854d`. Wheel trực tiếp và
+wheel dựng từ sdist trùng từng byte, SHA-256
+`16258a9942f9d75015f17389a26e0fe5fd93b565c2e9d4df440d39b299ac1e04`.
+Cả hai dùng ELF AUD-116. Mỗi bản đạt 10.918 ca, gồm 442 ca mới.
+ID khớp source, trace hai vai trò giống nhau. Native 0.4.5 đạt riêng
+trên source và hai bản cài. [Kiểm RECORD](../.maturin/backtest-execution-audit-r50/aud-117/receipts/installed-records.json)
+khớp 903 mục core, 5 native, 899 tệp package khớp source. Thực gọi
+24/51 method công bố. [Cleanup](../.maturin/backtest-execution-audit-r50/aud-117/cleanup.json)
+tăng 443.625.472 byte trống, giữ 75 tệp. Chạy lại cần cài mới.
+Giữ giới hạn AUD-116. Chưa chạy CI, push hoặc phát hành.
+
+Đề xuất vòng 51 kiểm nhiều lệnh giành cùng phần tài sản vừa hoàn
+trong cùng timestamp. Hoán vị lệnh khác mã, đối chứng GTC, IOC khớp
+một phần, FOK, STP và hai giao dịch cùng tick. Q121 kiểm thứ tự,
+tổng depth và posting. OMA so quyền chi, RI kiểm thứ tự receipt và
+restore. Chưa chứng nhận các tổ hợp này. Chờ Bobby duyệt.

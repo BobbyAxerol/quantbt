@@ -93887,3 +93887,15 @@ sai 159/442 ca ở bản cũ, đạt 442/442 sau sửa. [Source](../.maturin/bac
 [Cleanup](../.maturin/backtest-execution-audit-r50/aud-116/cleanup.json)
 tăng 707.108.864 byte trống. Giữ giới hạn về rank thật và sửa lịch sử.
 AUD-117 kiểm hai bản cài cùng ELF. CI và phát hành dừng.
+
+#### AUD-117 · PASS_LOCAL_SCOPED · Bàn giao vòng 50
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-117--pass_local_scoped--bàn-giao-vòng-50)
+và [biên nhận](../.maturin/backtest-execution-audit-r50/aud-117/review.json)
+trên `b4158a46588b0d9dae2f3a077e21c3b964a67a05`, tree
+`aafe42cd5c4e8681521cf977a04d0b028795854d`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 10.918 ca và đối chứng 0.4.5 riêng. Trace khớp,
+gọi 24 method, 899 tệp khớp source. [Cleanup](../.maturin/backtest-execution-audit-r50/aud-117/cleanup.json)
+tăng 443.625.472 byte trống. Giữ giới hạn AUD-116. Đề xuất vòng 51
+kiểm nhiều lệnh tranh cùng lượng vừa hoàn trong một timestamp, qua
+IOC partial, GTC, FOK, STP và restore. Chờ duyệt. CI và phát hành dừng.
