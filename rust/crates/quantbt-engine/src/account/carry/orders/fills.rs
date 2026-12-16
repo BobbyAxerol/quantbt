@@ -394,12 +394,30 @@ impl CarrySessionV1 {
                 .map_err(order_error)?;
         }
         let (packet, count) = self.prepare_order_reservation(&old, &mut next, event)?;
+        // GTD is a standalone clock event. Terminations during matching
+        // already refresh the queue after the active cursor closes.
+        let queue = if expired
+            && self
+                .order_execution
+                .as_ref()
+                .is_some_and(|s| s.liquidity.is_some())
+        {
+            Some(self.queue_at_reservation(event, &next, false, &packet.preview)?)
+        } else {
+            None
+        };
         let report = self.terminal_report(event, &next, expired, reason)?;
         self.preflight_order_install(1, count)?;
         self.preflight_order_report(event.event_id, &report)?;
         let effects = self.commit_order_financial(packet)?;
         self.consume_order_operations(count)?;
         self.install_order(handle, next.clone())?;
+        if let Some(queue) = queue {
+            self.order_execution
+                .as_mut()
+                .expect("orders")
+                .liquidity_queue = queue;
+        }
         self.emit_order_terminal(event, &next, expired, reason, effects)
     }
 }

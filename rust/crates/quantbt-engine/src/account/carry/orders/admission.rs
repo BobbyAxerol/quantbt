@@ -243,7 +243,7 @@ impl CarrySessionV1 {
             .as_ref()
             .is_some_and(|state| state.liquidity.is_some())
         {
-            Some(self.queue_at_admission(event, &next, new_priority)?)
+            Some(self.queue_at_reservation(event, &next, new_priority, &packet.preview)?)
         } else {
             None
         };

@@ -4858,3 +4858,53 @@ một lệnh khác giữ cùng ví, không có fill mới. Đối chiếu một 
 mã, partial trước khi hoàn reserve, amend bị từ chối, print đã được
 xếp trước và sau khi hoàn, FIFO và cold restore. Q121 giữ sổ và
 queue, OMA kiểm quyền chi, RI đối soát clock nhận. Chờ Bobby duyệt.
+
+### AUD-116–117 · Vòng 50 · Hoàn reserve và quyền bán
+
+Bobby duyệt từ AUD-115 `c53d7d9`. [Quyền bán](../docs/endpoint.md#spot-sales-after-fees-on-the-native-order-route),
+[thứ tự](../docs/upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size)
+và [phí](../docs/upgrades/q121-08/effective-rule-contract.md#fees-and-committed-volume)
+giữ nguyên. AUD-116 kiểm hoàn reserve khi cancel, amend, GTD trên
+một hoặc hai mã chung ví, có và không partial, từ chối, cạnh tranh
+FIFO, print sát effect, receipt và cold restore. Dựng số dư và lượng
+đủ tài trợ từ fixture nguyên. So bản cũ, bản sửa, Rust và hồi quy.
+AUD-117 kiểm wheel trực tiếp và từ sdist, ELF, trace, RECORD và rollback.
+Một primus-build, 3 CPU, RAM 8 GiB, đĩa tăng 8/2 GiB, dự phòng 5 GiB
+và 100.000 inode. Chỉ dọn scratch có kiểm kê. CI và phát hành dừng.
+
+#### AUD-116 · PASS_LOCAL_SCOPED · Quyền bán sau hoàn reserve
+
+Trên `c53d7d9` có hai lỗi trong mô phỏng depth spot. [Probe](../.maturin/backtest-execution-audit-r50/aud-116/receipts/free-native49.log)
+có sáu lot, giữ bốn. Sau khi hủy hoặc hết hạn GTD, lệnh thứ hai bán
+hai lot ở 101. Thêm snapshot y hệt thì bán sáu. Amend giảm trên cùng
+mã đã đúng nhờ lượt quét book kế tiếp, còn amend trên mã khác chung
+ví có thể giữ sai lượng. Trong ca tranh FIFO, chỉ thêm IOC không có
+giá phù hợp hoặc FOK thiếu depth cũng làm mất ưu tiên dù không khớp.
+Hai lot ở 101 chuyển từ lệnh 12 sang 14 của tài khoản khác.
+
+Q121-08 tính biến động ròng của reserve trên cùng financial preview.
+Q121-09 chuẩn bị cả hàng chờ của các lệnh bán reduce-only chung tài
+khoản và tài sản bị tác động trước khi commit. Chỉ số dư sau khi
+release và giữ lại mới có hiệu lực. IOC/FOK đợi kết thúc lượt quét
+để đánh giá lại sức bán. Không dùng khoản giữ tạm làm mất ưu tiên.
+OMA giữ phí bằng base và chỉ hoàn phần còn lại khi đã khớp một phần.
+RI so mốc hiệu lực t7 với receipt t12 và cutoff của trade tới muộn.
+Không thay đổi schema checkpoint, API, lịch phí hay lịch sự kiện.
+[Hướng dẫn](../docs/endpoint.md#spot-sales-after-fees-on-the-native-order-route)
+và [hợp đồng FIFO](../docs/upgrades/q121-09/queue_latency_limits.md#reserve-changes-without-a-fill).
+
+[442 ca mới](../tests/q12116/test_reserve_release_priority.py) dùng
+số nguyên cho cash, reserve, lot, phí và NAV. [Bản cũ](../.maturin/backtest-execution-audit-r50/aud-116/receipts/baseline3.xml)
+sai 159 biến thể, gồm 80 ca quyền bán, 24 ca lệnh giữ khớp một phần,
+18 ca trùng timestamp, 15 ca trade tới muộn, 12 ca giữ tạm và giữ
+qua nhiều sự kiện, 10 ca ưu tiên hai tài khoản. [Bản sửa](../.maturin/backtest-execution-audit-r50/aud-116/receipts/risk3.xml)
+đạt 442/442. Các lần thử trước giữ riêng, chỉ tính fixture 3 một lần.
+[Đối chiếu](../.maturin/backtest-execution-audit-r50/aud-116/review.json)
+đạt 10.918 ca source trên 129 module. Đủ 10.423 ID AUD-114, thêm
+53 hồi quy depth, grid, halt và hủy sau partial. Native 0.4.5 đạt
+đối chứng riêng. Rust 1.264 + 12, Clippy, Ruff, rustfmt đạt. ELF
+`07cf1b20da8a016f1df4491819014d2f072b890503b92d6afaaaab2fc4ff4665`.
+[Cleanup](../.maturin/backtest-execution-audit-r50/aud-116/cleanup.json)
+tăng 707.108.864 byte trống, giữ 403 tệp. Không còn sai lệch đã
+tái hiện trong ma trận. Giới hạn là queue mô phỏng, chưa xác nhận
+rank sàn, mọi tổ hợp nhiều ví hay điều chỉnh hồi tố. Chuyển AUD-117.

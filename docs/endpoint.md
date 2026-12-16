@@ -418,6 +418,13 @@ even before the next snapshot. Growth loses time priority. Account for
 the fee currency and use posted balances when reconciling fills. See
 [queue and replay rules](upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size).
 
+When two symbols share a base wallet, canceling or reducing a working
+order can make more units eligible for sale on the other symbol. A GTD
+expiry can do the same. Use the exchange effect time for matching and
+the report receipt time for a strategy decision. A larger maker estimate
+joins the tail even when the only change was a released hold. See
+[reserve changes and FIFO](upgrades/q121-09/queue_latency_limits.md#reserve-changes-without-a-fill).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

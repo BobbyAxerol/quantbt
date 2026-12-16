@@ -99,9 +99,20 @@ impl CarrySessionV1 {
         maximum: i64,
     ) -> FinancialResult<i64> {
         let desired = self.demand_lots(order, ticks, role, maximum)?;
-        let Some((base, capacity)) = self.spot_order_reduction_capacity(order, None)? else {
+        let Some(capacity) = self.spot_order_reduction_capacity(order, None)? else {
             return Ok(desired);
         };
+        self.funded_spot_demand(order, ticks, role, desired, capacity)
+    }
+
+    pub(super) fn funded_spot_demand(
+        &self,
+        order: &NativeOrderV1,
+        ticks: i64,
+        role: OrderLiquidityRoleV1,
+        desired: i64,
+        (base, capacity): (CurrencyId, i128),
+    ) -> FinancialResult<i64> {
         let binding = self.effective_order_binding(order)?;
         let math = crate::orders::execution_v1::financial::fill_math(
             &binding,

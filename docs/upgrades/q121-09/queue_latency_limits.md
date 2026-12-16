@@ -115,6 +115,30 @@ revisions. Restoring a later checkpoint preserves its historical queue.
 Dynamic fee tiers still require a supported completion-price witness.
 These rules describe the modeled depth queue, without a venue rank claim.
 
+## Reserve changes without a fill
+
+In the native depth model, suppose the account has eight units of base.
+One sale holds four. A second, reduce-only sale for eight can initially
+queue four. At effective cancellation or GTD expiry of the first order,
+the second sale can queue eight. Reducing the first order to two instead
+allows six. This example assumes no fees or debt. The calculation uses
+remaining holds after partial fills and includes the actual fee currency.
+
+A change to a working hold applies across symbols sharing the affected
+account and currency. The matcher projects the net change in one step.
+It does not move cash into a second reservation just to update a queue
+estimate. A grant still has to pass the funding check. Keep the original
+slot on a rejected amendment or an unchanged estimate. A persistent
+decrease keeps priority, and a subsequent increase goes to the tail.
+An immediate IOC or FOK attempt that fills nothing cannot turn a temporary
+hold into a loss of priority.
+
+A larger slot cannot use a print already qualified before the release.
+A delayed trade must also meet the slot's time cutoff. The next eligible
+print can reach the new size without a duplicate snapshot. Client feedback
+can arrive later. To compare with earlier versions, replay the original
+events from before the first affected hold change.
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

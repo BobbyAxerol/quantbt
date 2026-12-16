@@ -93864,3 +93864,26 @@ Trace khớp, gọi 24 method, 899 tệp khớp source. Giữ giới hạn AUD-1
 tăng 443.453.440 byte trống. Đề xuất vòng 50 kiểm quyền bán và FIFO
 sau hoàn reserve không có fill mới trên các mã dùng chung ví, qua
 amend, cancel, expiry và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-116–117 · Vòng 50 · Hoàn reserve và quyền bán
+
+[Guide vòng 50](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-116117--vòng-50--hoàn-reserve-và-quyền-bán)
+từ `c53d7d9`. [Kiểm giao](../.maturin/backtest-execution-audit-r50/aud-116/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ có tài liệu. Q121-08 giữ
+quyền ghi sổ, Q121-09 kiểm FIFO sau hoàn, OMA so quyền chi và RI kiểm
+receipt, restore. Ca mới bao gồm cancel, amend, expiry không phát sinh
+fill mới tại lúc hoàn. Exit cần oracle gốc, sửa lỗi trong phạm vi, Rust,
+source, hai vai trò cài, rollback và cleanup 8/2 GiB. CI dừng.
+
+#### AUD-116 · PASS_LOCAL_SCOPED · Hoàn reserve và FIFO
+
+[Guide, lỗi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-116--pass_local_scoped--quyền-bán-sau-hoàn-reserve)
+từ `c53d7d9`. Q121-08 dự phóng reserve ròng, Q121-09 cập nhật hàng
+chờ sau cancel, amend và GTD kể cả khác mã chung ví. Giữ ưu tiên
+khi IOC/FOK không khớp. OMA so quyền bán sau partial và phí base.
+RI kiểm trade cutoff, feedback và restore. [Bộ kiểm mới](../tests/q12116/test_reserve_release_priority.py)
+sai 159/442 ca ở bản cũ, đạt 442/442 sau sửa. [Source](../.maturin/backtest-execution-audit-r50/aud-116/review.json)
+đạt 10.918 ca, Rust 1.264 + 12, đối chứng native 0.4.5 đạt riêng.
+[Cleanup](../.maturin/backtest-execution-audit-r50/aud-116/cleanup.json)
+tăng 707.108.864 byte trống. Giữ giới hạn về rank thật và sửa lịch sử.
+AUD-117 kiểm hai bản cài cùng ELF. CI và phát hành dừng.

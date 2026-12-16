@@ -6,6 +6,7 @@ use crate::{
 };
 
 use quantbt_domain::ids::OrderHandle;
+use std::collections::BTreeSet;
 
 // Ephemeral inputs for the duration of a single depth visit. No new
 // checkpoint state: the journal and the order's reservation own capacity.
@@ -29,7 +30,77 @@ impl CarrySessionV1 {
         Ok(())
     }
 
-    pub(super) fn queue_at_admission(
+    // A hold can change on another symbol without scheduling a depth walk
+    // here. Project the net release/re-reserve, never the intermediate funds.
+    // Return one staged queue so failed admission cannot move a peer in FIFO.
+    pub(super) fn queue_at_reservation(
+        &self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+        new_priority: bool,
+        preview: &FinancialPreviewV1,
+    ) -> FinancialResult<QueueStateV1> {
+        let mut queue = self.queue_at_admission(event, order, new_priority)?;
+        let state = self.order_execution.as_ref().expect("orders");
+        // Immediate orders settle through the sweep. Their transient holds
+        // must not move standing orders when e.g. a FOK fails.
+        if matches!(
+            order.place.tif,
+            OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+        ) || state
+            .liquidity
+            .as_ref()
+            .is_none_or(|book| book.spec().fidelity.is_bar_model())
+        {
+            return Ok(queue);
+        }
+        let effects = preview.effects(&self.account)?;
+        if effects.balances.is_empty() {
+            return Ok(queue);
+        }
+        for handle in state.indexes.active_priority_iter() {
+            let Some(peer) = state.orders.get(handle) else {
+                continue;
+            };
+            let OrderStyleV1::Limit { price_ticks } = peer.place.style else {
+                continue;
+            };
+            if peer.place.order_id == order.place.order_id
+                || peer.place.account != order.place.account
+                || !peer.place.reduce_only
+                || peer.place.side != -1
+                || state.liquidity_arrivals.contains(&peer.place.order_id)
+                || !peer.lifecycle.lifecycle().is_working()
+            {
+                continue;
+            }
+            let Some(before) = self.spot_order_reduction_capacity(peer, None)? else {
+                continue;
+            };
+            if !effects
+                .balances
+                .iter()
+                .any(|row| row.key == (peer.place.account, before.0))
+            {
+                continue;
+            }
+            let Some(after) =
+                self.spot_order_reduction_capacity(peer, Some((preview, &effects)))?
+            else {
+                continue;
+            };
+            if before == after {
+                continue;
+            }
+            let role = OrderLiquidityRoleV1::Maker;
+            let desired = self.demand_lots(peer, price_ticks, role, i64::MAX)?;
+            let lots = self.funded_spot_demand(peer, price_ticks, role, desired, after)?;
+            queue = self.queue_at_lots(event, peer, false, queue, price_ticks, lots)?;
+        }
+        Ok(queue)
+    }
+
+    fn queue_at_admission(
         &self,
         event: &CarryEventV1,
         order: &NativeOrderV1,
@@ -82,11 +153,6 @@ impl CarrySessionV1 {
         {
             return Ok(queue);
         }
-        let old = state
-            .liquidity_queue
-            .orders()?
-            .into_iter()
-            .find(|row| row.order_id == order.place.order_id);
         if !order.lifecycle.lifecycle().is_working() {
             queue.cancel(order.place.order_id, event.available_at)?;
             return Ok(queue);
@@ -108,6 +174,23 @@ impl CarrySessionV1 {
                 i64::MAX
             },
         )?;
+        self.queue_at_lots(event, order, new_priority, queue, price_ticks, lots)
+    }
+
+    fn queue_at_lots(
+        &self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+        new_priority: bool,
+        mut queue: QueueStateV1,
+        price_ticks: i64,
+        lots: i64,
+    ) -> FinancialResult<QueueStateV1> {
+        let state = self.order_execution.as_ref().expect("orders");
+        let old = queue
+            .orders()?
+            .into_iter()
+            .find(|row| row.order_id == order.place.order_id);
         if !new_priority
             && let Some(ref old) = old
             && old.price_ticks == price_ticks
@@ -220,10 +303,54 @@ impl CarrySessionV1 {
         Ok(before)
     }
 
+    // An IOC/FOK can lock inventory between admission and its immediate
+    // sweep. Observe only the final result when sizing a standing maker.
+    pub(super) fn immediate_holds(&self, symbol: u32) -> BTreeSet<BalanceKeyV1> {
+        let state = self.order_execution.as_ref().expect("orders");
+        let mut keys = BTreeSet::new();
+        if !state.liquidity_arrivals.is_empty() {
+            for handle in state.indexes.active_priority_iter() {
+                let Some(order) = state.orders.get(handle) else {
+                    continue;
+                };
+                if order.place.symbol == symbol
+                    && matches!(
+                        order.place.tif,
+                        OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                    )
+                    && state.liquidity_arrivals.contains(&order.place.order_id)
+                    && let Some(hold) = order
+                        .reservation_id
+                        .and_then(|id| self.account.state().reservations.get(&id))
+                {
+                    keys.extend(
+                        hold.remaining
+                            .iter()
+                            .map(|amount| (hold.account, amount.currency)),
+                    );
+                }
+            }
+        }
+        keys
+    }
+
+    pub(super) fn deferred_spot_maker(
+        &self,
+        order: &NativeOrderV1,
+        holds: &BTreeSet<BalanceKeyV1>,
+    ) -> FinancialResult<bool> {
+        Ok(!holds.is_empty()
+            && order.place.reduce_only
+            && order.place.side == -1
+            && matches!(self.order_binding(order)?.kind, OrderInstrumentKindV1::Spot { base, .. }
+                if holds.contains(&(order.place.account, base))))
+    }
+
     pub(super) fn refresh_maker_queues(
         &mut self,
         event: &CarryEventV1,
         before: Vec<MakerBacking>,
+        holds: &BTreeSet<BalanceKeyV1>,
     ) -> FinancialResult<()> {
         // Compare committed capacity, including this order's own hold. A
         // failed preview or a mere transfer to reserve cannot move a peer.
@@ -238,7 +365,8 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            if self.maker_volume(order)? != input.volume
+            if self.deferred_spot_maker(order, holds)?
+                || self.maker_volume(order)? != input.volume
                 || self
                     .spot_order_reduction_capacity(order, None)?
                     .map(|(_, count)| count)
@@ -270,7 +398,7 @@ impl CarrySessionV1 {
         }
         let before = self.maker_backing()?;
         self.match_liquidity_print(event, &print)?;
-        self.refresh_maker_queues(event, before)
+        self.refresh_maker_queues(event, before, &BTreeSet::new())
     }
 
     fn match_liquidity_print(
