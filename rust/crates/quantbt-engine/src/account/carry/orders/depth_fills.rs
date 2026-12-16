@@ -324,8 +324,15 @@ impl CarrySessionV1 {
             }
             return Ok(false);
         }
-        let reduce_done = next.actual_fill_lots - old.actual_fill_lots == reducible
+        let exhausted = next.actual_fill_lots - old.actual_fill_lots == reducible
             || spot_reduction.is_some_and(|(_, capacity)| capacity == 0);
+        // A print cannot spend inventory held by a pending IOC/FOK, but
+        // only a settled reduction can retire the standing maker's leaves.
+        let reduce_done = exhausted
+            && !(matches!(
+                &event.action,
+                CarryActionV1::Order(OrderActionV1::LiquidityPrint { .. })
+            ) && self.temporarily_limited_maker(&old)?);
         let cap_reached = next.quote_budget.is_some()
             && next.actual_fill_lots - old.actual_fill_lots == lot_capacity;
         let terminal = incomplete && (immediate || reduce_done || cap_reached);

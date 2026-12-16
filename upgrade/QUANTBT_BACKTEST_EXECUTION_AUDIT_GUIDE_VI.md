@@ -5002,3 +5002,54 @@ khác đang giữ tạm cùng tài sản. Đổi thứ tự sàn, thời điểm
 lượng print qua biên khả dụng. Q121 kiểm grant, depth và FIFO khi
 IOC hoặc FOK thành công hay bị hủy. OMA dựng lại từng ví và phí,
 RI đối chiếu receipt qua restore. Chờ Bobby duyệt.
+
+### AUD-120–121 · Vòng 52 · Giao dịch đến muộn khi ví đang bị giữ
+
+Bobby duyệt từ AUD-119 `d9f7176`. Theo [hàng chờ](../docs/upgrades/q121-09/queue_latency_limits.md#delayed-trades-after-a-depth-gap)
+và [clock](../docs/execution_validation.md), AUD-120 kiểm print đến
+muộn trước, cùng và sau lượt giữ vốn ở mã khác. Đổi thời gian sàn,
+nguồn, biên lô, IOC partial, FOK đủ hoặc thiếu, amend/cancel, phí.
+So từng tài khoản với oracle số nguyên, cold restore, đối chứng trên
+bản trước. Sửa lỗi tái hiện được, chạy Rust và source. AUD-121 kiểm
+hai bản cài, ELF, trace, rollback, RECORD. Một primus-build, 3 CPU,
+8 GiB RAM. Đĩa tăng tối đa 8/2 GiB, giữ 5 GiB và 100.000 inode,
+chỉ thu hồi scratch đã kiểm kê. CI và phát hành dừng.
+
+#### AUD-120 · PASS_LOCAL_SCOPED · Giữ phần dư qua lần giữ tạm
+
+Trên `d9f7176`, maker spot reduce-only 12 có thể bán tám lô ở
+101. Print từ t7 đến t8 với bảy lô, trừ một lô ngoài. FOK 15 trên
+mã khác đã giữ hai đơn vị. Maker chỉ được khớp sáu, nhưng [bản cũ](../.maturin/backtest-execution-audit-r52/aud-120/receipts/trace-native51.log)
+còn ghi `REDUCE_ONLY_REMAINDER_CANCELED`. Khi FOK trượt, hai đơn vị
+trở lại ví, lệnh 14 của tài khoản khác lại lấy lượt ở t12. [Đối chứng](../.maturin/backtest-execution-audit-r52/aud-120/receipts/more-native51.log)
+cũng ghi `ORDER_NOT_WORKING` khi sửa hoặc hủy lệnh 12 tại t10 trước
+lúc nhận báo cáo. Probe đầu có ba input TIF không hợp lệ, giữ log
+riêng và đã thay bằng đối chứng không gửi lệnh.
+
+Q121-09 giới hạn grant [trên từng print](../rust/crates/quantbt-engine/src/orders/liquidity_v1/queue/cursor.rs).
+Phần chưa tài trợ giữ ưu tiên, lượng print chưa dùng có thể qua
+maker hợp lệ tiếp theo. Không dùng lại print cũ sau khi hoàn tiền.
+[Depth fill](../rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs)
+và [matcher](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs)
+tách hết quyền chi tạm thời khỏi hết tồn kho thật. Trong ví dụ,
+sau FOK trượt, lệnh 12 có thể bán tiếp hai trên print mới. IOC bán
+một để lại một. FOK bán cả hai kết thúc phần dư khi xác nhận hết
+hàng. OMA kiểm GTC giữ thật, phí base và quote từng ví. RI kiểm
+receipt, cutoff và cold restore. Giữ ABI, checkpoint và thứ tự sự kiện.
+[Hướng dẫn và giới hạn](../docs/upgrades/q121-09/queue_latency_limits.md#late-print-during-an-immediate-hold).
+
+[526 ca mới](../tests/q12116/test_late_print_reserve_frontier.py).
+[Trước sửa](../.maturin/backtest-execution-audit-r52/aud-120/receipts/baseline1.xml)
+sai 132 biến thể, gồm 72 ca biên khớp, 24 sửa/hủy, 12 hai print,
+12 cutoff, 9 phí base và 3 trạng thái cuối. [Sau sửa](../.maturin/backtest-execution-audit-r52/aud-120/receipts/risk-native52.xml)
+đạt 526/526 cùng fixture. [Ba mã](../.maturin/backtest-execution-audit-r52/aud-120/receipts/multiple-native52.log)
+đạt 54/54 trên source, tính riêng. [Hồi quy và ca mới](../.maturin/backtest-execution-audit-r52/aud-120/review.json)
+đạt 12.589 ca trên 139 module, giữ đủ 11.644 ID trước và thêm
+419 hồi quy. Đối chứng native 0.4.5 riêng đạt. Rust 1.264 + 12 ca
+riêng, Clippy, Ruff, rustfmt đạt. ELF
+`da641aff82d5d98c1cd65139ee5e83b0ed50fcd5f6195e1fc683fad827f60716`.
+[Cleanup](../.maturin/backtest-execution-audit-r52/aud-120/cleanup.json)
+tăng 707.158.016 byte trống, giữ 384 tệp. Không còn sai lệch tái
+hiện trong ma trận. Giới hạn ở spot depth mô phỏng, chưa xác nhận
+rank sàn, mọi tổ hợp thay đổi phí hoặc nghĩa vụ nợ trong lúc giữ vốn.
+Chuyển AUD-121.

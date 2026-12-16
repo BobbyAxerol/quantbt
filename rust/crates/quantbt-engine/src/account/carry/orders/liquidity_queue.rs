@@ -6,7 +6,7 @@ use crate::{
 };
 
 use quantbt_domain::ids::{CurrencyId, OrderHandle};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 // Ephemeral inputs for the duration of a single depth visit. No new
 // checkpoint state: the journal and the order's reservation own capacity.
@@ -367,6 +367,28 @@ impl CarrySessionV1 {
         Ok(Some((base, backed)))
     }
 
+    // A price-time estimate can outlive a momentarily exhausted grant.
+    // Compare capacities after the owned-inventory cap, not nominal holds.
+    pub(super) fn temporarily_limited_maker(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+        if !order.place.reduce_only
+            || order.place.side != -1
+            || self
+                .order_execution
+                .as_ref()
+                .expect("orders")
+                .liquidity_arrivals
+                .is_empty()
+        {
+            return Ok(false);
+        }
+        let Some((_, now)) = self.spot_order_reduction_capacity(order, None)? else {
+            return Ok(false);
+        };
+        Ok(self
+            .queue_spot_capacity(order, None)?
+            .is_some_and(|(_, backed)| backed > now))
+    }
+
     pub(super) fn immediate_holds(&self, symbol: u32) -> BTreeSet<BalanceKeyV1> {
         self.immediate_reservations()
             .filter(|(s, _)| *s == symbol)
@@ -409,7 +431,27 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            if self.deferred_spot_maker(order, holds)?
+            let deferred = self.deferred_spot_maker(order, holds)?;
+            // An earlier partial maker grant exhausted the free balance.
+            // Finalize only if the competing sweeps actually took the rest.
+            if deferred
+                && input.base_capacity == Some(0)
+                && order.actual_fill_lots > 0
+                && state.liquidity_queue.has_order(order.place.order_id)
+                && self
+                    .queue_spot_capacity(order, None)?
+                    .is_some_and(|(_, units)| units == 0)
+            {
+                let id = order.place.order_id;
+                self.terminate_order(event, id, "REDUCE_ONLY_REMAINDER_CANCELED")?;
+                self.order_execution
+                    .as_mut()
+                    .expect("orders")
+                    .liquidity_queue
+                    .cancel(id, event.available_at)?;
+                continue;
+            }
+            if deferred
                 || self.maker_volume(order)? != input.volume
                 || self
                     .spot_order_reduction_capacity(order, None)?
@@ -463,8 +505,9 @@ impl CarrySessionV1 {
                 print,
                 event.available_at,
             )?;
+            let mut limits = BTreeMap::new();
             while !cursor.is_closed() {
-                let plan = queue.preview_step(
+                let plan = queue.preview_funded_step(
                     self.order_execution
                         .as_ref()
                         .expect("orders")
@@ -472,6 +515,7 @@ impl CarrySessionV1 {
                         .as_ref()
                         .expect("book"),
                     &cursor,
+                    &limits,
                 )?;
                 let after = plan.cursor().clone();
                 let mut terminal_grant = None;
@@ -492,7 +536,11 @@ impl CarrySessionV1 {
                         },
                     )?;
                     if cap != grant.lots {
-                        if cap == 0 {
+                        if self.temporarily_limited_maker(&order)? {
+                            // Re-preview from the unchanged print. Pass only
+                            // genuinely unused volume to the next maker.
+                            limits.insert(grant.order_id, cap);
+                        } else if cap == 0 {
                             self.terminate_order(
                                 event,
                                 order.place.order_id,
@@ -529,6 +577,9 @@ impl CarrySessionV1 {
                         // only this actual canceled own order, then re-preview.
                         queue.cancel(grant.order_id, event.available_at)?;
                         continue;
+                    }
+                    if let Some(limit) = limits.get_mut(&grant.order_id) {
+                        *limit = 0;
                     }
                     if !self
                         .order_snapshot(grant.order_id)?

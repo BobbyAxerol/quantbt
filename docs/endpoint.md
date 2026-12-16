@@ -430,6 +430,12 @@ hold alone leaves the standing spot seller's priority intact. Compare
 fills by account and order even when total NAV matches. See the
 [two-symbol example](upgrades/q121-09/queue_latency_limits.md#simultaneous-orders-against-one-wallet).
 
+If a trade arrives late while another instrument holds inventory, inspect
+the amount available at the matching step. A partial maker fill may
+leave working lots even when free inventory is momentarily zero. Follow
+the [print and hold example](upgrades/q121-09/queue_latency_limits.md#late-print-during-an-immediate-hold)
+to reconcile the next fill and any intervening amendment.
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

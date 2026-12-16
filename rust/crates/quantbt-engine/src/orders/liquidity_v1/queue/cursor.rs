@@ -189,6 +189,18 @@ impl QueueStateV1 {
         book: &LiquidityStateV1,
         cursor: &QueueTradeCursorV1,
     ) -> FinancialResult<QueueTradeStepPlanV1> {
+        self.preview_funded_step(book, cursor, &BTreeMap::new())
+    }
+
+    /// A grant can be limited for this print only. Skipped leaves retain
+    /// their original place for the next print. There is no extra cursor
+    /// state in the checkpoint or debit for a skipped quantity.
+    pub(crate) fn preview_funded_step(
+        &self,
+        book: &LiquidityStateV1,
+        cursor: &QueueTradeCursorV1,
+        limits: &BTreeMap<u64, i64>,
+    ) -> FinancialResult<QueueTradeStepPlanV1> {
         if let Some(token) = &cursor.qualified {
             token.validate(book, cursor.known_at)?;
         } else {
@@ -212,7 +224,7 @@ impl QueueStateV1 {
             return Err(FinancialErrorV1::StalePreview);
         }
         let mut after = self.clone();
-        let (grant, cursor_after) = after.step_inner()?;
+        let (grant, cursor_after) = after.step_inner(limits)?;
         increment(&mut after.generation, 1)?;
         Ok(QueueTradeStepPlanV1 {
             book_before: book.clone(),
@@ -238,21 +250,29 @@ impl QueueStateV1 {
         Ok(result)
     }
 
-    fn step_inner(&mut self) -> FinancialResult<(Option<QueueGrantV1>, QueueTradeCursorV1)> {
+    fn step_inner(
+        &mut self,
+        limits: &BTreeMap<u64, i64>,
+    ) -> FinancialResult<(Option<QueueGrantV1>, QueueTradeCursorV1)> {
         let mut cursor = self
             .active_cursor
             .clone()
             .ok_or(FinancialErrorV1::StalePreview)?;
         let key = (cursor.symbol(), -cursor.fact.side, cursor.fact.price);
+        let eligible = |cursor: &QueueTradeCursorV1, entry: &Segment| {
+            cursor.eligible(entry)
+                && !matches!(entry, Segment::Own {id, ..} if limits.get(id) == Some(&0))
+        };
         if !self
             .groups
             .get(&key)
-            .is_some_and(|group| group.iter().any(|entry| cursor.eligible(entry)))
+            .is_some_and(|group| group.iter().any(|entry| eligible(&cursor, entry)))
         {
             return Ok((None, self.close_active_cursor()?));
         }
         let mut grant = None;
         if let Some(mut group) = self.groups.remove(&key) {
+            let mut skipped = Vec::new();
             while cursor.remaining_lots > 0 {
                 let Some(segment) = group.pop_front() else {
                     break;
@@ -292,7 +312,15 @@ impl QueueStateV1 {
                             });
                             break;
                         }
-                        let granted = lots.min(cursor.remaining_lots);
+                        let limit = limits.get(&id).copied().unwrap_or(lots);
+                        if limit < 0 {
+                            return invalid("negative print grant limit");
+                        }
+                        if limit == 0 {
+                            skipped.push(segment);
+                            continue;
+                        }
+                        let granted = lots.min(cursor.remaining_lots).min(limit);
                         cursor.remaining_lots = cursor
                             .remaining_lots
                             .checked_sub(granted)
@@ -326,6 +354,9 @@ impl QueueStateV1 {
                     }
                 }
             }
+            for segment in skipped.into_iter().rev() {
+                group.push_front(segment);
+            }
             if group
                 .iter()
                 .any(|entry| matches!(entry, Segment::Own { .. }))
@@ -336,7 +367,7 @@ impl QueueStateV1 {
         let has_eligible_own = self
             .groups
             .get(&key)
-            .is_some_and(|group| group.iter().any(|entry| cursor.eligible(entry)));
+            .is_some_and(|group| group.iter().any(|entry| eligible(&cursor, entry)));
         self.active_cursor = Some(cursor.clone());
         if cursor.remaining_lots == 0 || !has_eligible_own {
             cursor = self.close_active_cursor()?;

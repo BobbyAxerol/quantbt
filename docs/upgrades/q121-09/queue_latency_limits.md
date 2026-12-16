@@ -160,6 +160,36 @@ leave aggregate NAV unchanged. Replay from before the simultaneous
 admissions when comparing with older runtimes. See the
 [competition tests](../../../tests/q12116/test_same_tick_reserve_competition.py).
 
+## Late print during an immediate hold
+
+A delayed trade must pass both the original priority cutoff and the
+funding check when processed. In the native spot model, an admitted
+IOC or FOK can hold inventory on a second symbol before its own sweep.
+If the qualified trade runs first, that hold limits this grant. Only
+the amount actually executed consumes the simulated trade volume.
+Other eligible makers can still use the unfilled volume of that trade.
+
+For example, a reduce-only seller can queue eight units. A FOK on a
+second symbol holds two of those units. A buy trade from time 7 arrives
+at 8 with seven lots, one of which clears external depth. The seller
+fills six. The next eligible one-lot trade at 12 has three possible
+outcomes for the same seller, assuming zero fees and no intervening edits.
+
+| FOK or IOC outcome at 8 | Units left in the wallet | Seller fill at 12 |
+| --- | ---: | ---: |
+| FOK fails | 2 | 1 |
+| IOC sells one | 1 | 1 |
+| FOK sells both | 0 | 0 |
+
+A temporary shortfall leaves the original priority intact. A new trade
+is required to use released inventory. A second trade processed before
+the release still sees the hold. Apply actual base fees as debits and
+keep a working GTC reserve separate. Reconcile the exchange effects
+before comparing client reports, which can arrive later. Replay from
+before the first affected grant when migrating historical simulations.
+The [cutoff and restore cases](../../../tests/q12116/test_late_print_reserve_frontier.py)
+also cover changes to the remaining order before the fill report arrives.
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

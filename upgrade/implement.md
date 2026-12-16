@@ -93936,3 +93936,24 @@ khớp ID, trace và RECORD. Thực gọi 24/51 method, giữ giới hạn AUD-1
 tăng 442.216.448 byte trống. Đề xuất vòng 52 kiểm print tới muộn
 trùng lúc giữ tạm tài sản trên mã khác, định lượng quyền khớp sát
 biên và đối chiếu sau restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-120–121 · Vòng 52 · Giao dịch đến muộn khi ví đang bị giữ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-120121--vòng-52--giao-dịch-đến-muộn-khi-ví-đang-bị-giữ)
+từ `d9f7176`. [Overlap](../.maturin/backtest-execution-audit-r52/aud-120/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp. MAC còn tài liệu. Q121-09 giữ FIFO,
+depth và cutoff, OMA kiểm phí, quyền chi khi mã khác giữ tiền, RI
+kiểm receipt và restore. Exit gồm oracle sát biên, đối chứng bản cũ,
+sửa gap, Rust, source, hai bản cài, rollback và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+#### AUD-120 · PASS_LOCAL_SCOPED · Phần dư của maker khi print tới muộn
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-120--pass_local_scoped--giữ-phần-dư-qua-lần-giữ-tạm).
+Q121-09 sửa hủy nhầm phần dư khi mã khác đang giữ tạm cùng tài sản.
+Print chỉ dùng phần được tài trợ, giữ FIFO cho lần kế. OMA so quyền
+chi, phí và số dư. RI kiểm receipt và cold restore. [Source](../.maturin/backtest-execution-audit-r52/aud-120/review.json)
+đạt 12.589 ca, gồm 526 ca mới với 132 biến thể sai trước sửa. 54
+probe ba mã riêng, Rust 1.264 + 12 và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r52/aud-120/cleanup.json)
+tăng 707.158.016 byte trống. Giới hạn theo guide. Chuyển AUD-121.
