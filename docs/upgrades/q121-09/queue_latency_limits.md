@@ -217,6 +217,48 @@ inventory is gone.
 Replay from before the first affected sale or fee change to recompute
 historical results. See the [integer wallet and restore tests](../../../tests/q12116/test_spot_fee_debt_frontier.py).
 
+## Liabilities between spot fills
+
+On the modeled native order route, a working reduce-only GTC or GTD
+sale can lose backing while waiting for the next trade. Include the
+order's own held base when measuring its spendable units. Subtract
+principal, accrued interest and payables from total liquid inventory
+to obtain the ownership ceiling. A receivable alone supplies no base.
+
+For example, start with eight units of base and borrow two. Selling
+two leaves eight in the wallet, including two borrowed units. At that
+point the seller can hold six. Accruing three units of interest cuts
+the funded hold to three. Paying the interest reduces cash and the
+liability by three together. The next sale can still execute three.
+Repaying principal also reduces both sides together. Neither payment
+constitutes another charge against net inventory.
+
+When a liability shrinks the backed quantity, the account journal
+releases the excess hold at publication. Existing reductions share
+the ownership ceiling in active order sequence. Each retained hold
+uses the instrument lot and split-fee bound. Immediate holds and
+ordinary sales keep their own contracts. Check eligible lots separately
+from working leaves. A dormant order has no right to spend held debt.
+A seller with an already recorded fill keeps its source-backed working
+remainder. Deduct this hold before assigning units to modeled sellers.
+A later recorded correction must still finance the full revised remainder.
+
+A direct positive `accrue_payable` fact can be resized by a linked
+`correction` with an explicit replacement. Preserve the original ID,
+source, economic time, wallet and definition. Advance the revision by
+one and use the correction's availability for the replacement.
+This applies to standalone facts without attached fees, causation
+or reservation. A payment, derived interest or product settlement
+requires its own lifecycle. A revision cannot invalidate a prior
+reduce-only fill or lower the payable below payments already made.
+
+A larger funded estimate rejoins the depth queue at publication
+behind existing peers and displayed depth. It cannot spend a trade
+from before the revision. A reduction or unchanged size preserves
+priority. Client decisions still wait for feedback. To compare with
+earlier versions, replay from before the first affected obligation.
+See [the wallet, priority and restore cases](../../../tests/q12116/test_spot_liability_frontier.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

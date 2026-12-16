@@ -441,6 +441,11 @@ Count the next minimum fee and liabilities before treating a remaining
 lot as executable. Shared turnover can change the fee even if the sale
 itself has no fills yet. See [base rebates and the next sale](upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale).
 
+For working native spot reductions, recheck the actual hold after
+interest accrues or a payable changes. Repaying debt reduces both the
+available balance and the liability. Compare the exchange effect
+and the client receipt separately. See [liabilities between spot fills](upgrades/q121-09/queue_latency_limits.md#liabilities-between-spot-fills).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

@@ -222,7 +222,9 @@ impl CarrySessionV1 {
                 let interest = add(balance.interest, accrued)?;
                 let due = add(balance.principal, interest)?;
                 let requested = (*budget).min(due);
-                let funds = balance.available.max(0);
+                let funds = self
+                    .funds_after_accrual((account, currency), operations, balance.available)?
+                    .max(0);
                 trace.requested_count = requested;
                 if !partial && requested > funds {
                     trace.disposition = CarryDispositionV1::Shortfall;

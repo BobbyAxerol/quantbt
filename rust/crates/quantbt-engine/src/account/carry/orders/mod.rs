@@ -53,5 +53,6 @@ mod risk;
 pub(in crate::account::carry) use risk::validate_maintenance_ingress;
 pub use risk::{CapitalResourceSnapshotV1, CapitalWorkingOrderResourceV1};
 mod scheduling;
+mod spot_liabilities;
 mod stp;
 pub(in crate::account::carry) mod ta_bar_controller;

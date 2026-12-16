@@ -94004,3 +94004,25 @@ ID, trace và RECORD. Thực gọi 24/51 phương thức, giữ phạm vi AUD-12
 tăng 446.009.344 byte trống. Đề xuất vòng 54 kiểm lãi, trả nợ và
 điều chỉnh phải trả giữa hai lần khớp, gồm FIFO, quyền bán và
 restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-124–125 · Vòng 54 · Nghĩa vụ nợ sau khi vào hàng chờ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-124125--vòng-54--nghĩa-vụ-nợ-sau-khi-vào-hàng-chờ)
+từ `16e6d62`. [Overlap](../.maturin/backtest-execution-audit-r54/aud-124/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+posting, reserve và FIFO, OMA dựng lại quyền bán khi thay đổi
+nợ và lãi giữa hai fill, RI kiểm clock và restore. Exit gồm
+đối chứng bản cũ, sửa gap, Rust, source, hai bản cài,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-124 · PASS_LOCAL_SCOPED · Lãi và khoản phải trả giữa hai lần khớp
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-124--pass_local_scoped--lãi-và-khoản-phải-trả-giữa-hai-lần-khớp)
+ghi 196 biến thể sai quyền hoặc thanh toán, 99 thiếu correction.
+Q121 chỉnh journal và reserve cùng lúc. OMA kiểm ví, thứ tự và phí.
+RI kiểm cutoff và restore. Giữ phần dư đã có fill từ nguồn ngoài
+sau 6 lỗi hồi quy ở lần đầu. [Kết quả](../.maturin/backtest-execution-audit-r54/aud-124/review.json)
+đạt 399 mới, 13.522 hồi quy, Rust 1.264 và 12 ca riêng, rollback
+0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r54/aud-124/cleanup.json)
+tăng 757.370.880 byte trống. Chỉ cấp correction cho khoản phải trả
+trực tiếp đủ liên kết. Chuyển AUD-125 kiểm hai bản cài.

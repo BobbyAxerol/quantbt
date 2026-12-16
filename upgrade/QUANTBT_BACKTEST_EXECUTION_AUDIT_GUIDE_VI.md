@@ -5145,3 +5145,50 @@ hàng chờ. Q121-09 so FIFO và quyền khớp khi lãi phát sinh, trả nợ
 hoặc điều chỉnh khoản phải trả giữa hai lần khớp. OMA dựng lại
 tồn kho khả dụng từng ví. RI kiểm cutoff, receipt đến muộn và
 restore trước và sau từng bút toán. Chờ Bobby duyệt.
+
+### AUD-124–125 · Vòng 54 · Nghĩa vụ nợ sau khi vào hàng chờ
+
+Bobby duyệt từ AUD-123 `16e6d62`. Theo [quyền bán và FIFO](../docs/upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size),
+AUD-124 kiểm lãi, khoản phải trả và trả nợ giữa các lần khớp.
+Đối chứng từng ví theo số nguyên, thứ tự hai maker, tiền giữ,
+mốc có thể biết và cold restore. So bản trước, sửa gap, kiểm
+Rust và source. AUD-125 kiểm hai bản cài với cùng ELF, JUnit,
+trace, RECORD và đối chứng native cũ. Một primus-build, 3 CPU,
+8 GiB RAM. Đĩa tăng tối đa 8/2 GiB, giữ 5 GiB và 100.000 inode.
+Chỉ dọn scratch kiểm kê. CI và phát hành dừng.
+
+#### AUD-124 · PASS_LOCAL_SCOPED · Lãi và khoản phải trả giữa hai lần khớp
+
+[Oracle và kiểm thử](../tests/q12116/test_spot_liability_frontier.py)
+chạy quote và depth trên ví có 8 đơn vị tự có, vay 2, bán 2 ở giá
+101. Sau khi phát sinh lãi hoặc khoản phải trả 3, bản cũ vẫn giữ
+6 dù chỉ còn quyền bán 3. Ví chỉ còn 2 khả dụng nên có thể từ
+chối trả 3. Với phí bằng 0, sau khi trả đủ và bán tiếp 3 ở giá
+101, ví còn 2, nợ gốc 2, tiền quote và NAV cùng bằng 20.505.
+
+- Q121 dùng [cùng journal](../rust/crates/quantbt-engine/src/account/carry/orders/spot_liabilities.rs)
+  để đổi nghĩa vụ và thay phần giữ có thể tài trợ. Trả nợ giảm cả
+  tài sản và nghĩa vụ. Tính số có thể trả sau lãi phát sinh cùng event.
+- OMA kiểm quyền theo ví, thứ tự lệnh, lot và phí khi tách fill.
+  Điều chỉnh trực tiếp khoản phải trả giữ định danh và clock gốc.
+  Chặn sửa sai ví, sai revision và làm mất bảo chứng của fill cũ.
+- RI kiểm thời điểm công bố, print đến muộn, lệnh hết hạn và
+  batch, warm, cold restore. Phần tăng không hưởng lượt khớp trước đó.
+  [Phạm vi](../docs/upgrades/q121-09/queue_latency_limits.md#liabilities-between-spot-fills)
+  gồm spot reduce-only GTC/GTD mô phỏng. Khi lệnh đã có fill ghi
+  nhận từ bên ngoài, bảo toàn phần giữ theo nguồn. Sửa báo cáo
+  phải cấp đủ toàn bộ phần còn lại. Không suy ra từ tape tương lai.
+
+[Đối chứng AUD-123](../.maturin/backtest-execution-audit-r54/aud-124/receipts/baseline3.xml)
+có 196 biến thể sai giữ vốn hoặc thanh toán và 99 biến thể chưa
+hỗ trợ correction. Loại các lần nháp sai oracle, clock và build lỗi.
+[Lượt hồi quy đầu](../.maturin/backtest-execution-audit-r54/aud-124/receipts/suiteFinal.log)
+phát hiện 6 sai lệch về phần giữ của lệnh có fill ngoài. Tách quyền
+theo liên kết bút toán đã commit, chạy lại 40/40 ca báo cáo với kỳ
+vọng gốc. [Lượt chốt](../.maturin/backtest-execution-audit-r54/aud-124/review.json)
+đạt 399 mới, 13.522 hồi quy trên 151 module, gồm đủ 13.294 ID
+vòng trước. Native 0.4.5 đạt 1/1 riêng. Rust 1.264 và 12 ca
+đối chứng riêng đạt, Clippy, Ruff và rustfmt đạt trên phạm vi kiểm.
+[Cleanup](../.maturin/backtest-execution-audit-r54/aud-124/cleanup.json)
+tăng 757.370.880 byte trống, giữ 753 tệp. Chưa mở sửa lãi phái
+sinh từ hợp đồng vay hay điều chỉnh thanh toán sản phẩm khác.

@@ -94,7 +94,8 @@ impl CarrySessionV1 {
             let role = OrderLiquidityRoleV1::Maker;
             let desired = self.demand_lots(peer, price_ticks, role, i64::MAX)?;
             let lots = self.funded_spot_demand(peer, price_ticks, role, desired, after)?;
-            queue = self.queue_at_lots(event, peer, false, queue, price_ticks, lots)?;
+            queue =
+                self.queue_at_lots(event.available_at, peer, false, queue, price_ticks, lots)?;
         }
         Ok(queue)
     }
@@ -175,12 +176,19 @@ impl CarrySessionV1 {
             };
             self.demand_lots(order, price_ticks, role, limit)?
         };
-        self.queue_at_lots(event, order, new_priority, queue, price_ticks, lots)
+        self.queue_at_lots(
+            event.available_at,
+            order,
+            new_priority,
+            queue,
+            price_ticks,
+            lots,
+        )
     }
 
-    fn queue_at_lots(
+    pub(super) fn queue_at_lots(
         &self,
-        event: &CarryEventV1,
+        available_at: i64,
         order: &NativeOrderV1,
         new_priority: bool,
         mut queue: QueueStateV1,
@@ -199,13 +207,7 @@ impl CarrySessionV1 {
             && lots <= old.remaining_lots
         {
             if lots != old.remaining_lots {
-                queue.amend(
-                    order.place.order_id,
-                    price_ticks,
-                    lots,
-                    0,
-                    event.available_at,
-                )?;
+                queue.amend(order.place.order_id, price_ticks, lots, 0, available_at)?;
             }
             return Ok(queue);
         }
@@ -215,27 +217,23 @@ impl CarrySessionV1 {
             .filter(|source| source.valid)
         else {
             if old.is_some() {
-                queue.cancel(order.place.order_id, event.available_at)?;
+                queue.cancel(order.place.order_id, available_at)?;
             }
             return Ok(queue);
         };
-        let Some(level) = book
-            .snapshots_at(event.available_at)
-            .into_iter()
-            .find(|row| {
-                row.symbol == order.place.symbol
-                    && row.side == order.place.side
-                    && row.price_ticks == price_ticks
-                    && row.valid
-            })
-        else {
+        let Some(level) = book.snapshots_at(available_at).into_iter().find(|row| {
+            row.symbol == order.place.symbol
+                && row.side == order.place.side
+                && row.price_ticks == price_ticks
+                && row.valid
+        }) else {
             if old.is_some() {
-                queue.cancel(order.place.order_id, event.available_at)?;
+                queue.cancel(order.place.order_id, available_at)?;
             }
             return Ok(queue);
         };
         if lots == 0 {
-            queue.cancel(order.place.order_id, event.available_at)?;
+            queue.cancel(order.place.order_id, available_at)?;
             return Ok(queue);
         }
         if new_priority || old.is_none() {
@@ -250,7 +248,7 @@ impl CarrySessionV1 {
                 price_ticks,
                 lots,
                 external_displayed_lots: level.displayed_lots,
-                known_at: event.available_at,
+                known_at: available_at,
             })?;
         } else {
             queue.amend(
@@ -258,7 +256,7 @@ impl CarrySessionV1 {
                 price_ticks,
                 lots,
                 level.displayed_lots,
-                event.available_at,
+                available_at,
             )?;
         }
         Ok(queue)
@@ -332,7 +330,7 @@ impl CarrySessionV1 {
     // Only for estimating FIFO size. A temporary lock is not a shrink
     // followed by a new increase. Never use this estimate to grant a print,
     // admit a command or spend inventory. Those use the actual reservations.
-    fn queue_spot_capacity(
+    pub(super) fn queue_spot_capacity(
         &self,
         order: &NativeOrderV1,
         projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,

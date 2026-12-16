@@ -13,6 +13,7 @@ enum ReservationProjectionV1<'a> {
     Ordinary(Option<&'a CommittedFeeVolumeV1>),
     CorrectionGroup(Option<&'a [FinancialOperationV1]>),
     SpotReductionCorrection,
+    LiabilityLimit(i128),
 }
 
 impl CarrySessionV1 {
@@ -81,6 +82,20 @@ impl CarrySessionV1 {
         )
     }
 
+    pub(super) fn reduced_spot_resources(
+        &self,
+        order: &NativeOrderV1,
+        at: i64,
+        capacity: i128,
+    ) -> FinancialResult<Vec<ResourceAmountV1>> {
+        self.order_required_resources_at_prefix(
+            order,
+            (at, at),
+            &[],
+            ReservationProjectionV1::LiabilityLimit(capacity),
+        )
+    }
+
     pub(super) fn order_required_resources_at(
         &self,
         order: &NativeOrderV1,
@@ -144,6 +159,11 @@ impl CarrySessionV1 {
         let before = preview.effects(&self.account)?;
         let mut spot_reduction =
             self.spot_order_reduction_capacity(order, Some((&preview, &before)))?;
+        if let ReservationProjectionV1::LiabilityLimit(limit) = projection
+            && let Some((_, capacity)) = &mut spot_reduction
+        {
+            *capacity = (*capacity).min(limit);
+        }
         if matches!(
             projection,
             ReservationProjectionV1::CorrectionGroup(Some(_))
@@ -215,8 +235,10 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        let roles: &[_] = if matches!(projection, ReservationProjectionV1::Ordinary(_))
-            && self.reserves_as_working_maker(order)?
+        let roles: &[_] = if matches!(
+            projection,
+            ReservationProjectionV1::Ordinary(_) | ReservationProjectionV1::LiabilityLimit(_)
+        ) && self.reserves_as_working_maker(order)?
         {
             &[OrderLiquidityRoleV1::Maker]
         } else {
@@ -234,7 +256,11 @@ impl CarrySessionV1 {
             if let Some((base, capacity)) = spot_reduction {
                 let funded =
                     math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
-                if !matches!(projection, ReservationProjectionV1::Ordinary(_)) {
+                if !matches!(
+                    projection,
+                    ReservationProjectionV1::Ordinary(_)
+                        | ReservationProjectionV1::LiabilityLimit(_)
+                ) {
                     let working = i64::try_from(order.lifecycle.quantities().working)
                         .map_err(|_| FinancialErrorV1::Overflow)?;
                     if lots != working {
