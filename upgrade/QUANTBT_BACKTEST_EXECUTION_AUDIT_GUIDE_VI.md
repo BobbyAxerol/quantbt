@@ -5269,3 +5269,29 @@ chứng native 0.4.5 riêng đạt 1/1. Rust engine và execution đạt
 tăng 708.378.624 byte trống, giữ 390 tệp. Phạm vi là mô phỏng
 native spot dùng chung base với hai quote. Quy tắc margin riêng của
 venue và độ khớp paper/live vẫn cần bằng chứng riêng theo profile.
+
+#### AUD-127 · PASS_LOCAL_SCOPED · Bàn giao vòng 55
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r55/aud-127/review.json)
+từ `0f8f59c49087c1933c938030a9678ace6839701f`, tree
+`940afc860833ee1f6a417bd214b8586ea1af6b3b`. Mỗi bản đạt
+14.375/14.375 ca, gồm 454 ca mới và toàn bộ ID hồi quy AUD-125.
+Nguồn import được kiểm trong từng môi trường. Native 0.4.5 đạt
+ca từ chối riêng trên source và từng bản cài.
+
+Wheel trực tiếp và wheel dựng từ sdist trùng byte, SHA-256
+`8d7e89c7c29b7aeac5b8dbbf3216389ea083f3ad33abca62fb25e8b0e508bf71`.
+Cả hai dùng ELF `7fc2abf66962d9df86e077d855d9b86b526c3a581ed134f0deee6d449b851ff9`.
+[Đối chiếu cài đặt](../.maturin/backtest-execution-audit-r55/aud-127/receipts/installed-records.json)
+xác minh 903 mục core, 5 mục native, 899 tệp package khớp source.
+Trace gọi 25/51 phương thức công khai khớp giữa hai bản. Giữ phạm
+vi AUD-126. [Cleanup](../.maturin/backtest-execution-audit-r55/aud-127/cleanup.json)
+tăng 443.756.544 byte trống, giữ 75 tệp. Cần cài lại khi chạy lại.
+CI, push và phát hành vẫn tạm dừng.
+
+Đề xuất vòng 56 kiểm cùng đồng tiền làm base của cặp này và quote
+của cặp khác, ví dụ BTC-USDT và ETH-BTC. Q121 kiểm lệnh bán BTC
+cạnh tranh với lệnh mua ETH trả BTC khi khớp từng phần, sửa hoặc
+hủy. OMA kiểm tiền khả dụng và phí theo từng ví, RI kiểm receipt
+đến trễ và restore. Cần xác nhận cặp thứ hai không thể tiêu khoản
+BTC sẽ nhận trong tương lai. Chờ Bobby duyệt.

@@ -94060,3 +94060,15 @@ RI kiểm giao dịch trễ và restore. [Biên nhận](../.maturin/backtest-exe
 hồi quy, Rust 1.264 và 12 ca riêng, rollback 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r55/aud-126/cleanup.json)
 tăng 708.378.624 byte trống. AUD-127 kiểm cùng ELF trên hai bản cài.
+
+#### AUD-127 · PASS_LOCAL_SCOPED · Bàn giao vòng 55
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r55/aud-127/review.json)
+từ `0f8f59c49087c1933c938030a9678ace6839701f`, tree
+`940afc860833ee1f6a417bd214b8586ea1af6b3b`. Mỗi bản đạt 14.375 ca
+và đối chứng 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID, trace
+và RECORD. Thực gọi 25/51 phương thức. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-127--pass_local_scoped--bàn-giao-vòng-55)
+giữ phạm vi AUD-126. [Cleanup](../.maturin/backtest-execution-audit-r55/aud-127/cleanup.json)
+tăng 443.756.544 byte trống. Đề xuất vòng 56 kiểm lệnh bán và
+lệnh mua khác cặp cùng chi một đồng tiền, gồm phí, quyền sử dụng
+vốn, receipt và restore. Chờ duyệt. CI, push và phát hành dừng.
