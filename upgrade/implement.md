@@ -94039,3 +94039,24 @@ tăng 446.554.112 byte trống. Đề xuất vòng 55 kiểm hai cặp spot
 chung tài sản cơ sở, khác đồng định giá khi amend hoặc cancel
 trùng thay đổi nợ, kiểm FIFO, phí, receipt và restore. Chờ duyệt.
 CI, push và phát hành dừng.
+
+### AUD-126–127 · Vòng 55 · Hai đồng định giá dùng chung tài sản cơ sở
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-126127--vòng-55--hai-đồng-định-giá-dùng-chung-tài-sản-cơ-sở)
+từ `dc26a46`. [Overlap](../.maturin/backtest-execution-audit-r55/aud-126/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ có tài liệu riêng.
+Q121 giữ contract spot, reserve và FIFO, OMA kiểm phí và vốn từng ví,
+RI kiểm clock, receipt và restore khi sửa hoặc hủy trùng thay đổi nợ.
+Exit gồm baseline, sửa sai lệch, hồi quy source, Rust nếu đổi native,
+hai bản cài, rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-126 · PASS_LOCAL_SCOPED · Quyền bán dùng chung hai cặp spot
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-126--pass_local_scoped--quyền-bán-dùng-chung-hai-cặp-spot)
+ghi sai lệch 21.711 so với 21.705 dù cùng bán 7 đơn vị. Q121 trừ
+đồng thời nợ và phần giữ của lệnh khác, OMA đối chiếu phí và FX,
+RI kiểm giao dịch trễ và restore. [Biên nhận](../.maturin/backtest-execution-audit-r55/aud-126/review.json)
+223/454 biến thể trượt trên AUD-125. Sau sửa đạt 454 mới và 13.921
+hồi quy, Rust 1.264 và 12 ca riêng, rollback 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r55/aud-126/cleanup.json)
+tăng 708.378.624 byte trống. AUD-127 kiểm cùng ELF trên hai bản cài.

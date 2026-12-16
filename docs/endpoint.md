@@ -446,6 +446,12 @@ interest accrues or a payable changes. Repaying debt reduces both the
 available balance and the liability. Compare the exchange effect
 and the client receipt separately. See [liabilities between spot fills](upgrades/q121-09/queue_latency_limits.md#liabilities-between-spot-fills).
 
+For spot reductions sharing one base wallet across two quote currencies,
+subtract both outstanding base liabilities and other orders' holds.
+Borrowing alone cannot expand the combined sale. Reconcile fills and
+fees in each quote wallet before converting to NAV. See the
+[two-book example](upgrades/q121-09/queue_latency_limits.md#one-base-wallet-and-two-quote-currencies).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

@@ -259,6 +259,35 @@ priority. Client decisions still wait for feedback. To compare with
 earlier versions, replay from before the first affected obligation.
 See [the wallet, priority and restore cases](../../../tests/q12116/test_spot_liability_frontier.py).
 
+## One base wallet and two quote currencies
+
+In the modeled native spot profile, a reduce-only seller can use its
+own hold plus free liquid base after debt. Compute this on the account
+and base currency before applying each instrument's lot size and fee
+rules. Deduct principal, accrued interest, payables and other holds
+together. Only the queue estimate can disregard pending IOC/FOK locks.
+The execution itself must still respect them.
+
+Suppose one wallet owns eight units and borrows two. The first pair
+holds six units to sell at 101. The second pair can initially hold two
+to sell at 103. After the first pair sells two and a payable of one
+accrues, five more units can sell. With no fee in base, the next
+eligible trades on the second and then the first pair can fill as follows.
+
+| First order at the exchange | Second pair at 103 | First pair at 101 |
+| --- | ---: | ---: |
+| Unchanged | 1 | 4 |
+| Amended to three total, two already sold | 4 | 1 |
+| Canceled | 5 | 0 |
+
+If each first-pair fill costs one unit of its quote currency and each
+second-pair fill costs two of its own, the unchanged case credits 604
+and 101 respectively. Reconcile each wallet at the applicable FX rate.
+A larger slot after release cannot spend a print from before the release.
+Historical results can differ by fill price and fee even with identical
+total units sold. Replay from before the competing reservations to pick
+up the change. See the [two-book tests](../../../tests/q12116/test_shared_spot_quote_wallets.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

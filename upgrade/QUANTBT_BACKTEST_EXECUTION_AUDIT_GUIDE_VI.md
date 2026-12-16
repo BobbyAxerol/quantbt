@@ -5221,3 +5221,51 @@ nhưng khác đồng định giá. Q121 kiểm quyền giữ khi amend hoặc h�
 lệnh ưu tiên trùng thời điểm thay đổi nợ. OMA tính số có thể bán
 và phí từng cặp theo số nguyên. RI kiểm thứ tự nhận và khôi phục
 ở từng mốc. Chờ Bobby duyệt.
+
+### AUD-126–127 · Vòng 55 · Hai đồng định giá dùng chung tài sản cơ sở
+
+Bobby duyệt từ AUD-125 `dc26a46`. AUD-126 kiểm hai cặp spot có cùng
+ví base theo [quyền bán và FIFO](../docs/upgrades/q121-09/queue_latency_limits.md#liabilities-between-spot-fills).
+Q121 chốt số giữ, khớp từng phần, amend và cancel khi nợ đổi cùng
+clock. OMA dựng ví base và hai ví quote độc lập theo đơn vị nguyên
+sau phí. RI kiểm thứ tự công bố và cold restore. Đối chứng trước sửa,
+chạy ca mới và hồi quy chịu ảnh hưởng, kiểm Rust khi đổi native.
+AUD-127 xác minh hai cài đặt offline cùng ELF, trace, JUnit, RECORD
+và đối chứng 0.4.5. Mỗi pha một primus-build, tối đa 3 CPU và 8 GiB
+RAM. Đĩa 8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã
+kiểm kê. Giữ nguyên các lệnh có báo cáo gốc và phạm vi profile.
+
+#### AUD-126 · PASS_LOCAL_SCOPED · Quyền bán dùng chung hai cặp spot
+
+[Ca tái hiện trên AUD-125](../.maturin/backtest-execution-audit-r55/aud-126/receipts/two-native54c.log)
+từ `dc26a46` cho cùng kết quả sai trên quote và depth. Với 8 tự
+có và 2 đi vay, cặp A giữ 6, cặp B muốn bán 8. Bản cũ giữ tổng 10.
+Sau khi A bán 2 tại 101 và phát sinh khoản phải trả 1, B chạm 103
+trước, bán 4 rồi A chỉ bán thêm 1. Đúng ra B bán 1 rồi A bán 4.
+Cả hai bán tổng 7. Với phí cố định 1 và 2 theo từng ví và FX bằng
+1, NAV sai 21.711 thay vì 21.705. Khi sửa tổng yêu cầu của A
+xuống 3, A còn quyền bán 1. Khi hủy A, B được bán 5.
+
+- Q121 sửa [phép tính quyền bán](../rust/crates/quantbt-engine/src/account/native_currency/operations.rs)
+  để đồng thời trừ nợ và phần giữ của lệnh khác. Giữ kiểm tra riêng
+  trên ghi nhận thực. Thu hẹp phần giữ khi phát sinh nghĩa vụ sau
+  khi loại các khoản không có quyền cấp lại. Chỉ khi ước lượng FIFO
+  mới loại khóa tạm IOC/FOK trước khi áp cận 0.
+- OMA [dựng lại ba ví](../tests/q12116/test_shared_spot_quote_wallets.py)
+  theo đơn vị nguyên. Kiểm hai thứ tự chạm giá, bước lot 1/2/3, phí
+  base hoặc quote, trả nợ, đổi riêng FX ví thứ hai 0,5/1/2 và
+  [lệnh cố định cùng lệnh giảm](../docs/upgrades/q121-09/queue_latency_limits.md#one-base-wallet-and-two-quote-currencies).
+- RI kiểm cutoff của giao dịch đến trễ, thời điểm nhận báo cáo, batch,
+  warm và cold restore quanh partial fill, edit và khoản phải trả.
+
+[Baseline](../.maturin/backtest-execution-audit-r55/aud-126/receipts/baseline2.xml)
+trượt 223/454 biến thể. Lượt dựng fixture đầu chưa gắn mã thứ hai
+bị từ chối trước engine, giữ log và loại khỏi kết quả.
+[Nghiệm thu](../.maturin/backtest-execution-audit-r55/aud-126/review.json)
+đạt 454 mới và toàn bộ 13.921 ID vòng 54 trong 152 module. Đối
+chứng native 0.4.5 riêng đạt 1/1. Rust engine và execution đạt
+1.264 cùng 12 ca riêng. Clippy, rustfmt, Ruff đạt trong phạm vi.
+[Cleanup](../.maturin/backtest-execution-audit-r55/aud-126/cleanup.json)
+tăng 708.378.624 byte trống, giữ 390 tệp. Phạm vi là mô phỏng
+native spot dùng chung base với hai quote. Quy tắc margin riêng của
+venue và độ khớp paper/live vẫn cần bằng chứng riêng theo profile.

@@ -44,7 +44,7 @@ impl CarrySessionV1 {
             _ => return Ok(None),
         };
         let mut sellers = Vec::new();
-        let mut pinned = 0_i128;
+        let mut resizable = 0_i128;
         for handle in state.indexes.active_priority_iter() {
             let Some(order) = state.orders.get(handle) else {
                 continue;
@@ -74,18 +74,18 @@ impl CarrySessionV1 {
                             .any(|(_, (operation, _))| *operation < 1 << 56)
                     });
                 if recorded {
-                    if let Some(token) = order.reservation_id {
-                        let held = self
-                            .account
-                            .state()
-                            .reservations
-                            .get(&token)
-                            .ok_or(FinancialErrorV1::InvalidReservation)?;
-                        if let Some(base) = held.remaining.iter().find(|r| r.currency == key.1) {
-                            pinned += i128::from(base.count);
-                        }
-                    }
                     continue;
+                }
+                if let Some(token) = order.reservation_id {
+                    let held = self
+                        .account
+                        .state()
+                        .reservations
+                        .get(&token)
+                        .ok_or(FinancialErrorV1::InvalidReservation)?;
+                    if let Some(base) = held.remaining.iter().find(|r| r.currency == key.1) {
+                        resizable += i128::from(base.count);
+                    }
                 }
                 sellers.push((handle, order));
             }
@@ -102,6 +102,12 @@ impl CarrySessionV1 {
             return Ok(None);
         };
         let inventory = delta.after.settled_liquid_inventory();
+        // Includes recorded remainders, ordinary sales and unrelated
+        // reservations in this currency. None can be reassigned here.
+        let pinned = i128::from(delta.after.reserved) - resizable;
+        if pinned < 0 {
+            return Err(FinancialErrorV1::InvalidReservation);
+        }
         let mut owned = (inventory - pinned).max(0);
         let shrinking = inventory < delta.before.settled_liquid_inventory();
         let mut combined = vec![first.clone()];

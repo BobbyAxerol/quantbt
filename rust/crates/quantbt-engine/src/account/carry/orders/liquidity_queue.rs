@@ -336,7 +336,7 @@ impl CarrySessionV1 {
         projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
     ) -> FinancialResult<Option<(CurrencyId, i128)>> {
         let capacity = self.spot_order_reduction_capacity(order, projection)?;
-        let Some((base, units)) = capacity else {
+        let Some((base, _)) = capacity else {
             return Ok(None);
         };
         if order.place.side != -1 {
@@ -353,18 +353,9 @@ impl CarrySessionV1 {
         if pending == 0 {
             return Ok(capacity);
         }
-        let balance = projection
-            .and_then(|(_, effects)| effects.balances.iter().find(|row| row.key == key))
-            .map(|row| row.after)
-            .or_else(|| self.account.state().balances.get(&key).copied())
-            .unwrap_or_default();
-        if balance.available < 0 {
-            return Ok(capacity);
-        }
-        let backed = (units + pending)
-            .min(balance.settled_liquid_inventory())
-            .max(0);
-        Ok(Some((base, backed)))
+        // Exclude temporary claims before flooring at zero. Adding them
+        // back to a clipped grant can manufacture a queue slot behind debt.
+        self.spot_capacity_excluding_transient(order, projection, pending)
     }
 
     // A price-time estimate can outlive a momentarily exhausted grant.

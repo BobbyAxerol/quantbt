@@ -167,6 +167,15 @@ impl CarrySessionV1 {
         order: &NativeOrderV1,
         projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
     ) -> FinancialResult<Option<(CurrencyId, i128)>> {
+        self.spot_capacity_excluding_transient(order, projection, 0)
+    }
+
+    pub(super) fn spot_capacity_excluding_transient(
+        &self,
+        order: &NativeOrderV1,
+        projection: Option<(&FinancialPreviewV1, &FinancialEffectsV1)>,
+        transient: i128,
+    ) -> FinancialResult<Option<(CurrencyId, i128)>> {
         if !order.place.reduce_only {
             return Ok(None);
         }
@@ -196,9 +205,9 @@ impl CarrySessionV1 {
                 .map(|id| preview.projected_reservation(&self.account, id))
                 .transpose()?
                 .flatten();
-            spot_reduction_capacity(balance, key, projected.as_ref())
+            spot_reduction_capacity(balance, key, projected.as_ref(), transient)
         } else {
-            spot_reduction_capacity(balance, key, held)
+            spot_reduction_capacity(balance, key, held, transient)
         };
         Ok(Some((base, capacity)))
     }
