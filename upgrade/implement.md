@@ -93991,3 +93991,16 @@ nợ và phí. RI so báo cáo và restore. [Source](../.maturin/backtest-execut
 Rust 1.264 + 12 và đối chứng native 0.4.5 riêng đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r53/aud-122/cleanup.json)
 tăng 708.874.240 byte trống. Giới hạn theo guide. Chuyển AUD-123.
+
+#### AUD-123 · PASS_LOCAL_SCOPED · Bàn giao vòng 53
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-123--pass_local_scoped--bàn-giao-vòng-53).
+[Hai bản cài](../.maturin/backtest-execution-audit-r53/aud-123/review.json)
+từ `b41fdadc2794e4333bb59a489878401f247d9d0f`, tree
+`29159a011dcd70df9ad598f87e3cc4c998ad7e44`. Mỗi bản đạt 13.294 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp
+ID, trace và RECORD. Thực gọi 24/51 phương thức, giữ phạm vi AUD-122.
+[Cleanup](../.maturin/backtest-execution-audit-r53/aud-123/cleanup.json)
+tăng 446.009.344 byte trống. Đề xuất vòng 54 kiểm lãi, trả nợ và
+điều chỉnh phải trả giữa hai lần khớp, gồm FIFO, quyền bán và
+restore. Chờ duyệt. CI, push và phát hành dừng.

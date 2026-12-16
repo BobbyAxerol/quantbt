@@ -5124,3 +5124,24 @@ tăng 708.874.240 byte trống, giữ 402 tệp. Giữ ABI và schema checkpoint
 [Phạm vi](../docs/upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale)
 là mô hình spot đã khai báo. Chưa xác nhận thứ hạng sàn, lịch phí
 riêng theo tài khoản hay mọi tổ hợp đổi nợ khi đang chờ. Chuyển AUD-123.
+
+#### AUD-123 · PASS_LOCAL_SCOPED · Bàn giao vòng 53
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r53/aud-123/review.json)
+từ `b41fdadc2794e4333bb59a489878401f247d9d0f`, tree
+`29159a011dcd70df9ad598f87e3cc4c998ad7e44`. Mỗi bản đạt 13.294 ca,
+gồm 630 mới và 12.664 hồi quy. Trùng ID, trace, 899 tệp package
+khớp source. Đối chứng từ chối với native 0.4.5 chạy riêng đạt
+trên cả hai bản. Hai core wheel trùng byte, SHA-256
+`edd161355bd416a30565e542265d17a196aef0b4463424f7ce57c17fc801d818`,
+cùng ELF AUD-122. [RECORD và trace](../.maturin/backtest-execution-audit-r53/aud-123/receipts/installed-records.json)
+xác minh 903 mục core và 5 mục native. Có 24/51 phương thức công
+khai được gọi. [Cleanup](../.maturin/backtest-execution-audit-r53/aud-123/cleanup.json)
+tăng 446.009.344 byte trống, giữ 75 tệp. Cài mới trước khi chạy lại.
+Giữ giới hạn AUD-122. CI, push và phát hành vẫn dừng.
+
+Đề xuất vòng 54 kiểm thay đổi nghĩa vụ nợ sau khi lệnh đã vào
+hàng chờ. Q121-09 so FIFO và quyền khớp khi lãi phát sinh, trả nợ
+hoặc điều chỉnh khoản phải trả giữa hai lần khớp. OMA dựng lại
+tồn kho khả dụng từng ví. RI kiểm cutoff, receipt đến muộn và
+restore trước và sau từng bút toán. Chờ Bobby duyệt.
