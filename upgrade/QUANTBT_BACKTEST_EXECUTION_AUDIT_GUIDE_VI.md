@@ -5053,3 +5053,23 @@ tăng 707.158.016 byte trống, giữ 384 tệp. Không còn sai lệch tái
 hiện trong ma trận. Giới hạn ở spot depth mô phỏng, chưa xác nhận
 rank sàn, mọi tổ hợp thay đổi phí hoặc nghĩa vụ nợ trong lúc giữ vốn.
 Chuyển AUD-121.
+
+#### AUD-121 · PASS_LOCAL_SCOPED · Bàn giao vòng 52
+
+[Hai vai trò cài](../.maturin/backtest-execution-audit-r52/aud-121/review.json)
+từ `28ee52d95eb4684ee6aae5d79b1aba5d689275ca`, tree
+`f750c69d73a65c90156ccc434fdd66a5f4a420db`. Wheel trực tiếp và wheel
+dựng từ sdist trùng byte, SHA-256
+`1c45bb2fe9eaa94d3c951662e7223c690db90bb110fdb408bb1b76377fbb3c78`.
+Cùng ELF AUD-120, mỗi bản đạt 12.589 ca gồm 526 ca mới và 12.063
+hồi quy. ID trùng source, trace hai bản cài khớp. Đối chứng native
+0.4.5 chạy riêng đạt trên source và hai wheel. [RECORD](../.maturin/backtest-execution-audit-r52/aud-121/receipts/installed-records.json)
+khớp 903 mục core và 5 native. 899 tệp package khớp source. Thực gọi
+24/51 method công bố. [Cleanup](../.maturin/backtest-execution-audit-r52/aud-121/cleanup.json)
+tăng 442.826.752 byte trống, giữ 75 tệp. Cần cài mới khi chạy lại.
+Giữ giới hạn AUD-120. CI, push và phát hành dừng.
+
+Đề xuất vòng 53 kiểm khi một fill đổi bậc phí trong lúc lệnh khác
+giữ tạm cùng tài sản. Q121 kiểm FIFO và số lô qua biên đủ trả phí.
+OMA đối chiếu phí tối thiểu, rebate, nợ gốc và lãi. RI so thời điểm
+ghi sổ, receipt và restore. Chưa chứng nhận tổ hợp này. Chờ Bobby duyệt.

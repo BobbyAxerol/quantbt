@@ -93957,3 +93957,16 @@ chi, phí và số dư. RI kiểm receipt và cold restore. [Source](../.maturin
 probe ba mã riêng, Rust 1.264 + 12 và đối chứng native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r52/aud-120/cleanup.json)
 tăng 707.158.016 byte trống. Giới hạn theo guide. Chuyển AUD-121.
+
+#### AUD-121 · PASS_LOCAL_SCOPED · Bàn giao vòng 52
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-121--pass_local_scoped--bàn-giao-vòng-52).
+[Hai bản cài](../.maturin/backtest-execution-audit-r52/aud-121/review.json)
+trên `28ee52d95eb4684ee6aae5d79b1aba5d689275ca`, tree
+`f750c69d73a65c90156ccc434fdd66a5f4a420db`. Mỗi bản đạt 12.589 ca
+và đối chứng native 0.4.5 riêng. Hai wheel trùng byte, cùng ELF,
+khớp ID, trace và RECORD. Thực gọi 24/51 method, giữ giới hạn AUD-120.
+[Cleanup](../.maturin/backtest-execution-audit-r52/aud-121/cleanup.json)
+tăng 442.826.752 byte trống. Đề xuất vòng 53 kiểm đổi bậc phí khi ví
+đang giữ tạm tài sản, đối chiếu lô, rebate, nợ và lãi qua restore.
+Chờ duyệt. CI và phát hành dừng.
