@@ -94026,3 +94026,16 @@ sau 6 lỗi hồi quy ở lần đầu. [Kết quả](../.maturin/backtest-execu
 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r54/aud-124/cleanup.json)
 tăng 757.370.880 byte trống. Chỉ cấp correction cho khoản phải trả
 trực tiếp đủ liên kết. Chuyển AUD-125 kiểm hai bản cài.
+
+#### AUD-125 · PASS_LOCAL_SCOPED · Bàn giao vòng 54
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r54/aud-125/review.json)
+từ `140d573aabc8f6436ff4476fd8958e9182d25de5`, tree
+`a4185ed57614969dc821ce90d38bfedacfb58f9b`. Mỗi bản đạt 13.921 ca,
+đối chứng riêng native 0.4.5 đạt. Wheel trùng byte, cùng ELF, khớp
+ID và trace, thực gọi 25/51 phương thức. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-125--pass_local_scoped--bàn-giao-vòng-54)
+giữ giới hạn AUD-124. [Cleanup](../.maturin/backtest-execution-audit-r54/aud-125/cleanup.json)
+tăng 446.554.112 byte trống. Đề xuất vòng 55 kiểm hai cặp spot
+chung tài sản cơ sở, khác đồng định giá khi amend hoặc cancel
+trùng thay đổi nợ, kiểm FIFO, phí, receipt và restore. Chờ duyệt.
+CI, push và phát hành dừng.

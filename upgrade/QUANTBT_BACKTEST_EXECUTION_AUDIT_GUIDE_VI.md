@@ -5192,3 +5192,32 @@ vòng trước. Native 0.4.5 đạt 1/1 riêng. Rust 1.264 và 12 ca
 [Cleanup](../.maturin/backtest-execution-audit-r54/aud-124/cleanup.json)
 tăng 757.370.880 byte trống, giữ 753 tệp. Chưa mở sửa lãi phái
 sinh từ hợp đồng vay hay điều chỉnh thanh toán sản phẩm khác.
+
+#### AUD-125 · PASS_LOCAL_SCOPED · Bàn giao vòng 54
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r54/aud-125/review.json)
+từ `140d573aabc8f6436ff4476fd8958e9182d25de5`, tree
+`a4185ed57614969dc821ce90d38bfedacfb58f9b`.
+Mỗi bản đạt 13.921/13.921 ca với 399 ca mới. Danh sách ID khớp
+source. Trace gọi phương thức khớp giữa hai bản. Native 0.4.5
+đạt phép kiểm từ chối riêng trên source và từng wheel.
+
+Wheel trực tiếp và wheel dựng từ sdist trùng byte, SHA-256
+`f2b2a374c07501836bc8bd80c07748071b713eaca8d33380dfdca57e4ddb0205`.
+Cả hai dùng ELF `3c69c20bd4d9cc99e8eed06ab314a369ec5a31f8a5e84f8564908fca47a09c87`.
+[Đối chiếu cài đặt](../.maturin/backtest-execution-audit-r54/aud-125/receipts/installed-records.json)
+xác minh 903 mục core, 5 mục native và 899 tệp package khớp
+source. Thực gọi 25/51 phương thức. Giữ giới hạn AUD-124.
+
+[Cleanup](../.maturin/backtest-execution-audit-r54/aud-125/cleanup.json)
+giữ 75 tệp, tăng 446.554.112 byte trống. Thư mục AUD-125 chiếm
+tối đa 512.045.056 byte khi kiểm kê trước dọn. Mức thay đổi
+2.587.742.208 byte trên toàn ổ dùng chung tính từ đầu pha đến
+trước dọn gồm cả hoạt động ngoài thư mục này. Cần cài lại khi chạy
+lại. CI, push và phát hành vẫn tạm dừng.
+
+Đề xuất vòng 55 kiểm hai cặp spot cùng dùng một tài sản cơ sở
+nhưng khác đồng định giá. Q121 kiểm quyền giữ khi amend hoặc hủy
+lệnh ưu tiên trùng thời điểm thay đổi nợ. OMA tính số có thể bán
+và phí từng cặp theo số nguyên. RI kiểm thứ tự nhận và khôi phục
+ở từng mốc. Chờ Bobby duyệt.
