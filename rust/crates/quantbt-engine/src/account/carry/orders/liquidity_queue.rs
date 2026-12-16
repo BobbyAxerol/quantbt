@@ -13,6 +13,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub(super) struct MakerBacking {
     handle: OrderHandle,
     base_capacity: Option<i128>,
+    filled_lots: i64,
     volume: Option<i64>,
 }
 
@@ -296,6 +297,7 @@ impl CarrySessionV1 {
                 before.push(MakerBacking {
                     handle,
                     base_capacity,
+                    filled_lots: order.actual_fill_lots,
                     volume: self.maker_volume(order)?,
                 });
             }
@@ -421,6 +423,41 @@ impl CarrySessionV1 {
         // Compare committed capacity, including this order's own hold. A
         // failed preview or a mere transfer to reserve cannot move a peer.
         // Growth joins the tail only after the current cursor has closed.
+        for input in &before {
+            let state = self.order_execution.as_ref().expect("orders");
+            let Some(order) = state.orders.get(input.handle) else {
+                continue;
+            };
+            if state.liquidity_arrivals.contains(&order.place.order_id)
+                || !order.lifecycle.lifecycle().is_working()
+            {
+                continue;
+            }
+            let deferred = self.deferred_spot_maker(order, holds)?;
+            // A tier change can strand even a wholly unfilled reservation.
+            // Include outstanding immediate holds until their own sweep
+            // settles. Release dead reservations before refreshing peers.
+            if input.base_capacity.is_some()
+                && (deferred && order.actual_fill_lots > 0
+                    || self.maker_volume(order)? != input.volume)
+                && state.liquidity_queue.has_order(order.place.order_id)
+                && let Some(capacity) = self.queue_spot_capacity(order, None)?
+                && self.spot_maker_exhausted(order, capacity, None)?
+            {
+                let id = order.place.order_id;
+                let reason = if order.actual_fill_lots > 0 {
+                    "REDUCE_ONLY_REMAINDER_CANCELED"
+                } else {
+                    "NO_TRADABLE_REMAINDER"
+                };
+                self.terminate_order(event, id, reason)?;
+                self.order_execution
+                    .as_mut()
+                    .expect("orders")
+                    .liquidity_queue
+                    .cancel(id, event.available_at)?;
+            }
+        }
         for input in before {
             let state = self.order_execution.as_ref().expect("orders");
             let Some(order) = state.orders.get(input.handle) else {
@@ -432,26 +469,9 @@ impl CarrySessionV1 {
                 continue;
             }
             let deferred = self.deferred_spot_maker(order, holds)?;
-            // An earlier partial maker grant exhausted the free balance.
-            // Finalize only if the competing sweeps actually took the rest.
+            // Even a net-zero posting consumed a slot in this cursor.
             if deferred
-                && input.base_capacity == Some(0)
-                && order.actual_fill_lots > 0
-                && state.liquidity_queue.has_order(order.place.order_id)
-                && self
-                    .queue_spot_capacity(order, None)?
-                    .is_some_and(|(_, units)| units == 0)
-            {
-                let id = order.place.order_id;
-                self.terminate_order(event, id, "REDUCE_ONLY_REMAINDER_CANCELED")?;
-                self.order_execution
-                    .as_mut()
-                    .expect("orders")
-                    .liquidity_queue
-                    .cancel(id, event.available_at)?;
-                continue;
-            }
-            if deferred
+                || input.base_capacity.is_some() && order.actual_fill_lots != input.filled_lots
                 || self.maker_volume(order)? != input.volume
                 || self
                     .spot_order_reduction_capacity(order, None)?

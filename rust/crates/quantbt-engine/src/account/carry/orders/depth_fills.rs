@@ -241,13 +241,7 @@ impl CarrySessionV1 {
             if let Some((_, capacity)) = &mut spot_reduction
                 && let Some(((_, base), debit)) = fill.spot_reduction_debit()
             {
-                let rebates = fill
-                    .fees
-                    .iter()
-                    .filter(|fee| fee.currency == base && fee.count < 0)
-                    .map(|fee| i128::from(fee.count))
-                    .sum::<i128>();
-                *capacity -= debit + rebates;
+                *capacity += super::quantities::spot_base_rebate(&fill, base) - debit;
             }
             let opportunity = OrderOpportunityV1 {
                 liquidity_id: event.event_id,
@@ -324,8 +318,15 @@ impl CarrySessionV1 {
             }
             return Ok(false);
         }
-        let exhausted = next.actual_fill_lots - old.actual_fill_lots == reducible
-            || spot_reduction.is_some_and(|(_, capacity)| capacity == 0);
+        let exhausted = match spot_reduction {
+            Some(capacity) if incomplete && !immediate => self.spot_maker_exhausted(
+                &next,
+                capacity,
+                staged_volume.as_ref().map(|(_, volume)| volume),
+            )?,
+            Some((_, capacity)) => capacity == 0,
+            None => next.actual_fill_lots - old.actual_fill_lots == reducible,
+        };
         // A print cannot spend inventory held by a pending IOC/FOK, but
         // only a settled reduction can retire the standing maker's leaves.
         let reduce_done = exhausted

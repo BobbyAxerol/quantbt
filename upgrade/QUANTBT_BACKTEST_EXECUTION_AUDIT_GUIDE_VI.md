@@ -5073,3 +5073,54 @@ Giữ giới hạn AUD-120. CI, push và phát hành dừng.
 giữ tạm cùng tài sản. Q121 kiểm FIFO và số lô qua biên đủ trả phí.
 OMA đối chiếu phí tối thiểu, rebate, nợ gốc và lãi. RI so thời điểm
 ghi sổ, receipt và restore. Chưa chứng nhận tổ hợp này. Chờ Bobby duyệt.
+
+### AUD-122–123 · Vòng 53 · Phí và tồn kho sau nợ
+
+Bobby duyệt từ AUD-121 `2051ff0`. Theo [bậc phí và FIFO](../docs/upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers)
+và [quyền bán](../docs/upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size),
+AUD-122 kiểm thay đổi bậc khi nhiều mã giữ cùng tài sản, phí tối
+thiểu từng fill, rebate, principal, lãi và cutoff. Oracle độc lập
+theo ví, so bản cũ, kiểm cold restore, sửa lỗi tái hiện, Rust và
+source. AUD-123 kiểm hai bản cài, ELF, trace, RECORD và rollback.
+Một primus-build, 3 CPU, 8 GiB RAM. Đĩa tăng tối đa 8/2 GiB, giữ
+5 GiB và 100.000 inode. Chỉ dọn scratch kiểm kê. CI và phát hành dừng.
+
+#### AUD-122 · PASS_LOCAL_SCOPED · Phí và quyền bán sau mỗi fill
+
+Bản `2051ff0` hủy phần dư khi đã bán đủ lượng ban đầu dù rebate
+bằng base đã tạo thêm một lô. Với 500 đơn vị/lô, 250.000 đơn vị
+sở hữu sau nợ, bán 500 lô ở 101 và nhận lại 500 đơn vị, lệnh có
+thể bán một lô trên giao dịch kế khi phí tiếp theo bằng 0. Nếu phí
+tối thiểu là 1, cần 501 đơn vị. [Kết quả đối chứng](../.maturin/backtest-execution-audit-r53/aud-122/receipts/baseline3.xml)
+bao gồm cả hai hướng sai, hủy sớm và giữ vốn khi không đủ một lô.
+
+* Q121-09 kiểm [depth](../rust/crates/quantbt-engine/src/account/carry/orders/depth_fills.rs)
+  và [cơ hội khớp](../rust/crates/quantbt-engine/src/account/carry/orders/fills.rs).
+  Grant hiện tại phải trả đủ gốc và phí trước rebate. [Phần dư](../rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs)
+  dùng rebate vừa ghi và bậc sau giao dịch để kiểm quyền bán kế tiếp.
+* [FIFO](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs)
+  tính lại cả khi số dư ròng đứng yên. Lượng tăng xếp sau tài khoản
+  đang chờ và độ sâu hiển thị. Khi mã khác đổi bậc phí, maker đã
+  xếp hàng chỉ có 100 đơn vị cho lô 100 cộng phí 1 được giải phóng
+  100, báo `NO_TRADABLE_REMAINDER` ở t5. Vẫn tính riêng khoản giữ tạm
+  của IOC/FOK. OMA so từng ví, principal, lãi, khoản phải trả,
+  turnover, phí từng fill và NAV. RI so báo cáo, clock và cold restore.
+
+[630 ca mới](../tests/q12116/test_spot_fee_debt_frontier.py) có 302 biến thể
+sai trên bản cũ, gồm 120 rebate, 116 tranh chấp ví, 36 đổi bậc từ
+mã khác, 21 FIFO hai tài khoản và 9 ca số dư ròng đứng yên. Lượt
+baseline1 so nhầm ordinal nội bộ của batch và stream, giữ log riêng.
+So ordinal giữa hai stream, so clock và trạng thái giữa cả ba đường.
+Cặp baseline2 và risk-native53 kiểm 600 ca. Baseline3 và [risk3](../.maturin/backtest-execution-audit-r53/aud-122/receipts/risk3.xml)
+thêm 30 ca FIFO, cùng fixture3. Sau sửa đạt 630/630.
+
+[Source](../.maturin/backtest-execution-audit-r53/aud-122/review.json)
+đạt 13.294 ca trên 143 module, gồm đủ 12.589 ID cũ, 75 hồi quy bổ
+sung và 630 ca mới. Đối chứng native 0.4.5 riêng đạt. Rust 1.264
+và 12 ca riêng, Clippy, Ruff, rustfmt đạt. ELF
+`e1838fa7f2972cc9cdc9c9769ae4fea6de5d0bcd8408fabccd2609f2cf8166b1`.
+[Cleanup](../.maturin/backtest-execution-audit-r53/aud-122/cleanup.json)
+tăng 708.874.240 byte trống, giữ 402 tệp. Giữ ABI và schema checkpoint.
+[Phạm vi](../docs/upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale)
+là mô hình spot đã khai báo. Chưa xác nhận thứ hạng sàn, lịch phí
+riêng theo tài khoản hay mọi tổ hợp đổi nợ khi đang chờ. Chuyển AUD-123.

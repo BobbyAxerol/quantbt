@@ -109,7 +109,7 @@ impl CarrySessionV1 {
         fill.causation_id = Some(event.event_id);
         fill.correlation_id = next.place.order_id;
         let spot_reduction = self.spot_order_reduction_capacity(&old, None)?;
-        let spot_reduction_finished = if let (Some((_, capacity)), Some((_, debit))) =
+        let spot_remaining = if let (Some((base, capacity)), Some((_, debit))) =
             (spot_reduction, fill.spot_reduction_debit())
         {
             if debit > capacity {
@@ -119,9 +119,12 @@ impl CarrySessionV1 {
                     "INSUFFICIENT_NATIVE_CURRENCY",
                 );
             }
-            debit == capacity
+            Some((
+                base,
+                capacity - debit + super::quantities::spot_base_rebate(&fill, base),
+            ))
         } else {
-            false
+            None
         };
         let quota = self.order_quota_base(&old)?;
         let (quota_owned_left, quota_draw) = if let Some(base) = quota {
@@ -155,8 +158,17 @@ impl CarrySessionV1 {
             },
         };
         let financial_operation_id = operations.last().expect("qualified fill").operation_id;
-        let reduce_finished = spot_reduction_finished
-            || (next.place.reduce_only && self.reducible_order_lots(&old)? == lots);
+        let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
+        let reduce_finished = match spot_remaining {
+            Some(capacity) if next.lifecycle.lifecycle().is_working() && !immediate => self
+                .spot_maker_exhausted(
+                    &next,
+                    capacity,
+                    next_volume.as_ref().map(|(_, volume)| volume),
+                )?,
+            Some((_, capacity)) => capacity == 0,
+            None => next.place.reduce_only && self.reducible_order_lots(&old)? == lots,
+        };
         let cap_reached = next.remaining_lot_capacity(&binding) == 0;
         let terminate = (immediate || reduce_finished || cap_reached)
             && next.lifecycle.lifecycle().is_working();
@@ -168,7 +180,6 @@ impl CarrySessionV1 {
                 )
                 .map_err(order_error)?;
         }
-        let next_volume = self.prepare_fee_volume(&old, amounts.notional_count)?;
         let mut working_credit = None;
         let resources = if next.lifecycle.lifecycle().is_working() {
             let mut required = self.order_required_resources_after_fill(

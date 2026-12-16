@@ -190,6 +190,33 @@ before the first affected grant when migrating historical simulations.
 The [cutoff and restore cases](../../../tests/q12116/test_late_print_reserve_frontier.py)
 also cover changes to the remaining order before the fill report arrives.
 
+## Base rebates and the next spot sale
+
+For a working reduce-only spot sale, reconcile the next maker grant
+in integer base units. Deduct liabilities and exclude units locked by
+other working orders. The current grant must fit before its rebate.
+After posting the sale and its signed fees, check the next executable
+lot at the resting price using the resulting fee tier.
+
+Suppose one lot contains 500 units and a maker earns one base unit per
+lot. A sale of 500 lots consumes 250,000 units and credits 500. With
+no further base charge, the next eligible trade can fill one more lot.
+A minimum charge of one unit requires 501. With only 500, the remaining
+order closes. Splitting one fill into two may incur two minimum charges.
+Rebates in another currency leave this calculation unchanged.
+
+On a depth book, any newly eligible size joins the tail after the
+current trade has finished. Even if the net wallet change is zero,
+the grant consumed queue size. Committed turnover on another symbol
+sharing the fee profile can also remove the final affordable lot from
+a queued seller. Check the cancellation report and released hold at
+the exchange step, then apply the client receipt delay. A temporary
+IOC or FOK hold still needs its own settlement before concluding the
+inventory is gone.
+
+Replay from before the first affected sale or fee change to recompute
+historical results. See the [integer wallet and restore tests](../../../tests/q12116/test_spot_fee_debt_frontier.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

@@ -1,7 +1,10 @@
 //! Integer quantities and modeled eligibility; no financial posting or margins.
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{budget_v1::OrderQuoteBudgetV1, execution_v1::*},
+    orders::{
+        budget_v1::OrderQuoteBudgetV1,
+        execution_v1::{effective_rules::CommittedFeeVolumeV1, *},
+    },
 };
 use quantbt_domain::ids::CurrencyId;
 
@@ -129,6 +132,36 @@ impl CarrySessionV1 {
         )
     }
 
+    // Check the next *separate* grant at the resting price. A principal
+    // lot alone need not cover a new minimum fee after the tier changes.
+    pub(super) fn spot_maker_exhausted(
+        &self,
+        order: &NativeOrderV1,
+        (base, capacity): (CurrencyId, i128),
+        volume: Option<&CommittedFeeVolumeV1>,
+    ) -> FinancialResult<bool> {
+        let OrderStyleV1::Limit { price_ticks } = order.place.style else {
+            return Ok(capacity == 0);
+        };
+        let binding = self.order_binding_with_volume(order, volume)?;
+        let role = OrderLiquidityRoleV1::Maker;
+        let desired =
+            self.demand_lots_with_binding(order, &binding, price_ticks, role, i64::MAX)?;
+        let math = crate::orders::execution_v1::financial::fill_math(
+            &binding,
+            role,
+            order.place.side,
+            &self.account.plan,
+        )?;
+        Ok(math.funded_spot_sell_lots(
+            u32::from(base.0),
+            binding.price_quantum.amount(price_ticks)?,
+            desired,
+            capacity,
+            false,
+        )? == 0)
+    }
+
     pub(super) fn spot_order_reduction_capacity(
         &self,
         order: &NativeOrderV1,
@@ -200,6 +233,16 @@ impl CarrySessionV1 {
             }
         }
     }
+}
+
+// Gross debit must fit before this fill. Only its successor may use
+// the resulting base rebate. Fees paid in another wallet do not count.
+pub(super) fn spot_base_rebate(fill: &FinancialOperationV1, base: CurrencyId) -> i128 {
+    fill.fees
+        .iter()
+        .filter(|fee| fee.currency == base && fee.count < 0)
+        .map(|fee| -i128::from(fee.count))
+        .sum()
 }
 
 pub(super) fn price_eligible(order: &NativeOrderV1, opportunity: &OrderOpportunityV1) -> bool {

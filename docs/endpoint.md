@@ -436,6 +436,11 @@ leave working lots even when free inventory is momentarily zero. Follow
 the [print and hold example](upgrades/q121-09/queue_latency_limits.md#late-print-during-an-immediate-hold)
 to reconcile the next fill and any intervening amendment.
 
+A posted spot rebate in base can fund a later reduce-only maker fill.
+Count the next minimum fee and liabilities before treating a remaining
+lot as executable. Shared turnover can change the fee even if the sale
+itself has no fills yet. See [base rebates and the next sale](upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",
