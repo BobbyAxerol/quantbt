@@ -6042,3 +6042,29 @@ Rust đạt 1.279, gồm 3 ca mới và 12 control riêng. Clippy, rustfmt,
 Ruff và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-146/cleanup.json)
 tăng 722.403.328 byte trống. AUD-147 sẽ cài lại hai vai trò core
 AUD-133 song song, một việc mỗi slot, đối chiếu ID với source.
+
+#### AUD-147 · PASS_LOCAL_SCOPED · Hai bản cài vòng 65
+
+Runtime `7650a95b380ad3bce8cde4d09b8ac50ce7329453`, tree
+`dd546774c897c3567b500171496f1993f52371de`.
+[Hai lượt cài mới](../.maturin/backtest-execution-audit-r65/aud-147/review.json)
+dùng wheel trực tiếp và wheel dựng từ sdist AUD-133 vì src và
+pyproject không đổi. Hai wheel giống nhau từng byte, dùng cùng
+ELF AUD-146. Đạt 3.181/3.181 mỗi lượt, ID trùng với source và
+trace trùng giữa hai bản cài. [RECORD và route](../.maturin/backtest-execution-audit-r65/aud-147/receipts/installed-records.json)
+khớp 903 mục core, 5 mục native và 899 tệp package so với nguồn.
+Trace gọi event_driven, backtest và simulate. Kiểm danh mục 51
+method và 18 workload là đối chiếu khai báo. Đối chứng từ chối
+native 0.4.5 đạt trên nguồn và hai bản cài. Slot check nhận việc
+ngay, main sau 48 giây. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-147/cleanup.json)
+tăng 107.261.952 byte trống. Giữ log, checkpoint, artifact và
+manifest. Cài lại trước khi chạy tiếp. Chưa suy rộng sang hàng
+đợi thực trên sàn hay mọi chuỗi phản hồi. CI và phát hành tạm dừng.
+
+**Đề xuất vòng 66, AUD-148–149.** Q121 và OMA kiểm một lệnh chase
+qua nhiều lần đổi giá liên tiếp, amend thứ nhất được nhận, lần kế
+bị từ chối, rồi cancel tranh với fill cuối. Đổi thứ tự receipt,
+gửi lại ACK của revision trước khi đã có revision mới và kiểm
+quyền ưu tiên với lệnh cạnh tranh. RI đối chiếu lịch sử lệnh con,
+tài sản giữ, phí và NAV khi restore giữa các phản hồi. Exit cần
+ca đối chứng sai ID, hồi quy và hai bản cài. Chờ duyệt.

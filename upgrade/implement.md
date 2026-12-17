@@ -94370,3 +94370,14 @@ phí, cash, NAV và 24 checkpoint cũ. Python đạt 3.181/3.181 gồm
 436 ca mới, Rust đạt 1.279. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-146/cleanup.json)
 tăng 722.403.328 byte trống. Phát lại từ trước fill để sửa lịch sử
 lệnh con. Chờ hai lượt installed trên SHA runtime, CI tiếp tục dừng.
+
+**AUD-147 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r65/aud-147/review.json)
+trên `7650a95b380ad3bce8cde4d09b8ac50ce7329453`, tree
+`dd546774c897c3567b500171496f1993f52371de`. Core AUD-133,
+native AUD-146. Mỗi vai trò đạt 3.181/3.181. ID, trace, RECORD,
+nguồn import, ELF và đối chứng từ chối native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r65/aud-147/cleanup.json)
+tăng 107.261.952 byte trống. Phạm vi chạy gồm event_driven,
+backtest và simulate. Chưa chứng nhận queue thực. CI và public
+tạm dừng. [Đề xuất vòng 66](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-147--pass_local_scoped--hai-bản-cài-vòng-65)
+chờ duyệt chuỗi nhiều amend, cancel và fill cuối.
