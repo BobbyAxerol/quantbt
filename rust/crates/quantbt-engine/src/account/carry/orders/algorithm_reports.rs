@@ -1,5 +1,5 @@
 //! One report projection law for precommit admission and actual actor delivery.
-use super::quantities::price_eligible;
+use super::{quantities::price_eligible, reports::bound_identity};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::{algorithms_v1::*, execution_v1::*},
@@ -7,6 +7,14 @@ use crate::{
 };
 use quantbt_domain::ids::TimestampNs;
 use std::collections::BTreeMap;
+
+// A cancel submitted before its target existed stays in the command
+// journal. It cannot become a quantity snapshot for a later child.
+fn child_report(report: &OrderReportV1) -> bool {
+    !(report.kind == OrderReportKindV1::Rejected
+        && report.reason == Some("UNKNOWN_ORDER")
+        && !bound_identity(report))
+}
 
 impl OrderExecutionStateV1 {
     pub(crate) fn prepare_algorithm_reports(
@@ -23,7 +31,7 @@ impl OrderExecutionStateV1 {
             }
             let mut next = state.clone();
             for report in reports {
-                if !next.owns_order(report.order_id) {
+                if !child_report(report) || !next.owns_order(report.order_id) {
                     continue;
                 }
                 if !next.has_report(report.report_id) {
@@ -81,7 +89,7 @@ impl CarrySessionV1 {
         for state in order.algorithms.values() {
             if all
                 .values()
-                .filter(|report| state.owns_order(report.order_id))
+                .filter(|report| child_report(report) && state.owns_order(report.order_id))
                 .count()
                 > state.report_capacity()
             {

@@ -127,11 +127,7 @@ impl AlgorithmStateV1 {
             return Err(Error::InvalidInput("algorithm report command identity"));
         }
         if matches!(self.spec.policy, AlgorithmPolicyV1::Chase { .. }) {
-            self.validate_chase_response(
-                issued.map(|cmd| &cmd.kind),
-                child.place.revision_id,
-                report,
-            )?;
+            self.validate_chase_response(issued.map(|cmd| &cmd.kind), child, report)?;
         }
         let supplied_at = self.actor_at(report);
         let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
@@ -187,7 +183,7 @@ impl AlgorithmStateV1 {
     fn validate_chase_response(
         &self,
         command: Option<&OrderCommandKindV1>,
-        live_revision: u64,
+        child: &super::state::Child,
         report: &OrderReportV1,
     ) -> FinancialResult<()> {
         use OrderReportKindV1 as Kind;
@@ -196,6 +192,10 @@ impl AlgorithmStateV1 {
             Some(OrderCommandKindV1::Amend { revision_id, .. }) => Some(*revision_id),
             _ => None,
         };
+        let live_revision = child.place.revision_id;
+        if report.kind == Kind::Canceled && report.working_count != 0 {
+            return Err(Error::InvalidInput("canceled chase still working"));
+        }
         let valid = match report.kind {
             Kind::Accepted => {
                 matches!(command, Some(OrderCommandKindV1::Place(_)))
@@ -207,6 +207,24 @@ impl AlgorithmStateV1 {
             Kind::Canceled if terms.is_some() => terms == Some(report.revision_id),
             // The controller serializes its own requests. An external
             // cancel can race an amend and arrive on an older revision.
+            Kind::Rejected | Kind::Canceled | Kind::CancelPending if command.is_none() => {
+                let pending_revision = child.pending.as_ref().is_some_and(|pending| {
+                    pending.kind == AlgorithmPendingV1::Amend
+                        && pending.revision == report.revision_id
+                });
+                let stale = child
+                    .last_report_key
+                    .is_some_and(|key| (report.available_at, report.report_id) < key);
+                live_revision == report.revision_id
+                    || pending_revision
+                    || (stale
+                        && report.kind != Kind::Canceled
+                        && self.reports.values().any(|old| {
+                            old.order_id == report.order_id
+                                && old.revision_id == report.revision_id
+                                && matches!(old.kind, Kind::Accepted | Kind::Amended | Kind::Filled)
+                        }))
+            }
             Kind::Rejected | Kind::Canceled
                 if matches!(
                     command,
@@ -295,7 +313,23 @@ impl AlgorithmStateV1 {
             && child.pending.as_ref().is_some_and(|pending| {
                 pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
             });
-        if matching && (report.kind == OrderReportKindV1::Amended || amended_fill) {
+        // An external cancel snapshot can be the first proof that the
+        // amendment took effect. Bind its terms before terminal cleanup,
+        // without treating the external response as our own amend ACK.
+        let external_snapshot = self.external_cancels.get(&report.command_id)
+            == Some(&report.order_id)
+            && matches!(
+                report.kind,
+                OrderReportKindV1::Canceled
+                    | OrderReportKindV1::Rejected
+                    | OrderReportKindV1::CancelPending
+            )
+            && child.pending.as_ref().is_some_and(|pending| {
+                pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
+            });
+        if external_snapshot
+            || matching && (report.kind == OrderReportKindV1::Amended || amended_fill)
+        {
             let pending = child
                 .pending
                 .as_ref()

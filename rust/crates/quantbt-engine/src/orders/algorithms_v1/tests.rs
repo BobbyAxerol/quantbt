@@ -1654,3 +1654,107 @@ fn revision_race_delayed_external_cancel_rejection_can_precede_the_latest_amend(
     state.on_report(&old).unwrap();
     assert_eq!(state.output().children, before);
 }
+
+fn owner_cancel(id: u64) -> OrderCommandV1 {
+    OrderCommandV1 {
+        command_id: id,
+        kind: OrderCommandKindV1::Cancel { order_id: 100 },
+    }
+}
+
+#[test]
+fn cancel_authority_reserved_ids_include_issued_and_future_requests() {
+    for id in [1000, 1001, 1002, 1032] {
+        let (mut state, _, _) = reopened_chase(1);
+        let before = state.clone();
+        assert!(
+            state.observe_external_cancel(&owner_cancel(id)).is_err(),
+            "{id}"
+        );
+        assert_eq!(state, before);
+    }
+}
+
+#[test]
+fn cancel_authority_external_ack_overtakes_amend_without_losing_terms() {
+    for side in [1, -1] {
+        let (mut late, ack, _) = reopened_chase(side);
+        let mut ordered = late.clone();
+        let mut early = ack.clone();
+        early.received_at = 11;
+        ordered.on_report(&early).unwrap();
+        let mut cancel = notice(
+            &ordered,
+            0,
+            4,
+            OrderReportKindV1::Canceled,
+            [2, 2, 0, 8],
+            13,
+        );
+        cancel.command_id = 902;
+        for state in [&mut ordered, &mut late] {
+            state.observe_external_cancel(&owner_cancel(902)).unwrap();
+            state.on_report(&cancel).unwrap();
+        }
+        late.on_report(&ack).unwrap();
+        assert_eq!(late.output().children, ordered.output().children);
+        assert_eq!(late.children[0].commitment(), 0);
+        assert!(decide(&mut late, 20, 101).commands.is_empty());
+    }
+}
+
+#[test]
+fn cancel_authority_unknown_revision_cannot_release_or_resize_a_child() {
+    for kind in [OrderReportKindV1::Canceled, OrderReportKindV1::Rejected] {
+        let (mut state, ack, _) = reopened_chase(1);
+        state.on_report(&ack).unwrap();
+        state.observe_external_cancel(&owner_cancel(902)).unwrap();
+        let mut receipt = notice(&state, 0, 4, kind, [2, 2, 0, 8], 18);
+        receipt.command_id = 902;
+        receipt.revision_id = 42;
+        let before = state.clone();
+        assert!(state.on_report(&receipt).is_err());
+        assert_eq!(state, before);
+    }
+}
+
+#[test]
+fn cancel_authority_superseded_revision_cannot_close_the_current_book() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.on_report(&ack).unwrap();
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut cancel = notice(&state, 0, 4, OrderReportKindV1::Canceled, [2, 2, 0, 8], 18);
+    cancel.command_id = 902;
+    cancel.revision_id = 1;
+    let before = state.clone();
+    assert!(state.on_report(&cancel).is_err());
+    assert_eq!(state, before);
+}
+
+#[test]
+fn cancel_authority_ack_cannot_leave_working_quantity() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.on_report(&ack).unwrap();
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut cancel = notice(&state, 0, 4, OrderReportKindV1::Canceled, [2, 2, 8, 0], 18);
+    cancel.command_id = 902;
+    let before = state.clone();
+    assert!(state.on_report(&cancel).is_err());
+    assert_eq!(state, before);
+}
+
+#[test]
+fn cancel_authority_rejection_observes_revision_but_does_not_ack_our_amend() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut rejected = notice(&state, 0, 4, OrderReportKindV1::Rejected, [2, 2, 8, 0], 13);
+    rejected.command_id = 902;
+    rejected.revision_id = ack.revision_id;
+    state.on_report(&rejected).unwrap();
+    assert_eq!(state.children[0].place.revision_id, ack.revision_id);
+    assert!(state.children[0].pending.is_some());
+    assert_eq!(state.children[0].commitment(), 8);
+    state.on_report(&ack).unwrap();
+    assert!(state.children[0].pending.is_none());
+    assert_eq!(state.children[0].commitment(), 8);
+}

@@ -6155,3 +6155,61 @@ khi đã khớp một phần. OMA dùng một lệnh khác tranh số dư vừa
 được giải phóng để bắt hoàn sớm hoặc hoàn hai lần. RI kiểm
 thời điểm client biết và restore trước từng phản hồi. Exit cần
 ca sai owner, oracle số nguyên, hồi quy và hai bản cài. Chờ duyệt.
+
+### AUD-150–151 · Vòng 67 · Hủy đồng thời và tái sử dụng vốn
+
+Bobby duyệt từ `7338d08`, runtime `c5d1e4a`. Q121 kiểm lệnh hủy
+từ chủ tài khoản và deadline của chase khi amend đang chờ hoặc
+đã khớp một phần. OMA kiểm thời điểm giải phóng, dùng lệnh khác
+tranh cùng ví, oracle số nguyên cho mỗi phía. RI kiểm thứ tự
+nhận, khôi phục trước và sau phản hồi. AUD-150 cần ca sai owner,
+ca hợp lệ, kiểm hồi quy và Rust. AUD-151 đối chiếu ID, trace,
+RECORD và native cũ trên hai vai trò core. Dữ liệu mô phỏng offline,
+8/2 GiB, dự phòng 5 GiB và 100.000 inode. Mỗi slot primus-build
+giới hạn 3 CPU 8 GiB hoặc 2 CPU 6 GiB. Dọn scratch từng phase sau
+kiểm hash và tệp mở. CI và phát hành vẫn dừng.
+
+**Đối chứng nghiệp vụ.** [Ma trận tài khoản](../tests/q12116/test_chase_cancel_authority.py)
+chạy event_driven trên sổ spot mô phỏng, hai chiều, feedback incremental
+và cumulative. 224 tổ hợp cạnh tranh vốn, 48 ca hủy trước khi có
+child và bốn ca chiếm command ID. Kiểm batch, stream và cold restart
+cho các đầu vào hợp lệ. Giới hạn ID áp dụng cho cả command chưa
+phát trong vùng dành riêng của thuật toán.
+
+- [Lỗi công khai trước sửa](../.maturin/backtest-execution-audit-r67/aud-150/receipts/native-probe-prior.log).
+  Hủy ở 1 hoặc 2 khi chưa có child 100. Lệnh đó khớp một lot ở 3.
+  Phản hồi UNKNOWN_ORDER tới 4 hoặc 5 mang lượng bằng 0. Trước sửa,
+  native gán nhầm cho child mới và dừng với lỗi giảm lượng lũy kế.
+  Q121 giữ nguyên rejection trong lịch sử lệnh và loại phản hồi
+  chưa gắn lệnh khỏi cả dự toán số report và cập nhật thuật toán.
+- [Năm ca Rust đỏ trước sửa](../.maturin/backtest-execution-audit-r67/aud-150/receipts/unit-before.log)
+  phát hiện xung đột ID ở bộ điều khiển, mất revision khi hủy đến
+  trước ACK amend, nhận revision lạ hoặc đã bị thay thế và chấp nhận
+  hủy mà còn lượng làm việc. API lên lịch đã có guard vùng ID.
+  Phản hồi ngoài có thể xác nhận giá và revision mới. Nếu hủy bị
+  từ chối thì vẫn phải đợi ACK amend. Một rejection trễ có bằng
+  chứng revision cũ được giữ trong lịch sử.
+- [Mốc thực thi và nhận](../.maturin/backtest-execution-audit-r67/aud-150/receipts/clock-candidate.log).
+  Mua năm lot tại 99, khớp một lot, phí một, còn 404 quote gồm 400
+  giữ trước amend. Tại 9 chuyển sang 100 và giữ cả 404. Chủ tài
+  khoản gửi hủy ở 11. Tại 13 sổ đã ghi chờ hủy, client còn thấy
+  bốn lot làm việc. Tại 14 hủy thành công. Lệnh cạnh tranh ba lot
+  đúng lúc đó giữ 303, còn 101. Lệnh sớm và muộn một ns đều thiếu
+  vốn. ACK amend ở 16 không mở lại child. Bán kiểm tương ứng trên
+  số dư base. Giá định giá cố định 100, phí một mỗi fill. Thứ tự
+  tại cùng timestamp thuộc profile đã kiểm.
+- RI đọc [32 checkpoint vòng 66](../.maturin/backtest-execution-audit-r67/aud-150/receipts/parents-native66c.log)
+  [trên bản mới](../.maturin/backtest-execution-audit-r67/aud-150/receipts/continuations-native67.log).
+  Cắt tại 8, 10, 13, 15. Kiểm SHA, caller state, hành động,
+  revision, clock, lượng treo và NAV khi tiếp tục. Chỉ áp dụng
+  cho các checkpoint hợp lệ, không sửa lịch sử từng bị dừng.
+
+**AUD-150 PASS_LOCAL_SCOPED.** [Đối chứng cùng đầu vào](../.maturin/backtest-execution-audit-r67/aud-150/receipts/before.xml)
+trên bản trước có 24 ca native lỗi và 24 ca client đạt.
+[Bản sửa](../.maturin/backtest-execution-audit-r67/aud-150/review.json)
+đạt 48/48 ca đó. Tổng 3.229/3.229 trên 17 module, gồm 276 ca mới và
+đủ 2.953 ID vòng 66. Rust 1.293 gồm sáu ca mới và 12 control riêng.
+Clippy, rustfmt, Ruff và từ chối native 0.4.5 đạt. ELF mới
+`06b803605245885e7126ab3c8347478fe4477dfa40ae42b98f3924cc19509ae8`.
+[Cleanup](../.maturin/backtest-execution-audit-r67/aud-150/cleanup.json)
+tăng 687.456.256 byte trống. Còn kiểm hai bản cài AUD-151.

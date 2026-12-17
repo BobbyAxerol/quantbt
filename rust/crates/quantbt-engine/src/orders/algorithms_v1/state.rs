@@ -250,6 +250,12 @@ impl AlgorithmStateV1 {
         if self.commands.iter().any(|row| row == command) {
             return Ok(());
         }
+        // The exact internally issued cancel above is a legitimate echo.
+        // Reserve future command IDs as well, just like MAIN at ingress.
+        let base = self.spec.command_id_base;
+        if (base..=base + self.spec.maximum_actions as u64).contains(&command.command_id) {
+            return Err(Error::DuplicateConflict);
+        }
         if let Some(old) = self.external_cancels.get(&command.command_id) {
             return if *old == order_id {
                 Ok(())

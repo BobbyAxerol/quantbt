@@ -94409,3 +94409,23 @@ tăng 107.302.912 byte trống. Route thực chạy gồm event_driven,
 backtest và simulate. CI và phát hành tạm dừng. Chưa chứng nhận
 queue sàn. [Đề xuất vòng 67](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-149--pass_local_scoped--hai-bản-cài-vòng-66)
 chờ duyệt tranh chấp quyền hủy và tái sử dụng số dư.
+
+### AUD-150–151 · Vòng 67 · Hủy đồng thời và tái sử dụng vốn
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-150151--vòng-67--hủy-đồng-thời-và-tái-sử-dụng-vốn).
+Bobby duyệt từ `7338d08`. [Lineage và symbol](../.maturin/backtest-execution-audit-r67/aud-150/receipts/overlap.txt)
+đã ghép Q121, RI, OMA, NEXT, MAC chỉ còn tài liệu.
+Q121 kiểm thẩm quyền hủy, OMA kiểm reserve và quyền dùng tiền,
+RI kiểm receipt và restore. Source trước installed, có đối chứng
+sai ID, hai vai trò core, ngân sách 8/2 GiB và cleanup.
+
+**AUD-150 PASS_LOCAL_SCOPED.** Q121 tách rejection chưa gắn child,
+bảo vệ vùng ID, kiểm revision và lượng treo khi hủy. OMA kiểm
+cạnh tranh vốn ngay lúc hủy. RI kiểm ACK đến sau và 32 checkpoint
+từ vòng 66. [Ca hồi quy](../tests/q12116/test_chase_cancel_authority.py)
+và [hướng dẫn](../docs/upgrades/q121-10/policy_examples.md).
+[Biên nhận](../.maturin/backtest-execution-audit-r67/aud-150/review.json)
+ghi 24 lỗi public trên bản cũ và năm ca Rust đỏ. Bản mới đạt
+3.229/3.229 gồm 276 ca mới, Rust 1.293, Clippy, rustfmt, Ruff và
+kiểm từ chối native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r67/aud-150/cleanup.json)
+tăng 687.456.256 byte trống. Giữ CI và public tạm dừng.

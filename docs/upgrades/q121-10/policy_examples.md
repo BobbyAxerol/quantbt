@@ -246,6 +246,19 @@ the same report is safe. Reversing a command decision with a new report
 ID fails validation. A delayed external cancel response may describe an
 earlier revision and cannot settle a different pending request.
 
+An account cancel needs its own command ID outside the algorithm's
+reserved range. If its target does not exist at submission, the
+`UNKNOWN_ORDER` rejection stays in the command journal. A later child
+with that order ID cannot inherit the rejection or its zero quantities.
+
+When an account cancel succeeds on an amended chase before the client
+receives the amend ACK, the cancel identifies the accepted revision.
+The ACK cannot reopen the child. A rejected cancel can also reveal
+the new revision, but cannot acknowledge the outstanding amend.
+Use the effective cancellation time for reserve release. A competing
+order can then spend those funds once, even if both the deadline
+and the account owner requested cancellation.
+
 For a cancel already in flight when the last lot trades, check the fill
 quantity and terminal remainder. An idempotent cancel ACK with zero
 remainder releases no additional funds. A cancel submitted against a
