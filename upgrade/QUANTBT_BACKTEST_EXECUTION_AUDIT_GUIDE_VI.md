@@ -5550,3 +5550,29 @@ Giữ runtime `0402291`, cùng mã nguồn Rust, không đổi ABI. Chỉ áp
 dụng cho chuyển nội bộ cùng đồng tiền 1:1. Thời gian xác nhận thật và
 FX tiếp tục theo profile OMA. [Cleanup](../.maturin/backtest-execution-audit-r59/aud-134/cleanup.json)
 tăng 46.968.832 byte trống, giữ 62 tệp. AUD-135 kiểm hai bản cài.
+
+#### AUD-135 · PASS_LOCAL_SCOPED · Bàn giao vòng 59
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r59/aud-135/review.json)
+trên bộ kiểm `d174dfcda13db69d7593c5b5aba975f858facaa6`, tree
+`f4a7eca1cd1e4f6a97f8cf0ee81648851859c714`. Tái sử dụng core 1.4.0
+AUD-133 trực tiếp và dựng từ sdist, cùng native 0.4.6 AUD-132, cài
+mới offline trên CPython 3.12. Code runtime và đầu vào đóng gói giữ
+nguyên. Hai wheel trùng byte, dùng ELF
+`ab53554b43751388e761af74290621ca35576700d48b10ea1dcab00aac112728`.
+Đạt 5.188/5.188 mỗi vai trò, gồm 216 mới và 4.972 hồi quy. ID khớp
+source và trace gọi phương thức khớp giữa hai bản. Đối chứng từ chối
+native 0.4.5 đạt riêng từng bản.
+[RECORD](../.maturin/backtest-execution-audit-r59/aud-135/receipts/installed-records.json)
+khớp 903 mục core, 5 mục native, 899 tệp package khớp source. Thực
+gọi 6/51 phương thức. Giữ giới hạn AUD-134. [Cleanup](../.maturin/backtest-execution-audit-r59/aud-135/cleanup.json)
+tăng 107.352.064 byte trống, giữ 65 tệp. Cần cài mới trước khi
+chạy lại. CI, push và phát hành tiếp tục dừng.
+
+Đề xuất vòng 60 kiểm lệnh mua spot dùng chung đồng định giá khi
+chuyển tiền, amend và cancel cạnh tranh sau partial fill. Q121 kiểm
+thứ tự giải phóng và giữ lại tiền qua từng revision, OMA đối chiếu
+giá trị đã khớp, phí và số tiền còn chi được, RI kiểm ACK đến muộn
+và restore. Exit cần chứng minh không dùng lại tiền còn bị giữ,
+không mất lệnh cũ khi amend bị từ chối và không ghi trùng sau restore.
+Chờ Bobby duyệt.

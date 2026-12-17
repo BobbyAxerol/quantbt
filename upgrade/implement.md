@@ -94193,3 +94193,16 @@ clock và restore. [Source](../.maturin/backtest-execution-audit-r59/aud-134/rev
 Bắt 7/7 đối chứng âm, native 0.4.5 riêng đạt. Giữ runtime `0402291`.
 [Cleanup](../.maturin/backtest-execution-audit-r59/aud-134/cleanup.json)
 tăng 46.968.832 byte trống. AUD-135 dùng lại artifact AUD-132/133.
+
+#### AUD-135 · PASS_LOCAL_SCOPED · Bàn giao vòng 59
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r59/aud-135/review.json)
+trên `d174dfcda13db69d7593c5b5aba975f858facaa6`, tree
+`f4a7eca1cd1e4f6a97f8cf0ee81648851859c714`. Mỗi bản đạt 5.188 ca
+và đối chứng 0.4.5 riêng. Tái sử dụng wheel AUD-133 cùng ELF AUD-132,
+khớp ID, trace gọi phương thức và RECORD. Thực gọi 6/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-135--pass_local_scoped--bàn-giao-vòng-59)
+giữ giới hạn AUD-134. [Cleanup](../.maturin/backtest-execution-audit-r59/aud-135/cleanup.json)
+tăng 107.352.064 byte trống. Đề xuất vòng 60 kiểm chuyển tiền, amend
+và cancel trên lệnh mua spot đã khớp một phần. Chờ duyệt. CI, push
+và phát hành dừng.
