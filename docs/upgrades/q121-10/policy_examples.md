@@ -237,6 +237,20 @@ revision cannot confirm the new limit. An amendment ACK must identify the
 issued command, order and revision even after completion. To reconstruct
 affected historical child state, replay from before the overtaking fill.
 
+For consecutive chase edits, distinguish the requested revision on the
+business response from the accepted revision in the published snapshot.
+If revision 3 is live and request 4 is rejected, the rejection reports
+revision 3. A later fill at those terms still belongs to the command that
+introduced revision 3. A placement ACK cannot settle an edit. Retrying
+the same report is safe. Reversing a command decision with a new report
+ID fails validation. A delayed external cancel response may describe an
+earlier revision and cannot settle a different pending request.
+
+For a cancel already in flight when the last lot trades, check the fill
+quantity and terminal remainder. An idempotent cancel ACK with zero
+remainder releases no additional funds. A cancel submitted against a
+child that has already closed can instead receive ORDER_NOT_WORKING.
+
 For example, a client chase amends a five-lot bid from 99 to 100.
 The amendment takes effect at 7, one lot fills at 8 and the amendment
 response arrives at 13. With deadline 12 and cancel latency 2, the

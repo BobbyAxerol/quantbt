@@ -94381,3 +94381,21 @@ tăng 107.261.952 byte trống. Phạm vi chạy gồm event_driven,
 backtest và simulate. Chưa chứng nhận queue thực. CI và public
 tạm dừng. [Đề xuất vòng 66](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-147--pass_local_scoped--hai-bản-cài-vòng-65)
 chờ duyệt chuỗi nhiều amend, cancel và fill cuối.
+
+### AUD-148–149 · Vòng 66 · Chuỗi amend và cancel
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-148149--vòng-66--chuỗi-amend-và-cancel).
+Bobby duyệt từ `a6170f1`. [Rà nhánh và symbol](../.maturin/backtest-execution-audit-r66/aud-148/receipts/overlap.txt)
+đã ghép Q121, OMA, RI và NEXT, MAC chỉ còn tài liệu.
+Q121 giữ thẩm quyền xử lý phản hồi, OMA kiểm FIFO và số dư,
+RI kiểm lịch sử theo cutoff. Chạy source trước installed, có
+đối chứng lỗi, kiểm checkpoint, dự toán 8/2 GiB và cleanup.
+
+**AUD-148 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r66/aud-148/review.json)
+và [hợp đồng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-148--quyền-ghi-trạng-thái-sau-hai-amend).
+Q121 kiểm loại phản hồi, ID và revision của chase, chặn kết quả
+mâu thuẫn cho cùng command. OMA và RI kiểm FIFO, reserve, phí,
+NAV và đọc tiếp 32 checkpoint hợp lệ. 328 ca public mới đạt cả
+trước và sau sửa. 2.953/2.953 ca Python, 1.287 Rust, Clippy và
+rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-148/cleanup.json)
+tăng 722.632.704 byte trống. Chờ AUD-149, không mở CI.

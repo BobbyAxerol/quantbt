@@ -6068,3 +6068,65 @@ gửi lại ACK của revision trước khi đã có revision mới và kiểm
 quyền ưu tiên với lệnh cạnh tranh. RI đối chiếu lịch sử lệnh con,
 tài sản giữ, phí và NAV khi restore giữa các phản hồi. Exit cần
 ca đối chứng sai ID, hồi quy và hai bản cài. Chờ duyệt.
+
+### AUD-148–149 · Vòng 66 · Chuỗi amend và cancel
+
+Bobby duyệt từ `a6170f1`, runtime `7650a95`. Q121 kiểm thứ tự
+và định danh lệnh khi amend thứ nhất được nhận, lần kế tiếp bị
+từ chối hoặc được nhận rồi hủy. OMA đối soát hai phía, lệnh chờ
+cạnh tranh, phí và reserve. RI kiểm ACK cũ, duplicate, sai ID,
+cutoff và khôi phục giữa phản hồi. AUD-148 dùng oracle độc lập,
+Rust và hồi quy các route ảnh hưởng. AUD-149 cần hai bản cài
+trên cùng native, ID và trace khớp, kiểm RECORD và rollback.
+Dùng dữ liệu tổng hợp offline, 8/2 GiB, giữ 5 GiB và 100.000 inode.
+Chỉ dọn scratch từng phase sau kiểm hash và tệp mở. Mỗi slot
+primus-build giới hạn 3 CPU 8 GiB hoặc 2 CPU 6 GiB. Dừng CI và public.
+
+#### AUD-148 · Quyền ghi trạng thái sau hai amend
+
+[Đối chứng Rust trên vòng 65](../.maturin/backtest-execution-audit-r66/aud-148/receipts/unit-before.log)
+xác nhận bốn gói sai lọt qua API của bộ điều khiển chase. Đây là
+kiểm thử tiêm phản hồi ở Rust. Chưa có chứng cứ producer công khai
+sinh ra các gói sai đó.
+
+- Sau khi nhận revision 3, một rejection báo revision 1 hoặc một
+  ACK loại đặt mới mang ID amend có thể kết thúc yêu cầu đang chờ.
+- Một command đã được chấp nhận vẫn nhận thêm rejection mang
+  report ID mới. Fill cuối cũng có thể dùng ID của amend trước
+  và revision của amend mới.
+- Q121 kiểm theo [command đã phát](../rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs),
+  kiểm kết quả mâu thuẫn trước khi đổi trạng thái, giữ retry cùng
+  report ID và nội dung. Phân biệt revision đề nghị với revision
+  đang được chấp nhận. Giữ nguyên ABI, checkpoint và ledger.
+- [Tự kiểm bản đầu](../.maturin/backtest-execution-audit-r66/aud-148/receipts/unit-control.log)
+  phát hiện ACK hủy sai revision vẫn qua, đồng thời từ chối nhầm
+  phản hồi hủy ngoài thuật toán thuộc revision trước đến trễ.
+  Đã tách cancel do chính chase phát khỏi cancel bên ngoài.
+  [Lượt Rust trung gian](../.maturin/backtest-execution-audit-r66/aud-148/receipts/rust-test-native66.log)
+  có một kỳ vọng sai của fixture. Bộ điều khiển giữ lý do dừng
+  đầu tiên MAXIMUM_ATTEMPTS khi cancel bị từ chối, còn giữ bảy lot.
+
+[Ma trận công khai](../tests/q12116/test_chase_revision_races.py)
+có 320 tổ hợp và tám ca sai định danh. [Bản trước sửa](../.maturin/backtest-execution-audit-r66/aud-148/receipts/before.xml)
+đạt 328/328. Mua tại 99 hoặc bán tại 101 khớp một lot. Đổi lên
+revision 3 tại 100, khớp thêm một lot trước đối thủ. Khi lần sửa
+tiếp bị từ chối, ba lot cũ vẫn đứng trước đối thủ tại 100. Nếu
+được nhận thì ba lot chuyển sang giá 101 hoặc 99 và phải đợi
+một lot ngoài tại giá mới. Chốt cancel lúc 18 hoặc 20 tùy receipt.
+Print trước hiệu lực một ns khớp ba lot cuối. Tại mốc hiệu lực
+cancel thắng tie trong profile này. ACK hủy đang bay sau fill hết
+có phần dư bằng 0, không hoàn tiền lần hai. Kiểm cả hai ví,
+phí từng fill, NAV và thứ tự thực thi khi ngắt tại tám mốc.
+
+[32 checkpoint vòng 65](../.maturin/backtest-execution-audit-r66/aud-148/receipts/parents-native65b.log)
+được [đọc tiếp trên bản sửa](../.maturin/backtest-execution-audit-r66/aud-148/receipts/continuations-native66c.log).
+RI kiểm cùng command, revision, mốc công bố và nhận, lượng treo
+và NAV trên hai chiều khi cắt tại 10, 13, 18 và 19. Kiểm soát này
+áp dụng cho checkpoint hợp lệ. Không sửa lại lịch sử đã ghi sai.
+
+**AUD-148 PASS_LOCAL_SCOPED.** [Kết quả nguồn](../.maturin/backtest-execution-audit-r66/aud-148/review.json)
+trên native `d4671ef25e4325e649122e5f1438225071d9596ce91dec70bf05a43b17c49ba3`.
+16 module, 2.953/2.953 ID gồm 328 ca mới và 2.625 hồi quy.
+Rust đạt 1.287 gồm tám ca mới và 12 control chạy riêng. Clippy,
+rustfmt, Ruff và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-148/cleanup.json)
+tăng 722.632.704 byte trống. Còn kiểm hai bản cài AUD-149.

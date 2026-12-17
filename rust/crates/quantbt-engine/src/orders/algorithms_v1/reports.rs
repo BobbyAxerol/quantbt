@@ -87,27 +87,29 @@ impl AlgorithmStateV1 {
         {
             return Err(Error::InvalidInput("algorithm canonical quantity snapshot"));
         }
-        let command_known = self.commands.iter().any(|command| {
-            command.command_id == report.command_id
-                && match &command.kind {
-                    OrderCommandKindV1::Place(place) => {
-                        place.order_id == report.order_id
-                            && report.kind != OrderReportKindV1::Amended
-                    }
-                    OrderCommandKindV1::Cancel { order_id } => {
-                        *order_id == report.order_id && report.kind != OrderReportKindV1::Amended
-                    }
-                    // A terminal fill may have retired the pending command before its ACK.
-                    OrderCommandKindV1::Amend {
-                        order_id,
-                        revision_id,
-                        ..
-                    } => {
-                        *order_id == report.order_id
-                            && (report.kind != OrderReportKindV1::Amended
-                                || *revision_id == report.revision_id)
-                    }
+        let issued = self
+            .commands
+            .iter()
+            .find(|cmd| cmd.command_id == report.command_id);
+        let command_known = issued.is_some_and(|command| {
+            match &command.kind {
+                OrderCommandKindV1::Place(place) => {
+                    place.order_id == report.order_id && report.kind != OrderReportKindV1::Amended
                 }
+                OrderCommandKindV1::Cancel { order_id } => {
+                    *order_id == report.order_id && report.kind != OrderReportKindV1::Amended
+                }
+                // A terminal fill may have retired the pending command before its ACK.
+                OrderCommandKindV1::Amend {
+                    order_id,
+                    revision_id,
+                    ..
+                } => {
+                    *order_id == report.order_id
+                        && (report.kind != OrderReportKindV1::Amended
+                            || *revision_id == report.revision_id)
+                }
+            }
         });
         let external_cancel_known = self.external_cancels.get(&report.command_id)
             == Some(&report.order_id)
@@ -123,6 +125,13 @@ impl AlgorithmStateV1 {
             );
         if !command_known && !external_cancel_known {
             return Err(Error::InvalidInput("algorithm report command identity"));
+        }
+        if matches!(self.spec.policy, AlgorithmPolicyV1::Chase { .. }) {
+            self.validate_chase_response(
+                issued.map(|cmd| &cmd.kind),
+                child.place.revision_id,
+                report,
+            )?;
         }
         let supplied_at = self.actor_at(report);
         let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
@@ -169,6 +178,67 @@ impl AlgorithmStateV1 {
                 AlgorithmCancelCauseV1::ProtectionCorrection,
                 at,
             );
+        }
+        Ok(())
+    }
+
+    // Chase can issue several commands for one child. Check provenance
+    // before a stale snapshot can be discarded or settle a pending edit.
+    fn validate_chase_response(
+        &self,
+        command: Option<&OrderCommandKindV1>,
+        live_revision: u64,
+        report: &OrderReportV1,
+    ) -> FinancialResult<()> {
+        use OrderReportKindV1 as Kind;
+        let terms = match command {
+            Some(OrderCommandKindV1::Place(place)) => Some(place.revision_id),
+            Some(OrderCommandKindV1::Amend { revision_id, .. }) => Some(*revision_id),
+            _ => None,
+        };
+        let valid = match report.kind {
+            Kind::Accepted => {
+                matches!(command, Some(OrderCommandKindV1::Place(_)))
+                    && terms == Some(report.revision_id)
+            }
+            // Executions and automatic terminal reports belong to the
+            // accepted terms, even after a subsequent price change.
+            Kind::Filled | Kind::Expired => terms == Some(report.revision_id),
+            Kind::Canceled if terms.is_some() => terms == Some(report.revision_id),
+            // The controller serializes its own requests. An external
+            // cancel can race an amend and arrive on an older revision.
+            Kind::Rejected | Kind::Canceled
+                if matches!(
+                    command,
+                    Some(OrderCommandKindV1::Cancel { .. } | OrderCommandKindV1::Amend { .. })
+                ) =>
+            {
+                report.revision_id == live_revision
+            }
+            _ => true,
+        };
+        if !valid {
+            return Err(Error::InvalidInput("chase command or revision mismatch"));
+        }
+        // Exact retries are handled by on_report. A new report ID cannot
+        // reverse a prior command decision. A fill is evidence of acceptance.
+        let accepted = |kind| match kind {
+            Kind::Accepted | Kind::Amended | Kind::Filled | Kind::Canceled | Kind::Expired => {
+                Some(true)
+            }
+            Kind::Rejected => Some(false),
+            _ => None,
+        };
+        if let Some(decision) = accepted(report.kind)
+            && let Some(previous) = self
+                .reports
+                .values()
+                .rev()
+                .filter(|old| old.command_id == report.command_id)
+                .find_map(|old| accepted(old.kind))
+            && decision != previous
+        {
+            return Err(Error::DuplicateConflict);
         }
         Ok(())
     }

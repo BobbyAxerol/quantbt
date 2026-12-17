@@ -1471,3 +1471,186 @@ fn reopened_chase_old_fill_before_rejection_receipt_keeps_original_limit() {
         assert!(decide(&mut state, 20, 103).commands.is_empty());
     }
 }
+
+fn revision_race_second_amend(side: i8) -> (AlgorithmStateV1, OrderReportV1, OrderReportV1) {
+    let (mut state, first, _) = reopened_chase(side);
+    state.on_report(&first).unwrap();
+    assert_eq!(decide(&mut state, 20, 101).commands.len(), 1);
+    let second = notice(&state, 0, 4, OrderReportKindV1::Amended, [2, 2, 8, 0], 21);
+    assert_ne!(first.revision_id, second.revision_id);
+    (state, first, second)
+}
+
+#[test]
+fn revision_race_wrong_rejection_cannot_release_an_amend() {
+    for side in [1, -1] {
+        let (mut state, first, mut reply) = revision_race_second_amend(side);
+        let before = state.output();
+        reply.kind = OrderReportKindV1::Rejected;
+        reply.revision_id = 1; // superseded by the first amend
+        assert!(state.on_report(&reply).is_err());
+        assert_eq!(state.output(), before);
+        reply.revision_id = first.revision_id;
+        state.on_report(&reply).unwrap();
+        assert!(state.children[0].pending.is_none());
+        assert_eq!(state.output().children[0].revision_id, first.revision_id);
+    }
+}
+
+#[test]
+fn revision_race_place_ack_cannot_settle_amend() {
+    for side in [1, -1] {
+        let (mut state, first, mut reply) = revision_race_second_amend(side);
+        let before = state.output();
+        reply.kind = OrderReportKindV1::Accepted;
+        reply.revision_id = first.revision_id;
+        assert!(state.on_report(&reply).is_err());
+        assert_eq!(state.output(), before);
+        assert!(decide(&mut state, 30, 103).commands.is_empty());
+    }
+}
+
+#[test]
+fn revision_race_conflicting_decisions_cannot_mutate_a_later_child_snapshot() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        state.on_report(&second).unwrap();
+        let before = state.output();
+        state.on_report(&first).unwrap();
+        assert_eq!(state.output(), before);
+        let mut conflict = second.clone();
+        conflict.kind = OrderReportKindV1::Rejected;
+        conflict.revision_id = first.revision_id;
+        conflict.report_id = 5;
+        conflict.received_at = 26;
+        assert!(state.on_report(&conflict).is_err());
+        assert_eq!(state.output(), before);
+    }
+}
+
+#[test]
+fn revision_race_terminal_fill_cannot_use_a_superseded_command_with_new_revision() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        let mut fill = notice(&state, 0, 5, OrderReportKindV1::Filled, [10, 10, 0, 0], 22);
+        fill.revision_id = second.revision_id;
+        fill.command_id = first.command_id;
+        fill.fill_delta_lots = 8;
+        let before = state.output();
+        assert!(state.on_report(&fill).is_err());
+        assert_eq!(state.output(), before);
+        fill.command_id = second.command_id;
+        state.on_report(&fill).unwrap();
+        state.on_report(&second).unwrap();
+        assert_eq!(state.output().children[0].revision_id, second.revision_id);
+    }
+}
+
+#[test]
+fn revision_race_rejected_amend_cannot_later_fill_or_be_accepted() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        let mut rejection = second.clone();
+        rejection.kind = OrderReportKindV1::Rejected;
+        rejection.revision_id = first.revision_id;
+        state.on_report(&rejection).unwrap();
+        let before = state.output();
+        let mut late = second.clone();
+        late.report_id = 5;
+        late.received_at = 24;
+        assert_eq!(
+            state.on_report(&late),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        let mut fill = notice(&state, 0, 6, OrderReportKindV1::Filled, [3, 3, 7, 0], 25);
+        fill.fill_delta_lots = 1;
+        fill.revision_id = second.revision_id;
+        assert_eq!(
+            state.on_report(&fill),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        assert_eq!(state.output(), before);
+        fill.command_id = first.command_id;
+        fill.revision_id = first.revision_id;
+        state.on_report(&fill).unwrap();
+        assert_eq!(state.children[0].filled, 3);
+        assert_eq!(state.children[0].working, 7);
+    }
+}
+
+#[test]
+fn revision_race_reordered_old_fill_cannot_roll_back_accepted_price() {
+    for side in [1, -1] {
+        let (mut state, first, mut second) = revision_race_second_amend(side);
+        let mut old = notice(&state, 0, 5, OrderReportKindV1::Filled, [3, 3, 7, 0], 20);
+        old.fill_delta_lots = 1;
+        old.command_id = first.command_id;
+        old.received_at = 28;
+        second.filled_count = 3;
+        second.actual_fill_lots = 3;
+        second.working_count = 7;
+        state.on_report(&second).unwrap();
+        let expected = state.output().children;
+        state.on_report(&old).unwrap();
+        state.on_report(&first).unwrap();
+        assert_eq!(state.output().children, expected);
+        assert!(matches!(
+            decide(&mut state, 30, 103).commands[0].kind,
+            OrderCommandKindV1::Cancel { .. }
+        ));
+        let mut rejected = notice(&state, 0, 6, OrderReportKindV1::Rejected, [3, 3, 7, 0], 31);
+        rejected.revision_id = first.revision_id;
+        let pending = state.output();
+        assert!(state.on_report(&rejected).is_err());
+        assert_eq!(state.output(), pending);
+        rejected.revision_id = second.revision_id;
+        state.on_report(&rejected).unwrap();
+        assert_eq!(state.stopped, Some("MAXIMUM_ATTEMPTS"));
+        assert!(state.children[0].pending.is_none());
+        assert_eq!(state.children[0].commitment(), 7);
+    }
+}
+
+#[test]
+fn revision_race_cancel_ack_must_bind_current_terms() {
+    let (mut state, first, second) = revision_race_second_amend(1);
+    state.on_report(&second).unwrap();
+    decide(&mut state, 30, 103);
+    let mut ack = notice(&state, 0, 5, OrderReportKindV1::Canceled, [2, 2, 0, 8], 31);
+    let before = state.output();
+    ack.revision_id = first.revision_id;
+    assert!(state.on_report(&ack).is_err());
+    assert_eq!(state.output(), before);
+    ack.revision_id = second.revision_id;
+    state.on_report(&ack).unwrap();
+    assert!(state.children[0].terminal);
+    let closed = state.output();
+    ack.kind = OrderReportKindV1::Rejected;
+    ack.report_id += 1;
+    assert_eq!(
+        state.on_report(&ack),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    assert_eq!(state.output(), closed);
+}
+
+#[test]
+fn revision_race_delayed_external_cancel_rejection_can_precede_the_latest_amend() {
+    let (mut state, first, second) = revision_race_second_amend(1);
+    state.on_report(&second).unwrap();
+    let mut old = notice(&state, 0, 5, OrderReportKindV1::Rejected, [2, 2, 8, 0], 18);
+    old.command_id = 902;
+    old.revision_id = first.revision_id;
+    old.received_at = 27;
+    state
+        .observe_external_cancel(&OrderCommandV1 {
+            command_id: old.command_id,
+            kind: OrderCommandKindV1::Cancel {
+                order_id: old.order_id,
+            },
+        })
+        .unwrap();
+    let before = state.output().children;
+    state.on_report(&old).unwrap();
+    assert_eq!(state.output().children, before);
+}
