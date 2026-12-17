@@ -788,14 +788,14 @@ fn cancel_pending_and_late_fill_do_not_reuse_slice_budget() {
         decide(&mut state, 10, 100).commands[0].kind,
         OrderCommandKindV1::Cancel { .. }
     ));
-    report(
-        &mut state,
-        0,
-        2,
-        OrderReportKindV1::Filled,
-        [2, 2, 2, 0],
-        11,
-    );
+    // MAIN attributes the late execution to the original place,
+    // even though cancel is the last command on the child.
+    let mut fill = notice(&state, 0, 2, OrderReportKindV1::Filled, [2, 2, 2, 0], 11);
+    let before = state.clone();
+    assert!(state.on_report(&fill).is_err());
+    assert_eq!(state, before);
+    fill.command_id = 1000;
+    state.on_report(&fill).unwrap();
     assert!(decide(&mut state, 11, 100).commands.is_empty());
     assert_eq!(
         (
@@ -1368,6 +1368,13 @@ fn delayed_cancel_rejection_only_settles_its_own_command() {
     other.command_id = 1000;
     other.report_id = 3;
     other.received_at = 16;
+    // The accepted place cannot later be rejected. A separate owner
+    // cancel may be rejected without clearing the controller's request.
+    let before = state.clone();
+    assert!(state.on_report(&other).is_err());
+    assert_eq!(state, before);
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    other.command_id = 902;
     state.on_report(&other).unwrap();
     assert!(state.children[0].pending.is_some());
     assert!(state.stopped.is_none());
@@ -1757,4 +1764,116 @@ fn cancel_authority_rejection_observes_revision_but_does_not_ack_our_amend() {
     state.on_report(&ack).unwrap();
     assert!(state.children[0].pending.is_none());
     assert_eq!(state.children[0].commitment(), 8);
+}
+
+fn twap_boundary_pending() -> AlgorithmStateV1 {
+    let mut s = state(slicing(false, None));
+    decide(&mut s, 0, 100);
+    report(&mut s, 0, 1, OrderReportKindV1::Accepted, [0, 0, 4, 0], 1);
+    report(&mut s, 0, 2, OrderReportKindV1::Filled, [1, 1, 3, 0], 5);
+    decide(&mut s, 10, 100);
+    s
+}
+
+#[test]
+fn twap_boundary_wrong_revision_cannot_free_the_next_slice() {
+    let mut s = twap_boundary_pending();
+    let mut ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    ack.revision_id += 1;
+    let before = s.clone();
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_cancel_must_not_leave_working_lots() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 3, 0], 11);
+    let before = s.clone();
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_contradictory_cancel_decision_after_replacement() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    let next = decide(&mut s, 11, 100);
+    assert_eq!(placed(&next, 0).order_id, 101);
+    let before = s.clone();
+    s.on_report(&ack).unwrap();
+    assert_eq!(s, before);
+    let mut conflict = ack.clone();
+    conflict.kind = OrderReportKindV1::Rejected;
+    conflict.report_id += 1;
+    assert!(s.on_report(&conflict).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_place_ack_cannot_masquerade_as_cancel_response() {
+    let mut s = twap_boundary_pending();
+    let fake = notice(&s, 0, 3, OrderReportKindV1::Accepted, [1, 1, 3, 0], 11);
+    let before = s.clone();
+    assert!(s.on_report(&fake).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_old_cancel_cannot_close_new_slice_even_with_same_revision() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    let mut forged = ack.clone();
+    forged.report_id = 5;
+    forged.order_id = 101;
+    let before = s.clone();
+    assert!(s.on_report(&forged).is_err());
+    assert_eq!(s, before);
+    s.on_report(&ack).unwrap();
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_full_fill_preempts_cancel_without_new_budget() {
+    let mut s = twap_boundary_pending();
+    let mut fill = notice(&s, 0, 3, OrderReportKindV1::Filled, [4, 4, 0, 0], 11);
+    fill.command_id = 1000;
+    s.on_report(&fill).unwrap();
+    let mut ack = notice(&s, 0, 4, OrderReportKindV1::Canceled, [4, 4, 0, 0], 12);
+    let next = decide(&mut s, 11, 100);
+    assert_eq!(placed(&next, 0).order_id, 101);
+    s.on_report(&ack).unwrap();
+    s.on_report(&fill).unwrap();
+    assert_eq!(s.output().filled_count, 4);
+    assert_eq!(s.output().pending_count, 4);
+    assert_eq!(s.output().unreleased_count, 2);
+    let before = s.clone();
+    ack.revision_id += 1;
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_late_snapshot_must_not_rewrite_a_closed_slice() {
+    let mut s = twap_boundary_pending();
+    let mut ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    decide(&mut s, 11, 100);
+    let before = s.clone();
+    ack.report_id += 1;
+    ack.filled_count += 1;
+    ack.actual_fill_lots += 1;
+    ack.terminal_unfilled_count -= 1;
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+    // A real correction under the original terms is a distinct event.
+    ack.kind = OrderReportKindV1::Corrected;
+    ack.command_id = 1000;
+    s.on_report(&ack).unwrap();
+    assert_eq!(s.output().filled_count, 2);
+    assert_eq!(s.output().unreleased_count, 4);
 }

@@ -270,6 +270,21 @@ response arrives at 13. With deadline 12 and cancel latency 2, the
 remaining four lots can still trade until cancellation takes effect
 at 15. The client sends the cancel at 13. No action is backdated to 12.
 
+TWAP always uses the original submission clock for its cadence. With
+a five-lot target, three-lot slices and slots at 2, 8 and 14, suppose
+one lot trades at 4. A client requests cancellation at 8. If the
+remaining two lots trade at 9, the next slice may request only two
+lots. The late cancellation of zero remaining lots cannot add budget.
+If only one more lot trades at 9, a cancellation effective at 10 frees
+the physical reserve then. A client receiving the ACK at 14 can request
+three lots at 14. Another order may already have spent that cash.
+
+For each slice, attribute fills to the accepted placement and its
+revision, even during cancellation. Keep the cancellation response on
+its own command ID. Replay an identical report without changing the
+ledger. Use an explicit correction or reconciliation to revise the
+filled quantity of a closed slice.
+
 For TWAP, a rejected cancel after two fills of a three-lot child
 leaves one lot working. Check the working quantity, the financial
 reserve and the stop reason separately. A parent deadline or failed

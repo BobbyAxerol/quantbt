@@ -94439,3 +94439,22 @@ tăng 107.282.432 byte trống. Giới hạn theo profile spot,
 event_driven, backtest, simulate. CI và phát hành tạm dừng.
 [Đề xuất vòng 68](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-151--pass_local_scoped--hai-bản-cài-vòng-67)
 chờ duyệt TWAP qua ranh giới hai lệnh con.
+
+### AUD-152–153 · Vòng 68 · TWAP qua hai lệnh con
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-152153--vòng-68--twap-qua-hai-lệnh-con)
+từ `ed8e5d0`. [Kiểm giao](../.maturin/backtest-execution-audit-r68/aud-152/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã ghép, MAC chỉ còn tài liệu. Q121 kiểm
+slicing, OMA đối chiếu vốn và phí, RI kiểm receipt và restore.
+Nguồn, Rust, rồi hai vai trò installed. Budget 8/2 GiB, dọn từng
+phase, không mở CI.
+
+**AUD-152 PASS_LOCAL_SCOPED.** [Bốn lỗi Rust](../.maturin/backtest-execution-audit-r68/aud-152/receipts/unit-before.log)
+với phản hồi sai ở controller slicing. 92 ca chọn qua API đã đạt
+trên bản cũ. Q121 kiểm command, revision và trạng thái terminal,
+OMA kiểm phí và ví dùng chung. RI kiểm lặp ACK và đọc tiếp 32
+checkpoint. [Source](../.maturin/backtest-execution-audit-r68/aud-152/review.json)
+đạt 3.825/3.825, gồm [596 ca mới](../tests/q12116/test_twap_slice_boundary.py).
+Rust đạt 1.300, Clippy, rustfmt, Ruff và kiểm từ chối native 0.4.5
+đạt. [Cleanup](../.maturin/backtest-execution-audit-r68/aud-152/cleanup.json)
+tăng 687.046.656 byte trống. Chờ AUD-153, tiếp tục dừng CI.

@@ -126,8 +126,11 @@ impl AlgorithmStateV1 {
         if !command_known && !external_cancel_known {
             return Err(Error::InvalidInput("algorithm report command identity"));
         }
-        if matches!(self.spec.policy, AlgorithmPolicyV1::Chase { .. }) {
-            self.validate_chase_response(issued.map(|cmd| &cmd.kind), child, report)?;
+        if matches!(
+            self.spec.policy,
+            AlgorithmPolicyV1::Chase { .. } | AlgorithmPolicyV1::Slicing { .. }
+        ) {
+            self.validate_entry_response(issued.map(|cmd| &cmd.kind), child, report)?;
         }
         let supplied_at = self.actor_at(report);
         let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
@@ -178,9 +181,9 @@ impl AlgorithmStateV1 {
         Ok(())
     }
 
-    // Chase can issue several commands for one child. Check provenance
+    // Chase and slicing may issue multiple commands for one child. Check provenance
     // before a stale snapshot can be discarded or settle a pending edit.
-    fn validate_chase_response(
+    fn validate_entry_response(
         &self,
         command: Option<&OrderCommandKindV1>,
         child: &super::state::Child,
@@ -193,7 +196,33 @@ impl AlgorithmStateV1 {
             _ => None,
         };
         let live_revision = child.place.revision_id;
-        if report.kind == Kind::Canceled && report.working_count != 0 {
+        let slicing = matches!(self.spec.policy, AlgorithmPolicyV1::Slicing { .. });
+        // A slice never amends. Bind every response, including a late
+        // rejection and an external cancel, to its original terms.
+        if slicing {
+            if child.terminal
+                && child
+                    .last_report_key
+                    .is_some_and(|key| (report.available_at, report.report_id) > key)
+                && !matches!(report.kind, Kind::Corrected | Kind::Reconciled)
+                && (report.filled_count != child.filled
+                    || report.actual_fill_lots != child.lots
+                    || report.working_count != 0)
+            {
+                return Err(Error::InvalidInput(
+                    "closed slice changed without correction",
+                ));
+            }
+            if report.kind == Kind::AmendPending {
+                return Err(Error::InvalidInput("unexpected slice amendment"));
+            }
+            if report.revision_id != live_revision {
+                return Err(Error::InvalidInput("slice report revision mismatch"));
+            }
+            if matches!(report.kind, Kind::Canceled | Kind::Expired) && report.working_count != 0 {
+                return Err(Error::InvalidInput("terminal slice still working"));
+            }
+        } else if report.kind == Kind::Canceled && report.working_count != 0 {
             return Err(Error::InvalidInput("canceled chase still working"));
         }
         let valid = match report.kind {
@@ -236,7 +265,11 @@ impl AlgorithmStateV1 {
             _ => true,
         };
         if !valid {
-            return Err(Error::InvalidInput("chase command or revision mismatch"));
+            return Err(Error::InvalidInput(if slicing {
+                "slice command mismatch"
+            } else {
+                "chase command or revision mismatch"
+            }));
         }
         // Exact retries are handled by on_report. A new report ID cannot
         // reverse a prior command decision. A fill is evidence of acceptance.

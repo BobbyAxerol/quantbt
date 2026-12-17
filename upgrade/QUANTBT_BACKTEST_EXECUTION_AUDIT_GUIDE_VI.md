@@ -6239,3 +6239,59 @@ phí, reserve và giới hạn của lệnh mẹ khi một lệnh khác tranh v�
 RI kiểm nhận trễ, lặp phản hồi và khôi phục qua ranh giới hai
 lệnh con. Exit cần oracle độc lập, sai ID, hồi quy và hai bản cài.
 Chờ duyệt.
+
+### AUD-152–153 · Vòng 68 · TWAP qua hai lệnh con
+
+Bobby duyệt từ `ed8e5d0`, runtime `542b564`. Q121 kiểm lệnh hủy
+đang chờ khi khớp một phần hoặc hết, lịch phát lệnh con và trần
+lệnh mẹ. OMA kiểm lệnh khác tranh cùng ví, dùng oracle số nguyên
+cho lượng, reserve, phí và tài sản. RI kiểm nhận trễ, lặp phản hồi,
+sai định danh và restore. AUD-152 cần đối chứng, hồi quy và Rust.
+AUD-153 kiểm hai bản cài, ID, trace, RECORD, ELF và native cũ.
+Dữ liệu tổng hợp offline. Budget 8/2 GiB, tối thiểu 5 GiB và
+100.000 inode trống. Dọn scratch riêng sau kiểm hash và tệp mở.
+Giữ CI và phát hành tạm dừng.
+
+**Phát hiện AUD-152.** [Bốn ca đỏ trên Rust vòng 67](../.maturin/backtest-execution-audit-r68/aud-152/receipts/unit-before.log)
+tại `AlgorithmStateV1::on_report`. Bộ điều khiển nhận hủy sai revision,
+hủy còn lượng working, kết quả hủy đảo chiều bằng report ID khác
+và ACK đặt lệnh mang ID hủy. Dữ kiện bất hợp lệ có thể làm sai
+quyền phát lệnh con. [Đối chứng public](../.maturin/backtest-execution-audit-r68/aud-152/receipts/before.xml)
+trên native vòng 67 đạt 92/92 ca đã chọn. Chưa có bằng chứng
+matcher tạo các phản hồi sai này trong giao dịch hợp lệ.
+
+Q121 dùng chung kiểm tra command và revision với chase. Mỗi lệnh
+con slicing giữ nguyên revision. Bản ghi terminal không được thay
+đổi số đã khớp ở snapshot mới hơn nếu thiếu correction hoặc
+reconciliation. Lặp nguyên report là no-op. Phạm vi áp dụng gồm
+cả slicing ngoài TWAP vì chung bộ nhận report. Không đổi cadence.
+Hai fixture Rust cũ từng gắn fill vào command hủy và từ chối lại
+lệnh đã nhận. [Đối chiếu producer](../.maturin/backtest-execution-audit-r68/aud-152/receipts/details-prior.log)
+theo `execution_report`. Giữ hai đầu vào sai làm ca âm và kiểm
+lại dòng hợp lệ với ID place cho fill và ID riêng của chủ tài
+khoản cho lần hủy bị từ chối.
+
+[Ma trận mới](../tests/q12116/test_twap_slice_boundary.py) dùng
+năm lot, mỗi lệnh tối đa ba lot, slot 2, 8, 14 và hạn 20. Khớp
+một lot ở 4, yêu cầu hủy ở 8, khớp thêm 0, 1 hoặc 2 ở 9. Nếu khớp
+hết thì chỉ còn hai lot được phát. Nếu còn dư thì lệnh hủy có
+hiệu lực ở 10. Native biết ở 10, client nhận ở 10, 12, 13, 14,
+15 hoặc 19. Một print cùng mốc nhận đã diễn ra trước lúc phát
+lệnh con trong profile này. Slot lỡ không được phát bù hàng loạt.
+OMA kiểm hai chiều trên ví 505 quote và 5 base. Lệnh khác tranh
+ba lot ở 9, 10, 11. Tính phí một mỗi fill, mark 100. Kiểm lượng
+được giữ, lượng thực khớp từng lệnh, tiền tự do và NAV. RI kiểm
+batch, stream, cold restore, incremental và cumulative, gồm cả
+lặp phản hồi. [Hướng dẫn](../docs/upgrades/q121-10/policy_examples.md).
+
+**AUD-152 PASS_LOCAL_SCOPED.** [Source](../.maturin/backtest-execution-audit-r68/aud-152/review.json)
+đạt 3.825/3.825 trong 18 module. Đủ 3.229 ID vòng 67 và 596 ca
+mới gồm 576 tổ hợp, 14 ca sai định danh và sáu ca lặp ACK.
+[32 checkpoint vòng 67](../.maturin/backtest-execution-audit-r68/aud-152/receipts/parents-native67.log)
+khớp [khi chạy tiếp](../.maturin/backtest-execution-audit-r68/aud-152/receipts/continuations-native68.log)
+về SHA checkpoint, caller state, command, report và NAV. Ngắt ở
+8, 9, 10, 13 với ACK tới 14. Rust đạt 1.300 gồm bảy ca mới và
+12 control chạy riêng. Clippy, rustfmt, Ruff, từ chối native 0.4.5
+đạt. ELF `5267e6d972c82fafc461f023cbd6cccb212840c83470074dd869928305fdcf31`.
+[Cleanup](../.maturin/backtest-execution-audit-r68/aud-152/cleanup.json)
+tăng 687.046.656 byte trống. Còn đối chiếu hai bản cài.
