@@ -126,6 +126,7 @@ impl CarrySessionV1 {
             .seal_through(TimestampNs(cutoff))
             .map_err(|_| FinancialErrorV1::InvalidInput("carry horizon"))?;
         loop {
+            let previous = self.clock.frontier().map(|at| at.ts);
             let node = self
                 .clock
                 .pop_next()
@@ -133,7 +134,7 @@ impl CarrySessionV1 {
             let Some(node) = node else {
                 break;
             };
-            self.dispatch_node(&node)?;
+            self.dispatch_node_with_feedback(&node, OrderFeedbackDeliveryV1::Legacy, previous)?;
         }
         self.frontier = Some(cutoff);
         self.frame.as_of = cutoff;
@@ -143,14 +144,20 @@ impl CarrySessionV1 {
     }
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
+    #[cfg(test)]
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
-        self.dispatch_node_with_feedback(node, OrderFeedbackDeliveryV1::Legacy)
+        self.dispatch_node_with_feedback(
+            node,
+            OrderFeedbackDeliveryV1::Legacy,
+            self.frontier.map(TimestampNs),
+        )
     }
 
     pub(super) fn dispatch_node_with_feedback(
         &mut self,
         node: &ClockEventV1,
         delivery: OrderFeedbackDeliveryV1,
+        previous: Option<TimestampNs>,
     ) -> FinancialResult<()> {
         if self.economic.get(&node.id.0).is_some_and(|event| {
             matches!(
@@ -177,6 +184,13 @@ impl CarrySessionV1 {
             self.account.complete_external_cause(node.id.0);
         }
         let result = self.guarded_dispatch(node.id.0, |session| {
+            // Use the last dispatched clock, not a possibly empty stream
+            // seal. This also reconstructs silent transitions after restore.
+            if let Some(previous) = previous
+                && previous < node.at.ts
+            {
+                session.refresh_scheduled_makers(previous.0, node.at.ts.0)?;
+            }
             if let Some(operation) = session.financial.get(&node.id.0).cloned() {
                 session.process_financial(operation)
             } else {

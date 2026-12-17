@@ -94266,3 +94266,22 @@ tăng 107.704.320 byte trống. Tiếp tục báo Bobby nếu chờ slot
 `primus-build` quá 5 phút. CI, push và phát hành vẫn dừng.
 [Đề xuất vòng 62](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-139--pass_local_scoped--bàn-giao-vòng-61)
 kiểm thay đổi lịch phí khi doanh số không đổi, chờ duyệt.
+
+### AUD-140–141 · Vòng 62 · Lịch phí đổi khi doanh số đứng yên
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-140141--vòng-62--lịch-phí-đổi-khi-doanh-số-đứng-yên)
+từ `62853c1`. [Overlap](../.maturin/backtest-execution-audit-r62/aud-140/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm FIFO và mốc hiệu lực, OMA kiểm phí và tiền giữ, RI kiểm
+receipt và restore. Oracle mới, sửa lỗi, hồi quy, cài hai vai trò
+và cleanup 8/2 GiB. CI, push và phát hành vẫn dừng.
+
+**AUD-140 · PASS_LOCAL_SCOPED.**
+[Hồ sơ và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-140--pass_local_scoped--hàng-đợi-theo-lịch-phí).
+Q121 cập nhật ưu tiên maker depth khi lịch phí đủ cả hai clock,
+OMA giữ kiểm ví lúc khớp, RI kiểm receipt và restore. 323/498
+biến thể lệch trên ELF AUD-136. ELF mới `c50d86a4` đạt 498/498,
+6.503 hồi quy, 1.276 Rust, Clippy, 8 đối chứng âm và 3 checkpoint
+cũ. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-140/cleanup.json)
+tăng 686.276.608 byte trống. Giữ giới hạn FIFO mô phỏng và chờ
+AUD-141 cài hai vai trò.

@@ -489,3 +489,23 @@ at the edit's effective time. A rejected increase leaves the earlier
 revision in force if the order is still working. A cancel receipt
 after full execution cannot undo the fill. See the
 [cross-symbol tests](../../../tests/q12116/test_cross_symbol_bid_reentry.py).
+
+### Scheduled fees and resting makers
+
+In depth replay, a predeclared fee revision can change the size a
+maker can afford even when turnover stays constant. Both clocks must
+have reached the revision. For example, a rate effective at 7 and
+available at 8 can affect a maker at 8. A print sourced at 7 and
+delivered at 9 cannot fill a slot first acquired at 8.
+
+With a fee-inclusive budget of 204, a fill at 100 and a minimum fee
+of 3 leave 101. A new minimum fee of 1 makes a second lot affordable
+without a fresh book snapshot. Size growth joins behind existing
+makers at that price and displayed quantity. Unchanged size keeps
+priority. Apply intervening revisions in order, since leaving and
+rejoining can change priority even when the final fee is unchanged.
+
+Queue eligibility alone creates no new hold, client report or fill.
+Actual execution still checks the wallet, including base fees on a
+reduce-only spot sale. These are modeled queue rules. See the
+[schedule and restore tests](../../../tests/q12116/test_fee_schedule_maker_clock.py).

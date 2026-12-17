@@ -5737,3 +5737,51 @@ Q121 kiểm lệnh đang chờ và khả năng khớp trước và sau đổi l�
 kiểm phí, tiền giữ và khả năng thực chi. RI kiểm cutoff, ACK và restore.
 Exit gồm đổi lịch sớm hoặc muộn, không áp hồi tố, không bỏ sót lượt
 đã đủ điều kiện và khớp sổ qua từng checkpoint. Chờ Bobby duyệt.
+
+### AUD-140–141 · Vòng 62 · Lịch phí đổi khi doanh số đứng yên
+
+Bobby duyệt từ `62853c1`. AUD-140 kiểm maker spot khi lịch đã
+khai báo đổi phí theo thời điểm hiệu lực và khả dụng. Q121 kiểm
+lượt khớp trước, tại và sau đổi lịch, FIFO, dữ kiện đến muộn và
+giao dịch cùng mốc. OMA kiểm fee, reserve và khả năng chi trả. RI
+đối chiếu ACK, batch, stream và khôi phục. Exit cần bắt lệch so với
+oracle độc lập, sửa sai lệch tái hiện, không áp hồi tố hay dùng lại
+volume, kiểm các ca chịu ảnh hưởng và Rust khi đổi native. AUD-141
+kiểm hai vai trò core cài mới cùng ELF, trace, RECORD và từ chối
+native 0.4.5. Tái dùng artifact khi nguồn và hash khớp. Mỗi pha một
+primus-build, tối đa 3 CPU, RAM 8 GiB, đĩa 8/2 GiB, giữ 5 GiB và
+100.000 inode. Chỉ dọn scratch đã kiểm kê sau kiểm hash và tệp mở.
+Báo khi chờ slot quá 5 phút. CI, push và phát hành vẫn dừng.
+
+### AUD-140 · PASS_LOCAL_SCOPED · Hàng đợi theo lịch phí
+
+Trên nền `62853c1` và ELF AUD-136, 323/498 ca mới lệch oracle
+[trước sửa](../.maturin/backtest-execution-audit-r62/aud-140/receipts/old-all.xml).
+Đây là số biến thể kiểm thử. Lỗi chung là hàng đợi depth chờ
+giao dịch khác hoặc ảnh sổ lệnh mới để cập nhật số lot khả thi.
+Lệnh mua 204 khớp 100 và trả phí 3 lúc t5, còn 101. Phí mới 1
+có hiệu lực t7 và khả dụng t8. Trước sửa, thiếu ảnh lặp t8 khiến
+lệnh bỏ lỡ giao dịch t9, chỉ mua 1 lot, cash 497, NAV 597. Sau
+sửa mua đủ 2 lot, cash 396, NAV 596. Ca tăng sức mua từ một lên
+hai lot trả ưu tiên cho lệnh ngang giá đang chờ. Bán 2 lot, mỗi
+lot 100 đơn vị tài sản, có 201 và phí giảm 2 xuống 1 cũng khớp đủ.
+
+Q121 xét từng lịch đã khai báo theo mốc muộn hơn giữa hiệu lực
+và khả dụng, trước khi cấp thanh khoản cho sự kiện kế tiếp. Dùng
+mốc dispatch thật để phục hồi cả khoảng trống giữa hai sự kiện.
+Bỏ qua lịch cũ đến sau khi bản mới hơn đã áp dụng. OMA giữ kiểm
+tiền thật lúc khớp, không sinh khoản giữ mới chỉ vì phí giảm. RI
+kiểm báo cáo và thời điểm nhận riêng. Giữ schema, ABI, clock và
+hợp đồng BAR1M. [Quy tắc mô phỏng](../docs/upgrades/q121-09/queue_latency_limits.md#scheduled-fees-and-resting-makers)
+chỉ áp dụng cho mô hình xếp hàng đã kiểm. Không suy ra thứ tự sàn.
+
+[Ma trận](../tests/q12116/test_fee_schedule_maker_clock.py) và
+[biên nhận](../.maturin/backtest-execution-audit-r62/aud-140/review.json)
+đạt 498 mới và 6.503 hồi quy trong 36 module, gồm 5.124 ID AUD-138
+và 1.379 ID bán spot AUD-132. Ba checkpoint cũ t5/t7/t8 khớp batch
+sau restore. Phát hiện 8/8 sai lệch cố ý ở kết quả. Rust engine và
+execution đạt 1.264 ca thường cùng 12 ca kiểm soát chạy riêng.
+Clippy sạch, kiểm từ chối native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r62/aud-140/cleanup.json)
+giữ 393 tệp, tăng 686.276.608 byte trống và 1.001 inode. Lượt dựng
+chờ khoảng 10 phút 24 giây. Không đổi cấu hình máy.

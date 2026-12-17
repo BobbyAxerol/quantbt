@@ -138,6 +138,97 @@ impl CarrySessionV1 {
         Ok(projected)
     }
 
+    // Project each intervening rule change before qualifying the next
+    // print. A drop then recovery can change FIFO even at the same final fee.
+    // This affects queue estimates alone, never reservations or client clocks.
+    pub(in crate::account::carry) fn refresh_scheduled_makers(
+        &mut self,
+        after: i64,
+        through: i64,
+    ) -> FinancialResult<()> {
+        let Some(state) = self.order_execution.as_ref() else {
+            return Ok(());
+        };
+        if state.fee_rules.is_empty()
+            || state
+                .liquidity
+                .as_ref()
+                .is_none_or(|book| book.spec().fidelity.is_bar_model())
+        {
+            return Ok(());
+        }
+        let mut boundaries = BTreeMap::<i64, BTreeSet<_>>::new();
+        for (scope, (rules, _)) in &state.fee_rules {
+            for at in rules.schedule_changes(after, through) {
+                boundaries.entry(at).or_default().insert(*scope);
+            }
+        }
+        if boundaries.is_empty() {
+            return Ok(());
+        }
+        let mut queue = state.liquidity_queue.clone();
+        for (at, scopes) in boundaries {
+            for handle in state.indexes.active_priority_iter() {
+                let Some(order) = state.orders.get(handle) else {
+                    continue;
+                };
+                let OrderStyleV1::Limit { price_ticks } = order.place.style else {
+                    continue;
+                };
+                if !order.lifecycle.lifecycle().is_working()
+                    || state.liquidity_arrivals.contains(&order.place.order_id)
+                    || !(matches!(order.quote_budget, Some(b) if b.mode == OrderQuoteBudgetModeV1::FeeInclusive)
+                        || order.place.reduce_only && order.place.side == -1)
+                {
+                    continue;
+                }
+                let mut binding = self.order_binding(order)?.clone();
+                let scope = (order.place.account, self.order_quote_currency(&binding)?);
+                if !scopes.contains(&scope) {
+                    continue;
+                }
+                let (rules, volume) = &state.fee_rules[&scope];
+                let role = OrderLiquidityRoleV1::Maker;
+                let frontier = crate::orders::execution_v1::effective_rules::RuleFrontierV1 {
+                    effective_at: at,
+                    available_at: at,
+                };
+                binding.maker_fees = rules
+                    .select(frontier, volume, role, &binding, &self.account.plan)?
+                    .rules
+                    .to_vec();
+                let lots = self.maker_lots_at(order, price_ticks, &binding)?;
+                queue = self.queue_at_lots(at, order, false, queue, price_ticks, lots)?;
+            }
+        }
+        self.order_execution
+            .as_mut()
+            .expect("orders")
+            .liquidity_queue = queue;
+        Ok(())
+    }
+
+    fn maker_lots_at(
+        &self,
+        order: &NativeOrderV1,
+        price_ticks: i64,
+        binding: &OrderInstrumentBindingV1,
+    ) -> FinancialResult<i64> {
+        let role = OrderLiquidityRoleV1::Maker;
+        if let Some(capacity) = self.queue_spot_capacity(order, None)? {
+            let desired =
+                self.demand_lots_with_binding(order, binding, price_ticks, role, i64::MAX)?;
+            self.funded_spot_demand_at(order, binding, price_ticks, role, desired, capacity)
+        } else {
+            let limit = if order.place.reduce_only {
+                self.reducible_order_lots(order)?
+            } else {
+                i64::MAX
+            };
+            self.demand_lots_with_binding(order, binding, price_ticks, role, limit)
+        }
+    }
+
     fn queue_for_order(
         &self,
         event: &CarryEventV1,
@@ -164,18 +255,7 @@ impl CarrySessionV1 {
             queue.cancel(order.place.order_id, event.available_at)?;
             return Ok(queue);
         }
-        let role = OrderLiquidityRoleV1::Maker;
-        let lots = if let Some(capacity) = self.queue_spot_capacity(order, None)? {
-            let desired = self.demand_lots(order, price_ticks, role, i64::MAX)?;
-            self.funded_spot_demand(order, price_ticks, role, desired, capacity)?
-        } else {
-            let limit = if order.place.reduce_only {
-                self.reducible_order_lots(order)?
-            } else {
-                i64::MAX
-            };
-            self.demand_lots(order, price_ticks, role, limit)?
-        };
+        let lots = self.maker_lots_at(order, price_ticks, &self.effective_order_binding(order)?)?;
         self.queue_at_lots(
             event.available_at,
             order,

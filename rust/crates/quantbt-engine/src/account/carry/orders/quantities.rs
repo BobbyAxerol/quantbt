@@ -114,11 +114,29 @@ impl CarrySessionV1 {
         ticks: i64,
         role: OrderLiquidityRoleV1,
         desired: i64,
+        capacity: (CurrencyId, i128),
+    ) -> FinancialResult<i64> {
+        self.funded_spot_demand_at(
+            order,
+            &self.effective_order_binding(order)?,
+            ticks,
+            role,
+            desired,
+            capacity,
+        )
+    }
+
+    pub(super) fn funded_spot_demand_at(
+        &self,
+        order: &NativeOrderV1,
+        binding: &OrderInstrumentBindingV1,
+        ticks: i64,
+        role: OrderLiquidityRoleV1,
+        desired: i64,
         (base, capacity): (CurrencyId, i128),
     ) -> FinancialResult<i64> {
-        let binding = self.effective_order_binding(order)?;
         let math = crate::orders::execution_v1::financial::fill_math(
-            &binding,
+            binding,
             role,
             order.place.side,
             &self.account.plan,
