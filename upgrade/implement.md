@@ -94399,3 +94399,13 @@ NAV và đọc tiếp 32 checkpoint hợp lệ. 328 ca public mới đạt cả
 trước và sau sửa. 2.953/2.953 ca Python, 1.287 Rust, Clippy và
 rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-148/cleanup.json)
 tăng 722.632.704 byte trống. Chờ AUD-149, không mở CI.
+
+**AUD-149 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r66/aud-149/review.json)
+trên `c5d1e4a3bab535b67f480ac408bff822c32ba190`, tree
+`5afd3c9c1967a53d654a36c2acfad2ad0c002ceb`. Core AUD-133, native
+AUD-148. Đạt 2.953/2.953 mỗi lượt. ID, trace, RECORD, import và
+rollback khớp. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-149/cleanup.json)
+tăng 107.302.912 byte trống. Route thực chạy gồm event_driven,
+backtest và simulate. CI và phát hành tạm dừng. Chưa chứng nhận
+queue sàn. [Đề xuất vòng 67](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-149--pass_local_scoped--hai-bản-cài-vòng-66)
+chờ duyệt tranh chấp quyền hủy và tái sử dụng số dư.
