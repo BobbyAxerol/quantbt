@@ -5629,3 +5629,31 @@ chạy riêng, Clippy đạt, đối chứng từ chối native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r60/aud-136/cleanup.json)
 tăng 685.535.232 byte trống, giữ 411 tệp. Chỉ áp dụng cho hợp đồng
 spot và phí mô phỏng đã kiểm. Chưa suy ra vị trí hàng đợi thật của sàn.
+
+#### AUD-137 · PASS_LOCAL_SCOPED · Bàn giao vòng 60
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r60/aud-137/review.json)
+trên `c9a65e1e2dfd008278705ed3babe6e10d1eeeada`, tree
+`37019d1dc188a261ebfc1f99923e5c259a77b627`. Core và đầu vào đóng gói
+không đổi. Cài lại offline hai wheel core 1.4.0 AUD-133, trực tiếp
+và dựng từ sdist, trùng byte. Cả hai dùng bản native 0.4.6 dựng mới
+AUD-136 cho CPython 3.12, cùng ELF
+`b61d61b2b9bf38699e8384a022eb58747568a3c887f4136a446c06ad8cb9a08f`.
+
+Mỗi vai trò đạt 4.429/4.429, cùng ID với source và cùng trace gọi
+phương thức giữa hai bản. Đối chứng từ chối native 0.4.5 đạt riêng
+mỗi bản. [RECORD](../.maturin/backtest-execution-audit-r60/aud-137/receipts/installed-records.json)
+khớp 903 mục core và 5 mục native. 899 tệp package khớp source.
+Thực gọi 3/51 phương thức gồm `backtest`, `event_driven` và `simulate`.
+Giữ phạm vi AUD-136. [Cleanup](../.maturin/backtest-execution-audit-r60/aud-137/cleanup.json)
+tăng 107.704.320 byte trống, giữ 65 tệp. Cần cài mới khi chạy lại.
+CI, push và phát hành vẫn dừng.
+
+**Đề xuất AUD-138–139, vòng 61.** Kiểm phần dư đang có 0 lot
+khả dụng khi một mã khác đổi bậc phí trong lúc amend hoặc cancel
+chưa có hiệu lực. Q121 kiểm thứ tự quay lại hàng đợi và giao dịch
+đến muộn. OMA kiểm khả năng chi trả khi tiền vừa chuyển đi hoặc
+đang chờ ghi có. RI kiểm ACK và restore hai phía mốc đổi phí.
+Exit cần chứng minh khớp đúng thứ tự, không dùng lại volume trước
+khi đủ điều kiện, không chi trùng, không thu phí cho lệnh từ chối
+và khớp sổ sau khôi phục. Chờ Bobby duyệt.

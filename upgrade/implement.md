@@ -94227,3 +94227,13 @@ nguyên nhân trên 154 ca, sau sửa đạt 154/154. Toàn bộ 634 mới và
 tăng 685.535.232 byte trống. Cần replay trước hủy nếu đã ghi sai.
 [Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-136--pass_local_scoped--phần-dư-sau-khi-tách-fill).
 AUD-137 kiểm hai bản cài.
+
+**AUD-137 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r60/aud-137/review.json)
+trên `c9a65e1` đạt 4.429/4.429 mỗi bản. Tái sử dụng hai core AUD-133
+cùng native mới AUD-136. ID, trace, ELF, RECORD và 899 tệp khớp.
+Ba phương thức có lượt gọi thực, đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r60/aud-137/cleanup.json)
+tăng 107.704.320 byte trống. Chưa chứng nhận queue sàn thật.
+[Đề xuất vòng 61](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-137--pass_local_scoped--bàn-giao-vòng-60)
+kiểm bậc phí đổi khi lệnh còn phần dư chưa đủ một lot và đang
+chờ sửa hoặc hủy. Chờ duyệt. CI, push và phát hành vẫn dừng.
