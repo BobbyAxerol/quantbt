@@ -65,7 +65,19 @@ impl CarrySessionV1 {
             .liquidity
             .clone()
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
+        let generation = book.generation();
         let mut applied = book.apply_observed(row, event.economic_at, event.available_at)?;
+        // An exact retransmission of depth has no second match or client
+        // publication. Otherwise a retry can overtake the original receipt
+        // and refresh a stale price. Bar publication owns its own lifecycle.
+        // A repeated trade ID on a *new* sequence still advances the
+        // source chain. Never drop its predecessor link.
+        if applied == LiquidityApplyV1::Duplicate
+            && book.generation() == generation
+            && !book.spec().fidelity.is_bar_model()
+        {
+            return Ok(());
+        }
         if applied == LiquidityApplyV1::Applied
             && state.depth_predates_rules(row, event.economic_at)
         {
@@ -195,13 +207,25 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
+        let source_dispatch = self
+            .clock
+            .registered_dispatch_v1(source_event_id)
+            .and_then(|(_, ordinal)| ordinal)
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "undispatched liquidity source",
+            ))?;
         self.order_execution
             .as_mut()
             .expect("orders")
             .received_liquidity
             .as_mut()
             .expect("book projection")
-            .receive(row, source.economic_at, source.available_at)
+            .receive(
+                row,
+                source.economic_at,
+                source.available_at,
+                source_dispatch,
+            )
     }
 
     pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {

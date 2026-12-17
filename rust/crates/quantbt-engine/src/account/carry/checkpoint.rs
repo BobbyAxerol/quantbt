@@ -249,6 +249,56 @@ impl CarrySessionV1 {
         restored.restore_bar_publication()?;
         if let Some(order) = &mut restored.order_execution {
             order.rotate_durable_liquidity_authority()?;
+            if let (Some(exchange), Some(client)) =
+                (&order.liquidity, &mut order.received_liquidity)
+            {
+                use crate::orders::execution_v1::OrderActionV1;
+                if !exchange.spec().fidelity.is_bar_model() {
+                    // Count pending as well as delivered envelopes. A legacy
+                    // retry may already be scheduled to beat the first receipt.
+                    let published = restored
+                        .economic
+                        .values()
+                        .filter(|event| {
+                            matches!(
+                                event.action,
+                                CarryActionV1::Order(OrderActionV1::LiquidityFeedback { .. })
+                            )
+                        })
+                        .count();
+                    if published as u64 != exchange.counters().events {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "depth publication count in checkpoint; replay before retransmission",
+                        ));
+                    }
+                }
+                client.rebind_received_resets(restored.economic.values().filter_map(|event| {
+                    let source = match &event.action {
+                        CarryActionV1::Order(
+                            OrderActionV1::LiquidityFeedback { source_event_id }
+                            | OrderActionV1::BarLiquidityFeedback {
+                                source_event_id, ..
+                            }
+                            | OrderActionV1::BarLiquidityFeedbackV2 {
+                                source_event_id, ..
+                            },
+                        ) => *source_event_id,
+                        _ => return None,
+                    };
+                    let (_, Some(delivery)) =
+                        restored.clock.registered_dispatch_v1(event.event_id)?
+                    else {
+                        return None;
+                    };
+                    let (_, ordinal) = restored.clock.registered_dispatch_v1(source)?;
+                    let CarryActionV1::Order(OrderActionV1::Liquidity(row)) =
+                        &restored.economic.get(&source)?.action
+                    else {
+                        return None;
+                    };
+                    Some((delivery, ordinal?, event.available_at, row))
+                }))?;
+            }
             for book in [&mut order.liquidity, &mut order.received_liquidity]
                 .into_iter()
                 .flatten()

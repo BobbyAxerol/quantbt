@@ -5890,3 +5890,64 @@ tranh chấp tiền giữ khi chỉ một mã phục hồi. RI kiểm thứ tự
 cáo, chống ghi trùng và khôi phục trước/sau từng cutoff. Exit cần
 oracle riêng cho từng view, kiểm source và installed theo phạm vi
 ảnh hưởng. Chờ Bobby duyệt.
+
+### AUD-144–145 · Vòng 64 · Sổ client khi nối lại hai mã
+
+Bobby duyệt từ `fbbd437`, runtime `294fe99`. Q121 kiểm độ sâu
+được phép khớp và độ sâu client nhận riêng qua gap, reset, bản tin
+trễ, retry và tín hiệu BBO. OMA kiểm quyền dùng một ví khi hai mã
+tranh vốn và chỉ một mã hồi phục. RI kiểm clock, báo cáo và restore
+trước và sau từng mốc. AUD-144 cần oracle độc lập cho hai view,
+sửa lỗi tái hiện và chạy hồi quy liên quan. AUD-145 cài hai vai trò,
+đối chiếu ID, ELF, trace, RECORD và từ chối native cũ. Mỗi job qua
+primus-build, tối đa 3 CPU và 8 GiB ở main hoặc 2 CPU và 6 GiB ở
+check. Đĩa 8/2 GiB, giữ 5 GiB và 100.000 inode, dọn riêng scratch
+sau kiểm hash và tệp mở. Không CI, push hay phát hành.
+
+#### AUD-144 · Đối chứng động và điều kiện đọc lại
+
+[350 ca mới](../tests/q12116/test_reconnect_receipt_depth.py) dùng
+hai sổ spot với ví quote chung, BBO mua và bán phía client hoặc
+native, gap, trade, halt, absolute, delta, snapshot, FOK và IOC.
+Trên ELF AUD-142, sai 113 biến thể trong [301 ca đầu](../.maturin/backtest-execution-audit-r64/aud-144/receipts/before.xml).
+[28 ca đối chứng](../.maturin/backtest-execution-audit-r64/aud-144/receipts/control28.xml)
+và [21 ca reset không hợp lệ](../.maturin/backtest-execution-audit-r64/aud-144/receipts/control21.xml)
+đều đạt trên bản cũ. Tổng sai là số biến thể, nhiều ca dùng chung
+nguyên nhân. Không tính lượt thử fixture sai binding hoặc sai horizon.
+
+- Q121 dùng thứ tự dispatch thật cho từng mã. Reset tại 5 tới client
+  tại 6. Khi gap cũ từ 3 tới lúc 9, BBO tại 10 vẫn dùng giá 100, tuổi
+  5, khớp một lot, phí 1 và NAV 20.099. Bản trước bỏ lỡ fill, NAV
+  20.100. Nếu gap theo sau reset tại cùng timestamp thì chặn giá.
+  Đổi ID không đảo thứ tự. Thiếu predecessor cùng epoch vẫn khóa sổ.
+- Một bản gửi lại cùng identity không được đưa reset dự kiến nhận
+  tại 12 lên 8, đổi tuổi giá hoặc tạo thêm lượt match. Cùng trade ID
+  với sequence mới vẫn nối chuỗi, giữ nguyên quyền tiêu thụ print.
+  [Hợp đồng dùng depth](../docs/upgrades/q121-09/queue_latency_limits.md#client-depth-after-reconnect).
+- OMA kiểm ví 101 khi một mã phục hồi. IOC giữ tiền trước có thể làm
+  lệnh cùng tick bị từ chối. Sau khi hết hạn, lượt kế dùng được vốn.
+  Với ví 200, lệnh giữ 99 cộng 1 phí qua gap. IOC cần 101 bị từ chối
+  tại 10, hủy tại 11 rồi thử lại tại 12, cash 99, NAV 199.
+- RI dựng lại mốc reset từ phản hồi đã dispatch, dùng chung điều kiện
+  epoch, predecessor và clock, không chạy lại khớp hay bút toán. Trên
+  13 checkpoint AUD-142, [6 tiếp tục và 2 từ chối](../.maturin/backtest-execution-audit-r64/aud-144/receipts/resumed-native64d.log)
+  ở ca gap/halt, [1 tiếp tục và 4 từ chối](../.maturin/backtest-execution-audit-r64/aud-144/receipts/retryd-native64d.log)
+  ở ca gửi trùng. Với depth ngoài bar, số feedback đã lên lịch phải
+  bằng số identity đã nhận tại exchange. Kiểm này có thể loại cả
+  checkpoint cũ có feedback thừa chưa làm lệch tài khoản. Phải phát
+  lại từ trước retransmission hoặc trước receipt sai.
+
+Tự kiểm các bản trung gian. So timestamp đơn thuần còn [30/50 sai](../.maturin/backtest-execution-audit-r64/aud-144/receipts/adversarial.xml).
+Bỏ qua cả trade trùng trên sequence mới làm mất predecessor trong
+[4 ca](../.maturin/backtest-execution-audit-r64/aud-144/receipts/corrected.xml).
+Tin vào cờ reset khi restore gây [8 từ chối nhầm](../.maturin/backtest-execution-audit-r64/aud-144/receipts/invalid21.xml).
+Dừng hai worker hồi quy của bản trung gian đó, lưu log riêng.
+[350/350 trên ELF cuối](../.maturin/backtest-execution-audit-r64/aud-144/receipts/confirmed.xml).
+
+**AUD-144 PASS_LOCAL_SCOPED.** [Kết quả nguồn](../.maturin/backtest-execution-audit-r64/aud-144/review.json)
+trên native `13c93a4a975e9389d5f260ff8cc5c5b090665b8e1ad0764a41f4b0f3577c6a23`.
+26 module đạt 4.988/4.988 ID gồm 350 ca mới và 4.638 hồi quy.
+Hai slot chạy nhóm rời nhau, so ID không trùng. Rust 1.276 gồm
+12 control riêng, Clippy, rustfmt, Ruff và từ chối native 0.4.5
+đạt. [Cleanup](../.maturin/backtest-execution-audit-r64/aud-144/cleanup.json)
+tăng 795.164.672 byte trống. Còn kiểm hai bản cài AUD-145.

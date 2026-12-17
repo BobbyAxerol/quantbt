@@ -50,6 +50,9 @@ impl Bar {
 #[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct SymbolBook {
     pub epoch: u64,
+    // Client-only cursor derived from dispatched reset feedback on restore.
+    #[serde(skip)]
+    pub reset_dispatch: Option<usize>,
     pub sequence: u64,
     pub known_at: i64,
     pub valid: bool,
@@ -62,6 +65,7 @@ impl SymbolBook {
     pub fn empty(event: &LiquidityBookEventV1, known_at: i64) -> Self {
         Self {
             epoch: event.epoch,
+            reset_dispatch: None,
             sequence: event.sequence,
             known_at,
             valid: false,

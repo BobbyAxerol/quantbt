@@ -94324,3 +94324,23 @@ tăng 107.347.968 byte trống. Hai slot độc lập đã kiểm trên máy.
 Khi main bận chọn lane check phù hợp, báo nếu chờ quá 5 phút.
 Giữ giới hạn depth mô phỏng. CI và phát hành vẫn dừng. Chờ duyệt
 đối chiếu view client và execution khi reconnect trên hai mã.
+
+### AUD-144–145 · Vòng 64 · Sổ client khi nối lại hai mã
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-144145--vòng-64--sổ-client-khi-nối-lại-hai-mã)
+từ `fbbd437`. [Đối chiếu](../.maturin/backtest-execution-audit-r64/aud-144/receipts/overlap.txt)
+Q121, OMA, RI và NEXT cùng lineage đã ghép, MAC còn riêng tài liệu.
+Q121 kiểm depth và BBO, OMA kiểm tiền giữ và fill, RI kiểm receipt
+và restore. Kiểm cả hai vai trò installed, đĩa 8/2 GiB và cleanup.
+
+**AUD-144 PASS_LOCAL_SCOPED.** [350 ca mới](../tests/q12116/test_reconnect_receipt_depth.py)
+phát hiện 113 biến thể lỗi trên AUD-142. Q121 xử lý feedback theo
+thứ tự dispatch của reset hợp lệ, loại gửi lại cùng identity, giữ
+sequence mới khi trade ID lặp. OMA đối soát IOC, FOK, hold và phí
+ở hai mã. RI bảo toàn clock qua restore, 7 checkpoint cũ tiếp tục
+và 6 phải phát lại trước receipt lỗi hoặc trước gửi trùng.
+[Source](../.maturin/backtest-execution-audit-r64/aud-144/review.json)
+4.988/4.988, Rust 1.276, kiểm native cũ đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r64/aud-144/cleanup.json)
+tăng 795.164.672 byte trống. Hạn chế và các lần sửa trung gian
+ghi trong guide. AUD-145 tiếp tục với cùng ELF và core AUD-133.

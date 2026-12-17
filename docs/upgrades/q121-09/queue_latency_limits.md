@@ -529,3 +529,34 @@ cutoff. The fee schedule still has its own effective and availability
 times. Rebuild an older checkpoint from a safe prefix if it exposes
 a book or fills authorized by stale depth. See the
 [collision tests](../../../tests/q12116/test_definition_fee_collision.py).
+
+### Client depth after reconnect
+
+On the native event-driven orders and strategy routes, keep each
+instrument's source epoch, sequence, observation time and delivery
+time. A reset establishes a new client book only when delivered.
+The client sees advertised size. Matching also deducts consumed lots
+and checks age, queue priority and available funds.
+
+For example, a reset processed at 5 and received at 6 displays three
+asks at 100. If an older epoch's gap from 3 arrives at 9, a client
+BBO decision at 10 can still reference 100 with age 5. A gap processed
+*after* the reset blocks that book once delivered, even if both
+source timestamps are 5. The exchange dispatch order breaks the tie.
+A missing predecessor in the current epoch still needs a new reset.
+
+A second envelope repeating the same depth identity and payload cannot
+advance the first receipt, renew freshness or replenish depth. A trade
+ID repeated on a new sequence advances the sequence once without
+spending the print twice. Keep original clocks and identities on retry.
+
+A gap leaves resting holds in place. If two IOC orders share the last
+101 units of quote, the first can hold 100 plus a fee of 1 before its
+expiry. A simultaneous peer can be denied for insufficient cash.
+A later submission can use the released funds.
+
+For an older checkpoint rejected for a superseded receipt or a depth
+publication count mismatch, replay from before that receipt or before
+the retransmission was scheduled. If needed, restart from the original
+input. Restoring an account cannot recreate a missed client decision.
+See the [receipt, budget and restore tests](../../../tests/q12116/test_reconnect_receipt_depth.py).

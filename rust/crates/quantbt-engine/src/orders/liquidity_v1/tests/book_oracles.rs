@@ -315,7 +315,7 @@ fn delayed_level_age_and_availability_stay_distinct_in_both_books() {
     let mut client = seeded();
     let update = event(11, LiquidityEventKindV1::Absolute, vec![level(-1, 101, 3)]);
     exchange.apply_observed(&update, 101, 109).unwrap();
-    client.receive(&update, 101, 109).unwrap();
+    client.receive(&update, 101, 109, 1).unwrap();
     for book in [&mut exchange, &mut client] {
         assert!(book.snapshots_at(108).is_empty());
         assert_eq!(book.symbol_view(7).unwrap().known_at, 109);

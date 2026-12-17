@@ -16,6 +16,76 @@ pub(crate) fn rebind_durable_liquidity_v1(
     queue.rebind_checkpoint_owner(old, new)
 }
 
+impl LiquidityStateV1 {
+    /// Rebind only client-visible reset cursors. No matching, clock advancement
+    /// or account replay. Source order and receipt order can both differ from ID.
+    pub(crate) fn rebind_received_resets<'a>(
+        &mut self,
+        receipts: impl Iterator<Item = (usize, usize, i64, &'a LiquidityBookEventV1)>,
+    ) -> FinancialResult<()> {
+        if !self
+            .identities
+            .values()
+            .any(|row| matches!(row.kind, LiquidityEventKindV1::Snapshot { reset: true }))
+        {
+            return Ok(());
+        }
+        let mut rows: Vec<_> = receipts.collect();
+        rows.sort_unstable_by_key(|row| row.0);
+        // A reset flag alone does not certify recovery. An invalid
+        // predecessor or an earlier availability leaves the old epoch in
+        // force, advancing only the gap frontier.
+        #[derive(Clone, Copy)]
+        struct Frontier {
+            epoch: u64,
+            known_at: i64,
+            reset: Option<usize>,
+        }
+        let mut cursors = BTreeMap::<u32, Frontier>::new();
+        for (_, source, at, row) in rows {
+            let key = (row.symbol, row.epoch, row.sequence);
+            if self.identities.get(&key).map(AsRef::as_ref) != Some(row) {
+                continue;
+            }
+            let previous = cursors.get(&row.symbol).copied();
+            let mut cursor = previous.unwrap_or(Frontier {
+                epoch: row.epoch,
+                known_at: at,
+                reset: None,
+            });
+            if row.epoch < cursor.epoch && cursor.reset.is_some_and(|reset| source < reset) {
+                // Older runtimes retained these rows and invalidated a
+                // recovered book. Never resume past a missed decision.
+                return invalid(
+                    "superseded depth receipt in checkpoint; replay from before receipt",
+                );
+            }
+            if row.starts_epoch(previous.map(|v| (v.epoch, v.known_at)), at) {
+                cursor.epoch = row.epoch;
+                cursor.reset = Some(source);
+            } else if matches!(row.kind, LiquidityEventKindV1::MarketHalt)
+                && row.epoch > cursor.epoch
+            {
+                cursor = Frontier {
+                    epoch: row.epoch,
+                    known_at: at,
+                    reset: None,
+                };
+            }
+            cursor.known_at = cursor.known_at.max(at);
+            cursors.insert(row.symbol, cursor);
+        }
+        for (symbol, cursor) in cursors {
+            if let Some(book) = self.symbols.get_mut(&symbol)
+                && book.epoch == cursor.epoch
+            {
+                book.reset_dispatch = cursor.reset;
+            }
+        }
+        Ok(())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
