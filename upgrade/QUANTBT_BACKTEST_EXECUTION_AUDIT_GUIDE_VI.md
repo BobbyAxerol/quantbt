@@ -5976,3 +5976,69 @@ mất mức giá đang xếp hàng, gửi lại print cũ, cho amend và cancel
 đã đổi tham chiếu, đối soát lại từng revision sau restore. Exit
 cần oracle giá, quyền ưu tiên, lượng còn treo, tiền giữ và phí
 sau từng mốc trên hai phía, hồi quy và hai bản cài. Chờ duyệt.
+
+### AUD-146–147 · Vòng 65 · Chase post-only qua reset
+
+Bobby duyệt từ `94c2256`, runtime `3d6108b`. Q121 giữ matching
+và queue. OMA kiểm quyền ưu tiên sau partial khi đổi BBO, mức giá
+biến mất rồi xuất hiện, retry print, amend và cancel hai phía.
+RI kiểm ACK đến trễ, cash, phí, lượng còn treo và cold restore.
+AUD-146 cần oracle độc lập từng mốc và hồi quy các route ảnh hưởng.
+AUD-147 kiểm trực tiếp và dựng từ sdist trên cùng native, ID,
+trace, RECORD và đối chứng native cũ. Dùng fixture hữu hạn offline.
+Đĩa 8/2 GiB, dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch đã
+kiểm kê sau khi so hash và kiểm tệp mở. Mỗi việc qua primus-build
+main 3 CPU 8 GiB hoặc check 2 CPU 6 GiB. CI và public tiếp tục dừng.
+
+#### AUD-146 · Kiểm lệnh con và đối chứng theo thời điểm
+
+[Hai ca Rust trước sửa](../.maturin/backtest-execution-audit-r65/aud-146/receipts/unit-before.log)
+bắt được hai sai lệch ở trạng thái thuật toán. Sau 2/10 lot, chase
+đổi revision 1 sang 3. Fill 8 lot ở revision mới đến trước ACK.
+Bản cũ xóa pending khi terminal, vẫn báo revision 1 và bỏ qua cả
+ACK sai revision. Q121 sửa [xử lý report](../rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs)
+để lấy limit từ amend khi fill xác nhận đúng command và revision.
+Giá thực thi 101 không thay thế limit mua 102 hoặc bán 100.
+Fill một phần vẫn phải đợi phản hồi. Kiểm ACK theo lịch sử lệnh
+trước khi bỏ qua snapshot cũ. Có đối chứng fill theo giá cũ sau
+khi amend bị từ chối, nhận lại ACK và lỗi không được đổi trạng thái.
+[Hướng dẫn đọc trạng thái](../docs/upgrades/q121-10/policy_examples.md).
+
+[436 ca Python mới](../tests/q12116/test_chase_reopen_priority.py)
+trên hai phía, tài khoản spot 20.000 quote và 10 base, quy đổi 100,
+phí một đơn vị mỗi fill. Bảng kiểm dùng số nguyên, trừ tiền giữ
+riêng theo ví và đối chiếu cả NAV. Kiểm batch, stream và cold restore.
+
+- 120 ca đổi giá đối ứng quanh mốc 9. Chạm lúc 8 hoặc 9 khiến amend
+  post-only bị từ chối, giữ ưu tiên ở giá cũ. Chạm lúc 10 giữ revision
+  mới, lệnh cạnh tranh được dùng thanh khoản tại giá cũ. Kiểm thêm
+  bản gửi lại print từ epoch trước.
+- 52 ca hủy lúc 7, hiệu lực 14. Nếu reset bỏ mức giá, print tại 8
+  không cấp fill. Khi mức quay lại, hai lot ngoài đứng trước. Nếu
+  reset còn mức giá, chase nhận một lot lúc 8 và ba lot lúc 11.
+  Tài sản giữ chỉ giảm khi có fill hoặc hủy có hiệu lực.
+- 192 ca ACK lúc 9, 11, 15, 17 với báo cáo lũy kế hoặc từng lần.
+  Lệnh đủ 5 lot không phát cancel. Còn 2 lot thì yêu cầu hủy ở
+  max(12, ACK), vẫn giữ vốn thêm 2 ns. 72 ca reset quanh hiệu lực
+  amend hoặc cancel kiểm BBO cuối mà phía client đã nhận.
+- Trên ELF AUD-144 các kiểm kinh tế đã đạt. Lượt [đầu](../.maturin/backtest-execution-audit-r65/aud-146/receipts/before.xml)
+  có 104 fixture gọi finalize trước horizon ACK. Giữ 172 ca thuộc
+  hai nhóm đầu, [chạy lại](../.maturin/backtest-execution-audit-r65/aud-146/receipts/corrected.xml)
+  hai nhóm sau bằng stream chưa finalize cho mốc còn pending.
+  Giữ [log đối chứng Rust sai clock](../.maturin/backtest-execution-audit-r65/aud-146/receipts/rust-test-native65.log)
+  khi đặt snapshot cumulative thấp sau fill cuối. Đã chỉnh thứ tự
+  kinh tế của fixture và chạy lại.
+- [24 checkpoint AUD-144](../.maturin/backtest-execution-audit-r65/aud-146/receipts/parents-native64d.log)
+  ở 6, 8, 9, 10, 12 và 15 cho kết quả tài khoản
+  [trùng khi chạy tiếp](../.maturin/backtest-execution-audit-r65/aud-146/receipts/continuations-native65b.log).
+  API Python kiểm revision của lệnh exchange. Giá và revision trong
+  lệnh con được kiểm riêng bằng Rust. Muốn dựng lại lịch sử lệnh
+  con đã bị sai phải phát lại từ trước fill vượt ACK.
+
+**AUD-146 PASS_LOCAL_SCOPED.** [Kết quả nguồn](../.maturin/backtest-execution-audit-r65/aud-146/review.json)
+trên ELF `0b8f46c9b4fbb43959daedc43066f272f685f71661c412e5a89a40d3aa083d99`.
+15 module với 436 ca mới và 2.745 hồi quy đạt 3.181/3.181.
+Rust đạt 1.279, gồm 3 ca mới và 12 control riêng. Clippy, rustfmt,
+Ruff và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-146/cleanup.json)
+tăng 722.403.328 byte trống. AUD-147 sẽ cài lại hai vai trò core
+AUD-133 song song, một việc mỗi slot, đối chiếu ID với source.

@@ -1379,3 +1379,95 @@ fn delayed_cancel_rejection_only_settles_its_own_command() {
     assert_eq!(child.last_report_key, Some((12, 4)));
     assert!(decide(&mut state, 20, 100).commands.is_empty());
 }
+
+fn reopened_chase(side: i8) -> (AlgorithmStateV1, OrderReportV1, OrderReportV1) {
+    let mut value = spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 5,
+    });
+    value.locus = AlgorithmLocusV1::Client;
+    value.template.side = side;
+    value.template.post_only = true;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 10, 0],
+        1,
+    );
+    report(&mut state, 0, 2, OrderReportKindV1::Filled, [2, 2, 8, 0], 3);
+    let mut level = row(side, 100 + i64::from(side) + 1, 9);
+    level.epoch = 2;
+    state.decide(10, &[level], 1).unwrap();
+    let mut ack = notice(&state, 0, 3, OrderReportKindV1::Amended, [2, 2, 8, 0], 11);
+    ack.received_at = 16;
+    let mut fill = notice(&state, 0, 4, OrderReportKindV1::Filled, [10, 10, 0, 0], 12);
+    fill.revision_id = ack.revision_id;
+    fill.fill_delta_lots = 8;
+    fill.fill_price_ticks = Some(101);
+    (state, ack, fill)
+}
+
+#[test]
+fn reopened_chase_terminal_fill_and_ack_commute() {
+    for side in [1, -1] {
+        let (mut late, ack, fill) = reopened_chase(side);
+        let mut ordered = late.clone();
+        let mut early = ack.clone();
+        early.received_at = 11;
+        ordered.on_report(&early).unwrap();
+        ordered.on_report(&fill).unwrap();
+        late.on_report(&fill).unwrap();
+        assert!(late.output().children[0].terminal);
+        assert_eq!(late.output().children, ordered.output().children);
+        late.on_report(&ack).unwrap();
+        let out = late.output();
+        assert_eq!(out.children[0].revision_id, ack.revision_id);
+        assert_eq!(
+            out.children[0].accepted_price_ticks,
+            Some(101 + i64::from(side))
+        );
+        assert_eq!(out.children, ordered.output().children);
+        late.on_report(&ack).unwrap();
+        assert_eq!(late.output(), out);
+        assert!(decide(&mut late, 20, 103).commands.is_empty());
+    }
+}
+
+#[test]
+fn reopened_chase_terminal_fill_does_not_hide_a_bad_ack() {
+    for side in [1, -1] {
+        let (mut state, mut ack, fill) = reopened_chase(side);
+        state.on_report(&fill).unwrap();
+        let before = state.output();
+        ack.revision_id += 1;
+        assert!(state.on_report(&ack).is_err());
+        assert_eq!(state.output(), before);
+    }
+}
+
+#[test]
+fn reopened_chase_old_fill_before_rejection_receipt_keeps_original_limit() {
+    for side in [1, -1] {
+        let (mut state, mut ack, mut fill) = reopened_chase(side);
+        let old = state.output().children[0].clone();
+        fill.command_id = state.commands[0].command_id;
+        fill.revision_id = old.revision_id;
+        fill.fill_price_ticks = old.accepted_price_ticks;
+        ack.kind = OrderReportKindV1::Rejected;
+        ack.revision_id = old.revision_id;
+        state.on_report(&fill).unwrap();
+        state.on_report(&ack).unwrap();
+        let out = state.output();
+        let child = &out.children[0];
+        assert!(child.terminal);
+        assert_eq!(child.revision_id, old.revision_id);
+        assert_eq!(child.accepted_price_ticks, old.accepted_price_ticks);
+        assert!(decide(&mut state, 20, 103).commands.is_empty());
+    }
+}

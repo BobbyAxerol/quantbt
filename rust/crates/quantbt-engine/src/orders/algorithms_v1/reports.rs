@@ -90,9 +90,23 @@ impl AlgorithmStateV1 {
         let command_known = self.commands.iter().any(|command| {
             command.command_id == report.command_id
                 && match &command.kind {
-                    OrderCommandKindV1::Place(place) => place.order_id == report.order_id,
-                    OrderCommandKindV1::Amend { order_id, .. }
-                    | OrderCommandKindV1::Cancel { order_id } => *order_id == report.order_id,
+                    OrderCommandKindV1::Place(place) => {
+                        place.order_id == report.order_id
+                            && report.kind != OrderReportKindV1::Amended
+                    }
+                    OrderCommandKindV1::Cancel { order_id } => {
+                        *order_id == report.order_id && report.kind != OrderReportKindV1::Amended
+                    }
+                    // A terminal fill may have retired the pending command before its ACK.
+                    OrderCommandKindV1::Amend {
+                        order_id,
+                        revision_id,
+                        ..
+                    } => {
+                        *order_id == report.order_id
+                            && (report.kind != OrderReportKindV1::Amended
+                                || *revision_id == report.revision_id)
+                    }
                 }
         });
         let external_cancel_known = self.external_cancels.get(&report.command_id)
@@ -204,7 +218,14 @@ impl AlgorithmStateV1 {
         let place_rejected = matching
             && pending_kind == Some(AlgorithmPendingV1::Submit)
             && report.kind == OrderReportKindV1::Rejected;
-        if matching && report.kind == OrderReportKindV1::Amended {
+        // A fill on the requested revision proves the amended terms, even
+        // when it closes the child before the ACK. A partial still waits
+        // for the response. Never infer the limit from the execution price.
+        let amended_fill = report.kind == OrderReportKindV1::Filled
+            && child.pending.as_ref().is_some_and(|pending| {
+                pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
+            });
+        if matching && (report.kind == OrderReportKindV1::Amended || amended_fill) {
             let pending = child
                 .pending
                 .as_ref()

@@ -94353,3 +94353,20 @@ trên ELF AUD-144 đạt 4.988/4.988 mỗi lượt, cùng ID, trace và RECORD
 tăng 111.484.928 byte trống. Giữ giới hạn dữ kiện mô phỏng, CI và
 phát hành vẫn dừng. Chờ duyệt AUD-146–147 về chase post-only đã
 partial qua reset, mất mức giá và ACK của revision cũ.
+
+### AUD-146–147 · Vòng 65 · Chase post-only qua reset
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-146147--vòng-65--chase-post-only-qua-reset).
+Bobby duyệt từ `94c2256`. [Đối chiếu lineage và symbol](../.maturin/backtest-execution-audit-r65/aud-146/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã ghép. MAC không có thay đổi runtime cần ghép.
+Q121 kiểm matching, OMA đối soát FIFO và vốn, RI kiểm ACK và
+restore. Chạy source trước hai bản cài, đĩa 8/2 GiB và cleanup.
+
+**AUD-146 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r65/aud-146/review.json)
+và [chi tiết ca đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-146--kiểm-lệnh-con-và-đối-chứng-theo-thời-điểm).
+Q121 sửa giá và revision khi fill cuối đến trước ACK, chặn ACK
+sai revision sau terminal. OMA và RI đối soát ưu tiên, reserve,
+phí, cash, NAV và 24 checkpoint cũ. Python đạt 3.181/3.181 gồm
+436 ca mới, Rust đạt 1.279. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-146/cleanup.json)
+tăng 722.403.328 byte trống. Phát lại từ trước fill để sửa lịch sử
+lệnh con. Chờ hai lượt installed trên SHA runtime, CI tiếp tục dừng.

@@ -229,6 +229,14 @@ response can still settle the matching pending command. An accepted
 amendment updates the revision and price. A rejection keeps the old terms.
 Neither can undo the fill or reopen a completed child.
 
+A fill carrying the pending amend command and its new revision confirms
+the accepted limit in the native child state, even if the final fill arrives
+first. The limit comes from the amendment. Execution may have improved on
+that price. A partial fill leaves the response pending. A fill on the old
+revision cannot confirm the new limit. An amendment ACK must identify the
+issued command, order and revision even after completion. To reconstruct
+affected historical child state, replay from before the overtaking fill.
+
 For example, a client chase amends a five-lot bid from 99 to 100.
 The amendment takes effect at 7, one lot fills at 8 and the amendment
 response arrives at 13. With deadline 12 and cancel latency 2, the
