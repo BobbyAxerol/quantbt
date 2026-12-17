@@ -5295,3 +5295,49 @@ cạnh tranh với lệnh mua ETH trả BTC khi khớp từng phần, sửa ho�
 hủy. OMA kiểm tiền khả dụng và phí theo từng ví, RI kiểm receipt
 đến trễ và restore. Cần xác nhận cặp thứ hai không thể tiêu khoản
 BTC sẽ nhận trong tương lai. Chờ Bobby duyệt.
+
+### AUD-128–129 · Vòng 56 · Một đồng tiền làm base và quote
+
+Bobby duyệt từ AUD-127 `842c724`. Theo [quyền bán cùng ví](../docs/upgrades/q121-09/queue_latency_limits.md#one-base-wallet-and-two-quote-currencies),
+AUD-128 kiểm bán BTC và mua ETH bằng BTC trong cùng tài khoản native
+spot. Kiểm khớp một phần, phí, sửa và hủy lệnh, thời điểm nhận tiền
+và funding từ vị thế thanh toán cùng ví. Đối chiếu sổ từng đồng,
+thứ tự lệnh và cold restore. So với bản trước, sửa sai lệch, chạy lại
+hồi quy, Rust khi đổi native. AUD-129 kiểm hai bản cài cùng ELF,
+JUnit, trace, RECORD và đối chứng 0.4.5. Mỗi pha một primus-build,
+3 CPU, 8 GiB RAM, đĩa 8/2 GiB, giữ 5 GiB và 100.000 inode.
+Chỉ thu hồi scratch của pha sau khi kiểm hash và tệp đang mở.
+
+#### AUD-128 · PASS_LOCAL_SCOPED · Quyền sử dụng BTC trên hai cặp
+
+Từ `842c724`, chạy [444 ca mới](../tests/q12116/test_spot_base_quote_competition.py)
+qua `event_driven` orders, Rust, native_currency_v1, audit, ModelProposal.
+[Trước sửa](../.maturin/backtest-execution-audit-r56/aud-128/receipts/baseline3.xml)
+trượt 195 biến thể. Q121 ghi nhận hai lỗi ở giao điểm giữa sổ tiền
+và lệnh giảm spot đang chờ. Với 12 BTC, bid mua 3 ETH giá 2, sau
+khi mua một ETH vẫn giữ 4 BTC cho bid. Khi 3 BTC thực về ví,
+quote bán 9 nhưng depth chỉ bán 6. Funding trừ 3 lại có thể làm
+phiên dừng dù giảm phần giữ của lệnh bán từ 6 xuống 3 là đủ.
+
+Q121 sửa `spot_liability_plan` và dispatch funding trong `carry/runtime.rs`.
+Cập nhật queue theo tiền đã nhận và chênh lệch correction. Đo tác
+động ròng của bill và phí bằng preview riêng. Chỉ commit sau khi
+kiểm lại toàn lô theo ModelProposal, gồm thay đổi hold trước debit.
+Giữ quyền của bid, lệnh đã có fill ghi nhận từ nguồn và phần có ưu
+tiên trước. Khi thiếu thật, kiểm nguyên trạng số dư và các khoản giữ.
+OMA đối chiếu ba ví, phí, khoản vay và NAV. RI kiểm receipt muộn,
+giao dịch cũ, chạy batch, warm và cold ở các điểm cắt.
+
+Giữ cả lần thử đầu. Hai ca bid muộn cần tính một lot đứng trước
+trên depth. Print 3/4 khớp 2/3, còn giữ 2/0 BTC. [Kiểm chéo bản đầu](../.maturin/backtest-execution-audit-r56/aud-128/receipts/recheck-native56.xml)
+bắt thêm 10 biến thể khi tách phí cùng ví và khi phí ngoài trùng
+correlation ID. Chỉ bill do carry sinh có quyền điều chỉnh hold.
+[Quy tắc và cách chạy lại](../docs/upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote)
+giới hạn ở mô phỏng. Phí nhiều ví đồng thời, chuyển ví và thứ tự
+thanh lý riêng từng sàn cần đối chứng riêng.
+
+[Biên nhận](../.maturin/backtest-execution-audit-r56/aud-128/review.json)
+đạt 444 mới và 14.384 hồi quy, giữ 14.375 ID trước và thêm 9 ca
+receipt. Rust 1.264 và 12 ca kiểm riêng đạt, Clippy đạt. Đối chứng
+native 0.4.5 chạy riêng đạt 1/1. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-128/cleanup.json)
+tăng 743.653.376 byte trống, giữ 724 tệp. AUD-129 kiểm hai bản cài.

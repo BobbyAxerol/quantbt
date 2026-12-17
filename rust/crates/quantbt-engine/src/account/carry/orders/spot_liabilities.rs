@@ -1,4 +1,4 @@
-//! Project reductions against changed liabilities before publishing the
+//! Project reductions against changes in settled inventory before publishing the
 //! account journal. A release and its smaller replacement are indivisible.
 use crate::{
     account::{carry::*, native_currency::*},
@@ -34,9 +34,38 @@ impl CarrySessionV1 {
             K::Correction { replacement, .. } => &replacement.kind,
             kind => kind,
         };
+        // Correlation IDs are caller-controlled on external operations. Only
+        // a carry-generated operation may use its bill as the release cause.
+        let funding = first.operation_id >= CARRY_OPERATION_BASE
+            && self
+                .economic
+                .get(&first.correlation_id)
+                .is_some_and(|event| {
+                    matches!(
+                        event.action,
+                        CarryActionV1::FundingPayment { .. }
+                            | CarryActionV1::FundingCorrection { .. }
+                    )
+                });
         let key = match kind {
+            K::SettledCashflow {
+                account,
+                amount,
+                channel: SettledCashflowChannelV1::Funding,
+            } if funding => (*account, amount.currency),
+            // A zero payment or zero revision delta can still incur a fee.
+            K::Fee { account } if funding => {
+                let Some(fee) = first.fees.first() else {
+                    return Ok(None);
+                };
+                if first.fees.iter().any(|row| row.currency != fee.currency) {
+                    return Ok(None);
+                }
+                (*account, fee.currency)
+            }
             K::AccrueInterest { account, amount }
             | K::AccruePayable { account, amount }
+            | K::SettleReceivable { account, amount }
             | K::SettlePayable { account, amount }
             | K::PayInterest { account, amount }
             | K::Repay { account, amount }
@@ -94,9 +123,19 @@ impl CarrySessionV1 {
             return Ok(None);
         }
         let at = first.available_at;
-        let initial =
+        // Measure the net bill including its fee before deciding how much
+        // inventory to release. This projection may overdraw free cash and
+        // must never be committed. Recheck the entire proposal below.
+        let initial = if funding {
+            self.account.preview_batch(
+                operations,
+                FinancialAdmissionV1::RecordedFact,
+                FinancialFaultV1::None,
+            )?
+        } else {
             self.account
-                .preview_batch(&operations[..1], self.mode, FinancialFaultV1::None)?;
+                .preview_batch(&operations[..1], self.mode, FinancialFaultV1::None)?
+        };
         let effects = initial.effects(&self.account)?;
         let Some(delta) = effects.balances.iter().find(|row| row.key == key) else {
             return Ok(None);
@@ -110,7 +149,12 @@ impl CarrySessionV1 {
         }
         let mut owned = (inventory - pinned).max(0);
         let shrinking = inventory < delta.before.settled_liquid_inventory();
-        let mut combined = vec![first.clone()];
+        let cause = if funding {
+            first.correlation_id
+        } else {
+            first.operation_id
+        };
+        let mut combined = Vec::new();
         let mut tokens = Vec::new();
         // Preserve senior reservations. Never finance a later hold out of
         // the same owned units or enlarge one using another seller's release.
@@ -144,7 +188,7 @@ impl CarrySessionV1 {
                     r.count > 0
                 });
                 let make = |offset: usize, kind| {
-                    self.order_operation_at((offset - 1) as u64, first.operation_id, at, at, kind)
+                    self.order_operation_at(offset as u64, cause, at, at, kind)
                 };
                 combined.push(make(combined.len(), K::Release { id })?);
                 let replacement =
@@ -152,7 +196,7 @@ impl CarrySessionV1 {
                         owned -= i128::from(base.count);
                         smaller.id = state
                             .next_operation
-                            .checked_add((combined.len() - 1) as u64)
+                            .checked_add(combined.len() as u64)
                             .ok_or(FinancialErrorV1::Capacity)?;
                         let token = smaller.id;
                         combined.push(make(combined.len(), K::Reserve(smaller))?);
@@ -163,11 +207,17 @@ impl CarrySessionV1 {
                 tokens.push((handle, replacement));
             }
         }
-        self.preflight_order_install(tokens.len(), combined.len() - 1)?;
-        let preview = if combined.len() == 1 && operations.len() == 1 {
+        self.preflight_order_install(tokens.len(), combined.len())?;
+        if funding {
+            // Release only the displaced reductions before charging the bill.
+            combined.extend_from_slice(operations);
+        } else {
+            combined.insert(0, first.clone());
+            combined.extend_from_slice(&operations[1..]);
+        }
+        let preview = if !funding && combined.len() == 1 {
             initial
         } else {
-            combined.extend_from_slice(&operations[1..]);
             self.account
                 .preview_batch(&combined, self.mode, FinancialFaultV1::None)?
         };

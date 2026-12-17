@@ -162,13 +162,18 @@ impl CarrySessionV1 {
         }
         let external_flow = self.observation_dispatch_start(node)?;
         self.dispatch_times = Some(node.times);
-        // The clock has dispatched this real cause. A failed order handler
+        // The clock has dispatched this real cause. A failed handler
         // poisons the session, so no dependent operation can continue from it.
-        if self
-            .economic
-            .get(&node.id.0)
-            .is_some_and(|event| matches!(event.action, CarryActionV1::Order(_)))
-        {
+        if self.economic.get(&node.id.0).is_some_and(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(_)
+                    // A funding debit can release a modeled hold in the same
+                    // atomic batch, before the payment itself is posted.
+                    | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. }
+            )
+        }) {
             self.account.complete_external_cause(node.id.0);
         }
         let result = self.guarded_dispatch(node.id.0, |session| {

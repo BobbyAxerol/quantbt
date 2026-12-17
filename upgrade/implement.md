@@ -94072,3 +94072,24 @@ giữ phạm vi AUD-126. [Cleanup](../.maturin/backtest-execution-audit-r55/aud-
 tăng 443.756.544 byte trống. Đề xuất vòng 56 kiểm lệnh bán và
 lệnh mua khác cặp cùng chi một đồng tiền, gồm phí, quyền sử dụng
 vốn, receipt và restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-128–129 · Vòng 56 · Một đồng tiền làm base và quote
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-128129--vòng-56--một-đồng-tiền-làm-base-và-quote)
+từ `842c724`. [Overlap](../.maturin/backtest-execution-audit-r56/aud-128/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm reserve, khớp và phí trên hai cặp cùng chi BTC, OMA
+dựng ba ví, RI kiểm clock, funding, receipt và restore. Exit gồm
+baseline, sửa gap, hồi quy, Rust nếu đổi native, hai bản cài và
+cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-128 · PASS_LOCAL_SCOPED · Quyền sử dụng BTC trên hai cặp
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-128--pass_local_scoped--quyền-sử-dụng-btc-trên-hai-cặp).
+Q121 sửa queue bán spot khi thu tiền và điều chỉnh hold trước bill
+funding cùng ví. OMA kiểm phí, vị thế và số dư ba ví, RI kiểm clock
+và restore. Trên bản trước trượt 195/444 biến thể. Đã sửa cả trường
+hợp tách phí và trùng ID trên bản thử đầu. [Nghiệm thu](../.maturin/backtest-execution-audit-r56/aud-128/review.json)
+đạt 444 mới, 14.384 hồi quy, 1.264 Rust và 12 đối chứng, Clippy,
+rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-128/cleanup.json)
+tăng 743.653.376 byte trống. AUD-129 chạy hai bản cài trên cùng ELF.

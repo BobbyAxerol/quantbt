@@ -288,6 +288,38 @@ Historical results can differ by fill price and fee even with identical
 total units sold. Replay from before the competing reservations to pick
 up the change. See the [two-book tests](../../../tests/q12116/test_shared_spot_quote_wallets.py).
 
+## One asset used as both base and quote
+
+In the modeled native order profile, suppose a wallet owns 12 BTC.
+A bid for three ETH at 2 BTC each reserves 6 BTC. After buying one
+ETH, 10 BTC remain in the wallet and the bid still holds 4 BTC.
+A resting reduce-only BTC/USDT sale can sell at most 6 BTC. Assume
+unit lots, no debt, no trading fee and sufficient matching liquidity.
+
+| Event before the next eligible trade | BTC available to the sale |
+| --- | ---: |
+| A receivable of 3 BTC accrues | 6 |
+| That receivable settles | 9 |
+| Funding credits 3 BTC and costs 1 BTC in fees instead | 8 |
+| Funding debits 3 BTC instead | 3 |
+
+These are alternative paths from the partial fill. A correction changes
+the wallet by the difference from the previous payment. Use the exchange
+availability clock for the order and the receipt clock for the client's
+next decision. A larger resting quantity rejoins the depth queue at the
+tail. A trade from before the increase cannot fill that new slot even
+if its message arrives later.
+
+For a funding debit, the engine can shrink modeled spot GTC/GTD
+reduce-only sale holds in the settlement wallet. It preserves ordinary
+holds, recorded remainders and senior claims. If the debit still cannot
+be paid, the proposed batch fails atomically. Inspect the pre-failure
+wallet and order reservations. This rule covers the settlement asset
+and same-currency fee in the example. Keep separate evidence for other
+fee currencies or venue-specific liquidation rules. Replay from before
+the affected bill or settlement when comparing historical fills.
+See the [wallet and order tests](../../../tests/q12116/test_spot_base_quote_competition.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

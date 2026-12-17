@@ -452,6 +452,12 @@ Borrowing alone cannot expand the combined sale. Reconcile fills and
 fees in each quote wallet before converting to NAV. See the
 [two-book example](upgrades/q121-09/queue_latency_limits.md#one-base-wallet-and-two-quote-currencies).
 
+On the native spot order route, check whether another market spends
+the asset you plan to sell. For example, a working ETH/BTC bid
+reserves BTC that a BTC/USDT sale cannot use. Reconcile the exchange
+balance after settlement and the later client receipt separately.
+See [one asset used as both base and quote](upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",
