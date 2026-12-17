@@ -320,6 +320,39 @@ fee currencies or venue-specific liquidation rules. Replay from before
 the affected bill or settlement when comparing historical fills.
 See the [wallet and order tests](../../../tests/q12116/test_spot_base_quote_competition.py).
 
+## Shared fee currency across spot books
+
+On the modeled native orders route, track principal and fee collateral
+separately for each account and currency. Two spot books denominated in
+USD can charge the same third token. At admission, budget for the
+declared fee on each permitted split. At execution, post the actual
+components of that fill. A later order can spend an earned maker
+rebate at exchange posting, even while its receipt is in flight.
+An earlier order cannot anticipate that rebate.
+
+A funding bill or revision can settle in BTC, charge ETH and use a
+fee token in one batch. Check each affected wallet even when the BTC
+amount is zero. A debit can shrink a modeled reduce-only spot GTC/GTD
+sale and release part of its fee hold. Preserve other commitments and
+apply the budget in existing order priority for each asset. A credit
+can increase executable quantity. The enlarged slot needs a fresh
+eligible trade. Apply the client feedback clock separately.
+
+For example, assume 22 fee tokens and a minimum of one token per fill.
+Two sales initially hold fees for 12 BTC lots and 10 ETH lots. After
+one ETH lot fills, one token has been charged and 21 remain reserved.
+A bill that reduces the backed ETH sale from nine to seven lots frees
+two tokens. A two-token charge fits. A three-token charge fails the
+whole batch, leaving the wallet and reservations as they were before
+the bill. A fee in one currency cannot draw on the reporting value of
+another wallet.
+
+Replay from before the first affected bill to compare historical
+results. The [shared fee tests](../../../tests/q12116/test_shared_fee_currency.py)
+use synthetic balances, fixed FX and declared fee rules. Verify actual
+discounts, conversion rules and token availability against the intended
+venue profile before applying this example.
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

@@ -458,6 +458,11 @@ reserves BTC that a BTC/USDT sale cannot use. Reconcile the exchange
 balance after settlement and the later client receipt separately.
 See [one asset used as both base and quote](upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote).
 
+When multiple markets charge the same fee token, size orders against
+its unreserved units. Count a maker rebate only once the fill posts.
+For funding and its corrections, inspect the settlement wallet and
+every fee currency. See [shared fee collateral](upgrades/q121-09/queue_latency_limits.md#shared-fee-currency-across-spot-books).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

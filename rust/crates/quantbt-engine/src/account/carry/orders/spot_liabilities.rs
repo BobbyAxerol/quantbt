@@ -5,6 +5,7 @@ use crate::{
     orders::{execution_v1::*, liquidity_v1::QueueStateV1},
 };
 use quantbt_domain::ids::OrderHandle;
+use std::collections::BTreeMap;
 
 pub(super) struct SpotLiabilityPlan {
     pub operations: Vec<FinancialOperationV1>,
@@ -47,21 +48,18 @@ impl CarrySessionV1 {
                             | CarryActionV1::FundingCorrection { .. }
                     )
                 });
-        let key = match kind {
+        // A funding bill can settle in one wallet, charge another and
+        // credit a third. Its fee-only form has no settlement row at all.
+        let (account, single_currency) = match kind {
             K::SettledCashflow {
                 account,
-                amount,
                 channel: SettledCashflowChannelV1::Funding,
-            } if funding => (*account, amount.currency),
-            // A zero payment or zero revision delta can still incur a fee.
-            K::Fee { account } if funding => {
-                let Some(fee) = first.fees.first() else {
-                    return Ok(None);
-                };
-                if first.fees.iter().any(|row| row.currency != fee.currency) {
-                    return Ok(None);
-                }
-                (*account, fee.currency)
+                ..
+            }
+            | K::Fee { account }
+                if funding =>
+            {
+                (*account, None)
             }
             K::AccrueInterest { account, amount }
             | K::AccruePayable { account, amount }
@@ -69,24 +67,26 @@ impl CarrySessionV1 {
             | K::SettlePayable { account, amount }
             | K::PayInterest { account, amount }
             | K::Repay { account, amount }
-            | K::Borrow { account, amount } => (*account, amount.currency),
+            | K::Borrow { account, amount } => (*account, Some(amount.currency)),
             _ => return Ok(None),
         };
         let mut sellers = Vec::new();
-        let mut resizable = 0_i128;
+        let mut resizable = BTreeMap::new();
         for handle in state.indexes.active_priority_iter() {
             let Some(order) = state.orders.get(handle) else {
                 continue;
             };
             if order.place.reduce_only
                 && order.place.side == -1
-                && order.place.account == key.0
+                && order.place.account == account
                 && matches!(
                     order.place.tif,
                     OrderTimeInForceV1::Gtc | OrderTimeInForceV1::Gtd { .. }
                 )
-                && matches!(self.order_binding(order)?.kind,OrderInstrumentKindV1::Spot{base,..} if base==key.1)
+                && let OrderInstrumentKindV1::Spot { base, .. } = self.order_binding(order)?.kind
+                && single_currency.is_none_or(|currency| currency == base)
             {
+                let key = (account, base);
                 // A recorded fill pins the entire working remainder until
                 // its source revises it. Bind only committed financial links
                 // (external IDs per observed/binding), never future reports.
@@ -105,6 +105,7 @@ impl CarrySessionV1 {
                 if recorded {
                     continue;
                 }
+                let held_base = resizable.entry(key).or_insert(0_i128);
                 if let Some(token) = order.reservation_id {
                     let held = self
                         .account
@@ -113,10 +114,10 @@ impl CarrySessionV1 {
                         .get(&token)
                         .ok_or(FinancialErrorV1::InvalidReservation)?;
                     if let Some(base) = held.remaining.iter().find(|r| r.currency == key.1) {
-                        resizable += i128::from(base.count);
+                        *held_base += i128::from(base.count);
                     }
                 }
-                sellers.push((handle, order));
+                sellers.push((handle, order, key));
             }
         }
         if sellers.is_empty() {
@@ -137,18 +138,22 @@ impl CarrySessionV1 {
                 .preview_batch(&operations[..1], self.mode, FinancialFaultV1::None)?
         };
         let effects = initial.effects(&self.account)?;
-        let Some(delta) = effects.balances.iter().find(|row| row.key == key) else {
-            return Ok(None);
-        };
-        let inventory = delta.after.settled_liquid_inventory();
-        // Includes recorded remainders, ordinary sales and unrelated
-        // reservations in this currency. None can be reassigned here.
-        let pinned = i128::from(delta.after.reserved) - resizable;
-        if pinned < 0 {
-            return Err(FinancialErrorV1::InvalidReservation);
+        let mut shrinking = BTreeMap::new();
+        for delta in &effects.balances {
+            let Some(&held) = resizable.get(&delta.key) else {
+                continue;
+            };
+            // All holds except modeled reductions of this exact base
+            // stay senior, including fee collateral for other symbols.
+            let pinned = i128::from(delta.after.reserved) - held;
+            if pinned < 0 {
+                return Err(FinancialErrorV1::InvalidReservation);
+            }
+            let inventory = delta.after.settled_liquid_inventory();
+            if inventory < delta.before.settled_liquid_inventory() {
+                shrinking.insert(delta.key, (inventory - pinned).max(0));
+            }
         }
-        let mut owned = (inventory - pinned).max(0);
-        let shrinking = inventory < delta.before.settled_liquid_inventory();
         let cause = if funding {
             first.correlation_id
         } else {
@@ -158,54 +163,54 @@ impl CarrySessionV1 {
         let mut tokens = Vec::new();
         // Preserve senior reservations. Never finance a later hold out of
         // the same owned units or enlarge one using another seller's release.
-        if shrinking {
-            for &(handle, order) in &sellers {
-                let Some(id) = order.reservation_id else {
-                    continue;
-                };
-                let held = self
-                    .account
-                    .state()
-                    .reservations
-                    .get(&id)
-                    .ok_or(FinancialErrorV1::InvalidReservation)?;
-                let Some(base) = held.remaining.iter().find(|r| r.currency == key.1) else {
-                    continue;
-                };
-                if i128::from(base.count) <= owned {
-                    owned -= i128::from(base.count);
-                    continue;
-                }
-                let bound = self.reduced_spot_resources(order, at, owned)?;
-                let mut smaller = held.clone();
-                smaller.remaining.retain_mut(|r| {
-                    r.count = r.count.min(
-                        bound
-                            .iter()
-                            .find(|b| b.currency == r.currency)
-                            .map_or(0, |b| b.count),
-                    );
-                    r.count > 0
-                });
-                let make = |offset: usize, kind| {
-                    self.order_operation_at(offset as u64, cause, at, at, kind)
-                };
-                combined.push(make(combined.len(), K::Release { id })?);
-                let replacement =
-                    if let Some(base) = smaller.remaining.iter().find(|r| r.currency == key.1) {
-                        owned -= i128::from(base.count);
-                        smaller.id = state
-                            .next_operation
-                            .checked_add(combined.len() as u64)
-                            .ok_or(FinancialErrorV1::Capacity)?;
-                        let token = smaller.id;
-                        combined.push(make(combined.len(), K::Reserve(smaller))?);
-                        Some(token)
-                    } else {
-                        None
-                    };
-                tokens.push((handle, replacement));
+        for &(handle, order, key) in &sellers {
+            let Some(owned) = shrinking.get_mut(&key) else {
+                continue;
+            };
+            let Some(id) = order.reservation_id else {
+                continue;
+            };
+            let held = self
+                .account
+                .state()
+                .reservations
+                .get(&id)
+                .ok_or(FinancialErrorV1::InvalidReservation)?;
+            let Some(base) = held.remaining.iter().find(|r| r.currency == key.1) else {
+                continue;
+            };
+            if i128::from(base.count) <= *owned {
+                *owned -= i128::from(base.count);
+                continue;
             }
+            let bound = self.reduced_spot_resources(order, at, *owned)?;
+            let mut smaller = held.clone();
+            smaller.remaining.retain_mut(|r| {
+                r.count = r.count.min(
+                    bound
+                        .iter()
+                        .find(|b| b.currency == r.currency)
+                        .map_or(0, |b| b.count),
+                );
+                r.count > 0
+            });
+            let make =
+                |offset: usize, kind| self.order_operation_at(offset as u64, cause, at, at, kind);
+            combined.push(make(combined.len(), K::Release { id })?);
+            let replacement =
+                if let Some(base) = smaller.remaining.iter().find(|r| r.currency == key.1) {
+                    *owned -= i128::from(base.count);
+                    smaller.id = state
+                        .next_operation
+                        .checked_add(combined.len() as u64)
+                        .ok_or(FinancialErrorV1::Capacity)?;
+                    let token = smaller.id;
+                    combined.push(make(combined.len(), K::Reserve(smaller))?);
+                    Some(token)
+                } else {
+                    None
+                };
+            tokens.push((handle, replacement));
         }
         self.preflight_order_install(tokens.len(), combined.len())?;
         if funding {
@@ -229,7 +234,9 @@ impl CarrySessionV1 {
         {
             let final_effects = preview.effects(&self.account)?;
             let mut edits = tokens.iter().peekable();
-            for (handle, old) in sellers {
+            // One joint preview includes collateral released as a side effect
+            // of shrinking a different market. Keep global price-time order.
+            for (handle, old, _) in sellers {
                 let mut order = old.clone();
                 if edits.peek().is_some_and(|(target, _)| *target == handle) {
                     order.reservation_id = edits.next().expect("ordered edits").1;

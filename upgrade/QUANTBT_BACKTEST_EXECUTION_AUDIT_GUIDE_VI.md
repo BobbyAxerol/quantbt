@@ -5363,3 +5363,51 @@ lệnh dùng chung ví phí. Q121 kiểm tranh chấp vốn giữa hai sổ lệ
 OMA đối chiếu từng ví và NAV khi tách khoản phí, RI kiểm sửa bill,
 receipt muộn và restore. Exit cần đối chứng từ chối nguyên lô nếu
 thiếu tiền thật và không chi trước rebate. Chờ Bobby duyệt.
+
+### AUD-130–131 · Vòng 57 · Ví phí dùng chung
+
+Bobby duyệt từ AUD-129 `e6ce389`. Giữ [quy tắc hoàn phí](../docs/upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale)
+và [quyền sử dụng ví](../docs/upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote).
+AUD-130 kiểm native orders, phí cùng đồng thứ ba trên hai sổ spot,
+maker rebate, taker fee, partial, sửa và hủy, bill funding và correction.
+Q121 kiểm quyền chi và tính nguyên tử, OMA dựng lại từng ví, phí và NAV,
+RI kiểm clock nhận và khôi phục. Đối chứng thiếu tiền và sử dụng rebate
+quá sớm. Giữ baseline, sửa sai lệch tái hiện được, chạy hồi quy và Rust
+khi thay native. AUD-131 kiểm hai bản cài cùng ELF, JUnit, RECORD và
+đối chứng native 0.4.5. Một primus-build, 3 CPU, 8 GiB RAM, đĩa 8/2 GiB,
+giữ 5 GiB và 100.000 inode. Chỉ thu hồi scratch từng pha sau kiểm hash
+và tệp mở. CI, push và phát hành dừng.
+
+#### AUD-130 · PASS_LOCAL_SCOPED · Kiểm từng ví trên cùng bill
+
+Từ `e6ce389`, chạy [324 ca mới](../tests/q12116/test_shared_fee_currency.py)
+trên `event_driven` orders, native_currency_v1, Rust, audit, ModelProposal.
+[Baseline](../.maturin/backtest-execution-audit-r57/aud-130/receipts/baseline2.xml)
+trượt 115 biến thể. Có 94 ca báo thiếu tiền khi thanh toán hoặc
+sửa bill và 21 ca sai lượng hoặc thứ tự khớp. Với funding BTC và
+phí ETH, khi 9 ETH đang dành cho lệnh bán giảm vị thế, thu 2 ETH
+làm dừng phiên. Hoàn 2 ETH cho phép quote bán 11 nhưng depth bán
+9, có thể dùng cả giao dịch trước lúc hoàn phí.
+
+Q121 sửa `spot_liability_plan` trên sổ native hiện hữu. Khi có bill
+funding, tính riêng ngân sách của từng cặp tài khoản và đồng tiền
+theo cả khoản chính, phí và hoàn phí, kể cả khi khoản chính bằng 0.
+Giữ thứ tự ưu tiên, giữ nguyên các khoản dành cho lệnh thường và
+lệnh có fill từ nguồn. Kiểm lại cả lô theo ModelProposal và cập nhật
+queue trên trạng thái cuối. Mỗi lệnh tăng lượng phải chờ giao dịch
+đủ điều kiện mới. OMA đối chiếu USD, BTC, ETH và token phí bằng
+số nguyên, FX cố định và NAV. RI kiểm receipt, sửa bill, batch,
+warm và cold restore. Không đổi ABI hoặc endpoint.
+
+[Quy tắc](../docs/upgrades/q121-09/queue_latency_limits.md#shared-fee-currency-across-spot-books)
+gồm dự phòng phí theo lần khớp, partial, amend, cancel, maker rebate,
+taker IOC/FOK. Khi cả 21 token còn lại đang bị giữ và giảm lệnh ETH
+giải phóng 2, thu 2 đạt, thu 3 bị từ chối. Với khoản thiếu lớn,
+đối chiếu cả journal và khoản giữ trước lỗi. Phạm vi dùng phí khai
+báo. OMA giữ riêng điều kiện venue cho chiết khấu và tự đổi tiền.
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r57/aud-130/review.json)
+đạt 324 mới và 14.828 hồi quy, 155 module. Rust 1.264 và 12 ca
+kiểm riêng đạt, Clippy đạt, đối chứng 0.4.5 đạt 1/1.
+[Cleanup](../.maturin/backtest-execution-audit-r57/aud-130/cleanup.json)
+tăng 709.869.568 byte trống và giữ 384 tệp. AUD-131 kiểm hai bản cài.
