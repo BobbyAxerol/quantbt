@@ -94160,3 +94160,16 @@ Trước sửa trượt 126/314 biến thể. [Nghiệm thu](../.maturin/backtes
 đạt 314 mới, 15.164 hồi quy, Rust 1.264 và 12 riêng, Clippy và đối
 chứng 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-132/cleanup.json)
 tăng 709.484.544 byte trống. AUD-133 kiểm hai bản cài cùng ELF.
+
+#### AUD-133 · PASS_LOCAL_SCOPED · Bàn giao vòng 58
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r58/aud-133/review.json)
+từ `040229135a3a4262ea548494c330e4d016450b5d`, tree
+`dd85c0c6c33d62952443594a51f0a0f44ab8480e`. Mỗi bản đạt 15.478 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID,
+trace và RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-133--pass_local_scoped--bàn-giao-vòng-58)
+giữ phạm vi AUD-132. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-133/cleanup.json)
+tăng 443.310.080 byte trống. Đề xuất vòng 59 kiểm nhiều khoản chuyển
+hai chiều, ghi có, hoàn và khớp tại cùng timestamp. Chờ duyệt.
+CI, push và phát hành dừng.

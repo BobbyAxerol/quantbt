@@ -5479,3 +5479,27 @@ xác nhận mạng thực. OMA giữ riêng các điều kiện venue đó.
 transfer, FX và receipt. Rust 1.264 và 12 ca riêng, Clippy, đối chứng
 native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-132/cleanup.json)
 tăng 709.484.544 byte trống và giữ 386 tệp. AUD-133 kiểm hai bản cài.
+
+#### AUD-133 · PASS_LOCAL_SCOPED · Bàn giao vòng 58
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r58/aud-133/review.json)
+từ `040229135a3a4262ea548494c330e4d016450b5d`, tree
+`dd85c0c6c33d62952443594a51f0a0f44ab8480e`. CPython 3.12,
+core 1.4.0 trực tiếp và dựng từ sdist giống nhau từng byte. Cùng native
+0.4.6 ELF `ab53554b43751388e761af74290621ca35576700d48b10ea1dcab00aac112728`.
+Mỗi bản đạt 15.478 ca, gồm 314 mới và 15.164 hồi quy, cùng ID với
+source, trace giữa hai bản trùng nhau. Đối chứng 0.4.5 riêng đạt
+trên mỗi bản. [RECORD và phương thức](../.maturin/backtest-execution-audit-r58/aud-133/receipts/installed-records.json)
+khớp 903 mục core, 5 mục native, 899 tệp package khớp source.
+Thực gọi 25/51 phương thức. Giữ giới hạn AUD-132.
+[Cleanup](../.maturin/backtest-execution-audit-r58/aud-133/cleanup.json)
+tăng 443.310.080 byte trống, giữ 75 tệp. Cần cài lại trước khi chạy
+lại. CI, push và phát hành dừng.
+
+Đề xuất vòng 59 kiểm nhiều khoản chuyển cùng đồng tiền theo hai chiều
+A → B và B → A. Đan xen ghi có một phần, hoàn trả và khớp lệnh
+tại cùng timestamp. Q121 kiểm thứ tự sử dụng vốn và thanh khoản,
+OMA dựng lại số dư từng ví, phí và phần còn lại theo từng mã chuyển.
+RI kiểm receipt trễ và restore giữa từng bước. Exit cần chứng minh
+không hoàn nhầm khoản, không chi trùng và không đổi thứ tự hàng đợi
+của tài khoản không liên quan. Chờ Bobby duyệt.
