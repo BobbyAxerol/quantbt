@@ -94344,3 +94344,12 @@ và 6 phải phát lại trước receipt lỗi hoặc trước gửi trùng.
 [Cleanup](../.maturin/backtest-execution-audit-r64/aud-144/cleanup.json)
 tăng 795.164.672 byte trống. Hạn chế và các lần sửa trung gian
 ghi trong guide. AUD-145 tiếp tục với cùng ELF và core AUD-133.
+
+**AUD-145 PASS_LOCAL_SCOPED.** [Nghiệm thu](../.maturin/backtest-execution-audit-r64/aud-145/review.json)
+trên `3d6108be05538bc70827b7d54cf0a83e3da7cb24`, tree
+`af527f74f1f693fc7e91d3b3b1784ef4f6bd6a75`. Hai wheel core AUD-133
+trên ELF AUD-144 đạt 4.988/4.988 mỗi lượt, cùng ID, trace và RECORD
+đã đối chiếu. [Cleanup](../.maturin/backtest-execution-audit-r64/aud-145/cleanup.json)
+tăng 111.484.928 byte trống. Giữ giới hạn dữ kiện mô phỏng, CI và
+phát hành vẫn dừng. Chờ duyệt AUD-146–147 về chase post-only đã
+partial qua reset, mất mức giá và ACK của revision cũ.
