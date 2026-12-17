@@ -6213,3 +6213,29 @@ Clippy, rustfmt, Ruff và từ chối native 0.4.5 đạt. ELF mới
 `06b803605245885e7126ab3c8347478fe4477dfa40ae42b98f3924cc19509ae8`.
 [Cleanup](../.maturin/backtest-execution-audit-r67/aud-150/cleanup.json)
 tăng 687.456.256 byte trống. Còn kiểm hai bản cài AUD-151.
+
+#### AUD-151 · PASS_LOCAL_SCOPED · Hai bản cài vòng 67
+
+Runtime `542b5649ef214bee1fb4b969de612776e1dc93cf`, tree
+`7e678b528cc15511bce7879ca0bd2a59f7c9a07e`.
+[Hai bản cài](../.maturin/backtest-execution-audit-r67/aud-151/review.json)
+dùng core AUD-133 trực tiếp và dựng từ sdist vì src và pyproject
+giữ nguyên, cùng ELF AUD-150. Mỗi lượt đạt 3.229/3.229. ID khớp
+nguồn, trace hai lượt trùng nhau. [Kiểm RECORD](../.maturin/backtest-execution-audit-r67/aud-151/receipts/installed-records.json)
+khớp 903 mục core, năm mục native và 899 tệp package với nguồn.
+Ba method thực chạy là event_driven, backtest, simulate. Kiểm
+danh mục 51 method và 18 workload. [Đối chứng native 0.4.5](../.maturin/backtest-execution-audit-r67/aud-151/receipts/records-launch.log)
+đạt trên nguồn và cả hai bản cài. Slot chính bận nên hai lượt cài
+chạy nối tiếp ở slot check. Lượt thứ hai bắt đầu sau 416 giây.
+[Cleanup](../.maturin/backtest-execution-audit-r67/aud-151/cleanup.json)
+tăng 107.282.432 byte trống. Giữ log, artifact và biên nhận.
+Phải cài lại nếu chạy lại. Chưa chứng nhận hàng đợi tại sàn hay
+mọi chính sách phân chia lệnh. CI và phát hành tiếp tục tạm dừng.
+
+**Đề xuất vòng 68, AUD-152–153.** Q121 kiểm TWAP khi phản hồi hủy
+lệnh con cũ tới sát lúc phát lệnh con tiếp theo, có partial fill
+hoặc khớp hết trước khi hủy. OMA kiểm tổng lượng từng lệnh con,
+phí, reserve và giới hạn của lệnh mẹ khi một lệnh khác tranh vốn.
+RI kiểm nhận trễ, lặp phản hồi và khôi phục qua ranh giới hai
+lệnh con. Exit cần oracle độc lập, sai ID, hồi quy và hai bản cài.
+Chờ duyệt.

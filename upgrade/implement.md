@@ -94429,3 +94429,13 @@ ghi 24 lỗi public trên bản cũ và năm ca Rust đỏ. Bản mới đạt
 3.229/3.229 gồm 276 ca mới, Rust 1.293, Clippy, rustfmt, Ruff và
 kiểm từ chối native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r67/aud-150/cleanup.json)
 tăng 687.456.256 byte trống. Giữ CI và public tạm dừng.
+
+**AUD-151 PASS_LOCAL_SCOPED.** [Nghiệm thu installed](../.maturin/backtest-execution-audit-r67/aud-151/review.json)
+trên `542b5649ef214bee1fb4b969de612776e1dc93cf`, tree
+`7e678b528cc15511bce7879ca0bd2a59f7c9a07e`. Core AUD-133
+và native AUD-150 đạt 3.229/3.229 mỗi lượt. ID, trace, import,
+RECORD và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r67/aud-151/cleanup.json)
+tăng 107.282.432 byte trống. Giới hạn theo profile spot,
+event_driven, backtest, simulate. CI và phát hành tạm dừng.
+[Đề xuất vòng 68](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-151--pass_local_scoped--hai-bản-cài-vòng-67)
+chờ duyệt TWAP qua ranh giới hai lệnh con.
