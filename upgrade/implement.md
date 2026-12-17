@@ -94127,3 +94127,16 @@ và NAV, RI kiểm receipt và restore. Trước sửa trượt 115/324 biến t
 đạt 324 mới, 14.828 hồi quy, Rust 1.264 và 12 ca riêng, Clippy
 và đối chứng 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r57/aud-130/cleanup.json)
 tăng 709.869.568 byte trống. AUD-131 kiểm cùng ELF trên hai bản cài.
+
+#### AUD-131 · PASS_LOCAL_SCOPED · Bàn giao vòng 57
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r57/aud-131/review.json)
+từ `fb61c94bb6dfccfe3d022e47327b3f85afc2753e`, tree
+`c28255afe4637ea400c391eb4c6b15b3c46312b6`. Mỗi bản đạt 15.152 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID,
+trace và RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-131--pass_local_scoped--bàn-giao-vòng-57)
+giữ phạm vi AUD-130. [Cleanup](../.maturin/backtest-execution-audit-r57/aud-131/cleanup.json)
+tăng 446.775.296 byte trống. Đề xuất vòng 58 kiểm khóa, mở khóa,
+chuyển tiền và hoàn trả khi lệnh đang chờ. Chờ duyệt. CI, push và
+phát hành dừng.
