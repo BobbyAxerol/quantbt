@@ -94458,3 +94458,12 @@ checkpoint. [Source](../.maturin/backtest-execution-audit-r68/aud-152/review.jso
 Rust đạt 1.300, Clippy, rustfmt, Ruff và kiểm từ chối native 0.4.5
 đạt. [Cleanup](../.maturin/backtest-execution-audit-r68/aud-152/cleanup.json)
 tăng 687.046.656 byte trống. Chờ AUD-153, tiếp tục dừng CI.
+
+**AUD-153 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r68/aud-153/review.json)
+trên `aa5a1c841dd6c5d06cc77099c67d203d539876f9`, tree
+`2cad25b0702f3d1b3aa94b6fd2a5da74d6fbff54`. Core AUD-133
+và native AUD-152 đạt 3.825/3.825 mỗi lượt, ID, trace, import,
+RECORD và kiểm từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r68/aud-153/cleanup.json)
+tăng 112.218.112 byte trống. Giới hạn theo profile spot mô phỏng.
+CI và phát hành vẫn dừng. [Đề xuất vòng 69](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-153--pass_local_scoped--hai-bản-cài-vòng-68)
+chờ duyệt correction sau khi phát lệnh con tiếp theo.

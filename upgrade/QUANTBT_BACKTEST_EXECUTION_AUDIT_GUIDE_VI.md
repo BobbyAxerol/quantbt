@@ -6295,3 +6295,30 @@ về SHA checkpoint, caller state, command, report và NAV. Ngắt ở
 đạt. ELF `5267e6d972c82fafc461f023cbd6cccb212840c83470074dd869928305fdcf31`.
 [Cleanup](../.maturin/backtest-execution-audit-r68/aud-152/cleanup.json)
 tăng 687.046.656 byte trống. Còn đối chiếu hai bản cài.
+
+#### AUD-153 · PASS_LOCAL_SCOPED · Hai bản cài vòng 68
+
+Runtime `aa5a1c841dd6c5d06cc77099c67d203d539876f9`, tree
+`2cad25b0702f3d1b3aa94b6fd2a5da74d6fbff54`. [Hai lượt cài](../.maturin/backtest-execution-audit-r68/aud-153/review.json)
+dùng lại hai wheel core AUD-133 giống nhau từng byte vì src và
+pyproject không đổi, cùng native AUD-152. Đạt 3.825/3.825 mỗi lượt,
+ID khớp nguồn và trace hai bản trùng nhau. [RECORD và import](../.maturin/backtest-execution-audit-r68/aud-153/receipts/installed-records.json)
+khớp 903 mục core, năm mục native và 899 tệp package với nguồn.
+Các method thực thi gồm event_driven, backtest và simulate.
+Danh mục khai báo 51 method, 18 workload. [Từ chối native 0.4.5](../.maturin/backtest-execution-audit-r68/aud-153/receipts/records-launch.log)
+đạt trên nguồn và cả hai bản cài. Slot check chạy hai lượt nối tiếp,
+lượt sdist bắt đầu sau 520 giây do giới hạn RAM và slot chính bận.
+[Cleanup](../.maturin/backtest-execution-audit-r68/aud-153/cleanup.json)
+tăng 112.218.112 byte trống. Giữ artifact, log và hash. Cần cài
+lại trước khi chạy lại. Không còn lỗi đã tái hiện chưa xử lý
+trong ma trận này. Chưa chứng nhận mô hình queue của sàn hoặc mọi
+chuỗi correction. CI và phát hành vẫn dừng.
+
+**Đề xuất vòng 69, AUD-154–155.** Q121 kiểm correction hoặc
+reconciliation đến sau khi lệnh con kế tiếp đã giữ vốn hoặc
+khớp một phần. Kiểm số lượng tăng và giảm, trường hợp vượt trần
+phải dừng và hủy đúng phần còn treo, không đảo fill đã xảy ra.
+OMA đối soát phí, cash và reserve theo từng posting. RI kiểm
+cutoff, retry và restore. Phân biệt route nhận correction thực
+với kiểm trực tiếp controller. Exit cần oracle độc lập, ca âm,
+hồi quy và hai bản cài. Chờ duyệt.
