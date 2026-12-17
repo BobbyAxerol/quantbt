@@ -5856,3 +5856,37 @@ và hai từ chối đúng do depth sai hoặc đã khớp sai. Dựng lại t�
 prefix hợp lệ cho hai ca đó. Rust đạt 1.264 cùng 12 ca kiểm soát
 riêng, Clippy và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r63/aud-142/cleanup.json)
 giữ 388 tệp, tăng 686.804.992 byte trống và 994 inode.
+
+### AUD-143 · PASS_LOCAL_SCOPED · Bàn giao vòng 63
+
+Ứng viên `294fe99082f8d4e4e6f7453a1af83e55fc043d0a`, tree
+`294ec5aac2ec208749ee78ebb332252106ae1192`. Hai vai trò core
+AUD-133 giữ nguyên hash và 899 tệp package khớp source. Cài riêng
+trên ELF AUD-142. Wheel trực tiếp chạy trên check, wheel dựng từ
+sdist nhận main sau 408 giây. [Biên nhận và SHA đầy đủ](../.maturin/backtest-execution-audit-r63/aud-143/review.json)
+xác nhận mỗi vai trò đạt 8.488/8.488 ID, cùng kết quả và trace.
+[RECORD và lượt gọi](../.maturin/backtest-execution-audit-r63/aud-143/receipts/installed-records.json)
+kiểm 903 mục core, 5 mục native và ba phương thức thực chạy
+`backtest`, `event_driven`, `simulate`. Kiểm từ chối native 0.4.5
+đạt ở cả hai vai trò. Không mở rộng claim sang các route chưa chạy
+hoặc xác nhận quy tắc nội bộ từng sàn. [Cleanup](../.maturin/backtest-execution-audit-r63/aud-143/cleanup.json)
+giữ 63 tệp, tăng 107.347.968 byte trống.
+
+Vận hành local đã chuyển sang hai slice độc lập. Giữ nguyên main
+3 CPU, RAM 6/8 GiB. Chọn `primus-build --lane check --wait -- COMMAND`
+với tối đa hai worker phù hợp RAM 4/6 GiB khi main bận.
+[Đối chứng](../.maturin/backtest-execution-audit-r63/host/bench.json)
+hai lượt 18 ca tuần tự 11,30 giây, đồng thời 5,38 giây, cùng hash
+ledger, phí và báo cáo. [Kiểm slot](../.maturin/backtest-execution-audit-r63/host/smoke-installed.log)
+giữ khóa khi còn child và chặn job thứ ba. Không có OOM trong
+phép kiểm. Chưa đo SLO dịch vụ. [Cleanup host](../.maturin/backtest-execution-audit-r63/host/cleanup.json)
+tăng 47.841.280 byte trống. Không chạy rollback cấu hình trên máy.
+CI, push và phát hành vẫn tạm dừng.
+
+**Đề xuất AUD-144–145, vòng 64.** Q121 kiểm chênh lệch giữa sổ
+lệnh đã nhận ở client và sổ có quyền thực thi khi reset, mất kết
+nối và bản tin đến lệch thứ tự trên hai mã. OMA kiểm hai lệnh
+tranh chấp tiền giữ khi chỉ một mã phục hồi. RI kiểm thứ tự báo
+cáo, chống ghi trùng và khôi phục trước/sau từng cutoff. Exit cần
+oracle riêng cho từng view, kiểm source và installed theo phạm vi
+ảnh hưởng. Chờ Bobby duyệt.

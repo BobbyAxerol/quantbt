@@ -94314,3 +94314,13 @@ Bốn checkpoint an toàn đọc lại, hai checkpoint sai bị chặn.
 [Cleanup](../.maturin/backtest-execution-audit-r63/aud-142/cleanup.json)
 tăng 686.804.992 byte trống. Bộ dựng dùng slot tạm systemd được
 Bobby duyệt, 2 CPU và 4/6 GiB. Hồi quy qua primus-build lane check.
+
+**AUD-143 · PASS_LOCAL_SCOPED.**
+[Guide, biên nhận và đề xuất vòng 64](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-143--pass_local_scoped--bàn-giao-vòng-63).
+Trên `294fe99`, tree `294ec5aa`, hai wheel cùng ELF AUD-142 đạt
+8.488 ID mỗi vai trò, trace và RECORD khớp, kiểm từ chối native
+0.4.5 đạt. [Cleanup installed](../.maturin/backtest-execution-audit-r63/aud-143/cleanup.json)
+tăng 107.347.968 byte trống. Hai slot độc lập đã kiểm trên máy.
+Khi main bận chọn lane check phù hợp, báo nếu chờ quá 5 phút.
+Giữ giới hạn depth mô phỏng. CI và phát hành vẫn dừng. Chờ duyệt
+đối chiếu view client và execution khi reconnect trên hai mã.
