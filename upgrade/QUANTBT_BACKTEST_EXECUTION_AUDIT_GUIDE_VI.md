@@ -5341,3 +5341,25 @@ thanh lý riêng từng sàn cần đối chứng riêng.
 receipt. Rust 1.264 và 12 ca kiểm riêng đạt, Clippy đạt. Đối chứng
 native 0.4.5 chạy riêng đạt 1/1. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-128/cleanup.json)
 tăng 743.653.376 byte trống, giữ 724 tệp. AUD-129 kiểm hai bản cài.
+
+#### AUD-129 · PASS_LOCAL_SCOPED · Bàn giao vòng 56
+
+[Nghiệm thu hai bản cài](../.maturin/backtest-execution-audit-r56/aud-129/review.json)
+từ `05b9487b83f23d28aa0b9be11839fdda14413a6f`, tree
+`2bad4c3a2b5f4b1c93f1547220cde4747672400c`. CPython 3.12, core
+1.4.0 trực tiếp và dựng lại từ sdist giống nhau từng byte, cùng native
+0.4.6 ELF `d2e840c28c00e81c85adbffd66b56266530efacc65cb2cb2cf6476d6a90b9fcd`.
+Mỗi bản đạt 14.828 ca gồm 444 mới và 14.384 hồi quy, khớp ID với
+source, trace hai bản cài trùng nhau. Đối chứng riêng 0.4.5 đạt
+trên từng bản. [RECORD và phương thức](../.maturin/backtest-execution-audit-r56/aud-129/receipts/installed-records.json)
+khớp 903 mục core, 5 mục native, 899 tệp package khớp source.
+Thực gọi 25/51 phương thức. Giữ giới hạn AUD-128.
+[Cleanup](../.maturin/backtest-execution-audit-r56/aud-129/cleanup.json)
+tăng 444.166.144 byte trống, giữ 75 tệp. Cần cài lại trước khi chạy
+lại. CI, push và phát hành vẫn tạm dừng.
+
+Đề xuất vòng 57 kiểm phí và hoàn phí bằng đồng thứ ba khi nhiều
+lệnh dùng chung ví phí. Q121 kiểm tranh chấp vốn giữa hai sổ lệnh,
+OMA đối chiếu từng ví và NAV khi tách khoản phí, RI kiểm sửa bill,
+receipt muộn và restore. Exit cần đối chứng từ chối nguyên lô nếu
+thiếu tiền thật và không chi trước rebate. Chờ Bobby duyệt.

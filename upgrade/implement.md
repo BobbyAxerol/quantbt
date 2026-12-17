@@ -94093,3 +94093,16 @@ hợp tách phí và trùng ID trên bản thử đầu. [Nghiệm thu](../.matu
 đạt 444 mới, 14.384 hồi quy, 1.264 Rust và 12 đối chứng, Clippy,
 rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-128/cleanup.json)
 tăng 743.653.376 byte trống. AUD-129 chạy hai bản cài trên cùng ELF.
+
+#### AUD-129 · PASS_LOCAL_SCOPED · Bàn giao vòng 56
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r56/aud-129/review.json)
+từ `05b9487b83f23d28aa0b9be11839fdda14413a6f`, tree
+`2bad4c3a2b5f4b1c93f1547220cde4747672400c`. Mỗi bản đạt 14.828 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF,
+khớp ID, trace, RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-129--pass_local_scoped--bàn-giao-vòng-56)
+giữ giới hạn AUD-128. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-129/cleanup.json)
+tăng 444.166.144 byte trống. Đề xuất vòng 57 kiểm tranh chấp ví
+phí đồng thứ ba, rebate, sửa bill và restore. Chờ duyệt. CI, push
+và phát hành dừng.
