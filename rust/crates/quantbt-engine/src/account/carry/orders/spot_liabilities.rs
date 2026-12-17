@@ -50,7 +50,7 @@ impl CarrySessionV1 {
                 });
         // A funding bill can settle in one wallet, charge another and
         // credit a third. Its fee-only form has no settlement row at all.
-        let (account, single_currency) = match kind {
+        let (account, recipient, single_currency) = match kind {
             K::SettledCashflow {
                 account,
                 channel: SettledCashflowChannelV1::Funding,
@@ -59,15 +59,27 @@ impl CarrySessionV1 {
             | K::Fee { account }
                 if funding =>
             {
-                (*account, None)
+                (*account, None, None)
             }
+            // Only the source owns a pending claim. A credit can also
+            // change the source wallet through its explicit fee.
+            K::TransferPending(claim) => (claim.from, None, None),
+            K::SettleTransfer { claim_id, .. } | K::ReturnTransfer { claim_id, .. } => {
+                let Some(claim) = self.account.state().transfer_claims.get(claim_id) else {
+                    // Let the journal reject an unknown or exhausted claim.
+                    return Ok(None);
+                };
+                let recipient = matches!(kind, K::SettleTransfer { .. }).then_some(claim.to);
+                (claim.from, recipient, None)
+            }
+            K::Lock { account, .. } | K::Unlock { account, .. } => (*account, None, None),
             K::AccrueInterest { account, amount }
             | K::AccruePayable { account, amount }
             | K::SettleReceivable { account, amount }
             | K::SettlePayable { account, amount }
             | K::PayInterest { account, amount }
             | K::Repay { account, amount }
-            | K::Borrow { account, amount } => (*account, Some(amount.currency)),
+            | K::Borrow { account, amount } => (*account, None, Some(amount.currency)),
             _ => return Ok(None),
         };
         let mut sellers = Vec::new();
@@ -78,7 +90,7 @@ impl CarrySessionV1 {
             };
             if order.place.reduce_only
                 && order.place.side == -1
-                && order.place.account == account
+                && (order.place.account == account || recipient == Some(order.place.account))
                 && matches!(
                     order.place.tif,
                     OrderTimeInForceV1::Gtc | OrderTimeInForceV1::Gtd { .. }
@@ -86,7 +98,7 @@ impl CarrySessionV1 {
                 && let OrderInstrumentKindV1::Spot { base, .. } = self.order_binding(order)?.kind
                 && single_currency.is_none_or(|currency| currency == base)
             {
-                let key = (account, base);
+                let key = (order.place.account, base);
                 // A recorded fill pins the entire working remainder until
                 // its source revises it. Bind only committed financial links
                 // (external IDs per observed/binding), never future reports.
@@ -124,6 +136,10 @@ impl CarrySessionV1 {
             return Ok(None);
         }
         let at = first.available_at;
+        // Voluntary custody changes must fund the entire batch, including
+        // source fees, before any hold can be resized. Derived interest
+        // still precedes its dependent repayment.
+        let custody = !funding && single_currency.is_none();
         // Measure the net bill including its fee before deciding how much
         // inventory to release. This projection may overdraw free cash and
         // must never be committed. Recheck the entire proposal below.
@@ -134,8 +150,13 @@ impl CarrySessionV1 {
                 FinancialFaultV1::None,
             )?
         } else {
+            let prefix = if custody {
+                operations
+            } else {
+                &operations[..1]
+            };
             self.account
-                .preview_batch(&operations[..1], self.mode, FinancialFaultV1::None)?
+                .preview_batch(prefix, self.mode, FinancialFaultV1::None)?
         };
         let effects = initial.effects(&self.account)?;
         let mut shrinking = BTreeMap::new();
@@ -216,11 +237,13 @@ impl CarrySessionV1 {
         if funding {
             // Release only the displaced reductions before charging the bill.
             combined.extend_from_slice(operations);
+        } else if custody {
+            combined.splice(..0, operations.iter().cloned());
         } else {
             combined.insert(0, first.clone());
             combined.extend_from_slice(&operations[1..]);
         }
-        let preview = if !funding && combined.len() == 1 {
+        let preview = if !funding && (combined.len() == 1 || (custody && tokens.is_empty())) {
             initial
         } else {
             self.account

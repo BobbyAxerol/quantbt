@@ -94140,3 +94140,23 @@ giữ phạm vi AUD-130. [Cleanup](../.maturin/backtest-execution-audit-r57/aud-
 tăng 446.775.296 byte trống. Đề xuất vòng 58 kiểm khóa, mở khóa,
 chuyển tiền và hoàn trả khi lệnh đang chờ. Chờ duyệt. CI, push và
 phát hành dừng.
+
+### AUD-132–133 · Vòng 58 · Khóa và chuyển vốn khi có lệnh chờ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-132133--vòng-58--khóa-và-chuyển-vốn-khi-có-lệnh-chờ)
+từ `17d6bc5`. [Overlap](../.maturin/backtest-execution-audit-r58/aud-132/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm quyền chi và queue, OMA đối chiếu từng ví, phí và funding,
+RI kiểm receipt và restore. Exit gồm baseline, sửa gap, hồi quy,
+Rust khi đổi native, hai bản cài và cleanup 8/2 GiB. Giữ dừng CI,
+push và phát hành.
+
+#### AUD-132 · PASS_LOCAL_SCOPED · Vốn khả dụng và hàng đợi
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-132--pass_local_scoped--vốn-khả-dụng-và-hàng-đợi).
+Q121 cập nhật queue theo tiền thực nhận, hoàn và mở khóa. OMA kiểm
+phí, funding và quyền chi hai tài khoản. RI kiểm receipt và restore.
+Trước sửa trượt 126/314 biến thể. [Nghiệm thu](../.maturin/backtest-execution-audit-r58/aud-132/review.json)
+đạt 314 mới, 15.164 hồi quy, Rust 1.264 và 12 riêng, Clippy và đối
+chứng 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-132/cleanup.json)
+tăng 709.484.544 byte trống. AUD-133 kiểm hai bản cài cùng ELF.

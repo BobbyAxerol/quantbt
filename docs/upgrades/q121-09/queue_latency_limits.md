@@ -353,6 +353,33 @@ use synthetic balances, fixed FX and declared fee rules. Verify actual
 discounts, conversion rules and token availability against the intended
 venue profile before applying this example.
 
+## Working orders during locks and transfers
+
+The modeled native order route uses each physical account's liquid
+inventory to back a resting reduce-only spot sale. A lock moves free
+units out of that inventory. Unlocking them, including cancellation
+of an unconverted redemption, restores only the released amount.
+A voluntary lock or transfer must fit the available balance after
+reserving working orders. Include actual source fees in the same check.
+
+Follow the [transfer contract](../q121-04/financial_operation_spec.md#transfers-and-corrections)
+when reconstructing each account. Count outstanding principal once in
+the sender's NAV as a receivable. Neither account may spend that claim.
+Only a credit moves capital to the destination. A refund restores
+the sender's available balance without reversing earlier charges.
+Carry event fees are explicit postings. For a fee contingent on success,
+supply the actual charge on the successful event. A refusal alone does
+not reverse a fee supplied by the caller.
+
+Suppose a wallet has eight units. It locks four and then sells two.
+Unlocking three leaves one locked and five eligible to sell. With a
+large enough fresh trade the depth book can fill five, just like an
+equivalent net maker opportunity. When eligible size grows, the slot
+rejoins the queue at exchange availability. An older print arriving
+after that step cannot fill it. Keep the client receipt delay separate.
+Replay from before the affected cash movement when comparing older
+runs. See the [two-account tests](../../../tests/q12116/test_working_spot_transfers.py).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the

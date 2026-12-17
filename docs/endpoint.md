@@ -463,6 +463,11 @@ its unreserved units. Count a maker rebate only once the fill posts.
 For funding and its corrections, inspect the settlement wallet and
 every fee currency. See [shared fee collateral](upgrades/q121-09/queue_latency_limits.md#shared-fee-currency-across-spot-books).
 
+For orders outstanding during a lock or transfer, track the source,
+in-transit claim and destination separately. Check eligible size at
+exchange availability and strategy visibility at client receipt.
+See [working orders during locks and transfers](upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

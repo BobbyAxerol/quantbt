@@ -5434,3 +5434,48 @@ queue sau khi tiền đến. OMA đối chiếu số dư bên gửi, đang chuy�
 bên nhận. RI kiểm giao dịch cũ đến trễ, receipt và restore. Exit cần
 chứng minh không chi hai lần, không khớp trước khi tiền đến và không
 mất vốn khi hoàn trả. Chờ Bobby duyệt.
+
+### AUD-132–133 · Vòng 58 · Khóa và chuyển vốn khi có lệnh chờ
+
+Bobby duyệt từ AUD-131 `17d6bc5`. Theo [hợp đồng vốn](../docs/upgrades/q121-04/financial_operation_spec.md#transfers-and-corrections)
+và [quyền sử dụng ví](../docs/upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote),
+AUD-132 kiểm native orders với khóa, mở khóa, chuyển vốn cùng đồng
+tiền, chuyển một phần, từ chối, hoàn trả, phí và funding. Q121 kiểm
+lệnh GTC, quyền chi, queue và tính nguyên tử. OMA đối chiếu tiền
+bên gửi, bên nhận, khoản đang chuyển và tổng NAV. RI kiểm giao dịch
+cũ đến trễ, receipt và restore. Exit cần chặn chi trùng và khớp sớm,
+giữ vốn khi hoàn, sửa lỗi tái hiện được, kiểm lại các route liên quan.
+AUD-133 kiểm hai bản cài, JUnit, RECORD, ELF và đối chứng 0.4.5.
+Mỗi pha một primus-build, 3 CPU, 8 GiB RAM, đĩa 8/2 GiB, giữ 5 GiB và
+100.000 inode. Chỉ dọn scratch từng pha sau kiểm hash và tệp mở.
+CI, push và phát hành vẫn dừng.
+
+#### AUD-132 · PASS_LOCAL_SCOPED · Vốn khả dụng và hàng đợi
+
+Từ `17d6bc5`, [314 ca mới](../tests/q12116/test_working_spot_transfers.py)
+trên `event_driven` orders, native_currency_v1, Rust, audit, ModelProposal.
+[Baseline](../.maturin/backtest-execution-audit-r58/aud-132/receipts/baseline2.xml)
+trượt 126 biến thể. Khi mở khóa 3 sau partial, quote bán được 5
+nhưng depth chỉ bán 2. Khi nhận 3 từ tài khoản khác, quote bán
+được 9, depth chỉ bán 6. Hàng đợi còn có thể dùng giao dịch xảy ra
+trước khi lượng tăng có hiệu lực. Probe phụ về phí lần đầu thiếu
+import. [Chạy lại](../.maturin/backtest-execution-audit-r58/aud-132/receipts/limits-native57.log)
+giữ phí đã khai báo kể cả khi yêu cầu bị từ chối.
+
+Q121 sửa `spot_liability_plan` để kiểm cả lô khóa hoặc chuyển vốn
+và phí trước khi thay đổi hold, đối chiếu đúng tài khoản theo claim.
+Khi tăng lượng bán, áp dụng lại quy tắc vào cuối hàng đợi theo lúc
+tiền khả dụng. OMA dựng tổng vốn, khoản đang chuyển và phí bằng
+số nguyên. Chỉ phần ghi có đổi chủ, hoàn trả chỉ khôi phục phần còn
+lại. Kiểm từ chối vượt claim, cấm rút, phí vượt tiền rảnh và funding
+trước hoặc sau chuyển. RI đối chiếu receipt trễ, batch, warm, cold.
+[Hướng dẫn sử dụng](../docs/upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers)
+giữ phí thực khai báo của hợp đồng hiện hành. Chuyển nội bộ cùng
+đồng tiền 1:1, chưa suy rộng sang chuyển đổi FX hoặc thời gian
+xác nhận mạng thực. OMA giữ riêng các điều kiện venue đó.
+
+[Nghiệm thu](../.maturin/backtest-execution-audit-r58/aud-132/review.json)
+đạt 314 mới, 15.164 hồi quy gồm 15.152 ID vòng 57 và 12 ca liên quan
+transfer, FX và receipt. Rust 1.264 và 12 ca riêng, Clippy, đối chứng
+native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-132/cleanup.json)
+tăng 709.484.544 byte trống và giữ 386 tệp. AUD-133 kiểm hai bản cài.
