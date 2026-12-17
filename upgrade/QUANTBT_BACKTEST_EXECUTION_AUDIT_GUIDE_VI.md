@@ -5785,3 +5785,31 @@ Clippy sạch, kiểm từ chối native 0.4.5 đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r62/aud-140/cleanup.json)
 giữ 393 tệp, tăng 686.276.608 byte trống và 1.001 inode. Lượt dựng
 chờ khoảng 10 phút 24 giây. Không đổi cấu hình máy.
+
+### AUD-141 · PASS_LOCAL_SCOPED · Bàn giao vòng 62
+
+Ứng viên `e619107044d87a22bae0d89b1e8e7fd7d1cf69be`, tree
+`d0de2a55b5bcc805eaf88f48669dbc44055c5be1`. Cài mới riêng từng
+vai trò từ hai wheel core 1.4.0 của AUD-133 vì nguồn core và
+pyproject giữ nguyên. Hai wheel cùng SHA-256 `e05122a7…`. Native
+0.4.6 local từ AUD-140 có ELF `c50d86a4…`. Xem
+[hash đầy đủ và kết quả](../.maturin/backtest-execution-audit-r62/aud-141/review.json).
+
+Cả wheel trực tiếp lẫn wheel dựng từ sdist đạt 7.001/7.001 ID
+trùng source. Trace hai vai trò khớp. Cả hai kiểm đúng đường dẫn
+import, 899 tệp package với source, 903 mục RECORD core và 5 mục
+native. Kiểm từ chối native 0.4.5 riêng ở cả hai. Catalog có 51
+method và 18 workload. [Trace thực](../.maturin/backtest-execution-audit-r62/aud-141/receipts/installed-records.json)
+có `backtest`, `event_driven` và `simulate`. Kết quả giới hạn
+ở bộ kiểm nêu trên, chưa xác nhận chính sách xếp hàng thực tế của
+sàn. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-141/cleanup.json)
+giữ 65 tệp, tăng 107.802.624 byte trống và 2.169 inode. Muốn chạy
+lại phải cài mới. CI, push và phát hành vẫn tạm dừng.
+
+**Đề xuất AUD-142–143, vòng 63.** Khi thay đổi quy tắc instrument
+và lịch phí cùng mốc, kiểm lệnh LIMIT đã khớp một phần, đang chờ
+amend/cancel và giao dịch có thời điểm nguồn sớm hơn lúc nhận.
+Q121 kiểm thứ tự, giá hợp lệ và FIFO. OMA kiểm reserve, phí và số
+lot còn khả thi. RI kiểm receipt và restore ở hai phía mốc đổi
+quy tắc. Exit yêu cầu oracle độc lập, hồi quy và hai bản cài cho
+đúng route chịu ảnh hưởng. Chờ Bobby duyệt.

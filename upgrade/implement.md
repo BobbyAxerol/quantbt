@@ -94285,3 +94285,13 @@ biến thể lệch trên ELF AUD-136. ELF mới `c50d86a4` đạt 498/498,
 cũ. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-140/cleanup.json)
 tăng 686.276.608 byte trống. Giữ giới hạn FIFO mô phỏng và chờ
 AUD-141 cài hai vai trò.
+
+**AUD-141 · PASS_LOCAL_SCOPED.**
+[Biên nhận installed](../.maturin/backtest-execution-audit-r62/aud-141/review.json)
+trên `e619107`, tree `d0de2a55`. Hai wheel core AUD-133 cài mới
+cùng ELF AUD-140 đạt 7.001 ID mỗi vai trò, cùng trace, 899 tệp
+khớp source, RECORD và từ chối native 0.4.5 đều đạt. Ba method có
+lượt gọi thực. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-141/cleanup.json)
+tăng 107.802.624 byte trống. CI và phát hành vẫn dừng.
+[Đề xuất vòng 63](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-141--pass_local_scoped--bàn-giao-vòng-62)
+kiểm quy tắc instrument và lịch phí đổi cùng mốc. Chờ duyệt.
