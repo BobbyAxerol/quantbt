@@ -94295,3 +94295,22 @@ lượt gọi thực. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-141
 tăng 107.802.624 byte trống. CI và phát hành vẫn dừng.
 [Đề xuất vòng 63](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-141--pass_local_scoped--bàn-giao-vòng-62)
 kiểm quy tắc instrument và lịch phí đổi cùng mốc. Chờ duyệt.
+
+### AUD-142–143 · Vòng 63 · Chuyển quy tắc và phí cùng mốc
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-142143--vòng-63--chuyển-quy-tắc-và-phí-cùng-mốc)
+từ `c3d027f`. [Overlap](../.maturin/backtest-execution-audit-r63/aud-142/receipts/overlap.txt)
+Q121, OMA và RI đã hội tụ cùng NEXT. MAC chỉ có tài liệu riêng.
+Q121 kiểm lệnh và depth, OMA kiểm tiền, RI kiểm receipt và restore.
+Ghim hai vai trò installed, cleanup 8/2 GiB. Vận hành hai slot tách
+khỏi hợp đồng engine. Không push, CI hay phát hành.
+
+**AUD-142 · PASS_LOCAL_SCOPED.**
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-142--pass_local_scoped--nguồn-depth-trước-khi-đổi-quy-tắc-giá).
+Sửa quyền dùng depth quan sát trước khi đổi tick hoặc biên giá.
+100/390 biến thể sai trên ELF cũ. Đã sửa thêm hai kỳ vọng trong
+test. ELF `07fb3eef` đạt 684 ca mới, 7.804 hồi quy và 1.276 Rust.
+Bốn checkpoint an toàn đọc lại, hai checkpoint sai bị chặn.
+[Cleanup](../.maturin/backtest-execution-audit-r63/aud-142/cleanup.json)
+tăng 686.804.992 byte trống. Bộ dựng dùng slot tạm systemd được
+Bobby duyệt, 2 CPU và 4/6 GiB. Hồi quy qua primus-build lane check.

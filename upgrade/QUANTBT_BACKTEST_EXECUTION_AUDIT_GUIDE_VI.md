@@ -5813,3 +5813,46 @@ Q121 kiểm thứ tự, giá hợp lệ và FIFO. OMA kiểm reserve, phí và s
 lot còn khả thi. RI kiểm receipt và restore ở hai phía mốc đổi
 quy tắc. Exit yêu cầu oracle độc lập, hồi quy và hai bản cài cho
 đúng route chịu ảnh hưởng. Chờ Bobby duyệt.
+
+### AUD-142–143 · Vòng 63 · Chuyển quy tắc và phí cùng mốc
+
+Bobby duyệt từ `c3d027f`. AUD-142 dùng depth spot, LIMIT đã khớp
+một phần, thay đổi tick hoặc alias đúng lúc phí đổi, amend/cancel
+đang chờ, ảnh reset và giao dịch có thời điểm nguồn sớm. Q121 kiểm
+cancel-all, FIFO, giá và epoch. OMA dựng lại phí, cash và reserve.
+RI kiểm clock, ACK và restore. Exit cần kiểm trước, tại và sau mốc
+bằng oracle độc lập, sửa lỗi tái hiện, hồi quy các route ảnh hưởng.
+AUD-143 kiểm hai vai trò installed cùng artifact và các ID mới.
+Tái dùng artifact đúng hash khi không đổi nguồn, kiểm Rust nếu đổi.
+Đĩa 8/2 GiB, dự phòng 5 GiB và 100.000 inode. Dọn riêng scratch đã
+kiểm kê. Tải nặng qua primus-build. CI và phát hành vẫn dừng.
+
+### AUD-142 · PASS_LOCAL_SCOPED · Nguồn depth trước khi đổi quy tắc giá
+
+Trên ELF AUD-140, [100/390 biến thể sai](../.maturin/backtest-execution-audit-r63/aud-142/receipts/before.xml).
+Tick hoặc biên giá đổi ở t7, exchange biết lúc t8. Snapshot epoch 2
+quan sát t6 đến t9 vẫn cấp thanh khoản trên lưới mới. FOK khớp sai
+1 @105, cash 391 và NAV 591. Khi loại nguồn cũ chỉ còn fill t5,
+cash 497 và NAV 597. Maker cũng có thể dùng sai hàng đợi. Cùng
+ảnh có nguồn t7 hợp lệ vẫn cho phép khớp sau khi nhận.
+
+Q121 kiểm thời điểm nguồn của snapshot, absolute và delta trước
+khi dùng depth đã áp dụng, cả khi chưa có sổ cũ. Giữ thứ tự nguồn
+và vô hiệu hóa depth cùng hàng đợi của mã khi nguồn thuộc quy tắc
+giá cũ. Chỉ reset hợp lệ ở epoch cao hơn mới khôi phục. Alias giữ
+mốc đổi giá gần nhất. Lặp đúng sequence không cấp lại quyền. OMA
+kiểm reserve, phí, cash và NAV. RI kiểm receipt, append và checkpoint.
+Không đổi ABI, dữ liệu đã ghi hay BAR1M. Xem
+[quy tắc và cách khôi phục](../docs/upgrades/q121-09/queue_latency_limits.md#a-new-epoch-is-not-enough-when-the-tick-or-price-band-changes).
+
+[684 ca mới](../tests/q12116/test_definition_fee_collision.py)
+đạt trên ELF `07fb3eef`. Lượt đầu sau sửa còn 65 lỗi trong kỳ vọng
+của test. Phản hồi hủy đến sớm nhất t12 với latency 4 kể từ t8.
+Ví base chưa từng phát sinh không có dòng trong sổ thưa. Đã sửa
+hai kỳ vọng, giữ log và chạy lại trọn bộ. [Biên nhận](../.maturin/backtest-execution-audit-r63/aud-142/review.json)
+đạt 8.488 ID thuộc 43 module gồm toàn bộ 7.001 ID vòng 62 và 803
+hồi quy bổ sung. Sáu checkpoint cũ cho bốn lần tiếp tục an toàn
+và hai từ chối đúng do depth sai hoặc đã khớp sai. Dựng lại từ
+prefix hợp lệ cho hai ca đó. Rust đạt 1.264 cùng 12 ca kiểm soát
+riêng, Clippy và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r63/aud-142/cleanup.json)
+giữ 388 tệp, tăng 686.804.992 byte trống và 994 inode.

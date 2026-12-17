@@ -65,7 +65,16 @@ impl CarrySessionV1 {
             .liquidity
             .clone()
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
-        let applied = book.apply_observed(row, event.economic_at, event.available_at)?;
+        let mut applied = book.apply_observed(row, event.economic_at, event.available_at)?;
+        if applied == LiquidityApplyV1::Applied
+            && state.depth_predates_rules(row, event.economic_at)
+        {
+            // Retain the source sequence, but never offer its displayed
+            // quantity under a different price regime. Recovery needs
+            // another explicit reset in a higher epoch.
+            book.invalidate_symbol_at(row.symbol, event.available_at)?;
+            applied = LiquidityApplyV1::Gap;
+        }
         if applied == LiquidityApplyV1::Applied {
             DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol])
                 .validate_source(row)?;

@@ -509,3 +509,23 @@ Queue eligibility alone creates no new hold, client report or fill.
 Actual execution still checks the wallet, including base fees on a
 reduce-only spot sale. These are modeled queue rules. See the
 [schedule and restore tests](../../../tests/q12116/test_fee_schedule_maker_clock.py).
+
+### A new epoch is not enough when the tick or price band changes
+
+In native depth replay, use both the source time and the time the
+exchange model learns the new rules. For example, a tick change
+effective at 7 and known at 8 cancels the working leaves at 8. A
+reset observed at 6 but delivered at 9 cannot establish executable
+depth, even if every price fits both grids and the epoch increased.
+A snapshot observed at 7 can establish it when received at 9 if the
+normal reset, sequence, age and price checks pass.
+
+A pre-change snapshot, absolute update or delta that would publish
+depth under the new rules instead invalidates executable depth for
+that symbol. Keep the historical observation for audit. Recover with
+a valid higher-epoch reset. A replay of an already processed sequence
+cannot refresh the book. An alias alone does not move the price
+cutoff. The fee schedule still has its own effective and availability
+times. Rebuild an older checkpoint from a safe prefix if it exposes
+a book or fills authorized by stale depth. See the
+[collision tests](../../../tests/q12116/test_definition_fee_collision.py).
