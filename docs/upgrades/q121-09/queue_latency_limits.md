@@ -465,3 +465,27 @@ slot for such a remainder without spending any trade volume on it.
 If an earlier run already canceled that bid on the next trade, replay
 from before the cancellation to reconstruct subsequent decisions.
 See the [spot bid transfer and revision tests](../../../tests/q12116/test_spot_bid_transfer_revisions.py).
+
+### Re-entering after a fee change on a different symbol
+
+Check the committed fee volume for the account and quote currency
+when a resting spot bid is too small for another lot. For example,
+a budget of 204 buys one lot at 100 for 103 including the minimum
+fee. The remaining 101 cannot buy another lot until the fee falls.
+A fill for 101 on a second symbol brings the combined turnover to
+201. If that changes the minimum fee to one, the remaining budget
+can buy a lot at 100. A failed FOK contributes no turnover.
+
+The newly eligible bid joins behind existing orders and displayed
+size. A print qualified before the new slot cannot spend it. A late
+print must also satisfy the source time cutoff. Check the actual
+reservation separately. A change in executable size alone does not
+lock the newly affordable amount. A transfer or another order can
+still use free funds. The fill must pass a fresh cash check and a
+rejection leaves the unused volume for the next eligible maker.
+
+For a pending edit, use the cumulative budget and the fee in force
+at the edit's effective time. A rejected increase leaves the earlier
+revision in force if the order is still working. A cancel receipt
+after full execution cannot undo the fill. See the
+[cross-symbol tests](../../../tests/q12116/test_cross_symbol_bid_reentry.py).

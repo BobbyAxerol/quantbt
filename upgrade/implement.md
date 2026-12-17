@@ -94237,3 +94237,22 @@ tăng 107.704.320 byte trống. Chưa chứng nhận queue sàn thật.
 [Đề xuất vòng 61](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-137--pass_local_scoped--bàn-giao-vòng-60)
 kiểm bậc phí đổi khi lệnh còn phần dư chưa đủ một lot và đang
 chờ sửa hoặc hủy. Chờ duyệt. CI, push và phát hành vẫn dừng.
+
+### AUD-138–139 · Vòng 61 · Phần dư trở lại hàng đợi khi đổi bậc phí
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-138139--vòng-61--phần-dư-trở-lại-hàng-đợi-khi-đổi-bậc-phí)
+từ `ff60b35`. [Overlap](../.maturin/backtest-execution-audit-r61/aud-138/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn bàn giao tài liệu.
+Q121 kiểm FIFO, fill và hiệu lực sửa hoặc hủy. OMA kiểm tiền giữ
+và chuyển khi mã khác đổi phí, RI kiểm clock và restore. Exit gồm
+oracle mới, sửa lỗi, hồi quy, hai bản cài và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+**AUD-138 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r61/aud-138/review.json)
+đạt 632 ca mới và 4.492 hồi quy, tám đối chứng âm và rollback 0.4.5.
+Q121 xác minh tái nhập cuối hàng khi phí giảm, OMA xác minh biên
+509/510 và từ chối không tiêu hao lượt, RI kiểm receipt và restore.
+Không thấy sai lệch runtime mới. Giữ `c9a65e1` và ELF AUD-136.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-138--pass_local_scoped--phí-fifo-và-tiền-khả-dụng)
+và [cleanup](../.maturin/backtest-execution-audit-r61/aud-138/cleanup.json)
+tăng 46.952.448 byte trống. AUD-139 kiểm hai vai trò core.

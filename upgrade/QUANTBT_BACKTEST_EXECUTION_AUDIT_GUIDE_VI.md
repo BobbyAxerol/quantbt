@@ -5657,3 +5657,55 @@ chưa có hiệu lực. Q121 kiểm thứ tự quay lại hàng đợi và giao 
 Exit cần chứng minh khớp đúng thứ tự, không dùng lại volume trước
 khi đủ điều kiện, không chi trùng, không thu phí cho lệnh từ chối
 và khớp sổ sau khôi phục. Chờ Bobby duyệt.
+
+### AUD-138–139 · Vòng 61 · Phần dư trở lại hàng đợi khi đổi bậc phí
+
+Bobby duyệt từ AUD-137 `ff60b35`. Theo [quy tắc FIFO](../docs/upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers)
+và [phần dư không có reserve](../docs/upgrades/q121-16-4/STAGE3_DUST_NATIVE_REPORT.md),
+AUD-138 kiểm lệnh mua spot vừa khớp một phần. Một mã khác cùng ví
+đổi bậc phí khi amend hoặc cancel đang chờ. Q121 kiểm cấp lại lượt,
+giao dịch đến muộn và thứ tự hiệu lực. OMA tính riêng từng khoản giữ,
+chuyển, phí, vị thế và NAV. RI so ACK, replay liên tục và khôi phục.
+Exit cần bảo toàn tiền và volume, chỉ ghi phí theo fill, chặn dùng
+lại giao dịch cũ, giữ lệnh cũ khi từ chối sửa. Sửa lỗi tái hiện rồi
+kiểm hồi quy chịu ảnh hưởng và Rust nếu đổi native. AUD-139 cài mới
+hai vai trò trên cùng ELF, so ID, trace, RECORD và đối chứng 0.4.5.
+Tái dùng artifact khớp nguồn và hash. Mỗi pha một primus-build,
+3 CPU, RAM 8 GiB, đĩa 8/2 GiB, dự phòng 5 GiB và 100.000 inode.
+Chỉ dọn scratch pha sau xác minh tệp mở và hash. CI và phát hành dừng.
+
+#### AUD-138 · PASS_LOCAL_SCOPED · Phí, FIFO và tiền khả dụng
+
+[632 ca mới](../tests/q12116/test_cross_symbol_bid_reentry.py) trên
+hai mã spot cùng ví quote, gồm 150 ca ngưỡng doanh số và FOK, 120 ca
+giao dịch muộn, 200 ca chuyển đi, 75 ca ghi có, 15 ca tranh lượt và
+72 ca sửa hoặc hủy hai phía mốc đổi phí khi không có lệnh cùng giá.
+Đối chiếu batch, stream và cold restore, gồm cả trước và sau ACK.
+
+Lệnh 10 mua một lot giá 100, phí 3, còn 101 trên tổng 204. Tại t8,
+mã thứ hai khớp 101 đưa doanh số lên 201, giảm phí tối thiểu còn 1.
+FOK thất bại không tăng doanh số. Q121 xác nhận lệnh 10 tái nhập
+sau lệnh 11 và lượng hiển thị. Giao dịch t7 đến t9 không thể khớp
+lệnh 10 vừa tái nhập t8. Giao dịch đã được xét tại t8 không được
+dùng lại sau lần khớp đổi phí cùng mốc. RI kiểm hiệu lực sửa t10
+và receipt t14, kể cả khi khớp xong trước khi sửa hoặc hủy.
+
+OMA kiểm hold từng lệnh, cả hai ví, phí, doanh số, base và NAV.
+Khi lệnh 14 đã giữ 101, vốn đầu 509 chỉ để lại 100 cho lệnh 10
+sau khớp lệnh 11. Engine từ chối lệnh 10 và cấp lượt cho lệnh 14.
+Vốn 510 cho phép lệnh 10 khớp, giữ nguyên 101 của lệnh 14.
+[Hướng dẫn](../docs/upgrades/q121-09/queue_latency_limits.md#re-entering-after-a-fee-change-on-a-different-symbol)
+phân biệt đủ điều kiện vào hàng đợi với đã giữ tiền.
+[Tám đối chứng âm](../.maturin/backtest-execution-audit-r61/aud-138/receipts/negative-native60.log)
+phát hiện cả trường hợp tráo phí dù tổng không đổi.
+
+[Source](../.maturin/backtest-execution-audit-r61/aud-138/review.json)
+đạt 5.124/5.124 trên 32 module, gồm 632 mới, 4.429 ID AUD-136 và
+63 ID sibling fee AUD-132. Lần so lịch sử đầu đọc cả ca rollback bị
+skip ngoài module AUD-132. Đã so đúng 63 ID cần kế thừa, chạy lại
+toàn bộ roster hiện tại không skip và kiểm từ chối 0.4.5 riêng.
+Không tái hiện lỗi runtime trong phạm vi này. Giữ `c9a65e1`, hash
+Rust khớp AUD-136, không dựng lại native. OMA giữ giới hạn mô phỏng
+FIFO và phí khai báo, chưa dùng kết quả để suy ra queue thật.
+[Cleanup](../.maturin/backtest-execution-audit-r61/aud-138/cleanup.json)
+tăng 46.952.448 byte trống, giữ 56 tệp.
