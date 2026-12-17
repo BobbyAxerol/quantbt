@@ -470,6 +470,10 @@ Reconcile opposing transfers by request ID before aggregating wallets.
 See [working orders during locks and transfers](upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers)
 and [same-time credits and retries](upgrades/q121-09/queue_latency_limits.md#opposing-transfers-and-retries).
 
+For a spot bid with a fee-inclusive quote budget, positive working
+demand can buy zero lots after a partial fill. Check the actual hold
+before reusing cash. See [how to amend or cancel that remainder](upgrades/q121-09/queue_latency_limits.md#fee-inclusive-spot-bids-after-partial-fills).
+
 ### Optional BAR1M execution for higher-timeframe signals
 
 Use `event_driven(input_mode="strategy", backend="rust", profile="audit",

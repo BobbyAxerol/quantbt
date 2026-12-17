@@ -94206,3 +94206,24 @@ giữ giới hạn AUD-134. [Cleanup](../.maturin/backtest-execution-audit-r59/a
 tăng 107.352.064 byte trống. Đề xuất vòng 60 kiểm chuyển tiền, amend
 và cancel trên lệnh mua spot đã khớp một phần. Chờ duyệt. CI, push
 và phát hành dừng.
+
+### AUD-136–137 · Vòng 60 · Lệnh mua dùng chung ví sau partial fill
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-136137--vòng-60--lệnh-mua-dùng-chung-ví-sau-partial-fill)
+từ `95cf6f2`. [Overlap](../.maturin/backtest-execution-audit-r60/aud-136/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm thứ tự amend, cancel và fill, OMA kiểm phí và hold khi
+chuyển tiền, RI kiểm ACK muộn và restore. Exit gồm oracle mới,
+sửa sai lệch, hồi quy, hai bản cài, cleanup 8/2 GiB. CI, push và
+phát hành vẫn dừng.
+
+**AUD-136 PASS_LOCAL_SCOPED.** [Source và oracle](../.maturin/backtest-execution-audit-r60/aud-136/review.json)
+từ `95cf6f2`. Q121 sửa depth tự hủy budget còn 99 sau partial fill,
+giữ quyền amend và cancel, trả volume cho lệnh sau. OMA kiểm cash
+và reserve, RI kiểm ACK và ba checkpoint native cũ. 23 lỗi cùng
+nguyên nhân trên 154 ca, sau sửa đạt 154/154. Toàn bộ 634 mới và
+3.795 hồi quy đạt, Rust 1.264 + 12, Clippy và bảy đối chứng âm đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r60/aud-136/cleanup.json)
+tăng 685.535.232 byte trống. Cần replay trước hủy nếu đã ghi sai.
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-136--pass_local_scoped--phần-dư-sau-khi-tách-fill).
+AUD-137 kiểm hai bản cài.

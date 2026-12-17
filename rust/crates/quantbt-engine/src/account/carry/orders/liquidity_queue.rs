@@ -291,7 +291,11 @@ impl CarrySessionV1 {
             let base_capacity = self
                 .spot_order_reduction_capacity(order, None)?
                 .map(|(_, count)| count);
-            if base_capacity.is_some() || inclusive && !state.fee_rules.is_empty() {
+            // Per-fill rounding can reduce the next affordable bid even
+            // with a fixed fee rate and unchanged wallet capacity.
+            if base_capacity.is_some()
+                || inclusive && (order.place.side == 1 || !state.fee_rules.is_empty())
+            {
                 before.push(MakerBacking {
                     handle,
                     base_capacity,
@@ -460,7 +464,7 @@ impl CarrySessionV1 {
             let deferred = self.deferred_spot_maker(order, holds)?;
             // Even a net-zero posting consumed a slot in this cursor.
             if deferred
-                || input.base_capacity.is_some() && order.actual_fill_lots != input.filled_lots
+                || order.actual_fill_lots != input.filled_lots
                 || self.maker_volume(order)? != input.volume
                 || self
                     .spot_order_reduction_capacity(order, None)?
@@ -550,11 +554,25 @@ impl CarrySessionV1 {
                             // genuinely unused volume to the next maker.
                             limits.insert(grant.order_id, cap);
                         } else if cap == 0 {
-                            self.terminate_order(
-                                event,
-                                order.place.order_id,
-                                "NO_TRADABLE_REMAINDER",
-                            )?;
+                            // A checkpoint from before the queue refresh can
+                            // still have a slot for fee-inclusive quote dust.
+                            // Drop only that slot and retry the same print.
+                            let quote_dust = order.place.side == 1
+                                && !order.place.reduce_only
+                                && matches!(order.quote_budget, Some(budget) if budget.mode == OrderQuoteBudgetModeV1::FeeInclusive)
+                                && self.demand_lots(
+                                    &order,
+                                    grant.price_ticks,
+                                    OrderLiquidityRoleV1::Maker,
+                                    i64::MAX,
+                                )? == 0;
+                            if !quote_dust {
+                                self.terminate_order(
+                                    event,
+                                    order.place.order_id,
+                                    "NO_TRADABLE_REMAINDER",
+                                )?;
+                            }
                             queue.cancel(grant.order_id, event.available_at)?;
                         } else {
                             // Stage the smaller eligible own remainder before

@@ -5576,3 +5576,56 @@ giá trị đã khớp, phí và số tiền còn chi được, RI kiểm ACK đ
 và restore. Exit cần chứng minh không dùng lại tiền còn bị giữ,
 không mất lệnh cũ khi amend bị từ chối và không ghi trùng sau restore.
 Chờ Bobby duyệt.
+
+### AUD-136–137 · Vòng 60 · Lệnh mua dùng chung ví sau partial fill
+
+Bobby duyệt từ AUD-135 `95cf6f2`. Theo [quy tắc hàng đợi](../docs/upgrades/q121-09/queue_latency_limits.md#opposing-transfers-and-retries)
+và [quyền chi](../docs/upgrades/q121-04/financial_operation_spec.md#transfers-and-corrections),
+AUD-136 kiểm native orders, spot, ví quote dùng chung, partial fill,
+amend tăng giảm, từ chối, hủy và giao dịch cùng mốc, chuyển đi, ghi có,
+phí và feedback muộn. Q121 kiểm thứ tự và revision, OMA dựng số tiền
+còn dùng được và hold theo từng lệnh, RI kiểm receipt và restore.
+Exit cần chặn chi trùng, giữ lệnh cũ sau từ chối, khớp đúng thứ tự và
+không lặp bút toán. Sửa lỗi tái hiện, kiểm hồi quy chịu ảnh hưởng,
+Rust nếu đổi native. AUD-137 kiểm cài mới hai vai trò cùng ELF, trace,
+RECORD và đối chứng 0.4.5. Kế thừa artifact khi nguồn và hash khớp.
+Mỗi pha một primus-build, 3 CPU, RAM 8 GiB, đĩa 8/2 GiB, giữ 5 GiB
+và 100.000 inode. Chỉ dọn scratch pha đã kiểm kê sau xác minh hash và
+tệp mở. CI, push và phát hành dừng.
+
+#### AUD-136 · PASS_LOCAL_SCOPED · Phần dư sau khi tách fill
+
+[Lỗi tái hiện](../.maturin/backtest-execution-audit-r60/aud-136/receipts/before.log)
+trên native AUD-132 với 23/154 ca thất bại, cùng một nguyên nhân.
+Lệnh 10 mua hai lot giá 99, phí 1. Sau amend tổng 398 gồm phí còn
+199. Tại t10 khớp một lot tốn 100, còn 99 chưa mua được một lot.
+Depth giữ thừa một lot trong hàng đợi. Tại t12 engine tự hủy lệnh 10
+làm lệnh sửa hoặc hủy ở t15 gặp `ORDER_NOT_WORKING`. Quote giữ đúng
+phần dư. Lần chạy thăm dò đầu còn một [lỗi fixture](../.maturin/backtest-execution-audit-r60/aud-136/receipts/first.log)
+do cắt batch trước ACK đã khai báo. Dùng stream để đọc trạng thái
+trước ACK, giữ nguyên kiểm tra horizon của batch.
+
+[Q121](../rust/crates/quantbt-engine/src/account/carry/orders/liquidity_queue.rs)
+tính lại số lot có thể khớp sau fill dù phí cố định. Khi gặp slot cũ
+không còn đủ ngân sách mua một lot, gỡ slot, giữ demand và xét lại
+cùng giao dịch cho lệnh kế tiếp. Không đổi schema hay ABI. Cả
+[ba checkpoint t10 từ ELF cũ](../.maturin/backtest-execution-audit-r60/aud-136/receipts/resume-native60.log)
+khớp replay mới. Lệnh 11 nhận đủ hai lot t12. Tăng tổng lên 399 cho
+phép mua thêm một lot t17, hủy giữ cash 100, tăng lên 498 bị từ chối
+và giữ demand 99. Nếu checkpoint đã ghi hủy sai, cần chạy lại từ
+trước lúc hủy. [Hợp đồng](../docs/upgrades/q121-09/queue_latency_limits.md#fee-inclusive-spot-bids-after-partial-fills).
+
+[634 ca mới](../tests/q12116/test_spot_bid_transfer_revisions.py)
+kiểm FIFO, ngân sách quote và lot, chuyển tiền cạnh thời điểm hiệu lực,
+revision bị từ chối, ACK muộn, batch, warm và cold restore. OMA tính
+riêng số lot, phí, cash hai ví, tiền đang chuyển, từng hold và NAV.
+RI đối chiếu receipt và thời điểm. [Bảy đối chứng âm](../.maturin/backtest-execution-audit-r60/aud-136/receipts/negative-native60.log)
+phát hiện cả tráo hold và phân sai phí khi tổng vẫn khớp.
+
+[Source](../.maturin/backtest-execution-audit-r60/aud-136/review.json)
+đạt 154/154 ca đối chứng sau sửa và 4.429/4.429 trong 30 module,
+gồm 634 mới và 3.795 hồi quy. Rust đạt 1.264 ca lib và 12 ca control
+chạy riêng, Clippy đạt, đối chứng từ chối native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r60/aud-136/cleanup.json)
+tăng 685.535.232 byte trống, giữ 411 tệp. Chỉ áp dụng cho hợp đồng
+spot và phí mô phỏng đã kiểm. Chưa suy ra vị trí hàng đợi thật của sàn.

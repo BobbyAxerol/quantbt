@@ -441,3 +441,27 @@ A checkpoint with fills already committed preserves those fills.
 See the [two-wallet tests](../../../tests/q12116/test_hedge_pool_queue_resync.py).
 The [spot bid cases](../../../tests/liquidity_q12109/test_queue_trade_cutoff.py)
 also cover a delayed sell that can reach only the older of two bids.
+
+### Fee-inclusive spot bids after partial fills
+
+In the native spot depth model a resting bid can have positive working
+quote demand and zero executable lots. Size the queue from the remaining
+budget after each fill, including the fee charged on that fill. A later
+trade skips an order that cannot afford a lot and can reach the next bid.
+No cash is held for an untradeable remainder. The owner can still cancel
+or amend it.
+
+For example, two lots at 99 cost 199 including a minimum fee of one.
+Amending the total budget to 398 leaves 199. That buys two lots in one
+fill. If the next trade instead supplies one lot, it costs 100, leaving
+99. An increase to 399 can fund one more lot if 100 is free when the
+amendment takes effect. An increase to 498 needs 199 and fails with
+only 100 free. The old 99 remains editable after rejection. A pending
+transfer can change the outcome. Check free funds at the effective
+clock and expose the decision to the strategy only at receipt.
+
+When restoring older checkpoints, the matcher discards a stale queue
+slot for such a remainder without spending any trade volume on it.
+If an earlier run already canceled that bid on the next trade, replay
+from before the cancellation to reconstruct subsequent decisions.
+See the [spot bid transfer and revision tests](../../../tests/q12116/test_spot_bid_transfer_revisions.py).
