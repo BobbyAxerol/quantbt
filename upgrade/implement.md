@@ -94256,3 +94256,13 @@ Không thấy sai lệch runtime mới. Giữ `c9a65e1` và ELF AUD-136.
 [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-138--pass_local_scoped--phí-fifo-và-tiền-khả-dụng)
 và [cleanup](../.maturin/backtest-execution-audit-r61/aud-138/cleanup.json)
 tăng 46.952.448 byte trống. AUD-139 kiểm hai vai trò core.
+
+**AUD-139 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r61/aud-139/review.json)
+trên `65754f2`. Hai vai trò core AUD-133 cùng ELF AUD-136 đạt
+5.124/5.124 mỗi bản, cùng ID, trace và RECORD. Ba phương thức
+có lượt gọi thực. Giữ phạm vi FIFO và phí mô phỏng.
+[Cleanup](../.maturin/backtest-execution-audit-r61/aud-139/cleanup.json)
+tăng 107.704.320 byte trống. Tiếp tục báo Bobby nếu chờ slot
+`primus-build` quá 5 phút. CI, push và phát hành vẫn dừng.
+[Đề xuất vòng 62](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-139--pass_local_scoped--bàn-giao-vòng-61)
+kiểm thay đổi lịch phí khi doanh số không đổi, chờ duyệt.

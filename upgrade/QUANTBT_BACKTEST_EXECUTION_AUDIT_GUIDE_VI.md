@@ -5709,3 +5709,31 @@ Rust khớp AUD-136, không dựng lại native. OMA giữ giới hạn mô ph�
 FIFO và phí khai báo, chưa dùng kết quả để suy ra queue thật.
 [Cleanup](../.maturin/backtest-execution-audit-r61/aud-138/cleanup.json)
 tăng 46.952.448 byte trống, giữ 56 tệp.
+
+#### AUD-139 · PASS_LOCAL_SCOPED · Bàn giao vòng 61
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r61/aud-139/review.json)
+trên `65754f27f834f591d296eca5f61d82a727a1520b`, tree
+`e289570f8d959564a2232938dc2a67a79711810a`. Tái dùng hai wheel core
+1.4.0 AUD-133 trực tiếp và dựng từ sdist, cùng native 0.4.6 AUD-136.
+Cài mới offline trên CPython 3.12. Hai wheel trùng byte, cùng ELF
+`b61d61b2b9bf38699e8384a022eb58747568a3c887f4136a446c06ad8cb9a08f`.
+Mỗi bản đạt 5.124/5.124, cùng ID với source và cùng trace gọi phương
+thức. Đối chứng từ chối native 0.4.5 đạt riêng mỗi bản.
+[RECORD](../.maturin/backtest-execution-audit-r61/aud-139/receipts/installed-records.json)
+khớp 903 mục core, 5 mục native và 899 tệp package khớp source.
+Thực gọi 3/51 phương thức gồm `backtest`, `event_driven` và `simulate`.
+Giữ giới hạn AUD-138. [Cleanup](../.maturin/backtest-execution-audit-r61/aud-139/cleanup.json)
+tăng 107.704.320 byte trống, giữ 65 tệp. Cần cài lại trước khi chạy
+lại. CI, push và phát hành vẫn dừng.
+
+Theo yêu cầu của Bobby, báo khi phải chờ slot build lâu. Dùng mốc
+5 phút cho các vòng tiếp theo, tách thời gian đợi khỏi thời gian chạy.
+Giữ `primus-build` cho mọi job nặng và không ngắt tác vụ khác.
+
+**Đề xuất AUD-140–141, vòng 62.** Kiểm lịch phí đổi theo thời điểm
+hiệu lực và thời điểm nhận, khi chưa có thêm giao dịch tăng doanh số.
+Q121 kiểm lệnh đang chờ và khả năng khớp trước và sau đổi lịch. OMA
+kiểm phí, tiền giữ và khả năng thực chi. RI kiểm cutoff, ACK và restore.
+Exit gồm đổi lịch sớm hoặc muộn, không áp hồi tố, không bỏ sót lượt
+đã đủ điều kiện và khớp sổ qua từng checkpoint. Chờ Bobby duyệt.
