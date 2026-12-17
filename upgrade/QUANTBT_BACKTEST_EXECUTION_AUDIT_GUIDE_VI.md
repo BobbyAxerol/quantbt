@@ -5503,3 +5503,50 @@ OMA dựng lại số dư từng ví, phí và phần còn lại theo từng mã
 RI kiểm receipt trễ và restore giữa từng bước. Exit cần chứng minh
 không hoàn nhầm khoản, không chi trùng và không đổi thứ tự hàng đợi
 của tài khoản không liên quan. Chờ Bobby duyệt.
+
+### AUD-134–135 · Vòng 59 · Nhiều khoản chuyển hai chiều
+
+Bobby duyệt từ AUD-133 `84113ef`. Giữ [quyền sở hữu](../docs/upgrades/q121-04/financial_operation_spec.md#transfers-and-corrections)
+và [quy tắc hàng đợi](../docs/upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers).
+AUD-134 kiểm nhiều mã chuyển cùng đồng tiền A ↔ B, ghi có một phần,
+hoàn trả, giao dịch cùng mốc và đến muộn, tranh thanh khoản, lặp sự
+kiện và restore. Q121 kiểm thứ tự và quyền chi, OMA dựng lại từng ví
+và từng khoản đang chuyển bằng số nguyên, RI so batch, warm và cold.
+Exit cần giữ tổng vốn sau phí, chặn chi trùng, hoàn sai và khớp ngược,
+giữ thứ tự tài khoản ngoài giao dịch. Sửa lỗi tái hiện trong phạm vi.
+AUD-135 đối chiếu các ca mới và hồi quy chịu ảnh hưởng trên hai bản cài
+cùng ELF, kiểm RECORD và nguồn import. Tái sử dụng artifact khi đầu vào
+và hash giữ nguyên. Mỗi pha một primus-build, 3 CPU, RAM 8 GiB,
+đĩa 8/2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn scratch đã kiểm kê
+sau khi xác minh tệp mở và hash. Giữ dừng CI, push và phát hành.
+
+#### AUD-134 · PASS_LOCAL_SCOPED · Chuyển hai chiều và tranh thanh khoản
+
+Từ `84113ef`, [216 ca mới](../tests/q12116/test_opposing_spot_transfers.py)
+trên `event_driven` orders, Rust, native_currency_v1, audit, ModelProposal.
+Q121 kiểm ba maker trên một mã, cùng giá 101. A và B có tám đơn vị
+mỗi ví, chuyển chờ bốn và ba, C có ba. Khi mỗi ví nhận hai đơn vị
+ngay trước giao dịch, C khớp ba và ví vào lại hàng đợi trước khớp ba.
+Nếu ghi có đúng timestamp của giao dịch đã quan sát, chỉ C khớp ba.
+Lệnh đã hủy phần dư lúc 7 không hồi sinh khi có tiền lúc 8 dù đến 11
+client mới biết. Giữ phân biệt quote và depth theo
+[hướng dẫn](../docs/upgrades/q121-09/queue_latency_limits.md#opposing-transfers-and-retries).
+
+OMA kiểm đủ 24 hoán vị bốn khoản ghi có và hoàn trên ba mốc restore,
+dựng lại số dư, phí và mã chuyển, cả khi ba khoản cùng đồng tiền đang
+chờ. RI kiểm trật tự nguồn và nguyên nhân, receipt đảo thứ tự, warm,
+cold và gửi lại. [36 lỗi phép kiểm ban đầu](../.maturin/backtest-execution-audit-r59/aud-134/receipts/baseline.xml)
+do áp bộ đếm batch lên stream. [Đối chứng](../.maturin/backtest-execution-audit-r59/aud-134/receipts/retry-metrics.log)
+cho thấy stream trả None. Đã kiểm riêng `duplicate_operations` của
+batch và `duplicate_inputs` mới trên từng append, so số bút toán,
+phí và fill với bản không gửi lại. [Bảy sai lệch cài vào kết quả](../.maturin/backtest-execution-audit-r59/aud-134/receipts/negative-sanity.log)
+đều bị oracle phát hiện, gồm sai bên chịu phí và mất lượt dù NAV đúng.
+
+[Nghiệm thu source](../.maturin/backtest-execution-audit-r59/aud-134/review.json)
+đạt 5.188/5.188 trên 36 module. Hồi quy gồm 4.971 ID AUD-132 và một
+đối chứng MAC P12 FillReplay. Không chạy lại 10.507 ca ngoài phạm vi.
+Đối chứng native 0.4.5 riêng đạt. Chưa tái hiện lỗi runtime mới.
+Giữ runtime `0402291`, cùng mã nguồn Rust, không đổi ABI. Chỉ áp
+dụng cho chuyển nội bộ cùng đồng tiền 1:1. Thời gian xác nhận thật và
+FX tiếp tục theo profile OMA. [Cleanup](../.maturin/backtest-execution-audit-r59/aud-134/cleanup.json)
+tăng 46.968.832 byte trống, giữ 62 tệp. AUD-135 kiểm hai bản cài.

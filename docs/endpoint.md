@@ -466,7 +466,9 @@ every fee currency. See [shared fee collateral](upgrades/q121-09/queue_latency_l
 For orders outstanding during a lock or transfer, track the source,
 in-transit claim and destination separately. Check eligible size at
 exchange availability and strategy visibility at client receipt.
-See [working orders during locks and transfers](upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers).
+Reconcile opposing transfers by request ID before aggregating wallets.
+See [working orders during locks and transfers](upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers)
+and [same-time credits and retries](upgrades/q121-09/queue_latency_limits.md#opposing-transfers-and-retries).
 
 ### Optional BAR1M execution for higher-timeframe signals
 

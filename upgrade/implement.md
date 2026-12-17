@@ -94173,3 +94173,23 @@ giữ phạm vi AUD-132. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-
 tăng 443.310.080 byte trống. Đề xuất vòng 59 kiểm nhiều khoản chuyển
 hai chiều, ghi có, hoàn và khớp tại cùng timestamp. Chờ duyệt.
 CI, push và phát hành dừng.
+
+### AUD-134–135 · Vòng 59 · Nhiều khoản chuyển hai chiều
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-134135--vòng-59--nhiều-khoản-chuyển-hai-chiều)
+từ `84113ef`. [Overlap](../.maturin/backtest-execution-audit-r59/aud-134/receipts/overlap.txt)
+Q121, OMA, RI và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm queue và giới hạn khớp, OMA đối chiếu phí và từng mã chuyển,
+RI kiểm receipt và restore. Exit gồm oracle mới, sửa sai lệch,
+hồi quy chịu ảnh hưởng, hai bản cài và cleanup 8/2 GiB. CI, push và
+phát hành vẫn dừng.
+
+#### AUD-134 · PASS_LOCAL_SCOPED · Chuyển hai chiều và tranh thanh khoản
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-134--pass_local_scoped--chuyển-hai-chiều-và-tranh-thanh-khoản).
+Q121 kiểm ưu tiên ba maker, OMA kiểm theo từng khoản, RI kiểm retry,
+clock và restore. [Source](../.maturin/backtest-execution-audit-r59/aud-134/review.json)
+đạt 216 mới và 4.972 hồi quy sau khi sửa phép kiểm đọc bộ đếm stream.
+Bắt 7/7 đối chứng âm, native 0.4.5 riêng đạt. Giữ runtime `0402291`.
+[Cleanup](../.maturin/backtest-execution-audit-r59/aud-134/cleanup.json)
+tăng 46.968.832 byte trống. AUD-135 dùng lại artifact AUD-132/133.

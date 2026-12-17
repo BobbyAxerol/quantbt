@@ -380,6 +380,36 @@ after that step cannot fill it. Keep the client receipt delay separate.
 Replay from before the affected cash movement when comparing older
 runs. See the [two-account tests](../../../tests/q12116/test_working_spot_transfers.py).
 
+## Opposing transfers and retries
+
+On the native spot order route, give each transfer request its own
+identity. Resolve partial credits and refunds against the remaining
+principal of that request. Keep the two directions separate even if
+the net capital flow is zero. To send newly credited units onward at
+the same timestamp, declare the credit as a cause of the new request.
+Without that dependency, an earlier request can be refused for lack
+of spendable units. Client receipt order does not determine custody.
+
+Consider three sellers A, B and C at the same price. A and B each
+receive two units from the other wallet. Both funded sizes grow.
+In the depth model, a trade observed just before these scheduled
+credits at the same timestamp can still fill C's three eligible
+lots. A and B rejoin behind C and must wait for a fresh print.
+A credit that leaves funded lots unchanged preserves priority.
+A credit after a reduce-only remainder was canceled cannot revive it.
+A modeled quote opportunity has no exchange queue rank. Use the
+depth model when the order of competing makers matters.
+
+For an exact retry, preserve the original event ID, source, clocks,
+claim, amount and fees. Reusing the event ID with another claim fails.
+Batch replay reports `duplicate_operations`. For a V2 stream, read
+`duplicate_inputs` on each append receipt. It counts new duplicates
+in that admission. The initial admission has no append count.
+Treat an unavailable stream total as unknown. Compare postings,
+balances and fills against a run with each event supplied once.
+See the [three-maker tests](../../../tests/q12116/test_opposing_spot_transfers.py)
+and the [carry clock contract](../q121-05/carry_contracts.md#identity-and-clock).
+
 ## Delayed trades after a depth gap
 
 On the native order route, use the trade time for `economic_at`, the
