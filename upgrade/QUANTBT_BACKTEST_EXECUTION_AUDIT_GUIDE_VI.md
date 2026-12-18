@@ -6390,3 +6390,31 @@ và 12 ca tách riêng. Clippy, rustfmt, Ruff và kiểm từ chối native
 0.4.5 đạt. ELF `c084b1389608de651fa6a011eb677df18061b2a59fca4db6d02f282196bfc9ab`.
 [Cleanup](../.maturin/backtest-execution-audit-r69/aud-154/cleanup.json)
 tăng 758.181.888 byte trống. AUD-155 đối chiếu hai bản cài.
+
+#### AUD-155 · PASS_LOCAL_SCOPED · Hai bản cài vòng 69
+
+Runtime `41f90ad5a1eed831be6af3db97eba697da321a98`, tree
+`5d1f5e8d5e9ef55e821671d94f8ea26f005fa152`. [Biên nhận](../.maturin/backtest-execution-audit-r69/aud-155/review.json)
+4.292/4.292 trên từng bản cài. Hai core AUD-133 trực tiếp và
+dựng từ sdist giống nhau từng byte, dùng lại vì src và pyproject
+không đổi. Native AUD-154 cùng ELF ở cả hai lượt. Kiểm từng
+ID với source, so trace hai lượt, [RECORD](../.maturin/backtest-execution-audit-r69/aud-155/receipts/installed-records.json)
+903 mục core và năm mục native, 899 tệp package khớp nguồn.
+Ba method thực chạy là event_driven, simulate và backtest.
+51 method và 18 workload là kiểm danh mục. [Kiểm từ chối native cũ](../.maturin/backtest-execution-audit-r69/aud-155/receipts/records-launch.log)
+dùng ca delayed pool trên native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-155/cleanup.json)
+tăng 98.918.400 byte trống. Hai slot chạy song song.
+
+Hoàn tất phạm vi duyệt. Không có thay đổi trong quyền dùng
+recorded algorithm hay chứng nhận venue. Vẫn cần replay trước
+xác nhận nếu checkpoint cũ đã lưu sai phân loại. CI và phát hành
+vẫn dừng.
+
+**Đề xuất vòng 70, AUD-156–157.** RI kiểm trường hợp client nhận
+correction trước fill gốc và nhiều revision về sai thứ tự.
+Q121 đối chiếu thứ tự công bố, trùng ID, quyền phát lệnh và
+retry. OMA kiểm số dư nhìn thấy, sức mua, phí và reserve theo
+từng receipt. So batch và cold restore ở từng khoảng trống,
+đối chứng lịch sử đủ, thiếu hoặc mâu thuẫn. Giữ nguyên route
+và quyền hiện hành. Exit cần ca mới, ca âm, hồi quy chịu ảnh
+hưởng, hai bản cài và cleanup. Chờ phê duyệt.

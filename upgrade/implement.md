@@ -94486,3 +94486,13 @@ phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-154155--vòng-69--đ
 đã lưu sai phân loại cần replay từ trước xác nhận để tiếp nhận
 correction. Q121 giữ nguyên lịch sử. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-154/cleanup.json)
 tăng 758.181.888 byte trống. Tiếp AUD-155 trong gói đã duyệt.
+
+**AUD-155 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r69/aud-155/review.json)
+trên runtime `41f90ad5a1eed831be6af3db97eba697da321a98`, tree
+`5d1f5e8d5e9ef55e821671d94f8ea26f005fa152`, đạt 4.292/4.292
+mỗi lượt. Core AUD-133 và native AUD-154. ID với nguồn, trace
+giữa hai bản, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-155/cleanup.json)
+tăng 98.918.400 byte trống. Xong vòng 69 theo phạm vi đã duyệt,
+giới hạn replay checkpoint cũ như AUD-154. CI và phát hành dừng.
+[Đề xuất vòng 70](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-155--pass_local_scoped--hai-bản-cài-vòng-69)
+chờ duyệt thứ tự nhận correction trước fill gốc và chuỗi revision.
