@@ -226,6 +226,22 @@ journal. Only a linked correction can advance the original source.
 A new transport ID does not authorize a second posting. An incompatible
 checkpoint with a duplicate trade requires replay from a clean prefix.
 
+A recorded linear order imported while partially filled may finish
+in the next segment. Keep the sealed action prefix and original request
+chain when transferring it again. The terminal order can still receive
+a linked fee correction. It cannot fill again merely because its history
+is retained. A historical receipt-only export cannot recover a missing
+order. Replay from the preceding working-order checkpoint in that case.
+
+The [three-session example](../../../tests/q12116/test_recorded_three_session_restatement.py)
+voids a one-lot sale and replaces it with three lots. The revised native
+book starts at the opening of the imported journal, even for a fee
+correction to a fill in the current segment. Reconcile the journal opening
+there and count each segment's postings once. With the fee change
+received at t27 and the earlier void received at t32, the action completes
+at t32. Never use the temporarily negative quantity inferred from
+out-of-order receipts as authority to open a short.
+
 In the [partial fill and reconnect example](../../../tests/q12116/test_recorded_session_transition.py),
 two sellers share one base currency. After the amendment, cancellation
 and last sale the physical reserve is zero. At t32 the sum of received

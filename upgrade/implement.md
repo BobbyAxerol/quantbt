@@ -94669,3 +94669,25 @@ tăng 107.352.064 byte trống. Không suy rộng ra mọi endpoint hay venue.
 CI, push, phát hành dừng. Vòng 76 AUD-168–169 chờ duyệt theo
 [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-166167--vòng-75--chuyển-giao-phiên-khi-lệnh-đang-khớp)
 cho ba phiên liên tiếp, bust, fill thay thế và sửa phí đến muộn.
+
+### AUD-168–169 · Vòng 76 · Ba phiên và phí đến muộn
+
+Duyệt [guide vòng 76](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-168169--vòng-76--ba-phiên-và-phí-đến-muộn)
+trên f64dfd4. [Rà phần giao](../.maturin/backtest-execution-audit-r76/aud-168/receipts/overlap.txt)
+xác nhận Q121, RI, OMA và NEXT đã hội tụ, MAC riêng tài liệu.
+Q121 chốt ID, ledger và restore. OMA kiểm quyền dùng chung base,
+RI kiểm phí, thời điểm nhận và PnL. Đối chiếu phiên liên tục và
+ba phiên qua bust, fill thay thế, sửa phí, retry và nguồn sai.
+AUD-168 chạy nguồn, AUD-169 kiểm hai bản cài và rollback.
+Ngân sách 8 và 2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn
+scratch đã kiểm kê sau khi kiểm hash. Giữ artifact, lỗi và log.
+CI, push và phát hành dừng.
+
+AUD-168 PASS_LOCAL_SCOPED. [Biên nhận](../.maturin/backtest-execution-audit-r76/aud-168/review.json)
+5.168 ca nguồn gồm 67 mới và 5.101 hồi quy, Rust 1.313 gồm 12
+đối chứng riêng. Q121 giữ lịch sử lệnh sau khi hết working, RI
+đối chiếu đúng đầu journal FX và tính mỗi phí một lần. OMA kiểm
+36 ca quyền bán, phí và release cùng base. Sáu ca tái hiện đều
+trượt trên cặp cũ. Bốn checkpoint cũ chạy tiếp, hai ca t18 phải
+dùng prefix t10 để khôi phục. [Cleanup](../.maturin/backtest-execution-audit-r76/aud-168/cleanup.json)
+tăng 700.375.040 byte trống. Tiếp AUD-169 với hai core dựng mới.

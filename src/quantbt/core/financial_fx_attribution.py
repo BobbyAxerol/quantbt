@@ -132,6 +132,7 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
     knowledge = None
     previous_pages = []
     history_knowledge = {}
+    journal_start = 0
     for index,source in enumerate(sources):
         source.validate()
         require(source.segment.binding.plan.identity==plan.identity and source.policy.to_metadata()==policy,
@@ -140,10 +141,16 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
         knowledge = _fx_knowledge(source, knowledge)
         original=source.pages.rows('account.operations')
         detached = detached_fill_corrections(source.pages, previous_pages)
-        if detached:
-            require(source.revised is not None and previous_pages, 'detached FX revision lacks its complete native book')
+        imported = source.imports_correction_journal
+        if not imported:
+            journal_start = index
+        expanded = imported and source.revised is not None
+        if detached or expanded:
+            require(source.revised is not None and journal_start < index,
+                    'detached FX revision lacks its complete native book')
+            opening_pages = previous_pages[journal_start]
             for name in ('opening_balances', 'opening_positions'):
-                require(source.revised.rows('account.'+name) == previous_pages[0].rows('account.'+name),
+                require(source.revised.rows('account.'+name) == opening_pages.rows('account.'+name),
                         'detached FX revised opening differs from its original lifetime')
         aliases={r['operation_id']:(knowledge, r['operation_id']) for r in original
                  if r['parent_row'] is None and r['kind']!='Correction'}
@@ -187,7 +194,9 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                 and op['currency']!=currency and op['count']):
                 _,witness=fixing(op['operation_id'],op['currency'])
                 retain(dict(source=source.identity,kind='ORIGINAL_FUNDING_AUTHORITY_ONLY',**witness))
-        current=source.pages if detached else source.current_pages
+        # The prefix has already contributed its cash and fees. Project only
+        # this segment and charge the delta for revisions of earlier fills.
+        current=source.pages if detached or expanded else source.current_pages
         operations,effective=_effective_operations(current, detached)
         by_row={r['row']:r for r in effective.values()}
         known={r['operation_id']:r for r in operations if r['parent_row'] is None}

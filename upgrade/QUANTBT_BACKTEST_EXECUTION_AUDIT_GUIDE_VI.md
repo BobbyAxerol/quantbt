@@ -6881,3 +6881,48 @@ các lệnh tranh chấp cùng base, RI kiểm PnL và thời điểm công bố
 sau mỗi lần khôi phục. Đối chứng với phiên liên tục, thay nguồn
 sai, replay trùng và kiểm lịch sử hợp lệ. Exit gồm hồi quy nguồn,
 hai bản cài, rollback và cleanup. Chờ duyệt.
+
+### AUD-168–169 · Vòng 76 · Ba phiên và phí đến muộn
+
+Bobby duyệt trên `f64dfd4`. Q121 giữ journal, đối chiếu hai lần
+chuyển giao khi fill một phần bị hủy hiệu lực rồi thay thế. OMA
+kiểm quyền với cùng base sau nhả và giữ lại. RI kiểm receipt đảo
+thứ tự, phí, PnL và mốc công bố. Đối chứng liên tục, phát lại,
+nguồn sai và checkpoint. Sửa sai lệch tái hiện trong hợp đồng.
+Exit AUD-168 gồm nguồn, kiểm âm và cleanup. AUD-169 cần hai
+bản cài, kiểm rollback, hash và cleanup.
+
+**AUD-168 · PASS_LOCAL_SCOPED.** [Sáu đối chứng trên cả hai
+artifact cũ](../.maturin/backtest-execution-audit-r76/aud-168/receipts/parent.log)
+gồm bốn ca lỗi opening FX ở t10 và hai ca mất lịch sử lệnh
+ở t18. Khi chuyển một lệnh đang khớp rồi khớp hết ở phiên giữa,
+Q121 giữ journal và liên kết gốc cho bản sửa phí mới biết ở phiên
+cuối. Không cấp lại quyền khớp. RI nhận diện journal nhập qua
+sự kiện seed, so số dư và vị thế với đầu journal, chỉ tính phần
+phát sinh của từng phiên. Không thay schema, giá hay mặc định.
+[Hợp đồng sử dụng](../docs/upgrades/q121-08/public-order-contract.md).
+
+[67 ca mới](../tests/q12116/test_recorded_three_session_restatement.py)
+gồm 6 tái hiện, 16 so từng callback với phiên liên tục, 8 ca sai
+nguồn, 1 ca thay trang đầu kỳ có digest hợp lệ và 36 ca spot.
+Với fill đầu bị hủy hiệu lực, khớp thay thế 3 lot và phí sửa
+thành 3, số dư hai tài khoản là 95 và 105, phí 4 và 3, PnL −5
+và +5. Client nhận sửa phí ở t27 và bust ở t32. Alpha hoàn tất
+t32. OMA kiểm hai market chung base qua checkpoint và append.
+Phí base 4 vượt phần trống 3 nếu lệnh kia chỉ nhả sau refill.
+Các cut V6 linear là chuyển owner độc lập. Không suy rộng thành
+chuyển owner V6 cho spot.
+
+[Đọc checkpoint cũ](../.maturin/backtest-execution-audit-r76/aud-168/receipts/reader76-candidate.log)
+tiếp tục bốn ca đủ liên kết. Hai ca t18 thiếu lịch sử khi xử lý
+bản sửa. [Phát lại từ prefix t10](../.maturin/backtest-execution-audit-r76/aud-168/receipts/recover-reissued.log)
+khôi phục đúng cả hai. Q121 yêu cầu dùng prefix sạch, không thể
+tự bổ sung ID bị mất từ receipt. Giữ log lần thử gọi lại driver
+đã hoàn tất và lần thay trang sai số dòng. Đã sửa fixture để
+đọc kết quả sau restore và kiểm cả trang tự nhất quán.
+
+[Biên nhận nguồn](../.maturin/backtest-execution-audit-r76/aud-168/review.json)
+5.168/5.168 trong 53 module, giữ 5.006 ID, bổ sung 95 hồi quy.
+Rust 1.301 và 12 đối chứng, Clippy đạt, rollback chặn delayed pool
+với native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r76/aud-168/cleanup.json)
+tăng 700.375.040 byte trống. Chờ AUD-169 trên core và native mới.
