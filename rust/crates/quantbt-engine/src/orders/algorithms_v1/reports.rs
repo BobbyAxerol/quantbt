@@ -200,18 +200,31 @@ impl AlgorithmStateV1 {
         // A slice never amends. Bind every response, including a late
         // rejection and an external cancel, to its original terms.
         if slicing {
+            let adjustment = matches!(report.kind, Kind::Corrected | Kind::Reconciled);
+            // Like fills, these snapshots belong to the accepted placement.
+            // They can change execution, never resize the original slice.
+            if adjustment && (terms.is_none() || report.accepted_count != count(child.place.demand))
+            {
+                return Err(Error::InvalidInput("slice adjustment lacks accepted terms"));
+            }
             if child.terminal
                 && child
                     .last_report_key
                     .is_some_and(|key| (report.available_at, report.report_id) > key)
-                && !matches!(report.kind, Kind::Corrected | Kind::Reconciled)
-                && (report.filled_count != child.filled
-                    || report.actual_fill_lots != child.lots
-                    || report.working_count != 0)
             {
-                return Err(Error::InvalidInput(
-                    "closed slice changed without correction",
-                ));
+                // An older working snapshot may legitimately arrive late.
+                // A newer one cannot revive leaves alongside a successor.
+                if report.working_count != 0 {
+                    return Err(Error::InvalidInput("closed slice cannot resume working"));
+                }
+                if !adjustment
+                    && (report.filled_count != child.filled
+                        || report.actual_fill_lots != child.lots)
+                {
+                    return Err(Error::InvalidInput(
+                        "closed slice changed without correction",
+                    ));
+                }
             }
             if report.kind == Kind::AmendPending {
                 return Err(Error::InvalidInput("unexpected slice amendment"));
@@ -277,6 +290,7 @@ impl AlgorithmStateV1 {
             Kind::Accepted | Kind::Amended | Kind::Filled | Kind::Canceled | Kind::Expired => {
                 Some(true)
             }
+            Kind::Corrected | Kind::Reconciled if slicing => Some(true),
             Kind::Rejected => Some(false),
             _ => None,
         };

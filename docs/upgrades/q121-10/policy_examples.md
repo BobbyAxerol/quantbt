@@ -309,3 +309,33 @@ The fixture's BASE valuation100 is deliberately fixed for reporting; quotes are
 not automatically valuation/FX updates. Supply eligible financial valuation
 events for a changing mark. No Sharpe/win-rate/account-return panel is invented
 from terminal NAV, and no partial account is forced flat at the horizon.
+
+## Late changes to a slice
+
+A correction or reconciliation in the native slicing controller must reference
+the original placement, revision and accepted size. A cancel command cannot
+authorize a change to a fill. A newer snapshot cannot reopen a closed child.
+A delayed older snapshot cannot replace the latest execution state.
+
+For example, take a target of six lots. The first child fills one and closes.
+The next child fills one and still works three. Revising the first fill to
+three puts seven lots at risk. The controller stops releasing slices and
+requests cancellation of the three working lots once. Both actual fills
+remain in the total. A cancel request alone does not release the hold.
+
+This controller check is separate from importing recorded executions.
+RecordedAlgorithmOrderBundleV2 accepts ActualFillBracket only and does not
+offer TWAP correction replay. For independent recorded spot orders, use the
+order report history and signed fee deltas. A correction can reduce available
+cash below zero while another order retains its reserve. This does not grant
+new buying power. Use receipt time for client decisions even when the ledger
+already reflects the change.
+
+For a canceled or expired partial order, a delayed cumulative report may
+repeat an earlier fill total without posting anything. This requires a
+positive unchanged total, the current revision, an advancing source
+sequence, an economic event strictly before closure and no financial
+operation. A tied timestamp needs proof of order. An authorized revision
+still names the actual execution, never that confirmation. To reprocess a
+history already imported by an older runtime with this ambiguity, replay
+from before the confirmation.

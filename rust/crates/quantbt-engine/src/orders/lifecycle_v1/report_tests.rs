@@ -472,3 +472,56 @@ fn voided_fill_is_not_the_last_execution_of_a_later_completion() {
     };
     assert_eq!(end.times, times(7, 13, 14));
 }
+
+#[test]
+fn pre_close_confirmation_does_not_pin_a_canceled_or_expired_total() {
+    for cancel in [true, false] {
+        let mut order = working(ReportModeV1::Cumulative, 4);
+        let fill = cumulative(1, 10, 1, 2);
+        original(&mut order, fill);
+        if cancel {
+            order.request(request(2, 3, CommandKindV1::Cancel)).unwrap();
+            order.resolve(accept(2, 5)).unwrap();
+        } else {
+            order.expire(times(5, 5, 5)).unwrap();
+        }
+        let terminal = order.lifecycle();
+        for (time, total) in [(5, 1), (6, 1), (4, 2), (4, 0)] {
+            let invalid = ExecutionReportV1 {
+                times: times(time, 8, 10),
+                ..cumulative(2, 20, total, time)
+            };
+            let before = order.clone();
+            assert!(!order.confirms_cumulative_total(&invalid));
+            assert!(
+                order
+                    .apply_report(invalid, ReportAdmissionV1::CumulativeConfirmation)
+                    .is_err()
+            );
+            assert_eq!(order, before);
+        }
+        let notice = ExecutionReportV1 {
+            times: times(4, 8, 10),
+            ..cumulative(2, 20, 1, 4)
+        };
+        assert!(order.confirms_cumulative_total(&notice));
+        let effect = order
+            .apply_report(notice, ReportAdmissionV1::CumulativeConfirmation)
+            .unwrap();
+        assert_eq!(effect.quantities.filled_delta, 0);
+        let corrected = ExecutionReportV1 {
+            revision: ReportRevisionV1(1),
+            times: times(2, 9, 11),
+            ..cumulative(3, 10, 3, 2)
+        };
+        let impact = order
+            .apply_report(
+                corrected,
+                ReportAdmissionV1::AuthorizedCorrection { previous: fill.id },
+            )
+            .unwrap();
+        assert_eq!(impact.quantities.filled_delta, 2);
+        assert_eq!(order.quantities().terminal_remainder, 1);
+        assert_eq!(order.lifecycle(), terminal);
+    }
+}

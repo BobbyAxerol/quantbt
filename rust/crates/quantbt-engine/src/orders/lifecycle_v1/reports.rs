@@ -230,12 +230,23 @@ impl SingleOrderV1 {
         };
         let eligible = match self.lifecycle {
             LifecycleV1::PartiallyFilled => true,
-            LifecycleV1::Terminal(terminal) => {
-                terminal.reason == TerminalReasonV1::Filled
-                    && quantity == self.quantities.accepted_total
-                    && report.times.economic >= terminal.times.economic
-                    && report.times.available >= terminal.times.available
-            }
+            LifecycleV1::Terminal(terminal) => match terminal.reason {
+                TerminalReasonV1::Filled => {
+                    quantity == self.quantities.accepted_total
+                        && report.times.economic >= terminal.times.economic
+                        && report.times.available >= terminal.times.available
+                }
+                // A pre-close duplicate total arriving after cancellation
+                // is still a receipt, not a new economic snapshot that
+                // would freeze the quantity of the last actual execution.
+                TerminalReasonV1::Canceled | TerminalReasonV1::Expired => precedes(
+                    report.times.economic,
+                    report.economic_ordinal,
+                    terminal.times.economic,
+                    terminal.economic_ordinal,
+                ),
+                TerminalReasonV1::Rejected => false,
+            },
             _ => false,
         };
         self.mode == ReportModeV1::Cumulative

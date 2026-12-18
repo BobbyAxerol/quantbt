@@ -13,7 +13,7 @@ use crate::{
             IMPORTED_RECEIPT_SETUP_ID, OrderActionV1, OrderReportKindV1,
             RECORDED_CORRECTION_GROUP_REASON,
         },
-        lifecycle_v1::{ExecutionValueV1, ReportAdmissionV1},
+        lifecycle_v1::{ExecutionValueV1, LifecycleV1, ReportAdmissionV1, TerminalReasonV1},
     },
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -48,6 +48,8 @@ impl CarrySessionV1 {
             if !history.starts_with(prefix) {
                 return Err(invalid_restatement());
             }
+            let closed = matches!(order.lifecycle.lifecycle(), LifecycleV1::Terminal(terminal)
+                if matches!(terminal.reason, TerminalReasonV1::Canceled | TerminalReasonV1::Expired));
             let mut frontier = None;
             let mut last_confirmation = None;
             for (index, row) in history.iter().enumerate() {
@@ -92,7 +94,7 @@ impl CarrySessionV1 {
                             && pending
                                 .insert(
                                     (row.report.order.0, row.report.id.0),
-                                    (&row.report, quantity),
+                                    (&row.report, quantity, closed),
                                 )
                                 .is_some()
                     {
@@ -297,7 +299,7 @@ impl CarrySessionV1 {
                 self.validate_execution_retry(key, Some(operation))
                     .map_err(|_| invalid_restatement())?;
             }
-            let Some((marked, total)) = pending.remove(&key) else {
+            let Some((marked, total, closed)) = pending.remove(&key) else {
                 continue;
             };
             let mut source = *report;
@@ -322,10 +324,14 @@ impl CarrySessionV1 {
                 || receipt.revision_id != report.order_revision.0
                 || receipt.kind != OrderReportKindV1::Reconciled
                 || u64::try_from(receipt.filled_count).ok() != Some(total)
-                || receipt.accepted_count.checked_sub(receipt.filled_count)
-                    != Some(receipt.working_count)
+                // A late confirmation can repeat an already released
+                // remainder. It cannot transfer it back to working lots.
                 || receipt.working_count < 0
-                || receipt.terminal_unfilled_count != 0
+                || receipt.terminal_unfilled_count < 0
+                || (receipt.terminal_unfilled_count != 0 && (!closed || receipt.working_count != 0))
+                || receipt.accepted_count.checked_sub(receipt.filled_count)
+                    .and_then(|remaining| remaining.checked_sub(receipt.terminal_unfilled_count))
+                    != Some(receipt.working_count)
                 || receipt.fill_delta_lots != 0
                 || receipt.fill_price_ticks.is_some()
                 || !receipt.fees.is_empty()
@@ -335,7 +341,7 @@ impl CarrySessionV1 {
                         || prior.filled_count != receipt.filled_count
                         || prior.accepted_count != receipt.accepted_count
                         || prior.working_count != receipt.working_count
-                        || prior.terminal_unfilled_count != 0
+                        || prior.terminal_unfilled_count != receipt.terminal_unfilled_count
                         || prior.actual_fill_lots != receipt.actual_fill_lots
                         || prior.execution_detail_watermark != receipt.execution_detail_watermark
                 })

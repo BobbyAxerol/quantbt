@@ -94467,3 +94467,22 @@ RECORD và kiểm từ chối native cũ đạt. [Cleanup](../.maturin/backtest-
 tăng 112.218.112 byte trống. Giới hạn theo profile spot mô phỏng.
 CI và phát hành vẫn dừng. [Đề xuất vòng 69](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-153--pass_local_scoped--hai-bản-cài-vòng-68)
 chờ duyệt correction sau khi phát lệnh con tiếp theo.
+
+### AUD-154–155 · Vòng 69 · Điều chỉnh sau khi phát lệnh con
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-154155--vòng-69--điều-chỉnh-sau-khi-phát-lệnh-con)
+từ `b5d1ec0`. [Kiểm giao](../.maturin/backtest-execution-audit-r69/aud-154/receipts/overlap.txt)
+đã ghép Q121, RI, OMA và NEXT. MAC chỉ còn tài liệu. Q121 kiểm
+trần lệnh mẹ và quyền correction ở controller, OMA kiểm ledger
+recorded, RI kiểm clock, retry và restore. Rust và nguồn trước hai
+bản cài, ngân sách 8/2 GiB, cleanup từng phase. CI vẫn dừng.
+
+**AUD-154 PASS_LOCAL_SCOPED.** [Kết quả](../.maturin/backtest-execution-audit-r69/aud-154/review.json)
+4.292/4.292 trên nguồn, 369 ca mới, Rust 1.307/1.307. Sửa ba
+kiểm quyền controller và lỗi coi xác nhận trước khi hủy là mốc
+kinh tế mới. Chốt bất biến phần đã hủy khi restore. [Chi tiết và
+phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-154155--vòng-69--điều-chỉnh-sau-khi-phát-lệnh-con).
+32 checkpoint khớp. Trong sáu ca nâng cấp riêng, ba checkpoint
+đã lưu sai phân loại cần replay từ trước xác nhận để tiếp nhận
+correction. Q121 giữ nguyên lịch sử. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-154/cleanup.json)
+tăng 758.181.888 byte trống. Tiếp AUD-155 trong gói đã duyệt.

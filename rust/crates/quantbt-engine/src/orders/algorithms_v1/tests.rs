@@ -1877,3 +1877,165 @@ fn twap_boundary_late_snapshot_must_not_rewrite_a_closed_slice() {
     assert_eq!(s.output().filled_count, 2);
     assert_eq!(s.output().unreleased_count, 4);
 }
+
+fn slice_correction_state() -> AlgorithmStateV1 {
+    let mut s = twap_boundary_pending();
+    report(&mut s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    report(&mut s, 1, 5, OrderReportKindV1::Filled, [2, 2, 2, 0], 13);
+    s
+}
+
+#[test]
+fn slice_correction_cannot_use_cancel_as_execution_authority() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        s.observe_external_cancel(&owner_cancel(902)).unwrap();
+        for id in [1001, 902, 1002] {
+            let mut row = notice(&s, 0, 6, kind, [2, 2, 0, 2], 14);
+            row.command_id = id;
+            let before = s.clone();
+            assert!(s.on_report(&row).is_err(), "{kind:?} {id}");
+            assert_eq!(s, before);
+        }
+    }
+}
+
+#[test]
+fn slice_correction_cannot_reopen_closed_leaves() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        let mut row = notice(&s, 0, 6, kind, [2, 2, 2, 0], 14);
+        row.command_id = 1000;
+        let before = s.clone();
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+#[test]
+fn slice_correction_cannot_shrink_accepted_quantity() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        let mut row = notice(&s, 1, 6, kind, [2, 2, 0, 0], 14);
+        row.accepted_count = 2;
+        let before = s.clone();
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+fn slice_correction_after_cancel(target: i64, next_fill: i64) -> AlgorithmStateV1 {
+    let mut value = slicing(false, None);
+    value.template.demand = OrderDemandV1::Lots(target);
+    value.locus = AlgorithmLocusV1::Client;
+    let mut s = state(value);
+    decide(&mut s, 0, 100);
+    report(&mut s, 0, 1, OrderReportKindV1::Accepted, [0, 0, 4, 0], 1);
+    report(&mut s, 0, 2, OrderReportKindV1::Filled, [1, 1, 3, 0], 5);
+    decide(&mut s, 10, 100);
+    report(&mut s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    if next_fill > 0 {
+        report(
+            &mut s,
+            1,
+            5,
+            OrderReportKindV1::Filled,
+            [next_fill, next_fill, 4 - next_fill, 0],
+            13,
+        );
+    }
+    s
+}
+
+#[test]
+fn slice_correction_overrun_cancels_only_live_successor_once() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        for next in [0, 1, 3, 4] {
+            for revised in 0..=4 {
+                let mut s = slice_correction_after_cancel(6, next);
+                let mut row = notice(&s, 0, 6, kind, [revised, revised, 0, 4 - revised], 14);
+                row.command_id = 1000;
+                row.received_at = 16;
+                s.on_report(&row).unwrap();
+                let before = s.clone();
+                s.on_report(&row).unwrap();
+                assert_eq!(s, before);
+                let over = revised + 4 > 6;
+                let d = decide(&mut s, 16, 100);
+                assert_eq!(s.output().filled_count, revised + next);
+                assert_eq!(s.output().reason == Some("KNOWN_TARGET_OVERRUN"), over);
+                if over && next < 4 {
+                    assert_eq!(d.commands.len(), 1);
+                    assert_eq!(
+                        d.commands[0].kind,
+                        OrderCommandKindV1::Cancel { order_id: 101 }
+                    );
+                    assert_eq!(s.output().pending_count, 4 - next);
+                    assert!(decide(&mut s, 17, 100).commands.is_empty());
+                    report(
+                        &mut s,
+                        1,
+                        7,
+                        OrderReportKindV1::Canceled,
+                        [next, next, 0, 4 - next],
+                        18,
+                    );
+                    assert_eq!(s.output().pending_count, 0);
+                    assert_eq!(s.output().filled_count, revised + next);
+                    assert!(decide(&mut s, 20, 100).commands.is_empty());
+                } else {
+                    assert!(d.commands.is_empty());
+                    assert_eq!(s.output().working_count, 4 - next);
+                    if !over && next == 4 && revised < 2 {
+                        assert_eq!(
+                            placed(&decide(&mut s, 20, 100), 0).demand,
+                            OrderDemandV1::Lots(2 - revised)
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn slice_correction_catchup_is_ordered_by_publication() {
+    let mut s = slice_correction_after_cancel(6, 2);
+    let mut later = notice(&s, 0, 7, OrderReportKindV1::Corrected, [0, 0, 0, 4], 15);
+    later.command_id = 1000;
+    let mut older = notice(&s, 0, 6, OrderReportKindV1::Reconciled, [3, 3, 1, 0], 9);
+    older.command_id = 1000;
+    older.received_at = 17;
+    s.on_report(&later).unwrap();
+    let current = s.output().children;
+    s.on_report(&older).unwrap();
+    assert_eq!(s.output().children, current);
+    assert_eq!(s.output().unreleased_count, 2);
+    assert!(decide(&mut s, 17, 100).commands.is_empty());
+    older.filled_count = 0;
+    let before = s.clone();
+    assert_eq!(
+        s.on_report(&older),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    assert_eq!(s, before);
+}
+
+#[test]
+fn slice_correction_rejected_placement_has_no_execution_to_revise() {
+    let mut s = state(slicing(false, None));
+    decide(&mut s, 0, 100);
+    let mut rejected = notice(&s, 0, 1, OrderReportKindV1::Rejected, [0, 0, 0, 4], 1);
+    rejected.accepted_count = 0;
+    s.on_report(&rejected).unwrap();
+    let before = s.clone();
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let row = notice(&s, 0, 2, kind, [2, 2, 0, 2], 2);
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}

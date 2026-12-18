@@ -6322,3 +6322,71 @@ OMA đối soát phí, cash và reserve theo từng posting. RI kiểm
 cutoff, retry và restore. Phân biệt route nhận correction thực
 với kiểm trực tiếp controller. Exit cần oracle độc lập, ca âm,
 hồi quy và hai bản cài. Chờ duyệt.
+
+### AUD-154–155 · Vòng 69 · Điều chỉnh sau khi phát lệnh con
+
+Bobby duyệt từ `b5d1ec0`, runtime `aa5a1c8`. Q121 kiểm trực tiếp
+controller slicing khi correction hoặc reconciliation đến sau
+lệnh con tiếp theo. OMA dùng lệnh độc lập qua recorded reports
+để kiểm ví spot, phí và reserve sau từng sự kiện. RI kiểm cutoff,
+retry và restore. RecordedAlgorithmOrderBundleV2 chỉ nhận
+ActualFillBracket và từ chối correction. Không mở rộng hợp đồng.
+AUD-154 cần ca âm, oracle, hồi quy và Rust. AUD-155 cần ID, trace,
+RECORD, ELF và rollback trên hai bản cài. Dữ liệu tổng hợp offline,
+ngân sách 8/2 GiB và dự phòng 5 GiB, 100.000 inode. Giới hạn
+primus-build theo slot, dọn scratch riêng sau kiểm hash và tệp mở.
+CI và phát hành vẫn dừng.
+
+**Q121 · Controller.** [Ba ca đỏ](../.maturin/backtest-execution-audit-r69/aud-154/receipts/unit-before.log)
+tái hiện trực tiếp trên AlgorithmStateV1. [Kiểm quyền](../rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs)
+chặn ID hủy thay cho ID đặt, thay số lượng đã chấp nhận và
+khôi phục phần treo đã đóng. Cả Corrected và Reconciled đều
+phải khớp lệnh gốc cùng revision. Từ chối thay đổi trái với
+quyết định từ chối đặt trước đó. Snapshot cũ đến muộn không
+thay thế trạng thái mới hơn. [Kiểm trần](../rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs)
+gồm 40 tổ hợp trên mục tiêu sáu lot. Con đầu khớp một rồi hủy,
+con sau nhận bốn, đã khớp 0, 1, 3 hoặc 4. Khi tổng sửa của con
+đầu cộng bốn vượt sáu, dừng phát, yêu cầu hủy đúng một lần
+nếu còn treo, giữ toàn bộ fill. Khi giảm thì chỉ được phát
+phần còn thiếu tại slot hợp lệ. Đây là kiểm trực tiếp controller.
+
+**Q121 · Recorded orders.** [Chín lỗi trên 24 ca](../.maturin/backtest-execution-audit-r69/aud-154/receipts/prior-confirm.log)
+ở native vòng 68. Lệnh 10 khớp lúc 5, hủy lúc 6. Bản xác nhận
+không mang bút toán lặp lại tổng tại 5, công bố ở 9, nhận ở 16.
+Runtime cũ coi đó là một mốc kinh tế mới và từ chối correction
+của fill gốc ở 10 khi đổi lượng. [Sửa lifecycle](../rust/crates/quantbt-engine/src/orders/lifecycle_v1/reports.rs)
+chỉ nhận xác nhận có tổng dương giữ nguyên, revision hiện hành,
+sequence tăng và thứ tự kinh tế trước hủy hoặc hết hạn. Giữ
+giới hạn cùng timestamp. Sau sửa bước đầu, [cold restore còn lỗi](../.maturin/backtest-execution-audit-r69/aud-154/receipts/intermediate.log).
+[Kiểm checkpoint](../rust/crates/quantbt-engine/src/account/carry/orders/observed/checkpoint.rs)
+nay buộc phần treo và phần đã đóng trùng receipt trước đó,
+bảo toàn tổng đã nhận và không phát sinh tiền hay phí.
+
+**OMA và RI.** [369 ca mới](../tests/q12116/test_slice_correction_boundary.py)
+trên hai lệnh độc lập. Dựng lại Available và Reserved mỗi lần
+ghi, đối chiếu từng reservation, chênh phí có dấu, lượng tồn
+và NAV với mark cố định 100. Lệnh đầu sửa thành 0, 1, 2 hoặc
+4 lot giá 97. Lệnh sau giữ ba lot giá 100, khớp 0, 1 hoặc 3
+tại 99. Phí một mỗi lot. 240 ca retry và restore, 96 ca kiểm
+client trước và sau nhận, 24 ca xác nhận muộn, tám ca sức mua
+và một ca từ chối dùng recorded algorithm cho TWAP. Với 404
+quote, sửa lên hai lot sau khi lệnh sau khớp một, kết quả là
+−94 khả dụng, 202 giữ, ba base, NAV 408. [Thử mua thêm](../.maturin/backtest-execution-audit-r69/aud-154/receipts/spend-before.log)
+cần 101, bị từ chối khi còn 100 và nhận khi đủ 101. Số dư âm do
+sự kiện đã ghi nhận không cấp quyền vay.
+
+**Chuyển phiên.** [32 checkpoint](../.maturin/backtest-execution-audit-r69/aud-154/receipts/parents-native68.log)
+tại 7, 8, 10, 13 khớp [sau nâng cấp](../.maturin/backtest-execution-audit-r69/aud-154/receipts/continuations-native69c.log)
+về ID, caller state, lệnh, report, số dư và NAV. [Sáu ca chuyển phiên bổ sung](../.maturin/backtest-execution-audit-r69/aud-154/receipts/continue-old-native69c.log)
+đều đọc được. Ba ca ngắt ở 8 tiếp tục đúng. Ba ca ngắt ở 9
+đã lưu sai phân loại vẫn từ chối correction khi chạy tiếp.
+Q121 giữ lịch sử cũ nguyên trạng. Người dùng cần [replay từ trước xác nhận](../docs/upgrades/q121-10/policy_examples.md#late-changes-to-a-slice)
+với đúng nguồn. Không tự diễn giải lại snapshot lịch sử.
+
+**AUD-154 PASS_LOCAL_SCOPED.** [Source](../.maturin/backtest-execution-audit-r69/aud-154/review.json)
+đạt 4.292/4.292 trong 28 module, gồm 3.825 ID vòng 68, 98 ca
+hồi quy bổ sung và 369 ca mới. Rust đạt 1.307 gồm bảy ca mới
+và 12 ca tách riêng. Clippy, rustfmt, Ruff và kiểm từ chối native
+0.4.5 đạt. ELF `c084b1389608de651fa6a011eb677df18061b2a59fca4db6d02f282196bfc9ab`.
+[Cleanup](../.maturin/backtest-execution-audit-r69/aud-154/cleanup.json)
+tăng 758.181.888 byte trống. AUD-155 đối chiếu hai bản cài.
