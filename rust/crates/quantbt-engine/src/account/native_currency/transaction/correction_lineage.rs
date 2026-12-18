@@ -42,6 +42,12 @@ impl FinancialCorrectionLineageV1 {
         self.operations.iter().find(|fact| fact.operation_id == id)
     }
 
+    pub(crate) fn contains_source(&self, source: u64) -> bool {
+        self.operations
+            .iter()
+            .any(|fact| fact.source_event_id == source)
+    }
+
     pub(crate) fn replacement(&self, id: u64) -> Option<&FinancialOperationV1> {
         self.operations
             .iter()

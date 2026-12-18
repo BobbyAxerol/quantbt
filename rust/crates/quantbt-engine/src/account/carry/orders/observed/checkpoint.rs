@@ -364,6 +364,20 @@ impl CarrySessionV1 {
         let Some(owner) = &self.order_execution else {
             return Ok(());
         };
+        // Check committed links only, including grouped corrections. Future
+        // reports in the agenda are still subject to admission at dispatch.
+        if self.imported_correction().is_some() {
+            for (id, _) in owner.execution_operations.values().flatten() {
+                let fact = self
+                    .account
+                    .applied
+                    .get(id)
+                    .ok_or(FinancialErrorV1::InvalidInput(
+                        "recorded checkpoint lacks local financial operation",
+                    ))?;
+                self.validate_inherited_trade_identity(fact)?;
+            }
+        }
         let mut reductions = BTreeMap::new();
         let mut filled = BTreeSet::new();
         let mut after_filled = BTreeSet::new();

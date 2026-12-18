@@ -6814,3 +6814,45 @@ tự và khi nguồn phát lại sau reconnect. Exit cần đối chiếu từng
 mốc về tiền, phí, lượng giữ, quyền bán, kiểm không nhân đôi
 posting, từ chối sửa nhầm phiên, chạy nguồn, hai bản cài và
 cleanup. Chờ duyệt.
+
+### AUD-166–167 · Vòng 75 · Chuyển giao phiên khi lệnh đang khớp
+
+Bobby duyệt vòng 75 trên `db012b6`. Q121 đối chiếu phiên liên tục,
+checkpoint và phiên kế tiếp với partial fill, correction và funding.
+OMA kiểm amend, cancel, khớp phần dư, reserve và quyền bán trên
+hai market chung base. RI kiểm receipt đảo thứ tự, retry, từ chối
+nguồn sai và đối chiếu từng mốc với oracle riêng. Sửa sai lệch tái
+hiện được trong phạm vi này. Exit gồm đối chứng âm, hồi quy nguồn,
+hai bản cài, rollback và cleanup. Giữ nguyên phạm vi sản phẩm và ABI.
+
+**AUD-166 · PASS_LOCAL_SCOPED.** Trên route recorded
+có lịch sử tiền chuyển từ phiên trước, fill mới có thể lấy lại
+`operation_id` hoặc `source_event_id` đã tiêu thụ. Chỉ bước dựng FX
+mới báo trùng liên kết. [Probe](../.maturin/backtest-execution-audit-r75/aud-166/receipts/probe-old.log)
+và [ca mới trên native 74](../.maturin/backtest-execution-audit-r75/aud-166/receipts/final-parent.log)
+ghi 24 ca trượt trong 114 ca. Q121 kiểm journal nhập trước posting
+và kiểm liên kết đã commit khi restore. Revision có thẩm quyền giữ
+nguồn cũ. Retry chính xác đi theo lifecycle, không ghi tiền lần hai.
+
+[114 ca mới](../tests/q12116/test_recorded_session_transition.py)
+bao gồm các cut t8, t9, t11 trước khi client nhận fill t14 trên
+isolated và pooled cross. RI so tiền, phí, nghĩa vụ và clock của
+action. Hai lần chạy có định danh nguồn khác nhau. Phép so nguyên
+object ban đầu trượt ba ca vì khác provenance, đã tách định danh
+khỏi phép so kinh tế. Funding 3% sửa còn 1% và 2% sửa thành 4%
+cho chi phí 1 và 4 trên giá trị 100. OMA kiểm hai market cùng base
+qua checkpoint và append. Khi giữ một lot bán và có ba lot nợ
+kể cả lãi, phí base 3 được nhận, 4 bị chặn. Tổng reserve đã nhận
+có thể là −2 ở t32, về 0 ở t33. Reserve vật lý đã là 0 từ t27.
+[Xem hợp đồng](../docs/upgrades/q121-08/public-order-contract.md).
+
+[Checkpoint cũ](../.maturin/backtest-execution-audit-r75/aud-166/receipts/sealed75b-final.log)
+được đọc cùng prefix gốc đã lưu. Bốn ca hợp lệ khôi phục, tám ca
+trùng bị chặn. Lần thử dựng lại prefix khác đã bị từ chối vì sai
+provenance ở hai đối chứng, giữ riêng log. Schema không đổi. Nếu
+checkpoint đã chứa giao dịch trùng, dùng prefix sạch trước giao dịch.
+[Biên nhận](../.maturin/backtest-execution-audit-r75/aud-166/review.json)
+ghi 5.006 ca đạt trong 42 module, Rust 1.301 và 12 đối chứng riêng,
+Clippy đạt, rollback 0.4.5 chặn delayed pool. [Cleanup](../.maturin/backtest-execution-audit-r75/aud-166/cleanup.json)
+tăng 723.193.856 byte trống. Giới hạn ở journal đã nhập. Chưa đo
+chi phí tra cứu tuyến tính trên lịch sử lớn hay chứng nhận venue.

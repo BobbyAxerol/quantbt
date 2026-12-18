@@ -219,6 +219,20 @@ Until then, absolute order quantities are unavailable. Use the linked
 revision sequence when reconciling late receipts. The most recently
 received report can describe an older state.
 
+When detaching a working order with its recorded financial history,
+keep the predecessor's operation IDs and source event IDs spent. A new
+fill needs fresh IDs, even on another account in the same imported
+journal. Only a linked correction can advance the original source.
+A new transport ID does not authorize a second posting. An incompatible
+checkpoint with a duplicate trade requires replay from a clean prefix.
+
+In the [partial fill and reconnect example](../../../tests/q12116/test_recorded_session_transition.py),
+two sellers share one base currency. After the amendment, cancellation
+and last sale the physical reserve is zero. At t32 the sum of received
+reserve changes can still read −2 until the missing +2 arrives at t33.
+Use that sum to reconcile receipts. Only the native account can grant
+spending rights. Its checks include the base fee, principal and interest.
+
 For a recorded correction, leave both `reservation_id` and `resources`
 unset on the replacement fill. The native owner replays the original
 reservation and records any new working hold separately. Supplying a
