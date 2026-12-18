@@ -6856,3 +6856,28 @@ ghi 5.006 ca đạt trong 42 module, Rust 1.301 và 12 đối chứng riêng,
 Clippy đạt, rollback 0.4.5 chặn delayed pool. [Cleanup](../.maturin/backtest-execution-audit-r75/aud-166/cleanup.json)
 tăng 723.193.856 byte trống. Giới hạn ở journal đã nhập. Chưa đo
 chi phí tra cứu tuyến tính trên lịch sử lớn hay chứng nhận venue.
+
+**AUD-167 · PASS_LOCAL_SCOPED.** Ứng viên
+`ad06b8dae8e90941f5258a5d2a788fb55a7a2ef1`, tree
+`ed33bbc3072341843f5223f06a980d70762bff45`.
+[Hai bản cài](../.maturin/backtest-execution-audit-r75/aud-167/review.json)
+cùng đạt 5.006/5.006, gồm 114 ca mới. Core 1.4.0 không đổi,
+dùng lại hai artifact AUD-133 (wheel trực tiếp và wheel qua sdist)
+cùng SHA256 `e05122a7849b2cc0b5307b3bcb911764dc4795cd44eb528945eb7704d6068174`.
+Native 0.4.6 dựng tại AUD-166, ELF
+`667983f21c15e3f04ca9bd503b819ab4557b6ef0c1fb18abb129e8665949847c`.
+Khớp JUnit, trace, origin, 899 tệp package và [RECORD](../.maturin/backtest-execution-audit-r75/aud-167/receipts/installed-records.json).
+Bốn method xuất hiện trong trace toàn roster, 51 method là số khai báo.
+Đối chứng 0.4.5 chặn delayed pool trên cả hai vai trò.
+[Cleanup](../.maturin/backtest-execution-audit-r75/aud-167/cleanup.json)
+tăng 107.352.064 byte trống. Cần cài mới để chạy lại.
+CI, push và phát hành tiếp tục dừng.
+
+**Đề xuất vòng 76 · AUD-168–169.** Qua ba phiên, cho một lệnh
+partial đi qua hai lần chuyển giao rồi nhận bust, fill thay thế
+và bản sửa phí ngược thứ tự. Q121 kiểm ID và bút toán từ phiên
+đầu sau khi lệnh hết working, OMA kiểm tái sử dụng reserve giữa
+các lệnh tranh chấp cùng base, RI kiểm PnL và thời điểm công bố
+sau mỗi lần khôi phục. Đối chứng với phiên liên tục, thay nguồn
+sai, replay trùng và kiểm lịch sử hợp lệ. Exit gồm hồi quy nguồn,
+hai bản cài, rollback và cleanup. Chờ duyệt.

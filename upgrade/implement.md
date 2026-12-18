@@ -94657,3 +94657,15 @@ OMA kiểm quyền bán cùng base, phí và reserve qua replay. Chỉ
 áp dụng khi có journal nhập, chưa đo độ trễ khi journal lớn.
 [Cleanup](../.maturin/backtest-execution-audit-r75/aud-166/cleanup.json)
 tăng 723.193.856 byte trống, giữ lỗi và artifact. Tiếp AUD-167.
+
+AUD-167 PASS_LOCAL_SCOPED trên `ad06b8dae8e90941f5258a5d2a788fb55a7a2ef1`,
+tree `ed33bbc3072341843f5223f06a980d70762bff45`.
+[Biên nhận installed](../.maturin/backtest-execution-audit-r75/aud-167/review.json)
+và [RECORD](../.maturin/backtest-execution-audit-r75/aud-167/receipts/installed-records.json).
+Kế thừa hai core AUD-133 không đổi, dựng native AUD-166.
+Mỗi vai trò 5.006/5.006, trùng ID và trace, kiểm 899 tệp và
+rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r75/aud-167/cleanup.json)
+tăng 107.352.064 byte trống. Không suy rộng ra mọi endpoint hay venue.
+CI, push, phát hành dừng. Vòng 76 AUD-168–169 chờ duyệt theo
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-166167--vòng-75--chuyển-giao-phiên-khi-lệnh-đang-khớp)
+cho ba phiên liên tiếp, bust, fill thay thế và sửa phí đến muộn.
