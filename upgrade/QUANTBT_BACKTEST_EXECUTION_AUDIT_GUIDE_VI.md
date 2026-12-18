@@ -6789,3 +6789,28 @@ Ruff, rustfmt, Clippy và từ chối native 0.4.5 đạt. Còn cảnh báo
 manifest Cargo về kế thừa lints. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-164/cleanup.json)
 tăng 687.951.872 byte trống. AUD-165 dùng core AUD-133, ELF
 `478a3b0a6377ab3c039d34a7d710f21f2761fbbbc396c20eb2f493f204ede992`.
+
+#### AUD-165 · PASS_LOCAL_SCOPED · Hai bản cài vòng 74
+
+[Ứng viên](../.maturin/backtest-execution-audit-r74/aud-165/review.json)
+`9c4ef523523368ac1acdf42cdf2e9a8de4f8774d`, tree
+`a6f5109a7e368c74c869a2793f27866263022040`. Core trực tiếp và
+wheel dựng từ sdist AUD-133 được dùng lại sau đối chiếu source.
+Cài mới offline cùng ELF AUD-164, mỗi bản đạt 4.827/4.827 gồm
+131 ca mới. Hai wheel core cùng SHA-256. Đối chiếu ID, trace,
+origin, 899 tệp package và [RECORD](../.maturin/backtest-execution-audit-r74/aud-165/receipts/installed-records.json)
+903 core và 5 native. Cả hai từ chối native 0.4.5 tại delayed
+pool. Trace ghi nhận backtest, event_driven, fill_replay và simulate.
+Không còn sai lệch đã tái hiện trong ma trận này. Chưa chứng nhận
+mọi endpoint, phiên chuyển giao hoặc hành vi venue. Hai slot nhận
+việc ngay. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-165/cleanup.json)
+tăng 107.384.832 byte trống. CI, push và phát hành dừng.
+
+**Đề xuất vòng 75, AUD-166–167.** Q121 kiểm chuyển giao giữa
+hai phiên khi lệnh mới khớp một phần và bản sửa đang trên đường
+đến client. OMA xen amend, cancel và fill còn lại trên hai market
+cùng base. RI so sánh với phiên liên tục khi receipt đến đảo thứ
+tự và khi nguồn phát lại sau reconnect. Exit cần đối chiếu từng
+mốc về tiền, phí, lượng giữ, quyền bán, kiểm không nhân đôi
+posting, từ chối sửa nhầm phiên, chạy nguồn, hai bản cài và
+cleanup. Chờ duyệt.

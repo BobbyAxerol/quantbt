@@ -94625,3 +94625,13 @@ Correlation có thể trùng. OMA xác nhận quyền sau hủy và NAV 2.010.
 RI kiểm t28 nhận trước t33, 12 checkpoint hợp lệ tiếp tục và 26
 checkpoint sai bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-164/cleanup.json)
 tăng 687.951.872 byte trống. Chuyển AUD-165 trên cùng ELF.
+
+**AUD-165 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r74/aud-165/review.json)
+trên `9c4ef523523368ac1acdf42cdf2e9a8de4f8774d`, tree
+`a6f5109a7e368c74c869a2793f27866263022040`. Core AUD-133,
+native AUD-164. Mỗi bản 4.827/4.827, 131 ca mới. ID, trace,
+origin, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-165/cleanup.json)
+tăng 107.384.832 byte trống. CI và phát hành dừng.
+[Vòng 75](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-165--pass_local_scoped--hai-bản-cài-vòng-74)
+chờ duyệt kiểm chuyển giao phiên khi partial fill và correction
+chưa tới client.
