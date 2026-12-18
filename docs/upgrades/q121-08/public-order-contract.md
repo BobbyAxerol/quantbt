@@ -195,6 +195,24 @@ includes original and restated checkpoints. A prior checkpoint with
 a sale that consumed another order's backing can now fail validation.
 Resume from a valid prefix and supply consistent source reports.
 
+For a recorded correction, leave both `reservation_id` and `resources`
+unset on the replacement fill. The native owner replays the original
+reservation and records any new working hold separately. Supplying a
+token on a replacement rejects the entire batch, even when the requested
+remainder is empty. If an older checkpoint contains such a correction,
+resume from a valid prefix before the batch and replay the corrected
+source. The checkpoint schema is unchanged.
+
+In the [three-order example](../../../tests/q12116/test_shared_spot_correction_batch.py),
+the purchase falls from 10 to 9 and each sale falls from 2 to 1.
+Total base rises by 1, while the two sellers need 2 additional lots
+reserved. Available base therefore falls from 5 to 4. The same batch
+changes the two quote balances from 1,198 and 290 to 1,224 and 173.
+The ledger applies all three legs at t20. The client sees the changes
+at t29. When the original arrives later, preserve the signed deltas
+and wait for the missing report before using the affected order's
+absolute quantities.
+
 The recorded order examples use separate reduce-only commands. See the
 [bracket authority limits](../q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
 before using algorithm tasks.

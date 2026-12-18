@@ -25,6 +25,7 @@ impl CarrySessionV1 {
         {
             return invalid("recorded execution financial identity/clock");
         }
+        super::validate_replacement_reservation(operation)?;
         let binding = self.order_binding(order)?;
         if admission.correction_target().is_none()
             && operation.definition_revision != binding.definition_revision

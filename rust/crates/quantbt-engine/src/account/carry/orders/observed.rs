@@ -9,6 +9,20 @@ use crate::{
     orders::{execution_v1::*, lifecycle_v1::*},
 };
 
+// Replaying a correction keeps the original reservation and journals any
+// new working hold separately. A source-supplied token in the replacement
+// would appear in the audit even though it never backed the execution.
+fn validate_replacement_reservation(operation: &FinancialOperationV1) -> FinancialResult<()> {
+    if let FinancialOperationKindV1::Correction { replacement, .. } = &operation.kind
+        && replacement.reservation.is_some()
+    {
+        return Err(FinancialErrorV1::InvalidInput(
+            "recorded replacement cannot supply a reservation",
+        ));
+    }
+    Ok(())
+}
+
 impl CarrySessionV1 {
     pub(super) fn order_observed_report(
         &mut self,
@@ -390,6 +404,7 @@ impl CarrySessionV1 {
         ) {
             (Some(None), None) => Ok(()),
             (Some(Some((id, _))), Some(operation)) => {
+                validate_replacement_reservation(operation)?;
                 if operation.reservation.is_some() {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }

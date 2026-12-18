@@ -6654,3 +6654,55 @@ quyền sau khi một phần giao dịch bị hủy. RI kiểm receipt trễ,
 retry và checkpoint trước và sau cả nhóm. Exit cần oracle ba
 ví, thay đổi thứ tự đầu vào, ca hỏng một thành viên không được
 ghi một phần, kiểm trên nguồn và hai bản cài, cleanup. Chờ duyệt.
+
+### AUD-162–163 · Vòng 73 · Sửa đồng thời giao dịch mua và hai giao dịch bán
+
+Đã duyệt trên `71a929f`. Q121 kiểm batch ba lệnh trên simulate và
+stream recorded. OMA dựng lại ba ví, nợ, lãi, phí, rebate, lượng
+giữ và quyền giảm. RI kiểm receipt đảo thứ tự, retry và cold
+restore hai phía transaction. Đổi thứ tự ba leg, làm sai từng
+thành viên, kiểm toàn nhóm thành công hoặc prefix nguyên vẹn.
+Giữ hợp đồng recorded hiện hành. Đạt khi oracle độc lập và hồi quy
+đạt trên nguồn rồi hai wheel, cùng ELF, có rollback và cleanup.
+Ngân sách AUD-162/163 lần lượt 8/2 GiB, giữ 5 GiB và 100.000 inode
+trống. Dọn riêng scratch đã kiểm kê, giữ cả log lỗi và artifact.
+Không CI, push hoặc phát hành.
+
+#### AUD-162 · PASS_LOCAL_SCOPED · Quyền phong tỏa trên giao dịch sửa
+
+[Đối chứng vòng 72](../.maturin/backtest-execution-audit-r73/aud-162/receipts/final-parent.log)
+đạt 189/197. Tám ca nhận `replacement.reservation_id=123` do nguồn
+gán, kể cả khi khai 77 base. [Audit](../.maturin/backtest-execution-audit-r73/aud-162/receipts/native72-audit.log)
+xuất token 123, còn lịch sử tài chính dùng khoản giữ gốc. Đây là
+lỗi về thẩm quyền và truy vết, chưa thấy thất thoát tiền do token
+đó. Q121 kiểm ngay khi bind, xác minh retry và đọc checkpoint.
+[Hợp đồng](../docs/upgrades/q121-08/public-order-contract.md)
+giữ ownership native, không đổi schema. Trong 16 checkpoint thật
+của native vòng 72, 8 hợp lệ tiếp tục đúng, [8 bị từ chối](../.maturin/backtest-execution-audit-r73/aud-162/receipts/native73-audit.log)
+do khai token ngoài quyền. Dùng lại prefix hợp lệ trước khi nạp
+giao dịch đã chỉnh.
+
+[197 ca mới](../tests/q12116/test_shared_spot_correction_batch.py)
+kiểm cả sáu thứ tự. OMA đối chiếu mua 10 còn 9, hai bán mỗi lệnh
+2 còn 1, phí base bù rebate sau khi ghi đủ hai giao dịch. Hai ví
+quote 1.198/290 thành 1.224/173. Base 5 khả dụng và 3 giữ thành
+4 và 5, trừ vay 2 và lãi 1 tại giá 100 cho NAV 1.997. Lệnh mua
+đã kết thúc không mở lại. Tại biên thiếu một đơn vị, hủy lệnh
+khác sau khi bán không thể tài trợ phí trước đó. 27 ca sai một
+thành viên giữ nguyên prefix, 18 ca retry mâu thuẫn giữ đúng một nhóm.
+RI kiểm 24 chuỗi, mỗi chuỗi sáu lần restore. Lượt đầu oracle sót
+hai lot trả về khi giảm hai giao dịch bán. Lượt tiếp giả định một
+callback mỗi clock. [Trace](../.maturin/backtest-execution-audit-r73/aud-162/receipts/clock-new.log)
+cho thấy tại t29 ba receipt và một quyết định theo lịch. Kiểm riêng
+cả bốn, kể cả khi giao dịch gốc đến t32 mới được nhận.
+
+[Nguồn](../.maturin/backtest-execution-audit-r73/aud-162/review.json)
+đạt 4.365/4.365 trên 30 module, đủ 4.129 ID trước, 39 hồi quy
+bổ sung và 197 mới. Giữ log 24 lỗi giả định callback. Loại toàn bộ
+shard đó, [chạy lại 1.103/1.103](../.maturin/backtest-execution-audit-r73/aud-162/receipts/rerun.log).
+Hai shard độc lập 1.618 và 1.644 không đổi đầu vào. Rust 1.313
+gồm 12 control chạy riêng. Rustfmt, Ruff, Clippy và kiểm từ chối
+native 0.4.5 đạt. Còn cảnh báo manifest Cargo về kế thừa lints.
+[Cleanup](../.maturin/backtest-execution-audit-r73/aud-162/cleanup.json)
+tăng 687.923.200 byte trống. AUD-163 dùng core AUD-133 và ELF
+`6d76b68c7a0aed72caadae67f54339c8b8dd072aad6f10d7904237f869436402`.

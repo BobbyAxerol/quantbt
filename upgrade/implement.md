@@ -94576,3 +94576,24 @@ và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audi
 tăng 107.376.640 byte trống. CI và phát hành dừng.
 [Vòng 73](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-161--pass_local_scoped--hai-bản-cài-vòng-72)
 chờ duyệt kiểm nhóm correction qua nhiều market.
+
+### AUD-162–163 · Vòng 73 · Sửa đồng thời giao dịch mua và hai giao dịch bán
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-162163--vòng-73--sửa-đồng-thời-giao-dịch-mua-và-hai-giao-dịch-bán)
+đã duyệt trên `71a929f`. [Overlap](../.maturin/backtest-execution-audit-r73/aud-162/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, giữ bàn giao MAC. Q121 kiểm
+atomicity, OMA kiểm oracle ba ví và quyền giảm sau phí và lãi,
+RI kiểm receipt, retry và checkpoint. Hoán vị batch, kiểm từng
+leg lỗi, sửa sai lệch tái hiện rồi nghiệm thu nguồn và hai bản
+cài cùng ELF, rollback và cleanup. Ngân sách 8/2 GiB theo phase,
+giữ 5 GiB và 100.000 inode, chỉ dọn scratch, giữ log và artifact.
+CI và phát hành dừng.
+
+**AUD-162 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r73/aud-162/review.json)
+4.365/4.365, 197 ca mới, Rust 1.313. Q121 chặn token phong tỏa
+do nguồn gán trong replacement khi bind và đọc lại. Tám ca lỗi
+trên vòng 72. Tám checkpoint hợp lệ tiếp tục, tám ca vi phạm bị
+chặn. OMA kiểm giữ base, lãi, rebate và quyền sau hủy. RI sửa
+oracle lượng trả lại và kiểm đủ bốn callback tại t29. Đã chạy lại
+toàn nhóm bị ảnh hưởng. [Cleanup](../.maturin/backtest-execution-audit-r73/aud-162/cleanup.json)
+tăng 687.923.200 byte trống. AUD-163 kiểm hai bản cài trên cùng ELF.
