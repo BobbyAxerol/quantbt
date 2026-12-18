@@ -94550,3 +94550,20 @@ và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audi
 tăng 107.286.528 byte trống. Không suy rộng sang venue hay mọi
 endpoint. CI và phát hành dừng. [Vòng 72](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-159--pass_local_scoped--hai-bản-cài-vòng-71)
 chờ duyệt hai market dùng chung base khi sửa mua nhiều lần.
+
+### AUD-160–161 · Vòng 72 · Hai market chung base qua hai lần sửa
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-160161--vòng-72--hai-market-chung-base-qua-hai-lần-sửa)
+trên e0177d6. [Overlap](../.maturin/backtest-execution-audit-r72/aud-160/receipts/overlap.txt)
+đã ghép Q121, RI, OMA, NEXT. MAC còn tài liệu riêng. OMA chốt
+oracle ba ví, Q121 kiểm và sửa quyền theo thứ tự sự kiện, RI
+kiểm receipt và restore, sau đó đối chiếu hai bản cài. Ngân sách
+8/2 GiB, dự phòng 5 GiB, cleanup từng phase. CI và phát hành dừng.
+
+**AUD-160 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r72/aud-160/review.json)
+4.129/4.129 gồm 168 ca mới, 3.961 hồi quy, Rust 1.313/1.313.
+Trước sửa lỗi 68/80 ca. Q121 và OMA chặn cấp trùng base khi
+vay, tính lãi, sửa mua hoặc giảm lệnh bán thiếu tài trợ. RI
+kiểm 20 mốc trong mỗi chuỗi. 12 checkpoint cũ tiếp tục đúng,
+12 vi phạm bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-160/cleanup.json)
+tăng 687.194.112 byte trống. Chuyển AUD-161 trên cùng ELF.

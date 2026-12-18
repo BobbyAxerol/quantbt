@@ -6577,3 +6577,54 @@ từng lệnh tại receipt, retry và restore giữa hai lần sửa.
 Exit cần oracle riêng cho ba ví, kiểm không cấp trùng một lot,
 đối chứng âm, hồi quy chịu ảnh hưởng, hai bản cài và cleanup.
 Chờ duyệt.
+
+### AUD-160–161 · Vòng 72 · Hai market chung base qua hai lần sửa
+
+Bobby duyệt trên e0177d6. OMA dùng hai cặp spot có chung base,
+hai quote riêng và oracle số nguyên cho từng ví. Kiểm khoản vay,
+lãi, phí và rebate khi cả hai seller cùng đổi lượng. Q121 kiểm
+thứ tự có thẩm quyền tại cùng timestamp, sửa lần hai, partial,
+amend, cancel, giữ quyền từng lệnh và từ chối nguyên tử. RI kiểm
+từng receipt, retry, checkpoint giữa hai lần sửa và cold restore.
+Theo [hợp đồng recorded](../docs/upgrades/q121-08/public-order-contract.md).
+Exit AUD-160 cần ca mới, đối chứng âm và hồi quy chịu ảnh hưởng.
+AUD-161 đối chiếu cùng ID, RECORD, hash ELF, trace, rollback
+trên wheel trực tiếp và wheel từ sdist. Ngân sách 8 và 2 GiB,
+dự phòng 5 GiB và 100.000 inode, chỉ dọn scratch đã kiểm kê.
+Giữ log lỗi, JUnit, artifact và checkpoint. CI và phát hành dừng.
+
+#### AUD-160 · PASS_LOCAL_SCOPED · Quyền trên base chung
+
+[Đối chứng âm](../.maturin/backtest-execution-audit-r72/aud-160/receipts/red.log)
+trên AUD-158 tái hiện 68 lỗi trong 80 ca. Mua 10 sửa còn 6,
+hai market giữ 4 và 3. Khi vay 2, ví còn 1 khả dụng nhưng chỉ
+sở hữu 6. Trước sửa, market thứ hai bán 3 được, để lại đúng
+3 cho lệnh đang giữ 4. Khi chỉ đủ giữ 2, AMEND cũng có thể
+nhận 3 rồi chỉ giữ 2. Lãi cộng dồn gây lệch tương tự.
+
+OMA dùng chung [phép tính quyền bán](../rust/crates/quantbt-engine/src/account/native_currency/types.rs)
+cho mô phỏng, report gốc và lịch sử sửa. Trừ đồng thời nợ gốc,
+lãi, phải trả và các khoản giữ khác. Tính đủ debit trước rebate.
+Q121 chặn sửa thiếu tài trợ khi đang thiếu base sở hữu, kiểm
+token theo posting thực của từng lệnh khi đọc checkpoint.
+[Hợp đồng](../docs/upgrades/q121-08/public-order-contract.md)
+ghi cách xử lý phiên cũ. [24 checkpoint vòng 71](../.maturin/backtest-execution-audit-r72/aud-160/receipts/continuations-native72.log)
+gồm 12 tiếp tục đúng và 12 bị từ chối do vi phạm quyền gốc hoặc
+lịch sử đã sửa. Không đổi schema.
+
+[168 ca mới](../tests/q12116/test_spot_cross_market_revision_rights.py)
+bao gồm đảo thứ tự đầu vào, sửa hoặc hủy t14/15/16, hai report
+cùng t15, rebate trước và sau bên trả phí. RI kiểm 24 chuỗi
+incremental và cumulative qua bốn lần restore mỗi chuỗi. Lượt
+đầu oracle thiếu hai receipt t6 và t7, đã thêm kiểm khoản vay
+và giữ quote trước dải t10–27. Mỗi chuỗi đối chiếu cả tiền,
+quyền, phí, lịch sử posting, retry và NAV cuối 1.995, hai ví
+quote 1.425 và 170, ví base 7 trừ gốc 2 và lãi 1, giá 100.
+
+[Nguồn](../.maturin/backtest-execution-audit-r72/aud-160/review.json)
+4.129/4.129 trên 25 module gồm đủ 3.507 ID vòng 71, 454 hồi quy
+bổ sung và 168 ca mới. Rust 1.313 gồm 12 đối chứng chạy riêng,
+Clippy đạt, còn cảnh báo Cargo về kế thừa lints của manifest
+native như vòng 71. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-160/cleanup.json)
+tăng 687.194.112 byte trống. Chỉ kết luận cho các profile spot
+đã kiểm. Không suy rộng sang mọi nhóm correction hoặc parity sàn.

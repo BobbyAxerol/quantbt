@@ -178,6 +178,23 @@ is usable only after the sale earns it. Check the
 for the distinction between the physical balance and the signed deltas
 received by the client.
 
+When several markets share the same base wallet, count the principal,
+interest, payables and the other orders' holds together. A positive
+available balance can include borrowed units. For example, with 6 bought
+units, 2 borrowed, and 4 and 3 reserved, available is 1. The second
+seller may reduce at most 2 owned units before fees. A three-unit
+recorded sale fails, as does a correction that would leave an earlier
+sale short. A smaller amendment must cover its full remainder when
+repairing this deficit. A later cancel cannot fund a previous trade.
+At a shared timestamp, use the engine's dispatch order to determine
+when a credit becomes spendable. Keep the proceeds and fees of each
+sale in its own declared currencies.
+
+[Two-market coverage](../../../tests/q12116/test_spot_cross_market_revision_rights.py)
+includes original and restated checkpoints. A prior checkpoint with
+a sale that consumed another order's backing can now fail validation.
+Resume from a valid prefix and supply consistent source reports.
+
 The recorded order examples use separate reduce-only commands. See the
 [bracket authority limits](../q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
 before using algorithm tasks.

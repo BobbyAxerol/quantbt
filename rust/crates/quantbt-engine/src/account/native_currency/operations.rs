@@ -600,10 +600,7 @@ impl FinancialAccountV1 {
         let reservation = reservation_id.and_then(|id| self.state.reservations.get(&id));
         // Recorded reports and restatements check the actual debit against
         // the original wallet. They do not reassign modeled working holds.
-        let held = spot_hold(key, reservation);
-        balance.available >= 0
-            && i128::from(balance.available) + held >= debit
-            && balance.settled_liquid_inventory() >= debit
+        spot_reduction_capacity(balance, key, reservation, 0) >= debit
     }
 
     pub(super) fn spend(
@@ -794,11 +791,7 @@ pub(crate) fn spot_reduction_capacity(
     reservation: Option<&FinancialReservationV1>,
     transient: i128,
 ) -> i128 {
-    if balance.available < 0 {
-        return 0;
-    }
-    let other = (i128::from(balance.reserved) - spot_hold(key, reservation) - transient).max(0);
-    (balance.settled_liquid_inventory() - other).max(0)
+    balance.spot_sale_capacity(spot_hold(key, reservation) + transient)
 }
 
 fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domain::ids::AccountId> {

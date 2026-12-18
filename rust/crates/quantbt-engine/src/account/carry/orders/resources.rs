@@ -266,7 +266,12 @@ impl CarrySessionV1 {
                         .state()
                         .balances
                         .get(&(order.place.account, base))
-                        .is_some_and(|balance| balance.available < 0)
+                        .is_some_and(|balance| {
+                            balance.available < 0
+                                || (order.reservation_id.is_some()
+                                    && balance.settled_liquid_inventory()
+                                        < i128::from(balance.reserved))
+                        })
                     && u64::try_from(funded).ok() != Some(order.lifecycle.quantities().working)
                 {
                     return Err(FinancialErrorV1::InsufficientSpendable);
