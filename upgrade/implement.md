@@ -94691,3 +94691,14 @@ AUD-168 PASS_LOCAL_SCOPED. [Biên nhận](../.maturin/backtest-execution-audit-r
 trượt trên cặp cũ. Bốn checkpoint cũ chạy tiếp, hai ca t18 phải
 dùng prefix t10 để khôi phục. [Cleanup](../.maturin/backtest-execution-audit-r76/aud-168/cleanup.json)
 tăng 700.375.040 byte trống. Tiếp AUD-169 với hai core dựng mới.
+
+AUD-169 PASS_LOCAL_SCOPED trên `64c14f2dee7ebd6795926b64edc6262a74d2cb65`,
+tree `9f1b54c8a4af00203bc39bd7bae6c6d44a21f4f4`.
+[Hai wheel mới](../.maturin/backtest-execution-audit-r76/aud-169/review.json)
+cùng hash, mỗi bản đạt 5.168/5.168 trên cùng ELF. Khớp từng ID,
+trace, origin, 899 tệp và [RECORD](../.maturin/backtest-execution-audit-r76/aud-169/receipts/installed-records.json).
+Trace có 4 method public. Native 0.4.5 chặn delayed pool đúng dự kiến.
+[Cleanup](../.maturin/backtest-execution-audit-r76/aud-169/cleanup.json)
+tăng 422.584.320 byte trống. Hai checkpoint chỉ còn receipt cần
+phát lại từ t10. CI, push và phát hành dừng. Vòng 77 AUD-170–171
+chờ duyệt theo [đề xuất phí khác đồng và FX](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-168169--vòng-76--ba-phiên-và-phí-đến-muộn).

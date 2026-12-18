@@ -6926,3 +6926,32 @@ tự bổ sung ID bị mất từ receipt. Giữ log lần thử gọi lại dri
 Rust 1.301 và 12 đối chứng, Clippy đạt, rollback chặn delayed pool
 với native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r76/aud-168/cleanup.json)
 tăng 700.375.040 byte trống. Chờ AUD-169 trên core và native mới.
+
+**AUD-169 · PASS_LOCAL_SCOPED.** Ứng viên
+`64c14f2dee7ebd6795926b64edc6262a74d2cb65`, tree
+`9f1b54c8a4af00203bc39bd7bae6c6d44a21f4f4`.
+[Hai bản cài](../.maturin/backtest-execution-audit-r76/aud-169/review.json)
+mỗi bản đạt 5.168/5.168, cùng 67 ca mới và 5.101 hồi quy với
+nguồn. Dựng mới core 1.4.0 từ Git và từ sdist
+`2f1cea3d3febaa8d631e035bac1e4f56d266b600d47bff59cd39471e1846da47`.
+Cả hai wheel có SHA-256
+`d214e0cb6e6a86bf2acd5e4ba6b53158411bb547c6c1421dfd6a5b863632d6c2`.
+Native 0.4.6 từ AUD-168, ELF
+`479955ac4634fcd40a729c3a15bd00d43d09d6f9f6b9d6ed48fadcb82d96bbac`.
+Khớp từng ID JUnit, trace hai bản cài, origin, 899 tệp package
+và [RECORD](../.maturin/backtest-execution-audit-r76/aud-169/receipts/installed-records.json)
+gồm 903 mục core và 5 native. Trace ghi nhận `backtest`,
+`event_driven`, `fill_replay`, `simulate` trong 51 method khai báo.
+Cả hai bản chặn delayed pool với native 0.4.5 như dự kiến.
+[Cleanup](../.maturin/backtest-execution-audit-r76/aud-169/cleanup.json)
+tăng 422.584.320 byte trống. Cần cài lại khi kiểm tiếp.
+CI, push và phát hành vẫn dừng.
+
+**Đề xuất vòng 77 · AUD-170–171.** Đổi tỷ giá giữa lúc khớp,
+sửa phí và nhận thông báo sau hai lần chuyển giao. Q121 kiểm
+bút toán gốc và phần chênh lệch khi đồng phí khác đồng thanh toán.
+OMA kiểm quyền chi khi đổi phí về 0 hoặc thành rebate. RI đối chiếu
+PnL từng thời điểm bằng oracle Decimal theo chính sách FX đã khai báo.
+Thử thiếu tỷ giá, thay tỷ giá tương lai và gửi lại cùng bản sửa.
+Kiểm cả trường hợp profile phải từ chối. Exit gồm nguồn, hai bản
+cài, rollback và cleanup. Chờ duyệt.
