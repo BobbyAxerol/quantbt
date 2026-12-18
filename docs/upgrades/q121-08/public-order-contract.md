@@ -202,3 +202,22 @@ declared specialized-route overlap, affected regression and cost controls. The
 [phase report](phase-report.md) and its strict JSON bind final source, terminal
 cleanup and artifact identities. Candidate metadata remains unpromoted: local
 conformance is not detailed09 matching, downstream integration or release proof.
+
+### Receiving a revision before its fill
+
+A public recorded order can deliver two corrections and the original
+execution in any receipt order. Use the signed fill and fee deltas once
+per report ID. The client balance is the opening amount plus delivered
+effects. A negative intermediate projection is possible. It does not
+establish a loan or a right to spend. The native account checks actual
+resources at admission.
+
+For example, an original one-lot trade is revised to three and then two.
+If the second correction arrives first, its delta is −1. Until both prior
+details arrive, the corrected order's absolute filled and working counts
+are masked. Re-read the masks on the next decision snapshot. The last
+message to arrive can be the oldest execution. Use publication order for
+the latest complete snapshot of that order. Keep the root request for
+stream restore across all appended generations.
+
+See the [permutation and buying power tests](../../../tests/q12116/test_inverted_correction_receipts.py).

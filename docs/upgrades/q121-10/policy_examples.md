@@ -339,3 +339,17 @@ operation. A tied timestamp needs proof of order. An authorized revision
 still names the actual execution, never that confirmation. To reprocess a
 history already imported by an older runtime with this ambiguity, replay
 from before the confirmation.
+
+### Corrections and chase amendments
+
+The Chase controller checks a correction or reconciliation against the
+placement or amendment that supplied the execution terms. A cancellation,
+a rejected amendment or an unrelated revision cannot authorize it. A
+terminal adjustment on a pending price revision can prove the accepted
+limit before its ACK arrives. Partial execution still waits for the ACK.
+Correcting an earlier fill after a later amendment preserves the current
+working price. See the [controller tests](../../../rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs).
+
+This is a controller invariant. The recorded algorithm interface still
+excludes Chase. For independent recorded orders, follow the
+[receipt rules](../q121-08/public-order-contract.md#receiving-a-revision-before-its-fill).

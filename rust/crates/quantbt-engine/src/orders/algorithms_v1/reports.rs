@@ -197,35 +197,34 @@ impl AlgorithmStateV1 {
         };
         let live_revision = child.place.revision_id;
         let slicing = matches!(self.spec.policy, AlgorithmPolicyV1::Slicing { .. });
-        // A slice never amends. Bind every response, including a late
-        // rejection and an external cancel, to its original terms.
+        // Chase only reprices, and slices never amend. An adjustment
+        // belongs to the accepted execution terms, never to a cancel.
+        let adjustment = matches!(report.kind, Kind::Corrected | Kind::Reconciled);
+        if adjustment
+            && (terms != Some(report.revision_id)
+                || report.accepted_count != count(child.place.demand))
+        {
+            return Err(Error::InvalidInput("entry adjustment lacks accepted terms"));
+        }
+        if child.terminal
+            && child
+                .last_report_key
+                .is_some_and(|key| (report.available_at, report.report_id) > key)
+        {
+            // An older working snapshot may legitimately arrive late.
+            if (slicing || adjustment) && report.working_count != 0 {
+                return Err(Error::InvalidInput("closed entry cannot resume working"));
+            }
+            if slicing
+                && !adjustment
+                && (report.filled_count != child.filled || report.actual_fill_lots != child.lots)
+            {
+                return Err(Error::InvalidInput(
+                    "closed slice changed without correction",
+                ));
+            }
+        }
         if slicing {
-            let adjustment = matches!(report.kind, Kind::Corrected | Kind::Reconciled);
-            // Like fills, these snapshots belong to the accepted placement.
-            // They can change execution, never resize the original slice.
-            if adjustment && (terms.is_none() || report.accepted_count != count(child.place.demand))
-            {
-                return Err(Error::InvalidInput("slice adjustment lacks accepted terms"));
-            }
-            if child.terminal
-                && child
-                    .last_report_key
-                    .is_some_and(|key| (report.available_at, report.report_id) > key)
-            {
-                // An older working snapshot may legitimately arrive late.
-                // A newer one cannot revive leaves alongside a successor.
-                if report.working_count != 0 {
-                    return Err(Error::InvalidInput("closed slice cannot resume working"));
-                }
-                if !adjustment
-                    && (report.filled_count != child.filled
-                        || report.actual_fill_lots != child.lots)
-                {
-                    return Err(Error::InvalidInput(
-                        "closed slice changed without correction",
-                    ));
-                }
-            }
             if report.kind == Kind::AmendPending {
                 return Err(Error::InvalidInput("unexpected slice amendment"));
             }
@@ -290,7 +289,7 @@ impl AlgorithmStateV1 {
             Kind::Accepted | Kind::Amended | Kind::Filled | Kind::Canceled | Kind::Expired => {
                 Some(true)
             }
-            Kind::Corrected | Kind::Reconciled if slicing => Some(true),
+            Kind::Corrected | Kind::Reconciled => Some(true),
             Kind::Rejected => Some(false),
             _ => None,
         };
@@ -353,13 +352,17 @@ impl AlgorithmStateV1 {
         let place_rejected = matching
             && pending_kind == Some(AlgorithmPendingV1::Submit)
             && report.kind == OrderReportKindV1::Rejected;
-        // A fill on the requested revision proves the amended terms, even
-        // when it closes the child before the ACK. A partial still waits
-        // for the response. Never infer the limit from the execution price.
-        let amended_fill = report.kind == OrderReportKindV1::Filled
-            && child.pending.as_ref().is_some_and(|pending| {
-                pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
-            });
+        // Execution evidence on the requested revision proves its terms
+        // even if it closes the child before the ACK. A partial still
+        // waits for the response. Use the requested limit, not the fill.
+        let amended_execution = matches!(
+            report.kind,
+            OrderReportKindV1::Filled
+                | OrderReportKindV1::Corrected
+                | OrderReportKindV1::Reconciled
+        ) && child.pending.as_ref().is_some_and(|pending| {
+            pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
+        });
         // An external cancel snapshot can be the first proof that the
         // amendment took effect. Bind its terms before terminal cleanup,
         // without treating the external response as our own amend ACK.
@@ -375,7 +378,7 @@ impl AlgorithmStateV1 {
                 pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
             });
         if external_snapshot
-            || matching && (report.kind == OrderReportKindV1::Amended || amended_fill)
+            || matching && (report.kind == OrderReportKindV1::Amended || amended_execution)
         {
             let pending = child
                 .pending

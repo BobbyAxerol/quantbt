@@ -6418,3 +6418,60 @@ từng receipt. So batch và cold restore ở từng khoảng trống,
 đối chứng lịch sử đủ, thiếu hoặc mâu thuẫn. Giữ nguyên route
 và quyền hiện hành. Exit cần ca mới, ca âm, hồi quy chịu ảnh
 hưởng, hai bản cài và cleanup. Chờ phê duyệt.
+
+### AUD-156–157 · Vòng 70 · Correction đến trước báo cáo gốc
+
+Bobby duyệt trên `cd75630`, runtime `41f90ad`. Theo
+[hợp đồng chiếu delta](../docs/upgrades/q121-08/work-journal.md)
+RI kiểm độ trễ, thứ tự và mask của từng snapshot client. OMA
+dựng lại số dư từ các delta đã nhận, đối chiếu ledger thực tại
+từng publication, phí, reserve và sức mua. Q121 kiểm authority,
+retry, chuỗi revision, gap, trùng ID, checkpoint trước và sau
+receipt. Dùng dữ liệu tổng hợp, giữ nguyên route và quyền. Exit
+AUD-156 cần oracle độc lập, ca âm, so batch với cold restore và
+hồi quy chịu ảnh hưởng. AUD-157 kiểm hai vai trò wheel với cùng
+ELF, ID, trace, RECORD, import và rollback. Mỗi phase dọn riêng
+scratch sau kiểm hash và tệp mở. Ngân sách 8/2 GiB, dự phòng 5 GiB
+và 100.000 inode, primus-build offline. CI và phát hành vẫn dừng.
+
+**Q121 · Chase.** [Bốn ca lỗi trước sửa](../.maturin/backtest-execution-audit-r70/aud-156/receipts/unit-before.log)
+qua AlgorithmStateV1 trực tiếp. Correction đóng lệnh đến trước ACK
+để lại revision 1 thay vì 3. Controller còn chấp nhận correction
+gắn nhầm lần sửa, dựa trên amendment đã bị từ chối hoặc gán lại
+lượng treo cho lệnh đóng. [Sửa tại nơi nhận report](../rust/crates/quantbt-engine/src/orders/algorithms_v1/reports.rs)
+để ràng buộc cả Corrected và Reconciled với ID place hoặc amend,
+revision và lượng đã nhận. Giá mới lấy từ lệnh sửa. Giữ pending
+khi khớp một phần. Cho phép sửa fill đời cũ dưới đúng điều khoản
+gốc mà không đổi giá đang treo. [Sáu ca Rust](../rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs)
+kiểm hai chiều, đảo thứ tự, ID hủy, xung đột và retry nguyên trạng.
+[Hướng dẫn Chase](../docs/upgrades/q121-10/policy_examples.md#corrections-and-chase-amendments).
+Không thêm quyền chạy Chase trên recorded algorithm.
+
+**RI và OMA · Đơn hàng spot độc lập.** [Ma trận mới](../tests/q12116/test_inverted_correction_receipts.py)
+gồm 120 tổ hợp hai chế độ báo cáo, có hoặc không hủy, năm cặp
+số lượng và sáu hoán vị receipt. Gốc một lot giá 100, correction
+giá 97 rồi 96. Kinh tế lúc 5, công bố ở 5, 10, 12, nhận ở 14,
+18, 20 theo hoán vị. Một lệnh khác khớp một lot giá 99 còn giữ
+202. Phí một mỗi lot. So batch với stream ngắt ở 9, 11, 13, 15,
+19, 21, kiểm receipt, mask, tiền, phí, posting và NAV. [Lượt dò đầu](../.maturin/backtest-execution-audit-r70/aud-156/receipts/stream-old.log)
+dùng sai root ở lần restore thứ hai. [Đối chứng đúng root](../.maturin/backtest-execution-audit-r70/aud-156/receipts/rebound-old.log)
+qua cả 16 ca trên runtime cũ. Giữ cả hai log.
+
+Thêm 16 ca trùng mốc, bốn ca đổi dữ liệu chưa nhận, tám ca
+sức mua và 12 ca từ chối lịch sử hỏng. [Quy tắc receipt](../docs/upgrades/q121-08/public-order-contract.md#receiving-a-revision-before-its-fill)
+giữ chênh lệch có dấu và che tổng khi thiếu chi tiết. Ví dụ
+sau khi hủy, sửa về 0 rồi tăng lên 3, client đã nhận lần
+đầu có 498 quote ở 15 nhưng ví thực còn 207. Lệnh cần 303
+bị chặn, cần 202 được nhận. Chiều ngược lại client thấy 204
+nhưng thực có 498. Lệnh thử do callback gửi độc lập với số
+dư, không dùng ví thực làm tín hiệu. [24 checkpoint vòng 69](../.maturin/backtest-execution-audit-r70/aud-156/receipts/parents-native69c.log)
+tại 15 và 19 khớp [khi chạy tiếp](../.maturin/backtest-execution-audit-r70/aud-156/receipts/continuations-native70.log)
+về SHA, caller, snapshot nhận tiếp theo, báo cáo, số dư và NAV.
+
+**AUD-156 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r70/aud-156/review.json)
+đạt 4.509/4.509 trong 33 module gồm 4.292 ID vòng 69, 57 hồi
+quy bổ sung và 160 ca mới. Rust 1.313/1.313 gồm 12 ca chạy
+riêng. Clippy, rustfmt, Ruff và kiểm từ chối native 0.4.5 đạt.
+ELF `84026c28214403cf3dcf8b7d7c11d3f4240c2f18dac00a59c865658ef248c979`.
+[Cleanup](../.maturin/backtest-execution-audit-r70/aud-156/cleanup.json)
+tăng 687.489.024 byte trống. Tiếp AUD-157 trong phạm vi đã duyệt.

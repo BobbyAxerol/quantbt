@@ -2039,3 +2039,141 @@ fn slice_correction_rejected_placement_has_no_execution_to_revise() {
         assert_eq!(s, before);
     }
 }
+
+#[test]
+fn inverted_correction_must_prove_terms_before_ack() {
+    for side in [1, -1] {
+        for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+            let (mut state, ack, mut fill) = reopened_chase(side);
+            let mut update = fill.clone();
+            update.kind = kind;
+            update.report_id = 5;
+            update.available_at = 13;
+            update.received_at = 14;
+            update.fill_delta_lots = 0;
+            fill.received_at = 15;
+            state.on_report(&update).unwrap();
+            assert_eq!(state.output().children[0].revision_id, ack.revision_id);
+            assert_eq!(
+                state.output().children[0].accepted_price_ticks,
+                Some(101 + i64::from(side))
+            );
+            let closed = state.output().children;
+            state.on_report(&fill).unwrap();
+            state.on_report(&ack).unwrap();
+            assert_eq!(state.output().children, closed);
+        }
+    }
+}
+
+#[test]
+fn inverted_correction_cannot_cross_chase_revisions() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let (mut s, first, second) = revision_race_second_amend(1);
+        s.on_report(&second).unwrap();
+        s.observe_external_cancel(&owner_cancel(902)).unwrap();
+        for (command, revision) in [
+            (first.command_id, second.revision_id),
+            (second.command_id, first.revision_id),
+            (902, second.revision_id),
+        ] {
+            let mut bad = notice(&s, 0, 5, kind, [3, 3, 7, 0], 22);
+            bad.command_id = command;
+            bad.revision_id = revision;
+            let before = s.clone();
+            assert!(s.on_report(&bad).is_err(), "{kind:?} {command} {revision}");
+            assert_eq!(s, before);
+        }
+    }
+}
+
+#[test]
+fn inverted_correction_cannot_use_rejected_amendment() {
+    let (mut s, mut denied, mut update) = reopened_chase(1);
+    denied.kind = OrderReportKindV1::Rejected;
+    denied.revision_id = s.children[0].place.revision_id;
+    s.on_report(&denied).unwrap();
+    update.report_id = 5;
+    update.kind = OrderReportKindV1::Corrected;
+    update.received_at = 17;
+    let before = s.clone();
+    assert!(s.on_report(&update).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn inverted_correction_cannot_reopen_or_resize_closed_chase() {
+    for counts in [[2, 2, 8, 0], [2, 2, 0, 1]] {
+        let (mut s, ack, fill) = reopened_chase(1);
+        s.on_report(&fill).unwrap();
+        s.on_report(&ack).unwrap();
+        let mut bad = notice(&s, 0, 5, OrderReportKindV1::Corrected, counts, 17);
+        bad.accepted_count = counts[0] + counts[2] + counts[3];
+        let before = s.clone();
+        assert!(s.on_report(&bad).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+#[test]
+fn inverted_correction_partial_before_amend_ack_keeps_pending_and_deduplicates() {
+    for side in [1, -1] {
+        let (mut s, ack, mut fill) = reopened_chase(side);
+        fill.filled_count = 5;
+        fill.actual_fill_lots = 5;
+        fill.working_count = 5;
+        fill.fill_delta_lots = 3;
+        fill.received_at = 15;
+        let mut change = fill.clone();
+        change.report_id = 5;
+        change.kind = OrderReportKindV1::Corrected;
+        change.filled_count = 3;
+        change.actual_fill_lots = 3;
+        change.working_count = 7;
+        change.fill_delta_lots = -2;
+        change.available_at = 13;
+        change.received_at = 14;
+        s.on_report(&change).unwrap();
+        assert!(s.children[0].pending.is_some());
+        assert_eq!(s.output().children[0].revision_id, ack.revision_id);
+        let before = s.clone();
+        s.on_report(&change).unwrap();
+        assert_eq!(s, before);
+        change.fill_price_ticks = Some(99);
+        assert_eq!(
+            s.on_report(&change),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        assert_eq!(s, before);
+        s.on_report(&fill).unwrap();
+        assert!(s.children[0].pending.is_some());
+        s.on_report(&ack).unwrap();
+        assert!(s.children[0].pending.is_none());
+        assert_eq!((s.children[0].filled, s.children[0].working), (3, 7));
+        assert_eq!(
+            s.output().children[0].accepted_price_ticks,
+            Some(101 + i64::from(side))
+        );
+    }
+}
+
+#[test]
+fn inverted_correction_of_prior_execution_preserves_live_chase_limit() {
+    for side in [1, -1] {
+        let (mut s, first, second) = revision_race_second_amend(side);
+        s.on_report(&second).unwrap();
+        let live_price = s.output().children[0].accepted_price_ticks;
+        let mut update = notice(&s, 0, 5, OrderReportKindV1::Corrected, [1, 1, 9, 0], 22);
+        update.economic_at = 3;
+        update.received_at = 24;
+        update.command_id = 1000;
+        update.revision_id = 1;
+        update.fill_delta_lots = -1;
+        update.fill_price_ticks = Some(100);
+        s.on_report(&update).unwrap();
+        assert_ne!(first.revision_id, second.revision_id);
+        assert_eq!(s.output().children[0].revision_id, second.revision_id);
+        assert_eq!(s.output().children[0].accepted_price_ticks, live_price);
+        assert_eq!((s.children[0].filled, s.children[0].working), (1, 9));
+    }
+}

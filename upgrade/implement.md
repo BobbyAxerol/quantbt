@@ -94496,3 +94496,21 @@ tăng 98.918.400 byte trống. Xong vòng 69 theo phạm vi đã duyệt,
 giới hạn replay checkpoint cũ như AUD-154. CI và phát hành dừng.
 [Đề xuất vòng 70](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-155--pass_local_scoped--hai-bản-cài-vòng-69)
 chờ duyệt thứ tự nhận correction trước fill gốc và chuỗi revision.
+
+### AUD-156–157 · Vòng 70 · Correction đến trước báo cáo gốc
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-156157--vòng-70--correction-đến-trước-báo-cáo-gốc)
+trên `cd75630`. [Overlap](../.maturin/backtest-execution-audit-r70/aud-156/receipts/overlap.txt)
+đã ghép Q121, RI, OMA và NEXT. MAC còn tài liệu riêng. Q121 giữ
+quyền report và retry, OMA kiểm ví và reserve, RI kiểm cutoff.
+Nghiệm thu nguồn và checkpoint trước hai bản cài, 8/2 GiB, giữ
+5 GiB dự phòng, cleanup từng phase. Không CI hay phát hành.
+
+**AUD-156 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r70/aud-156/review.json)
+4.509/4.509 gồm 160 ca mới và toàn bộ 4.292 ID vòng trước.
+Rust 1.313/1.313. Sửa bốn lỗi controller Chase, giữ đúng giá
+đã sửa, quyền lệnh và trạng thái đóng. Kiểm độc lập hai correction
+spot, từng delta, quyền chi tiêu, mask, retry và restore. 24
+checkpoint cũ khớp. [Cleanup](../.maturin/backtest-execution-audit-r70/aud-156/cleanup.json)
+tăng 687.489.024 byte trống. Recorded algorithm vẫn không hỗ trợ
+Chase. AUD-157 đối chiếu hai bản cài.
