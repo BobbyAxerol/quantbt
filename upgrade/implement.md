@@ -94597,3 +94597,12 @@ chặn. OMA kiểm giữ base, lãi, rebate và quyền sau hủy. RI sửa
 oracle lượng trả lại và kiểm đủ bốn callback tại t29. Đã chạy lại
 toàn nhóm bị ảnh hưởng. [Cleanup](../.maturin/backtest-execution-audit-r73/aud-162/cleanup.json)
 tăng 687.923.200 byte trống. AUD-163 kiểm hai bản cài trên cùng ELF.
+
+**AUD-163 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r73/aud-163/review.json)
+trên `7ff2e38a4f83bee48616fa4c42f32c4b53026642`, tree
+`9402987fd2135879317b6fce87fd87f87b5809ad`. Core AUD-133,
+native AUD-162. Mỗi bản 4.365/4.365, 197 ca mới. ID, trace,
+origin, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r73/aud-163/cleanup.json)
+tăng 107.376.640 byte trống. CI và phát hành dừng.
+[Vòng 74](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-163--pass_local_scoped--hai-bản-cài-vòng-73)
+chờ duyệt đối chiếu liên kết các bản sửa qua nhiều revision.

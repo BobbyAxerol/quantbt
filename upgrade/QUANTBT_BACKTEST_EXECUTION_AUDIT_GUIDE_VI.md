@@ -6706,3 +6706,30 @@ native 0.4.5 đạt. Còn cảnh báo manifest Cargo về kế thừa lints.
 [Cleanup](../.maturin/backtest-execution-audit-r73/aud-162/cleanup.json)
 tăng 687.923.200 byte trống. AUD-163 dùng core AUD-133 và ELF
 `6d76b68c7a0aed72caadae67f54339c8b8dd072aad6f10d7904237f869436402`.
+
+#### AUD-163 · PASS_LOCAL_SCOPED · Hai bản cài vòng 73
+
+[Biên nhận](../.maturin/backtest-execution-audit-r73/aud-163/review.json)
+ghim `7ff2e38a4f83bee48616fa4c42f32c4b53026642`, tree
+`9402987fd2135879317b6fce87fd87f87b5809ad`. Dùng lại wheel
+core trực tiếp và wheel từ sdist AUD-133 sau đối chiếu source.
+Hai wheel có cùng SHA-256, cùng ELF AUD-162. Cài mới offline
+đạt 4.365/4.365 mỗi vai trò, không bỏ ca, cùng ID và lời gọi theo
+từng ca. Kiểm origin, 899 tệp package và [RECORD](../.maturin/backtest-execution-audit-r73/aud-163/receipts/installed-records.json)
+903 core và 5 native. Cả hai từ chối native 0.4.5 ở delayed pool.
+Trace ghi nhận backtest, event_driven và simulate. Phạm vi gồm
+recorded order và hồi quy liên quan, không chứng nhận mọi endpoint
+hoặc parity venue. Hai slot nhận việc ngay.
+[Cleanup](../.maturin/backtest-execution-audit-r73/aud-163/cleanup.json)
+tăng 107.376.640 byte trống. Không thay phiên bản hay schema.
+CI, push và phát hành dừng.
+
+**Đề xuất vòng 74, AUD-164–165.** [Probe](../.maturin/backtest-execution-audit-r73/aud-162/receipts/invalid-old.log)
+cho thấy thay correlation ID vẫn có thể được nhận. Chưa kết luận
+lỗi vì ID này có thể là nhãn nguồn. Q121 phân biệt liên kết bắt
+buộc với metadata qua hai lần sửa, thay đổi owner, giá, cause
+và definition revision. OMA kiểm quyền bán và ghi phí khi các
+lệnh trùng correlation ID. RI kiểm audit, retry và restore khi
+lần sửa sau đến trước. Exit cần chứng minh không chuyển posting
+sang lệnh khác, không ghi hai lần, không rò thông tin trước
+receipt, đối chiếu nguồn và hai bản cài, cleanup. Chờ duyệt.
