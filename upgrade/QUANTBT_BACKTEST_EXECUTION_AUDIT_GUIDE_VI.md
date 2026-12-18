@@ -6628,3 +6628,29 @@ Clippy đạt, còn cảnh báo Cargo về kế thừa lints của manifest
 native như vòng 71. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-160/cleanup.json)
 tăng 687.194.112 byte trống. Chỉ kết luận cho các profile spot
 đã kiểm. Không suy rộng sang mọi nhóm correction hoặc parity sàn.
+
+#### AUD-161 · PASS_LOCAL_SCOPED · Hai bản cài vòng 72
+
+[Biên nhận](../.maturin/backtest-execution-audit-r72/aud-161/review.json)
+trên runtime `5ff6ff586ad0f1c5cf304725436817ec7e51e618`,
+tree `266aa2bd2000f60bd47851deead5e3e103ef5af6`. Core AUD-133
+không đổi, 899 tệp trùng source, hai wheel giống từng byte.
+Cùng ELF AUD-160
+`02e868a6ea09602aa4f4477cc0090ae97d42f204fdc71c2e56d332475dff83c7`.
+Mỗi bản 4.129/4.129, trùng ID với nguồn và trace giữa hai bản.
+[RECORD](../.maturin/backtest-execution-audit-r72/aud-161/receipts/installed-records.json)
+kiểm 903 mục core, 5 native mỗi bản. Các method có gọi thực tế
+là backtest, event_driven và simulate. Từ chối native 0.4.5 khi
+yêu cầu delayed pool đạt riêng ở cả hai bản. Hai slot nhận việc
+ngay. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-161/cleanup.json)
+tăng 107.376.640 byte trống. Không còn lỗi tái hiện mở trong
+ma trận này. Không chứng nhận mọi endpoint hoặc parity venue.
+CI, push và phát hành dừng.
+
+**Đề xuất vòng 73, AUD-162–163.** Q121 kiểm nhóm correction
+đồng thời sửa giao dịch mua và hai giao dịch bán trên hai
+market cùng base. OMA kiểm lượng giữ, phí, rebate, lãi và
+quyền sau khi một phần giao dịch bị hủy. RI kiểm receipt trễ,
+retry và checkpoint trước và sau cả nhóm. Exit cần oracle ba
+ví, thay đổi thứ tự đầu vào, ca hỏng một thành viên không được
+ghi một phần, kiểm trên nguồn và hai bản cài, cleanup. Chờ duyệt.

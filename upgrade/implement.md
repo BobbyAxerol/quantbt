@@ -94567,3 +94567,12 @@ vay, tính lãi, sửa mua hoặc giảm lệnh bán thiếu tài trợ. RI
 kiểm 20 mốc trong mỗi chuỗi. 12 checkpoint cũ tiếp tục đúng,
 12 vi phạm bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-160/cleanup.json)
 tăng 687.194.112 byte trống. Chuyển AUD-161 trên cùng ELF.
+
+**AUD-161 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r72/aud-161/review.json)
+trên runtime `5ff6ff586ad0f1c5cf304725436817ec7e51e618`, tree
+`266aa2bd2000f60bd47851deead5e3e103ef5af6`. Core AUD-133,
+native AUD-160. Mỗi bản 4.129/4.129, RECORD, origin, ID, trace
+và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-161/cleanup.json)
+tăng 107.376.640 byte trống. CI và phát hành dừng.
+[Vòng 73](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-161--pass_local_scoped--hai-bản-cài-vòng-72)
+chờ duyệt kiểm nhóm correction qua nhiều market.
