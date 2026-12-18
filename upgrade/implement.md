@@ -94514,3 +94514,12 @@ spot, từng delta, quyền chi tiêu, mask, retry và restore. 24
 checkpoint cũ khớp. [Cleanup](../.maturin/backtest-execution-audit-r70/aud-156/cleanup.json)
 tăng 687.489.024 byte trống. Recorded algorithm vẫn không hỗ trợ
 Chase. AUD-157 đối chiếu hai bản cài.
+
+**AUD-157 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r70/aud-157/review.json)
+trên runtime `79651507542100f6baee1dd032b40090bfac7d32`, tree
+`4f42b57dc99384799ef51cc8b9e2b27f6c33f7c4` đạt 4.509/4.509
+mỗi lượt. Core AUD-133, native AUD-156, ID khớp nguồn, trace
+hai bản khớp, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r70/aud-157/cleanup.json)
+tăng 107.278.336 byte trống. Hoàn tất vòng 70 trong phạm vi đã
+duyệt. CI và phát hành dừng. [Vòng 71](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-157--pass_local_scoped--hai-bản-cài-vòng-70)
+chờ duyệt quyền bán sau correction làm giảm base.
