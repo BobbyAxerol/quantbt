@@ -163,6 +163,21 @@ can supply an earlier shortfall. The ordinary reservation check still
 applies at commit. See the [fee cases](../../../tests/q12116/test_spot_protection_clock.py).
 A saved stream with an inconsistent economic reduction may now fail
 validation on restore. Replay from a valid prefix with corrected source facts.
+
+A purchase correction can leave a shortfall against working sell orders
+before either has traded. For example, revising 10 bought units to 6
+with 4 and 3 reserved leaves −1 available and 7 reserved. Inspect
+`CurrencyShortfall`. A recorded reduction cannot spend from that wallet
+while the deficit persists. A smaller lots amendment may release its
+own token and replace it atomically when the full new remainder,
+including base fees, fits alongside the other claims. With no base fee,
+reducing 4 to 3 restores zero available and 6 reserved. Reducing 4 to 3
+when only 5 units remain fails and preserves both reservations. A rebate
+is usable only after the sale earns it. Check the
+[competing sales](../../../tests/q12116/test_spot_sell_rights_after_bust.py)
+for the distinction between the physical balance and the signed deltas
+received by the client.
+
 The recorded order examples use separate reduce-only commands. See the
 [bracket authority limits](../q121-10/oco_bracket_profiles.md#parent-changes-and-protective-retries)
 before using algorithm tasks.

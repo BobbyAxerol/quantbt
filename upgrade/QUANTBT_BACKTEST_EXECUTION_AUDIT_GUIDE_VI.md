@@ -6501,3 +6501,52 @@ biên thiếu một lot. Q121 kiểm tính nguyên tử khi từ chối lịch s
 mâu thuẫn, amend và cancel. RI kiểm trước và sau từng receipt,
 retry và cold restore. Exit cần oracle theo từng ví, đối chứng
 âm, hồi quy bị ảnh hưởng, hai bản cài và cleanup. Chờ duyệt.
+
+### AUD-158–159 · Vòng 71 · Quyền bán sau khi sửa fill mua
+
+Bobby duyệt trên e488ee8. OMA dựng hai lệnh bán spot cùng ví,
+tách base còn giữ, lượng đã tiêu, phí dương và rebate. Dùng
+phép cộng số nguyên độc lập kiểm sát ngưỡng một lot trước và sau
+sửa mua. Q121 kiểm lịch sử reduce-only và nguyên tử từng báo cáo,
+amend, cancel và retry. RI kiểm quyền thấy từng delta tại receipt
+và qua cold restore. Giữ hợp đồng [recorded spot](../docs/upgrades/q121-08/public-order-contract.md).
+Exit AUD-158 cần ca mới, đối chứng âm, hồi quy chịu ảnh hưởng,
+kiểm nguồn và cleanup. AUD-159 cần trùng ID trên wheel trực tiếp
+và wheel từ sdist, xác minh RECORD, ELF, trace và rollback.
+Ngân sách 8 và 2 GiB, dự phòng 5 GiB và 100.000 inode. Chỉ dọn
+scratch riêng đã kiểm kê. Giữ artifact, probe, JUnit và log lỗi.
+
+#### AUD-158 · PASS_LOCAL_SCOPED · Quyền bán và sửa giảm
+
+[Đối chứng trước sửa](../.maturin/backtest-execution-audit-r71/aud-158/receipts/red.log)
+trên native AUD-156. 8/16 ca lỗi, hai kiểu báo cáo. Mua 10, hai
+lệnh giữ 4 và 3, sửa mua còn 6 làm ví còn −1 khả dụng. AMEND từ 4
+xuống 3 bị chặn dù hoàn đúng phần giữ cũ đủ để tài trợ cả hai.
+
+Q121 và OMA sửa [capacity](../rust/crates/quantbt-engine/src/account/carry/orders/quantities.rs)
+và [reserve](../rust/crates/quantbt-engine/src/account/carry/orders/resources.rs).
+Chỉ dự tính hoàn phần giữ của đúng lệnh giảm tổng theo lot, trừ nợ
+và mọi quyền khác. Yêu cầu cấp đủ phần còn lại và phí theo từng
+vai trò. Khi mua chỉ còn 5, sửa 4 thành 3 vẫn thiếu một, giữ
+revision và hai khoản đặt trước. Lệnh cũ không được tiêu khi
+available âm. Hủy không tài trợ ngược một giao dịch. Phí dương
+cùng rebate vẫn cần đủ lượng gộp trước khi hưởng rebate.
+[Hợp đồng công khai](../docs/upgrades/q121-08/public-order-contract.md).
+
+[102 ca mới](../tests/q12116/test_spot_sell_rights_after_bust.py)
+kiểm hai ví theo số nguyên. RI so 14 chuỗi ở từng mốc t4–25,
+retry và sáu lần cold restore mỗi chuỗi. Hai lượt thử đầu so
+ordinal của batch với stream có callback. [Đối chứng](../.maturin/backtest-execution-audit-r71/aud-158/receipts/operation-metadata.log)
+cho thấy ID causation/correlation nội bộ cũng phụ thuộc dispatch.
+Giữ so sánh tuyệt đối trên cùng luồng với và không restore. Khi
+thêm retry kiểm các bút toán, trạng thái lệnh và số dư, cho phép
+dịch số thứ tự sự kiện. Giữ log kiểm nhầm nhánh ghi checkpoint
+của driver, 24 tệp cũ không bị ghi đè. [Đọc tiếp](../.maturin/backtest-execution-audit-r71/aud-158/receipts/continuations-native71.log)
+đạt 24/24 tại t11 và t12, gồm quyền sửa mới trên dữ liệu cũ.
+
+[Nguồn](../.maturin/backtest-execution-audit-r71/aud-158/review.json)
+3.507/3.507 trên 23 module, 3.405 hồi quy gồm 251 ID vòng 70
+trong các module chọn lại. Rust 1.313 gồm 12 đối chứng tách riêng,
+Clippy đạt. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-158/cleanup.json)
+tăng 687.443.968 byte trống. Không mở quyền cho lệnh mới, thay
+đổi mục tiêu tính theo quote hay xác nhận parity venue.

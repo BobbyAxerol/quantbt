@@ -214,6 +214,28 @@ impl CarrySessionV1 {
         let held = order
             .reservation_id
             .and_then(|id| self.account.state().reservations.get(&id));
+        // Only a proposed downsizing can cure a shortfall by releasing
+        // its own old hold. Installed revisions (including actual fills)
+        // still have zero capacity while the wallet is in deficit.
+        if balance.available < 0
+            && projection.is_none_or(|(_, effects)| effects.balances.is_empty())
+            && let Some(hold) = held
+            && hold.account == order.place.account
+            && let OrderDemandV1::Lots(new_total) = order.place.demand
+            && let Ok((_, installed)) = self.order_snapshot(order.place.order_id)
+            && installed.reservation_id == Some(hold.id)
+            && installed.place.revision_id != order.place.revision_id
+            && matches!(installed.place.demand, OrderDemandV1::Lots(old) if new_total < old)
+        {
+            let released = hold
+                .remaining
+                .iter()
+                .find(|row| row.currency == base)
+                .map_or(0, |row| row.count);
+            let other = (i128::from(balance.reserved) - i128::from(released)).max(0);
+            let capacity = (balance.settled_liquid_inventory() - other).max(0);
+            return Ok(Some((base, capacity)));
+        }
         let capacity = if let Some((preview, effects)) = projection {
             if let Some(effect) = effects.balances.iter().find(|row| row.key == key) {
                 balance = effect.after;

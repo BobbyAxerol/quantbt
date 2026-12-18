@@ -256,6 +256,21 @@ impl CarrySessionV1 {
             if let Some((base, capacity)) = spot_reduction {
                 let funded =
                     math.funded_spot_sell_lots(u32::from(base.0), price, lots, capacity, true)?;
+                // When repairing a deficit, accepting a clipped hold would
+                // leave the replacement itself underfunded. Require the
+                // full remaining principal and split fee bound for each role.
+                if prefix.is_empty()
+                    && matches!(projection, ReservationProjectionV1::Ordinary(_))
+                    && self
+                        .account
+                        .state()
+                        .balances
+                        .get(&(order.place.account, base))
+                        .is_some_and(|balance| balance.available < 0)
+                    && u64::try_from(funded).ok() != Some(order.lifecycle.quantities().working)
+                {
+                    return Err(FinancialErrorV1::InsufficientSpendable);
+                }
                 if !matches!(
                     projection,
                     ReservationProjectionV1::Ordinary(_)
