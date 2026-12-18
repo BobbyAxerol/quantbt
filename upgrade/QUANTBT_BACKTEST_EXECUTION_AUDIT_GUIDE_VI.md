@@ -6550,3 +6550,30 @@ trong các module chọn lại. Rust 1.313 gồm 12 đối chứng tách riêng,
 Clippy đạt. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-158/cleanup.json)
 tăng 687.443.968 byte trống. Không mở quyền cho lệnh mới, thay
 đổi mục tiêu tính theo quote hay xác nhận parity venue.
+
+#### AUD-159 · PASS_LOCAL_SCOPED · Hai bản cài vòng 71
+
+[Biên nhận](../.maturin/backtest-execution-audit-r71/aud-159/review.json)
+trên runtime `4be730d98e0fd026fa459779805898ee3a81c120`,
+tree `68dbf5c7e531f7c6b9096237f28b875deb850fe8`. Hai wheel core
+AUD-133 giống từng byte, 899 tệp khớp source. Cùng ELF AUD-158
+`f5a5afaa3b72be2a44527771f8cf0ca423ccdf790894bc10c95c317827a2de28`.
+Mỗi vai trò đạt 3.507/3.507, cùng ID với nguồn và cùng trace
+giữa hai bản cài. [RECORD và route](../.maturin/backtest-execution-audit-r71/aud-159/receipts/installed-records.json)
+xác minh 903 mục core và 5 native mỗi bản. Ba method có gọi
+thực tế là backtest, event_driven và simulate. Kiểm từ chối
+native 0.4.5 cho delayed pool đạt riêng ở cả hai bản.
+Slot check chạy nối tiếp khi main bận, lượt thứ hai bắt đầu
+sau 488 giây. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-159/cleanup.json)
+tăng 107.286.528 byte trống. Chưa có lỗi tái hiện còn mở trong
+ma trận này. CI và phát hành tiếp tục dừng.
+
+**Đề xuất vòng 72, AUD-160–161.** OMA kiểm hai market dùng chung
+base nhưng khác quote sau correction mua. Cho cả hai lệnh bán
+cùng sửa giảm sát lúc lãi vay, phí hoặc rebate được ghi nhận.
+Q121 hoán vị amend, cancel, partial fill và sửa lần hai tại
+cùng timestamp có thứ tự xác định. RI kiểm số dư và quyền
+từng lệnh tại receipt, retry và restore giữa hai lần sửa.
+Exit cần oracle riêng cho ba ví, kiểm không cấp trùng một lot,
+đối chứng âm, hồi quy chịu ảnh hưởng, hai bản cài và cleanup.
+Chờ duyệt.

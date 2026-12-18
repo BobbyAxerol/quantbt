@@ -94541,3 +94541,12 @@ giữ cũ khi khả dụng âm, phải đủ toàn bộ phần còn lại và ph
 Kiểm cả hai chế độ report, trước và sau receipt, retry, 24
 checkpoint cũ và Rust 1.313/1.313. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-158/cleanup.json)
 tăng 687.443.968 byte trống. Chuyển AUD-159 trên cùng ELF.
+
+**AUD-159 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r71/aud-159/review.json)
+trên runtime `4be730d98e0fd026fa459779805898ee3a81c120`, tree
+`68dbf5c7e531f7c6b9096237f28b875deb850fe8`. Core AUD-133,
+native AUD-158. Mỗi bản 3.507/3.507, RECORD, origin, ID, trace
+và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-159/cleanup.json)
+tăng 107.286.528 byte trống. Không suy rộng sang venue hay mọi
+endpoint. CI và phát hành dừng. [Vòng 72](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-159--pass_local_scoped--hai-bản-cài-vòng-71)
+chờ duyệt hai market dùng chung base khi sửa mua nhiều lần.
