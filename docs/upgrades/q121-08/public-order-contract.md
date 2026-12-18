@@ -195,6 +195,30 @@ includes original and restated checkpoints. A prior checkpoint with
 a sale that consumed another order's backing can now fail validation.
 Resume from a valid prefix and supply consistent source reports.
 
+For a recorded order, resolve the financial root through the order and
+previous report in `carry.execution_links`. Keep `source_event_id`,
+`revision` and `definition_revision` identical on the correction
+operation and its replacement fill. Advance the fill revision by one
+while keeping the original financial source and instrument definition.
+Use the report event's own identifiers for the new message. A correction
+numbered 98 around a replacement numbered 2 would otherwise block a
+valid revision 3. The engine rejects the inconsistent correction before
+it can advance the financial source.
+
+The outer correction can have its own authorized cause. Leave the
+replacement's `causation_id` unset or repeat the original fill's cause.
+In the recorded route, several orders can share a `correlation_id`.
+A new revision can change that label. An exact retry must preserve it.
+Resume an incompatible checkpoint from a valid prefix before the first
+inconsistent correction, then supply corrected reports.
+
+The [two-revision tests](../../../tests/q12116/test_recorded_correction_lineage.py)
+include three orders sharing one label. At t28 the client sees only the
+second correction's signed deltas. The first correction arrives at t33.
+Until then, absolute order quantities are unavailable. Use the linked
+revision sequence when reconciling late receipts. The most recently
+received report can describe an older state.
+
 For a recorded correction, leave both `reservation_id` and `resources`
 unset on the replacement fill. The native owner replays the original
 reservation and records any new working hold separately. Supplying a

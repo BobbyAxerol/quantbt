@@ -6733,3 +6733,59 @@ lệnh trùng correlation ID. RI kiểm audit, retry và restore khi
 lần sửa sau đến trước. Exit cần chứng minh không chuyển posting
 sang lệnh khác, không ghi hai lần, không rò thông tin trước
 receipt, đối chiếu nguồn và hai bản cài, cleanup. Chờ duyệt.
+
+### AUD-164–165 · Vòng 74 · Liên kết qua hai lần sửa giao dịch
+
+Đã duyệt trên `cc5d729`. Q121 kiểm root, previous, owner, nguồn,
+giá, cause, definition revision và nhãn correlation riêng rẽ trên
+recorded reports, cả đơn lẻ và batch. OMA dựng lại phí, quyền bán,
+khoản giữ và NAV ba ví. RI kiểm retry, nhận lần hai trước lần một
+và khôi phục. Exit yêu cầu oracle độc lập, từ chối nguyên tử ca sai,
+đúng tiền và quyền theo từng receipt, kiểm nguồn, hai bản cài,
+rollback và cleanup. Không đổi hợp đồng modeled hoặc mặc định.
+AUD-164/165 giới hạn 8/2 GiB, giữ 5 GiB và 100.000 inode, chỉ dọn
+scratch ghi trong inventory. Giữ artifact, dữ liệu, checkpoint,
+log kể cả lỗi. CI và phát hành dừng.
+
+#### AUD-164 · PASS_LOCAL_SCOPED · Ràng buộc nguồn của bản sửa
+
+[Đối chứng](../.maturin/backtest-execution-audit-r74/aud-164/receipts/final-parent.log)
+trên native AUD-162 có 19/131 ca nhận dữ kiện mâu thuẫn. Bản sửa
+đơn lẻ nhận revision ngoài 98 cho fill revision 2. Lần sửa hợp lệ
+thứ ba bị DuplicateConflict ở cả incremental và cumulative. Trong
+[chuỗi ba lần sửa](../.maturin/backtest-execution-audit-r74/aud-164/receipts/sequence-old.log),
+đối chứng hợp lệ đạt NAV 804, quote 99 khả dụng, 505 giữ. Cũng
+có thể đổi nguồn bên ngoài, phiên bản định nghĩa hoặc gán nguyên
+nhân không thuộc fill gốc. Batch đã chặn sai nguồn và revision,
+vẫn lọt definition và cause.
+
+Q121 kiểm [liên kết recorded](../rust/crates/quantbt-engine/src/account/carry/orders/observed.rs)
+khi bind, xác minh retry và đọc checkpoint. Chỉ áp dụng cho
+correction của recorded order. Giữ quyền của nguyên nhân ngoài
+theo contract gốc. Nếu khai cause bên trong, phải khớp giao dịch
+gốc. Không dùng correlation làm khóa. ID 0, ID trùng order hoặc
+operation và ID trên 2^53 cho cùng sổ. Đổi nhãn trên revision mới
+hợp lệ, đổi nhãn trong retry gây xung đột. [Hướng dẫn](../docs/upgrades/q121-08/public-order-contract.md)
+ghi điều kiện nạp lại từ prefix hợp lệ, không đổi schema.
+
+[131 ca mới](../tests/q12116/test_recorded_correction_lineage.py)
+gồm hai lần sửa ba giao dịch, sáu hoán vị, quyền bán sau hủy và
+từ chối nguyên tử khi sai một thành viên. OMA kiểm 8 lot mua tại
+96, bán 2 tại 111 và 1 tại 117, phí quote theo lot, rebate và
+phí base bù nhau. Quote 1.444 và 166, base 3 khả dụng và 4 giữ,
+trừ gốc 2 và lãi 1, NAV 2.010. RI đối chiếu 24 chuỗi qua tám
+lần restore mỗi chuỗi. Nhận lần hai t28 trước lần một t33.
+Kiểm đủ bốn callback mỗi mốc. Không lộ lượng tuyệt đối trước khi
+đủ chuỗi. Trong [38 checkpoint cũ](../.maturin/backtest-execution-audit-r74/aud-164/receipts/continuations-native74.log),
+12 tiếp tục đúng và 26 bị chặn. Lần thử đầu đọc carry.execution_links
+trên phiên lỗi bị Poisoned. Kiểm đúng trạng thái khóa này, dùng
+account.operations và cash_postings để kiểm phần đã ghi. Giữ
+log các lần thử lỗi, kể cả lỗi chuẩn bị probe.
+
+[Nguồn](../.maturin/backtest-execution-audit-r74/aud-164/review.json)
+đạt 4.827/4.827 trên 35 module gồm đủ 4.365 ID cũ, 331 hồi quy
+bổ sung và 131 ca mới. Rust 1.313 gồm 12 control chạy riêng.
+Ruff, rustfmt, Clippy và từ chối native 0.4.5 đạt. Còn cảnh báo
+manifest Cargo về kế thừa lints. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-164/cleanup.json)
+tăng 687.951.872 byte trống. AUD-165 dùng core AUD-133, ELF
+`478a3b0a6377ab3c039d34a7d710f21f2761fbbbc396c20eb2f493f204ede992`.

@@ -425,7 +425,7 @@ impl CarrySessionV1 {
             {
                 super::validate_recorded_filled_frontier(order, &retained.report)?;
             }
-            super::validate_replacement_reservation(operation)?;
+            self.validate_recorded_replacement(operation)?;
             let fact = match &operation.kind {
                 FinancialOperationKindV1::Correction { replacement, .. } => replacement,
                 _ => operation,

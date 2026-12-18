@@ -94606,3 +94606,22 @@ origin, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/bac
 tăng 107.376.640 byte trống. CI và phát hành dừng.
 [Vòng 74](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-163--pass_local_scoped--hai-bản-cài-vòng-73)
 chờ duyệt đối chiếu liên kết các bản sửa qua nhiều revision.
+
+### AUD-164–165 · Vòng 74 · Liên kết qua hai lần sửa giao dịch
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-164165--vòng-74--liên-kết-qua-hai-lần-sửa-giao-dịch)
+đã duyệt trên `cc5d729`. [Overlap](../.maturin/backtest-execution-audit-r74/aud-164/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, giữ bàn giao MAC. Q121 kiểm
+ràng buộc ID và authority, OMA kiểm tiền và quyền qua hai lần sửa,
+RI kiểm receipt đảo, retry và restore. Sửa lỗi tái hiện trong scope,
+kiểm nguồn và hai bản cài cùng ELF, rollback, cleanup. Mỗi bước
+8/2 GiB tương ứng, giữ 5 GiB và 100.000 inode, dọn riêng scratch
+theo inventory, giữ log lỗi và artifact. CI và phát hành dừng.
+
+**AUD-164 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r74/aud-164/review.json)
+4.827/4.827, 131 ca mới, 19 lỗi trên native vòng 73, Rust 1.313.
+Q121 ràng buộc nguồn, revision, định nghĩa và cause của fill sửa.
+Correlation có thể trùng. OMA xác nhận quyền sau hủy và NAV 2.010.
+RI kiểm t28 nhận trước t33, 12 checkpoint hợp lệ tiếp tục và 26
+checkpoint sai bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-164/cleanup.json)
+tăng 687.951.872 byte trống. Chuyển AUD-165 trên cùng ELF.
