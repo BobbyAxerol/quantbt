@@ -7482,3 +7482,55 @@ Giới hạn tăng 512 MiB, giữ trống 5 GiB và 100.000 inode.
 [Cleanup](../.maturin/codex-funded-partial-close/cleanup.json)
 chỉ thu hồi scratch đã kiểm, dung lượng trống tăng 131.354.624 byte.
 Không thay đổi runtime. Biên nhận riêng của AG tiếp tục theo sổ chung.
+
+### Tiếp nhận AG134–141 và kiểm funding khi thanh lý
+
+**PASS_LOCAL_SCOPED** trên runtime `a535935`, ELF `c5c9d637`.
+[Đối chiếu AG](../.maturin/codex-hedge-reconnect-141/ag-review.json)
+xác thực 71 tệp test, chín manifest bàn giao, trace và JUnit từng lượt.
+Codex chạy lại 52/52 ID trên mỗi bản cài, gồm 41 ca của tám vòng,
+bốn ca gốc và bảy ca bổ sung AG81-B. Đã chọn đúng bốn ca AG81-B
+từ module AG130, loại ba ca khác của module đó. AG81-B đạt kiểm lại
+độc lập trong phạm vi fill đến muộn. AG140 có ba đối chứng Nautilus
+về gap, post-only và IOC. Sáu sai khác FOK trước đây vẫn giữ riêng.
+
+**Q121 và OMA** dùng [fixture chung](../tests/q12116/test_hedge_pool_funding_reconnect.py)
+với hai vị thế hedge, hai ví góp thế chấp và một ví chi trả. Tính
+theo đơn vị tiền nhỏ nhất. Tại t11, fixing lấy Long 10 và Short 6.
+Tại t13, GTC giảm một lot giữ 3.600. Tại t14, GTC và IOC dùng chung
+depth ở 65. Mỗi lot mất 3.500 và mỗi fill chịu phí tối thiểu 100.
+Kiểm bill ở t13, t14 hoặc t15 với hai dấu và hai thứ tự nguồn.
+Với mark 55, sau GTC, NAV pool bằng MM 825 khi vốn ví đã tính
+funding là 11.625. Profile này chỉ kích hoạt IOC khi thiếu hụt dương.
+Kiểm thêm hai điểm cách ngưỡng một đơn vị. Không dùng ví donor trả phí.
+
+Với 11.300, depth 5 và payment tại t15, còn 400 sau IOC hai lot.
+Ghi +600 trước −1.000 thì còn 0. Đảo thứ tự thì dừng tại debit,
+giữ 400. Hạ vốn một đơn vị và ghi có trước thì còn 999 ở trạng thái
+INCOMPLETE. Đọc partial từ lỗi. Thử lấy kết quả hoàn tất trên stream
+đó phải nhận OutcomeUnavailable. Giữ log thăm dò lỗi này và các lần
+InsufficientSpendable. So sánh trace thực với phiên liên tục tại bảy
+điểm ngắt quanh reserve, fill, receipt t17 và t20. Kiểm thêm warm và
+cold restore trước payment lỗi theo cả hai thứ tự.
+
+[143/143 mỗi vai trò](../.maturin/codex-hedge-reconnect-141/review.json)
+trên source, wheel trực tiếp và wheel dựng từ sdist. Có 87 ca mới và
+56 hồi quy. Cả ba vai trò phát hiện 9/9 lần sửa đầu ra có chủ ý ở
+giá, lượng, phí, funding, ví, donor, reserve, clock và thứ tự posting.
+Đã kiểm 899 tệp core mỗi wheel. Budget tăng 512 MiB, giữ trống 5 GiB
+và 100.000 inode. [Cleanup](../.maturin/codex-hedge-reconnect-141/cleanup.json)
+giữ 58 tệp, chỉ dọn scratch riêng, dung lượng trống tăng 131.653.632 byte.
+Không sửa runtime. Kết quả chỉ áp dụng cho hợp đồng mô phỏng đã kiểm.
+
+### Nhiệm vụ AG142–147
+
+**ASSIGNED.** [Phiếu sáu vòng](../../ag-coordination-79-85/GOAL_AG142_147_VI.md)
+giữ đúng pin trên. AG135 có entry đầy đủ và IOC đóng một phần.
+OMA cần kiểm entry khớp một phần và giá amend thực. AG136 chưa chứng
+minh quyền OCO giữa hai strategy_id. Q121 cần kiểm hai chủ, V5 hợp lệ
+và đối chứng stop-limit qua Nautilus. AG141 có correction thực nhưng
+metadata thời điểm công bố được dựng lại. RI/APF cần lần theo receipt
+đến consumer. MAC kiểm reserve và collateral khi FX trễ. Exit theo
+từng giả thuyết cần oracle độc lập, đối chứng âm, trace hai bản cài,
+ID riêng và cleanup. Guard hoặc thiếu route phải ghi rõ phạm vi.
+Chưa tính nhiệm vụ được giao là kết quả. CI và phát hành tạm dừng.

@@ -94880,3 +94880,20 @@ xác nhận độc lập. CI và phát hành tiếp tục tạm dừng.
 kèm risk_request cuối phiên. Chỉ có initial risk vẫn đọc được episode
 trên fixture đã kiểm. [Cleanup](../.maturin/codex-funded-partial-close/cleanup.json)
 đã xác minh. AG đã START, chưa đóng gói AG134–141. CI và phát hành tạm dừng.
+
+**AG81-B, AG134–141 và thanh lý khi có funding · PASS_LOCAL_SCOPED.**
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-ag134141-và-kiểm-funding-khi-thanh-lý).
+Giữ runtime `a535935`. Codex chạy lại [52/52 ID của AG](../.maturin/codex-hedge-reconnect-141/ag-review.json)
+trên hai wheel. AG81-B đạt kiểm độc lập trong phạm vi đã giao.
+Q121/OMA kiểm reserve GTC, partial IOC, thứ tự funding, biên MM,
+số dư đã commit khi không đủ tiền và warm/cold reconnect.
+[87 mới và 56 hồi quy](../.maturin/codex-hedge-reconnect-141/review.json)
+đạt trên source và từng wheel, phát hiện 9/9 đối chứng âm.
+[Cleanup](../.maturin/codex-hedge-reconnect-141/cleanup.json) đã kiểm.
+Không thay đổi hợp đồng hoặc artifact.
+
+**AG142–147 · ASSIGNED.** [Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nhiệm-vụ-ag142147).
+AG kiểm riêng phần còn thiếu của AG135, AG136, AG141 và mở rộng V5,
+reserve khi FX trễ và Nautilus. Codex nhận ca rút gọn, kiểm nguyên nhân
+rồi sửa nếu tái hiện trong phạm vi. Chưa ghi nhận kết quả sáu vòng này.
+CI và phát hành vẫn tạm dừng.
