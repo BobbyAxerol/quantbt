@@ -94929,3 +94929,19 @@ biên hoặc nới khoảng cách. Giữ pin `a535935`, tách khỏi V5 của AG
 mỗi vai trò. [Cleanup](../.maturin/codex-trailing-ag147/cleanup.json)
 đạt. Không sửa runtime. AG145 vẫn cần xác minh V5 direct và prepared.
 CI và phát hành tạm dừng.
+
+**Q121/OMA · AG145.** [Kiểm chéo hai lịch V5 và oracle độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#v5-sau-callback-và-lịch-tape).
+Giữ source và artifact trên `a535935`. Chỉ nhận AG khi đã kiểm
+lịch, fixture và hai vai trò installed.
+
+**Tiếp nhận AG142–147.** [Kết quả và giới hạn từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-ag142147).
+[37 ID gốc](../.maturin/codex-v5-callback-147/ag-review.json) đạt
+trên hai wheel. Giữ bản ban đầu, kiểm riêng sáu ID AG145 sau bổ sung.
+[AG148–153](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gói-tiếp-theo-cho-ag148153)
+chỉ nhận việc theo sổ sau khi đủ biên nhận gói trước.
+
+**PASS_LOCAL_SCOPED · AG142–147 ACCEPTED.** [Ma trận V5, AG145 và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-v5-và-giao-việc).
+319/319 trên source và từng wheel. Sáu ID AG145 kiểm bổ sung giữ
+nguyên số ca. Chênh lệch 100 và 111 do khác lịch. Không sửa runtime.
+Đã giao AG148–153 trên [sổ chung](../../ag-coordination-79-85/CHANNEL.md).
+Chưa nhận kết quả gói mới. Tiếp tục tạm dừng CI và phát hành.

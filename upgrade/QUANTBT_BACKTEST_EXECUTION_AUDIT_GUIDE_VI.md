@@ -7682,3 +7682,75 @@ ELF `c5c9d637` và [cleanup](../.maturin/codex-trailing-ag147/cleanup.json).
 Giữ 25 tệp, dung lượng trống tăng 101.302.272 byte và 2.097 inode.
 Không phát hiện sai lệch runtime trong ma trận này. Không suy rộng
 sang trailing cập nhật theo từng tick hoặc cơ chế xếp hàng của sàn.
+
+### V5 sau callback và lịch tape
+
+Q121/OMA kiểm lại chênh giá ở AG145. Theo [hợp đồng callback](../docs/ohlcv_execution.md#L513),
+so sánh tape tại t với lệnh từ callback tại t−1 có cùng thời điểm
+thực thi. Đối chứng âm dời callback sang t, phải đổi giá và không
+được sử dụng râu của t. Kiểm bằng giá vào, dãy vị thế, thời điểm
+khớp stop-limit sau gap, phí và NAV. Exit cần cùng oracle trên Python
+và Rust, source và hai wheel. Giữ phiếu AG142–147 độc lập. Dùng
+[ngân sách](../.maturin/codex-v5-callback-147/inventory.json) 512 MiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ dọn scratch sau khi kiểm hash.
+
+#### Tiếp nhận AG142–147
+
+Đã giữ [bản đã chạy của sáu fixture](../.maturin/codex-v5-callback-147/receipts/inputs.sha256)
+trước khi AG sửa tiếp AG145. Kiểm [37 ID](../.maturin/codex-v5-callback-147/ag-review.json)
+trên cả hai wheel bằng bản sao độc lập, sáu manifest, 77 hash
+fixture bao gồm 71 tệp cũ, origin, trace và từng JUnit. Khi AG thay
+AG145, đối chiếu hash của attempt-001 với bản đã giữ. Phiên bản mới
+cần manifest riêng. Không cộng hai lần các ID chạy lại.
+
+| Vòng | ID | Kết quả thực kiểm và giới hạn |
+|---|---:|---|
+| AG142 | 13 | Entry mua được 2/5 tại 95, TP chỉ đóng 2. Kiểm cold restore và hai feedback. Amend sát touch là fixture riêng. |
+| AG143 | 9 | V4/V5 có hai strategy cùng tên nhóm OCO, kiểm lệnh hủy sai chủ, sibling và thời điểm gap. Profile có phân quyền riêng vẫn theo guard. |
+| AG144 | 3 | Correction và fill có clock riêng. APF nhận NAV 109,96 ở t30. Chưa có luồng trực tiếp từ mọi correction đến RI. |
+| AG145 | 6 | Tape V5 tại Close t1 so với callback t0. SELL đã vượt trigger tại Close khác BUY vượt stop và limit tại Open rồi quay lại. |
+| AG146 | 3 | FX t10 khả dụng t15, NAV 200 lên 300, collateral 260. Recall hai alpha mới kiểm trên controller. |
+| AG147 | 3 | Stop-limit và post-only có đối chứng Nautilus. Quote L1 có hai fill 2+2, sổ depth cố định khớp 2 và giữ 300 đến khi hủy. Không suy ra parity thanh khoản. |
+
+[Ca độc lập Codex](../tests/q12116/test_v5_prepared_callback_cutoff.py)
+đặt entry và stop-limit cùng lúc, cả hai phía, cả hai path và hai
+backend. Có 32 ID. Mỗi ID chạy direct, prepared tĩnh và callback
+prepared, kiểm cả cutoff phát lệnh. Với Long, vào ở Close 100 thì gap
+93 kích hoạt stop 96, chỉ thoát lúc giá quay lại 95. Vào ở Close
+kế tiếp 97 thì không được khớp vào chính râu trước đó. Gap 91 mới
+kích hoạt stop. Nếu giá chỉ quay lại 94, lệnh còn chờ và hưởng giá
+Open 98 sau đó. Nếu chạm đúng 95, thoát tại 95. So từng dòng phí,
+vị thế và NAV với oracle độc lập.
+
+#### Gói tiếp theo cho AG148–153
+
+[Phiếu sáu vòng](../../ag-coordination-79-85/GOAL_AG148_153_VI.md)
+giữ pin, runtime và giới hạn kiểm cũ. AG kiểm bằng fixture độc lập.
+Q121/OMA nhận GTD, BAR1M và thay lưới. Q121 nhận atomic package và
+bút toán. MAC nhận quyền vốn, RI nhận cutoff của correction sau flat.
+Mỗi vòng cần phân biệt guard với khả năng đã thực thi, có ca âm
+và đối chứng gần nhất. Codex nhận lại hash và kiểm hai wheel trước
+khi kết luận. Sổ chung quyết định thời điểm bắt đầu.
+
+#### Kết quả V5 và giao việc
+
+**PASS_LOCAL_SCOPED.** [319/319 ca mỗi vai trò](../.maturin/codex-v5-callback-147/review.json)
+gồm 32 ca mới và 287 hồi quy. Hai cảnh báo retired từ ca V2 gọi
+tape ngoài lịch trên Python và Rust. Chín đối chứng âm mỗi vai trò
+đều bắt sai lệch, kể cả phí đúng tổng nhưng sai bar. Không phát
+hiện lỗi runtime cần sửa trong các ca vừa kiểm.
+
+[AG145 attempt-002](../.maturin/codex-v5-callback-147/ag145-overlay.json)
+đã chạy lại 6/6 trên hai wheel với source `66bf8c65`. Direct và
+prepared tại t1 vào 100, thoát 110. Callback sau t1 và tape t2 cho
+cùng entry tại 111. Trailing từ Close 112 thực sự thoát ở 108, tổng
+phí 1,625 và NAV 1.014,375. Giữ manifest cũ và áp dụng bản bổ sung
+khi kiểm 77 file nguồn của AG.
+
+[Đếm theo ID](../.maturin/codex-v5-callback-147/summary.json) trên mỗi
+wheel cho ba phần Codex và AG142–147 có 619 ca riêng biệt, gồm 157
+ca mới của Codex, 37 của AG và 425 hồi quy. Tách 27 kiểm âm của
+Codex. [Cleanup](../.maturin/codex-v5-callback-147/cleanup.json)
+giữ 48 tệp, dung lượng trống tăng 104.529.920 byte và 2.179 inode.
+Sổ chung ghi ACCEPTED cho AG142–147 và ASSIGNED cho AG148–153 lúc
+14:45:36 UTC ngày 19/12/2026. Chưa nghiệm thu gói mới.
