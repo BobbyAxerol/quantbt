@@ -7838,3 +7838,74 @@ trò đều bị phát hiện. Đã [cleanup](../.maturin/codex-bar1m-activation
 giữ 35 tệp. Dung lượng trống tăng 95.944.704 byte và 1.944 inode.
 Không có sai lệch runtime trong ma trận này. Cảnh báo phạm vi
 fill-OCO đã vào hướng dẫn OHLCV. AG148–153 chưa seal cả gói.
+
+### Bán maker và quyền thu hồi vốn theo receipt
+
+Q121 và MAC kiểm trên a535935 lệnh spot bán thụ động khớp hai lần, lịch phí
+đổi giữa lệnh và callback đến muộn. Dùng số dư quote đã nhận làm giới hạn
+trong fixture của CapitalController. Kiểm chuyển quyền, chống chi trùng và
+restore. Đối chiếu sổ AG148–153 độc lập trước khi giao tiếp.
+Giới hạn 512 MiB, dự phòng 5 GiB và 100.000 inode. Giữ artifact, log và
+biên nhận, chỉ dọn scratch riêng sau kiểm hash. Không đổi hợp đồng production.
+
+Bổ sung hồi quy AG148 cho cả hai phía, V4/V5 Python và Rust. Kiểm GTD
+hết hạn khi đóng, khi mở lại sau khoảng trống và sau khi đã khớp hết.
+Dịch hạn 1 ns khỏi ranh giới để kiểm từ chối. So từng bar với sổ tiền
+độc lập. Ghi riêng giới hạn SELL dùng biểu phí động trong AG152.
+
+Đối chứng SELL có cùng giá limit và giá trần với dải rộng hơn một tick.
+Kiểm cùng biểu phí đổi ở lần khớp thứ hai. Định lượng riêng phần đã chuyển
+chủ để tránh cấp lại số dư cùng một ví ở lần nhận tiếp theo.
+
+#### Bàn giao AG148–153
+
+Codex chạy lại bản sao sáu tệp của Antigravity trên hai target sạch.
+[Đối chiếu theo ID](../.maturin/codex-maker-recall-153/ag-review.json)
+khớp 30/30 mỗi vai trò, cùng origin đã kiểm và cùng ELF `c5c9d637`.
+Các SHA rút gọn dưới đây nhận diện fixture gốc của AG, kể cả những lần
+chỉnh fixture trước khi chốt. Seed lần lượt từ 20261148 đến 20261153.
+
+| ID | Tệp SHA-256 | Lượt | Ca | Kết quả độc lập và ranh giới |
+| --- | --- | --- | ---: | --- |
+| AG148 | b1d65d17a703 | v1 | 16 | Stop-limit khớp 2/4 tại 95, hết hạn trước hoặc khớp tiếp tại 98 theo GTD. Codex bổ sung Short và lệch 1 ns. |
+| AG149 | a498ee958f6d | v1 | 5 | BAR1M đóng băng giá kích hoạt nhưng cập nhật số lot theo entry. Giữ phân biệt first fill và full fill. |
+| AG150 | 720376aef54f | v1 | 3 | Đổi tick 1 sang 5, loại giá 102, không nhân đôi depth khi nhận lại snapshot. |
+| AG151 | 80ff987e0378 | v2 | 2 | Gói ba chân thiếu một đơn vị phí dự phòng được rollback. Tài khoản thứ hai giữ quyền khớp. |
+| AG152 | 517f1df8fd19 | v1 | 2 | BUY thụ động ghi phí 3 rồi −1 hoặc 3. Kiểm vốn riêng với dữ kiện khai báo. Codex bổ sung SELL từ callback. |
+| AG153 | f8b14fcf50e7 | v3 | 2 | Sửa phí sau flat và mở lại, cash 10.990 → 10.994 → 10.996. Đọc archive ở tiến trình khác. Oracle phân bổ funding riêng không xác nhận phân bổ phí từng episode. |
+
+Giữ 83 hash tệp AG. [Lịch sử](../.maturin/codex-maker-recall-153/history.json)
+có 94/95 manifest khớp toàn bộ, 2.911/2.912 mục khớp nguyên byte. Ngoại lệ
+là đúng một LF cuối runner AG79 đã ghi ở sổ chung. Sáu manifest mới khớp
+193/193 mục. Manifest Rust bổ sung từ AG147 khớp tệp thực.
+Sau nghiệm thu, Codex ghi ACCEPTED và giao [AG154–159](../../ag-coordination-79-85/GOAL_AG154_159_VI.md)
+lúc 15:14:23 UTC. Chờ AG xác nhận START. Không giao quyền sửa runtime
+hoặc Git cho AG. Chưa chứng nhận parity paper/live.
+
+Hai ca thăm dò ban đầu kỳ vọng sai rằng SELL dải giá rộng với phí động
+được nhận. Lưu [lần thất bại](../.maturin/codex-maker-recall-153/receipts/first-source.log)
+và [18 đối chứng số dư](../.maturin/codex-maker-recall-153/receipts/probe-source.log).
+Đổi tiền quote từ 0 đến 100 vẫn bị từ chối trước khớp theo
+[hợp đồng định giá](../docs/upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md).
+
+**PASS_LOCAL_SCOPED** trên source, wheel trực tiếp và wheel từ sdist.
+[Bộ 695 ca](../.maturin/codex-maker-recall-153/review.json) gồm 72 GTD,
+51 SELL và 572 hồi quy. Chín đối chứng âm mỗi vai trò bắt được thay đổi
+giá, hai clock, phí, hai ví, NAV và hai lần cập nhật số dư sai hạn.
+
+[Bộ 24 ca dải giá](../tests/q12116/test_spot_sale_fee_band.py) kiểm
+lệnh bán 5 lot tại 101. Khi trần 101, lần khớp đầu hai lot nhận 199
+ở t9. Nếu biểu phí được biết muộn nhất t9, ba lot còn lại hoàn phí 3,
+tổng nhận 505 tại t13. Nếu biết từ t10, phí lần hai là 3, tổng nhận 499.
+Giữ 199 ở ngân quỹ qua restore, quyền chuyển cho peer tối đa lần lượt
+301 và 300 vì gốc cấp 500. Trần 102 buộc repricing và bị từ chối. Không
+đổi trần thật để ép mô hình chạy. Cầu nối vốn do fixture cấp, chưa chứng
+nhận tự động đồng bộ quyền giữa các frontier cho mọi profile.
+
+[Tổng theo ID](../.maturin/codex-maker-recall-153/totals.json) của ba lượt
+Codex từ 5fe9205 gồm 507 mới và 1.231 hồi quy. Thêm 30 ID gốc AG trên
+mỗi wheel. Giữ riêng 27 kiểm âm mỗi vai trò. Slot check chưa được cấp
+do dự phòng bộ nhớ nên rút yêu cầu chờ, chuyển bộ 24 ca sang probe
+sau 176 giây xếp hàng. [Cleanup](../.maturin/codex-maker-recall-153/cleanup.json)
+giữ 62 tệp, tăng dung lượng trống 96.149.504 byte và 1.988 inode.
+Không phát hiện sai lệch runtime trong phạm vi đã kiểm. CI và phát hành dừng.

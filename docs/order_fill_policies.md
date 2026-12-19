@@ -146,3 +146,30 @@ See [runnable examples and limits](upgrades/q121-10/policy_examples.md),
 [protection/OCO profiles](upgrades/q121-10/oco_bracket_profiles.md) and
 [canonical result fields](upgrades/q121-10/view-data-spec.md). Installed artifact,
 renderer and release certification remain separate downstream gates.
+
+## Spot maker proceeds and capital cutoffs
+
+For a post-only SELL on the native currency depth route, check admission
+and the report reason before counting any proceeds. The [SELL risk price
+contract](upgrades/q121-16-4/U04_RISK_PRICE_SOURCE_REPORT.md) can reject
+a fee profile with dynamic tiers even when a BUY supports it. The explicit
+reason is `SELL risk repricing with dynamic fee tiers unsupported`. Adding
+quote cash cannot enable that profile. In the [price band test](../tests/q12116/test_spot_sale_fee_band.py)
+a limit of 101 at an instrument ceiling of 101 leaves one execution price.
+The order fills and uses the fee revision available at each execution.
+With a ceiling of 102, the same SELL requires repricing and is rejected.
+Keep the real price band. Use fixed instrument fees only if they represent
+the intended model.
+
+A client allocating received cash can read `context.known_balance_count(0, 0)`
+for account 0 and quote currency 0. Apply any additional headroom and owner
+limits separately. For example, selling two lots at 80 with a minimum fee
+of 3 and zero opening quote produces 157 spendable quote at receipt. With
+a fill at t5 and a four-unit feedback delay, the client still sees zero at
+t8. A second fill at t9 becomes visible at t13. Using the terminal wallet
+at t9 would let a second strategy spend proceeds early.
+
+The [sale regression](../tests/q12116/test_maker_sale_recall.py) passes
+observed counts to a separate capital controller in the test. Applications
+must supply their own consistent resource frontier and avoid issuing it
+twice for the same available funds.

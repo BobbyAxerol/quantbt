@@ -94965,3 +94965,21 @@ Giữ nhánh AG riêng và tạm dừng CI, phát hành.
 trên từng vai trò. [Tài liệu](../docs/ohlcv_execution.md#bar1m-after-the-parent-fills-again)
 đã nêu rõ giới hạn TP giữ toàn bộ quyền bán. Không sửa runtime.
 [Cleanup](../.maturin/codex-bar1m-activation/cleanup.json) đã kiểm.
+
+### Q121 và MAC cùng kiểm tiền bán maker
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bán-maker-và-quyền-thu-hồi-vốn-theo-receipt)
+kiểm hai lần khớp, phí, số dư callback, quyền vốn và restore trên source và
+hai wheel. Kiểm AG148–153 trên hai wheel, giữ nguyên runtime a535935.
+Đưa tình huống AG148 vào hồi quy hai phía, kiểm ranh giới GTD tới 1 ns.
+Đối chứng thêm dải giá SELL một tick và hai tick cùng biểu phí động.
+
+**PASS_LOCAL_SCOPED** trên a535935. 147 ca mới, 572 hồi quy và 9 đối
+chứng âm từng vai trò. [Kết quả AG148–153](../.maturin/codex-maker-recall-153/ag-review.json)
+đạt 30/30 trên mỗi wheel. [AG154–159](../../ag-coordination-79-85/GOAL_AG154_159_VI.md)
+đã giao qua sổ chung sau khi nghiệm thu. Q121 giữ giới hạn
+[SELL dùng phí động khi cần định giá lại](../docs/order_fill_policies.md#spot-maker-proceeds-and-capital-cutoffs).
+MAC cần frontier hợp lệ từ phía gọi. Chưa có bằng chứng cho parity sàn.
+[Tổng ba lượt theo ID](../.maturin/codex-maker-recall-153/totals.json) và
+[cleanup](../.maturin/codex-maker-recall-153/cleanup.json) đã kiểm.
+Giữ nguyên runtime, CI và phát hành vẫn dừng.
