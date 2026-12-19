@@ -7430,3 +7430,32 @@ mỗi fixing, kiểm cash, receipt muộn, trường hợp xung đột và resto
 Exit cần ledger, hai vai trò offline và kiểm âm. Dự trù 512 MiB
 tăng thêm, chừa 5 GiB và 100.000 inode, chỉ dọn scratch riêng. Không
 đổi hợp đồng, mở CI hoặc phát hành.
+
+#### Hai kỳ funding của Codex
+
+**PASS_LOCAL_SCOPED.** Runtime `a535935`. [62 ca mới](../tests/q12116/test_funding_windows.py)
+và 46 ca hồi quy đạt 108/108 với cùng ID trên source, direct và
+rebuilt. [Biên nhận](../.maturin/ag134-funding-windows/review.json)
+kiểm hai target cài mới, 899 tệp core và ELF `c5c9d637`.
+Không sửa runtime. Giữ nguyên phần bàn giao AG và các seal trước.
+
+- Tại t100, 5 lot có mặt nếu fixing viện dẫn fill cùng tick.
+  Không có anchor, fixing đi trước fill. Tại t150, thêm 10 lot chỉ
+  ảnh hưởng kỳ hai nếu xảy ra trước t150. Đảo thứ tự công bố và trả
+  hai kỳ, dời receipt t165 sang t235, kiểm từng entitlement và bill.
+  Đối chứng âm đổi chỗ hai khoản giữ nguyên cash vẫn bị phát hiện.
+- Với kỳ hai trả trước, checkpoint t175, t185, t205 giữ đúng cash
+  10.000 hoặc 10.030. Warm và cold cùng kết thúc tại 10.025 khi
+  kỳ đầu trả −5. Giao dịch đã xảy ra trước t150 nhưng tới sau khi
+  chốt kỳ hai bị chặn, giữ nguyên các khoản đã ghi.
+- Mua 5 tại 100, đóng tại 110 cho gross 50. Kỳ đầu trừ 5, kỳ sau
+  cộng 0 hoặc 10 theo lúc đóng. Native có risk khớp cash 10.045
+  hoặc 10.055. [Lượt thử ban đầu](../.maturin/ag134-funding-windows/receipts/close1-direct.xml)
+  có 16 lỗi do đòi báo cáo ngoài quyền của profile. Đã kiểm lại
+  [guard hiện hành](../src/quantbt/core/financial_outcome_source.py#L256).
+  Q121/RI còn giới hạn báo cáo cho order kèm risk. Fill replay dùng
+  clock cục bộ và xác nhận riêng net 45 hoặc 55, không xác nhận
+  quyền xuất báo cáo của route có risk.
+
+[Cleanup](../.maturin/ag134-funding-windows/cleanup.json) giữ 29 tệp,
+kiểm lại hash, tăng dung lượng trống 95.952.896 byte và 1.944 inode.

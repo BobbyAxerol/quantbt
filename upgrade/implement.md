@@ -94864,3 +94864,12 @@ Nautilus từ tên test, đã đối chiếu riêng sáu ca gap có quote.
 trước [tám vòng](../../ag-coordination-79-85/GOAL_AG134_141_VI.md).
 Codex kiểm riêng hai kỳ funding trên cùng pin. Chưa tính các vòng
 được giao là đã chạy. CI và phát hành vẫn tạm dừng.
+
+**Codex · Hai kỳ funding · PASS_LOCAL_SCOPED.** [Oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#hai-kỳ-funding-của-codex).
+Runtime `a535935` giữ nguyên. 62 ca mới và 46 hồi quy đạt 108/108
+trên mỗi vai trò, gồm checkpoint khi kỳ sau đã trả trước kỳ đầu.
+[Biên nhận](../.maturin/ag134-funding-windows/review.json) và
+[cleanup](../.maturin/ag134-funding-windows/cleanup.json) đã kiểm.
+Q121/RI giữ giới hạn closed_outcomes trên order kèm risk. Báo cáo
+episode đã kiểm riêng qua fill_replay. AG81-B và AG134–141 chờ AG
+xác nhận độc lập. CI và phát hành tiếp tục tạm dừng.
