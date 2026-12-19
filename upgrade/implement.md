@@ -94839,3 +94839,11 @@ giữ pin 374ab03, kiểm ownership Q121/OMA/MAC/RI, receipt, số dư,
 đường giá và rollback. Giữ lỗi gốc, phân loại từng ID và kiểm
 hai vai trò trước khi đóng. AG chỉ thêm test độc lập. Codex nhận
 bằng chứng và xử lý sai lệch đã tái hiện.
+
+**AG81-B · SOURCE_PASS_SCOPED.** [Phạm vi, owner, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag81-b--fill-đến-sau-mốc-xác-định-funding).
+AG130 xác nhận ba ca thiếu funding của một lỗi. Q121 kiểm thứ tự
+trong cùng tick và từ chối fill lịch sử xung đột sau khi chốt
+entitlement. Giữ nguyên giao dịch và tiền đã ghi. Từ 13 lỗi trên
+28 ca về 28/28 trong hai nhóm trọng tâm. Rust 1.313 và Clippy đạt.
+Đang kiểm 23 module, hai vai trò installed, lịch sử RETEST-17,
+AG122–133 và cleanup. CI và phát hành vẫn tạm dừng.

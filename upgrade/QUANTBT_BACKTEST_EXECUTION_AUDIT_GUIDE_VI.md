@@ -7316,3 +7316,44 @@ Exit cần ID gốc, oracle riêng, đối chứng âm, trạng thái thực g�
 hai wheel, cleanup và báo lại trên [kênh chung](../../ag-coordination-79-85/CHANNEL.md).
 Codex xác minh trước khi nhận lỗi hoặc sửa runtime. Chưa tính các
 lượt đã giao vào số đạt. CI và phát hành tiếp tục tạm dừng.
+
+### AG81-B · Fill đến sau mốc xác định funding
+
+**SOURCE_PASS_SCOPED, còn kiểm installed.** Nền `374ab03`, ELF
+`6c2f5566`. Q121 giữ thứ tự dispatch và quyền ghi ledger. OMA
+kiểm vị thế và dòng tiền, RI/APF đọc kết quả theo receipt. Giữ nguyên
+endpoint event-driven, schema checkpoint và các quy tắc correction.
+Đã đối chiếu lineage Q121 `95d4679`, RI `3000958`, OMA `26aaa56`,
+NEXT `d05872d` và MAC `bcf5a33`. Phần riêng của MAC là tài liệu.
+Giữ nguyên thay đổi riêng ở worktree gốc.
+
+[Quét 48 tổ hợp](../.maturin/ag-retest17-codex/receipts/scan.log)
+dùng fill 10 lot tại t90, fill 5 lot tại t100, giá 100 và rate 1%.
+Fixing kinh tế t100, công bố t200, trả tiền t210. Khi cả hai đã vào
+sổ trước hoặc đúng sự kiện 302 được viện dẫn, bill là −15 và cash
+9.985. Bản cũ chấp nhận fill t90 đến tại t100 sau 302, hoặc sau khi
+đã chốt entitlement, rồi chỉ trừ 5 dù cuối phiên giữ 15 lot.
+AG130 xác nhận độc lập tại t100/303, t200 và t211. Tại t199 bản cũ
+đã từ chối đúng. Ba ca của AG cùng nguyên nhân với AG81-B.
+
+- [income.rs](../rust/crates/quantbt-engine/src/account/carry/income.rs)
+  kiểm cả thứ tự dispatch cùng tick. Khi fill đã ghi nhưng ngoài
+  phạm vi anchor, dừng tại fixing, giữ 15 lot và cash 10.000.
+- [observed.rs](../rust/crates/quantbt-engine/src/account/carry/orders/observed.rs)
+  kiểm trade mới sau bước phân loại idempotency, trước thay đổi reserve.
+  Nếu giao dịch xảy ra trước fixing đã chốt trên cùng tài khoản, mã và
+  phía, dừng tại report, giữ 5 lot và khoản đã thanh toán nếu có.
+  Không tự tạo bill điều chỉnh. Không dùng sự kiện chưa xử lý để từ chối
+  sớm. Xem [hợp đồng](../docs/upgrades/q121-05/carry_contracts.md#ag8189--boundaries-for-proposed-and-recorded-account-operations).
+
+[28 ca](../tests/q12116/test_ag_funding_cutoff.py) gồm 24 ca mới,
+13 thất bại trên [ELF cũ](../.maturin/ag-retest17-codex/receipts/before-full.xml).
+Sau sửa đạt [24](../.maturin/ag-retest17-codex/receipts/focus.xml)
+và [4](../.maturin/ag-retest17-codex/receipts/cut3-fix.xml), gồm
+mã khác và warm/cold tại t205, t220. Giữ lần lỗi harness trước khi
+chọn đúng nguồn recorded reports. Rust 1.301 cộng 12 ca chạy riêng
+và Clippy đạt. Cargo còn cảnh báo kế thừa workspace lints.
+Exit còn [23 module](../.maturin/ag-retest17-codex/receipts/final-roster.sha256)
+trên source và hai core cài mới, đối chiếu ID gốc, kiểm bản AG bàn giao
+và [cleanup theo inventory](../.maturin/ag-retest17-codex/inventory.json).
+Giới hạn tăng 8 GiB, giữ trống ít nhất 5 GiB và 100.000 inode.

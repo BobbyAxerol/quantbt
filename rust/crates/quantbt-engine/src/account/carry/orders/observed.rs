@@ -235,6 +235,7 @@ impl CarrySessionV1 {
                 self.bind_recorded_execution(&old, report, admission, delta, operation)?;
             let mut actual = operation.clone();
             if !correction {
+                self.validate_recorded_fill_cutoff(&actual)?;
                 self.attach_recorded_remainder(&old, &next, event, &mut actual)?;
             }
             public.fill_price_ticks = Some(price_ticks);

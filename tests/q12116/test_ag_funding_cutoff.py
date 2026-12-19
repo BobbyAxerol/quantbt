@@ -1,8 +1,12 @@
 """AG81. A causal anchor cannot attest a late, earlier execution."""
 
+from dataclasses import replace
+from hashlib import sha256
+
 import pytest
 
 from quantbt import QuantBTEndpoint
+from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
 from quantbt.core.carry import CarryBundle, CarryEvent
 from quantbt.core.financial_audit import (
     FinancialAuditedReplayRequestV2,
@@ -15,6 +19,7 @@ from quantbt.core.financial_replay import (
     FinancialPrice,
     FinancialReplayRequest,
 )
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
 from quantbt.core.order_execution import (
     OrderExecutionBundle,
     OrderExecutionCommand,
@@ -23,6 +28,7 @@ from quantbt.core.order_execution import (
     OrderExecutionScheduledCommand,
 )
 from quantbt.core.order_recorded import OrderExecutionRecordedReport
+from tests.q12116.test_physical_action_durable_receipts import _advance
 
 
 def _audit_plan():
@@ -56,10 +62,7 @@ def _rows(result, section):
     return result.financial_audit_page(section, 0)["rows"]
 
 
-@pytest.mark.parametrize(
-    "available,anchor,expected", [(90, True, -15), (150, False, -10), (150, True, None)]
-)
-def test_prior_fill_vs_cited_fixing(available, anchor, expected):
+def _funding_case(available, anchor, *, source=301):
     op_f1 = FinancialOperation(
         21,
         21,
@@ -134,7 +137,7 @@ def test_prior_fill_vs_cited_fixing(available, anchor, expected):
     )
     r1 = OrderExecutionRecordedReport(
         event_id=301,
-        source_id=301,
+        source_id=source,
         source_sequence=0,
         economic_at=90,
         available_at=available,
@@ -175,7 +178,9 @@ def test_prior_fill_vs_cited_fixing(available, anchor, expected):
         reference="100",
         causes=(302,) if anchor else (),
     )
-    bill_cited = CarryEvent(502, "funding_payment", (501,), 210, 210, 900, 1, rate="0.01", causes=(501,))
+    bill_cited = CarryEvent(
+        502, "funding_payment", (501,), 210, 210, 900, 1, rate="0.01", causes=(501,)
+    )
 
     from quantbt.core.risk import (
         CollateralSchedule,
@@ -196,7 +201,11 @@ def test_prior_fill_vs_cited_fixing(available, anchor, expected):
         available_at=0,
         maximum_age_ns=1000,
         method="gross",
-        collateral=(CollateralSchedule(currency=0, tiers=(CollateralTier(upper_bound=None, factor=1.0),)),),
+        collateral=(
+            CollateralSchedule(
+                currency=0, tiers=(CollateralTier(upper_bound=None, factor=1.0),)
+            ),
+        ),
         margin=MarginParameters(initial_rate=0.1, maintenance_rate=0.05),
     )
     init_risk = RiskRequest(
@@ -260,9 +269,18 @@ def test_prior_fill_vs_cited_fixing(available, anchor, expected):
             audit_plan=_audit_plan(),
         )
 
-    packet = build((fixing_cited, bill_cited))
+    return build((fixing_cited, bill_cited))
+
+
+@pytest.mark.parametrize(
+    "available,anchor,expected", [(90, True, -15), (150, False, -10), (150, True, None)]
+)
+def test_prior_fill_vs_cited_fixing(available, anchor, expected):
+    packet = _funding_case(available, anchor)
     if expected is None:
-        with pytest.raises(ValueError, match="late prior fill conflicts with funding fixing prefix") as err:
+        with pytest.raises(
+            ValueError, match="late prior fill conflicts with funding fixing prefix"
+        ) as err:
             _run_native(packet)
         partial = err.value.quantbt_financial_partial
         assert partial.position_lots.tolist() == [15]
@@ -303,3 +321,137 @@ def test_operations_are_a_sequence_and_cannot_spend_future_deposits():
 
     with pytest.raises(ValueError, match="InsufficientSpendable"):
         _run_fill_replay(build((fill, deposit)))
+
+
+@pytest.mark.parametrize(
+    "available,source", [(99, 303), (100, 301), (100, 303), (101, 301)]
+)
+def test_prior_trade_must_precede_the_anchor_dispatch(available, source):
+    # Both trades reach the exchange at t100 in the tie case. Source 302
+    # is the named end of the exchange prefix. Client receipts stay later.
+    request = _funding_case(available, True, source=source)
+    if (available, source) > (100, 302):
+        with pytest.raises(ValueError, match="late prior fill conflicts") as error:
+            _run_native(request)
+        partial = error.value.quantbt_financial_partial
+        assert partial.position_lots.tolist() == [15]
+        assert partial.balance_counts[0] == 10_000
+    else:
+        result = _run_native(request)
+        assert result.native.balance_counts[0] == 9_985
+
+
+@pytest.mark.parametrize("available", [200, 201, 209, 211, 230])
+@pytest.mark.parametrize("anchor", [False, True])
+def test_sealed_fixing_rejects_a_new_earlier_trade_without_reversing_cash(
+    available, anchor
+):
+    # At t200 the funding phase precedes the recorded order report.
+    # After t210 a real payment already committed. Never restate its cash.
+    with pytest.raises(ValueError, match="late prior fill conflicts") as error:
+        _run_native(_funding_case(available, anchor))
+    partial = error.value.quantbt_financial_partial
+    assert partial.position_lots.tolist() == [5]
+    assert partial.balance_counts[0] == 10_000 - (
+        5 if anchor and available > 210 else 0
+    )
+
+
+@pytest.mark.parametrize("economic_at", [100, 101, 211])
+@pytest.mark.parametrize("anchor", [False, True])
+def test_after_cutoff_trade_does_not_change_an_earlier_funding_payment(
+    economic_at, anchor
+):
+    request = _funding_case(230, anchor)
+    book = request.order_bundle
+    first, second = book.recorded_reports
+    later = replace(
+        first,
+        economic_at=economic_at,
+        operation=replace(first.operation, economic_at=economic_at),
+    )
+    request = replace(
+        request, order_bundle=replace(book, recorded_reports=(later, second))
+    )
+    result = _run_native(request)
+    assert result.native.position_lots.tolist() == [15]
+    assert result.native.balance_counts[0] == 10_000 - (5 if anchor else 0)
+
+
+@pytest.mark.parametrize("anchor", [True, False])
+def test_after_cutoff_fill_in_another_instrument_is_admitted(anchor):
+    req = _funding_case(230, anchor)
+    old = req.order_bundle
+    instrument = replace(old.instruments[0], symbol=1, instrument=1)
+    first, second = old.scheduled_commands
+    first = replace(first, command=replace(first.command, symbol=1))
+    late, timely = old.recorded_reports
+    late = replace(late, operation=replace(late.operation, payload=(0, 1, 10)))
+
+    def extend_risk(risk):
+        return replace(risk, frame=replace(risk.frame, marks=req.marks * 2))
+
+    bundle = replace(
+        old,
+        instruments=(*old.instruments, instrument),
+        scheduled_commands=(first, second),
+        recorded_reports=(late, timely),
+        initial_risk=extend_risk(old.initial_risk),
+    )
+    result = _run_native(
+        replace(
+            req,
+            order_bundle=bundle,
+            instruments=req.instruments * 2,
+            marks=req.marks * 2,
+            risk_request=extend_risk(req.risk_request),
+        )
+    )
+    assert result.native.position_lots.tolist() == [5, 10]
+    assert result.native.balance_counts[0] == 10_000 - (5 if anchor else 0)
+
+
+@pytest.mark.parametrize("cut", [205, 220])
+def test_new_prior_trade_conflicts_after_restore(cut):
+    req = _funding_case(230, True)
+    full = FinancialExecutionRequestV1(financial=req)
+    book = req.order_bundle
+    risk = req.risk_request
+    prefix = FinancialExecutionRequestV1(
+        financial=replace(
+            req,
+            as_of=cut,
+            carry_bundle=replace(
+                req.carry_bundle,
+                events=tuple(
+                    event
+                    for event in req.carry_bundle.events
+                    if event.available_at <= cut
+                ),
+            ),
+            order_bundle=replace(book, recorded_reports=book.recorded_reports[1:]),
+            risk_request=replace(risk, frame=replace(risk.frame, as_of=cut)),
+        )
+    )
+    schema = "test.ag81.sealed"
+    with NativeFinancialStreamSessionV2(
+        prefix, execution_source="recorded_reports"
+    ) as owner:
+        _advance(owner)
+        assert owner.result().native.balance_counts[0] == (9995 if cut > 210 else 10000)
+        packet = owner.checkpoint(caller_schema=schema, caller_state=b"sealed")
+        owner.append(full, expected_generation=0)
+        with pytest.raises(ValueError, match="late prior fill conflicts"):
+            _advance(owner)
+    restored, state = NativeFinancialStreamSessionV2.restore(
+        prefix,
+        packet,
+        execution_source="recorded_reports",
+        expected_sha256=sha256(packet).hexdigest(),
+        caller_schema=schema,
+    )
+    with restored:
+        assert state == b"sealed"
+        restored.append(full, expected_generation=0)
+        with pytest.raises(ValueError, match="late prior fill conflicts"):
+            _advance(restored)

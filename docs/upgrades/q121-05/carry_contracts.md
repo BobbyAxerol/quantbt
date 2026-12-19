@@ -251,11 +251,20 @@ does not promote a different public execution route.
 ### AG81–89 · Boundaries for proposed and recorded account operations
 
 Raw financial operations form an ordered journal. Swapping two same-time
-postings can change the spendable balance. An explicitly anchored funding
-fixing rejects a prior economic fill of that position admitted only after
-the anchor tick. The already committed fill remains visible on the partial
-result. The engine books no speculative catch-up payment. Without an anchor,
-the historical boundary-first rule remains in effect.
+postings can change the spendable balance. A late funding fixing with an
+explicit anchor requires earlier economic fills for that position to have
+reached the exchange by the anchor dispatch. At the same timestamp the
+dispatch order matters. If the earlier fill was already booked outside this
+prefix, the fixing fails and the partial result retains the fill.
+
+After the engine has captured an entitlement, a newly reported trade
+strictly predating the fixing on the same account, instrument and physical
+side would require restating the entitlement. Reject that report before
+changing the order or ledger. Preserve any payment already posted. Neither
+checkpoint restore nor late client delivery changes this rule. A trade at
+the fixing timestamp can still follow the fixing. Unanchored historical
+fixings retain the boundary-first rule. Existing correction and duplicate
+report policies still apply.
 
 A modeled withdrawal from a replay account with open lots lacks a live
 collateral release check and is rejected. An order session with only spot
