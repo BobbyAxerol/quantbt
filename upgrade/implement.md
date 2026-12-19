@@ -94983,3 +94983,26 @@ MAC cần frontier hợp lệ từ phía gọi. Chưa có bằng chứng cho par
 [Tổng ba lượt theo ID](../.maturin/codex-maker-recall-153/totals.json) và
 [cleanup](../.maturin/codex-maker-recall-153/cleanup.json) đã kiểm.
 Giữ nguyên runtime, CI và phát hành vẫn dừng.
+
+### Q121 · Vòng kiểm tiền bán liên mã
+
+Bobby duyệt kiểm độc lập đồng thời với AG. Theo
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bán-một-mã-để-tài-trợ-lệnh-trên-mã-khác)
+kiểm spot native currency, quyền dùng tiền đã ghi, thanh khoản và
+khôi phục. Nền f14f624 giữ runtime a535935. Đối chiếu Q121 95d4679,
+RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao ở
+lịch sử plan và hợp đồng receipt, không đổi nguồn của nhánh khác.
+AG154 kiểm stop trên nến nhiều mã, AG159 kiểm queue và Nautilus.
+Codex giữ đường bán và mua khác mã trên cùng ví. Chưa chạy CI.
+Kiểm bổ sung callback trùng giờ và retry cùng ID trên cùng ví qua
+mặc định, SEQUENTIAL_FEEDBACK và SEALED_BATCH_FEEDBACK trong cùng budget.
+
+**PASS_LOCAL_SCOPED** cho Q121. [599/599 ca](../.maturin/codex-spot-rotation-154/review.json)
+trên source và từng wheel gồm 384 ca ví và chiều thời gian, 42 ca
+retry mới và 173 hồi quy. Chín đối chứng âm mỗi vai trò. Bổ sung
+[quyền dùng tiền và cảnh báo callback](../docs/order_fill_policies.md#spending-sale-proceeds-on-another-symbol).
+Không có lỗi runtime cần sửa trong ma trận này. Đã kiểm
+[cleanup](../.maturin/codex-spot-rotation-154/cleanup.json). AG154–159
+đã START, Codex có sáu nhận xét trước nghiệm thu. Giữ nguyên pin
+a535935 và chờ bàn giao để kiểm độc lập trước khi giao lượt mới.
+Không CI hoặc phát hành.

@@ -173,3 +173,47 @@ The [sale regression](../tests/q12116/test_maker_sale_recall.py) passes
 observed counts to a separate capital controller in the test. Applications
 must supply their own consistent resource frontier and avoid issuing it
 twice for the same available funds.
+
+### Spending sale proceeds on another symbol
+
+In the native spot depth model, an order already scheduled at the exchange
+uses the account state at admission. A strategy that reacts to the sale
+must wait for the receipt. For example, a sale fills at t5 and reaches the
+client at t9. An existing buy instruction arriving at t6 can use the posted
+proceeds. An arrival at t5 cannot rely on that print because command
+arrival precedes execution at a tie in this profile. An effective cancel
+at the same clock also precedes execution.
+
+In the [two-symbol example](../tests/q12116/test_spot_proceeds_rotation.py),
+a resting bid holds 99 of the opening 100 quote units. Buying two lots at
+100 needs 202 free units because each lot could incur a minimum fee of one.
+
+| Sale of two lots at 101 | Net proceeds | Free before the buy | Admission |
+| --- | ---: | ---: | --- |
+| One fill with a fee of one | 201 | 202 | Sufficient cash |
+| Two fills with a fee of one each | 200 | 201 | Insufficient cash |
+
+Admission still leaves the depth check. A one-lot offer cannot fill the
+two-lot FOK. The IOC can take one and release its remainder. The GTC can
+take one and keep 101 reserved for the outstanding lot. Check the next
+order against both remaining liquidity and free cash.
+
+### Same-clock callbacks and order identity
+
+An explicit decision time may coincide with several fill receipts.
+Do not count callbacks as fills or use a timestamp alone to identify
+an intent. Track received report IDs, pending intents and submitted
+commands across callbacks. Persist this state alongside a session checkpoint.
+The [feedback profiles](upgrades/oma/oma-06-report.md#same-clock-sequential-and-sealed-delivery)
+control which receipts are visible together. The default may call
+the strategy several times with the same received balances. Sequential
+delivery can expose intermediate balances. Sealed delivery groups ready
+work at the receive clock.
+
+For the [native order contract](upgrades/q121-08/order_transition_tables.md),
+keep the same command ID and identical fields for an exact retry. Reusing
+the ID with changed terms raises `DuplicateConflict`. A new command ID
+and a new order ID can authorize another purchase before the first report
+arrives. The [strategy regression](../tests/q12116/test_spot_receipt_retries.py)
+checks these cases on one shared quote wallet. Other adapters may have
+different retry and deduplication rules.

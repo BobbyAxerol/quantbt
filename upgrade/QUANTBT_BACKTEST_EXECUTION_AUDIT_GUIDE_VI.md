@@ -7909,3 +7909,81 @@ do dự phòng bộ nhớ nên rút yêu cầu chờ, chuyển bộ 24 ca sang p
 sau 176 giây xếp hàng. [Cleanup](../.maturin/codex-maker-recall-153/cleanup.json)
 giữ 62 tệp, tăng dung lượng trống 96.149.504 byte và 1.988 inode.
 Không phát hiện sai lệch runtime trong phạm vi đã kiểm. CI và phát hành dừng.
+
+### Bán một mã để tài trợ lệnh trên mã khác
+
+Q121 kiểm độc lập với AG154–159 trên a535935, không đổi pin. Dùng
+[đường depth](../docs/upgrades/q121-09/usage.md) của event_driven native
+currency, hai tài sản cơ sở và một ví quote. Lệnh đặt sẵn tại sàn có thể
+dùng tiền đã ghi trước khi client nhận báo cáo. Không cho callback dùng
+tiền chưa nhận. Tách chi phí của lần khớp chủ động và thụ động, so quyền
+dùng depth còn lại giữa FOK, IOC và GTC. Kiểm tác động của hủy lệnh, đổi
+thời điểm, thiếu một đơn vị và cold restore. Dựng lại tiền tự do, tiền
+phong tỏa, hai ví cơ sở và NAV. Đối chứng âm trên dữ liệu trả về.
+Giới hạn 512 MiB, dự phòng 5 GiB và 100.000 inode. Cài offline từ
+artifact đã xác minh, chạy source và hai wheel trong primus-build, giữ
+log và bằng chứng, chỉ dọn scratch có trong inventory.
+
+Mở rộng đường gọi chiến lược với lịch quyết định trùng receipt.
+Đối chiếu [hợp đồng retry](../docs/upgrades/q121-08/order_transition_tables.md)
+và [lịch phản hồi](../docs/upgrades/oma/oma-06-report.md#same-clock-sequential-and-sealed-delivery).
+Kiểm lệnh do client phát từ số dư quan sát, kể cả khi lệnh đã lưu ở sàn
+tiêu tiền trước callback. Một ý định gửi lại cùng ID và payload chỉ được
+ghi tiền và dùng depth một lần. Tách các ID khác nhau ở cùng clock.
+
+#### Đối chứng tiền bán, quyết định và lệnh trùng
+
+[Ma trận hai mã](../tests/q12116/test_spot_proceeds_rotation.py) tách
+216 ca quyết định đã đặt trước, 42 ca khôi phục ở bảy điểm cắt, 36 ca
+print muộn sát lúc hủy và 90 ca mua theo số dư client. Hai mã định giá
+100, ví có năm A. Lệnh mua B giữ 99 cho đến lúc hủy có hiệu lực.
+
+- Vốn 100 còn tự do 1. Bán 2 A tại 101 một lần thu 201 sau phí.
+  Lệnh mua hai B cần 202 để dự phòng hai lần khớp. Nếu bán tách làm
+  hai lần, thu 200 và hụt một đơn vị. Phí thực mỗi lần khớp được
+  đối chiếu riêng với tiền giữ, kể cả rebate. Độ sâu một lot tách
+  FOK hủy hết, IOC khớp một và GTC giữ thêm 101.
+- Thứ tự [clock](../rust/crates/quantbt-engine/src/session/causal_clock.rs)
+  đặt cancel hiệu lực và admission trước execution. Print từ t5 tới
+  t7 không được ghi ngược vào t5. Hủy tại t7 chặn sale. Hủy tại t8
+  giữ sale đã khớp ở t7. Ba kết quả cuối có cùng NAV 600 nhưng số
+  lot A/B khác nhau, lần lượt 5/0, 3/1 và 3/2. Cần kiểm ví, phí,
+  trạng thái và từng receipt để phân biệt.
+- Callback mua dùng ví đã nhận. Tại sàn, một lệnh khác có thể đã
+  mua B ở t10 trước khi client nhận báo cáo ở t14. Tách từ chối vì
+  thiếu tiền, depth rỗng và depth dương nhưng thiếu để khớp FOK.
+
+[Ma trận retry](../tests/q12116/test_spot_receipt_retries.py) có
+24 ca đồng clock và 18 ca gửi trước receipt. Vốn 101, giữ 99,
+bán hai lần mỗi lần thu 100, báo cáo và lịch quyết định cùng t9.
+Tuần tự đọc 102, 202, 202. Chế độ gộp đọc 202 một lần. Mặc định
+có thể gọi nhiều lần với cùng số dư. [Native kiểm ID](../rust/crates/quantbt-engine/src/orders/execution_v1/submission.rs)
+giữ đúng một lần mua khi gửi cùng lệnh, từ chối thay đổi khối lượng
+với DuplicateConflict và giữ phần đã ghi. Hai lệnh có command ID
+và order ID riêng được mua hai lần khi đủ vốn và depth. Ở t10
+client vẫn chưa thấy lần mua đầu trong ví. Không dùng clock làm ID.
+
+Các lần thử chưa đạt giữ nguyên trong biên nhận. Lần đầu cấu hình
+market thứ hai trước khi đăng ký instrument. Oracle cho ví chưa có
+posting ban đầu đòi một dòng toàn zero, trong khi terminal lưu thưa.
+Buyer đầu tiên gửi lại ở mỗi callback. Oracle kế tiếp gán chung mã
+lỗi cho depth rỗng và thiếu. Tách hai trường hợp theo
+[matcher](../rust/crates/quantbt-engine/src/account/carry/orders/matching.rs).
+Không tính các lượt thử vào số ca mới.
+
+**PASS_LOCAL_SCOPED**. [599/599 mỗi vai trò](../.maturin/codex-spot-rotation-154/review.json)
+trên source, wheel trực tiếp và wheel dựng từ sdist. 426 ca mới và
+173 hồi quy. Cùng 899 tệp core và ELF c5c9d637. Chín đối chứng âm mỗi
+vai trò phát hiện thay đổi fill, clock kinh tế, receipt, phí, working,
+vốn bị giữ, nguyên nhân từ chối, số dư tương lai và NAV. Slot probe chờ
+129 và 111 giây ở hai lượt có tranh chấp tài nguyên, không vượt giới hạn.
+[Cleanup](../.maturin/codex-spot-rotation-154/cleanup.json) giữ 54 tệp,
+dung lượng trống tăng 95.944.704 byte và 1.944 inode.
+
+Chưa tái hiện sai lệch runtime trong ma trận này. Hồ sơ chỉ kiểm spot
+mô phỏng theo đúng thứ tự sự kiện đã khai báo và hai mã cùng quote.
+Không suy rộng sang độ trễ sàn hay đồng bộ tự động của CapitalController.
+[Hướng dẫn sử dụng](../docs/order_fill_policies.md#same-clock-callbacks-and-order-identity)
+đã bổ sung cách quản lý retry. AG báo START lúc 15:43:31 UTC. Codex đã gửi
+sáu yêu cầu review qua sổ chung lúc 15:51:06 và 15:51:30. Các yêu cầu
+này cần kiểm sau bàn giao, chưa tính vào kết quả Codex.
