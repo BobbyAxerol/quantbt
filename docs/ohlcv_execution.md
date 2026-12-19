@@ -827,6 +827,41 @@ path. Any new stop child needs a later eligible price visit and unused
 minute capacity. A single touch cannot fill both the original stop and
 its new child. [Worked gap example](upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
 
+### BAR1M after the parent fills again
+
+For the cash-spot `ActualFillBracket` with `anchor="activation_vwap"`,
+the activation policy determines **when the prices freeze**. The quota
+for a triggered TP can still grow with later parent fills. The account
+deducts actual exits and pending commitments before submitting another
+child. With `oco="fill"`, reaching the stop does not release lots
+already committed to a TP. **A stop can trigger with no free lots to sell.**
+
+Consider a buy limit for six lots at 95. The first minute fills two at
+92. The next minute has O/H/L/C of 100/103/88/96 and ten lots of
+capacity. Use one-tick visits, zero fees, a TP ten ticks above the
+anchor, a stop three ticks below and a sell limit four ticks below.
+
+| Activation | TP share | Path | Second-minute executions | Base left |
+|---|---:|---|---|---:|
+| First fill | 100% | OHLC | Sell 2 at 103, buy 4 at 95 | 4 committed to TP |
+| First fill | 50% | OHLC | Sell 1 at 103, buy 4 at 95, sell 3 at 88 and 2 at 89 | 0 |
+| First fill | 100% | OLHC | Buy 4 at 95, sell 6 at 88 | 0 |
+| Full fill | 100% | OHLC | Buy 4 at 95, sell 6 at 90 | 0 |
+
+First-fill activation uses 92. The visit to 102 triggers the TP and
+the next eligible tick at 103 fills it. With a half-size TP, the first
+stop fill frees the two lots still committed to the TP. The second
+stop needs another price visit and enough unused capacity. With nine
+lots of capacity, one lot stays reserved. Full-fill activation instead
+uses the weighted price of 94 and leaves the first two lots without
+this bracket until the other four fill.
+
+Run both paths and inspect the [fill and wallet checks](../tests/q12116/test_bar1m_activation_reversal.py).
+For a strategy that requires simultaneous exit rights over the same
+inventory, verify that its account model supports those rights before
+using this profile. Candle data alone cannot establish the observed
+order of these trades.
+
 ## Independently timed marks and FX for native orders
 
 `PointRiskMarketInputsV1` is an opt-in for the same static Rust

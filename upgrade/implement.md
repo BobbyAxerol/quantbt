@@ -94955,3 +94955,13 @@ pin của AG148–153. CI và phát hành vẫn tạm dừng.
 mỗi vai trò. Đã [cleanup](../.maturin/codex-triggered-replace/cleanup.json).
 Không sửa runtime. AG đã START lúc 14:54:22 UTC. Đã phản hồi về
 quota BAR1M, quantum package, phí maker và policy restore qua sổ chung.
+
+**Q121/OMA · BAR1M sau hai lát entry.**
+[Phạm vi, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bar1m-đảo-chiều-sau-khi-khớp-thêm-lệnh-cha).
+Kiểm độc lập phần TP và SL trên cùng phút, quota và anchor tách biệt.
+Giữ nhánh AG riêng và tạm dừng CI, phát hành.
+
+**PASS_LOCAL_SCOPED** với [168 ca mới, 248 hồi quy và 9 kiểm âm](../.maturin/codex-bar1m-activation/review.json)
+trên từng vai trò. [Tài liệu](../docs/ohlcv_execution.md#bar1m-after-the-parent-fills-again)
+đã nêu rõ giới hạn TP giữ toàn bộ quyền bán. Không sửa runtime.
+[Cleanup](../.maturin/codex-bar1m-activation/cleanup.json) đã kiểm.

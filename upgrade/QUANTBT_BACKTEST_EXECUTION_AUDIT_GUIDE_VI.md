@@ -7798,3 +7798,43 @@ lệnh cũ khi thiếu thanh khoản và từ chối thay lần hai nếu target
 bị thay. Không tái hiện sai lệch runtime trong mô hình sức chứa theo
 nến. Chưa suy ra quy tắc queue hay ACK của sàn. Đã [cleanup](../.maturin/codex-triggered-replace/cleanup.json)
 giữ 26 tệp. Dung lượng trống tăng 95.944.704 byte và 1.944 inode.
+
+### BAR1M đảo chiều sau khi khớp thêm lệnh cha
+
+Q121/OMA đối chứng bổ sung AG149 trên `5fe9205`, giữ pin và chủ
+sở hữu như vòng FOK. Kiểm cash-spot khi lệnh cha mua 2 tại 92,
+còn 4 tại 95, TP có thể trigger trước khi mua thêm. Cho giá đảo
+chiều xuyên stop ngay ở phút thứ hai. Đối chiếu
+[fill-OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit)
+và `orders/algorithms_v1/fill_bracket.rs`. Activation VWAP giữ giá
+tại lúc kích hoạt. Số lot dựa vào lượng đã khớp và quyền còn lại.
+Đổi riêng cực trị, độ sâu và thời điểm restore để kiểm fill, NAV,
+balance và clock. Đối chiếu cả hai feedback, cold restore,
+hai wheel và source. Giữ AG149 làm bằng chứng riêng. Giới hạn
+[512 MiB](../.maturin/codex-bar1m-activation/inventory.json),
+dự phòng 5 GiB và 100.000 inode, chỉ dọn scratch sau kiểm hash.
+
+[Đối chứng theo từng bước giá](../tests/q12116/test_bar1m_activation_reversal.py)
+có 144 ca kết hợp hai cách kích hoạt, hai feedback, hai path, hai
+tỷ lệ TP và ba mức mỗi cực trị. Thêm 24 ca ngắt phiên trước hoặc
+đúng receipt đầu, hoặc trước receipt cuối. Giữ các lần thăm dò
+trong log, không cộng vào kết quả. Đối chiếu cash, lượng base tự
+do và bị giữ, NAV, phía khớp, thứ tự, report ID và độ trễ 20 ns.
+
+Trong ví dụ [công bố cho người dùng](../docs/ohlcv_execution.md#bar1m-after-the-parent-fills-again),
+phút sau có O/H/L/C 100/103/88/96. Nếu first_fill kích hoạt TP
+100% trên OHLC, sau khi bán 2 tại 103 và mua thêm 4 tại 95, cả
+4 lot mới bị giữ bởi TP. Không còn lot cho stop. Đổi sang OLHC
+thì stop bán 6 tại 88. Khi TP 50% trên OHLC, bán 1 tại 103 rồi
+stop bán 3 tại 88, hủy phần TP và bán thêm 2 tại 89. Nếu chỉ có
+9 lot thanh khoản trong phút này, còn 1 lot bị giữ. Kết quả tuân
+theo `emit_protection` và `fill_bracket` của native. Quyền giữ
+chung inventory cho TP và SL là hợp đồng khác. Chưa suy rộng
+quy tắc này thành quyền khớp thực tế của sàn.
+
+**PASS_LOCAL_SCOPED** với [416/416 ca](../.maturin/codex-bar1m-activation/review.json)
+mỗi vai trò, gồm 168 mới và 248 hồi quy. Chín đối chứng âm mỗi vai
+trò đều bị phát hiện. Đã [cleanup](../.maturin/codex-bar1m-activation/cleanup.json)
+giữ 35 tệp. Dung lượng trống tăng 95.944.704 byte và 1.944 inode.
+Không có sai lệch runtime trong ma trận này. Cảnh báo phạm vi
+fill-OCO đã vào hướng dẫn OHLCV. AG148–153 chưa seal cả gói.
