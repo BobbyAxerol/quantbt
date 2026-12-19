@@ -7122,3 +7122,49 @@ LIMIT vào Open khớp ngay theo phí taker trong ca Nautilus. Đây là
 profile tổng hợp, chưa chứng minh parity thị trường thực.
 [RETEST01-OBS-01](../docs/native_event_rust_full_contract.md#phase-67-shared-account-portfolio-target-authority)
 phân biệt trigger MM với giá trị tài khoản sau thanh lý. Không đổi ABI.
+
+### AG79–103 · Sửa và kiểm nguồn
+
+Kiểm lại 314 node AG trên đối chứng và ứng viên local. Các báo cáo
+AG dùng cùng cây runtime gốc 04e38c7 và ELF 479955ac. R79 có một
+newline ở runner sau seal. Giữ nguyên file gốc và lưu riêng runner
+khớp hash nhờ bản R80. [Đối soát từng ID](../.maturin/backtest-execution-audit-ag79-85/receipts/ag-candidate2-summary.json)
+ghi lại cả ca đỏ. File runner AG91 và RETEST08 dùng cwd của repo để
+tìm tài liệu khi test được sao chép. Các assertion nguyên vẹn.
+
+| Lượt | Gốc | Bản sửa | Đối chiếu |
+|---|---:|---:|---|
+| AG79–85 | 134/145 | 141/145 | MAC phân bổ reduction trước growth khi cần, Q121 không haircut nợ, transfer và phí đề xuất, RI giữ NAV null, cutoff receipt và witness FX/mark. |
+| AG86–93 | 66/70 | 68/70 | Phí capital thuộc tài khoản, audit packed giữ page. |
+| AG94–103 | 53/54 | 54/54 | AG98 lặp AG89 latency 0. GTC 401 và IOC 301 mỗi bên lấy một lot ở 65, NAV 11, donor giữ nguyên. |
+| RETEST 01–08 | 45/45 | 45/45 | Tái lập tám nhóm, gồm MM sát ngưỡng, WFO, package, reactive, options, Nautilus và cold report. |
+
+Sáu expectation AG còn đỏ, không loại khỏi tổng. AG81-F01 từng trả
+−5 ở fixing t100 dù có fill kinh tế t90 nhận t150. Giờ từ chối
+prefix không chứng minh được, giữ 15 lot và 10.000 tiền. AG đòi −15,
+chỉ hợp lệ khi đủ dữ liệu trước anchor. AG81-F02 raw operations là
+chuỗi có thứ tự. AG82-F01a đổi ID có thể đổi người nhận lô/phí lẻ.
+AG85-F03 stream thiếu bộ đếm toàn kỳ giữ unknown. AG89 cấu hình trì
+hoãn ba tài khoản và hai mandate cùng frontier vẫn bị từ chối.
+[Hợp đồng](../docs/upgrades/q121-05/carry_contracts.md#ag8189--boundaries-for-proposed-and-recorded-account-operations)
+và [quyền alpha](../docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
+Checkpoint giữa batch dùng reduce_first_v1 cần runtime tương thích.
+
+Lần đầu [72/2.142 thất bại](../.maturin/backtest-execution-audit-ag79-85/receipts/source-candidate1.xml).
+Thu hẹp guard của replay để bảo toàn custody của spot không có
+risk profile và phí yêu cầu riêng trong order session.
+[Bản thứ hai](../.maturin/backtest-execution-audit-ag79-85/receipts/source-candidate2.xml)
+đạt cùng 2.142 ID, gồm 46 ca mới. Rust engine và execution đạt
+1.131 + 170 ca, 12 ca kiểm soát chạy riêng, Clippy lib đạt.
+Lần đầu gọi rollback lặp đường dẫn tuyệt đối trước khi cài. [Chạy lại](../.maturin/backtest-execution-audit-ag79-85/receipts/rollback-source.xml)
+đạt đúng từ chối với native 0.4.5. Còn kiểm direct, rebuilt và cleanup.
+
+### Giao AG104–111
+
+[Phiếu chi tiết](../../ag-coordination-79-85/GOAL_AG104_111_VI.md).
+AG giữ độc lập trên baseline và chỉ đọc bản ứng viên đã ghim khi
+được bàn giao. Tám vòng mới tập trung vào tương tác lệnh, depth,
+chuyển tiền, thanh lý, funding, multi-alpha, margin và archive.
+Q121/OMA/MAC/RI lần lượt sở hữu triage theo hợp đồng. Exit gồm
+JUnit, mutation từ output thực, oracle riêng, manifest và cleanup.
+Không dùng các kết quả này để suy ra parity sàn hay cấp quyền CI.

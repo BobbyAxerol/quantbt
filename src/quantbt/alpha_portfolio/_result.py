@@ -162,6 +162,7 @@ def portfolio_result(bound, result, controller, orders, boundaries):
             if execution_owners.setdefault(operation_id, alpha) != alpha:
                 raise ContractError("OWNER_ATTRIBUTION", "operations", "native operation has conflicting order owners")
     operation_rows = {}
+    capital_rows = set()
     operations = []
     operation_ids = {alpha: [] for alpha in owners}
     funding = dict.fromkeys(owners, 0)
@@ -177,6 +178,8 @@ def portfolio_result(bound, result, controller, orders, boundaries):
         elif kind == "SettledCashflow" and row["channel"] == "Funding":
             alpha = funding_owners[row["correlation_id"]]
             funding[alpha] += row["count"]
+        elif kind == "Capital":
+            capital_rows.add(row["row"])
         elif kind == "Fee":
             alpha = alpha or funding_owners.get(row["correlation_id"])
         operations.append((row["row"], operation_id, alpha,
@@ -195,12 +198,17 @@ def portfolio_result(bound, result, controller, orders, boundaries):
         realized_by_operation[key] = realized_by_operation.get(key, 0) + delta
     fees = dict.fromkeys(owners, 0)
     fees_by_row = {}
+    capital_fees = 0
     for row in _audit_rows(result, "account.fees"):
         alpha = operation_rows.get(row["operation_row"])
         if alpha is not None:
             fees[alpha] += row["count"]
             key = row["operation_row"]
             fees_by_row[key] = fees_by_row.get(key, 0) + row["count"]
+        elif row["operation_row"] in capital_rows:
+            # Claims + treasury track gross external principal. The fee
+            # belongs to the physical account, never to a particular sleeve.
+            capital_fees += row["count"]
 
     cash_quantum = bound.market.request.financial.currencies[0].quantum
     quantum = DecimalQuantumV1(cash_quantum)
@@ -213,7 +221,7 @@ def portfolio_result(bound, result, controller, orders, boundaries):
     residual = None
     if result.nav is not None and all(row.unrealized is not None for row in contributions.values()):
         baseline = view.treasury + sum(view.claims.values())
-        booked = sum(realized.values()) - sum(fees.values()) + sum(funding.values())
+        booked = sum(realized.values()) - sum(fees.values()) - capital_fees + sum(funding.values())
         implied = quantum.amount(baseline + booked) + sum(Decimal(str(x)) for x in unrealized.values())
         residual = Decimal(str(result.nav)) - implied
 

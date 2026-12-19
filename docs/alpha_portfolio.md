@@ -148,6 +148,17 @@ the terminal receipt before opening the other side. If the reduction is
 partial, a later batch can replan from the received position. Native fill
 receipts allocate external lots and signed quote fees once. The gross lot
 guard covers intermediate virtual positions and the final target.
+For this single-instrument actor, the stable ID split determines priority
+when all partial receipts fit. If that order alone would exceed the cap,
+the actor allocates reducing lots up to zero first, then growth, with
+stable IDs inside each step. A checkpoint of such an in-flight batch
+carries `allocation=reduce_first_v1`. Resume on a compatible runtime.
+Renaming IDs can change the recipient of an indivisible lot or fee.
+
+In the joint portfolio result, fees attached to external capital operations
+are charged once at account level. They reduce NAV without reducing the
+gross principal used for claims. The reconciliation therefore deducts these
+fees separately from sleeve fees before computing the signed residual.
 
 Read `accounts` for virtual lots, gross PnL at a named mark and quote-native
 fees. The native result owns cash, margin and portfolio NAV. The actor's

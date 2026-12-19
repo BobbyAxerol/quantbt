@@ -161,6 +161,7 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
         self._completed = set()
         self._batch = None
         self._pending = {}
+        self._reductions_first = False
         self._outstanding = None
         self._filled = 0
         self._receipts = set()
@@ -257,10 +258,16 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
         gross = sum(map(abs, positions.values()))
         if gross > self._cap:
             raise ContractError("VIRTUAL_GROSS_CAP", "internal", "internal cross exceeds the gross lots limit")
+        # Preserve the declared owner priority if every partial is safe.
+        # Otherwise release gross first, then grow it to the checked target.
+        # Both legs are monotone even for a virtual reversal through zero.
+        reductions_first = False
         for owner, lots in pending.items():
             gross += abs(positions[owner] + lots) - abs(positions[owner])
-            if gross > self._cap:
-                raise ContractError("VIRTUAL_GROSS_CAP", "partial", "partial allocation can exceed the gross lots limit")
+            reductions_first |= gross > self._cap
+        if gross > self._cap:
+            raise ContractError("VIRTUAL_GROSS_CAP", "targets", "target cohort exceeds its gross lots limit")
+        self._reductions_first = reductions_first
         for row in transfers:
             self._post(row.buyer, row.lots, row.price_ticks)
             self._post(row.seller, -row.lots, row.price_ticks)
@@ -289,13 +296,21 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
         quantity = report.fill_delta
         if not 0 < quantity <= remaining or any(side * lots < 0 for lots in self._pending.values()):
             raise ContractError("NETTING_RECEIPT_MISMATCH", "report", "fill exceeds its same-side allocation")
-        allocated = 0
-        portions = []
+        portions = dict.fromkeys(self._pending, 0)
+        left = quantity
+        if self._reductions_first:
+            for owner, pending in self._pending.items():
+                reduce = max(0, -side * self._books[owner].lots)
+                portions[owner] = min(left, side * pending, reduce)
+                left -= portions[owner]
         for owner, pending in self._pending.items():
-            portion = min(quantity - allocated, side * pending)
-            allocated += portion
-            portions.append((owner, portion))
-        for owner, lots, _ in self._book_fill(order, report, side, tuple(portions)):
+            extra = min(left, side * pending - portions[owner])
+            portions[owner] += extra
+            left -= extra
+        gross = sum(abs(book.lots + side * portions.get(owner, 0)) for owner, book in self._books.items())
+        if gross > self._cap:
+            raise ContractError("VIRTUAL_GROSS_CAP", "partial", "partial allocation exceeds the gross lots limit")
+        for owner, lots, _ in self._book_fill(order, report, side, tuple(portions.items())):
             self._pending[owner] -= lots
         self._filled += quantity
 
@@ -317,6 +332,7 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
     def _complete(self):
         self._completed.add(self._batch)
         self._batch, self._pending = None, {}
+        self._reductions_first = False
 
     def _sync(self, reports):
         order, side, requested, reducing = self._outstanding
@@ -397,6 +413,7 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
             "transfers": [asdict(row) for row in self._transfers],
             "outstanding": self._outstanding, "filled": self._filled, "receipts": sorted(self._receipts),
             "completed": sorted(self._completed), "batch": self._batch, "pending": self._pending,
+            **({"allocation": "reduce_first_v1"} if self._reductions_first else {}),
             **({"allocations": [asdict(row) for row in self._allocations.values()],
                 "risk_interrupted": self._risk_interrupted,
                 "maintenance_terminal": sorted(self._maintenance_terminal)} if self._retain_lots else {}),
@@ -415,6 +432,9 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
 
     def _load_state(self, packet):
         data = strict_json(packet.decode("ascii"))
+        if "allocation" in data and (data["allocation"] != "reduce_first_v1" or data["batch"] is None):
+            raise ContractError("NETTING_CHECKPOINT_MISMATCH", "allocation", "invalid partial allocation policy")
+        self._reductions_first = "allocation" in data
         if (data["binding"] != self._binding or set(data["books"]) != set(self._owners)
                 or data["batch"] not in (None, *self._at) or set(data["pending"]) - set(self._owners)
                 or set(data["completed"]) - self._at.keys() or data["next"] < self._base):

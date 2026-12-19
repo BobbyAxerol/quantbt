@@ -430,8 +430,8 @@ impl CarrySessionV1 {
         let orders = self.order_execution.as_ref()?;
         if !order.place.reduce_only
             || order.place.tif != OrderTimeInForceV1::Ioc
-            || orders.profile.submit_latency_ns == 0
-            || self.account.plan.accounts.len() != 2
+            || ((orders.profile.submit_latency_ns == 0 || self.account.plan.accounts.len() != 2)
+                && !self.shared_close_rights())
             || self.hedge_order_sides().is_none()
         {
             return None;

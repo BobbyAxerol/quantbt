@@ -683,7 +683,14 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput("unsupported carry action"));
         }
         let package_delta = self.package_frame_delta(&frame)?;
-        if !event.fees.is_empty() {
+        // An order session has its own live wallet hold authority.
+        // Explicit request charges there survive a denied principal.
+        let proposed_transfer = self.order_execution.is_none()
+            && self.mode == FinancialAdmissionV1::ModelProposal
+            && matches!(event.action, CarryActionV1::TransferRequest { .. });
+        let rejected_proposal =
+            proposed_transfer && trace.disposition == CarryDispositionV1::Rejected;
+        if !event.fees.is_empty() && !rejected_proposal {
             let mut fee = Self::operation(
                 event,
                 14,
@@ -696,7 +703,28 @@ impl CarrySessionV1 {
             fee.fees = event.fees.clone();
             operations.push(fee);
         }
-        if let CarryActionV1::Product(
+        // Use the ordinary financial journal for the complete transfer
+        // and every attached fee. A failed proposal creates no claim or fee.
+        if proposed_transfer && !operations.is_empty() {
+            match self
+                .account
+                .preview_batch(&operations, self.mode, FinancialFaultV1::None)
+            {
+                Err(FinancialErrorV1::InsufficientSpendable) => {
+                    trace.disposition = CarryDispositionV1::Rejected;
+                    trace.amount_count = 0;
+                }
+                Err(error) => return Err(error),
+                Ok(preview) => self.commit_prepared_account_effects_v3(
+                    event.event_id,
+                    event.economic_at,
+                    event.available_at,
+                    Some(event.received_at),
+                    &operations,
+                    preview,
+                )?,
+            }
+        } else if let CarryActionV1::Product(
             crate::account::products::ProductActionV1::ExpiryRetireOrdersV1 {
                 account,
                 instrument,

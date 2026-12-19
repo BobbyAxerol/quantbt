@@ -457,10 +457,21 @@ impl CarrySessionV1 {
         let Some(request) = state.risk.as_deref() else {
             return false;
         };
-        state.profile.submit_latency_ns > 0
-            && self.account.plan.accounts.len() == 2
+        let scopes = self.hedge_scopes().count();
+        let accounts = self.account.plan.accounts.len();
+        let delayed_pair = state.profile.submit_latency_ns > 0 && accounts == 2 && scopes == 2;
+        // A single trader can share the quote pool with cash donors.
+        // Their collateral never creates additional executable lots.
+        let immediate = state.profile.submit_latency_ns == 0
+            && (2..=3).contains(&accounts)
+            && scopes == 1
+            && state.liquidity.is_none()
+            && state
+                .business_plan
+                .as_ref()
+                .is_none_or(|plan| plan.responses.is_empty());
+        (delayed_pair || immediate)
             && self.account.plan.currencies.len() == 1
-            && self.hedge_scopes().count() == 2
             && state
                 .liquidity
                 .as_ref()

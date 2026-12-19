@@ -1,5 +1,6 @@
 use super::{CarrySessionV1, math::scaled_count, types::*};
 use crate::account::native_currency::*;
+use crate::orders::execution_v1::OrderInstrumentKindV1;
 
 impl CarrySessionV1 {
     pub(crate) fn transfers(
@@ -37,12 +38,29 @@ impl CarrySessionV1 {
                 trace.account = Some(*from);
                 trace.currency = Some(*currency);
                 trace.requested_count = *count;
+                // The spot-only session already stages changes against live
+                // wallet holds. An incidental funding position is not itself
+                // a margin contract on that cash inventory.
+                let spot_custody = self.order_execution.as_ref().is_some_and(|orders| {
+                    orders.risk.is_none()
+                        && !orders.bindings.is_empty()
+                        && orders.bindings.values().all(|binding| {
+                            matches!(binding.kind, OrderInstrumentKindV1::Spot { .. })
+                        })
+                });
                 if !state
                     .withdrawals
                     .get(&(*from, *currency))
                     .copied()
                     .unwrap_or(true)
                     || b.available < *count
+                    // This route has no live collateral release authorization.
+                    // A terminal risk snapshot cannot underwrite a withdrawal.
+                    || (self.mode == FinancialAdmissionV1::ModelProposal
+                        && !spot_custody
+                        && self.account.state().positions.iter().any(|((account, _), pos)| {
+                            account == from && pos.lots != 0
+                        }))
                 {
                     trace.disposition = CarryDispositionV1::Rejected;
                 } else {

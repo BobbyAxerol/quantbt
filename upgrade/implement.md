@@ -94793,3 +94793,10 @@ AG đã hoàn thành cả tám việc bổ sung. Kiểm 45/45, đối chiếu 18
 gồm 15 thực thi và ba kế thừa trong manifest AG. Sửa diễn giải
 [liquidation shared portfolio](../docs/native_event_rust_full_contract.md#phase-67-shared-account-portfolio-target-authority).
 Kết quả kiểm này độc lập với exit runtime của Codex.
+
+**AG79–103 · SOURCE_PASS_SCOPED.** [Guide và sáu ca đỏ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79103--sửa-và-kiểm-nguồn).
+Đối chứng AG từ 298/314 lên 308/314. Một lỗi fixing đổi sang từ
+chối có chủ đích, ba giả định sai và hai giới hạn. Hồi quy phát hiện
+72 sai lệch spot trên bản thử. Sửa lại, đạt 2.142/2.142, Rust 1.313,
+Clippy và rollback. Còn installed và cleanup. [AG104–111](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#giao-ag104111)
+đã START theo chỉ đạo Bobby, không thay đổi phạm vi phát hành.

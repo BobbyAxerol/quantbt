@@ -333,6 +333,16 @@ impl CarrySessionV1 {
             (event.economic_at, event.available_at),
             history,
             Some(&|operation| {
+                // A delayed prior fill is outside the certified exchange
+                // prefix. Neither dropping it nor backfilling it is justified.
+                if operation.economic_at < event.economic_at
+                    && operation.available_at > event.economic_at
+                    && operation.kind.position_fill().is_some()
+                {
+                    return Err(FinancialErrorV1::InvalidInput(
+                        "late prior fill conflicts with funding fixing prefix",
+                    ));
+                }
                 if operation.available_at != event.economic_at {
                     return Ok(operation.available_at < event.economic_at);
                 }

@@ -247,3 +247,36 @@ intrabar or package matching is not inferred from this adapter. Those actual
 lowering/risk/product integrations remain Q121-06/07/08/11/12/15. They must reuse
 these financial/carry laws and requalify their full packet; helper conformance
 does not promote a different public execution route.
+
+### AG81–89 · Boundaries for proposed and recorded account operations
+
+Raw financial operations form an ordered journal. Swapping two same-time
+postings can change the spendable balance. An explicitly anchored funding
+fixing rejects a prior economic fill of that position admitted only after
+the anchor tick. The already committed fill remains visible on the partial
+result. The engine books no speculative catch-up payment. Without an anchor,
+the historical boundary-first rule remains in effect.
+
+A modeled withdrawal from a replay account with open lots lacks a live
+collateral release check and is rejected. An order session with only spot
+bindings and no margin request retains its original wallet hold checks.
+Explicit request fees in an order session can be charged even if the
+principal is denied. A terminal risk frame cannot
+authorize it. In a replay without an order session, transfer principal and
+fees must pass one preview. An insufficient proposal creates no claim and
+charges no fee. Recorded external facts retain their original treatment.
+Risk collateral haircuts apply to positive custody separately from negative
+available cash. An overdraft keeps its full value.
+
+For immediate side-specific maintenance, one hedge trader can share gross
+cross collateral with one or two donors under a single settlement currency,
+unit collateral factor, quote liquidity and no delayed business responses.
+A working reduce-only GTC holds only its accepted remaining lots. The IOC
+can use residual inventory and depth after checking the pool again.
+This does not qualify a delayed three-account IOC or two simultaneous
+mandates at one risk frontier.
+
+Observation rows retain FX and mark witnesses only when both economic and
+availability times are at or before sampling, including restored rows.
+Execution evidence omits reports received after the request horizon.
+An unpriceable terminal NAV remains null with UNKNOWN reconciliation.

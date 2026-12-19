@@ -113,15 +113,17 @@ def financial_execution_evidence(witness, *, bindings, mode, source_revisions, a
                         or Decimal(operation["price"]) != Decimal(int(ticks)) * Decimal(definition.price_quantum)):
                     raise EvidenceError("hedge position posting differs from its native fill report")
                 row["position_side"] = operation["position_side"]
-            if hedge and row["available_at_ns"] > request.as_of:
+            if row["available_at_ns"] > request.as_of:
                 continue
             events.append(row)
         if hedge_fills:
             raise EvidenceError("native hedge position postings include unseen fill reports")
     terminal = {k:None for k in MEASURES}
     terminal.update(event_id="terminal_native_nav",instrument_id="account",quantity_unit="NOT_APPLICABLE",
-        economic_at_ns=request.as_of,available_at_ns=request.as_of,decision=None,nav=float(result.nav))
+        economic_at_ns=request.as_of,available_at_ns=request.as_of,decision=None,
+        nav=None if result.nav is None else float(result.nav))
     events.append(terminal)
     return ExecutionEvidence.from_dict(dict(schema="quantbt.apf_execution_evidence.v1",kind=mode,bindings=bindings,
-        available_at_ns=request.as_of,events=events,source_revisions=source_revisions,reconciliation="RECONCILED",
+        available_at_ns=request.as_of,events=events,source_revisions=source_revisions,
+        reconciliation="UNKNOWN" if result.nav is None else "RECONCILED",
         artifact_refs=[*artifact_refs,"financial_request_sha256:"+witness.request_digest],observation_status="modeled_control"))
