@@ -7214,3 +7214,43 @@ hay phát hành. [Cleanup](../.maturin/backtest-execution-audit-ag79-85/cleanup.
 tăng 1.241.321.472 byte trống và 32.124 inode trên ổ dùng chung. Giữ
 [894 tệp](../.maturin/backtest-execution-audit-ag79-85/retained.sha256)
 gồm cả lỗi trước khi sửa. Cài mới trước khi chạy lại.
+
+### AG107 · IOC và quyền đóng khi thanh khoản dư
+
+Bobby duyệt kiểm và sửa AG107 sau lượt AG104–111. Mốc đầu
+`f55364c`, bản ghi nghiệm thu `26eb052`. Tại checkpoint Q121
+95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d nằm trong
+lineage. Phần chênh MAC bcf5a33 là tài liệu về tạm dừng phát hành.
+Giữ nguyên worktree khác, không đồng bộ. Q121 sở hữu matching và
+risk, OMA sở hữu oracle pool, RI đọc receipt. Thứ tự là GTC, cập nhật
+ledger, kiểm lại pool, xác định lượng IOC rồi commit theo risk hiện hành.
+[Hợp đồng](../docs/upgrades/q121-05/carry_contracts.md#ag107--settlement-of-an-immediate-pooled-hedge-reduction).
+
+[AG bàn giao](../../ag-audit-79-85/.maturin/ag-audit/r107/attempt-002/report.md).
+Kiểm tám manifest và so [từng ID](../.maturin/ag107-pool-depth/receipts/ag-results.json)
+trên hai vai trò tại f55364c. 44/44 gốc, 28/29 bổ sung. Một lỗi thực
+AG107-CAND-F01 tái hiện trên cả hai. Checkpoint phải append phần
+từ t16 đến t40 trước khi đọc tiếp. Một donor 200 so với hai donor
+tổng 500 làm NAV chênh 3. AG106 giữ trần phí taker trong reserve.
+[AG110](../.maturin/ag107-pool-depth/receipts/mm-check.log) xác nhận
+10 điểm bằng phân số của giá trị binary64 thực, gồm equity bằng MM
+tại low 88. AG109 chỉ chứng minh từ chối correction loại Capital.
+Chưa hỗ trợ sửa phí vốn hồi tố và quyền rút phát sinh từ lần sửa đó.
+
+Tại t14, quote SELL 65, 401 lấy một lot. Trader còn 62, đủ trả
+35 lỗ và 1 phí. Tăng depth 2 lên 3 làm bản cũ hủy cả IOC 301, NAV
+7, thiếu 2. Chọn lô theo preview native, không lấy tiền donor.
+[Ca đối xứng](../tests/q12116/test_ag107_pool_depth.py) còn phát
+hiện projection toàn bộ IOC mua làm hủy GTC đóng Short. Chỉ bỏ qua
+projection không thể chi khi kiểm GTC đã giữ tiền, đúng nhóm reduce-only.
+Không bỏ qua các tổ hợp khả thi. Với quote BUY 135, khớp hai lần
+vẫn còn thiếu 8,6. Không tự đưa thiếu hụt này về 0.
+
+[Trước sửa](../.maturin/ag107-pool-depth/receipts/before-all.xml)
+7/26, [sau sửa sizing](../.maturin/ag107-pool-depth/receipts/focused-fix1.xml)
+22/26, [sau sửa quyền GTC](../.maturin/ag107-pool-depth/receipts/focus-fix2.xml)
+26/26 và bốn ca AG107. Dùng lại hai wheel core vì source Python
+không đổi, thay native theo manifest Rust. Giới hạn ở pooled hedge
+tức thời, một trader, quote đơn, một đồng settlement, lỗ hoặc hòa
+vốn và phí không âm. Giữ nguyên cổng delayed, book nhiều mức,
+rebate, margin venue, CI và phát hành.

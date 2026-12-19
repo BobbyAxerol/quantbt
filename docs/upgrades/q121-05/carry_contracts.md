@@ -276,6 +276,27 @@ can use residual inventory and depth after checking the pool again.
 This does not qualify a delayed three-account IOC or two simultaneous
 mandates at one risk frontier.
 
+#### AG107 · Settlement of an immediate pooled hedge reduction
+
+An unfunded projection of the entire unreserved maintenance IOC cannot
+displace an earlier funded GTC covering the same Short or closing the same
+Long. The manual order is still subject to its own checks. The IOC sees the
+remaining quote after that fill and the engine rechecks the pool.
+
+For an adverse or flat linear close on this single-quote profile with
+nonnegative fees, the IOC attempts the largest exact lot multiple that fits
+the trader's wallet, capped by its mandate, free lots and residual depth.
+The native ledger previews realized loss and actual fees without consuming
+the quote. A zero affordable quantity retains the existing refusal.
+All risk checks still apply to the selected quantity. A partial liquidation
+may leave a maintenance deficit. Donors never pay for the trader's fill.
+
+For example, after the GTC, a trader with 62 in cash can realize 35 of loss
+and pay a fee of 1 once. Even if two lots are offered, the IOC fills one
+lot, leaving 26 in cash. The unfilled quantity expires. This sizing rule
+does not extend to FOK, manual IOC, delayed sweeps, multiple depth levels,
+rebate schedules or credit-backed liquidation.
+
 Observation rows retain FX and mark witnesses only when both economic and
 availability times are at or before sampling, including restored rows.
 Execution evidence omits reports received after the request horizon.

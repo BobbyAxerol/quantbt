@@ -9,6 +9,107 @@ use crate::{
 use quantbt_domain::ids::OrderHandle;
 
 impl CarrySessionV1 {
+    fn opportunity_fill_operation(
+        &self,
+        event: &CarryEventV1,
+        old: &NativeOrderV1,
+        opportunity: &OrderOpportunityV1,
+        binding: &OrderInstrumentBindingV1,
+        lots: i64,
+        offset: u64,
+    ) -> FinancialResult<FinancialOperationV1> {
+        let mut fill = crate::orders::execution_v1::financial::fill_operation(
+            binding,
+            opportunity.role,
+            &self.account.plan,
+            old.place.account,
+            lots * i64::from(old.place.side),
+            opportunity.price_ticks,
+            self.order_execution
+                .as_ref()
+                .expect("order owner")
+                .next_operation
+                .checked_add(offset)
+                .ok_or(FinancialErrorV1::Overflow)?,
+            event.economic_at,
+        )?;
+        self.bind_order_position_fill(old, &mut fill)?;
+        fill.available_at = event.available_at;
+        fill.causation_id = Some(event.event_id);
+        fill.correlation_id = old.place.order_id;
+        Ok(fill)
+    }
+
+    // A single quote can offer more lots than the trader can settle. A
+    // donor contributes collateral, never spendable cash. Preview the same
+    // posting as the actual fill, without consuming depth or report IDs.
+    fn funded_pool_close(
+        &self,
+        event: &CarryEventV1,
+        order: &NativeOrderV1,
+        quote: &OrderOpportunityV1,
+        binding: &OrderInstrumentBindingV1,
+        math: &crate::orders::budget_v1::OrderFillMathV1,
+        desired: i64,
+    ) -> FinancialResult<i64> {
+        if desired <= 1
+            || !order.place.reduce_only
+            || order.place.tif != OrderTimeInForceV1::Ioc
+            || order.reservation_id.is_some()
+            || !self.pooled_depth_maintenance(order)
+            || self
+                .order_execution
+                .as_ref()
+                .is_none_or(|s| s.profile.submit_latency_ns != 0 || s.liquidity.is_some())
+        {
+            return Ok(desired);
+        }
+        let OrderInstrumentKindV1::Position { instrument } = binding.kind else {
+            return Ok(desired);
+        };
+        let price = binding.price_quantum.amount(quote.price_ticks)?;
+        let side = self.hedge_order_side(order.place.order_id)?;
+        let position = self
+            .account
+            .position(order.place.account, instrument, side)?;
+        // Only an adverse linear close with nonnegative fees has the
+        // nondecreasing debit needed for a binary search at this quote.
+        if self.account.plan.instruments[instrument.0 as usize].product
+            != FinancialProductV1::Linear
+            || math.fees.iter().any(|fee| fee.rate.coefficient() < 0)
+            || (decimal_float(price)? - position.average_entry) * f64::from(order.place.side) < 0.0
+        {
+            return Ok(desired);
+        }
+        let step = math.exact_lot_multiple(price)?;
+        let fits = |lots| {
+            let fill = self.opportunity_fill_operation(event, order, quote, binding, lots, 0)?;
+            match self.account.preview_batch(
+                &[fill],
+                FinancialAdmissionV1::ModelProposal,
+                FinancialFaultV1::None,
+            ) {
+                Ok(_) => Ok(true),
+                Err(FinancialErrorV1::InsufficientSpendable) => Ok(false),
+                Err(error) => Err(error),
+            }
+        };
+        if desired == step || fits(desired)? {
+            return Ok(desired);
+        }
+        let (mut lo, mut hi) = (0, desired / step);
+        while hi - lo > 1 {
+            let mid = lo + (hi - lo) / 2;
+            if fits(mid * step)? {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        // Keep the existing explicit refusal when even one step fails.
+        Ok(if lo == 0 { desired } else { lo * step })
+    }
+
     pub(super) fn fill_order_opportunity(
         &mut self,
         event: &CarryEventV1,
@@ -25,6 +126,7 @@ impl CarrySessionV1 {
             old.place.side,
             &self.account.plan,
         )?;
+        let lots = self.funded_pool_close(event, &old, opportunity, &binding, &math, lots)?;
         let amounts = math.amounts(lots, binding.price_quantum.amount(opportunity.price_ticks)?)?;
         let mut next = old.clone();
         let quantity = match &mut next.quote_budget {
@@ -89,25 +191,14 @@ impl CarrySessionV1 {
                 FinancialOperationKindV1::Release { id },
             )?);
         }
-        let mut fill = crate::orders::execution_v1::financial::fill_operation(
+        let mut fill = self.opportunity_fill_operation(
+            event,
+            &old,
+            opportunity,
             &binding,
-            opportunity.role,
-            &self.account.plan,
-            next.place.account,
-            lots * i64::from(next.place.side),
-            opportunity.price_ticks,
-            self.order_execution
-                .as_ref()
-                .expect("order owner")
-                .next_operation
-                .checked_add(operations.len() as u64)
-                .ok_or(FinancialErrorV1::Overflow)?,
-            event.economic_at,
+            lots,
+            operations.len() as u64,
         )?;
-        self.bind_order_position_fill(&old, &mut fill)?;
-        fill.available_at = event.available_at;
-        fill.causation_id = Some(event.event_id);
-        fill.correlation_id = next.place.order_id;
         let spot_reduction = self.spot_order_reduction_capacity(&old, None)?;
         let spot_remaining = if let (Some((base, capacity)), Some((_, debit))) =
             (spot_reduction, fill.spot_reduction_debit())

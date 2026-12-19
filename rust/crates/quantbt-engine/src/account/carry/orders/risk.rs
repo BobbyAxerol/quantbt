@@ -266,14 +266,21 @@ impl CarrySessionV1 {
             Some(0),
             posting_at,
         )?;
-        let bounded_sales = repriced_pending
+        let immediate_pair = request.commitments.len() == 2
+            && orders.profile.submit_latency_ns == 0
+            && orders.liquidity.is_none();
+        let same_side_closes = (repriced_pending || immediate_pair)
             && pool.is_some()
             && request.commitments.len() == reductions.len()
-            && self.pooled_sale_group(candidate, &request);
+            && self.pooled_close_group(candidate, &request);
+        let bounded_sales = repriced_pending && candidate.place.side == -1 && same_side_closes;
         // An immediate liquidation may attempt a smaller executable slice
         // without a full reserve. Its hypothetical full fill must not evict
         // an earlier funded GTC. Only skip already-unfundable projections.
-        let unreserved_ioc = if bounded_sales
+        // Buy-to-cover uses the limit directly. Its pending mandate can
+        // exceed the trader's wallet even without a SELL price adjustment.
+        let unreserved_ioc = if same_side_closes
+            && (bounded_sales || immediate_pair)
             && candidate.place.tif == OrderTimeInForceV1::Gtc
             && candidate.reservation_id.is_some()
             && self.shared_close_rights()
@@ -384,7 +391,7 @@ impl CarrySessionV1 {
     // Separate authority from execution order. Siblings may already be
     // working before detection or after the IOC terminates. Never look ahead
     // for a mandate to authorize two manual closes.
-    fn pooled_sale_group(&self, candidate: &NativeOrderV1, request: &RiskRequestV1) -> bool {
+    fn pooled_close_group(&self, candidate: &NativeOrderV1, request: &RiskRequestV1) -> bool {
         let Some(state) = &self.order_execution else {
             return false;
         };
@@ -400,7 +407,7 @@ impl CarrySessionV1 {
             let place = &order.place;
             if place.symbol != candidate.place.symbol
                 || !place.reduce_only
-                || place.side != -1
+                || place.side != candidate.place.side
                 || !matches!(place.demand, OrderDemandV1::Lots(_))
             {
                 return false;
@@ -421,7 +428,7 @@ impl CarrySessionV1 {
         if count != request.commitments.len() || count < 2 || manual.is_none() {
             return false;
         }
-        // One manual and one forced sale use independent physical books.
+        // One manual and one forced close use independent physical books.
         if count == 2 && forced.is_some() && manual != forced {
             return true;
         }

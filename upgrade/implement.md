@@ -94812,3 +94812,13 @@ Giữ đầy đủ sáu ngoại lệ và giới hạn về delay, mandate và co
 +1.241.321.472 byte, giữ 894 tệp. AG đã nhận
 [RETEST riêng](../../ag-coordination-79-85/CANDIDATE_AG104_111.md).
 Chưa cấp chứng nhận toàn miền, CI và phát hành tiếp tục tạm dừng.
+
+**AG107-CAND-F01 · SOURCE_PASS_SCOPED.**
+[Phạm vi, owner và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag107--ioc-và-quyền-đóng-khi-thanh-khoản-dư).
+AG104–111 RETEST được kiểm tám seal, 44/44 gốc và 28/29 bổ sung
+ở f55364c. Sửa phần IOC tự trả được và thứ tự GTC đóng Short.
+Đối chứng Codex từ 7 lên 22 rồi 26/26. [Cùng bốn ca AG107](../.maturin/ag107-pool-depth/receipts/focus-fix2.xml)
+đạt 30/30, Rust 1.313 và Clippy đạt. Giữ ứng viên để AG kiểm độc lập
+song song [AG112–121](../../ag-coordination-79-85/GOAL_AG112_121_VI.md).
+Còn gate hồi quy 28 tệp, hai vai trò installed, rollback và cleanup.
+CI và phát hành tiếp tục tạm dừng.
