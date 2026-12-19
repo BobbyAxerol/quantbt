@@ -7413,3 +7413,20 @@ AG trên ELF mới.
 đã kiểm, giữ 464 tệp và xác minh lại hash. Dung lượng trống tăng
 856.842.240 byte và 6.471 inode trên filesystem chung. Cần cài mới
 khi chạy lại. CI và phát hành tiếp tục tạm dừng.
+
+### AG134–141 · Đối chứng sau AG81-B
+
+Giữ [pin a535935](../../ag-coordination-79-85/CANDIDATE_AG81B_a535935.md)
+và kiểm độc lập theo [phiếu tám vòng](../../ag-coordination-79-85/GOAL_AG134_141_VI.md).
+AG kiểm lại AG81-B trước khi chạy AG134–141. OMA kiểm stop-limit,
+BAR1M, OCO, queue và thanh lý, MAC kiểm vốn, Q121 giữ ledger và
+đối chứng khớp lệnh, RI/APF kiểm báo cáo. Mỗi vòng cần bằng chứng
+hai vai trò, kiểm âm, manifest và cleanup theo phiếu. Không nhận
+chứng nhận sàn từ kết quả mô phỏng.
+
+Codex giữ riêng việc kiểm hai kỳ funding với thời gian công bố đảo
+thứ tự trên route recorded reports. Tính từng khoản từ lot thực tại
+mỗi fixing, kiểm cash, receipt muộn, trường hợp xung đột và restore.
+Exit cần ledger, hai vai trò offline và kiểm âm. Dự trù 512 MiB
+tăng thêm, chừa 5 GiB và 100.000 inode, chỉ dọn scratch riêng. Không
+đổi hợp đồng, mở CI hoặc phát hành.

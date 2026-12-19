@@ -94858,3 +94858,9 @@ mỗi vai trò sau khi loại bốn ID trùng. Giữ RETEST-17 riêng với
 Nautilus từ tên test, đã đối chiếu riêng sáu ca gap có quote.
 [Cleanup](../.maturin/ag-retest17-codex/cleanup.json) đã xác minh.
 Đợi lượt AG kiểm độc lập trên a535935. Giữ CI và phát hành tạm dừng.
+
+**AG134–141 · ASSIGNED.** [Phân công, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag134141--đối-chứng-sau-ag81-b).
+[RETEST AG81-B](../../ag-coordination-79-85/CANDIDATE_AG81B_a535935.md)
+trước [tám vòng](../../ag-coordination-79-85/GOAL_AG134_141_VI.md).
+Codex kiểm riêng hai kỳ funding trên cùng pin. Chưa tính các vòng
+được giao là đã chạy. CI và phát hành vẫn tạm dừng.
