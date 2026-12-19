@@ -94702,3 +94702,23 @@ Trace có 4 method public. Native 0.4.5 chặn delayed pool đúng dự kiến.
 tăng 422.584.320 byte trống. Hai checkpoint chỉ còn receipt cần
 phát lại từ t10. CI, push và phát hành dừng. Vòng 77 AUD-170–171
 chờ duyệt theo [đề xuất phí khác đồng và FX](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-168169--vòng-76--ba-phiên-và-phí-đến-muộn).
+
+### AUD-170–171 · Vòng 77 · Phí khác đồng và tỷ giá sau hai lần chuyển phiên
+
+Duyệt [guide vòng 77](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-170171--vòng-77--phí-khác-đồng-và-tỷ-giá-sau-hai-lần-chuyển-phiên)
+từ 3b28737. [Kiểm nhánh](../.maturin/backtest-execution-audit-r77/aud-170/receipts/overlap.txt)
+cho thấy Q121, RI, OMA, NEXT đã hội tụ, MAC riêng tài liệu.
+Q121 đối chiếu phí và sửa đổi, OMA quyền chi, RI tỷ giá và PnL
+theo từng receipt. Exit gồm oracle Decimal, checkpoint, kiểm âm,
+hồi quy liên quan trên nguồn và hai wheel, rollback và cleanup.
+Mỗi phase 2 GiB, giữ 5 GiB và 100.000 inode, chỉ dọn scratch đã
+kiểm kê. Giữ bằng chứng gốc, log lỗi và artifact. Dừng CI và phát hành.
+
+AUD-170 PASS_LOCAL_SCOPED. [10 ca trước sửa](../.maturin/backtest-execution-audit-r77/aud-170/receipts/before.log)
+phát hiện RI làm tròn từng dòng phí. Đã quy đổi một lần theo
+nghiệp vụ, phiên bản và đồng tiền, kể cả khi đảo phí sau chuyển
+phiên. Q121 và OMA giữ nguyên ledger và quyền chi.
+[Nguồn](../.maturin/backtest-execution-audit-r77/aud-170/review.json)
+1.982/1.982 gồm 29 mới và 1.953 hồi quy. Rollback đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r77/aud-170/cleanup.json)
+tăng 46.792.704 byte trống. Tiếp AUD-171 trên cùng ELF.

@@ -6955,3 +6955,41 @@ PnL từng thời điểm bằng oracle Decimal theo chính sách FX đã khai b
 Thử thiếu tỷ giá, thay tỷ giá tương lai và gửi lại cùng bản sửa.
 Kiểm cả trường hợp profile phải từ chối. Exit gồm nguồn, hai bản
 cài, rollback và cleanup. Chờ duyệt.
+
+### AUD-170–171 · Vòng 77 · Phí khác đồng và tỷ giá sau hai lần chuyển phiên
+
+Bobby duyệt trên `3b28737`. Q121 giữ ledger và liên kết bản sửa với
+fill gốc. OMA kiểm tiền khả dụng, phí về 0 và rebate. RI đối chiếu
+thời điểm nhận, tỷ giá và PnL với Decimal. So phiên liên tục với hai
+lần chuyển giao, thay tỷ giá tương lai, thiếu fixing và retry.
+AUD-170 kiểm nguồn cùng hồi quy chịu ảnh hưởng. AUD-171 chạy lại
+cùng danh sách trên hai bản cài, đối chiếu JUnit, RECORD, ELF,
+rollback và cleanup. Kế thừa bằng chứng vòng 76 cho phần không đổi.
+
+**AUD-170 · PASS_LOCAL_SCOPED.** [10 ca tái hiện](../.maturin/backtest-execution-audit-r77/aud-170/receipts/before.log)
+trượt trên 3b28737. Cùng một fill có hai dòng phí 1 tại tỷ giá 2,5.
+Half-even ghi 4 thay vì 5. Exact từ chối dù tổng quy đổi nguyên.
+Rebate cũng sai. Theo [ADR-Q121-023](../docs/adr/ADR-Q121-023-observed-action-fx-basis.md),
+RI cộng số nguyên có dấu theo phiên bản của từng nghiệp vụ và
+đồng tiền trước khi quy đổi. Khi sửa, đảo đúng số đã làm tròn
+của bản cũ rồi tính riêng bản mới theo tỷ giá tại fill gốc.
+Giữ từng dòng chứng cứ. Q121 không đổi posting, cash, quyền chi
+hay matcher. [Hướng dẫn](../docs/upgrades/q121-08/public-order-contract.md).
+
+[29 ca mới](../tests/q12116/test_recorded_three_session_fx.py) kiểm
+5 chế độ làm tròn với phí và rebate, tách hai fill, hai loại tiền,
+retry, tài khoản riêng và pool, thiếu tiền, tỷ giá hết hạn hoặc
+mất hiệu lực. Oracle Decimal dùng tỷ giá 2,5 biểu diễn chính xác.
+Fill t12, sửa t19, nhận t27, đảo giao dịch cũ t32, bán số dư
+ngoại tệ t33, hoàn tất khi nhận t39. Đổi tỷ giá t23 chỉ đổi
+kết quả bán về sau. Hai fill riêng trả một đơn vị mỗi fill quy
+đổi thành 2 + 2. Ca thiếu một đơn vị giữ CurrencyShortfall.
+Giữ log probe ban đầu giả định mỗi timestamp chỉ có một callback.
+Đã sửa fixture giữ đúng chuỗi callback trùng mốc.
+
+[Nguồn](../.maturin/backtest-execution-audit-r77/aud-170/review.json)
+1.982/1.982 ca trên 24 module, gồm 1.953 hồi quy. Trong đó
+1.524 ID giao với vòng 76. Không tính lại cả bộ 5.168. Giữ
+native AUD-168 sau khi kiểm nguồn Rust và ELF không đổi.
+Rollback 0.4.5 chặn delayed pool. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-170/cleanup.json)
+tăng 46.792.704 byte trống. Chờ hai bản cài AUD-171.

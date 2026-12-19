@@ -242,6 +242,18 @@ received at t27 and the earlier void received at t32, the action completes
 at t32. Never use the temporarily negative quantity inferred from
 out-of-order receipts as authority to open a short.
 
+For [fees paid in another currency](../../../tests/q12116/test_recorded_three_session_fx.py),
+`with_action_fx_basis` uses the FX observation known at the original
+fill dispatch. Sum signed fee lines within each version of one fill
+and one currency before reporting conversion. At 2.5, two charges of
+one unit on that fill convert to five reporting units. The same
+charges on separate fills convert to two units each under half-even
+rounding. A later correction reverses the previous rounded amount and
+applies the new rounded amount at the original fixing. Pricing the
+difference directly can change the result. Keep the original fee lines
+for audit. The report grants no spending rights. Cash from an actual
+conversion follows its own execution and receipt clocks.
+
 In the [partial fill and reconnect example](../../../tests/q12116/test_recorded_session_transition.py),
 two sellers share one base currency. After the amendment, cancellation
 and last sale the physical reserve is zero. At t32 the sum of received
