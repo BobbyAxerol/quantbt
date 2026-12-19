@@ -7061,3 +7061,39 @@ Native 0.4.5 từ chối delayed pool. Hủy xếp hàng cho probe phụ
 other.py trước khi chạy, không tính vào kết quả. [Cleanup](../.maturin/backtest-execution-audit-r78/aud-172/cleanup.json)
 tăng 46.792.704 byte trống. AUD-173 dùng lại hai wheel AUD-171
 vì cây src, Rust và đầu vào đóng gói không đổi.
+
+**AUD-173 · PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r78/aud-173/review.json)
+trên `62752f761b85803341ec9a9cf233b93351fb0f5e`, tree
+`225ad78c4f7bd03e1e1550d9082c1c73e280d318`. Direct và rebuilt cùng
+SHA-256 wheel `0ff33a0047838351db08dd9fa18dc3dd31c86c458e105f06f500e9688f490b02`,
+ELF `479955ac4634fcd40a729c3a15bd00d43d09d6f9f6b9d6ed48fadcb82d96bbac`.
+Mỗi vai trò khớp source 899 file, 903 mục core và 5 mục native có hash
+trong RECORD, cùng 2.210 ID với AUD-172. [Trace](../.maturin/backtest-execution-audit-r78/aud-173/receipts/installed-records.json)
+gồm event_driven, backtest, fill_replay và simulate. 51 method và
+18 workload là inventory. Native 0.4.5 từ chối đúng trước khi mở owner.
+Dừng riêng bộ điều phối đang chờ sau khi cả hai suite kết thúc. Probe
+chạy xác minh và rollback. [Cleanup](../.maturin/backtest-execution-audit-r78/aud-173/cleanup.json)
+giữ 68 tệp, tăng 107.360.256 byte trống.
+
+## Tiếp nhận độc lập AG79–103
+
+Theo [quy tắc AG](QUANTBT_AG_INDEPENDENT_AUDIT_R79_R85_VI.md),
+[gói 86–93](../../ag-coordination-79-85/GOAL_AG86_93_VI.md) và
+[gói 94–103](../../ag-coordination-79-85/GOAL_AG94_103_VI.md).
+AG giữ nguyên SHA đối chứng 04e38c7 và ghi
+[sổ trao đổi](../../ag-coordination-79-85/CHANNEL.md). Codex sở hữu
+thay đổi trên worktree hội tụ. So từng ID và lỗi trên base, tách giả
+định sai khỏi giới hạn có hợp đồng. Mỗi lỗi phải có ca phân biệt
+trước/sau và đối chứng âm. Bỏ qua trùng nguyên nhân giữa các vòng.
+
+- Q121/OMA kiểm clock fixing, transfer theo khả năng chi, haircut
+  với số âm và thứ tự chia quyền đóng GTC/IOC trong pool có donor.
+- MAC kiểm gross cap từng partial receipt theo owner và phí tài khoản.
+- RI kiểm mark/FX từng mốc, receipt, APF khi thiếu NAV và archive
+  packed đọc audit từ process sạch. Dữ liệu lưu không có quyền thực thi.
+- AG94–103 kiểm toàn bộ census theo route. Tách gọi factory, execution,
+  readback, từ chối và gap. Mutation phải đi qua comparator trên output.
+- [Inventory](../.maturin/backtest-execution-audit-ag79-85/inventory.json)
+  tối đa 11 GiB, chừa 5 GiB và 100.000 inode. Exit sửa runtime cần
+  hồi quy chịu ảnh hưởng, Rust, installed cả hai wheel, cùng ELF,
+  rollback và biên nhận cleanup. Chưa cho phép CI hoặc phát hành.

@@ -94767,3 +94767,19 @@ thứ tự nhận và FX. 2.148 hồi quy đạt, rollback 0.4.5 đúng từ ch�
 cleanup +46.792.704 byte. Chưa cần sửa runtime cho các ca này.
 AUD-173 cài mới hai artifact AUD-171. Các phát hiện của AG
 thuộc lượt tiếp nhận riêng, không tính vào nghiệm thu vòng 78.
+
+**AUD-173 · PASS_LOCAL_SCOPED.** [Biên nhận hai vai trò](../.maturin/backtest-execution-audit-r78/aud-173/review.json)
+tại 62752f7, mỗi vai trò đạt 62 ca mới và 2.148 hồi quy, RECORD,
+899 file source và rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r78/aud-173/cleanup.json)
++107.360.256 byte. Chưa chạy hosted CI.
+
+### Tiếp nhận AG79–103 · local
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-độc-lập-ag79103).
+AG độc lập trên 04e38c7. Codex tái lập trên cùng cây runtime.
+Q121/OMA xử lý funding, transfer, collateral và maintenance.
+MAC xử lý quyền gross và phí capital. RI kiểm cutoff, APF, packed audit.
+Giao AG rà 51 method và 18 workload theo [10 vòng](../../ag-coordination-79-85/GOAL_AG94_103_VI.md).
+Tách lỗi runtime, fixture, giới hạn và phát hiện lặp. Exit giữ oracle
+trước/sau, Rust và hồi quy theo route trên hai bản cài, rollback,
+cleanup và nợ còn lại. Không đổi version, không push hay CI.
