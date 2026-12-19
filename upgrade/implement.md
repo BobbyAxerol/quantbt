@@ -94945,3 +94945,13 @@ chỉ nhận việc theo sổ sau khi đủ biên nhận gói trước.
 nguyên số ca. Chênh lệch 100 và 111 do khác lịch. Không sửa runtime.
 Đã giao AG148–153 trên [sổ chung](../../ag-coordination-79-85/CHANNEL.md).
 Chưa nhận kết quả gói mới. Tiếp tục tạm dừng CI và phát hành.
+
+**Q121/OMA · FOK thay stop-limit sau gap.**
+[Phạm vi, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#stop-limit-đã-kích-hoạt-khi-fok-tranh-thanh-khoản).
+Codex kiểm V4/V5 khi IOC cạnh tranh cùng ngân sách khớp. Không thay
+pin của AG148–153. CI và phát hành vẫn tạm dừng.
+
+**PASS_LOCAL_SCOPED** với [192 ca mới, 411 hồi quy và 9 kiểm âm](../.maturin/codex-triggered-replace/review.json)
+mỗi vai trò. Đã [cleanup](../.maturin/codex-triggered-replace/cleanup.json).
+Không sửa runtime. AG đã START lúc 14:54:22 UTC. Đã phản hồi về
+quota BAR1M, quantum package, phí maker và policy restore qua sổ chung.

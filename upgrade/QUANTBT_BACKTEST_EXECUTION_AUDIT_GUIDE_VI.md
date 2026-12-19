@@ -7754,3 +7754,47 @@ Codex. [Cleanup](../.maturin/codex-v5-callback-147/cleanup.json)
 giữ 48 tệp, dung lượng trống tăng 104.529.920 byte và 2.179 inode.
 Sổ chung ghi ACCEPTED cho AG142–147 và ASSIGNED cho AG148–153 lúc
 14:45:36 UTC ngày 19/12/2026. Chưa nghiệm thu gói mới.
+
+### Stop-limit đã kích hoạt khi FOK tranh thanh khoản
+
+**Codex, Q121/OMA.** Nền `3630a9d`, runtime `a535935`. Đối chiếu
+Q121 `95d4679`, RI `3000958`, OMA `26aaa56`, NEXT-07 `d05872d`
+và MAC `bcf5a33` như vòng trước. Giao ở kế hoạch và hợp đồng
+matching, receipt. Q121 kiểm lịch, bút toán và trace, OMA kiểm quyền
+đóng và OCO. Không đổi nhánh khác. AG148 giữ GTD riêng.
+
+Theo [quy tắc FOK](../docs/ohlcv_execution.md#L476) và
+`native_event_chronological.replacement_reject_reason`, tạo gap
+qua stop và limit, sau đó gửi IOC và FOK thay thế. Đảo thứ tự hai
+lệnh, đổi sức chứa trước và sau ngưỡng khớp đủ, đổi hướng lệnh,
+kiểm cả lịch Open và Close. Nếu thay thế thất bại, so với phiên
+bỏ lệnh thay thế. Phần chưa khớp phải còn quyền thoát khi giá hồi
+mà không cần chạm stop lần nữa. So giá, phí, số lượng, thời điểm,
+trạng thái và NAV với oracle. Giữ nguyên chính sách đã công bố.
+
+Exit cần ca mới, hồi quy và kiểm âm trên source cùng hai wheel,
+xác minh ELF, origin, ID JUnit và hash. [Inventory](../.maturin/codex-triggered-replace/inventory.json)
+giới hạn tăng 512 MiB, giữ trống 5 GiB và 100.000 inode, chỉ dọn
+scratch sau kiểm hash và tệp đang mở. Nếu phát hiện sai lệch runtime
+thì lưu chứng cứ ban đầu, kiểm nguyên nhân và mở lượt xác minh mới.
+
+[Fixture mới](../tests/q12116/test_triggered_replace_contention.py)
+có hai nhóm. Trong nhóm đầu, entry bốn lot, stop-limit Long có
+trigger 94 và limit 98. Gap 91 kích hoạt, tới 99 có thể bán một lot.
+Khi thị trường về 96, IOC một lot tranh với FOK muốn thay lệnh cũ.
+Kiểm trạng thái trigger duy nhất, sibling OCO, giới hạn trượt giá
+khi khớp phần còn lại tại các Open 99 và 105. Đảo chiều quanh 100
+cho Short. Trong nhóm hai, sau partial còn ba lot, thử đủ sáu thứ tự
+của FOK ba lot, FOK hai lot cùng trỏ một target và IOC một lot.
+Với ngân sách 1–4, lệnh đến sau phải phân biệt target đã bị thay
+với chỉ thiếu số lot khả dụng. Dựng lại tiền từ từng fill, đối chiếu
+phí theo bar và định giá vị thế ở từng Close.
+
+**PASS_LOCAL_SCOPED** trên [source và hai wheel](../.maturin/codex-triggered-replace/review.json).
+603/603 ID mỗi vai trò gồm 192 mới và 411 hồi quy. Không cộng lượt
+thử 96 ID đầu. Chín kiểm âm mỗi vai trò phát hiện cả đảo hai fill
+cùng giá và thay ID dù NAV giữ nguyên. Trên từng vai trò, engine giữ
+lệnh cũ khi thiếu thanh khoản và từ chối thay lần hai nếu target đã
+bị thay. Không tái hiện sai lệch runtime trong mô hình sức chứa theo
+nến. Chưa suy ra quy tắc queue hay ACK của sàn. Đã [cleanup](../.maturin/codex-triggered-replace/cleanup.json)
+giữ 26 tệp. Dung lượng trống tăng 95.944.704 byte và 1.944 inode.
