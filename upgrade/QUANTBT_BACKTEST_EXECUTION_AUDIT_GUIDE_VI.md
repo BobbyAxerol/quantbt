@@ -7357,3 +7357,59 @@ Exit còn [23 module](../.maturin/ag-retest17-codex/receipts/final-roster.sha256
 trên source và hai core cài mới, đối chiếu ID gốc, kiểm bản AG bàn giao
 và [cleanup theo inventory](../.maturin/ag-retest17-codex/inventory.json).
 Giới hạn tăng 8 GiB, giữ trống ít nhất 5 GiB và 100.000 inode.
+
+### AG81-B và AG122–133 · Kết quả installed
+
+**PASS_LOCAL_SCOPED** trên `a535935052fe936a25c5f3919a95e93abe332eeb`,
+tree `27dcb993f907d6bd9f4946db35a3416c1ebba722`.
+[Kiểm artifact và nguồn](../.maturin/ag-retest17-codex/review.json)
+giữ hai core 1.4.0 `c5c996e3` trùng byte, sdist `b2e78c53`.
+Cài riêng native 0.4.6 `0aa183ea` với ELF `c5c9d637` cho từng vai trò.
+Đã so import origin, RECORD, 899 tệp core và manifest Rust. Rollback
+đối chứng dùng cặp 374ab03 cài riêng, giữ nguyên 13 lỗi cũ trong 28 ca
+trọng tâm. Phiên kiểm cục bộ dùng bản dựng dev của native.
+
+| Nhóm ID độc lập | Direct | Rebuilt |
+|---|---:|---:|
+| [Hồi quy 23 module](../.maturin/ag-retest17-codex/receipts/final-roster.sha256), source cũng đạt 565 | 565 | 565 |
+| [AG122–133 và 5 đối chứng RETEST](../.maturin/ag-retest17-codex/receipts/ag-replay.txt) | 52 | 52 |
+| [Queue, rebate, reserve và cấp vốn](../.maturin/ag-retest17-codex/receipts/maker-v2-direct.xml), loại bốn ID AG130 trùng | 31 | 31 |
+| [Vị thế đảo chiều và thời điểm trả funding](../.maturin/ag-retest17-codex/receipts/reversal-v2-direct.xml) | 15 | 15 |
+| [Stop qua gap và amend giảm](../.maturin/ag-retest17-codex/receipts/gaps-direct.log) | 10 | 10 |
+| [Tổng theo ID trong từng vai trò](../.maturin/ag-retest17-codex/coverage.json) | **673** | **673** |
+
+[13 manifest bàn giao](../.maturin/ag-retest17-codex/receipts/ag-external.sha256)
+đã được kiểm cùng hash 63 tệp AG, trace từng vai trò 12 vòng và
+trace direct 11 nhóm trước. AG ghi 44/47 trên 374ab03. Codex chạy
+lại đúng các tệp đó, 47/47 trên bản sửa. Chỉ ba kết quả AG130 đổi.
+Tại t209, t210 và t211, sau khi từ chối giao dịch xung đột,
+cash lần lượt 10.000, 9.995 và 9.995 với anchor. Payment đi trước
+report cùng tick t210. Khi đảo chiều +10 thành −6, đổi riêng lượng
+yêu cầu không đổi bill. Đảo tại t9 trước fixing t10 cho +6, đảo tại
+t10 hoặc t11 cho −10 theo quy tắc boundary-first của ca không anchor.
+
+AG131 có cash khả dụng 596 và reserve 404 khi chưa đủ thông tin
+queue. Khi biết một lot phía trước và có print 5 lot tại 100, khớp
+4 lot, rebate 4, cash 604, reserve 0. Với print 3 lot, khớp 2 lot,
+cash khả dụng 600 và reserve 202. AG133 H3 chỉ chạy V4 Rust.
+Codex kiểm riêng sáu đường giá Long/Short có gap bằng NautilusTrader
+1.230.0 trên quote, Python và Rust trên OHLC và OLHC, cùng phí 0,1%,
+spread 0 và đủ depth. Bốn ca khác chứng minh giảm lượng sau partial
+giữ ưu tiên, tăng rồi giảm không lấy lại ưu tiên. Phí tối thiểu
+từng fill giải thích chênh một đơn vị khi số lần khớp khác nhau.
+Không ngoại suy sang queue thật hay sáu sai khác FOK trước đây.
+
+[17 ID nguyên bản](../.maturin/ag-retest17-codex/receipts/final-retest-direct.xml)
+nằm ngoài bảng. Cả hai vai trò giữ 11 đạt và 6 FAIL như 374ab03.
+Hai kỳ vọng AG81 đòi ghi bù qua anchor hoặc tiêu khoản nạp chưa tới.
+AG82 thay ID làm đổi thứ tự chia phần dư. AG85 so bộ đếm chưa biết
+với 0. AG89 còn thiếu hỗ trợ pool ba tài khoản có độ trễ và hai
+mandate cùng frontier. Năm đối chứng theo hợp đồng đạt, giữ nguyên
+kết quả gốc. [Phiếu chạy độc lập trên a535935](../../ag-coordination-79-85/CANDIDATE_AG81B_a535935.md)
+đã gửi AG. Bảng trên ghi lượt Codex chạy lại, chưa nhận kết luận của
+AG trên ELF mới.
+
+[Cleanup](../.maturin/ag-retest17-codex/cleanup.json) chỉ dọn scratch
+đã kiểm, giữ 464 tệp và xác minh lại hash. Dung lượng trống tăng
+856.842.240 byte và 6.471 inode trên filesystem chung. Cần cài mới
+khi chạy lại. CI và phát hành tiếp tục tạm dừng.

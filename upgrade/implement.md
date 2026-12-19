@@ -94847,3 +94847,14 @@ entitlement. Giữ nguyên giao dịch và tiền đã ghi. Từ 13 lỗi trên
 28 ca về 28/28 trong hai nhóm trọng tâm. Rust 1.313 và Clippy đạt.
 Đang kiểm 23 module, hai vai trò installed, lịch sử RETEST-17,
 AG122–133 và cleanup. CI và phát hành vẫn tạm dừng.
+
+**AG81-B và AG122–133 · PASS_LOCAL_SCOPED.** [Guide, oracle và phần còn mở](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag81-b-và-ag122133--kết-quả-installed).
+Ứng viên `a535935`, tree `27dcb993`. Đã kiểm 13 manifest và 63 tệp
+của AG. Ba ID AG130 cùng tái hiện một lỗi, từ 44/47 lên 47/47.
+[Hồi quy](../.maturin/ag-retest17-codex/review.json) đạt 565 source.
+[Tổng](../.maturin/ag-retest17-codex/coverage.json) đạt 673 ID trên
+mỗi vai trò sau khi loại bốn ID trùng. Giữ RETEST-17 riêng với
+11 đạt và 6 FAIL lịch sử, gồm hai giới hạn AG89. Không nhận claim
+Nautilus từ tên test, đã đối chiếu riêng sáu ca gap có quote.
+[Cleanup](../.maturin/ag-retest17-codex/cleanup.json) đã xác minh.
+Đợi lượt AG kiểm độc lập trên a535935. Giữ CI và phát hành tạm dừng.
