@@ -94908,3 +94908,15 @@ hai đường cùng cash nhưng khác fill, phí và quyền giữ tiền. Khôn
 runtime. [Cleanup](../.maturin/codex-pool-amend-reconnect/cleanup.json)
 đã kiểm. AG142–147 đang chạy riêng. Các lỗi fixture ban đầu đã phản
 hồi cho AG, chưa ghi là lỗi runtime. CI và phát hành vẫn tạm dừng.
+
+**Q121/OMA · Amend bị từ chối và cancel sau partial.**
+[Phạm vi, oracle, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#từ-chối-amend-sau-partial-và-thời-điểm-hủy-qua-reconnect).
+Giữ pin và đối chiếu quyền ưu tiên, tiền bị giữ, thanh lý, receipt,
+gap ở V4/V5 và checkpoint spot. Phối hợp theo [chu trình AG](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nhận-và-giao-việc-liên-tục-cho-ag)
+đã được Bobby duyệt. Giao gói mới sau khi nghiệm thu gói trước.
+
+**PASS_LOCAL_SCOPED · Codex** trên `a535935`, [137/137 mỗi vai trò](../.maturin/codex-rejected-gtc/review.json).
+[77 mới, 60 hồi quy và 9 kiểm âm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-codex-trên-cùng-pin).
+[Cleanup](../.maturin/codex-rejected-gtc/cleanup.json) đã kiểm. Không đổi
+runtime. AG142–147 đang rà lại fixture. AG148–153 chỉ mở sau khi gói
+trước đủ bằng chứng. Giữ CI và phát hành tạm dừng.

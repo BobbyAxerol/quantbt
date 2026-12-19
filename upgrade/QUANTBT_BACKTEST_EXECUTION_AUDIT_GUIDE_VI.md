@@ -7582,3 +7582,70 @@ dung lượng trống tăng 131.174.400 byte và 1.958 inode. Đã phản hồi
 AG về ID, thời điểm checkpoint giữa khớp và hủy, định nghĩa trường
 và phân loại lỗi fixture trên sổ chung. Chờ bàn giao độc lập theo từng
 vòng. Chưa suy rộng sang quyền lợi ở venue hoặc chiến lược live.
+
+### Từ chối amend sau partial và thời điểm hủy qua reconnect
+
+**Phạm vi Codex** trên `505149f`, giữ runtime `a535935`. Các SHA
+Q121, OMA, RI, NEXT-07 và MAC đã đối chiếu như vòng trước. Chỉ giao
+ở plan và các hợp đồng dùng chung. Không sửa nhánh khác. Q121 kiểm
+ưu tiên và bút toán, OMA kiểm quyền đóng và thời điểm khớp. RI giữ
+clock công bố. Mọi kết luận áp dụng cho profile và dữ kiện đã kiểm.
+
+- [Hedge](../tests/q12116/test_hedge_pool_rejected_amend.py) có GTC 401
+  bán một trong hai lot tại t12. Lệnh cùng giá đến sau có ID nhỏ hơn
+  hoặc lớn hơn. Thử tăng tổng tại t13 và t14 khi IOC cũng tranh depth.
+  Khi từ chối, so với phiên bỏ hẳn amend. Khi nhận, kiểm phí tối thiểu
+  dự phòng cho từng lot có thể khớp tách biệt. Đổi giá short để có cả
+  trường hợp vẫn breach và trường hợp hết breach sau khi khớp GTC.
+- [Cancel sau gap](../tests/q12116/test_partial_cancel_open_close_ingress.py)
+  tách giả thuyết AG143 khỏi OCO và nhánh nhiều chủ. Theo clock trong
+  [hướng dẫn OHLC](../docs/ohlcv_execution.md#replacing-an-order-across-a-gap-in-v4-or-v5),
+  V4 nhận cancel tại Open, V5 tại Close. Đối chứng thêm một bar dưới
+  giá bán trước gap, so NAV, vị thế và từng fill Python và Rust.
+- [Spot](../tests/q12116/test_partial_spot_cancel_reconnect.py) bổ sung
+  phần AG147 còn thiếu. Tách lúc gửi hủy khỏi lúc có hiệu lực. Cắt trước
+  và sau mỗi mốc, so reserve, receipt và actual fill với phiên liên tục.
+
+Exit yêu cầu source, hai wheel offline cùng ELF, hồi quy, kiểm âm,
+kiểm origin và [inventory](../.maturin/codex-rejected-gtc/inventory.json).
+Giới hạn tăng 512 MiB, giữ trống 5 GiB và 100.000 inode. Chỉ dọn
+scratch đã kê. Không bật hosted CI hay phát hành.
+
+### Nhận và giao việc liên tục cho AG
+
+Bobby duyệt tiếp tục các vòng kiểm trong phạm vi mô phỏng. Mỗi lần AG
+bàn giao, kiểm hash, pin, JUnit và trace theo từng vai trò, chạy lại
+fixture, đối chiếu oracle. Tách lỗi fixture, lỗi runtime, khác hợp đồng
+và giới hạn dữ liệu. Ghi yêu cầu kiểm lại khi chưa đủ bằng chứng.
+Codex chịu trách nhiệm sửa runtime và kiểm hồi quy trước khi đổi pin.
+Sau khi nghiệm thu, ghi ACCEPTED và ASSIGNED trong [sổ chung](../../ag-coordination-79-85/CHANNEL.md)
+dưới flock, giữ một START cho mỗi gói. [AG148–153](../../ag-coordination-79-85/GOAL_AG148_153_VI.md)
+đã chuẩn bị với GTD, bracket nhiều lần khớp, đổi lưới, package,
+vốn nhiều alpha và correction sau flat. Tình trạng dựa trên sổ,
+không suy diễn AG đang chạy từ việc tạo phiếu.
+
+#### Kết quả Codex trên cùng pin
+
+[PASS_LOCAL_SCOPED](../.maturin/codex-rejected-gtc/review.json) với
+137/137 ID mỗi vai trò. Có 57 ca hedge, tám ca V4/V5 và 12 ca spot
+mới cùng 60 hồi quy. Chín đối chứng âm mỗi vai trò đều bắt được
+sai lệch, gồm đảo thứ tự hai fill cùng giá. Hai wheel khớp 899 tệp
+core và ELF `c5c9d637`. Bộ pytest và cài đặt chạy trong primus-build.
+Các probe ban đầu chạy Python nhỏ giới hạn một GiB và 9–10 giây CPU.
+
+Ở giá 65 và tổng mới ba lot, vốn 14.599 bị thiếu một đơn vị. Lệnh
+cũ giữ revision 1, vị trí hàng chờ và cả hai GTC giữ tổng 7.200.
+Khi vốn 14.600, revision 2 giữ hai lot còn lại, cộng một lot của
+lệnh khác, tổng 10.800. Khi từ chối, đổi ID lệnh đến sau qua hai
+phía của 401 không đổi người khớp trước. Khi short có giá vốn 110
+thay vì 100, sau khi hai GTC khớp hết thì không còn thiếu maintenance.
+Khi còn thiếu, IOC chỉ dùng depth và tiền còn lại của đúng ví.
+
+V4 hủy kịp trước gap, NAV 1.022. V5 hủy ở Close sau fill tại Open
+109, NAV 1.021. Thêm bar chưa chạm trước gap thì cả hai giữ một lot.
+Trong ca spot, giữ 300 khi mới gửi lệnh hủy ở t6, đến t8 mới giải
+phóng. Warm và cold restore khớp kết quả liên tục. Không có lỗi
+runtime tái hiện được trong phạm vi này. [Cleanup](../.maturin/codex-rejected-gtc/cleanup.json)
+giữ 49 tệp, dung lượng trống tăng 130.822.144 byte và 1.958 inode.
+Chưa nhận bàn giao cuối AG142–147. Tám ca chưa đạt ở lượt direct
+v3 của AG cần tách lỗi tạo fixture, khác hợp đồng và lỗi runtime.
