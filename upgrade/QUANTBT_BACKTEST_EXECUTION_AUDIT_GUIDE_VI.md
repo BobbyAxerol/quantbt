@@ -7168,3 +7168,49 @@ chuyển tiền, thanh lý, funding, multi-alpha, margin và archive.
 Q121/OMA/MAC/RI lần lượt sở hữu triage theo hợp đồng. Exit gồm
 JUnit, mutation từ output thực, oracle riêng, manifest và cleanup.
 Không dùng các kết quả này để suy ra parity sàn hay cấp quyền CI.
+
+### AG79–111 · Nghiệm thu installed của Codex
+
+Ứng viên local `f55364c629395f3cfee21de111a78d7d4ff13f89`, tree
+`98ae44425f3e672bfba1dba6abc3bdcc46cb3052`. [Kiểm package](../.maturin/backtest-execution-audit-ag79-85/review.json)
+và [manifest artifact](../.maturin/backtest-execution-audit-ag79-85/receipts/artifacts.sha256).
+Hai wheel core 1.4.0, trực tiếp và dựng lại từ sdist, giống nhau từng byte
+(`c5c996e3`). Cùng native 0.4.6 local (`204f457d`, ELF `4dc4cf5e`).
+Đã so RECORD, tệp cài và 899 tệp core với cây nguồn. Native 0.4.5
+từ chối profile delayed theo hợp đồng ở cả hai vai trò.
+
+| Kiểm | BASE AG | Source | Direct | Rebuilt |
+|---|---:|---:|---:|---:|
+| Hồi quy Codex, gồm 46 ca tập trung | — | 2.142/2.142 | 2.142/2.142 | 2.142/2.142 |
+| AG79–103 và RETEST 01–08 | 298/314 | 308/314 | 308/314 | 308/314 |
+| AG104–111 | 43/44 | 44/44 | 44/44 | 44/44 |
+| Đối chứng bổ sung của Codex | — | 31/31 | 31/31 | 31/31 |
+
+Giữ [sáu kỳ vọng đỏ](#ag79103--sửa-và-kiểm-nguồn) trong 352/358.
+So với 341/358 ban đầu, 11 ID chuyển sang đạt. AG98 và AG107 lặp lỗi
+AG89 ở cấu hình không trễ. Chỉ đếm một nguyên nhân. Đã đối chiếu
+tám manifest AG104–111, khớp byte từng file test với diff đã niêm phong
+và khớp 44 tên JUnit. Bản chạy lại AG111 chỉ chỉnh đường dẫn tooling.
+[Đối chiếu](../.maturin/backtest-execution-audit-ag79-85/interactions.json)
+và [31 ca độc lập](../.maturin/backtest-execution-audit-ag79-85/recheck/test_controls.py).
+
+- OMA kiểm 18 ca trailing native Long/Short. Với ngưỡng 5 tick, lùi 4 tick
+  giữ lệnh, lùi 5 hoặc 6 kích hoạt, khớp 2 rồi 3 lot qua restore, NAV 20.072.
+  AG104 H3 gốc là OCO với stop cố định. Chưa suy rộng sang trailing V4.
+- Q121 kiểm 12 ca checkpoint thực với ba tài khoản, thay một donor ±1
+  minor và ngắt ở bốn biên vòng nhận. GTC 401 rồi IOC 301 tại t14,
+  mỗi bên 1 lot ở 65. Donor không bị ghi nợ, pool hết thiếu hụt.
+  AG107 H3 gốc chỉ chạy lại khi thay donor.
+- RI kiểm một process lạnh với metadata rỗng, toàn bộ trang thực
+  gồm cả section trống, không nạp engine. AG111 gốc đối chiếu thêm
+  hàng tự chép vào metadata. Full FinancialExecutedBindingV1 còn bị
+  từ chối bởi codec. Không coi bản đóng gói primitive là session sống.
+
+[Phiếu cho AG](../../ag-coordination-79-85/CANDIDATE_AG104_111.md)
+đã có START riêng. Kết quả trên là lượt của Codex, chưa tính kiểm bổ sung
+của AG. Truy vết 51 method không đảm bảo mọi tổ hợp. Q121, OMA,
+MAC và RI giữ giới hạn đã ghi cho từng profile. Không chạy hosted CI
+hay phát hành. [Cleanup](../.maturin/backtest-execution-audit-ag79-85/cleanup.json)
+tăng 1.241.321.472 byte trống và 32.124 inode trên ổ dùng chung. Giữ
+[894 tệp](../.maturin/backtest-execution-audit-ag79-85/retained.sha256)
+gồm cả lỗi trước khi sửa. Cài mới trước khi chạy lại.

@@ -94800,3 +94800,15 @@ chối có chủ đích, ba giả định sai và hai giới hạn. Hồi quy ph
 72 sai lệch spot trên bản thử. Sửa lại, đạt 2.142/2.142, Rust 1.313,
 Clippy và rollback. Còn installed và cleanup. [AG104–111](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#giao-ag104111)
 đã START theo chỉ đạo Bobby, không thay đổi phạm vi phát hành.
+
+**AG79–111 · PASS_LOCAL_SCOPED cho bản cài của Codex.**
+[Guide, owner, giới hạn và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79111--nghiệm-thu-installed-của-codex).
+Ứng viên f55364c, tree 98ae444. [Source và hai vai trò](../.maturin/backtest-execution-audit-ag79-85/review.json)
+đều đạt 2.142 ca và rollback, cùng 899 tệp package trên hai wheel.
+[AG104–111 và đối chứng](../.maturin/backtest-execution-audit-ag79-85/interactions.json)
+đạt 44/44 và 31/31. Tổng các kỳ vọng AG 341/358 → 352/358.
+Giữ đầy đủ sáu ngoại lệ và giới hạn về delay, mandate và codec.
+[Cleanup](../.maturin/backtest-execution-audit-ag79-85/cleanup.json)
++1.241.321.472 byte, giữ 894 tệp. AG đã nhận
+[RETEST riêng](../../ag-coordination-79-85/CANDIDATE_AG104_111.md).
+Chưa cấp chứng nhận toàn miền, CI và phát hành tiếp tục tạm dừng.
