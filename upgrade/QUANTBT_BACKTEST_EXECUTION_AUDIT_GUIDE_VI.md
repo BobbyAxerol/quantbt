@@ -6993,3 +6993,33 @@ Giữ log probe ban đầu giả định mỗi timestamp chỉ có một callbac
 native AUD-168 sau khi kiểm nguồn Rust và ELF không đổi.
 Rollback 0.4.5 chặn delayed pool. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-170/cleanup.json)
 tăng 46.792.704 byte trống. Chờ hai bản cài AUD-171.
+
+**AUD-171 · PASS_LOCAL_SCOPED.** Ứng viên
+`65baa2d7c5f5c9e5a5e9df8d57d847f859141079`, tree
+`e703e506428a836a0e482a12ecb78cadeef96a39`.
+[Hai bản cài](../.maturin/backtest-execution-audit-r77/aud-171/review.json)
+đạt 1.982/1.982 mỗi bản. Trùng ID JUnit với nguồn, cùng trace
+trên hai wheel và khớp 899 tệp package. Core 1.4.0 dựng từ Git
+và từ sdist `bb04caa9755e5639e74ce1e7f706954c09f2648e99a338d00ee68970d769833a`
+cùng SHA-256 `0ff33a0047838351db08dd9fa18dc3dd31c86c458e105f06f500e9688f490b02`.
+Native 0.4.6 từ AUD-168 giữ ELF
+`479955ac4634fcd40a729c3a15bd00d43d09d6f9f6b9d6ed48fadcb82d96bbac`.
+Đối chứng 0.4.5 chặn delayed pool ở cả hai bản.
+
+[Lượt kiểm RECORD đầu](../.maturin/backtest-execution-audit-r77/aud-171/receipts/records-launch.log)
+dừng khi bộ đọc tìm tên module trong bảng thống kê theo hàm.
+[Kiểm lại](../.maturin/backtest-execution-audit-r77/aud-171/receipts/installed-records.json)
+đúng module, từng hàm và 29 ID trên nguyên JUnit và hai bản cài,
+đạt 903 mục core và 5 native. Trace có 4 method public trong
+51 method khai báo. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-171/cleanup.json)
+tăng 422.662.144 byte trống. Cần cài mới nếu chạy lại. CI,
+push và phát hành vẫn dừng. Chưa mở rộng công thức FX của sàn.
+
+**Đề xuất vòng 78 · AUD-172–173.** Sửa phí nhiều lần trên một
+fill qua các phiên, đổi đồng thu phí giữa hai bản sửa và nhận
+thông báo đảo thứ tự. Q121 kiểm liên kết từng revision, trùng ID
+và checkpoint giữa hai bản sửa. OMA kiểm phần tiền được chi trên
+từng ví. RI kiểm việc đảo đúng bản liền trước, không đảo lại bản
+gốc, bằng oracle Decimal và nguồn tỷ giá từng đồng tại fill.
+Kiểm từ chối khi profile không hỗ trợ. Exit gồm nguồn, hai bản
+cài, rollback và cleanup. Chờ duyệt.

@@ -94722,3 +94722,15 @@ phiên. Q121 và OMA giữ nguyên ledger và quyền chi.
 1.982/1.982 gồm 29 mới và 1.953 hồi quy. Rollback đạt.
 [Cleanup](../.maturin/backtest-execution-audit-r77/aud-170/cleanup.json)
 tăng 46.792.704 byte trống. Tiếp AUD-171 trên cùng ELF.
+
+AUD-171 PASS_LOCAL_SCOPED trên `65baa2d7c5f5c9e5a5e9df8d57d847f859141079`,
+tree `e703e506428a836a0e482a12ecb78cadeef96a39`.
+[Hai wheel](../.maturin/backtest-execution-audit-r77/aud-171/review.json)
+đạt 1.982/1.982 mỗi bản, trùng hash, ID, trace, ELF và 899 tệp.
+Bộ đọc RECORD ban đầu nhầm thống kê theo hàm với module.
+[Kiểm lại](../.maturin/backtest-execution-audit-r77/aud-171/receipts/installed-records.json)
+trên cùng hai bản cài xác nhận 29 ID mới và 908 mục mỗi bản.
+Rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-171/cleanup.json)
+tăng 422.662.144 byte trống. Dừng CI, push và phát hành.
+[Đề xuất AUD-172–173](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-170171--vòng-77--phí-khác-đồng-và-tỷ-giá-sau-hai-lần-chuyển-phiên)
+về nhiều bản sửa và đổi đồng thu phí chờ duyệt.
