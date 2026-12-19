@@ -94783,3 +94783,7 @@ Giao AG rà 51 method và 18 workload theo [10 vòng](../../ag-coordination-79-8
 Tách lỗi runtime, fixture, giới hạn và phát hiện lặp. Exit giữ oracle
 trước/sau, Rust và hồi quy theo route trên hai bản cài, rollback,
 cleanup và nợ còn lại. Không đổi version, không push hay CI.
+
+**AG91 · Source.** [Packed audit](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md#ag91--packed-custody-of-retained-native-financial-audit)
+giữ header và page đã kiểm. Tệp cũ thiếu trường không chứng nhận audit.
+Đối chứng nguồn đạt, chờ lượt cài chung.

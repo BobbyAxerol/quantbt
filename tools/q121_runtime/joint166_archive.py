@@ -211,7 +211,7 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
 
 
 def _write_output(root, result, *, binding, provenance, exception, limits, schema, limits_type,
-                  encode_tree=None, writer_type=_Writer, provenance_validator=_actual):
+                  encode_tree=None, writer_type=_Writer, provenance_validator=_actual, capture_type=Capture):
     """Persist all outputs before caller assertions; no engine call or finance PASS.
 
     Caller separately seals the account intent before executing finance. A
@@ -239,7 +239,7 @@ def _write_output(root, result, *, binding, provenance, exception, limits, schem
         native = None if result is None else result.native
         native_class = None if native is None else type(native).__module__ + "." + type(native).__qualname__
         provenance_validator(native_class, provenance)
-        capture = Capture(writer.array)
+        capture = capture_type(writer.array)
         tree = capture.root(result, exception)
         validate_depth(tree)
         tree_raw = store.json_bytes(tree)

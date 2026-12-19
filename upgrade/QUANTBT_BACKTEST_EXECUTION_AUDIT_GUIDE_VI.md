@@ -7097,3 +7097,12 @@ trước/sau và đối chứng âm. Bỏ qua trùng nguyên nhân giữa các v
   tối đa 11 GiB, chừa 5 GiB và 100.000 inode. Exit sửa runtime cần
   hồi quy chịu ảnh hưởng, Rust, installed cả hai wheel, cùng ELF,
   rollback và biên nhận cleanup. Chưa cho phép CI hoặc phát hành.
+
+**AG91 · Source.** Packed `actual_native` giữ metadata và các page
+theo section, có cả trang rỗng. [Giới hạn và đọc lại](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md#ag91--packed-custody-of-retained-native-financial-audit).
+Oracle so từng row với owner sống, từ chối sai owner, thiếu row,
+quá ngân sách và header partial. Đọc từ process sạch không nạp engine.
+Archive trước thay đổi cần kiểm trường thực tế. Lần thử loader đầu
+trượt do namespace path, lần thứ hai pytest đạt nhưng lệnh lọc lỗi
+trả 1. [Chạy lại](../.maturin/backtest-execution-audit-ag79-85/receipts/confirmed-90-91.xml)
+đạt 15 ca gồm cả AG90 trên cây thử. Kiểm installed thuộc lượt chung.

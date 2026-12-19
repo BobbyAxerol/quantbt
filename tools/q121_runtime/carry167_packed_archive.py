@@ -20,6 +20,57 @@ class Limits(v2.Limits):
     pass
 
 
+class _PackedCapture(base.Capture):
+    """Detach the retained financial audit as data, never executable getters."""
+
+    def capture(self, value, path, depth=0):
+        tree = super().capture(value, path, depth)
+        if path != "native" or not type(value).__module__.startswith("_quantbt_native"):
+            return tree
+        reader = getattr(value, "financial_audit_metadata_v1", None)
+        if not callable(reader):
+            return tree
+        header = reader()
+        if header is None:
+            return tree
+        fields = tree["$object"]
+        fields["financial_audit_metadata_v1"] = self.capture(header, "audit.metadata", 1)
+        fields["financial_audit_page_v1"] = self.capture(
+            _retained_pages(value.financial_audit_page_v1, header), "audit.pages", 1)
+        return tree
+
+
+def _retained_pages(read, header):
+    """Bound getter work before allocation. On overflow keep the native owner."""
+    sections = header["sections"]
+    base._need(header["schema"] == "quantbt.financial-audit.v1"
+               and header["capture_status"] == "COMPLETE"
+               and all(type(n) is int and n >= 0 for n in sections.values())
+               and sum(max(1, n) for n in sections.values()) <= 4096,
+               "incomplete or oversized financial audit")
+    cells = header["page_limits"]["maximum_page_cells"]
+    pages = {}
+    used = 0
+    for section, total in sections.items():
+        pages[section] = []
+        # One row even for wide native rows. Empty sections retain an identity page.
+        for start in range(max(1, total)):
+            page = read(section, start, 1, cells)
+            done = start + 1 >= total
+            base._need(page["schema"] == "quantbt.financial-audit-page.v1"
+                       and page["section"] == section and page["start"] == start
+                       and page["total_rows"] == total and len(page["rows"]) == min(1, total)
+                       and page["observed_at"] == header["requested_as_of"]
+                       and all(page[k] == header[k] for k in ("account_owner", "account_generation"))
+                       and page["section_complete"] is done
+                       and page["next_start"] == (None if done else start + 1),
+                       "financial page identity or coverage mismatch")
+            used += len(store.json_bytes(page))
+            base._need(used <= 8 * 1024**2, "financial page byte budget")
+            pages[section].append(page)
+    return pages
+
+
 class _Writer(base._Writer):
     def __init__(self, root, limits, schema=SCHEMA):
         super().__init__(root, limits, schema)
@@ -237,7 +288,8 @@ def write_output(root, result, *, binding, provenance, exception=None, limits=Li
         _provenance(None if native is None else type(native).__module__ + "." + type(native).__qualname__, provenance)
     return base._write_output(root, result, binding=binding, provenance=provenance,
         exception=exception, limits=limits, schema=SCHEMA, limits_type=Limits,
-        encode_tree=_encode_tree, writer_type=_Writer, provenance_validator=_provenance)
+        encode_tree=_encode_tree, writer_type=_Writer, provenance_validator=_provenance,
+        capture_type=_PackedCapture)
 
 
 def read_output(root, *, manifest_sha256):
