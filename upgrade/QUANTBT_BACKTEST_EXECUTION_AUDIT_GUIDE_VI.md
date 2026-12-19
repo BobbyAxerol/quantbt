@@ -8024,3 +8024,33 @@ và 1.973 inode. Cần cài lại để chạy tiếp.
 trên [sổ chung](../../ag-coordination-79-85/CHANNEL.md). Mỗi vòng cần
 ít nhất ba giả thuyết, oracle trước chạy và biến đổi output qua cùng
 phép so. Chờ bàn giao để Codex kiểm độc lập trước khi nhận kết quả.
+
+### Codex C01–C10 và hàng đợi AG166–185
+
+Bobby duyệt 10 vòng Codex chạy song song với [20 goal của AG](QUANTBT_AG_ROLLING_R166_R185_VI.md)
+nối tiếp [AG160–165](QUANTBT_AG_INDEPENDENT_AUDIT_R160_R165_VI.md).
+AG ghi sổ và test ở worktree riêng. Codex giữ thẩm quyền sửa, nghiệm thu
+và commit local. Đã giao cả bốn gói dưới khóa CHANNEL lúc 16:24:29 UTC.
+AG không cần chờ nghiệm thu giữa các gói. Pin a535935, không thay đổi
+cơ chế thực thi để ép các profile có cùng kết quả.
+
+| Vòng Codex | Đối chứng mới |
+|---|---|
+| C01 | V4/V5. Hai limit cùng bên, đảo tape ở các mức chạm khác nhau, chỉ đủ sức khớp một phần. |
+| C02 | Cùng hai mức nhưng Open cải thiện cả hai giá. Tách thứ tự ưu tiên cùng cursor và giá thực thu. |
+| C03 | IOC cắt qua lệnh thường rồi FOK không đủ sức khớp. Kiểm phần sức khớp còn dùng được ở wick. |
+| C04 | Lệnh limit đã đứng một bar, cancel tại biên trước gap. Đối chiếu với không hủy và dữ liệu wick sau gap. |
+| C05 | BAR1M. TP một phần với tỷ lệ khác và entry cải thiện giá trước khoảng trống. |
+| C06 | SL sau TP còn dư, không có tick kế tiếp đủ điều kiện. Đối chiếu từng lượng bị giữ. |
+| C07 | Cùng chuỗi qua restore trước và sau receipt, thay volume chỉ ở suffix, kiểm clock và ví. |
+| C08 | Native L2. Đảo FOK và IOC ở các mức giá không đều, so từng fill với oracle integer. |
+| C09 | Chia nhỏ demand quanh ranh depth, kiểm phí tối thiểu theo từng lần khớp và NAV. |
+| C10 | Biến đổi mức ngoài limit với lệnh sau vẫn có quyền dùng, so các mức retention và tái lập sổ. |
+
+Mỗi vòng cần oracle độc lập, biến đổi âm và ID mới. Đối chiếu hai wheel
+và hồi quy liên quan. Chung một phase build/test C01–C10, tối đa 512 MiB
+đĩa, 5 GiB và 100.000 inode dự phòng. Dùng một slot primus-build, giữ
+hai target riêng đến khi chạy xong. Chỉ dọn scratch trong codex-c01-c10,
+giữ test, pin, log, lần lỗi, JUnit và receipt. Sau AG185, đối chiếu từng
+ID của AG160–185, manifest, origin, oracle, trace và cleanup. Ghi thiếu
+khả năng riêng. Không suy rộng sang live hay tự phát hành.

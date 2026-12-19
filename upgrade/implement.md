@@ -95025,3 +95025,13 @@ AG kiểm stop-limit và TP trước entry, BAR1M partial qua gap, hai FOK
 tranh phí, correction sau mở lại, allocation và FX, trailing theo spread.
 Codex nhận từng finding, kiểm lại hai bản cài trên pin, oracle, đối chứng
 âm, manifest và cleanup trước khi chốt. Giữ CI và phát hành tạm dừng.
+
+### Goal quantbt-codex-c01-c10-ag160-185
+
+Bobby duyệt [10 vòng Codex](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-c01c10-và-hàng-đợi-ag166185)
+và [20 goal AG166–185](QUANTBT_AG_ROLLING_R166_R185_VI.md) sau AG160–165.
+Giao cuốn chiếu qua CHANNEL.md. Milestone tổng sau khi nhận đủ AG160–185.
+AG giữ test độc lập. Codex kiểm, sửa trong scope, cleanup và commit local.
+Kiểm Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d, MAC bcf5a33.
+Giao ở plan và nghĩa execution, clock, reserve. Không ghi các nhánh kia.
+Pin a535935, HEAD tài liệu 2ccbd02. Không CI, push hoặc phát hành.
