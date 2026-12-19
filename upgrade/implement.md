@@ -94920,3 +94920,12 @@ gap ở V4/V5 và checkpoint spot. Phối hợp theo [chu trình AG](QUANTBT_BAC
 [Cleanup](../.maturin/codex-rejected-gtc/cleanup.json) đã kiểm. Không đổi
 runtime. AG142–147 đang rà lại fixture. AG148–153 chỉ mở sau khi gói
 trước đủ bằng chứng. Giữ CI và phát hành tạm dừng.
+
+**Q121/OMA · Trailing sau Close.** [Oracle, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#trailing-tại-open-sau-khi-cập-nhật-ở-close).
+Codex kiểm độc lập thời điểm cập nhật và giá thoát khi gap, chạm
+biên hoặc nới khoảng cách. Giữ pin `a535935`, tách khỏi V5 của AG145.
+
+**PASS_LOCAL_SCOPED** với [48 ca mới, 78 hồi quy và chín đối chứng âm](../.maturin/codex-trailing-ag147/review.json)
+mỗi vai trò. [Cleanup](../.maturin/codex-trailing-ag147/cleanup.json)
+đạt. Không sửa runtime. AG145 vẫn cần xác minh V5 direct và prepared.
+CI và phát hành tạm dừng.

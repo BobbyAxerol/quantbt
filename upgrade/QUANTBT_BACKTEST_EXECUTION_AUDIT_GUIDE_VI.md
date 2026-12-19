@@ -7649,3 +7649,36 @@ runtime tái hiện được trong phạm vi này. [Cleanup](../.maturin/codex-r
 giữ 49 tệp, dung lượng trống tăng 130.822.144 byte và 1.958 inode.
 Chưa nhận bàn giao cuối AG142–147. Tám ca chưa đạt ở lượt direct
 v3 của AG cần tách lỗi tạo fixture, khác hợp đồng và lỗi runtime.
+
+### Trailing tại Open sau khi cập nhật ở Close
+
+**Q121/OMA · Codex.** Trên runtime `a535935` kiểm bổ sung độc lập cho
+AG145. Dùng [hợp đồng trailing](../docs/fast_intrabar.md#L188) và
+[fixture](../tests/q12116/test_trailing_gap_cap_clock.py). V5 và
+intrabar bracket là hai route riêng. Không suy ra giá khớp từ việc
+ba backend có NAV bằng nhau.
+
+Quy đổi theo chiều long, mua hai đơn vị ở 100. Phút đầu có đỉnh 115,
+đáy 99, đóng 110. Khoảng cách 4 lấy mốc Close nên stop từ phút kế
+tiếp là 106. Open 105 hoặc 106 phải khớp ở Open trước nhịp hồi qua
+120. Open 107 rồi chạm 106 phải khớp đúng 106. Đáy 107 chưa chạm,
+Close 109 với khoảng cách 10 không được nới stop, gap phút sau
+phải thoát ở 104. Đảo chiều quanh 100 cho short và đổi thứ tự hai râu.
+Kiểm cả hai fill, lý do, từng vị thế, tổng phí theo giá thực thi và
+NAV qua reference, Numba và Rust. Tách đối chứng âm khỏi số ca mới.
+
+Exit cần cùng ID trên source và hai wheel, cùng ELF và nhập đúng
+package. [Inventory](../.maturin/codex-trailing-ag147/inventory.json)
+giới hạn tăng 512 MiB, dự phòng 5 GiB và 100.000 inode. Chỉ dọn
+scratch của đợt sau khi kiểm nguồn, hash, tệp đang mở và log.
+Bàn giao AG có cổng riêng theo [chu trình](#nhận-và-giao-việc-liên-tục-cho-ag).
+
+[PASS_LOCAL_SCOPED](../.maturin/codex-trailing-ag147/review.json).
+126/126 ID trên từng vai trò gồm source, wheel trực tiếp và wheel dựng từ sdist.
+48 ca mới và 78 hồi quy đều đạt. Chín biến đổi kết quả mỗi vai trò
+đều bị bắt, gồm sửa giá vào hoặc ra, sai hướng, số lượng, thiếu
+fill, sai lý do, vị thế, phí hoặc NAV. Đã xác minh 899 tệp core,
+ELF `c5c9d637` và [cleanup](../.maturin/codex-trailing-ag147/cleanup.json).
+Giữ 25 tệp, dung lượng trống tăng 101.302.272 byte và 2.097 inode.
+Không phát hiện sai lệch runtime trong ma trận này. Không suy rộng
+sang trailing cập nhật theo từng tick hoặc cơ chế xếp hàng của sàn.
