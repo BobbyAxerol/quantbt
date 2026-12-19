@@ -7254,3 +7254,65 @@ không đổi, thay native theo manifest Rust. Giới hạn ở pooled hedge
 tức thời, một trader, quote đơn, một đồng settlement, lỗ hoặc hòa
 vốn và phí không âm. Giữ nguyên cổng delayed, book nhiều mức,
 rebate, margin venue, CI và phát hành.
+
+### AG107 và AG112–121 · Nghiệm thu local
+
+**PASS_LOCAL_SCOPED** tại `374ab03ab86e4a501312c60368f592d599be722d`,
+tree `f93580ee0924c251bb74ae0b6c877a709c7ac5c7`. Q121 và OMA đóng
+AG107-CAND-F01 và lỗi GTC phía Short trong phạm vi trên. Sau 401 và
+301 phía Long còn cash 26, NAV 11, thiếu hụt 0. Phía Short vẫn thiếu
+8,6. Kiểm lại checkpoint ba nhánh như đầu mục AG107, không đổi
+lineage hay đồng bộ. Không có thay đổi producer Python. [Biên nhận](../.maturin/ag107-pool-depth/review.json)
+ghim hai wheel core 1.4.0 giống byte (`c5c996e3`, sdist `b2e78c53`),
+[native 0.4.6](../.maturin/ag107-pool-depth/receipts/fix2-artifact.sha256)
+`5017eb4e`, ELF `6c2f5566`. Đã so origin, RECORD và 899 tệp
+core mỗi vai trò. Rust 1.301 ca và 12 ca chạy riêng đạt. Clippy đạt,
+Cargo còn cảnh báo kế thừa workspace lints.
+
+| Phép kiểm | Source | Direct | Rebuilt |
+|---|---:|---:|---:|
+| [28 module](../.maturin/ag107-pool-depth/receipts/fix2-roster.sha256), gồm 26 regression mới và 4 AG107 | 3.962 | 3.962 | 3.962 |
+| AG112–121 và 5 oracle mới của AG107 | — | 33 | 33 |
+| DCA và option hedge định lượng | — | 5 | 5 |
+| Đối chứng lịch sai và bốn ca OCO 1 phút | — | 5 | 5 |
+| ID đạt, không trùng trong từng vai trò | 3.962 | 4.005 | 4.005 |
+| Rollback native 0.4.5 từ chối delayed trước owner, tính riêng | 1 | 1 | 1 |
+
+[Kiểm 11 manifest AG](../.maturin/ag107-pool-depth/ag-next-review.json).
+AG107 có 9 ca, bốn ca đã có trong 28 module. AG112–121 có 28 ca.
+AG114 của AG chạy trên f55364c, Codex chạy lại đủ 37 trên hai
+vai trò của 374ab03. Giữ các lần thử trước. [Tổng hợp trace đã sửa](../.maturin/ag107-pool-depth/trace-counts.json)
+đọc trường counts từng stem. Báo cáo gốc dùng nhầm khóa ngoài.
+AG116 và AG120 kiểm lớp dưới, chưa chứng minh public endpoint.
+AG115 đổi qty giữa hai cấu hình. AG117 đổi bar, chưa chứng minh
+trả depth cho lệnh khác tại cùng cursor. AG121 kiểm lưu trang native
+và cutoff của report tổng hợp riêng.
+
+- [Đối chứng AG114](../.maturin/ag107-pool-depth/next-ag/test_true_minutes.py).
+  Pandas date_range nhận `1m` thành cuối tháng, Timedelta hiểu một phút.
+  Chỉ dùng lượt gốc cho kiểm thứ tự. Với `1min`, kiểm từng khoảng 60 giây
+  và Open liền Close trước. Cùng OHLC 100/110/90/100, entry 100, hai
+  đường thoát tại SL 94 và TP 107. Python và Rust cho NAV 9.994 và
+  10.007, flat, bất biến khi đổi Close sau thoát. Đây là V4 trên chuỗi
+  phút, không cấp chứng nhận cho mọi profile BAR1M.
+- [Đối chứng tiền](../.maturin/ag107-pool-depth/next-ag/test_exact_review.py).
+  DCA mua 99, 95, 91 rồi bán 105, phí 0,6 và PnL 29,4 ở cỡ một.
+  Cỡ hai gấp đôi cả hai. Sau payment, giữ cash 1.014,8, claim 0,
+  short 0,5 tại 100. Đổi riêng mark t30 thành 129/130/131 giữ NAV
+  1.002,3 trước t30. Mark 130 đưa NAV về 999,8 từ t30.
+
+[Kiểm kê](../.maturin/ag107-pool-depth/inventory.json) 11.264 MiB,
+dự phòng 5 GiB và 100.000 inode. [Cleanup](../.maturin/ag107-pool-depth/cleanup.json)
+tăng 847.515.648 byte trống và 4.726 inode trên ổ chung. Giữ
+[746 tệp](../.maturin/ag107-pool-depth/retained.sha256), cần cài lại.
+
+**Giao AG theo yêu cầu Bobby.** [Gói kiểm lại](../../ag-coordination-79-85/RETEST_AG81_107_AND_AG130_133_VI.md)
+ghim [17 node ID](../../ag-coordination-79-85/RETEST_17_IDS.json) đã
+đối chiếu trên hai vai trò f55364c. Giữ riêng sáu kỳ vọng chưa đạt
+và 11 regression đã xanh. Tiếp tục [AG122–129](../../ag-coordination-79-85/GOAL_AG122_129_VI.md)
+rồi AG130–133. Q121 kiểm quyền chi và reserve, OMA kiểm intrabar
+và liquidation, MAC kiểm quyền alpha, RI kiểm receipt và archive.
+Exit cần ID gốc, oracle riêng, đối chứng âm, trạng thái thực gọi,
+hai wheel, cleanup và báo lại trên [kênh chung](../../ag-coordination-79-85/CHANNEL.md).
+Codex xác minh trước khi nhận lỗi hoặc sửa runtime. Chưa tính các
+lượt đã giao vào số đạt. CI và phát hành tiếp tục tạm dừng.

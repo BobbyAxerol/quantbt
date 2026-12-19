@@ -94822,3 +94822,20 @@ AG104–111 RETEST được kiểm tám seal, 44/44 gốc và 28/29 bổ sung
 song song [AG112–121](../../ag-coordination-79-85/GOAL_AG112_121_VI.md).
 Còn gate hồi quy 28 tệp, hai vai trò installed, rollback và cleanup.
 CI và phát hành tiếp tục tạm dừng.
+
+**AG107 và AG112–121 · PASS_LOCAL_SCOPED.** [Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag107-và-ag112121--nghiệm-thu-local).
+Runtime `374ab03`, tree `f93580ee`. Đóng lỗi IOC dư depth và GTC
+phía Short. [Kiểm installed](../.maturin/ag107-pool-depth/review.json)
+đạt 3.962 source, 4.005 ID trên mỗi wheel, cùng ELF. Rollback đạt
+ba vai trò, Rust 1.313, Clippy đạt. Đã kiểm 11 manifest AG, sửa
+phạm vi trace và chạy lại AG114 với lịch phút thật. [Cleanup](../.maturin/ag107-pool-depth/cleanup.json)
+giữ 746 tệp. Không mở CI hay phát hành.
+
+**RETEST-17 và AG122–133 · ASSIGNED.** Bobby yêu cầu kiểm thêm
+và chạy lại phần chưa đạt. [17 ID gốc](../../ag-coordination-79-85/RETEST_17_IDS.json)
+gồm 6 kỳ vọng đỏ và 11 ca đã sửa. [Gói chính](../../ag-coordination-79-85/GOAL_AG122_129_VI.md)
+và [phần bổ sung](../../ag-coordination-79-85/RETEST_AG81_107_AND_AG130_133_VI.md)
+giữ pin 374ab03, kiểm ownership Q121/OMA/MAC/RI, receipt, số dư,
+đường giá và rollback. Giữ lỗi gốc, phân loại từng ID và kiểm
+hai vai trò trước khi đóng. AG chỉ thêm test độc lập. Codex nhận
+bằng chứng và xử lý sai lệch đã tái hiện.
