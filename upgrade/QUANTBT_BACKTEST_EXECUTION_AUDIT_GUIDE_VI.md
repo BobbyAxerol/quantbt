@@ -8054,3 +8054,7 @@ hai target riêng đến khi chạy xong. Chỉ dọn scratch trong codex-c01-c1
 giữ test, pin, log, lần lỗi, JUnit và receipt. Sau AG185, đối chiếu từng
 ID của AG160–185, manifest, origin, oracle, trace và cleanup. Ghi thiếu
 khả năng riêng. Không suy rộng sang live hay tự phát hành.
+
+**Gia hạn theo Bobby.** [AG186–195](QUANTBT_AG_ROLLING_R186_R195_VI.md)
+nối tiếp AG185 trên cùng pin, hợp đồng test và ngân sách từng vòng.
+Codex vẫn giữ C01–C10. Nghiệm thu tổng sau AG195 thay cho AG185.
