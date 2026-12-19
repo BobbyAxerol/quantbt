@@ -94897,3 +94897,14 @@ AG kiểm riêng phần còn thiếu của AG135, AG136, AG141 và mở rộng V
 reserve khi FX trễ và Nautilus. Codex nhận ca rút gọn, kiểm nguyên nhân
 rồi sửa nếu tái hiện trong phạm vi. Chưa ghi nhận kết quả sáu vòng này.
 CI và phát hành vẫn tạm dừng.
+
+**Q121/OMA · GTC đang sửa khi thanh lý.** [Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gtc-khớp-một-phần-khi-sửa-hoặc-hủy-cạnh-tranh-với-thanh-lý).
+Kiểm lifecycle, quyền đóng, reserve, báo cáo và khôi phục trên cùng
+runtime với AG142–147. AG đã START, hai phần có fixture độc lập.
+
+**PASS_LOCAL_SCOPED** trên runtime `a535935`. [60 ca mới và 26 hồi quy](../.maturin/codex-pool-amend-reconnect/review.json)
+đạt trên source và mỗi wheel, 9/9 đối chứng âm mỗi vai trò. Đã kiểm
+hai đường cùng cash nhưng khác fill, phí và quyền giữ tiền. Không sửa
+runtime. [Cleanup](../.maturin/codex-pool-amend-reconnect/cleanup.json)
+đã kiểm. AG142–147 đang chạy riêng. Các lỗi fixture ban đầu đã phản
+hồi cho AG, chưa ghi là lỗi runtime. CI và phát hành vẫn tạm dừng.

@@ -7534,3 +7534,51 @@ metadata thời điểm công bố được dựng lại. RI/APF cần lần the
 từng giả thuyết cần oracle độc lập, đối chứng âm, trace hai bản cài,
 ID riêng và cleanup. Guard hoặc thiếu route phải ghi rõ phạm vi.
 Chưa tính nhiệm vụ được giao là kết quả. CI và phát hành tạm dừng.
+
+### GTC khớp một phần khi sửa hoặc hủy cạnh tranh với thanh lý
+
+**Phạm vi local** trên `74d1561`, runtime `a535935`, ELF `c5c9d637`.
+Đối chiếu Q121 `95d4679`, RI `3000958`, OMA `26aaa56`, NEXT-07
+`d05872d` và MAC `bcf5a33`. Phần giao là tài liệu kế hoạch và hợp đồng
+order, reserve, risk, receipt. Giữ nguyên lineage và hợp đồng, không
+đồng bộ nhánh. Q121 kiểm lifecycle và ledger, OMA kiểm maintenance,
+RI kiểm thời điểm công bố. Tách khỏi [phiếu AG142–147](../../ag-coordination-79-85/GOAL_AG142_147_VI.md).
+AG đã ghi START. Không mở CI hay phát hành.
+
+[Ma trận](../tests/q12116/test_hedge_pool_amend_reconnect.py) dùng quote
+có depth và hai phía trên một mã. Sau khi khớp một lot ở t12, lệnh
+sửa hoặc hủy gửi ở t13, đến t13, t14 hoặc t15. Kiểm thời điểm hiệu lực
+theo [phase policy](../rust/crates/quantbt-engine/src/session/causal_clock.rs#L150)
+và [quyền đóng](../rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs#L105).
+Giới hạn này chỉ áp dụng cho route quote kiểm ở đây. Không áp dụng
+thứ tự cùng tick này cho mọi mô hình BAR1M.
+
+Exit cần kiểm tiền khả dụng và phong tỏa, phí, revision, fills, NAV,
+shortfall và receipt. So phiên liên tục với warm và cold restore, đổi
+riêng quote tương lai và kiểm âm bằng cách sửa kết quả. Chạy source
+và hai vai trò installed. Budget 512 MiB, chừa 5 GiB và 100.000 inode.
+Chỉ dọn scratch ghi trong [inventory](../.maturin/codex-pool-amend-reconnect/inventory.json).
+
+**PASS_LOCAL_SCOPED.** [Kết quả](../.maturin/codex-pool-amend-reconnect/review.json)
+đạt 86/86 ID trên source, wheel trực tiếp và wheel dựng từ sdist,
+gồm 30 ca biên vốn và depth, 24 ca reconnect, sáu ca thay giá tương
+lai và 26 hồi quy. Hai target khớp 899 tệp core và đúng ELF. Từng
+vai trò phát hiện 9/9 thay đổi có chủ ý trên output. Các ca thăm dò
+ban đầu dùng một tiến trình Python nhỏ giới hạn 1 GiB và thời gian
+CPU, bộ pytest và hai bản cài chạy qua primus-build probe.
+
+Với ví 11.000 đơn vị nhỏ nhất, sau hai phí vào và lần bán đầu,
+t13 còn 3.600 khả dụng và 3.600 giữ cho lệnh. Khi t14 hủy hiệu lực,
+IOC bán hai lot ở 65. Khi sửa giá lên 66 có hiệu lực tại t14, IOC
+bán một lot ở 65, GTC giữ 3.500 và chỉ bán nốt ở t18 khi có giá 66.
+Hai đường cùng còn 100 vì phần giá tốt hơn bù đúng một phí. Khi sửa
+tới t15, lệnh cũ đã khớp nốt trước đó, amend nhận ORDER_ALREADY_TERMINAL.
+Bỏ quote t18 giữ nguyên báo cáo kinh tế trước t18 kể cả khi client
+nhận muộn. Khôi phục ở t12, t13, t14, t15, t17, t18 giữ đúng trace
+và từng bút toán. Không tái hiện sai lệch runtime trong ma trận này.
+
+[Cleanup](../.maturin/codex-pool-amend-reconnect/cleanup.json) giữ 33 tệp,
+dung lượng trống tăng 131.174.400 byte và 1.958 inode. Đã phản hồi
+AG về ID, thời điểm checkpoint giữa khớp và hủy, định nghĩa trường
+và phân loại lỗi fixture trên sổ chung. Chờ bàn giao độc lập theo từng
+vòng. Chưa suy rộng sang quyền lợi ở venue hoặc chiến lược live.
