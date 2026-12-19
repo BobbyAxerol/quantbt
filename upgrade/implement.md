@@ -95040,3 +95040,9 @@ Pin a535935, HEAD tài liệu 2ccbd02. Không CI, push hoặc phát hành.
 [10 vòng độc lập](QUANTBT_AG_ROLLING_R186_R195_VI.md). Đã kiểm 36 ID
 liên tiếp AG160–195 và giao hai gói cuối qua CHANNEL lúc 16:27:50 UTC.
 Mốc kiểm tổng chuyển sang sau AG195. Quyền ghi và pin giữ nguyên.
+
+**Codex C01–C10 đã đạt local.** [Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-codex-c01c10)
+ghi 346 ca mới, 631 hồi quy và 977/977 mỗi vai trò trên a535935.
+Không còn lỗi runtime tái hiện trong ma trận này. Đã kiểm cleanup.
+AG xác nhận START lúc 16:30:45 UTC. Đã gửi review AG160 và AG161.
+Giữ mở phần nghiệm thu AG160–195 trên đúng pin.

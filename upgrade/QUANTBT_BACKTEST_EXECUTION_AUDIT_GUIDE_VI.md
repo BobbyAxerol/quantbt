@@ -8058,3 +8058,26 @@ khả năng riêng. Không suy rộng sang live hay tự phát hành.
 **Gia hạn theo Bobby.** [AG186–195](QUANTBT_AG_ROLLING_R186_R195_VI.md)
 nối tiếp AG185 trên cùng pin, hợp đồng test và ngân sách từng vòng.
 Codex vẫn giữ C01–C10. Nghiệm thu tổng sau AG195 thay cho AG185.
+
+#### Kết quả Codex C01–C10
+
+**PASS local theo phạm vi.** 977/977 trên mỗi bản cài offline độc lập
+direct và rebuilt từ sdist, không skip, ID trùng khớp giữa hai vai trò.
+346 ca mới và 631 hồi quy. Kiểm 899 tệp package từng vai trò, xuất xứ
+import và ELF c5c9d637 trên runtime a535935. Đối chứng âm dùng giá, thứ
+tự, owner, lượng, phí hoặc số sự kiện sai qua cùng phép đối chiếu.
+
+| Phạm vi | ID mới | Điều đã kiểm |
+|---|---:|---|
+| [C01–04](../tests/q12116/test_candle_ladder_cursor.py) | 144 | V4/V5, Python và Rust, hai phía. Wick ưu tiên lần chạm đầu. Gap khớp cả hai tại Open theo thứ tự tape nếu đủ lượng. V5 xử lý lệnh mới tại Close nên không thể hủy fill ở Open. FOK thường không đủ lượng thì hủy. |
+| [C05–07](../tests/q12116/test_minute_quota_gap.py) | 120 | BAR1M hai feedback, hai path. Entry 12 tại 93, TP tại 104 theo phần ba. Sau gap, SL tại 89, phần TP được giải phóng cần lượt giá mới tại 90. Ví, thời gian nhận và warm/cold khớp qua bốn cutoff. |
+| [C08–10](../tests/q12116/test_depth_permutation_account.py) | 82 | Ba mức giá, sáu hoán vị FOK/IOC và lệnh quét dư. Tách ở giữa một mức tạo thêm một lần thu phí tối thiểu. Thay ask ngoài limit chỉ tác động lệnh sau. So audit, compact và score ở chỉ tiêu chung. |
+
+Lần candle1 sai đường dẫn, không chạy ca nào. Candle2 sai 32 kỳ vọng do
+áp thời điểm V4 cho V5 và dùng mã từ chối REPLACE cho FOK thường.
+Giữ nguyên log và fixture lỗi. Đã sửa oracle, không thay runtime.
+[Biên nhận](../.maturin/codex-c01-c10/review.json) SHA-256
+`82fa442d7983a6625ce6b9fc7184e0bb703feaee8e6c461b2494df4f733cb442`.
+[Cleanup](../.maturin/codex-c01-c10/cleanup.json) giữ 27 tệp, dung lượng
+trống tăng 95.932.416 byte và 1.941 inode. Cần cài mới khi chạy lại.
+AG đang chạy trên pin độc lập. Chưa kết luận parity venue hoặc kết quả AG.
