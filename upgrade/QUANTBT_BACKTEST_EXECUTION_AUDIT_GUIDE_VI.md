@@ -7987,3 +7987,40 @@ Không suy rộng sang độ trễ sàn hay đồng bộ tự động của Capi
 đã bổ sung cách quản lý retry. AG báo START lúc 15:43:31 UTC. Codex đã gửi
 sáu yêu cầu review qua sổ chung lúc 15:51:06 và 15:51:30. Các yêu cầu
 này cần kiểm sau bàn giao, chưa tính vào kết quả Codex.
+
+### Kiểm độc lập AG154–159 và giao lượt tiếp
+
+Bobby yêu cầu nghiệm thu trước khi giao. Codex giữ runtime a535935 và
+bản bàn giao 0cb5f7f. Theo [phiếu AG154–159](../../ag-coordination-79-85/GOAL_AG154_159_VI.md)
+đối chiếu 89 fixture, SHA/tree, 6 manifest, từng ID JUnit và trace theo
+vai trò, kiểm sáu yêu cầu review và chạy lại hai bản cài offline.
+Giới hạn 512 MiB đĩa, dự phòng 5 GiB và 100.000 inode. Giữ cả log
+và biên nhận. Chỉ dọn scratch đã kê trong codex-verify-ag159 sau
+xác minh. Lỗi runtime phải xử lý trước khi chuyển pin.
+
+**Nghiệm thu local theo phạm vi.** Trên mỗi wheel, 31 ID duy nhất đạt
+không skip. Cả 31 dòng kinh tế tái lập nguyên bản theo stem đã chốt,
+gồm v2 của AG156 và AG158. Hai lượt là 31 ca mới, không cộng thành 62.
+Đối chiếu 899 tệp package với source trên từng bản cài, ELF c5c9d637,
+137/137 mục thuộc sáu manifest mới. Lịch sử đạt 3.048/3.049 mục.
+Ngoại lệ cũ AG79 là một LF cuối runner, không sửa seal.
+
+| Vòng | Ca | Oracle và giới hạn đã kiểm |
+|---|---:|---|
+| AG154 | 5 | Hai stop tranh vốn theo thứ tự tape, NAV 109,776 hoặc 101,768. Trong ca crash, equity từ 149,776 về 0 và có cờ thanh lý. |
+| AG155 | 16 | BAR1M hai feedback, VWAP 509/5, chênh một tick quanh stop và điểm quay đầu. Kiểm trigger riêng với fill, từ chối EXACT và cấu hình parent ngoài profile. |
+| AG156 | 4 | Fixing t9/t10 dùng +5, trả −520. Tại t11 dùng −3, nhận 312. Restore trước receipt giữ cash 101470 sau ghi. Chiếu episode dùng dữ kiện literal riêng. |
+| AG157 | 2 | Đổi giá cơ hội B tại t22 từ 100 lên 140 làm mất fill B, giữ A tại t6. Đây là lịch opportunity. Settlement khác bị chặn, cutoff FX kiểm riêng. |
+| AG158 | 2 | Hai báo cáo cùng NAV cuối 10000, drawdown 0 và 4%. Kiểm riêng mốc thiếu, bổ sung peak và availability APF qua archive. |
+| AG159 | 2 | QuantBT L2 khớp t5 và t7, cancel t6 trả ORDER_NOT_WORKING. NautilusTrader 1.230.0 L1 là đối chứng riêng, không chứng nhận queue sàn. |
+
+[Review](../.maturin/codex-verify-ag159/review.json) có SHA-256
+`f728cdab6f1d8e2dfa1f93e99698d13f0121baab17b10b922364951b2355b8e9`.
+[Cleanup](../.maturin/codex-verify-ag159/cleanup.json) giữ 30 tệp đã kiểm,
+dọn hai bản cài và cache thử, dung lượng trống tăng 96.661.504 byte
+và 1.973 inode. Cần cài lại để chạy tiếp.
+
+Đã ghi ACCEPTED và giao [AG160–165](QUANTBT_AG_INDEPENDENT_AUDIT_R160_R165_VI.md)
+trên [sổ chung](../../ag-coordination-79-85/CHANNEL.md). Mỗi vòng cần
+ít nhất ba giả thuyết, oracle trước chạy và biến đổi output qua cùng
+phép so. Chờ bàn giao để Codex kiểm độc lập trước khi nhận kết quả.

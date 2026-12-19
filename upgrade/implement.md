@@ -95006,3 +95006,22 @@ Không có lỗi runtime cần sửa trong ma trận này. Đã kiểm
 đã START, Codex có sáu nhận xét trước nghiệm thu. Giữ nguyên pin
 a535935 và chờ bàn giao để kiểm độc lập trước khi giao lượt mới.
 Không CI hoặc phát hành.
+
+### Nghiệm thu độc lập AG154–159
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kiểm-độc-lập-ag154159-và-giao-lượt-tiếp)
+kiểm hai wheel, oracle, trace và cleanup trước khi giao tiếp.
+Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33
+đã đối chiếu. Giao ở lịch sử plan và hợp đồng clock, không đổi runtime.
+
+**AG154–159 ACCEPTED theo phạm vi** trên a535935, 31/31 ID từng wheel,
+31 dòng kinh tế mỗi vai trò khớp bàn giao, 137/137 mục mới, đã cleanup.
+Không tái hiện lỗi runtime mới. Giữ giới hạn về lịch opportunity,
+projection, FX riêng và khác mô hình L1/L2 ghi ở guide.
+
+**AG160–165 ASSIGNED** lúc 16:11:56 UTC ngày 2026-12-19 theo
+[phiếu sáu vòng](QUANTBT_AG_INDEPENDENT_AUDIT_R160_R165_VI.md).
+AG kiểm stop-limit và TP trước entry, BAR1M partial qua gap, hai FOK
+tranh phí, correction sau mở lại, allocation và FX, trailing theo spread.
+Codex nhận từng finding, kiểm lại hai bản cài trên pin, oracle, đối chứng
+âm, manifest và cleanup trước khi chốt. Giữ CI và phát hành tạm dừng.
