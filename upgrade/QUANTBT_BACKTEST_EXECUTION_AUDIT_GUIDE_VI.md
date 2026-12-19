@@ -7106,3 +7106,19 @@ Archive trước thay đổi cần kiểm trường thực tế. Lần thử loa
 trượt do namespace path, lần thứ hai pytest đạt nhưng lệnh lọc lỗi
 trả 1. [Chạy lại](../.maturin/backtest-execution-audit-ag79-85/receipts/confirmed-90-91.xml)
 đạt 15 ca gồm cả AG90 trên cây thử. Kiểm installed thuộc lượt chung.
+
+**AG94–103 và RETEST · tiếp nhận.** [Phiếu tám việc](../../ag-coordination-79-85/RETEST_AG94_103_VI.md)
+và [sổ kết quả AG](../../ag-audit-79-85/.maturin/ag-audit/retest-94-103/08/attempt-001/coverage.json).
+Mười vòng ghi 51 method có trace trên 04e38c7 và 53/54 ca đạt.
+AG98 lặp lại AG89 với latency 0. Chưa tính tên endpoint hay factory
+là chứng nhận kernel. Tám việc bổ sung đạt 45/45 sau khi sửa fixture.
+Đối chiếu manifest của 10 vòng và 8 RETEST, hash file test, diff và
+18 workload registry. AG ghi 15 workload thực thi, ba kế thừa từ
+AG95–97/101. Các preflight là đường riêng, V3 public vẫn retired.
+Codex chạy lại [45 ca](../.maturin/backtest-execution-audit-ag79-85/receipts/depth-candidate2.xml)
+trên bản thử. Chỉ đổi điểm lấy thư mục gốc từ file test sang cwd cho
+RETEST08 khi chạy bản sao. R2 cần đặt lại lịch đánh thức sau receipt.
+LIMIT vào Open khớp ngay theo phí taker trong ca Nautilus. Đây là
+profile tổng hợp, chưa chứng minh parity thị trường thực.
+[RETEST01-OBS-01](../docs/native_event_rust_full_contract.md#phase-67-shared-account-portfolio-target-authority)
+phân biệt trigger MM với giá trị tài khoản sau thanh lý. Không đổi ABI.

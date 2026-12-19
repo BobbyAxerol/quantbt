@@ -387,9 +387,22 @@ account, and emits dense account paths plus bounded per-symbol attribution in
 compact/audit output. `pro_rata_to_available_margin` scales only increases
 after reductions and uses the canonical instrument order for residual lots.
 `all_or_none_rebalance` previews on a cloned account and commits nothing if
-any leg fails. A zero-equity liquidation exposes a deterministic
-`portfolio_symbol_liquidation_loss` residual so symbol PnL/cost attribution
-reconciles to forced terminal equity.
+any leg fails.
+
+For this shared linear account, distinguish the maintenance trigger from the
+forced terminal equity. A positive maintenance requirement triggers liquidation
+when equity falls to that requirement or below. The linear account comparison
+uses a 1e-12 tolerance. A zero maintenance ratio disables this trigger, even
+if adverse intrabar equity is negative. Do not use the registry label
+`zero_equity_legacy` as a test for when a shared portfolio is liquidated.
+The `portfolio_symbol_liquidation_loss` residual reconciles symbol PnL and
+costs to the forced terminal equity.
+
+For example, start with 100, hold 4 units at 100 and 2 at 120, and keep
+the second instrument flat. At 82.25 on the first instrument the gross
+notional is 569 and maintenance at 5% is 28.45. Equity of 29 before
+costs survives. An opening fee of 1.28 lowers equity to 27.72 and triggers
+liquidation. Inspect the liquidation flag, bar and position ledger together.
 
 The first certified row is target units and its prepared candidate/fold WFO
 runtime. Notional, weight, and equity-fraction are available only as explicit

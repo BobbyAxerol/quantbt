@@ -94787,3 +94787,9 @@ cleanup và nợ còn lại. Không đổi version, không push hay CI.
 **AG91 · Source.** [Packed audit](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md#ag91--packed-custody-of-retained-native-financial-audit)
 giữ header và page đã kiểm. Tệp cũ thiếu trường không chứng nhận audit.
 Đối chứng nguồn đạt, chờ lượt cài chung.
+
+**AG94–103 RETEST.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-độc-lập-ag79103).
+AG đã hoàn thành cả tám việc bổ sung. Kiểm 45/45, đối chiếu 18 ID
+gồm 15 thực thi và ba kế thừa trong manifest AG. Sửa diễn giải
+[liquidation shared portfolio](../docs/native_event_rust_full_contract.md#phase-67-shared-account-portfolio-target-authority).
+Kết quả kiểm này độc lập với exit runtime của Codex.
