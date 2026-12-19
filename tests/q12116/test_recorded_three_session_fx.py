@@ -119,19 +119,17 @@ def _run(whole, plan, cuts):
             x for x in whole.financial.operations if start < x.available_at <= at
         )
         events = data.carry_bundle.events
-        fx = data.fx
+        fx = list(data.fx)
         for ev in events:
             if ev.available_at <= start:
-                fx = (
-                    fx[0],
-                    FinancialPrice(
-                        float(ev.reference),
-                        ev.economic_at,
-                        ev.available_at,
-                        revision=ev.revision,
-                        maximum_age_ns=ev.payload[1],
-                    ),
+                fx[ev.payload[0]] = FinancialPrice(
+                    float(ev.reference),
+                    ev.economic_at,
+                    ev.available_at,
+                    revision=ev.revision,
+                    maximum_age_ns=ev.payload[1],
                 )
+        fx = tuple(fx)
         events = tuple(e for e in events if start < e.available_at <= at)
         b = data.order_bundle
         risk = b.initial_risk
@@ -154,7 +152,7 @@ def _run(whole, plan, cuts):
                 seen.append(
                     (
                         v.received_at,
-                        tuple(v.known_balance_count(0, i, 0) for i in (0, 1)),
+                        tuple(v.known_balance_count(0, i, 0) for i in range(len(fx))),
                     )
                 )
                 owner.submit_orders(())

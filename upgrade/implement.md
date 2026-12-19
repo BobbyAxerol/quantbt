@@ -94734,3 +94734,36 @@ Rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-171/clea
 tăng 422.662.144 byte trống. Dừng CI, push và phát hành.
 [Đề xuất AUD-172–173](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-170171--vòng-77--phí-khác-đồng-và-tỷ-giá-sau-hai-lần-chuyển-phiên)
 về nhiều bản sửa và đổi đồng thu phí chờ duyệt.
+
+### AUD-172–173 · Vòng 78 · Sửa phí liên tiếp và đổi đồng thu phí
+
+Duyệt [guide vòng 78](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-172173--vòng-78--sửa-phí-liên-tiếp-và-đổi-đồng-thu-phí).
+[Kiểm nhánh](../.maturin/backtest-execution-audit-r78/aud-172/receipts/overlap.txt)
+từ 04e38c7 xác nhận Q121, RI, OMA, NEXT hội tụ, MAC riêng tài liệu.
+Q121 kiểm revision và khôi phục, OMA từng ví, RI tỷ giá và thông báo
+đảo thứ tự. Exit gồm oracle Decimal, từ chối sai nguồn, hồi quy
+liên quan trên nguồn và hai wheel, rollback, kiểm hash và cleanup.
+Mỗi phase dự trù 2 GiB, giữ 5 GiB và 100.000 inode trống. Dọn
+riêng scratch đã kiểm kê. Giữ log, bằng chứng và artifact.
+CI, push và phát hành dừng.
+
+Bobby giao AG kiểm độc lập 79–85 theo [nhiệm vụ](QUANTBT_AG_INDEPENDENT_AUDIT_R79_R85_VI.md)
+ở 6ea07a0. AG dùng worktree `feat/ag-audit-79-85` ghim 04e38c7.
+Giữ test chưa stage, diff và log riêng. Hai bên ghi nối tiếp vào
+`upgrade/local/ag-coordination-79-85/CHANNEL.md` tính từ repo gốc.
+Codex nhận ID, tái hiện, sửa, kiểm lại trên ứng viên mới và commit
+local với BobbyAxerol. Không gán nghiệm thu cho phần đang chờ AG.
+
+Bobby duyệt mở slot probe local và báo AG. [Kiểm vận hành](../.maturin/backtest-execution-audit-r78/host/review.json)
+đạt 16 ca offline và 32 ca spot trong cgroup mới. Một worker,
+1 CPU, 768 MiB/1 GiB RAM, swap 0. Giữ unit main và check.
+[Cleanup](../.maturin/backtest-execution-audit-r78/host/cleanup.json)
+tăng 4.096 byte trống. Slot thứ tư cần duyệt riêng nếu có nhu cầu.
+
+**AUD-172 · PASS_LOCAL_SCOPED.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-172173--vòng-78--sửa-phí-liên-tiếp-và-đổi-đồng-thu-phí)
+và [biên nhận](../.maturin/backtest-execution-audit-r78/aud-172/review.json).
+Q121, OMA và RI đạt 62 ca mới về hai revision, ba ví, quyền chi,
+thứ tự nhận và FX. 2.148 hồi quy đạt, rollback 0.4.5 đúng từ chối,
+cleanup +46.792.704 byte. Chưa cần sửa runtime cho các ca này.
+AUD-173 cài mới hai artifact AUD-171. Các phát hiện của AG
+thuộc lượt tiếp nhận riêng, không tính vào nghiệm thu vòng 78.

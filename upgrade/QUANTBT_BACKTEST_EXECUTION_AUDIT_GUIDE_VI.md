@@ -7023,3 +7023,41 @@ từng ví. RI kiểm việc đảo đúng bản liền trước, không đảo 
 gốc, bằng oracle Decimal và nguồn tỷ giá từng đồng tại fill.
 Kiểm từ chối khi profile không hỗ trợ. Exit gồm nguồn, hai bản
 cài, rollback và cleanup. Chờ duyệt.
+
+### AUD-172–173 · Vòng 78 · Sửa phí liên tiếp và đổi đồng thu phí
+
+Bobby duyệt từ `04e38c7`. Q121 giữ liên kết fill gốc, sửa liên tiếp,
+retry và checkpoint. OMA kiểm quyền chi mỗi ví. RI kiểm đồng phí,
+tỷ giá lịch sử và PnL với Decimal, tách thứ tự ghi và nhận. So
+phiên liên tục với chuyển phiên giữa hai bản sửa, thử sai ID và
+hợp đồng bị từ chối. AUD-172 chốt nguồn và hồi quy liên quan.
+AUD-173 đối chiếu hai bản cài, JUnit, ELF, RECORD, rollback và cleanup.
+
+**Vận hành local · slot probe.** Bobby duyệt bổ sung slot để AG
+và Codex chạy probe nhỏ. Đã cài launcher và helper có sao lưu
+`/var/backups/primus-build-pre-probe-20261219`. Giữ nguyên hai
+unit main và check, swap 0 và sudoers. Dùng
+`primus-build --lane probe --wait -- COMMAND` với một worker,
+1 CPU, RAM high 768 MiB, trần 1 GiB và 128 task. Chừa phần trần
+chưa dùng của job khác, thêm 4 GiB dự phòng cho probe khi có
+tối đa một slot khác, 8 GiB khi có hai. Không dùng cho build
+nặng. [Kiểm slot](../.maturin/backtest-execution-audit-r78/host/review.json)
+đạt 16 ca offline, khóa từ chối gọi trùng và 32 ca ví spot thật.
+[Cleanup](../.maturin/backtest-execution-audit-r78/host/cleanup.json)
+tăng 4.096 byte trống. Chưa thử rollback hệ thống hay đo SLO.
+Chưa mở slot thứ tư. Hướng dẫn máy ở `upgrade/local/primus-build-probe-r78/README_VI.md`
+tính từ repo gốc.
+
+**AUD-172 · PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r78/aud-172/review.json)
+đạt 2.210/2.210 trên 27 module, gồm đủ 1.982 ID vòng 77.
+62 ca mới gồm 14 ca sửa phí hai lần (liên tục hoặc bốn phiên,
+có retry), sáu hoán vị thông báo, mười từ chối sai liên kết
+hoặc trùng ID và 32 ca quyền chi spot. Kiểm từng bút toán,
+tỷ giá 2,5 và 1,5 ở t12, hoàn phí và đảo bản trước của từng ví,
+hai tài khoản và PnL cuối. Ca sửa phí từ +3 sang −3 trên ví thứ
+ba dùng half-even riêng cho mỗi bản. Không phát hiện sai runtime
+trong phạm vi này. Sửa helper test để khôi phục đúng từng ví.
+Native 0.4.5 từ chối delayed pool. Hủy xếp hàng cho probe phụ
+other.py trước khi chạy, không tính vào kết quả. [Cleanup](../.maturin/backtest-execution-audit-r78/aud-172/cleanup.json)
+tăng 46.792.704 byte trống. AUD-173 dùng lại hai wheel AUD-171
+vì cây src, Rust và đầu vào đóng gói không đổi.
