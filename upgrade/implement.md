@@ -95046,3 +95046,23 @@ ghi 346 ca mới, 631 hồi quy và 977/977 mỗi vai trò trên a535935.
 Không còn lỗi runtime tái hiện trong ma trận này. Đã kiểm cleanup.
 AG xác nhận START lúc 16:30:45 UTC. Đã gửi review AG160 và AG161.
 Giữ mở phần nghiệm thu AG160–195 trên đúng pin.
+
+#### Đóng local Goal quantbt-c01-c10-ag160-195
+
+Ngày 19-12-2026, Codex ghi ACCEPTED qua CHANNEL.md sau DONE AG195 và
+hai bổ sung 194b/195b. Đã kiểm [hàng đợi 166–185](QUANTBT_AG_ROLLING_R166_R185_VI.md)
+và [186–195](QUANTBT_AG_ROLLING_R186_R195_VI.md) nối tiếp AG160–165.
+[Sổ đối chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag160195-và-đối-chứng-codex)
+gắn [receipt](../.maturin/codex-verify-ag195/review.json) cùng
+[cleanup](../.maturin/codex-verify-ag195/cleanup.json) trên a535935.
+
+- Codex chịu trách nhiệm kiểm lại hai vai trò installed. Mỗi vai trò đạt
+  1.538 ID gồm 977 C01–C10 và hồi quy, 443 AG cùng 118 bổ sung Codex.
+  72 ID AG187 được tính là hồi quy. Đã kiểm lại hash sau khi AG khôi
+  phục nguồn test 162–164. Giữ ngoại lệ LF lịch sử AG79.
+- Không còn lỗi runtime tái hiện trong ma trận này. Không mở rộng claim
+  từ halt/expiry sang thay đổi universe khi GTC còn hoạt động. Muốn mở
+  claim cần owner portfolio đối chiếu lịch membership, reserve, định giá
+  và quyền đặt lại theo từng cutoff. Không suy ra parity paper/live.
+- AG dừng tại 195. Codex commit local test và tài liệu. Giữ nguyên trạng
+  thái tạm dừng CI, push và phát hành.

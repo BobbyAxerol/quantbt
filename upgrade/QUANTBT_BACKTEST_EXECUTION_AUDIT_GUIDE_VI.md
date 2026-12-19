@@ -8081,3 +8081,56 @@ Giữ nguyên log và fixture lỗi. Đã sửa oracle, không thay runtime.
 [Cleanup](../.maturin/codex-c01-c10/cleanup.json) giữ 27 tệp, dung lượng
 trống tăng 95.932.416 byte và 1.941 inode. Cần cài mới khi chạy lại.
 AG đang chạy trên pin độc lập. Chưa kết luận parity venue hoặc kết quả AG.
+
+#### Nghiệm thu AG160–195 và đối chứng Codex
+
+**PASS local theo phạm vi ngày 19-12-2026.** Codex tiếp nhận bảy gói từ
+Antigravity qua CHANNEL.md và hai lượt bổ sung cuối. Pin runtime a535935,
+tree 27dcb993f907d6bd9f4946db35a3416c1ebba722. Codex đã chạy lại từng
+test AG từ bản sao kiểm hash trên hai bản cài offline độc lập, wheel trực
+tiếp và wheel dựng từ sdist. Đã đối chiếu đầu ra từng ID với AG, JUnit,
+nguồn import, hash ELF c5c9d637 và 899 tệp package trên mỗi vai trò.
+[Biên nhận](../.maturin/codex-verify-ag195/review.json) SHA-256
+`508a1422527a94b0488e51f6a5297eaa0369d98ba2c8e3281fe957d1d229d8b0`.
+
+| Gói theo thời điểm nhận | ID trên mỗi vai trò | Điểm kiểm và giới hạn |
+|---|---:|---|
+| AG160–165 | 52 | Stop-limit V4/V5, BAR1M, correction qua đảo chiều, mark và cơ hội khớp. Alpha portfolio và FX stale kiểm trên hai route riêng. |
+| AG166–170 | 38 | Phân biệt trigger và fill, trailing native với guard BAR1M. Không suy ra mọi profile tách mark và last. |
+| AG171–175 và bổ sung 167, 169, 170 | 32 | Đóng từng phần, margin theo side, FX, vay và expiry. Funding âm không chứng minh rebate maker. |
+| AG176–180 và bổ sung 171–175 | 54 | Basket, triangle, options và reserve. Chỉ tính kết quả ở từng tổ hợp đã chạy. |
+| AG181–185 và bổ sung 176–180 | 49 | Gồm WFO và đối chứng Nautilus. Lượt WFO đầu chỉ giữ 27 ngày trước biên. |
+| AG186–190 và bổ sung 183 | 133 | WFO giữ trọn 28 ngày fold đầu khi đổi 31 ngày sau đó. 72 ID AG187 trùng tình huống hồi quy BAR1M. |
+| AG191–195 và bổ sung 187, 189, 190 | 59 | Hai bracket, phí maker, guard thiếu policy rút tiền. AG191 kiểm halt và expiry, chưa chứng minh rời rồi nhập lại universe động. |
+| Bổ sung 194b, 195b | 26 | Fixing 99/100/101/125, số lot thực và bill +500. So 18 biến thể linear giữa event_driven và fill_replay. Giữ riêng kết quả spot và linear ở lần đầu. |
+
+**443 ID AG mỗi vai trò** gồm 355 chính và 88 bổ sung, 443 dòng workload
+khớp. Phần chính và bổ sung được tính đúng một lần theo ID. Mỗi ID
+có thể lặp lại một tình huống kinh tế. Không cộng số lượt chạy thử.
+55 manifest vòng này khớp 1.458 mục. AG xác nhận khôi phục các file
+test AG162, AG163, AG164 về cùng hash với bản đã chạy. Đã giữ bản sao
+đối chiếu. Kiểm [lịch sử](../.maturin/codex-verify-ag195/history.json)
+gồm cả các lượt retest cho kết quả 4.507/4.508 mục trên 157 manifest.
+Ngoại lệ có từ AG79 là ký tự xuống dòng cuối run_ag.py. Không sửa seal.
+
+**118 ID Codex bổ sung** đạt trên từng wheel. Chủ thể nghiệm thu là
+Codex, AG giữ bài kiểm độc lập trong worktree riêng.
+
+| Đối chứng | ID | Oracle |
+|---|---:|---|
+| [GTC sau TP](../tests/q12116/test_partial_parent_quote_lock.py) | 12 | Mua 2 tại 92, bán 2 tại 105. NAV 20.026. Sau cold restore giữ đúng (tổng lot − 2) × 95 và phần cash còn dùng được. |
+| [Rebate và maintenance](../tests/q12116/test_hedge_fee_maintenance_boundary.py) | 6 | Với gross profile đã khai báo, NAV 9,59 dưới MM 9,60 mới giảm long 2. Tại 9,60 và 9,61 giữ nguyên. Short −6 không đổi. |
+| [Funding và expiry](../tests/q12116/test_expiry_funding_retirement.py) | 24 | Correction tới trước, cùng hoặc sau report retirement. Ba lot nhận đúng một bill revision 1, đúng một lần nhả reserve. |
+| [Amend sau trigger](../tests/q12116/test_armed_limit_amend_priority.py) | 48 | V4/V5 Python và Rust. Tăng, giảm và sai bước lot khi một lệnh khác tranh cùng Open. Đối chiếu trigger duy nhất, khối lượng còn lại và ledger. |
+| [Qua nửa đêm UTC](../tests/q12116/test_funding_interest_midnight.py) | 18 | Dùng entitlement và funding_payment thật cùng pay_interest. Hai debit 5 trên cash 9. Model proposal chặn khoản thứ hai, khi cùng mốc khả dụng thì carry đi trước. Recorded fact giữ số dư −1. Cash 10 về 0. Clock lãi không cục bộ bị từ chối. |
+| [Receipt của hedge](../tests/q12116/test_option_hedge_funding_receipt.py) | 10 | Giữ bill tại 19, chỉ dời receipt 19/21/25/27/28. Callback nhận đúng một lần ±500 và hai lần thanh toán option 100.000/150.000. Kiểm NAV, long option đã hết hạn và short −50. |
+
+Tổng 977 + 443 + 118 = **1.538 ID đạt trên mỗi vai trò**, không skip.
+Lượt dò biên ban đầu đã lưu lỗi clock và thiếu tiền, sau đó kiểm đúng
+mã lỗi, ID và số dư còn lại. Không phát hiện lỗi runtime mới tái hiện
+trong phạm vi này. Không thay đổi engine. Các kiểm tra trên fixture
+không chứng nhận parity sàn, paper/live hay mọi tổ hợp backtest.
+[Cleanup](../.maturin/codex-verify-ag195/cleanup.json) giữ 223 tệp và
+thu hồi scratch sau kiểm hash. Trống tăng 95.379.456 byte và 2.052 inode,
+trong ngân sách 512 MiB, dự phòng 5 GiB và 100.000 inode. Phải cài mới
+khi chạy lại. Không chạy hosted CI, push hoặc phát hành.
