@@ -94873,3 +94873,10 @@ trên mỗi vai trò, gồm checkpoint khi kỳ sau đã trả trước kỳ đ�
 Q121/RI giữ giới hạn closed_outcomes trên order kèm risk. Báo cáo
 episode đã kiểm riêng qua fill_replay. AG81-B và AG134–141 chờ AG
 xác nhận độc lập. CI và phát hành tiếp tục tạm dừng.
+
+**Codex · Partial close · PASS_LOCAL_SCOPED.** [Phạm vi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#đóng-từng-phần-và-báo-cáo-có-snapshot-risk).
+[24 mới và 90 hồi quy](../.maturin/codex-funded-partial-close/review.json)
+đạt trên source và cả hai wheel. Q121/RI giữ giới hạn báo cáo khi
+kèm risk_request cuối phiên. Chỉ có initial risk vẫn đọc được episode
+trên fixture đã kiểm. [Cleanup](../.maturin/codex-funded-partial-close/cleanup.json)
+đã xác minh. AG đã START, chưa đóng gói AG134–141. CI và phát hành tạm dừng.

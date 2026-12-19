@@ -7459,3 +7459,26 @@ Không sửa runtime. Giữ nguyên phần bàn giao AG và các seal trước.
 
 [Cleanup](../.maturin/ag134-funding-windows/cleanup.json) giữ 29 tệp,
 kiểm lại hash, tăng dung lượng trống 95.952.896 byte và 1.944 inode.
+
+#### Đóng từng phần và báo cáo có snapshot risk
+
+**PASS_LOCAL_SCOPED.** Kiểm bổ sung biên Q121/RI trên cùng runtime
+`a535935`. [24 ca mới](../tests/q12116/test_funded_partial_closes.py)
+mua 5 tại 100, bán 2 tại 110 và 3 tại 95. Gross bằng 5. Phí ròng
+2 hoặc 4 khi thay rebate bằng phí. Kỳ đầu trừ 5, kỳ hai cộng 6
+nếu giảm trước t150, cộng 10 nếu giảm tại hoặc sau t150. Hoán đổi
+lịch công bố và dời receipt sau bill. Kiểm từng khoản trên ba cấu hình.
+
+Thu hẹp mô tả ở mục trước. Cùng report thực thi đã ghi, cùng initial
+risk, khi chỉ có initial risk thì closed_outcomes và fill_replay
+khớp gross, phí, funding và net. Khi yêu cầu thêm risk_request cuối
+phiên, ledger vẫn khớp, [bộ đọc](../src/quantbt/core/financial_outcome_source.py#L256)
+trả unavailable theo hợp đồng. Q121/RI còn nợ quyền xuất episode
+cho cấu hình này. Không bỏ kiểm risk để tạo báo cáo.
+
+[114/114 ID](../.maturin/codex-funded-partial-close/review.json) ở source
+và từng wheel, gồm 90 hồi quy. Đã đối chiếu ELF và 899 tệp core.
+Giới hạn tăng 512 MiB, giữ trống 5 GiB và 100.000 inode.
+[Cleanup](../.maturin/codex-funded-partial-close/cleanup.json)
+chỉ thu hồi scratch đã kiểm, dung lượng trống tăng 131.354.624 byte.
+Không thay đổi runtime. Biên nhận riêng của AG tiếp tục theo sổ chung.
