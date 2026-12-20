@@ -8780,3 +8780,24 @@ công thức venue, paper/live hoặc dữ liệu chưa quan sát.
 95.698.944 byte và 1.941 inode trên ổ dùng chung. Ngân sách 384 MiB,
 dự phòng 5 GiB và 100.000 inode. Một worker, chờ probe 288 giây ở
 bộ kiểm phí. Cần cài mới để chạy lại.
+
+### AG296–299 · Nhận từng vòng trước khi đóng gói
+
+[Phiếu](QUANTBT_AG_ROLLING_R296_R305_VI.md) · [Biên nhận READY](ag_cases/ready-296-299.json).
+Bốn vòng có 189 ID mỗi vai trò, trong đó AG ghi 175 mới và 14
+hồi quy. Đã kiểm 118 mục manifest và tính lại từ workload của 168
+tổ hợp chính. Mỗi tổ hợp trong tích các trục quan sát được chỉ có
+một hàng. Giữ SHA của hai nguồn có đính chính mô tả, đã so AST.
+Dùng [bộ đọc](ag_cases/check_ready.py) để kiểm khi có READY và
+đọc lại sau DONE. Chưa dùng READY để thay kết quả thực thi độc lập.
+
+| Vòng | Chính / tổng | Đối chiếu độc lập trên hàng AG đã xuất |
+|---|---:|---|
+| AG296 | 64/70 | Hai owner dùng cùng tên OCO. Kiểm mã từ chối 15 khi REPLACE thiếu một lot và lượng còn lại sau IOC. Cả hai lượt v1 đạt rồi được v2 thay thế. |
+| AG297 | 64/70 | Dịch lệnh AMEND giữa bar 2 và 3. Kiểm số lần từ chối theo V4/V5 và khoảng cách trigger. Không có clock ACK độc lập. |
+| AG298 | 24/29 | Dựng NAV bằng từng khoản chi thu của năm fill và năm phí. Không dùng công thức PnL gộp của AG. |
+| AG299 | 16/20 | IOC yêu cầu sáu lot. Khi FOK thiếu phí, còn đủ năm lot. Khi FOK đủ phí, còn ba lot mức 101. Kiểm cờ từ chối và tổng năm lot. H2 có hai ID, H3 có hai ID. |
+
+Cần chạy lại trên hai bản cài, kiểm trace từng ID, so các clock và
+nhận cleanup của nhóm. AG300 giữ riêng các lần chưa đạt. Không sửa
+giả định của engine theo một guard thuộc sai profile.

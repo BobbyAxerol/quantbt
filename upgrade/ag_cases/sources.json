@@ -1956,5 +1956,39 @@
     "witness": "intake-291-295.json",
     "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382",
     "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG296",
+    "file": "test_ag_r296_oco_same_name_partial_leg_fok_short1_ioc_withdraw_peer_rights.py",
+    "source_sha256": "03ff1704588feb919ef8396c6b413014a767ad0be410378ce88dc6b301801b85",
+    "sha256": "03ff1704588feb919ef8396c6b413014a767ad0be410378ce88dc6b301801b85",
+    "witness": "ready-296.json",
+    "witness_sha256": "6ab825fea0e61c00a7469769741d77310fd6fa33e5f6f041271c831ac74a2f9d"
+  },
+  {
+    "id": "AG297",
+    "file": "test_ag_r297_owned_amend_two_books_same_trigger_ack_shift_unfilled_market_exit.py",
+    "source_sha256": "94a353883d2bf5d68821daf799ff0d407240e0fe3d4732b7330061797c551d5a",
+    "sha256": "bfcf2629f099238dd846db439fa6749e183e4b2a41351c498b878b71223c7235",
+    "witness": "ready-297.json",
+    "witness_sha256": "a0d8830ade04566577d176ae6241bdcaca2ca6e3343f16c86df03f1e23112f6d",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG298",
+    "file": "test_ag_r298_trailing_second_parent_fill_during_child_partial_two_reversals.py",
+    "source_sha256": "5e97067bfc49e3a08abf070008e082f4adf539d1afa3fd9530f81b703a9090b9",
+    "sha256": "5e97067bfc49e3a08abf070008e082f4adf539d1afa3fd9530f81b703a9090b9",
+    "witness": "ready-298.json",
+    "witness_sha256": "d8ef7bafbe9806093fb751db513916ea361780a72c13e1f3155189394f791b60"
+  },
+  {
+    "id": "AG299",
+    "file": "test_ag_r299_depth_quote_fok_two_levels_short1_fee_ioc_level2_control_owner_order.py",
+    "source_sha256": "b56ac78f96be2b3249a5b7a13294165437360161ec5d0815648b160dc8e59e2d",
+    "sha256": "a00f18942c51a8f60e1c6162b50aa830b154f3d0215ce5c6a8b4c0cfa850bffe",
+    "witness": "ready-299.json",
+    "witness_sha256": "e81715e6da0e8388a3dcbfd6ed4880fe96c532f54ca7a635f106b7703a6baa96",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
   }
 ]

@@ -1,0 +1,214 @@
+{
+  "status": "PRELIMINARY",
+  "pin": {
+    "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+    "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+    "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+    "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+    "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+    "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+    "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+    "tools_base": "4d060b0",
+    "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+  },
+  "rounds": {
+    "AG296": {
+      "status": "PRELIMINARY",
+      "round": "AG296",
+      "source": "test_ag_r296_oco_same_name_partial_leg_fok_short1_ioc_withdraw_peer_rights.py",
+      "source_sha256": "03ff1704588feb919ef8396c6b413014a767ad0be410378ce88dc6b301801b85",
+      "calls": {
+        "event_driven_chronological": 70,
+        "event_driven": 70,
+        "simulate": 70,
+        "backtest": 70
+      },
+      "count": 70,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "manifest": "206888976a47f03ce5a8ab989e20cb574e188f763ace2bb24f260a67bf66d4ef",
+      "entries": 32,
+      "stems": [
+        "ag296-a535-direct-v2",
+        "ag296-a535-rebuilt-v2"
+      ]
+    },
+    "AG297": {
+      "status": "PRELIMINARY",
+      "round": "AG297",
+      "source": "test_ag_r297_owned_amend_two_books_same_trigger_ack_shift_unfilled_market_exit.py",
+      "source_sha256": "94a353883d2bf5d68821daf799ff0d407240e0fe3d4732b7330061797c551d5a",
+      "calls": {
+        "event_driven_chronological": 70,
+        "event_driven": 70,
+        "simulate": 70,
+        "backtest": 70
+      },
+      "count": 70,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "manifest": "71ef9de5ffb0da16c0d57e2ea1c0669ec72b66c54cf00cd26f9540eff7ead732",
+      "entries": 24,
+      "stems": [
+        "ag297-a535-direct-v2",
+        "ag297-a535-rebuilt-v1"
+      ]
+    },
+    "AG298": {
+      "status": "PRELIMINARY",
+      "round": "AG298",
+      "source": "test_ag_r298_trailing_second_parent_fill_during_child_partial_two_reversals.py",
+      "source_sha256": "5e97067bfc49e3a08abf070008e082f4adf539d1afa3fd9530f81b703a9090b9",
+      "calls": {
+        "event_driven": 29,
+        "simulate": 29,
+        "backtest": 29
+      },
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "manifest": "31d4d6c76261bea7f1f29de17539711c66467d75ed9ccc0990fca317708ebccc",
+      "entries": 31,
+      "stems": [
+        "ag298-a535-direct-v3",
+        "ag298-a535-rebuilt-v1"
+      ]
+    },
+    "AG299": {
+      "status": "PRELIMINARY",
+      "round": "AG299",
+      "source": "test_ag_r299_depth_quote_fok_two_levels_short1_fee_ioc_level2_control_owner_order.py",
+      "source_sha256": "b56ac78f96be2b3249a5b7a13294165437360161ec5d0815648b160dc8e59e2d",
+      "calls": {
+        "event_driven": 18,
+        "simulate": 18,
+        "backtest": 18
+      },
+      "count": 20,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "c1cf92932c222911accf07ceadf575afc779c9ade3afef9f0686e7d9c226cba7",
+      "entries": 31,
+      "stems": [
+        "ag299-a535-direct-v3",
+        "ag299-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "workload_check": {
+    "AG296": {
+      "cases": 64,
+      "axes": {
+        "version": [
+          4,
+          5
+        ],
+        "backend": [
+          "python",
+          "rust"
+        ],
+        "sign": [
+          -1,
+          1
+        ],
+        "budget": [
+          2,
+          3
+        ],
+        "profit": [
+          false,
+          true
+        ],
+        "with_ioc": [
+          false,
+          true
+        ]
+      }
+    },
+    "AG297": {
+      "cases": 64,
+      "axes": {
+        "version": [
+          4,
+          5
+        ],
+        "backend": [
+          "python",
+          "rust"
+        ],
+        "side": [
+          -1,
+          1
+        ],
+        "amend_bar": [
+          2,
+          3
+        ],
+        "distance": [
+          4,
+          5
+        ],
+        "depth": [
+          0,
+          2
+        ]
+      }
+    },
+    "AG298": {
+      "cases": 24,
+      "axes": {
+        "side": [
+          -1,
+          1
+        ],
+        "p2": [
+          0,
+          2,
+          4
+        ],
+        "charge": [
+          0,
+          1
+        ],
+        "rev_order": [
+          false,
+          true
+        ]
+      }
+    },
+    "AG299": {
+      "cases": 16,
+      "axes": {
+        "fee": [
+          1,
+          2
+        ],
+        "shortfall": [
+          0,
+          1
+        ],
+        "tif": [
+          "fok",
+          "ioc"
+        ],
+        "swap_owners": [
+          false,
+          true
+        ]
+      }
+    }
+  },
+  "limits": [
+    "AG297 shifts AMEND, no independent client ACK.",
+    "AG296 v1 was superseded after passing.",
+    "No independent installed rerun or group cleanup claimed here."
+  ]
+}

@@ -95417,3 +95417,14 @@ ngân sách 384 MiB, không sinh scratch riêng. Giữ log và SHA trong
 .maturin/codex-depth-ag300. Chờ kiểm lặp lại và cleanup mới nghiệm
 thu. Không đụng runtime, hợp đồng hay worktree Q121, OMA, RI, MAC,
 NEXT-07. Pin theo [phiếu](QUANTBT_AG_ROLLING_R296_R305_VI.md).
+
+#### Lưu nguồn READY AG296–299 ngày 20-12-2026
+
+[Chi tiết từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag296299--nhận-từng-vòng-trước-khi-đóng-gói).
+Tại 42ecd05 kiểm Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07
+d05872d và MAC bcf5a33. Không thay symbol runtime. Giữ bốn module
+và SHA gốc, kiểm 248 module đã lưu. Q121 giữ FOK, OCO và thanh khoản,
+OMA giữ trigger và RI đọc receipt. Chỉ kiểm hồ sơ tại bước này, không
+tạo scratch phụ. 189 ID mỗi vai trò, 168 tổ hợp chính đối chiếu
+workload, trạng thái PRELIMINARY. Chờ chạy lại dưới primus-build,
+nhận AG300 và cleanup theo nhóm. CI và phát hành tiếp tục tạm dừng.
