@@ -95339,3 +95339,13 @@ trong kho có 2.548 ID, còn 2.158 ngoài lượt chạy lại. Không nâng cá
 kết quả lịch sử lên PASS. Giữ ngoại lệ LF tại AG79, giới hạn parity,
 và các lần lỗi. Cùng ngân sách và cleanup 24a3559. Đợt AG286–295
 đã START gói đầu, cần kiểm từng bàn giao. CI và phát hành tạm dừng.
+
+#### Giao nối tiếp AG296–305 ngày 20-12-2026
+
+[Phiếu, pin và tiêu chí](QUANTBT_AG_ROLLING_R296_R305_VI.md). Tại
+e6fabf4 kiểm 10 module tham chiếu trong worktree AG. Đối chiếu Q121
+95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33.
+Q121 giữ OCO, FOK, thanh khoản, reversal và sổ. OMA giữ quyền khớp
+và clock. Portfolio giữ phân bổ. RI đọc kết quả. Sau DONE AG286–295
+và xử lý REVIEW mới chạy. Phân công độc lập với gói AG286–290 đang
+được Codex kiểm lại. Chưa tính ca mới, không mở CI hay phát hành.
