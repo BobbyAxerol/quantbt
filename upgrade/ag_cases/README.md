@@ -112,3 +112,20 @@ và SHA bản lưu nằm trong [danh mục](sources.json).
 kiểm số lot tính funding của từng chủ khi cùng đóng vị thế.
 [Ca sửa phí](../../tests/q12116/test_offsetting_quote_corrections.py)
 kiểm phí từng lệnh dù hai thay đổi bù trừ hết trên cùng ví.
+
+## Nhận từng vòng theo READY
+
+Từ gốc worktree causal, ví dụ đọc AG296 ngay khi AG ghi READY.
+
+```bash
+python3 -IB upgrade/ag_cases/check_ready.py ../ag-audit-79-85 296
+```
+
+Bộ đọc dành cho attempt-001 trên pin a535935. Nó dùng cặp stem đã
+ghi trong origin.json, đọc trực tiếp manifest, nguồn và hai bản sao,
+JUnit, workload và trace. Mỗi ID chỉ có một hàng ở mỗi vai trò.
+Kết quả PRELIMINARY cho phép kiểm độc lập ngay khi vòng khác đang
+chạy. Xác minh lại manifest khi nhận DONE, kiểm cleanup của gói và
+chạy lại hai bản cài trước khi chuyển ACCEPTED. Các lần chạy trước
+phải đọc theo exit code. Ví dụ AG296 v1 ở cả hai vai trò đã đạt,
+v2 bổ sung kiểm lý do từ chối và bar khớp lệnh.

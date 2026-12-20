@@ -95404,3 +95404,16 @@ OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giữ nguyên worktree khác.
 Sau AG306–315 mới chạy. Q121 giữ matching và sổ, OMA giữ quyền khớp,
 portfolio giữ phân bổ vốn và RI giữ cutoff. Không tính trước kết quả.
 Pin a535935, offline, CI và phát hành tạm dừng.
+
+#### Nhận cuốn chiếu AG296 trở đi ngày 20-12-2026
+
+Theo yêu cầu Bobby tại 40ec37f, AG gửi READY từng vòng rồi tiếp tục
+không chờ ACCEPTED. [Bộ đọc và hướng dẫn](ag_cases/README.md#nhận-từng-vòng-theo-ready)
+kiểm ngay hai bản, giữ riêng exit của từng attempt. Kiểm AG296–299
+lần lượt 70, 70, 29, 20 ID, 118 mục manifest. Chín thay đổi sai
+trong bộ nhớ đều bị từ chối, kể cả đảo nguồn, trùng ID và sai ELF.
+Chỉ đọc file bằng thư viện chuẩn, không import nguồn AG. Trong
+ngân sách 384 MiB, không sinh scratch riêng. Giữ log và SHA trong
+.maturin/codex-depth-ag300. Chờ kiểm lặp lại và cleanup mới nghiệm
+thu. Không đụng runtime, hợp đồng hay worktree Q121, OMA, RI, MAC,
+NEXT-07. Pin theo [phiếu](QUANTBT_AG_ROLLING_R296_R305_VI.md).
