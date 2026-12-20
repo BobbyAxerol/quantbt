@@ -95428,3 +95428,12 @@ OMA giữ trigger và RI đọc receipt. Chỉ kiểm hồ sơ tại bước nà
 tạo scratch phụ. 189 ID mỗi vai trò, 168 tổ hợp chính đối chiếu
 workload, trạng thái PRELIMINARY. Chờ chạy lại dưới primus-build,
 nhận AG300 và cleanup theo nhóm. CI và phát hành tiếp tục tạm dừng.
+
+#### Giao AG326–335 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R326_R335_VI.md). Tại 02d7873
+đối chiếu 10 module với AG, Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Q121 giữ sổ, OMA giữ quyền khớp,
+portfolio giữ phân bổ, RI giữ clock. AG đã báo DONE đến 325,
+Codex đang kiểm độc lập. Bàn giao ngay từng vòng, không suy từ
+READY ra nghiệm thu. Giữ a535935, chưa chạy CI hay phát hành.
