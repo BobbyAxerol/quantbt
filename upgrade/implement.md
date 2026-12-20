@@ -95101,3 +95101,24 @@ lý và funding correction sau khi mở lại short. Portfolio giữ nợ đổi
 universe khi phiên đang mở, Q121 và OMA giữ nợ FX phí đồng thứ hai
 và quyền vốn gắn với fill thực. Chưa chứng nhận paper/live. Không có
 lỗi runtime mới tái hiện. Chỉ commit local test và tài liệu.
+
+#### Giao 20 vòng AG216–235 ngày 20-12-2026
+
+Bobby giao tiếp cho AG. [Goal quantbt-ag216-235](QUANTBT_AG_ROLLING_R216_R235_VI.md)
+nối [nghiệm thu AG196–215](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag196215-và-đối-chứng-codex).
+Dùng mốc 1c8459c cho test và tài liệu, runtime a535935, AG 04e38c7.
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và
+MAC bcf5a33. Giữ riêng thay đổi của nhánh khác. Không đổi source, CI,
+push hoặc phát hành.
+
+- AG216–220 kiểm GTC và quyền dùng vốn với portfolio, Q121 và OMA.
+  Tách membership của RI khỏi thay đổi tập instrument của engine.
+- AG221–225 kiểm matching OCO, stop-limit, trailing, depth và Nautilus.
+- AG226–230 kiểm BAR1M khi TP, margin, FX, funding và closeout tương tác.
+- AG231–235 đối chiếu ledger, phí, portfolio và archive theo từng cutoff.
+
+AG ghi START và chạy bốn gói cuốn chiếu theo CHANNEL.md. Exit cần
+hai bản cài, đối chứng âm trên output thật, trace theo ID, oracle,
+hash và cleanup. Codex xác minh lại và xử lý lỗi tái hiện. Mỗi phần
+chưa hỗ trợ giữ owner và điều kiện đóng trong báo cáo. Mốc này chỉ
+giao việc, chưa tính kết quả mới. Dừng sau AG235.
