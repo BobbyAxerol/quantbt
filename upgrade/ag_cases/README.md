@@ -8,7 +8,7 @@
 ## Phạm vi lưu tại đây
 
 Antigravity viết các ca độc lập tại worktree AG. Codex đối chiếu, tái
-chạy theo gói và tích hợp trên nhánh causal. AG79–285 có 207 số vòng,
+chạy theo gói và tích hợp trên nhánh causal. Tại e6fabf4, AG79–285 có 207 số vòng,
 226 module kể cả các bản bổ sung và 8 module RETEST. Mỗi bản có
 `source_sha256` từ hồ sơ bàn giao, `sha256` của tệp trong Git và
 hash biên nhận gốc. Tám docstring bỏ đường dẫn Python riêng của máy.
@@ -78,9 +78,23 @@ tài khoản từ AG89-F02. Một lỗi có thể được nhiều vòng tái hi
   256 của AG276–280 và 134 của AG281–285. Mỗi vai trò dùng bản cài
   riêng. Trường `first` là hash JUnit của gói đầu, `second` của gói sau.
   Trường `stream` ghi số lần gọi adapter trong gói sau.
-- Số ID thu thập được cho cả kho là 2.548. Còn 2.158 ID lịch sử
+- Tại e6fabf4, kho có 2.548 ID thu thập được. Còn 2.158 ID lịch sử
   ngoài lượt chạy lại này. Các ca Codex nằm trong tests/q12116.
   Kết quả gộp khử trùng theo tên module và ID có tham số.
 - Xem [AG283](test_ag_r283_shared_joint_split_two_basis_swap_owners_1unit_funding_threshold.py)
   để đối chiếu vị thế vật lý với lượng thực của từng chủ. Dữ kiện
   kỳ vọng H1b được tính từ lệnh mở và ngưỡng funding.
+
+
+## Kiểm lại AG286–290
+
+[Biên nhận theo từng vai trò](verification-286-290.json) nối thêm
+140 ID của AG. Kho hiện có 239 module. Các bản gốc AG286, AG288
+và AG290 đã chạy trước khi chỉnh nội dung docstring về NAV, mark
+và clock. Đối chiếu cây cú pháp của toàn bộ phần thực thi trước và sau.
+Dùng `git show e6fabf4:upgrade/ag_cases/sources.json` để kiểm manifest
+của lượt AG276–285. Manifest hiện tại bao gồm năm vòng mới.
+
+AG290 kiểm lỗ ở hai mức giá sát nhau khi pool còn long ròng.
+[Kiểm bổ sung của Codex](../../tests/q12116/test_pool_stress_side_switch.py)
+tách riêng việc đổi dấu vị thế ròng và đối chiếu từng ví.

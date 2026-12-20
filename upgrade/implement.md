@@ -95349,3 +95349,21 @@ Q121 giữ OCO, FOK, thanh khoản, reversal và sổ. OMA giữ quyền khớp
 và clock. Portfolio giữ phân bổ. RI đọc kết quả. Sau DONE AG286–295
 và xử lý REVIEW mới chạy. Phân công độc lập với gói AG286–290 đang
 được Codex kiểm lại. Chưa tính ca mới, không mở CI hay phát hành.
+
+#### AG286–290 và Codex · Vòng đời lệnh và rủi ro chung ngày 20-12-2026
+
+[Guide và tiêu chí](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag286290--vòng-đời-lệnh-và-rủi-ro-chung)
+· [Biên nhận](ag_cases/verification-286-290.json). Tại 4085c02
+đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d
+và MAC bcf5a33, giữ thay đổi ngoài phạm vi. Q121 giữ lệnh, vị thế
+và phí. OMA giữ mark và IOC. Portfolio giữ hai ví và stress chung.
+RI giữ receipt. Không thay runtime a535935, ABI hoặc mặc định BAR1M.
+
+AG đạt 140/140 mỗi wheel. H1 của AG290 chưa kiểm chuyển hướng
+stress và từng ví. Codex bổ sung 36 ca đổi dấu sau IOC và 25 hồi
+quy, đạt 61/61 mỗi vai trò. Đối chiếu restore, mark, phí, thời điểm
+fill và receipt. FX cố định. Giữ kết quả lỗi của bộ kiểm ban đầu.
+Ngân sách 384 MiB, dự phòng 5 GiB và 100.000 inode, một worker.
+[Cleanup](../.maturin/codex-stress-ag290/cleanup.json) đã kiểm hash
+và thu hồi scratch. Chờ bàn giao AG291–295, đã giao tiếp AG296–305.
+Chưa tính các vòng đó vào kết quả. CI, push và phát hành tạm dừng.

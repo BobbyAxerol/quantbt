@@ -1870,5 +1870,48 @@
     "sha256": "5acad831a2f859b719dc9f8418af28cdc63dcd6148017396080ae16390440f26",
     "witness": "intake-281-285.json",
     "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  },
+  {
+    "id": "AG286",
+    "file": "test_ag_r286_reopen_stop_partial_rejected_replace_old_alias_vs_never_accepted_cancel.py",
+    "sha256": "9fe81b2f079ba91717171ed990199ca75fc1b43f177e569f873803264f009347",
+    "source_sha256": "23a9c8e2806de772f83885721bb3f84b9c2acca15c7a45258b91df52a1a0e0fd",
+    "witness": "intake-286-290.json",
+    "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG287",
+    "file": "test_ag_r287_late_print_reserve_frontier_split_prints_maker_fee_cancel.py",
+    "sha256": "6817904351a9529aa732dd15ce132b12e929e6b1fa39c21b6d6cabb6bf32b2e7",
+    "source_sha256": "6817904351a9529aa732dd15ce132b12e929e6b1fa39c21b6d6cabb6bf32b2e7",
+    "witness": "intake-286-290.json",
+    "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c"
+  },
+  {
+    "id": "AG288",
+    "file": "test_ag_r288_bar1m_tp_partial_shift_fixing_past_second_touch_receipt_clock.py",
+    "sha256": "920a39f0d03bc715ac2cf8847606e9c0019dccb393145fd4d365a42b4c0ae01b",
+    "source_sha256": "4922f006502120dbfeb05bbf0c4509091b944284554649e26fb698b68f9f17f3",
+    "witness": "intake-286-290.json",
+    "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG289",
+    "file": "test_ag_r289_hedge_pool_double_gap_valid_print_retry_same_trade_id_next_epoch.py",
+    "sha256": "8371b9689935d8bb41f93dd91868d4231da188cfe6c9f312d1b080e799847209",
+    "source_sha256": "8371b9689935d8bb41f93dd91868d4231da188cfe6c9f312d1b080e799847209",
+    "witness": "intake-286-290.json",
+    "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c"
+  },
+  {
+    "id": "AG290",
+    "file": "test_ag_r290_joint_stress_near_tie_order_swap_1tick_ioc_interrupt.py",
+    "sha256": "4a690551abbba8610e2751405e87a264b31bc7764533c61d3461d8d8ca3e7984",
+    "source_sha256": "24f498da6dd7d60d14ba27e1bf3d5fe7f92e8804e71c18841e513b0e2ca66970",
+    "witness": "intake-286-290.json",
+    "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
   }
 ]

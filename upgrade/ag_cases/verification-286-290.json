@@ -1,0 +1,184 @@
+{
+  "pin": {
+    "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+    "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+    "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+    "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+    "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+    "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+    "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+    "tools_base": "4d060b0",
+    "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+  },
+  "manifest": "a4d09d11e7dfd5ae76ac1785f93b1cd83b8b7003e3ba0aa211a3425f92bfa93e",
+  "files": 239,
+  "status": "PASS_LOCAL_SCOPED",
+  "intake": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c",
+  "entries": 110,
+  "rounds": {
+    "AG286": 29,
+    "AG287": 37,
+    "AG288": 17,
+    "AG289": 37,
+    "AG290": 20
+  },
+  "work_counts": {
+    "new": 122,
+    "regression": 18
+  },
+  "roles": {
+    "direct": {
+      "ag": {
+        "captured": 140,
+        "per_id": "9afc34d35077bef848b62c1ec0e1ee145cca3b746775b470faa7f48e16ede3a5",
+        "spans": "ade048339e9b3c2a252f90b35f69120cb60d5d7ced6a27ff2fd9397ca9fe18aa",
+        "nonunit": [],
+        "junit": "12907445859ef81ef8352341378af22f0d1e4e1fb223d1efa3045b5d69cf2bba",
+        "trace": "ccfb47d05851e2a6f4fc940e7debcb27dcf9da0ef3cd8a818ec7bbbd5316fd37",
+        "unique": 140,
+        "observations": 140
+      },
+      "calls": {
+        "AG286": {
+          "bars.process_bar": 193,
+          "bars.restore_bar_inputs_checkpoint": 85,
+          "bars.finalize_bar_inputs": 28
+        },
+        "AG287": {
+          "event_driven": 36,
+          "simulate": 36,
+          "backtest": 36,
+          "stream.__init__": 72,
+          "stream.append": 36,
+          "stream.result": 36
+        },
+        "AG288": {
+          "event_driven": 16,
+          "simulate": 16,
+          "backtest": 16,
+          "stream.__init__": 48,
+          "stream.append": 24,
+          "stream.result": 24
+        },
+        "AG289": {
+          "event_driven": 37,
+          "simulate": 37,
+          "backtest": 37,
+          "stream.__init__": 109,
+          "stream.append": 36,
+          "stream.result": 36
+        },
+        "AG290": {
+          "event_driven": 12,
+          "simulate": 18,
+          "backtest": 18,
+          "stream.__init__": 36,
+          "stream.append": 12,
+          "stream.result": 12,
+          "fill_replay": 6
+        }
+      },
+      "codex_junit": "8e3f74c7c20300d14cd8ee3801a687035d8a88098c1e1bf325494e805c9a585a",
+      "codex_modules": {
+        "test_pool_stress_side_switch": 36,
+        "test_joint_stress_frontiers": 18,
+        "test_bar1m_joint_margin": 7
+      }
+    },
+    "rebuilt": {
+      "ag": {
+        "captured": 140,
+        "per_id": "9afc34d35077bef848b62c1ec0e1ee145cca3b746775b470faa7f48e16ede3a5",
+        "spans": "ade048339e9b3c2a252f90b35f69120cb60d5d7ced6a27ff2fd9397ca9fe18aa",
+        "nonunit": [],
+        "junit": "48422c5633a0284f8999d0e9b738e91e975ab94ebafa24ca2faa9566395eff37",
+        "trace": "ccfb47d05851e2a6f4fc940e7debcb27dcf9da0ef3cd8a818ec7bbbd5316fd37",
+        "unique": 140,
+        "observations": 140
+      },
+      "calls": {
+        "AG286": {
+          "bars.process_bar": 193,
+          "bars.restore_bar_inputs_checkpoint": 85,
+          "bars.finalize_bar_inputs": 28
+        },
+        "AG287": {
+          "event_driven": 36,
+          "simulate": 36,
+          "backtest": 36,
+          "stream.__init__": 72,
+          "stream.append": 36,
+          "stream.result": 36
+        },
+        "AG288": {
+          "event_driven": 16,
+          "simulate": 16,
+          "backtest": 16,
+          "stream.__init__": 48,
+          "stream.append": 24,
+          "stream.result": 24
+        },
+        "AG289": {
+          "event_driven": 37,
+          "simulate": 37,
+          "backtest": 37,
+          "stream.__init__": 109,
+          "stream.append": 36,
+          "stream.result": 36
+        },
+        "AG290": {
+          "event_driven": 12,
+          "simulate": 18,
+          "backtest": 18,
+          "stream.__init__": 36,
+          "stream.append": 12,
+          "stream.result": 12,
+          "fill_replay": 6
+        }
+      },
+      "codex_junit": "d59355f9d20bd4ae63ba97a71fa3f26b292731b28c7a25ceac4f8894bfac354b",
+      "codex_modules": {
+        "test_pool_stress_side_switch": 36,
+        "test_joint_stress_frontiers": 18,
+        "test_bar1m_joint_margin": 7
+      }
+    }
+  },
+  "ag_count": 140,
+  "codex_count": 61,
+  "prior_overlap": 0,
+  "combined_per_role": 1459,
+  "prior_commit": "e6fabf4",
+  "limits": [
+    "AG290 supplied H1 varies declaration order at fixed net exposure. Codex checks sign transition separately.",
+    "No venue or hosted qualification."
+  ],
+  "history": {
+    "entries": 7556,
+    "verified_unchanged_entries": 7555,
+    "historical_exceptions": [
+      {
+        "manifest": "r79/attempt-001/sha256sums.txt",
+        "file": ".maturin/ag-audit/r79/attempt-001/run_ag.py",
+        "sha_actual": "b7417c5f2ceeb63a46b7630d781c54d51f03b63731fc638e47ceda73b2ea1f7c",
+        "sha_expected": "be09d1952fbabf6c17c7636ad137180998bc253555be6e5c4caa69aa71bc68fc",
+        "reason": "known extra terminal LF, unchanged"
+      }
+    ],
+    "checked_manifests": 252,
+    "exact_manifests": 251
+  },
+  "integrated_docstrings_only": [
+    "AG286",
+    "AG288",
+    "AG290"
+  ],
+  "codex_source_sha256": "355df2c8e0752cbd88d08de16f0b9a4a837bca5d446a2a8a71c0bffdb47eec40",
+  "as_run_sources": {
+    "AG286": "23a9c8e2806de772f83885721bb3f84b9c2acca15c7a45258b91df52a1a0e0fd",
+    "AG287": "6817904351a9529aa732dd15ce132b12e929e6b1fa39c21b6d6cabb6bf32b2e7",
+    "AG288": "4922f006502120dbfeb05bbf0c4509091b944284554649e26fb698b68f9f17f3",
+    "AG289": "8371b9689935d8bb41f93dd91868d4231da188cfe6c9f312d1b080e799847209",
+    "AG290": "24f498da6dd7d60d14ba27e1bf3d5fe7f92e8804e71c18841e513b0e2ca66970"
+  }
+}

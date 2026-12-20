@@ -8665,3 +8665,54 @@ còn 1.258 ID mỗi vai trò. Không phát hiện thêm lỗi engine trong tập
 [Cleanup dùng chung](../.maturin/codex-ag-history-280/cleanup.json) đã
 xác minh hash trước và sau, tổng dung lượng kiểm kê 98.824.192 byte.
 Không cộng hai lần số byte thu hồi đã ghi tại mục chuỗi ID.
+
+### AG286–290 · Vòng đời lệnh và rủi ro chung
+
+[Phiếu](QUANTBT_AG_ROLLING_R286_R295_VI.md) và [bộ kiểm](ag_cases/README.md).
+Ghim a535935, tools 43fbdf6, hai core 1.4.0 offline và native 0.4.6,
+ELF c5c9d637. Hai bản cài sạch được kiểm lại sau đợt trước.
+
+| Vòng | ID mỗi vai trò | Phép phân biệt |
+|---|---:|---|
+| AG286 | 29 | Stop đã khớp 3/5. Hủy qua tên cũ trước bar quay lại giữ hai lot. Tại chính bar đó V4 hủy trước khớp, còn V5 nhận lệnh ở Close sau khớp. ID từng bị từ chối không được hủy. |
+| AG287 | 37 | Print đến sau lúc giải phóng reserve, chia hai print quanh cutoff. So lượng từng lệnh, phí maker và ví. |
+| AG288 | 17 | BAR1M mark 74, TP khớp 2. Dời fixing từ trước sang sau TP đổi bill −10 thành −8. Đổi riêng receipt không đổi bill. Sau IOC 4 tại 82, tiền là 134 hoặc 136. |
+| AG289 | 37 | Sau hai gap, ID giao dịch có thể lặp ở epoch mới. Retry giống hệt trong cùng epoch không tiêu depth lần hai. Khác lượng bị chặn. |
+| AG290 | 20 | Hai mark gần hòa, đảo thứ tự khai báo. H1 chỉ kiểm tổng tiền 67 sau IOC hai lot, cùng hướng vị thế ròng. |
+
+Giữ các lượt lỗi của AG. AG286 sửa khoảng nến chồng, digest và phân
+biệt Open với Close. Kiểm 110 mục trong năm manifest. Mỗi wheel đạt
+140/140 ID có đủ một dòng workload mỗi ID và cùng kết quả quan sát
+hoặc guard. Kiểm thêm 85 lần vào hàm restore ở AG286, tính cả ca âm.
+Chỉnh diễn giải trong docstring AG286, 288 và 290 sau khi chạy bản AG,
+kiểm hai cây cú pháp giống nhau sau khi bỏ docstring. Giữ SHA của cả
+hai bản. Không sửa seal AG.
+
+#### Kiểm bổ sung của Codex cho AG290
+
+[Đổi chiều rủi ro sau IOC](../tests/q12116/test_pool_stress_side_switch.py)
+kiểm 36 tổ hợp gồm hai feedback, hai thứ tự khai báo, ba mức thanh
+khoản và ba mức stress tăng. Hai thành viên cùng pool, long 11 và
+short 6. Với mark 65, FX 2 và stress giảm 40, mức lỗ theo số lot
+trước IOC là 250. Lệnh IOC tối đa 6 lot tại giá 90 bị giới hạn bởi
+lượng khớp thực. Ngắt ở C3 + 10 ns và kiểm khớp tại C3 + 1 phút,
+receipt sau 20 ns. Đối chiếu chạy liên tục, warm và cold restore.
+
+| Lot bán | Vị thế ròng | Tiền ví 0 | Tiền ví 1 | NAV | Lỗ stress lớn nhất |
+|---:|---:|---:|---:|---:|---|
+| 4 | +1 | 39 | 22 | 172 | 50 ở mark 40 |
+| 5 | 0 | 29 | 22 | 222 | 0 dù vẫn còn long và short |
+| 6 | −1 | 19 | 22 | 272 | 48, 50, 52 ở mark 89, 90, 91 |
+
+Bốn fill cùng phí 2. Ví 1 chỉ trả phí mở một lot. Ví 0 thanh lý,
+chịu khoản lỗ 10 mỗi lot và phí của IOC. Tính riêng từng NAV stress,
+lỗ từng kịch bản, IM 12% và MM 10% trên lỗ lớn nhất. Mô hình chỉ sốc
+mark, FX cố định. Không kết luận về stress FX động hoặc parity sàn.
+
+[Biên nhận AG286–290 và đối chứng Codex](ag_cases/verification-286-290.json)
+SHA256 `23c553d32f6dc0d295db60e26953f5dbbbd76ad11172f46db6bb5c42ce60fbae`.
+Đạt 140 ID AG, 36 ID mới Codex và 25 hồi quy trên mỗi bản cài. Cộng
+với e6fabf4 có 1.459 ID riêng biệt mỗi vai trò. Không phát hiện lỗi
+mới trong runtime trên tập này. 7.555/7.556 mục lịch sử đã kiểm, ngoại
+lệ LF của AG79 giữ nguyên. [Cleanup](../.maturin/codex-stress-ag290/cleanup.json)
+giữ 49 tệp, trống tăng 95.932.416 byte và 1.941 inode.
