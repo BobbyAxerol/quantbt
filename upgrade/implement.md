@@ -95395,3 +95395,12 @@ Chưa suy ra parity venue. Một worker, ngân sách 384 MiB, dự phòng
 đã kiểm SHA và gỡ hai bản cài. Chờ AG296–300 xử lý REVIEW cho FOK,
 sau đó AG301–305 và AG306–315 theo phiếu. Đợi đủ bằng chứng trước
 khi ghi đạt từng gói. CI, push và phát hành tiếp tục tạm dừng.
+
+#### Giao AG316–325 ngày 20-12-2026
+
+[Phiếu, oracle và điều kiện nghiệm thu](QUANTBT_AG_ROLLING_R316_R325_VI.md).
+Kiểm 10 module AG tại 9c4be99, đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giữ nguyên worktree khác.
+Sau AG306–315 mới chạy. Q121 giữ matching và sổ, OMA giữ quyền khớp,
+portfolio giữ phân bổ vốn và RI giữ cutoff. Không tính trước kết quả.
+Pin a535935, offline, CI và phát hành tạm dừng.
