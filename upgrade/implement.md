@@ -95137,3 +95137,26 @@ sách mặc định khi sizing. Portfolio giữ nợ đổi universe khi phiên 
 Q121 và OMA giữ quyền thanh lý cùng GTC, correction trùng fixing sau
 và FX phí đến muộn trong phiên. RI kiểm riêng quyền đọc theo receipt.
 Chỉ test và tài liệu trên nhánh causal. Không chứng nhận paper/live.
+
+#### Giao cuốn chiếu AG236–255 ngày 20-12-2026
+
+Bobby yêu cầu giao tiếp khi nhận bàn giao. [Goal quantbt-ag236-255](QUANTBT_AG_ROLLING_R236_R255_VI.md)
+dùng lại runtime a535935, helper và tools tại 4d060b0 sau
+[AG216–235](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag216235-và-đối-chứng-codex).
+Giữ worktree AG ở 04e38c7. Đã đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao nhau ở unified
+plan và nghĩa của quyền dùng vốn, phí, khớp và receipt. Giữ các
+nhánh khác nguyên trạng.
+
+- AG236–240 kiểm hàng đợi, chase, revision phí và FOK với Q121.
+- AG241–245 kiểm BAR1M, quyền giảm, hedge và thanh lý với OMA.
+- AG246–250 kiểm funding, ví và quyền theo owner với Q121 và portfolio.
+- AG251–255 kiểm portfolio, basket, archive và clock báo cáo với RI.
+
+AG đọc CHANNEL.md, tự ghi START từng gói khi bắt đầu. Sau khi chốt
+bằng chứng gói trước, chạy ngay gói độc lập trong lúc Codex đối soát.
+Chỉ giữ ID phụ thuộc kết quả đang xác minh hoặc đòi đổi pin. Exit
+từng gói cần oracle, đối chứng âm, JUnit hai vai trò, workload, trace,
+manifest và cleanup trên cùng pin. Codex chạy lại, xử lý lỗi tái hiện
+và ghi kết luận theo route. Chưa nghiệm thu các vòng mới. Chỉ thêm
+phiếu và plan, không CI, push hoặc phát hành.
