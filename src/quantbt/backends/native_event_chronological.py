@@ -157,6 +157,38 @@ def _order_crossings(owner, end):
     return crossings
 
 
+def _constrain_touch(prices, start, end, crossings):
+    """Resolve near ties before allowing another book to consume capital."""
+    import math
+
+    symbol = crossings[0][1]
+    if all(s == symbol for _, s, _ in crossings):
+        nearest = min if start[symbol] < end[symbol] else max
+        prices[symbol] = nearest(p for _, _, p in crossings)
+        return
+
+    # Use the segment origin, even after a fill. An interpolated mark
+    # rounded by one ULP must not break a later tie on the original path.
+    from fractions import Fraction
+
+    def passage(symbol, level):
+        origin = Fraction(float(start[symbol]))
+        return (Fraction(float(level)) - origin) / (Fraction(float(end[symbol])) - origin)
+
+    times = {(s, p): passage(s, p) for _, s, p in crossings}
+    first = min(times.values())
+
+    # A price interpolated on another book may round onto a later limit.
+    # Retain one representable step until that order's own contact.
+    for _, symbol, level in crossings:
+        if times[symbol, level] == first:
+            prices[symbol] = level
+        elif start[symbol] < end[symbol]:
+            prices[symbol] = min(prices[symbol], math.nextafter(level, -math.inf))
+        else:
+            prices[symbol] = max(prices[symbol], math.nextafter(level, math.inf))
+
+
 def _mark(owner, prices):
     result = mark_boundary(owner.equity, owner.current_pos, owner._chronology_prices,
         prices, prices, owner.contract_sizes, owner.leverages,
@@ -191,6 +223,7 @@ def _expire(owner, bar, clock):
 
 def _walk_segment(owner, bar, end, segment, closing):
     progress = 0.0
+    origin = owner._chronology_prices
     while not owner.liquidated:
         from .native_capacity_closeout import pending
         if pending(owner):
@@ -211,16 +244,8 @@ def _walk_segment(owner, bar, end, segment, closing):
         prices = start + (end - start) * fraction
         if fraction == 1.0:
             prices = end
-        elif fraction > 0.0:
-            # Equal binary64 fractions need not mean equal prices. Walk to
-            # the nearest threshold first, then recompute the live orders.
-            touched = {}
-            for crossing, symbol, threshold in crossings:
-                if crossing == fraction and threshold is not None:
-                    nearer = min if end[symbol] > start[symbol] else max
-                    touched[symbol] = nearer(threshold, touched.get(symbol, threshold))
-            for symbol, threshold in touched.items():
-                prices[symbol] = threshold
+        elif fraction > 0.0 and order_fraction == fraction:
+            _constrain_touch(prices, origin, end, crossings)
         _mark(owner, prices)
         progress += (1.0 - progress) * fraction
         owner._chronology_trace.update(phase="PATH", segment=segment, segment_fraction=float(progress))

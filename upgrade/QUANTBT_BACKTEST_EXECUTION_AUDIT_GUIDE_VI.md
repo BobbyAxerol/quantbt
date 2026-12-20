@@ -8926,3 +8926,31 @@ Kho có 284 module. Đọc số cuối ở `accepted_per_wheel`.
 
 Tổng 3.526 ca mỗi vai trò gồm 295 AG, 210 Codex và 3.021 hồi quy.
 Không cộng lại hai lần cài, lượt lỗi hay bản đã thay thế.
+
+<a id="ag336-345"></a>
+### V4 và V5 khi nhiều mã dùng chung vốn
+
+- [Ca chạm](../tests/q12116/test_intermarket_price_priority.py)
+  so chính xác tỷ lệ quãng đường trên từng đoạn đồng bộ. Trên fbc3ea5,
+  64/192 ca hai mã sai qua tape và callback, cả hai backend. X mua
+  600 ở mức ngay trên 10, Y mua 700 ở 10. Khi Y đứng đầu hàng,
+  Y chiếm vốn dù X chạm trước. Tại Close 11, NAV xấp xỉ 1.700 thay
+  vì 1.600. Ca thứ hai có tỷ lệ khác nhau nhưng giá nội suy làm
+  limit ở 99,75 đủ điều kiện sớm. Đối chứng chạm đúng nửa đoạn giữ FIFO.
+- Bản sửa đầu đạt 160 ca Python rồi rớt khi thêm mã thứ ba. Mốc của
+  đoạn phải giữ nguyên qua lần khớp đầu, kể cả khi nội suy làm tròn
+  giá. So lại trên 64 hoán vị ba mã, lệnh mua và bán. Q121 giữ
+  matching và ledger, OMA kiểm vốn, RI đọc thứ tự fill. Xem
+  [hướng dẫn](../docs/ohlcv_execution.md#orders-on-different-symbols-sharing-capital).
+  Phân số trong báo cáo và clock thanh lý vẫn dùng binary64.
+- [Ca bổ sung](../tests/q12116/test_isolated_trailing_and_depth.py)
+  cố định lượng thoát khi đảo hai fill entry, cố định ví tại 115,
+  116 hoặc 117 khi chuyển một lot giữa hai mức. Ở 116, hai fill
+  IOC tốn 38 và 40 sau phần đã chi 38. Một fill hai lot ở mức
+  sau tốn 79, thiếu một đơn vị. Đối chiếu restore, cash và MM.
+- AG336–340 kiểm gap, alias OCO, BAR1M hồi giá, epoch của hai book
+  và tuổi depth. AG341–345 kiểm trailing, vay spot, IOC nhiều bậc,
+  phân chia thanh lý và revision quanh funding. Loại lượt fixture
+  trùng ID, bỏ sót tiền nhận khi vay, giả định sai về thứ tự phân
+  bổ và revision có hiệu lực sau khi đã khớp hết. Không tính các
+  lỗi fixture vào lỗi engine. Xác minh hash và workload từng lượt.

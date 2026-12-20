@@ -1292,4 +1292,26 @@ A touch exactly at Close follows funding. On V5 the resting order is
 matched before a new close cancellation. Check the fill phase and
 funding entitlement together. Replay affected studies with matching
 core and native builds. These rules do not infer a real tick sequence
-from OHLC or establish sub-fraction ordering across different symbols.
+from OHLC.
+
+### Orders on different symbols sharing capital
+
+V4/V5 model a synchronous segment across symbols. An eligible limit or
+trigger reaches its level when the segment has covered the corresponding
+fraction of its own price range. Compare distances from the original
+segment start. Recomputing from intermediate rounded marks can break a
+later tie. If the other symbol's interpolated mark rounds onto a level
+that has not yet been reached, that book stays one representable step
+short of contact. Orders at a true tie keep existing queue priority.
+
+For example, start X and Y at 100. X descends to 98 and Y to 99.5.
+A buy at the first representable value above 99 on X touches before a
+buy at 99.75 on Y. With capital for only one order, submitting Y first
+must not give Y the earlier fill. Set X's limit to exactly 99 and both
+touch halfway through the segment. See the [shared capital tests](../tests/q12116/test_intermarket_price_priority.py)
+for both directions, multiple fills and exact ties.
+
+Re-run affected studies with matching Python and native artifacts.
+Reported fractions and the maintenance crossing still use binary64.
+The comparison resolves discrete order contacts on the modeled path.
+It cannot infer how different markets actually moved within a bar.

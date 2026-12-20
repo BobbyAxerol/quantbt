@@ -5,6 +5,7 @@ use crate::chronology::{first_passage_fraction, mark_with_residual, risk_crossin
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
+mod passage;
 mod replacement;
 pub use capacity_closeout::{
     CAPACITY_CLOSEOUT_SCHEMA_V2, CapacityCloseoutOrderV2, CapacityCloseoutProgressV2,
@@ -1415,6 +1416,8 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
+        // Subsequent fills must not rebase the path on rounded intermediate marks.
+        let mut origin = None;
         let mut progress = 0.0;
         while !self.liquidated {
             if self.capacity_closeout_pending_v2() {
@@ -1438,29 +1441,19 @@ impl FullSession {
             let state = self.chronology.as_ref().expect("chronological owner");
             let mut prices = end.to_vec();
             if fraction < 1.0 {
-                // Different levels may have the same binary64 passage
-                // fraction. On a monotone segment the nearest level wins,
-                // regardless of insertion order. Prices are strictly positive.
-                prices.fill(0.0);
-                if fraction > 0.0 {
-                    for &(crossing, symbol, threshold) in &crossings {
-                        if crossing == fraction {
-                            let chosen = &mut prices[symbol];
-                            *chosen = if *chosen == 0.0 {
-                                threshold
-                            } else if end[symbol] > state.prices[symbol] {
-                                chosen.min(threshold)
-                            } else {
-                                chosen.max(threshold)
-                            };
-                        }
-                    }
-                }
                 for (i, price) in prices.iter_mut().enumerate() {
-                    if *price == 0.0 {
-                        let start = state.prices[i];
-                        *price = start + (end[i] - start) * fraction;
-                    }
+                    let start = state.prices[i];
+                    *price = start + (end[i] - start) * fraction;
+                }
+                if fraction > 0.0 && order == Some(fraction) {
+                    let anchor = if end.len() > 1 {
+                        origin
+                            .get_or_insert_with(|| state.prices.clone())
+                            .as_slice()
+                    } else {
+                        &state.prices
+                    };
+                    passage::constrain(&mut prices, anchor, end, &crossings);
                 }
             }
             self.chronological_mark(&prices)?;

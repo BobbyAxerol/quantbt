@@ -95527,3 +95527,18 @@ lặp AG339 để truy vết, giới hạn số mới tối đa 254. Thêm 86 đ
 24 ca trailing và 30 ca IOC. Chưa dùng kết quả này để nghiệm thu native
 sửa V4/V5. Đã thu hồi hai bản cài cũ, trống tăng 95.887.360 byte và
 1.930 inode. Giữ chứng cứ và gói cài. AG346–350 đã START. CI vẫn dừng.
+
+#### V4/V5 · tranh vốn giữa các mã, checkpoint triển khai
+
+[Guide, owner và ca chốt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag336-345)
+· [Biên nhận tạm](../.maturin/codex-intermarket-336/intermediate.json)
+· [Ca thực thi](../tests/q12116/test_intermarket_price_priority.py).
+Trạng thái PARTIAL. Nền fbc3ea5, cập nhật plan ở b352649, tiếp nhận
+AG ở 263f041. Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07
+d05872d đã nằm trong lineage, MAC bcf5a33 chênh tài liệu. Không đồng
+bộ runtime. Chỉ sửa walker đồng bộ V4/V5, không đổi risk clock,
+quyền reserve hay API. Dựng lại đúng 96/256 ca lỗi trên wheel nền.
+Python sau sửa 128/128, Rust tách bộ so sánh 2/2. Hai core wheel
+trùng byte. Native mới, workspace, Clippy và roster hai bản cài còn
+chờ slot primus-build. Chưa xác nhận parity backend hoặc đóng phase.
+Giữ scratch đang dùng theo inventory và dọn sau khi có kết quả.
