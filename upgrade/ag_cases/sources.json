@@ -1,0 +1,1874 @@
+[
+  {
+    "id": "AG79",
+    "file": "test_ag_r79_intrabar_bar1m_trailing_oco.py",
+    "source_sha256": "1f925324220f226caf783802f8276a0e84671ddee34464fc94579c4ee79406fa",
+    "sha256": "1f925324220f226caf783802f8276a0e84671ddee34464fc94579c4ee79406fa",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG80",
+    "file": "test_ag_r80_depth_tif_amend_competition.py",
+    "source_sha256": "c92bef22e390893309a5f060a93395bf20502ea6f7fd9fa64cce3194a63b895d",
+    "sha256": "c92bef22e390893309a5f060a93395bf20502ea6f7fd9fa64cce3194a63b895d",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG81",
+    "file": "test_ag_r81_same_ts_funding_stop_liq_cancel.py",
+    "source_sha256": "8933edfaf42a680cc3c07b0105f1131c0b68107d9f9210a03fd111be372dffa9",
+    "sha256": "8933edfaf42a680cc3c07b0105f1131c0b68107d9f9210a03fd111be372dffa9",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG82",
+    "file": "test_ag_r82_shared_hedge_transfer_fx_haircut_margin.py",
+    "source_sha256": "de57f4ce0500c0f2462dec5f9237749dcf563c48378028b931c3022e0d531712",
+    "sha256": "de57f4ce0500c0f2462dec5f9237749dcf563c48378028b931c3022e0d531712",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG83",
+    "file": "test_ag_r83_basket_atomic_triangle_chase.py",
+    "source_sha256": "23fa79959fdceeb91c2e72010fd5f04ae52f5c6f6ef4eb8cf38ce0dc64ed6c68",
+    "sha256": "23fa79959fdceeb91c2e72010fd5f04ae52f5c6f6ef4eb8cf38ce0dc64ed6c68",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG84",
+    "file": "test_ag_r84_pairwise_checkpoint_dup_ooo_settlement.py",
+    "source_sha256": "3224c0ac777587d5fe62eab987b8cf66d1ac70987e6e49a2db165f7eb589d693",
+    "sha256": "3224c0ac777587d5fe62eab987b8cf66d1ac70987e6e49a2db165f7eb589d693",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG85",
+    "file": "test_ag_r85_cross_endpoint_ri_apf_archive_reactive.py",
+    "source_sha256": "911e1c1aaa92b78f2233fbdc6e93e5580424bf6d6c4059af552c260c67c55d0c",
+    "sha256": "911e1c1aaa92b78f2233fbdc6e93e5580424bf6d6c4059af552c260c67c55d0c",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG86",
+    "file": "test_ag_r86_bar1m_modeled_path_cursor_contention.py",
+    "source_sha256": "3ebd8acecd4604b92a5b12d67622d9f4002452a0cd24a56732d02cbf502d6f16",
+    "sha256": "8cf5d167d9fa4c04cbcb4f01495d50684bf39073256624404752705e9bce36e8",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG87",
+    "file": "test_ag_r87_v4_v5_segment2_equity_residual_frontier.py",
+    "source_sha256": "3f8b3c5ef56cf9a233cd1efed184223dfa6079104e284dd56e484e21a88aa5e9",
+    "sha256": "3f8b3c5ef56cf9a233cd1efed184223dfa6079104e284dd56e484e21a88aa5e9",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG88",
+    "file": "test_ag_r88_recorded_hedge_position_fill_by_side_corrections.py",
+    "source_sha256": "fe68b4e242f78dbe98d3dc25635b02bfa3db323d3fecca953632d97b7645f230",
+    "sha256": "fe68b4e242f78dbe98d3dc25635b02bfa3db323d3fecca953632d97b7645f230",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG89",
+    "file": "test_ag_r89_three_account_cross_pool_maintenance.py",
+    "source_sha256": "9bc9a0ad403ef551f231cb236882d5b998431cc763a97f7bb7a1e23b27d5b854",
+    "sha256": "9bc9a0ad403ef551f231cb236882d5b998431cc763a97f7bb7a1e23b27d5b854",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG90",
+    "file": "test_ag_r90_alpha_portfolio_capital_fee_residual.py",
+    "source_sha256": "4cb14cf2161ba1716aabb83c203f0f256c34d156d8d069ee34b7fc15f8cdaf26",
+    "sha256": "4cb14cf2161ba1716aabb83c203f0f256c34d156d8d069ee34b7fc15f8cdaf26",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG91",
+    "file": "test_ag_r91_cold_archive_clean_process_integrity.py",
+    "source_sha256": "10abfa4e015b9b414c3bc293fa8345d5a7d8808ac032b8c66698bc4e752b2651",
+    "sha256": "10abfa4e015b9b414c3bc293fa8345d5a7d8808ac032b8c66698bc4e752b2651",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG92",
+    "file": "test_ag_r92_two_symbol_amend_reduce_fok_contention.py",
+    "source_sha256": "1d1dceb1f081be38ea8c05af21639d0785b1529682d1e0ca51700e506ed4c766",
+    "sha256": "1d1dceb1f081be38ea8c05af21639d0785b1529682d1e0ca51700e506ed4c766",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG93",
+    "file": "test_ag_r93_cross_endpoint_mutation_self_verification.py",
+    "source_sha256": "c1c06e18fbda02e13beb08f80c533378bfb97608f652b1b55440cbd93bf629ef",
+    "sha256": "c1c06e18fbda02e13beb08f80c533378bfb97608f652b1b55440cbd93bf629ef",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG94",
+    "file": "test_ag_r94_prepare_market_instruments_plan_context.py",
+    "source_sha256": "b7ab3a28b17eb1d7c8b6f81e0ed6d194a05c39631a55cd191dc16be4252e7ff7",
+    "sha256": "b7ab3a28b17eb1d7c8b6f81e0ed6d194a05c39631a55cd191dc16be4252e7ff7",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG95",
+    "file": "test_ag_r95_event_driven_chronological_native_strategy.py",
+    "source_sha256": "fe159854b33c76410508616c4c1d31d114e894a17d81bad3505de4ef11260f8f",
+    "sha256": "fe159854b33c76410508616c4c1d31d114e894a17d81bad3505de4ef11260f8f",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG96",
+    "file": "test_ag_r96_intrabar_bracket_all_routes_and_bar1m.py",
+    "source_sha256": "caab2d23bba28e02c642ebb4bb9ec8a1f11261b20f8de0cd961b33eb272c246b",
+    "sha256": "caab2d23bba28e02c642ebb4bb9ec8a1f11261b20f8de0cd961b33eb272c246b",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG97",
+    "file": "test_ag_r97_dca_grid_pct_equity_signal_notional.py",
+    "source_sha256": "c0bcb4665f42858272fb4c4ac01c4799c922847cd5b9721c183dbb3203e6d9ec",
+    "sha256": "c0bcb4665f42858272fb4c4ac01c4799c922847cd5b9721c183dbb3203e6d9ec",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG98",
+    "file": "test_ag_r98_portfolio_alpha_portfolio_basket_and_ag89_split.py",
+    "source_sha256": "f7d0e86b13436fa3ad146dfbeb83f201f2568ea6c339e8de4c046d1ef8feb2d5",
+    "sha256": "f7d0e86b13436fa3ad146dfbeb83f201f2568ea6c339e8de4c046d1ef8feb2d5",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG99",
+    "file": "test_ag_r99_arbitrage_options_and_support_matrices.py",
+    "source_sha256": "0efd87f45113fa1213ff61bbbec2bfcd8a62da4fcc201191e215dc620b2961cf",
+    "sha256": "0efd87f45113fa1213ff61bbbec2bfcd8a62da4fcc201191e215dc620b2961cf",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG100",
+    "file": "test_ag_r100_nautilus_validation_brackets_dca_diagnostic.py",
+    "source_sha256": "96b92fb43236faf1b9164e08c1978e85347b9c5c44f76f270b8b22406679c07b",
+    "sha256": "96b92fb43236faf1b9164e08c1978e85347b9c5c44f76f270b8b22406679c07b",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG101",
+    "file": "test_ag_r101_fill_replay_fills_orders_exports_reports.py",
+    "source_sha256": "6bdba261fc8fae0c162e919bff30c4d72311f767bbc1978642345c7685cfb92e",
+    "sha256": "6bdba261fc8fae0c162e919bff30c4d72311f767bbc1978642345c7685cfb92e",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG102",
+    "file": "test_ag_r102_wfo_train_test_reactive_research_audit_report.py",
+    "source_sha256": "5c13dc84ac9e8e078f068abc52d9bce7b65decb0625a3df33f02ccdeaf729983",
+    "sha256": "5c13dc84ac9e8e078f068abc52d9bce7b65decb0625a3df33f02ccdeaf729983",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG103",
+    "file": "test_ag_r103_metrics_full_report_plots_tearsheet.py",
+    "source_sha256": "514c1572e542624d24f5d6dc752c59174be93f158b27f026c87bc4945c004249",
+    "sha256": "514c1572e542624d24f5d6dc752c59174be93f158b27f026c87bc4945c004249",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG104",
+    "file": "test_ag_r104_intrabar_double_reversal_clock_separation.py",
+    "source_sha256": "df25929c001ce7ae42e99576c8450e9fcfc7c504ed26588bb9b969bcef3322aa",
+    "sha256": "df25929c001ce7ae42e99576c8450e9fcfc7c504ed26588bb9b969bcef3322aa",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG105",
+    "file": "test_ag_r105_liquidity_two_owners_tif_partial_tick.py",
+    "source_sha256": "84303be10a2f919c2d3137cf48bcd0bf5876555ecbc1546a8158c58e54de6c0e",
+    "sha256": "84303be10a2f919c2d3137cf48bcd0bf5876555ecbc1546a8158c58e54de6c0e",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG106",
+    "file": "test_ag_r106_transfer_reserve_replay_modes_spot_hold.py",
+    "source_sha256": "0b856f141eda9eccc45cfa3525524169104106952516b923117c1b35fa7b1b77",
+    "sha256": "0b856f141eda9eccc45cfa3525524169104106952516b923117c1b35fa7b1b77",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG107",
+    "file": "test_ag_r107_hedge_liquidation_latency0_depth_restore.py",
+    "source_sha256": "5c456838da63fb1da0f545c3021228a0aa10f9425634ec8763e48e611885c2a7",
+    "sha256": "5c456838da63fb1da0f545c3021228a0aa10f9425634ec8763e48e611885c2a7",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG108",
+    "file": "test_ag_r108_funding_late_data_cause_revision_clock.py",
+    "source_sha256": "30e81928f801c024704248352d9a4995d6a72978ba01954e4487eedc54b0d313",
+    "sha256": "30e81928f801c024704248352d9a4995d6a72978ba01954e4487eedc54b0d313",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG109",
+    "file": "test_ag_r109_multi_alpha_gross_cap_id_split_withdrawal.py",
+    "source_sha256": "599b5d9a92cc00c742d93b402edcc2cb125b260f61598321e6c614eb6f6d9154",
+    "sha256": "599b5d9a92cc00c742d93b402edcc2cb125b260f61598321e6c614eb6f6d9154",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG110",
+    "file": "test_ag_r110_margin_quantum_products_expiry_basket_batch.py",
+    "source_sha256": "94dcde0224fc924724c1045a14626a9b94527481231d8fa0a1d9d5797ed4d437",
+    "sha256": "94dcde0224fc924724c1045a14626a9b94527481231d8fa0a1d9d5797ed4d437",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG111",
+    "file": "test_ag_r111_archive_wfo_report_consolidation.py",
+    "source_sha256": "a0dffc65a2101559134da30b655846e91983782503da696ce002bc6046b93e69",
+    "sha256": "a0dffc65a2101559134da30b655846e91983782503da696ce002bc6046b93e69",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG112",
+    "file": "test_ag_r112_hedge_long_short_donor_shift_fok_ioc.py",
+    "source_sha256": "60420d1ac47d346ca65ee9a105330e15e467adbb922b87232aeeaa931b1dc4e6",
+    "sha256": "60420d1ac47d346ca65ee9a105330e15e467adbb922b87232aeeaa931b1dc4e6",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG113",
+    "file": "test_ag_r113_orderbook_levels_minfee_rebate_ckpt_priority.py",
+    "source_sha256": "426e79c5f8ab46939fb304fd061b4d543bdbec0e1a9caded023f14baa29b3fd6",
+    "sha256": "426e79c5f8ab46939fb304fd061b4d543bdbec0e1a9caded023f14baa29b3fd6",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG114",
+    "file": "test_ag_r114_intrabar_two_paths_stop_limit_gap_trailing.py",
+    "source_sha256": "0c9047acda88d8fbb967e92a29abbcf91f1abc809a9d04debc726c64e617bd3d",
+    "sha256": "0c9047acda88d8fbb967e92a29abbcf91f1abc809a9d04debc726c64e617bd3d",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG115",
+    "file": "test_ag_r115_dca_grid_revise_stale_gtd_gt2p53_retired.py",
+    "source_sha256": "477a56a3f7cd2287f6e1a401edcff5daa9b4a5fc7c4f5275715b05a5a470049c",
+    "sha256": "477a56a3f7cd2287f6e1a401edcff5daa9b4a5fc7c4f5275715b05a5a470049c",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG116",
+    "file": "test_ag_r116_three_alpha_simultaneous_fee_subset_basket.py",
+    "source_sha256": "c1265f5087ffa484f4771af3dbb357e0f6137cac031b5c265cf2a95aa8facef0",
+    "sha256": "c1265f5087ffa484f4771af3dbb357e0f6137cac031b5c265cf2a95aa8facef0",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG117",
+    "file": "test_ag_r117_arbitrage_options_last_leg_multiplier_expiry.py",
+    "source_sha256": "d3e3f857ca44792a10e7149f81e9e95e1dd101df4e2d07dd5046f09b68a62a39",
+    "sha256": "d3e3f857ca44792a10e7149f81e9e95e1dd101df4e2d07dd5046f09b68a62a39",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG118",
+    "file": "test_ag_r118_fill_replay_capital_rebate_correction_withdrawal.py",
+    "source_sha256": "dd71133f6658f9f4a98a6feafecdf72f7d553df7b46e5a35348983096715cf2e",
+    "sha256": "dd71133f6658f9f4a98a6feafecdf72f7d553df7b46e5a35348983096715cf2e",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG119",
+    "file": "test_ag_r119_nautilus_parity_fok_ioc_queue_stop_gap.py",
+    "source_sha256": "e6d5917df64b14740367371bec9570601194e9dd89232df3c0f96b82b64821a6",
+    "sha256": "e6d5917df64b14740367371bec9570601194e9dd89232df3c0f96b82b64821a6",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG120",
+    "file": "test_ag_r120_wfo_reactive_two_fold_schedule_reset_cutoff.py",
+    "source_sha256": "039d110f73c97f33aba08f102b26dd71cfa40b3afe7e1674d722fb9d399f84d9",
+    "sha256": "039d110f73c97f33aba08f102b26dd71cfa40b3afe7e1674d722fb9d399f84d9",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG121",
+    "file": "test_ag_r121_apf_ri_cold_report_archive_coverage_closure.py",
+    "source_sha256": "fb6454b5d942583bd9c7d98860d9254cb654c7c8f7cdaaa2d82544a57cd04dd1",
+    "sha256": "fb6454b5d942583bd9c7d98860d9254cb654c7c8f7cdaaa2d82544a57cd04dd1",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG122",
+    "file": "test_ag_r122_hedge_liquidation_multistep_lot_minfee_restore.py",
+    "source_sha256": "a09b218d67dd873c5f1b3f4311e5496d9d9c20f827bc82e536d238fdc1fb90f1",
+    "sha256": "a09b218d67dd873c5f1b3f4311e5496d9d9c20f827bc82e536d238fdc1fb90f1",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG123",
+    "file": "test_ag_r123_three_orders_same_depth_generation_order_id.py",
+    "source_sha256": "60d46c0939ecc84584f346f05187298968dc178211efa1f114bea1d4bccbfa43",
+    "sha256": "60d46c0939ecc84584f346f05187298968dc178211efa1f114bea1d4bccbfa43",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG124",
+    "file": "test_ag_r124_grid_dynamic_revise_partial_gtd_gt2p53.py",
+    "source_sha256": "b8bc41fda5b6a1f38882e58908c652fa32d28715a62052fddca0a1262903acce",
+    "sha256": "b8bc41fda5b6a1f38882e58908c652fa32d28715a62052fddca0a1262903acce",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG125",
+    "file": "test_ag_r125_atomic_package_rollback_shared_depth_control.py",
+    "source_sha256": "a2d3bf89a7fe835edcdd60a12379b6c454420bbffaaa3a8b3c839b1534d55a3a",
+    "sha256": "a2d3bf89a7fe835edcdd60a12379b6c454420bbffaaa3a8b3c839b1534d55a3a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG126",
+    "file": "test_ag_r126_premium_call_hedge_settlement_clocks_nav.py",
+    "source_sha256": "ebc09943afd3bd6b03f872f45ce198475dfd0497928ca48d6e307dd061b580c0",
+    "sha256": "ebc09943afd3bd6b03f872f45ce198475dfd0497928ca48d6e307dd061b580c0",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG127",
+    "file": "test_ag_r127_public_alpha_portfolio_three_alphas_restore.py",
+    "source_sha256": "057c7b31f9ad27c4139fd0971fb0642c30fa0a98b9aaad37dd48b22314c65679",
+    "sha256": "057c7b31f9ad27c4139fd0971fb0642c30fa0a98b9aaad37dd48b22314c65679",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG128",
+    "file": "test_ag_r128_intrabar_v4_v5_bar1m_double_reversal_amend.py",
+    "source_sha256": "8cbc1dd87901d186eee6bafc9378d3d8c40ff53775f575b63cea326909b5e9af",
+    "sha256": "8cbc1dd87901d186eee6bafc9378d3d8c40ff53775f575b63cea326909b5e9af",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG129",
+    "file": "test_ag_r129_public_wfo_endpoint_cold_report_apf_ri.py",
+    "source_sha256": "dcbfc2de202354ec6af8e04bca2d96b6daecf195c6262d006fd6b4972976a5ce",
+    "sha256": "dcbfc2de202354ec6af8e04bca2d96b6daecf195c6262d006fd6b4972976a5ce",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG130",
+    "file": "test_ag_r130_funding_correction_reversal_same_tick_apf.py",
+    "source_sha256": "e1a3b4e9acb4fa967c48df242aee827826b75ea3a2038d582fc69adcb12c8800",
+    "sha256": "e1a3b4e9acb4fa967c48df242aee827826b75ea3a2038d582fc69adcb12c8800",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG131",
+    "file": "test_ag_r131_multi_alpha_odd_balance_capital_reserve_rebate.py",
+    "source_sha256": "4ed75fc429e0284947d27a750419dd379dd6a5f37591cc70ab3db487260f428e",
+    "sha256": "4ed75fc429e0284947d27a750419dd379dd6a5f37591cc70ab3db487260f428e",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG132",
+    "file": "test_ag_r132_intrabar_1min_short_missing_minute_trailing_gap.py",
+    "source_sha256": "28d15e4274591a9ecdd603ddd525e7f40d366634ab3ecef9d070379b7d036612",
+    "sha256": "28d15e4274591a9ecdd603ddd525e7f40d366634ab3ecef9d070379b7d036612",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG133",
+    "file": "test_ag_r133_gtc_amend_postonly_fok_ioc_cold_archive_nautilus.py",
+    "source_sha256": "6d57f709819be200b83f08ae271f142a2445149f4b516e4bd26b9a7c6734f531",
+    "sha256": "6d57f709819be200b83f08ae271f142a2445149f4b516e4bd26b9a7c6734f531",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG134",
+    "file": "test_ag_r134_v4_v5_stop_limit_gap_long_short_cancel.py",
+    "source_sha256": "e5ce7815e16c810aaa72cd6f692ea71eb4b493911164ad32a98d1827087021a2",
+    "sha256": "e5ce7815e16c810aaa72cd6f692ea71eb4b493911164ad32a98d1827087021a2",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG135",
+    "file": "test_ag_r135_bar1m_native_feedback_modes_late_reconnect.py",
+    "source_sha256": "b3cfca0aa895a5c8c8e9654d5b514dd1485cba6bb585281d2c9ae1c5bfe49551",
+    "sha256": "b3cfca0aa895a5c8c8e9654d5b514dd1485cba6bb585281d2c9ae1c5bfe49551",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG136",
+    "file": "test_ag_r136_oco_same_name_owners_replace_reject_depth.py",
+    "source_sha256": "a221836572e837e3d053da93cc069317413a0fd6fd672a9471f590ac56148db3",
+    "sha256": "a221836572e837e3d053da93cc069317413a0fd6fd672a9471f590ac56148db3",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG137",
+    "file": "test_ag_r137_queue_priority_epoch_snapshot_rebate_ahead.py",
+    "source_sha256": "d93eecf8bc631045b326e1497ceaa57e5dcf9ad3599fa29ac23e20aa68861ba7",
+    "sha256": "d93eecf8bc631045b326e1497ceaa57e5dcf9ad3599fa29ac23e20aa68861ba7",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG138",
+    "file": "test_ag_r138_hedge_maintenance_1minor_active_close_mm_sides.py",
+    "source_sha256": "fe6b22fd79851cbff87cc4bc083a9607b7aaaabccdc07078c8c35ee5e6d7a35a",
+    "sha256": "fe6b22fd79851cbff87cc4bc083a9607b7aaaabccdc07078c8c35ee5e6d7a35a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG139",
+    "file": "test_ag_r139_alpha_portfolio_working_orders_recall_reserve.py",
+    "source_sha256": "4f7fa33d2f18791c923cff14a12ddc3abbfeb5d2b21fa81bf531779b555d8245",
+    "sha256": "4f7fa33d2f18791c923cff14a12ddc3abbfeb5d2b21fa81bf531779b555d8245",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG140",
+    "file": "test_ag_r140_real_nautilus_trader_quote_parity_gap_postonly_ioc.py",
+    "source_sha256": "2e51e8f8f46388f628078b831db33594134e609c3a22d8242ea6038cf34538df",
+    "sha256": "2e51e8f8f46388f628078b831db33594134e609c3a22d8242ea6038cf34538df",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG141",
+    "file": "test_ag_r141_ri_apf_post_correction_restore_cold_archive.py",
+    "source_sha256": "affc366f0122b8ce30864a23d409686ec753560edcda75008c8df07ffc409429",
+    "sha256": "affc366f0122b8ce30864a23d409686ec753560edcda75008c8df07ffc409429",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG142",
+    "file": "test_ag_r142_bar1m_partial_entry_bracket_amend_touch_restore.py",
+    "source_sha256": "6fcddb0f01db856c1486c3657b57c3bb09310e039417d48978614018a8606561",
+    "sha256": "6fcddb0f01db856c1486c3657b57c3bb09310e039417d48978614018a8606561",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG143",
+    "file": "test_ag_r143_v4_v5_two_strategy_owners_oco_replace_cancel_partial.py",
+    "source_sha256": "5c5aff3df3217643151a5b415afa637a57ce5e0b03600ef90cbe695aefa72d5b",
+    "sha256": "5c5aff3df3217643151a5b415afa637a57ce5e0b03600ef90cbe695aefa72d5b",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG144",
+    "file": "test_ag_r144_native_correction_receipt_to_apf_and_ri_boundary.py",
+    "source_sha256": "4983a686a050b6c22ec2c5d38eb2dfe11b3f0e827f7cf9c6dfab68ca81d19a7a",
+    "sha256": "4983a686a050b6c22ec2c5d38eb2dfe11b3f0e827f7cf9c6dfab68ca81d19a7a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG145",
+    "file": "test_ag_r145_v5_valid_direct_prepared_trailing_gap_wick_1ns.py",
+    "source_sha256": "66bf8c65bb6eac94295f88a351d58ae4d0bee7dc9dd9616b42057ea867740606",
+    "sha256": "66bf8c65bb6eac94295f88a351d58ae4d0bee7dc9dd9616b42057ea867740606",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG146",
+    "file": "test_ag_r146_shared_account_fx_delayed_collateral_reserve_recall.py",
+    "source_sha256": "e4310d4076a54876257478c32bf0c5b77ff032d57ad470a20a18ce16a0216b26",
+    "sha256": "e4310d4076a54876257478c32bf0c5b77ff032d57ad470a20a18ce16a0216b26",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG147",
+    "file": "test_ag_r147_real_nautilus_stop_limit_postonly_spread_partial.py",
+    "source_sha256": "7fc478a9b03f66781565f4e94cea6abe16b4fba5b9db299e90a8d95f1e983cac",
+    "sha256": "7fc478a9b03f66781565f4e94cea6abe16b4fba5b9db299e90a8d95f1e983cac",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG148",
+    "file": "test_ag_r148_gtd_gap_partial_stoplimit_oco_v4_v5.py",
+    "source_sha256": "b1d65d17a70345008fcc5c02ab1fa753762e147bd58796daffa820b4f0aff59f",
+    "sha256": "b1d65d17a70345008fcc5c02ab1fa753762e147bd58796daffa820b4f0aff59f",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG149",
+    "file": "test_ag_r149_bar1m_multislice_parent_vwap_bracket_checkpoint.py",
+    "source_sha256": "a498ee958f6d6071229665d99ecbc00133e1a33030f5b4c244ef2a18225425ce",
+    "sha256": "a498ee958f6d6071229665d99ecbc00133e1a33030f5b4c244ef2a18225425ce",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG150",
+    "file": "test_ag_r150_depth_tick_lot_change_offgrid_dup_snapshot.py",
+    "source_sha256": "720376aef54fbef1c75f539f6cce8921007cba8cecacc454f3e191775394ab0c",
+    "sha256": "720376aef54fbef1c75f539f6cce8921007cba8cecacc454f3e191775394ab0c",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG151",
+    "file": "test_ag_r151_atomic_3leg_multiquantum_1unit_fee_shortfall_rollback.py",
+    "source_sha256": "80ff987e03787ace1d1666ec18b496e4cefee6af49c82ef96a2931e348d222f1",
+    "sha256": "80ff987e03787ace1d1666ec18b496e4cefee6af49c82ef96a2931e348d222f1",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG152",
+    "file": "test_ag_r152_shared_capital_partial_exit_rebate_late_fee.py",
+    "source_sha256": "517f1df8fd19db6f70755cf4107f2f35b63b04ebcfa0092dabb6cc6d698cee79",
+    "sha256": "517f1df8fd19db6f70755cf4107f2f35b63b04ebcfa0092dabb6cc6d698cee79",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG153",
+    "file": "test_ag_r153_stream_interrupt_two_revisions_flat_reopen_archive.py",
+    "source_sha256": "f8b14fcf50e70e9037ca51214503404f2c672e30d6317fa1d377f4f962619c2f",
+    "sha256": "f8b14fcf50e70e9037ca51214503404f2c672e30d6317fa1d377f4f962619c2f",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG154",
+    "file": "test_ag_r154_v4_v5_multiasset_stop_market_gap_contention_order.py",
+    "source_sha256": "5b00819ed64df9fe0afd19005a69bc8f9ce74aefb93671214b1bd965719b31a9",
+    "sha256": "5b00819ed64df9fe0afd19005a69bc8f9ce74aefb93671214b1bd965719b31a9",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG155",
+    "file": "test_ag_r155_bar1m_partial_entry_odd_lot_rounding_vwap_reconnect.py",
+    "source_sha256": "20ff14d1fa470ed9417181cd209a9495cf5eeeba3cd56dd681d4e5ad39030ac1",
+    "sha256": "20ff14d1fa470ed9417181cd209a9495cf5eeeba3cd56dd681d4e5ad39030ac1",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG156",
+    "file": "test_ag_r156_funding_reversal_boundary_1fill_vs_2fill_split_ckpt.py",
+    "source_sha256": "ef5d2b97be0aa4800ae8526c2af7ae3f4087359562bbbdfaf42853c6df0223cb",
+    "sha256": "ef5d2b97be0aa4800ae8526c2af7ae3f4087359562bbbdfaf42853c6df0223cb",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG157",
+    "file": "test_ag_r157_alpha_portfolio_bar_mark_timeline_future_ohlc_fx_cutoff.py",
+    "source_sha256": "da41e7b2f95ca2bf7351cb637f227a25bb9042b430baacad8af9c41cb82143df",
+    "sha256": "da41e7b2f95ca2bf7351cb637f227a25bb9042b430baacad8af9c41cb82143df",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG158",
+    "file": "test_ag_r158_public_report_archive_drawdown_peak_missing_mark.py",
+    "source_sha256": "fae7f62d3cbac2c1405b0163fc5cb03d42f26c0f26c8e9a2a1e6bb6d9ff30e72",
+    "sha256": "fae7f62d3cbac2c1405b0163fc5cb03d42f26c0f26c8e9a2a1e6bb6d9ff30e72",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG159",
+    "file": "test_ag_r159_nautilus_quantbt_same_price_two_buys_cancel_depth.py",
+    "source_sha256": "475e40285a57b914cfaff18d82d24fdbf6bb9b53cb6121adca258d22c0a1f55a",
+    "sha256": "475e40285a57b914cfaff18d82d24fdbf6bb9b53cb6121adca258d22c0a1f55a",
+    "witness": "intake-154-159.json",
+    "witness_sha256": "582637c0bffb434c5efb7e45dd03597fc16b960022081e374adac0c28761035d"
+  },
+  {
+    "id": "AG160",
+    "file": "test_ag_r160_v4_v5_stoplimit_gap_premature_tp_attached_vs_detached.py",
+    "source_sha256": "dcc90b7ab64b482a58e432522ac1d772976c645ec6734bbf9733d110d33cc439",
+    "sha256": "dcc90b7ab64b482a58e432522ac1d772976c645ec6734bbf9733d110d33cc439",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG161",
+    "file": "test_ag_r161_bar1m_partial_amend_cancel_gap_boundary_warm_cold.py",
+    "source_sha256": "ca83076d9cc8b596b850c932593237e83d0b91e77237085a2782976c8100a4d6",
+    "sha256": "ca83076d9cc8b596b850c932593237e83d0b91e77237085a2782976c8100a4d6",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG162",
+    "file": "test_ag_r162_native_two_symbols_fok_third_fee_ccy_ioc_depth.py",
+    "source_sha256": "0aa174d57df502c8715aa00c7c9b53acb1f110a064f7dd09c8bd024db8a1a317",
+    "sha256": "0aa174d57df502c8715aa00c7c9b53acb1f110a064f7dd09c8bd024db8a1a317",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG163",
+    "file": "test_ag_r163_late_funding_correction_reversal_close_reopen_archive.py",
+    "source_sha256": "0f911b6531c77c48c65006cf62be46a961f7ec7e4bae03c48ceab2c6e4ff5907",
+    "sha256": "0f911b6531c77c48c65006cf62be46a961f7ec7e4bae03c48ceab2c6e4ff5907",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG164",
+    "file": "test_ag_r164_two_alphas_mark_only_vs_opportunity_fx_stale_refresh.py",
+    "source_sha256": "a28cbb2fbec4bcba5cdeb8d11451812e93fc7ca686adbc90d905eff0fcf3fa1a",
+    "sha256": "a28cbb2fbec4bcba5cdeb8d11451812e93fc7ca686adbc90d905eff0fcf3fa1a",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG165",
+    "file": "test_ag_r165_nautilus_quantbt_trailing_stop_out_of_phase_quotes.py",
+    "source_sha256": "9cb4e025b186781aba2010dab5cda2bfe32ec62429238dc8b7b7a69f88bafe8a",
+    "sha256": "a131d0c3f6c6eb23dbdd76ab985074625f08f46e614a1911f5bed1567064be18",
+    "witness": "intake-160-165.json",
+    "witness_sha256": "933803a10184e3bf5cfb2e2e2f9bc2346f49657ae55aeb878fa2a69ffd687196"
+  },
+  {
+    "id": "AG166",
+    "file": "test_ag_r166_v4_v5_oco_limit_stop_gap_capacity_sweep.py",
+    "source_sha256": "fb2e2151bc6756e0d2300662d5d90639ad48110391eee72278bb883764ef9b47",
+    "sha256": "fb2e2151bc6756e0d2300662d5d90639ad48110391eee72278bb883764ef9b47",
+    "witness": "intake-166-170.json",
+    "witness_sha256": "1a254e9ac5ce3b6ebfc84bd7d5f3c19eb23ce74774c7c76e8993edd7459ac762"
+  },
+  {
+    "id": "AG167",
+    "file": "test_ag_r167_bar1m_short_trailing_guard_and_native_flat_gap_restore.py",
+    "source_sha256": "426432366fd24f960a62fb8612b1c108ba8962829f0c4801cbc13111192b9251",
+    "sha256": "426432366fd24f960a62fb8612b1c108ba8962829f0c4801cbc13111192b9251",
+    "witness": "intake-166-170.json",
+    "witness_sha256": "1a254e9ac5ce3b6ebfc84bd7d5f3c19eb23ce74774c7c76e8993edd7459ac762"
+  },
+  {
+    "id": "AG167b",
+    "file": "test_ag_r167b_bar1m_trailing_guard_and_untriggered_nav.py",
+    "source_sha256": "6fa00cea5b6109707f2b2c61a8632ce2ce0d6b9ea2d9d10fe53ecc7be01fc739",
+    "sha256": "6fa00cea5b6109707f2b2c61a8632ce2ce0d6b9ea2d9d10fe53ecc7be01fc739",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG168",
+    "file": "test_ag_r168_depth_partial_displayed_reduce_ioc_two_level_sweep.py",
+    "source_sha256": "a6dc1ad98e2f604245dde6345b66df629fccb66db2250c7f0bfe975c0527a574",
+    "sha256": "a6dc1ad98e2f604245dde6345b66df629fccb66db2250c7f0bfe975c0527a574",
+    "witness": "intake-166-170.json",
+    "witness_sha256": "1a254e9ac5ce3b6ebfc84bd7d5f3c19eb23ce74774c7c76e8993edd7459ac762"
+  },
+  {
+    "id": "AG169",
+    "file": "test_ag_r169_chronological_multi_reduce_only_reversal_priority_fees.py",
+    "source_sha256": "8b1a36c52cc900820e91fad66f8d8f20e9856588f36bc2bce10db7482fb2583a",
+    "sha256": "8b1a36c52cc900820e91fad66f8d8f20e9856588f36bc2bce10db7482fb2583a",
+    "witness": "intake-166-170.json",
+    "witness_sha256": "1a254e9ac5ce3b6ebfc84bd7d5f3c19eb23ce74774c7c76e8993edd7459ac762"
+  },
+  {
+    "id": "AG169b",
+    "file": "test_ag_r169b_two_owners_reduce_only_reject_or_limit.py",
+    "source_sha256": "c219f815390d1dc7e2306eba306d3df21ae5ae20ca979b02c956b179af973b22",
+    "sha256": "c219f815390d1dc7e2306eba306d3df21ae5ae20ca979b02c956b179af973b22",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG170",
+    "file": "test_ag_r170_mark_vs_last_wide_spread_funding_stale_reconnect.py",
+    "source_sha256": "4ae5a11c572736bc0809fd88ce12366f77a3e240480f286cc5175801efd9b5eb",
+    "sha256": "4ae5a11c572736bc0809fd88ce12366f77a3e240480f286cc5175801efd9b5eb",
+    "witness": "intake-166-170.json",
+    "witness_sha256": "1a254e9ac5ce3b6ebfc84bd7d5f3c19eb23ce74774c7c76e8993edd7459ac762"
+  },
+  {
+    "id": "AG170b",
+    "file": "test_ag_r170b_mark_vs_last_trigger_wide_spread_guard.py",
+    "source_sha256": "805c07e2ab9242a56ade7d2c2573af550e9d6a693234e1135aa97cdafcf38cea",
+    "sha256": "805c07e2ab9242a56ade7d2c2573af550e9d6a693234e1135aa97cdafcf38cea",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG171",
+    "file": "test_ag_r171_multiplier_partial_close_maintenance_1lot_boundary.py",
+    "source_sha256": "8ad73bbdef640e5d6aef9f927b5046a2ea316044fcbd906ea4d7a26b50270564",
+    "sha256": "8ad73bbdef640e5d6aef9f927b5046a2ea316044fcbd906ea4d7a26b50270564",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG171b",
+    "file": "test_ag_r171b_multiplier_im_mm_shortfall_oracle.py",
+    "source_sha256": "1b3242811207d0c3e04fd8a5dd0c0093d440d83fcdb6a6283ee093ef6fa156b1",
+    "sha256": "1b3242811207d0c3e04fd8a5dd0c0093d440d83fcdb6a6283ee093ef6fa156b1",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG172",
+    "file": "test_ag_r172_hedge_long_short_rebate_avoids_liquidation_cold.py",
+    "source_sha256": "caedeb6c3ff4a9b1fdb31956bd150eede68ac26053e7e9bad6c9483de2bcb93f",
+    "sha256": "caedeb6c3ff4a9b1fdb31956bd150eede68ac26053e7e9bad6c9483de2bcb93f",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG172b",
+    "file": "test_ag_r172b_hedge_rebate_flips_maintenance_decision.py",
+    "source_sha256": "e14728372fe09d9bc589aa0fc9c2499f39234670d9d40aa8222c0d006305676f",
+    "sha256": "e14728372fe09d9bc589aa0fc9c2499f39234670d9d40aa8222c0d006305676f",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG173",
+    "file": "test_ag_r173_cross_pool_two_mandates_fx_stale_between_iocs.py",
+    "source_sha256": "115ef6d07f6690e3e41552e0f4c7906319baaeae8eba0f9ec60b902cacb220b9",
+    "sha256": "115ef6d07f6690e3e41552e0f4c7906319baaeae8eba0f9ec60b902cacb220b9",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG173b",
+    "file": "test_ag_r173b_pool_fx_reassessment_two_iocs.py",
+    "source_sha256": "86e61db31b7b0ca2b80c23cf67070b236271add7d8cf22c69de988abfb343a44",
+    "sha256": "86e61db31b7b0ca2b80c23cf67070b236271add7d8cf22c69de988abfb343a44",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG174",
+    "file": "test_ag_r174_spot_borrow_rollover_partial_repay_late_credit.py",
+    "source_sha256": "3d47ee14d58f2f93f441597a380ac0c3384f71156b11907e3141f3ad6d6bd342",
+    "sha256": "3d47ee14d58f2f93f441597a380ac0c3384f71156b11907e3141f3ad6d6bd342",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG174b",
+    "file": "test_ag_r174b_spot_accrue_interest_late_credit_replay.py",
+    "source_sha256": "3d53be14782a1c9da6f8c3a73f1eed6349924575f6d0905e18d6539697073c4c",
+    "sha256": "3d53be14782a1c9da6f8c3a73f1eed6349924575f6d0905e18d6539697073c4c",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG175",
+    "file": "test_ag_r175_futures_expiry_gtc_funding_ordering_no_double_close.py",
+    "source_sha256": "2889b7b49b2b9271ea78965fbadbb4c329d251cf608a0882ef04b2aba3ba029c",
+    "sha256": "2889b7b49b2b9271ea78965fbadbb4c329d251cf608a0882ef04b2aba3ba029c",
+    "witness": "intake-171-175.json",
+    "witness_sha256": "5538aa12935186466a60c542b711059cab8ea34d90d1d1e0d28f38f8db1bd660"
+  },
+  {
+    "id": "AG175b",
+    "file": "test_ag_r175b_expiry_gtc_funding_new_variant.py",
+    "source_sha256": "68b367f7f9076eb5f88c27d6bdddd192b03c07c032ed864cb1e2a22433c28de9",
+    "sha256": "68b367f7f9076eb5f88c27d6bdddd192b03c07c032ed864cb1e2a22433c28de9",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG176",
+    "file": "test_ag_r176_basket_3sym_cash_contention_reorder_empty_row.py",
+    "source_sha256": "949437f5e76e2512e23fd5cc8bed95fa033adddd02a27e9e8c88720583b9696b",
+    "sha256": "949437f5e76e2512e23fd5cc8bed95fa033adddd02a27e9e8c88720583b9696b",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG176b",
+    "file": "test_ag_r176b_basket_missing_bar_nan_guard.py",
+    "source_sha256": "dca83bcf3f41a8b0ee5d82f7ce3341ee58801e9c05d53511cde6d6e04116dd40",
+    "sha256": "dca83bcf3f41a8b0ee5d82f7ce3341ee58801e9c05d53511cde6d6e04116dd40",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG177",
+    "file": "test_ag_r177_atomic_triangle_middle_rebate_1quantum_rollback_retry.py",
+    "source_sha256": "14c06bb1d38b099a97b809a1e63c026ddcf47cc53d80e657b933d98a96ce8e7e",
+    "sha256": "14c06bb1d38b099a97b809a1e63c026ddcf47cc53d80e657b933d98a96ce8e7e",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG177b",
+    "file": "test_ag_r177b_atomic_triangle_net_rebate_wallet_check.py",
+    "source_sha256": "9837a4603bce9472c30db9642006b18bee65808d57aebf1782764ea57d2a257a",
+    "sha256": "9837a4603bce9472c30db9642006b18bee65808d57aebf1782764ea57d2a257a",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG178",
+    "file": "test_ag_r178_options_intrinsic_zero_vol_clock_stale_guard.py",
+    "source_sha256": "f6ccb442ec3edf6da959f7cbd1d59551967473902cae5079f6473273faea07d6",
+    "sha256": "f6ccb442ec3edf6da959f7cbd1d59551967473902cae5079f6473273faea07d6",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG178b",
+    "file": "test_ag_r178b_options_crossing_strike_call_put_and_vol_limit.py",
+    "source_sha256": "3c19f36396724e91a1e963d788306f23647c667721b8c309a7883b35b0005790",
+    "sha256": "3c19f36396724e91a1e963d788306f23647c667721b8c309a7883b35b0005790",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG179",
+    "file": "test_ag_r179_two_alphas_recall_during_amend_smaller_reserve_release.py",
+    "source_sha256": "0c629f5d8091087955275763b9ed5e0435697f9be768241d88a495f671f94ca1",
+    "sha256": "0c629f5d8091087955275763b9ed5e0435697f9be768241d88a495f671f94ca1",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG179b",
+    "file": "test_ag_r179b_two_alphas_actual_amend_smaller_and_recall.py",
+    "source_sha256": "10d9f9ba9a1dc4e72ae6049c2a62a8f6751d527b8b0db7dcae088c23978d7f22",
+    "sha256": "10d9f9ba9a1dc4e72ae6049c2a62a8f6751d527b8b0db7dcae088c23978d7f22",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG180",
+    "file": "test_ag_r180_disconnect_2partial_1bust_feerev_overlap_replay_conflict.py",
+    "source_sha256": "8577d03199c7473a3b4ebb7483d2f7e2ba5b5347e39eb0421961e0d2f37ccdd1",
+    "sha256": "8577d03199c7473a3b4ebb7483d2f7e2ba5b5347e39eb0421961e0d2f37ccdd1",
+    "witness": "intake-176-180.json",
+    "witness_sha256": "043b0f572d1c11f5bd71288eecec8b9be6ead499a7e7cd60cf2c19d2a674badb"
+  },
+  {
+    "id": "AG180b",
+    "file": "test_ag_r180b_two_partials_bust_feerev_cold_checkpoint_conflict.py",
+    "source_sha256": "4c32215ae9da04a74f5ad11d2ab368914d689f153de25394d36df87500b04d84",
+    "sha256": "4c32215ae9da04a74f5ad11d2ab368914d689f153de25394d36df87500b04d84",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG181",
+    "file": "test_ag_r181_apf_cashflow_between_fills_late_valuation_drawdown_archive.py",
+    "source_sha256": "e152e61a8034d0671bd9fc6674e9a928a39594a3c8a12eba18a5778b5ff5f5e9",
+    "sha256": "e152e61a8034d0671bd9fc6674e9a928a39594a3c8a12eba18a5778b5ff5f5e9",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG182",
+    "file": "test_ag_r182_ri_membership_cutoff_missing_mark_zero_exposure_cold.py",
+    "source_sha256": "e4dc710fba10741721492c29863bfe29d13f0b2e82c05111ef33e4d6c97383bc",
+    "sha256": "e4dc710fba10741721492c29863bfe29d13f0b2e82c05111ef33e4d6c97383bc",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG183",
+    "file": "test_ag_r183_wfo_two_folds_shared_calendar_oos_mutation_invariance.py",
+    "source_sha256": "963800c00c53f664b0b0639aac0a4492764d47bb5acf43902d7ec52c701db0f3",
+    "sha256": "83299031438740aa02797cd0e0ef4819056f4e164aa1a24bfcb01f9e46ba14c0",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG183b",
+    "file": "test_ag_r183b_wfo_fold1_close_boundary_28_days.py",
+    "source_sha256": "68425dd8d299d0407e432fb81d58b1607c74901244bc3fd81082e8edfb898c18",
+    "sha256": "7f44ee369efc26845508d3178e995677020314e050963fd34c049b0c7836394c",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG184",
+    "file": "test_ag_r184_nautilus_quantbt_postonly_amend_marketable_gap_spread.py",
+    "source_sha256": "8aae618c85a072e754a56f7224b531ce6594a65635d4a8a71356a621ba88f5cc",
+    "sha256": "f3b3898d940d06c0e2ea13d471df668526dab7dff1bce7308a9cfa2040e7d56a",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG185",
+    "file": "test_ag_r185_synthetic_two_owners_funding_amend_liquidation_cursor_prefix.py",
+    "source_sha256": "ecdf8f0eb964286bb4142ffb36dfc00bdeca3611899c9b1dc27c7b5005cdf055",
+    "sha256": "ecdf8f0eb964286bb4142ffb36dfc00bdeca3611899c9b1dc27c7b5005cdf055",
+    "witness": "intake-181-185.json",
+    "witness_sha256": "b6becb6654d14d7457f2abf7c8d6d00f31f7605db0a8438045d8044b1836b221"
+  },
+  {
+    "id": "AG186",
+    "file": "test_ag_r186_v5_close_ingress_prior_fill_amend_at_close_vs_v4_gap.py",
+    "source_sha256": "bf2ec92df27cdbc787a0682b86f94d31813c1281c44f0cb1f94393b4e36728aa",
+    "sha256": "bf2ec92df27cdbc787a0682b86f94d31813c1281c44f0cb1f94393b4e36728aa",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG187",
+    "file": "test_ag_r187_bar1m_competing_brackets_full_fill_pre_activation_mutation_restore.py",
+    "source_sha256": "38e71d7e71e454d9e927e11341a0e3c8f76c1a29500d57ed51f38aba8b166a31",
+    "sha256": "38e71d7e71e454d9e927e11341a0e3c8f76c1a29500d57ed51f38aba8b166a31",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG187b",
+    "file": "test_ag_r187b_bar1m_dual_independent_brackets_hedge_pre_activation_restore.py",
+    "source_sha256": "8e3ac7ac44f1787ba5ae2db280d00d94bb5d2cffecbbfe230a7ff2512556cdbf",
+    "sha256": "8e3ac7ac44f1787ba5ae2db280d00d94bb5d2cffecbbfe230a7ff2512556cdbf",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG188",
+    "file": "test_ag_r188_two_opposing_iocs_base_fee_immediate_resell_vs_receipt_wallets.py",
+    "source_sha256": "df8d7fd998abaa6a1176daace8a0dbe1f654bec133cf9cb7f7cd8f5b53e63c47",
+    "sha256": "df8d7fd998abaa6a1176daace8a0dbe1f654bec133cf9cb7f7cd8f5b53e63c47",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG189",
+    "file": "test_ag_r189_postonly_epoch_change_stale_trade_queue_reset_watermark_maker_fee.py",
+    "source_sha256": "c90783ce25584e818ce9cf80776247e64d7766af225a1f2765b01f80c91cdce9",
+    "sha256": "c90783ce25584e818ce9cf80776247e64d7766af225a1f2765b01f80c91cdce9",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG189b",
+    "file": "test_ag_r189b_postonly_epoch_reset_exact_single_fill_maker_fee_balances.py",
+    "source_sha256": "7efc3d8b0d868ff8abb3c4867d115591e2ab8f17699b5b7b694c47e134ed7412",
+    "sha256": "7efc3d8b0d868ff8abb3c4867d115591e2ab8f17699b5b7b694c47e134ed7412",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG190",
+    "file": "test_ag_r190_short_fx_collateral_haircut_change_future_mutation_im_mm_withdrawable.py",
+    "source_sha256": "3e79cee1a36d60a67e9f0ee41d9031eb03044d452563bef3e4f08551dd196afd",
+    "sha256": "3e79cee1a36d60a67e9f0ee41d9031eb03044d452563bef3e4f08551dd196afd",
+    "witness": "intake-186-190.json",
+    "witness_sha256": "34f735a5172d1c5e0f286697916d84a7c4ff878233f6ac96b02c565a0ac2384d"
+  },
+  {
+    "id": "AG190b",
+    "file": "test_ag_r190b_short_fx_haircut_measured_withdrawable_guard_vs_oracle.py",
+    "source_sha256": "beda25bfe9d89834bc17ea517691f9abdab349182f766f8fb7443bc979a70388",
+    "sha256": "beda25bfe9d89834bc17ea517691f9abdab349182f766f8fb7443bc979a70388",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG191",
+    "file": "test_ag_r191_dynamic_universe_symbol_exit_gtc_guard_valuation_reentry.py",
+    "source_sha256": "6a913195a03a1240550b057a27a3c7efeea6365ee7dfe121d633a2bed88367c2",
+    "sha256": "6a913195a03a1240550b057a27a3c7efeea6365ee7dfe121d633a2bed88367c2",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG192",
+    "file": "test_ag_r192_stop_limit_triggered_amend_qty_tick_boundary_priority_and_offgrid_preserve.py",
+    "source_sha256": "8802b7bbf53235a5d96ce79cc06a638e2f5d15977a293122394eb6e88c970dcd",
+    "sha256": "8802b7bbf53235a5d96ce79cc06a638e2f5d15977a293122394eb6e88c970dcd",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG193",
+    "file": "test_ag_r193_funding_day_boundary_borrow_interest_same_ccy_tight_cash_swap_cold.py",
+    "source_sha256": "5eb932fd81cee75dd9958d066b7dfd28ddd6ca02c86860e7b3dfe5ee85ebdc7a",
+    "sha256": "5eb932fd81cee75dd9958d066b7dfd28ddd6ca02c86860e7b3dfe5ee85ebdc7a",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG194",
+    "file": "test_ag_r194_options_near_strike_hedge_funding_after_settlement_clock_shift_cutoff.py",
+    "source_sha256": "fef1a1b6af2c92f249ade6210c59463e806aadae038e383dfec4de342326952a",
+    "sha256": "fef1a1b6af2c92f249ade6210c59463e806aadae038e383dfec4de342326952a",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG194b",
+    "file": "test_ag_r194b_options_near_strike_99_100_101_actual_lots_hedge_funding_payment.py",
+    "source_sha256": "2835d392179311686a750be533e6485b3b9a283eb95f1a006aa5561d055bf69f",
+    "sha256": "2835d392179311686a750be533e6485b3b9a283eb95f1a006aa5561d055bf69f",
+    "witness": "intake-194b-195b.json",
+    "witness_sha256": "53dff1a83c3bd40ae237eaacc806fd2b0fe5f003eecd4ec3596210b98290ae20"
+  },
+  {
+    "id": "AG195",
+    "file": "test_ag_r195_cross_route_replication_highest_risk_new_variants_field_mutation.py",
+    "source_sha256": "c1b900cf888acd469abe44f22fe0aa3e529448dd9c491acf8e91fe077f1a2309",
+    "sha256": "c1b900cf888acd469abe44f22fe0aa3e529448dd9c491acf8e91fe077f1a2309",
+    "witness": "intake-191-195.json",
+    "witness_sha256": "dadbf4b424975f4b40268bf5178e3475b6a3882588a7b360f210eba6bd1c3c53"
+  },
+  {
+    "id": "AG195b",
+    "file": "test_ag_r195b_linear_vs_linear_cross_route_replication_and_mutation.py",
+    "source_sha256": "d441ef1d066dc3150b20c30ed5edfcc0dd0d10a4453a4da0074f635063039603",
+    "sha256": "d441ef1d066dc3150b20c30ed5edfcc0dd0d10a4453a4da0074f635063039603",
+    "witness": "intake-194b-195b.json",
+    "witness_sha256": "53dff1a83c3bd40ae237eaacc806fd2b0fe5f003eecd4ec3596210b98290ae20"
+  },
+  {
+    "id": "AG196",
+    "file": "test_ag_r196_dynamic_universe_exit_partial_gtc_receipt_timing.py",
+    "source_sha256": "3386a414168fa2b86ba5b2aa5ba9029078f03d959f73fbfce33cc6bc89256c7b",
+    "sha256": "3386a414168fa2b86ba5b2aa5ba9029078f03d959f73fbfce33cc6bc89256c7b",
+    "witness": "intake-196-200.json",
+    "witness_sha256": "4a940c2a9329d49f8aac896b0d85231328224efbf7c6d0424baea4dfcf55b6cb"
+  },
+  {
+    "id": "AG197",
+    "file": "test_ag_r197_universe_reentry_before_cancel_ack_overlap_replay.py",
+    "source_sha256": "2b255f0898be23b8c95c79f08c8d373929eb63a3e259183c3d932bc55cf03f0a",
+    "sha256": "2b255f0898be23b8c95c79f08c8d373929eb63a3e259183c3d932bc55cf03f0a",
+    "witness": "intake-196-200.json",
+    "witness_sha256": "4a940c2a9329d49f8aac896b0d85231328224efbf7c6d0424baea4dfcf55b6cb"
+  },
+  {
+    "id": "AG198",
+    "file": "test_ag_r198_universe_swap_ab_to_bc_multiplier_column_order_prepared_cache.py",
+    "source_sha256": "0d73d8c0a843ccc6834ff79a099714792569833988f77d529fba70175cc2536c",
+    "sha256": "0d73d8c0a843ccc6834ff79a099714792569833988f77d529fba70175cc2536c",
+    "witness": "intake-196-200.json",
+    "witness_sha256": "4a940c2a9329d49f8aac896b0d85231328224efbf7c6d0424baea4dfcf55b6cb"
+  },
+  {
+    "id": "AG199",
+    "file": "test_ag_r199_universe_entry_lock_live_bracket_reduce_vs_increase_restore.py",
+    "source_sha256": "5fa5c176fb3050ba7f49123dd794d262a7b77b90869f2a6fe83c52ff76359d76",
+    "sha256": "5fa5c176fb3050ba7f49123dd794d262a7b77b90869f2a6fe83c52ff76359d76",
+    "witness": "intake-196-200.json",
+    "witness_sha256": "4a940c2a9329d49f8aac896b0d85231328224efbf7c6d0424baea4dfcf55b6cb"
+  },
+  {
+    "id": "AG200",
+    "file": "test_ag_r200_non_tradable_open_pos_funding_mark_stale_plus1_cutoff.py",
+    "source_sha256": "4274c39c3abc7a2492353965dce86f363128c14556a8fedea82b026ba9c5f7ef",
+    "sha256": "4274c39c3abc7a2492353965dce86f363128c14556a8fedea82b026ba9c5f7ef",
+    "witness": "intake-196-200.json",
+    "witness_sha256": "4a940c2a9329d49f8aac896b0d85231328224efbf7c6d0424baea4dfcf55b6cb"
+  },
+  {
+    "id": "AG201",
+    "file": "test_ag_r201_two_alphas_recall_same_frontier_delayed_receipt_priority_c.py",
+    "source_sha256": "bee55c092081390c9a73cd27203a0c9e29ce7e8ff8ac105b9686f71f30b099b6",
+    "sha256": "bee55c092081390c9a73cd27203a0c9e29ce7e8ff8ac105b9686f71f30b099b6",
+    "witness": "intake-201-205.json",
+    "witness_sha256": "ad2f63e278cb17df8f4ced1ae55aa3614bb2bd52166c730a2ef47a26480d3ea4"
+  },
+  {
+    "id": "AG202",
+    "file": "test_ag_r202_lock_alpha_mid_partial_amend_increase_and_late_fill.py",
+    "source_sha256": "f1552757745d6e84605a71cc4ff28602bcd188c8e364f0904bfb74f2d60e1d0a",
+    "sha256": "f1552757745d6e84605a71cc4ff28602bcd188c8e364f0904bfb74f2d60e1d0a",
+    "witness": "intake-201-205.json",
+    "witness_sha256": "ad2f63e278cb17df8f4ced1ae55aa3614bb2bd52166c730a2ef47a26480d3ea4"
+  },
+  {
+    "id": "AG203",
+    "file": "test_ag_r203_three_alphas_mandate_aba_stale_version_cold_restore.py",
+    "source_sha256": "c32003ee1f255288db3beffb38d6ffa1ae3d6a1838bdccf4ee7ce92c21cdddbf",
+    "sha256": "c32003ee1f255288db3beffb38d6ffa1ae3d6a1838bdccf4ee7ce92c21cdddbf",
+    "witness": "intake-201-205.json",
+    "witness_sha256": "ad2f63e278cb17df8f4ced1ae55aa3614bb2bd52166c730a2ef47a26480d3ea4"
+  },
+  {
+    "id": "AG204",
+    "file": "test_ag_r204_pending_grant_withdrawal_treasury_pm1_quantum_unreceived_rebate.py",
+    "source_sha256": "7ad20c2361e75f77018f7fcd39544bf90644550bc8e759103cdf1059ab15d593",
+    "sha256": "7ad20c2361e75f77018f7fcd39544bf90644550bc8e759103cdf1059ab15d593",
+    "witness": "intake-201-205.json",
+    "witness_sha256": "ad2f63e278cb17df8f4ced1ae55aa3614bb2bd52166c730a2ef47a26480d3ea4"
+  },
+  {
+    "id": "AG205",
+    "file": "test_ag_r205_two_alphas_same_symbol_side_different_cost_gross_vs_net_restart.py",
+    "source_sha256": "41d821ae4a166c2182c79af5c89f6691f2d61ebddff128e8ccab17a39211530f",
+    "sha256": "41d821ae4a166c2182c79af5c89f6691f2d61ebddff128e8ccab17a39211530f",
+    "witness": "intake-201-205.json",
+    "witness_sha256": "ad2f63e278cb17df8f4ced1ae55aa3614bb2bd52166c730a2ef47a26480d3ea4"
+  },
+  {
+    "id": "AG206",
+    "file": "test_ag_r206_two_tick_paths_same_ohlc_short_stoplimit_v4_v5_envelope.py",
+    "source_sha256": "c84a968a150ad05366a317f0877ce6f03cd92f181c3ec7b8c4dd17ae33b9f74e",
+    "sha256": "c84a968a150ad05366a317f0877ce6f03cd92f181c3ec7b8c4dd17ae33b9f74e",
+    "witness": "intake-206-210.json",
+    "witness_sha256": "9e45257bdd859cf236514a3da6577e06cc34ff5a26911c53a706b959101c095e"
+  },
+  {
+    "id": "AG207",
+    "file": "test_ag_r207_bar1m_two_parent_candles_gap_shortfall_receipt_shift_restore.py",
+    "source_sha256": "70c4ad22fd4ec9c57b4b96875fea6d4462abb55f973d2969282d7c56c250455a",
+    "sha256": "70c4ad22fd4ec9c57b4b96875fea6d4462abb55f973d2969282d7c56c250455a",
+    "witness": "intake-206-210.json",
+    "witness_sha256": "9e45257bdd859cf236514a3da6577e06cc34ff5a26911c53a706b959101c095e"
+  },
+  {
+    "id": "AG208",
+    "file": "test_ag_r208_oco_same_side_partial_rejected_replace_tick_return_policy.py",
+    "source_sha256": "b0f0efc820e791b968b1524de78c7bd6a1719a1a5d8475ca55562c1b5641f535",
+    "sha256": "b0f0efc820e791b968b1524de78c7bd6a1719a1a5d8475ca55562c1b5641f535",
+    "witness": "intake-206-210.json",
+    "witness_sha256": "9e45257bdd859cf236514a3da6577e06cc34ff5a26911c53a706b959101c095e"
+  },
+  {
+    "id": "AG209",
+    "file": "test_ag_r209_fok_3level_sweep_consumed_opposing_ioc_postonly_fee_boundary.py",
+    "source_sha256": "683bd6506298f41df58d691daabdae53e2d4e48e91e186dac98203a1467c9592",
+    "sha256": "683bd6506298f41df58d691daabdae53e2d4e48e91e186dac98203a1467c9592",
+    "witness": "intake-206-210.json",
+    "witness_sha256": "9e45257bdd859cf236514a3da6577e06cc34ff5a26911c53a706b959101c095e"
+  },
+  {
+    "id": "AG210",
+    "file": "test_ag_r210_nautilus_quantbt_same_ts_seq_quotes_trailing_gap_cancel_watermark.py",
+    "source_sha256": "84ef91e2f1a26f240f4e5b86f2709032185d89946b258cc04283369024149577",
+    "sha256": "bb3a16214301bd7306a904ca2e4b6c15032147c32c72fb0426ee8150a77c0103",
+    "witness": "intake-206-210.json",
+    "witness_sha256": "9e45257bdd859cf236514a3da6577e06cc34ff5a26911c53a706b959101c095e"
+  },
+  {
+    "id": "AG211",
+    "file": "test_ag_r211_cross_pool_two_symbols_pending_reduce_partial_before_liq_ioc.py",
+    "source_sha256": "601c0cfcc097b1b3d28fe699df87fc39b6549e54f79409c63a5c496dd4455ebe",
+    "sha256": "601c0cfcc097b1b3d28fe699df87fc39b6549e54f79409c63a5c496dd4455ebe",
+    "witness": "intake-211-215.json",
+    "witness_sha256": "cf186d33cabf9ae1000f2eb65bd91eef24a5c26feba12f1a4218761c7e1205bf"
+  },
+  {
+    "id": "AG212",
+    "file": "test_ag_r212_hedge_same_symbol_funding_correction_after_close_reopen_lots.py",
+    "source_sha256": "5b78f54a04d621fb37077ee1a1d3fa81a8ee0040d703370f64033dd2da2c9fda",
+    "sha256": "5b78f54a04d621fb37077ee1a1d3fa81a8ee0040d703370f64033dd2da2c9fda",
+    "witness": "intake-211-215.json",
+    "witness_sha256": "cf186d33cabf9ae1000f2eb65bd91eef24a5c26feba12f1a4218761c7e1205bf"
+  },
+  {
+    "id": "AG213",
+    "file": "test_ag_r213_debt_interest_pending_reserve_release_ack_across_rollover.py",
+    "source_sha256": "954c37fdd0f6965185b983e5b009d03a1213325bd649cc276388dfc598d94e95",
+    "sha256": "954c37fdd0f6965185b983e5b009d03a1213325bd649cc276388dfc598d94e95",
+    "witness": "intake-211-215.json",
+    "witness_sha256": "cf186d33cabf9ae1000f2eb65bd91eef24a5c26feba12f1a4218761c7e1205bf"
+  },
+  {
+    "id": "AG214",
+    "file": "test_ag_r214_option_partial_claim_fixing_correction_late_fx_hedge_fee.py",
+    "source_sha256": "5b4788db94da0b2cefb247c677725db71581df816e216a374f8dc810d34fd107",
+    "sha256": "5b4788db94da0b2cefb247c677725db71581df816e216a374f8dc810d34fd107",
+    "witness": "intake-211-215.json",
+    "witness_sha256": "cf186d33cabf9ae1000f2eb65bd91eef24a5c26feba12f1a4218761c7e1205bf"
+  },
+  {
+    "id": "AG215",
+    "file": "test_ag_r215_highest_risk_cross_route_prefix_cursors_overlap_mutation.py",
+    "source_sha256": "aa2c9f8ed3f8e2b6e6a7ad5a867f11e7ed3d8b5ae089e86f55c0e3884d582d13",
+    "sha256": "aa2c9f8ed3f8e2b6e6a7ad5a867f11e7ed3d8b5ae089e86f55c0e3884d582d13",
+    "witness": "intake-211-215.json",
+    "witness_sha256": "cf186d33cabf9ae1000f2eb65bd91eef24a5c26feba12f1a4218761c7e1205bf"
+  },
+  {
+    "id": "AG216",
+    "file": "test_ag_r216_two_symbols_gtc_partial_cancel_ack_reserve_release_pm1_tick.py",
+    "source_sha256": "08182990b314f285a26640ae95cad021088b4d12b1f03173fce34b82982d766a",
+    "sha256": "08182990b314f285a26640ae95cad021088b4d12b1f03173fce34b82982d766a",
+    "witness": "intake-216-220.json",
+    "witness_sha256": "db65bd45609e8e714a4362d1099c72de7e4ca9c213309d0f764a175a6088671a"
+  },
+  {
+    "id": "AG217",
+    "file": "test_ag_r217_eligibility_reentry_cohort_c_multiplier_reverse_schedule_restore_guard.py",
+    "source_sha256": "c861a8412f8cd17759879bce3dfdbe39e4d7c6610c40830dd0341638ed33df97",
+    "sha256": "c861a8412f8cd17759879bce3dfdbe39e4d7c6610c40830dd0341638ed33df97",
+    "witness": "intake-216-220.json",
+    "witness_sha256": "db65bd45609e8e714a4362d1099c72de7e4ca9c213309d0f764a175a6088671a"
+  },
+  {
+    "id": "AG218",
+    "file": "test_ag_r218_late_fill_after_increase_revoked_opposing_b_replay_restore.py",
+    "source_sha256": "94f06f8bbb4909fcacf30d4ee871487262bbc617c4121d1647ac6995fe44ed97",
+    "sha256": "94f06f8bbb4909fcacf30d4ee871487262bbc617c4121d1647ac6995fe44ed97",
+    "witness": "intake-216-220.json",
+    "witness_sha256": "db65bd45609e8e714a4362d1099c72de7e4ca9c213309d0f764a175a6088671a"
+  },
+  {
+    "id": "AG219",
+    "file": "test_ag_r219_third_currency_fee_fx_3_to_5_receipt_shift_pm1ns_valuation.py",
+    "source_sha256": "4da30eba5e4cda14f984aab08b97cf1a16b6433b524c520084f3815130dc5988",
+    "sha256": "4da30eba5e4cda14f984aab08b97cf1a16b6433b524c520084f3815130dc5988",
+    "witness": "intake-216-220.json",
+    "witness_sha256": "db65bd45609e8e714a4362d1099c72de7e4ca9c213309d0f764a175a6088671a"
+  },
+  {
+    "id": "AG220",
+    "file": "test_ag_r220_second_gtc_locks_fee_wallet_during_first_fill_fee_correction_pm1.py",
+    "source_sha256": "ab642a6b5a42f76a1f16551d68208b1013eb6f3226d6cfd765e9c00f42cd0ad8",
+    "sha256": "ab642a6b5a42f76a1f16551d68208b1013eb6f3226d6cfd765e9c00f42cd0ad8",
+    "witness": "intake-216-220.json",
+    "witness_sha256": "db65bd45609e8e714a4362d1099c72de7e4ca9c213309d0f764a175a6088671a"
+  },
+  {
+    "id": "AG221",
+    "file": "test_ag_r221_two_linked_oco_groups_partial_a_live_b_dead_replace_open_contention.py",
+    "source_sha256": "ae831ae4847356f4302875bc382b7bb6d2ddd2ec50d13c6794f16fa3fc02cfae",
+    "sha256": "ae831ae4847356f4302875bc382b7bb6d2ddd2ec50d13c6794f16fa3fc02cfae",
+    "witness": "intake-221-225.json",
+    "witness_sha256": "dfd37ccb76e85ea7e0053dc17c495355e05a3ea281b8eb9cc1a9c677b5631bfc"
+  },
+  {
+    "id": "AG222",
+    "file": "test_ag_r222_stoplimit_triggered_gap_two_revisits_short_1lot_ioc_prefix_shift.py",
+    "source_sha256": "ecfeb50e63551d6b3c4efdf0f8e078dc4bc1b7583081daa38260668b6b024231",
+    "sha256": "ecfeb50e63551d6b3c4efdf0f8e078dc4bc1b7583081daa38260668b6b024231",
+    "witness": "intake-221-225.json",
+    "witness_sha256": "dfd37ccb76e85ea7e0053dc17c495355e05a3ea281b8eb9cc1a9c677b5631bfc"
+  },
+  {
+    "id": "AG223",
+    "file": "test_ag_r223_two_tick_paths_same_ohlc_vs_split_minutes_trailing_activation_both_sides.py",
+    "source_sha256": "988c59c39f26c69dacdeae83e0f6497a64c54a4d966e94c35e4e69080b05cabc",
+    "sha256": "988c59c39f26c69dacdeae83e0f6497a64c54a4d966e94c35e4e69080b05cabc",
+    "witness": "intake-221-225.json",
+    "witness_sha256": "dfd37ccb76e85ea7e0053dc17c495355e05a3ea281b8eb9cc1a9c677b5631bfc"
+  },
+  {
+    "id": "AG224",
+    "file": "test_ag_r224_postonly_amend_cross_spread_book_change_fok_depth_boundary_ioc.py",
+    "source_sha256": "4b6d4fd4307b9f5d18c3cf239dc590a8ba7968dfb2d9f433428955f1d96a89c9",
+    "sha256": "4b6d4fd4307b9f5d18c3cf239dc590a8ba7968dfb2d9f433428955f1d96a89c9",
+    "witness": "intake-221-225.json",
+    "witness_sha256": "dfd37ccb76e85ea7e0053dc17c495355e05a3ea281b8eb9cc1a9c677b5631bfc"
+  },
+  {
+    "id": "AG225",
+    "file": "test_ag_r225_nautilus_real_depth_partial_parent_partial_tp_gap_stop_vs_quantbt.py",
+    "source_sha256": "e780f48bd024e69e5ef87380cdc6bf5e7a19a799cb4f5b64cd42c84d7c86ad4c",
+    "sha256": "ad678035eb5c918e24b3c8fe4ebf107c7230b97f936ce8562cdae4b4c84392b1",
+    "witness": "intake-221-225.json",
+    "witness_sha256": "dfd37ccb76e85ea7e0053dc17c495355e05a3ea281b8eb9cc1a9c677b5631bfc"
+  },
+  {
+    "id": "AG226",
+    "file": "test_ag_r226_bar1m_partial_tp_two_settlements_fx_shift_flips_shortfall_sign.py",
+    "source_sha256": "e001fd591c742af4933f35f75caa3fb1cdd11ac7ed4d2c14463348aadf85329f",
+    "sha256": "e001fd591c742af4933f35f75caa3fb1cdd11ac7ed4d2c14463348aadf85329f",
+    "witness": "intake-226-230.json",
+    "witness_sha256": "93c279c2de9129280451398ecd480698eb19704980e511fc63ad60acc9a97c7b"
+  },
+  {
+    "id": "AG227",
+    "file": "test_ag_r227_liq_ioc_depth_shortfall_gtc_reduce_only_depth_publish_shift.py",
+    "source_sha256": "72b1defee38a9e834cbbcdcb41fb477f1d264e14fdd7d05ec8567326d4404d70",
+    "sha256": "72b1defee38a9e834cbbcdcb41fb477f1d264e14fdd7d05ec8567326d4404d70",
+    "witness": "intake-226-230.json",
+    "witness_sha256": "93c279c2de9129280451398ecd480698eb19704980e511fc63ad60acc9a97c7b"
+  },
+  {
+    "id": "AG228",
+    "file": "test_ag_r228_bar1m_hedge_reopened_short_correction_collides_next_fixing_swap_receipt.py",
+    "source_sha256": "f1219608751f9f40cb63c36c1c9870657a5a47200eee48a3297604e03c02a9b1",
+    "sha256": "f1219608751f9f40cb63c36c1c9870657a5a47200eee48a3297604e03c02a9b1",
+    "witness": "intake-226-230.json",
+    "witness_sha256": "93c279c2de9129280451398ecd480698eb19704980e511fc63ad60acc9a97c7b"
+  },
+  {
+    "id": "AG229",
+    "file": "test_ag_r229_partial_fee_pushes_nav_mm_pm1_quantum_hold_vs_increase_prefix.py",
+    "source_sha256": "1a5db54f94a1b8134b6c8b8ef6cc0dce0a623290a3ddf1f07ef1abb76dcdf723",
+    "sha256": "1a5db54f94a1b8134b6c8b8ef6cc0dce0a623290a3ddf1f07ef1abb76dcdf723",
+    "witness": "intake-226-230.json",
+    "witness_sha256": "93c279c2de9129280451398ecd480698eb19704980e511fc63ad60acc9a97c7b"
+  },
+  {
+    "id": "AG230",
+    "file": "test_ag_r230_disconnect_between_funding_and_receipt_armed_stop_cancel_before_after_touch.py",
+    "source_sha256": "a2b5d98ba8fb54b5fb201ddc8c4ba2fda2181abc59039f3db9108abcebe641f1",
+    "sha256": "a2b5d98ba8fb54b5fb201ddc8c4ba2fda2181abc59039f3db9108abcebe641f1",
+    "witness": "intake-226-230.json",
+    "witness_sha256": "93c279c2de9129280451398ecd480698eb19704980e511fc63ad60acc9a97c7b"
+  },
+  {
+    "id": "AG231",
+    "file": "test_ag_r231_two_symbols_audit_pagination_cursor_reconcile_instrument_swap_mutation.py",
+    "source_sha256": "18027edb798e8e220e2cf697d94eb3e3b7717a672490f69061b77c134afddbaf",
+    "sha256": "18027edb798e8e220e2cf697d94eb3e3b7717a672490f69061b77c134afddbaf",
+    "witness": "intake-231-235.json",
+    "witness_sha256": "1660e15ccb14d35700548f33e8550df4f4dbe40adc366d3c163d0b99cc8f271d"
+  },
+  {
+    "id": "AG232",
+    "file": "test_ag_r232_post_flat_double_fee_currency_revision_restore_swap_dup_conflict.py",
+    "source_sha256": "6f94139347ce4107b67a1059c95e927aa87729831740c86633337c41f8c18b2d",
+    "sha256": "6f94139347ce4107b67a1059c95e927aa87729831740c86633337c41f8c18b2d",
+    "witness": "intake-231-235.json",
+    "witness_sha256": "1660e15ccb14d35700548f33e8550df4f4dbe40adc366d3c163d0b99cc8f271d"
+  },
+  {
+    "id": "AG233",
+    "file": "test_ag_r233_double_zero_crossing_fractional_cost_split_fill_min_fee_rounding_prefix.py",
+    "source_sha256": "27bd7f2d48b1f9793b58668546283572e099fb032710d5f87bbd2b54e5a9435e",
+    "sha256": "27bd7f2d48b1f9793b58668546283572e099fb032710d5f87bbd2b54e5a9435e",
+    "witness": "intake-231-235.json",
+    "witness_sha256": "1660e15ccb14d35700548f33e8550df4f4dbe40adc366d3c163d0b99cc8f271d"
+  },
+  {
+    "id": "AG234",
+    "file": "test_ag_r234_portfolio_single_symbol_vs_event_driven_multiplier_funding_flat_direct_prepared.py",
+    "source_sha256": "6820858b82c5f47e461dd211bc4abd4ffbbd72909b47e27e4f4e4e8e4ed60854",
+    "sha256": "6820858b82c5f47e461dd211bc4abd4ffbbd72909b47e27e4f4e4e8e4ed60854",
+    "witness": "intake-231-235.json",
+    "witness_sha256": "1660e15ccb14d35700548f33e8550df4f4dbe40adc366d3c163d0b99cc8f271d"
+  },
+  {
+    "id": "AG235",
+    "file": "test_ag_r235_highest_risk_late_receipt_real_packed_archive_two_cutoffs_3field_mutation.py",
+    "source_sha256": "119785abfa11c8e31f0d2c4f28534b004474df29b76883329d314ca8af46f831",
+    "sha256": "119785abfa11c8e31f0d2c4f28534b004474df29b76883329d314ca8af46f831",
+    "witness": "intake-231-235.json",
+    "witness_sha256": "1660e15ccb14d35700548f33e8550df4f4dbe40adc366d3c163d0b99cc8f271d"
+  },
+  {
+    "id": "AG236",
+    "file": "test_ag_r236_stoplimit_triggered_amend_same_price_open_queue_revisit_both_sides.py",
+    "source_sha256": "0c9844ca4a602578c82d59c48113fa873bea846cc22dbf1a3b2787bba43f2fa7",
+    "sha256": "0c9844ca4a602578c82d59c48113fa873bea846cc22dbf1a3b2787bba43f2fa7",
+    "witness": "intake-236-240.json",
+    "witness_sha256": "91a16b69369dabd9a0f379169cc174a9dd9e23a4f5c2e93b6f7d6bef071bbd37"
+  },
+  {
+    "id": "AG237",
+    "file": "test_ag_r237_chase_bbo_gap_inflight_cancel_print_partial_reconnect_mandate_cap.py",
+    "source_sha256": "d472c7cace01ad43b5535fb3a4e37073c3dc0a0c0dcc1e64b40eaa12c9ab126e",
+    "sha256": "d472c7cace01ad43b5535fb3a4e37073c3dc0a0c0dcc1e64b40eaa12c9ab126e",
+    "witness": "intake-236-240.json",
+    "witness_sha256": "91a16b69369dabd9a0f379169cc174a9dd9e23a4f5c2e93b6f7d6bef071bbd37"
+  },
+  {
+    "id": "AG238",
+    "file": "test_ag_r238_gtc_partial_snapshot_seq_gap_resync_duplicate_trade_id_fifo.py",
+    "source_sha256": "d0a722c89176116627ec65bbd7a26cfe6dfd2a84855c22f543e42c1f7f6f2eed",
+    "sha256": "d0a722c89176116627ec65bbd7a26cfe6dfd2a84855c22f543e42c1f7f6f2eed",
+    "witness": "intake-236-240.json",
+    "witness_sha256": "91a16b69369dabd9a0f379169cc174a9dd9e23a4f5c2e93b6f7d6bef071bbd37"
+  },
+  {
+    "id": "AG239",
+    "file": "test_ag_r239_fee_schedule_change_maker_resting_partial_shift_amend_shrink_rebate.py",
+    "source_sha256": "676ab364beaad77034365775f388b1a22c0f7aef79e30673dc516282c6f543eb",
+    "sha256": "676ab364beaad77034365775f388b1a22c0f7aef79e30673dc516282c6f543eb",
+    "witness": "intake-236-240.json",
+    "witness_sha256": "91a16b69369dabd9a0f379169cc174a9dd9e23a4f5c2e93b6f7d6bef071bbd37"
+  },
+  {
+    "id": "AG240",
+    "file": "test_ag_r240_nautilus_quantbt_fok_short_1lot_cancel_ask_add_1lot_ioc_control.py",
+    "source_sha256": "6dc8540a6116fa2d793117b3a68603a6479f90ca35e545dfdd99321eb7245a1c",
+    "sha256": "59f52954bd1ce066ae148afb96dc42ab9b294563b6e030b0762b454ff593f4d0",
+    "witness": "intake-236-240.json",
+    "witness_sha256": "91a16b69369dabd9a0f379169cc174a9dd9e23a4f5c2e93b6f7d6bef071bbd37"
+  },
+  {
+    "id": "AG241",
+    "file": "test_ag_r241_bar1m_existing_pos_and_late_entry_tp_sl_gap_capacity_both_feedbacks.py",
+    "source_sha256": "de69fcb738bae23f9a9990a307b007265561c09024316512026b40a0c4d14765",
+    "sha256": "de69fcb738bae23f9a9990a307b007265561c09024316512026b40a0c4d14765",
+    "witness": "intake-241-245.json",
+    "witness_sha256": "4c15b28cd6597e5498b0b6af5bebe4092c0d01dcfe7c6b95884fbbc7e4ca8314"
+  },
+  {
+    "id": "AG242",
+    "file": "test_ag_r242_gtd_triggered_stoplimit_missing_minute_pm1ns_amend_restore_guard.py",
+    "source_sha256": "9bdacd5afee9c6756a4619622754d34bbea2c168571080d67d70f9e2973ff620",
+    "sha256": "9bdacd5afee9c6756a4619622754d34bbea2c168571080d67d70f9e2973ff620",
+    "witness": "intake-241-245.json",
+    "witness_sha256": "4c15b28cd6597e5498b0b6af5bebe4092c0d01dcfe7c6b95884fbbc7e4ca8314"
+  },
+  {
+    "id": "AG243",
+    "file": "test_ag_r243_real_liquidation_mandate_ioc_vs_reduce_only_gtc_arrival_shift_mm.py",
+    "source_sha256": "08b14ed4fcdf3b4b9c212cdf37768c1636fb67a7a68d5ce00bc67d029d201d5a",
+    "sha256": "08b14ed4fcdf3b4b9c212cdf37768c1636fb67a7a68d5ce00bc67d029d201d5a",
+    "witness": "intake-241-245.json",
+    "witness_sha256": "4c15b28cd6597e5498b0b6af5bebe4092c0d01dcfe7c6b95884fbbc7e4ca8314"
+  },
+  {
+    "id": "AG244",
+    "file": "test_ag_r244_two_wallets_opposite_funding_stale_fx_receipt_shift_nav_per_ioc.py",
+    "source_sha256": "b85dc90acce7e6f936ebe5de47138bac62b16ad618217cc91d4dfcb34dd4606f",
+    "sha256": "b85dc90acce7e6f936ebe5de47138bac62b16ad618217cc91d4dfcb34dd4606f",
+    "witness": "intake-241-245.json",
+    "witness_sha256": "4c15b28cd6597e5498b0b6af5bebe4092c0d01dcfe7c6b95884fbbc7e4ca8314"
+  },
+  {
+    "id": "AG245",
+    "file": "test_ag_r245_hedge_leg_bracket_close_vs_opposing_pending_increase_im_pm1_restore.py",
+    "source_sha256": "f4ea04fe5290082568e5154dba056e0fdd251f9fe83d1c8dc37133c2355df9f8",
+    "sha256": "f4ea04fe5290082568e5154dba056e0fdd251f9fe83d1c8dc37133c2355df9f8",
+    "witness": "intake-241-245.json",
+    "witness_sha256": "4c15b28cd6597e5498b0b6af5bebe4092c0d01dcfe7c6b95884fbbc7e4ca8314"
+  },
+  {
+    "id": "AG246",
+    "file": "test_ag_r246_two_fixings_zero_crossing_correction_collides_second_fixing_permute.py",
+    "source_sha256": "69592c04bccd4d7ff47fc7688f2b698e152c086c7c2aabbfc15051a063b24b79",
+    "sha256": "69592c04bccd4d7ff47fc7688f2b698e152c086c7c2aabbfc15051a063b24b79",
+    "witness": "intake-246-250.json",
+    "witness_sha256": "2610dc9c9186a14c029235579ee451da4d00b414dc05b102d1c5ccfb5524c9b2"
+  },
+  {
+    "id": "AG247",
+    "file": "test_ag_r247_third_ccy_fee_gtc_lock_cancel_pm1_around_correction_dup_conflict.py",
+    "source_sha256": "bdd4b007a188ae4895a05de4d3eb6daf9bac6a56f2e3c9ddd90fe63bce7642e8",
+    "sha256": "bdd4b007a188ae4895a05de4d3eb6daf9bac6a56f2e3c9ddd90fe63bce7642e8",
+    "witness": "intake-246-250.json",
+    "witness_sha256": "2610dc9c9186a14c029235579ee451da4d00b414dc05b102d1c5ccfb5524c9b2"
+  },
+  {
+    "id": "AG248",
+    "file": "test_ag_r248_foreign_wallet_two_opposite_fees_late_fx_two_quotes_no_leak.py",
+    "source_sha256": "ab142deedc21d04a76609bc21791a3ef4579c244e21a2164d26104530f5189ac",
+    "sha256": "ab142deedc21d04a76609bc21791a3ef4579c244e21a2164d26104530f5189ac",
+    "witness": "intake-246-250.json",
+    "witness_sha256": "2610dc9c9186a14c029235579ee451da4d00b414dc05b102d1c5ccfb5524c9b2"
+  },
+  {
+    "id": "AG249",
+    "file": "test_ag_r249_two_same_side_alphas_a_revoked_late_partial_b_withdraws_1quantum.py",
+    "source_sha256": "f087f19ef9a713e24ac09f5f862954ef80f079aff52af4c98c1f0becf0f30a7d",
+    "sha256": "f087f19ef9a713e24ac09f5f862954ef80f079aff52af4c98c1f0becf0f30a7d",
+    "witness": "intake-246-250.json",
+    "witness_sha256": "2610dc9c9186a14c029235579ee451da4d00b414dc05b102d1c5ccfb5524c9b2"
+  },
+  {
+    "id": "AG250",
+    "file": "test_ag_r250_expiry_after_funding_gtc_retire_fee_revision_peer_symbol_uses_released_cash.py",
+    "source_sha256": "c50e2141a2fe2a0cb12dbda9c17ae7ec613833070e90f84a4f95ef8bcaa82102",
+    "sha256": "c50e2141a2fe2a0cb12dbda9c17ae7ec613833070e90f84a4f95ef8bcaa82102",
+    "witness": "intake-246-250.json",
+    "witness_sha256": "2610dc9c9186a14c029235579ee451da4d00b414dc05b102d1c5ccfb5524c9b2"
+  },
+  {
+    "id": "AG251",
+    "file": "test_ag_r251_portfolio_two_symbols_alloc_mult_lot_step_permute_missing_b_direct_prepared.py",
+    "source_sha256": "a6fd06ca7a97a7abcca1354af4244accabfe34dc1603f93425a51d20b22beb1a",
+    "sha256": "a6fd06ca7a97a7abcca1354af4244accabfe34dc1603f93425a51d20b22beb1a",
+    "witness": "intake-251-255.json",
+    "witness_sha256": "b3b583a5a685521804e502752e7fb554df5849c9bf163a57adb9bae10797b368"
+  },
+  {
+    "id": "AG252",
+    "file": "test_ag_r252_basket_last_leg_short_1lot_after_base_fee_peer_order_rollback_control.py",
+    "source_sha256": "840b4cd15c8468c055ec885018c58b27ed939bd07a34dd002f3c93b9714e9d7a",
+    "sha256": "840b4cd15c8468c055ec885018c58b27ed939bd07a34dd002f3c93b9714e9d7a",
+    "witness": "intake-251-255.json",
+    "witness_sha256": "b3b583a5a685521804e502752e7fb554df5849c9bf163a57adb9bae10797b368"
+  },
+  {
+    "id": "AG253",
+    "file": "test_ag_r253_zero_crossing_rebate_and_foreign_fee_real_packed_archive_swap_mutation.py",
+    "source_sha256": "1e8e6ead3b62a918271da7d3616cff15b644bb4e37d827d56e557abbcbf9c104",
+    "sha256": "1e8e6ead3b62a918271da7d3616cff15b644bb4e37d827d56e557abbcbf9c104",
+    "witness": "intake-251-255.json",
+    "witness_sha256": "b3b583a5a685521804e502752e7fb554df5849c9bf163a57adb9bae10797b368"
+  },
+  {
+    "id": "AG254",
+    "file": "test_ag_r254_post_close_correction_funded_revision_clock_future_mark_no_leak.py",
+    "source_sha256": "41f076fc6f159fc8fd63ae86bd45be21ef06e2293b12bc4b68cbb6145bc4e43e",
+    "sha256": "41f076fc6f159fc8fd63ae86bd45be21ef06e2293b12bc4b68cbb6145bc4e43e",
+    "witness": "intake-251-255.json",
+    "witness_sha256": "b3b583a5a685521804e502752e7fb554df5849c9bf163a57adb9bae10797b368"
+  },
+  {
+    "id": "AG255",
+    "file": "test_ag_r255_synthesis_reconnect_between_adjacent_postings_real_packed_3field_nav_invariant_mutation.py",
+    "source_sha256": "69fef9d2bfbc91fff9d3999a569d11b85a2281320d8319627023226d96b5a8c7",
+    "sha256": "69fef9d2bfbc91fff9d3999a569d11b85a2281320d8319627023226d96b5a8c7",
+    "witness": "intake-251-255.json",
+    "witness_sha256": "b3b583a5a685521804e502752e7fb554df5849c9bf163a57adb9bae10797b368"
+  },
+  {
+    "id": "AG256",
+    "file": "test_ag_r256_oco_partial_1lot_replace_retired_sibling_same_bar_ioc_order_permute.py",
+    "source_sha256": "a55b948dba5881aa2195c81d5265836ffb17b1c1309354ab54adbea535d1d30f",
+    "sha256": "a55b948dba5881aa2195c81d5265836ffb17b1c1309354ab54adbea535d1d30f",
+    "witness": "intake-256-260.json",
+    "witness_sha256": "e4fc5934269a7966d3351bdecae9d83c7453880ddd5910fcf24568b8c7b67dad"
+  },
+  {
+    "id": "AG257",
+    "file": "test_ag_r257_bar1m_triggered_stop_cap0_rebound_gap_tp_two_owners_cancel_shift_restore.py",
+    "source_sha256": "2d428c9259c80f3fd79a93c0ddde933b31d47dbae9b7c7dfdb0643fea8172927",
+    "sha256": "2d428c9259c80f3fd79a93c0ddde933b31d47dbae9b7c7dfdb0643fea8172927",
+    "witness": "intake-256-260.json",
+    "witness_sha256": "e4fc5934269a7966d3351bdecae9d83c7453880ddd5910fcf24568b8c7b67dad"
+  },
+  {
+    "id": "AG258",
+    "file": "test_ag_r258_fok_after_partial_maker_before_reset_absolute_probe_both_sides_nautilus_engine.py",
+    "source_sha256": "b5aaacfd48adaa7237bf8622384ca8849c836f7dbc8ed40e2b6093ad9a0dfb11",
+    "sha256": "ab2f8170045c0f3969c00fdf6a564daeab25e45ae06195d16c67d1f32ad3ad32",
+    "witness": "intake-256-260.json",
+    "witness_sha256": "e4fc5934269a7966d3351bdecae9d83c7453880ddd5910fcf24568b8c7b67dad"
+  },
+  {
+    "id": "AG259",
+    "file": "test_ag_r259_chase_inflight_amend_epoch_change_late_old_and_new_print_bbo_cross_restore.py",
+    "source_sha256": "767b0cbdd600d4550ed5c4a5b071fffac8c8328fb38ab4c8d97bf8806b3a8fa7",
+    "sha256": "767b0cbdd600d4550ed5c4a5b071fffac8c8328fb38ab4c8d97bf8806b3a8fa7",
+    "witness": "intake-256-260.json",
+    "witness_sha256": "e4fc5934269a7966d3351bdecae9d83c7453880ddd5910fcf24568b8c7b67dad"
+  },
+  {
+    "id": "AG260",
+    "file": "test_ag_r260_maker_partial_before_fee_change_amend_shrink_peer_needs_1unit_clock_shift.py",
+    "source_sha256": "a077a63c5390479bf7483e7f2d5280f08ea0b3901313d065b64e781a7f57d36c",
+    "sha256": "a077a63c5390479bf7483e7f2d5280f08ea0b3901313d065b64e781a7f57d36c",
+    "witness": "intake-256-260.json",
+    "witness_sha256": "e4fc5934269a7966d3351bdecae9d83c7453880ddd5910fcf24568b8c7b67dad"
+  },
+  {
+    "id": "AG261",
+    "file": "test_ag_r261_correction_switches_to_third_fee_wallet_locked_by_peer_gtc_cancel_refund_rollback.py",
+    "source_sha256": "32a7915b53856e5359898d679644851dbde5f9e332bf91afc93ee111dc403ffb",
+    "sha256": "32a7915b53856e5359898d679644851dbde5f9e332bf91afc93ee111dc403ffb",
+    "witness": "intake-261-265.json",
+    "witness_sha256": "418bd49b4d0ca63680f9bd49455a5ecba3e633b5f40de7e97ae92de36398ae3d"
+  },
+  {
+    "id": "AG262",
+    "file": "test_ag_r262_opposite_fees_same_wallet_carry_fx_invalidation_recovery_no_preselect.py",
+    "source_sha256": "acb713e9503881e50f1879d383e1e74c9c5e3383aaa122eb2e90c7acb6737857",
+    "sha256": "acb713e9503881e50f1879d383e1e74c9c5e3383aaa122eb2e90c7acb6737857",
+    "witness": "intake-261-265.json",
+    "witness_sha256": "418bd49b4d0ca63680f9bd49455a5ecba3e633b5f40de7e97ae92de36398ae3d"
+  },
+  {
+    "id": "AG263",
+    "file": "test_ag_r263_owner_a_locked_after_partial_cancel_retry_transfer_to_b_after_recall_restore.py",
+    "source_sha256": "092172bbb796c8349f65d6130491485091b5cea4dd38f0328c566489515a90fa",
+    "sha256": "092172bbb796c8349f65d6130491485091b5cea4dd38f0328c566489515a90fa",
+    "witness": "intake-261-265.json",
+    "witness_sha256": "418bd49b4d0ca63680f9bd49455a5ecba3e633b5f40de7e97ae92de36398ae3d"
+  },
+  {
+    "id": "AG264",
+    "file": "test_ag_r264_gtc_retire_real_position_settlement_partial_payment_correction_claim_sign_flip.py",
+    "source_sha256": "b50e646f71f68b651aaf188320cb29eb46f9c02aae22544a054e12d8d11f84af",
+    "sha256": "b50e646f71f68b651aaf188320cb29eb46f9c02aae22544a054e12d8d11f84af",
+    "witness": "intake-261-265.json",
+    "witness_sha256": "418bd49b4d0ca63680f9bd49455a5ecba3e633b5f40de7e97ae92de36398ae3d"
+  },
+  {
+    "id": "AG265",
+    "file": "test_ag_r265_real_packed_archive_swap_causation_same_amount_nav_invariant_vs_archive_guard.py",
+    "source_sha256": "0eb5b16ca46350b1d749db70f1ba24f9f966cc681d9a9a9e453d756a8614c6ab",
+    "sha256": "0eb5b16ca46350b1d749db70f1ba24f9f966cc681d9a9a9e453d756a8614c6ab",
+    "witness": "intake-261-265.json",
+    "witness_sha256": "418bd49b4d0ca63680f9bd49455a5ecba3e633b5f40de7e97ae92de36398ae3d"
+  },
+  {
+    "id": "AG266",
+    "file": "test_ag_r266_trailing_split_parent_ack_extreme_gap_anchor_restore.py",
+    "source_sha256": "9c1ccaf73c1c4e629b89cb01a87120590036edc8109a0fc8607f24a600630d61",
+    "sha256": "9c1ccaf73c1c4e629b89cb01a87120590036edc8109a0fc8607f24a600630d61",
+    "witness": "intake-266-270.json",
+    "witness_sha256": "ba7a05b6820e6bf14843f853ca612cf974e40209be8db719166d3e423afe9cd0"
+  },
+  {
+    "id": "AG267",
+    "file": "test_ag_r267_trailing_gap_cap0_and_owned_amend_trigger_boundary_v4_v5.py",
+    "source_sha256": "2fe04f953ac04d93cf8ae31d338a53be55e9326bd72acf896a8d37ae8be5a072",
+    "sha256": "2fe04f953ac04d93cf8ae31d338a53be55e9326bd72acf896a8d37ae8be5a072",
+    "witness": "intake-266-270.json",
+    "witness_sha256": "ba7a05b6820e6bf14843f853ca612cf974e40209be8db719166d3e423afe9cd0"
+  },
+  {
+    "id": "AG268",
+    "file": "test_ag_r268_two_owners_shared_oco_fok_short1_and_post_only_guard_v4_v5.py",
+    "source_sha256": "513cb6063b26024822bb18fa0a613fac9428b0a894e00f9867b4e5adc2721a4e",
+    "sha256": "513cb6063b26024822bb18fa0a613fac9428b0a894e00f9867b4e5adc2721a4e",
+    "witness": "intake-266-270.json",
+    "witness_sha256": "ba7a05b6820e6bf14843f853ca612cf974e40209be8db719166d3e423afe9cd0"
+  },
+  {
+    "id": "AG269",
+    "file": "test_ag_r269_bar1m_parent_growth_tp_committed_stop_short_amend_cancel_pub_clock.py",
+    "source_sha256": "0a3e5e01c0cd0b90527b339fd0afe83de22400c0d7fdbd1bbc9769ebb3814e5a",
+    "sha256": "0a3e5e01c0cd0b90527b339fd0afe83de22400c0d7fdbd1bbc9769ebb3814e5a",
+    "witness": "intake-266-270.json",
+    "witness_sha256": "ba7a05b6820e6bf14843f853ca612cf974e40209be8db719166d3e423afe9cd0"
+  },
+  {
+    "id": "AG270",
+    "file": "test_ag_r270_hedge_pool_shrink_gtc_level2_fee_change_close_rights_reserve.py",
+    "source_sha256": "fc431070dc379ba939fd43f469e53222da575c30e43e758b056c09039fb75f62",
+    "sha256": "fc431070dc379ba939fd43f469e53222da575c30e43e758b056c09039fb75f62",
+    "witness": "intake-266-270.json",
+    "witness_sha256": "ba7a05b6820e6bf14843f853ca612cf974e40209be8db719166d3e423afe9cd0"
+  },
+  {
+    "id": "AG271",
+    "file": "test_ag_r271_hedge_pool_funding_sign_flip_rejected_gtc_amend_restore.py",
+    "source_sha256": "0077dc7b92669eb5319c5ccd74f2c4bca006d514edd5fc8f21af2b839ab662c7",
+    "sha256": "0077dc7b92669eb5319c5ccd74f2c4bca006d514edd5fc8f21af2b839ab662c7",
+    "witness": "intake-271-275.json",
+    "witness_sha256": "d7dd2a13516bb09c21de11189c25a055a28a26ad95e1676568394c747302924a"
+  },
+  {
+    "id": "AG272",
+    "file": "test_ag_r272_partial_mandate1_fx_expiry_before_mandate2_close_rights_guard.py",
+    "source_sha256": "36f2ec23aa19015fb440c173ed49a8b85da0b66993382f67f7ef49b55f24d634",
+    "sha256": "36f2ec23aa19015fb440c173ed49a8b85da0b66993382f67f7ef49b55f24d634",
+    "witness": "intake-271-275.json",
+    "witness_sha256": "d7dd2a13516bb09c21de11189c25a055a28a26ad95e1676568394c747302924a"
+  },
+  {
+    "id": "AG273",
+    "file": "test_ag_r273_two_alphas_reduction_before_receipt_depth_competition_swap_restore.py",
+    "source_sha256": "f19d88c3ed4eb0f22786d102f5381b7d9005a70515cd15067b60deba62257478",
+    "sha256": "f19d88c3ed4eb0f22786d102f5381b7d9005a70515cd15067b60deba62257478",
+    "witness": "intake-271-275.json",
+    "witness_sha256": "d7dd2a13516bb09c21de11189c25a055a28a26ad95e1676568394c747302924a"
+  },
+  {
+    "id": "AG274",
+    "file": "test_ag_r274_fx_invalidation_after_rebate_nonzero_wallet_restore_no_prefilter.py",
+    "source_sha256": "edc1efa2fa4827c0cff9b4cddbb90edbd65c7c60d6493bc5013fd57a3b179445",
+    "sha256": "edc1efa2fa4827c0cff9b4cddbb90edbd65c7c60d6493bc5013fd57a3b179445",
+    "witness": "intake-271-275.json",
+    "witness_sha256": "d7dd2a13516bb09c21de11189c25a055a28a26ad95e1676568394c747302924a"
+  },
+  {
+    "id": "AG275",
+    "file": "test_ag_r275_close_reopen_same_symbol_packed_archive_swap_entitlement_nav_invariant.py",
+    "source_sha256": "7ae9fadab649855d6dddae5e68a85514b35f9d7f471c2d338d4ad70d8e23ab02",
+    "sha256": "7ae9fadab649855d6dddae5e68a85514b35f9d7f471c2d338d4ad70d8e23ab02",
+    "witness": "intake-271-275.json",
+    "witness_sha256": "d7dd2a13516bb09c21de11189c25a055a28a26ad95e1676568394c747302924a"
+  },
+  {
+    "id": "AG276",
+    "file": "test_ag_r276_stop_limit_partial_amend_gtd_open_peer_contention_v4_v5.py",
+    "source_sha256": "7e153e64e945c821ce37d605b146054fcf8def7c2db84797d3f57c686a2d990c",
+    "sha256": "7e153e64e945c821ce37d605b146054fcf8def7c2db84797d3f57c686a2d990c",
+    "witness": "intake-276-280.json",
+    "witness_sha256": "1cb58ae5c245a53f5439a20a2bb0677d0c28469756d5289b9ae5879a9b0a3996"
+  },
+  {
+    "id": "AG277",
+    "file": "test_ag_r277_halt_trailing_late_pretrigger_quote_vs_valid_quote_payment_reconnect.py",
+    "source_sha256": "9345aa834077cab5645377d835d98e3f91e89ae5011d139fcebef5905ab201b6",
+    "sha256": "9345aa834077cab5645377d835d98e3f91e89ae5011d139fcebef5905ab201b6",
+    "witness": "intake-276-280.json",
+    "witness_sha256": "1cb58ae5c245a53f5439a20a2bb0677d0c28469756d5289b9ae5879a9b0a3996"
+  },
+  {
+    "id": "AG278",
+    "file": "test_ag_r278_reduce_only_fok_short1_in_limit_vs_out_limit_inventory_ioc_probe_restore.py",
+    "source_sha256": "dd967daf3f1e66d2c500c93318f0854124285231cbc59f5afa645d90178cf3ce",
+    "sha256": "dd967daf3f1e66d2c500c93318f0854124285231cbc59f5afa645d90178cf3ce",
+    "witness": "intake-276-280.json",
+    "witness_sha256": "1cb58ae5c245a53f5439a20a2bb0677d0c28469756d5289b9ae5879a9b0a3996"
+  },
+  {
+    "id": "AG279",
+    "file": "test_ag_r279_hedge_pool_queue_resync_opposite_only_reset_level_return_edit_restore.py",
+    "source_sha256": "909bf4d1cc8e2d6202194bff686042396abe38dccdafb25dd7e03cbf254daa39",
+    "sha256": "909bf4d1cc8e2d6202194bff686042396abe38dccdafb25dd7e03cbf254daa39",
+    "witness": "intake-276-280.json",
+    "witness_sha256": "1cb58ae5c245a53f5439a20a2bb0677d0c28469756d5289b9ae5879a9b0a3996"
+  },
+  {
+    "id": "AG280",
+    "file": "test_ag_r280_bar1m_tp_partial_mark_1tick_maintenance_cancel_ioc_reconnect_joint_sep.py",
+    "source_sha256": "566045ed3ba93e86a6929e428bb35cb9da9208438599dd67705fd036bcfc8c46",
+    "sha256": "566045ed3ba93e86a6929e428bb35cb9da9208438599dd67705fd036bcfc8c46",
+    "witness": "intake-276-280.json",
+    "witness_sha256": "1cb58ae5c245a53f5439a20a2bb0677d0c28469756d5289b9ae5879a9b0a3996"
+  },
+  {
+    "id": "RETEST-01",
+    "file": "test_ag_retest_01_shared_portfolio.py",
+    "source_sha256": "cc825e7bd527aadcfd86598dea6d1b69f6ff27446e5dbccfa37d7fca3f2fe597",
+    "sha256": "cc825e7bd527aadcfd86598dea6d1b69f6ff27446e5dbccfa37d7fca3f2fe597",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-02",
+    "file": "test_ag_retest_02_native_wfo.py",
+    "source_sha256": "681a35d039c409a3156f48bae3a69ca1ba9063698d2a3ce105804bd25b23eb0f",
+    "sha256": "681a35d039c409a3156f48bae3a69ca1ba9063698d2a3ce105804bd25b23eb0f",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-03",
+    "file": "test_ag_retest_03_package_authority.py",
+    "source_sha256": "783c4607524e07eedb74300ce5bdbe014ba2cd1f9a7b911d502dc0eb6c1b8c13",
+    "sha256": "783c4607524e07eedb74300ce5bdbe014ba2cd1f9a7b911d502dc0eb6c1b8c13",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-04",
+    "file": "test_ag_retest_04_reactive_sparse_block.py",
+    "source_sha256": "3dc6b6cad6dc8fc1d591f8e6c75d1afd831cb7134af176f5ceb505b23e4f27d1",
+    "sha256": "3dc6b6cad6dc8fc1d591f8e6c75d1afd831cb7134af176f5ceb505b23e4f27d1",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-05",
+    "file": "test_ag_retest_05_candidate_batch_ir_preflight.py",
+    "source_sha256": "e57354f3ecce327816c7bffbdc1991254a215bb61aab1dd4629a510023b16c4a",
+    "sha256": "e57354f3ecce327816c7bffbdc1991254a215bb61aab1dd4629a510023b16c4a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-06",
+    "file": "test_ag_retest_06_alpha_portfolio_joint.py",
+    "source_sha256": "b7a802308b434df59f21f374cf80fa9eb6c812e0135fc9eeb846e749b0b3cd6a",
+    "sha256": "b7a802308b434df59f21f374cf80fa9eb6c812e0135fc9eeb846e749b0b3cd6a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-07",
+    "file": "test_ag_retest_07_options_nautilus_exact.py",
+    "source_sha256": "26ce7ebf818a1747e1c26c8af9972e75c66f75c37ed1f41c07db7fae040a6571",
+    "sha256": "26ce7ebf818a1747e1c26c8af9972e75c66f75c37ed1f41c07db7fae040a6571",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "RETEST-08",
+    "file": "test_ag_retest_08_research_report_consolidation.py",
+    "source_sha256": "f349b7d8d482a2dbdbbf893210bb93d13386eeb671558fdaca1203dcd062ce8a",
+    "sha256": "f349b7d8d482a2dbdbbf893210bb93d13386eeb671558fdaca1203dcd062ce8a",
+    "witness": "coverage.json",
+    "witness_sha256": "c9f1656a132899f9d8274ed88b3f4512d2a5b198363bad92c39ade840c22aabe"
+  },
+  {
+    "id": "AG281",
+    "file": "test_ag_r281_fee_tier_threshold_base_fee_short1_ioc_retry_maker_taker.py",
+    "source_sha256": "a9ecd946b0429694a5e83f68f7a06b292432ebd36be400a13e083c28e9d50e0b",
+    "sha256": "a9ecd946b0429694a5e83f68f7a06b292432ebd36be400a13e083c28e9d50e0b",
+    "witness": "intake-281-285.json",
+    "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  },
+  {
+    "id": "AG282",
+    "file": "test_ag_r282_definition_grid_collision_late_fee_alias_price_band_vs_tick.py",
+    "source_sha256": "43c75563b184a95449aefa06f20124650d5b77fba0d5a7e37aa483b80d8327ca",
+    "sha256": "43c75563b184a95449aefa06f20124650d5b77fba0d5a7e37aa483b80d8327ca",
+    "witness": "intake-281-285.json",
+    "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  },
+  {
+    "id": "AG283",
+    "file": "test_ag_r283_shared_joint_split_two_basis_swap_owners_1unit_funding_threshold.py",
+    "source_sha256": "802497cd9a469b792ae7c2c123376ebf271ffb0b549d26e00e5caa6f3863b0cb",
+    "sha256": "ad17ab2a360fe45e6c0b805747bb5902fe2e316f3c3d020e976a1a0138c882a1",
+    "witness": "intake-281-285.json",
+    "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  },
+  {
+    "id": "AG284",
+    "file": "test_ag_r284_foreign_debt_split_two_receipts_fx_shift_restore_replay_guard.py",
+    "source_sha256": "e0df3d5b62744e0910075156d2e9387f15e92ca0b3b88e90884132f260e99675",
+    "sha256": "e0df3d5b62744e0910075156d2e9387f15e92ca0b3b88e90884132f260e99675",
+    "witness": "intake-281-285.json",
+    "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  },
+  {
+    "id": "AG285",
+    "file": "test_ag_r285_imported_cumulative_and_working_handoff_two_restores_replay_swap.py",
+    "source_sha256": "5acad831a2f859b719dc9f8418af28cdc63dcd6148017396080ae16390440f26",
+    "sha256": "5acad831a2f859b719dc9f8418af28cdc63dcd6148017396080ae16390440f26",
+    "witness": "intake-281-285.json",
+    "witness_sha256": "bd71d8da57e756b69f46c305b38f7f2543e978398b9f3a704a56a0d81b52f2a1"
+  }
+]

@@ -95322,3 +95322,20 @@ phí, vị thế và NAV. Tách biệt với ca khôi phục AG286 đang thực 
 Dùng chung ngân sách kiểm AG 384 MiB, dự phòng 5 GiB và 100.000 inode.
 [Cleanup](../.maturin/codex-ag-history-280/cleanup.json) đã giữ 69 tệp,
 trống tăng 95.932.416 byte và 1.941 inode. Giữ CI và phát hành tạm dừng.
+
+#### AG79–285 · Lưu nguồn và chốt AG281–285 ngày 20-12-2026
+
+[Phiếu giao](QUANTBT_AG_ROLLING_R276_R285_VI.md) · [Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kho-kiểm-ag79285-và-nghiệm-thu-ag281285)
+· [Nguồn và cách chạy](ag_cases/README.md) · [Tra từng SHA](ag_cases/COMMITS_VI.md).
+Đối chiếu tại 24a3559 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33, giữ nguyên thay đổi và bàn giao riêng.
+AG cung cấp test, Codex nhập bản sao có SHA, kiểm lại và sửa oracle
+vị thế AG283. Q121 giữ phí, sổ và handoff. OMA giữ profile. Portfolio
+giữ phân bổ. RI giữ clock đọc. Không đổi source runtime hoặc ABI.
+
+[Chốt local](ag_cases/verification.json) đạt 390 ID AG276–285 trên
+mỗi wheel. Gộp các ca Codex theo ID được 1.258 mỗi vai trò. 234 module
+trong kho có 2.548 ID, còn 2.158 ngoài lượt chạy lại. Không nâng các
+kết quả lịch sử lên PASS. Giữ ngoại lệ LF tại AG79, giới hạn parity,
+và các lần lỗi. Cùng ngân sách và cleanup 24a3559. Đợt AG286–295
+đã START gói đầu, cần kiểm từng bàn giao. CI và phát hành tạm dừng.

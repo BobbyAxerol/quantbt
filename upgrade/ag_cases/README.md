@@ -1,0 +1,86 @@
+# Kiểm định độc lập của Antigravity
+
+[Tra 221 commit theo nội dung](COMMITS_VI.md) · [Tra SHA và từng tệp thay đổi](files.tsv)
+· [Tệp nguồn và SHA256 theo từng vòng](sources.json)
+· [Sổ kỹ thuật và xử lý sai khác](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-độc-lập-ag79103)
+· [Kế hoạch chung](../implement.md).
+
+## Phạm vi lưu tại đây
+
+Antigravity viết các ca độc lập tại worktree AG. Codex đối chiếu, tái
+chạy theo gói và tích hợp trên nhánh causal. AG79–285 có 207 số vòng,
+226 module kể cả các bản bổ sung và 8 module RETEST. Mỗi bản có
+`source_sha256` từ hồ sơ bàn giao, `sha256` của tệp trong Git và
+hash biên nhận gốc. Tám docstring bỏ đường dẫn Python riêng của máy.
+AG86 bỏ một dòng trống cuối tệp. Codex thay kỳ vọng vị thế AG283 bằng oracle độc lập và thêm đối chứng sai một lot. Những tệp còn lại giữ nguyên câu lệnh thực thi.
+Giữ log, JUnit, wheel, ELF và các lần thử lỗi trong kho bằng chứng
+local theo quy tắc cleanup.
+
+Đây là bộ kiểm theo từng ứng viên, chạy tường minh ngoài roster CI
+mặc định. Một vòng có thể gồm lỗi engine, giả thuyết sai, hồi quy hoặc
+profile bị từ chối. Đọc ghi chú của vòng trước khi diễn giải kết quả.
+Ví dụ, lần nghiệm thu AG79–103 và RETEST trên nền cũ giữ 308/314 ca
+đạt. [Sáu sai khác đã phân tích](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79103--sửa-và-kiểm-nguồn)
+và [quy tắc funding sau sửa](../../docs/upgrades/q121-05/carry_contracts.md)
+giải thích vì sao cần giữ cả kỳ vọng cũ. Không dùng việc thu thập đủ ID
+làm chứng nhận cho toàn bộ runtime.
+
+## Chạy từ thư mục gốc của worktree
+
+Sử dụng Python 3.12 trong môi trường đã cài cặp wheel của ứng viên
+cần kiểm và các phụ thuộc của vòng. Đọc [cleanup](../../docs/BUILD_TEST_CLEANUP.md)
+trước khi chạy. Lập ngân sách, kiểm dung lượng và inode, ghi danh sách
+scratch cần thu hồi. Lệnh đầu kiểm nguồn và hash, lệnh hai liệt kê ca,
+lệnh cuối chạy rõ các vòng đã chọn.
+
+```bash
+primus-build --lane check --wait -- python -IB upgrade/ag_cases/replay.py
+primus-build --lane check --wait -- python -IB upgrade/ag_cases/replay.py --collect
+primus-build --lane check --wait -- python -IB upgrade/ag_cases/replay.py AG276 AG280 --junit .maturin/ag-local-276-280.xml
+```
+
+Dùng tên JUnit mới mỗi lần. Lưu stdout kèm đường dẫn import và hash
+của core cùng ELF. Muốn kiểm đối chiếu hai vai trò, chạy lại trên bản
+cài thứ hai và so cùng ID, dữ kiện kinh tế, phiên bản và hash. Trình
+chạy này không dựng wheel hoặc ghi vào workload của AG. Native 0.4.6
+và core 1.4.0 có nhiều bản local nên luôn kiểm hash của đúng gói.
+
+## Quy tắc nhận vòng tiếp theo
+
+1. Đối chiếu bản sao từng lượt với nguồn, pin artifact, JUnit, workload,
+   mức gọi endpoint thật, oracle và ca âm. Ghi rõ giới hạn nếu thiếu.
+2. Tách lỗi runtime khỏi lỗi kỳ vọng hoặc thiếu dữ liệu. Khi có lỗi
+   runtime, giữ repro trước sửa, commit bản sửa cùng test bảo vệ,
+   rồi kiểm lại các route chịu ảnh hưởng trên đúng artifact.
+3. Commit nguồn kiểm đã đối chiếu và cập nhật chỉ mục, guide và
+   implement.md. Ghi SHA, đường dẫn và kết quả vào kênh chung.
+   Tách commit sửa nghiệp vụ, test và phân công khi khác mục đích.
+
+## Những phát hiện đã dẫn đến thay đổi mã
+
+| Phát hiện | Cách xử lý và nơi kiểm |
+|---|---|
+| AG81-F01 | `f55364c` và `a535935` kiểm vị thế tại fixing và chặn trade cũ đến sau khi đã ghi funding. [Ca kiểm](../../tests/q12116/test_ag_funding_cutoff.py). |
+| AG82-F01b, F02, F03a/b, AG90-F01 | `f55364c` sửa thứ tự giải phóng vốn, haircut, chuyển tiền có phí, quyền rút khi còn vị thế và phí cấp tài khoản. [Ví](../../tests/q12116/test_ag_wallet_priority.py) và [vốn](../../tests/q12116/test_ag_pool_capital.py). |
+| AG85-F01, F02, F04 | `f55364c` xử lý NAV không định giá được, cutoff và dữ liệu giá chưa được biết. [Kiểm APF](../../tests/q12116/test_ag_apf_cutoff.py). |
+| AG89-F01, AG107-CAND | `f55364c` rồi `374ab03` giữ quyền GTC đủ tiền và giới hạn IOC theo depth, số lot và ví khả dụng. [Đối chứng](../../tests/q12116/test_ag107_pool_depth.py). |
+| AG91-F01 | `3cde18f` sửa hai công cụ lưu archive và [kiểm trang audit](../../tests/q12116/test_ag_packed_financial_pages.py). |
+
+[Giới hạn và hợp đồng từng trường hợp](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79103--sửa-và-kiểm-nguồn)
+vẫn áp dụng. AG81-F02 phụ thuộc thứ tự journal. AG82-F01a phụ thuộc
+quy tắc chia phần dư. AG85-F03 có thể thiếu bộ đếm toàn kỳ. Không
+suy ra hỗ trợ sửa mọi fill hedge từ AG88 hay thanh lý trì hoãn ba
+tài khoản từ AG89-F02. Một lỗi có thể được nhiều vòng tái hiện.
+
+## Kiểm lại AG276–285
+
+- [Kết quả và SHA256](verification.json) gồm 390 ID mỗi vai trò,
+  256 của AG276–280 và 134 của AG281–285. Mỗi vai trò dùng bản cài
+  riêng. Trường `first` là hash JUnit của gói đầu, `second` của gói sau.
+  Trường `stream` ghi số lần gọi adapter trong gói sau.
+- Số ID thu thập được cho cả kho là 2.548. Còn 2.158 ID lịch sử
+  ngoài lượt chạy lại này. Các ca Codex nằm trong tests/q12116.
+  Kết quả gộp khử trùng theo tên module và ID có tham số.
+- Xem [AG283](test_ag_r283_shared_joint_split_two_basis_swap_owners_1unit_funding_threshold.py)
+  để đối chiếu vị thế vật lý với lượng thực của từng chủ. Dữ kiện
+  kỳ vọng H1b được tính từ lệnh mở và ngưỡng funding.

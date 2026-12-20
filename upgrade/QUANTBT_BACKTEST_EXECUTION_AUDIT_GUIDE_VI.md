@@ -8614,3 +8614,54 @@ Vì thế so NAV trước phí riêng lẻ sẽ không phát hiện việc hủy
 Mỗi vai trò đạt 424/424 ID gồm 128 mới, 192 tranh quyền IOC/FOK,
 8 checkpoint, 96 kiểm AMEND/CANCEL đã chạy tại d1db06c. Dùng cùng
 pin a535935, ELF c5c9d637. Không tái hiện lỗi runtime trong phạm vi này.
+
+### Kho kiểm AG79–285 và nghiệm thu AG281–285
+
+[Tra commit](ag_cases/COMMITS_VI.md) và [từng tệp](ag_cases/files.tsv)
+chốt khoảng 3a36f1c đến d1db06c, gồm 221 commit và 1.297 lượt thay
+đổi tệp. Trong đó 84 commit chạm src hoặc rust, bao gồm cả test Rust.
+Từ sau a535935 đến d1db06c có 20 commit kiểm thử và 11 commit tài liệu.
+[Kết quả sửa theo giả thuyết](ag_cases/README.md#những-phát-hiện-đã-dẫn-đến-thay-đổi-mã)
+phân biệt thay đổi engine với thay đổi bộ kiểm.
+
+[Kho AG](ag_cases/README.md) lưu nguồn cho 207 vòng, các biến thể và
+8 RETEST. Đặt ngoài roster mặc định vì có các oracle theo phiên bản cũ.
+[Manifest](ag_cases/sources.json) ghim cả bản giao và bản tích hợp. Có
+224 tệp trùng từng byte, 9 tệp chỉ chuẩn hóa docstring hoặc dòng cuối,
+1 tệp tăng độ chặt phép kiểm. Giữ nguyên bản giao AG. Trong 247 manifest
+cũ, 7.445/7.446 mục khớp. Ngoại lệ là LF cuối run_ag.py của AG79.
+[Chạy lại](ag_cases/replay.py) xác minh nguồn, chỉ chạy ID đã chọn
+hoặc liệt kê bằng `--collect`. Tổng 2.548 ID thu thập được. Chỉ 390 ID
+AG276–285 được thực thi lại từ kho này trên mỗi bản cài trong lượt này.
+
+| Vòng | ID mỗi wheel | Dữ kiện đối chiếu |
+|---|---:|---|
+| AG281 | 66 | Phí maker/taker khi qua bậc, phí bằng base, rollback FOK và IOC đến sau. |
+| AG282 | 30 | Chuyển lưới giá, clock, phí và phân biệt lỗi tick với lỗi biên giá. |
+| AG283 | 21 | Hai giá vốn, đổi thứ tự chủ, thay đổi một đơn vị funding và quyền thanh lý. |
+| AG284 | 9 | Hai lần trả lãi theo hai FX. Hai khoản 2 với FX 1 rồi 2 trả tổng 6, NAV 612. |
+| AG285 | 8 | Handoff hai lần, cumulative report, amend/cancel chờ và replay trùng ID. |
+
+AG283 H1b lấy positions làm cả kết quả lẫn kỳ vọng lúc tiếp nhận.
+Codex dùng tape để dựng bốn vị thế. Tài khoản 0 giữ +10 và −6.
+Long của tài khoản 7 từ 4 xuống 3 khi khoản funding là 299,
+giữ 4 ở 300. Short luôn −2. Đổi một lot trong bản sao phải báo sai
+ngay ở positions. Giữ cả đối chứng đổi chủ và giá vốn. AG285 dùng
+stream trực tiếp, đo thêm cuộc gọi native adapter khi không qua
+QuantBTEndpoint. Kiểm dòng nhận thực và hoán đổi ID lệnh dù cash giữ
+nguyên. Phạm vi recorded reports không chứng nhận tự khớp với sàn.
+
+[Kiểm độc lập](../.maturin/codex-ag-history-280/review.json) SHA256
+`f123a1b3cda4c57f4a3a512a5290864d136053b323d3105a828149e550694970`.
+AG281–285 đạt 134/134 mỗi wheel, 57 mới và 77 hồi quy. Đối chiếu 152
+mục trong 5 manifest, JUnit, nguồn import và một hàng workload cho từng
+ID. So cùng kết quả quan sát hoặc lỗi guard và số cuộc gọi hai bản cài.
+AG285 riêng có 31 lần khởi tạo stream, 11 append và 29 result mỗi vai trò.
+
+[Kết quả gộp](ag_cases/verification.json) ghim runtime a535935, tools
+43fbdf6 và cùng ELF. Có 930 ID mỗi vai trò gồm 390 AG, 328 mới Codex,
+204 hồi quy và 8 đối chứng âm. Gộp 424 ID tại 24a3559, trừ 96 trùng
+còn 1.258 ID mỗi vai trò. Không phát hiện thêm lỗi engine trong tập này.
+[Cleanup dùng chung](../.maturin/codex-ag-history-280/cleanup.json) đã
+xác minh hash trước và sau, tổng dung lượng kiểm kê 98.824.192 byte.
+Không cộng hai lần số byte thu hồi đã ghi tại mục chuỗi ID.
