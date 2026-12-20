@@ -95456,3 +95456,13 @@ guide, chưa chứng nhận mọi tổ hợp. Budget 384 MiB, dự phòng 5 GiB 
 100.000 inode. Dọn scratch có kiểm kê, giữ artifact và biên nhận.
 [AG326–335](QUANTBT_AG_ROLLING_R326_R335_VI.md) đã giao qua CHANNEL,
 nhận READY từng vòng để kiểm tiếp. CI và phát hành vẫn tạm dừng.
+
+#### Giao nối tiếp AG336–345 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R336_R345_VI.md). Tại fd70b06
+kiểm 10 module ở AG 04e38c7. AG giữ baseline a535935 để so sánh,
+Codex kiểm ứng viên sửa bằng bản cài riêng. Hợp đồng giao nhau gồm
+priority, quyền thoát, reserve, funding và clock. Q121 giữ ledger,
+OMA giữ profile, portfolio giữ owner, RI đọc sự kiện. Không đổi nhánh
+hay hợp đồng của nhóm khác. READY từng vòng, nghiệm thu sau đối chiếu
+workload, cleanup và chạy lại. Giữ tạm dừng CI và phát hành.
