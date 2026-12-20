@@ -95244,3 +95244,20 @@ mốc và correction sau thoát trailing. Hai chủ cùng phía và lịch phí
 động trên hedge pool vẫn cần profile riêng trước khi cho phép. AG
 tiếp tục theo phiếu, chờ seal để chạy lại độc lập. Chưa tính ca AG
 mới, không mở CI, push hay phát hành.
+
+#### Giao nối tiếp AG276–285 ngày 20-12-2026
+
+Theo [phiếu, pin, 10 phép kiểm và điều kiện bàn giao](QUANTBT_AG_ROLLING_R276_R285_VI.md),
+xếp Goal quantbt-ag276-285 sau DONE tổng AG266–275 và xử lý REVIEW.
+Đối chiếu tại 6cc8c7f với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm phiếu và plan trên nhánh causal.
+Giữ runtime a535935, tools 43fbdf6 và worktree AG 04e38c7.
+
+AG276–280 kiểm quyền khớp và clock, từ stop-limit đã partial tới
+BAR1M khi thiếu margin. AG281–285 kiểm phí, grid, vốn chung, nợ ngoại
+tệ và chuyển giao lệnh. Q121 giữ matcher và ledger, OMA giữ profile
+và risk, portfolio giữ quyền từng chủ, RI giữ thời điểm đọc kết quả.
+Chốt từng gói 5 vòng bằng hai wheel, cùng ELF, oracle và ca âm, một
+quan sát mỗi ID, manifest, cleanup và Codex chạy lại độc lập. Ghi nợ
+theo owner khi thiếu tổ hợp. Phiếu mới chưa có kết quả. Giữ CI và
+phát hành tạm dừng. Không đổi pin, source engine hoặc seal gói cũ.
