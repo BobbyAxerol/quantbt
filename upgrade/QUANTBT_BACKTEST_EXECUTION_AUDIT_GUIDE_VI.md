@@ -9050,3 +9050,22 @@ và 3 lot khi đọc t20. Bản gửi lại cùng thời điểm nhưng khác m�
 chỉ tính một lần. Gói này cần hai bản cài mới của core vì đổi source.
 Không kế thừa PASS của runtime trước. Chỉ tái dùng native nếu xác
 minh lại hash đầu vào Rust, ABI, artifact và ELF.
+
+<a id="codex352"></a>
+
+### AG352 · Thời hạn báo giá khi chuyển quyền từ TP sang stop
+
+[Ca độc lập](../tests/q12116/test_partial_bracket_depth_and_receipt.py)
+và [biên nhận](ag_cases/codex-352.json). Trên hai bộ cài sẵn của
+a535935, gọi trực tiếp từng hàm với dữ kiện tổng hợp. 72 ca đến
+cuối và 31 ca cắt đầu vào trước các mốc quan trọng đạt trên mỗi vai
+trò. Đối chiếu từng fill, phí một đơn vị mỗi fill, ID sở hữu phần
+dư, toàn bộ hai số dư và NAV. Thời hạn quote bằng 0 ns.
+
+Entry 40 tại 100. TP bán 3 tại 110, sau đó 7 và 9 tại 120.
+Tại t15 stop có quyền bán 20 tại 90 trên báo giá 21 lot. Hủy ngay
+cho phép bán nốt 1 lot ở 90, NAV 20.134. Hủy trễ 1 ns chuyển 1 lot
+từ TP sang stop ở t16 khi giá cũ đã hết hạn. Lần khớp tiếp theo
+tại t18 bán ở 140, NAV 20.184. Phí đều bằng 6. Đoạn t15–16 vẫn
+giữ một lot nhưng ID lệnh đổi từ 102 sang 104. Hai hướng không
+bán vượt 40 lot. Đây là kết quả theo cơ hội thanh khoản đã khai báo.

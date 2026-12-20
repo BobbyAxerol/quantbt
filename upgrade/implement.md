@@ -95642,3 +95642,27 @@ Giữ 251.725.888 byte gồm checkout, không xóa, dung lượng trống
 toàn máy giảm 278.781.952 byte. Xem cleanup.json và verified.json
 tại ../causal-execution-conformance/.maturin/codex-effects-normalize.
 Còn chờ installed, CI và phát hành vẫn tạm dừng.
+
+#### AG352 · thanh khoản của TP và stop khi hủy chậm
+
+Theo [phiếu AG352](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [giới hạn bản nháp](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Trên nhánh kiểm thử nối e2d27fc, giữ hai job cha nguyên SHA. Q121
+kiểm sổ tiền, thứ tự khớp và phí từng fill. OMA kiểm phần còn giữ,
+độ sâu và hiệu lực hủy. RI kiểm thời điểm. Hai TP có quyền mười lot
+mỗi chân. Đối chiếu tổng 9/10/11 và 19/20/21. Tách thời điểm hủy
+khỏi lúc thanh khoản có hiệu lực. Dùng các lượt Python nhỏ giới hạn
+một CPU, 10 giây CPU mỗi lượt trên cặp có sẵn a535935. Kiểm hash
+hai vai trò và đọc ngay từng cutoff. Dự phòng 5 GiB và 100.000 inode,
+tối đa 32 MiB cho bằng chứng, 512 MiB cho checkout. Giữ biên nhận ở
+.maturin/codex-bracket-352 trong worktree causal-execution-conformance.
+Không coi đây là chứng nhận cho ELF đang chờ.
+
+[AG352 · kết quả độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex352).
+Đạt 103/103 ca mỗi vai trò trên a535935. Xác minh 899 tệp core
+và 2 tệp native từng bản cài. Báo giá t15 hết hạn trước khi hủy
+ở t16. Không thấy dùng lại thanh khoản cũ. Không gộp số ca này
+vào bàn giao của AG. Giữ log và checkout đang làm việc, không xóa,
+dung lượng trống hệ thống giảm 280.535.040 byte gồm checkout.
+Cần chạy lại với ELF mới. Q121, RI, OMA và NEXT-07 giữ nguyên
+lineage, MAC chỉ lệch tài liệu. Không thay runtime.
