@@ -95299,3 +95299,14 @@ trên bản sao kết quả. [Cleanup](../.maturin/codex-expiry-ag285/cleanup.js
 đạt. Gói đầu đã phản hồi và xử lý AG277, AG279, AG280. Gói sau còn
 REVIEW về oracle theo grid, hai giá vốn, trả lãi từng phần và ID thật.
 Chưa tính AG281–285 vào nghiệm thu. Không mở CI, push hoặc phát hành.
+
+#### Giao nối tiếp AG286–295 ngày 20-12-2026
+
+[Phiếu giao, pin và exit](QUANTBT_AG_ROLLING_R286_R295_VI.md). Sau khi
+xử lý REVIEW và DONE AG276–285, AG kiểm hai gói độc lập gồm matching,
+restore rồi accounting và lịch sử. Codex đối chiếu từng ID, giữ ca lỗi
+và commit nguồn đã xác minh. Đối chiếu tại d1db06c với Q121 95d4679,
+RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Q121 giữ
+matcher và posting, OMA giữ profile, portfolio giữ phân bổ, RI giữ
+receipt. Không đổi pin hay hợp đồng. Giữ riêng việc nhập các test lịch
+sử. Chưa ghi nhận kết quả AG286–295. CI và phát hành tạm dừng.
