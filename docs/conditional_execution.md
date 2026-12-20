@@ -490,6 +490,17 @@ against an observed terminal or working effect with the same order, request
 and clock. The quantity oracle accounts for fills arriving before the
 effect. A protective pair remains pending until both leg effects are known
 and both legs' cumulative fills reconcile to the authorized position.
+
+Use integer UTC nanoseconds or timezone-aware instants for the economic,
+available and received clocks. Working orders and effects store all three
+as UTC nanoseconds. At the receipt cutoff the cumulative fill is visible,
+including when a cancellation arrives before an earlier fill report.
+Replaying the same event with an equivalent time zone leaves the total
+unchanged. A request ACK alone does not release inventory. Order counts
+are exact integers. An amendment whose filled plus remaining lots exceed
+int64 fails with `NUMERIC_OVERFLOW` before an order is submitted.
+[Clock and quantity checks](../tests/q12116/test_exact_venue_effect_inputs.py)
+
 In `read_protection_pair_v1`, a `REJECTED` amendment with positive
 `working_lots` leaves the leg active. Inspect the original effect for the
 rejection and use the received leaves when deciding whether to replace

@@ -6,12 +6,13 @@ from ..contracts.numeric import checked_count
 from .venue_execution import VenueExecutionContextV1, amount, validate_context
 
 
-def _clock(economic, available, received):
-    values = tuple(timestamp_ns(value, label) for value, label in zip(
-        (economic, available, received), ("economic_at", "available_at", "received_at"), strict=True))
-    if values[0] > values[1] or values[1] > values[2]:
+def _normalize_clock(record):
+    # Compare and store the same UTC-ns values, including for duplicate receipts.
+    fields = ("economic_at_ns", "available_at_ns", "received_at_ns")
+    for field in fields:
+        object.__setattr__(record, field, timestamp_ns(getattr(record, field), field.removesuffix("_ns")))
+    if not record.economic_at_ns <= record.available_at_ns <= record.received_at_ns:
         raise ValueError("venue effect clocks must satisfy economic <= available <= received")
-    return values
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -35,11 +36,11 @@ class VenueWorkingLimitV1:
             require_identifier(getattr(self, name), name)
         require_digest(self.definition_sha256)
         for name in ("revision", "filled_lots", "total_lots", "price_ticks", "side"):
-            checked_count(getattr(self, name))
+            object.__setattr__(self, name, checked_count(getattr(self, name)))
         if (not 0 <= self.filled_lots < self.total_lots or self.price_ticks <= 0
                 or self.revision < 0 or self.side not in (-1, 1) or type(self.reduce_only) is not bool):
             raise ValueError("a working limit needs remaining lots, a price and an exact revision")
-        _clock(self.economic_at_ns, self.available_at_ns, self.received_at_ns)
+        _normalize_clock(self)
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,6 +66,8 @@ class VenueAmendmentV1:
                 cancel_on_failure=payload.get("cxlOnFail", False),
             )
             if fields == (self.requested_total, checked_count(self.limit_ticks), self.route, self.payload_json):
+                object.__setattr__(self, "requested_total", fields[0])
+                object.__setattr__(self, "limit_ticks", fields[1])
                 return
         except (ValueError, TypeError) as exc:
             raise ValueError("invalid venue amendment payload or binding") from exc
@@ -177,7 +180,9 @@ class VenueOrderEffectV1:
         for name in ("event_id", "request_id", "venue_symbol", "account_id", "venue_order_id"):
             require_identifier(getattr(self, name), name)
         for name in ("revision", "filled_lots", "working_lots"):
-            if checked_count(getattr(self, name)) < 0:
+            count = checked_count(getattr(self, name))
+            object.__setattr__(self, name, count)
+            if count < 0:
                 raise ValueError("effect revision and quantities must be nonnegative")
         if self.state not in ("REQUEST_ACCEPTED", "WORKING", "FILLED", "CANCELED", "REJECTED"):
             raise ValueError("unknown venue order effect")
@@ -185,7 +190,7 @@ class VenueOrderEffectV1:
             raise ValueError("terminal effect cannot retain a working quantity")
         if self.state == "WORKING" and self.working_lots == 0:
             raise ValueError("working effect must retain a positive working quantity")
-        _clock(self.economic_at_ns, self.available_at_ns, self.received_at_ns)
+        _normalize_clock(self)
 
 
 def observed_amend_effect(amendment, effect, *, cutoff_ns):

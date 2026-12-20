@@ -9028,3 +9028,25 @@ Không dùng bản nháp để ký nghiệm thu hay cộng số ca mới.
   sửa lệnh. Kiểm binding 1cadc35, runtime 6abcc89, giữ log ở
   .maturin/codex-effects-347. Cần chuẩn hóa ngay khi nhận giá trị
   và kiểm lại trên bản sửa độc lập với hash đang chờ của 6abcc89.
+
+### Chuẩn hóa đầu vào trước khi so và cộng
+
+[Ca kiểm mới](../tests/q12116/test_exact_venue_effect_inputs.py) ·
+[Hợp đồng](../docs/conditional_execution.md#place-and-amend-venue-limits-with-declared-state).
+
+Trước sửa, bốn ca Timestamp hoặc ISO có offset qua constructor nhưng
+lỗi ở cutoff. Hai ca np.int64 tràn trước bộ kiểm khi cộng 2 lot vào
+2^63−2. Hai ca np.uint64 trả scalar NumPy thay vì int chuẩn. Đây là
+khác biệt kiểu trả về, chưa thấy sai giá trị ở hai ca unsigned.
+
+VenueWorkingLimitV1 và VenueOrderEffectV1 lưu chính giá trị int đã
+được kiểm. VenueAmendmentV1 lưu tổng lượng và giá đúng với payload
+đã đối chiếu. Dùng chung timestamp_ns và checked_count. Không đổi
+chính sách venue, giá khớp hay thứ tự sự kiện native.
+
+15/15 ca mới sau sửa, 48/48 hoán vị receipt, 60/60 hồi quy trực
+tiếp các hàm Python. Bản tin nhận tại t20 cho 0 lot khi đọc t19
+và 3 lot khi đọc t20. Bản gửi lại cùng thời điểm nhưng khác múi giờ
+chỉ tính một lần. Gói này cần hai bản cài mới của core vì đổi source.
+Không kế thừa PASS của runtime trước. Chỉ tái dùng native nếu xác
+minh lại hash đầu vào Rust, ABI, artifact và ELF.

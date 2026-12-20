@@ -95617,3 +95617,28 @@ nhỏ này. Lỗi mới gồm 12 lần so Timestamp hoặc ISO có offset với 
 trên hai profile. Mở bản sửa kế tiếp riêng để không đổi hash hai job
 đã xếp hàng. Giữ 7.903 byte trước cleanup, không xóa tệp, dung lượng
 trống hệ thống tăng 24.186.880 byte. Log .maturin/codex-effects-347.
+
+#### AG347/350 · bản sửa kế tiếp trên aae4210
+
+[Phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#effect-instant-347)
+và [hướng dẫn đọc](../docs/execution_validation.md). Tách worktree
+fix/causal-venue-effect-clocks để giữ nguyên nguồn đang chờ native.
+Dùng chung bộ chuyển giờ và kiểm đếm. Oracle là dữ kiện số nguyên
+cùng instant. Kiểm trước và tại cutoff, bản tin lặp, hủy, sửa,
+lot sát biên. Đối chứng lỗi trước và sau trên cả hai adapter.
+Chỉ kiểm nhỏ Python, một CPU, tối đa 10 giây CPU mỗi lệnh.
+Ngân sách 1 GiB gồm checkout, dư 5 GiB và 100.000 inode.
+Giữ checkout và log codex-effects-normalize. Chờ nghiệm thu
+bản cài trước tích hợp. Không sửa các job của aae4210.
+
+Kết quả PASS_SOURCE_SCOPE. [Ca mới và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#chuẩn-hóa-đầu-vào-trước-khi-so-và-cộng).
+Đạt 123/123 lần kiểm Python tại adapter, gồm 15 ca mới, 48 về
+thứ tự nhận, 60 hồi quy. Bản đầu có tám sai lệch trong 15 ca mới,
+gồm hai khác biệt kiểu unsigned. Q121, OMA và RI giữ owner như
+trên. Không có chênh runtime ở các nhánh bàn giao 95d4679,
+3000958, 26aaa56 và d05872d so với kiểm tra lineage lần trước.
+Giữ nhánh con tới khi nghiệm thu installed và ghép sau aae4210.
+Giữ 251.725.888 byte gồm checkout, không xóa, dung lượng trống
+toàn máy giảm 278.781.952 byte. Xem cleanup.json và verified.json
+tại ../causal-execution-conformance/.maturin/codex-effects-normalize.
+Còn chờ installed, CI và phát hành vẫn tạm dừng.
