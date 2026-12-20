@@ -129,3 +129,17 @@ chạy. Xác minh lại manifest khi nhận DONE, kiểm cleanup của gói và
 chạy lại hai bản cài trước khi chuyển ACCEPTED. Các lần chạy trước
 phải đọc theo exit code. Ví dụ AG296 v1 ở cả hai vai trò đã đạt,
 v2 bổ sung kiểm lý do từ chối và bar khớp lệnh.
+
+## Đối chiếu AG296–325
+
+[Xem số ca, SHA và giới hạn từng nhóm](verification-296-325.json).
+Kho có 274 module sau lần nhập này. Chạy `python3 -IB upgrade/ag_cases/replay.py`
+để kiểm toàn vẹn nguồn. Lệnh mặc định chỉ kiểm nguồn. Khi chạy pytest
+phải dùng primus-build và đúng bản cài theo biên nhận.
+
+Các witness intake nằm trong `.maturin/codex-depth-ag300/` của worktree
+causal. AG310 dùng tên cũ `nodeid`, cột `tag` chứa new/regression và
+`kind` chứa ENGINE/GUARD. Bộ đọc riêng ở đó giữ nguyên bản gốc và
+kiểm SHA artifact khi đối chiếu ID rút gọn. AG309, AG313 và AG325
+đã được sửa mô tả trong module lưu trữ, AST thực thi giữ nguyên.
+Đọc lại báo cáo và gửi lại lệnh là hai phép kiểm riêng.

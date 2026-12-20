@@ -1,0 +1,885 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "pin": {
+    "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+    "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+    "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+    "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+    "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+    "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+    "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+    "tools_base": "4d060b0",
+    "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+  },
+  "rounds": {
+    "AG296": {
+      "count": 70,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 68,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven_chronological": 70,
+        "event_driven": 70,
+        "native_event_lifecycle": 70,
+        "simulate": 70,
+        "backtest": 70,
+        "bars.process_bar": 224
+      },
+      "source": "03ff1704588feb919ef8396c6b413014a767ad0be410378ce88dc6b301801b85",
+      "entries": 32
+    },
+    "AG297": {
+      "count": 70,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 68,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven_chronological": 70,
+        "event_driven": 70,
+        "native_event_lifecycle": 70,
+        "simulate": 70,
+        "backtest": 70,
+        "bars.process_bar": 228
+      },
+      "source": "94a353883d2bf5d68821daf799ff0d407240e0fe3d4732b7330061797c551d5a",
+      "entries": 24
+    },
+    "AG298": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 29,
+        "simulate": 29,
+        "backtest": 29,
+        "stream.__init__": 16,
+        "stream.append": 8,
+        "stream.result": 8
+      },
+      "source": "5e97067bfc49e3a08abf070008e082f4adf539d1afa3fd9530f81b703a9090b9",
+      "entries": 31
+    },
+    "AG299": {
+      "count": 20,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "routes": {
+        "ENGINE": 18,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 18,
+        "simulate": 18,
+        "backtest": 18,
+        "stream.__init__": 4,
+        "stream.append": 2,
+        "stream.result": 2
+      },
+      "source": "b56ac78f96be2b3249a5b7a13294165437360161ec5d0815648b160dc8e59e2d",
+      "entries": 31
+    },
+    "AG300": {
+      "count": 42,
+      "kinds": {
+        "new": 38,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 40,
+        "ENGINE+CONTROLLER": 2
+      },
+      "calls": {
+        "event_driven": 40,
+        "simulate": 40,
+        "backtest": 40,
+        "stream.__init__": 120,
+        "stream.result": 80,
+        "stream.append": 40
+      },
+      "source": "9bb25b2c8cc91a71271c4048968a7b6c1eb14d59061bdc418f9274c5271775cc",
+      "entries": 41
+    },
+    "AG301": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 78,
+        "simulate": 78,
+        "backtest": 78,
+        "stream.__init__": 90,
+        "stream.result": 60,
+        "stream.append": 30
+      },
+      "source": "83148935fcdac19dcf54e9aa3215add80083a05e6bba2d1e5c25fde0ea187682",
+      "entries": 25
+    },
+    "AG302": {
+      "count": 33,
+      "kinds": {
+        "new": 29,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "ENGINE+CONTROLLER": 4,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven_chronological": 52,
+        "event_driven": 52,
+        "native_event_lifecycle": 52,
+        "simulate": 52,
+        "backtest": 52,
+        "bars.process_bar": 140,
+        "stream.__init__": 4,
+        "stream.result": 4
+      },
+      "source": "1005c1803ac7ccd1a807d3a83bd67d2b6239af04e67314b00c259676d885be07",
+      "entries": 17
+    },
+    "AG303": {
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 32,
+        "simulate": 60,
+        "backtest": 60,
+        "fill_replay": 28
+      },
+      "source": "56c6c5e2996b065df145f6b046b65a266f88ff6c65f6292d7c78537ebcfd8020",
+      "entries": 24
+    },
+    "AG304": {
+      "count": 31,
+      "kinds": {
+        "new": 27,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 3
+      },
+      "calls": {
+        "options": 31,
+        "backtest": 31
+      },
+      "source": "b858f900592ccff33eb705c70bf8a96a9e039696204b0adab6ef738af6a8d3ba",
+      "entries": 17
+    },
+    "AG305": {
+      "count": 41,
+      "kinds": {
+        "new": 33,
+        "regression": 8
+      },
+      "routes": {
+        "ENGINE": 40,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 40,
+        "simulate": 40,
+        "backtest": 40,
+        "stream.__init__": 80,
+        "stream.append": 40,
+        "stream.result": 40
+      },
+      "source": "ce8017bf029355c47ad0a6ba408681e76705c49553942ead4fd3034f3de40023",
+      "entries": 27
+    },
+    "AG306": {
+      "count": 24,
+      "kinds": {
+        "new": 20,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 20,
+        "GUARD": 4
+      },
+      "calls": {
+        "stream.__init__": 76,
+        "stream.result": 56,
+        "event_driven": 20,
+        "simulate": 20,
+        "backtest": 20,
+        "stream.append": 20
+      },
+      "source": "57555d1c7f7d55a0589a8944542c6f3398314be38e148c130cc989c293518f53",
+      "entries": 46
+    },
+    "AG307": {
+      "count": 22,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 20,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 21,
+        "simulate": 21,
+        "backtest": 21,
+        "stream.__init__": 60,
+        "stream.result": 40,
+        "stream.append": 20
+      },
+      "source": "345da0618da9a306db2e2aa8615871b1a769d3204e9a38210b184b8ae01c8a81",
+      "entries": 73
+    },
+    "AG308": {
+      "count": 22,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 20,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 22,
+        "simulate": 22,
+        "backtest": 22,
+        "stream.__init__": 66,
+        "stream.append": 22,
+        "stream.result": 22
+      },
+      "source": "a22fdb9a29f4e8571d66e2a5ccf492a81cac2c418b8983e1beffa8550cad7749",
+      "entries": 45
+    },
+    "AG309": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 28,
+        "simulate": 28,
+        "backtest": 28,
+        "stream.__init__": 85,
+        "stream.result": 84,
+        "stream.append": 56
+      },
+      "source": "43eae8eae77d28b19fcd3373c6417a076e4c5d950b0df4aeae0e8611f15cabb7",
+      "entries": 103
+    },
+    "AG310": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 29,
+        "simulate": 29,
+        "backtest": 29,
+        "stream.__init__": 87,
+        "stream.append": 29,
+        "stream.result": 29
+      },
+      "source": "a1389cbdbb4cb3bd1b9bbd6af97c0af2f4fd427df41dbea74b73e828f52d3648",
+      "entries": 17
+    },
+    "AG311": {
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30,
+        "stream.__init__": 90,
+        "stream.result": 60,
+        "stream.append": 30
+      },
+      "source": "9c520879a6a41d2e647535bbdcaee47e9a7c614ee4aa66be78cb1d364ae286cf",
+      "entries": 32
+    },
+    "AG312": {
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30,
+        "stream.__init__": 90,
+        "stream.result": 60,
+        "stream.append": 30
+      },
+      "source": "c9b6034a8dbc6937bf96515f77b6e1c4e86fa5eaf5e01ab26e1ea661fdd002f3",
+      "entries": 47
+    },
+    "AG313": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 28,
+        "simulate": 28,
+        "backtest": 28,
+        "stream.__init__": 57,
+        "stream.append": 28,
+        "stream.result": 28
+      },
+      "source": "e2b3135aae639b86d7aa18c086e7507156baf241029736b5a28f0bd07c2789c4",
+      "entries": 31
+    },
+    "AG314": {
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30,
+        "stream.__init__": 86,
+        "stream.append": 28,
+        "stream.result": 28
+      },
+      "source": "4438eed079638a38e9252b27f9bd0238739a5b0aae9025880eca7c6c70c74187",
+      "entries": 17
+    },
+    "AG315": {
+      "count": 33,
+      "kinds": {
+        "new": 25,
+        "regression": 8
+      },
+      "routes": {
+        "ENGINE": 32,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven_chronological": 32,
+        "event_driven": 32,
+        "native_event_lifecycle": 32,
+        "simulate": 32,
+        "backtest": 32,
+        "bars.process_bar": 80
+      },
+      "source": "24047af78853aec91764f7ef6da973430dffedd7fa347dca1caaab2a0527536b",
+      "entries": 31
+    },
+    "AG316": {
+      "count": 18,
+      "kinds": {
+        "new": 17,
+        "regression": 1
+      },
+      "routes": {
+        "ENGINE": 17,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 17,
+        "simulate": 17,
+        "backtest": 17,
+        "stream.__init__": 33,
+        "stream.append": 16,
+        "stream.result": 16
+      },
+      "source": "9d45a86bcae2d5c79a1588dcc44f1a69d59b975617d21843900a8fa9586d20c2",
+      "entries": 18
+    },
+    "AG317": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 24,
+        "simulate": 28,
+        "backtest": 28,
+        "stream.__init__": 49,
+        "stream.append": 24,
+        "stream.result": 24,
+        "intrabar_bracket_chronological": 4,
+        "intrabar_bracket_reference": 4,
+        "full_report": 4
+      },
+      "source": "40ba20f67c3a05fbb97c468cc7adf802113888b3aa5a9c31962c881138ab730b",
+      "entries": 17
+    },
+    "AG318": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 28,
+        "simulate": 28,
+        "backtest": 28,
+        "stream.__init__": 56,
+        "stream.append": 28,
+        "stream.result": 28
+      },
+      "source": "4948f58cdefac99ec67204907cd7d64dcaac32ce71c7d0449489b6060787d7af",
+      "entries": 17
+    },
+    "AG319": {
+      "count": 19,
+      "kinds": {
+        "new": 17,
+        "regression": 2
+      },
+      "routes": {
+        "ENGINE": 18,
+        "GUARD": 1
+      },
+      "calls": {
+        "intrabar_bracket_rust": 16,
+        "prepare_intrabar": 16
+      },
+      "source": "6b05c7f3b8319f320ff3a3d9935165818408a8f1dd1998b7146b4e9929cea906",
+      "entries": 17
+    },
+    "AG320": {
+      "count": 41,
+      "kinds": {
+        "new": 37,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 40,
+        "GUARD": 1
+      },
+      "calls": {
+        "intrabar_bracket_chronological": 40,
+        "intrabar_bracket_reference": 14,
+        "simulate": 40,
+        "backtest": 40,
+        "intrabar_bracket": 12,
+        "intrabar_bracket_rust": 14
+      },
+      "source": "e5837b8d4b70a971dfac9f14f295b647712910cc9414f76f50bc42c38420165c",
+      "entries": 33
+    },
+    "AG321": {
+      "count": 29,
+      "kinds": {
+        "new": 25,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 28,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven_chronological": 52,
+        "event_driven": 52,
+        "native_event_lifecycle": 52,
+        "simulate": 52,
+        "backtest": 52,
+        "bars.process_bar": 130
+      },
+      "source": "6d1a7e31c4e7986bea8dd520d6358b938539c80fcf327b236ac7efbd293f9cfe",
+      "entries": 32
+    },
+    "AG322": {
+      "count": 20,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "routes": {
+        "ENGINE": 18,
+        "GUARD": 2
+      },
+      "calls": {
+        "event_driven": 18,
+        "simulate": 18,
+        "backtest": 18,
+        "stream.__init__": 50,
+        "stream.append": 16,
+        "stream.result": 16
+      },
+      "source": "af7cab29e596086fbf6b1e9bd3e3a45d11aab4d83966414719c1dc96297fd17d",
+      "entries": 17
+    },
+    "AG323": {
+      "count": 17,
+      "kinds": {
+        "new": 13,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 16,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 16,
+        "simulate": 16,
+        "backtest": 16,
+        "stream.__init__": 41,
+        "stream.result": 48,
+        "stream.append": 24
+      },
+      "source": "e5467bb9e3005b1c25452ee1ce3a091ed76d60b1022741587d19bb608e26c6e5",
+      "entries": 17
+    },
+    "AG324": {
+      "count": 17,
+      "kinds": {
+        "new": 13,
+        "regression": 4
+      },
+      "routes": {
+        "ENGINE": 16,
+        "GUARD": 1
+      },
+      "calls": {
+        "event_driven": 16,
+        "simulate": 16,
+        "backtest": 16,
+        "stream.__init__": 24,
+        "stream.append": 12,
+        "stream.result": 12
+      },
+      "source": "83e12950bd42f97cf62a7019d4a5829a2aef07083321431ea4da1f4ca4977d53",
+      "entries": 31
+    },
+    "AG325": {
+      "count": 12,
+      "kinds": {
+        "new": 11,
+        "regression": 1
+      },
+      "routes": {
+        "ENGINE": 11,
+        "GUARD": 1
+      },
+      "calls": {
+        "stream.__init__": 45,
+        "stream.result": 45,
+        "stream.append": 8
+      },
+      "source": "868856cd5213139c79fdb01d6cb7a390a638237a0875d70b4484f782d28c894c",
+      "entries": 33
+    }
+  },
+  "roles": {
+    "direct": {
+      "total": 1180,
+      "ag": 904,
+      "codex": {
+        "test_fok_depth_omission": 45,
+        "test_quote_fok_committed_prefix": 64,
+        "test_sole_vs_shared_mandate": 24,
+        "test_trailing_reopen_correction": 24,
+        "test_trailing_exit_revised_funding": 72,
+        "test_shared_reduction_authority": 27,
+        "test_depth_quote_fok_residual": 12,
+        "test_expiry_retry_after_restore": 8
+      },
+      "work": {
+        "296-299": {
+          "unique": 189,
+          "observations": 189,
+          "trace": "ee8752ad7a27012d9a36e11f01e4f6d6a81fc0ae53d0e9a7ca67f6ed744da922",
+          "per_id": "26ef6144afbbc21565d9172493d7399bb41bc48b99cfff8914f166cf69370107",
+          "spans": "4d503a7edaa5d9ea930b3d43835258276dcdecb1ae221d6df2c3b8ee02da1ff4",
+          "supplement": {}
+        },
+        "300-305": {
+          "unique": 206,
+          "observations": 206,
+          "trace": "cad77b6e62effda5889fffda1e845c85f12c8a2349cf9c058a7b5d2a7b63c46c",
+          "per_id": "75a14ebc9dcc16c5c9b6cbc317a9cd7ee5a3de6349f927f2c5d67462065a848a",
+          "spans": "24be8a4f97d7badabb90f2b06170c0ea1484db1dab707d4290302dbc19418d27",
+          "supplement": {}
+        },
+        "306-315": {
+          "unique": 278,
+          "observations": 278,
+          "trace": "b1b50b3ce4bf3c1c3a79f0a16fd10028810bd57ff9bfa37cdefb3240d2ab5ba8",
+          "per_id": "9d2b10d038f58889ab622246f699bba3a82ccd6476da8911af5b3a9c721ca425",
+          "spans": "71216ed5f2d18f776e2cfff023ab9d01d0b71947f640869e5bef7271cea4e464",
+          "supplement": {
+            "extra315-direct.xml": "593192187dc4f400051041b8863cda384ee92eb07fde9948fb63f2fe82fa56dd",
+            "extra315-direct.log": "f527d57297b4aba4d246c43bdd857e23b42794a50a31172ed77ecc393d71621f",
+            "extra315-direct.trace.json": "1af60c235c8ac4cb4814368983817c16487f7ed4337dcd0a04d0424ede01db78",
+            "extra315-direct.json": "515a3e23823e5d6a07b2848dc295c7405d1481e90939ee79a573abef29c1cc5e",
+            "extra315-direct.spans.json": "305c85fae13d69d7f5dbe44afbd74b46f78c47be834239045638c264c8d89456",
+            "extra315-direct.per-id.json": "426ea59fbaa7bbd4a77bcaa9aaa015e938696680faaadf7a403d3e2f1bf78e51"
+          }
+        },
+        "316-325": {
+          "unique": 231,
+          "observations": 231,
+          "trace": "f08510a645bdb912f6418000b0c18145126fce610184d9de64111431495b2cfa",
+          "per_id": "ad9daaa525140c0a0fe8af1a8b664d1d90c7a963a687e7c6d2627e61d6a0d96b",
+          "spans": "5c00a0d094d30d4e51239a89874692f4b422ca55b93f9455aa64bb9459570e40",
+          "supplement": {
+            "extra325-direct.per-id.json": "7a75c5143c8cf1f5ee9bc66f9bd5e53aa9572e8555c88c0e4484c8cd8ad84e26",
+            "extra325-direct.json": "d21f4aef85cd289cf8e824a312f0c643a2470f6db3da26772c15c0594fcce439",
+            "extra325-direct.xml": "9cf27cb07cb09aa1007724f65dfbca86893e1a9f7f9f5a3f035a71b1412eda0d",
+            "extra325-direct.trace.json": "2fce6517b26fb9a775ecb3e8b4b04e6a6b5c67ec0090c4e3c86c44f41c4c3ca1",
+            "extra325-direct.spans.json": "2990af586b4e43f57530155ca043f205356bbd1ad43c714ecb88dc3ce22f9bbf",
+            "extra325-direct.log": "66e25f179360b5e11f2fd22e147f18b304814e86b5f4cf31ddb3aa79509c2cc0"
+          }
+        }
+      },
+      "junit": {
+        "own2-direct.xml": "24bdc265a575923bde29e5b48ec55d74fcbf8db805e04addd8c5c5b55ddf2e3c",
+        "reopen1-direct.xml": "0efdf29fefcaa6cf2a2e3013e4b4cf2fea794d6618636e16cee9120febf60402",
+        "retry2-direct.xml": "ae4ea7a1c2c387f5e4632622cda87994fb79c86d04fdac4a8d6002f69295a7fd",
+        "ag299-direct.xml": "3fe09292e2a9ff11caf97e5d6ae74dfa5c83c1524e4852e51a56e1d9f3b4981c",
+        "ag305-direct.xml": "ec32e0882a9ca5eac02933817020512a41809c06caef6fefb4ac6cade1d2221e",
+        "ag315-direct.xml": "dd406f4650d4eec43edf71b94d5892622c8b8b017ce1e8e63fba0838ab362669",
+        "ag325-direct.xml": "760d3f27e8fdbb79b4a5f58ab65feb106f7192c864e4a0150994226b81b47520"
+      }
+    },
+    "rebuilt": {
+      "total": 1180,
+      "ag": 904,
+      "codex": {
+        "test_fok_depth_omission": 45,
+        "test_quote_fok_committed_prefix": 64,
+        "test_sole_vs_shared_mandate": 24,
+        "test_trailing_reopen_correction": 24,
+        "test_trailing_exit_revised_funding": 72,
+        "test_shared_reduction_authority": 27,
+        "test_depth_quote_fok_residual": 12,
+        "test_expiry_retry_after_restore": 8
+      },
+      "work": {
+        "296-299": {
+          "unique": 189,
+          "observations": 189,
+          "trace": "ee8752ad7a27012d9a36e11f01e4f6d6a81fc0ae53d0e9a7ca67f6ed744da922",
+          "per_id": "26ef6144afbbc21565d9172493d7399bb41bc48b99cfff8914f166cf69370107",
+          "spans": "4d503a7edaa5d9ea930b3d43835258276dcdecb1ae221d6df2c3b8ee02da1ff4",
+          "supplement": {}
+        },
+        "300-305": {
+          "unique": 206,
+          "observations": 206,
+          "trace": "cad77b6e62effda5889fffda1e845c85f12c8a2349cf9c058a7b5d2a7b63c46c",
+          "per_id": "75a14ebc9dcc16c5c9b6cbc317a9cd7ee5a3de6349f927f2c5d67462065a848a",
+          "spans": "24be8a4f97d7badabb90f2b06170c0ea1484db1dab707d4290302dbc19418d27",
+          "supplement": {}
+        },
+        "306-315": {
+          "unique": 278,
+          "observations": 278,
+          "trace": "b1b50b3ce4bf3c1c3a79f0a16fd10028810bd57ff9bfa37cdefb3240d2ab5ba8",
+          "per_id": "9d2b10d038f58889ab622246f699bba3a82ccd6476da8911af5b3a9c721ca425",
+          "spans": "71216ed5f2d18f776e2cfff023ab9d01d0b71947f640869e5bef7271cea4e464",
+          "supplement": {
+            "extra315-rebuilt.log": "3ba2306e852e68c92c91d0ee24cb127e043df26fa0d70ecc884ed23cd3d77003",
+            "extra315-rebuilt.xml": "9a8513aeba9e8fe16806766d1c7eaaceb712c538b510bc23faf2c4bd5f348151",
+            "extra315-rebuilt.per-id.json": "426ea59fbaa7bbd4a77bcaa9aaa015e938696680faaadf7a403d3e2f1bf78e51",
+            "extra315-rebuilt.json": "515a3e23823e5d6a07b2848dc295c7405d1481e90939ee79a573abef29c1cc5e",
+            "extra315-rebuilt.trace.json": "1af60c235c8ac4cb4814368983817c16487f7ed4337dcd0a04d0424ede01db78",
+            "extra315-rebuilt.spans.json": "305c85fae13d69d7f5dbe44afbd74b46f78c47be834239045638c264c8d89456"
+          }
+        },
+        "316-325": {
+          "unique": 231,
+          "observations": 231,
+          "trace": "f08510a645bdb912f6418000b0c18145126fce610184d9de64111431495b2cfa",
+          "per_id": "ad9daaa525140c0a0fe8af1a8b664d1d90c7a963a687e7c6d2627e61d6a0d96b",
+          "spans": "5c00a0d094d30d4e51239a89874692f4b422ca55b93f9455aa64bb9459570e40",
+          "supplement": {
+            "extra325-rebuilt.log": "97f82e08ec518e3a2f645506be6e684b126d49525772d065c9c17a16c6be7432",
+            "extra325-rebuilt.json": "d21f4aef85cd289cf8e824a312f0c643a2470f6db3da26772c15c0594fcce439",
+            "extra325-rebuilt.xml": "a344ac83f0fae2f4f581b0bfeb156437721ab6ce8afdedd27f6b5d938108da72",
+            "extra325-rebuilt.per-id.json": "7a75c5143c8cf1f5ee9bc66f9bd5e53aa9572e8555c88c0e4484c8cd8ad84e26",
+            "extra325-rebuilt.trace.json": "2fce6517b26fb9a775ecb3e8b4b04e6a6b5c67ec0090c4e3c86c44f41c4c3ca1",
+            "extra325-rebuilt.spans.json": "2990af586b4e43f57530155ca043f205356bbd1ad43c714ecb88dc3ce22f9bbf"
+          }
+        }
+      },
+      "junit": {
+        "own2-rebuilt.xml": "d63451edd671762a7d95750654eaee79aa7604e3c40afcb20b4b73f1982449ef",
+        "reopen1-rebuilt.xml": "40a7cdc172e412a17386743a6ffc06e050a88f9057b34781ddf07b339c4b88a7",
+        "retry2-rebuilt.xml": "6c96e75019d2c4c1460b5277161faedb82ee7ee67b6813abf4d22123d90c5a4c",
+        "ag299-rebuilt.xml": "3da2d13e65754aae4f5aba94b9c6f7965438371051e2ee179e3ba9680a912bca",
+        "ag305-rebuilt.xml": "2756103f08626505e52f826711e434267f91050142479c4d2e8b58de1622cd34",
+        "ag315-rebuilt.xml": "b8f57234b5440e7da5a71e5c5f06df3676223e8360731b87914050dcea3685bc",
+        "ag325-rebuilt.xml": "691fd09f1300c6b4b79b63c4fc3a3676021e76828a6e9933c2586579762e0ba0"
+      }
+    }
+  },
+  "codex_sources": {
+    "test_quote_fok_committed_prefix": "e4794734508e802f318015cd047ed2c39ecef1211fef2ae8e46739fb8705986b",
+    "test_sole_vs_shared_mandate": "aa0bae22ee699752e529127a6da8d123719b5a14ddbc914b6effb82bf376f3fe",
+    "test_trailing_reopen_correction": "e5f12ddbab6db22e84129729fb07456cf5f374684a96238fd66dcb2a839187fe",
+    "test_expiry_retry_after_restore": "86bf9b5ace690d7ccf8c016f181256ffc5a19e25be24b1eaa14c0d820df79b97"
+  },
+  "attempts": {
+    "own1": "Harness used an incorrect wrapper. Retained failed log and source. own2 uses the financial audit input.",
+    "retry1": "Oracle incorrectly expected rejection for identical admission. The Rust stream contract returns the original receipt. retry2 checks that and a conflicting payload.",
+    "additional_capture": "Seven AG306-315 and six AG316-325 IDs needed extra observation. Both wheels rechecked against their primary workload, call trace and JUnit. These IDs count once.",
+    "AG310": "Original nodeid mapped to test_id, tag and kind interpreted in reversed schema. Short source ID checked with wheel, native and ELF hashes."
+  },
+  "packs": {
+    "AG296-300": {
+      "per_role": {
+        "new": 213,
+        "regression": 18
+      },
+      "seal": "d67e8d4ef58778d922549cbfab1705f553700387fea78e7998ab984ff4ed7bb9",
+      "coverage": "8afaa435dd850b5f59f183706c9535e28ac6f574717f8889eca8bbb302d47bb4",
+      "cleanup": "efcc4537ab8260b666cce2d7d82157e24f2b0432866e73f8bc05febbb536d904",
+      "location": 300
+    },
+    "AG301-305": {
+      "per_role": {
+        "new": 140,
+        "regression": 24
+      },
+      "seal": "181a589a4e65ffba706a5dfa60f531d012039f76072595b2eecd0b1c09b277f9",
+      "coverage": "3a96ce03dec1c05c5bda9011d752e659c4248ed988fe6ce9ca08d927a764c6e1",
+      "cleanup": "713796e8b85a3d4f83cfdc12125090b19deba0560ee8e0715984d7509f900489",
+      "location": 305
+    },
+    "AG306-310": {
+      "per_role": {
+        "new": 106,
+        "regression": 20
+      },
+      "seal": "83660b3d8f2a8b62c273984ed1488bab0f200aa94552774d95c6925197c72adf",
+      "coverage": "ab5759968362452c9d1e5c320d941aeb8d8e03b585db10151385d658bd097006",
+      "cleanup": "5e0f5cf19e4be13eea88168a400c9293361ed07d5bf2bf0c661f576f62738992",
+      "location": 309
+    },
+    "AG311-315": {
+      "per_role": {
+        "new": 128,
+        "regression": 24
+      },
+      "seal": "a3e575b1c070c9757eef65268e91200338b40c15bf5c5fa01b0100bf042244ac",
+      "coverage": "f8b09e3d7c1cc8831efe0f7652caeebfd664abbaea4abde1bbfe55cc28e857e4",
+      "cleanup": "64ad1f90a7bc4b8a0ef0243204b434bfe9b10c4737c19fcba922157e7f2915ad",
+      "location": 312
+    },
+    "AG316-320": {
+      "per_role": {
+        "new": 121,
+        "regression": 15
+      },
+      "seal": "670a692bda7ba93f18dae30c37637f0d6ca46cdf98abe51e35da4c6e2c4f92a4",
+      "coverage": "8466e1e79695835677e405d6b865ec4de9bd8c26a4d3656971e34ba89e6cb4c3",
+      "cleanup": "24c8b87c2e8a54391ac979fe4d1cab96111eae6e3ebdda9e0a2e7230462465b5",
+      "location": 320
+    },
+    "AG321-325": {
+      "per_role": {
+        "new": 80,
+        "regression": 15
+      },
+      "seal": "38472bd31a91d841c0f0d351cd9308f9b76a5fd6c406baee354631e31f80b831",
+      "coverage": "901a5459bf230a15e1e357521c1d9444ab98f27b95924852efd11a377a2c6063",
+      "cleanup": "1521c283b129c1917c0014119e6faca0b527384dcf7634267071a2c56c1f8b03",
+      "location": 325
+    }
+  },
+  "source_artifacts": {
+    "intake-296-299.json": "d51b8a9e9aae26dc32bb07a0b2f22e72768eb254ee0a1e7a4349ebbe29735966",
+    "intake-300-305.json": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34",
+    "intake-306-315.json": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb",
+    "intake-316-325.json": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  "codex_new_per_role": {
+    "quote_fok_committed_prefix": 64,
+    "sole_vs_shared_mandate": 24,
+    "trailing_reopen_correction": 24,
+    "expiry_retry_after_restore": 8
+  },
+  "codex_regression_per_role": 156,
+  "ag_tags_per_role": {
+    "ENGINE": 854,
+    "GUARD": 44,
+    "ENGINE+CONTROLLER": 6
+  },
+  "scope": {
+    "AG305": "Initial quote cap, not raising the cap after a fill.",
+    "AG309": "old_exp shifts both grids. new_avail moves one update at a time.",
+    "AG313": "Fixed late correction after exit. Reopening is covered separately by Codex.",
+    "AG322": "Scenario order invariance. Does not change the worst scenario between two successive partials.",
+    "AG325": "Double readback and detached handoff. Duplicate and conflicting append are separate Codex cases. No concurrent GTC cancellation claim.",
+    "count": "Unique pytest IDs within this local run. AG labels 788 new and 116 regression including reused fixtures. Guards and reruns are not independent engine paths."
+  },
+  "local_dir": ".maturin/codex-depth-ag300",
+  "candidate_runtime_changes": false
+}

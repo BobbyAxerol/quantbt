@@ -1990,5 +1990,216 @@
     "witness": "ready-299.json",
     "witness_sha256": "e81715e6da0e8388a3dcbfd6ed4880fe96c532f54ca7a635f106b7703a6baa96",
     "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG300",
+    "file": "test_ag_r300_reduce_only_delayed_two_sign_reversals_position_vs_order_restore.py",
+    "source_sha256": "9bb25b2c8cc91a71271c4048968a7b6c1eb14d59061bdc418f9274c5271775cc",
+    "sha256": "9bb25b2c8cc91a71271c4048968a7b6c1eb14d59061bdc418f9274c5271775cc",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG301",
+    "file": "test_ag_r301_shared_spot_quote_wallets_interest_quantum_release_clock.py",
+    "source_sha256": "83148935fcdac19dcf54e9aa3215add80083a05e6bba2d1e5c25fde0ea187682",
+    "sha256": "83148935fcdac19dcf54e9aa3215add80083a05e6bba2d1e5c25fde0ea187682",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG302",
+    "file": "test_ag_r302_cross_asset_funding_opposite_signs_receipt_shift_client_view.py",
+    "source_sha256": "1005c1803ac7ccd1a807d3a83bd67d2b6239af04e67314b00c259676d885be07",
+    "sha256": "1005c1803ac7ccd1a807d3a83bd67d2b6239af04e67314b00c259676d885be07",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG303",
+    "file": "test_ag_r303_amended_reversal_journal_exact_close_vs_plus1_min_fee_episodes.py",
+    "source_sha256": "56c6c5e2996b065df145f6b046b65a266f88ff6c65f6292d7c78537ebcfd8020",
+    "sha256": "56c6c5e2996b065df145f6b046b65a266f88ff6c65f6292d7c78537ebcfd8020",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG304",
+    "file": "test_ag_r304_option_atm_snapshot_quote_correction_fees_claim_expiry_retry.py",
+    "source_sha256": "b858f900592ccff33eb705c70bf8a96a9e039696204b0adab6ef738af6a8d3ba",
+    "sha256": "b858f900592ccff33eb705c70bf8a96a9e039696204b0adab6ef738af6a8d3ba",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG305",
+    "file": "test_ag_r305_algorithm_quote_commitments_two_prices_cap_minus1_cancel_receipt.py",
+    "source_sha256": "ce8017bf029355c47ad0a6ba408681e76705c49553942ead4fd3034f3de40023",
+    "sha256": "ce8017bf029355c47ad0a6ba408681e76705c49553942ead4fd3034f3de40023",
+    "witness": "intake-300-305.json",
+    "witness_sha256": "397ab2dbeb2941733e2bc9d006a71ee51b2e6b0afacdd670cf8f6588a9ac3a34"
+  },
+  {
+    "id": "AG306",
+    "file": "test_ag_r306_chase_cancel_authority_reused_id_bbo_reversal_generation.py",
+    "source_sha256": "57555d1c7f7d55a0589a8944542c6f3398314be38e148c130cc989c293518f53",
+    "sha256": "57555d1c7f7d55a0589a8944542c6f3398314be38e148c130cc989c293518f53",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG307",
+    "file": "test_ag_r307_chase_two_same_price_amends_decrease_increase_ack_swap_fifo.py",
+    "source_sha256": "345da0618da9a306db2e2aa8615871b1a769d3204e9a38210b184b8ae01c8a81",
+    "sha256": "345da0618da9a306db2e2aa8615871b1a769d3204e9a38210b184b8ae01c8a81",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG308",
+    "file": "test_ag_r308_hedge_pool_maker_transition_two_orders_split_print_reset.py",
+    "source_sha256": "a22fdb9a29f4e8571d66e2a5ccf492a81cac2c418b8983e1beffa8550cad7749",
+    "sha256": "a22fdb9a29f4e8571d66e2a5ccf492a81cac2c418b8983e1beffa8550cad7749",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG309",
+    "file": "test_ag_r309_hedge_bar1m_risk_touch_1ns_mark_fx_swap_bracket_vs_gtc.py",
+    "source_sha256": "43eae8eae77d28b19fcd3373c6417a076e4c5d950b0df4aeae0e8611f15cabb7",
+    "sha256": "3386305b7da519e4c883e6096b8ecb009adb41decadb0dcd1e91e82dc91fd638",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG310",
+    "file": "test_ag_r310_hedge_pool_close_rights_short1_authority_other_wallet_restore.py",
+    "source_sha256": "a1389cbdbb4cb3bd1b9bbd6af97c0af2f4fd427df41dbea74b73e828f52d3648",
+    "sha256": "a1389cbdbb4cb3bd1b9bbd6af97c0af2f4fd427df41dbea74b73e828f52d3648",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG311",
+    "file": "test_ag_r311_cross_symbol_bid_reentry_rejected_fok_volume_tier_priority.py",
+    "source_sha256": "9c520879a6a41d2e647535bbdcaee47e9a7c614ee4aa66be78cb1d364ae286cf",
+    "sha256": "9c520879a6a41d2e647535bbdcaee47e9a7c614ee4aa66be78cb1d364ae286cf",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG312",
+    "file": "test_ag_r312_spot_bid_transfer_revisions_split_credit_delayed_ack_retry.py",
+    "source_sha256": "c9b6034a8dbc6937bf96515f77b6e1c4e86fa5eaf5e01ab26e1ea661fdd002f3",
+    "sha256": "c9b6034a8dbc6937bf96515f77b6e1c4e86fa5eaf5e01ab26e1ea661fdd002f3",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG313",
+    "file": "test_ag_r313_order_funding_collisions_trailing_two_part_corr_receipt.py",
+    "source_sha256": "e2b3135aae639b86d7aa18c086e7507156baf241029736b5a28f0bd07c2789c4",
+    "sha256": "eae3cb5c2bba7ff8ea647626a62c37f59a0e2066bdc40359563744f3ae3d1cf8",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG314",
+    "file": "test_ag_r314_hedge_pool_gtc_ladder_two_level_fee_1cent_short_other_owner.py",
+    "source_sha256": "4438eed079638a38e9252b27f9bd0238739a5b0aae9025880eca7c6c70c74187",
+    "sha256": "4438eed079638a38e9252b27f9bd0238739a5b0aae9025880eca7c6c70c74187",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG315",
+    "file": "test_ag_r315_simultaneous_funding_report_two_period_decimal_cutoffs_readback.py",
+    "source_sha256": "24047af78853aec91764f7ef6da973430dffedd7fa347dca1caaab2a0527536b",
+    "sha256": "24047af78853aec91764f7ef6da973430dffedd7fa347dca1caaab2a0527536b",
+    "witness": "intake-306-315.json",
+    "witness_sha256": "408fd55ad1df3b8ec1ffa75527dc0ee62f915385d5e156550973528608f9f9bb"
+  },
+  {
+    "id": "AG316",
+    "file": "test_ag_r316_depth_replenishment_duplicate_gap_ioc_both_sides_restore.py",
+    "source_sha256": "9d45a86bcae2d5c79a1588dcc44f1a69d59b975617d21843900a8fa9586d20c2",
+    "sha256": "9d45a86bcae2d5c79a1588dcc44f1a69d59b975617d21843900a8fa9586d20c2",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG317",
+    "file": "test_ag_r317_gap_risk_trailing_activated_empty_book_new_extreme_two_partials.py",
+    "source_sha256": "40ba20f67c3a05fbb97c468cc7adf802113888b3aa5a9c31962c881138ab730b",
+    "sha256": "40ba20f67c3a05fbb97c468cc7adf802113888b3aa5a9c31962c881138ab730b",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG318",
+    "file": "test_ag_r318_halt_trailing_settlement_1ns_payment_shift_both_sides_restore.py",
+    "source_sha256": "4948f58cdefac99ec67204907cd7d64dcaac32ce71c7d0449489b6060787d7af",
+    "sha256": "4948f58cdefac99ec67204907cd7d64dcaac32ce71c7d0449489b6060787d7af",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG319",
+    "file": "test_ag_r319_intrabar_chronological_two_adjacent_tps_reversal_stop_ohlc_vs_olhc.py",
+    "source_sha256": "6b05c7f3b8319f320ff3a3d9935165818408a8f1dd1998b7146b4e9929cea906",
+    "sha256": "6b05c7f3b8319f320ff3a3d9935165818408a8f1dd1998b7146b4e9929cea906",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG320",
+    "file": "test_ag_r320_intrabar_residual_maintenance_partial_fee_quantum_recovery_close.py",
+    "source_sha256": "e5837b8d4b70a971dfac9f14f295b647712910cc9414f76f50bc42c38420165c",
+    "sha256": "e5837b8d4b70a971dfac9f14f295b647712910cc9414f76f50bc42c38420165c",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG321",
+    "file": "test_ag_r321_cross_asset_funding_frontier_upl_isolated_perm_invariant.py",
+    "source_sha256": "6d1a7e31c4e7986bea8dd520d6358b938539c80fcf327b236ac7efbd293f9cfe",
+    "sha256": "6d1a7e31c4e7986bea8dd520d6358b938539c80fcf327b236ac7efbd293f9cfe",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG322",
+    "file": "test_ag_r322_bar1m_joint_margin_two_scenarios_order_invariant_restore.py",
+    "source_sha256": "af7cab29e596086fbf6b1e9bd3e3a45d11aab4d83966414719c1dc96297fd17d",
+    "sha256": "af7cab29e596086fbf6b1e9bd3e3a45d11aab4d83966414719c1dc96297fd17d",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG323",
+    "file": "test_ag_r323_oma_bar1m_funding_episode_custody_offsetting_revisions.py",
+    "source_sha256": "e5467bb9e3005b1c25452ee1ce3a091ed76d60b1022741587d19bb608e26c6e5",
+    "sha256": "e5467bb9e3005b1c25452ee1ce3a091ed76d60b1022741587d19bb608e26c6e5",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG324",
+    "file": "test_ag_r324_hedge_funding_liquidation_cancel_timing_opposite_funding.py",
+    "source_sha256": "83e12950bd42f97cf62a7019d4a5829a2aef07083321431ea4da1f4ca4977d53",
+    "sha256": "83e12950bd42f97cf62a7019d4a5829a2aef07083321431ea4da1f4ca4977d53",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92"
+  },
+  {
+    "id": "AG325",
+    "file": "test_ag_r325_expiry_boundary_handoff_exact_once_two_detached_double_readback.py",
+    "source_sha256": "868856cd5213139c79fdb01d6cb7a390a638237a0875d70b4484f782d28c894c",
+    "sha256": "f2025fe62bd10c86d314e5ae45ee3fd3dc5d6b539fd01571421f2fddef8cc986",
+    "witness": "intake-316-325.json",
+    "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
   }
 ]

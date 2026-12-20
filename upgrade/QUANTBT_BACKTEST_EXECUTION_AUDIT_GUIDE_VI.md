@@ -8801,3 +8801,61 @@ Dùng [bộ đọc](ag_cases/check_ready.py) để kiểm khi có READY và
 Cần chạy lại trên hai bản cài, kiểm trace từng ID, so các clock và
 nhận cleanup của nhóm. AG300 giữ riêng các lần chưa đạt. Không sửa
 giả định của engine theo một guard thuộc sai profile.
+
+<a id="ag296-325-local"></a>
+
+### Đối chiếu AG296–325 và bổ sung bốn phép thử tài khoản ngày 20-12-2026
+
+Kết quả local thay cho PRELIMINARY của AG296–299.
+[Biên nhận theo vòng](ag_cases/verification-296-325.json) ghim
+runtime a535935, tree 27dcb993, tools 43fbdf6 và ELF c5c9d637.
+Hai bản cài độc lập từ wheel trực tiếp và wheel dựng từ sdist đạt
+1.180 ID mỗi bên trên fixture offline. Không cộng hai vai trò hay lượt
+thu bổ sung vào số ca. Kiểm cả đường dẫn nạp, SHA nguồn và ELF.
+
+| Vòng | ID mỗi bản cài | Phạm vi đã chạy |
+|---|---:|---|
+| 296–300 | 231 | OCO cùng tên, amend, trailing, FOK và reduce sau hai lần đảo chiều |
+| 301–305 | 164 | Ví spot, funding, phí đảo chiều, options và trần quote ban đầu |
+| 306–310 | 126 | Chase, amend FIFO, maker, BAR1M ±1 ns và quyền đóng theo ví |
+| 311–315 | 152 | Tier, transfer, correction sau trailing, GTC và thời điểm ghi funding |
+| 316–320 | 136 | Depth, gap, halt, TP kề nhau, stop đảo chiều và maintenance |
+| 321–325 | 95 | Funding, stress, custody, thanh lý hedge và bàn giao expiry |
+
+904 ID AG khớp 1:1 với workload và JUnit. Theo nhãn AG có 854 ENGINE,
+6 ENGINE+CONTROLLER, 44 GUARD. 788 ID nhãn new và 116 regression không
+đo số hành vi độc lập. Đã kiểm sáu seal nhóm và cleanup. AG310 dùng
+schema cũ, xem [quy ước](ag_cases/README.md). Bộ quan sát ban đầu bỏ
+sót 7 ID ở AG306–315 và 6 ID ở AG316–325. Đã chạy lại cả hai vai trò,
+đối chiếu đúng ID, workload, trace gọi hàm và dữ kiện bổ sung. Giữ
+nguyên log đầu. Mutation trên bảng dựng sẵn chỉ kiểm comparator.
+
+Codex thêm 120 ca và chạy 156 hồi quy mỗi vai trò.
+
+- [64 ca quote](../tests/q12116/test_quote_fok_committed_prefix.py).
+  IOC đã lấy một lot. Trên ba mức 100, 101, 103, kiểm tiền gồm phí và
+  depth trước FOK kế tiếp. Tổng khớp đúng bảy lot qua cold restore.
+- [24 ca quyền đóng](../tests/q12116/test_sole_vs_shared_mandate.py).
+  Sau cưỡng chế 4 trên 10 lot, một chủ còn được giảm tối đa 6. Với hai
+  chủ, kiểm từ chối vượt quyền, phân bổ phần lẻ và đảo thứ tự khai báo.
+- [24 ca mở lại](../tests/q12116/test_trailing_reopen_correction.py).
+  Đóng 2 rồi 3 lot. Sửa bill cũ với receipt ở 19, 20 hoặc 24 quanh lần
+  vào lại lúc 20. Kiểm cả đảo chiều, số lot kỳ cũ 5 hoặc 3, bill mới,
+  vị thế và NAV. AG313 chỉ có receipt muộn sau khi đóng.
+- [8 ca gửi lại](../tests/q12116/test_expiry_retry_after_restore.py).
+  AG325 kiểm đọc lại và bàn giao. Codex gửi lại đúng append cuối trước
+  và sau restore. Nhận cùng receipt, checkpoint giữ nguyên. Đổi as_of
+  phải bị từ chối. Kiểm claim, số lần settlement, số dư và clock client.
+
+Lượt own1 truyền sai lớp request. retry1 đòi từ chối cả retry hợp lệ.
+Đối chiếu [hợp đồng Rust](../rust/crates/quantbt-engine/src/account/carry/stream.rs)
+rồi sửa fixture và oracle. Giữ hai lần lỗi riêng với own2 và retry2.
+Không tái hiện thêm lỗi runtime. AG305 chưa kiểm sửa trần sau fill,
+AG309 old_exp dịch cả hai lưới, AG322 chỉ đảo thứ tự khai báo stress.
+Không suy ra worst scenario đổi giữa hai lần khớp hoặc hủy GTC đồng
+thời expiry. Không có kết luận parity sàn, paper/live hay kết quả CI.
+
+[Cleanup](../.maturin/codex-depth-ag300/cleanup.json) giữ 197 tệp,
+gồm log, nguồn ban đầu và biên nhận. Dọn hai bản cài tạm sau kiểm
+hash và tệp đang mở. Dung lượng trống tăng 99.495.936 byte và 2.041
+inode. Cần cài lại trước khi chạy lại.

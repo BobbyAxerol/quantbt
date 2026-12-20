@@ -95437,3 +95437,22 @@ NEXT-07 d05872d và MAC bcf5a33. Q121 giữ sổ, OMA giữ quyền khớp,
 portfolio giữ phân bổ, RI giữ clock. AG đã báo DONE đến 325,
 Codex đang kiểm độc lập. Bàn giao ngay từng vòng, không suy từ
 READY ra nghiệm thu. Giữ a535935, chưa chạy CI hay phát hành.
+
+#### Nghiệm thu local AG296–325 và Codex ngày 20-12-2026
+
+[Guide và ca chốt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag296-325-local)
+· [Sổ theo ID vòng](ag_cases/verification-296-325.json)
+· [Cleanup](../.maturin/codex-depth-ag300/cleanup.json).
+
+Tại e2af50b giữ nguyên src và rust của a535935. Đối chiếu Q121
+95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33.
+Q121 giữ sổ và depth, OMA giữ quyền thực thi, portfolio phân bổ và
+RI đọc receipt. Không đổi contract hay nhánh khác. Mục tiêu tìm lỗi
+thu hồi depth, quyền giảm sau cưỡng chế, correction qua mở lại và retry
+sau expiry. Exit local đạt 904 ID AG và 276 ID Codex mỗi wheel, gồm
+120 ca Codex mới. Đã khớp source, JUnit, workload, trace, ELF và hai bản
+cài, lưu riêng các lỗi harness. Không đổi runtime. Giữ giới hạn theo
+guide, chưa chứng nhận mọi tổ hợp. Budget 384 MiB, dự phòng 5 GiB và
+100.000 inode. Dọn scratch có kiểm kê, giữ artifact và biên nhận.
+[AG326–335](QUANTBT_AG_ROLLING_R326_R335_VI.md) đã giao qua CHANNEL,
+nhận READY từng vòng để kiểm tiếp. CI và phát hành vẫn tạm dừng.
