@@ -95566,3 +95566,35 @@ Với 6abcc89, hai job local đã xếp hàng. Sau khi đủ bằng chứng Rust
 và hash khớp, .maturin/codex-intermarket-336/follow-local.sh nối
 hai vai trò theo RESUME.md. Phải xem review.json và cleanup trước
 khi chốt. Chưa cấp PASS installed hay mở CI.
+
+#### AG347 · kiểm thứ tự nhận riêng ở lớp đọc hiệu lực
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation)
+và [nhiệm vụ AG347](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư),
+OMA kiểm trạng thái từng chân qua read_protection_pair_v1. RI kiểm
+cutoff, Q121 kiểm tích lũy qua bản tin lặp. Dùng hai profile, đổi
+thứ tự nhận fill, ACK và hiệu lực hủy, giữ nguyên clock kinh tế.
+Yêu cầu phân biệt ACK với hiệu lực thực, bắt lệch tích lũy tại đúng
+receipt. Đây là phép kiểm adapter riêng, không chứng nhận matching
+native khi hoán đổi report. Chờ hai bản cài của 6abcc89, khu
+codex-receipt-order-347 tối đa 64 MiB, giữ 5 GiB và 100.000 inode.
+
+#### AG350–355 · rà phiếu và ca bị trùng trước khi nhận
+
+Theo [phiếu AG346–355](QUANTBT_AG_ROLLING_R346_R355_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Mục tiêu là kiểm nguyên nhân lỗi AG350 qua JUnit của hai vai trò,
+so trục của bản nháp với test có sẵn và xác định biến thực sự
+thay đổi trước khi tính độ phủ. Q121 kiểm lượng và tiền, OMA kiểm
+hiệu lực, RI kiểm thời điểm. Dùng ảnh mã AG tại lúc rà, không chạy
+mã nhận vào. Dự phòng 5 GiB và 100.000 inode, 8 MiB tăng tối đa ở
+.maturin/codex-preflight-350. Giữ log, hash, biên nhận và ảnh mã.
+
+Đã rà 202 mục khai báo, [chỉ có kết quả thực của hai lần lỗi AG350](ag_cases/preflight-350-355.json)
+trong lần rà này. Hai vai trò cho cùng 14 ID lỗi fixture riêng biệt.
+Giữ 48 tổ hợp AG351 trong nhóm hồi quy nếu giữ nguyên đầu vào.
+AG352 chưa chạm biên đủ 20 lot TP. AG354 còn so nhầm clock với ID
+trên 24 hàng. Đã ghi yêu cầu sửa từng vòng qua CHANNEL. Chưa đóng
+AG350–355. Đọc lại hai lần ra JSON giống nhau, giữ 75.537 byte
+trước cleanup, không xóa tệp, dung lượng trống toàn máy giảm
+1.871.872 byte. Biên nhận tại .maturin/codex-preflight-350/cleanup.json.

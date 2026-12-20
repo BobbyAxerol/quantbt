@@ -8979,3 +8979,33 @@ vào và thoát của fixture. AG347 chỉ có tổng hợp, cùng một độ t
 các report. Chưa kiểm được đảo thứ tự ACK độc lập. AG348 cần thêm
 cực trị vẫn giữ vị thế qua reversal và biến thể không gap. Giữ riêng
 lần 002 đang chuẩn bị. Không dùng kết quả này để cấp PASS cho ELF mới.
+
+<a id="review-ag350"></a>
+
+### AG350–355 · Rà nguồn trước khi tính độ phủ
+
+[Ảnh kiểm 202 mục khai báo và hash](ag_cases/preflight-350-355.json)
+giữ riêng từng thế hệ trên nhánh AG tại 04e38c7. Chỉ có JUnit của
+hai lượt lỗi AG350 trong phép đối chiếu này. Mỗi lượt khớp danh sách
+ID, thông báo lỗi và bản sao nguồn giữa direct và rebuilt. Lượt v1
+có 14/30 lỗi vì constructor từ chối leaves dương khi đã terminal.
+Lượt v2 có 4/30 lỗi, cả bốn ID nằm trong nhóm 14. Fixture vừa đổi
+leaves vừa hạ cumulative từ 4 về 3. Engine từ chối theo
+`PROTECTION_EFFECT_REGRESSION` trước bước kiểm terminal. Tổng là
+14 ID lỗi fixture riêng biệt. Không cộng theo số lần chạy, không
+quy cho runtime và chưa nhận v3.
+
+| Vòng | Cần đối chứng ở lần nhận kế tiếp |
+|---|---|
+| AG350 | Giữ nguyên trạng thái và cumulative khi thay leaves. Dời receipt độc lập với cutoff. Ghi mã lỗi thực nhận. |
+| AG351 | Cả 48 tổ hợp H1 dùng lại trục và builder của test_maintenance_and_gtc_edit. Cần mandate đầu không depth rồi IOC mới có quote riêng, so retry qua restore. |
+| AG352 | Hai TP có hạn mức 10 lot mỗi chân. Hai lần cung cấp cộng lại tối đa 13 lot. Thêm 19/20/21 lot để qua biên TP2. Kiểm tiền bị giữ và phí từng fill. |
+| AG353 | Với horizon 29 và 35 lần lượt có 4 và 5 lần restore. Kiểm riêng FX sau tất toán với giá quy đổi lúc trả từng bên. |
+| AG354 | 24 ca H1 so economic_at với ID ENTITLEMENT bằng 800 trước khi chạy. So clock với ENTITLEMENT_AT và kiểm ID riêng. |
+| AG355 | Tách chỉ số tài sản theo venue khỏi funding của gross margin. Gắn cả direct và cold cho IM, MM, cash và phần đã hủy theo đúng profile. |
+
+Q121 giữ logic khớp, phí và ledger. OMA giữ quyền dùng depth và
+hiệu lực hủy. RI kiểm receipt. Codex đã ghi yêu cầu vào CHANNEL của
+worktree phối hợp, chưa có phản hồi mới.
+Phải kiểm lại theo đúng mã bàn giao, giữ nguyên các lần thử lỗi.
+Không dùng bản nháp để ký nghiệm thu hay cộng số ca mới.
