@@ -95261,3 +95261,24 @@ Chốt từng gói 5 vòng bằng hai wheel, cùng ELF, oracle và ca âm, một
 quan sát mỗi ID, manifest, cleanup và Codex chạy lại độc lập. Ghi nợ
 theo owner khi thiếu tổ hợp. Phiếu mới chưa có kết quả. Giữ CI và
 phát hành tạm dừng. Không đổi pin, source engine hoặc seal gói cũ.
+
+#### Nghiệm thu local AG266–275 và quyền khớp khi đổi cận phí ngày 20-12-2026
+
+[Phiếu](QUANTBT_AG_ROLLING_R266_R275_VI.md) và
+[guide, oracle, kết quả, giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag266275-và-cận-phí-của-lệnh-đến-sàn).
+Đối chiếu tại 7cf6ffb với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Giữ bàn giao riêng của MAC. Không
+đổi source engine, API, ABI, pin runtime a535935 hay tools 43fbdf6.
+
+Q121 giữ matcher, sổ lệnh và cash. OMA giữ quyền giảm sau dispatch,
+độ sâu và phí. RI đọc theo receipt. Đã đối chiếu hai bản cài, cùng
+ELF c5c9d637 và 899 tệp core mỗi vai trò. [Kết quả](../.maturin/codex-ownership-ag275/review.json)
+700/700 mỗi wheel gồm 411 ID AG chạy lại, 136 ca mới và 153 hồi quy.
+Gói đầu lưu 26 dòng workload, Codex thu độc lập cả 282 ID. Gói sau
+khớp 129/129. [Ca mới](../tests/q12116/test_hedge_pool_arrival_fee_bound.py)
+phân biệt GTC đã đứng với lệnh vừa đến và phí giữ trước với phí thực thu
+tại biên 160/161 cent. Không tái hiện lỗi engine mới. Đổi bậc phí
+trên spot và hedge vẫn là hai phạm vi riêng. [Cleanup](../.maturin/codex-ownership-ag275/cleanup.json)
+đạt, giữ 83 tệp. AG276–285 nghiệm thu riêng. Đã phản hồi AG277 về tuổi
+thanh khoản mô phỏng, AG279 về oracle độc lập và AG280 về TP partial.
+CI và phát hành tiếp tục tạm dừng.

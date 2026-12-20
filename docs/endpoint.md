@@ -2907,6 +2907,16 @@ In each deficient projection it must preserve or improve eligible
 collateral without increasing IM or MM. Other repriced pending sales
 still require deficit-free baselines.
 
+For a [two-wallet example](../tests/q12116/test_hedge_pool_arrival_fee_bound.py),
+take a mark of 60 and a one-lot reduce-only SELL at 61. In this profile
+the minimum price improvement of 1 and the maintenance release of 0.60
+offset a projected fee of up to 1.60. At 1% of notional, a price band
+ceiling of 160 permits that order. At 161 the fee bound rises to 1.61
+and the order would deepen the pool deficit. If the accepted order
+arrives against a bid at 62, the ledger charges 0.62 for the fill.
+An earlier resting GTC on the same depth route needs an eligible trade
+print. A new snapshot alone cannot fill it as a taker.
+
 For this two-trader profile, each accepted reduce-only limit GTC
 holds its unfilled lots on its own account, instrument and position side.
 At dispatch, cap the IOC at the remaining free lots and the authored
@@ -2977,6 +2987,12 @@ fills and cash per wallet because aggregate NAV can hide a priority
 inversion. An increase effective on the print loses its old slot and
 cannot use that already qualified print. Replay affected tapes from
 before the level appeared. See the [shared print tests](../tests/q12116/test_hedge_pool_shared_print.py).
+
+For a [synthetic execution opportunity](upgrades/q121-08/compatibility_notes.md),
+`maximum_age_ns` starts at `available_at`. An opportunity observed at
+8 and first eligible at 13 can supply a modeled match at 13 for an
+order triggered at 9. Never backdate the fill to 8. Use the native
+depth route for age limits on observed book levels.
 
 For native depth, measure each price's age from its own `economic_at`.
 A bid observed at 20 and available at 23 with `maximum_age_ns=3` is

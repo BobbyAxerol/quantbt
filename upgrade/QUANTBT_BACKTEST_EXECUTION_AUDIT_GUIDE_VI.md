@@ -8451,3 +8451,65 @@ Nghiệm thu local phần Codex. Chưa có lỗi engine mới được tái hi�
 các ca này. AG266–275 có biên nhận và quyết định riêng sau bàn giao.
 Còn mở phối hợp hai alpha cùng phía trong bracket và thay lịch phí
 động trong hedge pool. Không suy rộng thành parity sàn hoặc paper/live.
+
+### Nghiệm thu AG266–275 và cận phí của lệnh đến sàn
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R266_R275_VI.md). Codex kiểm lại test ở
+04e38c7 với bản sao của từng lượt, dùng hai bản cài offline CPython 3.12
+trên runtime a535935052fe936a25c5f3919a95e93abe332eeb, tree
+27dcb993f907d6bd9f4946db35a3416c1ebba722. Core 1.4.0 trực tiếp và
+dựng từ sdist, native 0.4.6 cùng ELF c5c9d637. Tools 43fbdf6 trên 4d060b0.
+
+| Vòng | ID mỗi wheel | Hành vi đã đối chiếu và giới hạn |
+|---|---:|---|
+| AG266–267 | 57 + 100 | Parent khớp hai giá, độ trễ ACK và gap sau trailing. V4/V5 so AMEND trước và sau khi stop đã kích hoạt nhưng hết volume. Trailing trên ba runtime intrabar được kiểm riêng. |
+| AG268–269 | 67 + 31 | Hai owner dùng cùng ID nhóm OCO với FOK thiếu một lot. Tách L2 post-only, queue và trade print. BAR1M tăng parent khi TP đã giữ quyền, kiểm hai feedback. Lệnh tại clock công bố ngoài hợp đồng vẫn bị từ chối. |
+| AG270 | 27 | Quyền đóng của ví 7 và phần giữ sau khi giảm GTC. Lịch phí đổi bậc trên spot chạy riêng. Hedge dùng phí cố định, giữ guard HEDGE_ORDER_SCOPE. |
+| AG271–272 | 41 + 38 | Funding đổi dấu khi sửa GTC bị từ chối, tách receipt và thời điểm posting. Mandate trước khớp một phần, mandate tiếp theo thiếu FX đúng hạn. Restore FX được kiểm riêng. |
+| AG273–275 | 27 + 19 + 4 | Đổi owner khi thiếu depth, giảm trước receipt, rebate ngoại tệ, FX mất rồi khôi phục, đóng và mở lại cùng mã. Đọc archive thật của fixture và phát hiện thay entitlement hoặc parent dù NAV giữ nguyên. |
+
+[Gói đầu](../.maturin/codex-ownership-ag275/checked-266-270.json) có
+282 ID JUnit và 26 dòng workload của AG. Codex thu riêng kết quả hoặc
+ngoại lệ theo từng ID trên hai wheel. Lưu lượt đầu có 48 lỗi do bộ
+quan sát đọc trực tiếp order_id tùy chọn. Sửa bộ quan sát rồi chạy lại
+toàn gói trên cả hai vai trò. Kiểm hash trực tiếp trên artifact do trường
+hash kỳ vọng ở gói đầu ghi đường dẫn. [Gói sau](../.maturin/codex-ownership-ag275/checked-271-275.json)
+khớp 129 ID với 129 dòng trên mỗi wheel, sửa số 127 trong ghi chú của AG
+theo JUnit. Chỉ chuẩn hóa đường dẫn module khi so ID. Đếm 411 ID riêng
+biệt, có nhiều biến thể cùng kiểm một giả thuyết.
+
+#### Đối chứng AG270 bổ sung của Codex
+
+[96 ca đến sàn và 40 ca cận phí](../tests/q12116/test_hedge_pool_arrival_fee_bound.py)
+tách hai giả định của lần thử AG270 v4. Lệnh đến t18 cần print để
+khớp thụ động. Lệnh đến t24 có thể lấy depth tại snapshot mới. Khi ví
+7 giữ cả hai lot Short, giảm GTC sau lúc phát mandate không thể tăng
+quyền thanh lý đã cấp. Với Long 4 giữ hai lot, IOC được khớp một lot
+ở 62 và một ở 61, phí lần lượt 62 và 61 cent. NAV pool còn 7,77.
+
+[Ví dụ cho người dùng](../docs/endpoint.md#same-instrument-hedge-accounting). Mark 60, SELL 61
+một lot, phí 1% theo notional. Cải thiện tối thiểu 100 cent và giảm MM
+60 cent đủ bù cận phí 160 cent. Khi được nhận và khớp ở 62, sổ chỉ thu
+62 cent, NAV 7,38. Tăng cận lên 161 cent khiến lệnh bị từ chối và NAV
+giữ 6. Kiểm riêng hai phía, đảo thứ tự, hiệu lực sửa t23–25, restore
+t22, t23, t24 và t28. Dựng lại tiền, phí, PnL, lot, depth, NAV, IM, MM
+và thiếu hụt. Không cấp quyền đổi bậc phí động trong hedge pool.
+
+#### Kết quả local ngày 20-12-2026
+
+[Biên nhận](../.maturin/codex-ownership-ag275/review.json) SHA256
+`4616201a2b5f3b9a43335587bcd8cf9a27b233c7fd611171da966cddaf812780`.
+Mỗi vai trò đạt 700/700 ID gồm 411 AG, 136 bổ sung và 153 hồi quy.
+[Ca mới direct](../.maturin/codex-ownership-ag275/receipts/trial-direct.xml)
+và [hồi quy direct](../.maturin/codex-ownership-ag275/receipts/validated-direct.xml)
+khớp tập ID [lượt gộp rebuilt](../.maturin/codex-ownership-ag275/receipts/validated-rebuilt.xml).
+Mỗi bản cài có 899 tệp core khớp source. Kiểm 361 mục của mười
+manifest mới. Trong 7.100 mục của 237 manifest lịch sử, chỉ còn
+LF cuối tệp AG79 đã ghi nhận. Không sửa bằng chứng cũ.
+
+[Cleanup](../.maturin/codex-ownership-ag275/cleanup.json) giữ và
+xác minh 83 tệp, thu hồi hai bản cài tạm. Trống tăng 99.733.504 byte
+và 2.099 inode. Ngân sách 512 MiB, dự phòng 5 GiB và 100.000 inode.
+Cài lại khi chạy tiếp. Chưa tái hiện lỗi runtime mới trong ma trận đã
+kiểm. OMA và Q121 giữ nợ đổi bậc phí động trong hedge và các tổ hợp
+được đánh dấu riêng trên phiếu. Không suy rộng sang parity paper/live.
