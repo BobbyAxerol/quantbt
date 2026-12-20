@@ -95310,3 +95310,15 @@ RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Q121 giữ
 matcher và posting, OMA giữ profile, portfolio giữ phân bổ, RI giữ
 receipt. Không đổi pin hay hợp đồng. Giữ riêng việc nhập các test lịch
 sử. Chưa ghi nhận kết quả AG286–295. CI và phát hành tạm dừng.
+
+#### Codex · Chuỗi ID sau khớp một phần ngày 20-12-2026
+
+[Phạm vi, oracle và kết quả](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex--hai-lần-thay-id-trước-khi-khớp-một-phần).
+Đối chiếu tại 56dc465 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Q121 giữ V4/V5 và lệnh chờ, OMA giữ
+giới hạn khớp, RI đọc báo cáo. Không đổi hợp đồng, pin hay ABI.
+Hai wheel đạt 424/424 ID mỗi vai trò, gồm 128 mới. Đo từng fill,
+phí, vị thế và NAV. Tách biệt với ca khôi phục AG286 đang thực hiện.
+Dùng chung ngân sách kiểm AG 384 MiB, dự phòng 5 GiB và 100.000 inode.
+[Cleanup](../.maturin/codex-ag-history-280/cleanup.json) đã giữ 69 tệp,
+trống tăng 95.932.416 byte và 1.941 inode. Giữ CI và phát hành tạm dừng.

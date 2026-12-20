@@ -8593,3 +8593,24 @@ khớp source. 7.293/7.294 mục lịch sử khớp, giữ ngoại lệ LF của
 trống tăng 95.932.416 byte và 1.941 inode. Ngân sách 512 MiB, dự
 phòng 5 GiB và 100.000 inode. Không có lỗi runtime mới được tái hiện
 trong gói này. Phí theo bậc trên hedge và parity venue vẫn chưa đóng.
+
+### Codex · Hai lần thay ID trước khi khớp một phần
+
+[Ma trận 128 ID](../tests/q12116/test_partial_stop_alias_chain.py).
+Chạy V4/V5, Python/Rust, callback và tape lệnh, long và short.
+Hai REPLACE hợp lệ nối root → middle → stop. Ở bar 2 lệnh đã kích
+hoạt. Lệnh thay tiếp theo ở bar 3 hết hạn khi đến, không được chiếm
+quyền của ba tên đã nhận. Sau khi khớp 3/5 lot, gửi AMEND 1 hoặc
+CANCEL qua từng tên. Kiểm reject, lượng còn lại, số lần trigger,
+thứ tự fill, phí, vị thế và NAV tại từng bar trên cả hai bản cài.
+
+Nếu dùng tên đã bị từ chối, còn hai lot khớp ở lần quay lại.
+Nếu dùng một trong ba tên hợp lệ, còn một hoặc không lot. Cả ba
+nhánh đều có lãi 68 trước phí tại giá cuối, kể cả phần chưa thực hiện.
+Vì thế so NAV trước phí riêng lẻ sẽ không phát hiện việc hủy nhầm.
+
+[Biên nhận](../.maturin/codex-ag-history-280/aliases.json) SHA256
+`240a3595ad028a2c2a4164f87c808f91d838c179f7a969a3de030ecb6dad7bab`.
+Mỗi vai trò đạt 424/424 ID gồm 128 mới, 192 tranh quyền IOC/FOK,
+8 checkpoint, 96 kiểm AMEND/CANCEL đã chạy tại d1db06c. Dùng cùng
+pin a535935, ELF c5c9d637. Không tái hiện lỗi runtime trong phạm vi này.
