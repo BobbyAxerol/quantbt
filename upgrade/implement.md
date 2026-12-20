@@ -95501,3 +95501,17 @@ giữ khớp và sổ, OMA giữ bảo vệ và reserve, RI giữ receipt. Còn
 chưa đối chiếu mọi tổ hợp depth với funding hoặc mọi ảnh client.
 Đã giao [AG336–345](QUANTBT_AG_ROLLING_R336_R345_VI.md) qua
 CHANNEL, giữ nguyên artifact cũ của AG để chạy đối chứng. Chưa CI.
+
+#### Loop Codex và AG336–355 ngày 20-12-2026
+
+[Guide kiểm định](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md) ·
+[AG336–345](QUANTBT_AG_ROLLING_R336_R345_VI.md) ·
+[AG346–355](QUANTBT_AG_ROLLING_R346_R355_VI.md).
+Codex kiểm V4/V5 khi hai mã tranh vốn, so thời điểm chạm chính xác,
+giá nội suy, thứ tự lệnh và NAV trên Python và Rust. Q121 giữ thứ tự
+khớp, OMA giữ quyền sử dụng vốn, RI đọc kết quả. Nền fbc3ea5.
+Kiểm hai bản cài offline, lưu lỗi trước sửa, chạy lại hồi quy và
+kiểm tra nguồn AG độc lập. Khu tạm codex-intermarket-336 tối đa 6 GiB,
+giữ trống 5 GiB và 100.000 inode. Dọn bản cài và target, giữ JUnit,
+artifact và hash. AG dùng pin a535935 riêng, bàn giao ngay từng vòng,
+đối chiếu nội dung trước khi nhập. Chưa CI hoặc phát hành.
