@@ -95367,3 +95367,13 @@ Ngân sách 384 MiB, dự phòng 5 GiB và 100.000 inode, một worker.
 [Cleanup](../.maturin/codex-stress-ag290/cleanup.json) đã kiểm hash
 và thu hồi scratch. Chờ bàn giao AG291–295, đã giao tiếp AG296–305.
 Chưa tính các vòng đó vào kết quả. CI, push và phát hành tạm dừng.
+
+#### Giao nối tiếp AG306–315 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R306_R315_VI.md). Kiểm tại 2474ac0
+với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC
+bcf5a33. Đã đối chiếu 10 module tham chiếu ở AG. Sau AG296–305 mới
+chạy hai gói matching rồi kế toán. Q121 giữ sổ và lifecycle, OMA giữ
+profile, portfolio giữ phân bổ, RI đọc tại receipt. Giữ các thay đổi
+ngoài nhánh causal và pin a535935. Chưa ghi nhận kết quả của phiếu này.
+CI, push và release tiếp tục tạm dừng.
