@@ -142,8 +142,15 @@ Availability and client receipt clocks can follow the bill's economic clock.
 `FundingCorrection` identifies the original payment and advances its revision.
 Its economic clock must be at or after the original payment and within the
 physical owner lifetime for a detached V6 owner. It appends only corrected-minus-old
-cash at the new frontier. Original trace and source references remain. Outcome
-readback uses the original native dispatch and the optional
+cash at the new frontier. Original trace and source references remain.
+The `carry.funding_payments` page shows the latest amount and revision
+of each payment. Summing that page with prior versions would count the
+original bill twice. When a correction coincides with a new fixing after
+a reversal, attribute it to the earlier position. The later fixing uses
+its own side, size and reference even if both positions are flat by payment.
+[Reversal and restore example](../../../tests/q12116/test_funding_revision_at_next_fix.py)
+
+Outcome readback uses the original native dispatch and the optional
 `financial_funding_fixing_anchors_v1` evidence for late same-tick fixings.
 Archives lacking the required order evidence report unavailable. The policy ID is
 `retain_observed_entitlement_v1`: historical fill corrections do not silently

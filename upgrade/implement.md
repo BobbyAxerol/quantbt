@@ -95178,3 +95178,21 @@ liên kết trong archive. Exit cần run độc lập trên hai wheel, xác đ�
 route và clock, đối chứng âm, kiểm bản sao nguồn, từng ID và cleanup
 như phiếu. Chưa tính kết quả của các vòng này vào AG236–255. Giữ
 CI, push và release tạm dừng.
+
+#### Nghiệm thu local AG236–255 ngày 20-12-2026
+
+Theo [phiếu AG236–255](QUANTBT_AG_ROLLING_R236_R255_VI.md) và
+[guide kết quả, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag236255-và-đối-chứng-codex),
+[biên nhận trên a535935](../.maturin/codex-overlap-ag255/review.json)
+đạt 1.346 ID trên mỗi wheel. Gồm 278 ID AG chạy lại, 513 ID Codex
+bổ sung và 555 hồi quy. Kiểm 671 mục của 20 manifest mới. Giữ ngoại
+lệ LF lịch sử AG79. [Cleanup](../.maturin/codex-overlap-ag255/cleanup.json)
+đã kiểm artifact, log, hash và source. Không xác nhận lỗi runtime mới.
+
+Rà lại giao điểm ở mốc 8315e8e với Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm test và tài liệu
+nhánh causal. Q121 giữ cách hiểu absolute, wallet khi expiry và
+payment khác fixing. OMA giữ IM trước và đúng touch. Portfolio và
+RI giữ giới hạn prepared, nguồn và clock đọc báo cáo. Chưa chứng nhận
+các tổ hợp còn thiếu trong guide. AG256–265 có phiếu riêng theo yêu
+cầu giao cuốn chiếu. Không CI, push hay phát hành.

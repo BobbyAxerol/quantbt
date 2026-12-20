@@ -421,6 +421,16 @@ in a newer epoch. Orders, their remaining quantities and holds survive
 the gap unless an effective command or another lifecycle event changes
 them. An omitted price needs a new observed level before it can queue.
 
+That omission rule applies to a replacement snapshot. An `absolute`
+update sets only the listed levels. If asks show three lots at 100
+and two at 101, updating 100 alone leaves both lots at 101. To remove
+them, set 101 to zero, apply a delta of −2 there or replace the book
+with a snapshot omitting 101. A failed four-lot FOK capped at 100
+leaves both levels intact. Probe the second level with a separate IOC
+after consuming the first. An IOC capped at 100 cannot reveal whether
+101 was deleted.
+[Executable examples](../../../tests/q12116/test_fok_depth_omission.py)
+
 A reset retains relative priority for supported prices and estimates
 external size again when the snapshot becomes available. Suppose the
 snapshot at 27 shows two external lots ahead of two sellers. A trade

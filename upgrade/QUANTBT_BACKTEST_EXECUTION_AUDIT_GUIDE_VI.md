@@ -8238,3 +8238,88 @@ lỗi runtime mới trong ma trận. Không CI, push hoặc phát hành.
 kiểm hash hai phía lúc dọn hai bản cài. Trống tăng 97.521.664 byte và
 2.131 inode. Ngân sách tăng 512 MiB, dự phòng 5 GiB và 100.000 inode.
 Cần cài lại từ artifact khi chạy lại.
+
+## Nghiệm thu AG236–255 và đối chứng Codex
+
+Ngày 20-12-2026, [phiếu](QUANTBT_AG_ROLLING_R236_R255_VI.md) với runtime
+`a535935052fe936a25c5f3919a95e93abe332eeb`, tree
+`27dcb993f907d6bd9f4946db35a3416c1ebba722`, tools 43fbdf6 trên
+4d060b0, worktree AG 04e38c7. Codex kiểm từng test_copy của hai vai trò
+với nguồn AG, sao chép riêng, cài offline CPython 3.12 và chạy lại từng
+ID. JUnit, nội dung quan sát, trace, import origin, 899 tệp core với
+source và ELF c5c9d637 đã đối chiếu trên direct và rebuilt từ sdist.
+Giữ riêng các ca native stream không gọi QuantBTEndpoint. Cảnh báo
+record_property của JUnit xunit2 thuộc bài hồi quy depth, đã kiểm cả
+properties và trạng thái ca.
+
+| Gói | ID AG mỗi wheel | Mục manifest | Phạm vi đã chạy |
+|---|---:|---:|---|
+| 236–240 | 65 | 205 | Trigger, chase, resync, phí maker, FOK và IOC |
+| 241–245 | 141 | 139 | BAR1M, GTD, mandate thật, FX và hedge |
+| 246–250 | 53 | 201 | Funding, phí, FX theo thời gian, quyền theo owner và expiry |
+| 251–255 | 19 | 126 | Portfolio, triangle, archive, correction và reconnect |
+
+**PASS local theo phạm vi.** [Biên nhận](../.maturin/codex-overlap-ag255/review.json)
+SHA-256 `56c42d571e28e68a4504a3fc194a629fbfa30fea544730825a7a8e02de16a53f`.
+Mỗi wheel đạt 278 ID AG, 513 ID bổ sung và 555 ID hồi quy, tổng 1.346,
+không skip. ID đo số ca riêng trong JUnit. AG242 có 72 ca cùng ma trận
+với hồi quy, AG239 cũng kế thừa ca phí. Các biến thể và hai vai trò
+không nhân số giả thuyết kinh tế. Toàn bộ 671 mục của 20 manifest mới
+khớp. [Kiểm lịch sử](../.maturin/codex-overlap-ag255/history.json)
+duyệt cả thư mục lồng, xác minh 6.414/6.415 mục trong 217 manifest.
+Giữ ngoại lệ LF đã biết của r79/attempt-001/run_ag.py. 197 manifest
+trước giữ nguyên digest. Không nâng ngoại lệ cũ thành PASS.
+
+### Ca bổ sung và giới hạn diễn giải
+
+- Q121. AG240 cập nhật absolute tại 100, chưa xóa 101. Adapter AG dùng
+  L2 và xét điều kiện FOK thủ công. [45 ca](../tests/q12116/test_fok_depth_omission.py)
+  đo mức thứ hai bằng IOC qua snapshot, absolute và delta. Thêm
+  [24 ca BacktestEngine](../.maturin/codex-overlap-ag255/test_fok_external.py)
+  gửi lệnh hai chiều vào NautilusTrader và QuantBT. Cả hai khớp oracle
+  lượng, giá, giờ, phí, wallet và NAV sau cập nhật depth. Sáu divergence
+  FOK cũ dùng tape khác vẫn giữ riêng. [96 ca stop](../tests/q12116/test_partial_stop_edit_across_break.py)
+  kiểm fill sau partial qua khoảng trống lịch. GTD trùng Open kế tiếp
+  đã hết hạn khi AMEND V5 tới đúng mốc. Giữ log oracle ban đầu của
+  Codex dự kiến sai ACK và lần sửa tuple trong harness Nautilus.
+- OMA và Q121. [36 ca pool](../tests/q12116/test_cancel_hold_pool_penny.py)
+  phân biệt NAV so với MM 12 bằng một cent qua GTC, funding, cancel,
+  depth và restore. AG244 đảo dấu một bill giữa các lượt. AG245 mở
+  lại Short. [36 ca hướng đối diện](../tests/q12116/test_bar1m_cover_increase_clock.py)
+  giữ funding −10 và +6, đóng Short thủ công rồi tăng Long. Trước
+  touch 1 ns cần vốn 130, đúng touch cần 108. Hai feedback giữ seal
+  và receipt +20 ns. Không suy rộng sang hai bracket độc lập.
+- Q121 và portfolio. [96 ca phí đổi ví](../tests/q12116/test_retro_fee_peer_cancel_clock.py)
+  kiểm quyền bán tại mốc cũ và không có posting của revision bị bác.
+  Oracle đã sửa vì phí base và một lot bán đều tiêu hold của lệnh bán.
+  AG247 kiểm GTC và correction ở các lượt riêng. AG249 tách controller
+  và shared netting. [72 ca hai fixing](../tests/q12116/test_funding_revision_at_next_fix.py)
+  đảo chiều, sửa bill đầu đúng fixing sau, đối chiếu hai PnL qua restore.
+  AG246 đặt correction trùng payment sau. Codex đã bổ sung source clock
+  cho fill nối tiếp và sửa oracle để đọc revision hiện hành của bill.
+  [4 ca FX](../tests/q12116/test_fee_wallet_late_fx_stream.py) đi qua
+  bốn cold restore mỗi ca. AG248 bản cuối cũng nạp đủ hai FX cùng phiên.
+- [96 ca expiry](../tests/q12116/test_expiry_claim_spend_frontier.py)
+  ghép GTC bị retire, funding sửa, giải tỏa và bán spot trên chính ví.
+  Vốn 100 trừ 7 lỗ, 2 phí và 6 funding còn 85 sau release. Claim 16
+  chỉ nhả 5 lúc payment. Chi 90 đạt, 91 bị bác. AG250 kiểm thêm mã
+  khác bằng replay riêng. Còn thiếu lệnh thật của mã thứ hai tranh
+  quyền dùng tiền đúng mốc retirement.
+- RI và portfolio. AG251 so prepared trên chronological một mã. Route
+  portfolio từ chối prepared qua guard. AG252 kiểm rollback triangle.
+  AG253 và AG255 dùng packed archive thật. Mutation sau đọc bắt sai
+  đồng phí, correlation ID và economic_at khi NAV 1.023 giữ nguyên.
+  Receipt, parent lineage và quyền đọc panel RI cần chứng cứ riêng.
+  AG254 v3 nạp correction và mark tương lai khi flat. [8 ca mở lại](../tests/q12116/test_reopen_before_late_mark.py)
+  dùng vị thế Long hoặc Short nhạy giá 105 và 200. Trước availability
+  hai prefix NAV trùng nhau, sau đó chênh đúng theo side. Kiểm ở native
+  NAV, chưa khẳng định đầy đủ exposure và drawdown RI.
+- Đã giữ các lần AG lỗi do JSON tuple và Fraction, CapitalView và
+  trạng thái quyết định, lịch thiếu B, turnover 808 và phí làm cash
+  còn 1.002 rồi 996. Chưa tái hiện lỗi runtime mới trong các lượt chốt.
+  Không sửa engine, không tuyên bố parity sàn hoặc paper/live.
+
+[Cleanup](../.maturin/codex-overlap-ag255/cleanup.json) kiểm hash trước
+và sau, giữ 153 tệp, dọn đúng hai bản cài và scratch riêng đã hết dùng.
+Tăng trống quan sát 97.529.856 byte và 2.091 inode. Ngân sách tăng
+512 MiB, giữ 5 GiB và 100.000 inode. Cần cài lại khi tái kiểm.

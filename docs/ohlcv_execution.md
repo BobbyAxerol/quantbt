@@ -909,7 +909,19 @@ The native agenda applies already eligible touches before point updates
 at the same modeled cursor, then evaluates the declared maintenance
 mandate. For ordinary and bracket orders, it assesses margin using
 the mark and FX information already committed and still valid at the
-admission or touch cursor. On breach it cancels accepted protection before the IOC.
+admission or touch cursor.
+
+In the [physical hedge example](../tests/q12116/test_bar1m_cover_increase_clock.py),
+a resting buy closes six shorts at 101 as the modeled price falls.
+An order to add 20 longs arrives one nanosecond earlier, at the touch,
+or one nanosecond later. Before the touch, gross initial margin covers
+36 lots. At the touch the existing order executes first, so the new
+order needs margin for 30 lots. With the fixture's mark, funding and
+fees the minimum starting balances are 130 and 108 respectively.
+The shared seal and client receipt times conceal this difference.
+Use the ordered reports to identify which balance was available at admission.
+
+On breach it cancels accepted protection before the IOC.
 For a standing GTC limit, a cancel or amend effective at the maintenance
 cursor is processed before the mandate. A later edit keeps its command ID
 while maintenance retires the working order. Its response may confirm
