@@ -9069,3 +9069,24 @@ từ TP sang stop ở t16 khi giá cũ đã hết hạn. Lần khớp tiếp the
 tại t18 bán ở 140, NAV 20.184. Phí đều bằng 6. Đoạn t15–16 vẫn
 giữ một lot nhưng ID lệnh đổi từ 102 sang 104. Hai hướng không
 bán vượt 40 lot. Đây là kết quả theo cơ hội thanh khoản đã khai báo.
+
+<a id="codex351"></a>
+
+### AG351 · IOC không có báo giá rồi thử lại
+
+[Ma trận 32 ca](../tests/q12116/test_retry_after_empty_maintenance.py)
+và [sáu ca đã đối chiếu](ag_cases/codex-351-focused.json).
+Đợt gọi trực tiếp cả ma trận bị dừng trước khi ghi kết quả.
+Giữ nguyên log lần đó. Trên mỗi bộ cài a535935, lượt riêng đạt
+6/6 ca qua gọi hàm trực tiếp, gồm amend muộn một ns cùng phút,
+hai đối chứng thiếu quote hoặc đã hồi phục mark và restore sau
+thực thi trước khi nhận báo cáo. Hai chế độ feedback đều kiểm
+amend và restore. Hai đối chứng dùng sequential.
+
+Lệnh đầu mua 10 tại 100, phí 2. IOC đầu thiếu quote trả dư 10,
+không tạo fill hay phí. Chỉ IOC sau có quyền bán 2 tại 67.
+Lỗ thực hiện 66 và tổng phí 4 đưa 300 về 230, giữ 8 lot.
+Nếu thiếu quote tiếp hoặc mark đã hồi lên 95 thì giữ 10 và 298.
+Khi đã thực thi nhưng chưa nhận receipt, caller còn thấy 10 và
+298. Sau restore phải trùng từng fact, report và trạng thái caller.
+Chưa nghiệm thu 26 tổ hợp còn lại hoặc ELF mới.

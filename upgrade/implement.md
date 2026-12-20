@@ -95666,3 +95666,28 @@ vào bàn giao của AG. Giữ log và checkout đang làm việc, không xóa,
 dung lượng trống hệ thống giảm 280.535.040 byte gồm checkout.
 Cần chạy lại với ELF mới. Q121, RI, OMA và NEXT-07 giữ nguyên
 lineage, MAC chỉ lệch tài liệu. Không thay runtime.
+
+#### AG351 · thanh lý lần đầu thiếu quote
+
+[Phiếu AG351](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi),
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Kiểm lệnh sửa hoặc hủy GTC trước, tại và sau lần IOC đầu không
+có quote. OMA kiểm mandate và depth độc lập, Q121 kiểm tiền và
+phí khớp, RI kiểm client trước khi nhận và sau restore. Hai chế
+độ feedback, quote của lần thử lại hoặc hồi phục margin. Giới hạn
+như AG352 cho các phép kiểm nhỏ. Giữ 32 MiB chứng cứ, dư 5 GiB và
+100.000 inode. Ghi tại codex-maintenance-351. Chưa nhận native mới.
+
+[Đối chiếu AG351](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex351)
+đạt 6/6 ca trọng tâm mỗi vai trò trên a535935. Lần gọi trực tiếp
+32 ca bị dừng, không tính kết quả. Giữ 15.212 byte trước biên
+nhận, kiểm lại hash, không xóa, dung lượng trống toàn hệ thống
+giảm 4.624.384 byte. Q121, RI, OMA và NEXT-07 giữ lineage đã đối
+chiếu, MAC chỉ lệch tài liệu. Giữ riêng sửa đổi plan ở cây Q121.
+Chưa thấy lỗi runtime trong 6 ca. Phần còn lại thuộc OMA và Q121.
+Trên e2d27fc cần chạy đủ 32 ca và 103 ca AG352 qua pytest,
+cùng native mới, hai bộ cài, kiểm import, hash và ID JUnit.
+Chờ job đóng gói đạt, dùng lại môi trường đang giữ, một worker
+qua primus-build, tối đa 256 MiB tăng, dư 5 GiB và 100.000 inode.
+Giữ log, script, hash và XML tại .maturin/rolling-351-352.
+Chỉ kiểm kê cache riêng sau khi chạy. CI và phát hành tiếp tục dừng.
