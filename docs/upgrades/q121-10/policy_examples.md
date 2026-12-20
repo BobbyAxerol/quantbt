@@ -130,6 +130,24 @@ selected Last/Mark/Index observations; they never substitute a missing feed or
 read candle extrema. Source clocks and book clocks retain their separate roles.
 Triggering a stop-limit does not imply a fill through a gap.
 
+### Which price starts a trailing stop?
+
+On the native-currency algorithm route, the controller evaluates the
+latest known observation of the selected source when it learns about
+the entry fill. A price from before entry can still be current at that
+point. A newer Last replaces an older Last. A Mark update cannot replace
+Last when the policy selects Last. Neither an execution price nor a candle
+high supplies a missing observation.
+
+For example, a long activates at 110 with a five-tick distance. Last is
+125 at t4 and the entry fills at 100 at t6. If t5 updates only Mark, Last
+is still 125 at activation. Last at 100 at t10 crosses the stop and an
+eligible bid at t13 can fill it. If t5 instead updates Last to 100, the
+same t10 price does not activate this policy. Provide the actual sequence
+of selected prices through the fill. For a strategy that requires a fresh
+post-fill observation, check this timing explicitly before adopting this
+profile. See the [paired paths and restore checks](../../../tests/q12116/test_trailing_equal_extrema.py).
+
 ## Reference age and cancel latency
 
 For BBO, chase and reference-priced slices, check both the book's

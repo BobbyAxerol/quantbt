@@ -32,6 +32,16 @@ zero-staleness policy, an order needs an observed close for its symbol.
 `signal_notional` fixes the units for each signal at its first eligible
 execution price after the portfolio's initialization bar. An earlier
 valuation mark can represent the pending target.
+
+For the default native long/short portfolio with pyramiding enabled,
+`signal_notional` scales each signal by `alloc_per_trade` (default 100,000).
+Setting `initial_capital` changes the wallet. Set the allocation explicitly
+to size from a different budget. At an entry price of 100 with a multiplier
+of 3 and a whole-lot step, a signal of 0.003 requests 300 of notional on
+the default budget, enough for one lot. With an allocation of 10,000 the
+same signal requests 30 and rounds to zero lots. See the [long and short
+funding examples](../tests/q12116/test_signal_budget_vs_equity.py).
+
 `target_units` preserves the submitted units where supported. Nautilus
 package orders use the matching instrument's observed OHLCV. The portfolio
 report uses the declared calendar in chronological UTC order for valuation.

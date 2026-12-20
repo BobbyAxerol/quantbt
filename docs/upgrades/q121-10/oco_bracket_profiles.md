@@ -25,6 +25,26 @@ residual protection may re-arm through explicit reconciliation/revision; pending
 cancel amounts never become reusable early. A rejected cancel or amendment
 does not pretend protection successfully moved.
 
+### When a stop has no free lots
+
+On the [client bracket example](../../../tests/q12116/test_partial_tp_commitment_gap.py),
+three of five entry lots fill and TP sells one of three. Fill-OCO keeps
+the other two lots committed to TP. A stop signal at t21 requests
+cancellation of the entry remainder. No stop child exists to cancel.
+An executable price of 85 at t26 cannot sell those two lots through the
+stop. The TP can still fill later at 111.
+
+Under trigger-OCO the controller also requests TP cancellation at t21.
+It takes two time units to cancel and two more to submit the stop after
+the cancellation report. With feedback delay zero or one, the stop can
+reach the t26 opportunity. With delay two or three, it needs later liquidity.
+Inspect the child IDs and receipts before attributing an exit to a stop.
+
+Canceling a child alone can cause the owning algorithm to issue another
+child while its mandate remains active. The [funding and expiry example](../../../tests/q12116/test_funded_stop_release.py)
+shows how to check this across a disconnect. A protective GTD stays fixed
+on retries. A rejected expired retry leaves the position open.
+
 ### Parent changes and protective retries
 
 With a partly filled entry, the remaining bid or ask can still be working

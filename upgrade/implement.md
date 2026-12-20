@@ -95122,3 +95122,18 @@ hai bản cài, đối chứng âm trên output thật, trace theo ID, oracle,
 hash và cleanup. Codex xác minh lại và xử lý lỗi tái hiện. Mỗi phần
 chưa hỗ trợ giữ owner và điều kiện đóng trong báo cáo. Mốc này chỉ
 giao việc, chưa tính kết quả mới. Dừng sau AG235.
+
+#### Nghiệm thu AG216–235 ngày 20-12-2026
+
+Codex kiểm [bốn gói AG](QUANTBT_AG_ROLLING_R216_R235_VI.md) và
+[ma trận bổ sung](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag216235-và-đối-chứng-codex)
+trên runtime a535935, tools b1fa811. [Mỗi bản cài](../.maturin/codex-capital-ag235/review.json)
+đạt 921 ID gồm 121 AG, 364 Codex mới và 436 hồi quy. Đã kiểm 579 mục
+trong 20 manifest mới và giữ ngoại lệ LF cũ ở AG79. [Dọn hai bản cài](../.maturin/codex-capital-ag235/cleanup.json)
+sau khi kiểm hash. Không xác nhận lỗi runtime mới trong phạm vi này.
+
+Đã ghi rõ thời điểm dùng Last, quyền bán khi TP còn giữ lot và ngân
+sách mặc định khi sizing. Portfolio giữ nợ đổi universe khi phiên mở.
+Q121 và OMA giữ quyền thanh lý cùng GTC, correction trùng fixing sau
+và FX phí đến muộn trong phiên. RI kiểm riêng quyền đọc theo receipt.
+Chỉ test và tài liệu trên nhánh causal. Không chứng nhận paper/live.

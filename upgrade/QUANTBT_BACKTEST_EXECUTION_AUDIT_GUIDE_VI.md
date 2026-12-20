@@ -8175,3 +8175,66 @@ Không tái hiện lỗi runtime mới. Không suy ra parity paper/live.
 kiểm hash trước và sau khi dọn hai bản cài riêng. Dung lượng trống
 tăng 99.762.176 byte và 2.684 inode, trong ngân sách 512 MiB với
 dự phòng 5 GiB và 100.000 inode. Lần sau cài lại từ artifact đã ghim.
+
+### Nghiệm thu AG216–235 và đối chứng Codex
+
+Ngày 20-12-2026, [gói 20 vòng](QUANTBT_AG_ROLLING_R216_R235_VI.md)
+dùng runtime `a535935052fe936a25c5f3919a95e93abe332eeb`, tree
+`27dcb993f907d6bd9f4946db35a3416c1ebba722`, tools `b1fa811`.
+Codex kiểm lại JUnit, workload, trace theo từng ID, nguồn với bản sao
+đã chạy và hash của 579 mục trên 20 manifest. [Đối chiếu lịch sử](../.maturin/codex-capital-ag235/history.json)
+giữ nguyên 177 manifest cũ. Khớp 5.743/5.744 mục trên 197 manifest,
+ngoại lệ là ký tự xuống dòng cuối tệp ở AG79.
+
+| Gói | ID AG mỗi vai trò | Kết quả và phạm vi |
+|---|---:|---|
+| AG216–220 | 41 | Hai mã đã đăng ký tranh vốn quanh ACK hủy. AG217 đổi eligibility bên gọi, tập mã của engine cố định. AG218 kiểm controller và guard NET riêng. AG219 cấp FX đã chọn cho mỗi cutoff. AG220 kiểm phong tỏa phí khi giữ, giảm và hủy GTC. |
+| AG221–225 | 29 | V4/V5 có hai nhóm OCO thật và stop-limit qua gap. AG223 so hai đường bằng tính tay. AG225 chạy Nautilus 1.230.0 cho hai ca thoát hết. Lần partial trên QuantBT còn hai lot bị TP giữ. Xem đính chính trong kênh chung, giữ nguyên báo cáo gốc. |
+| AG226–230 | 28 | AG226 chạy TP và FX riêng. AG227 bán IOC thông thường. AG228 trễ receipt correction của short gốc, chưa có fixing thứ hai. AG229 tách ngưỡng IM và MM. AG230 gọi stream trực tiếp với lệnh thoát thường. |
+| AG231–235 | 23 | AG231 phân trang hai mã và chặn source ID trùng. AG232 có ca hồi quy sửa phí. AG233 cho lệch 2 khi tách fill có phí cố định. AG234 lệch NAV 0,012 do funding theo mốc khác nhau. AG235 đọc archive tại t13 và t30, cash 995 và 1.023. Clock kiểm trên fill là thời điểm kinh tế. |
+
+#### Bổ sung bằng chứng trên cùng ứng viên
+
+| Bài kiểm | ID | Oracle và đối chứng |
+|---|---:|---|
+| [Arrival và admission](../tests/q12116/test_arrival_lots_vs_admission.py) | 45 | IOC chỉ khớp đúng cơ hội khi đến. SELL thường có thể mở short nếu BUY trượt. Với vốn 43, 44, 45, phân biệt từ chối với đã nhận nhưng hết depth và giữ 2 tiền phí. |
+| [Post-only, FOK và FIFO](../tests/q12116/test_post_only_reject_fok_wallet.py) | 24 | AMEND bị từ chối phải giữ reserve và ưu tiên. FOK bốn lot cần giữ 416 dù khớp hết chỉ tốn 408. Kiểm hai IOC sau đó và snapshot trùng. |
+| [TP một phần](../tests/q12116/test_partial_tp_commitment_gap.py) | 144 | Long và short, hai policy OCO, bốn độ trễ feedback. Fill-OCO chưa sinh stop khi TP giữ toàn bộ tồn còn lại. Trigger-OCO hủy TP và kịp cơ hội t26 khi delay 0 hoặc 1, trễ khi 2 hoặc 3. [Hợp đồng bracket](../docs/upgrades/q121-10/oco_bracket_profiles.md#when-a-stop-has-no-free-lots). |
+| [Trailing cùng cực trị](../tests/q12116/test_trailing_equal_extrema.py) | 72 | Cùng OHLC, cùng thứ tự hai cực trị, hồi 4, 5 hoặc 6 tick cho NAV 19.991, 20.029 hoặc 20.028. Đối chiếu native và client qua restore. Last trước fill còn hiệu lực nếu chỉ Mark đổi. [Chọn nguồn giá](../docs/upgrades/q121-10/policy_examples.md#which-price-starts-a-trailing-stop). |
+| [Stop đã kích hoạt và funding](../tests/q12116/test_funded_stop_release.py) | 30 | Stop tại t10, funding −3 tại t11, receipt t16, ngắt ở năm mốc. GTD t21 hoặc t22 hết hạn trước touch t22, cash 995. GTD t23 cho 3 lot tại 94, cash 975. Hủy child có thể dẫn tới retry của parent còn quyền. |
+| [TP, FX và hai mandate](../tests/q12116/test_ranked_closeout_after_tp_fx.py) | 26 | Một lần BAR1M bán TP 1 tại 151, rồi FX 2,5, 3 hoặc 3,5 cần 0, 1 hoặc 2 IOC. Hai thứ tự ưu tiên chia năm lot thanh khoản, tính lại NAV và MM sau từng IOC. Từ chối FX tương lai. |
+| [Ngân sách tín hiệu](../tests/q12116/test_signal_budget_vs_equity.py) | 16 | Hai mức vốn, long và short. Đính chính AG234 theo [cách tính portfolio](../docs/portfolio_engine_v3.md). Tín hiệu 0,003 nhân 100.000 được 300, còn nhân 10.000 được 30. Với multiplier 3 và giá 100 chỉ trường hợp đầu đủ một lot. |
+| [Hai lần đảo chiều qua zero](../tests/q12116/test_split_reversal_packed_turnover.py) | 7 | Chốt từng tape tại t30, gồm funding −3 và phí khai báo 2 mỗi fill. Dựng turnover 301, 816, 1.422 từ trang archive, kiểm ví và UPL. Đổi riêng đồng phí hoặc giá trong bản đọc với cash giữ nguyên, cả hai sai lệch đều bị bắt. |
+
+Bảy ca cuối bổ sung hai trường mà comparator của AG chưa kiểm trực tiếp.
+AG233 tính turnover trong oracle nhưng bỏ qua khi so. AG235 lấy currency
+nhưng chỉ so số lượng phí. Oracle bổ sung dùng phí của tape đầu vào,
+không suy ra biểu phí sàn hay tự khớp từ fill replay.
+
+Giữ log trước khi sửa fixture. AG227 từng đặt cơ hội trước arrival,
+AG229 từng suy từ thiếu fill sang bị từ chối. Codex đã thử sai độ trễ
+của stop và hiệu lực Last trước entry, sau đó tách đối chứng theo clock.
+Với funding, lần đầu thiếu capability, retry chưa có giới hạn phù hợp
+và so ID nội bộ giữa hai cách chia tape. Khi dùng cùng prefix, warm
+và cold phải khớp nguyên trang operations. Khi so với chạy một lần,
+chỉ đổi tên ID liên kết nội bộ trong miền [2^57, 2^58) theo thứ tự
+xuất hiện, giữ nguyên các quan hệ, ID nguồn, lượng, tiền và clock.
+
+Portfolio giữ việc đổi universe giữa phiên với lệnh GTC. Q121 và OMA
+cần chứng cứ FX được phát hành trong phiên cho phí đồng thứ ba, lệnh
+thanh lý có mandate cùng GTC giảm và correction gặp fixing kế tiếp.
+RI giữ giới hạn đọc theo receipt. Không dùng NAV của tài khoản tại t13
+để suy ra client biết bill trước t16. Chưa kết luận parity paper/live.
+
+**PASS local theo phạm vi.** [Biên nhận](../.maturin/codex-capital-ag235/review.json)
+SHA-256 `bcaf5ab15f8938edb65020372fc5e3f4853cfb21406613310edd2f1a46ea5041`.
+Mỗi vai trò CPython 3.12 đạt 121 ID AG, 364 ID Codex bổ sung và 436 ID
+hồi quy, tổng 921, không skip. Đây là số ID riêng biệt, có các phép
+kiểm cùng giả thuyết. Đã đối chiếu import, 899 tệp package với source,
+wheel trực tiếp và wheel từ sdist cùng ELF `c5c9d637`. Chưa tái hiện
+lỗi runtime mới trong ma trận. Không CI, push hoặc phát hành.
+
+[Cleanup](../.maturin/codex-capital-ag235/cleanup.json) giữ 141 tệp và
+kiểm hash hai phía lúc dọn hai bản cài. Trống tăng 97.521.664 byte và
+2.131 inode. Ngân sách tăng 512 MiB, dự phòng 5 GiB và 100.000 inode.
+Cần cài lại từ artifact khi chạy lại.
