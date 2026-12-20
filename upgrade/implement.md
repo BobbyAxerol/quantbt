@@ -95066,3 +95066,22 @@ gắn [receipt](../.maturin/codex-verify-ag195/review.json) cùng
   và quyền đặt lại theo từng cutoff. Không suy ra parity paper/live.
 - AG dừng tại 195. Codex commit local test và tài liệu. Giữ nguyên trạng
   thái tạm dừng CI, push và phát hành.
+
+#### Giao 20 vòng AG196–215 ngày 20-12-2026
+
+Bobby duyệt [Goal quantbt-ag196-215](QUANTBT_AG_ROLLING_R196_R215_VI.md).
+Nối tiếp [nghiệm thu AG160–195](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag160195-và-đối-chứng-codex).
+AG kiểm độc lập theo thứ tự AG196–200 membership và GTC, AG201–205 quyền
+vốn nhiều alpha, AG206–210 khớp nội bar và depth, AG211–215 thanh lý và
+đối soát. Một phiên, bốn gói, giao qua CHANNEL.md. Chỉ AG ghi START.
+Codex kiểm lại từng ID, nhận xử lý sai lệch sau khi có bằng chứng.
+Mốc giao việc tách riêng khỏi kết quả chạy và nghiệm thu.
+
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và
+MAC bcf5a33. Điểm giao là unified plan, quyền cấp vốn, nghĩa membership
+và clock thực thi. Chỉ thêm kế hoạch tại nhánh causal, không ghép hay
+sửa nhánh khác. HEAD 10297aa giữ runtime a535935, AG ở 04e38c7. Hai
+wheel cùng ELF c5c9d637. Mỗi vòng có ít nhất ba giả thuyết, đối chứng âm,
+trace và cleanup theo phiếu. Chưa nghiệm thu dynamic universe với GTC.
+Owner portfolio giữ phần quyền giao dịch, RI giữ membership báo cáo,
+Q121 và OMA giữ execution cùng sổ tiền. Không CI, push hoặc phát hành.
