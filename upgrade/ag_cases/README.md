@@ -143,3 +143,17 @@ causal. AG310 dùng tên cũ `nodeid`, cột `tag` chứa new/regression và
 kiểm SHA artifact khi đối chiếu ID rút gọn. AG309, AG313 và AG325
 đã được sửa mô tả trong module lưu trữ, AST thực thi giữ nguyên.
 Đọc lại báo cáo và gửi lại lệnh là hai phép kiểm riêng.
+
+## AG326–335 và lượt thay thế
+
+[Biên nhận](verification-326-335.json) dùng `accepted_per_wheel` cho
+số nghiệm thu cuối. AG326 có hai lượt cùng tên file. Đọc lượt 2 bằng
+`python3 -IB upgrade/ag_cases/check_ready.py ../ag-audit-79-85 326 --attempt 2`.
+Mặc định vẫn kiểm lượt 1. Khi nguồn hiện tại khác bản đã niêm phong, bộ
+đọc từ chối ghép nhầm hai lượt. Biên nhận vẫn giữ riêng kết quả 30 ID
+đầu đã kiểm trên đúng bản sao. Dùng 70 ID lượt 2 thay cho 30 ID này.
+
+Witness nằm trong `.maturin/codex-path-order-326/`. Kho hiện có 284
+module, kể cả AG326 lượt 2. AG328 dịch payment qua thời điểm thực thi
+trong khi giữ mốc depth. AG332 dịch giao dịch mua qua mốc bán. AG335
+đổi giá quy đổi từng phía, giữ lượng bán trong giới hạn sở hữu.

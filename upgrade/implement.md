@@ -95489,3 +95489,15 @@ nguồn, ELF 36235bfa. Giữ riêng giới hạn thứ tự giữa các mã. Bud
 6 GiB, dự phòng 5 GiB và 100.000 inode. Dọn bản cài, target và
 bản sao tạm, trống tăng 918.224.896 byte và 10.692 inode. Giữ 454
 tệp. CI và phát hành vẫn dừng.
+
+#### Nghiệm thu AG326–335 ngày 20-12-2026
+
+[Guide và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag326-335)
+· [Biên nhận](ag_cases/verification-326-335.json).
+Runtime 6a938c6, tree 82afa2d9, cùng kiểm kê và cleanup với ca V4/V5.
+Nghiệm thu local 3.526 ID mỗi vai trò, gồm 295 AG sau thay AG326,
+210 Codex và 3.021 hồi quy. Không đổi runtime sau khi kiểm. Q121
+giữ khớp và sổ, OMA giữ bảo vệ và reserve, RI giữ receipt. Còn
+chưa đối chiếu mọi tổ hợp depth với funding hoặc mọi ảnh client.
+Đã giao [AG336–345](QUANTBT_AG_ROLLING_R336_R345_VI.md) qua
+CHANNEL, giữ nguyên artifact cũ của AG để chạy đối chứng. Chưa CI.

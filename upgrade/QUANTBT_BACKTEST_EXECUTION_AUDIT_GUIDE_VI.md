@@ -8894,3 +8894,35 @@ log chưa đạt. Xem [hướng dẫn sử dụng](../docs/ohlcv_execution.md#di
 **Giới hạn.** Chứng minh thứ tự trên từng mã của đường mô phỏng.
 Không khẳng định thứ tự dưới độ phân giải của đồng hồ chung giữa
 các mã, đường giá thật bên trong nến hay parity paper/live.
+
+<a id="ag326-335"></a>
+
+### AG326–335 trên ứng viên 6a938c6
+
+[Biên nhận theo vòng](ag_cases/verification-326-335.json). AG chạy
+đối chứng trên a535935. Codex kiểm lại trên hai bản cài mới. Mỗi
+ID khớp JUnit và workload theo bản nguồn, số lượt sửa và SHA.
+Kho có 284 module. Đọc số cuối ở `accepted_per_wheel`.
+
+- 141 ca AG326–330 và 114 ca AG331–335 đều đạt. AG326 lần đầu đổi
+  chân chứ chưa dịch bar. Sau review, 70 ca lần hai thay toàn bộ
+  30 ca ban đầu, gồm 6 ID lặp. Phạm vi cuối gồm 295 ca AG. Đã kiểm
+  `--attempt 2`, từ chối số lượt không hợp lệ và nguồn sai SHA.
+- [64 ca CANCEL](../tests/q12116/test_owned_cancel_between_waves.py)
+  giữ một bar không có thanh khoản giữa hai lần khớp theo
+  mô hình bar. Hủy trực tiếp chân đang bảo vệ bị từ chối với mã 12,
+  không chuyển lượng chờ sang chủ khác. Đảo thứ tự hai chủ, kiểm
+  fill, phí, vị thế và NAV theo giá của từng đợt.
+- [18 ca quy đổi](../tests/q12116/test_payable_conversion_authority.py)
+  kiểm isolated và cross. Sau payable 5 từ 100, bán 95 tại tỷ giá
+  1, 2 hoặc 3. Bán 96 hay 100 bị chặn dù tỷ giá tăng. Lỗi AG335
+  ban đầu đã đổi lượng bán thay cho giá. AG331 trùng tên fixture
+  request, AG332 cần phân biệt từ chối tại correction với giao dịch
+  bổ sung đến muộn. Giữ các lượt lỗi riêng, kiểm lại cả ba lượt v2.
+- AG328 cố định depth lúc 13, đổi payment 14/15 quanh execution 14.
+  AG330 kiểm tuổi quote đúng hạn, dư 1 ns và guard quá hạn 1 ns.
+  Không suy ra mọi tổ hợp timestamp. AG332 kiểm số dư và correction
+  khi đảo receipt, không thay cho đối chiếu mọi snapshot phía client.
+
+Tổng 3.526 ca mỗi vai trò gồm 295 AG, 210 Codex và 3.021 hồi quy.
+Không cộng lại hai lần cài, lượt lỗi hay bản đã thay thế.

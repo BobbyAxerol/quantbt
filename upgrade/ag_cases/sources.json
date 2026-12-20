@@ -2201,5 +2201,88 @@
     "witness": "intake-316-325.json",
     "witness_sha256": "a8f2f0d9491740f5fa859d92aa5d11d269dec965b0bad81792b8fe7521d47d92",
     "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG326",
+    "file": "test_ag_r326_owned_stop_gap_recovery_two_wave_rebound_cancel_shift.py",
+    "source_sha256": "55274b82d790120b0035413a4da1d3ba7f1c9fb5bf57324a7ed988be16b28c23",
+    "sha256": "55274b82d790120b0035413a4da1d3ba7f1c9fb5bf57324a7ed988be16b28c23",
+    "witness": "revision326.json",
+    "witness_sha256": "9572bfa922c92efe78161e5fa8f17f76524ad41dcade1a4e2feb21d916b02478"
+  },
+  {
+    "id": "AG327",
+    "file": "test_ag_r327_limit_bracket_tick_walk_post_tp_touch_ohlc_vs_olhc.py",
+    "source_sha256": "719dde713a2b4a5a5e2400d19a4d82349a39723b450868f6564700a04e33c6eb",
+    "sha256": "719dde713a2b4a5a5e2400d19a4d82349a39723b450868f6564700a04e33c6eb",
+    "witness": "intake-327-327.json",
+    "witness_sha256": "99a315b3ab3e98fed102cf5ed9393c7a6b0ef6d028c791cb05ce13579e06cb7a"
+  },
+  {
+    "id": "AG328",
+    "file": "test_ag_r328_shared_ioc_capacity_clock_swap_funding_depth_min_fee.py",
+    "source_sha256": "d4a3f65719d577b73b4b600a5090e682c618a5c684a0b9896fc385cad49843b3",
+    "sha256": "8532b1543e371ac4fcad378dc77c02d9c876b3482e1ed7274a6b59c80e8a44c0",
+    "witness": "intake-328-328.json",
+    "witness_sha256": "f60f08b15a918ca8011fc8e60c68053ab6425b9d10f5607e68dcf7ae3b19f611",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG329",
+    "file": "test_ag_r329_same_tick_reserve_competition_two_revisions_vs_cancel_reissue.py",
+    "source_sha256": "fbd859d23aa35de3fa8c694de73ce8b89ea28e7f79bf3ea3eaa3bfe3a94d44f4",
+    "sha256": "fbd859d23aa35de3fa8c694de73ce8b89ea28e7f79bf3ea3eaa3bfe3a94d44f4",
+    "witness": "intake-329-329.json",
+    "witness_sha256": "0e8a43a01dfcae6108307fe3b79fe986293290e6ecc0694923a314b7275fa069"
+  },
+  {
+    "id": "AG330",
+    "file": "test_ag_r330_oma_bar1m_cross_minute_maintenance_mark_depth_expiry_1ns.py",
+    "source_sha256": "eff0f864a701dd82687f27979c7cb8e31c3496db35f823a076971dc126fefd69",
+    "sha256": "eff0f864a701dd82687f27979c7cb8e31c3496db35f823a076971dc126fefd69",
+    "witness": "intake-330-330.json",
+    "witness_sha256": "2811a290849f302524bb6c5cba5eea6d6b8174581045de190ed1303dba0298e5"
+  },
+  {
+    "id": "AG331",
+    "file": "test_ag_r331_reserve_release_priority_shrink_b_cancel_replay_amend.py",
+    "source_sha256": "dfa760b9cbc2d211d469b08fa4df62a6aa06cc5d2c670edd445053bf6342e16a",
+    "sha256": "dfa760b9cbc2d211d469b08fa4df62a6aa06cc5d2c670edd445053bf6342e16a",
+    "witness": "intake-331-331.json",
+    "witness_sha256": "a98e20bab69d9446aca169226b5d3ebe3a00c1c4874de1e5308b928b3d415df6"
+  },
+  {
+    "id": "AG332",
+    "file": "test_ag_r332_spot_protection_clock_two_fee_corrections_reversed_receipts.py",
+    "source_sha256": "f1dd26cb8265eea900c02811ad8bedd8248750a6978b3ea3e5d4e218043b3a06",
+    "sha256": "c5c967ab8f41f6761f2d448c3925e64528f01f4caf44f796b79aeb430771cc17",
+    "witness": "intake-332-332.json",
+    "witness_sha256": "2a50d7caaf72e9faad1b53c2795ca45b834ff06a8b4c0a59e8df7fcf61df5a04",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG333",
+    "file": "test_ag_r333_spot_sell_rights_after_bust_rebate_short1_rollback_retry.py",
+    "source_sha256": "c53b5573e25556efe88b51b29451966fd2f48b4b957781cf766795fd64697a5a",
+    "sha256": "c53b5573e25556efe88b51b29451966fd2f48b4b957781cf766795fd64697a5a",
+    "witness": "intake-333-333.json",
+    "witness_sha256": "b52527dd48613fcb228113781e5e1403479fd2e7e614933be5fbb1d43d7a474b"
+  },
+  {
+    "id": "AG334",
+    "file": "test_ag_r334_opposing_spot_transfers_skewed_refund_dup_after_restore.py",
+    "source_sha256": "c3dfdff94014c2df3be6f3af4e79e9455f4528655b70c48506e3547dec0a0105",
+    "sha256": "c3dfdff94014c2df3be6f3af4e79e9455f4528655b70c48506e3547dec0a0105",
+    "witness": "intake-334-334.json",
+    "witness_sha256": "7c0e4846993e5ff55392c73e711af410858de226b310d191a8f143365c3314de"
+  },
+  {
+    "id": "AG335",
+    "file": "test_ag_r335_physical_action_hedged_expiry_post_fx_checkpoints.py",
+    "source_sha256": "e28bdda511a1be7fc1c81aaa0c7732bb2254827db57a3009625614d09a31f386",
+    "sha256": "2ab9092b2ef4f92656865d9dc0234a1bd2d9df29b60664219773d0358cd8632d",
+    "witness": "intake-335-335.json",
+    "witness_sha256": "87706794217fc4fae1e2b9b1a636b16f5ebf3153383f9a496d32f54b0c4302d4",
+    "integration": "Docstring only. Identical executable AST to the supplied source."
   }
 ]

@@ -1,4 +1,4 @@
-"""Check a rolling AG handoff without importing the supplied code or waiting for a seal."""
+"""Check a rolling AG handoff against a sealed attempt without importing the supplied code."""
 
 import argparse
 from collections import Counter
@@ -79,9 +79,10 @@ def check_role(directory, source, number, role, version, pin):
     return files, (digest, trace["counts"], {r["test_id"]: r for r in rows})
 
 
-def check(root, number):
+def check(root, number, *, attempt=1):
+    require(type(attempt) is int and attempt > 0, "attempt")
     root = root.resolve()
-    directory = root / f".maturin/ag-audit/r{number}/attempt-001"
+    directory = root / f".maturin/ag-audit/r{number}/attempt-{attempt:03d}"
     (source,) = (root / "tests/q12116").glob(f"test_ag_r{number}_*.py")
     pin = json.loads(PIN.read_bytes())["pin"]
     header = (directory / "origin.json").read_bytes()
@@ -158,4 +159,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("number", type=int)
+    parser.add_argument(
+        "--attempt", type=int, default=1, help="sealed attempt number (default 1)"
+    )
     print(json.dumps(check(**vars(parser.parse_args())), indent=2))

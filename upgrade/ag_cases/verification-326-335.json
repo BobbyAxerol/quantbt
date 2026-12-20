@@ -1,0 +1,358 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "source_baseline": "fd70b06",
+  "ag_baseline": "a535935",
+  "ag": {
+    "AG326": {
+      "count": 30,
+      "manifest": "84cdf6180abdf188a2c00ef707075242715631a9bed191d50ca3a367454dd045",
+      "calls": {
+        "event_driven_chronological": 30,
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30
+      },
+      "source_sha256": "02a55c3a2577cff9d9541839dd9ac0cd4d5d2741e903765b3b881d7c672135d3",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag326-a535-direct-v1",
+        "ag326-a535-rebuilt-v1"
+      ]
+    },
+    "AG327": {
+      "count": 38,
+      "manifest": "b364072dd44e1dd1f6497c25e81fce38f2cb6115467b12dcbc287ce406a63881",
+      "calls": {
+        "event_driven_chronological": 38,
+        "event_driven": 38,
+        "simulate": 36,
+        "backtest": 36
+      },
+      "source_sha256": "719dde713a2b4a5a5e2400d19a4d82349a39723b450868f6564700a04e33c6eb",
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "stems": [
+        "ag327-a535-direct-v1",
+        "ag327-a535-rebuilt-v1"
+      ]
+    },
+    "AG330": {
+      "count": 21,
+      "manifest": "f8b4cf763707ec544915f38d995499058d0de3ac91e05cdbee7f04afc26e0cf4",
+      "calls": {
+        "event_driven": 18,
+        "simulate": 18,
+        "backtest": 18
+      },
+      "source_sha256": "eff0f864a701dd82687f27979c7cb8e31c3496db35f823a076971dc126fefd69",
+      "kinds": {
+        "new": 19,
+        "regression": 2
+      },
+      "stems": [
+        "ag330-a535-direct-v1",
+        "ag330-a535-rebuilt-v1"
+      ]
+    },
+    "AG328": {
+      "count": 30,
+      "manifest": "c4941ba88cc553a98a12ca201cf426fd1d292782611663acd7ff406c3952dce7",
+      "calls": {
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30
+      },
+      "source_sha256": "d4a3f65719d577b73b4b600a5090e682c618a5c684a0b9896fc385cad49843b3",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag328-a535-direct-v2",
+        "ag328-a535-rebuilt-v2"
+      ]
+    },
+    "AG329": {
+      "count": 22,
+      "manifest": "e8552b70d01e3f52299ba64f41ab3a7468fc5789cea158967cee7037ee482657",
+      "calls": {
+        "event_driven": 22,
+        "simulate": 22,
+        "backtest": 22
+      },
+      "source_sha256": "fbd859d23aa35de3fa8c694de73ce8b89ea28e7f79bf3ea3eaa3bfe3a94d44f4",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag329-a535-direct-v2",
+        "ag329-a535-rebuilt-v2"
+      ]
+    },
+    "AG333": {
+      "count": 30,
+      "manifest": "c54be8edbff34839c16f74e43975fc85e99ce815736c61e897d1eddc30eac828",
+      "calls": {
+        "event_driven": 26,
+        "simulate": 26,
+        "backtest": 26
+      },
+      "source_sha256": "c53b5573e25556efe88b51b29451966fd2f48b4b957781cf766795fd64697a5a",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag333-a535-direct-v1",
+        "ag333-a535-rebuilt-v1"
+      ]
+    },
+    "AG334": {
+      "count": 22,
+      "manifest": "cbf19d9e8ade4dc85fe04ccce345bc523091d8164e231da7b358ed9962ca406f",
+      "calls": {
+        "event_driven": 23,
+        "simulate": 23,
+        "backtest": 23
+      },
+      "source_sha256": "c3dfdff94014c2df3be6f3af4e79e9455f4528655b70c48506e3547dec0a0105",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag334-a535-direct-v1",
+        "ag334-a535-rebuilt-v1"
+      ]
+    },
+    "AG331": {
+      "count": 22,
+      "manifest": "6bfe12d41a8bc6cf166e4d7dd13fea460e50332916b0a3dcae96e90b6e743b86",
+      "calls": {
+        "event_driven": 18,
+        "simulate": 18,
+        "backtest": 18
+      },
+      "source_sha256": "dfa760b9cbc2d211d469b08fa4df62a6aa06cc5d2c670edd445053bf6342e16a",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag331-a535-direct-v2",
+        "ag331-a535-rebuilt-v2"
+      ]
+    },
+    "AG332": {
+      "count": 22,
+      "manifest": "3b0b434efacb6a677453bc9d39af2e93a84580f7562b3690b6129831fb384757",
+      "calls": {
+        "event_driven": 14,
+        "simulate": 14,
+        "backtest": 14
+      },
+      "source_sha256": "f1dd26cb8265eea900c02811ad8bedd8248750a6978b3ea3e5d4e218043b3a06",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag332-a535-direct-v2",
+        "ag332-a535-rebuilt-v2"
+      ]
+    },
+    "AG335": {
+      "count": 18,
+      "manifest": "bebe48a742998dc2fe434849c514ba127cadddd570042f2cdb3f7daa32d911b5",
+      "calls": {
+        "event_driven": 14,
+        "simulate": 14,
+        "backtest": 14
+      },
+      "source_sha256": "e28bdda511a1be7fc1c81aaa0c7732bb2254827db57a3009625614d09a31f386",
+      "kinds": {
+        "new": 16,
+        "regression": 2
+      },
+      "stems": [
+        "ag335-a535-direct-v2",
+        "ag335-a535-rebuilt-v2"
+      ]
+    }
+  },
+  "groups": {
+    "AG326-330": {
+      "coverage": "e5a39464f83c1aa34ad7f639642b49d2e59e441dc620833d0d61c06d5b8dd4f5",
+      "cleanup": "28ee2ea8f184fe9c3924115c7e5a127ce614dec424bb73ebc10a2b09848f9a8a",
+      "location": "r329"
+    },
+    "AG331-335": {
+      "coverage": "65aa5146ad125a1e825f8397595110bcaea49ae15c342eeef2e35a755cd47183",
+      "cleanup": "ef9e5d12e556fdb2367b43c695216b801d717b47a6579e4ed1434e41a7042c41",
+      "location": "r335"
+    }
+  },
+  "per_role": {
+    "corrected": 112,
+    "wave": 64,
+    "books": 16,
+    "payable": 18,
+    "regress": 3021,
+    "readyA": 89,
+    "readyB": 52,
+    "readyC": 52,
+    "readyD": 62
+  },
+  "artifacts": {
+    "artifacts/fix/quantbt_native-0.4.6-cp312-cp312-linux_x86_64.whl": "67d2705f5ea93626497513ecf1744beca161538ec6e1bb198450fc32e310693d",
+    "artifacts/direct/quantbt_engine-1.4.0-py3-none-any.whl": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+    "artifacts/rebuilt/quantbt_engine-1.4.0-py3-none-any.whl": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+    "artifacts/sdist/quantbt_engine-1.4.0.tar.gz": "a105b887de6aac0081790374587727b46058e457d60738aeeb546d5132b0be4b"
+  },
+  "roles": {
+    "direct": {
+      "total": 3486,
+      "source_members": 899,
+      "wheel": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+      "elf": "36235bfa479db2d5bc090c350564232f1fa7f3eafa9ade44ce14df2558896c74",
+      "junit": {
+        "corrected": "a127fb2f387ae4dd11ce36913544e912071916f2f53f781b3e41f859284307c4",
+        "wave": "10988a2a3919be7ae805744af936757173681c69f72b3cac7625fb303c7c8d75",
+        "books": "53966f6e6ba8e393531b58f00aecf1ab37e4c7e63c8c0934c91c049191023f8d",
+        "payable": "5fb3a6abe641920ed23778b9f283dbb6d9743fe0d81ff3cfcffd76c074d58c20",
+        "regress": "91682900f3f7310c65d658405129f9a7938aaaa610e11cae13a5bea0d44b1007",
+        "readyA": "7bca8600a4dfdfecebe3d323e7cd454aca4b8fd1112eacea3377c2ede1a5e99f",
+        "readyB": "1bfe64a38f834cdf9eb12cf06af2a41f8d1ef527ce29cb8728214641a8323ecf",
+        "readyC": "28513fe2ecd4cb2bf657cc3677f86c4453d07cf43c9e4d7dcf5e80b0b698877d",
+        "readyD": "4d55bb9745c6aea0009b768bbcdae6444a4ba4625acf4ae51193fbe19ef47062"
+      }
+    },
+    "rebuilt": {
+      "total": 3486,
+      "source_members": 899,
+      "wheel": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+      "elf": "36235bfa479db2d5bc090c350564232f1fa7f3eafa9ade44ce14df2558896c74",
+      "junit": {
+        "corrected": "e3fd9ceb4ebfd4e13af18fdc52f381d6ae18a2906eeb987e3eddf8cc17634b7c",
+        "wave": "d9231ac09a7ff62f554127ccef94c8e5dd59836e2a2351c875d8134d88128d0f",
+        "books": "1f9ebf5b91afad6664370c0739ac78f63d8c0d443e766c59e92b718fc6868c7d",
+        "payable": "6838ff24145c9687ff33f6e7f161fb7e6fb4574b9bc4d2b4de834a62ccb21422",
+        "regress": "b3f9a828cd11b90d89113191c86f0da442ed0bdb21677fdd41936d9d951d79c5",
+        "readyA": "667a29672cd84ef873258e34be1f3396efbc3cfee5ee74e9ca8f32b76dd14e49",
+        "readyB": "67d0a75ff8454d8ff8d2d799f92761ebfd5f18c87ceae42906c9a36ccd23faf2",
+        "readyC": "4df00f4313c008e85d34e8c32e0415af4f1c0b4c7d2f382a1fd75be29b2f9e4f",
+        "readyD": "86d47f50f1f3e4a71ed8c7faacb361803f9813e9153fdf3ac6907a2b8bd2cea9"
+      }
+    }
+  },
+  "prior": {
+    "suite": "corrected",
+    "failures": 32,
+    "total": 112,
+    "junit": "b84d671a1aa693f621dd5ae11d8570be329dcd18c97d1cce0067c094287e24c2"
+  },
+  "before": [
+    "far",
+    3,
+    1270,
+    "CLOSE",
+    0,
+    1010
+  ],
+  "after": [
+    "near",
+    1,
+    1090,
+    "PATH",
+    0.1,
+    1009.9
+  ],
+  "rust": {
+    "engine": 1132,
+    "execution": 170,
+    "separate": 12,
+    "clippy": "PASS"
+  },
+  "scope": [
+    "Single-segment crossing order within each symbol. Cross-symbol simultaneous fractions use the modeled clock. No claim of true tick history or exchange parity.",
+    "AG326-001 changes the target leg at bar 3. AG326-002 replaces those 30 IDs with 70 cases including timed cancel and amend. Codex independently checks a zero-capacity interval between waves.",
+    "AG328 fixes the depth clock and changes payment 14 vs 15. It does not independently vary the opportunity timestamp.",
+    "AG330 accepts exact age and +1 ns headroom, stale by 1 ns is a guard."
+  ],
+  "ag326_update": {
+    "first_attempt": {
+      "count": 30,
+      "manifest": "84cdf6180abdf188a2c00ef707075242715631a9bed191d50ca3a367454dd045",
+      "calls": {
+        "event_driven_chronological": 30,
+        "event_driven": 30,
+        "simulate": 30,
+        "backtest": 30
+      },
+      "source_sha256": "02a55c3a2577cff9d9541839dd9ac0cd4d5d2741e903765b3b881d7c672135d3",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag326-a535-direct-v1",
+        "ag326-a535-rebuilt-v1"
+      ]
+    },
+    "current": {
+      "status": "PRELIMINARY",
+      "round": "AG326",
+      "source": "test_ag_r326_owned_stop_gap_recovery_two_wave_rebound_cancel_shift.py",
+      "source_sha256": "55274b82d790120b0035413a4da1d3ba7f1c9fb5bf57324a7ed988be16b28c23",
+      "calls": {
+        "event_driven_chronological": 70,
+        "event_driven": 70,
+        "simulate": 70,
+        "backtest": 70
+      },
+      "count": 70,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "manifest": "4f5830fa90476ba9250a559a1abc4463a54709fb93678490f94060eb364324d5",
+      "entries": 17,
+      "stems": [
+        "ag326-a535-direct-v1",
+        "ag326-a535-rebuilt-v1"
+      ]
+    },
+    "rechecked": {
+      "direct": "9aaee2d283ac5cfb42506da9298ab0dd351533539543c6bdb4b249c2251e288a",
+      "rebuilt": "7ced22f9d4a9357291c76f5691cb2f8f96f0a5732771f436001dde41027460bc"
+    },
+    "overlap": 6,
+    "distinct_across_both_attempts": 3550,
+    "accepted_per_wheel": 3526
+  },
+  "accepted_per_wheel": {
+    "ag": 295,
+    "codex": 210,
+    "regress": 3021,
+    "total": 3526
+  },
+  "evidence_dir": ".maturin/codex-path-order-326",
+  "attempts": {
+    "initial": "24/32 failed on baseline for first passage",
+    "original": "32/112 failed on baseline in expanded matrix",
+    "witness": "4 incorrect V5 tie expectations corrected before comparing funding",
+    "multi": "Incorrect position column labels fixed in books"
+  },
+  "runtime_sources": {
+    "src/quantbt/core/event_chronology.py": "575c494b1ccf24b97fbe350c30cf2e9577ab1a11f8a6f9f4e1eccaa4220c5161",
+    "src/quantbt/backends/native_event_chronological.py": "98334ad5baac8cfc4c0b177c2b0d216c61a81b9a7b8d448bbc1524011a9c931f",
+    "rust/crates/quantbt-engine/src/chronology.rs": "d6399d72264a7722f81e6a9e74b6aa830254358e0436a37755934bf7aa08a2ca",
+    "rust/crates/quantbt-engine/src/session/chronology.rs": "1e86acb697133b547f42a854709e05d5731545eeb8175bacc619a1802929f2d2"
+  }
+}
