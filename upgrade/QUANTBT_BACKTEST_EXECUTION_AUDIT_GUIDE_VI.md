@@ -8513,3 +8513,83 @@ và 2.099 inode. Ngân sách 512 MiB, dự phòng 5 GiB và 100.000 inode.
 Cài lại khi chạy tiếp. Chưa tái hiện lỗi runtime mới trong ma trận đã
 kiểm. OMA và Q121 giữ nợ đổi bậc phí động trong hedge và các tổ hợp
 được đánh dấu riêng trên phiếu. Không suy rộng sang parity paper/live.
+
+### AG276–280 và đối chứng Codex về quyền khớp sau gián đoạn
+
+[Phiếu AG276–285](QUANTBT_AG_ROLLING_R276_R285_VI.md). Dùng runtime
+a535935052fe936a25c5f3919a95e93abe332eeb và tree
+27dcb993f907d6bd9f4946db35a3416c1ebba722. Hai bản cài core 1.4.0
+offline CPython 3.12 dùng native 0.4.6, ELF c5c9d637. Tools 43fbdf6,
+tools_base 4d060b0, AG tại 04e38c7. Q121 giữ khớp lệnh, posting và
+funding. OMA giữ quyền sử dụng độ sâu, clock và maintenance. RI chỉ
+đọc những gì đã đến client.
+
+#### Ba bộ mới của Codex
+
+- [96 ca L2](../tests/q12116/test_queue_reveal_split_print.py).
+  Sau gap, epoch mới mở ở t27 nhưng mức 61 xuất hiện ở t28.
+  Print hai lot đến t29 có clock kinh tế t26 hoặc t27 không thể lấy
+  hai lot đứng trước ở 61. Print t28 lấy được. Kiểm print tiếp theo
+  bốn lot hoặc tách 1 + 3, đảo owner, có hoặc không hủy trước reset.
+  Tính trước từng phần khớp theo thứ tự hàng chờ. Đối soát phí theo
+  từng fill, cash từng ví, lượng giữ, vị thế, PnL và NAV qua restore.
+- [72 ca trailing](../tests/q12116/test_trailing_quote_lifetime_fix.py).
+  Hai phía, nguồn t5, thanh khoản mô phỏng bắt đầu đủ điều kiện ở
+  t7–10. Khi kích hoạt t9, quote từ t7 tuổi tối đa 2 còn hiệu lực,
+  tuổi tối đa 1 đã hết. Fixing ở t9 đi trước khớp cùng mốc nên cả hai
+  ca đều tính funding trên năm lot. Với Long, thoát sớm hai lot ở
+  121 cho NAV 20.054. Lỡ mức này cho NAV 19.998. So từng receipt,
+  posting và entitlement tại sáu điểm khôi phục. [Quy tắc tuổi theo
+  route](../docs/endpoint.md#same-instrument-hedge-accounting).
+- [64 ca BAR1M](../tests/q12116/test_partial_profit_maintenance_retry.py).
+  Sau mua 10 ở 100 và TP khớp 2 ở 108 còn 312 tiền và 8 lot. Ở mark
+  61, FX 2, IOC bán một lot ở 66 còn NAV 6 và MM 8,54. Bán hai lot
+  còn NAV 16 và MM 7,32. Trường hợp đầu cho IOC tiếp theo bán 2 ở 67
+  nếu deficit vẫn còn. Nếu mark lên 62 trước lần kiểm thứ hai ở phút
+  sau, NAV 20 đã vượt MM 8,68. Dữ liệu phút sau không được loại IOC
+  đã thực thi trong phút trước. Kiểm cả hai feedback, số lượng TP bị
+  hủy, thời điểm seal, receipt trễ 20 ns và bốn điểm restore.
+
+#### Đối soát độc lập gói đầu
+
+[Gói AG276–280](../.maturin/codex-expiry-ag285/checked-276-280.json)
+có 81 + 48 + 25 + 61 + 41 ID. AG phân loại 216 mới, 12 đối chứng và
+28 hồi quy. Đã kiểm 194 mục trong năm manifest, test_copy, JUnit,
+workload theo ID và số lần gọi thực. Trên 12 ca AG279 bỏ print trễ,
+bộ quan sát Codex ban đầu không đọc hai biến with_stale và no_stale.
+Đã thu lại riêng hai nhánh trên từng wheel, giữ nguyên 256 ID.
+AG276 kiểm stop-limit GTD trên V4/V5. AG277 tách tuổi quote mô phỏng
+khỏi tuổi depth. AG278 phân biệt thiếu inventory với thiếu depth trong
+limit của FOK. AG279 tính quyền từng ví từ tape. AG280 kiểm mark đổi
+một tick sau TP partial, giữ stress joint margin ở phép kiểm riêng.
+
+#### AMEND và tự kiểm phép so
+
+[96 ca V4/V5](../tests/q12116/test_stop_leaves_or_cancel.py) trên
+Python và Rust, hai phía, lệnh tĩnh và callback. Stop 6 đã khớp 2.
+AMEND 2 giữ hai lot có thể khớp tiếp. Muốn dừng toàn bộ lượng còn
+lại cần CANCEL. Sửa lượng không hợp lệ phải giữ cả giá cũ và ưu tiên
+của bốn lot còn lại. Lệnh cùng giá đo phần thanh khoản được nhường.
+
+Giữ hai lượt direct có 16 lỗi kỳ vọng mỗi lượt. Lượt đầu coi số liền
+dưới 1 là thiếu lot. Lượt sau dùng bước ngay dưới 1 làm đơn vị ULP.
+[Hợp đồng lượng](../docs/ohlcv_execution.md) dùng thang lớn hơn giữa
+lượng yêu cầu và lượng chuẩn hóa. Ở đây ULP tại 1 bằng 2 mũ −52,
+gấp đôi bước ngay dưới 1. Thiếu 1 hoặc 8 ULP được nhận, thiếu 9 ULP
+bị từ chối. Kiểm cả việc đổi giá, số lần kích hoạt, ưu tiên, phí và NAV.
+
+[Tám đối chứng âm](../tests/q12116/test_expiry_readback_mutations.py)
+chỉ sửa bản sao kết quả. Bỏ fill, đổi chủ, đẩy receipt sớm, ghi
+ngược clock trailing, đổi funding, bỏ IOC thứ hai, nhân đôi phí và
+đổi lượng TP còn lại đều phải hỏng ở chính phép so đã định. Giữ lượt
+đầu có hai lỗi truyền ngược thời điểm và tuổi quote của bộ kiểm âm.
+
+[Biên nhận](../.maturin/codex-expiry-ag285/review.json) SHA256
+`7cceb20b11f9d37767aa60360d33803a11f4a4daed15a0621e47a25b16e57835`.
+Mỗi wheel đạt 788/788 ID gồm 256 của AG, 328 mới của Codex và 204
+hồi quy. Tám đối chứng âm đạt riêng trên mỗi vai trò. 899 tệp core
+khớp source. 7.293/7.294 mục lịch sử khớp, giữ ngoại lệ LF của AG79.
+[Cleanup](../.maturin/codex-expiry-ag285/cleanup.json) giữ 91 tệp,
+trống tăng 95.932.416 byte và 1.941 inode. Ngân sách 512 MiB, dự
+phòng 5 GiB và 100.000 inode. Không có lỗi runtime mới được tái hiện
+trong gói này. Phí theo bậc trên hedge và parity venue vẫn chưa đóng.

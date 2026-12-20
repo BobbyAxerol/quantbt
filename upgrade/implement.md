@@ -95282,3 +95282,20 @@ trên spot và hedge vẫn là hai phạm vi riêng. [Cleanup](../.maturin/codex
 đạt, giữ 83 tệp. AG276–285 nghiệm thu riêng. Đã phản hồi AG277 về tuổi
 thanh khoản mô phỏng, AG279 về oracle độc lập và AG280 về TP partial.
 CI và phát hành tiếp tục tạm dừng.
+
+#### Nghiệm thu AG276–280 và phép thử Codex ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R276_R285_VI.md) và [guide, oracle,
+phạm vi và lần lỗi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag276280-và-đối-chứng-codex-về-quyền-khớp-sau-gián-đoạn).
+So tại de1d1d3 với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07
+d05872d và MAC bcf5a33. Giữ bàn giao MAC và thay đổi ngoài nhánh causal.
+Q121 giữ V4/V5, GTD, FOK và posting. OMA giữ queue L2, trailing, quyền
+thanh lý lặp và thời điểm khả dụng. RI đọc tại receipt. Không đổi
+engine, pin a535935, ABI, phiên bản hay chính sách khớp.
+
+[Kiểm installed](../.maturin/codex-expiry-ag285/review.json) đạt 788 ID
+mỗi vai trò gồm 256 AG, 328 mới Codex, 204 hồi quy. Thêm 8 đối chứng âm
+trên bản sao kết quả. [Cleanup](../.maturin/codex-expiry-ag285/cleanup.json)
+đạt. Gói đầu đã phản hồi và xử lý AG277, AG279, AG280. Gói sau còn
+REVIEW về oracle theo grid, hai giá vốn, trả lãi từng phần và ID thật.
+Chưa tính AG281–285 vào nghiệm thu. Không mở CI, push hoặc phát hành.
