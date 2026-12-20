@@ -9112,3 +9112,24 @@ Lệnh tăng 3 gửi t17 tới t19. Tại t19 chỉ có một quote 3 lot.
 8/8 ca mỗi bộ cài a535935 bằng gọi trực tiếp. Bốn ca có cash 300
 còn kiểm cold restore từ t14. Chỉ dùng tỷ lệ khai báo IM 20%
 và MM 5%. Không suy rộng kết quả sang tier venue.
+
+<a id="codex354"></a>
+
+### AG354 · Fixing của phút trước đến sát correction ở phút sau
+
+[Ca kiểm](../tests/q12116/test_bar1m_delayed_fixing_correction.py)
+và [biên nhận hai vai trò](ag_cases/codex-354.json).
+Đặt R bằng C4 + 40 ns, lúc nhận correction. Giữ 10 lot mua tại
+100 và thanh lý 4 tại 82. Ba posting funding lần lượt −2 trên 10,
+−6 trên 6 và −2 điều chỉnh lại 10 lot gốc. Cash cuối bằng
+200 − 4 × 18 − 2 − 6 − 2 = 118. Từng posting giữ ID riêng.
+
+| Nhận fixing đầu | Cut trước lần nhận cuối 1 ns | Ảnh cuối |
+|---|---|---|
+| R − 1 | 6 lot, 126, thấy bill gốc | 6 lot, 118 tại R |
+| R | 0 lot, 200, chưa thấy bill | 6 lot, 118 tại R |
+| R + 1 | 0 lot, 200, chưa thấy bill | 6 lot, 118 tại R + 1 |
+
+Hai feedback đạt đủ ba hàng. Hai hàng lệch 1 ns kiểm thêm
+cold restore và đối chiếu toàn bộ ảnh client với warm.
+Kết quả trên fixture tổng hợp, không chứng nhận thị trường thực.

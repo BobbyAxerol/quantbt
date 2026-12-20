@@ -95711,3 +95711,24 @@ thống giảm 753.664 byte. Q121, RI, OMA và NEXT-07 giữ lineage
 như AG351, sai khác MAC chỉ ở plan. Phiếu AG355 vẫn cần kiểm
 venue riêng. Tám ca này cần chạy lại khi có ELF mới, ngoài danh
 sách 135 ca đã ghim. Chưa mở CI hoặc phát hành.
+
+#### AG354 · Fixing chậm qua hai phút và correction
+
+[Phiếu nguồn](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi),
+[phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350)
+và [quy tắc receipt](../docs/ohlcv_execution.md#bar1m-funding-corrections-and-episode-custody).
+OMA kiểm 4 lot thanh lý, Q121 đối chiếu bút toán hai phút và
+correction, RI kiểm cutoff và ảnh giữ lại khi khôi phục. Chỉ
+dịch receipt của fixing thứ nhất quanh receipt correction, giữ
+nguyên seal. Kiểm với hai feedback trên cài đặt a535935 đã giữ.
+Dự phòng 5 GiB và 100.000 inode, thêm tối đa 32 MiB vào
+codex-fixing-354. Chẩn đoán nhỏ giới hạn một CPU, 10 giây CPU
+và 768 MiB, không cài, build, JIT hoặc chạy suite.
+
+[AG354 độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex354)
+đạt 6/6 trên mỗi vai trò a535935 bằng gọi hàm trực tiếp. Bốn ca
+cold restore, không ghi trùng, không lộ bill trước cut. Hash khớp,
+giữ 9.936 byte trước biên nhận, không xóa. Dung lượng trống toàn
+hệ thống giảm 2.592.768 byte. Giữ nguyên lineage Q121, RI, OMA,
+NEXT-07 và phần plan riêng của MAC. Không thay runtime. Cần kiểm
+lại trên ELF mới và nhận bằng chứng độc lập của AG.
