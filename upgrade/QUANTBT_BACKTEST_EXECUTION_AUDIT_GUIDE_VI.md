@@ -8954,3 +8954,28 @@ Không cộng lại hai lần cài, lượt lỗi hay bản đã thay thế.
   trùng ID, bỏ sót tiền nhận khi vay, giả định sai về thứ tự phân
   bổ và revision có hiệu lực sau khi đã khớp hết. Không tính các
   lỗi fixture vào lỗi engine. Xác minh hash và workload từng lượt.
+
+<a id="ag346-reconciliation"></a>
+
+### AG346–349 · Đối chiếu kinh tế trên kết quả đã lưu
+
+Nguồn a535935, attempt-001. [Bộ đọc độc lập](ag_cases/reconcile_346_349.py)
+kiểm hash, ID JUnit, hai vai trò, ma trận tham số và dữ kiện thực
+`got` trong gói đã nhận. [Biên nhận](ag_cases/reconciliation-346-349.json)
+giữ 120 ID, trong đó 96 ID mới loại ENGINE được kiểm số học qua
+40 nhóm đối chiếu. 24 ID còn lại chỉ kiểm tính toàn vẹn gói.
+Không nạp lại QuantBT trong phép kiểm này.
+
+| Vòng | Dữ kiện kiểm độc lập trên 24 quan sát mỗi vòng | Đối chứng sai bị bắt |
+|---|---|---|
+| AG346 | Entry 5, TP 2, phần dư 3. So mức sửa với book và clock. | Cộng 1/256 vào phí |
+| AG347 | Parent 11 hoặc 12, TP 4. TP cộng stop bằng lượng vào, NAV sau phí một đơn vị mỗi fill. | Bớt một lot stop |
+| AG348 | Cực trị 114 đã đóng vị thế cũ tại 109 trước lúc mở lại. Mốc 110 mới đảo qua zero, có đối xứng short. | Đổi số dư trước lúc đảo |
+| AG349 | Chia lượng thoát theo từng chủ. Stop của alpha đi trước TP của beta sau gap. | Gán nhầm chủ fill sau gap |
+
+Dựng lại dòng tiền bằng phân số từ 72 chuỗi fill, phí bằng 1/256
+giá trị tuyệt đối. AG346 và AG349 chỉ lưu độ lớn, dấu theo vai trò
+vào và thoát của fixture. AG347 chỉ có tổng hợp, cùng một độ trễ cho
+các report. Chưa kiểm được đảo thứ tự ACK độc lập. AG348 cần thêm
+cực trị vẫn giữ vị thế qua reversal và biến thể không gap. Giữ riêng
+lần 002 đang chuẩn bị. Không dùng kết quả này để cấp PASS cho ELF mới.

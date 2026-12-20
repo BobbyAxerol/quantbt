@@ -15,7 +15,7 @@ def require(condition, label):
         raise ValueError(f"AG evidence mismatch: {label}")
 
 
-def check_role(directory, source, number, role, version, pin):
+def check_role(directory, source, number, role, version, pin, source_digest):
     stem = f"ag{number}-a535-{role}-v{version}"
     files = {}
 
@@ -29,7 +29,7 @@ def check_role(directory, source, number, role, version, pin):
     origin = json.loads(read(f"runtime_origins-{stem}.json"))
     trace = json.loads(read(f"call_trace-{stem}.json"))
     digest = sha256(read(f"test_copy/{stem}__{source.name}")).hexdigest()
-    require(digest == sha256(source.read_bytes()).hexdigest(), "current source")
+    require(digest == source_digest, "current source or archived copy")
     for record in (exit_record, origin, trace):
         require((record["stem"], record["role"]) == (stem, role), "stem/role")
     for record in (origin, trace, exit_record):
@@ -79,11 +79,18 @@ def check_role(directory, source, number, role, version, pin):
     return files, (digest, trace["counts"], {r["test_id"]: r for r in rows})
 
 
-def check(root, number, *, attempt=1):
+def check(root, number, *, attempt=1, historical=None):
+    """By default, bind to the live test. Historical reads require both intake hashes."""
     require(type(attempt) is int and attempt > 0, "attempt")
     root = root.resolve()
     directory = root / f".maturin/ag-audit/r{number}/attempt-{attempt:03d}"
     (source,) = (root / "tests/q12116").glob(f"test_ag_r{number}_*.py")
+    manifest = (directory / "sha256sums.txt").read_bytes()
+    if historical is None:
+        source_digest = sha256(source.read_bytes()).hexdigest()
+    else:
+        expected_manifest, source_digest = historical
+        require(sha256(manifest).hexdigest() == expected_manifest, "historical manifest")
     pin = json.loads(PIN.read_bytes())["pin"]
     header = (directory / "origin.json").read_bytes()
     summary = (directory / "trace.json").read_bytes()
@@ -110,7 +117,7 @@ def check(root, number, *, attempt=1):
         stem = origin[f"{role}_stem"]
         require(trace[role]["stem"] == stem, "summary stem")
         files, data = check_role(
-            directory, source, number, role, int(stem.rsplit("-v", 1)[1]), pin
+            directory, source, number, role, int(stem.rsplit("-v", 1)[1]), pin, source_digest
         )
         digest, counts, work = data
         require(
@@ -128,9 +135,10 @@ def check(root, number, *, attempt=1):
             require(trace[role][kind + "_cases"] == count, "summary kinds")
         results.append(data)
         digests.update(files)
+    if historical is None:
+        require(sha256(source.read_bytes()).hexdigest() == source_digest, "source changed during review")
     a, b = results
     require(a == b, "direct/rebuilt source, trace or workload")
-    manifest = (directory / "sha256sums.txt").read_bytes()
     sealed = {}
     for entry in manifest.decode().splitlines():
         expected, name = entry.split(maxsplit=1)
@@ -142,7 +150,7 @@ def check(root, number, *, attempt=1):
         require(expected == sealed[name], "seal digest")
     require(digests.items() <= sealed.items(), "unsealed inputs")
     return dict(
-        status="PRELIMINARY",
+        status="PRELIMINARY" if historical is None else "HISTORICAL_ONLY",
         round=f"AG{number}",
         source=source.name,
         source_sha256=a[0],

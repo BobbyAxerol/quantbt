@@ -1,0 +1,58 @@
+{
+  "AG346": {
+    "status": "HISTORICAL_ONLY",
+    "ids": 30,
+    "reconciled": 24,
+    "negative_controls": 24,
+    "compared_groups": 12,
+    "source_sha256": "79231115e9155270d47d6d586bb1717e25ffae389c8618a9568bd5836e3fb22b",
+    "manifest": "4a38453b05d1650a042752ae05cf51cc21415172e591e915751cb1acf08f06a8",
+    "workload": "8323ad657843b6cb53f8e65fe6842d2b4a99518c83f955cb3c4e038ce3363baa",
+    "stems": [
+      "ag346-a535-direct-v2",
+      "ag346-a535-rebuilt-v2"
+    ]
+  },
+  "AG347": {
+    "status": "HISTORICAL_ONLY",
+    "ids": 30,
+    "reconciled": 24,
+    "negative_controls": 24,
+    "compared_groups": 12,
+    "source_sha256": "89ee1ad3f6d9abd53bf18775194a2c7d03e42c4a5fd994cd45cbf96a5b3490e7",
+    "manifest": "7b6c59b0d2215c0f36158770a3dcd462fb8d2829838e51cb3e29673fd87b7876",
+    "workload": "107ee1ef90a003b6d378d7ae9562c6b69eb2b36515f0bb16eee6d7ce24258e4b",
+    "stems": [
+      "ag347-a535-direct-v2",
+      "ag347-a535-rebuilt-v2"
+    ]
+  },
+  "AG348": {
+    "status": "HISTORICAL_ONLY",
+    "ids": 30,
+    "reconciled": 24,
+    "negative_controls": 24,
+    "compared_groups": 4,
+    "source_sha256": "0f37718b904503a9e9916c801b33cd6c29acd8ce28f8a604fe442c08eb81f0ab",
+    "manifest": "a4788400d0b69a2486f68cd93b489c6a9f61134ef8a4ea65f14b377bd0f78058",
+    "workload": "f1350d01a9ad9830948d9d2dca7dad309d97779cc92a1c48c2b27482dcd861c3",
+    "stems": [
+      "ag348-a535-direct-v2",
+      "ag348-a535-rebuilt-v2"
+    ]
+  },
+  "AG349": {
+    "status": "HISTORICAL_ONLY",
+    "ids": 30,
+    "reconciled": 24,
+    "negative_controls": 24,
+    "compared_groups": 12,
+    "source_sha256": "5c441dd3a430e352508ddb328a9dd9e4c034cf524899ee440418ee96df8e05a5",
+    "manifest": "3700566226656534dd4977540266021c1df4e8bbfe192f7908720c54355e212a",
+    "workload": "f3ad7c208ce806b0f054d00fb2832b4791575d03f2baa63f936ed2163e8df6a1",
+    "stems": [
+      "ag349-a535-direct-v1",
+      "ag349-a535-rebuilt-v1"
+    ]
+  }
+}

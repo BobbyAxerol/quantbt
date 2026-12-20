@@ -168,3 +168,17 @@ lượng thoát cùng thứ tự vào. AG343 tính ví tương đối theo chi p
 mỗi lần quét. AG345 có hai fixture tách biệt cho revision và epoch.
 Xem [đối chứng giữ nguyên đầu vào khác](../../tests/q12116/test_isolated_trailing_and_depth.py).
 Archive giữ AST thực thi, sửa mô tả và chú thích theo fixture đã nhận.
+
+## AG346–349 · Phép đối chiếu trước khi chạy lại
+
+[Đối chiếu số học](reconciliation-346-349.json) trên attempt-001.
+Từ gốc worktree, dùng các intake đã lưu cùng gói gốc của AG.
+
+```bash
+python3 -IB upgrade/ag_cases/reconcile_346_349.py ../ag-audit-79-85 .maturin/codex-intermarket-336
+```
+
+Bộ đọc mặc định vẫn yêu cầu đúng mã đang có ở worktree AG. Khi đọc
+lịch sử, cung cấp cả SHA-256 manifest lẫn SHA-256 test từ lần nhận
+ban đầu. Kết quả chỉ có trạng thái HISTORICAL_ONLY. AG347 và AG348
+đã thay đổi kể từ lần chạy này. Xem [giới hạn của từng oracle](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation).

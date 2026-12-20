@@ -95542,3 +95542,27 @@ Python sau sửa 128/128, Rust tách bộ so sánh 2/2. Hai core wheel
 trùng byte. Native mới, workspace, Clippy và roster hai bản cài còn
 chờ slot primus-build. Chưa xác nhận parity backend hoặc đóng phase.
 Giữ scratch đang dùng theo inventory và dọn sau khi có kết quả.
+
+#### AG346–349 · kiểm tra biên nhận trước khi chạy lại
+
+[Phiếu công việc](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation).
+Đọc biên nhận đã khóa của AG trên a535935 để kiểm sổ trong khi hai
+job của 6abcc89 chờ cấp tài nguyên. Không nạp engine. Q121 kiểm bảo
+toàn lot và tiền, OMA kiểm theo owner và nhánh bảo vệ, RI kiểm
+giới hạn thông tin công bố. Đầu ra cần phân biệt đối chiếu số học
+và chạy lại trên đúng binary. Khu codex-reconcile-346 tối đa 8 MiB,
+dự phòng 5 GiB và 100.000 inode, không tạo môi trường hoặc cache.
+
+Kết quả HISTORICAL_ONLY trên attempt-001. [96/96 hàng ENGINE](ag_cases/reconciliation-346-349.json)
+đạt kiểm số học, 40 nhóm khớp nhau, bắt 96/96 sai lệch cố ý. Đã
+thử tám digest sai, đều bị chặn. Kiểm nguồn hiện tại từ chối hai
+bản 347–348 đang sửa. Q121 còn cần thứ tự ACK thực tế ở AG347.
+OMA cần đối chứng ngoài gap ở AG348. RI giữ riêng các thế hệ.
+Giữ 10.702 byte trước receipt, không xóa gì, dung lượng trống toàn
+máy giảm 5.894.144 byte. Xem .maturin/codex-reconcile-346/cleanup.json.
+
+Với 6abcc89, hai job local đã xếp hàng. Sau khi đủ bằng chứng Rust
+và hash khớp, .maturin/codex-intermarket-336/follow-local.sh nối
+hai vai trò theo RESUME.md. Phải xem review.json và cleanup trước
+khi chốt. Chưa cấp PASS installed hay mở CI.
