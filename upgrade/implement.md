@@ -95208,3 +95208,21 @@ giữ matching và ledger, portfolio giữ quyền vốn, RI giữ cutoff đọc
 Exit theo phiếu gồm ca âm, oracle từng trạng thái, hai wheel cùng ELF,
 manifest, cleanup và Codex chạy lại độc lập. Ghi riêng phần thiếu và
 guard. Chưa tính vào kết quả AG256–265. Giữ CI và phát hành tạm dừng.
+
+#### Nghiệm thu local AG256–265 ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R256_R265_VI.md) và
+[guide nghiệm thu, owner và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag256265-và-đối-chứng-codex),
+[biên nhận](../.maturin/codex-frontier-ag265/review.json) đạt 1.185
+ID mỗi wheel trên a535935. Gồm 197 AG chạy lại, 384 Codex mới và 604
+hồi quy Codex. Cả 324 mục trong 10 manifest mới đã kiểm, giữ ngoại lệ
+LF của AG79. [Cleanup](../.maturin/codex-frontier-ag265/cleanup.json)
+đã xác minh artifact, hash và nguồn. Không tái hiện lỗi runtime mới.
+
+Kiểm lại mốc 3656e43 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Thay đổi gồm test và tài liệu nhánh
+causal. Q121 và OMA phân biệt ưu tiên stop V4/V5 với fill-OCO BAR1M,
+ví phí và payment. Portfolio kiểm snapshot cũ trước owner lock.
+RI kiểm liên kết cha sau đọc archive. Còn thiếu hai bracket độc lập
+trên BAR1M và cuộc đua cancel GTC với refund đồng thời. Không gộp
+với AG266–275. Giữ CI, push và release tạm dừng.

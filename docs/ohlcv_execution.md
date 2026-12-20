@@ -827,6 +827,30 @@ path. Any new stop child needs a later eligible price visit and unused
 minute capacity. A single touch cannot fill both the original stop and
 its new child. [Worked gap example](upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
 
+### BAR1M when the next Open crosses both resting exits
+
+In the cash-spot fill-OCO profile, a TP can already own lots when the
+stop-limit triggers. Take the [one-tick OHLC example](../tests/q12116/test_gap_rebound_child_priority.py).
+The first minute has prices 95/107/92/96 and capacity 11. The parent
+buys ten at 95. A four-lot TP sells one at 106. The dip to 92 arms
+the stop for six lots after the minute has used all its capacity.
+
+With ten lots of capacity at the next Open of 112, the earlier TP sells
+its remaining three. That fill cancels the six-lot stop child. The
+replacement must wait for another eligible price visit. At zero fees
+and a separate base valuation of 100, the two paths give these results.
+
+| Second minute O/H/L/C | Further execution | Cash | Base lots | NAV from 20,000 |
+|---|---|---:|---:|---:|
+| 112/112/112/112 | None | 19,492 | 6 | 20,092 |
+| 112/113/112/112 | Sell six at 113 | 20,170 | 0 | 20,170 |
+
+Keep order IDs when comparing paths. An existing stop can fill at the
+Open if the first minute already completed the TP quota. The
+[V4/V5 owned market stop](../tests/q12116/test_owned_tp_then_stop_rebound.py)
+has its own trigger and priority rules. Identify the protection profile
+before using either example as an oracle.
+
 ### BAR1M after the parent fills again
 
 For the cash-spot `ActualFillBracket` with `anchor="activation_vwap"`,

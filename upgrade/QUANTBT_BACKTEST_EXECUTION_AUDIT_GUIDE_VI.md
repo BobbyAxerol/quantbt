@@ -8323,3 +8323,91 @@ trước giữ nguyên digest. Không nâng ngoại lệ cũ thành PASS.
 và sau, giữ 153 tệp, dọn đúng hai bản cài và scratch riêng đã hết dùng.
 Tăng trống quan sát 97.529.856 byte và 2.091 inode. Ngân sách tăng
 512 MiB, giữ 5 GiB và 100.000 inode. Cần cài lại khi tái kiểm.
+
+### Nghiệm thu AG256–265 và đối chứng Codex
+
+[Phiếu và phạm vi](QUANTBT_AG_ROLLING_R256_R265_VI.md). Hai bản cài
+CPython 3.12 offline từ wheel trực tiếp và wheel dựng từ sdist dùng
+chung native 0.4.6, ELF c5c9d637. Core 1.4.0 tại a535935, tree
+27dcb993f907d6bd9f4946db35a3416c1ebba722. Tools 43fbdf6 trên
+4d060b0. Đối chiếu nguồn AG tại 04e38c7 với bản sao từng lượt,
+manifest, import origin, JUnit, workload và số lần gọi thực.
+Không cộng đôi ID giữa hai bản cài. Các biến thể có thể cùng kiểm
+một giả thuyết kinh tế.
+
+#### Các phép kiểm độc lập
+
+- Q121 và OMA. [96 ca V4/V5](../tests/q12116/test_owned_tp_then_stop_rebound.py)
+  dùng hai backend, hai phía và OHLC/OLHC. Stop thị trường đã kích
+  hoạt dù hết volume tiếp tục giữ ưu tiên khi giá quay lại qua TP.
+  FOK của alpha khác chỉ được phần còn lại. Kiểm từng fill, owner,
+  phí, vị thế và equity trên từng bar.
+- Q121 và OMA. [72 ca BAR1M](../tests/q12116/test_gap_rebound_child_priority.py)
+  với một bracket kiểm cả hai feedback qua cold restore tại C3+19.
+  Nếu TP đã giữ 4 lot và bán 1, lần chạm 112 có thể bán 3. Với fill-OCO,
+  stop mới phải đợi lần giá tiếp theo. [Ví dụ và NAV](../docs/ohlcv_execution.md#bar1m-when-the-next-open-crosses-both-resting-exits).
+  Hai chủ lệnh trong AG257 thuộc V4/V5. Phần BAR1M của AG257 kiểm
+  warm và cold riêng. Không suy ra quyền hủy chéo hai bracket trên BAR1M.
+- Q121. [64 ca đổi phí](../tests/q12116/test_transient_fee_queue_priority.py)
+  ở budget 200–203. Phí 3 xuống 1 rồi về 3 làm lệnh mất ưu tiên khi
+  lượng có thể mua tạm tăng. Tại 201–202, nếu đã biết giá phí thấp
+  trước t8, peer 11 khớp trước 10. Nếu biết muộn, thứ tự vẫn là 10 rồi 11.
+  AG256 kiểm REPLACE sau partial, AG258 tách partial maker QuantBT
+  với đối chứng thật qua Nautilus BacktestEngine và hai ca hồi quy AG240.
+  AG259 kiểm epoch mới trong lúc chase sửa giá. AG260 kiểm fee clock
+  và giảm lượng, gồm một guard đổi đơn vị demand.
+- Q121. [24 ca sửa bill](../tests/q12116/test_revised_bill_fee_hold.py)
+  dùng cả depth và quote, đảo thứ tự hai phí. Ví thứ ba giữ 21 đơn vị
+  sau fill. Correction nhả 1 hoặc 3. Chi quá đúng một đơn vị bị từ chối
+  ở 503. So từng trang tài khoản với prefix, không ghi phí hoặc
+  posting dở dang. Trang funding của phiên INCOMPLETE từ chối đọc.
+  Giữ log đầu khi test cố đọc trang này và log chẩn đoán từng trang.
+- Portfolio. [72 ca cấp vốn](../tests/q12116/test_capital_frontier_replay.py)
+  cạnh tranh chuyển 30 và thu hồi 10, hạn mức khả dụng 29–35. Đảo
+  input, thứ tự owner, debit ngoài, ID quanh 2^53 và retry qua
+  checkpoint. Kiểm quyền giảm, ngân quỹ và residual. Đây là kiểm
+  CapitalController. Có 8 ca trộn receipt đã xử lý với ý định mới.
+  Khi dùng lại snapshot cũ, chỉ retry thuần được trả nguyên quyết định.
+  Batch có ý định mới bị bác trước khi xét khóa, checkpoint bất biến.
+  Lượt native trong AG263 chạy riêng.
+- Q121. [48 ca bán hai lần](../tests/q12116/test_post_expiry_split_conversion.py)
+  tách lần bán t24 với lần bán đúng payment t25. Sau sửa, cặp
+  cash và nghĩa vụ là 90 phải trả 3 hoặc 87 phải thu 3. Hai lần
+  được bán tổng cộng 87 hoặc 90. Kiểm hai phí, số dư và thứ tự
+  thanh toán trước bán. Nếu vượt một đơn vị, phần đã trả vẫn còn
+  nguyên. Giữ hai log probe cùng lỗi đọc trường count tùy loại
+  nghiệp vụ, sau đó đối chiếu đúng loại ở t21, t22, t24 và t25.
+- Q121 và RI. [8 ca archive](../tests/q12116/test_expiry_release_archive_links.py)
+  kiểm trực tiếp liên kết giải tỏa và sửa quyết toán với cùng
+  PositionSettlement. Đổi riêng causation_id hoặc settlement_operation_id
+  sang ID thanh toán thật sau đọc. Bộ so chỉ ra ID và trường sai,
+  kể cả khi toàn bộ số tiền giữ nguyên. Kiểm riêng bộ đọc bác hash
+  manifest sai. Không gán khả năng phát hiện sai nghiệp vụ cho codec.
+
+#### Kết quả và phần chưa chứng nhận
+
+- AG256–260 có 159 ID. AG261–265 có 38 ID. Cả hai gói dùng 10 tệp
+  nguồn đã đối chiếu với test_copy và 324 mục hash mới. Lần cuối
+  AG263 v3 kiểm snapshot cũ rồi snapshot hiện hành, AG264 v2 phân
+  biệt đã nhận 8 hay 5 ở t19. AG265 v2 kiểm đổi causation_id của
+  hai fill đóng cùng giá và correlation_id của hai bill cùng tiền
+  khi NAV vẫn là 1.024. Giữ riêng các log trước đó và bản sao chẩn
+  đoán. AG262 kiểm NAV chưa khả dụng lúc FX mất hiệu lực và số dư
+  ví bằng 27. Kiểm lại lịch sử 227 manifest với 6.739 mục. Giữ
+  ngoại lệ AG79 thêm LF cuối file đã biết.
+- Gói kỹ thuật cục bộ chỉ tính ID đạt trên cả hai bản cài. AG261
+  đổi thứ tự phần hoàn và thu phí trong correction. Còn thiếu lệnh
+  cancel GTC độc lập tranh với refund cùng mốc. AG264 nhận thanh toán
+  đầu trước correction. Chưa chứng nhận mọi hoán vị payment.
+  Hai chủ bracket BAR1M, parity sàn, sáu sai khác FOK cũ và tự khớp
+  paper/live giữ điều kiện riêng. Không đổi engine, pin hay quyền CI.
+
+[Biên nhận](../.maturin/codex-frontier-ag265/review.json) có SHA256
+`b800fec8963e5a097fa5f4fc8b91da87298c0f9ce1b1e1df7fb13ba738276fef`.
+Mỗi vai trò đạt 1.185 ID gồm 197 AG, 384 Codex mới và 604 hồi quy
+Codex. Không cộng lượt thử trước seal hoặc 64 ca controller chạy
+lại. Hai ca AG240 được giữ trong nhóm AG. Kiểm 899 tệp core mỗi vai
+trò khớp source. [Cleanup](../.maturin/codex-frontier-ag265/cleanup.json)
+giữ 122 tệp cùng mọi artifact gốc, kiểm hash trước và sau dọn hai
+target riêng. Dung lượng trống tăng 94.949.376 byte và 1.984 inode.
+Ngân sách 512 MiB, giữ trống 5 GiB và 100.000 inode. Cài mới khi chạy lại.
