@@ -9133,3 +9133,27 @@ và [biên nhận hai vai trò](ag_cases/codex-354.json).
 Hai feedback đạt đủ ba hàng. Hai hàng lệch 1 ns kiểm thêm
 cold restore và đối chiếu toàn bộ ảnh client với warm.
 Kết quả trên fixture tổng hợp, không chứng nhận thị trường thực.
+
+<a id="codex353"></a>
+
+### AG353 · Giá đổi tiền đã khớp và quan sát FX khi đáo hạn
+
+[Ca kiểm](../tests/q12116/test_expiry_fx_conversion_vs_observation.py)
+và [biên nhận](ag_cases/codex-353.json). Di chuyển từng biến riêng.
+Mỗi tài khoản bắt đầu với 1.000 đơn vị báo cáo và 100 đơn vị
+thanh toán trị giá 200. Sau đáo hạn, phía long đổi 100 + 20 − 8
+đơn vị tại t23, phía short đổi 100 − 5 tại t27. Mỗi bên trả 1 phí
+quy đổi. Kiểm cả sáu bút toán đổi tiền, tiền trong bốn ví và
+thời điểm PnL hoàn tất t29, t33.
+
+| Biến thay đổi | PnL alpha | PnL beta | Tổng |
+|---|---:|---:|---:|
+| Giá khớp 50 từ 3 lên 4, isolated | 247 | −106 | 141 |
+| Giá khớp 51 từ 1 lên 4, cross | 135 | 179 | 314 |
+| Quan sát 1004 hoặc 1006 đổi thành 4 | 135 | −106 | 29 |
+| Thêm quan sát 1007 giá 9 tại t28, revision 5 | 135 | −106 | 29 |
+
+Lần chẩn đoán kèm restore dừng trước khi ghi JSON. Giữ nguyên
+lượt này, tách hai test reconnect ở t25 để kiểm bằng primus-build.
+Năm ca chạy trực tiếp trên mỗi bản cài a535935 đạt. Không áp kết
+quả này cho hợp đồng tự khớp hoặc cho giá trị các ví chưa đổi hết.

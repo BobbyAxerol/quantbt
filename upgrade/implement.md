@@ -95732,3 +95732,26 @@ giữ 9.936 byte trước biên nhận, không xóa. Dung lượng trống toàn
 hệ thống giảm 2.592.768 byte. Giữ nguyên lineage Q121, RI, OMA,
 NEXT-07 và phần plan riêng của MAC. Không thay runtime. Cần kiểm
 lại trên ELF mới và nhận bằng chứng độc lập của AG.
+
+#### AG353 · Tách tỷ giá tham chiếu và giá khớp khi đổi tiền
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [đối chiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Q121 giữ posting của 50, 51, OMA giữ cross và isolated, RI kiểm
+PnL khi nhận đủ. Thay riêng giá khớp của từng chủ hoặc quan sát FX
+mà không dời các sự kiện khác. Kiểm PnL, hai ví và cold restore.
+Dùng hai bộ cài sẵn offline a535935. Ghi codex-conversion-353,
+32 MiB, dư 5 GiB và 100.000 inode, một CPU, giới hạn 10 giây CPU
+và 768 MiB mỗi chẩn đoán nhỏ. Không chạy suite hay dựng artifact.
+
+[AG353 độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex353)
+đạt 5/5 ca đổi giá trên mỗi bản cài a535935. Lượt có restore chưa
+đủ biên nhận. Giữ hai ca reconnect cho lượt cài mới. Đã kiểm hash
+và giữ 15.724 byte trước biên nhận, không xóa, dung lượng trống
+hệ thống giảm 3.059.712 byte. Không đổi runtime, giữ lineage và
+phân công như AG354. Tổng 156 ID gồm 128 đã đối chiếu trên hai
+bản cài cũ, 26 AG351 và 2 AG353 chưa chốt. Không cộng lượt chạy
+của AG. Chờ native mới cho 135 ca AG351–352 đã xếp và 21 ca
+AG353–355 bổ sung trên cùng bộ cài. Dự phòng như nhóm trước,
+giới hạn 256 MiB cho log, XML và cache riêng tại
+.maturin/rolling-353-355. Giữ log và hash, chỉ rà cache riêng.
