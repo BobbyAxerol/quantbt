@@ -95160,3 +95160,21 @@ từng gói cần oracle, đối chứng âm, JUnit hai vai trò, workload, trac
 manifest và cleanup trên cùng pin. Codex chạy lại, xử lý lỗi tái hiện
 và ghi kết luận theo route. Chưa nghiệm thu các vòng mới. Chỉ thêm
 phiếu và plan, không CI, push hoặc phát hành.
+
+#### Giao nối tiếp AG256–265 ngày 20-12-2026
+
+Theo yêu cầu giao cuốn chiếu của Bobby, [phiếu AG256–265](QUANTBT_AG_ROLLING_R256_R265_VI.md)
+chỉ kích hoạt sau khi AG đóng bằng chứng AG236–255 và thấy ASSIGNED.
+Codex vẫn kiểm gói trước song song. Pin runtime a535935, tools ở 43fbdf6
+với tools_base 4d060b0, AG ở 04e38c7. Giữ nguyên Q121 95d4679, RI
+3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao nhau tại
+plan và các hợp đồng lệnh, hold, thanh toán, phân bổ và receipt.
+Không thay pin hay ghi nhánh khác.
+
+AG256–260 do Q121 và OMA đối chiếu OCO, stop thiếu depth, FOK,
+chase và đổi phí trên cùng tape. AG261–265 do Q121, portfolio và RI
+đối chiếu ví phí, invalidation FX, quyền dùng lại tiền, expiry và
+liên kết trong archive. Exit cần run độc lập trên hai wheel, xác định
+route và clock, đối chứng âm, kiểm bản sao nguồn, từng ID và cleanup
+như phiếu. Chưa tính kết quả của các vòng này vào AG236–255. Giữ
+CI, push và release tạm dừng.
