@@ -9090,3 +9090,25 @@ Nếu thiếu quote tiếp hoặc mark đã hồi lên 95 thì giữ 10 và 298.
 Khi đã thực thi nhưng chưa nhận receipt, caller còn thấy 10 và
 298. Sau restore phải trùng từng fact, report và trạng thái caller.
 Chưa nghiệm thu 26 tổ hợp còn lại hoặc ELF mới.
+
+<a id="codex355"></a>
+
+### AG355 · Giải phóng IM sau partial fill và funding
+
+[Ca mới](../tests/q12116/test_cancel_funded_margin_boundary.py)
+và [biên nhận](ag_cases/codex-355.json). Kiểm riêng mô hình gross.
+Vốn đầu 310 long hoặc 290 short, 10 lot, lệnh tăng 4 khớp 2 tại
+t10. Fixing t9 tính trên 10 lot, t11 tính trên 12. Payment t13
+cho tiền 300, hoặc 298 long và 302 short. Client nhận ở t21.
+Lệnh tăng 3 gửi t17 tới t19. Tại t19 chỉ có một quote 3 lot.
+
+- Hủy gửi t16 hiệu lực t18. Cần 15 × 20 = 300. 298 bị từ chối,
+  300 và 302 đủ cho lệnh mới.
+- Hủy gửi t18 hiệu lực t20. Cần 17 × 20 = 340 ở t19. Lệnh mới
+  bị chặn nhưng lệnh cũ còn quyền khớp 2. Không tái dùng quote.
+  Phép kiểm đầu đã sai khi bỏ qua độ trễ hủy 2 ns. Giữ log lỗi,
+  kiểm lại từng report và cộng 3 ns để đối chiếu thời điểm nhận.
+
+8/8 ca mỗi bộ cài a535935 bằng gọi trực tiếp. Bốn ca có cash 300
+còn kiểm cold restore từ t14. Chỉ dùng tỷ lệ khai báo IM 20%
+và MM 5%. Không suy rộng kết quả sang tier venue.

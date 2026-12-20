@@ -95691,3 +95691,23 @@ Chờ job đóng gói đạt, dùng lại môi trường đang giữ, một work
 qua primus-build, tối đa 256 MiB tăng, dư 5 GiB và 100.000 inode.
 Giữ log, script, hash và XML tại .maturin/rolling-351-352.
 Chỉ kiểm kê cache riêng sau khi chạy. CI và phát hành tiếp tục dừng.
+
+#### AG355 · Thời điểm trả IM sau funding
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex355).
+Q121 kiểm cash và entitlement, OMA kiểm admission theo gross, RI
+phân biệt receipt với payment. Đổi riêng mốc hủy dư qua lệnh cạnh
+tranh t17, fixing hai phía fill, long và short, đối chiếu warm/cold.
+Giữ ngân sách 32 MiB, dư 5 GiB và 100.000 inode, một CPU tối đa
+10 giây CPU và 768 MiB mỗi chẩn đoán nhỏ trên bản cài sẵn. Không
+dựng lại. Ghi tại codex-funding-355. Không thay bản giao của AG.
+
+Đạt 8/8 ca trên mỗi vai trò a535935, gồm bốn đối chiếu khôi phục
+ở ngưỡng. Đã sửa lỗi kỳ vọng của test về độ trễ lệnh hủy, giữ
+log lỗi và kiểm lại hash. Chưa thấy lỗi runtime trên tám ca này.
+Giữ 19.905 byte trước biên nhận, không xóa, dung lượng trống hệ
+thống giảm 753.664 byte. Q121, RI, OMA và NEXT-07 giữ lineage
+như AG351, sai khác MAC chỉ ở plan. Phiếu AG355 vẫn cần kiểm
+venue riêng. Tám ca này cần chạy lại khi có ELF mới, ngoài danh
+sách 135 ca đã ghim. Chưa mở CI hoặc phát hành.
