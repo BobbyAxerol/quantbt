@@ -95085,3 +95085,19 @@ wheel cùng ELF c5c9d637. Mỗi vòng có ít nhất ba giả thuyết, đối c
 trace và cleanup theo phiếu. Chưa nghiệm thu dynamic universe với GTC.
 Owner portfolio giữ phần quyền giao dịch, RI giữ membership báo cáo,
 Q121 và OMA giữ execution cùng sổ tiền. Không CI, push hoặc phát hành.
+
+#### Nghiệm thu AG196–215 ngày 20-12-2026
+
+Codex nhận [bốn gói AG](QUANTBT_AG_ROLLING_R196_R215_VI.md) trên
+a535935, tools 2e83af1. [Ma trận nghiệm thu và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag196215-và-đối-chứng-codex)
+ghi 577 ID đạt trên mỗi bản cài, gồm 136 AG, 114 Codex bổ sung và
+327 hồi quy. [Biên nhận](../.maturin/codex-verify-ag215/review.json)
+và [cleanup](../.maturin/codex-verify-ag215/cleanup.json) giữ cả lượt
+sai oracle AMEND và lỗi đọc tuple trong đối chứng âm funding.
+
+Chấp nhận theo route đã chạy. Caller có thể rời rồi nhập lại trước
+ACK hủy GTC. Đã kiểm archive native, OCO sau partial, TP trước thanh
+lý và funding correction sau khi mở lại short. Portfolio giữ nợ đổi
+universe khi phiên đang mở, Q121 và OMA giữ nợ FX phí đồng thứ hai
+và quyền vốn gắn với fill thực. Chưa chứng nhận paper/live. Không có
+lỗi runtime mới tái hiện. Chỉ commit local test và tài liệu.

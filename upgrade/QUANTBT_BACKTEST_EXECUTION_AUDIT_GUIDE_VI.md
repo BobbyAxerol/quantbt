@@ -8134,3 +8134,44 @@ không chứng nhận parity sàn, paper/live hay mọi tổ hợp backtest.
 thu hồi scratch sau kiểm hash. Trống tăng 95.379.456 byte và 2.052 inode,
 trong ngân sách 512 MiB, dự phòng 5 GiB và 100.000 inode. Phải cài mới
 khi chạy lại. Không chạy hosted CI, push hoặc phát hành.
+
+### Nghiệm thu AG196–215 và đối chứng Codex
+
+Ngày 20-12-2026, Codex kiểm lại [20 vòng](QUANTBT_AG_ROLLING_R196_R215_VI.md)
+trên runtime `a535935052fe936a25c5f3919a95e93abe332eeb`, tree
+`27dcb993f907d6bd9f4946db35a3416c1ebba722`, tools `2e83af1`.
+[Biên nhận](../.maturin/codex-verify-ag215/review.json) SHA-256
+`fcf586eb8d0c2081062763a255b3379ee6cec93094f20cb712c5fe89d47b62ae`. Mỗi lần cài CPython 3.12
+dùng wheel trực tiếp hoặc wheel dựng từ sdist cùng native ELF
+`c5c9d637`. Đối chiếu import origin, hash và 899 tệp package với source.
+
+| Gói | ID mỗi bản cài | Bằng chứng và giới hạn |
+|---|---:|---|
+| AG196–200 | 23 | AG196 gọi lại cùng đối chứng khi không hủy. AG197 kiểm controller. AG198 đổi universe giữa các lần chạy. AG199 tách quyền và bracket. Chưa có đổi cột khi phiên đang mở. |
+| AG201–205 | 11 | AG201–204 kiểm quyền vốn ở controller. AG205 gọi event_driven, simulate và backtest mỗi hàm hai lần theo trace độc lập. Giữ [đính chính](../.maturin/codex-verify-ag215/receipts/ag205-erratum.txt) cho bộ đếm rỗng do đọc nhầm khóa. |
+| AG206–210 | 55 | AG208 chưa liên kết OCO. AG210 có Nautilus 1.230.0 và QuantBT cùng bán tại 104, hủy trước thì không bán. Chỉ xác nhận điều kiện kích hoạt, không đồng nhất clock, queue hay khối lượng. |
+| AG211–215 | 47 | AG211 giữ độ trễ FX cố định, AG212 dùng NET, AG214 chưa có phí đồng thứ hai với FX trễ. AG215 gắn một số giá trị kỳ vọng vào dữ liệu so và lưu JSON. Không dùng lượt đó để chứng nhận archive native. |
+
+Codex chạy lại 136 ID và so từng dòng workload, trace lời gọi, JUnit
+và bản sao nguồn của 20 vòng. Cả 657 mục trong 20 manifest khớp.
+[Kiểm lịch sử](../.maturin/codex-verify-ag215/history.json) khớp
+5.164/5.165 mục trên 177 manifest, giữ nguyên ngoại lệ LF của AG79.
+Số ID không đại diện cho số giả thuyết kinh tế độc lập.
+
+| Kiểm bổ sung | ID | Oracle và điều kiện |
+|---|---:|---|
+| [Rời và vào lại trước ACK](../tests/q12116/test_universe_reentry_packed_ledger.py) | 12 | Strategy đổi membership và phát lệnh mới. GTC cũ đã khớp 2. Hủy hiệu lực đúng t14 thắng cơ hội khớp, hủy muộn hoặc không gửi thì khớp thêm 3. Funding −2 tại t11. Cash 994 hoặc 992. So ID, thời điểm, lượng, giá, phí, ví và NAV trên matching, fill replay và bản đọc lại trang native đã đóng gói. |
+| [OCO sau partial](../tests/q12116/test_oco_retired_revision.py) | 80 | V4/V5 Python và Rust, hai chiều. Sau fill 1 hoặc 2 lot, AMEND và REPLACE vào sibling đã hủy phải báo unknown order. Sửa lượng còn chờ của lệnh sống về 1 hoặc 3, sửa sai bước không làm mất lệnh. |
+| [TP trước thanh lý](../tests/q12116/test_partial_tp_before_pool_closeout.py) | 10 | BAR1M hai ví settlement. TP 1 tại 151, vốn 173 cho NAV 49 dưới MM 49,2 nên bán bắt buộc 4 tại 95. Vốn 174 cho NAV 51 nên không bán bắt buộc. Đổi lượng TP và kiểm lại sau restore tại C4 + 19 ns, cả hai chế độ feedback. |
+| [Sửa bill sau mở lại](../tests/q12116/test_hedge_reopen_bill_revision.py) | 12 | BAR1M hedge đóng short −6 và mở lại −2. Khi đổi rate từ 1% sang −2%, khoản điều chỉnh riêng short là −18, riêng long là +30. Đối chiếu vị thế gốc, tiền, clock và restore. Route hedge thông thường vẫn từ chối correction ngoài capability. |
+
+Giữ log lần đầu của 16 ca dùng sai nghĩa AMEND và 12 ca đối chứng âm
+đọc thiếu trường currency. Đã sửa oracle theo [lượng còn chờ V4/V5](../docs/ohlcv_execution.md)
+và kiểm đủ bộ ba clock, currency, amount cho funding. Sau sửa, mỗi bản
+cài đạt 136 AG + 114 Codex mới + 327 hồi quy = **577 ID**, không skip.
+Không tái hiện lỗi runtime mới. Không suy ra parity paper/live.
+
+[Cleanup](../.maturin/codex-verify-ag215/cleanup.json) giữ 119 tệp,
+kiểm hash trước và sau khi dọn hai bản cài riêng. Dung lượng trống
+tăng 99.762.176 byte và 2.684 inode, trong ngân sách 512 MiB với
+dự phòng 5 GiB và 100.000 inode. Lần sau cài lại từ artifact đã ghim.
