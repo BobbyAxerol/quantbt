@@ -123,7 +123,11 @@ def first_passage_fraction(start: Real, end: Real, threshold: Real, at_or_above:
     reached = end >= threshold if at_or_above else end <= threshold
     if not reached:
         return None
-    return _checked((threshold - start) / (end - start))
+    if threshold == end:
+        return 1.0
+    # Keep strict interior touches separate from open and close processing.
+    fraction = _checked((threshold - start) / (end - start))
+    return min(math.nextafter(1.0, 0.0), max(math.nextafter(0.0, 1.0), fraction))
 
 
 def risk_crossing_fraction(

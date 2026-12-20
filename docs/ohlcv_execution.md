@@ -1270,3 +1270,26 @@ a resting buy at 99 with SL 98 and TP 101 can exit either way for
 O/H/L/C of 100/102/98/100. The 16 admissible ten-step unit walks include
 one profit exit and 15 stop exits. Those counts carry no probability
 interpretation and impose no bound on other paths or execution models.
+
+## Distinct limit prices at the same modeled path fraction
+
+On V4 and V5, an order on a continuous modeled segment reaches the
+nearest eligible price on its symbol first. The engine then checks the
+remaining orders again. Two different price levels can yield the same
+binary64 segment fraction. The fraction in a report cannot establish a
+price tie. At the same executable price the existing priority rules still
+apply. An open gap is a single observation.
+
+For example, use two resting buy limits in one OCO group. Submit three
+lots at 10 first, then one at the next representable price above 10.
+On a descent from 100 to 10, the one-lot order fills first. With a
+subsequent close of 100, no fees and starting equity of 1,000, the
+result is 1,090. Earlier builds could give 1,270. This fixture tests
+numeric ordering. Use the actual instrument tick when generating orders.
+
+At the final segment, a touch strictly before Close precedes funding.
+A touch exactly at Close follows funding. On V5 the resting order is
+matched before a new close cancellation. Check the fill phase and
+funding entitlement together. Replay affected studies with matching
+core and native builds. These rules do not infer a real tick sequence
+from OHLC or establish sub-fraction ordering across different symbols.

@@ -95466,3 +95466,26 @@ priority, quyền thoát, reserve, funding và clock. Q121 giữ ledger,
 OMA giữ profile, portfolio giữ owner, RI đọc sự kiện. Không đổi nhánh
 hay hợp đồng của nhóm khác. READY từng vòng, nghiệm thu sau đối chiếu
 workload, cleanup và chạy lại. Giữ tạm dừng CI và phát hành.
+
+#### Sửa thứ tự chạm giá V4/V5 ngày 20-12-2026
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#path-levels-326)
+· [Hướng dẫn sử dụng](../docs/ohlcv_execution.md#distinct-limit-prices-at-the-same-modeled-path-fraction)
+· [Biên nhận local](../.maturin/codex-path-order-326/review.json)
+· [Cleanup](../.maturin/codex-path-order-326/cleanup.json).
+
+P1 local đạt. Nền runtime a535935, worktree fd70b06, phiếu 7b3db49
+chỉ thay đổi tài liệu. Đã đối chiếu Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d, MAC bcf5a33 và AG 04e38c7. Q121 giữ
+first_passage_fraction và hai vòng đi giá Python/Rust, OMA giữ
+priority, RI đọc pha khớp và funding. Tích hợp cả core và native,
+sau đó chạy hồi quy. Không đổi mặc định, ABI hay phiên bản.
+
+32/112 lỗi trên baseline direct. Sau sửa 112/112 và 16/16 ca hai mã
+trên mỗi wheel. 3.021 hồi quy trên 28 module mỗi vai trò, 10 cảnh báo
+retired dự kiến. Rust 1.132 engine, 170 execution và 12 ca riêng,
+Clippy và rustfmt đạt. Hai wheel 06997015 giống byte, 899 tệp khớp
+nguồn, ELF 36235bfa. Giữ riêng giới hạn thứ tự giữa các mã. Budget
+6 GiB, dự phòng 5 GiB và 100.000 inode. Dọn bản cài, target và
+bản sao tạm, trống tăng 918.224.896 byte và 10.692 inode. Giữ 454
+tệp. CI và phát hành vẫn dừng.

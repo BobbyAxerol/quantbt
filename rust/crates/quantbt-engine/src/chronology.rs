@@ -233,7 +233,13 @@ pub fn first_passage_fraction(
     if !reached {
         return Ok(None);
     }
-    Ok(Some(checked((threshold - start) / (end - start))?))
+    if threshold == end {
+        return Ok(Some(1.0));
+    }
+    // A strict interior touch must not inherit open or close processing
+    // when the subtraction or quotient rounds to an endpoint.
+    let fraction = checked((threshold - start) / (end - start))?;
+    Ok(Some(fraction.clamp(0.0_f64.next_up(), 1.0_f64.next_down())))
 }
 
 /// Inventory is constant and both declared price feeds are linear on the
@@ -475,6 +481,19 @@ mod tests {
         close(row.gross_notional, 3470.0);
         close(row.initial_margin, 850.0);
         close(row.maintenance_margin, 46.4);
+    }
+
+    #[test]
+    fn interior_touches_never_share_the_open_or_close_sentinel() {
+        for (start, end, threshold, above) in [
+            (100.0, 10.0, 10.0_f64.next_up(), false),
+            (1.0e-100, 1.0e300, 1.0e-100_f64.next_up(), true),
+        ] {
+            let at = first_passage_fraction(start, end, threshold, above)
+                .unwrap()
+                .unwrap();
+            assert!(at > 0.0 && at < 1.0);
+        }
     }
 
     #[test]

@@ -8859,3 +8859,38 @@ thời expiry. Không có kết luận parity sàn, paper/live hay kết quả C
 gồm log, nguồn ban đầu và biên nhận. Dọn hai bản cài tạm sau kiểm
 hash và tệp đang mở. Dung lượng trống tăng 99.495.936 byte và 2.041
 inode. Cần cài lại trước khi chạy lại.
+
+<a id="path-levels-326"></a>
+
+### Thứ tự mức giá và funding trên V4/V5 ngày 20-12-2026
+
+**Phát hiện P1.** Trên bản a535935, cả hai backend lấy thời điểm
+chạm theo tỷ phần của đoạn. Hai mức khác nhau có thể có cùng thương
+binary64. Vòng lặp trước đây ghi đè mức đã chọn bằng mức duyệt sau,
+và thương làm tròn thành 1 đưa lệnh nội đoạn sang xử lý cuối đoạn.
+
+**Sửa.** Giữ riêng hai biên 0 và 1 cho giá đã đạt ở đầu và đúng
+điểm cuối. Nếu nhiều mức cùng tỷ phần trên một mã, đi đến giá gần
+nhất theo chiều đang đi rồi tính lại lệnh sống sau fill, phí và OCO.
+Giữ ưu tiên cũ khi bằng giá, tại gap và tại kiểm tra maintenance.
+Không đổi ABI, phiên bản hay cấu hình mặc định.
+
+| Phép đối chứng | Trước | Sau |
+|---|---|---|
+| BUY LIMIT OCO 3 lot tại 10, 1 lot ngay trên 10, giá 100 xuống 10 rồi về 100 | 3 lot, NAV 1.270 | 1 lot, NAV 1.090 |
+| OLHC 20/8/100/10, stop-limit BUY trigger 90, limit ngay trên 10 | CLOSE, funding 0, NAV 1.010 | PATH, funding 0,1, NAV 1.009,9 |
+| Limit đúng 10 trong ca trên | CLOSE sau funding | Giữ nguyên |
+
+Giá liền kề trong fixture là hai số binary64 liên tiếp, không giả
+định đây là tick của một sàn. Bốn cặp Python/Rust × V4/V5 cho cùng
+kết quả trên cả hai vai trò wheel cũ và mới khi chạy lại hai ví dụ.
+[112 ca](../tests/q12116/test_distinct_price_crossings.py) gồm 32 lỗi
+trên wheel gốc và 112 đạt mỗi wheel mới. Thêm [16 ca hai mã](../tests/q12116/test_symbol_local_crossing.py)
+đảo thứ tự lệnh và mã. Bản đầu test V5 từng kỳ vọng hủy trước lệnh
+đang chờ ở Close. Đã đối chiếu hai owner, sửa oracle và kiểm clock
+bằng funding. Lượt đầu hai mã dùng nhầm tên cột vị thế. Giữ cả các
+log chưa đạt. Xem [hướng dẫn sử dụng](../docs/ohlcv_execution.md#distinct-limit-prices-at-the-same-modeled-path-fraction).
+
+**Giới hạn.** Chứng minh thứ tự trên từng mã của đường mô phỏng.
+Không khẳng định thứ tự dưới độ phân giải của đồng hồ chung giữa
+các mã, đường giá thật bên trong nến hay parity paper/live.

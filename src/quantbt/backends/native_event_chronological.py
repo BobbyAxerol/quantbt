@@ -212,11 +212,15 @@ def _walk_segment(owner, bar, end, segment, closing):
         if fraction == 1.0:
             prices = end
         elif fraction > 0.0:
-            # The analytical event occurs at the exact threshold. Avoid a
-            # rounded interpolation landing one ULP on the untriggered side.
+            # Equal binary64 fractions need not mean equal prices. Walk to
+            # the nearest threshold first, then recompute the live orders.
+            touched = {}
             for crossing, symbol, threshold in crossings:
                 if crossing == fraction and threshold is not None:
-                    prices[symbol] = threshold
+                    nearer = min if end[symbol] > start[symbol] else max
+                    touched[symbol] = nearer(threshold, touched.get(symbol, threshold))
+            for symbol, threshold in touched.items():
+                prices[symbol] = threshold
         _mark(owner, prices)
         progress += (1.0 - progress) * fraction
         owner._chronology_trace.update(phase="PATH", segment=segment, segment_fraction=float(progress))

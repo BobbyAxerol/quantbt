@@ -1436,18 +1436,30 @@ impl FullSession {
                 (None, None) => 1.0,
             };
             let state = self.chronology.as_ref().expect("chronological owner");
-            let mut prices: Vec<_> = state
-                .prices
-                .iter()
-                .zip(end)
-                .map(|(start, end)| start + (end - start) * fraction)
-                .collect();
-            if fraction == 1.0 {
-                prices.copy_from_slice(end);
-            } else if fraction > 0.0 {
-                for &(crossing, symbol, threshold) in &crossings {
-                    if crossing == fraction {
-                        prices[symbol] = threshold;
+            let mut prices = end.to_vec();
+            if fraction < 1.0 {
+                // Different levels may have the same binary64 passage
+                // fraction. On a monotone segment the nearest level wins,
+                // regardless of insertion order. Prices are strictly positive.
+                prices.fill(0.0);
+                if fraction > 0.0 {
+                    for &(crossing, symbol, threshold) in &crossings {
+                        if crossing == fraction {
+                            let chosen = &mut prices[symbol];
+                            *chosen = if *chosen == 0.0 {
+                                threshold
+                            } else if end[symbol] > state.prices[symbol] {
+                                chosen.min(threshold)
+                            } else {
+                                chosen.max(threshold)
+                            };
+                        }
+                    }
+                }
+                for (i, price) in prices.iter_mut().enumerate() {
+                    if *price == 0.0 {
+                        let start = state.prices[i];
+                        *price = start + (end[i] - start) * fraction;
                     }
                 }
             }
