@@ -8716,3 +8716,67 @@ với e6fabf4 có 1.459 ID riêng biệt mỗi vai trò. Không phát hiện l�
 mới trong runtime trên tập này. 7.555/7.556 mục lịch sử đã kiểm, ngoại
 lệ LF của AG79 giữ nguyên. [Cleanup](../.maturin/codex-stress-ag290/cleanup.json)
 giữ 49 tệp, trống tăng 95.932.416 byte và 1.941 inode.
+
+
+### AG291–295 · Phí và quyền nhận báo cáo theo lệnh
+
+[Phiếu chi tiết](QUANTBT_AG_ROLLING_R286_R295_VI.md). Pin a535935,
+tools 43fbdf6 trên 4d060b0, hai core 1.4.0 được cài độc lập từ
+wheel trực tiếp và wheel dựng từ sdist. Native 0.4.6, ELF c5c9d637.
+Q121 giữ bút toán, OMA giữ profile, portfolio giữ quyền từng chủ,
+RI đọc kết quả đã nhận. Ghi nhận 131 mục trong 5 manifest mới.
+Trong 257 manifest đã kiểm, 7.686/7.687 mục khớp. Giữ ngoại lệ LF
+của AG79 và các lượt lỗi trước khi sửa bộ kiểm.
+
+| Vòng | ID mỗi wheel | Kết quả đối chiếu |
+|---|---:|---|
+| AG291 | 26 | Ba chủ, giá vốn vật lý 96. C đã bán tại t18 và chưa nhận báo cáo ở t20. Funding dựa trên lượng thực 5, 3, 0 tại t20. Dời riêng receipt không đổi tổng tiền. |
+| AG292 | 43 | Turnover 101 từ mã thứ hai làm đổi bậc phí. Kiểm số dư base, nợ, tiền giữ, thứ tự print, phí và rebate. |
+| AG293 | 23 | Lần ghi correction hợp lệ có thể đổi phí một đơn vị. Gửi lại cùng ID với nội dung khác bị từ chối, giữ nguyên ba correction đã ghi. Phí sai ở operation ngoài phải chặn cả nhóm. |
+| AG294 | 31 | Correction đến trước báo cáo fill gốc. Kiểm số lượng client chưa biết, cancel, retry, NAV và các lần restore. |
+| AG295 | 11 | Dời FX 603 từ t28 sang t30. Giao dịch chuyển đổi 51 ở t29 đã ghi giá thực hiện 1, nên giữ nguyên số tiền và PnL. Không suy ra rằng engine tự chọn giá FX mới nhất để khớp. |
+
+AG có 110 ID mới và 24 hồi quy. Mỗi ID có một hàng workload và
+quan sát kết quả hoặc guard. Đã kiểm nguồn import, SHA, JUnit, thứ
+tự workload, call trace và quan sát trên cả hai wheel. AG295 dùng
+stream trực tiếp, ghi nhận 21 lần append và 31 lần result mỗi vai trò.
+Bản Git sửa docstring AG291, AG292 và AG295 cho đúng nội dung,
+đếm 36 biến thể H1 ở AG292 và phân biệt giá FX với giá chuyển đổi
+thực. Kiểm AST thực thi giống bản đã chạy. Giữ riêng SHA gốc của AG.
+
+#### Codex kiểm phần chốt lời và funding
+
+[36 ca mới](../tests/q12116/test_split_profit_owner_bill.py) và 48 ca
+hồi quy mỗi vai trò. A mua 5 tại 92, B mua 3 tại 100. Giá vốn chung
+95. A chốt 3 tại 110 thành một hoặc hai fill. B đóng 3 tại 85.
+Lãi đã thực hiện 15 trước phí và funding. Hai lot còn lại có lãi
+chưa thực hiện 10 ở mark 100. Tại t17, funding tính trên lượng A
+sau phần khớp t16 và trước phần t17, dù receipt đầu tới t19.
+Đối chiếu phí tối thiểu một hoặc ba đơn vị theo từng fill và từng
+chủ. Kiểm hai chính sách OCO. Hai ca có restore sau từng callback.
+
+#### Codex kiểm phí từng lệnh khi tổng phí không đổi
+
+[48 ca mới](../tests/q12116/test_offsetting_quote_corrections.py)
+gồm sáu thứ tự xử lý, hai lựa chọn lệnh có receipt trễ và bốn mức
+dịch phí giữa lệnh 10 và 11. Giữ lệnh 12 ở đồng tiền khác làm
+đối chứng. Đọc trước và sau correction tại t29, giữ lượng chưa biết
+đến t32 cho lệnh đến muộn. Khôi phục ở t28, t29, t31. Kiểm bốn
+lần đọc cùng clock và retry. Đảo riêng phí giữa hai lệnh giữ NAV
+nhưng phải làm oracle thất bại ở lệnh 10. Chạy cùng 69 hồi quy.
+
+#### Nghiệm thu local
+
+[Biên nhận từng vai trò](ag_cases/verification-291-295.json) có SHA
+333e758ada096659e434bdfff8a1e185f8e16f9da940e8e3be96d0bff98298be.
+Mỗi wheel đạt 134 + 84 + 117 = 335/335. Gồm 194 ca mới và 141
+hồi quy. Khử trùng theo module và ID có tham số với 1.459 ID đã
+ghim tại 2474ac0 cho 1.794 ID. Không chạy lại toàn bộ 1.794 ID.
+Không tái hiện sai lệch runtime trong gói này. Chưa suy rộng sang
+công thức venue, paper/live hoặc dữ liệu chưa quan sát.
+
+[Phiếu dọn](../.maturin/codex-bills-ag295/cleanup.json) giữ 57 tệp,
+đã kiểm SHA và Git sau khi gỡ hai bản cài. Dung lượng trống tăng
+95.698.944 byte và 1.941 inode trên ổ dùng chung. Ngân sách 384 MiB,
+dự phòng 5 GiB và 100.000 inode. Một worker, chờ probe 288 giây ở
+bộ kiểm phí. Cần cài mới để chạy lại.

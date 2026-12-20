@@ -1913,5 +1913,48 @@
     "witness": "intake-286-290.json",
     "witness_sha256": "708455b781a64ef00eaba535dc759d4e3d2c5113481ba416b896227e5df19d1c",
     "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG291",
+    "file": "test_ag_r291_shared_basis_three_owners_two_bases_flat_before_funding_receipt_order.py",
+    "source_sha256": "186293c5aa830e8747e1fc8636fb261f80ac195135b7235fd4413a060eeb3afc",
+    "sha256": "51cea2049d2b2a6cb7fc955b680e6c4ebbd010bc96717ad4c679482de116ae1e",
+    "witness": "intake-291-295.json",
+    "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG292",
+    "file": "test_ag_r292_spot_fee_debt_base_rebate_last_unit_interest_other_market_tier_order.py",
+    "source_sha256": "94907954a66ea2e2403e24fee7654d357a3d6e0975b19f8de068a470d4fe9bb8",
+    "sha256": "755095a2560caa85110c04113e14d67b0b7bde6375b1cdfaa12eab2426f2a267",
+    "witness": "intake-291-295.json",
+    "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
+  },
+  {
+    "id": "AG293",
+    "file": "test_ag_r293_shared_spot_correction_batch_two_members_bad_third_fee_order_retry_restore.py",
+    "source_sha256": "e4144d4e8a81c6eccf1efb9eeef9f5fdef512f3a59d07eb1c4059d90963f920f",
+    "sha256": "e4144d4e8a81c6eccf1efb9eeef9f5fdef512f3a59d07eb1c4059d90963f920f",
+    "witness": "intake-291-295.json",
+    "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382"
+  },
+  {
+    "id": "AG294",
+    "file": "test_ag_r294_inverted_correction_receipts_fee_before_fill_cancel_dup_both_feedbacks.py",
+    "source_sha256": "38d802b0d4e86e741c8df5251028cab807494bd6ff58780d53ad9a50d21c82d0",
+    "sha256": "38d802b0d4e86e741c8df5251028cab807494bd6ff58780d53ad9a50d21c82d0",
+    "witness": "intake-291-295.json",
+    "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382"
+  },
+  {
+    "id": "AG295",
+    "file": "test_ag_r295_expiry_correction_composition_fx_before_after_second_payment_two_handoffs.py",
+    "source_sha256": "d4a86cb0073073ff25f720b66901b62045bc661f871877c7187b64b6f3440bcb",
+    "sha256": "76f2a9f4664ad9c4f00593e0be29a34249b43f3a24c1b725500be5bb729e3044",
+    "witness": "intake-291-295.json",
+    "witness_sha256": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382",
+    "integration": "Docstring only. Identical executable AST to both installed runs."
   }
 ]

@@ -89,12 +89,26 @@ tài khoản từ AG89-F02. Một lỗi có thể được nhiều vòng tái hi
 ## Kiểm lại AG286–290
 
 [Biên nhận theo từng vai trò](verification-286-290.json) nối thêm
-140 ID của AG. Kho hiện có 239 module. Các bản gốc AG286, AG288
+140 ID của AG. Tại 2474ac0 kho có 239 module. Các bản gốc AG286, AG288
 và AG290 đã chạy trước khi chỉnh nội dung docstring về NAV, mark
 và clock. Đối chiếu cây cú pháp của toàn bộ phần thực thi trước và sau.
 Dùng `git show e6fabf4:upgrade/ag_cases/sources.json` để kiểm manifest
-của lượt AG276–285. Manifest hiện tại bao gồm năm vòng mới.
+của lượt AG276–285. Manifest tại 2474ac0 bao gồm AG286–290.
 
 AG290 kiểm lỗ ở hai mức giá sát nhau khi pool còn long ròng.
 [Kiểm bổ sung của Codex](../../tests/q12116/test_pool_stress_side_switch.py)
 tách riêng việc đổi dấu vị thế ròng và đối chiếu từng ví.
+
+## Kiểm lại AG291–295
+
+[Biên nhận](verification-291-295.json) ghi 134 ID trên mỗi wheel,
+gồm 110 ID mới và 24 hồi quy. Kho có 244 module. Dùng
+`git show 2474ac0:upgrade/ag_cases/sources.json` để tra manifest
+trước gói này. Với AG291, AG292 và AG295, bản lưu chỉnh mô tả
+sau lượt chạy và giữ nguyên cây cú pháp thực thi. SHA nguồn AG
+và SHA bản lưu nằm trong [danh mục](sources.json).
+
+[Ca tách lệnh](../../tests/q12116/test_split_profit_owner_bill.py)
+kiểm số lot tính funding của từng chủ khi cùng đóng vị thế.
+[Ca sửa phí](../../tests/q12116/test_offsetting_quote_corrections.py)
+kiểm phí từng lệnh dù hai thay đổi bù trừ hết trên cùng ví.

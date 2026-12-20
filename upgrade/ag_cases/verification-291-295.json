@@ -1,0 +1,192 @@
+{
+  "pin": {
+    "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+    "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+    "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+    "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+    "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+    "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+    "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+    "tools_base": "4d060b0",
+    "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+  },
+  "manifest": "84d087ee4139b510433271c693a753c4371e441712d19073c5fe9e87ed4bd80d",
+  "files": 244,
+  "status": "PASS_LOCAL_SCOPED",
+  "intake": "4f0cbeaa6325cd42f6bedc88f45dc5936b45839b9cdd71847caab5da28c63382",
+  "entries": 131,
+  "rounds": {
+    "AG291": 26,
+    "AG292": 43,
+    "AG293": 23,
+    "AG294": 31,
+    "AG295": 11
+  },
+  "work_counts": {
+    "new": 110,
+    "regression": 24
+  },
+  "roles": {
+    "direct": {
+      "ag": {
+        "captured": 134,
+        "per_id": "e733cd6b3ba31535199593d56e6db6b7619e34649333bae223ad3d09592e248d",
+        "spans": "dd96e9a02a5c707f70610abe61041bb26fbdc84d7ba135af68e4b1139bd7dd3f",
+        "nonunit": [],
+        "junit": "3bcc090f9bfa2e47b2a2e6bfb7ef6e90ba4d7db9b65bd57f5ebe6e4708a7db9b",
+        "trace": "6d8afa4185b42cb370bfdc8c4f558546b1c0df098ba236a0ebca5a9825150eb7",
+        "unique": 134,
+        "observations": 134
+      },
+      "calls": {
+        "AG291": {
+          "event_driven": 24,
+          "simulate": 24,
+          "backtest": 24,
+          "stream.__init__": 28,
+          "stream.result": 2
+        },
+        "AG292": {
+          "event_driven": 60,
+          "simulate": 60,
+          "backtest": 60,
+          "stream.__init__": 180,
+          "stream.result": 120,
+          "stream.append": 60
+        },
+        "AG293": {
+          "event_driven": 35,
+          "simulate": 35,
+          "backtest": 35,
+          "stream.__init__": 24,
+          "stream.append": 18,
+          "stream.result": 6
+        },
+        "AG294": {
+          "event_driven": 31,
+          "simulate": 31,
+          "backtest": 31,
+          "stream.__init__": 168,
+          "stream.append": 144,
+          "stream.result": 24
+        },
+        "AG295": {
+          "stream.__init__": 40,
+          "stream.result": 31,
+          "stream.append": 21
+        }
+      },
+      "codex_junit": {
+        "profit-direct.xml": "0ebd4c44c7642770eb3b35b4dc6c15d1c655e32e9195f28ff0baa43301054eab",
+        "fee-direct.xml": "dd7a03c82f0ab45011136e0a3c5a5b2411778dccaf9bd561b4812c65ab15165c"
+      },
+      "codex_modules": {
+        "test_offsetting_quote_corrections": 48,
+        "test_split_profit_owner_bill": 36,
+        "test_shared_spot_correction_batch": 69,
+        "test_shared_basis_competition": 48
+      }
+    },
+    "rebuilt": {
+      "ag": {
+        "captured": 134,
+        "per_id": "e733cd6b3ba31535199593d56e6db6b7619e34649333bae223ad3d09592e248d",
+        "spans": "dd96e9a02a5c707f70610abe61041bb26fbdc84d7ba135af68e4b1139bd7dd3f",
+        "nonunit": [],
+        "junit": "833ce84940ee92f96b67cdc94a9df3e67c9c104bf941d7009cebd01ede4e3392",
+        "trace": "6d8afa4185b42cb370bfdc8c4f558546b1c0df098ba236a0ebca5a9825150eb7",
+        "unique": 134,
+        "observations": 134
+      },
+      "calls": {
+        "AG291": {
+          "event_driven": 24,
+          "simulate": 24,
+          "backtest": 24,
+          "stream.__init__": 28,
+          "stream.result": 2
+        },
+        "AG292": {
+          "event_driven": 60,
+          "simulate": 60,
+          "backtest": 60,
+          "stream.__init__": 180,
+          "stream.result": 120,
+          "stream.append": 60
+        },
+        "AG293": {
+          "event_driven": 35,
+          "simulate": 35,
+          "backtest": 35,
+          "stream.__init__": 24,
+          "stream.append": 18,
+          "stream.result": 6
+        },
+        "AG294": {
+          "event_driven": 31,
+          "simulate": 31,
+          "backtest": 31,
+          "stream.__init__": 168,
+          "stream.append": 144,
+          "stream.result": 24
+        },
+        "AG295": {
+          "stream.__init__": 40,
+          "stream.result": 31,
+          "stream.append": 21
+        }
+      },
+      "codex_junit": {
+        "profit-rebuilt.xml": "c7915193d0850a0cc1861a048e4b7e344b7d9abeb5d4e0a5738171da9b5826fb",
+        "fee-rebuilt.xml": "8fe11e67fab30a8b92c78ffbf65c836cad85716805ceb859aeeb170960fe13c2"
+      },
+      "codex_modules": {
+        "test_offsetting_quote_corrections": 48,
+        "test_split_profit_owner_bill": 36,
+        "test_shared_spot_correction_batch": 69,
+        "test_shared_basis_competition": 48
+      }
+    }
+  },
+  "ag_count": 134,
+  "codex_count": 201,
+  "prior_overlap": 0,
+  "combined_per_role": 1794,
+  "prior_commit": "2474ac0",
+  "limits": [
+    "AG295 shifts a valuation quote, not the explicit conversion price.",
+    "No venue or hosted qualification."
+  ],
+  "history": {
+    "entries": 7687,
+    "verified_unchanged_entries": 7686,
+    "historical_exceptions": [
+      {
+        "manifest": "r79/attempt-001/sha256sums.txt",
+        "file": ".maturin/ag-audit/r79/attempt-001/run_ag.py",
+        "sha_actual": "b7417c5f2ceeb63a46b7630d781c54d51f03b63731fc638e47ceda73b2ea1f7c",
+        "sha_expected": "be09d1952fbabf6c17c7636ad137180998bc253555be6e5c4caa69aa71bc68fc",
+        "reason": "known extra terminal LF, unchanged"
+      }
+    ],
+    "checked_manifests": 257,
+    "exact_manifests": 256
+  },
+  "codex_source_sha256": {
+    "test_offsetting_quote_corrections.py": "b35f45c6e1d61d89b3c9cc474a80eb80429bcbc93433b7d726666b058457ad5e",
+    "test_split_profit_owner_bill.py": "49ffaa76334327b27be2485adccee1ecb179d41c1b285041b5ef7d10f79a0724"
+  },
+  "as_run_sources": {
+    "AG291": "186293c5aa830e8747e1fc8636fb261f80ac195135b7235fd4413a060eeb3afc",
+    "AG292": "94907954a66ea2e2403e24fee7654d357a3d6e0975b19f8de068a470d4fe9bb8",
+    "AG293": "e4144d4e8a81c6eccf1efb9eeef9f5fdef512f3a59d07eb1c4059d90963f920f",
+    "AG294": "38d802b0d4e86e741c8df5251028cab807494bd6ff58780d53ad9a50d21c82d0",
+    "AG295": "d4a86cb0073073ff25f720b66901b62045bc661f871877c7187b64b6f3440bcb"
+  },
+  "integrated_docstrings_only": [
+    "AG291",
+    "AG292",
+    "AG295"
+  ],
+  "as_run_manifest": "2f3692c69efad300ba4126b36f5d8894f987be15a25008621c29e5a2028c9b2f"
+}

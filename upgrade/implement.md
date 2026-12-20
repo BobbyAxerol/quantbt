@@ -95377,3 +95377,21 @@ chạy hai gói matching rồi kế toán. Q121 giữ sổ và lifecycle, OMA gi
 profile, portfolio giữ phân bổ, RI đọc tại receipt. Giữ các thay đổi
 ngoài nhánh causal và pin a535935. Chưa ghi nhận kết quả của phiếu này.
 CI, push và release tiếp tục tạm dừng.
+
+#### AG291–295 và Codex · Kiểm phí theo lệnh và thời điểm chốt funding ngày 20-12-2026
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag291295--phí-và-quyền-nhận-báo-cáo-theo-lệnh)
+· [Biên nhận](ag_cases/verification-291-295.json). Đối chiếu tại e90fff8
+với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC
+bcf5a33. Giữ nguyên các thay đổi ngoài phạm vi. Q121 giữ ledger và
+correction, OMA giữ profile, portfolio giữ phân bổ và RI đọc theo
+receipt. Giữ runtime a535935 và ABI.
+
+Đạt 335/335 mỗi wheel, AG 134, Codex 201. Kiểm quyền funding theo
+lượng thực trước fill cùng tick, phí tối thiểu từng fill, correction
+bù nhau, gửi lại và restore. AG295 có giá chuyển đổi tường minh.
+Chưa suy ra parity venue. Một worker, ngân sách 384 MiB, dự phòng
+5 GiB và 100.000 inode. [Cleanup](../.maturin/codex-bills-ag295/cleanup.json)
+đã kiểm SHA và gỡ hai bản cài. Chờ AG296–300 xử lý REVIEW cho FOK,
+sau đó AG301–305 và AG306–315 theo phiếu. Đợi đủ bằng chứng trước
+khi ghi đạt từng gói. CI, push và phát hành tiếp tục tạm dừng.
