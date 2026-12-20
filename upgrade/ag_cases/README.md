@@ -157,3 +157,14 @@ Witness nằm trong `.maturin/codex-path-order-326/`. Kho hiện có 284
 module, kể cả AG326 lượt 2. AG328 dịch payment qua thời điểm thực thi
 trong khi giữ mốc depth. AG332 dịch giao dịch mua qua mốc bán. AG335
 đổi giá quy đổi từng phía, giữ lượng bán trong giới hạn sở hữu.
+
+## AG336–345
+
+[Đối chiếu 299 ID](verification-336-345.json) trên mã nguồn fbc3ea5,
+hai bản cài có cùng ELF. 260 ID được gắn nhãn mới, 39 hồi quy. Sáu
+cặp trong AG339 dùng cùng đầu vào khi mã phục hồi là 1. Coi mỗi cặp
+là một đối chứng, không cộng sáu lượt lặp vào độ phủ mới. AG341 thay
+lượng thoát cùng thứ tự vào. AG343 tính ví tương đối theo chi phí
+mỗi lần quét. AG345 có hai fixture tách biệt cho revision và epoch.
+Xem [đối chứng giữ nguyên đầu vào khác](../../tests/q12116/test_isolated_trailing_and_depth.py).
+Archive giữ AST thực thi, sửa mô tả và chú thích theo fixture đã nhận.

@@ -2284,5 +2284,89 @@
     "witness": "intake-335-335.json",
     "witness_sha256": "87706794217fc4fae1e2b9b1a636b16f5ebf3153383f9a496d32f54b0c4302d4",
     "integration": "Docstring only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG336",
+    "file": "test_ag_r336_gap_linked_orders_two_fills_tp_between_vs_before.py",
+    "source_sha256": "483583807796975936bdfa7b6a97a5b92b5130183ab577bd24084b1996632f17",
+    "sha256": "483583807796975936bdfa7b6a97a5b92b5130183ab577bd24084b1996632f17",
+    "witness": "intake-336-336.json",
+    "witness_sha256": "72a8c5fcd2ed167dbf8f20bdfc4ec3d099870e0a99d66411b4971f1efcc72509"
+  },
+  {
+    "id": "AG337",
+    "file": "test_ag_r337_oco_capacity_replacement_alias_after_partial_peer.py",
+    "source_sha256": "32ec3f260619bc3a2f083ce840d322bd0f62b8a49ecdf96a6405bd0d4a40d9ad",
+    "sha256": "32ec3f260619bc3a2f083ce840d322bd0f62b8a49ecdf96a6405bd0d4a40d9ad",
+    "witness": "intake-337-337.json",
+    "witness_sha256": "468cf9be93e2b040f01a2a8322ab1660795c82043a190d18bed2c9a02a0db478"
+  },
+  {
+    "id": "AG338",
+    "file": "test_ag_r338_minute_protection_gap_competition_mid_liquidity_restore.py",
+    "source_sha256": "2fd413b80039b46e9ec40561b041bf02ca69e893426809e355294548369fca9c",
+    "sha256": "2fd413b80039b46e9ec40561b041bf02ca69e893426809e355294548369fca9c",
+    "witness": "intake-338-338.json",
+    "witness_sha256": "1a5c98b460b0bee151796730a6dea7e4cc654dab970864efa9f393b6c79c729f"
+  },
+  {
+    "id": "AG339",
+    "file": "test_ag_r339_reconnect_receipt_depth_asymmetric_epoch_pending_cancel.py",
+    "source_sha256": "6424be0d85eb2ca859be25ce70f3a75cc70553e3ce27a36651e352ceae2d1e09",
+    "sha256": "6424be0d85eb2ca859be25ce70f3a75cc70553e3ce27a36651e352ceae2d1e09",
+    "witness": "intake-339-339.json",
+    "witness_sha256": "ec2697d5861d6a077c48184d6aba4295a0eb958b17f5364ab2beff78287fb916"
+  },
+  {
+    "id": "AG340",
+    "file": "test_ag_r340_algorithm_depth_age_stale_best_level2_clock_size.py",
+    "source_sha256": "f78560c78bcd7df8da1157015d0511d0c367e9b94be09436442bb89ef7ba61be",
+    "sha256": "f78560c78bcd7df8da1157015d0511d0c367e9b94be09436442bb89ef7ba61be",
+    "witness": "intake-340-340.json",
+    "witness_sha256": "4a70d789a8cbeb659e6b3fdd0d3ec4efaafcfc021dbe5d2c128983629cff954c"
+  },
+  {
+    "id": "AG341",
+    "file": "test_ag_r341_trailing_split_parent_recovery_authoritative_order.py",
+    "source_sha256": "716183b7bedf4024ca40e32aaf1a8c78d91875c5eeee3d1640f8794033a43fdf",
+    "sha256": "2a2c56d63637e3130724756dc2ee8b720497e32cfcba5d21c52e3e3f30cdc611",
+    "witness": "intake-341-341.json",
+    "witness_sha256": "6017e7a05f1fc99a7d2cabd6e994643e54df53586a6150c7732d89d73a9cb14e",
+    "integration": "Documentation and comments only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG342",
+    "file": "test_ag_r342_spot_liquid_owned_reduction_two_sales_interest_repay.py",
+    "source_sha256": "85f7ec5f9c0e7e534000498d76c56515432877086135d0e52f83de30021b6104",
+    "sha256": "467e9a9edc4bcf6f2244cc931f981bb0e03ac7f5c50a53beaa0abb9bdbc1a30a",
+    "witness": "intake-342-342.json",
+    "witness_sha256": "3539d9bcd9fa88aa89238363b09b2fd7065bd3a5427135ad7407dfad71c24f3a",
+    "integration": "Documentation and comments only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG343",
+    "file": "test_ag_r343_hedge_pool_depth_cost_shift_one_lot_mm_opposite.py",
+    "source_sha256": "8f92bde46a9a1ec2690b4db92a2b27d0b725dd6cad6053976cad978e23bf036a",
+    "sha256": "7be3cea61c24ccd7f7b01414606636879452b6259b43f1b46cb360bdada0c8b5",
+    "witness": "intake-343-343.json",
+    "witness_sha256": "c03278311516e017a79bb5500e8b1c0dedbc49bf2875dc9add405319ec9d026a",
+    "integration": "Documentation and comments only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG344",
+    "file": "test_ag_r344_shared_joint_split_owner_swap_1lot_fee_rounding.py",
+    "source_sha256": "6e6b6665cd53ca2ee7db0450282fc02946bf4247523d082a164bdb29d2d1c169",
+    "sha256": "6e6b6665cd53ca2ee7db0450282fc02946bf4247523d082a164bdb29d2d1c169",
+    "witness": "intake-344-344.json",
+    "witness_sha256": "eb45fb68db4685ef5de2897a89714f824d5934a10c5cd81647a0a19e3f465bb3"
+  },
+  {
+    "id": "AG345",
+    "file": "test_ag_r345_revision_ledger_boundaries_shrink_grow_epoch_shift.py",
+    "source_sha256": "08b90c95784b33d898fac92fab554dedfa7ac79e98f4b04e4d9984e9b1d2fbab",
+    "sha256": "6e16d486a7aeb2ca328d9f3e9bcb3b4a3559abe33c57efa84b9a0587333cdbc9",
+    "witness": "intake-345-345.json",
+    "witness_sha256": "4458805c4ef22c37366a1472442fbfe421f0f33fdc2f44a4aabea5c45a0fb296",
+    "integration": "Documentation and comments only. Identical executable AST to the supplied source."
   }
 ]

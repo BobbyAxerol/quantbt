@@ -95515,3 +95515,15 @@ kiểm tra nguồn AG độc lập. Khu tạm codex-intermarket-336 tối đa 6 
 giữ trống 5 GiB và 100.000 inode. Dọn bản cài và target, giữ JUnit,
 artifact và hash. AG dùng pin a535935 riêng, bàn giao ngay từng vòng,
 đối chiếu nội dung trước khi nhập. Chưa CI hoặc phát hành.
+
+#### AG336–345 · đối chiếu tại fbc3ea5
+
+[Phạm vi và lưu ý](ag_cases/README.md#ag336345) ·
+[Kiểm định](ag_cases/verification-336-345.json) ·
+[Thu hồi](../.maturin/codex-intermarket-336/cleanup-prior.json).
+Đạt 299 ID mỗi wheel, 899 thành phần khớp source. Giữ nguyên sáu ID
+lặp AG339 để truy vết, giới hạn số mới tối đa 254. Thêm 86 đối chứng
+độc lập của Codex đạt với core source và native cũ, gồm 32 ca reconnect,
+24 ca trailing và 30 ca IOC. Chưa dùng kết quả này để nghiệm thu native
+sửa V4/V5. Đã thu hồi hai bản cài cũ, trống tăng 95.887.360 byte và
+1.930 inode. Giữ chứng cứ và gói cài. AG346–350 đã START. CI vẫn dừng.
