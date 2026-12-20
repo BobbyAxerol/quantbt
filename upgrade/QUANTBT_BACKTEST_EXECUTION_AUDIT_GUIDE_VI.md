@@ -8411,3 +8411,43 @@ trò khớp source. [Cleanup](../.maturin/codex-frontier-ag265/cleanup.json)
 giữ 122 tệp cùng mọi artifact gốc, kiểm hash trước và sau dọn hai
 target riêng. Dung lượng trống tăng 94.949.376 byte và 1.984 inode.
 Ngân sách 512 MiB, giữ trống 5 GiB và 100.000 inode. Cài mới khi chạy lại.
+
+## Đối chứng Codex trong khi AG266–275 đang chạy
+
+Bộ kiểm độc lập trên runtime a535935, tools 43fbdf6, Python 3.12,
+core 1.4.0, native 0.4.6, ELF c5c9d637. Đọc cùng
+[phiếu AG](QUANTBT_AG_ROLLING_R266_R275_VI.md) và
+[quy tắc khớp thụ động](../docs/upgrades/q121-09/queue_latency_limits.md).
+Mỗi ID tham số tính một lần qua hai vai trò. Năm nhóm dùng dữ kiện tổng hợp.
+
+| Nguồn | ID mới | Phép kiểm và giới hạn |
+|---|---:|---|
+| [FOK và OCO](../tests/q12116/test_oco_partial_requote_peer.py) | 192 | V4/V5 Python và Rust, orders và callback. Hai chủ đặt cùng tên nhóm. Đảo thứ tự IOC với REPLACE FOK sau partial. Thiếu một lot phải giữ phần còn lại của lệnh gốc. So phí, tồn kho và equity từng bar. |
+| [Hai bracket](../tests/q12116/test_dual_bracket_rebound_capacity.py) | 74 | Hai đường giá, hai chế độ feedback, restore tại close +19 ns. Với OHLC và 20 lot, sau entry 10, TP 4 và entry Short 5 chỉ còn một lot để mua lại. Khi phút sau có 5 lot ở 100, stop Short lấy 4 trước stop Long lấy 1. Hai ca từ chối cùng phía là guard. |
+| [Trailing và funding](../tests/q12116/test_trailing_exit_revised_funding.py) | 72 | Fix tại 8 trước partial giữ năm lot, tại 9 chỉ giữ phần dư. Sửa bill trước, cùng hoặc sau lần thoát cuối. So posting, vị thế, entitlement, revision và NAV khi khôi phục. |
+| [Ví phí](../tests/q12116/test_cancel_revision_wallet_order.py) | 54 | Quote và depth. Payment theo lịch đi trước cancel hiệu lực cùng tick. Kiểm giữ trước từng lot, thu phí theo fill, hoàn phí, dư khả dụng và tính nguyên vẹn sổ khi từ chối debit. |
+| [L2 sau post-only](../tests/q12116/test_snapshot_touch_after_taker.py) | 48 | Đối chiếu hai phía, có hoặc thiếu mức cùng phía, chạm giá, bốn lượng trade và hai điểm restore. IOC còn đủ hai lot sau reject. Không gán vị trí hàng chờ khi chỉ thấy phía đối ứng. |
+
+Giữ [lần thử đầu](../.maturin/codex-reversal-ag275/receipts/first-analysis.json).
+Có 84 lỗi kỳ vọng gồm 66 ca chưa đổi FX báo cáo, 6 ca chờ dòng Short
+chưa từng mở và 12 ca tính phí một fill bằng mức giữ trước. Hai probe
+chẩn đoán không cộng vào kết quả. Lần tiếp có 24 lỗi trên 32 ca L2 do
+giả định mỗi print tự cấp vị trí hàng chờ. Thay toàn bộ nhóm này bằng
+48 ca có cả đối chứng cùng phía. Trên direct giữ đúng 661 ID xanh có
+nguồn không đổi từ [lượt còn lỗi](../.maturin/codex-reversal-ag275/receipts/confirm-direct.xml)
+và [48 ID mới](../.maturin/codex-reversal-ag275/receipts/validated-direct.xml).
+
+[Wheel dựng từ sdist](../.maturin/codex-reversal-ag275/receipts/validated-rebuilt.xml)
+đạt 709/709 trong một lượt. [Biên nhận Codex](../.maturin/codex-reversal-ag275/review.json)
+SHA256 `8d1e28623b2c2920713ac0b3d0daff87cb30ff5bc2ba589e45d9d54fa402aa63`
+đối chiếu cùng 709 ID ở hai vai trò, gồm 440 mới và 269 hồi quy.
+899 tệp core mỗi vai trò khớp source. Kiểm lại 227 manifest trước
+AG266, giữ ngoại lệ LF đã biết ở AG79. [Cleanup](../.maturin/codex-reversal-ag275/cleanup.json)
+giữ 44 tệp, kiểm hash trước và sau khi dọn hai bản cài. Dung lượng
+trống tăng 95.768.576 byte và 1.938 inode. Ngân sách 512 MiB, dự phòng
+5 GiB và 100.000 inode. Cài mới khi chạy lại.
+
+Nghiệm thu local phần Codex. Chưa có lỗi engine mới được tái hiện ở
+các ca này. AG266–275 có biên nhận và quyết định riêng sau bàn giao.
+Còn mở phối hợp hai alpha cùng phía trong bracket và thay lịch phí
+động trong hedge pool. Không suy rộng thành parity sàn hoặc paper/live.

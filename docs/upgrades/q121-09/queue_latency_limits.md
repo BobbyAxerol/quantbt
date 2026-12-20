@@ -570,3 +570,30 @@ publication count mismatch, replay from before that receipt or before
 the retransmission was scheduled. If needed, restart from the original
 input. Restoring an account cannot recreate a missed client decision.
 See the [receipt, budget and restore tests](../../../tests/q12116/test_reconnect_receipt_depth.py).
+
+## Resting orders and shared fee collateral
+
+In the [wallet example](../../../tests/q12116/test_cancel_revision_wallet_order.py)
+a resting ETH sale locks three fee tokens. A one-lot fill consumes one,
+leaving two locked. A scheduled bill consumes the last two free tokens.
+With the cancellation already pending, a one-token refund and an effective
+cancel both available at time 8 leave three tokens for a new BTC sale at 8.
+Moving the cancel to 9 leaves just one at admission. A scheduled debit at
+8 runs before a cancellation effective at 8 and cannot borrow that release.
+
+The zero-rate minimum applies per fill. The new three-lot sale needs cover
+for three separate prints. If it fills in one print, the wallet pays one
+token and recovers the other two. Check available and reserved quantities
+both before and after execution, even when terminal NAV agrees.
+
+## A touch, a print and a queue rank
+
+In the [one-sided snapshot example](../../../tests/q12116/test_snapshot_touch_after_taker.py),
+a passive order starts with no displayed level on its own side at its limit.
+A later quote on the opposite side can touch that limit. Even a subsequent
+aggressor print there cannot establish the missing queue rank. The order
+keeps its reservation. In the control with one external lot already visible
+ahead, a print of one, two or three lots fills zero, one or two lots of
+the resting order. This check includes a rejected crossing post-only order
+and a two-lot IOC that consumes the original opposing depth. Replay the
+snapshot sequence as well as the trade sequence when diagnosing a missing fill.

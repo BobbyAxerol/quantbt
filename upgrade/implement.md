@@ -95226,3 +95226,21 @@ ví phí và payment. Portfolio kiểm snapshot cũ trước owner lock.
 RI kiểm liên kết cha sau đọc archive. Còn thiếu hai bracket độc lập
 trên BAR1M và cuộc đua cancel GTC với refund đồng thời. Không gộp
 với AG266–275. Giữ CI, push và release tạm dừng.
+
+#### Kiểm độc lập Codex song song AG266–275 ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R266_R275_VI.md) và
+[guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#đối-chứng-codex-trong-khi-ag266275-đang-chạy),
+[biên nhận](../.maturin/codex-reversal-ag275/review.json) đạt 709 ID
+mỗi wheel trên a535935, 440 mới và 269 hồi quy. [Cleanup](../.maturin/codex-reversal-ag275/cleanup.json)
+đạt. Đã đối chiếu HEAD 2199dbf với Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm test và tài liệu
+trên nhánh causal, giữ mục bàn giao riêng của MAC. Q121 giữ thứ tự
+FOK, IOC, OCO và sổ ví. OMA giữ quyền stop hai phía, queue L2 và
+phí. RI đọc theo receipt. Không đổi API, ABI hoặc engine.
+
+Đã kiểm hai bracket trên hai phía vật lý, refund với cancel cùng
+mốc và correction sau thoát trailing. Hai chủ cùng phía và lịch phí
+động trên hedge pool vẫn cần profile riêng trước khi cho phép. AG
+tiếp tục theo phiếu, chờ seal để chạy lại độc lập. Chưa tính ca AG
+mới, không mở CI, push hay phát hành.

@@ -3073,6 +3073,14 @@ For two brackets, bind a native Long task and a native Short task, including
 their disjoint parent, child and command namespaces. The two tasks share the
 same modeled path and depth budget. Each protection fill retains its own
 parent activation receipt. This requires `bar1m_physical_hedge_dual_bracket_v1`.
+This binding covers opposite physical sides. Two strategies on the same
+side cannot obtain independent protection rights by assigning distinct IDs.
+When replaying a thin minute, count entries and exits against one volume
+budget. A stop can trigger after the budget is exhausted. Its unfilled
+limit can execute on a later eligible visit, at that visit's price. Check
+the [two-minute examples](../tests/q12116/test_dual_bracket_rebound_capacity.py)
+for a rebound with two outstanding exits. Reconcile the settlement wallet
+first, then convert cash and unrealized PnL at the reporting FX rate.
 
 For an isolated hedge delayed across closes, declare a quote-free
 `bar1m_maintenance_detection` followed by a `maintenance_by_side` IOC in a
