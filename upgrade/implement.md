@@ -95196,3 +95196,15 @@ payment khác fixing. OMA giữ IM trước và đúng touch. Portfolio và
 RI giữ giới hạn prepared, nguồn và clock đọc báo cáo. Chưa chứng nhận
 các tổ hợp còn thiếu trong guide. AG256–265 có phiếu riêng theo yêu
 cầu giao cuốn chiếu. Không CI, push hay phát hành.
+
+#### Giao nối tiếp AG266–275 ngày 20-12-2026
+
+Theo yêu cầu giao cuốn chiếu của Bobby, [phiếu AG266–275](QUANTBT_AG_ROLLING_R266_R275_VI.md)
+bắt đầu sau DONE tổng AG256–265 và xử lý REVIEW. Pin a535935, tools
+43fbdf6 trên 4d060b0, worktree AG 04e38c7. Giữ các mốc phối hợp của
+AG256–265. Gói đầu kiểm quyền khớp, trailing, OCO và volume. Gói sau
+kiểm funding, FX, mandate, quyền từng alpha và archive. Q121 và OMA
+giữ matching và ledger, portfolio giữ quyền vốn, RI giữ cutoff đọc.
+Exit theo phiếu gồm ca âm, oracle từng trạng thái, hai wheel cùng ELF,
+manifest, cleanup và Codex chạy lại độc lập. Ghi riêng phần thiếu và
+guard. Chưa tính vào kết quả AG256–265. Giữ CI và phát hành tạm dừng.
