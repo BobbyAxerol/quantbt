@@ -9009,3 +9009,22 @@ hiệu lực hủy. RI kiểm receipt. Codex đã ghi yêu cầu vào CHANNEL c�
 worktree phối hợp, chưa có phản hồi mới.
 Phải kiểm lại theo đúng mã bàn giao, giữ nguyên các lần thử lỗi.
 Không dùng bản nháp để ký nghiệm thu hay cộng số ca mới.
+
+<a id="effect-instant-347"></a>
+
+### AG347/350 · Clock của lệnh và hiệu lực
+
+- [Thứ tự thông báo](../tests/q12116/test_protection_receipt_permutations.py)
+  kiểm hai profile, sáu hoán vị thời điểm nhận fill, xác nhận yêu cầu
+  hủy và hiệu lực hủy. Báo cáo terminal đã chứa fill cũ. Khi một
+  cumulative nhỏ hơn lượng khớp trước đó, chỉ được báo lỗi lúc đã biết
+  cả hai. Đạt 48/48 lần gọi trực tiếp bằng Python với clock số nguyên.
+- [Đảo chiều và trailing](../tests/q12116/test_trailing_reversal_boundary.py)
+  kiểm mốc cũ 111 đến 114, hai phía, hai đường giá và gap. Đạt 32/32
+  lần gọi trên reference. Rust và Numba chờ nghiệm thu installed.
+- Cùng một thời điểm biểu diễn bằng Timestamp UTC hoặc ISO có offset
+  qua được constructor nhưng làm lỗi tại phép so với int. Đã thấy
+  12 TypeError ở hai profile cho cutoff 19, 20 và biên dịch yêu cầu
+  sửa lệnh. Kiểm binding 1cadc35, runtime 6abcc89, giữ log ở
+  .maturin/codex-effects-347. Cần chuẩn hóa ngay khi nhận giá trị
+  và kiểm lại trên bản sửa độc lập với hash đang chờ của 6abcc89.

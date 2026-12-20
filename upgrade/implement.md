@@ -95598,3 +95598,22 @@ trên 24 hàng. Đã ghi yêu cầu sửa từng vòng qua CHANNEL. Chưa đóng
 AG350–355. Đọc lại hai lần ra JSON giống nhau, giữ 75.537 byte
 trước cleanup, không xóa tệp, dung lượng trống toàn máy giảm
 1.871.872 byte. Biên nhận tại .maturin/codex-preflight-350/cleanup.json.
+
+#### AG347/350 · đọc clock và lượng chính xác tại adapter
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350)
+và [phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư).
+Kiểm nhỏ tại VenueOrderEffectV1 và VenueWorkingLimitV1. RI kiểm mốc
+nhận trước và đúng cutoff. Q121 kiểm tích lũy và OMA kiểm quyền sửa
+lệnh. Cùng một instant hoặc số nguyên hợp lệ phải cho cùng kết quả
+với int chuẩn. Python một CPU, 10 giây CPU, không biên dịch, tối đa
+32 MiB đĩa trong codex-effects-347, dư 5 GiB và 100.000 inode.
+Mọi build, bộ pytest và nghiệm thu installed tiếp tục qua primus-build.
+
+[Đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#effect-instant-347)
+trên nguồn 1cadc35. 48 ca adapter và 32 ca reference đạt khi gọi
+trực tiếp hàm Python. Không chạy Rust, Numba hay pytest trong bước
+nhỏ này. Lỗi mới gồm 12 lần so Timestamp hoặc ISO có offset với int
+trên hai profile. Mở bản sửa kế tiếp riêng để không đổi hash hai job
+đã xếp hàng. Giữ 7.903 byte trước cleanup, không xóa tệp, dung lượng
+trống hệ thống tăng 24.186.880 byte. Log .maturin/codex-effects-347.
