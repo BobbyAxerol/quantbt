@@ -3404,5 +3404,45 @@
     "witness": "440.json",
     "witness_sha256": "2917faf4fc1081826075619b22fc61f9e6faafda512b08cc82c858ca9a5a1303",
     "sha256": "dca8007a606f26f19d49b5e93e47204d46f8abdb1fc57992e6962bb969e387d1"
+  },
+  {
+    "id": "AG456",
+    "file": "test_ag_r456_bar1m_gap_child_carry_open84_high_84_85_86.py",
+    "source_sha256": "db03f33dc0c8f52d1fddbf3913d96624afaf9bc006cbe5ae02705ce2fc831f20",
+    "witness": "456.json",
+    "witness_sha256": "288bbbc4c780a98dc17c463cb60a3a354809a921f460bf46be65a6b803605d56",
+    "sha256": "2d333fb3317e0cc32090104b4fa023a662c811a843c361422275d7ab7bd9ad2b"
+  },
+  {
+    "id": "AG457",
+    "file": "test_ag_r457_depth_quote_fok_two_updates_budget_frontier.py",
+    "source_sha256": "81e527d63010457b9a6636278548bf33f28d2cea924db0c7d4189009ba60a6b6",
+    "witness": "457.json",
+    "witness_sha256": "bb3965e6ff87d1ced3883632b7e0c7239e02cc91110d7e721ddeb3217818ee0d",
+    "sha256": "84473ab42cd03fe5742fde48fe7f898810fb246dbc2ada7ee8d5781983de8566"
+  },
+  {
+    "id": "AG458",
+    "file": "test_ag_r458_trailing_split_parent_recovery_peak_shift.py",
+    "source_sha256": "140a358337b013a849f09092601b050e30e36165f355df4248864dc1052a2641",
+    "witness": "458.json",
+    "witness_sha256": "496a15188bc307e92670d200e03e838776a82ce5b2083b1858097ee855fc4ef7",
+    "sha256": "26b2287d7f90e90a55f198758c6f98099fc88be46f795c4fc1ce0049cd25e055"
+  },
+  {
+    "id": "AG459",
+    "file": "test_ag_r459_maintenance_bracket_reconnect_depth3_7.py",
+    "source_sha256": "c3636ea355042978f49454725161537d726764888fa1161909977de5e6b7e2a0",
+    "witness": "459.json",
+    "witness_sha256": "b9fce3f70fc458e269f65e61c9886f59d58e1783bf7047130bd78e26e0d4428e",
+    "sha256": "cef2910c5c36afe0f670f2a120e6cd4cc72f25878bbd39259e8f66460897e136"
+  },
+  {
+    "id": "AG460",
+    "file": "test_ag_r460_shared_fee_currency_two_rebates_ioc_peer.py",
+    "source_sha256": "efedeae38f5ca4b59828170865f33d475185746d0a4382f8608a11118ff944ac",
+    "witness": "460.json",
+    "witness_sha256": "0a6abac55b0f33e557794644f63ecd3621250637fd46a7f375ccbd2d827c3fb3",
+    "sha256": "aba832c32b82bbc4193cbe0acdb4dc9bf690c62afca3a21c886278a6ca1fae41"
   }
 ]

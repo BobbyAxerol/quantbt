@@ -10581,3 +10581,28 @@ test, tính lại độc lập 12 + 22 + 8 dòng có got, kiểm biến đổi �
 - AG440 kiểm reader trên clock cố định, qua deepcopy và pickle.
   Từ chối receipt 24 trước available 25. Tại 25 và 26 giữ net
   1.588 sau phí, tách funding −17 và không thực thi lại lúc báo cáo.
+
+<a id="ag456-460-installed"></a>
+### AG456–460 · Đối chiếu khớp và ví e2d27fc
+
+[Biên nhận](ag_cases/verification-456-460.json) và
+[phép tính theo đầu vào](ag_cases/reconcile_456_460.py).
+Khớp 116 ID và workload từng vai trò với a535935, gồm 106 new
+và 10 regression theo AG. Có 96 dòng tính lại độc lập mỗi vai trò,
+20 ID còn lại là hồi quy và kiểm âm. Giữ lần direct v1 lỗi AG460,
+dùng v2 theo manifest.
+
+| ID | ID mỗi bản | Kết luận tại fixture |
+|---|---:|---|
+| AG456 | 28 | Open 84 sau gap, High 84 chưa bán. High 85 hoặc 86 chỉ bán hai lot tại 85. |
+| AG457 | 16 | 303 trả được hai lot có phí, còn 100. 304 trả được ba lot khi depth đủ. FOK thiếu depth giữ nguyên quyền IOC kế tiếp. |
+| AG458 | 16 | Sau clip đầu, vượt đỉnh cũ không khôi phục lượng đã thoát. Hai phía cho NAV 20.043 hoặc 20.082. |
+| AG459 | 28 | Hủy trước khi cưỡng chế 3 hoặc 7 lot. Còn 194 hoặc 58 cash sau hai khoản phí. TP cũ không khớp lại. |
+| AG460 | 28 | Hai khoản rebate tại 5 và 11, IOC tại 3, 6 hoặc 12, checkpoint 4 hoặc 6. Định giá BTC 100, ETH 2 và token phí 7. |
+
+Mốc AG460 lấy từ mã đã chạy và receipt. Mô tả gốc ghi nhầm mốc
+thứ hai là 10 và có cut 11. Đã yêu cầu AG bổ sung tie tại 5 và 11.
+Không suy rộng thứ tự khi trùng mốc từ bằng chứng hiện tại.
+Direct v1 có bốn ca đỏ ở arrival 11 với 0 hoặc 1 token và cut
+4 hoặc 6. V2 sửa oracle về t11 và dời IOC từ 11 sang 12. Đây là
+ca khác. Vẫn phải xác minh ưu tiên trùng mốc trên chính t11.

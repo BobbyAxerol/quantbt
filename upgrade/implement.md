@@ -96645,3 +96645,12 @@ vai trò tính lại, gồm phạm vi clock phí, lot và reader. Riêng 4 ID
 lịch cũ tái hiện sai lệch đã sửa trên source. Một worker, 128 MiB,
 dư 5 GiB và 100.000 inode. Sau cleanup xác minh lại 40 tệp, trống
 tăng 1.847.296 byte và 49 inode. Chưa kết luận cho wheel lịch mới.
+
+#### AG456–460 · Nhận lô thứ nhất
+
+[Biên nhận Q121 và OMA](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag456-460-installed).
+Hai wheel e2d27fc đạt 116 ID mỗi vai trò. Kiểm riêng 96 dòng
+và đột biến thiếu fill. Còn kiểm thêm rebate cùng thời điểm IOC.
+Hai lượt tuần tự, mỗi lượt 128 MiB, một worker, dự phòng 5 GiB và
+100.000 inode. Giữ 30 và 40 tệp, tăng tổng 90.112 byte trống và 22
+inode qua hai lần dọn scratch. Không thay đổi runtime.
