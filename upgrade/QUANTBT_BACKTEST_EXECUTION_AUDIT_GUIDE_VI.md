@@ -10466,3 +10466,21 @@ từ 10%. Cách gọi giữ nguyên. Chỉ launcher đã cài được cấp slo
   quản trị giữ tại /var/backups/primus-build-before-s4-20261221.
   Khi đã duyệt hoàn tác, kiểm hash hai bản, thay nguyên tử riêng
   helper root 0644 dưới khóa cấp phát, rồi kiểm PID và hash.
+
+<a id="ag441-445-installed"></a>
+### AG441–445 và AG431/433/435 lần hai · Installed e2d27fc
+
+[Đối chiếu 258 ID](ag_cases/verification-441-443.json)
+· [60 ID](ag_cases/verification-444-445.json)
+· [Oracle](#ag441-445-packets).
+
+Mỗi bản cài chạy lại đủ 318 ID, gồm 227 ID AG441–445 và 91 ID
+kiểm lại. Không nhân đôi số ca theo số vai trò. Kiểm nguồn
+import, ELF, JUnit, khớp các quan sát với a535935, dựng lại 280
+chuỗi kinh tế và nhận diện 280 đột biến trên mỗi bản. Sửa mô tả
+tám script khi lưu, kiểm AST thân tệp và toàn bộ 410 hash nguồn.
+
+AG444–445 dừng ở lần đầu do lệnh kiểm core2.sha256 chạy tại
+worktree chứa thay đổi AG438. Giữ log lỗi trước pytest. Lần sau
+kiểm tại cây e2d27fc sở hữu manifest và xác minh lại đúng các
+đầu vào gốc. Không tính kết quả này cho bản sửa lịch portfolio.

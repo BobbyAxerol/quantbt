@@ -96580,3 +96580,14 @@ vẫn phải chờ slot riêng. Không suy ra throughput hay an toàn cho
 tải khác. Kiểm 24 tệp sau khi dọn tmp, giữ 176.128 byte trước
 receipt. Toàn host giảm 18.075.648 byte trống và 290 inode trong
 khoảng có nhiều job đồng thời. CI và phát hành vẫn dừng.
+
+#### AG441–445 và ba lần kiểm lại · Installed e2d27fc đạt
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-445-installed).
+318/318 mỗi vai trò, 280 chuỗi dựng lại mỗi bản. Giữ lần lỗi kiểm
+đường dẫn manifest AG444–445, sửa launcher local để kiểm đúng
+worktree trước khi chạy lại. Q121/OMA giữ owner như intake.
+Sau dọn scratch hai lượt, kiểm lại 70 và 35 tệp. Trống tăng lần
+lượt 3.616.768 byte và 113 inode, 45.056 byte và 11 inode.
+Còn AG438 installed trên ứng viên mới và các gói sau AG445.
+Không thay runtime, ABI, CI hay trạng thái phát hành.
