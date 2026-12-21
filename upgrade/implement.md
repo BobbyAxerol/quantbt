@@ -96679,3 +96679,12 @@ Q121 và OMA kiểm FOK, trailing, reserve, queue và funding khi
 thiếu depth. MAC và RI đối chiếu quyền và đáo hạn theo owner. AG
 một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode, nộp
 từng ID cùng cleanup. Chờ kiểm chứng độc lập. CI vẫn dừng.
+
+#### AG460/462/464/465 · Đóng đối chứng bổ sung
+
+[Guide và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag460-465-second).
+Q121, OMA và RI nhận 163 ID mỗi vai trò, 144 dòng tính độc lập.
+Chốt thứ tự rebate theo fixture, partial amend, completion khi
+correction tới muộn và hồi giá sau FOK. Không thay runtime. Một
+worker, 128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch tăng
+45.056 byte trống và 11 inode, kiểm lại 50 tệp giữ nguyên.

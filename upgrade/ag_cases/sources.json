@@ -3476,5 +3476,37 @@
     "witness": "463.json",
     "witness_sha256": "c7dfc07e1f14454556a568ca34f0d61016b5ae3a0d84ca6c87987f8f881146bf",
     "sha256": "2102faa9c0906ef0d493db7e9e4649eb42b8d7de2db70a0fa4f9e7d62e34ae7e"
+  },
+  {
+    "id": "AG460-002",
+    "file": "test_ag_r460_shared_fee_currency_two_rebates_ioc_peer_attempt_002.py",
+    "source_sha256": "357cc3de2e640aa483b997fdd28b6cd3eb583fc70909a6d3ef5e9c9ba8d13b48",
+    "witness": "460.json",
+    "witness_sha256": "c16afccd4b06169511d3542c89874189e36475768b083ef3c0b625067433dfa7",
+    "sha256": "eeeaa57bc67cbb48f7c6328d5f2d6661380bdd4e1eb6de76b23dd1f918887881"
+  },
+  {
+    "id": "AG462-002",
+    "file": "test_ag_r462_definition_fee_collision_partial_amend_grid_attempt_002.py",
+    "source_sha256": "03e2085d7b8fece0dcf43734aaca082fdbbee9e6296da6c36391a96b76ffdc97",
+    "witness": "462.json",
+    "witness_sha256": "15daf9bb2bcae848f90bd12f7fe3e586132043d315e8d079178c1470525ab84e",
+    "sha256": "e67bd48e552342013ecf040f880f24c1f6c42d8ff430b160976ed7409430c1cc"
+  },
+  {
+    "id": "AG464-002",
+    "file": "test_ag_r464_physical_action_expiry_receipts_fx_funding_shift_attempt_002.py",
+    "source_sha256": "0d4ddb8e7a6947245cb9e40bd96ebcb33f2b1f036268ff9ca93edcd3650b34ef",
+    "witness": "464.json",
+    "witness_sha256": "0efaf195f7ea98dcde1266d79bcfa612fc503b872f18390b8a647a5fef3c31c6",
+    "sha256": "f05ac3c4d7d9362e851717e621f7a804525ee2a6d54a5e51758d4d5f19d4b1c0"
+  },
+  {
+    "id": "AG465-002",
+    "file": "test_ag_r465_oco_partial_tp_gap_stop_replace_frontier_attempt_002.py",
+    "source_sha256": "47f5c95e783ef7315a57d8f75f4d1d8f976dc8edb32f28f3bfdd422a73fe399b",
+    "witness": "465.json",
+    "witness_sha256": "60aa167261ec638c881ce29ebac251e485cda42ab622daaf6cdba08b72561ff7",
+    "sha256": "4ad377d150bbaf9738003972b6fc1b79d19a638b61fe1026023e083d814111c4"
   }
 ]

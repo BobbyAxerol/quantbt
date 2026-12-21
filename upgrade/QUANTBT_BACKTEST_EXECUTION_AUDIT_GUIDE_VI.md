@@ -10651,3 +10651,30 @@ Chúng không thay cho bản xuất ledger đầy đủ.
 kiểm từng ID trên a535935. Codex kiểm lại trên hai bản cài, ghim
 hash từng lần nộp, đối chiếu report với phép tính từ đầu vào và
 giữ các lần thất bại. Tách phần bằng chứng lịch sử với bản sửa.
+
+<a id="ag460-465-second"></a>
+### AG460, AG462, AG464 và AG465 · Bốn lần nộp bổ sung
+
+[Oracle độc lập](ag_cases/reconcile_revision_460_465.py) và
+[biên nhận](ag_cases/verification-460-465-second.json).
+Hai vai trò e2d27fc lặp lại 163 ID của a535935, 144 dòng có kết quả
+định lượng được tính lại. Giữ riêng các lần đỏ và nguyên nhân.
+
+- AG460 chạy ở 4, 5, 6, 10, 11 và 12, restore tại 11. Theo
+  [BoundaryFirstV1](../rust/crates/quantbt-engine/src/session/causal_clock.rs#L153)
+  và [phân pha](../rust/crates/quantbt-engine/src/orders/execution_v1/types.rs#L782),
+  admission không thể tiêu rebate do print cùng timestamp. Khi đủ
+  tiền, print đã lên lịch được ghi trước match của IOC tại hai mốc
+  trùng trong fixture. Ba ca đỏ lần đầu đã suy thứ tự fill từ thứ tự
+  admission. Đối chiếu riêng bốn ví, trace và NAV trên bản sửa oracle.
+- AG462 sửa giá sau partial. Tại 7, giá 100 được nhận, giữ 206.
+  Giá 101 bị chặn bởi post-only. Tại 8, cancel-all hoàn hết reserve
+  trước amend. Alias vẫn đi kèm revision định nghĩa trong fixture.
+- AG464 đổi độc lập receipt expiry và correction. Ledger giữ 1.335
+  và 1.104. Alpha chỉ báo net 135 ở max(29, expiry, correction).
+  Kiểm cả ID còn chờ và phép đếm khi beta đóng tại 33.
+- AG465 TP khớp 1 trên 4 làm hủy SL theo hợp đồng OCO của fixture.
+  Khi FOK thay 3 lot chỉ có depth 2, TP cũ còn 3 và khớp khi giá
+  quay lại như nhánh đối chứng. Depth 3 hoặc 4 khớp lệnh thay thế.
+  Kiểm hai phía, V4/V5 và Python/Rust. Không suy rộng sang mọi
+  bracket hay hành vi venue.
