@@ -9904,3 +9904,22 @@ quyền bảo vệ qua hai phút không có volume, sửa lệnh sát TP, tuổi
 tại fixing hoặc IOC và thanh toán trước khi pool giảm vị thế. So
 callback khi cùng clock theo chính ID đã nhận. Tách lỗi prepare,
 quyết định không khớp hợp lệ và lỗi runtime. Không gộp số ca chưa chạy.
+
+<a id="gap-third"></a>
+### AG378 · Kiểm độc lập ba phút qua public event_driven
+
+[Ca Codex](../tests/q12116/test_gap_stop_empty_minute.py) và
+[biên nhận](ag_cases/verification-empty-minute.json). Trên e2d27fc mỗi
+wheel đạt 186 ID. 144 hồi quy, 24 ca giá mở cửa và volume, 16 ca
+kiểm từng callback và 2 guard deadline. Không cộng lượt thử và lần
+chạy trước khi thêm observer. Tám ca khôi phục tại C4+19.
+
+Sau 10 lot mua ở 95 và TP 2 ở 106, phút gap có volume 0 hoặc 1.
+Stop 102 chỉ bán được 0 hoặc 1 tại 91. Phút tiếp có 1 lot, Open
+90, 91 hoặc 92. Bán tại 91 khi hồi từ 90 hoặc mở đúng giá, bán ở
+92 khi mở trên limit. Đối chiếu cash, base, NAV ở FX 100, ID, giá
+và lượng. Với TP 1 hoặc 3, dựng riêng tiền và vị thế từ các ID fill
+đã thấy đúng thứ tự trong từng callback. Callback đầu cùng clock
+có thể chưa nhận fill. Không dùng thời điểm chung để gán trước cash.
+Giữ guard deadline bằng C5, task hợp lệ có deadline sau C5.
+Chưa thay thế biên nhận nộp lại của AG. Không có lỗi runtime trên ma trận này.

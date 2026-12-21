@@ -96297,3 +96297,15 @@ kiểm reserve và funding, RI đọc receipt. Đã kiểm giao nhánh, không
 đổi hợp đồng. Mỗi vòng giữ 1 GiB, dư 5 GiB và 100.000 inode. Giữ
 biên nhận lỗi, chỉ dọn scratch riêng sau khi ngừng dùng. Chờ từng
 lượt nộp và xác minh độc lập trên ứng viên. Không CI hoặc phát hành.
+
+#### AG378 · Đối chứng độc lập PASS trên e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gap-third) và
+[receipt](ag_cases/verification-empty-minute.json). Mỗi vai trò đạt
+186 ID, trong đó 42 mới. Đối soát ledger theo ID đã nhận tại mỗi callback,
+8 restore. OMA giữ chính sách khớp, Q121 ledger, RI cutoff. Đã so
+nhánh, không thay runtime. Dùng quick với dự toán 128 MiB trong
+.maturin/codex-gap-third, dư 5 GiB và 100.000 inode, xóa scratch riêng
+không còn dùng. Giữ 32 tệp, trống tăng 45.056 byte và 11 inode.
+Lượt probe1 kiểm bốn tổ hợp khác tại .maturin/codex-ag378-380
+và bộ AG380 trên .maturin/codex-spot-trailing vẫn đợi cấp slot riêng.
