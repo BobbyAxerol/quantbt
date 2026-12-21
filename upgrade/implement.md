@@ -96696,3 +96696,17 @@ Q121 và OMA đối chiếu 238 ID mỗi wheel, 205 dòng qua oracle.
 Giữ phạm vi controller, guard, engine và lịch sử riêng. Một worker,
 128 MiB, dự phòng 5 GiB và 100.000 inode. Dọn scratch tăng 45.056
 byte trống và 11 inode. Xác minh lại 70 tệp. Không đổi runtime.
+
+#### AG471–475 và AG463.002 · Đối chiếu cuối gói AG466–475
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag471-475-installed).
+Q121/OMA kiểm reconnect, phí và MM. MAC/RI kiểm mark, FX, owner và
+funding correction. Nhận 191 ID mỗi vai trò, riêng 33 ID kiểm lại
+AG463. Cộng với hai lô trước là 592 lượt test mỗi vai trò e2d27fc
+trong lần nhận này, gồm 54 AG465 gốc, 342 AG466–475 và 196 của
+năm lần bổ sung. Các lô có ca lặp. 507 đối chứng âm độc lập trên
+workload là số riêng. Giữ giới hạn về phạm vi chung của hai clock.
+Hai lô cuối 128 MiB mỗi lô, kiểm JSON 8 MiB, một worker, chừa 5 GiB
+và 100.000 inode. Giữ 50 + 30 + 8 tệp. Dung lượng trống toàn máy
+tăng 1.339.392 byte và 23 inode qua ba lần dọn, kể cả biến động do
+job khác. Chưa xác nhận wheel AG438, AG451. CI và release vẫn dừng.

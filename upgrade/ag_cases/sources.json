@@ -3556,5 +3556,53 @@
     "witness": "470.json",
     "witness_sha256": "2feef278f875ce10eadaa98b818da5a5ef18b0a687d55e242ab81d95988681eb",
     "sha256": "beb52bca79fa4fec0bd56c2734f1f0d5f631956aa9af02c632fde7d86dce7304"
+  },
+  {
+    "id": "AG471",
+    "file": "test_ag_r471_reconnect_two_books_same_local_ids_reset_perm.py",
+    "source_sha256": "3f8541623ed84459c1be8fd83ec0bc37577d41300138dc83218f046e04aa3e05",
+    "witness": "471.json",
+    "witness_sha256": "1a56358ed7d8daee423c35dd4d08a1f51666f72f2b9f06d8c52ead459d11587a",
+    "sha256": "f92611843e43e4abb34514c398ef77c7c448b751dc595adf39c4d5b467c1919b"
+  },
+  {
+    "id": "AG472",
+    "file": "test_ag_r472_cross_symbol_reentry_vs_amend_fee_reserve_pm1.py",
+    "source_sha256": "e9e66ee5a97022e8536d2f6e2e876b3d704aa56f91506b410f110310f0b6e974",
+    "witness": "472.json",
+    "witness_sha256": "0edaf85473a0613af9c45079e56f45e3e2cea30f1cb093aacc980269fd882b53",
+    "sha256": "80e8dca5e4fd4eda4d372a22e1b6c089b9d645695e24b65f5a5da6cb5544bbcf"
+  },
+  {
+    "id": "AG473",
+    "file": "test_ag_r473_shared_mark_fx_inverse_move_order_stale_im.py",
+    "source_sha256": "9d230d3e4a8465abbfd9d11701954e3bfec6c34f11d54fea3d7585b417a0d8ca",
+    "witness": "473.json",
+    "witness_sha256": "e9f9a8c5a3f9d855d44ab4fdfd41b91a9be7bea6e41e4af867692d2544201537",
+    "sha256": "bd59a9f0b5589ef3ffe82f7edbc5cd536eb7871929b63c7f3bd57c866a54a95e"
+  },
+  {
+    "id": "AG474",
+    "file": "test_ag_r474_cross_margin_partial_gap_vs_wick_mm_residual.py",
+    "source_sha256": "12488a90215b78807fda220ca0bb061a1919dcf2d78ecaa337047d053799bc37",
+    "witness": "474.json",
+    "witness_sha256": "2f12f8d94f0a2a6e9ba907c3d86c9339dcf9bc7854146bedfefe3d2c75273d6e",
+    "sha256": "91f23e18a79447c6d7b45a5472149b602cf891e06ca572a5e55a26680a779b3a"
+  },
+  {
+    "id": "AG463-002",
+    "file": "test_ag_r463_hedge_bar1m_risk_touch_expiry_1ns_future_val_attempt_002.py",
+    "source_sha256": "eb35e61a1ec71d20747fcc90a2d4ce558cbfeaf7c693bdb4b4f67064b0a7c484",
+    "witness": "463.json",
+    "witness_sha256": "78d591c53ea5508b472ba7e14a8195baa3b95a67c01093ef028af50a77fa0b7b",
+    "sha256": "70ff2d10172e16029bb9266437d395fe3e2bc2a01a93ffde67df6821afcbf973"
+  },
+  {
+    "id": "AG475",
+    "file": "test_ag_r475_cross_owner_flat_funding_correction_ledger_reader.py",
+    "source_sha256": "7869d99a230fce2f402ebde2e76df7a0f9d560a3069112bb5ab87e242d95e210",
+    "witness": "475.json",
+    "witness_sha256": "d8ed9c8f37b040aa6cf0e81fab47f64c783b9abebab4bb1bbb9ba9946dde6578",
+    "sha256": "c75c5557c7b85c24d1286ec74e3209bbfb148a43a0e5e2c8d80d50d6110fffe9"
   }
 ]

@@ -10699,3 +10699,45 @@ và chuỗi dự kiến đã được test kiểm. AG465 dùng source direct v3
 
 Không suy rộng việc kết hợp chase và FOK trong cùng session, hay
 quyền sửa số lượng trên mọi route từ controller thụ động.
+
+<a id="ag471-475-installed"></a>
+### AG471–475 và AG463 lần hai · Kiểm thời điểm tài khoản
+
+[Oracle](ag_cases/reconcile_471_475.py) và
+[biên nhận](ag_cases/verification-471-475-touch.json).
+Trên mỗi vai trò e2d27fc, 158 ID AG471–475 và 33 ID của AG463.002
+khớp workload a535935. Kiểm riêng 158 dòng bằng phép tính từ đầu vào,
+bao gồm nhãn và chuỗi đã được fixture đối chiếu với engine.
+
+| ID | Mỗi vai trò | Phạm vi |
+|---|---:|---|
+| AG471 | 33 | Sau reset, chỉ book có quyền khớp tiêu 100 và phí 1. Đảo thứ tự nguồn giữ NAV 100. |
+| AG472 | 28 | Phân biệt ngưỡng 308 và 409 sau đổi phí, trước và sau amend. Tại 509 peer nhận lot, 510 và 511 lệnh cũ nhận. |
+| AG473 | 36 | Cùng tích mark × FX vẫn có thể khác UPL. Cần cả hai nguồn tại admission và khi khớp. |
+| AG474 | 38 | Sau partial, chênh lệch vốn trên MM là −448 × offset / 2^56. Chỉ giá trị dương sống sót. Native kiểm riêng phân bổ phần còn lại với depth 1 và 80. |
+| AG475 | 23 | Fixing giữ 3 và 2 lot của hai owner. Correction vẫn phân bổ 6 và 4 có dấu dù owner đầu đã flat. |
+| AG463.002 | 33 | Cả hai feedback, kiểm timestamp thực ở mốc 196 giây và ±1 ns. Kiểm thêm mark tương lai, hồi quy và guard. |
+
+Trên đường BAR1M này [thứ tự đã công bố](../docs/ohlcv_execution.md#L932)
+và [StepOrder](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs#L74)
+đặt touch trước cập nhật risk cùng cursor. Điểm cũ hết hạn đúng
+lúc chạm không còn dùng được. Khi điểm cũ đã hết hạn, nguồn mới đến
+sớm 1 ns cho phép khớp. Đến đúng lúc hoặc muộn 1 ns đều không khớp.
+Đổi effective_to trong fixture dịch lưới cả hai nguồn, trì hoãn
+riêng nguồn được kiểm. Tại đúng biên, cả hai điểm cũ đều hết hạn.
+Không quy lỗi cho riêng một nguồn từ nhãn ca này. Lần đỏ v3 gán
+nhầm lý do hủy khi phải định giá lại phần SELL chờ.
+
+#### Kiểm khả năng phát hiện sai lệch
+
+[Script](ag_cases/check_controls_460_475.py) và
+[kết quả](ag_cases/verification-controls-460-475.json). Chạy Python
+với -IB, truyền lần lượt bốn thư mục dưới .maturin của worktree
+causal-execution-conformance gồm codex-ag460-465-retake,
+codex-ag465-470, codex-ag471-475 và codex-ag463-clock.
+Đọc lại hash từng workload. Đổi từng dòng trong bộ nhớ và gán
+kỳ vọng theo giá trị đã đổi. 507/507 biến đổi bị phát hiện trên 56 tên
+trường. Bộ gốc đạt trước và sau mỗi lô, không ghi lại packet AG.
+Đây là phép kiểm bộ đọc và oracle. Không cộng vào số lần chạy engine.
+Giữ lỗi import của lần gọi script đầu, đã sửa đường dẫn module khi
+chạy isolated. Không có scratch phải xóa ở bước này.
