@@ -96618,3 +96618,11 @@ MAC giữ lịch portfolio, RI đọc kết quả. Mỗi vai trò lặp lại đ
 dư 5 GiB và 100.000 inode. Kiểm lại 60 tệp mỗi lô sau dọn scratch.
 Lô 446–450 giảm 180.224 byte trống, tăng 11 inode. Lô 451–455 tăng
 1.298.432 byte và 45 inode. Còn đối chiếu lịch đã sửa trên cặp mới.
+
+#### AG451 · Hồi quy lịch giao dịch của ba mã
+
+[Oracle và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag451-daily).
+MAC xác minh source 230/230, gồm 48 ca mới, 96 ca lịch trước và
+86 ca P07. 23 cảnh báo legacy. Còn kiểm wheel mới. Một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Sau cleanup giữ 10 tệp đã
+xác minh, trống tăng 1.605.632 byte và 34 inode. Không đổi runtime.

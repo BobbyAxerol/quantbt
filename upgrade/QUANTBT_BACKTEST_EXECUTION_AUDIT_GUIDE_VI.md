@@ -10538,3 +10538,17 @@ hàng có trường got mỗi vai trò, bắt 290 đột biến. Các script lư
   FOK với tồn còn lại, correction qua 0 và IM khi phí mỗi fill là 2.
 - Phạm vi giữ riêng từng clock, profile và artifact. Không kết luận
   các route ngoài ma trận hoặc parity live.
+
+<a id="ag451-daily"></a>
+### AG451 · Kiểm sửa lịch giao dịch MAC trên source
+
+[Hồi quy](../tests/q12116/test_portfolio_sparse_daily_exits.py)
+· [Biên nhận](ag_cases/verification-ag451-source.json).
+Chốt năm ngày và ba exit trên các ngày khác nhau. Dù A vắng ngày
+B và C thoát, về sau B và C cùng giá 60 hay 120 thì NAV vẫn là
+1.000. Kiểm riêng từng vị thế và turnover 0, 300, 100, 100, 100.
+Sáu thứ tự mã, hai múi giờ, hai cặp giá và direct hoặc prepared.
+Mỗi ca so lịch suy ra với lịch truyền rõ trên cùng dữ liệu thưa.
+48 ca mới đạt trên source đã sửa ở 45d90c5. Không thay đầu vào của
+lượt installed AG438 đã xếp hàng. Khi có cặp wheel mới cần chạy
+thêm file này trên đúng hai vai trò.
