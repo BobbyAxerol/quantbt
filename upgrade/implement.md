@@ -96221,3 +96221,16 @@ tối đa. Đối chiếu Q121, RI, OMA, NEXT-07 và MAC, không đổi hợp đ
 kinh tế. Giữ 233.472 byte cấu hình và bằng chứng trước khi ghi biên nhận.
 Thư mục tạm đã tự dọn, dung lượng trống toàn máy giảm 3.493.888 byte
 và 90 inode khi có công việc khác. CI và phát hành vẫn tạm dừng.
+
+#### AG361–365 · Nghiệm thu cuốn chiếu sau S3
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-installed)
+và [biên nhận](ag_cases/verification-361-365.json). Cùng e2d27fc trên
+hai bản cài, 88 ID chạy lại và 54 ID kế thừa mỗi bản. 112 thay đổi
+âm đều bị bắt mỗi bản. Q121 giữ quyền ghi sổ, OMA giữ thứ tự lệnh
+và mark, RI đọc kết quả theo clock. Sau đối chiếu nhánh chỉ tích hợp
+fixture, chỉ mục và hồ sơ, không đổi hợp đồng runtime. Kiểm hash
+và cú pháp 314 module trong quick. Dự toán 512 MiB, giữ 5 GiB và
+100.000 inode. Kiểm lại 55 tệp sau khi dọn riêng scratch đã ngừng
+dùng tại .maturin/codex-ag361-365. Trống tăng 45.056 byte và 11
+inode. Vẫn giữ log, JUnit, wheel, ELF và hai môi trường đã kiểm.

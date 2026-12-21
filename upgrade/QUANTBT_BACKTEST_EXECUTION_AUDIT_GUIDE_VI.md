@@ -9821,3 +9821,23 @@ Chưa đo trực tiếp mọi hướng mượn. Không có OOM trong bốn slice
 Đối chiếu bản gốc do root giữ. Diễn tập trên bản sao chặn ba tình
 huống còn chờ, đang chạy hoặc lệch hash, phục hồi đủ năm tệp. Chưa
 hoàn tác trên máy thật. Chủ máy giữ quyền quyết định hoàn tác khi rảnh.
+
+<a id="ag361-365-installed"></a>
+### AG361–365 · Đối chiếu hai bản cài e2d27fc
+
+[Biên nhận](ag_cases/verification-361-365.json) đối chiếu
+[nền a535935](#ag361-365-baseline) với wheel trực tiếp và wheel từ
+sdist. Hash wheel e82c6c13 và ELF 96d246d8 trùng nhau giữa hai vai trò.
+Chạy lại 30 + 16 + 26 + 16 ID của AG361, 363, 364, 365. Từng bộ có
+JUnit đầy đủ, đúng import và khớp từng hàng dữ liệu sau chuẩn hóa
+đường dẫn. Đối chiếu độc lập 64 hàng và bắt 64 thay đổi cố ý trên
+mỗi vai trò. Kế thừa riêng 54 ID của [AG362](ag_cases/verification-codex-362-369.json)
+cùng artifact, gồm 48 hàng và 48 thay đổi cố ý. Không cộng 204 ID
+khác trong biên nhận cũ. Tổng mỗi bản 142 ID, 112 đối chứng âm.
+Nhãn đầu vào của AG gồm 126 mới và 16 hồi quy, không dùng làm số
+ca kinh tế duy nhất xuyên các vòng.
+
+Đã lưu bốn module đúng hash nguồn gốc. Giữ phiên bản AG362 kiểm chặt
+hơn. Lượt quick kiểm hash và cú pháp 314 module chờ 0 giây. Chưa
+chạy lại toàn bộ kho 314 module. Không phát hiện sai lệch runtime
+trong phạm vi synthetic này. Không suy ra parity venue.

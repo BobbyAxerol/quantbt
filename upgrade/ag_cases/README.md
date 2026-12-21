@@ -215,3 +215,10 @@ python3 -IB upgrade/ag_cases/reconcile_356_360.py .maturin/codex-ag356-360/recei
 của AG362. Bản lưu thêm yêu cầu hai fill SL đúng lượng và giá rồi
 về flat. Số vòng trong chỉ mục có thể không liên tục khi một gói
 đang được nhận từng phần. Xem từng ID và hash trước khi tính tổng.
+
+## AG361–365
+
+[Đối chiếu hai bản cài trên e2d27fc](verification-361-365.json) gồm
+88 ID chạy lại và 54 ID từ kết quả AG362 ở trên. Tổng 142 ID mỗi vai
+trò. Xem [oracle theo vòng](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-baseline)
+để phân biệt 112 hàng đối chiếu số với 30 ID kiểm bằng assertion.

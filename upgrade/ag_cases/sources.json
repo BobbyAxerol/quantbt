@@ -2491,6 +2491,14 @@
     "sha256": "3bd25c9207e1296b5eedf329e8a897e76379ce3e4ffc92d000a39cb564477d5f"
   },
   {
+    "id": "AG361",
+    "file": "test_ag_r361_hedge_pool_manual_partial_second_level_breach.py",
+    "source_sha256": "7c27b3588facf4a6a4301317a13a5570c4708032c4c3af062d91c585f1d8c891",
+    "witness": "intake-361-361.json",
+    "witness_sha256": "4fe0c4858123a07688f55e8e0345c6e41e253e49d13c88d5672e4e0cda2d7c6a",
+    "sha256": "7c27b3588facf4a6a4301317a13a5570c4708032c4c3af062d91c585f1d8c891"
+  },
+  {
     "id": "AG362",
     "file": "test_ag_r362_funding_without_depth_second_rate_sign_flip.py",
     "source_sha256": "5c5c9ba06d06602dcb934e9cdb5c873c49bc2e590a6bf4925b7ac0aab458cb14",
@@ -2498,5 +2506,29 @@
     "witness_sha256": "e279550d0a0b6cdfec2d1910c09cb2eeed9a5227b37c68d1f908937101567220",
     "sha256": "da9d13a282622459fde349d0a8d1271441b0bb8f70263fbe4733b6d0f77fd144",
     "integration": "Require two stop fills, signed quantities, prices and a flat terminal position. See verification-codex-362-369.json."
+  },
+  {
+    "id": "AG363",
+    "file": "test_ag_r363_paid_expiry_owner_paid_shift_second_detach_old_rev.py",
+    "source_sha256": "d7f6c05f1b29ee53721d6d6d2df299ef9093d949e8dfb2f97b3ef9a671ed7421",
+    "witness": "intake-363-363.json",
+    "witness_sha256": "bf99d0636d6a8a3b6619fb10d2e3fb855485835cbc3486b619a87a85aa7dd4ba",
+    "sha256": "d7f6c05f1b29ee53721d6d6d2df299ef9093d949e8dfb2f97b3ef9a671ed7421"
+  },
+  {
+    "id": "AG364",
+    "file": "test_ag_r364_bar1m_cross_market_hedge_mark_expiry_permutation.py",
+    "source_sha256": "ef2d3f9fe8be64f9671d9eb6f1032a5099e7b743105268937e9bce8547fd0e6f",
+    "witness": "intake-364-364.json",
+    "witness_sha256": "c3eac1031674620251c6515923d9e20b564fcd8e67874defc7ca3a1f963cdde2",
+    "sha256": "ef2d3f9fe8be64f9671d9eb6f1032a5099e7b743105268937e9bce8547fd0e6f"
+  },
+  {
+    "id": "AG365",
+    "file": "test_ag_r365_hedge_zero_net_both_sides_open_vs_one_way_flat.py",
+    "source_sha256": "332c287697c6ba40bd02f1c7c357f33b88442f6d1be33f1530f9ea7c084217a9",
+    "witness": "intake-365-365.json",
+    "witness_sha256": "9128e0f7584506add0720a44e41e051ac14c00ad51327455721f8c27238b0d13",
+    "sha256": "332c287697c6ba40bd02f1c7c357f33b88442f6d1be33f1530f9ea7c084217a9"
   }
 ]
