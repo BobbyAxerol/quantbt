@@ -9260,3 +9260,17 @@ Dùng [bản bàn giao đã cập nhật](#installed-ag346-355) cho AG347,
 AG348. Không suy kết quả toàn bộ 3.790 ca cho wheel khác.
 Hai ứng viên dùng cùng native ELF. Tệp runtime thay đổi giữa hai
 ứng viên là [venue_order_effects.py](../src/quantbt/adapters/venue_order_effects.py).
+
+<a id="ag366-375"></a>
+
+### AG366–375 · Nối kiểm sau AG356–365
+
+[Phiếu chi tiết](QUANTBT_AG_ROLLING_R366_R375_VI.md).
+Q121 kiểm thứ tự chạm, độ sâu còn lại và phí. OMA giữ bracket,
+trailing, reserve và margin. RI đối chiếu clock receipt và phần
+đã biết khi khôi phục. MAC giữ sizing của portfolio. Phân biệt
+lệnh chờ với lệnh đã có thể khớp lúc mở nến. Đối chiếu phần dư
+qua từng fill. Phép thử đổi nhãn chủ nhưng giữ tiền và phí cần
+thất bại ở trường chủ. Tách trường hợp cùng NAV nhưng phí khác.
+Kiểm trực tiếp request trước khi đếm tổ hợp. Các test chưa có
+biên nhận không được tính là đã nghiệm thu.

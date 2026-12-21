@@ -95843,3 +95843,34 @@ Chỉ nối fast-forward local sau khi các job đã dừng, các cây sạch,
 nhánh con kế thừa aae4210 và runtime khớp e2d27fc. Giữ hai bộ
 cài mới. Không sửa Q121, RI, OMA, NEXT-07 hay MAC. Chờ AG356–365
 theo từng gói. CI và phát hành tạm dừng.
+
+#### Codex · FOK sau khi IOC đã lấy thanh khoản và sổ lệnh cập nhật
+
+[Phiếu AG357](QUANTBT_AG_ROLLING_R356_R365_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag356-365).
+Cây causal ở 68a2d0a kế thừa Q121, RI, OMA và NEXT-07, MAC chỉ
+khác tài liệu. Tách test riêng khỏi cây AG. Q121 đối chiếu IOC đã
+tiêu trước, FOK rồi IOC kế tiếp, OMA giữ cập nhật từng mức và
+quyền dùng vốn, RI đọc phí và wallet. Exit kiểm số nguyên từng
+mức, fill, clock, số dư và NAV, cả sau restore trên hai wheel
+e2d27fc. Một worker primus-build cho suite. Chẩn đoán nhỏ
+riêng tối đa 10 giây CPU, 768 MiB. Hạn mức .maturin/codex-replenishment-357
+128 MiB, dư 5 GiB và 100.000 inode. Chỉ dọn scratch của lượt này,
+giữ hash, log, kết quả kể cả lỗi. CI và phát hành vẫn tạm dừng.
+
+Rà trước AG365 cùng hạn mức trên, không viết vào worktree AG.
+Q121 và RI kiểm phân hoạch receipt khi cắt ngay trước, tại và sau
+khi short đến. So NET bằng 0 với gross còn mở và với NET đã đóng.
+Bản nháp làm dữ liệu rà tĩnh. Dùng fixture nội bộ cho probe nhỏ.
+
+#### AG366–375 · Xếp hai gói kiểm sau AG356–365
+
+[Phiếu](QUANTBT_AG_ROLLING_R366_R375_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375).
+Giữ thứ tự AG báo từng vòng, Codex kiểm hai bản cài và đối chứng
+rồi mới tích hợp. Q121, OMA, RI và MAC giữ owner như guide.
+Đã rà 10 module trên AG 04e38c7, baseline a535935. Một worker
+qua primus-build, tối đa 1 GiB tăng mỗi vòng, dư 5 GiB và
+100.000 inode. Giữ log, manifest, JUnit và artifact, dọn scratch
+riêng. Không phụ thuộc thay đổi đang chạy ở cây khác. Chưa
+tính ca. Hai ma trận Codex ở trên đang đợi nghiệm thu installed.
