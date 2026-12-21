@@ -3380,5 +3380,29 @@
     "witness": "455.json",
     "witness_sha256": "ddfb32fdbdc9894346273172de3f79763460fe58c38cdd1911c721a8d3631dc3",
     "sha256": "d11f8883583dcf073b54cfc7878227448edc7641b30b49872297560e7e72ebfe"
+  },
+  {
+    "id": "AG436-002",
+    "file": "test_ag_r436_spot_protection_clock_t9_t10_t11_attempt_002.py",
+    "source_sha256": "e13ae361c1bec22023af5d9f54fff948369b9715b31530d7ca0cb68447fbe1a2",
+    "witness": "436.json",
+    "witness_sha256": "023c7d3fb68bd185bb3a68ef2d7a1296233bbb37b7255f19fd0b054c6aeb843e",
+    "sha256": "25463c17c21b826aeacc1416272cea2b89cf76373d735b79b7aaee371afae2b4"
+  },
+  {
+    "id": "AG438-002",
+    "file": "test_ag_r438_portfolio_market_authority_missing_vs_nan_attempt_002.py",
+    "source_sha256": "4d819262d0d4e01049399327aea0d35eff18378b2c5b989d9fa9795b4c2d4a47",
+    "witness": "438.json",
+    "witness_sha256": "0b6b7d0690ec2d5ae1348f3deb3e0dab640c46352bfce3ef7f984e49a09ee59c",
+    "sha256": "7cb575530c4ea799baba0b79b318d600a25ee2f617462dac8c4d8ac152da5074"
+  },
+  {
+    "id": "AG440-002",
+    "file": "test_ag_r440_funded_revision_clock_ordinal_vs_receipt_attempt_002.py",
+    "source_sha256": "9a38904711245036bad38c286de71434715a4907a1ca399f4d55b5ade73704aa",
+    "witness": "440.json",
+    "witness_sha256": "2917faf4fc1081826075619b22fc61f9e6faafda512b08cc82c858ca9a5a1303",
+    "sha256": "dca8007a606f26f19d49b5e93e47204d46f8abdb1fc57992e6962bb969e387d1"
   }
 ]

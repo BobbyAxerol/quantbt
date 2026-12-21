@@ -96636,3 +96636,12 @@ entry, trigger, sửa lệnh, depth và khôi phục. MAC và RI kiểm vốn,
 mark/FX và phân bổ funding. Mỗi vòng AG một worker, 1 GiB, chừa
 5 GiB và 100.000 inode. Bàn giao từng ID kèm replay, đối chứng âm
 và biên nhận cleanup. Chờ bằng chứng. CI và phát hành vẫn dừng.
+
+#### AG436, AG438 và AG440 · Chốt đối chứng lần hai
+
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag436-440-repeat).
+Q121, MAC và RI nhận 67 ID mỗi vai trò trên e2d27fc, 42 dòng mỗi
+vai trò tính lại, gồm phạm vi clock phí, lot và reader. Riêng 4 ID
+lịch cũ tái hiện sai lệch đã sửa trên source. Một worker, 128 MiB,
+dư 5 GiB và 100.000 inode. Sau cleanup xác minh lại 40 tệp, trống
+tăng 1.847.296 byte và 49 inode. Chưa kết luận cho wheel lịch mới.

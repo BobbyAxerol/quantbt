@@ -10561,3 +10561,23 @@ AG456–465 trên a535935. AG bàn giao từng ID. Codex kiểm độc lập
 trên hai vai trò installed, tách đối chứng lỗi cũ với ca xác minh
 sửa lỗi. Chỉ nhận khi khớp manifest, test ID, oracle, clock và
 cleanup. Giữ riêng guard và tổ hợp ngoài capability.
+
+<a id="ag436-440-repeat"></a>
+### AG436, AG438 và AG440 · Nghiệm thu lần nộp thứ hai
+
+[Biên nhận](ag_cases/verification-retest-436-440.json) và
+[oracle](ag_cases/reconcile_retest_436_440.py). Hai bản cài e2d27fc
+khớp đủ ID và workload của a535935. Mỗi vai trò có 22 + 30 + 15
+test, tính lại độc lập 12 + 22 + 8 dòng có got, kiểm biến đổi âm.
+59 nhãn new và 8 regression của AG có chồng lặp với lần đầu.
+
+- AG436 ghi chính xác số dư tại t10 khi lệnh mua đứng trước bán
+  trong nguồn. Với phí base 1 còn 0 base. Mua ở t11 không thể tài
+  trợ phí ngược thời gian. Từ chối correction giữ nguyên sale đã ghi.
+- AG438 giá A thiếu tại mốc B muốn thoát. B thoát khi tỷ trọng A
+  là 0,1999 và bị giữ khi A cần 2 lot ở 0,2 hay 0,2001. Bốn kết
+  quả INNER_JOIN_LEN_3 khi bỏ hẳn hàng là bằng chứng lỗi lịch cũ.
+  Lượt xác nhận wheel đã sửa dùng gói AG438 và AG451 riêng.
+- AG440 kiểm reader trên clock cố định, qua deepcopy và pickle.
+  Từ chối receipt 24 trước available 25. Tại 25 và 26 giữ net
+  1.588 sau phí, tách funding −17 và không thực thi lại lúc báo cáo.
