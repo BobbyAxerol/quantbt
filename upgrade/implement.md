@@ -95804,3 +95804,25 @@ tái hiện trên ma trận này. Vẫn tách clock ACK của adapter khỏi
 tăng lần lượt 40.960, 40.960, 3.661.824 và 54.988.800 byte trong
 các cửa sổ dọn riêng. Giữ hai bộ cài e2d27fc, log, wheel và sdist.
 CI, push và phát hành tiếp tục tạm dừng.
+
+#### Codex · Kiểm bốn mã trước khi nhận AG356
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag336-345).
+Q121 giữ ưu tiên chạm, OMA kiểm tranh vốn và RI đọc từng fill.
+Kiểm hai chạm trước rồi hai mã cùng mốc 2/3. Đảo thứ tự lệnh, mã,
+chiều và đường giá, hai route V4/V5, Python/Rust. Exit cần khớp
+thứ tự phân số, FIFO, phí và NAV trên cả hai bộ cài e2d27fc.
+Một worker probe, tối đa 128 MiB tại .maturin/codex-four-market-356,
+giữ 5 GiB và 100.000 inode, dọn scratch riêng, giữ log và hash.
+
+Đối chứng thêm sau 128 ca đầu trên từng wheel. Chỉ đổi lượng
+hai lệnh đến trước để đủ vốn cho cả hai, một hoặc không lệnh
+nào ở mốc bằng nhau. Đọc phí và chiều từ fill. 384 ID bao gồm
+128 tổ hợp ban đầu. Dùng cùng hạn mức và scratch đã ghi.
+
+[Exit bốn mã](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#four-market-356)
+đạt 384/384 mỗi vai trò, 128 tổ hợp cho từng mức 12, 30 và 40 lot.
+[Biên nhận](ag_cases/verification-four-market.json) ghim mã test,
+wheel, ELF và JUnit của e2d27fc. Đã kiểm lại 21 tệp, Git, lsof
+và dọn scratch, dung lượng trống tăng 45.056 byte. Không phát hiện
+sai lệch mới trong phạm vi trên. Độc lập với phiếu AG356.

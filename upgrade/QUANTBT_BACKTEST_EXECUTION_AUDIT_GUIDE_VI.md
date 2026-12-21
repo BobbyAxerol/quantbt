@@ -9200,3 +9200,29 @@ phí bị phát hiện đủ 44 lần. Các ca này nằm trong 418 ID đã ghi.
 AG347 dùng độ trễ chung, không chứng minh đảo thứ tự ACK và fill
 trong engine. Phép thử đảo thứ tự dùng adapter riêng. Không suy rộng
 sang tự khớp trên sàn. Các lần thử trước vẫn giữ log và trạng thái gốc.
+
+<a id="four-market-356"></a>
+
+### Codex · Bốn mã tranh vốn qua ba thời điểm chạm
+
+[Ca kiểm](../tests/q12116/test_four_market_priority.py) và
+[biên nhận](ag_cases/verification-four-market.json). Vốn 1.000,
+đòn bẩy 10, phí 1 điểm cơ bản. Mỗi mã xuất phát ở 100. Quãng
+đường của X, Y, Z, W là 3, 1,5, 0,75 và 0,375. Dời limit của X và Y
+một đơn vị biểu diễn về phía Open. Phép tính phân số trên đúng giá
+đầu vào cho Y trước X, rồi W và Z cùng chạm tại 2/3. Thứ tự hai
+lệnh cuối lấy theo tape. Mỗi lệnh cuối yêu cầu 30 lot.
+
+| Lot mỗi mã Y và X | Số lệnh cuối khớp | Tổng lot khớp |
+|---:|---:|---:|
+| 12 | 2 | 84 |
+| 30 | 1 theo FIFO | 90 |
+| 40 | 0 | 80 |
+
+Đảo long và short, thứ tự mã và tape, đường OHLC và OLHC, V4/V5,
+callback và lệnh trực tiếp, Python và Rust. Kiểm ID, giá, lượng
+có dấu, phí từng fill và NAV cuối theo số hữu tỷ. Mỗi bộ cài đạt
+384/384, đã bao gồm ma trận đầu 128 ca. Hai đường giá ở đây có
+cùng đoạn đơn điệu và một cực trị trùng Open. Không dùng phép thử
+này để suy ra thứ tự giao dịch trên thị trường thật hoặc lý do chi
+tiết của lệnh không khớp.
