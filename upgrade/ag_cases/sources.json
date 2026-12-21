@@ -3932,5 +3932,13 @@
     "witness": "original-516.json",
     "witness_sha256": "65d3155e7b0de88819bbf699db732ffd387a030824977149c95e1d255722385a",
     "sha256": "57e5d45c88522399af5771ea200556ca033a2952b299aaf78af5cdad37898542"
+  },
+  {
+    "id": "AG519",
+    "file": "test_ag_r519_intrabar_residual_maintenance_entry_fee_mm_post_tp.py",
+    "source_sha256": "e09fc6533cc402c6cacded9c483245123d97c164a3e64eca3ad562d3479818d1",
+    "witness": "519.json",
+    "witness_sha256": "def491834232caa17ff2d86bc114d11d8db0e109fe1f8d5b0ce62d601584e42f",
+    "sha256": "a39f2c023f8341ebe65b19fd58a77d5c8b26dfc3d3ed03d61b06de9b92ae9812"
   }
 ]

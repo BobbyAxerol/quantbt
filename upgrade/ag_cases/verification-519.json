@@ -1,0 +1,69 @@
+{
+  "cleanup": {
+    "after": [
+      525928624128,
+      80835949
+    ],
+    "allocated_upper_bound": 28672,
+    "before": [
+      525928624128,
+      80835949
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "manifest": "cb70d5b253672a8632c6640d57d98c587fe3e10cd9f6656a216cc3ce17850db4",
+    "removed": [],
+    "retained": 5,
+    "status": "PASS_CLEANUP"
+  },
+  "controls": 26,
+  "packet": {
+    "attempt": 1,
+    "calls": {
+      "backtest": 33,
+      "intrabar_bracket_chronological": 34,
+      "simulate": 33
+    },
+    "count": 28,
+    "entries": 16,
+    "kinds": {
+      "new": 26,
+      "regression": 2
+    },
+    "manifest": "8b5e0b0673ebf602e7e6e9f4d49917920f7c0aa9f9a38265dab016aa1b401336",
+    "round": "AG519",
+    "source": "test_ag_r519_intrabar_residual_maintenance_entry_fee_mm_post_tp.py",
+    "source_sha256": "e09fc6533cc402c6cacded9c483245123d97c164a3e64eca3ad562d3479818d1",
+    "status": "PRELIMINARY",
+    "stems": [
+      "ag519-a535-direct-v1",
+      "ag519-a535-rebuilt-v1"
+    ],
+    "workload": "def491834232caa17ff2d86bc114d11d8db0e109fe1f8d5b0ce62d601584e42f"
+  },
+  "retained": "codex-fee-mm-519 cache pending separate partial TP check",
+  "roles": {
+    "direct": {
+      "AG519": {
+        "count": 28,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "491dbc5937de00f2578b7a985cf1717c28e4b7059c8da1233accb71ddd6b5987",
+        "log": "ff1c1ea1bf4f46241ca651452ff74806264b7206ef1c36097ac66e5c211863fe",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+        "workload": "422047e6c4fa126ffc24d6223886bf4f5aae613639889edb6b6920ea7b65dcf9"
+      }
+    },
+    "rebuilt": {
+      "AG519": {
+        "count": 28,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "12e4d2b5728e1170adbf34dd93e3340694ebe12f31d95ecdb9931acc3a264594",
+        "log": "5cc0c2d14e08baf48ed5761ff60aca5ac0427273b61ed5f18053cc0c36f4ca1e",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+        "workload": "422047e6c4fa126ffc24d6223886bf4f5aae613639889edb6b6920ea7b65dcf9"
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "scope": "No TP in this 28-case suite. One lot only. Independent rational MM comparison on 20 fee/gap cases and six post-liquidation wick controls. Two invalid-parameter guards."
+}

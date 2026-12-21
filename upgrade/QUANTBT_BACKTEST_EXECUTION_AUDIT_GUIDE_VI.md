@@ -11116,3 +11116,16 @@ nguyên trừ 72 ID đã chạy, 118 ca Phase 16 chạy lại trọn file, 10 ca
 Trong đó có 72 ca missing clock, 48 sparse daily exits và 24 sparse
 union. Chỉ tính từng ID một lần. Kết quả này áp dụng trên 24d798a,
 không gán PASS cho job check cũ hoặc cho artifact AG a535935.
+
+<a id="ag519-one-lot"></a>
+### AG519 · Phí đầu vào và maintenance một lot
+
+[Phiếu](QUANTBT_AG_ROLLING_R516_R525_VI.md) ·
+[Đối soát](ag_cases/verification-519.json). OMA kiểm intrabar,
+Q121 kiểm margin. Cả hai vai trò 24d798a khớp 28 dòng AG519.
+Long và short có giá mở 128, giá bất lợi 64 và 192, MM lần lượt
+8 và 24. So phí 1/8 cộng hoặc trừ 1/2^48 với biên vốn bằng
+phân số. Còn dư thì giữ vị thế, bằng hoặc thiếu thì thanh lý.
+18 ca reference, Numba và Rust, 2 gap Rust, 6 ca đổi wick sau
+thanh lý và 2 guard. Dù tên file có post_tp, intent chỉ có một
+lot và không đặt TP. Tách kiểm chứng partial TP thành lượt riêng.

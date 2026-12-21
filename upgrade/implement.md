@@ -96896,3 +96896,14 @@ Giữ ngân sách 512 MiB cho hai cài đặt và hồi quy bổ sung, 8 MiB cho
 Đã kiểm lại 2.039 file sau cleanup, trống tăng 66.658.304 byte và
 4.625 inode. AG đã ACK phiếu 516–525. Kiểm tiếp từng ID từ AG517
 khi nộp. Giữ CI, push và phát hành ở trạng thái tạm dừng.
+
+#### AG519 · Chốt phần một lot, theo dõi riêng phần partial
+
+[Guide và kết quả](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag519-one-lot).
+Đạt 28/28 mỗi vai trò 24d798a, thêm 26 mới và 2 hồi quy. Kho có
+490 file kiểm nguyên vẹn. OMA và Q121 chờ 24 ca Rust sau TP đầu,
+đối chiếu direct và prepared, cùng bar hoặc bar sau, long/short,
+vốn ngay dưới, bằng và trên maintenance. Một worker quick,
+128 MiB chung và 8 MiB cho hồ sơ, dự phòng 5 GiB và 100.000 inode.
+Bằng chứng 28 ca đã niêm phong, chênh lệch 0 byte và 0 inode.
+Giữ scratch đang cấp cho lượt partial, chốt riêng khi job kết thúc.
