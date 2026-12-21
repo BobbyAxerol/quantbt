@@ -96754,3 +96754,12 @@ book và thuật toán. MAC và RI kiểm tiền giữ lại, phí và thời
 hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
 từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
 inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
+
+#### AG489–490 · Nghiệm thu bổ sung của Codex
+
+[Guide và lần kiểm lỗi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag489-490-reject).
+Q121/OMA kiểm lệnh sửa khác owner, policy cũ và hợp lệ cùng grid,
+trail. 72/72 mỗi wheel e2d27fc, kể riêng hai lần sửa test. Đã công
+bố cách đọc audit và giới hạn mô phỏng. Một worker quick, 128 MiB,
+chừa 5 GiB và 100.000 inode. Giữ 24 tệp và dọn scratch, dung lượng
+trống tăng 3.616.768 byte và 113 inode. Giữ nguyên cổng CI.

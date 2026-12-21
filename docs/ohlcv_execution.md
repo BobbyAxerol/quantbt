@@ -250,6 +250,16 @@ symbol, strategy and a group in the active cycle. Supply the desired
 remaining quantity and cost basis after fills. Check rejection events
 before treating an edit as effective.
 
+For an audit run, use `result.metadata["chronological_command_outcomes_v1"]`.
+Find an amendment by its action, target ID, owner and timestamp. Check
+`command_outcome`, `reject_code` and `reject_reason`. A foreign owner
+receives code 11. A new parent with a stale protection policy receives
+code 12. The two managed children can each produce another rejection
+in `chronology_lifecycle_v1` (filter `event_name == "reject"`). Count
+the affected user commands separately from the lifecycle events.
+Generated children also occupy rows, so a positional lookup by the
+original input index can select a different order.
+
 For example, five lots protected at 95 may sell only two lots when the
 stop triggers. The remaining three have a market exit pending. Setting
 `stop_loss_pct=None` on either leg at that point rejects the whole edit

@@ -10821,3 +10821,28 @@ từng ID bằng phép tính độc lập cho queue, vị thế, phí và nghĩa
 qua thay đổi trạng thái. So hai bản cài và kiểm clock trước, sau
 restore. Giữ guard và ca lỗi riêng. AG kiểm a535935, Codex nhận
 lại từng ID và xác minh trên đúng ứng viên trước khi nâng phạm vi.
+
+<a id="ag489-490-reject"></a>
+### AG489–490 · Đối chứng quyền sửa bracket và cập nhật trailing
+
+[Test](../tests/q12116/test_owned_reject_and_trailing_defaults.py)
+và [biên nhận](ag_cases/verification-owned-489-490.json). e2d27fc
+đạt 72 ID mỗi wheel. 24 ca V4/V5 Python và Rust kiểm sau partial
+TP, cả long và short. Sai owner nhận 11. Thêm parent dùng policy cũ
+nhận 12 cho parent và hai lệnh con. Ca hợp lệ khép 5 lot của A,
+giữ riêng 2 lot của B. Dùng action và ID để xác minh command,
+đối chiếu phí, vị thế và lifecycle. Không suy ra nguyên nhân từ
+danh sách reject_rows trống trong gói AG489.
+
+48 ca intrabar reference, Numba và Rust. Khi không có stop trước đó,
+NaN, −1 và 0 bỏ qua cập nhật. Khoảng cách 2 lấy Close 105 làm mốc
+cho stop long 103. Bước 0 cho phép 1,5 lot, bước 1 nhận 1 lot. Hai
+giả định ban đầu của AG490 về ValueError không thuộc profile này.
+Xem [cách đọc report](../docs/ohlcv_execution.md#amending-a-v4-or-v5-owned-bracket)
+và [cấu hình](../docs/fast_intrabar.md).
+
+Giữ cả hai lần kiểm sai của Codex. Lần 1 có 20 lỗi mỗi vai trò do
+đòi một mã chung và cùng tên sự kiện sửa policy nội bộ. Python và
+Rust có cách ghi nhận sự kiện amend khác nhau. Lần 2 có 8 lỗi do
+đọc theo số dòng đầu vào khi bảng đã chèn lệnh con. Lần 3 đối chiếu
+trên trường công khai theo đúng lệnh. Không thay đổi input hay engine.

@@ -122,6 +122,20 @@ exit_short
 2 percent distance from entry price. `price_distance` and `absolute_price` are
 available when the strategy emits price distances or absolute levels.
 
+For single-target chronological brackets, use `NaN` for an absent
+trailing update. A zero or negative distance also skips the update.
+Validate positive distances in the strategy if protection is mandatory.
+For a long with Close 105, a price-distance update of 2 sets a stop at
+103 for the following bar when no prior stop is active. An update of
+−1 leaves that position without a new stop. This setting cannot model
+a trailing stop that continuously follows intrabar highs and lows.
+
+With `qty_step=0` the single-target route permits fractional quantities.
+For example, a requested 1.5 units stays 1.5 with no other constraints
+and rounds down to 1 with `qty_step=1`. Supply the instrument's actual
+lot grid for venue simulations. Native multi-TP requires positive
+quantity and price steps.
+
 Legacy `technical_exit` is still accepted for compatibility and maps to both
 long and short exits. New alphas should emit `exit_long` and `exit_short`, so an
 exit signal cannot accidentally close the wrong side.
