@@ -9484,3 +9484,21 @@ thứ tự điểm chạm và vòng đời BAR1M. Đã chạy lại bộ đối 
 48 hàng, gồm 24 cặp đảo dấu rate và 48 đột biến bị phát hiện mỗi bản.
 Chỉ 24 đầu vào AG362 mới so với ma trận funding gốc. Không cộng lại
 54 ID khi nhận cả gói AG361–365. AG369 vẫn có bài độc lập phải nhận.
+
+<a id="ag406-410"></a>
+
+### AG406–410 · Đối chứng bổ sung từ AG361–365 và AG369
+
+[Phiếu công việc](QUANTBT_AG_ROLLING_R406_R410_VI.md) làm rõ năm
+điều kiện còn thiếu. AG361 v2 có 24 lỗi truy cập trường account trên
+report. Dùng operation và posting để xác nhận chủ. AG364 v2 có 17 ca
+dừng ở kiểm tra interval của bundle. Phải tách thời hạn thực của điểm
+giá khỏi policy tuổi mark. Đây là số ID lỗi của bài kiểm trên mỗi bản
+cài. Không kết luận về runtime phía sau khi chưa qua lớp đầu vào.
+
+AG363 v2 đã qua kiểm sơ bộ 16 ID, manifest 8a252fdc3bf0fd1d,
+14 ID được AG đánh dấu mới và 2 hồi quy. NativeFinancialStreamSessionV2
+là route trực tiếp. Chưa ghi nhận coverage cho endpoint có counter trống.
+Kiểm tiếp khoản thanh toán của chủ còn lại, các vị thế khác nhau có
+cùng NET và cạnh tranh sau amend ở mốc chạm phân số. Tách kiểm thử
+đã có khỏi phần bổ sung và chỉ kết luận sau khi đối chiếu hai bản cài.

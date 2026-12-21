@@ -96042,3 +96042,15 @@ receipt. Kiểm chéo Q121, RI, NEXT-07, MAC và hai worktree causal,
 không thay runtime. Cleanup .maturin/codex-ag362-timing giữ 36 tệp,
 tăng 45.056 byte trống và 11 inode trong ngân sách 512 MiB, dư trên
 5 GiB và 100.000 inode. Chờ AG369 độc lập và lượt cold bổ sung AG361.
+
+#### AG406–410 · Giao đối chứng bổ sung khi AG405 bàn giao
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R406_R410_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-410).
+AG đã ACK tới 405 ở dòng 865 của CHANNEL. Đối chiếu Q121, RI, OMA,
+NEXT-07, MAC và hai worktree causal. Không chạm runtime hoặc thay
+đầu vào của lượt đã xếp hàng. OMA kiểm mark và amend, Q121 kiểm
+phí, thanh lý và claim, MAC đối chiếu từng chủ, RI xác nhận clock
+và vị thế theo side. Yêu cầu trace và đối chứng âm, kiểm từng ID
+mới hoặc kế thừa theo hash. Dự toán 1 GiB/vòng, dư 5 GiB và
+100.000 inode, giữ log cũ và biên nhận cleanup. Chờ AG bàn giao.
