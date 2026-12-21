@@ -197,3 +197,14 @@ python3 -IB upgrade/ag_cases/reconcile_346_355.py .maturin/codex-ag346-355/recei
 AG352 trong kho đọc lượng TP2 từ lệnh 102. Hash của bản AG gốc và bản
 tích hợp được lưu riêng trong sources.json. Khi đọc biên nhận, dùng
 mục stronger cho phép kiểm chủ lệnh. Mục ag giữ lịch sử gốc.
+
+## AG356–360
+
+[Biên nhận](verification-356-360.json) gồm 161 ID trên từng bản cài.
+[Kiểm tra độc lập](reconcile_356_360.py) dùng 132 hàng có trường
+`got`, kiểm lại một bất biến bị cố ý làm sai trên từng hàng. Các lần
+sửa dữ liệu trong bộ nhớ không tính thành ID thử mới.
+
+```bash
+python3 -IB upgrade/ag_cases/reconcile_356_360.py .maturin/codex-ag356-360/receipts/direct.json
+```

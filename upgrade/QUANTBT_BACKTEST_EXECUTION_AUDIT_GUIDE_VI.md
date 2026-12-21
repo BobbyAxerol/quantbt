@@ -9306,3 +9306,26 @@ phân chia receipt cùng đối chứng một chiều. 530 ca còn lại là h�
 Q121 giữ quyền quyết định thứ tự xử lý. Không phát hiện sai lệch runtime
 trong phạm vi này. Việc xác minh bài độc lập của AG trên a535935 vẫn
 tách riêng, kể cả lỗi tách bộ ba ID bảo vệ trong AG356 direct-v1.
+
+<a id="installed-ag356-360"></a>
+
+### AG356–360 · Kiểm lại trên hai bản cài
+
+[Biên nhận](ag_cases/verification-356-360.json) ghi 161 ID trên
+a535935 được chạy lại trên e2d27fc, cùng hash wheel và ELF giữa hai vai trò.
+So ID, tham số và kết quả trong từng hàng sau khi chuẩn hóa đường dẫn.
+Giữ lần lỗi AG356 direct-v1 khi fixture chỉ đọc hai trong ba ID TP, SL,
+OCO. Dùng direct-v2 và rebuilt-v1 đã sửa. AG357 dùng v2 ở cả hai vai trò.
+
+| Vòng | ID | Có dữ liệu cho đối chiếu độc lập | Kiểm tra bổ sung |
+|---|---:|---:|---|
+| 356 | 38 | 32 | Vị thế về 0 theo từng chủ, phí và equity từ các fill. Đổi chủ lệnh cuối. |
+| 357 | 23 | 18 | Độ sâu theo mức và tiền sau FOK, IOC. Đổi lượng còn lại một lot. |
+| 358 | 28 | 20 | Lịch TWAP theo ACK, chu kỳ và hạn chót. Dời một lần đặt lệnh. |
+| 359 | 40 | 36 | Tính phí theo thời điểm hiệu lực. Tăng phí, giảm cash và NAV cùng lượng. |
+| 360 | 32 | 26 | Đối chiếu maker, taker và receipt hoặc phân bổ của từng chủ. Đổi receipt hoặc chủ. |
+
+[Bộ kiểm](ag_cases/reconcile_356_360.py) phát hiện đủ 132 thay đổi trên
+mỗi bản cài. Còn 29 ID được kiểm theo assertion và biên nhận gốc.
+Không suy rộng sang kết hợp gross với phí khác nhau khi vai trò lệnh
+chưa xác định. AG360 giữ phép thử từ chối trường hợp này.

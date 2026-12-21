@@ -95911,3 +95911,21 @@ giữ 46 tệp và hai bản cài. Dùng tối đa theo kiểm kê 442.368 byte
 trong ngân sách 128 MiB. Chỉ thu hồi scratch đã dừng, tăng 45.056 byte
 trống và 11 inode. AG356–375 tiếp tục theo sổ chung. Đã gửi AG yêu
 cầu kiểm lại TP, SL và OCO ở AG356. Chưa tính kết quả AG hay CI.
+
+#### AG356–360 · PASS_LOCAL_SCOPED · 2026-12-21
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-ag356-360)
+và [biên nhận](ag_cases/verification-356-360.json). Cả hai vai trò e2d27fc
+đạt 161/161, khớp hồ sơ a535935. AG phân loại 144 mới và 17 hồi quy.
+Đối chiếu bổ sung 132 hàng có quan sát và bắt 132 thay đổi ở từng vai trò.
+Không thấy sai lệch runtime trong các ca trên. Lưu 5 nguồn theo đúng hash.
+Không sửa nhánh đang chạy của Q121, RI, OMA, NEXT-07 hay MAC.
+
+Tại .maturin/codex-ag356-360, kiểm kê 1.019.904 byte trong giới hạn
+512 MiB. Giữ 27 tệp và các bản cài. Sau khi kiểm hash và dọn scratch
+đã dừng, tăng 45.056 byte trống và 11 inode. AG361–365 đang kiểm lại,
+đã chuyển đối chiếu cash theo giá vốn và số lượng chuyển đổi của operation
+51 cho AG. AG366–375 tiếp nối theo phiếu đã giao. Bobby duyệt ngân sách
+tổng 27 GiB chỉ cho lượt mới, phải giữ nguyên mọi tiến trình đang chạy.
+AG báo chưa có quyền quản trị host. Không thay cấu hình hay can thiệp
+job hiện tại. Chưa chạy CI hoặc phát hành.

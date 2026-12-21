@@ -2449,5 +2449,45 @@
     "witness": "intake-355-355.json",
     "witness_sha256": "575aa24f1aace3f1aa2711d36d3a0b9865dff17681c89f99713f2cdd3b6b11a6",
     "sha256": "ca2da2aef2b258708528f34bb7224f725ed42d36d55c8492e4fc4a59c086925b"
+  },
+  {
+    "id": "AG356",
+    "file": "test_ag_r356_owned_partial_priority_peer_qty_single_leg_amend.py",
+    "source_sha256": "352d01e1ee61b63c05b8bd750eaa9348897595d9e428794218d89db5cf78d4c0",
+    "witness": "intake-356-356.json",
+    "witness_sha256": "2c6e92452d1b30f68bf2b272e0295b67d3f520431763e130f3eb2a38d6836a9c",
+    "sha256": "352d01e1ee61b63c05b8bd750eaa9348897595d9e428794218d89db5cf78d4c0"
+  },
+  {
+    "id": "AG357",
+    "file": "test_ag_r357_literal_fok_depth_shift_ioc_remainder.py",
+    "source_sha256": "484a598ebb3d292b33e6a66b6a8e4197f4da9719ccb907f2cf3998912d3654e4",
+    "witness": "intake-357-357.json",
+    "witness_sha256": "df18150a70293d252d69eeb9b4f9e7324a33361f858db549ead4a76590c02b8a",
+    "sha256": "484a598ebb3d292b33e6a66b6a8e4197f4da9719ccb907f2cf3998912d3654e4"
+  },
+  {
+    "id": "AG358",
+    "file": "test_ag_r358_twap_slicing_cancel_ack_cadence_restore.py",
+    "source_sha256": "da0d13dd424432cf288e6642541109d2fbdc4d73f3fbf87719e1947023d412df",
+    "witness": "intake-358-358.json",
+    "witness_sha256": "4c477c9d479b09ce4ae306cb2a808a2eed88a847dc12a589c639126e259f8804",
+    "sha256": "da0d13dd424432cf288e6642541109d2fbdc4d73f3fbf87719e1947023d412df"
+  },
+  {
+    "id": "AG359",
+    "file": "test_ag_r359_fee_schedule_effective_shift_split_vs_separate.py",
+    "source_sha256": "c690f59aaaf061822facde6a83472c48d41911c9f17731ad90b241126776139e",
+    "witness": "intake-359-359.json",
+    "witness_sha256": "e5d35bc5ad1fddaada70b553ab5af53240775df1bcef58e3165f93a5f15d57ed",
+    "sha256": "c690f59aaaf061822facde6a83472c48d41911c9f17731ad90b241126776139e"
+  },
+  {
+    "id": "AG360",
+    "file": "test_ag_r360_partial_maker_amend_taker_ioc_race_cancel.py",
+    "source_sha256": "3bd25c9207e1296b5eedf329e8a897e76379ce3e4ffc92d000a39cb564477d5f",
+    "witness": "intake-360-360.json",
+    "witness_sha256": "b97721ab3f64bc5737390dca55c02d85563c11e923e56dc7879088e5fee84fb1",
+    "sha256": "3bd25c9207e1296b5eedf329e8a897e76379ce3e4ffc92d000a39cb564477d5f"
   }
 ]
