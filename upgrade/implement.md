@@ -96115,3 +96115,14 @@ giảm 3.698.688 byte trống và tăng 34 inode trống khi có job khác.
 đã ghi trước đó. Phần đọc dùng chung dự toán 8 MiB bên trên. Không có
 scratch mới. AG làm AG371–375 và AG368 bổ sung. Codex đối chiếu retest,
 tính mới và replay ứng viên trước khi nghiệm thu. Không thay engine.
+
+#### AG411–415 · Đối chứng trước hội tụ
+
+[Phiếu](QUANTBT_AG_ROLLING_R411_R415_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag411-415).
+Chốt giá mở cửa, quyền OCO sau partial, phân số ns, tiền phí từng phía
+và thứ tự reduce-only. Giữ quyền ghi của Q121 và OMA, RI đọc theo cutoff.
+Đối chiếu các worktree, không sửa nguồn ở nhánh khác. Một lượt AG qua
+primus-build, 1 GiB đĩa mỗi vòng, giữ 5 GiB và 100.000 inode. Codex
+dự toán 16 MiB đọc hồ sơ, không tạo scratch cần dọn. Giữ CI và phát hành
+tạm dừng. Chưa ghi nhận ca đạt từ phiếu giao việc.

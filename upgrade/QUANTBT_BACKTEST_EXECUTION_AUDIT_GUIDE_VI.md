@@ -9640,3 +9640,12 @@ bộ đọc chỉ cho phép một tệp theo glob nên phải đối chiếu ri�
 AG369 chưa chứng minh hai phân số khác nhau cùng ns trên lưới nhỏ,
 AG367 giữ phạm vi fill-OCO. 204 ID không chứng minh 204 trường hợp
 mới hay kết quả trên e2d27fc. Giữ nguyên lượt kiểm đã xếp hàng.
+
+<a id="ag411-415"></a>
+### AG411–415 · Đối chứng trước hội tụ
+
+[Phiếu](QUANTBT_AG_ROLLING_R411_R415_VI.md) nêu năm câu hỏi còn
+sau khi đọc hồ sơ AG366–372. Q121 giữ độ sâu, phí và vị thế. OMA
+giữ bracket, OCO và kích hoạt. RI kiểm receipt. AG kiểm trên a535935,
+Codex nhận từng vòng, đối chiếu, sửa lỗi đã tái hiện và kiểm lại trên
+ứng viên. Ghi riêng guard, ca trùng và kết quả chưa đủ quan sát.
