@@ -1,0 +1,205 @@
+{
+  "checked_utc": "2026-12-21T08:52:19.994194+00:00",
+  "status": "PASS_LOCAL_SCOPED",
+  "scope": "Bobby host only. 27 GiB projected host use at admission. Existing launchers stay on their original lane.",
+  "baseline_sha256": {
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-build": "48d8f7296b7ea51200bfdfc706cc2acc5ec16cde9b382b029cf5ace4651cb5b0",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "8a2b153c3a75250118b3f4a0ed5d59030ff9e4f9870c584f29caf23f763913d0",
+    "attach.py": "fc33cc975bd57c5eeba2b22030553375d860a22a816e569bc12ce58dec969f5d"
+  },
+  "installed_sha256": {
+    "primus-build": "6bfe475081f59c61f0a6835955e2aad6797a1dc3b1f2ccdda5ead5b1f623905c",
+    "attach.py": "d55949941f6ec4bd730f3869eafd624164ab14a4910fe1c30e15d842db0d5a95",
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "f0e5f78acef9d037831f76b5db33c225fec3a37c55c55ea0d9ab766b7237d0c0",
+    "primus-quick.slice": "c1317d392b25e33e16b501dfd590d4a0605a1c692c5f94c0cb19ae9a46d2b0ea"
+  },
+  "identity": {
+    "probe_pid": 54124,
+    "probe_start_ticks": 120640914,
+    "waiting_at_S1": 7,
+    "same_start_ticks_across_both_updates": 8
+  },
+  "offline_tests": {
+    "s1test.log": 13,
+    "test.log": 11
+  },
+  "fifo": [
+    {
+      "time": 1797842590.905889,
+      "tag": "first",
+      "pid": 106043,
+      "scope": "primus.slice/primus-quick.slice/primus-build-106043-120950977.scope",
+      "profile": "quick",
+      "cpu": 1.0,
+      "memory_high": 805306368,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "pids_max": 128,
+      "simultaneous": [
+        "primus-build.slice",
+        "primus-check.slice",
+        "primus-probe.slice",
+        "primus-quick.slice"
+      ],
+      "wait_s": 0,
+      "slot": "quick"
+    },
+    {
+      "time": 1797842599.109365,
+      "tag": "second",
+      "pid": 106052,
+      "scope": "primus.slice/primus-quick.slice/primus-build-106052-120950997.scope",
+      "profile": "quick",
+      "cpu": 1.0,
+      "memory_high": 805306368,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "pids_max": 128,
+      "simultaneous": [
+        "primus-build.slice",
+        "primus-check.slice",
+        "primus-probe.slice",
+        "primus-quick.slice"
+      ],
+      "wait_s": 8,
+      "slot": "quick"
+    },
+    {
+      "time": 1797842601.7243385,
+      "tag": "third",
+      "pid": 106060,
+      "scope": "primus.slice/primus-quick.slice/primus-build-106060-120951057.scope",
+      "profile": "quick",
+      "cpu": 1.0,
+      "memory_high": 805306368,
+      "memory_max": 1073741824,
+      "memory_swap_max": 0,
+      "pids_max": 128,
+      "simultaneous": [
+        "primus-build.slice",
+        "primus-check.slice",
+        "primus-probe.slice",
+        "primus-quick.slice"
+      ],
+      "wait_s": 10,
+      "slot": "quick"
+    }
+  ],
+  "borrow": {
+    "time": 1797843112.6570342,
+    "tag": "borrowed",
+    "pid": 115570,
+    "scope": "primus.slice/primus-check.slice/primus-build-115570-121003153.scope",
+    "profile": "quick",
+    "cpu": 1.0,
+    "memory_high": 805306368,
+    "memory_max": 1073741824,
+    "memory_swap_max": 0,
+    "pids_max": 128,
+    "simultaneous": [
+      "primus-build.slice",
+      "primus-check.slice",
+      "primus-probe.slice",
+      "primus-quick.slice"
+    ],
+    "wait_s": 0,
+    "slot": "check"
+  },
+  "holder": {
+    "time": 1797843112.4697206,
+    "tag": "holder",
+    "pid": 115562,
+    "scope": "primus.slice/primus-quick.slice/primus-build-115562-121003133.scope",
+    "profile": "quick",
+    "cpu": 1.0,
+    "memory_high": 805306368,
+    "memory_max": 1073741824,
+    "memory_swap_max": 0,
+    "pids_max": 128,
+    "simultaneous": [
+      "primus-build.slice",
+      "primus-probe.slice",
+      "primus-quick.slice"
+    ],
+    "wait_s": 0,
+    "slot": "quick"
+  },
+  "rollback_copy_only": "3 refusals; 5 baseline hashes restored in isolated directory; temporary directory cleaned",
+  "events": {
+    "primus-probe.slice": [
+      "low 0",
+      "high 49997",
+      "max 0",
+      "oom 0",
+      "oom_kill 0"
+    ],
+    "primus-check.slice": [
+      "low 0",
+      "high 49971",
+      "max 0",
+      "oom 0",
+      "oom_kill 0"
+    ],
+    "primus-build.slice": [
+      "low 0",
+      "high 994999",
+      "max 0",
+      "oom 0",
+      "oom_kill 0"
+    ],
+    "primus-quick.slice": [
+      "low 0",
+      "high 0",
+      "max 0",
+      "oom 0",
+      "oom_kill 0"
+    ]
+  },
+  "pressure": [
+    "some avg10=0.00 avg60=0.00 avg300=1.50 total=21856616334",
+    "full avg10=0.00 avg60=0.00 avg300=1.37 total=20110014641"
+  ],
+  "cleanup": {
+    "budget_mib": 64,
+    "allocated_before_receipt": 233472,
+    "free_bytes_change": -3493888,
+    "free_inodes_change": -90,
+    "inventory": {
+      "max_mib": 64,
+      "reserve_gib": 5,
+      "reserve_inodes": 100000,
+      "keep": "source, configs, root snapshot, logs, live PID receipts, tests, launcher locks and state",
+      "scratch": "only private TemporaryDirectory instances of offline verification, no deletion of host sessions or artifacts"
+    },
+    "note": "Shared filesystem. Private test temporary directories cleaned. No running task or existing artifact removed."
+  },
+  "local_sha256": {
+    "ticket-third.log": "e4d62981344cdc9f79b5f901cbb5c197b805c9ef05c3f2dc77d960c21d398c23",
+    "holder.log": "294f96515cc9a9bc241033b66311b8c4d0c9e24c1196ffa57b1e9d9c6c3aa21e",
+    "rehearse.log": "405fdde74791470a86bac0693e822c18834a21a8740f35db4aaf838d9078b391",
+    "borrow.log": "44877fc0c5d23e92972cc970db864574306cf4455f1f0343b756deb5f97f9dfa",
+    "ticket-first.log": "294f96515cc9a9bc241033b66311b8c4d0c9e24c1196ffa57b1e9d9c6c3aa21e",
+    "S1.log": "ef2c3d29a8988fb3235d6de982575a938b2887b9c2fff526807794b5a7c305bf",
+    "ticket-second.log": "698e31928f140e94416e83ab4b39f48a828a604336145152da21310e01a299b9",
+    "S2.log": "078952812d1b21b61a58c6435162d1d50a53afd5bc3a0522ae798b6b289db704",
+    "test.log": "9e8d6a64282e7a23af6dbb9d35627ff4593fdf3a27429411647d51dc78acb3b3",
+    "rehearse.py": "981f20b1dfa834448b00135363da2de0f6c37d8908f1767d87e50535b7bd9e26",
+    "test_s123.py": "258ec78a52d71cf29ebec0e01b89de65c124e898df8f9d7dd7b80accd3436e6d",
+    "capacity.py": "f5d33d5c15ed1d1995a5c0ed3802f61d5db3b5fbd9ec45265e49de10562620c1",
+    "smoke.py": "97afe183e9ddbd0d36cef22e78dce8bc745a0398111f082756ceb6a48c6530ce",
+    "live.sh": "c57dd7484722796ab3847f71ee399c9106988a438b7e5127d9ea8c0893915070",
+    "borrow.sh": "a187d6c663f30bdf2407690083633b9ad0ce680e4c1067c886f6db3a16b37093",
+    "borrow.json": "99160aba1feabb1b75c41c3d9a4e9771963042bff55408082b433e1f83ff46ec",
+    "estimate.json": "5cb0556a096cd4ad8744d5bc807b3b09221bc891585026994859700b3f132152",
+    "ticket-first.json": "b48ffa3d33ed8e36e6bc06f51bca2a1c09b423c98829c11f134f3a31d75b0eb6",
+    "holder.json": "8016d5a09b49fce06b3b4541c3580005a2685639102008e688acf57a9a25c7ab",
+    "ticket-second.json": "518de782202fce4f400a0fc9b27bbeb9cc314328218eb1e9fff8f7c61a7688dd",
+    "ticket-third.json": "9564da292985e6e0c947804fcea206733140446489c85ef7fb1b937c35414292",
+    "README_VI.md": "d0148d68aee49594ec6c44b981b8b097192fcad745df6f7b16b92ad99e471312",
+    "s1test.log": "fc73b9bd130c6ecdf7c1c3ca946f92575beffc3d4c2436d4bb6bab148080fad8"
+  }
+}

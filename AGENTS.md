@@ -32,6 +32,13 @@
 
 ## Build And Test Cleanup
 
+- On Bobby's Primus host, run heavy builds and tests under `primus-build`.
+  Use main for builds, check for medium suites, probe for small single-worker
+  runs and quick only for short fixtures with headroom below 768 MiB.
+  Use one launcher per job. Keep existing waiters in place. Report the lane,
+  wait time and reason after five minutes. See the
+  [local scheduler guide](upgrade/QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s123).
+
 - Every build/test phase must include a disk budget and an explicit cleanup
   inventory before execution, and a cleanup receipt before its exit gate.
 - Read [the cleanup runbook](docs/BUILD_TEST_CLEANUP.md). Check free bytes and

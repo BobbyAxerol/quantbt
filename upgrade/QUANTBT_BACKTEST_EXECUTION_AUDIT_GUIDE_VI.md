@@ -9790,3 +9790,34 @@ S3 kiểm FIFO, mượn slot với giới hạn tác vụ nhỏ, hồi quy hàng
 quay lui khi rảnh và bàn giao AG. Không dừng, khởi động lại hoặc đổi
 cgroup tiến trình đang chạy. Giữ launcher cũ đang đợi, giữ khóa chung.
 Không chạm engine, CI hay phát hành.
+
+**Lệnh dùng trên máy Bobby.** Kiểm tra `primus-build --status` và chọn
+một lượt duy nhất. Dùng `primus-build --wait -- COMMAND` cho build lớn,
+`primus-build --lane check --wait -- COMMAND` cho bộ kiểm vừa.
+Dùng `--lane probe` cho tác vụ nhỏ một worker. Dùng `--lane quick`
+cho fixture ngắn có dư địa dưới 768 MiB. Giới hạn BLAS, OMP và Numba
+ở một luồng cho hai loại nhỏ. Nếu đợi quá năm phút, báo lane, wait_s
+và nguyên nhân gần nhất. Giữ nguyên lượt đã đặt. Không chạy ngoài
+launcher để vượt giới hạn. Quy trình vận hành và hoàn tác lưu trong
+`upgrade/local/primus-build-s123/README_VI.md` tại workspace gốc.
+
+Ưu tiên FIFO trong từng profile theo start tick và PID. Lượt quick
+mới có thể mượn probe, check rồi main. Lượt probe mới có thể mượn
+check rồi main. Ưu tiên người đang chờ đúng slot đích. Lượt gọi từ
+launcher cũ vẫn gắn với lane ban đầu. Mốc 27 GiB là dự toán khi nhận
+việc gồm tải máy và phần có thể tăng thêm đến trần của mỗi job.
+Tải ngoài có thể tăng sau đó. Không dùng dự toán ba lane cũ để cấp
+quyền. Khi còn áp lực bộ nhớ, helper kiểm thêm PSI và các bộ đếm
+thu hồi trang, OOM và memory.high. Không xóa bộ đếm để nhận việc.
+
+**Kết quả tại máy ngày 21/12/2026.** [Biên nhận S1–S3](ag_cases/primus-s123.json)
+ghim hash của launcher, helper, unit, cấu hình gốc và kết quả. Tám PID
+giữ start tick qua hai lần đổi. PID 54124 tiếp tục trong scope cũ.
+13 ca S1 và 11 ca S2 đạt. Ba ticket quick chạy cùng ba lane còn lại
+theo thứ tự vào, chờ 0, 8 và 10 giây. Lần đợi check rảnh đầu tiên
+hết cửa sổ trước khi gửi job. Khi AG363 kết thúc, quick đã mượn check
+trong 0 giây, đo trực tiếp 1 CPU, 768/1024 MiB, swap 0 và 128 task.
+Chưa đo trực tiếp mọi hướng mượn. Không có OOM trong bốn slice.
+Đối chiếu bản gốc do root giữ. Diễn tập trên bản sao chặn ba tình
+huống còn chờ, đang chạy hoặc lệch hash, phục hồi đủ năm tệp. Chưa
+hoàn tác trên máy thật. Chủ máy giữ quyền quyết định hoàn tác khi rảnh.

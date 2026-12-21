@@ -96210,3 +96210,14 @@ dọn thư mục tạm của unit test. Bảo toàn cấu hình gốc, log, rece
 S1 đã qua 13 ca kiểm ngoại tuyến, nâng probe khi PID 54124 đang chạy
 trong cùng scope và giữ 7 launcher chờ ở thời điểm áp dụng. S2 và S3
 cần kiểm tại chỗ. Bản máy ở upgrade/local/primus-build-s123.
+
+S2–S3 đạt tại máy ngày 21/12/2026. [Biên nhận](ag_cases/primus-s123.json)
+và [quy tắc vận hành](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s123).
+Giữ thời điểm bắt đầu của 8 PID. Thêm 11 ca policy đạt, chạy cùng lúc
+bốn lane, kiểm FIFO và quick mượn check đúng hạn mức. Chỉ diễn tập
+rollback trên bản sao. Codex đã báo AG dùng quick cho lượt mới đủ nhỏ.
+Các launcher cũ tiếp tục đợi lane ban đầu. Không cam kết thời gian chờ
+tối đa. Đối chiếu Q121, RI, OMA, NEXT-07 và MAC, không đổi hợp đồng
+kinh tế. Giữ 233.472 byte cấu hình và bằng chứng trước khi ghi biên nhận.
+Thư mục tạm đã tự dọn, dung lượng trống toàn máy giảm 3.493.888 byte
+và 90 inode khi có công việc khác. CI và phát hành vẫn tạm dừng.
