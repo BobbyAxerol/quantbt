@@ -11015,3 +11015,12 @@ nguồn import, ELF, JUnit, clock và giá trị đo. Cùng với
 [AG497](#ag497-constant) và [AG499](#ag499-ack) đạt 144/144 ID mỗi
 vai trò. [Phép thử âm](#ag496-500-controls) và các ca bổ sung được
 tính riêng. Đây là kiểm hợp đồng mô phỏng trên đường giá khai báo.
+
+<a id="ag516-525"></a>
+### AG516–525 · Kết thúc lệnh, quyền tài sản và cutoff
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R516_R525_VI.md) tiếp sau AG515.
+Tách AG506-F1 khỏi lỗi mới. So phiên bản lệnh có hiệu lực, dòng
+tiền và trạng thái client theo thời điểm thực. Khi thử thay đổi
+tương lai cần xác minh input khác nhau sau cutoff. Giữ một worker
+và luân phiên bàn giao theo từng ID để Codex có thể kiểm lại.

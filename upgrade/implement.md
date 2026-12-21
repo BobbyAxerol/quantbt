@@ -96852,3 +96852,13 @@ tiền và receipt. 96 ID còn lại đạt trên cả hai wheel, tổng 144/144
 mỗi vai trò. Một worker probe, 128 MiB, chừa 5 GiB và 100.000 inode.
 Giữ 41 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
 CI và phát hành giữ dừng.
+
+#### AG516–525 · Giao kiểm song song với sửa AG506
+
+[Phiếu](QUANTBT_AG_ROLLING_R516_R525_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag516-525).
+Q121/OMA kiểm mã kết thúc, revision, hedge và MM. MAC/RI kiểm
+quyền sử dụng tài sản và completion theo receipt. AG giữ hai vai
+trò a535935. Codex sở hữu bản sửa. Exit theo ID cần input, oracle,
+đối chứng âm, JUnit, manifest, đối soát và cleanup. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ CI và phát hành.
