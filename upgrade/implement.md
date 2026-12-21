@@ -95755,3 +95755,30 @@ của AG. Chờ native mới cho 135 ca AG351–352 đã xếp và 21 ca
 AG353–355 bổ sung trên cùng bộ cài. Dự phòng như nhóm trước,
 giới hạn 256 MiB cho log, XML và cache riêng tại
 .maturin/rolling-353-355. Giữ log và hash, chỉ rà cache riêng.
+
+#### AG346–355 · Tiếp nhận và nghiệm thu hai bộ cài
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md) và
+[giới hạn của lần thử trước](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Đối chiếu attempt-002 cho AG347 và AG348, attempt-001 cho tám vòng
+còn lại theo manifest đã khóa. Giữ riêng lịch sử. Kiểm ID, phiên
+bản fixture, trace, kết quả, hai bộ cài và yêu cầu theo từng vòng.
+Q121 giữ ledger, OMA giữ khớp và margin, RI giữ receipt. Không
+suy rộng ra venue. Tái sử dụng cài đặt e2d27fc sau kiểm hash.
+Giới hạn .maturin/codex-ag346-355 ở 512 MiB, một worker qua
+primus-build, giữ 5 GiB và 100.000 inode. Chỉ rà cache riêng,
+giữ artifact, source, các log và XML kể cả khi lỗi. Chạy lại
+phần hết thời gian chờ ở cây cha theo ngân sách đã ghim.
+
+#### AG356–365 · Giao tiếp hai gói độc lập
+
+[Phiếu AG356–365](QUANTBT_AG_ROLLING_R356_R365_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag356-365).
+Kế thừa phép kiểm nguồn từ AG346–355, giữ pin a535935, tách
+nghiệm thu tích hợp. Hai gói kiểm quyền dùng depth, FOK, TWAP,
+phí, thanh lý, funding, expiry và net bằng 0 khi còn hai phía.
+Mỗi vòng một worker, 1 GiB tăng, dư 5 GiB và 100.000 inode.
+Giữ log và artifact, chỉ dọn scratch đã duyệt. Q121, RI, OMA và
+NEXT-07 cùng lineage đã kiểm. MAC chỉ khác plan. Đã kiểm đủ mười
+module nguồn ở AG 04e38c7. Chờ từng READY hoặc PARTIAL, chưa
+nghiệm thu gói mới. Không cấp quyền sửa runtime AG, CI hay push.

@@ -9157,3 +9157,14 @@ Lần chẩn đoán kèm restore dừng trước khi ghi JSON. Giữ nguyên
 lượt này, tách hai test reconnect ở t25 để kiểm bằng primus-build.
 Năm ca chạy trực tiếp trên mỗi bản cài a535935 đạt. Không áp kết
 quả này cho hợp đồng tự khớp hoặc cho giá trị các ví chưa đổi hết.
+
+<a id="ag356-365"></a>
+
+### AG356–365 · Đối chiếu mức khớp và quyền giảm
+
+[Phiếu từng vòng](QUANTBT_AG_ROLLING_R356_R365_VI.md).
+Q121 đối chiếu thanh khoản sau FOK, phí và lỗi ghi trùng.
+OMA theo dõi quyền giảm giữa các chủ và điều kiện duy trì
+mandate. RI kiểm mốc nhìn thấy từng vị thế và nghĩa vụ sau
+khôi phục. Bản AG dùng a535935. Bản kiểm tích hợp phải đi qua
+hai bộ cài có cùng ELF và có đối chiếu từng ID với hồ sơ AG.
