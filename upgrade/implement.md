@@ -96433,3 +96433,15 @@ kiểm thời điểm TP và Q121 đối chiếu phí. Mỗi vai trò e2d27fc đ
 .maturin/codex-shared-tp-425 dự toán 128 MiB, dư 5 GiB và 100.000
 inode. Dọn scratch hết dùng, giữ 14 tệp. Trên volume chung giảm
 552.960 byte trống, tăng 10 inode. Không đổi runtime hay CI.
+
+#### AG406–420 · PASS local theo quan sát của attempt-001
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-420-installed)
+· [Biên nhận](ag_cases/verification-406-420.json). Q121 và OMA
+đối chiếu 428 ID mỗi vai trò, 338 đối chứng độc lập. Không thay
+hợp đồng runtime. Lần .maturin/codex-ag406-420 giữ FAILED_COLLECTION,
+0 ca do tên module có tiền tố lưu trữ. Lần mới cùng gốc thêm -retry
+dùng đúng tên module. Mỗi lần giới hạn 128 MiB và một worker,
+dư 5 GiB và 100.000 inode. Chỉ dọn scratch đã ngừng, giữ lần lượt
+59 và 160 tệp. Mỗi lần tăng 45.056 byte và 11 inode trống.
+Đối soát lại lần nộp thứ hai riêng, chưa chạy CI.

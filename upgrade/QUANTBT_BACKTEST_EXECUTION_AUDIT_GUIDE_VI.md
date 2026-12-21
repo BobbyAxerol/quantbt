@@ -10194,3 +10194,26 @@ và 106. Xác minh thời điểm, liên kết parent, giá, phí 0,190 và 0,20
 lượng tiêu thụ từng mã, vị thế và NAV từng bar bằng đơn vị 0,001.
 Không được đổi các bar trước. 24 ID mỗi vai trò, mỗi ID hai đường.
 Đây là kiểm riêng trên trọng số, không xác nhận mọi profile margin.
+
+<a id="ag406-420-installed"></a>
+### AG406–420 · Đối chiếu lần nộp đầu trên hai wheel
+
+[406–410](QUANTBT_AG_ROLLING_R406_R410_VI.md) · [411–415](QUANTBT_AG_ROLLING_R411_R415_VI.md)
+· [416–420](QUANTBT_AG_ROLLING_R416_R420_VI.md) · [Phép tính](ag_cases/reconcile_406_420.py)
+· [Kết quả](ag_cases/verification-406-420.json).
+
+Chỉ xét attempt-001, kể cả bản nguồn AG đã thay bằng lần nộp sau.
+Kiểm SHA bản lưu, JUnit không skip, import, ELF và đối chiếu theo ID
+giữa a535935 và hai bản cài e2d27fc. Mỗi vai trò đạt 428 ID
+(379 mới theo phân loại AG và 49 hồi quy). Từ tham số đầu vào,
+tính lại 338 dòng có đủ quan sát và làm sai một trường mỗi dòng
+để kiểm độ nhạy của phép so sánh. Tên module lưu trữ giữ nguyên.
+Ba lời dẫn 406, 414, 417 được thu hẹp sau khi so AST thân module.
+
+OMA kiểm kích hoạt bracket sau entry, chạm cùng phút, giá qua gap,
+trailing và khối lượng thoát. Q121 kiểm vị thế, phí, margin và clock
+nhận. AG409 phải cộng đúng độ trễ feedback. AG414 lần đầu chỉ có
+lượng đã sắp và số phí, thiếu giá có thứ tự. AG417 peer bán 104
+chưa thể khớp ở 95. Hai kết quả này riêng lẻ chưa đủ kết luận về
+thứ tự phân bổ. AG406 còn cần ràng buộc loại lỗi từ chối cụ thể.
+Kết quả giới hạn trên fixture, không suy rộng sang parity sàn.
