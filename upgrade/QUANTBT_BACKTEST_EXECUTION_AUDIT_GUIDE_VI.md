@@ -9626,3 +9626,17 @@ Kiểm trong .maturin/primus-capacity-27 với 36 quyết định tại ngưỡn
 so trực tiếp hàm capacity đã cài trên dữ liệu giả, 6 biên của hai mức
 dự kiến và 2 đầu vào sai. Không cấp tải thật trong phép thử này.
 Giữ snapshot, script, log, RSS, hash và cleanup. Không sửa host.
+
+<a id="ag366-370-preflight"></a>
+### AG366–370 · Đã đối chiếu hai vai trò trên a535935
+
+[Biên nhận](ag_cases/preflight-366-370.json) gồm 52, 70, 22, 38
+và 22 ID mỗi vai trò. Tám lượt v2 cho bốn vòng ngoài AG368 có
+peak_rss_kib từ 206.980 tới 222.588. Đây là RSS của tiến trình,
+không giới hạn được RAM cả cgroup. Đối chiếu manifest, JUnit, đầu
+vào, workload và cleanup. AG368 dùng lại v1 đã ghim theo hash ở
+[đợt trước](#ag368-partial). Giữ cả hai nguồn AG368 khi có retest,
+bộ đọc chỉ cho phép một tệp theo glob nên phải đối chiếu riêng.
+AG369 chưa chứng minh hai phân số khác nhau cùng ns trên lưới nhỏ,
+AG367 giữ phạm vi fill-OCO. 204 ID không chứng minh 204 trường hợp
+mới hay kết quả trên e2d27fc. Giữ nguyên lượt kiểm đã xếp hàng.

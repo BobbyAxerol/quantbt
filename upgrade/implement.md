@@ -96107,3 +96107,11 @@ mức tổng 28 GiB cho việc nhỏ. Không sửa slot, tiến trình, đầu v
 Ngân sách 8 MiB, giữ 5 GiB và 100.000 inode. Không có scratch cần dọn.
 Trong .maturin/primus-capacity-27 kiểm hash, ghi cleanup, toàn máy
 giảm 3.698.688 byte trống và tăng 34 inode trống khi có job khác.
+
+#### AG366–370 · Đã nhận 204 ID mỗi vai trò a535935
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-370-preflight).
+Đã kiểm đầu vào đã niêm phong và cleanup, lấy lại 22 ID AG368 v1
+đã ghi trước đó. Phần đọc dùng chung dự toán 8 MiB bên trên. Không có
+scratch mới. AG làm AG371–375 và AG368 bổ sung. Codex đối chiếu retest,
+tính mới và replay ứng viên trước khi nghiệm thu. Không thay engine.

@@ -1,0 +1,114 @@
+{
+  "AG366": {
+    "status": "PRELIMINARY",
+    "round": "AG366",
+    "source": "test_ag_r366_limit_bracket_open_shift_marketable_vs_retrace.py",
+    "source_sha256": "d35a900f92be3142c8e3b536933ddec37564c8972e65667e6f276a2fecd7905e",
+    "calls": {
+      "event_driven_chronological": 52,
+      "event_driven": 52,
+      "simulate": 52,
+      "backtest": 52
+    },
+    "count": 52,
+    "kinds": {
+      "new": 36,
+      "regression": 16
+    },
+    "manifest": "ffa2e632fcd804e88df6788f338b7347c4846503af4998848e80b49e39dd2c05",
+    "entries": 31,
+    "stems": [
+      "ag366-a535-direct-v2",
+      "ag366-a535-rebuilt-v2"
+    ]
+  },
+  "AG367": {
+    "status": "PRELIMINARY",
+    "round": "AG367",
+    "source": "test_ag_r367_oco_tp_partial_replace_fok_vs_ioc_capital.py",
+    "source_sha256": "237682f73f2913f7013f166ac0007f8106803a74ff2f1d2f7ed0b9deaa3e8d43",
+    "calls": {
+      "event_driven_chronological": 70,
+      "event_driven": 70,
+      "simulate": 70,
+      "backtest": 70
+    },
+    "count": 70,
+    "kinds": {
+      "new": 66,
+      "regression": 4
+    },
+    "manifest": "f52ed3fef750c3ac005bb7010263bf267a210dec6a1c5d8f6680da3facf38b8a",
+    "entries": 30,
+    "stems": [
+      "ag367-a535-direct-v2",
+      "ag367-a535-rebuilt-v2"
+    ]
+  },
+  "AG368": {
+    "status": "PRELIMINARY",
+    "round": "AG368",
+    "source": "test_ag_r368_seeded_trailing_partial_stop_anchor_shift_ckpt.py",
+    "source_sha256": "e96e77c64191c20cfb40f9e76a316d738f1b9347054ec06ff227b630fec06198",
+    "calls": {
+      "event_driven": 22,
+      "simulate": 22,
+      "backtest": 22
+    },
+    "count": 22,
+    "kinds": {
+      "new": 18,
+      "regression": 4
+    },
+    "manifest": "5f3c2a385545d769d0739f1ebf2c0ae77f6778b4ac42a6fee30ac02d72206b18",
+    "entries": 16,
+    "stems": [
+      "ag368-a535-direct-v1",
+      "ag368-a535-rebuilt-v1"
+    ]
+  },
+  "AG369": {
+    "status": "PRELIMINARY",
+    "round": "AG369",
+    "source": "test_ag_r369_bar1m_rational_frontier_cancel_clocks.py",
+    "source_sha256": "a2a354eef298393e894fd9f68e87930419869ca05a855acf8e7bd3d1703e2871",
+    "calls": {
+      "event_driven": 38,
+      "simulate": 38,
+      "backtest": 38
+    },
+    "count": 38,
+    "kinds": {
+      "new": 30,
+      "regression": 8
+    },
+    "manifest": "6084cf646bb4a8062812c59a1a4f8369c6869742b7e3fbc694a0f504559bb2a4",
+    "entries": 30,
+    "stems": [
+      "ag369-a535-direct-v2",
+      "ag369-a535-rebuilt-v2"
+    ]
+  },
+  "AG370": {
+    "status": "PRELIMINARY",
+    "round": "AG370",
+    "source": "test_ag_r370_hedge_bar1m_gap_exit_owner_restore.py",
+    "source_sha256": "58a44be891fd9c7358987001f9baac57693bf844d7184609afaf60c75170e0b0",
+    "calls": {
+      "event_driven": 21,
+      "simulate": 21,
+      "backtest": 21
+    },
+    "count": 22,
+    "kinds": {
+      "new": 18,
+      "regression": 4
+    },
+    "manifest": "8af854245ff273d393bec8d2c42faaee1056b01af7fa345deb2ed2d903f3d497",
+    "entries": 32,
+    "stems": [
+      "ag370-a535-direct-v2",
+      "ag370-a535-rebuilt-v2"
+    ]
+  }
+}
