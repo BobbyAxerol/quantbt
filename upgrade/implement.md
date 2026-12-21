@@ -96077,3 +96077,10 @@ owner. Đối chiếu các worktree Q121, RI, NEXT-07, MAC và causal,
 không sửa nguồn runtime. Dự toán .maturin/codex-ag361-365 tăng tối đa
 512 MiB, dư 5 GiB và 100.000 inode, giữ log, XML, snapshot và artifact,
 chỉ dọn scratch đã dừng. Bước đọc hồ sơ không tạo scratch cần dọn.
+
+#### AG368 · Đã trả bổ sung trong khi các vòng khác tiếp tục
+
+[Guide và điều kiện nhận lại](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag368-partial).
+Đọc hồ sơ v1 đã niêm phong, đối soát 16/22 ID mỗi vai trò trên a535935.
+Chưa nghiệm thu giả thuyết dịch thời điểm quan sát. AG bổ sung độc lập,
+Codex kiểm hai bản cài sau khi nhận. Không build, không phát sinh scratch.

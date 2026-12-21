@@ -1,0 +1,41 @@
+{
+  "status": "PARTIAL",
+  "baseline": "a535935",
+  "packet": {
+    "status": "PRELIMINARY",
+    "round": "AG368",
+    "source": "test_ag_r368_seeded_trailing_partial_stop_anchor_shift_ckpt.py",
+    "source_sha256": "e96e77c64191c20cfb40f9e76a316d738f1b9347054ec06ff227b630fec06198",
+    "calls": {
+      "event_driven": 22,
+      "simulate": 22,
+      "backtest": 22
+    },
+    "count": 22,
+    "kinds": {
+      "new": 18,
+      "regression": 4
+    },
+    "manifest": "5f3c2a385545d769d0739f1ebf2c0ae77f6778b4ac42a6fee30ac02d72206b18",
+    "entries": 16,
+    "stems": [
+      "ag368-a535-direct-v1",
+      "ag368-a535-rebuilt-v1"
+    ]
+  },
+  "roles": {
+    "direct": {
+      "workload_sha256": "560c2a0510153c2d2087bc8e526c6d16176ac5fdb4ebecb7d90106e8f3ab7ece",
+      "observed": 16,
+      "matched_groups": 4,
+      "other_ids": 6
+    },
+    "rebuilt": {
+      "workload_sha256": "560c2a0510153c2d2087bc8e526c6d16176ac5fdb4ebecb7d90106e8f3ab7ece",
+      "observed": 16,
+      "matched_groups": 4,
+      "other_ids": 6
+    }
+  },
+  "scope": "Recorded integer observations, not original floating NAV. The recovery magnitude changes only after the trigger. Fees and exit request clock require a separate observation."
+}

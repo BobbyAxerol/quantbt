@@ -9541,3 +9541,21 @@ là điều kiện riêng ở AG406. Giữ lỗi fixture và log trước khi đ
 Tái sử dụng AG362 trên e2d27fc theo đúng hash. Còn 88 ID phải kiểm
 trên hai bản cài của ứng viên. Ghi riêng kết quả mỗi vòng khi có đủ
 hai XML, workload, hash và cleanup.
+
+<a id="ag368-partial"></a>
+### AG368 · Thu hồi sau trailing stop, lần 1
+
+Theo [nhiệm vụ AG368](QUANTBT_AG_ROLLING_R366_R375_VI.md),
+[biên nhận](ag_cases/preflight-368.json) giữ 22 ID mỗi bản cài a535935.
+Với 16 ID có quan sát, mỗi phía mở 5 lot ở t4, thoát q ∈ {1, 3}
+ở t14 rồi hết ở t20. Vị thế chịu funding ở t15 còn 5 − q.
+Từ giá khớp và side s, NAV nguyên kỳ vọng bằng
+20.000 + 9q + 17(5 − q) − s(5 − q). Bốn nhóm (s, q) đều khớp
+khi thay điểm khôi phục và độ lớn nhịp hồi. Sáu ID khác chỉ giữ
+kết quả gốc.
+
+PARTIAL. Cả t16 và t18 đều sau trigger t13, số nguyên không chứng minh
+NAV gốc và phí. AG giữ v1, làm đối chứng dịch cùng một giá thuận lợi
+qua trigger, thêm thanh khoản sau quan sát cuối, kiểm thời điểm phát lệnh,
+phí và NAV chưa ép kiểu. Q121 kiểm fill, OMA kiểm trigger và RI kiểm
+cutoff trước khi chạy lại trên ứng viên.
