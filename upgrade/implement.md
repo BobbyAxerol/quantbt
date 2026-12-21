@@ -96732,3 +96732,14 @@ volume, phân bổ và receipt. So 323 hàng, 5 lỗi và 1.100 biến đổi
 chừa 5 GiB và 100.000 inode. Cleanup giữ 61 + 60 + 5 tệp, dung lượng
 trống tăng 3.661.824 byte và 124 inode. Không sửa engine. Wheel mới
 AG438/451 còn chờ check. CI và phát hành dừng.
+
+#### AG476, 477, 482, 483 · Đối chứng clock và quyền bán
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-483-arrival).
+Q121 và OMA chốt 54 + 48 ID trên mỗi wheel e2d27fc bằng fill, phí,
+NAV, reserve, funding và restore ở route hỗ trợ. Giữ các vector cũ
+theo đúng thời điểm gửi. Tách receipt khỏi lệnh thực đến. Một worker
+probe, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Đã kiểm nguồn,
+origin, JUnit, hash wheel và ELF. Cleanup giữ 13 + 12 tệp, dung lượng
+trống tăng 90.112 byte và 22 inode. AG xác nhận AG486–495, đã khởi
+động AG486–490. Giữ riêng lượt check AG438 và AG451 phụ thuộc.

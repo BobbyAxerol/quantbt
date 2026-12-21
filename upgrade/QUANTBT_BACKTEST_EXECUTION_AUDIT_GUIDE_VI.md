@@ -10784,3 +10784,31 @@ giữ bản trước sửa ở codex-ag476-480. AG476, AG481, AG482 lưu direct
 v1 đỏ lần lượt 24, 11 và 2 tại attempt-001. Với AG481, nhân FX cho
 NAV và phân biệt view trung gian với view cuối. Hai vòng kia đã
 thay thời điểm gửi lệnh, cần giữ kiểm chứng đầu vào ban đầu riêng.
+
+<a id="ag476-483-arrival"></a>
+### AG476, 477, 482, 483 · Tái kiểm thời điểm gửi và đến
+
+[Biên nhận riêng](ag_cases/verification-arrival-476-483.json) trên
+e2d27fc, ELF 96d246d8. 102 ID mỗi vai trò. Một số đầu vào trùng ca
+AG đã chạy, không cộng vào số cấu hình kinh tế độc nhất.
+
+- [54 ca giữ mốc gửi ban đầu](../tests/q12116/test_first_wick_and_quote_arrival.py).
+  Khi gửi ngay ở bar 2 chỉ có 1 lot, FOK 3 lot không lấy depth.
+  V4 cho peer IOC khớp tại Open trước wick, V5 khớp lệnh cũ tại
+  wick trước close ingress. Python và Rust cùng kết quả về fill,
+  phí, vị thế và NAV. Ở hợp đồng quote tuổi tối đa 0, độ trễ 2 ns,
+  gửi sớm 0 hoặc 1 ns vẫn đến trễ, không có fill hay số tiền funding.
+  Gửi sớm 2 ns mới khớp cả ba, bill −5 hoặc −3 theo fixing.
+- [48 ca kiểm độc lập](../tests/q12116/test_exit_arrival_funding_and_holds.py).
+  Giữ trail chưa trigger. IOC thực đến t9 hoặc t12 khớp 1 lot, lệch
+  1 ns ở cả hai phía không khớp. Tách kiểm tra này khỏi trường hợp
+  hai lệnh cùng đủ điều kiện tranh một print. Tách exit 5 lot thành
+  hai IOC, clip đầu 1, 2 hoặc 4. Fixing t8 dùng đủ 5 lot, t9 dùng
+  phần dư. Cả hai phía có đúng fill, NAV và một bill qua restore.
+  Sau cancel, shrink hoặc amend bị từ chối, IOC đủ tiền có thể lấy
+  3 lot ở book mỏng, FOK thiếu depth không lấy gì. Yêu cầu vượt
+  inventory 1 lot không khớp ở profile này, cả trước khi client
+  nhận ACK. So ví khả dụng, phần giữ lại và NAV sau cold restore.
+- Lỗi lập thư mục receipts của lượt đầu xảy ra trước pytest, giữ log.
+  Không có lỗi runtime tái hiện trong hai lô bổ sung. Đây là kiểm
+  theo hợp đồng giả lập, chưa chứng nhận khớp lệnh thật trên sàn.
