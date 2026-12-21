@@ -96413,3 +96413,13 @@ theo từng ID, Codex tái hiện sai lệch, sửa lỗi đã xác minh rồi k
 ứng viên. Mỗi vòng tăng tối đa 1 GiB, dư 5 GiB và 100.000 inode,
 giữ log và chỉ dọn scratch đã ngừng. Chưa có kết quả AG431–440.
 Không bật CI hoặc phát hành.
+
+#### AG416–420 · Nhận 184 ID mỗi vai trò a535935, AG417 còn PARTIAL
+
+[Hồ sơ](ag_cases/baseline-416-420.json) và [giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag416-intake).
+Q121 kiểm phí và capacity, OMA kiểm activation, RI kiểm prefix.
+Đã gửi AG417 RETEST vào CHANNEL sau gói đến 430. Chưa có kết quả
+ứng viên. AG dọn scratch gói, tăng 688.128 byte và 124 inode trống.
+Codex chỉ đọc hồ sơ và ghi biên nhận, không build hay tạo scratch.
+Trong lúc đối soát giảm 12.288 byte và một inode trống trên volume
+chung, vẫn dư trên 5 GiB và 100.000 inode. Giữ nguyên các job khác.

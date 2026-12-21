@@ -1,0 +1,144 @@
+{
+  "cleanup": {
+    "cleaned_at": "2026-12-21T10:09:50Z",
+    "free_bytes_after": 528704913408,
+    "free_bytes_before": 528704225280,
+    "free_bytes_delta": 688128,
+    "free_inodes_after": 80881599,
+    "free_inodes_before": 80881475,
+    "pack": "AG416-420",
+    "removed_paths": [
+      ".maturin/ag-audit/batch-r416-r420"
+    ],
+    "scratch_bytes_removed": 91588435,
+    "status": "PASS_CLEANUP"
+  },
+  "cleanup_sha256": "507a626e3c1dce145202cb655f776af96e67753f49bc83da84dedba79870f6ff",
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "coverage_sha256": "b1dc3a94bf9555016aea13382c1b4192c81ffcfe976419be31899d03601ed275",
+  "rounds": {
+    "416": {
+      "calls": {
+        "backtest": 56,
+        "event_driven": 56,
+        "event_driven_chronological": 56,
+        "simulate": 56
+      },
+      "count": 56,
+      "entries": 16,
+      "guard_subset": 4,
+      "kinds": {
+        "new": 52,
+        "regression": 4
+      },
+      "manifest": "9fa689485e8b2aae7aaff03f8c2ace09eb0abd4a228d9776811bbe42027bd691",
+      "observations_per_role_sha256": "2158d3972db190143aa4bd4acba84fb6ca2146dffd49180fd2ad3747b68272f3",
+      "round": "AG416",
+      "source": "test_ag_r416_gap_stop_limit_partial_retrace_oco.py",
+      "source_sha256": "3e27a396ece9bb2c5b61ba38b3c389f56df349e6fc86a1bfc721b7edf3eda0fe",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag416-a535-direct-v1",
+        "ag416-a535-rebuilt-v1"
+      ]
+    },
+    "417": {
+      "calls": {
+        "backtest": 64,
+        "event_driven": 64,
+        "event_driven_chronological": 64,
+        "simulate": 64
+      },
+      "count": 64,
+      "entries": 30,
+      "guard_subset": 4,
+      "kinds": {
+        "new": 60,
+        "regression": 4
+      },
+      "manifest": "77d34e185d6a71687a211b32ff07605582824b648a79840d417ff57f4532fb85",
+      "observations_per_role_sha256": "f80733f753c0669a3e4252d367174c6a90dcba37924f50f68d4b3d5213fe54f9",
+      "round": "AG417",
+      "source": "test_ag_r417_gap_stop_fok_ioc_peer_priority_tiebreak.py",
+      "source_sha256": "715be2be9e69c5501d0779e7f79eb9a47b92f59c6466f581a899b4bb65293fea",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag417-a535-direct-v2",
+        "ag417-a535-rebuilt-v2"
+      ]
+    },
+    "418": {
+      "calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 22,
+      "entries": 30,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "9676b90c89a2b748c515733dcfdff3402a0263bac3c0b65eed95341b4c2f82c6",
+      "observations_per_role_sha256": "8eea4b31ae0d637f6af0eed0bb426343eed0342dd6b388dabf8b235cb141cc4b",
+      "round": "AG418",
+      "source": "test_ag_r418_minute_protection_gap_open_90_93_cold.py",
+      "source_sha256": "7c848ff3e71b87ddb37e36a4329f706ee50a56c647165ba611f0c2f4344acb3d",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag418-a535-direct-v2",
+        "ag418-a535-rebuilt-v2"
+      ]
+    },
+    "419": {
+      "calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 14,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 10,
+        "regression": 4
+      },
+      "manifest": "c5fb190a419abf2055bf8f8f6543a22571e24cea48e037384a635b48aa85a136",
+      "observations_per_role_sha256": "4ba55d96f122f702b4ab8daac4c50c3a5d980bee37f8350b70ce057186f0517e",
+      "round": "AG419",
+      "source": "test_ag_r419_trailing_split_parent_fee_commands_join.py",
+      "source_sha256": "8cb072c076c168df4a67062bff80df5ab34617218d4f064cf00d1dfad323b8c6",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag419-a535-direct-v1",
+        "ag419-a535-rebuilt-v1"
+      ]
+    },
+    "420": {
+      "calls": {
+        "backtest": 28,
+        "event_driven": 28,
+        "simulate": 28
+      },
+      "count": 28,
+      "entries": 32,
+      "guard_subset": 6,
+      "kinds": {
+        "new": 24,
+        "regression": 4
+      },
+      "manifest": "fb19edf98b880752858e4df9f1497c91e7a1084f80e1e74bbfdf34b7e456cc0b",
+      "observations_per_role_sha256": "b9a8ad93dc9c3d5c65e2a3a0d883ada54e1c54b50fd58ce3d4ececdda2179170",
+      "round": "AG420",
+      "source": "test_ag_r420_halt_trailing_mark_vs_observation_flat_ctrl.py",
+      "source_sha256": "d398c3f730e2879d9477b2d03d4055f9ec2be5f7eb9f879cd0b67997f8790e38",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag420-a535-direct-v2",
+        "ag420-a535-rebuilt-v2"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

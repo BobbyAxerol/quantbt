@@ -10158,3 +10158,22 @@ dự đoán cần thử. Yêu cầu tách từng lớp, báo PARTIAL khi thiếu
 và giữ kết quả không đạt. Mỗi giả thuyết cần đầu vào, biến đổi, kết quả
 gốc và phép tính độc lập. Nghiệm thu từng vòng trên ứng viên sau khi
 AG niêm phong hai vai trò của nền.
+
+<a id="ag416-intake"></a>
+### AG416–420 · Tiếp nhận nền AG và trả lại nhánh callback
+
+[Phiếu gốc](QUANTBT_AG_ROLLING_R416_R420_VI.md) · [Biên nhận](ag_cases/baseline-416-420.json).
+
+Đối chiếu check_ready, bản sao nguồn, JUnit, ID workload, hash hai
+vai trò và số guard. Trên a535935 mỗi vai trò có 56, 64, 22, 14 và
+28 ID, gồm 164 nhãn mới và 20 hồi quy. 18 guard nằm trong các ID đó.
+Không chuyển kết quả sang e2d27fc khi chưa chạy lại.
+
+AG417 còn PARTIAL. Bốn lời gọi trong nguồn bàn giao đều dùng mặc
+định orders của [_run](../tests/q12116/test_r3_b_chronology.py).
+H1a có gap 10 tick ngược vị thế, limit cách 5 tick. Khi kích hoạt,
+cả IOC và FOK đều không thể khớp tại Open vì giá. Peer chỉ đủ điều
+kiện ở bar sau. Đã yêu cầu AG giữ nhánh này, bổ sung cùng lịch qua
+callback strategy và tình huống giá Open đúng limit, 1 lot đối với
+lệnh 2 lot và peer tranh cùng Open. Phải đối soát thứ tự, từng fill,
+phí, tiền và lượng còn treo trước khi đổi capacity tương lai.
