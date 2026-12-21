@@ -3804,5 +3804,133 @@
     "witness": "500.json",
     "witness_sha256": "3972bfb7eebcd9fc3b3472d49152eb2bd43062e29579c3760930f680a7aa6a67",
     "sha256": "5e2aa2a8cded60cb710c320834895689f061eb4c6752a1bec6172b12c4fb6f88"
+  },
+  {
+    "id": "AG501",
+    "file": "test_ag_r501_algorithm_depth_age_chase_tail_inflight_1ns_expiry.py",
+    "source_sha256": "f8af58d744383532b6d751d4d395636dc80d8b2ae2c4c65e01e5b2f7e1d3061a",
+    "witness": "501.json",
+    "witness_sha256": "b0cf49dd16bb4c8be0b0191011a1d8030a03a34860d183281af7a8b54ee03048",
+    "sha256": "055ea934f427a77a39663a0280c95a64b38e483e1f94a76afcd433e636ce4dbc"
+  },
+  {
+    "id": "AG502",
+    "file": "test_ag_r502_algorithm_quote_commitments_twap_two_children_peer_fee1.py",
+    "source_sha256": "20cf2ea9921133508163be659e2d118c5c1872d236f28bca40293685b92ec7dc",
+    "witness": "502.json",
+    "witness_sha256": "7982d07c264c39a7eec5144363dcb20184e32708e208e2c1db33857ef99de23d",
+    "sha256": "2321886e31891bd234b6358a1e44ad26c13cbfb453c7c7b64b4bb17d49d4239f"
+  },
+  {
+    "id": "AG503",
+    "file": "test_ag_r503_depth_quote_fok_out_of_limit_level_ioc_vs_fok_restore.py",
+    "source_sha256": "02c5647d9b795f77a773fb8c88b0d76321b110395529995d33694170c067e3c3",
+    "witness": "503.json",
+    "witness_sha256": "5ecc133d49d3972d6b4236af98f91ae2ee54af87ac5b18d5c3780f4583a104ac",
+    "sha256": "5e87480e31b3da73a03bc03ca849a3adbf5cf75f3142ca250ab4950747c20168"
+  },
+  {
+    "id": "AG504",
+    "file": "test_ag_r504_hedge_pool_queue_resync_old_epoch_same_recv_swap_amend.py",
+    "source_sha256": "badb0eda27576a31163d9cb4d9baeb8a182169de04fd0b1a28d64abaa004fc53",
+    "witness": "504.json",
+    "witness_sha256": "aa62f7645889c5ac98f452659cd6845304d180d782810b754238008accf8d6f4",
+    "sha256": "187c9e1c07a0041ac6a5622065fb419307e6c8b182ce2ab5f6a95b322a16627b"
+  },
+  {
+    "id": "AG505",
+    "file": "test_ag_r505_definition_fee_collision_grid_between_partials_old_snap.py",
+    "source_sha256": "92136ded743af90d62c667a33e7e756b7502fb533383382d83c438959d362810",
+    "witness": "505.json",
+    "witness_sha256": "12553c8af1a2ca30e5ddb375134c656a6892020368f24cffddbd0b6d184d82bc",
+    "sha256": "c285c15c1568bb2788e4f4a3cbfd779adc445239ef12f8d0d421bd6d9954071a"
+  },
+  {
+    "id": "AG506",
+    "file": "test_ag_r506_chronological_fok_replace_gap_limit_sibling_authority.py",
+    "source_sha256": "5d9145260b890e418978631d17472851f6c5203f4d96621afd0974ff8e620d92",
+    "witness": "506/direct.json",
+    "witness_sha256": "9ee950829c297b47547d569d369ad5e026c76d7904aa12dc12bab74040e6745f",
+    "sha256": "157991170ddbf568f6fae258644d9584409bc09cef23540254de0534bbf06ba4"
+  },
+  {
+    "id": "AG507",
+    "file": "test_ag_r507_oma_bar1m_stop_limit_revisit_tick_last_lot_reconnect.py",
+    "source_sha256": "f1fe2bb7fba18052e7b5a8497deb1e0ebb633f01343dd5f2c45b5c59cbc6f7f8",
+    "witness": "507.json",
+    "witness_sha256": "4b58bef2579ad2c98ac4885a8027e4773cbcbe82ee00c1dba4256530e16e936b",
+    "sha256": "b7ca1a711fcf0d30c06fe25a1a208acbec18ff5392fb39112f74a80503a40498"
+  },
+  {
+    "id": "AG508",
+    "file": "test_ag_r508_intrabar_ordered_risk_credit_shift_mm_wick_guard.py",
+    "source_sha256": "bde1fa35f0cf35c97b69d3e1523638e49f2dbae274e3cc9d783b1dff2667893c",
+    "witness": "508.json",
+    "witness_sha256": "6ef3b103772dca5b362dc04546080c081266775ab8b46f7b69ec18a6db786591",
+    "sha256": "4bfffb22b1d26f1588eb560ac2f74280e429c9e15beef3ec7542812004423050"
+  },
+  {
+    "id": "AG509",
+    "file": "test_ag_r509_hedge_order_lifecycle_competing_closes_swap_restore.py",
+    "source_sha256": "93103f000395b93f35f595eb7b87cf2c3ef2631af60ee85641209ab8f4fbdff5",
+    "witness": "509.json",
+    "witness_sha256": "bba250ec14277cb025e6ccdc44318b435cf096729001299e8d309af7ef0d271b",
+    "sha256": "5671c0b8066a6c6a95e2b09d31f8b5db5c5f0d6d2552d74c88024e1784ccc88a"
+  },
+  {
+    "id": "AG510",
+    "file": "test_ag_r510_reserve_economic_frontiers_two_partials_fee_b_boundary.py",
+    "source_sha256": "bfa6e139fc09b2b2947c44541b102a9d25dec85ffab4d1af45a90199e42135cf",
+    "witness": "510.json",
+    "witness_sha256": "c7cb0f6a08fd299ad5b33d26bb94eda74abba9fbf7a0ffc8af88a6adc3a7660c",
+    "sha256": "e8321d5d4a08e29171dc120e97fda7c23dffd1197f710e045b4807b8434e855c"
+  },
+  {
+    "id": "AG511",
+    "file": "test_ag_r511_retry_modeled_settlement_before_after_fixing_mutated_id.py",
+    "source_sha256": "d82fa8e6da12e81effb5e7ed91fa0322aa49e2b80270df1fd18044d52a49b867",
+    "witness": "511.json",
+    "witness_sha256": "4c6c454f1895557b48201fcef070eb1ae422ee96dc67566ed0d8c154cacc87fa",
+    "sha256": "5e4a8e0a980c5f56970402a7ab49502407532046a7b53dfc80bb568fc4bb727b"
+  },
+  {
+    "id": "AG512",
+    "file": "test_ag_r512_historical_funding_handoff_detach_causal_guards.py",
+    "source_sha256": "ee89b99e8a74ad07eaf03a5bb58466504663b880fe85f2f1d72a43ee6551d1d5",
+    "witness": "512.json",
+    "witness_sha256": "7a4dab982ac5318ee78a5f57aca220917928ad5d3e2221480817aac3bb67dc44",
+    "sha256": "380da26492cad95045d7a4a702eb456051faf32ffedcc104db4615d4b4d93cb7"
+  },
+  {
+    "id": "AG513",
+    "file": "test_ag_r513_physical_action_funding_completion_zero_signed_revision.py",
+    "source_sha256": "cf19c6d0849f33c1e1c39ba7823e3135da71e2dd2d2add6d7ace18adea53034a",
+    "witness": "513.json",
+    "witness_sha256": "85a2659f39a119ed655f9f6149f5ee23f3d299d0d60a5d643eb91c74238f8721",
+    "sha256": "afa7ab2371586f2971404c47ff06c67d4a58cf7558dee16cc06ccbae324c3cfe"
+  },
+  {
+    "id": "AG514",
+    "file": "test_ag_r514_product_order_expiry_two_owners_release_correction.py",
+    "source_sha256": "723168e5ae88b2f246b6dc12c1f52d7097a98516ed8a2d84e91f51a86fda482c",
+    "witness": "514.json",
+    "witness_sha256": "02893737586e3cef1f47216bddb365473951adbc3947071b048f85095db82b42",
+    "sha256": "f7fc7e465953c87a353f57622ea0f7b21379cbb9cb92efb286a8dc5127fe0c0f"
+  },
+  {
+    "id": "AG515",
+    "file": "test_ag_r515_imported_action_transfer_fx_fees_shift_witness.py",
+    "source_sha256": "ebe5cd25643725a44af96ad968036db68b093df0a61e0d7de2404cfa0b637d7a",
+    "witness": "515.json",
+    "witness_sha256": "370c162e8fa8094dfdc0f76d671b7b2c6e6ee7abd5864816429ce5ed6ccddae1",
+    "sha256": "1bcbc0535cfb0bf9c7d0755a704fe3e6b112639460e9614825e1283ed6f0953c"
+  },
+  {
+    "id": "AG516",
+    "file": "test_ag_r516_chronological_lifecycle_open_close_cancel_gtd_parity.py",
+    "source_sha256": "0f56fae604bd14d47895a496caf8877e22a7047b9b67ce844b78f5df5d439c1e",
+    "witness": "original-516.json",
+    "witness_sha256": "65d3155e7b0de88819bbf699db732ffd387a030824977149c95e1d255722385a",
+    "sha256": "57e5d45c88522399af5771ea200556ca033a2952b299aaf78af5cdad37898542"
   }
 ]

@@ -48,6 +48,15 @@ prepared contexts when the calendar changes. This rule is local to
 close targets. Conditional execution, WFO and explicit calendar
 contracts keep their own clock rules.
 
+For `hedge_type="unit"`, each instrument's first eligible close on
+the chosen calendar fixes its scale, even if that quote precedes the
+first nonzero target. With a budget of 100 and a multiplier of 2, a
+first eligible close of 80 anchors 0.625 units. If an explicit calendar
+starts later and the first eligible close is 100, the same signal
+anchors 0.5 units. An earlier quote may still appear as a valuation
+mark. Check the [calendar and sizing examples](../tests/test_phase16_prepared_service_context.py)
+before comparing runs on different calendars.
+
 The portfolio calendar can include bars without a quote for a symbol.
 Carried prices remain available to value positions. With the default
 zero-staleness policy, an order needs an observed close for its symbol.

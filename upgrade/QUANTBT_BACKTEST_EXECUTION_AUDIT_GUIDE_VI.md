@@ -11045,3 +11045,74 @@ ca FOK, OCO và lệnh kế tiếp. Trên bản ghép với sửa calendar AG438
 mỗi wheel đạt 24 AG506 + 403 ca mục tiêu, gồm 72 ca mới. 899 tệp
 package khớp source và hai wheel trùng từng byte. Giữ nguyên hồ sơ
 lịch sử, ABI và lịch phát hành.
+
+<a id="ag501-515-installed"></a>
+### AG501–515 · Đối soát sau khi sửa mã hủy
+
+[AG501–505](QUANTBT_AG_ROLLING_R496_R505_VI.md) ·
+[AG506–515](QUANTBT_AG_ROLLING_R506_R515_VI.md) ·
+[AG506-F1](#ag506-f1) · [Bảng kiểm](ag_cases/verification-501-516.json) ·
+[Phép tính độc lập](ag_cases/reconcile_501_515.py).
+
+Ứng viên local 24d798a trên fix/causal-portfolio-clock-438. Q121 đối
+chiếu lệnh và dòng tiền, OMA kiểm lịch thực thi, MAC kiểm vốn dùng
+chung. Hai bản cài đạt cùng 330 ID gồm 300 mới và 30 hồi quy. 14 gói
+khớp toàn bộ dòng sau chuẩn hóa định danh file. AG506 giữ 16 kết quả
+cũ, thêm 8 ca Python hết lệch sau sửa. Nguồn gốc, SHA và bằng chứng
+được tách trong [sổ nguồn](ag_cases/sources.json). Chỉ thay mô tả đầu
+module khi lưu bản test, giữ nguyên cây cú pháp phần thực thi.
+Dùng witness AG506 từ bản cài đã sửa, giữ cả manifest lỗi ban đầu.
+
+| Vòng | Phép kiểm lại tại các mốc quan trọng |
+|---|---|
+| 501–503 | Reserve khi đuổi giá, phí từng child TWAP, depth trong limit và phần dư FOK/IOC |
+| 504–506 | Thứ tự queue qua reset, fee theo giờ khớp và mã hủy sibling sau REPLACE |
+| 507–509 | Retouch BAR1M sau reconnect, risk tại Open trước funding, vị thế và IM/MM gross theo side |
+| 510–512 | Vốn còn lại sau từng partial, retry và phí, quyền funding qua hai lần restore |
+| 513–515 | Funding làm tròn về 0 và điều chỉnh có dấu, release khi hết hạn và tỷ giá phân bổ phí |
+
+Tính lại một số trường từ params ở 226 dòng direct, không đọc exp.
+Phát hiện 226/226 thay đổi có chủ đích trên bản sao kết quả. Phép
+kiểm này đo khả năng phát hiện sai của bộ đối chiếu. Các ca đó đã
+nằm trong 330 ID. Lần thử đầu của bộ đối chiếu giải phóng nhầm 300
+khi amend post-only bị từ chối và chọn nhầm một dòng AG504 theo cut.
+Đã sửa để giữ lệnh cũ và chọn đúng loại dữ kiện. AG512 đối chiếu
+trực tiếp bill và revision từ hai lần chạy trước khi ghi giá trị dự
+kiến vào một số trường got. Riêng JSON không đủ chứng minh hai trường
+này. Đã yêu cầu AG ghi trực tiếp giá trị đo trong lượt sau.
+
+[Kiểm độc lập AG515](../tests/q12116/test_imported_fee_without_intermediate_fx.py)
+bổ sung phép kiểm sau khi bỏ quote 790. Tỷ giá mở 2 còn hiệu lực.
+Khi chuyển 10 và mất phí 2 tại t22, số quy đổi là 20 và 4. Đổi tỷ
+giá t24 từ 4 lên 7 không sửa hai khoản đó. Đủ isolated và pooled.
+Lần đầu bộ đọc test tra operation_id trên cả dòng số dư đầu kỳ nên
+4 ca dừng với KeyError. Sau khi tách hai loại bút toán hiện hành,
+4 ca mới và 2 hồi quy đều đạt.
+
+[AG516](QUANTBT_AG_ROLLING_R516_R525_VI.md) nộp tiếp 24 ca, 22 mới
+và 2 hồi quy. Hai wheel khớp cả 24 dòng. Dựng lại 16 ca mở 2, đóng 1,
+phí 0,3, NAV 9.999,7. Hủy chủ động và hết hạn GTD vẫn có mã 0.
+Tách riêng với mã 5 của AG506. Tổng AG501–516 là 354 ID.
+
+<a id="calendar-438-installed"></a>
+### AG438 và AG451 · Lịch danh mục trên bản ghép 24d798a
+
+[Quy tắc lịch](../docs/portfolio_engine_v3.md#close-targets-on-different-calendars)
+· [Test Phase 16](../tests/test_phase16_prepared_service_context.py)
+· [Biên nhận hai bản cài](ag_cases/verification-501-516.json).
+
+Giữ lượt đầu 557 đạt, 3 lỗi trên 560 ca mỗi vai trò. Ba ca cũ kỳ vọng
+lịch mã đầu dù không truyền datetime_index. Chỉ sửa fixture để chỉ
+định lịch khi cần loại mốc ngoài lưới. Không đổi kết quả kỳ vọng cũ.
+Thêm 12 ca direct và prepared cho lịch hợp, đảo thứ tự mã, kiểm cả
+turnover và NAV. Giá 104 giữa giờ dùng để định giá. B chưa thể thoát
+ở mốc kế vì thiếu giá thực, chờ đến 110. Với unit và multiplier 2,
+ngân sách 100 và giá đầu 80 hoặc 125, số lot 0,625 hoặc 0,4. Truyền
+lịch muộn có giá đầu đủ điều kiện 100 thì số lot là 0,5.
+
+Mỗi vai trò có 354 ID AG, 403 ca mục tiêu, 454 ca của 12 file giữ
+nguyên trừ 72 ID đã chạy, 118 ca Phase 16 chạy lại trọn file, 10 ca
+đặc tả Phase 11, 24 ca ba mã và 6 ca FX. Tổng 1.297 ID duy nhất.
+Trong đó có 72 ca missing clock, 48 sparse daily exits và 24 sparse
+union. Chỉ tính từng ID một lần. Kết quả này áp dụng trên 24d798a,
+không gán PASS cho job check cũ hoặc cho artifact AG a535935.

@@ -96875,3 +96875,24 @@ worker quick, intake 32 MiB, đối chứng 128 MiB và build Python
 512 MiB, chừa 5 GiB và 100.000 inode. Intake và baseline đã dọn,
 trống tăng 45.056 byte và 11 inode. Giữ môi trường đang kiểm 14
 gói còn lại, chốt cleanup khi xong. CI và phát hành tạm dừng.
+
+#### AG501–516 · Nghiệm thu cuốn chiếu và lịch AG438/451 trên bản ghép
+
+[Guide, owner và phép kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag501-515-installed)
+· [Lịch danh mục](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#calendar-438-installed)
+· [SHA, JUnit, đối chứng và cleanup](ag_cases/verification-501-516.json).
+Chốt runtime 24d798a, tree b3c08a29. Cả hai wheel aa2fca2c trên ELF
+96d246d8 đạt 1.297 ID riêng mỗi vai trò. Đã đối chiếu 354 ID AG
+(322 mới, 32 hồi quy) và 226 đối chứng âm trên bản sao. Tách lịch
+tường minh và lịch hợp trong Phase 16, giữ lỗi gốc, không đổi engine
+để khớp kỳ vọng của lịch cũ. Chốt FX khi thiếu quan sát trung gian.
+Kiểm hash và biên dịch 489 nguồn AG. MAC nhận kết quả lịch trên
+bản ghép. Lượt check AG438 cũ vẫn tách biệt, tiến trình chờ nối
+AG451 cũ đã thoát 143 trước khi chạy. Giữ nguyên các nguồn đã ghim
+trên causal-execution-conformance. Không chuyển kết quả sang SHA cũ.
+
+Giữ ngân sách 512 MiB cho hai cài đặt và hồi quy bổ sung, 8 MiB cho
+đối chứng trên JSON, một worker, tối thiểu 5 GiB và 100.000 inode.
+Đã kiểm lại 2.039 file sau cleanup, trống tăng 66.658.304 byte và
+4.625 inode. AG đã ACK phiếu 516–525. Kiểm tiếp từng ID từ AG517
+khi nộp. Giữ CI, push và phát hành ở trạng thái tạm dừng.
