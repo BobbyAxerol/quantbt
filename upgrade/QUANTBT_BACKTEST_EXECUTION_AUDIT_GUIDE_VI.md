@@ -10812,3 +10812,12 @@ AG đã chạy, không cộng vào số cấu hình kinh tế độc nhất.
 - Lỗi lập thư mục receipts của lượt đầu xảy ra trước pytest, giữ log.
   Không có lỗi runtime tái hiện trong hai lô bổ sung. Đây là kiểm
   theo hợp đồng giả lập, chưa chứng nhận khớp lệnh thật trên sàn.
+
+<a id="ag496-505"></a>
+### AG496–505 · Chạm giá, độ mới của book và hạn mức của lệnh con
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R496_R505_VI.md) nối AG495. Chốt
+từng ID bằng phép tính độc lập cho queue, vị thế, phí và nghĩa vụ
+qua thay đổi trạng thái. So hai bản cài và kiểm clock trước, sau
+restore. Giữ guard và ca lỗi riêng. AG kiểm a535935, Codex nhận
+lại từng ID và xác minh trên đúng ứng viên trước khi nâng phạm vi.

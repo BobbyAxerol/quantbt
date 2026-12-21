@@ -96743,3 +96743,14 @@ probe, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Đã kiểm nguồn,
 origin, JUnit, hash wheel và ELF. Cleanup giữ 13 + 12 tệp, dung lượng
 trống tăng 90.112 byte và 22 inode. AG xác nhận AG486–495, đã khởi
 động AG486–490. Giữ riêng lượt check AG438 và AG451 phụ thuộc.
+
+#### AG496–505 · Giao song song khi nhận AG486–495
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-505)
+và [phiếu](QUANTBT_AG_ROLLING_R496_R505_VI.md). Mốc bàn giao
+fb6b1db, cây chạy b519fce. Q121 và OMA kiểm touch, trigger,
+book và thuật toán. MAC và RI kiểm tiền giữ lại, phí và thời
+điểm nhận báo cáo. Exit từng ID cần input, oracle, đối chứng âm, bằng chứng
+hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
+từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
