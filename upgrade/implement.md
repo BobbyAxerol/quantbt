@@ -96400,3 +96400,16 @@ tệp. Theo ngân sách và dự phòng của phiếu. Lần xác minh cuối gi
 chưa chạy lại các ID này trên e2d27fc. CI và release tiếp tục dừng.
 Bước kiểm toàn bộ 355 nguồn AG đã lưu của mốc 405 đạt sau 485 giây
 chờ slot quick, giữ nguyên tiến trình khác.
+
+#### AG431–440 · Giao kiểm sau AG430 và RETEST đã nhận
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-440) và
+[phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md). Đã đối chiếu các cây
+Q121, RI, OMA, NEXT-07, MAC và causal. Chỉ thêm kế hoạch tại causal,
+không sửa hợp đồng hay tệp đang chạy. OMA đối chiếu clock khớp và
+bảo vệ, Q121 đối chiếu reserve, phí và funding, MAC xác minh NAV
+và rủi ro danh mục, RI kiểm dữ kiện được nhận. AG chạy hai bản a535935
+theo từng ID, Codex tái hiện sai lệch, sửa lỗi đã xác minh rồi kiểm
+ứng viên. Mỗi vòng tăng tối đa 1 GiB, dư 5 GiB và 100.000 inode,
+giữ log và chỉ dọn scratch đã ngừng. Chưa có kết quả AG431–440.
+Không bật CI hoặc phát hành.

@@ -10144,3 +10144,17 @@ xác định tầng chặn. AG407 còn phép so hai fill cùng tổng notional
 với một fill sát ngưỡng phí. AG409 cần hai lịch sử thật cùng NET
 nhưng khác gross rồi giảm một phía. Thay dict chỉ kiểm được bộ đọc.
 Cần chạy lại trên ứng viên và kiểm các hàng còn lại trước nghiệm thu.
+
+<a id="ag431-440"></a>
+### AG431–440 · Thời điểm chạm dưới một ns, quyền bán và tài khoản chung
+
+[Phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md) nối AG430 sau các
+RETEST đã giao cho AG401–405, AG406, AG407 và AG409. AG431–435 đối
+chiếu hiệu lực lệnh sửa, SL đã kích hoạt, ACK, funding sát maintenance
+và correction nhóm. AG436–440 kiểm phí base ở thời điểm bán, kết quả
+package theo receipt, quyền giao dịch khi thiếu giá, tình huống equity
+bằng MM và thứ tự correction khi trùng clock. Các số trong phiếu là
+dự đoán cần thử. Yêu cầu tách từng lớp, báo PARTIAL khi thiếu profile
+và giữ kết quả không đạt. Mỗi giả thuyết cần đầu vào, biến đổi, kết quả
+gốc và phép tính độc lập. Nghiệm thu từng vòng trên ứng viên sau khi
+AG niêm phong hai vai trò của nền.
