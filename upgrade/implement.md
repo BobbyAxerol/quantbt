@@ -96523,3 +96523,11 @@ trên causal, sau đó kiểm direct, prepared, lịch tường minh và
 các ca portfolio chịu ảnh hưởng trên hai bản cài. Chưa mở CI.
 .maturin/codex-ag431-440 giới hạn 128 MiB, dư 5 GiB và 100.000 inode.
 Dọn scratch, giữ 130 tệp, tăng 1.847.296 byte và 49 inode trống.
+
+#### AG451–455 · Đã giao tiếp qua CHANNEL
+
+[Phiếu](QUANTBT_AG_ROLLING_R451_R455_VI.md)
+· [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag451-455).
+Tiếp nối AG450 theo phạm vi rolling, không thay đổi ABI, CI hay
+phát hành. Mỗi lượt một worker, 1 GiB, dư 5 GiB và 100.000 inode.
+Giữ nguyên job khác. Đang chờ bằng chứng và cleanup của AG.

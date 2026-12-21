@@ -10374,3 +10374,12 @@ kết quả. Mã đầu thiếu bar làm lịch rút xuống ba mốc. Đổi m�
 đầu thì lệnh thoát ở mã có giá trở lại. Kiểm mới định lượng bằng
 NAV, vị thế và turnover. MAC xử lý lịch suy ra của native_portfolio
 trước khi nghiệm thu, giữ lịch truyền trực tiếp và route khác.
+
+<a id="ag451-455"></a>
+### AG451–455 · Phiếu kiểm tiếp sau AG450
+
+[Phiếu](QUANTBT_AG_ROLLING_R451_R455_VI.md). Trên baseline AG,
+tách lỗi mất mốc giá của AG438 khỏi sai khác mới. OMA kiểm cancel và
+REPLACE cạnh tranh depth, Q121 đối chiếu correction theo lượng
+đã chốt, MAC kiểm funding và reserve trên hai market. Cần niêm
+phong từng lượt, đối chứng lỗi và kiểm độc lập trước nghiệm thu.
