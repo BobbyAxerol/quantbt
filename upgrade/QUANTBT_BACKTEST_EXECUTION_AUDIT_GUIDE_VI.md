@@ -9353,3 +9353,14 @@ sách trừ RAM đã dùng theo MemAvailable và phần có thể tăng đến
 memory.max của từng lane đang hoạt động. Khi không đọc được hạn mức,
 để trống ước lượng. Chỉ primus-build quyết định cấp slot. Không
 thay cấu hình máy, ưu tiên, hạn mức hoặc hàng đợi đang có.
+
+<a id="ag376-385"></a>
+
+### AG376–385 · Quyền khớp sau khi điều kiện thay đổi
+
+[Phiếu chi tiết](QUANTBT_AG_ROLLING_R376_R385_VI.md) chia hai gói.
+Q121 giữ thứ tự khớp, depth, phí và posting. OMA giữ lệnh liên kết,
+trailing, quyền giảm và thanh lý. RI đọc theo clock nhận. Phân biệt
+giá đã chạm với thanh khoản đủ khớp và thời điểm được dùng lại tiền.
+So trace theo từng ID, giá và lot. Chênh lệch đầu tiên phải có đối chứng
+chỉ thay một điều kiện. Không suy ra parity sàn từ mô phỏng đường nến.

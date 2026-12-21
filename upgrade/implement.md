@@ -95943,3 +95943,20 @@ Không có thay đổi hợp đồng Q121, RI, OMA, MAC hoặc nhánh khác.
 AG361–375 còn mở. AG369 tách ID trùng fixture fractional touch, AG375
 tách target 0, đã đủ lot và còn dư, chưa dùng controller để kết luận
 về execution. Không mở CI hoặc phát hành.
+
+#### AG376–385 · Giao hai gói nối AG366–375
+
+[Phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-385).
+Đã kiểm 10 module tại 04e38c7. AG chạy a535935, Codex kiểm lại từng
+vòng trên hai bộ cài ứng viên. Q121, OMA và RI giữ hợp đồng hiện có.
+Không đổi cây MAC, NEXT-07 hay các nhánh đang nghiệm thu. Một worker
+primus-build, mỗi vòng tăng tối đa 1 GiB, dư 5 GiB và 100.000 inode.
+Giữ bằng chứng, kiểm cleanup và đối chiếu từng ID trước khi tích hợp.
+Chưa tính ca mới. Không tác động tiến trình đang chạy. Không CI hay push.
+
+Codex kiểm riêng AG362 đã có hồ sơ và mở rộng AG369 trên e2d27fc.
+Dùng Fraction phân biệt hai lần chạm chung phần nguyên nanosecond.
+Kiểm giới hạn biểu diễn trước khi kết luận về từng profile. Exit gồm
+workload, ledger, JUnit, hash, import, hai vai trò và cleanup. Tối đa
+512 MiB, dư 5 GiB và 100.000 inode. Giữ bộ cài và log từng lần lỗi.
