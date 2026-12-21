@@ -9683,3 +9683,17 @@ requested_at không rỗng trên command thực và ca phí khác 0.
 
 Giữ trace và log tại .maturin/rolling-366-372. Các ca mới cần thiết
 theo [AG411–415](#ag411-415). Chưa suy rộng sang ứng viên e2d27fc.
+
+<a id="ag376-gap-rolling"></a>
+### AG376, AG377, AG379 · Đã kiểm trên a535935
+
+[Đối chiếu](ag_cases/reconcile_gap_376.py) và
+[biên nhận](ag_cases/reconciliation-gap-376.json). Mỗi vai trò có
+106 ID, 80 có dữ liệu để dựng lại, 26 giữ phép kiểm gốc. Bắt 80/80
+thay đổi khi chỉ sửa ID con, trạng thái còn chờ hoặc giờ thoát, giữ
+nguyên tiền. AG376 duyệt từng tick sau gap, đợi khớp parent trước
+khi kích hoạt con. AG377 kiểm FOK 2 lot gặp 1 lot thì không chiếm
+quyền của follower, còn IOC dùng một lot. Cả hai trên V4. AG379 chỉ
+đổi mốc cực trị qua lần vào thứ hai, phần còn lại thoát ở t11 và t13,
+kiểm đủ lot và NAV. Chưa xác nhận trực tiếp mốc lệnh hay phí khác 0
+từ các hàng trailing này. AG378 và AG380 chờ bản sửa fixture riêng.

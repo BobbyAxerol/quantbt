@@ -96138,3 +96138,11 @@ receipt. Chờ kiểm ứng viên. Đã đối chiếu worktree, giữ nguyên j
 runtime. Kiểm hash và cleanup bước đọc, không có scratch, giữ 33.602
 byte trước biên nhận. Trống toàn máy giảm 27.164.672 byte và 390 inode
 khi có job khác. AG đã ACK AG411–415, đang chạy AG376–380.
+
+#### AG376, AG377, AG379 · Nhận trước các ca gap và trailing
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-gap-rolling).
+Đã đối chiếu hồ sơ 106 ID và 80 đột biến mỗi vai trò. Chờ AG hoàn
+tất gói, cleanup gốc và Codex kiểm ứng viên. Kiểm tại .maturin/rolling-gap-376,
+ngân sách 8 MiB, dư 5 GiB và 100.000 inode. Hash đúng, không có scratch
+cần dọn, toàn máy giảm 729.088 byte trống và 3 inode. Không sửa runtime.
