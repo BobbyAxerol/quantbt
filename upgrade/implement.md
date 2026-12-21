@@ -96472,3 +96472,13 @@ matching, Q121 giữ ledger, MAC giữ phân bổ. Một worker, 1 GiB mỗi
 vòng, dự phòng 5 GiB và 100.000 inode. Exit từng vòng cần trace,
 đối chứng âm, xác minh độc lập và cleanup. Lập phiếu không chạy
 build hay test. Chờ bằng chứng riêng, không mở CI.
+
+#### AG401–417 · Đã chạy lại attempt-002, còn PARTIAL
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag401-417-retest)
+· [Receipt](ag_cases/verification-retest-401-417.json). Q121 kiểm
+phí và vị thế, OMA kiểm giá và thứ tự, MAC kiểm các ví. 225 lượt
+mỗi vai trò gồm bốn PARTIAL AG403/405. Chờ AG403/406 sửa guard.
+.maturin/codex-ag401-417-retest chạy một worker, 128 MiB, dư
+5 GiB và 100.000 inode. Đã dọn scratch, giữ 110 tệp, tăng 45.056
+byte và 11 inode trống. Không thay runtime hay phạm vi phát hành.

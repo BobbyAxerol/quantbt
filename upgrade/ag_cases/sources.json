@@ -3060,5 +3060,85 @@
     "witness": "430.json",
     "witness_sha256": "c00de340514b34600a047e5a9226fe35f577d319562f73c1c0321c91d0b02371",
     "sha256": "435458334c42cbfeedb53f0cb7c4c454480c8b65c954d75bb681f243a4c6f3c0"
+  },
+  {
+    "id": "AG401-002",
+    "file": "test_ag_r401_bar1m_joint_margin_stress_sweep_attempt_002.py",
+    "source_sha256": "066fadd4082a2e46422ed5b7219a87c561171de59e25253008359419abef3376",
+    "witness": "401.json",
+    "witness_sha256": "0a3f0ba3d524bba69a94c4fa2d5a030b659b07ebf2f954ce9fe236ff673f3494",
+    "sha256": "066fadd4082a2e46422ed5b7219a87c561171de59e25253008359419abef3376"
+  },
+  {
+    "id": "AG402-002",
+    "file": "test_ag_r402_hedge_bar1m_risk_touch_stale_attempt_002.py",
+    "source_sha256": "adcbc757b2de64ed9e89a7517e3a1d355c18b609826148696210cd2b2d8c1b10",
+    "witness": "402.json",
+    "witness_sha256": "1a126f3b9f97d5a98b4a89c935508049c9529a9733f1ba3e8a4e8a4549a09818",
+    "sha256": "adcbc757b2de64ed9e89a7517e3a1d355c18b609826148696210cd2b2d8c1b10"
+  },
+  {
+    "id": "AG403-002",
+    "file": "test_ag_r403_oma_funding_episode_custody_split_attempt_002.py",
+    "source_sha256": "02a66ada2444442bbee37a9541ae9ee3d0170844a9f1002deabdb2e836597dd2",
+    "witness": "403.json",
+    "witness_sha256": "bba7047f21b960d4f2000430cd419185d93081a4616fae25609353b3c719875c",
+    "sha256": "02a66ada2444442bbee37a9541ae9ee3d0170844a9f1002deabdb2e836597dd2"
+  },
+  {
+    "id": "AG404-002",
+    "file": "test_ag_r404_bar1m_pooled_three_market_wallets_attempt_002.py",
+    "source_sha256": "920aef4b5cffbe53c2cefb161e6e72c2a7bc9645b508a1eb8ded067f5b48a4b3",
+    "witness": "404.json",
+    "witness_sha256": "49f17b7b548e7e99fbd0f922e2e59fa53ce4b38f5c70a9c4786976ef6744168c",
+    "sha256": "920aef4b5cffbe53c2cefb161e6e72c2a7bc9645b508a1eb8ded067f5b48a4b3"
+  },
+  {
+    "id": "AG405-002",
+    "file": "test_ag_r405_resolution_bar1m_vs_coarse_walks_attempt_002.py",
+    "source_sha256": "10128c8446e0e6fe4b3c225618d54afe872a0d2ab8afac5e651550f44cb4cc06",
+    "witness": "405.json",
+    "witness_sha256": "b5f205b2b479cc85c2b56248170e9f4a363b71f43683bd62e96fe24d9766fb96",
+    "sha256": "10128c8446e0e6fe4b3c225618d54afe872a0d2ab8afac5e651550f44cb4cc06"
+  },
+  {
+    "id": "AG406-002",
+    "file": "test_ag_r406_bar1m_coherent_cross_mark_guards_attempt_002.py",
+    "source_sha256": "e27f102e4c26c9bd035aebe9e27ef2ddc504161b7bae493192a07966adbc25ba",
+    "witness": "406.json",
+    "witness_sha256": "b84d0b55e0b84e2e08b1239b1d5568aae10d576af385b22cf89fdee855758025",
+    "sha256": "e27f102e4c26c9bd035aebe9e27ef2ddc504161b7bae493192a07966adbc25ba"
+  },
+  {
+    "id": "AG407-002",
+    "file": "test_ag_r407_hedge_pool_manual_edit_owner_attempt_002.py",
+    "source_sha256": "7d9621ee7869f44310b2b397c25bd82e98f05cc35f8c192c9c418ea8c3364345",
+    "witness": "407.json",
+    "witness_sha256": "b5ef09f1b6c96d240a4d2128c12f537838993b127667f304aa40966949f2b9b4",
+    "sha256": "7d9621ee7869f44310b2b397c25bd82e98f05cc35f8c192c9c418ea8c3364345"
+  },
+  {
+    "id": "AG409-002",
+    "file": "test_ag_r409_hedge_position_observers_equal_net_attempt_002.py",
+    "source_sha256": "d1fa73b31ed5874b13e185459acbdc9401573c899c0d352730dfbe47d098512f",
+    "witness": "409.json",
+    "witness_sha256": "9713c36d4b9e16163bafaf12322b987d03631ad68c504f2d83fa6bf068d3a91b",
+    "sha256": "d1fa73b31ed5874b13e185459acbdc9401573c899c0d352730dfbe47d098512f"
+  },
+  {
+    "id": "AG414-002",
+    "file": "test_ag_r414_hedge_bar1m_short_stop_1tick_threshold_attempt_002.py",
+    "source_sha256": "c9db24e06b5acb1d67b3778f65b83bd4694b730d6bee837d67fd73c074a6e708",
+    "witness": "414.json",
+    "witness_sha256": "5456694049b765f63d010c1c0fc6465bfed876638dd399677b449c25ee723e58",
+    "sha256": "c9db24e06b5acb1d67b3778f65b83bd4694b730d6bee837d67fd73c074a6e708"
+  },
+  {
+    "id": "AG417-002",
+    "file": "test_ag_r417_gap_stop_fok_ioc_peer_priority_tiebreak_attempt_002.py",
+    "source_sha256": "ca62e4a91b6ec1a643a10b408ff4a1d4153ad2a832e1fc34a8407be91018e6a6",
+    "witness": "417.json",
+    "witness_sha256": "799ab718ed30da2907f9de9d8b83664dab31cd2d566c96feeac8e5fc39898df5",
+    "sha256": "ca62e4a91b6ec1a643a10b408ff4a1d4153ad2a832e1fc34a8407be91018e6a6"
   }
 ]

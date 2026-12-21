@@ -10264,3 +10264,32 @@ phí theo prefix, quyền dùng rebate, OCO từng owner. AG chỉ chạy
 baseline a535935. Codex kiểm lại trace, phân loại guard, tái hiện
 trên ứng viên, sửa lỗi xác nhận được và commit riêng. Mỗi vòng tách
 giả thuyết, cấu hình, ID, artifact, journal và biên nhận cleanup.
+
+<a id="ag401-417-retest"></a>
+### AG401–417 · Mười lần nộp thứ hai
+
+[Nguồn](ag_cases/sources.json) · [Kết quả](ag_cases/verification-retest-401-417.json)
+· [Đối chiếu](ag_cases/reconcile_retest_401_417.py).
+
+AG401–407, 409, 414 và 417 được lưu riêng với ID có hậu tố -002
+và tên tệp thêm _attempt_002. SHA nội dung giữ nguyên. Chạy theo
+tên gốc ở thư mục tách biệt để tránh che khuất lần đầu. Hai vai trò
+e2d27fc khớp từng ID của a535935 với 225 lượt mỗi vai trò.
+Có 172 dòng tính lại độc lập và thử loại một phần tử. Các lượt
+chạy lại có giao với lần đầu, không cộng thành số ca mới.
+
+- AG401 tính MM theo một phần mười khoản lỗ stress, kể cả 26,4.
+  AG404 thay payment của ví thứ ba từ −6 sang −12 ở FX 4,
+  làm NAV đổi từ −284 sang −308. AG407 chia 2 lot tại 62 thành
+  1 tại 61 và 1 tại 63 làm NAV giảm đúng 1 phí. AG409 giữ gross
+  dù net giống nhau.
+- AG414 short vào 110, High 125. Trigger 124 cho fill kế ở 125,
+  trigger 125 cho fill kế ở 124. Trigger 126 không chạm, TP chỉ
+  mua lại 2 tại 103. Đối chiếu danh sách có thứ tự, lineage, PnL
+  theo phía và hai nguồn tiền qua restore. Xem [hợp đồng BAR1M](../docs/ohlcv_execution.md).
+- AG403 hai ca PARTIAL do trùng identity nguồn, chưa thử được
+  correction mong muốn. AG405 hai ca PARTIAL cho trailing đúng
+  biên phút. AG406 kiểm lại cả ba mã từ chối, thiếu mark đang bị
+  chặn ở causal order, stale mark ở coverage. Không dùng kết quả
+  pytest xanh của fixture bắt Exception rộng để đóng các yêu cầu đó.
+  AG417 còn có đối chứng [chung Open](#ag417-open).
