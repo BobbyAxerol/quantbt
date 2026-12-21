@@ -1,0 +1,52 @@
+{
+  "packet": {
+    "status": "PRELIMINARY",
+    "round": "AG520",
+    "source": "test_ag_r520_hedge_bar1m_pool_roster_last_liquidity_mark_restore.py",
+    "source_sha256": "b578bafb2f39082a677fbfa4dc3fed0184d22f45a3a13a0657aba26a04710e0d",
+    "calls": {
+      "event_driven": 16,
+      "simulate": 16,
+      "backtest": 16
+    },
+    "count": 16,
+    "kinds": {
+      "new": 14,
+      "regression": 2
+    },
+    "manifest": "9eac1c83e81cd1c5bf718e552f1d1153fd1ef99f9b67fd75cab2f8e11040788b",
+    "entries": 23,
+    "stems": [
+      "ag520-a535-direct-v2",
+      "ag520-a535-rebuilt-v1"
+    ],
+    "attempt": 1,
+    "workload": "cc8743d84c547bef05e24f37a283f2b6e561349d6a4471e01f0656c817f8335a"
+  },
+  "independent": {
+    "combinations": 12,
+    "detected": 36
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 9,
+    "removed": [],
+    "before": [
+      525925404672,
+      80835903
+    ],
+    "after": [
+      525925404672,
+      80835903
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "allocated_upper_bound": 69632,
+    "manifest": "0158c3ab734f4c4ecabc7eaaf183c120f76221ff298d329ed61a21e16e147721"
+  },
+  "helper": "b80edda2a01330931bd237da6cf5f26021bae00086dd28c116017ee503850d97",
+  "status": "HISTORICAL_ONLY",
+  "candidate_replay": "PENDING",
+  "origin": "a535935",
+  "scope": "First-bar volume, terminal positions, balances, gross maintenance and collateral in eight rows, plus four restore comparisons. The submitted first-bar map is keyed by order ID. Total volume across raw reports requires a separate check."
+}

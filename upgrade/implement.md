@@ -96907,3 +96907,11 @@ vốn ngay dưới, bằng và trên maintenance. Một worker quick,
 128 MiB chung và 8 MiB cho hồ sơ, dự phòng 5 GiB và 100.000 inode.
 Bằng chứng 28 ca đã niêm phong, chênh lệch 0 byte và 0 inode.
 Giữ scratch đang cấp cho lượt partial, chốt riêng khi job kết thúc.
+
+#### AG520 · Tiếp nhận gói trước khi chạy lại
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag520-intake).
+Bộ đối chiếu độc lập trên 12 dòng từ gói 16 ID của AG đã đạt.
+Một worker đọc JSON, 8 MiB, giữ 5 GiB và 100.000 inode. Giữ 9 file,
+trống đổi 0 byte và 0 inode. Chờ nghiệm thu installed trên 24d798a
+sau lượt partial AG519, gồm kiểm tổng lượng từng fill tại C3.

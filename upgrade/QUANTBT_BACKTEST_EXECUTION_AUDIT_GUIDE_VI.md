@@ -11129,3 +11129,17 @@ phân số. Còn dư thì giữ vị thế, bằng hoặc thiếu thì thanh lý
 18 ca reference, Numba và Rust, 2 gap Rust, 6 ca đổi wick sau
 thanh lý và 2 guard. Dù tên file có post_tp, intent chỉ có một
 lot và không đặt TP. Tách kiểm chứng partial TP thành lượt riêng.
+
+<a id="ag520-intake"></a>
+### AG520 · Tách bằng chứng của pool BAR1M theo artifact
+
+[Phiếu](QUANTBT_AG_ROLLING_R516_R525_VI.md) ·
+[Biên nhận](ag_cases/intake-ag520.json) ·
+[Phép tính](ag_cases/reconcile_520.py). Q121 và OMA kiểm 16 ID trên
+hai bản cài a535935 của AG, 14 mới và 2 hồi quy. Manifest giữ lần
+đầu so nhầm trường input. Xác minh riêng 8 dòng chia depth và 4 dòng
+restore. Phát hiện 36 thay đổi chủ đích trên các dòng này. Ở mark
+65, short 5 hoặc 6 làm collateral đổi từ −82 sang 8, thiếu MM lần
+lượt 101,5 hoặc 12,8. Mark 100 thì đủ MM ở cả hai volume. Đối chiếu
+trên dữ liệu AG, chưa chạy lại trên 24d798a. Khi chạy lại phải cộng
+lot từ từng report trước khi gom theo ID để phát hiện fill bị ghi đè.
