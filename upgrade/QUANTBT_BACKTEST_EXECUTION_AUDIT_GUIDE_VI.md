@@ -10928,3 +10928,24 @@ khôi phục ở arrival và C5+19 ns. Lần đầu launcher thiếu thư mục
 receipts nên dừng trước pytest. Tạo thư mục, giữ nguyên hash input,
 đạt 24/24 mỗi vai trò. Phạm vi là lịch funding hai cặp của pool
 đã khai báo, không suy rộng thứ tự của sàn.
+
+<a id="ag499-ack"></a>
+#### AG499 · Kiểm lại thay đổi sau khi trailing đã kích hoạt
+
+[20 ca AG](ag_cases/verification-499.json),
+[đối soát](ag_cases/reconcile_499.py), [24 ca bổ sung](../tests/q12116/test_trailing_suffix_ack.py)
+và [biên nhận](ag_cases/verification-trailing-ack-499.json).
+Cả hai bộ đạt trên mỗi wheel e2d27fc. Lần đầu kiểm hash lỗi do
+launcher đối chiếu endpoint.py ở cây chờ AG438. Kiểm lại trong
+đúng cây sản xuất e2d27fc trước khi chạy, giữ nguyên manifest.
+
+Hai checkpoint t9 và t11 của ca gốc cùng trước ACK child t13.
+Prefix t11 đã bỏ dữ liệu t12 và ép NAV sang int. Chỉ dùng giá trị
+20017 để nhận diện gói, không kết luận về phần lẻ hay bất biến từ
+hai prefix trùng input. Ca bổ sung chạy nguyên phiên, đối chiếu
+hai đầu vào có observation t12 khác nhau và riêng nhánh đổi quote
+cuối ở t15. So các report trước t15, ACK t13 và một child 101.
+Hai phía, clip đầu 1, 2 hoặc 4 trong 5 lot, restore t11–14. NAV
+cuối phải bằng 20000 + 6 × (5 − clip) + (10 hoặc 17) × clip
+trên cả direct và restore, không ép kiểu. Thay giá quote cuối
+làm NAV đổi đúng 7 × clip, đổi observation t12 không tái arm.

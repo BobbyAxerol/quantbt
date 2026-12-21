@@ -96804,3 +96804,12 @@ tiền từng ví, payment, clock và restore. 24/24 mỗi wheel e2d27fc.
 Giữ riêng lỗi launcher trước khi chạy. Một worker quick, 128 MiB,
 chừa 5 GiB và 100.000 inode. Giữ 14 tệp, dọn scratch, trống tăng
 45.056 byte và 11 inode. CI và phát hành giữ dừng.
+
+#### AG499 · Trailing và ACK
+
+[Guide, giới hạn và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag499-ack).
+Q121/OMA kiểm trailing qua partial, MAC/RI đối chiếu ACK và NAV.
+20 ID từ AG và 24 ID bổ sung đều đạt mỗi wheel e2d27fc. Một worker
+quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ 21 + 13
+tệp, dọn scratch, trống tăng 90.112 byte và 22 inode. Giữ riêng
+lỗi launcher trước khi kiểm đúng cây. CI và phát hành tạm dừng.

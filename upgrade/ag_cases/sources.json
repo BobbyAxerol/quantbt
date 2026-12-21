@@ -3724,5 +3724,13 @@
     "witness": "495.json",
     "witness_sha256": "91d32c3fba9d936453016fdbc5c6dd690f6e34b37b3e37bdeba202315a8f02f4",
     "sha256": "661ec7dede5517e105ccd07959821d436f0986583a2440aec07851bcbfccaef1"
+  },
+  {
+    "id": "AG499",
+    "file": "test_ag_r499_trailing_split_parent_three_clips_ack_reconnect.py",
+    "source_sha256": "aaa99d6aeaf9806a660f27ff64cdb4729033737185f6c19fda65a896b0896ced",
+    "witness": "499.json",
+    "witness_sha256": "6b750b80eedbf47fbf6018a3202248009c50c9ef0a8661e2c85bd2d563a324a4",
+    "sha256": "be748c293e55d5e6877806e9cd9c08e2eeba913962eb4d7b51d3dc27a03e5282"
   }
 ]
