@@ -208,3 +208,10 @@ sửa dữ liệu trong bộ nhớ không tính thành ID thử mới.
 ```bash
 python3 -IB upgrade/ag_cases/reconcile_356_360.py .maturin/codex-ag356-360/receipts/direct.json
 ```
+
+## AG362
+
+[Hai vai trò installed](verification-codex-362-369.json) kiểm 54 ID
+của AG362. Bản lưu thêm yêu cầu hai fill SL đúng lượng và giá rồi
+về flat. Số vòng trong chỉ mục có thể không liên tục khi một gói
+đang được nhận từng phần. Xem từng ID và hash trước khi tính tổng.

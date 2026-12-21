@@ -2489,5 +2489,14 @@
     "witness": "intake-360-360.json",
     "witness_sha256": "b97721ab3f64bc5737390dca55c02d85563c11e923e56dc7879088e5fee84fb1",
     "sha256": "3bd25c9207e1296b5eedf329e8a897e76379ce3e4ffc92d000a39cb564477d5f"
+  },
+  {
+    "id": "AG362",
+    "file": "test_ag_r362_funding_without_depth_second_rate_sign_flip.py",
+    "source_sha256": "5c5c9ba06d06602dcb934e9cdb5c873c49bc2e590a6bf4925b7ac0aab458cb14",
+    "witness": "intake-362-362.json",
+    "witness_sha256": "e279550d0a0b6cdfec2d1910c09cb2eeed9a5227b37c68d1f908937101567220",
+    "sha256": "da9d13a282622459fde349d0a8d1271441b0bb8f70263fbe4733b6d0f77fd144",
+    "integration": "Require two stop fills, signed quantities, prices and a flat terminal position. See verification-codex-362-369.json."
   }
 ]

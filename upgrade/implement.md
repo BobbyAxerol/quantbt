@@ -96054,3 +96054,13 @@ phí, thanh lý và claim, MAC đối chiếu từng chủ, RI xác nhận clock
 và vị thế theo side. Yêu cầu trace và đối chứng âm, kiểm từng ID
 mới hoặc kế thừa theo hash. Dự toán 1 GiB/vòng, dư 5 GiB và
 100.000 inode, giữ log cũ và biên nhận cleanup. Chờ AG bàn giao.
+
+#### Nghiệm thu cuốn chiếu AG361–410
+
+Mỗi vòng qua kiểm nguồn, oracle, hai vai trò và cleanup được tích hợp
+riêng, không chờ số vòng đứng trước. AG362 đã tích hợp theo
+[biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-362-369).
+Tái kiểm hash và kết quả ở 61aa1b5, không chạy trùng. Nguồn gốc và
+bản bổ sung H3 có hai hash riêng trong [chỉ mục](ag_cases/sources.json).
+Q121, RI, OMA, NEXT-07, MAC và các worktree causal không có thay đổi
+runtime trong lượt này. Giữ riêng các vòng đang chờ kiểm bản cài.

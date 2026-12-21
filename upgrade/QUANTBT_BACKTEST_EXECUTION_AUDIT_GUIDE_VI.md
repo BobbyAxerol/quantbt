@@ -9502,3 +9502,11 @@ là route trực tiếp. Chưa ghi nhận coverage cho endpoint có counter tr�
 Kiểm tiếp khoản thanh toán của chủ còn lại, các vị thế khác nhau có
 cùng NET và cạnh tranh sau amend ở mốc chạm phân số. Tách kiểm thử
 đã có khỏi phần bổ sung và chỉ kết luận sau khi đối chiếu hai bản cài.
+
+#### Tích hợp cuốn chiếu AG362
+
+Đưa [test đã kiểm](ag_cases/test_ag_r362_funding_without_depth_second_rate_sign_flip.py)
+vào [chỉ mục](ag_cases/sources.json) khi đủ bằng chứng. Giữ cả hash AG
+và hash của bản Codex đã siết H3. Xác minh lại manifest, XML và nội dung
+workload hai vai trò trên biên nhận 61aa1b5. Kết quả vẫn tính 54 ID.
+Không đợi AG361 hoặc AG363–365 để ghi nhận riêng AG362.
