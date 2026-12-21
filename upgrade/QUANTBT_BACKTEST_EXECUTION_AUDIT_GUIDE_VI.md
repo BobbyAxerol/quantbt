@@ -10253,3 +10253,14 @@ phong tỏa ở các cặp 613/614 và 609/610, cash và funding trước IOC.
 MAC kiểm partial và quyền dùng capacity theo mã. Đối chiếu theo ID,
 đúng log import và ELF. Giữ giới hạn về dữ liệu OHLC và thứ tự quan
 sát, gồm [ca TP](#ag425-clock) khi cùng NAV cuối che mất sai khác.
+
+<a id="ag441-450"></a>
+### AG441–450 · Giao song song, chưa nghiệm thu
+
+[Phiếu](QUANTBT_AG_ROLLING_R441_R450_VI.md). Sau AG440, ưu tiên
+FOK đủ hoặc thiếu đúng một lot, gap tại biên maintenance, trailing
+sau đảo chiều, alias qua restore và retry IOC. Sau đó kiểm funding,
+phí theo prefix, quyền dùng rebate, OCO từng owner. AG chỉ chạy
+baseline a535935. Codex kiểm lại trace, phân loại guard, tái hiện
+trên ứng viên, sửa lỗi xác nhận được và commit riêng. Mỗi vòng tách
+giả thuyết, cấu hình, ID, artifact, journal và biên nhận cleanup.

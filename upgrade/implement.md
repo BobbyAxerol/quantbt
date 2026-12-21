@@ -96463,3 +96463,12 @@ kiểm 200 ID mỗi vai trò, 136 đối chứng và bốn guard clock riêng.
 Không thay runtime. .maturin/codex-ag421-430 chạy tuần tự một worker,
 128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 110 tệp,
 tăng 45.056 byte và 11 inode trống. CI và phát hành tiếp tục tạm dừng.
+
+#### AG441–450 · Đã lập phiếu nối sau AG440
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-450)
+· [Ca và oracle](QUANTBT_AG_ROLLING_R441_R450_VI.md). OMA giữ
+matching, Q121 giữ ledger, MAC giữ phân bổ. Một worker, 1 GiB mỗi
+vòng, dự phòng 5 GiB và 100.000 inode. Exit từng vòng cần trace,
+đối chứng âm, xác minh độc lập và cleanup. Lập phiếu không chạy
+build hay test. Chờ bằng chứng riêng, không mở CI.
