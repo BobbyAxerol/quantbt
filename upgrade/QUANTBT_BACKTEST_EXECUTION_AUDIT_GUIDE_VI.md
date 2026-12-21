@@ -10966,3 +10966,17 @@ chứng minh tác động riêng của receipt. AG489–490 đọc cùng
 Tổng AG486–495 trên e2d27fc đạt 166 + 78 + 83 = 327 ID mỗi wheel.
 303 mới theo nhãn AG, 24 hồi quy. Đối chiếu với a535935 trong
 các fixture này. Chưa bao gồm ứng viên portfolio riêng của AG438.
+
+<a id="ag497-constant"></a>
+#### AG497 · Giữ nguyên limit khi thay cách làm tròn stop
+
+[Gói AG](ag_cases/verification-497.json) đạt 28 ID mỗi wheel.
+[Đối soát](ag_cases/reconcile_497.py) kiểm stop và limit cùng
+thay đổi. Để tách hai ảnh hưởng, [24 ca mới](../tests/q12116/test_constant_limit_stop_rounding.py)
+giữ limit bán 84 và Open nến sau 86. Cả hai feedback, OHLC và OLHC.
+Mua 3 tại 88, stop 3,5% dưới giá thực là 84,92. Khi Low 85,
+floor 84 chưa kích hoạt, ceiling 85 kích hoạt và bán 2 tại 86 do
+giới hạn volume. Low 84 kích hoạt cả hai, Low 86 không kích hoạt.
+Kiểm tiền, base và NAV ở mark 100 sau restore C3+19 ns. Đã so
+report trước và sau khôi phục. [Biên nhận](ag_cases/verification-fixed-limit-497.json).
+Phạm vi long spot, không suy rộng sang short.

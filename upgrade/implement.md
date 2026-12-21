@@ -96823,3 +96823,12 @@ từng ví và quyền sửa. 166/166 mỗi wheel e2d27fc, tổng AG486–495
 probe, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 61 tệp, dọn scratch,
 trống tăng 3.616.768 byte và 113 inode. AG xác nhận AG506–515.
 CI và phát hành giữ dừng.
+
+#### AG497 · Tách giá kích hoạt khỏi giá giới hạn
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag497-constant).
+Q121/OMA kiểm điều kiện kích hoạt từng tick. MAC/RI kiểm tài sản
+và restore. 28 ID gốc và 24 bổ sung đạt mỗi wheel e2d27fc. Một
+worker quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ
+19 + 13 tệp, dọn scratch, trống tăng 90.112 byte và 22 inode.
+CI và phát hành giữ dừng.

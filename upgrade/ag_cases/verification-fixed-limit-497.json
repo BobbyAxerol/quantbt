@@ -1,0 +1,43 @@
+{
+  "review": {
+    "test": "tests/q12116/test_constant_limit_stop_rounding.py",
+    "source": "ad698fe305d2329ee38ea7239be45f957a0e56bc98f9cb56d03044d7d0a18173",
+    "roles": {
+      "direct": {
+        "passed": 24,
+        "junit": "93858390d6a3d0fdf1cda8a9f489c0a9fb26786ea0ae256f437fcb7a3488e308",
+        "log": "84f4d27ab751ef24399000bed460895fe6d640885baf937bc6a4ba3935b31997",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      },
+      "rebuilt": {
+        "passed": 24,
+        "junit": "4477098052659a9427cfd04973b6d3645852160200555858eabf32d85485914e",
+        "log": "d2af2ca25ad1019dc5e433b09746a78d5e9f2207e9cde0509ac7a7e323ed0213",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "nodes": "7b40be4ebf575565763e9498376896becc9b2a98c8b97ad6dd96370288bcafec"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 13,
+    "removed": [
+      ".maturin/codex-constant-limit-497/scratch"
+    ],
+    "before": [
+      527921889280,
+      80860031
+    ],
+    "after": [
+      527921934336,
+      80860042
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 217088,
+    "manifest": "b2185af50296c3fac78656a8bc07f2dba23ca8b07fd210ea641d1f6349e68eb4"
+  }
+}

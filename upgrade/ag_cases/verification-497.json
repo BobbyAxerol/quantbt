@@ -1,0 +1,65 @@
+{
+  "497": {
+    "packet": {
+      "attempt": 1,
+      "calls": {},
+      "count": 28,
+      "entries": 23,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "1bc29908a474916ece07db7c2ef000d8bf5499065a54fb17b940bcf84a929004",
+      "round": "AG497",
+      "source": "test_ag_r497_bar1m_gap_child_carry_round_stop_wick_after_exit.py",
+      "source_sha256": "0e6db18f11513b245dfe8fa9041d504b94b4c8395c4c056a3272977a28eae9ed",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag497-a535-direct-v2",
+        "ag497-a535-rebuilt-v1"
+      ],
+      "workload": "07920f040174e317161866a536a6e56833ac46e86c9d9fb5a3430a2e97d75be7"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 28,
+        "junit": "f65b8467335cf56534f4ca0ba00850cc662bcc83cce5aeb4adf6c127b32b8096",
+        "log": "b26c37debb09e79015a0536bee47e40759cc1bc64e7f6c24b820ebb18c10f2a3",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "13c54838bc0f9ac0e82567dedd2beb03feedf24775ad2d8f134785f69545a2b2"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 28,
+        "junit": "efe8fbae007ef63eabcaea933b51506bb15039d847d9725906a50dcc632df405",
+        "log": "622fd82402ef21b5bffca3845a972462dc35ce7a82fcef343932ccc9cbacdd37",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "13c54838bc0f9ac0e82567dedd2beb03feedf24775ad2d8f134785f69545a2b2"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "0e6db18f11513b245dfe8fa9041d504b94b4c8395c4c056a3272977a28eae9ed"
+  },
+  "codex-gap-rounding-497": {
+    "after": [
+      527921639424,
+      80860037
+    ],
+    "allocated_upper_bound": 339968,
+    "before": [
+      527921594368,
+      80860026
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "fdba87037987354f5b22a1dcff5982046f4faeef6b5d5b52eba096dfb6aea4b8",
+    "removed": [
+      ".maturin/codex-gap-rounding-497/scratch"
+    ],
+    "retained": 19,
+    "status": "PASS_CLEANUP"
+  }
+}

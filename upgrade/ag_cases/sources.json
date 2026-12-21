@@ -3772,5 +3772,13 @@
     "witness": "490.json",
     "witness_sha256": "e5f40bf2df0c1eedee9dc9f354164e33a91aba6ff359a340241c14185a4a23ac",
     "sha256": "04853e996d04b914d8b3d43acd1eaeb73c742f68de69cc1c29b3b1f0fe50ab15"
+  },
+  {
+    "id": "AG497",
+    "file": "test_ag_r497_bar1m_gap_child_carry_round_stop_wick_after_exit.py",
+    "source_sha256": "0e6db18f11513b245dfe8fa9041d504b94b4c8395c4c056a3272977a28eae9ed",
+    "witness": "497.json",
+    "witness_sha256": "07920f040174e317161866a536a6e56833ac46e86c9d9fb5a3430a2e97d75be7",
+    "sha256": "b556aaf81f25fa24cb7aed0038677efecb6e9bf81bda8662bbdfbfc9854acdd6"
   }
 ]
