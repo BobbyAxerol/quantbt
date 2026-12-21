@@ -96064,3 +96064,16 @@ Tái kiểm hash và kết quả ở 61aa1b5, không chạy trùng. Nguồn gố
 bản bổ sung H3 có hai hash riêng trong [chỉ mục](ag_cases/sources.json).
 Q121, RI, OMA, NEXT-07, MAC và các worktree causal không có thay đổi
 runtime trong lượt này. Giữ riêng các vòng đang chờ kiểm bản cài.
+
+#### AG361–365 · Đã nhận hồ sơ trên a535935
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-baseline)
+và [sổ đối chiếu](ag_cases/reconciliation-361-365.json). Kiểm trực tiếp
+hai vai trò trên 142 ID mỗi bản, 112 phép đối soát và 112 đối chứng âm.
+Đã xác minh cleanup của AG. Không suy ra 142 đầu vào mới. Kế thừa
+54 ID AG362 trên e2d27fc, chờ chạy 88 ID còn lại theo từng vòng.
+Q121 giữ ledger và claim, OMA giữ margin, RI giữ clock, MAC giữ
+owner. Đối chiếu các worktree Q121, RI, NEXT-07, MAC và causal,
+không sửa nguồn runtime. Dự toán .maturin/codex-ag361-365 tăng tối đa
+512 MiB, dư 5 GiB và 100.000 inode, giữ log, XML, snapshot và artifact,
+chỉ dọn scratch đã dừng. Bước đọc hồ sơ không tạo scratch cần dọn.

@@ -9510,3 +9510,34 @@ vào [chỉ mục](ag_cases/sources.json) khi đủ bằng chứng. Giữ cả h
 và hash của bản Codex đã siết H3. Xác minh lại manifest, XML và nội dung
 workload hai vai trò trên biên nhận 61aa1b5. Kết quả vẫn tính 54 ID.
 Không đợi AG361 hoặc AG363–365 để ghi nhận riêng AG362.
+
+<a id="ag361-365-baseline"></a>
+
+### AG361–365 · Đối soát từng vòng trên nền AG
+
+[Bộ kiểm độc lập](ag_cases/reconcile_361_365.py) và
+[biên nhận](ag_cases/reconciliation-361-365.json) của a535935.
+Cả hai bản cài đều có 142 ID. Đã kiểm hash nguồn và manifest, ánh xạ
+JUnit với workload, trace và biên nhận cleanup của gói. Từng bản cho
+112 hàng đủ trường quan sát. Bộ kiểm bỏ qua trường exp của AG, kiểm
+đủ tổ hợp và phát hiện 112 thay đổi cố ý trên bản sao trong bộ nhớ.
+30 ID còn lại dùng assertion và hồ sơ gốc. Không cộng ID trùng với
+hồi quy vào số đầu vào mới.
+
+| Vòng | ID | Đối soát kinh tế | Phép thử âm |
+|---|---:|---:|---|
+| AG361 v3 | 30 | 24 | Chuyển một cent giữa hai chủ, giữ tổng tiền. |
+| AG362 v1 | 54 | 48 | Thay bill và bù lại trong equity. Đã tích hợp riêng ở b7fbf65. |
+| AG363 v2 | 16 | 12 | Chuyển phí FX sang sai chủ. Dùng session trực tiếp, không suy ra số lượt gọi endpoint. |
+| AG364 v5 | 26 | 16 | Đổi MM và phần đệm ngược chiều, giữ NAV. |
+| AG365 v2 | 16 | 12 | Giảm cả hai phía cùng một lot, giữ NET. |
+
+AG364 kiểm mark mở đầu tại Open 120 giây. Với offset 24 giây,
+tuổi cho phép bằng 120 và 121 giây chạy được. Thiếu 1 ns ở ngưỡng
+120 giây bị từ chối ở runtime. Thiếu 1 ns ở ngưỡng 58 giây bị chặn
+ở prepare. Không ngoại suy cho toàn khoảng. Hiệu lực của dòng nguồn
+là điều kiện riêng ở AG406. Giữ lỗi fixture và log trước khi đổi oracle.
+
+Tái sử dụng AG362 trên e2d27fc theo đúng hash. Còn 88 ID phải kiểm
+trên hai bản cài của ứng viên. Ghi riêng kết quả mỗi vòng khi có đủ
+hai XML, workload, hash và cleanup.

@@ -1,0 +1,94 @@
+{
+  "scope": "AG baseline only. Economic review of sealed workloads. Counts are IDs, not distinct new requests. AG362 independently installed on e2d27fc in 61aa1b5.",
+  "runtime": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "review_sha256": "5275ddc90ebaac2447243d241157e1837e963888e554526d6274bb6e06677cc7",
+  "rounds": {
+    "AG361": {
+      "manifest": "e05a5830e7884237e4ec7d177011bb5d084bc80b71d5c9831bcd9b99a3a193a6",
+      "stems": [
+        "ag361-a535-direct-v3",
+        "ag361-a535-rebuilt-v3"
+      ],
+      "source": "7c27b3588facf4a6a4301317a13a5570c4708032c4c3af062d91c585f1d8c891",
+      "workloads": [
+        "24e6e1c3f93cc20ee9aecc5f22e22236c9cdd82bfb6b8209af2fa91c69c13088",
+        "24e6e1c3f93cc20ee9aecc5f22e22236c9cdd82bfb6b8209af2fa91c69c13088"
+      ],
+      "ids": 30,
+      "checked": 24,
+      "mutated": 24,
+      "other_ids": 6
+    },
+    "AG362": {
+      "manifest": "e5bb09181e6593a73459359dba184c7a764ffac9d23dc2bf07b50eb81ff2bcc1",
+      "stems": [
+        "ag362-a535-direct-v1",
+        "ag362-a535-rebuilt-v1"
+      ],
+      "source": "5c5c9ba06d06602dcb934e9cdb5c873c49bc2e590a6bf4925b7ac0aab458cb14",
+      "workloads": [
+        "2fe266657a1984bf77c278fe9b5364d4d3d5ffc6560c2ad5f4ffd53431c3dc50",
+        "2fe266657a1984bf77c278fe9b5364d4d3d5ffc6560c2ad5f4ffd53431c3dc50"
+      ],
+      "ids": 54,
+      "checked": 48,
+      "sign_pairs": 24,
+      "mutated": 48,
+      "inputs": 53,
+      "credit_rate_inputs": 24
+    },
+    "AG363": {
+      "manifest": "8a252fdc3bf0fd1d364c1cd75aaad5d998757d14a80db16ae58cb8ea50a9a3f1",
+      "stems": [
+        "ag363-a535-direct-v2",
+        "ag363-a535-rebuilt-v2"
+      ],
+      "source": "d7f6c05f1b29ee53721d6d6d2df299ef9093d949e8dfb2f97b3ef9a671ed7421",
+      "workloads": [
+        "3dc331bed41c4e2e50643da9840355790847cf20d1ab8162b1ae3961ec141630",
+        "3dc331bed41c4e2e50643da9840355790847cf20d1ab8162b1ae3961ec141630"
+      ],
+      "ids": 16,
+      "checked": 12,
+      "mutated": 12,
+      "other_ids": 4
+    },
+    "AG364": {
+      "manifest": "079d26145820b2a4688b01013bd76b292faad7675be47793344e31d7a1419ff3",
+      "stems": [
+        "ag364-a535-direct-v5",
+        "ag364-a535-rebuilt-v5"
+      ],
+      "source": "ef2d3f9fe8be64f9671d9eb6f1032a5099e7b743105268937e9bce8547fd0e6f",
+      "workloads": [
+        "ffadd0b73d0cbe8845999f46080cc44ccce08feef6266b31ebdaf49f0553f6bb",
+        "ffadd0b73d0cbe8845999f46080cc44ccce08feef6266b31ebdaf49f0553f6bb"
+      ],
+      "ids": 26,
+      "checked": 16,
+      "mutated": 16,
+      "other_ids": 10
+    },
+    "AG365": {
+      "manifest": "4585a468baf93dd82d0ffc8432d57a83eaf101c31406711cab44e318d0a196f9",
+      "stems": [
+        "ag365-a535-direct-v2",
+        "ag365-a535-rebuilt-v2"
+      ],
+      "source": "332c287697c6ba40bd02f1c7c357f33b88442f6d1be33f1530f9ea7c084217a9",
+      "workloads": [
+        "374814554757982112985e907c5c487492f24d25c17d09b81f6af8c9cc9226f0",
+        "374814554757982112985e907c5c487492f24d25c17d09b81f6af8c9cc9226f0"
+      ],
+      "ids": 16,
+      "checked": 12,
+      "mutated": 12,
+      "other_ids": 4
+    }
+  },
+  "ids": 142,
+  "checked": 112,
+  "mutated": 112,
+  "cleanup_sha256": "2552d2d669574fe0d57abb8e51ffa7110401e9174de0e06c9795ef417d94256b",
+  "coverage_sha256": "f42cedb5f8254c74f8ff8706670092e5fa0cb45d12bcaf7ab7ea023cc540c7e3"
+}
