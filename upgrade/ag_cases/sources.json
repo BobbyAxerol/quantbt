@@ -3684,5 +3684,21 @@
     "witness": "485.json",
     "witness_sha256": "d03535730d85d10b18c4c2f06ff159a7628c5de8a38bc33f85f82e002a329d45",
     "sha256": "04c459ffefde3594ebcb701f559db985fd263f43eac2a141535940bb52e407d0"
+  },
+  {
+    "id": "AG491",
+    "file": "test_ag_r491_gap_owner_liquidation_swap_owners_1ulp_fee_boundary.py",
+    "source_sha256": "6133d6e366266eddd634035b8f4146e404a969c8f8c86bf6e42d2e064427fcab",
+    "witness": "491.json",
+    "witness_sha256": "c32182f55277b0a95f028cac7b1e8dfb7fdd20f131d931cee93f577346f71bd7",
+    "sha256": "48aa41f66819cefc9204e510a902ee0a617392a7ce4fef447e662d5065a9a4d6"
+  },
+  {
+    "id": "AG492",
+    "file": "test_ag_r492_oma_bar1m_cross_pool_funding_entitlement_flip_restore.py",
+    "source_sha256": "a8b7c2cdacd34d22f7eb05d3f96dc16fbfc7712434e45d98487a6f07bee6863e",
+    "witness": "492.json",
+    "witness_sha256": "ae5ecf990d37df824a86702fe5a1f058c87a954419145bb2e1045f322c7e4841",
+    "sha256": "33c63833e5502dd7b6c008e6acc9a052a3fbe1b3093c792b85da5695aea69c95"
   }
 ]

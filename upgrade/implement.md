@@ -96763,3 +96763,14 @@ trail. 72/72 mỗi wheel e2d27fc, kể riêng hai lần sửa test. Đã công
 bố cách đọc audit và giới hạn mô phỏng. Một worker quick, 128 MiB,
 chừa 5 GiB và 100.000 inode. Giữ 24 tệp và dọn scratch, dung lượng
 trống tăng 3.616.768 byte và 113 inode. Giữ nguyên cổng CI.
+
+#### AG486–495 · Đối soát bàn giao và chạy lại AG491–492
+
+[Guide, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-495-controls).
+Q121/OMA kiểm gap, ưu tiên thanh lý và IOC. MAC/RI kiểm NAV, funding,
+phí và receipt. Đã đối soát 327 ID và chặn 6.968 sửa đổi đồng thời
+giá trị đo và đáp án. AG491–492 đạt 78/78 mỗi wheel e2d27fc.
+Tách khỏi phần chờ chạy lại AG486–490 và AG493–495. Một worker
+quick, 128 MiB, đối soát JSON 8 MiB, chừa 5 GiB và 100.000 inode.
+Giữ 30 + 5 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
+AG đã bắt đầu AG496–500. CI và phát hành tiếp tục tạm dừng.

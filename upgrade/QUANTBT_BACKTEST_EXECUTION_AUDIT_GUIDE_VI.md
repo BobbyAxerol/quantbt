@@ -10846,3 +10846,27 @@ Giữ cả hai lần kiểm sai của Codex. Lần 1 có 20 lỗi mỗi vai trò
 Rust có cách ghi nhận sự kiện amend khác nhau. Lần 2 có 8 lỗi do
 đọc theo số dòng đầu vào khi bảng đã chèn lệnh con. Lần 3 đối chiếu
 trên trường công khai theo đúng lệnh. Không thay đổi input hay engine.
+
+<a id="ag486-495-controls"></a>
+#### AG486–495 · Kiểm chứng từng trường và chạy lại AG491–492
+
+[Đầu bài](QUANTBT_AG_ROLLING_R486_R495_VI.md),
+[đối soát](ag_cases/reconcile_486_495.py),
+[phép thử âm](ag_cases/check_controls_486_495.py) và
+[biên nhận](ag_cases/verification-controls-486-495.json).
+327 ID trên a535935, gồm 303 mới theo nhãn bàn giao và 24 hồi quy.
+Dựng lại các trường đã xuất từ input và điều kiện cố định của fixture.
+Thay từng trường đo và chép cả thay đổi vào đáp án. Phát hiện 6.968
+trên 6.968 lần sửa. Đây là thử độ nhạy của bộ đối soát. Trường
+không xuất được kiểm riêng nếu có căn cứ, như mã từ chối AG489.
+Không dùng tổng phép thử âm để cộng vào số lần chạy engine.
+
+[Chạy lại AG491–492](ag_cases/verification-491-492.json) trên
+e2d27fc, 78/78 mỗi wheel, trong đó 74 ID mới. Đối chiếu JUnit,
+nguồn import, ELF, dòng kết quả và oracle. AG491 có 56 ca. Biên
+phí dùng bước 2⁻²⁰, tên tệp gốc ghi 1 ULP là không chính xác.
+Khi equity ≤ MM tại gap, liquidation đi trước stop của hai owner.
+Đổi thứ tự hai owner có thể đổi thứ tự xử lý stop. AG492 có 22 ca.
+NAV 19 sau khoản +13 vẫn cần IOC 4 lot. NAV 20 sau +14 đủ để
+phục hồi pool theo quy tắc của route này. Cả hai fixing ở giây 20
+và 23 đều trước payment và partial, chưa kiểm fixing sau giảm vị thế.

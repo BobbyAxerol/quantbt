@@ -1,0 +1,76 @@
+{
+  "results": {
+    "486": {
+      "rejected": 1256,
+      "rows": 28,
+      "workload": "37928c10941399eee9833d4c4af33f04c47537330a37de1f7a502f569f9d626d"
+    },
+    "487": {
+      "rejected": 1014,
+      "rows": 24,
+      "workload": "5cd5c0a25eca442076e64fe56fa507f179dfc38e975ec054533fd407433562be"
+    },
+    "488": {
+      "rejected": 616,
+      "rows": 32,
+      "workload": "0fe39edee203eace53cfc49acf35d139506b5f4d5aa0b463a81cf03848669274"
+    },
+    "489": {
+      "rejected": 968,
+      "rows": 32,
+      "workload": "83d8fb70a2abf8118c235196370e71f1ff241969185dcc102147936703bdc6f0"
+    },
+    "490": {
+      "rejected": 750,
+      "rows": 50,
+      "workload": "e5f40bf2df0c1eedee9dc9f354164e33a91aba6ff359a340241c14185a4a23ac"
+    },
+    "491": {
+      "rejected": 955,
+      "rows": 56,
+      "workload": "c32182f55277b0a95f028cac7b1e8dfb7fdd20f131d931cee93f577346f71bd7"
+    },
+    "492": {
+      "rejected": 168,
+      "rows": 22,
+      "workload": "ae5ecf990d37df824a86702fe5a1f058c87a954419145bb2e1045f322c7e4841"
+    },
+    "493": {
+      "rejected": 300,
+      "rows": 17,
+      "workload": "eb4093856e767b290fc73ae34ad2ad3726d43cc7a41961d5afc2c44d8fea383a"
+    },
+    "494": {
+      "rejected": 734,
+      "rows": 22,
+      "workload": "270ec704ecaed6346617859ca916d9f23b40b03576b5da88ccbfd0ef99abd0df"
+    },
+    "495": {
+      "rejected": 207,
+      "rows": 44,
+      "workload": "91d32c3fba9d936453016fdbc5c6dd690f6e34b37b3e37bdeba202315a8f02f4"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 5,
+    "removed": [],
+    "before": [
+      528071077888,
+      80862579
+    ],
+    "after": [
+      528071077888,
+      80862579
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "allocated_upper_bound": 28672,
+    "manifest": "107cdeee3f493998be667297bdb045f67c700dc3ff8b924e9e5c42eb567f6407"
+  },
+  "scripts": {
+    "check_controls_486_495.py": "2b9a948020fd39f5b46f6ade8ff5afb530c9971e4cd330be6502e6618e99424d",
+    "reconcile_486_495.py": "f139f88fd3ebdc664791ec648c3359249b331e697fc58eece50ca02c2243f964",
+    "reconcile_476_485.py": "00e702713d6e01f88a65aec44a55ac3c078b54e4939dfb495fccd789701c5bd2"
+  }
+}
