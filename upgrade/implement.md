@@ -95960,3 +95960,19 @@ Dùng Fraction phân biệt hai lần chạm chung phần nguyên nanosecond.
 Kiểm giới hạn biểu diễn trước khi kết luận về từng profile. Exit gồm
 workload, ledger, JUnit, hash, import, hai vai trò và cleanup. Tối đa
 512 MiB, dư 5 GiB và 100.000 inode. Giữ bộ cài và log từng lần lỗi.
+
+#### AG362 và hai mức chạm BAR1M · Kiểm chẩn đoán
+
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#funding-362-clock)
+và [biên nhận AG362](ag_cases/reconciliation-362.json). Đã xác minh 17 tệp
+niêm phong a535935, 48 đối chiếu và 48 biến đổi trên mỗi vai trò. Ghi 24
+đầu vào mới. Không cộng số ID thành số kịch bản khác nhau. Đã viết 32 ca
+BAR1M, chạy chẩn đoán trên e2d27fc và kiểm Ruff. Chờ suite hai bản cài,
+gồm bảo vệ H3 khi không có fill. Q121 kiểm funding, OMA kiểm cursor và
+quyền khớp, RI đọc thời điểm nhận. Không thay runtime hay các nhánh khác.
+
+Tại .maturin/codex-ag362-timing, ngân sách 512 MiB, giữ dư 5 GiB và
+100.000 inode. Đã kiểm hash, giữ cả log từ chối ngoài band và scratch
+đang chờ dùng. Bước kiểm chẩn đoán không xóa gì, thay đổi dung lượng
+trống và inode bằng 0. Chỉ chốt installed sau khi kiểm đủ ba nhóm
+hồi quy, bản H3 siết chặt, tín hiệu clock, XML và cleanup.

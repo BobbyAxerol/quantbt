@@ -1,0 +1,49 @@
+{
+  "stage": "AG_BASELINE_RECONCILED",
+  "candidate_pending": true,
+  "baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "submission": {
+    "status": "PRELIMINARY",
+    "round": "AG362",
+    "source": "test_ag_r362_funding_without_depth_second_rate_sign_flip.py",
+    "source_sha256": "5c5c9ba06d06602dcb934e9cdb5c873c49bc2e590a6bf4925b7ac0aab458cb14",
+    "calls": {
+      "event_driven_chronological": 54,
+      "event_driven": 54,
+      "simulate": 54,
+      "backtest": 54
+    },
+    "count": 54,
+    "kinds": {
+      "new": 50,
+      "regression": 4
+    },
+    "manifest": "e5bb09181e6593a73459359dba184c7a764ffac9d23dc2bf07b50eb81ff2bcc1",
+    "entries": 17,
+    "stems": [
+      "ag362-a535-direct-v1",
+      "ag362-a535-rebuilt-v1"
+    ]
+  },
+  "reviewer_sha256": "125b49926741a231f6287aaa536b3c77b51a50ab152ce5ecd7c6625f741e9848",
+  "baseline_control": "14ecfb5ef220d9c7486f6ce28d192218a8fa1a89a4646323a947a09af7caeec9",
+  "roles": {
+    "direct": {
+      "workload_sha256": "2fe266657a1984bf77c278fe9b5364d4d3d5ffc6560c2ad5f4ffd53431c3dc50",
+      "checked": 48,
+      "sign_pairs": 24,
+      "mutated": 48,
+      "inputs": 53,
+      "credit_rate_inputs": 24
+    },
+    "rebuilt": {
+      "workload_sha256": "2fe266657a1984bf77c278fe9b5364d4d3d5ffc6560c2ad5f4ffd53431c3dc50",
+      "checked": 48,
+      "sign_pairs": 24,
+      "mutated": 48,
+      "inputs": 53,
+      "credit_rate_inputs": 24
+    }
+  },
+  "scope": "24 distinct second-rate reversals relative to the original funding-without-depth matrix. The two guard IDs reuse healthy inputs. The original all() on exits is insufficient without a count check."
+}

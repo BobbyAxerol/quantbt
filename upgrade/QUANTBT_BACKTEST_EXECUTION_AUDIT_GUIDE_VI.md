@@ -9364,3 +9364,28 @@ trailing, quyền giảm và thanh lý. RI đọc theo clock nhận. Phân biệ
 giá đã chạm với thanh khoản đủ khớp và thời điểm được dùng lại tiền.
 So trace theo từng ID, giá và lot. Chênh lệch đầu tiên phải có đối chứng
 chỉ thay một điều kiện. Không suy ra parity sàn từ mô phỏng đường nến.
+
+<a id="funding-362-clock"></a>
+
+### AG362 và AG369 · Đối chiếu trước khi chạy đủ hai vai trò
+
+[Bộ đọc AG362](ag_cases/reconcile_362.py) dựng lại vị thế, phí và cash
+bằng Fraction từ các fill trên [hồ sơ gốc](ag_cases/reconciliation-362.json).
+Hai vai trò a535935 có cùng 54 ID, 53 bộ tham số sau khi điền mặc định.
+48 hàng có quan sát đầy đủ tạo 24 cặp ngược dấu rate kỳ hai. Giữ nguyên
+giá và lượng thoát khi đảo dấu. Chênh equity phải bằng hai lần bill có dấu,
+kể cả khi bill bằng 0 sau khi đóng hết. Thử thay bill thêm 1 và trừ 1 từ
+equity, cả 48 hàng đều bị bắt theo funding. Chỉ 24 bộ tham số kỳ hai
+đổi dấu là mới so với test_funding_without_depth.py. Đối chứng H3 của AG
+cần kiểm đúng hai fill SL, 3 và 7 lot, đúng giá và vị thế cuối bằng 0.
+
+[Thử hai mức trong một ns](../tests/q12116/test_bar1m_fractional_cancel_competition.py)
+dùng dải giá tổng hợp rộng 60 tỷ tick cho đoạn 20 giây để phân biệt thứ
+tự tick và thứ tự lệnh. Dải cũ từ chối đúng BAR1M_PATH_PRICE_BAND. Với
+dải mới, hai lệnh bán cách điểm đầu 31 và 32 tick chạm sau 10⅓ và 10⅔ ns.
+Chỉ có một lot. Hủy lệnh gần tại 10 ns để lại lệnh xa. Tại 11 ns, lệnh
+gần đã ăn lot đó. Đối chứng 30 tick chạm chính xác tại 10 ns phải được
+xử lý trước hủy. Tách giá chạm, seal, report và số dư đã biết. Hai callback
+cùng thời điểm có thể nhận hai report kế tiếp. Bốn lần chẩn đoán direct
+đã kiểm hai đường và hai mốc hủy với lệnh xa đặt trước. Đây là phép thử
+biên số học theo đường giá giả định, không dùng làm cấu hình venue.
