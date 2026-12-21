@@ -96254,3 +96254,17 @@ receipt. Không đổi hợp đồng hoặc nguồn các nhánh khi so giao. Ghi
 a535935 cho AG, hai bản cài, 1 GiB mỗi vòng, dư 5 GiB và 100.000
 inode. Chỉ dọn scratch riêng khi đã xác minh hash và ngừng dùng.
 Chờ ACK và bàn giao từng vòng. CI và phát hành vẫn dừng.
+
+#### AG366–375 và AG376, 377, 379 · PASS local theo phạm vi
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-installed).
+Sau đối chiếu các nhánh, tích hợp 14 module gồm cả AG368 retest,
+ghim hash nguồn nộp và nguồn đã kiểm. E2d27fc đạt 357 + 106 ID mỗi
+wheel, 312 đối chứng âm trên quan sát và 36 ca âm lệnh trailing.
+Giữ sai sót lần đầu của bộ đối chiếu AG371, sửa parser và kiểm lại cả
+gói. Không đổi runtime, Q121 giữ ledger, OMA giữ trigger, MAC giữ
+controller, RI đọc receipt. Quick kiểm hash và cú pháp 328 module.
+Từng gói 512 MiB, dư 5 GiB và 100.000 inode. Sau dọn scratch đã
+kiểm lại 126 và 38 tệp. Trống toàn máy thay đổi −1.359.872 byte,
++10 inode rồi +45.056 byte, +11 inode. Bảo toàn môi trường và các
+lượt đang chờ. AG421–425 đã giao qua CHANNEL, chờ ACK. CI vẫn dừng.

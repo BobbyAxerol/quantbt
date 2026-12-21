@@ -9852,3 +9852,35 @@ chống tiêu lại print sau reprice, lượng còn lại của target và tín
 với kiểm controller AG375. Không dùng kết quả controller thay cho sổ
 fill và quyền bảo vệ. AG bàn giao từng vòng, Codex đối chiếu trên
 ứng viên và ghi quyết định theo bằng chứng. Chưa có kết quả cho gói này.
+
+<a id="ag366-installed"></a>
+### AG366–375 và AG376, 377, 379 · Đối chiếu e2d27fc
+
+[357 ID](ag_cases/verification-366-375.json) và
+[106 ID](ag_cases/verification-gap-376.json) trên mỗi vai trò. Giữ
+bằng chứng [nền](#ag366-375-reconcile) và [gap](#ag376-gap-rolling)
+riêng. Cả hai vai trò cùng wheel e82c6c13 và ELF 96d246d8. Kết quả
+bao gồm hồi quy và guard, 22 ID AG375 chỉ kiểm controller. AG424–425
+kiểm riêng portfolio public. Chưa nhận lại AG378 và AG380.
+
+- Ngoài AG368, 311 ID và 106 ID khớp JUnit với quan sát từng hàng.
+  Đối chiếu riêng 232 và 80 hàng bằng oracle kèm thay đổi âm mỗi bản.
+  Bộ kiểm ban đầu trả 1 ở AG371 vì tách cả dấu gạch chéo trong tham số,
+  chỉ còn 24 khóa từ 25 ID. Giữ log lỗi, sửa [cách đọc](ag_cases/installed_rows.py)
+  và kiểm lại cả 12 module từ bản gốc, không thay JUnit. Kiểm âm với
+  khóa lặp và ID thiếu module hoặc tên test. 25 ID giữ đủ cả hai tham số.
+- AG368 gồm 22 ID gốc, 12 ID attempt-003, 12 ca bổ sung. Xác nhận
+  requested_at trên commands, tránh all trên danh sách rỗng từ reports.
+  Bản gốc chỉ thay quan sát sau trigger. Bản 003 dời riêng mức 114
+  giữa t10 và t16 ở Long, phản chiếu ở Short. Hai lượt kiểm trong hai
+  thư mục lệch hash JSON thô. Đổi riêng đường dẫn module thì khớp
+  từng byte. Không cộng lượt trước, attempt-002 và các mutation.
+- Ca thu phí 2 mỗi fill mở 5 lot tại 100. Lệnh thoát t11 khớp 3 ở t12,
+  còn 2 chịu funding t13 rồi khớp t20. Lệnh thoát t15 khớp cả 5 ở
+  t20, cả 5 chịu funding. Long có NAV 20.050 và 20.076, Short 20.054
+  và 20.086. Đối chiếu cash và phí, không còn tiền giữ hoặc vị thế.
+  Khôi phục tại t11, t14, t17. Cả 36 phép bỏ lệnh, đổi clock và gán
+  nhầm ID đều bị bắt trên mỗi bản.
+- Không tái hiện lỗi engine trên các trường đã so. Chưa suy ra mọi
+  trạng thái trailing, thứ tự tick thật hay parity với sàn. Lượt
+  Codex riêng cho hai phân số cùng nanosecond còn chờ probe.

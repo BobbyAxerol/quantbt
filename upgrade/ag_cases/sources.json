@@ -2530,5 +2530,119 @@
     "witness": "intake-365-365.json",
     "witness_sha256": "9128e0f7584506add0720a44e41e051ac14c00ad51327455721f8c27238b0d13",
     "sha256": "332c287697c6ba40bd02f1c7c357f33b88442f6d1be33f1530f9ea7c084217a9"
+  },
+  {
+    "id": "AG366",
+    "file": "test_ag_r366_limit_bracket_open_shift_marketable_vs_retrace.py",
+    "source_sha256": "d35a900f92be3142c8e3b536933ddec37564c8972e65667e6f276a2fecd7905e",
+    "witness": "intake-366-366.json",
+    "witness_sha256": "833b4582cdfba1cd8065a019ae8f78e33f389880d6a9ac113b203b6b2b5d4b64",
+    "sha256": "d35a900f92be3142c8e3b536933ddec37564c8972e65667e6f276a2fecd7905e"
+  },
+  {
+    "id": "AG367",
+    "file": "test_ag_r367_oco_tp_partial_replace_fok_vs_ioc_capital.py",
+    "source_sha256": "237682f73f2913f7013f166ac0007f8106803a74ff2f1d2f7ed0b9deaa3e8d43",
+    "witness": "intake-367-367.json",
+    "witness_sha256": "016bca86719983c4aa5beb2ebbb1d7b3304ac178442f6b080899af95bab1721f",
+    "sha256": "237682f73f2913f7013f166ac0007f8106803a74ff2f1d2f7ed0b9deaa3e8d43"
+  },
+  {
+    "id": "AG368",
+    "file": "test_ag_r368_seeded_trailing_partial_stop_anchor_shift_ckpt.py",
+    "source_sha256": "e96e77c64191c20cfb40f9e76a316d738f1b9347054ec06ff227b630fec06198",
+    "witness": "intake-1.json",
+    "witness_sha256": "d7bee033c6f21e74fc6cdc7a42f17b45f7e09194f6eb8231a007b2669e765a2d",
+    "sha256": "383c149641dcbdaf24c0d56a0a45a21c54c6c0f326b39383ab70aa5ee2c54cac",
+    "integration": "Assert actual trailing command clocks. See verification-366-375.json."
+  },
+  {
+    "id": "AG368-RETEST-003",
+    "file": "test_ag_r368_retest_trigger_shift.py",
+    "source_sha256": "4d3fa197ea494813e1a0b948e6d9c77290680741e197189bd532bd78a4e12ba7",
+    "witness": "intake-3.json",
+    "witness_sha256": "fce89c3f7844dc0d9c94c798e2ad17114e6fa2ecda22181515b55241d6cb1b16",
+    "sha256": "6ed720810e4b6a4ce45a61b3899363ef5e79bb220229177731cebbd83648f8db",
+    "integration": "Bind actual commands to fills and add 12 paid cold-restore controls. See verification-366-375.json."
+  },
+  {
+    "id": "AG369",
+    "file": "test_ag_r369_bar1m_rational_frontier_cancel_clocks.py",
+    "source_sha256": "a2a354eef298393e894fd9f68e87930419869ca05a855acf8e7bd3d1703e2871",
+    "witness": "intake-369-369.json",
+    "witness_sha256": "a7a5a8ef8ab72c4a1b1abf0f30a312a9820dda44a80d416cedcedb39c8ce8913",
+    "sha256": "a2a354eef298393e894fd9f68e87930419869ca05a855acf8e7bd3d1703e2871"
+  },
+  {
+    "id": "AG370",
+    "file": "test_ag_r370_hedge_bar1m_gap_exit_owner_restore.py",
+    "source_sha256": "58a44be891fd9c7358987001f9baac57693bf844d7184609afaf60c75170e0b0",
+    "witness": "intake-370-370.json",
+    "witness_sha256": "921f4b8e39f189a71955177476ccf49d090fbc7fd13f09d1aa3feb3cc002e1c2",
+    "sha256": "58a44be891fd9c7358987001f9baac57693bf844d7184609afaf60c75170e0b0"
+  },
+  {
+    "id": "AG371",
+    "file": "test_ag_r371_definition_grid_reset_maker_partial_amend.py",
+    "source_sha256": "00363217dec599f7c1ff0234923f186a34947f1408f69d9af40174f9a1918377",
+    "witness": "intake-371-371.json",
+    "witness_sha256": "2a53743a64b54721a5805905e2afb18d3a51789a3bd5684ea8fc44e3461bb69a",
+    "sha256": "00363217dec599f7c1ff0234923f186a34947f1408f69d9af40174f9a1918377"
+  },
+  {
+    "id": "AG372",
+    "file": "test_ag_r372_reduce_only_reversal_timing_fok_vs_ioc_depth.py",
+    "source_sha256": "d399437e582b3e5ba2ec3636cc14942d061f4a524c268018dfdc8b9d9717ea90",
+    "witness": "intake-372-372.json",
+    "witness_sha256": "7cefdc97b5d59f47efa142e5714467cd5c5044e9ee6a98be3627d0ce58f6413f",
+    "sha256": "d399437e582b3e5ba2ec3636cc14942d061f4a524c268018dfdc8b9d9717ea90"
+  },
+  {
+    "id": "AG373",
+    "file": "test_ag_r373_fee_tier_working_cash_starvation.py",
+    "source_sha256": "6413e7f668082c9aa493ebc0111cdb249a895d6f0238f64094a9cc238671d67a",
+    "witness": "intake-373-373.json",
+    "witness_sha256": "5cde02b433282cefa96536c1c347083c8206cbd2befb745d427a7ff8cc4f06fa",
+    "sha256": "6413e7f668082c9aa493ebc0111cdb249a895d6f0238f64094a9cc238671d67a"
+  },
+  {
+    "id": "AG374",
+    "file": "test_ag_r374_hedge_pool_stale_print_economic_shift_resync.py",
+    "source_sha256": "9beb4c086231f5954c2c22e2fa15fef6a134236186a360fc3de1a1daf17043b6",
+    "witness": "intake-374-374.json",
+    "witness_sha256": "30d6f351ee7b12e5e88b9dad8bbcfb931e0dda59a5b4a9dfa2c933fa0735a8d9",
+    "sha256": "9beb4c086231f5954c2c22e2fa15fef6a134236186a360fc3de1a1daf17043b6"
+  },
+  {
+    "id": "AG375",
+    "file": "test_ag_r375_portfolio_weight_nav_vs_price_shift_ownership.py",
+    "source_sha256": "f44b5ff2cb52fd5e92f40fc51e1373a5ea0f4c56e1be3930b5bfe81ec5933887",
+    "witness": "intake-375-375.json",
+    "witness_sha256": "9646b61e6e39eac31e4fa4805dcb04bc8813ac37b7f1870e1385a2599749c307",
+    "sha256": "f44b5ff2cb52fd5e92f40fc51e1373a5ea0f4c56e1be3930b5bfe81ec5933887"
+  },
+  {
+    "id": "AG376",
+    "file": "test_ag_r376_gap_linked_stop_limit_recovery_and_tp_passed.py",
+    "source_sha256": "f96dadfb0e463968eb45ff1b0c7369a564391825e7f15afd34314c838eb9882c",
+    "witness": "376.json",
+    "witness_sha256": "ecae4dac9b3cf3b89c73e25dae0aa662d290ecb3981e73e61474086f12229bb2",
+    "sha256": "f96dadfb0e463968eb45ff1b0c7369a564391825e7f15afd34314c838eb9882c"
+  },
+  {
+    "id": "AG377",
+    "file": "test_ag_r377_gap_stop_fok_vs_ioc_competition.py",
+    "source_sha256": "21093f22a55b1c7a3364050046693b4dd173145015f012ba34172dd949330534",
+    "witness": "377.json",
+    "witness_sha256": "caa3da6506ee71de05365dabd3d3876fe17fa3fdf623078719939a68873a6287",
+    "sha256": "21093f22a55b1c7a3364050046693b4dd173145015f012ba34172dd949330534"
+  },
+  {
+    "id": "AG379",
+    "file": "test_ag_r379_trailing_two_entries_extreme_order_restore.py",
+    "source_sha256": "96858950c289cf9628c2348977f19675031f5bd0664935f8acb2b26afac1fa89",
+    "witness": "379.json",
+    "witness_sha256": "03bd4842d30ad719659add56fcc6aa488ea6b66417f253d960abbbfd3993a7f7",
+    "sha256": "96858950c289cf9628c2348977f19675031f5bd0664935f8acb2b26afac1fa89"
   }
 ]

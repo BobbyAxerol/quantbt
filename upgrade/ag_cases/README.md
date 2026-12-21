@@ -222,3 +222,14 @@ về flat. Số vòng trong chỉ mục có thể không liên tục khi một g
 88 ID chạy lại và 54 ID từ kết quả AG362 ở trên. Tổng 142 ID mỗi vai
 trò. Xem [oracle theo vòng](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-baseline)
 để phân biệt 112 hàng đối chiếu số với 30 ID kiểm bằng assertion.
+
+## AG366–375 và AG376, 377, 379
+
+[357 ID](verification-366-375.json) và [106 ID](verification-gap-376.json)
+trên từng bản cài e2d27fc. AG368-RETEST-003 có 12 ID của AG và 12 ca
+Codex bổ sung phí theo fill. Dùng `normalized_rows` trong
+[installed_rows.py](installed_rows.py) để đối chiếu thư mục đã di chuyển.
+Chỉ bỏ tên thư mục ở phần trước dấu `::` đầu tiên. Ví dụ AG371, hai
+tham số `2-canonical price/quantity encoding` và
+`3-canonical price/quantity encoding` phải giữ hai ID khác nhau.
+Từ chối khóa trùng, ID lỗi và trường hợp JUnit không khớp workload.
