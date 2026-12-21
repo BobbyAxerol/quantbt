@@ -1,0 +1,54 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "roles": {
+    "direct": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "receipts": {
+        "junit": "82b268188f4ffc7b60fa59fc23f3bbf58114dca08efb08132e0f02aec2b548a9",
+        "log": "fcb23cda945284da07b71b8707d21e18a66b0e6f104ca7e924bf9a2d43045af7",
+        "passed": 549
+      },
+      "hedge": {
+        "junit": "7be188bdbd5677fa7ba87afb23fcf6c6363b7c52bb422250042c6db16ced14f9",
+        "log": "0e1d08ea5fd1c783904d06847d758056dc703c221754b8390572981df10d96ae",
+        "passed": 146
+      }
+    },
+    "rebuilt": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "receipts": {
+        "junit": "d4ce8fa352ea71c89d256c9af3752554d562df934d9348a7eae301b5ac9ff050",
+        "log": "51d804daa08a77bd854d56dfaec9a22eb9af7493669c0ed3f8d18b2c61e5ed27",
+        "passed": 549
+      },
+      "hedge": {
+        "junit": "e8bf97f0fb4eb392620b76b2ec1d0e3e5689f8259569e5ebae0da78d72b78a39",
+        "log": "270a0c988e594457accb75b80ce02a599614f3f61899f24fb72662b2e66c4486",
+        "passed": 146
+      }
+    }
+  },
+  "sources": {
+    "tests/q12116/test_fok_after_depth_replenishment.py": "43c3de189449855261bb9012f0468d51223a2809b146b77c5fe4e89e1f438fe3",
+    "tests/q12116/test_maker_amend_ioc_microstep.py": "b46a16d1a038a85c9d99300b0f3fca73702e58cc60dea652496337484f53186b",
+    "tests/q12116/test_zero_net_receipt_partition.py": "e3f0115b7feaf12780583a5741d6a47bd6aec901a5a7c73068612c2a4a70019f"
+  },
+  "passed_per_role": 695,
+  "cases_by_module": {
+    "test_depth_age_frontier": 345,
+    "test_depth_permutation_account": 82,
+    "test_depth_quote_fok_residual": 12,
+    "test_fok_after_depth_replenishment": 110,
+    "test_hedge_financial_ledger": 5,
+    "test_hedge_order_lifecycle": 6,
+    "test_hedge_position_observers": 4,
+    "test_maker_amend_ioc_microstep": 36,
+    "test_order_depth_cash_path": 76,
+    "test_zero_net_receipt_partition": 19
+  },
+  "new_per_role": 165,
+  "scope": "Offline synthetic public native depth, hedge and one-way control. No AG draft counts. The tie covers a prior scheduled amendment vs same-tick fresh IOC."
+}

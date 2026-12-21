@@ -9294,3 +9294,15 @@ chỉ tính các hàm đã gọi. Không cộng số lần chạy warm, cold, c�
 chi phí giá giảm 2 và thêm một phí 2. Cả hai kịch bản ra NAV
 21.186. Kiểm chéo hai trace phải bắt sai ID, lượng hoặc mức giá.
 Không suy rộng thứ tự trong fixture thành quy tắc ưu tiên của sàn.
+
+#### Kết quả installed ngày 2026-12-21 · PASS_LOCAL_SCOPED
+
+[Biên nhận hai vai trò](ag_cases/verification-codex-357-365.json)
+trên e2d27fc với test 0ed3dba thay cho trạng thái chỉ kiểm chẩn đoán.
+Cả wheel trực tiếp và wheel dựng từ sdist đạt 549 ca về depth và 146 ca
+về lệnh, hedge và tiền. Mỗi vai trò có 695 ID riêng, cùng tập ID, cùng
+hash wheel và ELF. Trong đó 165 ca mới gồm 110 FOK, 36 AMEND và 19 ca
+phân chia receipt cùng đối chứng một chiều. 530 ca còn lại là hồi quy.
+Q121 giữ quyền quyết định thứ tự xử lý. Không phát hiện sai lệch runtime
+trong phạm vi này. Việc xác minh bài độc lập của AG trên a535935 vẫn
+tách riêng, kể cả lỗi tách bộ ba ID bảo vệ trong AG356 direct-v1.

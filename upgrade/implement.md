@@ -95896,3 +95896,18 @@ Hai lượt suite nối tiếp .maturin/codex-replenishment-357, lượt sau
 Đã kiểm lại 14 hash chẩn đoán và Git, không xóa gì. Hệ thống giảm
 4.096 byte trống và 1 inode. Chỉ cập nhật exit sau khi kiểm đủ
 từng XML, nguồn import, ELF, các đối chứng, hash và cleanup cuối.
+
+#### Codex AG357/360/365 · PASS_LOCAL_SCOPED · 2026-12-21
+
+Đóng phần Codex của [ba oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-357-365)
+trên e2d27fc với test 0ed3dba. [Bốn JUnit và nguồn](ag_cases/verification-codex-357-365.json)
+đã đối chiếu ID, hash, import và không có ca bỏ qua. Đạt 695/695
+trên mỗi vai trò, 165 mới và 530 hồi quy. Lần đầu chờ 894 giây,
+thiếu biến N trước pytest. Đã giữ lỗi và nạp biến cùng shell cho
+hai lượt sau qua primus-build probe. Không thay cấu hình máy.
+
+Đã kiểm SHA trước và sau cleanup tại .maturin/codex-replenishment-357,
+giữ 46 tệp và hai bản cài. Dùng tối đa theo kiểm kê 442.368 byte
+trong ngân sách 128 MiB. Chỉ thu hồi scratch đã dừng, tăng 45.056 byte
+trống và 11 inode. AG356–375 tiếp tục theo sổ chung. Đã gửi AG yêu
+cầu kiểm lại TP, SL và OCO ở AG356. Chưa tính kết quả AG hay CI.
