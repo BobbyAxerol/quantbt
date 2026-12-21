@@ -96199,3 +96199,14 @@ nghiệm thu installed lần tiếp theo. Không sửa engine trên bằng chứ
 Đối chiếu nhánh và hash, dự toán 8 MiB, dư 5 GiB và 100.000 inode.
 .maturin/diagnose-378-380 giữ 6.212 byte trước cleanup. Không có scratch,
 trống toàn máy giảm 397.312 byte và 3 inode khi các job khác hoạt động.
+
+#### S1–S3 · Gỡ nghẽn hàng đợi đã duyệt
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s123).
+Chủ cấu hình máy Bobby, Codex triển khai, AG dùng lệnh chung. Kiểm
+hash và bảo toàn PID, không đổi Q121, RI, OMA, MAC, NEXT-07. Giữ
+64 MiB cho kiểm tra điều phối, dự phòng 5 GiB và 100.000 inode, chỉ
+dọn thư mục tạm của unit test. Bảo toàn cấu hình gốc, log, receipt.
+S1 đã qua 13 ca kiểm ngoại tuyến, nâng probe khi PID 54124 đang chạy
+trong cùng scope và giữ 7 launcher chờ ở thời điểm áp dụng. S2 và S3
+cần kiểm tại chỗ. Bản máy ở upgrade/local/primus-build-s123.

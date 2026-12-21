@@ -9779,3 +9779,14 @@ origin, ELF, JUnit và từng ID, không nhập mã test vào tiến trình đ�
 
 Không cộng vào số ID đã nghiệm thu. OMA phụ trách trigger và BAR1M,
 Q121 kiểm valuation và cash. Chờ lần nộp mới và kiểm ứng viên.
+
+<a id="primus-s123"></a>
+### S1–S3 · Điều phối nghiệm thu trên máy Bobby
+
+Phạm vi Bobby duyệt bổ sung cho [dự toán](#ag-capacity-27). S1 tăng
+ngưỡng RAM probe lên 1,5/2 GiB. S2 thêm quick 1 CPU, 768 MiB/1 GiB,
+tính 27 GiB toàn máy lúc nhận việc, giữ kiểm OOM, PSI và swap 0.
+S3 kiểm FIFO, mượn slot với giới hạn tác vụ nhỏ, hồi quy hàng chờ,
+quay lui khi rảnh và bàn giao AG. Không dừng, khởi động lại hoặc đổi
+cgroup tiến trình đang chạy. Giữ launcher cũ đang đợi, giữ khóa chung.
+Không chạm engine, CI hay phát hành.
