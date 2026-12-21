@@ -9403,3 +9403,13 @@ nhãn hồi quy nếu chỉ bổ sung quan sát.
 Đã giao AG ghép đổi bậc giữa hai fill với kiểm tiền của GTC kế tiếp,
 đặt shrink và print trễ trong một lượt, và kiểm điều kiện stop đã vượt
 ngưỡng ngay khi lệnh con có hiệu lực. Chỉ sửa bản chưa xếp hàng.
+
+<a id="ag386-395"></a>
+
+### AG386–395 · Đối chiếu tiền, quyền và thời điểm nhìn thấy
+
+[Phiếu chi tiết](QUANTBT_AG_ROLLING_R386_R395_VI.md) nối AG385.
+Đối chiếu từng chủ khi receipt lệch nhau dù tài khoản đã tất toán.
+Phân biệt sửa số lot với đảo phí, tiền khả dụng với tài sản đã giữ.
+Mỗi ca có đối chứng âm và kiểm số dòng trước khi so nội dung. Tránh
+đếm hai lần ca chỉ đổi trình tự đọc. Chưa có kết luận runtime từ phiếu.

@@ -95984,3 +95984,16 @@ Chỉ ghi số lần trùng ở bản nháp đã ghim, không cộng số ca nà
 độ phủ mới. Đã gửi AG đề nghị bổ sung ca theo từng nhánh. Codex kiểm
 lại hash, request, assertion và kết quả sau bàn giao. Không mở thêm
 job từ bước đọc tĩnh. Phạm vi AG376–385 giữ nguyên.
+
+#### AG386–395 · Giao thêm hai gói kiểm độc lập
+
+[Phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag386-395).
+Đã đối chiếu Q121, RI, OMA, NEXT-07, MAC và hai worktree causal.
+Q121 giữ posting, FX và quyền sử dụng tiền. OMA giữ cạnh tranh theo
+lot, phí và thời điểm nhả reserve. RI đọc từng action theo receipt.
+Không sửa nguồn chung hoặc nhập thay đổi plan của nhánh khác.
+AG chạy 386–390 trước 391–395 và bàn giao từng vòng. Codex kiểm ID,
+trace, oracle và hai vai trò cài độc lập trước khi ghi nhận kết quả.
+Dự toán 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ nguyên
+các job hiện hành, không mở CI hay phát hành.
