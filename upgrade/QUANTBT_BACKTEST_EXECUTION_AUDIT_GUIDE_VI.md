@@ -10741,3 +10741,12 @@ trường. Bộ gốc đạt trước và sau mỗi lô, không ghi lại packet
 Đây là phép kiểm bộ đọc và oracle. Không cộng vào số lần chạy engine.
 Giữ lỗi import của lần gọi script đầu, đã sửa đường dẫn module khi
 chạy isolated. Không có scratch phải xóa ở bước này.
+
+<a id="ag486-495"></a>
+### AG486–495 · Ai được dùng phần khối lượng và tiền còn lại
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R486_R495_VI.md) nối AG485. Chốt
+từng ID bằng phép tính độc lập cho queue, vị thế, phí và nghĩa vụ
+qua thay đổi trạng thái. So hai bản cài và kiểm clock trước, sau
+restore. Giữ guard và ca lỗi riêng. AG kiểm a535935, Codex nhận
+lại từng ID và xác minh trên đúng ứng viên trước khi nâng phạm vi.

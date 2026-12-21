@@ -96710,3 +96710,14 @@ Hai lô cuối 128 MiB mỗi lô, kiểm JSON 8 MiB, một worker, chừa 5 GiB
 và 100.000 inode. Giữ 50 + 30 + 8 tệp. Dung lượng trống toàn máy
 tăng 1.339.392 byte và 23 inode qua ba lần dọn, kể cả biến động do
 job khác. Chưa xác nhận wheel AG438, AG451. CI và release vẫn dừng.
+
+#### AG486–495 · Giao song song khi nhận AG476–485
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-495)
+và [phiếu](QUANTBT_AG_ROLLING_R486_R495_VI.md). Mốc bàn giao
+ac46d11, cây chạy b519fce. Q121 và OMA kiểm print chung, amend,
+protection và thanh lý. MAC và RI kiểm entitlement, revision, expiry
+và deficit. Exit từng ID cần input, oracle, đối chứng âm, bằng chứng
+hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
+từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
