@@ -96268,3 +96268,13 @@ Từng gói 512 MiB, dư 5 GiB và 100.000 inode. Sau dọn scratch đã
 kiểm lại 126 và 38 tệp. Trống toàn máy thay đổi −1.359.872 byte,
 +10 inode rồi +45.056 byte, +11 inode. Bảo toàn môi trường và các
 lượt đang chờ. AG421–425 đã giao qua CHANNEL, chờ ACK. CI vẫn dừng.
+
+#### AG369 · Hoàn tất đối chứng Codex đang chờ probe
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag369-subtick)
+và [receipt](ag_cases/verification-369-subtick.json). OMA kiểm điểm
+chạm và hủy, Q121 kiểm tiền và RI chỉ đọc sau receipt. Hai vai trò
+cùng e2d27fc đạt 108 ID mỗi bản, giữ 36 ca stress trong trần mô phỏng
+mở rộng riêng và lịch sử từ chối ban đầu. Không sửa hợp đồng các nhánh.
+Dự toán 128 MiB, giữ 5 GiB và 100.000 inode. Dọn bốn cache riêng
+sau kiểm tra, giữ 22 tệp, trống tăng 40.960 byte và 10 inode.

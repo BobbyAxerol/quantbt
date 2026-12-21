@@ -9884,3 +9884,14 @@ kiểm riêng portfolio public. Chưa nhận lại AG378 và AG380.
 - Không tái hiện lỗi engine trên các trường đã so. Chưa suy ra mọi
   trạng thái trailing, thứ tự tick thật hay parity với sàn. Lượt
   Codex riêng cho hai phân số cùng nanosecond còn chờ probe.
+
+### AG369 · Kiểm installed hoàn tất sau S3
+
+[Biên nhận hai vai trò](ag_cases/verification-369-subtick.json) chốt
+[đối chứng phân số](#ag369-subtick). Mỗi wheel e2d27fc đạt 108 ID.
+36 ca mới cho 20 fill và 16 lần hủy, 12 ca trong đó kiểm cold restore
+ngay trước receipt. 72 hồi quy đạt. Khi effect đúng 100.000 ns kể từ
+đầu đoạn, chạm bằng hoặc sớm hơn thắng hủy, chạm muộn hơn dù cùng
+phần nguyên vẫn bị hủy. Giữ nguyên lần đầu bị chặn bởi trần giá của
+fixture cũ. Đã kiểm hai feedback và hai đường nội suy, không suy ra
+thứ tự tick thực. Không cần thay runtime cho các quan sát này.
