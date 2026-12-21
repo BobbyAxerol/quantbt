@@ -95874,3 +95874,25 @@ qua primus-build, tối đa 1 GiB tăng mỗi vòng, dư 5 GiB và
 100.000 inode. Giữ log, manifest, JUnit và artifact, dọn scratch
 riêng. Không phụ thuộc thay đổi đang chạy ở cây khác. Chưa
 tính ca. Hai ma trận Codex ở trên đang đợi nghiệm thu installed.
+
+Bổ sung kiểm hẹp AG360 trước và sau khi AMEND tranh cùng giá
+với IOC. Giữ phí maker 1, taker 3. Đối chiếu t3 và thứ tự hiệu
+lực quanh t6, lượng đang giữ, phần trả lại khi cancel và số dư
+cuối. Không tự suy từ thời điểm gửi sang ACK. Cùng inventory,
+chẩn đoán nhỏ từng trường hợp trước suite. Q121 giữ thứ tự.
+
+#### Codex AG357/360/365 · PROBES_ONLY
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-357-365)
+và [biên nhận](ag_cases/codex-357-365-probes.json) cho 11 ca gọi
+trực tiếp trong bản direct, 5 ca trong số đó ở bản dựng từ sdist.
+Đã khai báo 110 + 36 + 19 ID và kiểm Ruff. Chưa tính PASS cho
+toàn bộ ma trận. Giữ cùng runtime e2d27fc. Đã báo AG tách 6 lần
+lặp AG357, sửa biến giá đang lấy lượng ở AG360, đối chứng ACK
+ở AG358 và phần nối rỗng AG365. AG xác nhận nhận việc AG366–375.
+
+Hai lượt suite nối tiếp .maturin/codex-replenishment-357, lượt sau
+đợi JUnit rebuilt của lượt đầu. Giữ bộ cài, log và scratch đang chờ.
+Đã kiểm lại 14 hash chẩn đoán và Git, không xóa gì. Hệ thống giảm
+4.096 byte trống và 1 inode. Chỉ cập nhật exit sau khi kiểm đủ
+từng XML, nguồn import, ELF, các đối chứng, hash và cleanup cuối.

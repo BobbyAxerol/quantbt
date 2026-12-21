@@ -9274,3 +9274,23 @@ qua từng fill. Phép thử đổi nhãn chủ nhưng giữ tiền và phí c�
 thất bại ở trường chủ. Tách trường hợp cùng NAV nhưng phí khác.
 Kiểm trực tiếp request trước khi đếm tổ hợp. Các test chưa có
 biên nhận không được tính là đã nghiệm thu.
+
+<a id="codex-357-365"></a>
+
+### Codex · Khi NAV bằng nhau nhưng giao dịch hoặc margin khác nhau
+
+Ba phép kiểm bổ sung cho [AG356–365](QUANTBT_AG_ROLLING_R356_R365_VI.md)
+dùng fixture tổng hợp riêng. [Biên nhận chẩn đoán](ag_cases/codex-357-365-probes.json)
+chỉ tính các hàm đã gọi. Không cộng số lần chạy warm, cold, các lần
+đột biến hay hai vai trò cài.
+
+| Phép kiểm | Oracle |
+|---|---|
+| [FOK, cập nhật depth và IOC](../tests/q12116/test_fok_after_depth_replenishment.py) | Tại 100, IOC đã lấy 2 trong 3 lot. Số hiển thị mới bằng 2, 3 hoặc 4 để lại 0, 1 hoặc 2 lot. FOK 3 lot còn được dùng 2 lot ở mức kế. Thiếu một lot thì giữ nguyên sổ cho IOC cuối. Kiểm snapshot, absolute, delta và hai chiều. |
+| [AMEND đụng IOC](../tests/q12116/test_maker_amend_ioc_microstep.py) | Maker t3 khớp 2 lot ở 100. Edit gửi t4. Nếu có hiệu lực t6, edit đã được xếp trước arrival của IOC mới gửi t6 trong clock của fixture. Khi edit đến t7, IOC được 2 lot ở 104 trước. Phí maker 1, taker 3 mỗi fill. Tiền giữ trước cancel lần lượt 107 và 321, sau cancel bằng 0. |
+| [Hai phía còn mở](../tests/q12116/test_zero_net_receipt_partition.py) | Long 10 tại 100, short 10 tại 110, hai phí mỗi lần 1. Tổng NAV 1.098 dù hedge hay đã đóng một chiều. Cash 998 và 1.098. Với mark 105, IM/MM bên hedge 105/21, bên đã đóng 0/0. Cắt đúng receipt cuối thì phần nối phải rỗng. |
+
+Ở thử nghiệm FOK với phí 2, khi đổi lượng hiển thị từ 3 sang 4,
+chi phí giá giảm 2 và thêm một phí 2. Cả hai kịch bản ra NAV
+21.186. Kiểm chéo hai trace phải bắt sai ID, lượng hoặc mức giá.
+Không suy rộng thứ tự trong fixture thành quy tắc ưu tiên của sàn.
