@@ -9697,3 +9697,24 @@ quyền của follower, còn IOC dùng một lot. Cả hai trên V4. AG379 chỉ
 đổi mốc cực trị qua lần vào thứ hai, phần còn lại thoát ở t11 và t13,
 kiểm đủ lot và NAV. Chưa xác nhận trực tiếp mốc lệnh hay phí khác 0
 từ các hàng trailing này. AG378 và AG380 chờ bản sửa fixture riêng.
+
+<a id="ag381-385-preflight"></a>
+### AG381 và AG385 · Kiểm công thức trước lượt chạy
+
+[Phép tính độc lập](ag_cases/preflight-381-385.json) gắn với hash
+của hai bản nháp tại thời điểm đọc. Các giá trị là kỳ vọng phải kiểm
+lại qua endpoint, chưa thêm ID đạt. Không dùng mã AG để tính kết quả.
+
+* AG381 dùng fee(0, 3) với rate 0 và minimum_count 3 cho một fill.
+  FOK mua 2 lot một mức 101, mỗi lot được định giá 100. Khi 202 đủ
+  chuyển bậc, maker khớp 2 lot ở 100 với phí 1. Kiểm riêng cash
+  1000 − 202 − 3 − 200 − 1 = 594 và NAV 994. Bản nháp tính phí 6
+  và bỏ chênh lệch định giá 2, cho NAV 993. Ngưỡng 203 kiểm nhánh
+  không chuyển bậc. Không tổng quát phí tối thiểu sang nhiều fill.
+* AG385 giữ long 10 ở 100, mark 65, FX 2. IOC bán 9 ở 66, hai phí 2,
+  vốn 309/310/311 cho cash dự kiến −1/0/1. Tại 310, thiếu hụt giảm từ
+  97 xuống 71,3. H1 dự kiến giảm được, H3 lại buộc từ chối. Yêu cầu
+  đọc lý do trên report và kiểm số lot 10/1/1. Tách ca trước khi IOC
+  có TP thực khớp 4 lot khỏi ca TP chỉ mới kích hoạt, không cho hai
+  lệnh cùng sử dụng inventory. Phải cập nhật kỳ vọng cash và phí ở
+  ca có TP. Nếu route thiếu khả năng, giữ giới hạn công khai.

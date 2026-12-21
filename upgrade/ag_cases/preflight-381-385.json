@@ -1,0 +1,79 @@
+{
+  "scope": "DRAFT_ORACLE_ONLY_NO_RUNTIME_PASS",
+  "baseline": "04e38c76c84a2828c54e01a2eb5c2708d8f4cbdb",
+  "drafts": {
+    "381": {
+      "name": "test_ag_r381_sibling_fee_fok_boundary_tier_priority.py",
+      "sha256": "87beb00b0199af95e035b5f405d48cc8d7f8a8ffedbe7e8c06f8dd2a692bc46a"
+    },
+    "385": {
+      "name": "test_ag_r385_maintenance_bracket_ioc_depth_boundary_reconnect.py",
+      "sha256": "f5fd2d215167e1405081201848e3b9edac15ccbebfeac03b8356762a578102bd"
+    }
+  },
+  "reference_manifest": "7d0f3806e45a37c4542ecf881e512170fe46b79ad38af33b5d3f1f1555f61f3b",
+  "AG381": [
+    {
+      "threshold": 200,
+      "budget": 201,
+      "cash": 594,
+      "nav": 994,
+      "fee_counts": [
+        3,
+        1
+      ],
+      "maker_lots": 2,
+      "draft_nav": 993
+    },
+    {
+      "threshold": 202,
+      "budget": 201,
+      "cash": 594,
+      "nav": 994,
+      "fee_counts": [
+        3,
+        1
+      ],
+      "maker_lots": 2,
+      "draft_nav": 993
+    },
+    {
+      "threshold": 203,
+      "budget": 201,
+      "cash": 692,
+      "nav": 992,
+      "fee_counts": [
+        3,
+        3
+      ],
+      "maker_lots": 1,
+      "draft_nav": 991
+    }
+  ],
+  "AG385": [
+    {
+      "capital": 309,
+      "depth": 9,
+      "projected_cash": -1,
+      "before": 99,
+      "after_tenths": 733,
+      "lots_remaining": 10
+    },
+    {
+      "capital": 310,
+      "depth": 9,
+      "projected_cash": 0,
+      "before": 97,
+      "after_tenths": 713,
+      "lots_remaining": 1
+    },
+    {
+      "capital": 311,
+      "depth": 9,
+      "projected_cash": 1,
+      "before": 95,
+      "after_tenths": 693,
+      "lots_remaining": 1
+    }
+  ]
+}

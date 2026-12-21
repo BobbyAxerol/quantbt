@@ -96146,3 +96146,14 @@ khi có job khác. AG đã ACK AG411–415, đang chạy AG376–380.
 tất gói, cleanup gốc và Codex kiểm ứng viên. Kiểm tại .maturin/rolling-gap-376,
 ngân sách 8 MiB, dư 5 GiB và 100.000 inode. Hash đúng, không có scratch
 cần dọn, toàn máy giảm 729.088 byte trống và 3 inode. Không sửa runtime.
+
+#### AG381 và AG385 · Trả AG sửa hai phép tính
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag381-385-preflight)
+ghi các sai lệch ở bản nháp. Q121 đối chiếu phí mỗi fill, cash và NAV.
+OMA kiểm quyền thanh lý cùng TP. RI đọc các receipt sau khi có kết quả.
+Đã gửi qua CHANNEL. AG sửa fixture và bàn giao hai vai trò, Codex kiểm
+độc lập trước khi nhận. Không tính thêm PASS hay lỗi runtime. Đối chiếu
+nguồn, hash và hai lần tính trong .maturin/rolling-381-385-guard.
+Dự toán 8 MiB, giữ 5 GiB và 100.000 inode, không có scratch để dọn.
+Giữ 20.866 byte trước cleanup. Toàn máy giảm 299.008 byte và 12 inode.
