@@ -96309,3 +96309,16 @@ nhánh, không thay runtime. Dùng quick với dự toán 128 MiB trong
 không còn dùng. Giữ 32 tệp, trống tăng 45.056 byte và 11 inode.
 Lượt probe1 kiểm bốn tổ hợp khác tại .maturin/codex-ag378-380
 và bộ AG380 trên .maturin/codex-spot-trailing vẫn đợi cấp slot riêng.
+
+#### AG378 và AG380–383 · PASS local trên hai vai trò
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-383-recheck)
+và [bằng chứng](ag_cases/verification-378-383.json). OMA khớp lệnh,
+Q121 ledger, RI đọc đúng cutoff. Kiểm giao nhánh và xác minh 333 nguồn.
+Mỗi wheel e2d27fc đạt 154/154, có 116 đối chứng độc lập giữ NAV.
+Không tái hiện lỗi engine. AG379 đã ghi trước đó. Không cộng lại.
+Dự toán trong .maturin cho codex-loaded-378-382 và codex-reserve-383
+là 128 MiB mỗi nơi, codex-spot-trailing 512 MiB. Duy trì dư 5 GiB
+và 100.000 inode. Sau ba lượt dọn scratch riêng giữ 75 tệp, tổng
+chênh lệch đo tại các lần dọn +135.168 byte và 33 inode. Chuyển sang
+AG384–385. Probe riêng 88/93 vẫn xếp hàng, không tính vào exit.

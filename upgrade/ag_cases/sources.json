@@ -2644,5 +2644,45 @@
     "witness": "379.json",
     "witness_sha256": "03bd4842d30ad719659add56fcc6aa488ea6b66417f253d960abbbfd3993a7f7",
     "sha256": "96858950c289cf9628c2348977f19675031f5bd0664935f8acb2b26afac1fa89"
+  },
+  {
+    "id": "AG378",
+    "file": "test_ag_r378_minute_partial_tp_gap_zero_then_one_volume.py",
+    "source_sha256": "6bebb894e18e16708ec25f106f35a58303dfe9e73df3e2bd093003d1bf732585",
+    "witness": "378.json",
+    "witness_sha256": "660cfc3f1a6c5a15503fb23d0bdcbaa1e8df683934d9f008c17a22f75f48b378",
+    "sha256": "6bebb894e18e16708ec25f106f35a58303dfe9e73df3e2bd093003d1bf732585"
+  },
+  {
+    "id": "AG381",
+    "file": "test_ag_r381_sibling_fee_fok_boundary_tier_priority.py",
+    "source_sha256": "ce5f2862c8032458fc14e93bc084b612691f50f3ac9f03f181915518b7fe71ae",
+    "witness": "381.json",
+    "witness_sha256": "5de13f315821fb778263199a3999655000fb550b285e03c64997268888b62dcd",
+    "sha256": "ce5f2862c8032458fc14e93bc084b612691f50f3ac9f03f181915518b7fe71ae"
+  },
+  {
+    "id": "AG382",
+    "file": "test_ag_r382_shared_fee_currency_rebate_ioc_order.py",
+    "source_sha256": "03d10ad1401cfdffaa6a15aba144f944904200ad0cc16d11588d87826986b730",
+    "witness": "382.json",
+    "witness_sha256": "15d4af2b4610d2d86fa4a1b49a8713b239e7cbe76286170ef69eab2dd24b5d36",
+    "sha256": "03d10ad1401cfdffaa6a15aba144f944904200ad0cc16d11588d87826986b730"
+  },
+  {
+    "id": "AG380",
+    "file": "test_ag_r380_halt_trailing_rate_sign_funding_restore.py",
+    "source_sha256": "d6221ebe99bdcc1ee96e2730a01e040d0ead1d467bc4e1aacc968d3cefdd6a73",
+    "witness": "380.json",
+    "witness_sha256": "8215ca09710bab376c9fc1f2d76aa2dd4fa0ee292a4f351cb6cb16acf6386cbd",
+    "sha256": "4c9c40d5cd743e7ff3835cb49df3a7ccccb3f4e51c2e82872debd503c63111c6"
+  },
+  {
+    "id": "AG383",
+    "file": "test_ag_r383_reserve_release_shrink_vs_cancel_late_print.py",
+    "source_sha256": "69f96f61fd72fb55ddb8d56e947750381c799e05eb0258cbebdeec391f349ddb",
+    "witness": "383.json",
+    "witness_sha256": "caf1a840210b7f354ad9cffc3087df77c5b664a61104e0c85fc6bd404fb5913c",
+    "sha256": "69f96f61fd72fb55ddb8d56e947750381c799e05eb0258cbebdeec391f349ddb"
   }
 ]

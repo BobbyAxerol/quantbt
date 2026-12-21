@@ -9923,3 +9923,31 @@ và lượng. Với TP 1 hoặc 3, dựng riêng tiền và vị thế từ các
 có thể chưa nhận fill. Không dùng thời điểm chung để gán trước cash.
 Giữ guard deadline bằng C5, task hợp lệ có deadline sau C5.
 Chưa thay thế biên nhận nộp lại của AG. Không có lỗi runtime trên ma trận này.
+
+<a id="ag378-383-recheck"></a>
+### AG378 và AG380–383 · Ledger tại cutoff
+
+[Phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) ·
+[Oracle](ag_cases/reconcile_378_383.py) · [Biên nhận](ag_cases/verification-378-383.json).
+
+Trên e2d27fc, cả hai vai trò đạt 154 ID mỗi bên, gồm 126 mới theo
+phiếu AG và 28 hồi quy. So JUnit và từng workload với a535935 sau khi
+chuẩn hóa thư mục. Giữ toàn bộ tham số trong ID. Dựng độc lập 116 hàng
+H1 theo tích Descartes. Thay một trường nhưng giữ NAV ở từng hàng để
+kiểm comparator. Các biến thể sai chỉ dùng làm đối chứng.
+
+- AG378 đạt 22. So cash trước C4+20 và cuối nhóm callback cùng clock,
+  ghép với đối chứng [từng callback](#gap-third). Giữ lịch sử v1–v5
+  direct và v1–v3 rebuilt riêng.
+- AG380 đạt 38. Bổ sung kiểm lệnh reduce-only tại t9, side, vị thế
+  sau restore và phí bằng 0. Giá mark 100 giữ nguyên khi trượt trigger
+  một tick. Lưu riêng hash trước và sau bổ sung.
+- AG381 đạt 30. FOK thiếu một lot không tạo volume nâng bậc phí.
+  AG382 đạt 34. Rebate lúc 7 không được cấp vốn ngược cho IOC lúc 6.
+- AG383 đạt 30. Giữ 16 lỗi fixture v1. Một execution miễn phí vẫn
+  có phần tử phí 0. Khi print t6 tới sau cancel t7, bản sửa hàng đợi
+  chưa hợp lệ tại t6. Sau fill đầu, với 8 đơn vị và không phí, ví còn
+  4 khả dụng và 3 bị giữ. Kiểm lại cả hai phần qua restart.
+
+Kết quả chỉ áp dụng cho fixture đã ghim. Không suy rộng từ phí giả lập
+sang tier của tài khoản thật hoặc từ kịch bản phút sang lịch sử tick.
