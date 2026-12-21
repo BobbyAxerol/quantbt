@@ -10606,3 +10606,16 @@ Không suy rộng thứ tự khi trùng mốc từ bằng chứng hiện tại.
 Direct v1 có bốn ca đỏ ở arrival 11 với 0 hoặc 1 token và cut
 4 hoặc 6. V2 sửa oracle về t11 và dời IOC từ 11 sang 12. Đây là
 ca khác. Vẫn phải xác minh ưu tiên trùng mốc trên chính t11.
+
+<a id="stop-retouch"></a>
+### BAR1M · Kiểm riêng giá mở sau khi stop đã kích hoạt
+
+[48 ca Codex](../tests/q12116/test_stop_limit_open_retouch.py)
+và [biên nhận](ag_cases/verification-open-retouch.json).
+Lệnh mua 3 tại 88 dùng hết volume phút đầu, kích hoạt stop-limit bán
+85. Phút sau mở 84, 85 hay 86, Low 80, High 86 hoặc 103 và đóng 86
+theo hai path. Open 84 chỉ khớp lúc hồi lên 85. Open 85 và 86 giữ
+giá mở. Dù chạm lại, chỉ bán 2, còn 1 base. Cash lần lượt là
+19.906, 19.906 và 19.908. Ở mark 100, NAV bằng cash cộng 100.
+Hai feedback và restore tại C4+19 hoặc C4+20 giữ nguyên trace, receipt
+và tài khoản. Áp dụng cho volume và đường giá đã khai báo.

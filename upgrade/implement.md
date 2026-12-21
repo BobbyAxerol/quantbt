@@ -96654,3 +96654,10 @@ và đột biến thiếu fill. Còn kiểm thêm rebate cùng thời điểm IO
 Hai lượt tuần tự, mỗi lượt 128 MiB, một worker, dự phòng 5 GiB và
 100.000 inode. Giữ 30 và 40 tệp, tăng tổng 90.112 byte trống và 22
 inode qua hai lần dọn scratch. Không thay đổi runtime.
+
+#### Q121/OMA · Stop-limit qua Open và nhiều lần chạm
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#stop-retouch).
+48 ca mới đạt trên mỗi vai trò e2d27fc, cùng ELF, cùng ID. Một
+worker, 128 MiB, dư 5 GiB và 100.000 inode. Xác minh 12 tệp sau
+dọn scratch, tăng 45.056 byte trống và 11 inode. Không đổi engine.

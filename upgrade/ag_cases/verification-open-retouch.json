@@ -1,0 +1,89 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "3ce005a74b38a987906c882426df373a5ef1efb3030511d4f5cdb24b7b3f9550",
+  "roles": {
+    "direct": {
+      "passed": 48,
+      "junit": "6cb17601728e14923977139adbc38e15424cfafb616179174d84e98fe01a03de",
+      "log": "7eef8ce12e62e3624734c9ac00a88ed8be7de89526338ca815685cc1ce840a0d",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 48,
+      "junit": "c45b9d936b338b0f7491e254dada469202bcc9274358fb888dd7d59449c97954",
+      "log": "22c16762e782124bc147a8e684a9ad2122290e3655f611ce4599188e8522e2b2",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "test_ids": [
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-84-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-84-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-84-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-84-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-85-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-85-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-85-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-85-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-86-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-86-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-86-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-103-86-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-84-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-84-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-84-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-84-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-85-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-85-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-85-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-85-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-86-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-86-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-86-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000019-86-86-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-84-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-84-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-84-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-84-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-85-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-85-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-85-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-85-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-86-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-86-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-86-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-103-86-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-84-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-84-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-84-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-84-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-85-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-85-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-85-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-85-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-86-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-86-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-86-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_stop_limit_open_retouch.py::test_retouch_cannot_improve_or_repeat_an_armed_exit[240000000020-86-86-OLHC-SEQUENTIAL_FEEDBACK]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 12,
+    "removed": [
+      ".maturin/codex-ag456-shadow/scratch"
+    ],
+    "before": [
+      528238845952,
+      80865363
+    ],
+    "after": [
+      528238891008,
+      80865374
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 225280,
+    "manifest": "8a95478dafb0b048742879c3fdf1b2185679ba66b59642bca3d4f7b15f258b8d"
+  }
+}
