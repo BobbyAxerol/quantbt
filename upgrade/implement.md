@@ -96774,3 +96774,14 @@ Tách khỏi phần chờ chạy lại AG486–490 và AG493–495. Một worker
 quick, 128 MiB, đối soát JSON 8 MiB, chừa 5 GiB và 100.000 inode.
 Giữ 30 + 5 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
 AG đã bắt đầu AG496–500. CI và phát hành tiếp tục tạm dừng.
+
+#### AG506–515 · Phiếu kế sau AG505
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag506-515)
+và [nhiệm vụ](QUANTBT_AG_ROLLING_R506_R515_VI.md). Q121/OMA phụ
+trách FOK, suffix BAR1M, risk và hedge. MAC đối soát quyền chi,
+phí tối thiểu và partial. Q121/RI kiểm fixing cũ, expiry, transfer
+và FX. AG kiểm a535935 trên hai vai trò, giữ lệnh chờ hiện hữu.
+Exit từng ID có oracle, receipt, manifest, JUnit, so âm và cleanup.
+Codex kiểm lại độc lập trước khi kết luận trên ứng viên. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. CI và phát hành giữ dừng.

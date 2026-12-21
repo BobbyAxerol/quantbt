@@ -10870,3 +10870,12 @@ Khi equity ≤ MM tại gap, liquidation đi trước stop của hai owner.
 NAV 19 sau khoản +13 vẫn cần IOC 4 lot. NAV 20 sau +14 đủ để
 phục hồi pool theo quy tắc của route này. Cả hai fixing ở giây 20
 và 23 đều trước payment và partial, chưa kiểm fixing sau giảm vị thế.
+
+<a id="ag506-515"></a>
+### AG506–515 · Quyền còn lại sau partial và nghĩa vụ sau khi đóng
+
+[Phiếu nối AG505](QUANTBT_AG_ROLLING_R506_R515_VI.md).
+Thử thay đổi một mốc hay một lot, giữ dữ liệu còn lại. Chốt thứ tự
+trigger, replace, hold và FX theo quan sát ở từng bước. Với funding
+đến muộn phải chỉ ra vị thế gốc. Mỗi ca lỗi cần có ca sát biên đạt
+và phép tính độc lập. Giữ riêng fixture, guard, replay và engine.
