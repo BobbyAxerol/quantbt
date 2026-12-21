@@ -96177,3 +96177,15 @@ OMA kiểm ưu tiên fill/cancel, Q121 kiểm tồn kho và tiền, RI kiểm re
 .maturin/rolling-369-subtick. Khi cả hai vai trò đạt cùng 108 ID,
 kiểm lại nguồn và chỉ dọn tmp, numba, matplotlib và hypothesis trong
 scratch đã hết dùng. Đang chờ slot, chưa nghiệm thu bản sửa fixture.
+
+#### AG416–420 · Giao kiểm chéo các ca còn thiếu sau gap
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag416-420) và
+[phiếu](QUANTBT_AG_ROLLING_R416_R420_VI.md). Đối chiếu Q121, RI, OMA,
+NEXT-07, MAC và causal, không thay runtime hoặc nguồn bàn giao. AG kiểm
+tĩnh trước, chạy nối AG415, 1 GiB mỗi vòng, giữ 5 GiB và 100.000 inode,
+dọn scratch riêng sau khi niêm phong. Chờ hồ sơ và Codex kiểm ứng viên.
+Codex chạy riêng 106 ID AG376, 377, 379 trên hai bản e2d27fc nếu slot
+main được cấp. Dự toán 512 MiB trong .maturin/codex-ag376-gap, cùng
+dự phòng. Giữ log và bản ghim, chỉ dọn scratch sau kiểm tra. Không xếp
+lại các job đã chờ. CI và phát hành vẫn dừng.

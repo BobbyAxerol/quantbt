@@ -9746,3 +9746,13 @@ vì BAR1M_PATH_PRICE_BAND. Giữ nguyên lỗi fixture ở failed-band. Ca sửa
 khai báo trần giá tổng hợp 2.500.000 tick cố định và kiểm riêng lỗi
 trên instrument cũ. Kiểm công thức và Ruff đã đạt. Đợi kết quả installed
 trên e2d27fc, chưa tính 36 ca đạt. Không thay policy hoặc dữ liệu sàn.
+
+<a id="ag416-420"></a>
+### AG416–420 · Phần còn lại sau gap, activation và định giá
+
+[Phiếu chi tiết](QUANTBT_AG_ROLLING_R416_R420_VI.md) nối sau AG415.
+OMA kiểm hành vi OCO khi parent mới partial và stop qua nhiều phút.
+Q121 kiểm quyền dùng depth, phí, funding và mark. RI chỉ dùng dữ kiện
+đã nhận. So prefix tại cutoff và qua cold, chặn phép so rỗng. Chỉ so
+hai backend khi cùng hợp đồng. Tiếp nhận từng vòng, không cộng các
+request đã có, không công bố parity venue từ fixture.
