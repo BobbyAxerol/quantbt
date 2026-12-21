@@ -1,0 +1,55 @@
+{
+  "results": {
+    "496": {
+      "rejected": 484,
+      "rows": 32,
+      "workload": "dc51314a8dd938ddd1542ac459bd8a5413256aa693bb338a6de8e758b7aca7b0"
+    },
+    "497": {
+      "rejected": 260,
+      "rows": 28,
+      "workload": "07920f040174e317161866a536a6e56833ac46e86c9d9fb5a3430a2e97d75be7"
+    },
+    "498": {
+      "rejected": 332,
+      "rows": 40,
+      "workload": "730412090e43d417f2cd6c5fe464ed1cbf05327aae7dabfa3daa08eb225781bc"
+    },
+    "499": {
+      "rejected": 218,
+      "rows": 20,
+      "workload": "6b750b80eedbf47fbf6018a3202248009c50c9ef0a8661e2c85bd2d563a324a4"
+    },
+    "500": {
+      "rejected": 224,
+      "rows": 24,
+      "workload": "3972bfb7eebcd9fc3b3472d49152eb2bd43062e29579c3760930f680a7aa6a67"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 5,
+    "removed": [],
+    "before": [
+      527915921408,
+      80859964
+    ],
+    "after": [
+      527915921408,
+      80859964
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "allocated_upper_bound": 28672,
+    "manifest": "52f070eeb00e08fe60f4f02fe45ba9bb4afdce77c50a18dff42b637ff01782bb"
+  },
+  "scripts": {
+    "check_controls_496_500.py": "7ffe9dc9323a30ef2c18ee467a2c47acf1314f211656916dc9735d8e4254f913",
+    "reconcile_499.py": "2243497e8c9fe7a707ef38bc2c1941785018fc2bbe92cae4bce7867a277a715f",
+    "reconcile_497.py": "6b2113b32cdac28a2b00549c0259ae2634a7be90c28ea76f57fac3a746ef4a60",
+    "reconcile_496_500.py": "198b3f9ecc3781af8df9d2f10615c56810150cf2f4d9d5f280c45ff3751a601c",
+    "check_controls_486_495.py": "2b9a948020fd39f5b46f6ade8ff5afb530c9971e4cd330be6502e6618e99424d",
+    "reconcile_486_495.py": "f139f88fd3ebdc664791ec648c3359249b331e697fc58eece50ca02c2243f964",
+    "reconcile_476_485.py": "00e702713d6e01f88a65aec44a55ac3c078b54e4939dfb495fccd789701c5bd2"
+  }
+}

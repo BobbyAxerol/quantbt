@@ -10980,3 +10980,28 @@ giới hạn volume. Low 84 kích hoạt cả hai, Low 86 không kích hoạt.
 Kiểm tiền, base và NAV ở mark 100 sau restore C3+19 ns. Đã so
 report trước và sau khôi phục. [Biên nhận](ag_cases/verification-fixed-limit-497.json).
 Phạm vi long spot, không suy rộng sang short.
+
+<a id="ag496-500-controls"></a>
+#### AG496–500 · Đối soát 144 ID trong bàn giao a535935
+
+[Phiếu](QUANTBT_AG_ROLLING_R496_R505_VI.md),
+[oracle](ag_cases/reconcile_496_500.py),
+[thử âm](ag_cases/check_controls_496_500.py) và
+[biên nhận](ag_cases/verification-controls-496-500.json).
+Phát hiện đủ 1.518 lần sửa đồng thời trường đo và kỳ vọng.
+Không cộng các biến thể này vào số ID chạy engine.
+
+- AG496. Tính thời gian từng tick bằng Fraction. Sửa lệnh sau
+  lần chạm 108 đầu tiên trên nhánh đi lên có thể bán ở tick 109.
+  Đã qua lần chạm cuối thì so riêng prefix và phần tiếp theo.
+  Open 120 phút kế có thể khớp tại 120. Giữ lần lỗi đọc giá trống
+  và lỗi kỳ vọng 108 trước khi AG sửa phép kiểm.
+- AG498. Gap qua stop cho PnL gộp −3, qua TP cho +6. Kiểm tiền
+  phí 0,1% hai phía, một lần hủy sibling và wick trước entry.
+- AG500. Khi vốn 350, trừ hai phí 2 và lỗ 34 mỗi lot thanh lý,
+  đóng 9 còn cash 40, đóng 10 còn 6. Vốn 300 giữ riêng từ chối
+  do tăng deficit và do không đủ tiền. Kiểm receipt tại giá trị
+  lớn hơn giữa độ trễ khai báo và 20 ns trong fixture.
+- AG497 và AG499 đã có kiểm bổ sung trên e2d27fc. AG496, AG498,
+  AG500 chờ JUnit, origin và đối chiếu cài đặt riêng. Đã nhận
+  AG504, 32 ID qua kiểm manifest. Chưa tính vào lô này.

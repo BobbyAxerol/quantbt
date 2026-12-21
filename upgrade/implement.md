@@ -96832,3 +96832,14 @@ và restore. 28 ID gốc và 24 bổ sung đạt mỗi wheel e2d27fc. Một
 worker quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ
 19 + 13 tệp, dọn scratch, trống tăng 90.112 byte và 22 inode.
 CI và phát hành giữ dừng.
+
+#### AG496–500 · Kiểm độc lập bản bàn giao
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-500-controls).
+Q121/OMA dựng lại tick, OCO, partial và thanh lý. MAC/RI đối soát
+tiền, receipt và prefix. 144 ID gốc, 1.518 lần sửa có chủ đích đều
+bị phát hiện. Một worker đối soát JSON 8 MiB, giữ 5 tệp, không tạo
+scratch, chênh lệch 0 byte và 0 inode. AG496/498/500 chờ chạy lại
+96 ID trên hai wheel, một worker probe 128 MiB, chừa 5 GiB và
+100.000 inode. Chỉ chốt sau kiểm hash, JUnit và cleanup. AG504 qua
+bước nhận manifest, còn kiểm nghiệp vụ. CI và phát hành giữ dừng.
