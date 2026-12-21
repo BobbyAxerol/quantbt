@@ -96372,3 +96372,17 @@ OMA giữ thứ tự khớp, Q121 ghi phí và số dư, RI đọc receipt. Khô
 và codex-touch-398 có ngân sách 128 MiB mỗi lượt, dự phòng 5 GiB và
 100.000 inode. Dọn hai scratch đã ngừng, giữ 73 tệp, tăng 7.233.536
 byte và 226 inode trống. Tiếp nhận AG401–405.
+
+#### AG401–405 · PASS theo ca đã chạy, PARTIAL cho tổ hợp còn thiếu
+
+[Guide và các exit còn lại](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag401-local)
+· [Đối chiếu AG361–405 theo ID](ag_cases/AG361_405_REVIEW_VI.md).
+Mỗi vai trò direct và từ sdist trên e2d27fc đạt 62 ID AG, 12 ca IM
+và 16 ca funding. Q121 sở hữu ledger và pool, OMA kiểm thứ tự khớp,
+RI đọc sau receipt. Giữ nguyên hợp đồng liên nhánh và runtime. Đã
+đối chiếu ngược 1.172 ID gốc từng vai trò. Không cộng lại các lần
+nộp lỗi. Dự toán 128 MiB mỗi lượt dưới .maturin/codex-risk-401,
+codex-initial-margin-401 và codex-third-wallet-404. Giữ 5 GiB và
+100.000 inode, xóa ba scratch riêng, giữ 87 tệp, tăng 135.168 byte
+và 33 inode trống. Tiếp nhận AG406–415 riêng, đợi RETEST trên các
+tổ hợp đã nêu. CI và release tiếp tục dừng.

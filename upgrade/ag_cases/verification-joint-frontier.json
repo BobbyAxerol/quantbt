@@ -1,0 +1,53 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "a5ad53b33b4be6734c01a5269a6561dee3e9b2bfd2bd8d28ec430be08d92b99c",
+  "roles": {
+    "direct": {
+      "passed": 12,
+      "junit": "f155be647c789efb1274853ab5cb61861941aa5ea3f357ae10365567bf88fb99",
+      "log": "2f941a85a989e2f3b91bf0c5b6970f192bccc6d1db4f1af31c63984c620eae34",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 12,
+      "junit": "b46c77746996b39c53ab5129085d6bc25b6591c34c07ec6b954d9ce675eaed0f",
+      "log": "cf845afc4f7550acbc8567013e32fff89666ba4dfb960292d51623c75985ace3",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[20-109-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[20-109-SEQUENTIAL_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[20-110-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[20-110-SEQUENTIAL_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[21-109-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[21-109-SEQUENTIAL_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-102-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-102-SEQUENTIAL_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-103-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-103-SEQUENTIAL_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-104-SEALED_BATCH_FEEDBACK]",
+    "test_joint_pool_admission_frontier.py::test_admission_across_second_long_fee_boundary[25-104-SEQUENTIAL_FEEDBACK]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-initial-margin-401/scratch"
+    ],
+    "before": [
+      528680865792,
+      80881825
+    ],
+    "after": [
+      528680910848,
+      80881836
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 118784,
+    "manifest": "7676f8d6cc278db741180285a10777f05f1e298faf5bcb8d056f9cdba8f0aa33"
+  }
+}

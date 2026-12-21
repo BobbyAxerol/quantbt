@@ -2820,5 +2820,45 @@
     "witness": "400.json",
     "witness_sha256": "69755c587afcc94c521e8fc247191d5400f063a7bf924e95c13f282bf1bfe176",
     "sha256": "61e43f0e1633f3159e7d519a01dd13942e43191e2e12f6a7c19abfcfd060ad6f"
+  },
+  {
+    "id": "AG401",
+    "file": "test_ag_r401_bar1m_joint_margin_stress_sweep.py",
+    "source_sha256": "360e0b0ed6cf3cbc0ee4fe67c41ead0f58be50f19ec150aad0dc6be15b537232",
+    "witness": "401.json",
+    "witness_sha256": "692d5438177f46baac8933634ca488b5bc08fb897bab62f90a82be215edbf823",
+    "sha256": "8850aa18cfe5f899469c089d8a04c38036fc06193d55bd448d321be7b0b2c8fc"
+  },
+  {
+    "id": "AG402",
+    "file": "test_ag_r402_hedge_bar1m_risk_touch_stale.py",
+    "source_sha256": "aa2f63d4606888919210d77452f3d8ea158c4caf1d94ef3b241bf392c4fbad00",
+    "witness": "402.json",
+    "witness_sha256": "666f91e3755ca7960c094d049272500e9036d1b51f0916faccadb2403520ee70",
+    "sha256": "7c913e43021572792c5b077256525a16c86356a3ab286ec209f910f0119580c7"
+  },
+  {
+    "id": "AG403",
+    "file": "test_ag_r403_oma_funding_episode_custody_split.py",
+    "source_sha256": "914b4cab7ef935875513c08b842850854c62231eb3a19ae50e3a33867683ee8b",
+    "witness": "403.json",
+    "witness_sha256": "355c81b9780ab544595d0251ceeaa24b3df6057c568576ecb4a20a29c03318f6",
+    "sha256": "d6accd09be29db3d5a2c2a560e9ed30795d427d340a5b3e7babe287a8cc1f353"
+  },
+  {
+    "id": "AG404",
+    "file": "test_ag_r404_bar1m_pooled_three_market_wallets.py",
+    "source_sha256": "05e5e7a8e82e9668b905a55ff513d897b713749a7c54100cfeba98e02ce38bb4",
+    "witness": "404.json",
+    "witness_sha256": "164ee9060adc3ef27511aa5f47cbea0fe0a512cfde75d4f931759988b2828fa4",
+    "sha256": "b268920107be6f457b7f92f0e2c5873efa07f8f92cc58a6632d6f06ee281fb6e"
+  },
+  {
+    "id": "AG405",
+    "file": "test_ag_r405_resolution_bar1m_vs_coarse_walks.py",
+    "source_sha256": "64cc03d20879187d25e2c478d251864be7aa4e5a12aaf60b533c351482bf73da",
+    "witness": "405.json",
+    "witness_sha256": "ab31837af111cf071e62f327000484171d618fc54706dd4a8b0d957e55989638",
+    "sha256": "f7b4fdacca10d0ea93206f6874c608e87dae8bc906ecb72421e8ea49b5056c06"
   }
 ]

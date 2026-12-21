@@ -10065,3 +10065,44 @@ sau đó. BAR1M sau khi mua ba tại 88, giá hồi đúng 85 rồi quay đầu.
 Kiểm một và hai lot thanh khoản, cả hai đường giá và hai chế độ
 feedback, có restore trước receipt tại C3+19 ns. Phạm vi chỉ gồm
 các đường giá và thanh khoản đã khai báo.
+
+<a id="ag401-local"></a>
+### AG401–405 · Kiểm độc lập quyết định vào lệnh và đánh giá lại sau IOC
+
+[Phiếu](QUANTBT_AG_ROLLING_R396_R405_VI.md) · [Bảng AG361–405](ag_cases/AG361_405_REVIEW_VI.md)
+· [Bộ đối soát](ag_cases/reconcile_401_405.py) · [Biên nhận](ag_cases/verification-401-405.json).
+
+Mỗi vai trò e2d27fc đạt 16, 12, 8, 12 và 14 ID. Trên 40 hàng có
+trace, kiểm lại kết quả theo đầu vào và phát hiện 40 thay đổi cố ý
+trên bản sao. Các lần v1 của AG399, 401, 402 và 403 trên direct lần
+lượt có 16, 4, 4 và 2 lỗi. AG399 cộng lại PnL của sáu lot theo bốn
+mức giá và trừ phí từng fill. AG401 chặn MM âm về 0. AG402 khi thiếu
+mark thì không khớp cover tại 112, bracket sau đó bán 3 tại 114, lãi
+42 và ba phí 2 nên cash 1.036. AG403 v1 gọi nhầm fixture request.
+Giữ log lỗi riêng. Không thay runtime.
+
+- [AG401, 12 ca](../tests/q12116/test_joint_pool_admission_frontier.py)
+  và [biên nhận](ag_cases/verification-joint-frontier.json). Bản AG
+  dùng chính fill 100 để phân nhánh kỳ vọng. Codex tính trước IM bằng
+  số hữu tỷ. Hai entry long cộng 11 lot, phí mỗi lần 2. Vốn trừ 4
+  phải đủ 12% × 11 × (100 − giá stress). Với giá 25 thì IM bằng 99,
+  vốn 102 bị từ chối và 103 vừa đủ. Đổi mark tương lai từ 65 lên 100
+  không đổi admission tại C3. Đối chiếu tiếp reduction, cash, NAV,
+  IM và MM trên cả hai chế độ feedback.
+- [AG404, 16 ca](../tests/q12116/test_third_wallet_funding_recheck.py)
+  và [biên nhận](ag_cases/verification-third-wallet.json). Hai chủ,
+  ba market, bốn ví. Đối chiếu NET và hedge, đảo ưu tiên IOC, vốn ví
+  thứ ba 133 hoặc 134, thay riêng funding 1% thành 2%. Khi chủ 0 đi
+  trước, bán 2 tại 95, vốn 134 cho NAV 76 hoặc 52 so với MM 75.
+  Chỉ kịch bản thứ hai tiếp tục bán. Vốn 133 và funding 1% cho NAV
+  72 nên lệnh tiếp theo cũng chạy. Kiểm ví từng chủ, FX 2/3/4, phí,
+  exposure, funding, restore sau fixing và tính bất biến của các fill mở.
+
+**PARTIAL theo yêu cầu kết hợp.** AG402 cần hai mức cách một tick
+và thay dữ kiện giữa hai lần chạm. AG403 mới kiểm riêng hedge và
+correction, còn thiếu thao tác trên cùng lịch sau khi phía kia đóng.
+AG404 còn hoán vị khai báo chủ với ưu tiên cố định. AG405 so các mức
+TP/SL cố định trên ba độ phân giải. Cần thêm trailing tại ranh giới
+phút, tách giá trigger khỏi giá khớp sau đó. Đã giao kiểm lại qua
+CHANNEL. AG xác nhận thực hiện sau gói đến 430. Không dùng kết quả
+này để xác nhận parity venue hoặc kết luận mọi đường giá đều đúng.
