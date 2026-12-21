@@ -1,0 +1,22 @@
+{
+  "test_sha256": "fe227c7506f138601aa8ee56d8e62d584566ae383b9dc3085717a558b55e7a49",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "roles": {
+    "direct": {
+      "passed": 12,
+      "cold_at": 23,
+      "log": "e80a38175625dfc2e5d7daf808798c73b0ad2f7d0f76929c828aa0b70c1e5f93",
+      "xml": "362b529f08768f4714e25a5d566240d122542cf6877a2bcbc9125385a798284e",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 12,
+      "cold_at": 23,
+      "log": "3736370b76c21a107caa909325d46e4b967506b15f44115360fb7b4a80fc01f7",
+      "xml": "bfa3d9d79bd3efadd74c6c936fc3162b35b1e9ef74e42c0e37d4232986c38fbf",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  }
+}

@@ -9718,3 +9718,13 @@ lại qua endpoint, chưa thêm ID đạt. Không dùng mã AG để tính kết
   có TP thực khớp 4 lot khỏi ca TP chỉ mới kích hoạt, không cho hai
   lệnh cùng sử dụng inventory. Phải cập nhật kỳ vọng cash và phí ở
   ca có TP. Nếu route thiếu khả năng, giữ giới hạn công khai.
+
+<a id="cent-361-cold"></a>
+### AG361 · Hoàn tất khôi phục sau t23 trên e2d27fc
+
+[Bộ một cent](#cent-361) đã có [JUnit hai vai trò](ag_cases/verification-codex-361-cold.json).
+Cùng 12 ID trên wheel trực tiếp và wheel dựng từ sdist, mỗi ID có cold
+restore sau fill đầu tiên trước receipt. Tại t24, IOC chỉ giảm hai lot
+khi NAV trước IOC là 11,99. Đúng 12,00 hoặc 12,01 thì thu hồi mandate.
+Kiểm hai phía, đổi chủ 0 và 7, đối chiếu ví riêng, posting, phí và
+vị thế. Không cộng lại 12 đầu vào chẩn đoán. Tách riêng replay AG361 v3.

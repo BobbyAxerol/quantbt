@@ -96157,3 +96157,13 @@ OMA kiểm quyền thanh lý cùng TP. RI đọc các receipt sau khi có kết 
 nguồn, hash và hai lần tính trong .maturin/rolling-381-385-guard.
 Dự toán 8 MiB, giữ 5 GiB và 100.000 inode, không có scratch để dọn.
 Giữ 20.866 byte trước cleanup. Toàn máy giảm 299.008 byte và 12 inode.
+
+#### AG361 · Đã đạt kiểm cold riêng của Codex
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cent-361-cold).
+12/12 mỗi vai trò trên e2d27fc và ELF 96d246d8. Q121 kiểm từng phí
+và posting, OMA kiểm quyết định IOC, RI kiểm mốc receipt. Đối chiếu
+các nhánh và hash nguồn. Giữ nguyên runtime. Ngân sách 512 MiB,
+giữ 5 GiB và 100.000 inode. .maturin/codex-361-cold/cleanup.json
+giữ 16 tệp, dọn scratch riêng sau lsof. Trống thêm 45.056 byte và
+11 inode. Replay 88 ID của AG361, 363–365 tiếp tục có biên nhận riêng.
