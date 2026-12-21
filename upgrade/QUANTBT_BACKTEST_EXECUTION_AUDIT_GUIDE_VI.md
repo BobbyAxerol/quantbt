@@ -9470,3 +9470,17 @@ và giao thêm ca mới khi phát hiện tổ hợp chưa được kiểm. Phạ
 [BB đủ kỳ và đối chiếu TS](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md)
 giữ theo từng tuyên bố. Chứng nhận kỹ thuật mô phỏng không xác nhận
 hai engine tự khớp tương đương hoặc thuật toán riêng của venue.
+
+<a id="installed-362-369"></a>
+
+### AG362 và đối chứng BAR1M cho AG369 · PASS local có phạm vi
+
+[Biên nhận](ag_cases/verification-codex-362-369.json) trên e2d27fc,
+nguồn test ce15470. Hai vai trò installed có cùng hash wheel và ELF,
+cùng danh sách ID và nội dung workload. Mỗi vai trò đạt 258/258 gồm
+54 ID AG362 với H3 siết điều kiện khớp đủ hai fill, 32 ca Codex kiểm
+hai điểm chạm trong cùng nanosecond và 172 ca hồi quy về funding,
+thứ tự điểm chạm và vòng đời BAR1M. Đã chạy lại bộ đối soát trên
+48 hàng, gồm 24 cặp đảo dấu rate và 48 đột biến bị phát hiện mỗi bản.
+Chỉ 24 đầu vào AG362 mới so với ma trận funding gốc. Không cộng lại
+54 ID khi nhận cả gói AG361–365. AG369 vẫn có bài độc lập phải nhận.

@@ -96031,3 +96031,14 @@ chứng runtime thuộc từng ứng viên. [AG356–360](ag_cases/verification-
 đối chiếu, kể cả AG362 đã có hồ sơ sơ bộ. Sau khi nhận hết, rà các
 route chịu ảnh hưởng và phản ví dụ tồn đọng trước khi trình tổng kết.
 CI và phát hành vẫn tạm dừng.
+
+#### AG362 và BAR1M · Đã kiểm installed e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-362-369)
+và [biên nhận](ag_cases/verification-codex-362-369.json). Hai vai trò
+đạt 258/258, không skip. Đã kiểm lại SHA nguồn, wheel, ELF, XML và
+workload. Q121 giữ funding, OMA giữ thứ tự touch và cancel, RI kiểm
+receipt. Kiểm chéo Q121, RI, NEXT-07, MAC và hai worktree causal,
+không thay runtime. Cleanup .maturin/codex-ag362-timing giữ 36 tệp,
+tăng 45.056 byte trống và 11 inode trong ngân sách 512 MiB, dư trên
+5 GiB và 100.000 inode. Chờ AG369 độc lập và lượt cold bổ sung AG361.
