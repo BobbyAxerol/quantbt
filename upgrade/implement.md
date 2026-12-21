@@ -96795,3 +96795,12 @@ theo nhãn AG và 8 hồi quy. Đạt trong fixture, giữ giới hạn V6.
 Một worker quick, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ
 40 tệp, dọn scratch, thay đổi dung lượng trống
 +45056 byte và +11 inode. CI và phát hành giữ dừng.
+
+#### AG492 · Chốt fixing hai phía IOC
+
+[Guide, fixture và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag492-fixing).
+Q121/OMA kiểm 10, 10 và 6 lot ở −1, 0 và +1 ns. MAC/RI kiểm
+tiền từng ví, payment, clock và restore. 24/24 mỗi wheel e2d27fc.
+Giữ riêng lỗi launcher trước khi chạy. Một worker quick, 128 MiB,
+chừa 5 GiB và 100.000 inode. Giữ 14 tệp, dọn scratch, trống tăng
+45.056 byte và 11 inode. CI và phát hành giữ dừng.

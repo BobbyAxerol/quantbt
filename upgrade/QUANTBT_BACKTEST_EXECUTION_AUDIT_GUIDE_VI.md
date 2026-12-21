@@ -10901,3 +10901,30 @@ dòng đo và [oracle](ag_cases/reconcile_486_495.py) với gói a535935.
   6 và 6,1. Cash có dấu −0,1, 0 và +0,1. Deficit lần lượt 0,1, 0
   và 0. Kiểm đóng tự nguyện, thứ tự thanh lý, guard và sự khác nhau
   của clock V4/V5 trong fixture.
+
+<a id="ag492-fixing"></a>
+#### AG492 · Xác lập quyền trước, cùng lúc và sau khi giảm
+
+[Test bổ sung](../tests/q12116/test_fixing_after_pool_reduction.py)
+và [biên nhận](ag_cases/verification-pool-fixing-492.json).
+Hai phút và hai đồng settlement trong pool, hai cách feedback.
+Giữ nguyên fixing đầu 10 lot, ghi nợ 9 tại C4. IOC bán 4 lot ở 95
+trên giá vốn 100. Fixing thứ hai khai 97 lot nhưng phải lấy đúng
+vị thế thực tại cursor. Dùng reference 100, rate ±1%, thu hoặc trả
+một đơn vị mỗi lot. Payment thứ hai diễn ra sau IOC, loại khỏi
+danh sách nguyên nhân của IOC.
+
+| Fixing so với IOC | Lot được tính | Cash ví giao dịch khi trả / nhận |
+|---|---:|---:|
+| −1 ns | 10 | 127 / 147 |
+| 0 ns | 10 | 127 / 147 |
+| +1 ns | 6 | 131 / 143 |
+
+Cùng clock, [agenda native](../rust/crates/quantbt-engine/src/account/carry/orders/modeled_path_suffix.rs)
+xếp fixing trước maintenance. Trước payment thứ hai, tiền còn
+170 − 2 − 9 − 20 − 2 = 137. Ví thứ hai còn 23 và donor 10.
+Kiểm mỗi bill một lần, clock bút toán C4/C5, nhận fill C5+25 ns,
+khôi phục ở arrival và C5+19 ns. Lần đầu launcher thiếu thư mục
+receipts nên dừng trước pytest. Tạo thư mục, giữ nguyên hash input,
+đạt 24/24 mỗi vai trò. Phạm vi là lịch funding hai cặp của pool
+đã khai báo, không suy rộng thứ tự của sàn.
