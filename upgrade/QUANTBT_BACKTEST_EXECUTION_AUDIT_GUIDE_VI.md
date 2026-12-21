@@ -9559,3 +9559,28 @@ NAV gốc và phí. AG giữ v1, làm đối chứng dịch cùng một giá thu
 qua trigger, thêm thanh khoản sau quan sát cuối, kiểm thời điểm phát lệnh,
 phí và NAV chưa ép kiểu. Q121 kiểm fill, OMA kiểm trigger và RI kiểm
 cutoff trước khi chạy lại trên ứng viên.
+
+<a id="ag376-monitor"></a>
+### AG376–410 · Kiểm từng lần nộp
+
+[Bộ đọc](ag_cases/watch_next_handoffs.py) dùng lại kiểm tra hai bản
+cài của [AG361–375](#ag361-monitor). Với Python 3.12 -IB và
+`--watch`, mỗi phút cập nhật CODEX_STATUS_AG376_410.json tại
+ag-coordination-79-85. Khóa riêng, thay tệp nguyên tử và giữ lịch sử
+những thay đổi quan sát được qua các lần đọc. Dừng sau sáu giờ hoặc
+khi cả 35 vòng có hồ sơ sơ bộ. Mốc bắt đầu 07:32 UTC ngày 21/12.
+PRELIMINARY chỉ xác nhận hồ sơ. Không chạy mã do AG gửi.
+Codex kiểm tính mới, oracle, ứng viên, cleanup và commit riêng từng vòng.
+
+Rà bản nháp trước khi chạy theo [phiếu AG376–385](QUANTBT_AG_ROLLING_R376_R385_VI.md).
+AG382 H1 tại hash 2e9659a1ccf4 có 24/24 bộ tham số nằm trong 36 bộ
+của test_taker_cannot_use_a_future_maker_rebate. Năm câu lệnh tạo
+request và chạy replay trùng cây cú pháp. Ghi hồi quy, yêu cầu giữ
+IOC cố định và dời posting. AG379 giữ nguyên tick +2 để cô lập ảnh
+hưởng của cực trị. AG384 lấy eligible_lots từ entitlement thực, kiểm
+hai revision cùng fixing với amend xen giữa. Đã chuyển AG, chờ bản mới.
+
+Kiểm cục bộ tại .maturin/ag-monitor-376-410. Ba hồ sơ đã niêm phong,
+đọc lại, tranh khóa, đổi lần nộp, lỗi hồ sơ, timeout và hai trạng thái
+kết thúc đều đạt. Lưu check.log, overlap.json, verified.sha256 và
+cleanup.json. Không có scratch phải xóa. Tệp của hai luồng theo dõi tách biệt.

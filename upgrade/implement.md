@@ -96084,3 +96084,14 @@ chỉ dọn scratch đã dừng. Bước đọc hồ sơ không tạo scratch c�
 Đọc hồ sơ v1 đã niêm phong, đối soát 16/22 ID mỗi vai trò trên a535935.
 Chưa nghiệm thu giả thuyết dịch thời điểm quan sát. AG bổ sung độc lập,
 Codex kiểm hai bản cài sau khi nhận. Không build, không phát sinh scratch.
+
+#### Cuốn chiếu AG376–410 · Đọc hồ sơ và so đầu vào
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-monitor).
+Theo dõi độc lập với AG361–375. Dự toán 8 MiB, giữ 5 GiB và 100.000 inode.
+Đã kiểm hai luồng cùng hoạt động, kiểm hash và lưu biên nhận không xóa tệp.
+Dung lượng trống toàn máy giảm 10.870.784 byte trong lúc có job khác,
+bộ đọc và hồ sơ mới dưới 32 KiB lúc kiểm. AG382 H1 bản nháp trùng
+24 đầu vào đã có. Trả AG379, AG382 và AG384 để bổ sung trước khi nhận.
+Q121 kiểm nguồn tiền, OMA kiểm trailing, RI kiểm cutoff. Không thay
+runtime, không tính bản nháp vào số ca đạt. Giữ riêng lượt chạy đang chờ.
