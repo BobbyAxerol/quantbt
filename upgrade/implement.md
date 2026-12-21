@@ -96234,3 +96234,23 @@ và cú pháp 314 module trong quick. Dự toán 512 MiB, giữ 5 GiB và
 100.000 inode. Kiểm lại 55 tệp sau khi dọn riêng scratch đã ngừng
 dùng tại .maturin/codex-ag361-365. Trống tăng 45.056 byte và 11
 inode. Vẫn giữ log, JUnit, wheel, ELF và hai môi trường đã kiểm.
+
+#### AG366–375 · Kiểm ứng viên sau S3
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375-reconcile)
+và [phiếu](QUANTBT_AG_ROLLING_R366_R375_VI.md). Chạy 311 ID ngoài
+AG368 trên hai bản e2d27fc, kiểm riêng trailing và thời điểm yêu cầu.
+Chốt bằng nguồn, JUnit, quan sát, oracle, đối chứng âm và cleanup
+theo vai trò. Dự toán 512 MiB tại .maturin/codex-ag366-375, giữ
+5 GiB và 100.000 inode, chỉ dọn scratch riêng sau khi kiểm hash và
+ngừng sử dụng. Không chạy trùng lượt BAR1M và AG376 đang chờ.
+
+#### AG421–425 · Giao kiểm sau AG420
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag421-425) và
+[phiếu](QUANTBT_AG_ROLLING_R421_R425_VI.md). Q121 kiểm ledger, OMA
+kiểm execution và MAC kiểm target cùng quyền bracket, RI chỉ đọc
+receipt. Không đổi hợp đồng hoặc nguồn các nhánh khi so giao. Ghim
+a535935 cho AG, hai bản cài, 1 GiB mỗi vòng, dư 5 GiB và 100.000
+inode. Chỉ dọn scratch riêng khi đã xác minh hash và ngừng dùng.
+Chờ ACK và bàn giao từng vòng. CI và phát hành vẫn dừng.

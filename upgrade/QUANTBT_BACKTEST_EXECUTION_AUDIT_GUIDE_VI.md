@@ -9841,3 +9841,14 @@ ca kinh tế duy nhất xuyên các vòng.
 hơn. Lượt quick kiểm hash và cú pháp 314 module chờ 0 giây. Chưa
 chạy lại toàn bộ kho 314 module. Không phát hiện sai lệch runtime
 trong phạm vi synthetic này. Không suy ra parity venue.
+
+<a id="ag421-425"></a>
+### AG421–425 · Phân bổ vốn sau khi khớp một phần
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R421_R425_VI.md) bổ sung năm phép kiểm
+từ AG371 và AG373–375. Chốt riêng biên notional, rebate và reserve,
+chống tiêu lại print sau reprice, lượng còn lại của target và tính
+độc lập của capacity giữa hai mã. Dùng route portfolio thực để phân biệt
+với kiểm controller AG375. Không dùng kết quả controller thay cho sổ
+fill và quyền bảo vệ. AG bàn giao từng vòng, Codex đối chiếu trên
+ứng viên và ghi quyết định theo bằng chứng. Chưa có kết quả cho gói này.
