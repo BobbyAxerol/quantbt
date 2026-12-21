@@ -96349,3 +96349,15 @@ AG. Bốn lỗi AG390 v1 do oracle. Không thay runtime. Dự toán .maturin
 cho codex-expiry-386 và codex-owner-fx mỗi nơi 128 MiB, chừa 5 GiB
 và 100.000 inode. Xóa scratch riêng đã ngừng, giữ 73 tệp và hai bản
 cài, tổng chênh lệch +90.112 byte và 22 inode. Tiếp nhận AG391–395.
+
+#### AG391–395 · PASS local cho correction và phí nhiều book
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag391-local)
+và [receipt](ag_cases/verification-fee-collisions.json). Q121 đối
+soát tiền và volume, OMA kiểm hold, RI đọc view. Không thay hợp đồng
+liên nhánh. Mỗi vai trò e2d27fc đạt 103 ID AG và 43 bổ sung, 345
+module AG đã qua kiểm nguồn. Không tái hiện lỗi runtime. Còn giới hạn
+confirmation nêu trong guide. Dự toán riêng 128 MiB mỗi lượt dưới
+.maturin/codex-correction-391 và codex-fee-collisions. Dư 5 GiB,
+100.000 inode, dọn scratch riêng, giữ 78 tệp. Chênh lệch +90.112
+byte, +22 inode. Nối AG396–400 đã giao, tiếp tục dừng CI và release.

@@ -10013,3 +10013,33 @@ thuộc guard và hồi quy. Một guard có thể dùng lại đầu vào H1.
 Lưu nguyên packet và log lỗi, hiệu chỉnh mô tả module tích hợp.
 AST phần thực thi giữ nguyên. Hash đã chạy trong biên nhận từng vai
 trò và hash lưu trữ trong sources.json.
+
+<a id="ag391-local"></a>
+### AG391–395 · Tái định giá phí và quyền sử dụng tiền
+
+[Phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) · [Đối soát](ag_cases/reconcile_391_395.py)
+· [Receipt AG](ag_cases/verification-391-395.json) · [Ca ranh giới](../tests/q12116/test_cross_market_fee_thresholds.py)
+· [Kết quả](ag_cases/verification-fee-collisions.json).
+
+Hai vai trò e2d27fc đạt 22, 17, 22, 22 và 20 ID, gồm 72 hàng H1
+được đối soát độc lập. AG392 v1 có tám lỗi oracle. Với 302 lệnh gốc
+thiếu một đơn vị, do đó report 301 trỏ tới lệnh đã bị từ chối. Khi
+đủ 303, sửa giá thành 97. Bust về 0 lot nhưng giữ phí 1 cần 304.
+Bản chạy Codex kiểm cả ví ban đầu và hai bộ đếm bằng 0 nếu không
+được nhận. Confirmation có available 7 trước correction 8 và receipt
+20 sau đó. Phạm vi này chưa kiểm confirmation mới sinh sau correction.
+
+43 ca mới kiểm ba chỗ mà đầu vào của AG chưa tách được nguyên nhân.
+
+- AG391. Ở t15, thay phí revision chưa được nhận từ 1 thành 2.
+  Lệnh tiếp theo có thể bị từ chối dù số dư client giữ nguyên.
+  Kiểm cancel, không cancel, incremental và cumulative.
+- AG393. Đảo thứ tự ba thành viên của batch, trì hoãn receipt bên
+  bán lớn. Chỉ có thể chi thêm một đơn vị phí tại t23 khi đã nhả
+  hold lúc 22. Hủy tại 24 không cấp vốn ngược cho fill.
+- AG395. Hai ngưỡng 100 và 102 đã bị vượt bởi fill đầu 10.100.
+  Dùng ngưỡng 10.200, 10.201 và 10.202, FOK mua một lot hoặc
+  thất bại khi yêu cầu hai. Với 202 đơn vị, phí 2 thay vì 1 có thể
+  chặn lượt bán thứ hai. Kiểm depth, số dư từng đồng, gốc, lãi,
+  doanh số, NAV và restore tại 5, 6, 7. AG394 kiểm riêng quote và
+  depth với bước lot 2 hoặc 3. Chỉ kết luận cho các mức đã chạy.

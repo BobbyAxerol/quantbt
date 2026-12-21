@@ -1,0 +1,84 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "e4856d48f673de27e32a2bc3a53dec4880e0616ad63e16cb18d6fbd97cc42010",
+  "roles": {
+    "direct": {
+      "passed": 43,
+      "junit": "4947466a68e1abad3b3f8ca786ece9171f22c8e86b7436f971b25ca3418ca929",
+      "log": "6ab29af4e9919bf89c983911ae4c47ccc3fd948029ad329c4ce09c3e9e3c9df2",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 43,
+      "junit": "b55c71afbf4402bdaa73585c478743e51459f979bcc4d3eb4ef87f8e4e941a57",
+      "log": "e9c675d9e0523e77fe96b6ac18caccd8221fa15d951ec290c806083fd1acfce5",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10200-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10200-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10200-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10201-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10201-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10201-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10202-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10202-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[5-10202-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10200-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10200-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10200-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10201-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10201-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10201-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10202-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10202-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[6-10202-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10200-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10200-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10200-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10201-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10201-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10201-203]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10202-201]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10202-202]",
+    "test_cross_market_fee_thresholds.py::test_fok_in_another_book_is_decisive_for_second_maker_fee[7-10202-203]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[22-perm0-1-2]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[22-perm0-2-1]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[22-perm1-1-2]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[22-perm1-2-1]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[24-perm0-1-2]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[24-perm0-2-1]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[24-perm1-1-2]",
+    "test_cross_market_fee_thresholds.py::test_sale_with_fee_uses_actual_release_despite_late_larger_receipt[24-perm1-2-1]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[803-False-cumulative]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[803-False-incremental]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[803-True-cumulative]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[803-True-incremental]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[804-False-cumulative]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[804-False-incremental]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[804-True-cumulative]",
+    "test_cross_market_fee_thresholds.py::test_unreceived_fee_changes_admission_but_not_client_cash[804-True-incremental]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-fee-collisions/scratch"
+    ],
+    "before": [
+      528707317760,
+      80882234
+    ],
+    "after": [
+      528707362816,
+      80882245
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 131072,
+    "manifest": "26daf6fc103bfc70a99ff821a7cfa1d3b4e8032d75c002f720bbf9eba8a5cc34"
+  }
+}
