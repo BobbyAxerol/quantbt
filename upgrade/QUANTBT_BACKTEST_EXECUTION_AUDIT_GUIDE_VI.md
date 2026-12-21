@@ -10308,3 +10308,28 @@ Cần giữ dãy callback gốc thay vì chỉ kết luận bool. AG433 báo
 đúng clock của phản hồi AMEND cuối chưa đủ chứng minh mọi trạng thái
 client giữa t19 và t22. AG435 đảo thứ tự receipt ở khoảng cách lớn
 cần bổ sung cặp cách đúng 1 ns. Đã gửi yêu cầu, giữ phiên bản cũ.
+
+<a id="ag439-frontier"></a>
+### AG439 · Tìm điểm thanh lý đầu tiên trên từng đoạn
+
+[Phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md) · [Oracle độc lập](../tests/q12116/test_shared_risk_segment_frontier.py)
+· [Kết quả](ag_cases/verification-shared-risk-439.json).
+
+Lần đầu AG ghi kết quả tại d = 24 nhưng thiếu assert bắt sai quyết
+định ở đây. Ca bổ sung tính bằng Fraction trên hai đường đã khai báo.
+A long 4, B short 4 cùng mở 100. Khi giá là x và y thì equity bằng
+200 + 4(x − y), MM bằng 4(x + y)/100. Với surplus bằng equity trừ
+MM, nếu tại Open đã không dương thì đóng ngay. Nếu đổi dấu trong
+đoạn, lấy tỷ lệ surplus đầu chia cho chênh lệch surplus đầu và cuối.
+Tính giá của cả hai mã tại cùng tỷ lệ, đối chiếu fill có quyền hệ
+thống, phí, NAV, vị thế, MM và khoản bù thiếu hụt trong audit.
+
+- Open 76 và 124 cho equity bằng MM bằng 8, hai chân đóng ngay.
+  Với 74 và 126, equity −8, ghi writeoff 8 và NAV cuối bằng 0.
+- Open 77 và 123 với râu bất lợi 2, OLHC. Cuối đoạn đầu hai giá
+  là 75 và 123, equity 8 còn MM 7,92. Đoạn sau hai giá cùng tăng,
+  equity giữ nguyên nhưng MM tăng đến 8 khi giá là 76 và 124.
+  Phải đóng tại đó. Không dùng giá cuối đoạn để khớp ngược.
+- 96 tổ hợp Python/Rust, đảo cột, OHLC/OLHC, gap 23–26 và râu
+  0, 2, 5. Phạm vi portfolio conditional V4, closeout V1, miễn phí,
+  không funding. Hai path là hai kịch bản mô phỏng đồng bộ.

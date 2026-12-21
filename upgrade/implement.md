@@ -96491,3 +96491,13 @@ OMA kiểm clock chạm. Còn đối chứng và chạy ứng viên. AG thu hồ
 scratch, tăng 688.128 byte và 124 inode trống. Codex chỉ kiểm bản
 lưu, trên volume chung giảm 8.192 byte và một inode trống, không
 tạo scratch. AG đã ACK phiếu AG441–450 qua CHANNEL.md.
+
+#### AG439 · PASS local điểm chạm maintenance của hai mã
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag439-frontier)
+· [Biên nhận](ag_cases/verification-shared-risk-439.json). MAC giữ
+portfolio, OMA giữ thứ tự, Q121 kiểm closeout và writeoff. Ca riêng
+đạt 96/96 trên từng vai trò e2d27fc. Chưa nghiệm thu cả AG436–440
+trên ứng viên. .maturin/codex-shared-risk-439 giới hạn một worker
+128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 14 tệp,
+tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
