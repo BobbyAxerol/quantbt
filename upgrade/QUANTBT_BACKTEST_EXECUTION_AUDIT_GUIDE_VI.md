@@ -10293,3 +10293,18 @@ chạy lại có giao với lần đầu, không cộng thành số ca mới.
   chặn ở causal order, stale mark ở coverage. Không dùng kết quả
   pytest xanh của fixture bắt Exception rộng để đóng các yêu cầu đó.
   AG417 còn có đối chứng [chung Open](#ag417-open).
+
+<a id="ag431-435-base"></a>
+### AG431–435 · Chỉ tiếp nhận baseline
+
+[Phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md) · [Biên nhận](ag_cases/baseline-431-435.json).
+Đối chiếu SHA của từng nguồn, manifest, import, JUnit và workload
+trên hai vai trò a535935. 163 ID trùng giữa hai vai trò, gồm 149
+mới theo AG, 14 hồi quy và 11 guard nằm trong tổng. Đây là intake,
+chưa chuyển kết quả sang ứng viên.
+
+AG431 cùng giá 101 nhưng có thể khác revision khi dời High một tick.
+Cần giữ dãy callback gốc thay vì chỉ kết luận bool. AG433 báo
+đúng clock của phản hồi AMEND cuối chưa đủ chứng minh mọi trạng thái
+client giữa t19 và t22. AG435 đảo thứ tự receipt ở khoảng cách lớn
+cần bổ sung cặp cách đúng 1 ns. Đã gửi yêu cầu, giữ phiên bản cũ.

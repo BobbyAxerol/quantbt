@@ -1,0 +1,139 @@
+{
+  "cleanup": {
+    "cleaned_at": "2026-12-21T10:40:24Z",
+    "free_bytes_after": 528620920832,
+    "free_bytes_before": 528620232704,
+    "free_bytes_delta": 688128,
+    "free_inodes_after": 80879699,
+    "free_inodes_before": 80879575,
+    "pack": "AG431-435",
+    "removed_paths": [
+      ".maturin/ag-audit/batch-r431-r435"
+    ],
+    "scratch_bytes_removed": 91588435,
+    "status": "PASS_CLEANUP"
+  },
+  "cleanup_sha256": "dc5f2bac847b4c408ee50995014989f8b3b34be803405479fd3a2fd5e1365e76",
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "coverage_sha256": "ecaba2bc39a1b1d5f6dfafca40faa5829143403b357933cf2d00829b4c869e78",
+  "rounds": {
+    "431": {
+      "calls": {
+        "backtest": 16,
+        "event_driven": 16,
+        "simulate": 16
+      },
+      "count": 18,
+      "entries": 30,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 14,
+        "regression": 4
+      },
+      "manifest": "1412a11731463713eee2c4cdcc7942a27ffb2ceb6852ef6ae19ee4a24ab68cf9",
+      "observations_per_role_sha256": "753d7a80a7e41da8c79a483ca5e1c7fb5da0584900cbfd5721b49176f6e18c87",
+      "round": "AG431",
+      "source": "test_ag_r431_bar1m_amend_down_101_to_100_subnanosecond.py",
+      "source_sha256": "cbe9f47de2459caf2460a83ab9f594fa048cf7eb6a6cc6c63e1c821ae81429b7",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag431-a535-direct-v2",
+        "ag431-a535-rebuilt-v2"
+      ]
+    },
+    "432": {
+      "calls": {
+        "backtest": 70,
+        "event_driven": 70,
+        "event_driven_chronological": 70,
+        "simulate": 70
+      },
+      "count": 70,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 66,
+        "regression": 4
+      },
+      "manifest": "d38ae621e0e76664a82cd16f99b9b971787a972c379de172eaa3269ab06c6fa7",
+      "observations_per_role_sha256": "9ad1bafdf7992fc172b49289b96f64ff8deab92fda3ef714b035330d51fed54b",
+      "round": "AG432",
+      "source": "test_ag_r432_owned_stop_gap_recovery_capacity_shift.py",
+      "source_sha256": "9b55d284899aacbe428e40a9dad8236ec2f874666c3db1fc4e6ed951f6ff5f66",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag432-a535-direct-v1",
+        "ag432-a535-rebuilt-v1"
+      ]
+    },
+    "433": {
+      "calls": {},
+      "count": 21,
+      "entries": 30,
+      "guard_subset": 3,
+      "kinds": {
+        "new": 19,
+        "regression": 2
+      },
+      "manifest": "2c145528673e7302d16d034ee9e53b6db363b30095c98d62184d9e43d3051ac3",
+      "observations_per_role_sha256": "b11569fdb1d395e0f7d35133282bcacd6cea58ae16d2a66dce5e1a00c69feaad",
+      "round": "AG433",
+      "source": "test_ag_r433_modeled_amend_business_ack_receipt_shift.py",
+      "source_sha256": "246afe158bf0e1a4efc5c1e97170a40d9a31356055550d1bc18dbf7142321d3d",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag433-a535-direct-v2",
+        "ag433-a535-rebuilt-v2"
+      ]
+    },
+    "434": {
+      "calls": {
+        "backtest": 26,
+        "event_driven": 26,
+        "simulate": 26
+      },
+      "count": 26,
+      "entries": 32,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 24,
+        "regression": 2
+      },
+      "manifest": "1bc37dd79f5a81ebc47fa611a446ee698bcea14253ab9da95be91b88c4a16e52",
+      "observations_per_role_sha256": "4b3ff5b68367783be3800fd8821666852e8d82519b0f347c7538ebefb24ac930",
+      "round": "AG434",
+      "source": "test_ag_r434_bar1m_intraminute_funding_bill_1_2_3.py",
+      "source_sha256": "f33c5b31607aa6b7431ea5003ea8360b3f00449cfe944f2fb2859899eedf1bba",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag434-a535-direct-v2",
+        "ag434-a535-rebuilt-v2"
+      ]
+    },
+    "435": {
+      "calls": {
+        "backtest": 16,
+        "event_driven": 16,
+        "simulate": 16
+      },
+      "count": 28,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "4e37c397744efc85d1ac57519a26e7df6f8dd7ec12f1417fdaeed2edff008019",
+      "observations_per_role_sha256": "2b7fd971db5e750ea7fdbc4c6415ce6f26e88f56602c56207cfd0f3fcef15e9e",
+      "round": "AG435",
+      "source": "test_ag_r435_group_amend_reconciliation_last4_rev3.py",
+      "source_sha256": "29caff4cb2af2c98ccae0839a79ac1c558cab0e38d93a42976dbd01d9e535b67",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag435-a535-direct-v1",
+        "ag435-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

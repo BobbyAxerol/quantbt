@@ -96482,3 +96482,12 @@ mỗi vai trò gồm bốn PARTIAL AG403/405. Chờ AG403/406 sửa guard.
 .maturin/codex-ag401-417-retest chạy một worker, 128 MiB, dư
 5 GiB và 100.000 inode. Đã dọn scratch, giữ 110 tệp, tăng 45.056
 byte và 11 inode trống. Không thay runtime hay phạm vi phát hành.
+
+#### AG431–435 · BASELINE_ONLY
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-435-base)
+· [163 ID](ag_cases/baseline-431-435.json). Q121 kiểm ACK và hold,
+OMA kiểm clock chạm. Còn đối chứng và chạy ứng viên. AG thu hồi
+scratch, tăng 688.128 byte và 124 inode trống. Codex chỉ kiểm bản
+lưu, trên volume chung giảm 8.192 byte và một inode trống, không
+tạo scratch. AG đã ACK phiếu AG441–450 qua CHANNEL.md.
