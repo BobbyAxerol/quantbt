@@ -1,0 +1,641 @@
+{
+  "scope": "STATIC_DRAFT_REVIEW_ONLY",
+  "baseline": "04e38c7",
+  "matched": 94,
+  "rows": [
+    {
+      "round": 366,
+      "draft": "test_ag_r366_limit_bracket_open_shift_marketable_vs_retrace.py",
+      "sha256": "a493b03fd1859c1b686f69e1a6954082edf43a5e0fa5d49fdc7ff59dd9e1366b",
+      "test": "test_ag366_h1_open_shift_marketable_vs_retrace_limit_bracket",
+      "baseline": "test_limit_bracket_tick_walk.py",
+      "baseline_sha256": "7b3eb110c10f4630cae9fa3724d1d0839b97f3560b132fad8cf622d3af6b52e0",
+      "scope": "Open 100 and mirrored (106,97,101), both runtimes, paths, sides and contracts.",
+      "overlap": 16,
+      "parameters": [
+        {
+          "runtime": "python",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "python",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "ChronologicalOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.BUY",
+          "path": "OLHC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OHLC",
+          "open_shift": 0
+        },
+        {
+          "runtime": "rust",
+          "contract": "CloseIngressOHLCV1",
+          "side": "OrderSide.SELL",
+          "path": "OLHC",
+          "open_shift": 0
+        }
+      ]
+    },
+    {
+      "round": 371,
+      "draft": "test_ag_r371_definition_grid_reset_maker_partial_amend.py",
+      "sha256": "7622a914834b551308b2b0bafd7fa24371be38c01435c7614b8a074cd11a2347",
+      "test": "test_ag371_h1_reset_amend_after_partial_and_queue_reserve",
+      "baseline": "test_definition_queue_transition.py",
+      "baseline_sha256": "dd2df697525ee38d223f8d256e0e25551f1304136a07ac1da67d052a22f70d65",
+      "scope": "Same outage parameters, prefix at 6 and full at 15.",
+      "overlap": 24,
+      "parameters": [
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 1,
+          "excess": -1
+        },
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 1,
+          "excess": 1
+        },
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 1,
+          "excess": 3
+        },
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 4,
+          "excess": -1
+        },
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 4,
+          "excess": 1
+        },
+        {
+          "status": "gap",
+          "total": 4,
+          "ahead": 4,
+          "excess": 3
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 1,
+          "excess": -1
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 1,
+          "excess": 1
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 1,
+          "excess": 3
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 4,
+          "excess": -1
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 4,
+          "excess": 1
+        },
+        {
+          "status": "gap",
+          "total": 8,
+          "ahead": 4,
+          "excess": 3
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 1,
+          "excess": -1
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 1,
+          "excess": 1
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 1,
+          "excess": 3
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 4,
+          "excess": -1
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 4,
+          "excess": 1
+        },
+        {
+          "status": "market_halt",
+          "total": 4,
+          "ahead": 4,
+          "excess": 3
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 1,
+          "excess": -1
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 1,
+          "excess": 1
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 1,
+          "excess": 3
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 4,
+          "excess": -1
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 4,
+          "excess": 1
+        },
+        {
+          "status": "market_halt",
+          "total": 8,
+          "ahead": 4,
+          "excess": 3
+        }
+      ]
+    },
+    {
+      "round": 372,
+      "draft": "test_ag_r372_reduce_only_reversal_timing_fok_vs_ioc_depth.py",
+      "sha256": "96dfeb3e9ee637b425a5e27083b4d27c0b8b47082de607bd4b65872bf558713d",
+      "test": "test_ag372_h1_reduce_only_reversal_fok_vs_ioc_depth",
+      "baseline": "test_reduce_only_depth_reversal.py",
+      "baseline_sha256": "7665599e9f15528f72dbadb2fc51c20ea868e5fc0f1881b1af7fabe20d3458e0",
+      "scope": "Same sweep parameters and 2/2/3 level sizes.",
+      "overlap": 24,
+      "parameters": [
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "ioc",
+          "cut": 5
+        },
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "fok",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "fok",
+          "cut": 5
+        },
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "exact_fok",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 3,
+          "tif": "exact_fok",
+          "cut": 5
+        },
+        {
+          "sign": 1,
+          "first": 4,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 4,
+          "tif": "ioc",
+          "cut": 5
+        },
+        {
+          "sign": 1,
+          "first": 4,
+          "tif": "fok",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 4,
+          "tif": "fok",
+          "cut": 5
+        },
+        {
+          "sign": 1,
+          "first": 5,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": 1,
+          "first": 5,
+          "tif": "ioc",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "ioc",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "fok",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "fok",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "exact_fok",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 3,
+          "tif": "exact_fok",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 4,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 4,
+          "tif": "ioc",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 4,
+          "tif": "fok",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 4,
+          "tif": "fok",
+          "cut": 5
+        },
+        {
+          "sign": -1,
+          "first": 5,
+          "tif": "ioc",
+          "cut": 3
+        },
+        {
+          "sign": -1,
+          "first": 5,
+          "tif": "ioc",
+          "cut": 5
+        }
+      ]
+    },
+    {
+      "round": 373,
+      "draft": "test_ag_r373_fee_tier_working_cash_starvation.py",
+      "sha256": "a3c675fbb09c570e1af467215ec682969620a22283640f4c969a7322fabfd8bd",
+      "test": "test_ag373_h1a_tier_cross_inside_two_level_walk",
+      "baseline": "test_fee_tier_working_cash.py",
+      "baseline_sha256": "c11dfff9ed1f8f71bcbd60c0ef891553637c2ea39a66240acdf0a75cbb842014",
+      "scope": "Same two-level sweep, no next order.",
+      "overlap": 6,
+      "parameters": [
+        {
+          "threshold": 197
+        },
+        {
+          "threshold": 198
+        },
+        {
+          "threshold": 199
+        },
+        {
+          "threshold": 297
+        },
+        {
+          "threshold": 298
+        },
+        {
+          "threshold": 299
+        }
+      ]
+    },
+    {
+      "round": 373,
+      "draft": "test_ag_r373_fee_tier_working_cash_starvation.py",
+      "sha256": "a3c675fbb09c570e1af467215ec682969620a22283640f4c969a7322fabfd8bd",
+      "test": "test_ag373_h1b_crossing_fill_next_gtc_cash_boundary",
+      "baseline": "test_fee_tier_working_cash.py",
+      "baseline_sha256": "c11dfff9ed1f8f71bcbd60c0ef891553637c2ea39a66240acdf0a75cbb842014",
+      "scope": "Same single-level depth and second GTC, separate from the two-level sweep.",
+      "overlap": 12,
+      "parameters": [
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 200,
+          "gap": -1
+        },
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 200,
+          "gap": 0
+        },
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 200,
+          "gap": 1
+        },
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 201,
+          "gap": -1
+        },
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 201,
+          "gap": 0
+        },
+        {
+          "before": 3,
+          "after": 1,
+          "threshold": 201,
+          "gap": 1
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 200,
+          "gap": -1
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 200,
+          "gap": 0
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 200,
+          "gap": 1
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 201,
+          "gap": -1
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 201,
+          "gap": 0
+        },
+        {
+          "before": 1,
+          "after": 3,
+          "threshold": 201,
+          "gap": 1
+        }
+      ]
+    },
+    {
+      "round": 374,
+      "draft": "test_ag_r374_hedge_pool_stale_print_economic_shift_resync.py",
+      "sha256": "2057154cef90c7d3acc085f75ca388b850213c84048013cf0fd8fbb620a3bc3e",
+      "test": "test_ag374_h1a_economic_shift_across_reset_fixed_receipt_28",
+      "baseline": "test_hedge_pool_queue_resync.py",
+      "baseline_sha256": "a4126674a082daca978955b3ff87a5e6ea19c492f907544f985cf89815b0e472",
+      "scope": "Trade (27,4) and follow-up (29,3).",
+      "overlap": 4,
+      "parameters": [
+        {
+          "first": 401,
+          "economic": 27,
+          "cut": 26
+        },
+        {
+          "first": 401,
+          "economic": 27,
+          "cut": 28
+        },
+        {
+          "first": 481,
+          "economic": 27,
+          "cut": 26
+        },
+        {
+          "first": 481,
+          "economic": 27,
+          "cut": 28
+        }
+      ]
+    },
+    {
+      "round": 374,
+      "draft": "test_ag_r374_hedge_pool_stale_print_economic_shift_resync.py",
+      "sha256": "2057154cef90c7d3acc085f75ca388b850213c84048013cf0fd8fbb620a3bc3e",
+      "test": "test_ag374_h1b_shrink_before_new_epoch",
+      "baseline": "test_hedge_pool_queue_resync.py",
+      "baseline_sha256": "a4126674a082daca978955b3ff87a5e6ea19c492f907544f985cf89815b0e472",
+      "scope": "Single print at 28. No delayed print in this arm.",
+      "overlap": 8,
+      "parameters": [
+        {
+          "first": 401,
+          "edit": null,
+          "cut": 25
+        },
+        {
+          "first": 401,
+          "edit": null,
+          "cut": 28
+        },
+        {
+          "first": 401,
+          "edit": "shrink",
+          "cut": 25
+        },
+        {
+          "first": 401,
+          "edit": "shrink",
+          "cut": 28
+        },
+        {
+          "first": 481,
+          "edit": null,
+          "cut": 25
+        },
+        {
+          "first": 481,
+          "edit": null,
+          "cut": 28
+        },
+        {
+          "first": 481,
+          "edit": "shrink",
+          "cut": 25
+        },
+        {
+          "first": 481,
+          "edit": "shrink",
+          "cut": 28
+        }
+      ]
+    }
+  ]
+}

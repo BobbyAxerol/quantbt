@@ -9389,3 +9389,17 @@ xử lý trước hủy. Tách giá chạm, seal, report và số dư đã biế
 cùng thời điểm có thể nhận hai report kế tiếp. Bốn lần chẩn đoán direct
 đã kiểm hai đường và hai mốc hủy với lệnh xa đặt trước. Đây là phép thử
 biên số học theo đường giá giả định, không dùng làm cấu hình venue.
+
+#### AG366 và AG371–374 · Phân loại đầu vào trước khi chạy
+
+[Đối chiếu tham số trên bản nháp](ag_cases/preflight-366-374.json)
+ghi SHA-256 của từng tệp và module đối chứng ở 04e38c7. 94 tổ hợp
+đã có đầu vào tương ứng gồm 16 ca Open không đổi, 24 ca reset, 24 ca
+reduce-only, 18 ca bậc phí và 12 ca print sau reset. Đây là đối chiếu
+tĩnh, không phải 94 lỗi hoặc 94 lần chạy. Đối chiếu lại request và ID
+khi nhận bản có hash khác. Giữ các phép kiểm mới trên đầu vào cũ dưới
+nhãn hồi quy nếu chỉ bổ sung quan sát.
+
+Đã giao AG ghép đổi bậc giữa hai fill với kiểm tiền của GTC kế tiếp,
+đặt shrink và print trễ trong một lượt, và kiểm điều kiện stop đã vượt
+ngưỡng ngay khi lệnh con có hiệu lực. Chỉ sửa bản chưa xếp hàng.

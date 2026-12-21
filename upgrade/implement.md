@@ -95976,3 +95976,11 @@ Tại .maturin/codex-ag362-timing, ngân sách 512 MiB, giữ dư 5 GiB và
 đang chờ dùng. Bước kiểm chẩn đoán không xóa gì, thay đổi dung lượng
 trống và inode bằng 0. Chỉ chốt installed sau khi kiểm đủ ba nhóm
 hồi quy, bản H3 siết chặt, tín hiệu clock, XML và cleanup.
+
+#### AG366 và AG371–374 · Rà nguồn trước khi nhận
+
+[94 tổ hợp trùng](ag_cases/preflight-366-374.json) trên năm module.
+Chỉ ghi số lần trùng ở bản nháp đã ghim, không cộng số ca này vào
+độ phủ mới. Đã gửi AG đề nghị bổ sung ca theo từng nhánh. Codex kiểm
+lại hash, request, assertion và kết quả sau bàn giao. Không mở thêm
+job từ bước đọc tĩnh. Phạm vi AG376–385 giữ nguyên.
