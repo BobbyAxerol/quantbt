@@ -10043,3 +10043,25 @@ Bản chạy Codex kiểm cả ví ban đầu và hai bộ đếm bằng 0 nếu
   chặn lượt bán thứ hai. Kiểm depth, số dư từng đồng, gốc, lãi,
   doanh số, NAV và restore tại 5, 6, 7. AG394 kiểm riêng quote và
   depth với bước lot 2 hoặc 3. Chỉ kết luận cho các mức đã chạy.
+
+<a id="ag396-local"></a>
+### AG396–400 · Lượng khả dụng khi chạm giá bảo vệ
+
+[Phiếu](QUANTBT_AG_ROLLING_R396_R405_VI.md) · [Đối soát](ag_cases/reconcile_396_400.py)
+· [Kết quả AG](ag_cases/verification-396-400.json) · [Kiểm sát biên](../tests/q12116/test_protected_touch_at_boundary.py)
+· [Kết quả bổ sung](ag_cases/verification-protected-touch.json).
+
+Mỗi wheel e2d27fc đạt 38, 44, 22, 22 và 20 ca. Dựng lại 118 hàng
+có trace và thử đổi ID hoặc phía của fill cuối, phát hiện đủ 118.
+AG399 phân bổ sáu lot qua bốn mức, phí một đơn vị mỗi lần khớp.
+FOK thiếu lượng trong limit phải để nguyên depth cho lệnh sau.
+AG400 kiểm chase và post-only khi đổi thứ tự deadline và điểm chạm.
+
+36 ca bổ sung trên mỗi wheel. Với V4/V5 Python và Rust, IOC lấy
+một lot trước khi REPLACE. FOK reduce-only ba lot không thể dùng
+hai lot còn lại. SL qua gap phải đóng đúng hai, cả long và short.
+Sau đảo chiều, trailing chạm đúng Open phải giữ kết quả khi đổi râu
+sau đó. BAR1M sau khi mua ba tại 88, giá hồi đúng 85 rồi quay đầu.
+Kiểm một và hai lot thanh khoản, cả hai đường giá và hai chế độ
+feedback, có restore trước receipt tại C3+19 ns. Phạm vi chỉ gồm
+các đường giá và thanh khoản đã khai báo.

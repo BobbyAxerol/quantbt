@@ -1,0 +1,252 @@
+{
+  "396": {
+    "packet": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "event_driven_chronological": 38,
+        "simulate": 38
+      },
+      "count": 38,
+      "entries": 16,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "f70509edd9ae6a9846b218695e4585bc9274882e0fb1fc06b8ea19e8331436fe",
+      "round": "AG396",
+      "source": "test_ag_r396_oco_capacity_ioc_order.py",
+      "source_sha256": "07a5fcaad8b5d83c964156bdb02994e0f0585a2a3434a1da940c4aa0e9fd53c2",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag396-a535-direct-v1",
+        "ag396-a535-rebuilt-v1"
+      ],
+      "workload": "b02686964fcb8db5baa5372209b43ce08748edc5755fd37dc8b74b9f27a7fe0a"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 32,
+        "junit": "339ae49780389308f84f7ace4c6124d0216822c9a451cc638884df522a1202d1",
+        "log": "f689e1ab79a230a0c343b9d2699a8109e2bb4517e2251491920064de83288b76",
+        "passed": 38,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "e6529dfeb9c8dc40bc5a54c9810957aac7535da10d86f22044950cd96eb9607a"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 32,
+        "junit": "9d06525beaa97637b9c92291507a12ca567fd6c282c2deba6705c42c2421320b",
+        "log": "8763ccbec864ad2b9eb4f4b8dd50b9a4d4e02e98fcec7cdd6d08f7cec7f38afa",
+        "passed": 38,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "e6529dfeb9c8dc40bc5a54c9810957aac7535da10d86f22044950cd96eb9607a"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "07a5fcaad8b5d83c964156bdb02994e0f0585a2a3434a1da940c4aa0e9fd53c2"
+  },
+  "397": {
+    "packet": {
+      "calls": {
+        "backtest": 44,
+        "intrabar_bracket_chronological": 44,
+        "simulate": 44
+      },
+      "count": 44,
+      "entries": 16,
+      "kinds": {
+        "new": 38,
+        "regression": 6
+      },
+      "manifest": "b1a8d1314e96c8c86db012e118be92e3dc21787624193a4219618adb025f844e",
+      "round": "AG397",
+      "source": "test_ag_r397_trailing_reversal_threshold_shift.py",
+      "source_sha256": "f138a3c6bcdb91da97ef738a4876e27ce44e522c0cb8d43d13a0bc2324a00059",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag397-a535-direct-v1",
+        "ag397-a535-rebuilt-v1"
+      ],
+      "workload": "842b655be0c39c9f6ae0fb1bd3dcb2bc4bcf8b1efa329f63d4e474fc6ef21aaa"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 36,
+        "junit": "7cfa04c11fc99eb983f03cb360f90e217d007edb492290d4ffd0600e0a134fb5",
+        "log": "3afad5f9a933f802531c5ab95c28710064f4bc926abec2bce31a428bcc6cea66",
+        "passed": 44,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "e64c848e8964b18e8f6219c95a81d019fb75bf02010c09a35a116e674d404f97"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 36,
+        "junit": "b3b9f26440eb6d3a5a4d7d1955fab4c7781ee6995d6cd1a66599020633923664",
+        "log": "2d0aae426b08ab2ee2edd3886cadf4cd558b219e36ae686e678c82e1a85d1eed",
+        "passed": 44,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "e64c848e8964b18e8f6219c95a81d019fb75bf02010c09a35a116e674d404f97"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "f138a3c6bcdb91da97ef738a4876e27ce44e522c0cb8d43d13a0bc2324a00059"
+  },
+  "398": {
+    "packet": {
+      "calls": {},
+      "count": 22,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "1c9818bbcddf81abd2b18cba437a0f79e0ee528c7592b3df06174f9d7fb579bc",
+      "round": "AG398",
+      "source": "test_ag_r398_bar1m_gap_child_partial_recovery.py",
+      "source_sha256": "06ffd280436394d875a0bbaae8d29583c4e86c4a326d593aaa4302157f4bff76",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag398-a535-direct-v1",
+        "ag398-a535-rebuilt-v1"
+      ],
+      "workload": "10788eb58dcc16eed6cc40800ad9c298dfdc340c4783b2548dc94feb1945c783"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "00f59d2f89fe163337ad0a846708d3e109f5b6b1ac11c97ba3f78972ee96b177",
+        "log": "f8fff3e0ae13109aeff45123532356261d6955a10063936c55eb5adc021b2e2e",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "8785952e7307caecf600eda0c639246188efdec73e39858f4c11e4ab8732013d"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "68afc67e84482ce201847b51f9ff840fefd7f40fede1a37a641e941182d3f447",
+        "log": "9af02af7ef85a83ba5c247a5a2100b0e6c907daf2a8d8fa0444a23fc056b51b9",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "8785952e7307caecf600eda0c639246188efdec73e39858f4c11e4ab8732013d"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "06ffd280436394d875a0bbaae8d29583c4e86c4a326d593aaa4302157f4bff76"
+  },
+  "399": {
+    "packet": {
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 22,
+      "entries": 32,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "01db2abe083205e6e161154cd74c3caed7e047b8b8f0c59371e0603c4fcb988f",
+      "round": "AG399",
+      "source": "test_ag_r399_fok_split_levels_priority.py",
+      "source_sha256": "1e85b59b9109af4fef714394d15b418d4028e142590d63559a1dfe2b505b1eb2",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag399-a535-direct-v2",
+        "ag399-a535-rebuilt-v2"
+      ],
+      "workload": "a9fc5dcd93aad1506ff29e6797409511975b5558ca600496769b14994cc434f2"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "598529adbcca7e4fd3de4658d56dd6778fb9918d7b850b31d822cd3aa0c32d8f",
+        "log": "acb3f413591f17d34f70cf712ea24d235428b571abd965db9bd316fb79619e11",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "c61c63abd94e2980b0cac47217f8481b4844972a895b1b0af0fa749544846e97"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "49de96306f6dfbdc8fbd902b16c8c013003adf9e3da2a9988679362390392097",
+        "log": "33efecba840e9c1fffff0c37487e3cb7b1b4e99aee2cb191fd39f0bdffdca990",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "c61c63abd94e2980b0cac47217f8481b4844972a895b1b0af0fa749544846e97"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "1e85b59b9109af4fef714394d15b418d4028e142590d63559a1dfe2b505b1eb2"
+  },
+  "400": {
+    "packet": {
+      "calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 20,
+      "entries": 16,
+      "kinds": {
+        "new": 20
+      },
+      "manifest": "ddb711c1b10d616516acda124410c10023bdce3b53175a9f2bf5863a6e9247ac",
+      "round": "AG400",
+      "source": "test_ag_r400_chase_reopen_deadline_duplicate.py",
+      "source_sha256": "221aa9e17b6a1234df7a344cbdc74bf310b8ed14d1a12852ef2a9d40e0a7c30c",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag400-a535-direct-v1",
+        "ag400-a535-rebuilt-v1"
+      ],
+      "workload": "69755c587afcc94c521e8fc247191d5400f063a7bf924e95c13f282bf1bfe176"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 18,
+        "junit": "75ea208d85956fa7b264140a8c390db3f036a43658a3a57f757ee444ff650123",
+        "log": "2b3d24cca8965eb5e0343f76e15c17f40d4e4711b0ca4748b8fc0e0df25f61bc",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "607c4b5a16e95ad6ec3911351d614b80d7b8de171b4cf4d941dccc18cf6bc27f"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 18,
+        "junit": "726998edd5f4343c2972f3726a394043651506196bce5d5b038c1bf65ecdf795",
+        "log": "9400d605c22098f6d98ed35d428a4f64a2139ab55d3dd996427d3b9bcac387cd",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "607c4b5a16e95ad6ec3911351d614b80d7b8de171b4cf4d941dccc18cf6bc27f"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "221aa9e17b6a1234df7a344cbdc74bf310b8ed14d1a12852ef2a9d40e0a7c30c"
+  },
+  "codex-oco-396": {
+    "after": [
+      528691683328,
+      80881820
+    ],
+    "allocated_upper_bound": 4476928,
+    "before": [
+      528688066560,
+      80881707
+    ],
+    "free_bytes_delta": 3616768,
+    "free_inodes_delta": 113,
+    "manifest": "e4e7459a77ab4dee5294aaab5f8bb32ed47931c6a4f93d6e5f951cd2631de394",
+    "removed": [
+      ".maturin/codex-oco-396/scratch"
+    ],
+    "retained": 59,
+    "status": "PASS_CLEANUP"
+  }
+}

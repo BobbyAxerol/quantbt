@@ -96361,3 +96361,14 @@ confirmation nêu trong guide. Dự toán riêng 128 MiB mỗi lượt dưới
 .maturin/codex-correction-391 và codex-fee-collisions. Dư 5 GiB,
 100.000 inode, dọn scratch riêng, giữ 78 tệp. Chênh lệch +90.112
 byte, +22 inode. Nối AG396–400 đã giao, tiếp tục dừng CI và release.
+
+#### AG396–400 · PASS local cho OCO, trailing, gap và depth
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag396-local)
+và [receipt](ag_cases/verification-protected-touch.json). Mỗi vai trò
+e2d27fc đạt 146 ca AG và 36 ca bổ sung, kiểm nguồn 350 module.
+OMA giữ thứ tự khớp, Q121 ghi phí và số dư, RI đọc receipt. Không
+đổi runtime hay hợp đồng liên nhánh. Hai lượt dưới .maturin/codex-oco-396
+và codex-touch-398 có ngân sách 128 MiB mỗi lượt, dự phòng 5 GiB và
+100.000 inode. Dọn hai scratch đã ngừng, giữ 73 tệp, tăng 7.233.536
+byte và 226 inode trống. Tiếp nhận AG401–405.
