@@ -9413,3 +9413,34 @@ ngưỡng ngay khi lệnh con có hiệu lực. Chỉ sửa bản chưa xếp h�
 Phân biệt sửa số lot với đảo phí, tiền khả dụng với tài sản đã giữ.
 Mỗi ca có đối chứng âm và kiểm số dòng trước khi so nội dung. Tránh
 đếm hai lần ca chỉ đổi trình tự đọc. Chưa có kết luận runtime từ phiếu.
+
+<a id="cent-361"></a>
+
+### AG361 · Kiểm riêng một cent quanh maintenance sau hai fill
+
+[Ca Codex](../tests/q12116/test_split_reduction_maintenance_cent.py)
+và [biên nhận chẩn đoán](ag_cases/diagnostic-361-maintenance.json).
+Giữ mark 60, hai lệnh cùng tranh ba lot ở t24. GTC đã giảm một lot
+tại t23 nhưng tới t27 mới nhận report. Giá khớp hai phần là 61 rồi 63
+cho Long và 59 rồi 57 cho Short. So với mark, hai lần cải thiện tạo
+4 đơn vị, trừ hai phí riêng còn 2. Sau hai fill, MM bằng 12.
+
+| NAV trước IOC | Quyền cưỡng chế ở t24 | NAV cuối | MM cuối |
+|---|---|---|---|
+| 11,99 | IOC giảm 2 lot, trừ thêm một phí | 16,99 | 10,80 |
+| 12,00 | Thu hồi mandate | 12,00 | 12,00 |
+| 12,01 | Thu hồi mandate | 12,01 | 12,00 |
+
+Đây là đánh giá lại quyền thanh lý của pool đã có vị thế. Không dùng
+quy tắc bằng ngưỡng này cho admission lệnh tăng rủi ro. Report fill
+không có account. Trong fixture này, ghép duy nhất với PositionFillBySide
+qua correlation_id, economic_at, lot có dấu và giá. Dùng operation_id
+để kiểm posting và tài khoản. Nếu khóa không duy nhất, dừng đối chiếu.
+
+Mỗi vai trò e2d27fc đã kiểm 12 đầu vào qua hàm chẩn đoán, trong đó
+Short, chủ mandate 7, NAV đúng MM có cold restore sau t23. Đối soát
+bắt 60 biến đổi trong kết quả từng vai trò, gồm đổi chủ, dịch receipt,
+đổi giá, ghi đúp và chuyển một cent giữa hai ví mà tổng không đổi.
+Đây là cùng 12 đầu vào trên hai bản. Giữ log lỗi đọc account và lần
+dừng do trần CPU riêng, không cộng vào kết quả. Chờ JUnit cho toàn bộ
+12 ca có restore. Không thay thế hồ sơ AG361.

@@ -95997,3 +95997,18 @@ AG chạy 386–390 trước 391–395 và bàn giao từng vòng. Codex kiểm 
 trace, oracle và hai vai trò cài độc lập trước khi ghi nhận kết quả.
 Dự toán 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ nguyên
 các job hiện hành, không mở CI hay phát hành.
+
+#### AG361 · Chẩn đoán riêng ngưỡng hủy mandate
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cent-361)
+cùng [biên nhận](ag_cases/diagnostic-361-maintenance.json). Đối chiếu
+Q121, RI, OMA, NEXT-07 và MAC. Thêm test độc lập, giữ runtime e2d27fc.
+Q121 kiểm hai lần phí và posting đúng chủ. OMA xét lại quyền thanh lý
+sau lần khớp thứ hai. RI phân biệt t23 với receipt t27. Đã báo AG lỗi
+đọc account từ report tại dòng 861 CHANNEL. Không đụng lượt đang chờ.
+
+Direct và rebuilt mỗi bên đạt 12 ca kinh tế, 1 cold và 60 đối chứng âm.
+Giữ hai log chẩn đoán chưa đạt, chờ JUnit toàn ma trận restore qua
+primus-build. Cleanup .maturin/codex-hedge-361-mm giữ 23 tệp, kiểm lại
+hash, tăng 45.056 byte trống và 11 inode. Ngân sách 64 MiB, giữ dư
+5 GiB và 100.000 inode. AG361 độc lập và suite AG362 vẫn đang chờ.
