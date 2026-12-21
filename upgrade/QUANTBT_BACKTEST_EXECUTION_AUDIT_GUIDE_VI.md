@@ -10351,3 +10351,26 @@ opening operation, phí 3 × 2 và cash = 1000 − 6 − 10 + 6 + 35 ×
 lượng mua lại + delta. Kiểm receipt C4 + 40, đối soát posting và
 so sánh kết quả phiên liên tục với restore từ C3 + 25 bằng helper
 cover_one_shot_and_restore. Hai feedback và 16 ID mỗi vai trò.
+
+<a id="ag431-440-installed"></a>
+### AG431–440 và AG403/406 lần ba · Đối chiếu local
+
+[Phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md) · [Kiểm độc lập](ag_cases/reconcile_431_440.py)
+· [Biên nhận](ag_cases/verification-431-440.json). Trên e2d27fc cả
+hai vai trò lặp lại đúng 274 ID và 23 lượt kiểm lại trên a535935.
+Kiểm 228 dòng từ tham số đầu vào, thử bỏ một trường mỗi dòng.
+AG433 chuẩn hóa chuỗi số của clock khi đối chiếu với số nguyên.
+AG403 xác minh bill Long và [ca riêng hai phía](#ag403-correction).
+AG406 xác nhận ba mã từ chối tách biệt. Các nguồn lưu thêm hậu tố
+_attempt_003 cho lần ba, thu hẹp một số mô tả sau khi so AST thân tệp.
+
+Giữ giới hạn về receipt AG431/433/435 và thứ tự giao dịch đồng thời
+AG436. AG437 tổng phí được phân bổ khi đủ hai package là 5. AG439
+có [oracle riêng](#ag439-frontier). AG440 là reader, ba nhãn h50,
+h100 và h150 chưa thay đổi cutoff. Không coi là ba lịch sử khác nhau.
+
+**AG438 có lỗi dù test ban đầu xanh.** Ca thiếu dòng cho phép cả ba
+kết quả. Mã đầu thiếu bar làm lịch rút xuống ba mốc. Đổi mã đứng
+đầu thì lệnh thoát ở mã có giá trở lại. Kiểm mới định lượng bằng
+NAV, vị thế và turnover. MAC xử lý lịch suy ra của native_portfolio
+trước khi nghiệm thu, giữ lịch truyền trực tiếp và route khác.

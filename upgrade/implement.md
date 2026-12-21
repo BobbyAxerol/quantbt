@@ -96511,3 +96511,15 @@ một phần hoặc toàn bộ. Giới hạn một mã, một correction và m�
 .maturin/codex-hedge-correction-403 dùng 128 MiB, dư 5 GiB và 100.000
 inode. Dọn scratch, giữ 14 tệp, tăng 45.056 byte và 11 inode trống.
 Không đổi runtime, CI hoặc phát hành.
+
+#### AG431–440 · Đã tái hiện, AG438 cần sửa
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-440-installed)
+· [Receipt](ag_cases/verification-431-440.json). OMA/Q121 kiểm
+274 ID và 23 lượt AG403/406. RI giữ giới hạn reader. MAC nhận lỗi
+lịch thiếu dòng. Đối chiếu Q121, RI, OMA, NEXT-07, MAC và causal,
+không đồng bộ nhánh. Chỉ sửa đường suy ra lịch native_portfolio
+trên causal, sau đó kiểm direct, prepared, lịch tường minh và
+các ca portfolio chịu ảnh hưởng trên hai bản cài. Chưa mở CI.
+.maturin/codex-ag431-440 giới hạn 128 MiB, dư 5 GiB và 100.000 inode.
+Dọn scratch, giữ 130 tệp, tăng 1.847.296 byte và 49 inode trống.
