@@ -96843,3 +96843,12 @@ scratch, chênh lệch 0 byte và 0 inode. AG496/498/500 chờ chạy lại
 96 ID trên hai wheel, một worker probe 128 MiB, chừa 5 GiB và
 100.000 inode. Chỉ chốt sau kiểm hash, JUnit và cleanup. AG504 qua
 bước nhận manifest, còn kiểm nghiệp vụ. CI và phát hành giữ dừng.
+
+#### AG496–500 · Hoàn tất nghiệm thu e2d27fc
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-500-installed).
+Q121/OMA kiểm tick thực thi, gap và liquidation. MAC/RI đối chiếu
+tiền và receipt. 96 ID còn lại đạt trên cả hai wheel, tổng 144/144
+mỗi vai trò. Một worker probe, 128 MiB, chừa 5 GiB và 100.000 inode.
+Giữ 41 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
+CI và phát hành giữ dừng.

@@ -3780,5 +3780,29 @@
     "witness": "497.json",
     "witness_sha256": "07920f040174e317161866a536a6e56833ac46e86c9d9fb5a3430a2e97d75be7",
     "sha256": "b556aaf81f25fa24cb7aed0038677efecb6e9bf81bda8662bbdfbfc9854acdd6"
+  },
+  {
+    "id": "AG496",
+    "file": "test_ag_r496_bar1m_rational_frontier_floor_ceil_shrink_reprice_revisit.py",
+    "source_sha256": "450aebadfb56fc165f89ae8348f63436c8739f66b522d4a39c0c27304f63bd60",
+    "witness": "496.json",
+    "witness_sha256": "dc51314a8dd938ddd1542ac459bd8a5413256aa693bb338a6de8e758b7aca7b0",
+    "sha256": "6e5bb6999d00bab6ec064551f5735276279230a3becf0d534ec26ad5e44ce19f"
+  },
+  {
+    "id": "AG498",
+    "file": "test_ag_r498_seeded_bracket_walks_flat_middle_bar_pre_entry_wick.py",
+    "source_sha256": "6aeb244d57e8d3d01528ae4cf0c70f9471db40fed0a653ec13e76d519902a2fb",
+    "witness": "498.json",
+    "witness_sha256": "730412090e43d417f2cd6c5fe464ed1cbf05327aae7dabfa3daa08eb225781bc",
+    "sha256": "802b78652eb1d5bf128a19a63fe2b878ad69ed843d8a8f34801822869e95256b"
+  },
+  {
+    "id": "AG500",
+    "file": "test_ag_r500_maintenance_bracket_cancel_receipt_shift_1lot_vs_full.py",
+    "source_sha256": "a82bb74f4195b556a38e5c586569c6e80b4f657b21c8223661e5087ce8b94eaa",
+    "witness": "500.json",
+    "witness_sha256": "3972bfb7eebcd9fc3b3472d49152eb2bd43062e29579c3760930f680a7aa6a67",
+    "sha256": "5e2aa2a8cded60cb710c320834895689f061eb4c6752a1bec6172b12c4fb6f88"
   }
 ]

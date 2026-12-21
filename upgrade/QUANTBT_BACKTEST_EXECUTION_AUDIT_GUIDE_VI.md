@@ -11005,3 +11005,13 @@ Không cộng các biến thể này vào số ID chạy engine.
 - AG497 và AG499 đã có kiểm bổ sung trên e2d27fc. AG496, AG498,
   AG500 chờ JUnit, origin và đối chiếu cài đặt riêng. Đã nhận
   AG504, 32 ID qua kiểm manifest. Chưa tính vào lô này.
+
+<a id="ag496-500-installed"></a>
+#### AG496–500 · Chốt chạy lại hai bản cài
+
+[AG496, AG498 và AG500](ag_cases/verification-496-498-500.json)
+đạt 32 + 40 + 24 trên từng wheel e2d27fc. Đã kiểm hash input,
+nguồn import, ELF, JUnit, clock và giá trị đo. Cùng với
+[AG497](#ag497-constant) và [AG499](#ag499-ack) đạt 144/144 ID mỗi
+vai trò. [Phép thử âm](#ag496-500-controls) và các ca bổ sung được
+tính riêng. Đây là kiểm hợp đồng mô phỏng trên đường giá khai báo.
