@@ -96626,3 +96626,13 @@ MAC xác minh source 230/230, gồm 48 ca mới, 96 ca lịch trước và
 86 ca P07. 23 cảnh báo legacy. Còn kiểm wheel mới. Một worker,
 128 MiB, dư 5 GiB và 100.000 inode. Sau cleanup giữ 10 tệp đã
 xác minh, trống tăng 1.605.632 byte và 34 inode. Không đổi runtime.
+
+#### AG466–475 · Phân công nối tiếp AG456–465
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag466-475)
+và [ma trận](QUANTBT_AG_ROLLING_R466_R475_VI.md). Tại 1b8fff9,
+giữ lượt lịch portfolio b519fce đang xếp hàng. Q121 và OMA kiểm
+entry, trigger, sửa lệnh, depth và khôi phục. MAC và RI kiểm vốn,
+mark/FX và phân bổ funding. Mỗi vòng AG một worker, 1 GiB, chừa
+5 GiB và 100.000 inode. Bàn giao từng ID kèm replay, đối chứng âm
+và biên nhận cleanup. Chờ bằng chứng. CI và phát hành vẫn dừng.

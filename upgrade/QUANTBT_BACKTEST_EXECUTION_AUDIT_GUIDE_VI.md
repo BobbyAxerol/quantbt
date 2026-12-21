@@ -10552,3 +10552,12 @@ Mỗi ca so lịch suy ra với lịch truyền rõ trên cùng dữ liệu thư
 48 ca mới đạt trên source đã sửa ở 45d90c5. Không thay đầu vào của
 lượt installed AG438 đã xếp hàng. Khi có cặp wheel mới cần chạy
 thêm file này trên đúng hai vai trò.
+
+<a id="ag466-475"></a>
+### AG466–475 · Tách thời điểm đặt, khớp và ghi nhận
+
+[Phiếu AG466–475](QUANTBT_AG_ROLLING_R466_R475_VI.md) tiếp nối
+AG456–465 trên a535935. AG bàn giao từng ID. Codex kiểm độc lập
+trên hai vai trò installed, tách đối chứng lỗi cũ với ca xác minh
+sửa lỗi. Chỉ nhận khi khớp manifest, test ID, oracle, clock và
+cleanup. Giữ riêng guard và tổ hợp ngoài capability.
