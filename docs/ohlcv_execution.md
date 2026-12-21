@@ -242,6 +242,20 @@ builds could cancel the original order before expiring its replacement.
 This policy models atomic replacement within QuantBT. It makes no claim
 about exchange acknowledgements or the actual path between observations.
 
+## Reading reduce-only cancellations in V4 and V5
+
+When a touched reduce-only order has no position it can reduce, the
+order ends with a `cancel` event. Another exit may have already closed
+the position, or the order may point in the same direction as the
+remaining position. In an audit run, match the order ID across
+`chronology_lifecycle_v1` and `command_report`. Both report
+`reject_code=5` for this cancellation. An untouched IOC can carry
+code 0. Filtering only `reject` events misses these cancellations.
+
+Earlier Python runs could show 0 on the lifecycle event even when
+the order report carried 5. Use the matching command report when
+reviewing those archives. Preserve original event and receipt times.
+
 ## Amending a V4 or V5 owned bracket
 
 Use an explicit `OrderAction.AMEND` on a managed leg with the same

@@ -1921,6 +1921,7 @@ class _NativeEventReactiveSession:
             event_status,
             target_order_id=state.command.order_id,
             related_order_id=state.command.order_id,
+            reject_code=state.reject_code,
         )
         self._terminalize_state(state)
 

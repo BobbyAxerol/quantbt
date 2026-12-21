@@ -11024,3 +11024,24 @@ Tách AG506-F1 khỏi lỗi mới. So phiên bản lệnh có hiệu lực, dòn
 tiền và trạng thái client theo thời điểm thực. Khi thử thay đổi
 tương lai cần xác minh input khác nhau sau cutoff. Giữ một worker
 và luân phiên bàn giao theo từng ID để Codex có thể kiểm lại.
+
+<a id="ag506-f1"></a>
+### AG506-F1 · Mã hủy reduce-only trên V4 và V5
+
+[Phiếu](QUANTBT_AG_ROLLING_R506_R515_VI.md),
+[test độc lập](../tests/q12116/test_reduce_only_cancel_evidence.py),
+[biên nhận](ag_cases/verification-ag506-fix.json) và
+[cách đọc](../docs/ohlcv_execution.md#reading-reduce-only-cancellations-in-v4-and-v5).
+Trên e2d27fc, Python ghi mã 5 vào order state nhưng không chuyển
+cho sự kiện cancel. Rust ghi đủ. Gói AG tái hiện 8 ca, kiểm độc lập
+tái hiện 24 ca khác mỗi vai trò ở cả vị thế phẳng và lệnh cùng chiều.
+Lần đầu kiểm bổ sung đặt lệnh tại quan sát mở, 48 ca dừng trước
+matching. Giữ log và dời chuỗi lệnh một bar để kiểm được điều kiện.
+
+Q121 sửa duy nhất đường truyền mã trong _cancel_state. IOC, GTC và
+FOK hai phía giữ nguyên fill, phí và NAV. Lệnh giảm hợp lệ thực thi,
+IOC không chạm về mã 0. Kiểm mã 5 tại cancel, Rust cold restore của
+ca FOK, OCO và lệnh kế tiếp. Trên bản ghép với sửa calendar AG438,
+mỗi wheel đạt 24 AG506 + 403 ca mục tiêu, gồm 72 ca mới. 899 tệp
+package khớp source và hai wheel trùng từng byte. Giữ nguyên hồ sơ
+lịch sử, ABI và lịch phát hành.

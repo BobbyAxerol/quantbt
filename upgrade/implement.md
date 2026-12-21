@@ -96862,3 +96862,16 @@ quyền sử dụng tài sản và completion theo receipt. AG giữ hai vai
 trò a535935. Codex sở hữu bản sửa. Exit theo ID cần input, oracle,
 đối chứng âm, JUnit, manifest, đối soát và cleanup. Một worker,
 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ CI và phát hành.
+
+#### AG506-F1 · Sửa lệch lifecycle và command report
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag506-f1).
+Q121 sở hữu Python cancel, OMA đối chiếu Rust và lệnh FOK, MAC/RI
+kiểm số liệu đọc lại. Đã rà nhánh tại a47505b và 677d9e2. Chỉ sửa
+runtime trên fix/causal-portfolio-clock-438 sau thay đổi calendar.
+Giữ nguyên HEAD và manifest cũ cho AG438 và AG451. Trước sửa 32/96
+ca đỏ mỗi vai trò. Sau sửa 427/427 mỗi wheel, ELF 96d246d8. Một
+worker quick, intake 32 MiB, đối chứng 128 MiB và build Python
+512 MiB, chừa 5 GiB và 100.000 inode. Intake và baseline đã dọn,
+trống tăng 45.056 byte và 11 inode. Giữ môi trường đang kiểm 14
+gói còn lại, chốt cleanup khi xong. CI và phát hành tạm dừng.
