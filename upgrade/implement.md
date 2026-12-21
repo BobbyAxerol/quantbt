@@ -96501,3 +96501,13 @@ portfolio, OMA giữ thứ tự, Q121 kiểm closeout và writeoff. Ca riêng
 trên ứng viên. .maturin/codex-shared-risk-439 giới hạn một worker
 128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 14 tệp,
 tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
+
+#### AG403 · PASS local correction sau thoát một phía
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag403-correction)
+· [Biên nhận](ag_cases/verification-hedge-403.json). Q121 giữ
+episode, OMA kiểm fill. 16/16 mỗi wheel e2d27fc, gồm Short đóng
+một phần hoặc toàn bộ. Giới hạn một mã, một correction và một ví.
+.maturin/codex-hedge-correction-403 dùng 128 MiB, dư 5 GiB và 100.000
+inode. Dọn scratch, giữ 14 tệp, tăng 45.056 byte và 11 inode trống.
+Không đổi runtime, CI hoặc phát hành.

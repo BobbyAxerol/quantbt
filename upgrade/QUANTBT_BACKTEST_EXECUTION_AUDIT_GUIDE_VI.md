@@ -10333,3 +10333,21 @@ thống, phí, NAV, vị thế, MM và khoản bù thiếu hụt trong audit.
 - 96 tổ hợp Python/Rust, đảo cột, OHLC/OLHC, gap 23–26 và râu
   0, 2, 5. Phạm vi portfolio conditional V4, closeout V1, miễn phí,
   không funding. Hai path là hai kịch bản mô phỏng đồng bộ.
+
+<a id="ag403-correction"></a>
+### AG403 · Hai vị thế có thật khi chốt funding
+
+[Ca độc lập](../tests/q12116/test_hedge_correction_after_cover.py)
+· [Receipt](ag_cases/verification-hedge-403.json).
+
+Lần thứ ba của AG phân biệt đúng định danh nguồn nhưng Actor chỉ
+ghi nhận callback. Phiếu kiểm cả hai phía cần thực sự mở Short.
+Dùng chung tài khoản và mã, Long 10 tại 100 và Short 6 tại 110.
+Hai bill gốc lần lượt −10 và +6. Mua lại 2 hoặc 6 tại 75 trong
+phút sau, rồi sửa riêng một bill về 0 hoặc 2% ở giây 55. Tính
+delta từ lượng tại fixing. Kể cả sau khi đóng hẳn Short, delta của
+Short phải là −6 hoặc +6, của Long là +10 hoặc −10. Đối chiếu
+opening operation, phí 3 × 2 và cash = 1000 − 6 − 10 + 6 + 35 ×
+lượng mua lại + delta. Kiểm receipt C4 + 40, đối soát posting và
+so sánh kết quả phiên liên tục với restore từ C3 + 25 bằng helper
+cover_one_shot_and_restore. Hai feedback và 16 ID mỗi vai trò.
