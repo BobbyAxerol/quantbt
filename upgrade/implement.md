@@ -96338,3 +96338,14 @@ Dư 5 GiB và 100.000 inode. Dọn scratch ba lượt giữ 58 tệp, tổng
 chênh lệch +122.880 byte và 30 inode. Tiếp nhận AG386–395 theo
 [phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) khi có bàn giao.
 CI và phát hành vẫn dừng.
+
+#### AG386–390 · PASS local cho expiry và FX từng chủ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag386-local) và
+[receipt bổ sung](ag_cases/verification-owner-fx.json). Đã kiểm giao
+nhánh, Q121 giữ cash và debt, OMA giữ expiry, RI đọc theo receipt.
+Mỗi vai trò e2d27fc có 74 ID AG và 18 ID bổ sung. Đã kiểm 340 nguồn
+AG. Bốn lỗi AG390 v1 do oracle. Không thay runtime. Dự toán .maturin
+cho codex-expiry-386 và codex-owner-fx mỗi nơi 128 MiB, chừa 5 GiB
+và 100.000 inode. Xóa scratch riêng đã ngừng, giữ 73 tệp và hai bản
+cài, tổng chênh lệch +90.112 byte và 22 inode. Tiếp nhận AG391–395.

@@ -9979,3 +9979,37 @@ sang tier của tài khoản thật hoặc từ kịch bản phút sang lịch s
 - Probe riêng trên direct xác minh 4 điểm mở 88/93 sau gap có 0/1 lot.
   Thứ tự các cột trong receipt là volume, Open, giá khớp, cash, số lot
   còn giữ và NAV. Chờ slot check 911 giây. Không tính vào hai vai trò.
+
+<a id="ag386-local"></a>
+### AG386–390 · Quyền đọc và làm tròn từng ví
+
+[Phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) ·
+[Oracle](ag_cases/reconcile_386_390.py) · [Biên nhận](ag_cases/verification-386-390.json)
+· [Ca độc lập](../tests/q12116/test_scope_fx_quantization_cutoff.py)
+· [Kết quả FX](ag_cases/verification-owner-fx.json).
+
+Đã ghép theo ID từng dòng JUnit với workload a535935, kiểm origin,
+wheel và ELF e2d27fc trên từng vai trò. Số ID của AG386–390 lần lượt
+là 16, 22, 16, 12 và 8. So độc lập 54 hàng H1, bắt các biến đổi
+clock, chủ thể và số nợ ngay cả khi không đổi tổng PnL. Các ID còn lại
+thuộc guard và hồi quy. Một guard có thể dùng lại đầu vào H1.
+
+- AG386–387 tách việc hết nghĩa vụ tiền khỏi quyền đóng action.
+  Khi chưa có receipt, không đưa PnL chủ đó vào mẫu đã đóng.
+- AG388 đổi thời điểm nhận correction qua t33. Codex đổi thêm FX
+  từ 0,25 lên 9 lúc t28 sau cả hai settlement để kiểm PnL và phí
+  từng chủ. AG389 cắt phiên khi đã trả tiền, cho beta nhận tại
+  t23 hoặc t34, đối chiếu sáu trang audit với chạy liền mạch.
+- AG390 v1 có bốn kỳ vọng sai. Trước t23, ví A có 120+10−2=128,
+  nợ 20+4, ví B có 100+5−3=102. Nợ quy đổi bằng chênh lệch giữa
+  128 và 104 sau khi quy đổi và làm tròn riêng. Tại 1,024 và 1,026,
+  bộ ba tiền, nợ và vốn lần lượt là (435,25,410) và (436,24,412).
+  Hai tỷ giá này không tạo tie. AG dùng HALF_UP trên hai ca đó.
+  Lượt riêng dùng Fraction với half-even đúng cấu hình, thêm bốn
+  tỷ giá tạo tie, hai cấu hình margin và bốn cutoff t22–25. Đổi
+  báo giá t26 không được viết lại số đầu kỳ. Không suy rộng sang
+  chế độ làm tròn khác hoặc tài khoản thực.
+
+Lưu nguyên packet và log lỗi, hiệu chỉnh mô tả module tích hợp.
+AST phần thực thi giữ nguyên. Hash đã chạy trong biên nhận từng vai
+trò và hash lưu trữ trong sources.json.

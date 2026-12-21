@@ -2700,5 +2700,45 @@
     "witness": "385.json",
     "witness_sha256": "ad3776ee0af0958d6ac6112ad01310855206e81ffdc6d4a4e73b0de7c1f47845",
     "sha256": "ed8815aa35f4f67399d072b512ee9aab7f3bb5b11d251d168af1f73543b3ccff"
+  },
+  {
+    "id": "AG386",
+    "file": "test_ag_r386_physical_expiry_receipt_order.py",
+    "source_sha256": "56743806bcaa9f9869bce0fae272dac39f11d1e5be140a3d9b64e7ce8b73627b",
+    "witness": "386.json",
+    "witness_sha256": "0d12c89ff51813fc32663b69a52953e59ddddaef5234412e818d54d499e4b23b",
+    "sha256": "da4505847715678f6ae8b6c27cdfe606cd3566a9965aff6f1fdfdca1d2ea1589"
+  },
+  {
+    "id": "AG387",
+    "file": "test_ag_r387_physical_expiry_boundary_shift.py",
+    "source_sha256": "4c558504a362a7a0fa8f5f856e92a16a5a45ed137b5d315b88196e5e6a32b41b",
+    "witness": "387.json",
+    "witness_sha256": "5b38231729cf80aa76ff0ba4ef1565d7f92d1f1a1fa18c2d5c2cdf1fd73aa45f",
+    "sha256": "7af00806674537c12930cae83452840f3ca0979502f85ff5fb8ac601150f696c"
+  },
+  {
+    "id": "AG388",
+    "file": "test_ag_r388_physical_fx_correction_receipt_order.py",
+    "source_sha256": "fad78b9cf2fe35abac7e7bf1f822421b489fce918fc7fe1e500a302bb9b70d46",
+    "witness": "388.json",
+    "witness_sha256": "5d098185c6aaf0c27425c3da8c11ad17859a41207a1fdcc7392e5e8d34d0b5e9",
+    "sha256": "032610a2ac53e4ddd8950fef22c32340fdbd478ad84c1dda010558b574d73066"
+  },
+  {
+    "id": "AG389",
+    "file": "test_ag_r389_physical_hedged_expiry_delayed_payable.py",
+    "source_sha256": "2a2ef3f850f0398d3317676dea35b26953468a8c6090c38b34cc5d87774c02ad",
+    "witness": "389.json",
+    "witness_sha256": "720ff4c033124d9271d23fcd99490c3fa8701f48ed567d273d6d1e4370f77354",
+    "sha256": "e4ef27d595f5de2ce835f731b95a5a1270a44bee67fe35c5bcfde18bddda4e92"
+  },
+  {
+    "id": "AG390",
+    "file": "test_ag_r390_physical_foreign_debt_fx_age_rounding.py",
+    "source_sha256": "135c3ad7bb034941443a48cbc9ca1d542183402396db8b3f3683bb887047ea5c",
+    "witness": "390.json",
+    "witness_sha256": "9403dc6a2db46c151674cffd946a7b11aeb206ded4680d44b22f1ba989c0dc5f",
+    "sha256": "626a3b471687e5ab737f9ca9a430fdaa83bd2286df18f6464e888ee6367e8bc3"
   }
 ]
