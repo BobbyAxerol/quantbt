@@ -3444,5 +3444,37 @@
     "witness": "460.json",
     "witness_sha256": "0a6abac55b0f33e557794644f63ecd3621250637fd46a7f375ccbd2d827c3fb3",
     "sha256": "aba832c32b82bbc4193cbe0acdb4dc9bf690c62afca3a21c886278a6ca1fae41"
+  },
+  {
+    "id": "AG462",
+    "file": "test_ag_r462_definition_fee_collision_partial_amend_grid.py",
+    "source_sha256": "e103e6d861660422afcd5bf91e788f50d948982318d0ebe9576889c8f000cc0f",
+    "witness": "462.json",
+    "witness_sha256": "693364c875584612f0ce64d37ee58653c5726de2744bab4ea0fdfcf4a1f2e263",
+    "sha256": "ed0314d5dcb32d08dda7762bbfe77649411b78b4ee6da134cdffd175ad05b506"
+  },
+  {
+    "id": "AG464",
+    "file": "test_ag_r464_physical_action_expiry_receipts_fx_funding_shift.py",
+    "source_sha256": "16eb2850270112bab5845964df0c0687422381f65fc6e78d55b07d8d0eb4f18a",
+    "witness": "464.json",
+    "witness_sha256": "124359a28c10c42677947fe626a93eab131a2016b9d04833af16abc780a564a7",
+    "sha256": "99977dfa0833c0575d3f35ee2ba6614e5b9d23a61fc7f67885dfd535f8b03e22"
+  },
+  {
+    "id": "AG461",
+    "file": "test_ag_r461_hedge_pool_queue_resync_same_recv_reset_epoch.py",
+    "source_sha256": "f2d888245ad647f621415bc77a1b0b28d9c1e77ca87fed234c9d03d1d6253b49",
+    "witness": "461.json",
+    "witness_sha256": "76deb397e9266979ec142b1f8de89d0f0fa2d2fb4da74787be9d36d8e4c92645",
+    "sha256": "5d90751c520df667f49c5f61209af04bd73990f8f25b714ac5d64c7ab9f82e1a"
+  },
+  {
+    "id": "AG463",
+    "file": "test_ag_r463_hedge_bar1m_risk_touch_expiry_1ns_future_val.py",
+    "source_sha256": "9adff6f99eea2c3dd70153c1d78d66e88af7d19a14bba55b7d29a11d042de68e",
+    "witness": "463.json",
+    "witness_sha256": "c7dfc07e1f14454556a568ca34f0d61016b5ae3a0d84ca6c87987f8f881146bf",
+    "sha256": "2102faa9c0906ef0d493db7e9e4649eb42b8d7de2db70a0fa4f9e7d62e34ae7e"
   }
 ]

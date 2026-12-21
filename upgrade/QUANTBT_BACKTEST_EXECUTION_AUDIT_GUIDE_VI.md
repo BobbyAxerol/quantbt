@@ -10619,3 +10619,27 @@ giá mở. Dù chạm lại, chỉ bán 2, còn 1 base. Cash lần lượt là
 19.906, 19.906 và 19.908. Ở mark 100, NAV bằng cash cộng 100.
 Hai feedback và restore tại C4+19 hoặc C4+20 giữ nguyên trace, receipt
 và tài khoản. Áp dụng cho volume và đường giá đã khai báo.
+
+<a id="ag461-464-installed"></a>
+### AG461–464 · Kiểm lại từng giới hạn của fixture
+
+[Biên nhận hai wheel](ag_cases/verification-461-464.json),
+[queue và touch](ag_cases/reconcile_queue_touch.py),
+[phí và đáo hạn](ag_cases/reconcile_461_465.py).
+Trên e2d27fc tái hiện đủ 101 ID mỗi vai trò, 93 new và 8 regression
+theo AG. So 56 dòng kết quả, 20 phân bổ queue và 14 nhãn touch với
+dự đoán riêng. Phân bổ và nhãn được kiểm qua assertion trong fixture.
+Chúng không thay cho bản xuất ledger đầy đủ.
+
+- AG461 giữ print mới sau reset, bỏ print cũ cùng receipt và loại
+  trade trùng. Khi sửa hoặc hủy, peer nhận 2 ở 28 rồi 1 ở 29.
+  Direct v1 bỏ sót lot cuối trong dự đoán, v2 đã sửa.
+- AG462 giữ phí 3 của fill đầu, tick mới 5 loại giá 101. Tại 8
+  cancel-all đi trước amend. Hai ma trận giá mới và amend chạy
+  riêng. Đã giao lại tổ hợp sửa giá trên phần còn sau partial.
+- AG463 v2 bỏ dịch thời gian hai lần của v1. Giá mark sau touch
+  40, 100 hoặc 160 không đổi fill trước đó. Khi thiếu mark hoặc FX,
+  cover bị hủy. Helper dịch 10 giây. Đã giao lại biên ±1 ns.
+- AG464 hai horizon 29 và 35. Khi nhận đủ expiry và FX, tài khoản
+  ghi 112 × 3 − 1 − 100 × 2 = 135. Funding −18 theo hai lần quy đổi.
+  Đã yêu cầu thay đổi riêng receipt correction, hiện cố định ở 15.

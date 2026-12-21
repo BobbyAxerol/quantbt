@@ -96661,3 +96661,12 @@ inode qua hai lần dọn scratch. Không thay đổi runtime.
 48 ca mới đạt trên mỗi vai trò e2d27fc, cùng ELF, cùng ID. Một
 worker, 128 MiB, dư 5 GiB và 100.000 inode. Xác minh 12 tệp sau
 dọn scratch, tăng 45.056 byte trống và 11 inode. Không đổi engine.
+
+#### AG461–464 · Queue, phí, mark/FX và expiry
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag461-464-installed).
+Q121, OMA, RI nhận 101 ID mỗi vai trò e2d27fc, đối chiếu 90 dòng
+gồm số liệu và nhãn. Còn kiểm sửa giá khi có partial, biên 1 ns và
+correction đổi clock. Hai lượt một worker, 128 MiB mỗi lượt, chừa
+5 GiB và 100.000 inode. Giữ 60 tệp, tổng trống tăng 90.112 byte và
+22 inode sau cleanup. Không đổi runtime hay mở CI.
