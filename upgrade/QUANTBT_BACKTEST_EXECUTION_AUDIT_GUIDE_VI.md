@@ -10678,3 +10678,24 @@ Hai vai trò e2d27fc lặp lại 163 ID của a535935, 144 dòng có kết quả
   quay lại như nhánh đối chứng. Depth 3 hoặc 4 khớp lệnh thay thế.
   Kiểm hai phía, V4/V5 và Python/Rust. Không suy rộng sang mọi
   bracket hay hành vi venue.
+
+<a id="ag465-470-installed"></a>
+### AG465–470 · OCO, placement, sửa lệnh và BAR1M
+
+[Biên nhận](ag_cases/verification-465-470.json) và
+[oracle](ag_cases/reconcile_465_470.py). 238 ID trên mỗi bản cài
+e2d27fc khớp a535935. Đối chiếu 205 dòng từ tham số, bao gồm nhãn
+và chuỗi dự kiến đã được test kiểm. AG465 dùng source direct v3
+được lưu trong manifest e0bfb5e3ce372699, tách lần nộp thứ hai.
+
+| ID | Mỗi vai trò | Điều đã kiểm |
+|---|---:|---|
+| AG465 | 54 | Giữ 3 lot ở TP cũ khi FOK thiếu 1. Lần hai kiểm thêm bar hồi giá. |
+| AG466 | 36 | Entry cải thiện 2 tick, exit đầu theo path. Wick TP trước entry không bán ngược thời gian. |
+| AG467 | 39 | Guard last/index/mark tại ±1 ns. Tách khỏi 8 ca engine so stop mới với stop đang làm việc. |
+| AG468 | 32 | Thời điểm retry và cancel phụ thuộc nơi nhận ACK. FOK tranh 3 lot chạy trên fixture riêng. |
+| AG469 | 57 | 5 ca controller kiểm state khi amend. 48 ca engine kiểm disable và widen quanh ngưỡng trigger, tách khỏi 4 guard và hồi quy. |
+| AG470 | 20 | GTC 4 + 4 trên ba phút. Bốn ca số dư base đầu kỳ bị chặn. Khi đã mua 5 trong phiên, tổng bán là 5 theo cả hai feedback. |
+
+Không suy rộng việc kết hợp chase và FOK trong cùng session, hay
+quyền sửa số lượng trên mọi route từ controller thụ động.

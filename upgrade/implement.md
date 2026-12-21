@@ -96688,3 +96688,11 @@ Chốt thứ tự rebate theo fixture, partial amend, completion khi
 correction tới muộn và hồi giá sau FOK. Không thay runtime. Một
 worker, 128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch tăng
 45.056 byte trống và 11 inode, kiểm lại 50 tệp giữ nguyên.
+
+#### AG465–470 · Nhận đối chứng trên e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag465-470-installed).
+Q121 và OMA đối chiếu 238 ID mỗi wheel, 205 dòng qua oracle.
+Giữ phạm vi controller, guard, engine và lịch sử riêng. Một worker,
+128 MiB, dự phòng 5 GiB và 100.000 inode. Dọn scratch tăng 45.056
+byte trống và 11 inode. Xác minh lại 70 tệp. Không đổi runtime.

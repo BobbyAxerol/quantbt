@@ -3508,5 +3508,53 @@
     "witness": "465.json",
     "witness_sha256": "60aa167261ec638c881ce29ebac251e485cda42ab622daaf6cdba08b72561ff7",
     "sha256": "4ad377d150bbaf9738003972b6fc1b79d19a638b61fe1026023e083d814111c4"
+  },
+  {
+    "id": "AG465",
+    "file": "test_ag_r465_oco_partial_tp_gap_stop_replace_frontier.py",
+    "source_sha256": "07ccc54dd72733838aa354f4be62172e80e15c887990ee7c88359afcab039215",
+    "witness": "465.json",
+    "witness_sha256": "04a1b8ddc48a3cbb234f4e648fbc8c586b45389b56b054cca33aeefd6bd6a9c3",
+    "sha256": "d65f568f809ad0840e689eadd589ae42a6c0969d8ab80adcaaa9bdbc8c93ebbd"
+  },
+  {
+    "id": "AG466",
+    "file": "test_ag_r466_same_bar_bracket_gap_entry_tp_wick_v4_v5.py",
+    "source_sha256": "a4b0a822ee812833c40db35d3273bbc73ca4fe3e07ae05b23dffb52dfcdf1c1c",
+    "witness": "466.json",
+    "witness_sha256": "0bbf63ebbe8e939bdfc6a070ff1dca561b270bc26c2906d00056248484bb4a38",
+    "sha256": "c801c974d98cedc31a18c926bdd80d05b2934097ea4546177ebf56f927b59bf2"
+  },
+  {
+    "id": "AG467",
+    "file": "test_ag_r467_okx_conditional_placement_1ns_source_owner.py",
+    "source_sha256": "98d9d2c0eb0ea2cc4b8f9fba156b889f4cb9c375886e6c749b849896d2cbcbc6",
+    "witness": "467.json",
+    "witness_sha256": "8b463901769a0faa1e499e54dd97af9a9b6beaa056063f8bf41c6cb4c84c1c66",
+    "sha256": "2c412ae6958a7094aa1fb09a5f853103df93affb4c58f79abe1d8eb68989d7a9"
+  },
+  {
+    "id": "AG468",
+    "file": "test_ag_r468_fok_depth_chase_twap_feedback_reserve.py",
+    "source_sha256": "fa95c349d029d90a8043479c3aa0b2225ca5d3896e43c92e31d7c8d087688025",
+    "witness": "468.json",
+    "witness_sha256": "af0d44ca40a6331ffd0449c9fb9af45d9c50dca643b6cdd60b8908feccba1561",
+    "sha256": "d9c4ee64d26e2fe69f728ee6daf0f2ae0fc229b3eb97e8a546a62c89c218d666"
+  },
+  {
+    "id": "AG469",
+    "file": "test_ag_r469_quantity_amend_vs_owned_trigger_boundary.py",
+    "source_sha256": "3d4022e04307add89df0c0600d3a60827a1c2736300ffd406289151f55c221c6",
+    "witness": "469.json",
+    "witness_sha256": "c09c427742cfececae3001752ead17cb693c4c5695f6cb3e31b736733bae86b9",
+    "sha256": "8051d20b320d2353518de5e3f077a53e750c6572a5aeb081ad0f85735b91c409"
+  },
+  {
+    "id": "AG470",
+    "file": "test_ag_r470_oma_bar1m_three_minute_multi_close_carry.py",
+    "source_sha256": "d188b68828986d06e3c8e388818fca96d339f84503707c4248a31cbda3572654",
+    "witness": "470.json",
+    "witness_sha256": "2feef278f875ce10eadaa98b818da5a5ef18b0a687d55e242ab81d95988681eb",
+    "sha256": "beb52bca79fa4fec0bd56c2734f1f0d5f631956aa9af02c632fde7d86dce7304"
   }
 ]
