@@ -9329,3 +9329,27 @@ OCO. Dùng direct-v2 và rebuilt-v1 đã sửa. AG357 dùng v2 ở cả hai vai 
 mỗi bản cài. Còn 29 ID được kiểm theo assertion và biên nhận gốc.
 Không suy rộng sang kết hợp gross với phí khác nhau khi vai trò lệnh
 chưa xác định. AG360 giữ phép thử từ chối trường hợp này.
+
+<a id="ag361-monitor"></a>
+
+#### Theo dõi AG361–375 tại workspace
+
+[watch_handoffs.py](ag_cases/watch_handoffs.py) đọc kết quả tại
+ag-audit-79-85. Chạy với Python 3.12 và `-IB` để xem một lần.
+Thêm `--watch` để cập nhật tệp CODEX_STATUS_AG361_375.json trong
+ag-coordination-79-85 mỗi phút. Một khóa chặn hai lượt theo dõi.
+Tự kết thúc khi đủ 15 bộ hồ sơ sơ bộ hoặc sau sáu giờ.
+Nếu trạng thái RUNNING nhưng UTC cũ hơn ba phút, kiểm phiên trước
+khi dùng. Không lấy PID trong sandbox để tác động đến tiến trình.
+
+Chỉ đọc lần nộp mới nhất của từng vòng. UNSEALED chưa có manifest,
+REVIEW cần kiểm lỗi và PRELIMINARY đã qua check_ready trên hai vai trò.
+Trạng thái này không thay thế so khớp trên ứng viên Codex, kiểm tính
+mới hoặc nghiệm thu. CHANNEL vẫn là sổ giao việc. Bộ theo dõi không
+khởi động lại AG hay điều khiển tiến trình khác.
+
+Mức còn lại dưới 27 GiB là ước lượng tại lúc đọc, tính bằng ngân
+sách trừ RAM đã dùng theo MemAvailable và phần có thể tăng đến
+memory.max của từng lane đang hoạt động. Khi không đọc được hạn mức,
+để trống ước lượng. Chỉ primus-build quyết định cấp slot. Không
+thay cấu hình máy, ưu tiên, hạn mức hoặc hàng đợi đang có.

@@ -95929,3 +95929,17 @@ Tại .maturin/codex-ag356-360, kiểm kê 1.019.904 byte trong giới hạn
 tổng 27 GiB chỉ cho lượt mới, phải giữ nguyên mọi tiến trình đang chạy.
 AG báo chưa có quyền quản trị host. Không thay cấu hình hay can thiệp
 job hiện tại. Chưa chạy CI hoặc phát hành.
+
+#### AG361–375 · Theo dõi cục bộ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-monitor)
+và [bộ đọc](ag_cases/watch_handoffs.py). AG đã nhận yêu cầu bảo toàn
+tiến trình. Lịch trước ở môi trường thiếu workspace vẫn tạm dừng.
+Kiểm ba hồ sơ AG356, 360 và 362, thiếu hồ sơ, thiếu manifest, hồ sơ
+lỗi, khóa trùng và hai điều kiện thoát. Trong .maturin/ag-monitor-361-375
+ngân sách 8 MiB, dư 5 GiB và 100.000 inode, giữ log kiểm, không có
+scratch cần dọn. Kiểm hash không đổi, chênh đĩa và inode lúc dọn đều 0.
+Không có thay đổi hợp đồng Q121, RI, OMA, MAC hoặc nhánh khác.
+AG361–375 còn mở. AG369 tách ID trùng fixture fractional touch, AG375
+tách target 0, đã đủ lot và còn dư, chưa dùng controller để kết luận
+về execution. Không mở CI hoặc phát hành.
