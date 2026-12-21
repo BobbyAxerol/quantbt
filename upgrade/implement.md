@@ -96670,3 +96670,12 @@ gồm số liệu và nhãn. Còn kiểm sửa giá khi có partial, biên 1 ns 
 correction đổi clock. Hai lượt một worker, 128 MiB mỗi lượt, chừa
 5 GiB và 100.000 inode. Giữ 60 tệp, tổng trống tăng 90.112 byte và
 22 inode sau cleanup. Không đổi runtime hay mở CI.
+
+#### AG476–485 · Giao hai lô tiếp theo
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-485)
+và [phiếu](QUANTBT_AG_ROLLING_R476_R485_VI.md). Từ 2550552,
+Q121 và OMA kiểm FOK, trailing, reserve, queue và funding khi
+thiếu depth. MAC và RI đối chiếu quyền và đáo hạn theo owner. AG
+một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode, nộp
+từng ID cùng cleanup. Chờ kiểm chứng độc lập. CI vẫn dừng.

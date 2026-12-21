@@ -10643,3 +10643,11 @@ Chúng không thay cho bản xuất ledger đầy đủ.
 - AG464 hai horizon 29 và 35. Khi nhận đủ expiry và FX, tài khoản
   ghi 112 × 3 − 1 − 100 × 2 = 135. Funding −18 theo hai lần quy đổi.
   Đã yêu cầu thay đổi riêng receipt correction, hiện cố định ở 15.
+
+<a id="ag476-485"></a>
+### AG476–485 · Quyền dùng vốn và thanh khoản tại biên
+
+[Phiếu](QUANTBT_AG_ROLLING_R476_R485_VI.md) nối sau AG475. AG
+kiểm từng ID trên a535935. Codex kiểm lại trên hai bản cài, ghim
+hash từng lần nộp, đối chiếu report với phép tính từ đầu vào và
+giữ các lần thất bại. Tách phần bằng chứng lịch sử với bản sửa.
