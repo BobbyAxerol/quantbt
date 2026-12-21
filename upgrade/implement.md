@@ -96559,3 +96559,24 @@ origin và ELF. AG444 qua session Rust, không suy ra từ bộ đếm
 public. Hai lượt Codex ở .maturin/codex-ag441-443 và codex-ag444-445
 mỗi lượt 128 MiB, một worker, dư 5 GiB và 100.000 inode, chỉ dọn
 scratch khi đã xác minh. Không thay đổi hợp đồng của RI hoặc MAC.
+
+#### S4 · Nhận việc nhỏ khi một cgroup bị giới hạn cục bộ
+
+[Guide S4](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s4).
+Bobby sở hữu cấu hình, Codex kiểm và áp dụng riêng helper, AG dùng
+launcher hiện có. Kiểm tại nền 37b57bb và b519fce, không đổi Q121,
+OMA, RI, NEXT-07, MAC hay các job đã đặt. Ngân sách local 64 MiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ dọn tmp sau unit test, giữ
+hash, bản gốc, log và kết quả. Exit cần kiểm chặn, nhận, FIFO,
+giới hạn, PID và cleanup. CI và phát hành vẫn dừng.
+
+S4 đạt trên máy Bobby lúc 11:31 UTC ngày 21/12/2026.
+[Biên nhận](ag_cases/primus_s4/receipt.json). 11 ca hồi quy và
+14 ca mới đạt. Kiểm lại 14 ca trên helper đã cài. Giữ start tick
+của 8 PID. Probe và quick nhận lần lượt PID 286746 và 284097,
+quan sát 14 mẫu có đủ bốn slot đang chạy. Không thay launcher,
+unit, khóa, thứ tự hàng chờ hay giới hạn của job. Main và check
+vẫn phải chờ slot riêng. Không suy ra throughput hay an toàn cho
+tải khác. Kiểm 24 tệp sau khi dọn tmp, giữ 176.128 byte trước
+receipt. Toàn host giảm 18.075.648 byte trống và 290 inode trong
+khoảng có nhiều job đồng thời. CI và phát hành vẫn dừng.

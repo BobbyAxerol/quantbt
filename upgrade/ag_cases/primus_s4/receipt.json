@@ -1,0 +1,75 @@
+{
+  "status": "PASS_SCOPED",
+  "scope": "Bobby S4 admission only, previously queued jobs, no release",
+  "sha256_before": {
+    "primus-build": "6bfe475081f59c61f0a6835955e2aad6797a1dc3b1f2ccdda5ead5b1f623905c",
+    "attach.py": "d55949941f6ec4bd730f3869eafd624164ab14a4910fe1c30e15d842db0d5a95",
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "f0e5f78acef9d037831f76b5db33c225fec3a37c55c55ea0d9ab766b7237d0c0",
+    "primus-quick.slice": "c1317d392b25e33e16b501dfd590d4a0605a1c692c5f94c0cb19ae9a46d2b0ea"
+  },
+  "sha256_after": {
+    "primus-build": "6bfe475081f59c61f0a6835955e2aad6797a1dc3b1f2ccdda5ead5b1f623905c",
+    "attach.py": "3390032e8e742be65c30196f47c3b674f069a7d39ab3d559bd34749c0178d57e",
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "f0e5f78acef9d037831f76b5db33c225fec3a37c55c55ea0d9ab766b7237d0c0",
+    "primus-quick.slice": "c1317d392b25e33e16b501dfd590d4a0605a1c692c5f94c0cb19ae9a46d2b0ea"
+  },
+  "unit_tests": {
+    "regression": 11,
+    "new": 14
+  },
+  "unchanged_start_ticks": 8,
+  "admissions": {
+    "probe": {
+      "pid": 286746,
+      "start_tick": 121803424,
+      "observed_s_after_pre_deploy_snapshot": 1.306
+    },
+    "quick": {
+      "pid": 284097,
+      "start_tick": 121787844,
+      "observed_s_after_pre_deploy_snapshot": 2.435
+    }
+  },
+  "simultaneous_four_lane_samples": 14,
+  "observed_utc": "2026-12-21T11:31:09Z",
+  "support_sha256": {
+    "s123.log": "b42b874aacbd84175b71abb3562d7424dc77dbcbead6a4f790d05c095ae64573",
+    "s4.log": "636c090756f0770f13e9799efc92949142b42f0f0c5d33a23b46da1cfdcadf09",
+    "sample-before.jsonl": "41304676ccb50a3b5682a2a073802b1a59135f342596cde8cff34dd941e9e5c0",
+    "pressure.patch": "f5d9dcf8c3ee9ee5d86ea3fbd590fd2b1f0e0375527f82426fa5d9a5470d0b74",
+    "live.jsonl": "855a34401ced729053a11b408421b03cabe60b0bb7943f9d848b3b225a1b0041",
+    "transition.log": "95902d1d39349eb5e07ee8e4626e76c442fc061b2ee64a555b048e89fcaaebe2",
+    "test_s4.py": "41de146ef94abfe271d1e61839a1b68596dd5e78c4902ff6265924f508140505",
+    "test_s123.py": "258ec78a52d71cf29ebec0e01b89de65c124e898df8f9d7dd7b80accd3436e6d"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "removed": [
+      "tmp (empty)"
+    ],
+    "retained": 24,
+    "manifest": "ab29ad6ff9c943dcf21af01ae51d5038f44ba3ed3178158b56ae58a7df42832b",
+    "allocated_before_receipt": 176128,
+    "free_bytes_delta": -18075648,
+    "free_inodes_delta": -290,
+    "before": [
+      528292585472,
+      80866840
+    ],
+    "after": [
+      528274509824,
+      80866550
+    ]
+  },
+  "versioned_files": {
+    "pressure.patch": "2333e2d16bea5f98d4946b199b24f671d9fb152b4b08de020ae898e2829de087",
+    "review_policy.py": "3ef3e27842c3738e10f04d7ad01e2055b9d646c3047151dff6b90a0cf24e0c55",
+    "sample-before.jsonl": "41304676ccb50a3b5682a2a073802b1a59135f342596cde8cff34dd941e9e5c0"
+  },
+  "installed_policy_tests": 14,
+  "installed_policy_log_sha256": "02dce016102de07c958855f25e7bdfdbc464ce417552998d8803d353997254e7"
+}

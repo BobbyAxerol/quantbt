@@ -10433,3 +10433,36 @@ không đếm như chuỗi tiền đã tái lập.
   tăng 2. Kiểm callback trước receipt, từng fill và cả batch.
   Các phép dịch ±1 ns này không chứng minh thứ tự giữa retry và
   lệnh sau trong mọi agenda.
+
+<a id="primus-s4"></a>
+### S4 · Phân biệt áp lực RAM của slot với thu hồi trang toàn máy
+
+Bobby duyệt tiếp [S1–S3](#primus-s123). Chỉ mở thêm đường nhận
+quick và probe khi PSI full 10 giây từ 10% và có bằng chứng
+memory.high cục bộ. Cần kiểm bộ đếm toàn máy, ngân sách 27 GiB,
+OOM, PID, FIFO và lần nhận slot thật. Giữ launcher, giới hạn từng
+slot, tiến trình đang chạy và hàng chờ. Bằng chứng và hướng dẫn
+host lưu tại upgrade/local/primus-build-s4.
+
+**Đã áp dụng S4 trên máy Bobby ngày 21/12/2026.**
+[Biên nhận](ag_cases/primus_s4/receipt.json)
+· [Thay đổi helper](ag_cases/primus_s4/pressure.patch)
+· [Kiểm policy](ag_cases/primus_s4/review_policy.py).
+Phần dưới thay quy tắc chờ tuyệt đối của S1–S3 khi PSI full 10 giây
+từ 10%. Cách gọi giữ nguyên. Chỉ launcher đã cài được cấp slot.
+
+- Chỉ xét quick và probe. Phải còn ít nhất 2 GiB dưới dự toán trần
+  sau khi tính cả việc mới, ở cả hai lần đo trước và sau 500 ms.
+- Giữ tập slice có việc ổn định. Không nhận khi có tín hiệu OOM,
+  thu hồi trang toàn máy qua direct reclaim hay kswapd, direct
+  throttle, allocstall, tăng lần chạm trần cứng hoặc thiếu mẫu.
+- Cùng một slice phải tăng bộ đếm memory.high và có thời gian
+  full tăng ít nhất 50 ms, đồng thời ít nhất bằng mức tăng full
+  của host. Không cộng chồng hai slot. Đây là kiểm theo mẫu ngắn,
+  không bảo đảm tải ngoài sẽ giữ nguyên hoặc loại trừ mọi áp lực.
+- Chạy lại 14 ca bằng Python hệ thống với -IB và review_policy.py
+  trên đúng SHA256 của helper. pressure.patch được đối chiếu trên
+  bản sao S1–S3, không áp trực tiếp cho tệp hệ thống. Bản gốc do
+  quản trị giữ tại /var/backups/primus-build-before-s4-20261221.
+  Khi đã duyệt hoàn tác, kiểm hash hai bản, thay nguyên tử riêng
+  helper root 0644 dưới khóa cấp phát, rồi kiểm PID và hash.
