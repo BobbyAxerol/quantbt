@@ -10383,3 +10383,23 @@ tách lỗi mất mốc giá của AG438 khỏi sai khác mới. OMA kiểm canc
 REPLACE cạnh tranh depth, Q121 đối chiếu correction theo lượng
 đã chốt, MAC kiểm funding và reserve trên hai market. Cần niêm
 phong từng lượt, đối chứng lỗi và kiểm độc lập trước nghiệm thu.
+
+<a id="ag438-clock"></a>
+### AG438 · Lịch của portfolio khi thiếu dòng
+
+[Ca hai mã](../tests/q12116/test_portfolio_missing_clock.py)
+· [Ca ba mã](../tests/q12116/test_portfolio_sparse_union.py)
+· [Bằng chứng source](ag_cases/verification-calendar-438-source.json)
+· [Cách chuyển đổi](../docs/portfolio_engine_v3.md#close-targets-on-different-calendars).
+
+A thiếu t2. B có thể thoát tại 100 ở t2 trước khi giá về 60.
+Trên e2d27fc, 12/72 ca mỗi bản cài mất cơ hội thoát và NAV giảm
+từ 1.000 về 960. Lịch suy ra của native_portfolio nay hợp các
+mốc close có nhãn của các mã đã chọn. B thoát tại t2, A giữ
+vị thế tới t3. Turnover lần lượt 0, 200, 100, 100. Khi người dùng
+loại t2 bằng lịch tường minh, turnover là 0, 200, 160 và NAV 960.
+
+Kiểm source 182/182 gồm 72 ca trên, 24 ca ba mã với sáu hoán vị
+và 86 ca P07. Không suy diễn cho WFO, lịch ngoài danh sách được
+chọn hoặc backend khác. Cổng installed cần cả hai vai trò, cùng
+ELF và từng byte package khớp source trên patch đã ghim.

@@ -4933,6 +4933,7 @@ class QuantBTEndpoint:
             datetime_index=datetime_index,
             symbols=symbol_list,
             preserve_observations=True,
+            portfolio_union=backend == "native_portfolio" and self.config.mode.lower().strip() == "portfolio",
         )
         if backend == "nautilus":
             from .core.nautilus_liquidity import is_native_candle_profile
@@ -5813,6 +5814,7 @@ class QuantBTPreparedContext:
                 datetime_index=datetime_index,
                 symbols=symbol_list,
                 preserve_observations=True,
+                portfolio_union=True,
             )
             fee_oneway = config.canonical_one_way_fee_rate
             backend = NativePortfolioBackend(
@@ -6933,7 +6935,8 @@ def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     return found
 
 
-def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *, preserve_observations=False):
+def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *,
+                           preserve_observations=False, portfolio_union=False):
     if closes is None:
         if not isinstance(data, dict):
             raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
@@ -6943,6 +6946,16 @@ def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *
         lows = {s: frame.get("low", frame["close"]) for s, frame in frames.items()}
     symbol_list = list(symbols or closes)
     idx = _ensure_utc_index(datetime_index if datetime_index is not None else closes[symbol_list[0]].index)
+    if portfolio_union and datetime_index is None and len(symbol_list) > 1:
+        # Valuation and tradability are aligned separately. A missing row
+        # must not remove another market's execution opportunity.
+        for symbol in symbol_list[1:]:
+            if not isinstance(closes[symbol], pd.Series):
+                continue
+            clock = _ensure_utc_index(closes[symbol].index)
+            if not idx.equals(clock):
+                idx = idx.union(clock)
+        idx = validate_datetime(idx)
 
     def market_map(source):
         if preserve_observations:

@@ -26,6 +26,28 @@ uses 0 and explicit `None` uses 0.0001 per UTC 8-hour event. A supplied
 scalar or per-symbol rate overrides the default. Disable funding explicitly
 when the profile has no funding.
 
+### Close targets on different calendars
+
+For the standalone `QuantBTEndpoint.portfolio(backend="native_portfolio")`
+close-target route, supply `datetime_index` to set the execution clock
+explicitly. Without it, direct and prepared runs use the sorted union
+of the selected symbols' timestamped closes. Use labeled series or
+frames for asynchronous inputs. The order of symbols does not choose
+the clock. A target timestamp alone cannot create an execution bar.
+
+For example, A has no row at 12:00 and B has a close of 100. If A
+needs no trade, B can exit at 100 at 12:00. If the same rebalance
+requires a trade in A, the joint update still needs an executable
+price for A. See the [two-market test](../tests/q12116/test_portfolio_missing_clock.py)
+and [staggered calendar test](../tests/q12116/test_portfolio_sparse_union.py).
+
+**Migration.** Earlier runs could inherit only the first symbol's
+calendar. To reproduce that clock, pass that symbol's index as
+`datetime_index` to `backtest` or `prepare_service_context`. Recreate
+prepared contexts when the calendar changes. This rule is local to
+close targets. Conditional execution, WFO and explicit calendar
+contracts keep their own clock rules.
+
 The portfolio calendar can include bars without a quote for a symbol.
 Carried prices remain available to value positions. With the default
 zero-staleness policy, an order needs an observed close for its symbol.

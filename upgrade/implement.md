@@ -96531,3 +96531,20 @@ Dọn scratch, giữ 130 tệp, tăng 1.847.296 byte và 49 inode trống.
 Tiếp nối AG450 theo phạm vi rolling, không thay đổi ABI, CI hay
 phát hành. Mỗi lượt một worker, 1 GiB, dư 5 GiB và 100.000 inode.
 Giữ nguyên job khác. Đang chờ bằng chứng và cleanup của AG.
+
+#### AG438 · Sửa lịch suy ra của native_portfolio
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag438-clock)
+· [Biên nhận](ag_cases/verification-calendar-438-source.json).
+MAC sở hữu lịch direct và prepared. Đã đối chiếu các nhánh tại
+b519fce. Giữ nguyên các caller khác của hàm chuẩn hóa Q121, ABI,
+WFO, kế toán, OMA và RI. Giữ HEAD causal cho job đã xếp hàng và
+ghi commit local trên fix/causal-portfolio-clock-438 cùng nền.
+12/72 lỗi mỗi bản cài e2d27fc, sau sửa 182/182 trên source. Để
+tái lập kết quả cũ, truyền lịch tường minh. Còn kiểm hai wheel.
+
+Mỗi lượt một worker, dư 5 GiB và 100.000 inode. Hai lượt trước và
+source dùng ngân sách 128 MiB mỗi lượt. Sau dọn scratch, dung lượng
+trống lần lượt tăng 1.298.432 và 1.605.632 byte, inode tăng 45 và
+34. Lượt installed 512 MiB ở .maturin/codex-calendar-438-after
+chỉ dọn thư mục trong inventory khi đã kiểm. CI vẫn dừng.
