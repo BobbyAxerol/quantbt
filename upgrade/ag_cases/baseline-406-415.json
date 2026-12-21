@@ -1,0 +1,238 @@
+{
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "reader_sha256": "c89e26a27393b7c1820bce72dc8e76bf6ab90104cab5c0db2e297b155894b3d9",
+  "rounds": {
+    "406": {
+      "calls": {
+        "backtest": 10,
+        "event_driven": 10,
+        "simulate": 10
+      },
+      "count": 13,
+      "entries": 30,
+      "kinds": {
+        "new": 11,
+        "regression": 2
+      },
+      "manifest": "a1e5e0a79b1f07e0cda912262975a0613673ad566023cdfa2af7402bd9e7b504",
+      "observations_per_role_sha256": "05a6870294a3799866b11d46cdf23304733739e1113557ab3a5234f986c75086",
+      "round": "AG406",
+      "source": "test_ag_r406_bar1m_coherent_cross_mark_guards.py",
+      "source_sha256": "658e13bab25b2bfe187ed790b26775fa5cdca942292287e0d843b96acc3059d2",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag406-a535-direct-v2",
+        "ag406-a535-rebuilt-v2"
+      ]
+    },
+    "407": {
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 22,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "4ee00941588d78ecfc6e90066c1d1aa14c8440f7fb9a562b097d89022aad5e83",
+      "observations_per_role_sha256": "69281890ee7c98dfb0a3a45d26abee7f7bb1481aaff0508237ff491fc2903968",
+      "round": "AG407",
+      "source": "test_ag_r407_hedge_pool_manual_edit_owner.py",
+      "source_sha256": "90d4a1809b0c21dd522a3e1ce9bf861530d522c8ad8f220421b449adb10d7674",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag407-a535-direct-v1",
+        "ag407-a535-rebuilt-v1"
+      ]
+    },
+    "408": {
+      "calls": {},
+      "count": 7,
+      "entries": 16,
+      "kinds": {
+        "new": 6,
+        "regression": 1
+      },
+      "manifest": "8723fba8207ddb36b2530007d49e1a3ffb58783acc8c840811b80ada68fe8bcb",
+      "observations_per_role_sha256": "f0666c29821226fa20dd37417454a19470eed2b1089fafdfdcf65bde0ec368bd",
+      "round": "AG408",
+      "source": "test_ag_r408_paid_expiry_second_owner_detach.py",
+      "source_sha256": "318eb1ee60ee2a57e4c9b5dc18f8200a711dabfb79b278f2de6064b5217de1d8",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag408-a535-direct-v1",
+        "ag408-a535-rebuilt-v1"
+      ]
+    },
+    "409": {
+      "calls": {
+        "backtest": 2,
+        "fill_replay": 2,
+        "simulate": 2
+      },
+      "count": 8,
+      "entries": 32,
+      "kinds": {
+        "new": 6,
+        "regression": 2
+      },
+      "manifest": "d348351b602aff94ff2877f4474202453e0cb512be6e09cd7d1075861242a1c0",
+      "observations_per_role_sha256": "dc38289f5d6bed0fe5c97b77c5d4068a6992f25e9ece0e3c7bcc760e54da0e3b",
+      "round": "AG409",
+      "source": "test_ag_r409_hedge_position_observers_equal_net.py",
+      "source_sha256": "94c533d2c7b73a09974eeb2a8da421dd75124cc4612aa793ab72d3233314e614",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag409-a535-direct-v2",
+        "ag409-a535-rebuilt-v2"
+      ]
+    },
+    "410": {
+      "calls": {
+        "backtest": 30,
+        "event_driven": 30,
+        "simulate": 30
+      },
+      "count": 30,
+      "entries": 16,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "f81b57141c819c153af6c6ffdc4d89776c18b838343f3ca2b06b0386b96ccd3e",
+      "observations_per_role_sha256": "e58bf83ac01256b97759c2484ba9f6a1f466bd8a6d0536b3de49658b5467bd8f",
+      "reconstructed_per_role": 24,
+      "round": "AG410",
+      "source": "test_ag_r410_bar1m_rational_amend_slope.py",
+      "source_sha256": "0174183dc993c67b6bde35700648ab611ab6b77dcfcdf34ff1fbaa5c641d4f59",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag410-a535-direct-v1",
+        "ag410-a535-rebuilt-v1"
+      ]
+    },
+    "411": {
+      "calls": {
+        "backtest": 56,
+        "event_driven": 56,
+        "event_driven_chronological": 56,
+        "simulate": 56
+      },
+      "count": 56,
+      "entries": 32,
+      "kinds": {
+        "new": 52,
+        "regression": 4
+      },
+      "manifest": "f322f9f994269c6550d764347439bd23a8f562e5a09b1f68becbc72130411343",
+      "observations_per_role_sha256": "31a234370f082dd4668a4721483148f23632e120676a54a326e5e8ffb6ed96fd",
+      "round": "AG411",
+      "source": "test_ag_r411_limit_bracket_open_98_99_100_range.py",
+      "source_sha256": "5e05ef44b678f0e450356563612368887cf004d26200bf2d0092fada2624e9b1",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag411-a535-direct-v2",
+        "ag411-a535-rebuilt-v2"
+      ]
+    },
+    "412": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "event_driven_chronological": 38,
+        "simulate": 38
+      },
+      "count": 38,
+      "entries": 16,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "2b426cff2eb31a2a0ca6ef3f363b3d13333fe333e8d2c224f39ad6fa73d91956",
+      "observations_per_role_sha256": "aa034d1df8c3625e7255cafbfbc7fb2a07d9172b9c8dffb6689f6a35ecd97bd1",
+      "round": "AG412",
+      "source": "test_ag_r412_oco_no_replace_control_after_tp_partial.py",
+      "source_sha256": "c05d5ce20b7ba42dd2ee615f9b363f70b30dc9fba7c1c83fd4b0cb97b1673f43",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag412-a535-direct-v1",
+        "ag412-a535-rebuilt-v1"
+      ]
+    },
+    "413": {
+      "calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 16,
+      "entries": 16,
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "6dbc23fa5be1b5b6cbeb1c8f7232876ab3059ab4509176caf3ac126c42ac90c4",
+      "observations_per_role_sha256": "f39fe99aa87d880ada5e1c699cf1fa5f9378f43375e5bdb9e9b0cad76b920886",
+      "reconstructed_per_role": 12,
+      "round": "AG413",
+      "source": "test_ag_r413_bar1m_subnanosecond_same_floor_cancel.py",
+      "source_sha256": "bcd30940882f2978f0f67e9fdd9ff7e8df0d689c4105cdde59c3aec6188247bb",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag413-a535-direct-v1",
+        "ag413-a535-rebuilt-v1"
+      ]
+    },
+    "414": {
+      "calls": {
+        "backtest": 15,
+        "event_driven": 15,
+        "simulate": 15
+      },
+      "count": 16,
+      "entries": 16,
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "10c4435580579a7d08e39966e68f91e5ab256db070155b42ef2010c7ad701e36",
+      "observations_per_role_sha256": "0b5f4b086576bb6bea4133c6e6125090805de32c8365b02d63a05e9c56712a01",
+      "round": "AG414",
+      "source": "test_ag_r414_hedge_bar1m_short_stop_1tick_threshold.py",
+      "source_sha256": "647bd58de572a4ff75fb7412c58180f8dc9eb929160292da77cb0c968f83b8fb",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag414-a535-direct-v1",
+        "ag414-a535-rebuilt-v1"
+      ]
+    },
+    "415": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "simulate": 38
+      },
+      "count": 38,
+      "entries": 16,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "f8c5c498a13bb37649cabdacd157074d06ce965e9aa029ae73d2faf038335327",
+      "observations_per_role_sha256": "eb5cd8afba72a70a4368fa1a753924bf9c817371a0dfff4d7a39002c466cb80a",
+      "reconstructed_per_role": 32,
+      "round": "AG415",
+      "source": "test_ag_r415_reduce_only_ind_shift_133_restore.py",
+      "source_sha256": "f12521439d41dfffb52b5596578d993d3a86d4edec2b7e9ed3cb1f344e069eff",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag415-a535-direct-v1",
+        "ag415-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

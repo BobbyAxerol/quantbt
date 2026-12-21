@@ -10106,3 +10106,41 @@ TP/SL cố định trên ba độ phân giải. Cần thêm trailing tại ranh 
 phút, tách giá trigger khỏi giá khớp sau đó. Đã giao kiểm lại qua
 CHANNEL. AG xác nhận thực hiện sau gói đến 430. Không dùng kết quả
 này để xác nhận parity venue hoặc kết luận mọi đường giá đều đúng.
+
+<a id="ag406-intake"></a>
+### AG406–415 · Tiếp nhận nền AG và kiểm độc lập ba chuỗi
+
+[Phiếu 406–410](QUANTBT_AG_ROLLING_R406_R410_VI.md) · [Phiếu 411–415](QUANTBT_AG_ROLLING_R411_R415_VI.md)
+· [Kết quả nền](ag_cases/baseline-406-415.json) · [Oracle](ag_cases/reconcile_410_413_415.py).
+
+Đọc manifest, JUnit, import, trace và workload niêm phong của AG trên
+a535935 qua check_ready. Mỗi vai trò có 80 + 164 ID, trong đó AG gắn
+215 nhãn mới và 29 hồi quy. Hash workload khớp giữa hai vai trò của
+mỗi vòng. AG408 dùng session trực tiếp, không có bộ đếm endpoint.
+AG415 có 16 tổ hợp lệnh và hai mốc restore, thành 32 ID H1. Chưa
+chuyển kết quả nền sang e2d27fc.
+
+- AG410, 24 ID. Tính thời điểm chạm bằng tỷ số trên đoạn tăng,
+  bắt đầu từ 100 hoặc 90 tùy đường giá. Amend ở floor thắng trên
+  cả hai độ dốc có thời điểm chạm không nguyên. Ở ceil hoặc sau đó
+  một ns, giữ fill revision 1. Kiểm lượng, seal và tiền sau receipt.
+- AG413, 12 ID. Hai thời điểm 100.000 và 20.000.000.000/199.999 ns
+  có cùng phần nguyên. Cancel ở 100.000 cho fill 101 ở trường hợp
+  đầu và hủy ở trường hợp sau. Dựng lại từng callback, đồng thời
+  kiểm ID report và cash ở seal +19 và +20 ns. Đây là dải giá mở
+  rộng của instrument tổng hợp, có guard cho dải mặc định.
+- AG415, 32 ID. Với bốn lot bên trong limit và ba lot bên ngoài,
+  FOK năm lot đi trước không chiếm depth. Reduce-only nhận bốn lot.
+  IOC đi trước hoặc FOK bốn lot đi trước nhận bốn lot thay cho
+  reduce-only. Lệnh cuối nhận ba lot còn lại. Lãi thực hiện 1, phí
+  3, cash 19.998, NAV 19.995 ở cả hai phía và hai mốc restore.
+
+Trên bản sao trong RAM, tráo revision hoặc bỏ phí đồng thời trong
+got và exp, hoặc công bố fill và cash sớm một ns. Gọi lại bộ kiểm
+cho từng biến đổi. Phát hiện 68/68 mỗi vai trò. Không sửa trace gốc.
+
+**RETEST đã ACK.** AG406 cần manifest khớp với hạn mark mới hoặc
+xác định tầng chặn. AG407 còn phép so hai fill cùng tổng notional
+với một fill sát ngưỡng phí. AG409 cần hai lịch sử thật cùng NET
+nhưng khác gross rồi giảm một phía. Thay dict chỉ kiểm được bộ đọc.
+Cần chạy lại trên ứng viên và kiểm các hàng còn lại trước nghiệm thu.

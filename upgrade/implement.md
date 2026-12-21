@@ -96386,3 +96386,17 @@ codex-initial-margin-401 và codex-third-wallet-404. Giữ 5 GiB và
 100.000 inode, xóa ba scratch riêng, giữ 87 tệp, tăng 135.168 byte
 và 33 inode trống. Tiếp nhận AG406–415 riêng, đợi RETEST trên các
 tổ hợp đã nêu. CI và release tiếp tục dừng.
+
+#### AG406–415 · Tiếp nhận a535935, chờ đối chiếu ứng viên
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-intake)
+· [Biên nhận](ag_cases/baseline-406-415.json). Kiểm hồ sơ 244 ID mỗi
+vai trò, dựng độc lập 68 hàng mỗi bản, phát hiện 136 thay đổi cố ý
+trên hai bản. OMA kiểm clock, Q121 kiểm depth và phí, RI kiểm receipt.
+AG đã ACK RETEST 406, 407, 409. Giữ nguyên scope và nguồn đang chờ.
+Đọc log có sẵn trong RAM, không build, không tạo scratch hoặc xóa
+tệp. Theo ngân sách và dự phòng của phiếu. Lần xác minh cuối giảm
+4.096 byte trống trên volume dùng chung, inode không đổi. Giữ log gốc,
+chưa chạy lại các ID này trên e2d27fc. CI và release tiếp tục dừng.
+Bước kiểm toàn bộ 355 nguồn AG đã lưu của mốc 405 đạt sau 485 giây
+chờ slot quick, giữ nguyên tiến trình khác.
