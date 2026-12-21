@@ -96599,3 +96599,12 @@ Không thay runtime, ABI, CI hay trạng thái phát hành.
 fixture đã chỉnh và lưu lần lỗi. Đối chiếu riêng 54 chuỗi vốn
 mỗi vai trò. Q121/OMA còn kiểm chéo trên ứng viên, AG451–455
 đã bắt đầu. Không thay engine hoặc trạng thái CI.
+
+#### AG456–465 · Giao hai lô kiểm sau AG455
+
+[Phiếu](QUANTBT_AG_ROLLING_R456_R465_VI.md)
+· [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag456-465).
+Đã đối chiếu các nhánh tại 6934498 và b519fce. Q121, OMA và RI
+giữ owner theo guide. Một worker, tối đa 1 GiB mỗi vòng, giữ
+5 GiB và 100.000 inode. Kiểm và lưu từng vai trò, biên bản dọn
+scratch và đối chứng âm. Đang chờ AG. Chưa mở CI hay phát hành.

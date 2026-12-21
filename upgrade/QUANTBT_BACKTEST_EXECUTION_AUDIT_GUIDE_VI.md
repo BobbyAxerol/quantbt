@@ -10502,3 +10502,12 @@ cùng nhau, giữ hai ca thiếu đồng bộ là đối chứng âm. Đã tính
 còn 200, 201 hoặc 202. Lệnh thứ hai cần 200 IM và 1 phí. Chỉ hai
 mức cuối cho phép khớp, kể cả khi client chưa thấy bill đến t22.
 Không suy ra kết quả cho ứng viên mới từ cặp a535935.
+
+<a id="ag456-465"></a>
+### AG456–465 · Hai lô kiểm liên tiếp
+
+[Phiếu](QUANTBT_AG_ROLLING_R456_R465_VI.md). Q121 giữ matcher và
+ledger, OMA giữ BAR1M, margin và lifecycle, RI đọc outcome theo
+receipt. Kiểm từng lần tiêu thụ depth, phí, reserve và tồn kho
+khi cắt giữa hai sự kiện. Xác minh riêng bằng chứng trên baseline
+AG và replay của Codex. Giữ nguyên giới hạn triển khai S4.
