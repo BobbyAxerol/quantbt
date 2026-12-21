@@ -96189,3 +96189,13 @@ Codex chạy riêng 106 ID AG376, 377, 379 trên hai bản e2d27fc nếu slot
 main được cấp. Dự toán 512 MiB trong .maturin/codex-ag376-gap, cùng
 dự phòng. Giữ log và bản ghim, chỉ dọn scratch sau kiểm tra. Không xếp
 lại các job đã chờ. CI và phát hành vẫn dừng.
+
+#### AG378 và AG380 · Đã phân loại lỗi của attempt-001
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-380-diagnostic).
+18 lỗi dựng fixture spot và 16 kỳ vọng NAV sai mỗi bản, không nâng trạng
+thái lượt gốc. Đối chiếu 32 hàng H1 AG380, bắt sai dấu funding. Giữ riêng
+nghiệm thu installed lần tiếp theo. Không sửa engine trên bằng chứng này.
+Đối chiếu nhánh và hash, dự toán 8 MiB, dư 5 GiB và 100.000 inode.
+.maturin/diagnose-378-380 giữ 6.212 byte trước cleanup. Không có scratch,
+trống toàn máy giảm 397.312 byte và 3 inode khi các job khác hoạt động.

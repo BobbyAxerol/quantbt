@@ -9756,3 +9756,26 @@ Q121 kiểm quyền dùng depth, phí, funding và mark. RI chỉ dùng dữ ki�
 đã nhận. So prefix tại cutoff và qua cold, chặn phép so rỗng. Chỉ so
 hai backend khi cùng hợp đồng. Tiếp nhận từng vòng, không cộng các
 request đã có, không công bố parity venue từ fixture.
+
+<a id="ag378-380-diagnostic"></a>
+### AG378 và AG380 · Đối chiếu lần nộp lỗi đầu tiên
+
+[Bộ đọc](ag_cases/diagnose_378_380.py) và
+[kết quả](ag_cases/diagnostic-378-380.json) trên a535935. Giữ nguyên
+exit 1 của attempt-001 trên direct và rebuilt. Kiểm hash bản sao test,
+origin, ELF, JUnit và từng ID, không nhập mã test vào tiến trình đọc.
+
+* AG378 có 4 ca hồi quy qua simulate. Cả 18 lỗi còn lại xảy ra tại
+  _three_bar_case khi lấy frame từ risk_request của spot đang là None.
+  Chưa có kết quả mới cho volume 0. Cần chạy lại sau khi sửa fixture.
+* AG380 có 22 ca đạt và 16 lỗi NAV. Dựng lại đủ 32 hàng H1 mỗi bản
+  từ 16 quan sát trong workload và 16 thông báo lỗi JUnit. Ở độ dời
+  17, trailing đã kích hoạt, đóng 5 lot qua hai lần khớp. Ở 18 vẫn
+  giữ 5 lot, mark độc lập 100 cho NAV 19.995 hoặc 20.005 sau funding.
+  Dùng tick cuối 120 cho Long hoặc 80 cho Short như mark làm tăng NAV
+  sai 100 ở cả 16 ca còn mở. Đối chứng đổi dấu bill bị bắt trên cả hai
+  bản. Đây là phép tính trên dữ kiện đã có. AG420 phải thay mark ở
+  nguồn thật để kiểm độ nhạy khi giữ nguyên chuỗi quan sát.
+
+Không cộng vào số ID đã nghiệm thu. OMA phụ trách trigger và BAR1M,
+Q121 kiểm valuation và cash. Chờ lần nộp mới và kiểm ứng viên.

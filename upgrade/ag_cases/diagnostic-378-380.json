@@ -1,0 +1,41 @@
+{
+  "status": "FAILED_ORIGINAL_ATTEMPTS_DIAGNOSTIC_ONLY",
+  "rounds": {
+    "378": {
+      "direct": {
+        "source": "eb85e9a0b7efc3583a226f408efb050ef6a4eeb1a60a91decc707638e30e19aa",
+        "junit": "c06d855d7b294fa2913896e1fa48e4ba8c0c9b3eef56bda5cedb709e8280edb7",
+        "packet": "5c6526200dd158879c00fa31f137d56308df52ac132ae6ae9dcd3b9925d98984",
+        "failures": 18,
+        "passes": 4,
+        "reconstructed": 0
+      },
+      "rebuilt": {
+        "source": "eb85e9a0b7efc3583a226f408efb050ef6a4eeb1a60a91decc707638e30e19aa",
+        "junit": "ea6c197b9c2c6fcd81426646ee1a2c80ce60bbf41a817246c82e36cdbe04055c",
+        "packet": "5c6526200dd158879c00fa31f137d56308df52ac132ae6ae9dcd3b9925d98984",
+        "failures": 18,
+        "passes": 4,
+        "reconstructed": 0
+      }
+    },
+    "380": {
+      "direct": {
+        "source": "0cb2883d4d194550d357bb8332222d10b830720d37f691bc6443ae147c8915ae",
+        "junit": "2e9b314eb9821c5c6a4c7075ea9841b31a2dd2be99ddb723aa1a722965348582",
+        "packet": "39467020b109c798753430cc358712ca90431db0ad8ec6cfaaf00e082930be8d",
+        "failures": 16,
+        "passes": 22,
+        "reconstructed": 32
+      },
+      "rebuilt": {
+        "source": "0cb2883d4d194550d357bb8332222d10b830720d37f691bc6443ae147c8915ae",
+        "junit": "b1beff41aad678232bbc2249e1fb840891a933e3fc42b89b64d6f28616fa78a7",
+        "packet": "39467020b109c798753430cc358712ca90431db0ad8ec6cfaaf00e082930be8d",
+        "failures": 16,
+        "passes": 22,
+        "reconstructed": 32
+      }
+    }
+  }
+}
