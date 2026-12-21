@@ -96012,3 +96012,22 @@ Giữ hai log chẩn đoán chưa đạt, chờ JUnit toàn ma trận restore qu
 primus-build. Cleanup .maturin/codex-hedge-361-mm giữ 23 tệp, kiểm lại
 hash, tăng 45.056 byte trống và 11 inode. Ngân sách 64 MiB, giữ dư
 5 GiB và 100.000 inode. AG361 độc lập và suite AG362 vẫn đang chờ.
+
+#### AG396–405 · Nối sau AG395 và tổng kết nghiệm thu local
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R396_R405_VI.md) và
+[guide, điều kiện tổng kết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag396-405).
+Đã đối chiếu Q121, RI, OMA, NEXT-07, MAC và hai worktree causal.
+Chỉ giao test, không đồng bộ hay sửa runtime. Q121 kiểm matching và
+posting, OMA kiểm quyền khớp và risk theo cursor. MAC đối soát từng
+chủ và ví. RI kiểm kết quả theo receipt. Chạy hai gói năm vòng, tự
+nối RETEST theo phát hiện. Giữ 1 GiB mỗi vòng, dư 5 GiB và 100.000
+inode, giữ log lỗi, kiểm cleanup và hash trước bàn giao.
+
+Tại 50011f6, rà [chỉ mục](ag_cases/sources.json) có đủ AG79–360,
+282 số vòng và 309 tệp khớp hash tích hợp. Đây là kiểm nguồn. Bằng
+chứng runtime thuộc từng ứng viên. [AG356–360](ag_cases/verification-356-360.json)
+đạt 161 ID mỗi vai trò trên e2d27fc. AG361–405 còn 45 số vòng phải
+đối chiếu, kể cả AG362 đã có hồ sơ sơ bộ. Sau khi nhận hết, rà các
+route chịu ảnh hưởng và phản ví dụ tồn đọng trước khi trình tổng kết.
+CI và phát hành vẫn tạm dừng.

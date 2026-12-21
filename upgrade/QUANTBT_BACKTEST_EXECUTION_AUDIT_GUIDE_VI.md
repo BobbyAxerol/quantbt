@@ -9444,3 +9444,29 @@ bắt 60 biến đổi trong kết quả từng vai trò, gồm đổi chủ, d�
 Đây là cùng 12 đầu vào trên hai bản. Giữ log lỗi đọc account và lần
 dừng do trần CPU riêng, không cộng vào kết quả. Chờ JUnit cho toàn bộ
 12 ca có restore. Không thay thế hồ sơ AG361.
+
+<a id="ag396-405"></a>
+
+### AG396–405 · Kiểm lần cuối theo nhóm rủi ro
+
+[Phiếu vận hành](QUANTBT_AG_ROLLING_R396_R405_VI.md). AG396–400
+kiểm thứ tự tranh quyền khớp, trailing, gap, FOK và chase. AG401–405
+kiểm đánh giá lại margin, hedge, funding, các ví settlement và khác biệt
+giữa tick với BAR1M. Chốt từng phần theo ba loại bằng chứng độc lập.
+
+1. Kiểm phạm vi thực gọi, input khác nhau và oracle đúng clock. Dùng
+   mã lệnh cùng posting có thể truy ngược. Một test guard đạt không
+   chứng minh đường khớp đã chạy.
+2. Phân loại chênh lệch do code, fixture, giới hạn mô hình hoặc thiếu
+   bằng chứng. Giữ tối thiểu một ca trước sửa và một đối chứng âm.
+   Sửa lỗi runtime trong phạm vi rồi kiểm lại các route bị ảnh hưởng.
+3. Trên ứng viên được ghim, đối chiếu hai bản cài, ELF, ID và kinh tế.
+   Ghi điều kiện kế thừa cho bằng chứng cũ, kiểm lại phần mất hiệu lực.
+   Không còn lỗi thực thi hoặc sai tiền tái hiện được mà chưa xử lý
+   trong phạm vi công bố. Lưu JUnit, hash và cleanup.
+
+AG405 là điểm rà soát. Nếu còn khoảng trống, kiểm lại theo ID gốc
+và giao thêm ca mới khi phát hiện tổ hợp chưa được kiểm. Phạm vi
+[BB đủ kỳ và đối chiếu TS](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md)
+giữ theo từng tuyên bố. Chứng nhận kỹ thuật mô phỏng không xác nhận
+hai engine tự khớp tương đương hoặc thuật toán riêng của venue.
