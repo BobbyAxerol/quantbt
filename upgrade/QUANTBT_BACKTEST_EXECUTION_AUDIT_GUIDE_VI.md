@@ -10484,3 +10484,21 @@ AG444–445 dừng ở lần đầu do lệnh kiểm core2.sha256 chạy tại
 worktree chứa thay đổi AG438. Giữ log lỗi trước pytest. Lần sau
 kiểm tại cây e2d27fc sở hữu manifest và xác minh lại đúng các
 đầu vào gốc. Không tính kết quả này cho bản sửa lịch portfolio.
+
+<a id="ag446-450-intake"></a>
+### AG446–450 · Kiểm bàn giao sau S4
+
+[Phiếu](QUANTBT_AG_ROLLING_R441_R450_VI.md)
+· [Biên nhận](ag_cases/baseline-446-450.json). AG chạy 187 ID
+mỗi bản a535935, gồm 174 mới và 13 hồi quy. Kiểm hash, cặp bản
+ghi, coverage, mã ca và cleanup. AG446 có 54 tổ hợp chính, gồm
+hai lượng khớp, ba giờ, ba mức funding và ba mức vốn. Không
+nhân đôi theo thứ tự market vì reverse phụ thuộc gap và giờ.
+
+36 lần báo lỗi ban đầu đều gặp target ở t11 hoặc t13 trong khi
+lịch native của fixture ghim t12. Dời cả decision_times và target
+cùng nhau, giữ hai ca thiếu đồng bộ là đối chứng âm. Đã tính lại
+54 tổ hợp trên cả hai tệp. Sau funding, cash trừ IM của vị thế đầu
+còn 200, 201 hoặc 202. Lệnh thứ hai cần 200 IM và 1 phí. Chỉ hai
+mức cuối cho phép khớp, kể cả khi client chưa thấy bill đến t22.
+Không suy ra kết quả cho ứng viên mới từ cặp a535935.

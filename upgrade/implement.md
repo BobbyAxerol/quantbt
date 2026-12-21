@@ -96591,3 +96591,11 @@ Sau dọn scratch hai lượt, kiểm lại 70 và 35 tệp. Trống tăng lần
 lượt 3.616.768 byte và 113 inode, 45.056 byte và 11 inode.
 Còn AG438 installed trên ứng viên mới và các gói sau AG445.
 Không thay runtime, ABI, CI hay trạng thái phát hành.
+
+#### AG446–450 · Kiểm bàn giao local sau khi khơi thông quick
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag446-450-intake).
+Đã xác minh hồ sơ 187 ID mỗi vai trò trên a535935. AG446 có lỗi
+fixture đã chỉnh và lưu lần lỗi. Đối chiếu riêng 54 chuỗi vốn
+mỗi vai trò. Q121/OMA còn kiểm chéo trên ứng viên, AG451–455
+đã bắt đầu. Không thay engine hoặc trạng thái CI.
