@@ -96278,3 +96278,22 @@ cùng e2d27fc đạt 108 ID mỗi bản, giữ 36 ca stress trong trần mô ph�
 mở rộng riêng và lịch sử từ chối ban đầu. Không sửa hợp đồng các nhánh.
 Dự toán 128 MiB, giữ 5 GiB và 100.000 inode. Dọn bốn cache riêng
 sau kiểm tra, giữ 22 tệp, trống tăng 40.960 byte và 10 inode.
+
+#### AG378, AG380 · Kiểm độc lập sau lỗi fixture
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) và [chẩn đoán](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-380-diagnostic).
+Tách lỗi chuẩn bị dữ liệu khỏi khớp thật. Codex dùng ba phút có
+hạn quyền tới C5, kiểm tiền, lot, thứ tự OCO, restore và đối chiếu
+AG380 theo mark, funding và command trên hai bản e2d27fc. Không
+sửa dữ liệu AG. Giữ 512 MiB trong .maturin/codex-ag378-380, dư
+5 GiB và 100.000 inode, chỉ dọn scratch hết dùng, giữ hồ sơ lỗi.
+
+#### AG426–430 · Giao kiểm sau AG425
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag426-430) và
+[phiếu](QUANTBT_AG_ROLLING_R426_R430_VI.md). AG đã ACK AG416–425.
+Giao tiếp năm vòng trên hai bản a535935. OMA giữ clock khớp, Q121
+kiểm reserve và funding, RI đọc receipt. Đã kiểm giao nhánh, không
+đổi hợp đồng. Mỗi vòng giữ 1 GiB, dư 5 GiB và 100.000 inode. Giữ
+biên nhận lỗi, chỉ dọn scratch riêng sau khi ngừng dùng. Chờ từng
+lượt nộp và xác minh độc lập trên ứng viên. Không CI hoặc phát hành.

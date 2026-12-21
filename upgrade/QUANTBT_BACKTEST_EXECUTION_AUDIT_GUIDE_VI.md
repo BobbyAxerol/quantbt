@@ -9895,3 +9895,12 @@ ngay trước receipt. 72 hồi quy đạt. Khi effect đúng 100.000 ns kể t�
 phần nguyên vẫn bị hủy. Giữ nguyên lần đầu bị chặn bởi trần giá của
 fixture cũ. Đã kiểm hai feedback và hai đường nội suy, không suy ra
 thứ tự tick thực. Không cần thay runtime cho các quan sát này.
+
+<a id="ag426-430"></a>
+### AG426–430 · Báo cáo cùng clock và lượng khả dụng
+
+[Phiếu](QUANTBT_AG_ROLLING_R426_R430_VI.md) nối sau AG425. Kiểm
+quyền bảo vệ qua hai phút không có volume, sửa lệnh sát TP, tuổi quote
+tại fixing hoặc IOC và thanh toán trước khi pool giảm vị thế. So
+callback khi cùng clock theo chính ID đã nhận. Tách lỗi prepare,
+quyết định không khớp hợp lệ và lỗi runtime. Không gộp số ca chưa chạy.
