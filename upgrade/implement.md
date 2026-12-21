@@ -96454,3 +96454,12 @@ dư 5 GiB và 100.000 inode. Chỉ dọn scratch đã ngừng, giữ lần lư�
 với order book thật. .maturin/codex-same-open-417 dùng một worker,
 128 MiB, dư 5 GiB và 100.000 inode. Đã dọn scratch, giữ 14 tệp,
 tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
+
+#### AG421–430 · PASS local giới hạn theo attempt-001
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag421-430-installed)
+· [Biên nhận](ag_cases/verification-421-430.json). Q121, MAC và OMA
+kiểm 200 ID mỗi vai trò, 136 đối chứng và bốn guard clock riêng.
+Không thay runtime. .maturin/codex-ag421-430 chạy tuần tự một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 110 tệp,
+tăng 45.056 byte và 11 inode trống. CI và phát hành tiếp tục tạm dừng.

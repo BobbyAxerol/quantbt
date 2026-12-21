@@ -10234,3 +10234,22 @@ cho một lệnh khác thoát ở mức lãi 4 hoặc không cấp thanh khoản
 Đối chiếu lượng, hướng, phase OPEN, phí và NAV trước và sau thay đổi.
 V4/V5 Python và Rust, mỗi ID chạy cả orders và strategy với cả
 hai mức thanh khoản tương lai. Đây là ưu tiên theo tape mô phỏng.
+
+<a id="ag421-430-installed"></a>
+### AG421–430 · Queue, vốn chung và thanh lý theo phút
+
+[421–425](QUANTBT_AG_ROLLING_R421_R425_VI.md) · [426–430](QUANTBT_AG_ROLLING_R426_R430_VI.md)
+· [Phép tính](ag_cases/reconcile_421_430.py) · [Kết quả](ag_cases/verification-421-430.json).
+
+Trên mỗi wheel e2d27fc cả 200 ID của lần nộp đầu (162 mới theo AG,
+38 hồi quy) khớp quan sát đã ghim của a535935. Tính lại và thử thay
+một trường ở 136 cấu hình. AG429 kiểm riêng bốn guard
+ContractError BAR1M_RISK_QUOTE_CLOCK. Không tính các guard thành
+lượt thanh lý. Không cộng đối chứng riêng AG425 vào số ID của AG.
+
+OMA kiểm notional 299/300/301, queue sau retry, phút không volume,
+AMEND và tuổi quote. Q121 kiểm phí theo thời điểm công bố, vốn
+phong tỏa ở các cặp 613/614 và 609/610, cash và funding trước IOC.
+MAC kiểm partial và quyền dùng capacity theo mã. Đối chiếu theo ID,
+đúng log import và ELF. Giữ giới hạn về dữ liệu OHLC và thứ tự quan
+sát, gồm [ca TP](#ag425-clock) khi cùng NAV cuối che mất sai khác.
