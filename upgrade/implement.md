@@ -96095,3 +96095,15 @@ bộ đọc và hồ sơ mới dưới 32 KiB lúc kiểm. AG382 H1 bản nháp 
 24 đầu vào đã có. Trả AG379, AG382 và AG384 để bổ sung trước khi nhận.
 Q121 kiểm nguồn tiền, OMA kiểm trailing, RI kiểm cutoff. Không thay
 runtime, không tính bản nháp vào số ca đạt. Giữ riêng lượt chạy đang chờ.
+
+#### Điều phối RAM · Dự toán cục bộ AG366–410
+
+[Guide và thiết kế](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag-capacity-27).
+Đã kiểm 44 trường hợp cho mô hình chỉ đọc, 4 snapshot thật và hash
+launcher, helper, unit. Mức 27 GiB đã duyệt cho việc mới, chưa cài.
+Đề xuất quản trị host kiểm profile check giới hạn cứng 1 GiB với
+mức tổng 28 GiB cho việc nhỏ. Không sửa slot, tiến trình, đầu vào
+đã xếp hàng hoặc hợp đồng Q121, OMA, RI, MAC. Đã so các worktree.
+Ngân sách 8 MiB, giữ 5 GiB và 100.000 inode. Không có scratch cần dọn.
+Trong .maturin/primus-capacity-27 kiểm hash, ghi cleanup, toàn máy
+giảm 3.698.688 byte trống và tăng 34 inode trống khi có job khác.

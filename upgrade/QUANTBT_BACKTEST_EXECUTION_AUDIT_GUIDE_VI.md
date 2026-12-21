@@ -9584,3 +9584,45 @@ Kiểm cục bộ tại .maturin/ag-monitor-376-410. Ba hồ sơ đã niêm phon
 đọc lại, tranh khóa, đổi lần nộp, lỗi hồ sơ, timeout và hai trạng thái
 kết thúc đều đạt. Lưu check.log, overlap.json, verified.sha256 và
 cleanup.json. Không có scratch phải xóa. Tệp của hai luồng theo dõi tách biệt.
+
+<a id="ag-capacity-27"></a>
+### AG366–410 · Dự toán RAM cho lượt mới, 21/12/2026
+
+[Ước lượng tại máy](ag_cases/primus_capacity.py) đọc cgroup và
+MemAvailable, chạy bằng Python -IB. Chỉ tính phần RAM trong điều kiện
+nhận lượt của helper fc33cc97. Không cấp slot. Kết quả null cho slot
+đang bận. Phiên bản đã cài vẫn giữ trần main 8, check 6 và probe
+1 GiB. Khi main đang chạy, check cần 8 GiB dự phòng cộng 6 GiB và
+phần chưa dùng đến trần của các slot đang chạy. Với main dùng 1,88 GiB
+và probe trống lúc 07:39:58 UTC, check cần 20,12 GiB, có 10,63 GiB.
+
+Đề xuất cho **lượt mới** trên máy 31,34 GiB, không swap.
+
+- Mức 27 GiB tính cho cả máy kể cả tải ngoài build, dự phòng 4,34 GiB.
+  Mức 28 GiB cho job nhỏ dự phòng 3,34 GiB, cần duyệt riêng trước cài.
+  Tính tổng đã dùng theo MemTotal trừ MemAvailable rồi cộng phần còn
+  có thể tăng tới hard limit của từng job và trần của lượt mới.
+  Khi ước lượng chỉ khấu trừ RAM anonymous đang dùng trong slot,
+  tránh tính trùng cache tệp có thể thu hồi. Đây là phép dự toán lúc
+  nhận việc. Tải ngoài có thể tiếp tục tăng.
+- Giữ probe cho AG. Lượt Codex nhẹ có thể dùng probe khi trống.
+  Để chạy song song, đề xuất profile check nhỏ có MemoryMax 1 GiB
+  trên scope mới, 1 CPU và một worker. Check thường giữ 6 GiB.
+  Bản triển khai phải đọc lại trần hiệu lực nhỏ nhất của scope và
+  slice trước khi tính lượt sau, kiểm cgroup, PSI, OOM, swap, quyền
+  sở hữu và khóa cấp phát như hiện tại. Không gán mức 1 GiB chỉ bằng
+  khai báo của tác vụ. Mô hình bên trên tính slot cũ theo trần hiện hành.
+- Lúc 07:40:08 UTC, có 11,56 GiB, check cần 20,54 GiB. Mức 27 còn
+  0,14 GiB, mức 28 còn 1,14 GiB trước job mới. Ba mẫu khác ở mức 28
+  chỉ còn 0,42–0,86 GiB. Ngay cả mức 28 cũng không đủ cho check 6 GiB.
+- Nếu triển khai, quản trị host kiểm hash và giữ bản hoàn tác, chỉ
+  thay helper khi không còn người dùng phiên bản cũ hoặc tách phiên
+  bản cho lượt mới dưới cùng khóa. Kiểm nhận đúng ngưỡng và từ chối
+  thiếu một byte, giới hạn thực trong scope, hai lượt cạnh tranh,
+  khả năng chạy lại và hoàn tác khi rảnh. Giữ nguyên lượt đang đợi.
+  Không tự đổi profile khi đang chạy.
+
+Kiểm trong .maturin/primus-capacity-27 với 36 quyết định tại ngưỡng
+so trực tiếp hàm capacity đã cài trên dữ liệu giả, 6 biên của hai mức
+dự kiến và 2 đầu vào sai. Không cấp tải thật trong phép thử này.
+Giữ snapshot, script, log, RSS, hash và cleanup. Không sửa host.
