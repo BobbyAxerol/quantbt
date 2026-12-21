@@ -1,0 +1,293 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "source_baseline": "fbc3ea5",
+  "ag_baseline": "a535935",
+  "ag": {
+    "AG336": {
+      "count": 22,
+      "manifest": "83c69d5b03d9c7452fca01ed448c38a7533f2fcd7344df0653f450d8635f0ba0",
+      "calls": {
+        "simulate": 22,
+        "backtest": 22,
+        "event_driven": 22
+      },
+      "source_sha256": "483583807796975936bdfa7b6a97a5b92b5130183ab577bd24084b1996632f17",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag336-a535-direct-v2",
+        "ag336-a535-rebuilt-v2"
+      ]
+    },
+    "AG337": {
+      "count": 38,
+      "manifest": "d0750f91f79824a209b8a97c822db60401a010f001bf2babbf428eebc259c86b",
+      "calls": {
+        "simulate": 38,
+        "backtest": 38,
+        "event_driven": 38
+      },
+      "source_sha256": "32ec3f260619bc3a2f083ce840d322bd0f62b8a49ecdf96a6405bd0d4a40d9ad",
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "stems": [
+        "ag337-a535-direct-v1",
+        "ag337-a535-rebuilt-v1"
+      ]
+    },
+    "AG338": {
+      "count": 22,
+      "manifest": "7b27fb272cedc029b8540e6d9210d9e744d45074d245c4ab664f228f93474621",
+      "calls": {
+        "simulate": 20,
+        "backtest": 20,
+        "event_driven": 20
+      },
+      "source_sha256": "2fd413b80039b46e9ec40561b041bf02ca69e893426809e355294548369fca9c",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag338-a535-direct-v1",
+        "ag338-a535-rebuilt-v1"
+      ]
+    },
+    "AG339": {
+      "count": 30,
+      "manifest": "a8440d89f1a2c4ab8d90028ef4c13a0c5a37a10d8a5df2adba4b71f5d3cdd378",
+      "calls": {
+        "simulate": 56,
+        "backtest": 56,
+        "event_driven": 56
+      },
+      "source_sha256": "6424be0d85eb2ca859be25ce70f3a75cc70553e3ce27a36651e352ceae2d1e09",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag339-a535-direct-v2",
+        "ag339-a535-rebuilt-v2"
+      ]
+    },
+    "AG340": {
+      "count": 38,
+      "manifest": "2bd2cc79a56bf1dbe0498d0ea82d5c16cb017dbb86955d70112b4b6af198c89a",
+      "calls": {
+        "simulate": 38,
+        "backtest": 38,
+        "event_driven": 38
+      },
+      "source_sha256": "f78560c78bcd7df8da1157015d0511d0c367e9b94be09436442bb89ef7ba61be",
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "stems": [
+        "ag340-a535-direct-v2",
+        "ag340-a535-rebuilt-v2"
+      ]
+    },
+    "AG341": {
+      "count": 30,
+      "manifest": "9ac6e82f8bd78487bec3dd0c2909cf47cd15c2ad82460af232446a125bbae7c0",
+      "calls": {
+        "simulate": 30,
+        "backtest": 30,
+        "event_driven": 30
+      },
+      "source_sha256": "716183b7bedf4024ca40e32aaf1a8c78d91875c5eeee3d1640f8794033a43fdf",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag341-a535-direct-v1",
+        "ag341-a535-rebuilt-v1"
+      ]
+    },
+    "AG342": {
+      "count": 29,
+      "manifest": "9a9e92914caa7b36f4e93340f917b756fa0605093bf7ccadf0295f3e522920ba",
+      "calls": {
+        "simulate": 27,
+        "backtest": 27,
+        "event_driven": 27
+      },
+      "source_sha256": "85f7ec5f9c0e7e534000498d76c56515432877086135d0e52f83de30021b6104",
+      "kinds": {
+        "new": 26,
+        "regression": 3
+      },
+      "stems": [
+        "ag342-a535-direct-v3",
+        "ag342-a535-rebuilt-v3"
+      ]
+    },
+    "AG343": {
+      "count": 30,
+      "manifest": "b1ff2e54eaf01b477e66cffb34172e9cd2a49fe55d6a85352c6d1ff0cc0735ad",
+      "calls": {
+        "simulate": 32,
+        "backtest": 32,
+        "event_driven": 32
+      },
+      "source_sha256": "8f92bde46a9a1ec2690b4db92a2b27d0b725dd6cad6053976cad978e23bf036a",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag343-a535-direct-v1",
+        "ag343-a535-rebuilt-v1"
+      ]
+    },
+    "AG344": {
+      "count": 30,
+      "manifest": "f128ba1b6693397b88086e77274fca6c78afa93ccf57738786307e8def39f95a",
+      "calls": {
+        "simulate": 60,
+        "backtest": 60,
+        "event_driven": 60
+      },
+      "source_sha256": "6e6b6665cd53ca2ee7db0450282fc02946bf4247523d082a164bdb29d2d1c169",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag344-a535-direct-v2",
+        "ag344-a535-rebuilt-v2"
+      ]
+    },
+    "AG345": {
+      "count": 30,
+      "manifest": "802218b07669ad88f814fe143f3611de62f7f8ddf69466d77736d259f0eebf7d",
+      "calls": {
+        "simulate": 36,
+        "backtest": 36,
+        "event_driven": 36
+      },
+      "source_sha256": "08b90c95784b33d898fac92fab554dedfa7ac79e98f4b04e4d9984e9b1d2fbab",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag345-a535-direct-v3",
+        "ag345-a535-rebuilt-v3"
+      ]
+    }
+  },
+  "groups": {
+    "AG336-340": {
+      "coverage": "a86f77ee9db05481106319ea881cfb26b82865abb08217e1cef21fcecb0be837",
+      "cleanup": "22745fb703a9d2b75a6eaf2be15fa07dc9bce170da053b48abe278d89a5dec03",
+      "location": "r340"
+    },
+    "AG341-345": {
+      "coverage": "42c8c11002d6af41f7f0fd83995f6d54ff80a2ec2649143c94f3fd4d7bb21bdb",
+      "cleanup": "7d1b5e4196ac42136010b594bff40166f1b4fa443b549f4ec218a1f532032a59",
+      "location": "r345"
+    }
+  },
+  "per_role": {
+    "corrected": 256,
+    "isolated": 86,
+    "regress": 3149,
+    "agfinal": 299
+  },
+  "artifacts": {
+    "artifacts/fix/quantbt_native-0.4.6-cp312-cp312-linux_x86_64.whl": "dae838cb6d525ab74b3faf8c5436878cb95dd116f09b9c4542df205557e2470b",
+    "artifacts/direct/quantbt_engine-1.4.0-py3-none-any.whl": "11c00b53f2f42c5366d6f155026287d11e415fa2f9930215eb4426d31799a87b",
+    "artifacts/rebuilt/quantbt_engine-1.4.0-py3-none-any.whl": "11c00b53f2f42c5366d6f155026287d11e415fa2f9930215eb4426d31799a87b",
+    "artifacts/sdist/quantbt_engine-1.4.0.tar.gz": "c15a6408fd65323bdcb1b5f31f45f540e59314d1c6a6d880d1df89019c0e28cc"
+  },
+  "roles": {
+    "direct": {
+      "total": 3790,
+      "source_members": 899,
+      "wheel": "11c00b53f2f42c5366d6f155026287d11e415fa2f9930215eb4426d31799a87b",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": {
+        "corrected": "36e7ebd2f7c6f3b1d981afefbf004f39c1c5d38fca03d3c216d3700d9bd1bd1e",
+        "isolated": "273aa655dd3c850d60ada6342e985299a7a78ca46a8add8e8c026a797abe504d",
+        "regress": "3bf46449471b9de8de731231ffd3020dafc514b76ff0c695d45e3f7136399909",
+        "agfinal": "c57ab4fb021fadb9afa69f684d4039cfd2c2e617bb3168a04754d83c77f43efa"
+      }
+    },
+    "rebuilt": {
+      "total": 3790,
+      "source_members": 899,
+      "wheel": "11c00b53f2f42c5366d6f155026287d11e415fa2f9930215eb4426d31799a87b",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": {
+        "corrected": "140fc82224b4961e5540515f1126e7f5ac8f603b480e1f3318571a563684e477",
+        "isolated": "e48f04b7f974e3a90713567f9abd736d804506885be320c5c5874a475c181885",
+        "regress": "2f51ecd4c00e4d1b20e29cdeba3f756b641f5beb709b09605d8eaa57f25ed4db",
+        "agfinal": "d4bb2d5a3c466be0b75957a9a7af52f31f9f81d1a89d98b745de85665bfc4914"
+      }
+    }
+  },
+  "prior": {
+    "total": 256,
+    "failures": 96,
+    "groups": {
+      "collision": 32,
+      "interpolation": 32,
+      "after_first_fill": 32
+    },
+    "junit": "fdc42dc6f539017c979b4a2e8d137d3d4126ecfdf3f8f74e3180846d62b55e08"
+  },
+  "source_before": "b3526499a77247f17954da6608ac42dda76faee7",
+  "scope": [
+    "Synchronous monotone V4/V5 candle segments. Resolves first contact for discrete eligible orders. No claim on higher precision of the risk clock, observed tick paths or venue parity.",
+    "AG339 has six repeat controls on live_sym=1. Additional tests vary the actual reset on both books.",
+    "AG341 varies the available exit clip along with entry order. Separate fixed clip permutations in test_isolated_trailing_and_depth.",
+    "AG343 uses cost plus offset. Independent adjacent wallets fixed at 115,116,117. Actual fills verified by books().",
+    "AG345 growth uses the final t20 opportunity. The epoch change is a separate scenario.",
+    "Receipt replay includes attempt 001 for AG346-349. Use verification-346-355.json for the current packets. Do not sum across builds.",
+    "Interrupted rebuild regression had no JUnit and is excluded. Receipt verifier resolves the installation base to an absolute path before comparison."
+  ],
+  "rust": {
+    "engine": 1133,
+    "execution": 170,
+    "separate": 12,
+    "clippy": "PASS"
+  },
+  "runtime": "6abcc89c31c8b7fefafc7999da17b3d38284d183",
+  "tested_at": "aae42101b839519a89bdb68307f37c928f7467e2",
+  "receipt_replay": {
+    "direct": {
+      "junit": "ad1567d78f9f022da0219d3f3ab2d2f552f83720b927f2b7d6d6b7a1ccfb87a0",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "counts": {
+        "test_ag_r349_owned_stop_gap_recovery_two_owners_same_tp_zero_vol_bar": 30,
+        "test_ag_r346_owned_amend_trigger_boundary_post_partial_tp_wrong_book": 30,
+        "test_protection_receipt_permutations": 48,
+        "test_ag_r347_protection_after_parent_change_swap_cancel_ack_late_fill": 30,
+        "test_trailing_reversal_boundary": 96,
+        "test_ag_r348_trailing_reversal_reset_pre_reversal_extreme_shift": 30
+      },
+      "shared_ids_with_adapter_campaign": 144
+    },
+    "rebuilt": {
+      "junit": "b52ffc2c0038eb92dc99e0df2bbb3bd1bbfe209c65bf63029c1f5f4b50a5f798",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "counts": {
+        "test_ag_r349_owned_stop_gap_recovery_two_owners_same_tp_zero_vol_bar": 30,
+        "test_ag_r346_owned_amend_trigger_boundary_post_partial_tp_wrong_book": 30,
+        "test_protection_receipt_permutations": 48,
+        "test_ag_r347_protection_after_parent_change_swap_cancel_ack_late_fill": 30,
+        "test_trailing_reversal_boundary": 96,
+        "test_ag_r348_trailing_reversal_reset_pre_reversal_extreme_shift": 30
+      },
+      "shared_ids_with_adapter_campaign": 144
+    }
+  }
+}

@@ -95826,3 +95826,20 @@ nào ở mốc bằng nhau. Đọc phí và chiều từ fill. 384 ID bao gồm
 wheel, ELF và JUnit của e2d27fc. Đã kiểm lại 21 tệp, Git, lsof
 và dọn scratch, dung lượng trống tăng 45.056 byte. Không phát hiện
 sai lệch mới trong phạm vi trên. Độc lập với phiếu AG356.
+
+#### Đóng nghiệm thu local 6abcc89 và tích hợp nhánh kiểm
+
+[Hồ sơ theo vai trò](ag_cases/verification-intermarket-336.json)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#intermarket-exit).
+96 lỗi trên 256 ca V4/V5 trước sửa đã qua kiểm lại. Cả hai wheel
+đạt 3.790 ID và thêm 264 ID, có 144 ID kiểm lại ở chiến dịch
+adapter mới. Không cộng trùng giữa các ứng viên. Q121 giữ khớp,
+OMA giữ vốn, RI giữ receipt. Đã kiểm lsof, Git và hash 462 tệp
+giữ lại. Cleanup tại .maturin/codex-intermarket-336/cleanup.json
+ghi tăng 918.683.648 byte và 10.107 inode. Cần cài lại nếu kiểm
+wheel cũ. Phần receipt dùng cùng scratch, không dọn thêm.
+
+Chỉ nối fast-forward local sau khi các job đã dừng, các cây sạch,
+nhánh con kế thừa aae4210 và runtime khớp e2d27fc. Giữ hai bộ
+cài mới. Không sửa Q121, RI, OMA, NEXT-07 hay MAC. Chờ AG356–365
+theo từng gói. CI và phát hành tạm dừng.

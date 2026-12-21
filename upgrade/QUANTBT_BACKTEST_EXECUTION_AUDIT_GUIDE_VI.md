@@ -9226,3 +9226,37 @@ có dấu, phí từng fill và NAV cuối theo số hữu tỷ. Mỗi bộ cài
 cùng đoạn đơn điệu và một cực trị trùng Open. Không dùng phép thử
 này để suy ra thứ tự giao dịch trên thị trường thật hoặc lý do chi
 tiết của lệnh không khớp.
+
+<a id="intermarket-exit"></a>
+
+### Nghiệm thu lại thứ tự chạm V4/V5 và receipt
+
+[Biên nhận từng artifact](ag_cases/verification-intermarket-336.json)
+và [tình huống gốc](#ag336-345). Trên runtime fbc3ea5 có 96/256
+ca sai gồm 32 va chạm do làm tròn, 32 do nội suy, 32 khi xác định
+lại thứ tự sau lần khớp đầu. Bản 6abcc89 giữ điểm đầu của đoạn
+đồng bộ và so thứ tự chạm trước khi cấp vốn. HEAD khi kiểm là
+aae4210, cùng src và rust. Cả hai wheel khớp 899 tệp nguồn.
+
+| Bộ kiểm | Direct | Từ sdist |
+|---|---:|---:|
+| Hai hoặc ba mã tranh vốn | 256 | 256 |
+| Trailing và depth tách biến | 86 | 86 |
+| AG336–345 | 299 | 299 |
+| Hồi quy | 3.149 | 3.149 |
+| Tổng ID không trùng trong bốn bộ | 3.790 | 3.790 |
+| Bổ sung receipt, trailing và AG346–349 lịch sử | 264 | 264 |
+
+Rust đạt 1.133 ca engine, 170 ca execution, 12 lượt kiểm riêng
+và Clippy. Mỗi vai trò có 10 cảnh báo trong hồi quy. Giữ log lượt
+hồi quy rebuilt bị ngắt với mã 143, không có JUnit. Chỉ tính lượt
+chạy đủ sau đó. Bộ kiểm đường dẫn receipt ban đầu so đường dẫn
+tuyệt đối với gốc tương đối. Đã phân giải gốc rồi xác minh lại đầy
+đủ hash, origin, 264 ID và 120 hàng workload trên từng vai trò.
+
+264 ca gồm 48 hoán vị receipt, 96 trailing và 120 ca AG346–349
+lần đầu. Có 144 ID xuất hiện lại trong 700 ID trên e2d27fc.
+Dùng [bản bàn giao đã cập nhật](#installed-ag346-355) cho AG347,
+AG348. Không suy kết quả toàn bộ 3.790 ca cho wheel khác.
+Hai ứng viên dùng cùng native ELF. Tệp runtime thay đổi giữa hai
+ứng viên là [venue_order_effects.py](../src/quantbt/adapters/venue_order_effects.py).
