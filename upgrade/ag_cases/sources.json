@@ -3300,5 +3300,85 @@
     "witness": "445.json",
     "witness_sha256": "9db1a081cec0bfd99426d9edf96c39c537d862a3e1636e6d04890d7c41d510a0",
     "sha256": "3d8077fa27019e5f2abff2557dc155a468e4388519daf691afae02edc09d6e15"
+  },
+  {
+    "id": "AG446",
+    "file": "test_ag_r446_shared_ioc_capacity_clock_v4_v9.py",
+    "source_sha256": "8ccbcca00de0fe5338d9ebc075931a51bf1423cebd1b24c76a68cc52100aa698",
+    "witness": "446.json",
+    "witness_sha256": "d91574925ffd1f95e8dd08d9df270c00b2c4bbea1ea212af0e591055baacb86d",
+    "sha256": "6b4d2bc3d0e1842c45b5552758461991df9b20a621ed597d81a5b2ff2794b315"
+  },
+  {
+    "id": "AG447",
+    "file": "test_ag_r447_sibling_fee_priority_split_prints.py",
+    "source_sha256": "e5f2a96e98146e3c6a458c369588c94f83cac88ee5da0164dc2ca999353f3ecc",
+    "witness": "447.json",
+    "witness_sha256": "f54af57e42f88c5828381d8b7bbc43680020c94870d8234d96f94672316ae098",
+    "sha256": "49b6834397f9236873aac7536eeb8b324e1ca9a16bf62a6c6aa2a8038b896a3f"
+  },
+  {
+    "id": "AG448",
+    "file": "test_ag_r448_order_funding_collisions_5lot_corr_1ns.py",
+    "source_sha256": "072ec78b3e195e91103da5666c1c0eba51225f6f80bbf15c273f0aed73b88a74",
+    "witness": "448.json",
+    "witness_sha256": "70272e15d1d4b2ad7ee5312685ae8cca639925df1262de376ca7d1ace1eba544",
+    "sha256": "5444f59c6580fa8d1392cc4cda23e011db89edfc2f222ed5469280263d22dcac"
+  },
+  {
+    "id": "AG449",
+    "file": "test_ag_r449_spot_fee_debt_frontier_rebate_split.py",
+    "source_sha256": "f79a9b9988deeb5257274d3687e0b0a3ed65e867ffce0c8fb01ee70b35382601",
+    "witness": "449.json",
+    "witness_sha256": "af4599a34ba84d7c331af7bfe4d8eece3281aa778e73d2458361477a0d6f506d",
+    "sha256": "e3a4fdcdc748d1363dc28710f93e026f2322e765528296d9ec0457d94367de76"
+  },
+  {
+    "id": "AG450",
+    "file": "test_ag_r450_owned_partial_priority_same_group_cutoff.py",
+    "source_sha256": "4fa75b315703a86d9f364daeead9b7ddd1648b540ea85ab1f16d9775e881eadb",
+    "witness": "450.json",
+    "witness_sha256": "a80b030ad63a3d6a0b310a0f9d521e26594e5f1007ad4208e70f4b27433f76ae",
+    "sha256": "ef591fed200107db4b99df9c9a98331c53c50105d99c6548ffbdd1dbf8b9be63"
+  },
+  {
+    "id": "AG451",
+    "file": "test_ag_r451_portfolio_3sym_explicit_vs_inferred_calendar.py",
+    "source_sha256": "ccdd48cba7e03f751414b54194a32b03ea3962cfccdddac810b9eb14bed0cd62",
+    "witness": "451.json",
+    "witness_sha256": "7ff3bc06074fdca5c62c50d3d662d5c00590eda34da546c28c51d629c83823cd",
+    "sha256": "fdc8b5305c8e80a14a9e185a1c9b2ac99ab69219ffa5af25692783c746611482"
+  },
+  {
+    "id": "AG452",
+    "file": "test_ag_r452_hedge_bar1m_cover_touch_1ns_cancel_race.py",
+    "source_sha256": "54a6a61dc694b5e3296318594ebb2497d4d3577c22ad61b5db667edfb2b99d7e",
+    "witness": "452.json",
+    "witness_sha256": "1957d76ed28044cdb55039ff5a351ffeadda1ce37ada4f718b741f0744213129",
+    "sha256": "34114dcb3e14b6c160b7244f303ae344c731f73821f5ec9f236fc6a3b5f4ee16"
+  },
+  {
+    "id": "AG453",
+    "file": "test_ag_r453_oco_capacity_replacement_4lot_ioc_fok.py",
+    "source_sha256": "16d27b48a6dafaf86eb1e8f98d423c7f05e2d24b2d814268797239cc9a6139ba",
+    "witness": "453.json",
+    "witness_sha256": "e8281384a32b0eb6e5386b67e3e08821b887425c298834851914006aae81f7ba",
+    "sha256": "c633380d41d36abdf2ac755c57292717b0800973f1d7bf53d4ae156ec99cafdc"
+  },
+  {
+    "id": "AG454",
+    "file": "test_ag_r454_order_funding_collisions_corr_rate_0_cross.py",
+    "source_sha256": "18cf3b9a8c5aba92264ad86a774c6359c6ce6952ae8f1172598708af834cc60f",
+    "witness": "454.json",
+    "witness_sha256": "6e3975c550cdb2221b200e8611eaa1762d30f1d50522d5661bd211c4895481eb",
+    "sha256": "ae16c6f5744c411bc09132bf37e3883e51ca4f8218f82cea61cc39050b937366"
+  },
+  {
+    "id": "AG455",
+    "file": "test_ag_r455_shared_ioc_capacity_clock_v3_v8_fee2.py",
+    "source_sha256": "51a461cc6c5835783a9f249a46e1310ad2c1cafd9f1f527514ba4528f378cbc0",
+    "witness": "455.json",
+    "witness_sha256": "ddfb32fdbdc9894346273172de3f79763460fe58c38cdd1911c721a8d3631dc3",
+    "sha256": "d11f8883583dcf073b54cfc7878227448edc7641b30b49872297560e7e72ebfe"
   }
 ]

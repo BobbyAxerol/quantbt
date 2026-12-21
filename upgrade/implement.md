@@ -96608,3 +96608,13 @@ mỗi vai trò. Q121/OMA còn kiểm chéo trên ứng viên, AG451–455
 giữ owner theo guide. Một worker, tối đa 1 GiB mỗi vòng, giữ
 5 GiB và 100.000 inode. Kiểm và lưu từng vai trò, biên bản dọn
 scratch và đối chứng âm. Đang chờ AG. Chưa mở CI hay phát hành.
+
+#### AG446–455 · Replay hai bản cài e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag446-455-installed).
+Đối chiếu tại 67567b9 và b519fce. Q121/OMA giữ quyền thực thi,
+MAC giữ lịch portfolio, RI đọc kết quả. Mỗi vai trò lặp lại đủ
+335 ID gồm 4 đối chứng lỗi AG438. Mỗi lô 128 MiB, một worker,
+dư 5 GiB và 100.000 inode. Kiểm lại 60 tệp mỗi lô sau dọn scratch.
+Lô 446–450 giảm 180.224 byte trống, tăng 11 inode. Lô 451–455 tăng
+1.298.432 byte và 45 inode. Còn đối chiếu lịch đã sửa trên cặp mới.

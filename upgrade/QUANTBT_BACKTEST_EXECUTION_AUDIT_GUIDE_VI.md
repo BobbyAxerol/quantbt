@@ -10511,3 +10511,30 @@ ledger, OMA giữ BAR1M, margin và lifecycle, RI đọc outcome theo
 receipt. Kiểm từng lần tiêu thụ depth, phí, reserve và tồn kho
 khi cắt giữa hai sự kiện. Xác minh riêng bằng chứng trên baseline
 AG và replay của Codex. Giữ nguyên giới hạn triển khai S4.
+
+<a id="ag446-455-installed"></a>
+### AG446–455 · Phân biệt xác nhận replay và tính đúng của ledger
+
+[Receipt 446–450](ag_cases/verification-446-450.json)
+· [Intake 451–455](ag_cases/baseline-451-455.json)
+· [Receipt 451–455](ag_cases/verification-451-455.json)
+· [Phép kiểm](ag_cases/reconcile_446_455.py).
+Đối chiếu nguồn, JUnit, ELF và từng quan sát với a535935. Hai vai trò
+e2d27fc đều chạy đủ 335 ID, 312 mới và 23 hồi quy. Kiểm độc lập 290
+hàng có trường got mỗi vai trò, bắt 290 đột biến. Các script lưu trữ
+đổi mô tả sau khi kiểm AST. Xác minh hash và cú pháp 420 tệp.
+
+- Q121 kiểm 162 hàng AG446–450 về vốn IOC, phí trên hai lần
+  khớp, funding chốt trên 7 lot, rebate sau nghĩa vụ và quyền đóng
+  của từng chủ sở hữu. Thời điểm được bán tiếp khi đủ rebate
+  là t7 với quote và t9 với depth do hàng chờ bên ngoài.
+- AG451 có 16 ca đủ ngày, 2 đối chứng rỗng và **4 lần tái hiện
+  lỗi AG438**. Khi thiếu dòng, lịch bị rút từ 5 xuống 3 ngày,
+  khiến NAV đổi thành 920 hoặc 1.040. H2 lưu triệu chứng lịch sử.
+  Không sử dụng H2 để chứng nhận runtime sau sửa.
+- AG452 đối chiếu lượng đã khớp và phần hủy. Trường expected_covers
+  do fixture dự đoán. assert_cover_ledger kiểm trực tiếp fill, phí,
+  vị thế, cash và report trên runtime. AG453, 454, 455 kiểm lần lượt
+  FOK với tồn còn lại, correction qua 0 và IM khi phí mỗi fill là 2.
+- Phạm vi giữ riêng từng clock, profile và artifact. Không kết luận
+  các route ngoài ma trận hoặc parity live.
