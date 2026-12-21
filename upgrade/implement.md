@@ -96721,3 +96721,14 @@ và deficit. Exit từng ID cần input, oracle, đối chứng âm, bằng ch�
 hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
 từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
 inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
+
+#### AG476–485 · Nghiệm thu hai bản cài e2d27fc
+
+[Guide và bảng từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-485-installed).
+Q121/OMA nhận 208 + 134 ID mỗi vai trò. MAC/RI kiểm ngân sách, fee
+volume, phân bổ và receipt. So 323 hàng, 5 lỗi và 1.100 biến đổi
+âm riêng. Giữ lịch sử direct v1 và ghi rõ phần cần mở rộng ở AG476,
+477, 482 và 483. Một worker probe, 128 MiB mỗi lô, 8 MiB kiểm JSON,
+chừa 5 GiB và 100.000 inode. Cleanup giữ 61 + 60 + 5 tệp, dung lượng
+trống tăng 3.661.824 byte và 124 inode. Không sửa engine. Wheel mới
+AG438/451 còn chờ check. CI và phát hành dừng.

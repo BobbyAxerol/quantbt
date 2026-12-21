@@ -10750,3 +10750,37 @@ từng ID bằng phép tính độc lập cho queue, vị thế, phí và nghĩa
 qua thay đổi trạng thái. So hai bản cài và kiểm clock trước, sau
 restore. Giữ guard và ca lỗi riêng. AG kiểm a535935, Codex nhận
 lại từng ID và xác minh trên đúng ứng viên trước khi nâng phạm vi.
+
+<a id="ag476-485-installed"></a>
+### AG476–485 · Đồng hồ khớp, tài sản giữ lại và báo cáo
+
+[Biên nhận](ag_cases/verification-476-485.json),
+[kiểm độc lập](ag_cases/reconcile_476_485.py),
+[đối chứng âm](ag_cases/check_controls_476_485.py) và
+[kết quả](ag_cases/verification-controls-476-485.json). Đã kiểm nguồn,
+manifest, JUnit, origin, ELF và toàn bộ hàng theo test ID trên direct
+và rebuilt e2d27fc. Dữ liệu đo khớp a535935. 342 ID mỗi vai trò gồm
+321 nhãn mới và 21 hồi quy. Không quy đổi số ID thành số hành vi mới.
+
+| Vòng | ID | Kết luận và giới hạn |
+|---|---:|---|
+| AG476 | 64 | Sau partial bar 2, V4 cho IOC nhận 1 lot nếu FOK thiếu depth tại Open bar 3. V5 xét wick trước close ingress. Đối chứng native có 4 lot trong limit. |
+| AG477 | 60 | Retry sau gap và maintenance qua 7 route. IOC gửi t6/9/12 tới t8/11/14. Cả ba đều lỡ quote, chưa kiểm tranh depth đúng mốc trong lô này. |
+| AG478 | 34 | Tách entitlement 5 lot khỏi hai clip khi mở lại sau halt. Dời receipt không đổi bill. |
+| AG479 | 27 | Giảm rồi tăng khi revision chưa xong hoặc lệnh đã đóng. Số dư và quyền đóng tách theo owner. |
+| AG480 | 23 | Maker premium 160 được nhận tại t25, 161 làm xấu deficit. Ở t24 còn pending SELL nên dùng guard khác. |
+| AG481 | 23 | Với FX 2 và depth 0, NAV 16 dưới MM 16,2. Thêm một lot thì NAV 18 vượt MM 14,58. Kiểm đủ chuỗi receipt tại seal +21 ns kể cả các view trung gian. |
+| AG482 | 30 | Replay phân bổ funding hai phía. So hai IOC với trailing chỉ trên long trong lần AG nộp. Sửa submit latency 2 ns để đến quote. |
+| AG483 | 26 | Dùng lại reserve trước receipt. Nhánh thử vượt 1 lot dùng FOK với bid 9 lot. |
+| AG484 | 37 | FOK thất bại tương đương bỏ lệnh về fee volume. Khi đủ sức mua thêm một lot, lệnh tăng size nhường ưu tiên. |
+| AG485 | 18 | Hai claim đối dấu theo receipt và FX. Net 135 và −106 theo fixture hedged expiry, không định giá lại hợp đồng sàn. |
+
+323 hàng có got được đối chiếu theo đầu vào và kỳ vọng cố định của
+fixture, 5 hàng kiểm lỗi, 14 hàng chỉ có nhãn phát hiện mutation.
+Đổi cùng lúc từng trường đo và kỳ vọng trên bản sao, từ chối 1.100
+trường hợp, không tính vào lượt chạy engine. Lần đầu oracle Codex
+gộp hai reason của AG480. Đã tách theo risk.rs và pool_admission.rs,
+giữ bản trước sửa ở codex-ag476-480. AG476, AG481, AG482 lưu direct
+v1 đỏ lần lượt 24, 11 và 2 tại attempt-001. Với AG481, nhân FX cho
+NAV và phân biệt view trung gian với view cuối. Hai vòng kia đã
+thay thời điểm gửi lệnh, cần giữ kiểm chứng đầu vào ban đầu riêng.
