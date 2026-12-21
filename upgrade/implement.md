@@ -96785,3 +96785,13 @@ và FX. AG kiểm a535935 trên hai vai trò, giữ lệnh chờ hiện hữu.
 Exit từng ID có oracle, receipt, manifest, JUnit, so âm và cleanup.
 Codex kiểm lại độc lập trước khi kết luận trên ứng viên. Một worker,
 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. CI và phát hành giữ dừng.
+
+#### AG493–495 · Đối soát sau khi đóng vị thế
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag493-495).
+Q121/OMA kiểm bill, thanh lý và số dư có dấu. MAC/RI kiểm phân bổ,
+nghĩa vụ từng ví và restore. 83/83 mỗi wheel e2d27fc gồm 75 ID mới
+theo nhãn AG và 8 hồi quy. Đạt trong fixture, giữ giới hạn V6.
+Một worker quick, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ
+40 tệp, dọn scratch, thay đổi dung lượng trống
++45056 byte và +11 inode. CI và phát hành giữ dừng.

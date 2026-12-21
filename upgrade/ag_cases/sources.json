@@ -3700,5 +3700,29 @@
     "witness": "492.json",
     "witness_sha256": "ae5ecf990d37df824a86702fe5a1f058c87a954419145bb2e1045f322c7e4841",
     "sha256": "33c63833e5502dd7b6c008e6acc9a052a3fbe1b3093c792b85da5695aea69c95"
+  },
+  {
+    "id": "AG493",
+    "file": "test_ag_r493_predeclared_funding_close_reverse_second_detach_replay.py",
+    "source_sha256": "040f2f8fe119e58abb15dace352f4068005bb59de5b8477941681dcdd7031475",
+    "witness": "493.json",
+    "witness_sha256": "eb4093856e767b290fc73ae34ad2ad3726d43cc7a41961d5afc2c44d8fea383a",
+    "sha256": "e8ce2ee8792262ab7b7b57c84b9fc3bedc0a26e3991617e89ec79acd6a44ed09"
+  },
+  {
+    "id": "AG494",
+    "file": "test_ag_r494_paid_expiry_mixed_zero_sum_correction_receipt_swap_restore.py",
+    "source_sha256": "ef0b0609a015f7e17d9f475bceb1761d58b6680e77b358be8184b732ec71aafe",
+    "witness": "494.json",
+    "witness_sha256": "270ec704ecaed6346617859ca916d9f23b40b03576b5da88ccbfd0ef99abd0df",
+    "sha256": "9afef0636d980f4c9f3057fd05ec5a1e5252ada0893c70b04e4e44412a9cb563"
+  },
+  {
+    "id": "AG495",
+    "file": "test_ag_r495_funding_bankruptcy_split_vs_combined_shift_across_close.py",
+    "source_sha256": "387d1a4c48816057641c755e8110f5916fc1f1fa0142aa3db1f1edbc5c45b70e",
+    "witness": "495.json",
+    "witness_sha256": "91d32c3fba9d936453016fdbc5c6dd690f6e34b37b3e37bdeba202315a8f02f4",
+    "sha256": "661ec7dede5517e105ccd07959821d436f0986583a2440aec07851bcbfccaef1"
   }
 ]

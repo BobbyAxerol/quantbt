@@ -10879,3 +10879,25 @@ Thử thay đổi một mốc hay một lot, giữ dữ liệu còn lại. Chố
 trigger, replace, hold và FX theo quan sát ở từng bước. Với funding
 đến muộn phải chỉ ra vị thế gốc. Mỗi ca lỗi cần có ca sát biên đạt
 và phép tính độc lập. Giữ riêng fixture, guard, replay và engine.
+
+<a id="ag493-495"></a>
+#### AG493–495 · Funding sau đảo chiều, đáo hạn và thâm hụt
+
+[Phiếu](QUANTBT_AG_ROLLING_R486_R495_VI.md) và
+[biên nhận hai bản cài](ag_cases/verification-493-495.json).
+Chạy lại e2d27fc trên cùng ELF 96d246d8. So từng ID, JUnit, import,
+dòng đo và [oracle](ag_cases/reconcile_486_495.py) với gói a535935.
+
+- AG493 đạt 17 ca. Quyền funding vẫn thuộc long 1 tại fixing sau khi
+  đóng, đảo chiều và tách phiên hai lần. Cash 109 rồi 108, sau
+  revision thành 107 hoặc 110. Giữ riêng ca bị guard V6 từ chối
+  khi dùng placement mở vị thế. Ca dương dùng position fill.
+- AG494 đạt 22 ca. Sửa 2002 từ 5 về 0 và 2003 từ 5 lên 10. Tổng
+  không đổi nhưng nghĩa vụ còn lại ngay sau sửa là (−5, 10) hoặc
+  (0, 5) tùy khoản nào đã trả. Sau thanh toán cả hai về 0.
+  Kiểm checkpoint t20 và t25, trạng thái từng ví và thời gian nhận.
+  AG493 và AG494 dùng session native, không cộng vào lượt Endpoint.
+- AG495 đạt 44 ca. So một khoản 6 và hai khoản tổng 6 với vốn 5,9,
+  6 và 6,1. Cash có dấu −0,1, 0 và +0,1. Deficit lần lượt 0,1, 0
+  và 0. Kiểm đóng tự nguyện, thứ tự thanh lý, guard và sự khác nhau
+  của clock V4/V5 trong fixture.
