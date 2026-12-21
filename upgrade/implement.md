@@ -96167,3 +96167,13 @@ các nhánh và hash nguồn. Giữ nguyên runtime. Ngân sách 512 MiB,
 giữ 5 GiB và 100.000 inode. .maturin/codex-361-cold/cleanup.json
 giữ 16 tệp, dọn scratch riêng sau lsof. Trống thêm 45.056 byte và
 11 inode. Replay 88 ID của AG361, 363–365 tiếp tục có biên nhận riêng.
+
+#### AG369 · Chuẩn bị đối chứng clock phân số trên ứng viên
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag369-subtick).
+OMA kiểm ưu tiên fill/cancel, Q121 kiểm tồn kho và tiền, RI kiểm receipt.
+Đã ghim nguồn, đối chiếu nhánh và guard dải giá. Dự toán 128 MiB, giữ
+5 GiB và 100.000 inode, một probe. Giữ log, JUnit và hash trong
+.maturin/rolling-369-subtick. Khi cả hai vai trò đạt cùng 108 ID,
+kiểm lại nguồn và chỉ dọn tmp, numba, matplotlib và hypothesis trong
+scratch đã hết dùng. Đang chờ slot, chưa nghiệm thu bản sửa fixture.

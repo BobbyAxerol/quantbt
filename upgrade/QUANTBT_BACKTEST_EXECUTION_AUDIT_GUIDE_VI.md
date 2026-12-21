@@ -9728,3 +9728,21 @@ restore sau fill đầu tiên trước receipt. Tại t24, IOC chỉ giảm hai 
 khi NAV trước IOC là 11,99. Đúng 12,00 hoặc 12,01 thì thu hồi mandate.
 Kiểm hai phía, đổi chủ 0 và 7, đối chiếu ví riêng, posting, phí và
 vị thế. Không cộng lại 12 đầu vào chẩn đoán. Tách riêng replay AG361 v3.
+
+<a id="ag369-subtick"></a>
+### AG369 · Đối chứng Codex trước và sau điểm chạm phân số
+
+[Ca độc lập](../tests/q12116/test_bar1m_subnanosecond_cancel.py) giữ
+SELL LIMIT 102 và thay High đúng một tick. Trên đoạn tăng dài 20 giây
+đặt D bằng 102 trừ giá đầu đoạn, độ tăng 200.000 × D cộng −1, 0 hoặc
+1 tick. Cancel có hiệu lực tại 100.000 ns kể từ đầu đoạn, xê dịch ±1 ns.
+Tại cùng thời điểm khớp đi trước hủy. So thời điểm chạm bằng Fraction
+với số tick nguyên đã đi được khi hủy. Với OHLC, OLHC và hai feedback,
+hai cách tính cùng cho 20 fill và 16 hủy. So cash, lot, seal, receipt
+và 12 cold restore ở thời điểm trung tâm.
+
+Hai vai trò lần đầu đạt 72 hồi quy mỗi vai trò và chặn 36 đầu vào mới
+vì BAR1M_PATH_PRICE_BAND. Giữ nguyên lỗi fixture ở failed-band. Ca sửa
+khai báo trần giá tổng hợp 2.500.000 tick cố định và kiểm riêng lỗi
+trên instrument cũ. Kiểm công thức và Ruff đã đạt. Đợi kết quả installed
+trên e2d27fc, chưa tính 36 ca đạt. Không thay policy hoặc dữ liệu sàn.
