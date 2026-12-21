@@ -10949,3 +10949,20 @@ Hai phía, clip đầu 1, 2 hoặc 4 trong 5 lot, restore t11–14. NAV
 cuối phải bằng 20000 + 6 × (5 − clip) + (10 hoặc 17) × clip
 trên cả direct và restore, không ép kiểu. Thay giá quote cuối
 làm NAV đổi đúng 7 × clip, đổi observation t12 không tái arm.
+
+<a id="ag486-490-replay"></a>
+#### AG486–490 · Xác nhận lại sau khi nhận slot probe
+
+[166 ID trên cả hai bản cài](ag_cases/verification-486-490.json)
+và [đối soát](#ag486-495-controls). Kiểm mỗi báo cáo bằng hash
+nguồn, JUnit, kết quả gốc và phép tính theo fixture. AG486 kiểm
+shrink rồi tăng lại qua hai print và priority khi sửa đang chờ.
+AG487 tách funding từng ví khỏi thanh khoản dùng chung. AG488 giữ
+riêng trường hợp bị từ chối và sửa hợp lệ mất ưu tiên. Đổi thứ tự
+ACK trong fixture cũng đổi owner gắn ID và depth, không dùng để
+chứng minh tác động riêng của receipt. AG489–490 đọc cùng
+[72 ca bổ sung](#ag489-490-reject) về mã từ chối và trailing.
+
+Tổng AG486–495 trên e2d27fc đạt 166 + 78 + 83 = 327 ID mỗi wheel.
+303 mới theo nhãn AG, 24 hồi quy. Đối chiếu với a535935 trong
+các fixture này. Chưa bao gồm ứng viên portfolio riêng của AG438.

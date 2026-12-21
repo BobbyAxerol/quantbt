@@ -96813,3 +96813,13 @@ Q121/OMA kiểm trailing qua partial, MAC/RI đối chiếu ACK và NAV.
 quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ 21 + 13
 tệp, dọn scratch, trống tăng 90.112 byte và 22 inode. Giữ riêng
 lỗi launcher trước khi kiểm đúng cây. CI và phát hành tạm dừng.
+
+#### AG486–490 · Đóng lô và tổng hợp AG486–495
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-490-replay).
+Q121/OMA kiểm FIFO, amend và trailing. MAC/RI kiểm fee hold, funding
+từng ví và quyền sửa. 166/166 mỗi wheel e2d27fc, tổng AG486–495
+327/327 mỗi vai trò. Guard và giới hạn kèm từng ID. Một worker
+probe, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 61 tệp, dọn scratch,
+trống tăng 3.616.768 byte và 113 inode. AG xác nhận AG506–515.
+CI và phát hành giữ dừng.

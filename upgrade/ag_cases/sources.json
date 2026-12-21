@@ -3732,5 +3732,45 @@
     "witness": "499.json",
     "witness_sha256": "6b750b80eedbf47fbf6018a3202248009c50c9ef0a8661e2c85bd2d563a324a4",
     "sha256": "be748c293e55d5e6877806e9cd9c08e2eeba913962eb4d7b51d3dc27a03e5282"
+  },
+  {
+    "id": "AG486",
+    "file": "test_ag_r486_hedge_pool_shared_print_shrink_then_increase_two_prints.py",
+    "source_sha256": "5a27a453303a83e37d27939954f1b6a8a3ccb22d09b77ce40821c311595deec4",
+    "witness": "486.json",
+    "witness_sha256": "37928c10941399eee9833d4c4af33f04c47537330a37de1f7a502f569f9d626d",
+    "sha256": "448f4d4f94db2dd4be7e22ee0172cced856714bc7cae03ff114258fdaa2d1a06"
+  },
+  {
+    "id": "AG487",
+    "file": "test_ag_r487_hedge_pool_gtc_ladder_reprice_after_partial_funding_flip.py",
+    "source_sha256": "79fdde60bdaba819fbf7b2d35c0e469a28e351d460f15f94c302d40bae3fd8f6",
+    "witness": "487.json",
+    "witness_sha256": "5cd5c0a25eca442076e64fe56fa507f179dfc38e975ec054533fd407433562be",
+    "sha256": "5f69c4d479b4688bdc21568487383745c56cd9fd39eb656672c936de6dd8d2aa"
+  },
+  {
+    "id": "AG488",
+    "file": "test_ag_r488_seeded_owner_priority_ack_order_rejected_vs_valid_amend.py",
+    "source_sha256": "ec76dbc69678e09bd4351ae4cdd2e121ed1d36b82c00b78c10090b6ac1262446",
+    "witness": "488.json",
+    "witness_sha256": "0fe39edee203eace53cfc49acf35d139506b5f4d5aa0b463a81cf03848669274",
+    "sha256": "1015d787eca2e00ccb3472f85f8232dc23e27e72f40a3f3a545258938b178aba"
+  },
+  {
+    "id": "AG489",
+    "file": "test_ag_r489_owned_partial_priority_revise_with_same_bar_add.py",
+    "source_sha256": "b8f13539e387040c00fca70ae99d9f51920e848093e401b7705c03616a928103",
+    "witness": "489.json",
+    "witness_sha256": "83d8fb70a2abf8118c235196370e71f1ff241969185dcc102147936703bdc6f0",
+    "sha256": "bb81b47bbd0ddd7cc5b37e5676ae1a9dec74f2938f98674c0bd8908cd44a4c04"
+  },
+  {
+    "id": "AG490",
+    "file": "test_ag_r490_trailing_reversal_gap_zero_extreme_1tick_trail.py",
+    "source_sha256": "6475a1fd8f163b98b44531ab879febf61218f7431331b56ef59481446a450833",
+    "witness": "490.json",
+    "witness_sha256": "e5f40bf2df0c1eedee9dc9f354164e33a91aba6ff359a340241c14185a4a23ac",
+    "sha256": "04853e996d04b914d8b3d43acd1eaeb73c742f68de69cc1c29b3b1f0fe50ab15"
   }
 ]
