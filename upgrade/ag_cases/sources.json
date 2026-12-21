@@ -2684,5 +2684,21 @@
     "witness": "383.json",
     "witness_sha256": "caf1a840210b7f354ad9cffc3087df77c5b664a61104e0c85fc6bd404fb5913c",
     "sha256": "69f96f61fd72fb55ddb8d56e947750381c799e05eb0258cbebdeec391f349ddb"
+  },
+  {
+    "id": "AG384",
+    "file": "test_ag_r384_order_funding_two_revisions_amend_delta.py",
+    "source_sha256": "b04d976ca2f0f06d989d125362157c278212c99b4889df8d753cc0b3527bb00f",
+    "witness": "384.json",
+    "witness_sha256": "2d7d9c90a1f1110ea4934ccd5339d9dd7127c85a123040a24745dda05892b1a8",
+    "sha256": "9a7b1d9cf69bc34badcdc4ca7c825fb69efc71ea79c918935807494a9d6a14cd"
+  },
+  {
+    "id": "AG385",
+    "file": "test_ag_r385_maintenance_bracket_ioc_depth_boundary_reconnect.py",
+    "source_sha256": "e44dcaa16c89691d0996a54b50c558ba6f15e4c946e1bedebd1c91c5589bf851",
+    "witness": "385.json",
+    "witness_sha256": "ad3776ee0af0958d6ac6112ad01310855206e81ffdc6d4a4e73b0de7c1f47845",
+    "sha256": "ed8815aa35f4f67399d072b512ee9aab7f3bb5b11d251d168af1f73543b3ccff"
   }
 ]

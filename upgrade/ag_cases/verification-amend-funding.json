@@ -1,0 +1,220 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "5aafb4c5374a95cf5058745c8b93e6e5772e9c7aab5516d3b21d07da445a35e3",
+  "roles": {
+    "direct": {
+      "passed": 42,
+      "junit": "9a5bd7c64472e4807c44c93c31c15cc9c2cd764842ed6133bcb981ae6ec9de85",
+      "log": "8a207c2c3477da59fc5ab617b717e3e2b403df1fd6d1f45e88972bd9fc5eeba2",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 42,
+      "junit": "2a7cb7dd0747dbddf2bb32864372cb69a13fa0e1af4c3dcad2658fa0d1789632",
+      "log": "6568111a5a80e537f2471738214207f4319ac2ba0723e67a022b9f65547d78ff",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "roster": {
+    ".maturin/rolling-369-subtick/receipts": {
+      "direct": {
+        "passed": 108,
+        "junit": "c3e8fdf4be704b2d1b1053851cb0e394d924e4f3124ec96df15fce4396c99521",
+        "log": "ba168b5af1f4907fc7ab65a3335b631f0a350cffc6f09d04b1957e10ece2ca3e"
+      },
+      "rebuilt": {
+        "passed": 108,
+        "junit": "d78cba17d595f6d1cce6a370ac29f56805f9594d76a13b6d0d73f0c93c2a80d3",
+        "log": "51df4383e49d2956e2a0a0055714c3cfa02a1a886f63d5e808411c055be922b5"
+      }
+    },
+    ".maturin/codex-gap-third/receipts/final": {
+      "direct": {
+        "passed": 186,
+        "junit": "ef4db722358016dbaa64419e5fb433d958737f16e128f81b0a1a873a41737f5d",
+        "log": "ce2ec8fd73929f9fe1a693233b378e3caf1521bef522525d9ea74baa5b88aee0"
+      },
+      "rebuilt": {
+        "passed": 186,
+        "junit": "816fe0f8134501a4742bde53a6c0b29812a4719980d92f82ac79e2e2e1f3d8d6",
+        "log": "37136b87a3df5adf6ddb2b4c9a4db885367f26f1698d51a57e576e1c973d6206"
+      }
+    },
+    ".maturin/codex-loaded-378-382/receipts/AG378": {
+      "direct": {
+        "passed": 22,
+        "junit": "abaca2643c71ad1a19d300c9b9ee535a64a1581a12aeb9cb199b098750822583",
+        "log": "95d8cb247ec0af7fba8001896c341f92a98cf7ddd702b21f616d6d37dab7564e"
+      },
+      "rebuilt": {
+        "passed": 22,
+        "junit": "4d8670893ef0bb87eb04348b2dce51794d81e47c8503aaf3d47f3712d2a5fe18",
+        "log": "8caa386d6765c7ee5f193f91a9386802c41a56d9ce54f87a55bfcfda96b265bc"
+      }
+    },
+    ".maturin/codex-spot-trailing/receipts/AG380": {
+      "direct": {
+        "passed": 38,
+        "junit": "0728b4d5db45e1d569e7fc6544b9d0259591a8eba09bed941eeb7e1a05f2f0ab",
+        "log": "a332052413fa74b13c73a0777688c1e752348ce7a900b459ef4ba987e40e4237"
+      },
+      "rebuilt": {
+        "passed": 38,
+        "junit": "f68421c94bbb29983f9d75e3768c434b21acd5dbee88353c67b70876a0951185",
+        "log": "944b273083d8c98376f96bdddd62464d5cc6b20d843e795e791fa54f7ac1d0d5"
+      }
+    },
+    ".maturin/codex-loaded-378-382/receipts/AG381": {
+      "direct": {
+        "passed": 30,
+        "junit": "74506f9af5651fd5005a4aa0ce84cbb1313c89fe0cc442504f0a7895ae6d2ee3",
+        "log": "f9f28d2331b7a8db52d0bcccdea80c8f85b950ced43949dc8ac7f0517662758d"
+      },
+      "rebuilt": {
+        "passed": 30,
+        "junit": "b502e4381955cfc2d5d039a26c3a094ef75bec143e185f9e7c024fc76ad0507d",
+        "log": "88fea26b781f460544ea13576716dd2b94d443718b573942589bc20370d0b537"
+      }
+    },
+    ".maturin/codex-loaded-378-382/receipts/AG382": {
+      "direct": {
+        "passed": 34,
+        "junit": "29dcbb3a4b724c6576b653e3de33fe3adb0b03a99767fb55e7764ea14efd622c",
+        "log": "ec6fe5f66f122cb3b1cfadb44bcbb21db6fe86465bc62fb12016f3895063be20"
+      },
+      "rebuilt": {
+        "passed": 34,
+        "junit": "d2550b2a80b6b223de4b570535a55779c198780565e29310a38032ba749ed025",
+        "log": "c475da55cfeb8d6af3a5a8e86d5209dd1390b2cbdad259e60152965497e6f225"
+      }
+    },
+    ".maturin/codex-reserve-383/receipts/AG383": {
+      "direct": {
+        "passed": 30,
+        "junit": "3f59d7be3c752d24c6261f4b7169b0420e4944330f55e1cde1c75721a4916559",
+        "log": "0f5d3d488c1ec4394ebeb803e206be913d1f87693869b0eb01361e6a36123647"
+      },
+      "rebuilt": {
+        "passed": 30,
+        "junit": "ef8ffad3e2cfd9a7d217fae767245d05bdcbfd90f5257339f2454f7b11d6bffb",
+        "log": "ac01886fd5a22656a20eea1df63d570ab5a652994bc89b6c54aeeafe7f168e6a"
+      }
+    },
+    ".maturin/codex-revisions-384/receipts/AG384": {
+      "direct": {
+        "passed": 18,
+        "junit": "9566e820e401b8ff78def52c6ab84c581876c82af284975e29627c1dd3ef6eab",
+        "log": "a1702a97109945076746eedaa15ece1b2b1afc25dc0fe64895857a2d206cbaff"
+      },
+      "rebuilt": {
+        "passed": 18,
+        "junit": "fd8beb9dd4071bb63cfbd74286924514ca196b3bbd5238ad31e10ee8619ffd8f",
+        "log": "4fe5c53a2ddd28851fc53e261701f1ed40cb243a82493603086e993fef5d7450"
+      }
+    },
+    ".maturin/codex-revisions-384/receipts/AG385": {
+      "direct": {
+        "passed": 34,
+        "junit": "70e5802a6a2b77a8b9e51cf14fa682cb78aadbf3d60b4e23d514eeac87b96ae8",
+        "log": "a9cdfacd5ccab6e8dc3d8c5df3b8fb01218500829a83bd574c8570fcc3eb4f7a"
+      },
+      "rebuilt": {
+        "passed": 34,
+        "junit": "6caf610e7823d104ef6e0ca8e53a6d72c0d3465672d1bb8cc6c95999eb91154e",
+        "log": "ea0cfea1223db7e72510ab5a3c55b5cca92dab63444aac6414e5fb6491545dc1"
+      }
+    },
+    ".maturin/codex-amend-revision/receipts/campaign": {
+      "direct": {
+        "passed": 42,
+        "junit": "9a5bd7c64472e4807c44c93c31c15cc9c2cd764842ed6133bcb981ae6ec9de85",
+        "log": "8a207c2c3477da59fc5ab617b717e3e2b403df1fd6d1f45e88972bd9fc5eeba2"
+      },
+      "rebuilt": {
+        "passed": 42,
+        "junit": "2a7cb7dd0747dbddf2bb32864372cb69a13fa0e1af4c3dcad2658fa0d1789632",
+        "log": "6568111a5a80e537f2471738214207f4319ac2ba0723e67a022b9f65547d78ff"
+      }
+    }
+  },
+  "unique_junit_ids_per_role": 542,
+  "id_sha256": "4aaec3b450de5cdf9e91cf6c118e372962c3291ad34a8e825cad1bee1c8282d0",
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 13,
+    "removed": [
+      ".maturin/codex-amend-revision/scratch"
+    ],
+    "before": [
+      528742506496,
+      80883186
+    ],
+    "after": [
+      528742551552,
+      80883197
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 126976,
+    "manifest": "a24bffcb4a443dfa9b63b8f9d5cb6fc5f3b5b72d2fc9e8e8670eeba663a2ccf7"
+  },
+  "direct_only_gap_diagnostic": {
+    "scope": "direct diagnostic only",
+    "rows": [
+      [
+        0,
+        88,
+        91,
+        19247,
+        8,
+        20047
+      ],
+      [
+        1,
+        88,
+        91,
+        19338,
+        7,
+        20038
+      ],
+      [
+        0,
+        93,
+        93,
+        19249,
+        8,
+        20049
+      ],
+      [
+        1,
+        93,
+        93,
+        19340,
+        7,
+        20040
+      ]
+    ],
+    "log": "fef1949bce3dee609b3b3b2c764e8b5ccb49417ea27834815d7c72ad4fd63176"
+  },
+  "diagnostic_cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 16,
+    "removed": [
+      ".maturin/codex-ag378-380/scratch"
+    ],
+    "before": [
+      528726953984,
+      80883238
+    ],
+    "after": [
+      528726986752,
+      80883246
+    ],
+    "free_bytes_delta": 32768,
+    "free_inodes_delta": 8,
+    "allocated_upper_bound": 147456,
+    "manifest": "4e033f397771d531e711c903bc7866c0314e4ef33c8bf1f8af30a8c663540ffe"
+  }
+}

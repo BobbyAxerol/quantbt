@@ -9951,3 +9951,31 @@ kiểm comparator. Các biến thể sai chỉ dùng làm đối chứng.
 
 Kết quả chỉ áp dụng cho fixture đã ghim. Không suy rộng từ phí giả lập
 sang tier của tài khoản thật hoặc từ kịch bản phút sang lịch sử tick.
+
+<a id="ag384-385-corrections"></a>
+### AG384–385 · Hiệu chỉnh funding và thanh lý sau TP
+
+[Phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) ·
+[AG](ag_cases/verification-384-385.json) ·
+[Oracle bổ sung](../tests/q12116/test_amend_between_funding_corrections.py) ·
+[Danh sách lượt kiểm](ag_cases/verification-amend-funding.json).
+
+- AG384 v3 đạt 18, gồm hai guard từ chối event 505 dùng lại revision 2
+  và restore nhánh chỉ có 504. Trong fixture AG, amend ở 18 xảy ra trước
+  hai correction 24 và 26. Codex thêm 42 ca với revision 1 ở 17, amend
+  sau 17, fill ở 22 và revision 2 ở 23 nhận lúc 26. Kiểm hai chiều,
+  ba tổng lot và bảy cutoff. Vị thế khi nhận thay đổi ở 25. Tại fixing
+  hai chủ đã có 5 và 3 lot, nên tiền cuối theo từng chủ là −10 và −6
+  cho long, ngược dấu cho short. Đối chiếu cả phí, ví, receipt và restore.
+- AG385 v3 đạt 34. Khi depth 9, vốn 309 thiếu 1 đơn vị để chi trả.
+  Vốn 310 cho phép khớp 9, cash về 0, còn 1 lot. Lý do hủy phần dư
+  IOC nằm trên báo cáo fill. Phân biệt với từ chối không khớp. Khi TP
+  bán 4 trước, IOC chỉ được bán tối đa 6. So cash, phí, MM, NAV, thiếu
+  hụt và bản khôi phục. Hai guard 309/9 lặp đầu vào H1 ở hai feedback.
+- Đối chiếu độc lập 36 hàng H1. Giữ biên nhận v1/v2 của AG riêng.
+  Bản tích hợp sửa mô tả đầu hai module sau khi chạy, kiểm AST phần
+  thực thi trùng nhau. Nguồn đã chạy ghim trong packet, hash lưu trữ
+  trong sources.json. Không đổi runtime.
+- Probe riêng trên direct xác minh 4 điểm mở 88/93 sau gap có 0/1 lot.
+  Thứ tự các cột trong receipt là volume, Open, giá khớp, cash, số lot
+  còn giữ và NAV. Chờ slot check 911 giây. Không tính vào hai vai trò.

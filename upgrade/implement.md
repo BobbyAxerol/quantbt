@@ -96322,3 +96322,19 @@ là 128 MiB mỗi nơi, codex-spot-trailing 512 MiB. Duy trì dư 5 GiB
 và 100.000 inode. Sau ba lượt dọn scratch riêng giữ 75 tệp, tổng
 chênh lệch đo tại các lần dọn +135.168 byte và 33 inode. Chuyển sang
 AG384–385. Probe riêng 88/93 vẫn xếp hàng, không tính vào exit.
+
+#### AG384–385 và amend giữa hai lần correction · PASS local
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag384-385-corrections)
+và [receipt](ag_cases/verification-amend-funding.json). Q121 giữ funding
+và ledger, OMA giữ IOC, RI đọc receipt. Đã kiểm phần giao các nhánh.
+AG đạt 52 ca và Codex thêm 42 ca qua restore trên mỗi vai trò e2d27fc.
+Đã khép AG376–385 với 312 ID mỗi vai trò, gồm 106 đã lưu trước đó.
+Trong đợt này 10 lượt cho 542 ID JUnit phân biệt mỗi vai trò, gồm
+108 + 186 + 206 + 42. ID khác nhau có thể dùng cùng đầu vào.
+Đã kiểm 335 module AG. Dự toán .maturin/codex-revisions-384 và
+codex-amend-revision 128 MiB mỗi nơi, codex-ag378-380 512 MiB.
+Dư 5 GiB và 100.000 inode. Dọn scratch ba lượt giữ 58 tệp, tổng
+chênh lệch +122.880 byte và 30 inode. Tiếp nhận AG386–395 theo
+[phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) khi có bàn giao.
+CI và phát hành vẫn dừng.
