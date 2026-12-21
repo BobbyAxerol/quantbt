@@ -10217,3 +10217,20 @@ lượng đã sắp và số phí, thiếu giá có thứ tự. AG417 peer bán 
 chưa thể khớp ở 95. Hai kết quả này riêng lẻ chưa đủ kết luận về
 thứ tự phân bổ. AG406 còn cần ràng buộc loại lỗi từ chối cụ thể.
 Kết quả giới hạn trên fixture, không suy rộng sang parity sàn.
+
+<a id="ag417-open"></a>
+### AG417 · Hai lệnh cùng có thể thoát tại Open
+
+[Phạm vi](QUANTBT_AG_ROLLING_R416_R420_VI.md) · [Ca mới](../tests/q12116/test_gap_exit_same_open.py)
+· [Hai vai trò](ag_cases/verification-same-open.json).
+
+Long và Short mở ba lot tại 100. Hai STOP_LIMIT reduce-only cùng
+trigger cách 4 và cùng limit cách 5. Gap đến đúng limit, chỉ có
+một lot thanh khoản. Lệnh hai lot FOK phải nhường cả lot cho IOC
+một lot. Đổi FOK thành IOC thì lệnh đến trước lấy lot đó.
+Hoán đổi thứ tự gửi và kiểm lệnh sau không còn treo. Kỳ vọng
+NAV ở nến gap là 985 trừ (300 + giá khớp) / 128. Tại nến kế,
+cho một lệnh khác thoát ở mức lãi 4 hoặc không cấp thanh khoản.
+Đối chiếu lượng, hướng, phase OPEN, phí và NAV trước và sau thay đổi.
+V4/V5 Python và Rust, mỗi ID chạy cả orders và strategy với cả
+hai mức thanh khoản tương lai. Đây là ưu tiên theo tape mô phỏng.

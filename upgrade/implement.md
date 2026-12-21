@@ -96445,3 +96445,12 @@ dùng đúng tên module. Mỗi lần giới hạn 128 MiB và một worker,
 dư 5 GiB và 100.000 inode. Chỉ dọn scratch đã ngừng, giữ lần lượt
 59 và 160 tệp. Mỗi lần tăng 45.056 byte và 11 inode trống.
 Đối soát lại lần nộp thứ hai riêng, chưa chạy CI.
+
+#### AG417 · PASS local cạnh tranh tại Open
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag417-open)
+· [Kết quả](ag_cases/verification-same-open.json). OMA và Q121,
+32 ID mới và 128 mô phỏng mỗi vai trò e2d27fc. Giữ giới hạn
+với order book thật. .maturin/codex-same-open-417 dùng một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Đã dọn scratch, giữ 14 tệp,
+tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
