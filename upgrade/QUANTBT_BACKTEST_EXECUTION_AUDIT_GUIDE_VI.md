@@ -9168,3 +9168,35 @@ OMA theo dõi quyền giảm giữa các chủ và điều kiện duy trì
 mandate. RI kiểm mốc nhìn thấy từng vị thế và nghĩa vụ sau
 khôi phục. Bản AG dùng a535935. Bản kiểm tích hợp phải đi qua
 hai bộ cài có cùng ELF và có đối chiếu từng ID với hồ sơ AG.
+
+<a id="installed-ag346-355"></a>
+
+### AG346–355 · Quyền nhận fill khi hai lệnh cùng giá
+
+[Biên nhận hai bản cài](ag_cases/verification-346-355.json) đối chiếu
+bản AG a535935 với e2d27fc. Mỗi bản cài khớp 899 tệp nguồn, cùng
+wheel và ELF với bản còn lại. Đối chiếu từng ID, tham số và kết quả
+sau khi bỏ phần đường dẫn khác nhau của test.
+
+| Nhóm | ID mỗi bản | Phạm vi |
+|---|---:|---|
+| AG346–355 | 418 | 336 ca engine mới, 24 ca adapter mới, 20 ca kiểm đầu vào và 38 hồi quy |
+| Codex AG351–355 | 156 | 135 ca bracket và maintenance, 21 ca FX và funding, gồm 28 ca từng thiếu biên nhận |
+| Adapter | 126 | Kiểu dữ liệu clock, lượng còn lại, thứ tự receipt và trạng thái cuối |
+
+Tổng 700 ID riêng mỗi vai trò. Các ID có thể kiểm cùng một tình huống
+kinh tế. [Bộ đọc độc lập](ag_cases/reconcile_346_355.py) kiểm lại
+các điều kiện từ tham số và kết quả của 360 hàng mới có quan sát.
+Mỗi lần thay một trường kết quả, cả 360 sai lệch đều bị phát hiện trên
+mỗi bản cài. Đây là sửa dữ liệu đối chứng, không thay mã matcher.
+
+Ở AG352, phép kiểm cũ chép lượng TP2 từ kỳ vọng sang kết quả. Nếu
+hai TP có cùng giá, chỉ nhìn cash và phí sẽ bỏ sót đổi nhầm ID.
+[Bản tích hợp](ag_cases/test_ag_r352_protection_cash_partition_three_exits_last_tp_boundary.py)
+kiểm chuỗi ID và cộng lượng của 102. Chạy lại 54/54 trên mỗi bản cài.
+Trong 44 ca có TP2, đổi 102 thành 101 trong khi giữ giá, lượng và
+phí bị phát hiện đủ 44 lần. Các ca này nằm trong 418 ID đã ghi.
+
+AG347 dùng độ trễ chung, không chứng minh đảo thứ tự ACK và fill
+trong engine. Phép thử đảo thứ tự dùng adapter riêng. Không suy rộng
+sang tự khớp trên sàn. Các lần thử trước vẫn giữ log và trạng thái gốc.

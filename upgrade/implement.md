@@ -95782,3 +95782,25 @@ Giữ log và artifact, chỉ dọn scratch đã duyệt. Q121, RI, OMA và
 NEXT-07 cùng lineage đã kiểm. MAC chỉ khác plan. Đã kiểm đủ mười
 module nguồn ở AG 04e38c7. Chờ từng READY hoặc PARTIAL, chưa
 nghiệm thu gói mới. Không cấp quyền sửa runtime AG, CI hay push.
+
+AG352 cần kiểm thêm chủ sở hữu TP2. Bản bàn giao tính tp2_lots
+trong got từ công thức kỳ vọng. Giữ bản đã khóa, sửa bản tích hợp
+đọc từ ID lệnh từng fill, thử đổi ID với giá và lượng nguyên vẹn.
+Kiểm lại riêng 54 ID trên cả hai bộ cài. Không cộng vào số ca gốc.
+
+#### AG346–355 · PASS_LOCAL_SCOPED trên e2d27fc
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-ag346-355)
+và [biên nhận](ag_cases/verification-346-355.json). Mỗi wheel đạt
+418/418 từ AG, 156/156 đối chứng riêng và 126/126 adapter. Ghi lại
+lỗi đo TP2 trong fixture và kiểm lại 54 ID, không tính thêm. Đã
+chốt 26 ca AG351 và 2 ca AG353 còn chờ. Không có lỗi runtime mới
+tái hiện trên ma trận này. Vẫn tách clock ACK của adapter khỏi
+độ trễ phản hồi chung của phiên. AG356–365 đã giao.
+
+Đã kiểm lsof, hash và trạng thái Git. Biên nhận cleanup.json tại
+.maturin/rolling-351-352, rolling-353-355, codex-ag346-355 và
+.maturin/adapter-effects-e2d27fc của cây adapter. Dung lượng trống
+tăng lần lượt 40.960, 40.960, 3.661.824 và 54.988.800 byte trong
+các cửa sổ dọn riêng. Giữ hai bộ cài e2d27fc, log, wheel và sdist.
+CI, push và phát hành tiếp tục tạm dừng.

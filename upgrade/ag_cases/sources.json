@@ -2368,5 +2368,86 @@
     "witness": "intake-345-345.json",
     "witness_sha256": "4458805c4ef22c37366a1472442fbfe421f0f33fdc2f44a4aabea5c45a0fb296",
     "integration": "Documentation and comments only. Identical executable AST to the supplied source."
+  },
+  {
+    "id": "AG346",
+    "file": "test_ag_r346_owned_amend_trigger_boundary_post_partial_tp_wrong_book.py",
+    "source_sha256": "79231115e9155270d47d6d586bb1717e25ffae389c8618a9568bd5836e3fb22b",
+    "witness": "intake-346-346.json",
+    "witness_sha256": "8c9c8411fddd70dc5d5136df7050c13157ce1ed9cde9dee1dd10e37494b1a927",
+    "sha256": "79231115e9155270d47d6d586bb1717e25ffae389c8618a9568bd5836e3fb22b"
+  },
+  {
+    "id": "AG347",
+    "file": "test_ag_r347_protection_after_parent_change_swap_cancel_ack_late_fill.py",
+    "source_sha256": "c077b13a453d022ba1cf3b9e003583809184f6d8ae4d4ed3e120562d4acbb2ba",
+    "witness": "intake-347-347.json",
+    "witness_sha256": "4d8ff93261aa65d2b167d9c205d73e8394016a13ed189ddda5f3861cd80bf265",
+    "sha256": "c077b13a453d022ba1cf3b9e003583809184f6d8ae4d4ed3e120562d4acbb2ba"
+  },
+  {
+    "id": "AG348",
+    "file": "test_ag_r348_trailing_reversal_reset_pre_reversal_extreme_shift.py",
+    "source_sha256": "dcfb7b1567a97e4956407d690e46b3fd522c3586f9daf7ca250cc01b21113c9c",
+    "witness": "intake-348-348.json",
+    "witness_sha256": "c099d0c1177083927581c7a6a012f2d1a8f7dbee1534584d1ed99428edfe0985",
+    "sha256": "dcfb7b1567a97e4956407d690e46b3fd522c3586f9daf7ca250cc01b21113c9c"
+  },
+  {
+    "id": "AG349",
+    "file": "test_ag_r349_owned_stop_gap_recovery_two_owners_same_tp_zero_vol_bar.py",
+    "source_sha256": "5c441dd3a430e352508ddb328a9dd9e4c034cf524899ee440418ee96df8e05a5",
+    "witness": "intake-349-349.json",
+    "witness_sha256": "e95e95964556b1364468a6a43eb9be83bab24d24084c68adfa9e531eabd2ee93",
+    "sha256": "5c441dd3a430e352508ddb328a9dd9e4c034cf524899ee440418ee96df8e05a5"
+  },
+  {
+    "id": "AG350",
+    "file": "test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py",
+    "source_sha256": "8235325f9019163f508710638a372f78f33bc166eaea0940e46702f5cb2030d3",
+    "witness": "intake-350-350.json",
+    "witness_sha256": "1c61194f1d72ee57e65aa0a827e0d4aa0fef1e6d630df5cf992c332252cc2a18",
+    "sha256": "8235325f9019163f508710638a372f78f33bc166eaea0940e46702f5cb2030d3"
+  },
+  {
+    "id": "AG351",
+    "file": "test_ag_r351_protection_maintenance_race_zero_depth_retry_restore.py",
+    "source_sha256": "1256e07b67b2954852f19da1b0a7935bf79ba4fa754fce15b4e04d5ae74fc016",
+    "witness": "intake-351-351.json",
+    "witness_sha256": "043fa627aeb3d8ddb99fb495144d7bef912cb3e458fa9612caa063590189be47",
+    "sha256": "1256e07b67b2954852f19da1b0a7935bf79ba4fa754fce15b4e04d5ae74fc016"
+  },
+  {
+    "id": "AG352",
+    "file": "test_ag_r352_protection_cash_partition_three_exits_last_tp_boundary.py",
+    "source_sha256": "d32d3733641aef3b705f7371f2376270bbea6cb5e17afe2d12d050cdc0f197e6",
+    "witness": "intake-352-352.json",
+    "witness_sha256": "bd25175f79e26863c26c40306f5a1eab423862b1684ce1c06bbb656c1f4909c4",
+    "integration": "Read TP2 quantity from actual order IDs, assert the fill owner sequence and detect a relabeled TP2 with unchanged price, quantity and fees.",
+    "sha256": "5aa92bcaff3b867c143e3ca901a9cb3a4e63d6da62fee443cc6c6d91cc18f347"
+  },
+  {
+    "id": "AG353",
+    "file": "test_ag_r353_physical_action_hedged_expiry_fx_post_vs_at_settlement.py",
+    "source_sha256": "a5d8411695c357cd5198eccdb12f53a304b6aea473d23a83f2e32dbc33b9f977",
+    "witness": "intake-353-353.json",
+    "witness_sha256": "38c5534da270c66bbff5b3d06eb3971adccf688b555816315e7f814ef6f4cacd",
+    "sha256": "a5d8411695c357cd5198eccdb12f53a304b6aea473d23a83f2e32dbc33b9f977"
+  },
+  {
+    "id": "AG354",
+    "file": "test_ag_r354_oma_bar1m_funding_episode_custody_fixing_seal_swap.py",
+    "source_sha256": "427e5dd99209d376013634dc40937dc51247e79921b7479603d9e7f4142208c5",
+    "witness": "intake-354-354.json",
+    "witness_sha256": "dae17e9226254790ba9c1565cd171f4174a9ca3e155ac5afcc2bb73b94d81da6",
+    "sha256": "427e5dd99209d376013634dc40937dc51247e79921b7479603d9e7f4142208c5"
+  },
+  {
+    "id": "AG355",
+    "file": "test_ag_r355_working_venue_funding_index_tier_cancel_remainder.py",
+    "source_sha256": "ca2da2aef2b258708528f34bb7224f725ed42d36d55c8492e4fc4a59c086925b",
+    "witness": "intake-355-355.json",
+    "witness_sha256": "575aa24f1aace3f1aa2711d36d3a0b9865dff17681c89f99713f2cdd3b6b11a6",
+    "sha256": "ca2da2aef2b258708528f34bb7224f725ed42d36d55c8492e4fc4a59c086925b"
   }
 ]

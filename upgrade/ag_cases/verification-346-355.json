@@ -1,0 +1,329 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "ag_baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "ag": {
+    "AG346": {
+      "round": "AG346",
+      "source": "test_ag_r346_owned_amend_trigger_boundary_post_partial_tp_wrong_book.py",
+      "source_sha256": "79231115e9155270d47d6d586bb1717e25ffae389c8618a9568bd5836e3fb22b",
+      "calls": {
+        "simulate": 30,
+        "backtest": 30,
+        "event_driven": 30
+      },
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "4a38453b05d1650a042752ae05cf51cc21415172e591e915751cb1acf08f06a8",
+      "entries": 32,
+      "stems": [
+        "ag346-a535-direct-v2",
+        "ag346-a535-rebuilt-v2"
+      ],
+      "attempt": 1
+    },
+    "AG347": {
+      "round": "AG347",
+      "source": "test_ag_r347_protection_after_parent_change_swap_cancel_ack_late_fill.py",
+      "source_sha256": "c077b13a453d022ba1cf3b9e003583809184f6d8ae4d4ed3e120562d4acbb2ba",
+      "calls": {
+        "simulate": 28,
+        "backtest": 28,
+        "event_driven": 28
+      },
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "7fad6ae58ee3da767a5513a4ddc92b44ea43617486dbe427324561a71063aed7",
+      "entries": 31,
+      "stems": [
+        "ag347-a535-direct-v2",
+        "ag347-a535-rebuilt-v2"
+      ],
+      "attempt": 2
+    },
+    "AG348": {
+      "round": "AG348",
+      "source": "test_ag_r348_trailing_reversal_reset_pre_reversal_extreme_shift.py",
+      "source_sha256": "dcfb7b1567a97e4956407d690e46b3fd522c3586f9daf7ca250cc01b21113c9c",
+      "calls": {
+        "simulate": 78,
+        "backtest": 78,
+        "event_driven": 78
+      },
+      "count": 78,
+      "kinds": {
+        "new": 74,
+        "regression": 4
+      },
+      "manifest": "983090910debebd0450e156959cd3ce0623a70be92b06137453579bd12eab21c",
+      "entries": 17,
+      "stems": [
+        "ag348-a535-direct-v1",
+        "ag348-a535-rebuilt-v1"
+      ],
+      "attempt": 2
+    },
+    "AG349": {
+      "round": "AG349",
+      "source": "test_ag_r349_owned_stop_gap_recovery_two_owners_same_tp_zero_vol_bar.py",
+      "source_sha256": "5c441dd3a430e352508ddb328a9dd9e4c034cf524899ee440418ee96df8e05a5",
+      "calls": {
+        "simulate": 30,
+        "backtest": 30,
+        "event_driven": 30
+      },
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "3700566226656534dd4977540266021c1df4e8bbfe192f7908720c54355e212a",
+      "entries": 17,
+      "stems": [
+        "ag349-a535-direct-v1",
+        "ag349-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG350": {
+      "round": "AG350",
+      "source": "test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py",
+      "source_sha256": "8235325f9019163f508710638a372f78f33bc166eaea0940e46702f5cb2030d3",
+      "calls": {},
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "25ff8289df4e9fc20d644ab05df058f39091fe1476f4524b03981df682bbccac",
+      "entries": 61,
+      "stems": [
+        "ag350-a535-direct-v4",
+        "ag350-a535-rebuilt-v4"
+      ],
+      "attempt": 1
+    },
+    "AG351": {
+      "round": "AG351",
+      "source": "test_ag_r351_protection_maintenance_race_zero_depth_retry_restore.py",
+      "source_sha256": "1256e07b67b2954852f19da1b0a7935bf79ba4fa754fce15b4e04d5ae74fc016",
+      "calls": {
+        "simulate": 78,
+        "backtest": 78,
+        "event_driven": 78
+      },
+      "count": 78,
+      "kinds": {
+        "new": 74,
+        "regression": 4
+      },
+      "manifest": "ff20ca9e1293edc54b5a48bdcd0155574eaa16a581f1d3e8168b65e13ab4f483",
+      "entries": 32,
+      "stems": [
+        "ag351-a535-direct-v2",
+        "ag351-a535-rebuilt-v2"
+      ],
+      "attempt": 1
+    },
+    "AG352": {
+      "round": "AG352",
+      "source": "test_ag_r352_protection_cash_partition_three_exits_last_tp_boundary.py",
+      "source_sha256": "d32d3733641aef3b705f7371f2376270bbea6cb5e17afe2d12d050cdc0f197e6",
+      "calls": {
+        "simulate": 54,
+        "backtest": 54,
+        "event_driven": 54
+      },
+      "count": 54,
+      "kinds": {
+        "new": 50,
+        "regression": 4
+      },
+      "manifest": "9cada3296a89597e47be2dd8f7a40abd803bcbdb15491182c9f3ac60387878aa",
+      "entries": 17,
+      "stems": [
+        "ag352-a535-direct-v1",
+        "ag352-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG353": {
+      "round": "AG353",
+      "source": "test_ag_r353_physical_action_hedged_expiry_fx_post_vs_at_settlement.py",
+      "source_sha256": "a5d8411695c357cd5198eccdb12f53a304b6aea473d23a83f2e32dbc33b9f977",
+      "calls": {
+        "simulate": 18,
+        "backtest": 18,
+        "event_driven": 18
+      },
+      "count": 20,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "6d4f115fad21d1b538d19d4cdab6d07277946a4f49e677d607662a5ed89baa84",
+      "entries": 17,
+      "stems": [
+        "ag353-a535-direct-v1",
+        "ag353-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG354": {
+      "round": "AG354",
+      "source": "test_ag_r354_oma_bar1m_funding_episode_custody_fixing_seal_swap.py",
+      "source_sha256": "427e5dd99209d376013634dc40937dc51247e79921b7479603d9e7f4142208c5",
+      "calls": {
+        "simulate": 38,
+        "backtest": 38,
+        "event_driven": 38
+      },
+      "count": 38,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "3da8c12bb3f90889673d394be0dfd5d7931a9553a8d65a612c20f20c73dfdd6e",
+      "entries": 17,
+      "stems": [
+        "ag354-a535-direct-v1",
+        "ag354-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG355": {
+      "round": "AG355",
+      "source": "test_ag_r355_working_venue_funding_index_tier_cancel_remainder.py",
+      "source_sha256": "ca2da2aef2b258708528f34bb7224f725ed42d36d55c8492e4fc4a59c086925b",
+      "calls": {
+        "simulate": 28,
+        "backtest": 28,
+        "event_driven": 28
+      },
+      "count": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "a21e3e591ac7a704260742267eeed580da14f4a039e1cefb35d909557ae4c633",
+      "entries": 19,
+      "stems": [
+        "ag355-a535-direct-v1",
+        "ag355-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    }
+  },
+  "roles": {
+    "direct": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "core_members": 899,
+      "adapter": {
+        "passed": 126,
+        "junit": "2d8c4861c2f322d0da4a243c0e815673e0c25b1fc8075d8367b8b9dbccc23763",
+        "log": "2366b909e580846ddeed525d15ebc6326f388cfee175585b9437f20203c106c8"
+      },
+      "bracket_maintenance": {
+        "passed": 135,
+        "junit": "a858c16145fa449b7e1b164f8e513811e39a4e54b17bbc9787b59556c15edb2f",
+        "log": "caa583caf461772dfb0fefa8f853ec512b70e8a2763e8bb040ee1ba94d00a652"
+      },
+      "fx_funding": {
+        "passed": 21,
+        "junit": "80a30014c1f5849495427ff2e42ddda9b41b36e83fac9b5d317652e3ed1c361d",
+        "log": "afc79b7c96cd715d9d914d5d6c0675d8e043085977e0373b4900cd755d0ad5d2"
+      },
+      "ag": {
+        "passed": 418,
+        "junit": "12de7abdb1d73b09329e7a8d88b8c7188001d8fd70374b78d30a21cd4efd9f08",
+        "log": "f8c309a62193b30cdda83f55cdc2b532dc86760778454305826bab995d840c68",
+        "workload": "5fa3fb84fb8895c97ebb35618b07623408a54abb6ba283065c4030eb5e269567",
+        "independent": {
+          "checked": 360,
+          "mutations_detected": 360,
+          "by_round": {
+            "AG346": 24,
+            "AG347": 24,
+            "AG348": 72,
+            "AG349": 24,
+            "AG350": 24,
+            "AG351": 72,
+            "AG352": 48,
+            "AG353": 16,
+            "AG354": 32,
+            "AG355": 24
+          }
+        }
+      },
+      "stronger": {
+        "passed": 54,
+        "junit": "c4024bf9e0daa0eec5225dd34ade22d04379bd1bea681fa3e91aef56df72017b",
+        "log": "e81f743cf30c46b61159a474593aad4a5706d02e5c023773d92a69f4cb3698c5",
+        "workload": "9db5617c2440e93c72dc96af256a87168774dbdf3ec156414e34c5b749609a30",
+        "tp2_owner_mutations": 44
+      }
+    },
+    "rebuilt": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "core_members": 899,
+      "adapter": {
+        "passed": 126,
+        "junit": "6ebec1ddea4e92f0ec0223e3c9a5d283757595127969de74905ffaa9ac1da016",
+        "log": "b855be97f565229bfd816d3966dab8d4396785848092780af65279d0aa2d4481"
+      },
+      "bracket_maintenance": {
+        "passed": 135,
+        "junit": "f0e10f2f06d867bb02429ab43ec59e9e685b3e9cd6cec255a44dee1a8f873269",
+        "log": "b3baf139f56cba23705b529f1f41cabb6ad5feecd188d64beba85b2869e7d2aa"
+      },
+      "fx_funding": {
+        "passed": 21,
+        "junit": "d5dc60e54da9cf3e5f76384779f6941423a26d33f0fc04f73c98476e293685d2",
+        "log": "47dca8532775b0ef73c05000f4e020f50493aa7775faa30f4e1ee4645fc6cb60"
+      },
+      "ag": {
+        "passed": 418,
+        "junit": "0b97f20089c859e5129cb0b9d622e56574e5c393f447f3ad1161c55dd867c71c",
+        "log": "6c26d42b7973e0b7685554fcbc036780f98fa82324b7321b781da0260a464ece",
+        "workload": "5fa3fb84fb8895c97ebb35618b07623408a54abb6ba283065c4030eb5e269567",
+        "independent": {
+          "checked": 360,
+          "mutations_detected": 360,
+          "by_round": {
+            "AG346": 24,
+            "AG347": 24,
+            "AG348": 72,
+            "AG349": 24,
+            "AG350": 24,
+            "AG351": 72,
+            "AG352": 48,
+            "AG353": 16,
+            "AG354": 32,
+            "AG355": 24
+          }
+        }
+      },
+      "stronger": {
+        "passed": 54,
+        "junit": "e5be2c9764d3e1b7677fa279eb96be580e8c2e753e8eb20d8844041c82861d0a",
+        "log": "222fc760e02116132e3f24fbe8d4d287036b920952de4d4b46e4a83366ce3333",
+        "workload": "9db5617c2440e93c72dc96af256a87168774dbdf3ec156414e34c5b749609a30",
+        "tp2_owner_mutations": 44
+      }
+    }
+  },
+  "scope": [
+    "418 distinct AG IDs including 38 regressions and 20 guards. 24 of the 360 new observed cases test adapter readback, not matching.",
+    "AG347 has a single fixed feedback delay. ACK inversion is covered only on the separate adapter route.",
+    "AG352 is repeated with actual TP2 fill ownership. The 54 IDs are not added twice.",
+    "156 independent scenario IDs and 126 adapter IDs are separate from the 418 supplied IDs. Economic overlap is possible. No venue or live parity claim."
+  ]
+}

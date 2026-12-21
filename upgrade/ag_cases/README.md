@@ -182,3 +182,18 @@ Bộ đọc mặc định vẫn yêu cầu đúng mã đang có ở worktree AG.
 lịch sử, cung cấp cả SHA-256 manifest lẫn SHA-256 test từ lần nhận
 ban đầu. Kết quả chỉ có trạng thái HISTORICAL_ONLY. AG347 và AG348
 đã thay đổi kể từ lần chạy này. Xem [giới hạn của từng oracle](../QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation).
+
+## AG346–355
+
+[Biên nhận 418 ID](verification-346-355.json) trên e2d27fc.
+AG347 và AG348 dùng attempt-002. Các vòng còn lại dùng attempt-001.
+[Đối chiếu độc lập](reconcile_346_355.py) nhận tệp JSON chứa các hàng
+workload của một vai trò, bỏ qua trường exp và kiểm 360 hàng quan sát.
+
+```bash
+python3 -IB upgrade/ag_cases/reconcile_346_355.py .maturin/codex-ag346-355/receipts/direct.json
+```
+
+AG352 trong kho đọc lượng TP2 từ lệnh 102. Hash của bản AG gốc và bản
+tích hợp được lưu riêng trong sources.json. Khi đọc biên nhận, dùng
+mục stronger cho phép kiểm chủ lệnh. Mục ag giữ lịch sử gốc.
