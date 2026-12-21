@@ -96126,3 +96126,15 @@ và thứ tự reduce-only. Giữ quyền ghi của Q121 và OMA, RI đọc theo
 primus-build, 1 GiB đĩa mỗi vòng, giữ 5 GiB và 100.000 inode. Codex
 dự toán 16 MiB đọc hồ sơ, không tạo scratch cần dọn. Giữ CI và phát hành
 tạm dừng. Chưa ghi nhận ca đạt từ phiếu giao việc.
+
+#### AG366–375 · Đối soát đã ghi nhận trên nền AG
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375-reconcile)
+và [biên nhận](ag_cases/reconciliation-366-375.json). 333 ID mỗi vai trò,
+không cộng lượt lặp. Đối soát 232 hàng ngoài AG368, 232 đối chứng âm.
+AG368 đã kiểm fill và funding trên lần 003, tiếp tục chốt requested_at.
+AG375 là controller. Q121 kiểm ledger, OMA kiểm quyền thoát và RI kiểm
+receipt. Chờ kiểm ứng viên. Đã đối chiếu worktree, giữ nguyên job và
+runtime. Kiểm hash và cleanup bước đọc, không có scratch, giữ 33.602
+byte trước biên nhận. Trống toàn máy giảm 27.164.672 byte và 390 inode
+khi có job khác. AG đã ACK AG411–415, đang chạy AG376–380.

@@ -1,0 +1,212 @@
+{
+  "status": "AG_BASELINE_SCOPED",
+  "rounds": {
+    "AG366": {
+      "ids": 52,
+      "manifest": "ffa2e632fcd804e88df6788f338b7347c4846503af4998848e80b49e39dd2c05",
+      "source": "d35a900f92be3142c8e3b536933ddec37564c8972e65667e6f276a2fecd7905e",
+      "roles": {
+        "direct": {
+          "sha256": "7033ad3dcd9fef0f3568900e906cfc9cf610e456026683e9539d3171e1ae82b1",
+          "checked": 32,
+          "mutated": 32,
+          "other_ids": 20
+        },
+        "rebuilt": {
+          "sha256": "7033ad3dcd9fef0f3568900e906cfc9cf610e456026683e9539d3171e1ae82b1",
+          "checked": 32,
+          "mutated": 32,
+          "other_ids": 20
+        }
+      }
+    },
+    "AG367": {
+      "ids": 70,
+      "manifest": "f52ed3fef750c3ac005bb7010263bf267a210dec6a1c5d8f6680da3facf38b8a",
+      "source": "237682f73f2913f7013f166ac0007f8106803a74ff2f1d2f7ed0b9deaa3e8d43",
+      "roles": {
+        "direct": {
+          "sha256": "2629389cff28f81e9051b94391c2d01170f7a7b7839c632c35f228b98baff5da",
+          "checked": 64,
+          "mutated": 64,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "2629389cff28f81e9051b94391c2d01170f7a7b7839c632c35f228b98baff5da",
+          "checked": 64,
+          "mutated": 64,
+          "other_ids": 6
+        }
+      }
+    },
+    "AG369": {
+      "ids": 38,
+      "manifest": "6084cf646bb4a8062812c59a1a4f8369c6869742b7e3fbc694a0f504559bb2a4",
+      "source": "a2a354eef298393e894fd9f68e87930419869ca05a855acf8e7bd3d1703e2871",
+      "roles": {
+        "direct": {
+          "sha256": "d7a20b5d2245838c1d780d72d41b17dfba1cb39161a7f672772922e18bdeb306",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 14
+        },
+        "rebuilt": {
+          "sha256": "d7a20b5d2245838c1d780d72d41b17dfba1cb39161a7f672772922e18bdeb306",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 14
+        }
+      }
+    },
+    "AG370": {
+      "ids": 22,
+      "manifest": "8af854245ff273d393bec8d2c42faaee1056b01af7fa345deb2ed2d903f3d497",
+      "source": "58a44be891fd9c7358987001f9baac57693bf844d7184609afaf60c75170e0b0",
+      "roles": {
+        "direct": {
+          "sha256": "69f1b34391bc4b3111ad7b0a3ab86cdab93e4bea6d7047e2bf4fed884c12b02b",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "69f1b34391bc4b3111ad7b0a3ab86cdab93e4bea6d7047e2bf4fed884c12b02b",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        }
+      }
+    },
+    "AG371": {
+      "ids": 25,
+      "manifest": "1c6a149d0dbf149f9ade4dd5be3129a295f85e2f497bc24c4c60cc31258ef739",
+      "source": "00363217dec599f7c1ff0234923f186a34947f1408f69d9af40174f9a1918377",
+      "roles": {
+        "direct": {
+          "sha256": "4f72326044b3ad367e9884411b17993390fda9a6e399e2dca7c487058262874e",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 9
+        },
+        "rebuilt": {
+          "sha256": "4f72326044b3ad367e9884411b17993390fda9a6e399e2dca7c487058262874e",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 9
+        }
+      }
+    },
+    "AG372": {
+      "ids": 30,
+      "manifest": "967e685aa89a4319bc2fb6db67db729059086f6a745dc203f46aee9ec1df2ada",
+      "source": "d399437e582b3e5ba2ec3636cc14942d061f4a524c268018dfdc8b9d9717ea90",
+      "roles": {
+        "direct": {
+          "sha256": "ddb996f3e1ecfa35f0275677a586121a76c4f02a07fdbdd7b9b7321b743daa50",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "ddb996f3e1ecfa35f0275677a586121a76c4f02a07fdbdd7b9b7321b743daa50",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 6
+        }
+      }
+    },
+    "AG373": {
+      "ids": 30,
+      "manifest": "fe83ba75158a142a37d5a1f4babff701f00485aaac91bbec6690e6b46e8f5744",
+      "source": "6413e7f668082c9aa493ebc0111cdb249a895d6f0238f64094a9cc238671d67a",
+      "roles": {
+        "direct": {
+          "sha256": "368471ab77371d098faf76f3e05abf8385363edd6090e8e53f99945ea4cecc60",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "368471ab77371d098faf76f3e05abf8385363edd6090e8e53f99945ea4cecc60",
+          "checked": 24,
+          "mutated": 24,
+          "other_ids": 6
+        }
+      }
+    },
+    "AG374": {
+      "ids": 22,
+      "manifest": "72aa31ba17eb17721316c1ddc8541b37fbd45523c5398a9ef30bf4cd72dd343d",
+      "source": "9beb4c086231f5954c2c22e2fa15fef6a134236186a360fc3de1a1daf17043b6",
+      "roles": {
+        "direct": {
+          "sha256": "b6cf1dfea97fbf89b4319098c13a4c3d37c1fffe776fb0896cac24af8d322706",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "b6cf1dfea97fbf89b4319098c13a4c3d37c1fffe776fb0896cac24af8d322706",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        }
+      }
+    },
+    "AG375": {
+      "ids": 22,
+      "manifest": "ac1175dc0311cbe66d3598477357b1a2f83cb15367e3c124d387e2240be1eccb",
+      "source": "f44b5ff2cb52fd5e92f40fc51e1373a5ea0f4c56e1be3930b5bfe81ec5933887",
+      "roles": {
+        "direct": {
+          "sha256": "4b86425a792a4295945e51ea665cc506fa20406620f139650326379785e7e550",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        },
+        "rebuilt": {
+          "sha256": "4b86425a792a4295945e51ea665cc506fa20406620f139650326379785e7e550",
+          "checked": 16,
+          "mutated": 16,
+          "other_ids": 6
+        }
+      }
+    }
+  },
+  "ag368_v1": "see preflight-368.json",
+  "cleanup": "65bf7fce03d2922908da89b9640150b51f5bd6a99c04bab0f9332dcea1e40349",
+  "AG368_attempt_002": {
+    "manifest": "11b5d3f79f226244962eec16564ba39acb808b30273e448fdfe24595ebf2e5f5",
+    "source": "97ea29550a161dc2464da71b6110247b0acf1a9f2ea4c941000ab128f199e861",
+    "roles": {
+      "direct": {
+        "sha256": "ebfec051d350dab9c889c4b8501e56a45f7db036f4ea421e2385f2407a4bf09f",
+        "checked": 8,
+        "other_ids": 4
+      },
+      "rebuilt": {
+        "sha256": "ebfec051d350dab9c889c4b8501e56a45f7db036f4ea421e2385f2407a4bf09f",
+        "checked": 8,
+        "other_ids": 4
+      }
+    },
+    "status": "PARTIAL_other_observations_vary"
+  },
+  "AG368_attempt_003": {
+    "manifest": "f428f99cd891d2027c09db13cb4e4184f4595c5923b18b2f079c07a421c088e7",
+    "source": "4d3fa197ea494813e1a0b948e6d9c77290680741e197189bd532bd78a4e12ba7",
+    "roles": {
+      "direct": {
+        "sha256": "bbc4e185e3cb53a48b60a39f9299b5c959d6025272c46557e5caacd7f4e11bd7",
+        "checked": 8,
+        "other_ids": 4
+      },
+      "rebuilt": {
+        "sha256": "bbc4e185e3cb53a48b60a39f9299b5c959d6025272c46557e5caacd7f4e11bd7",
+        "checked": 8,
+        "other_ids": 4
+      }
+    },
+    "status": "FILL_FUNDING_NAV_ONLY_requested_at_not_proven"
+  }
+}

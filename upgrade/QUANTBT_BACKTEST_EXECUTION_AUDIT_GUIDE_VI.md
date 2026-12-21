@@ -9649,3 +9649,37 @@ sau khi đọc hồ sơ AG366–372. Q121 giữ độ sâu, phí và vị thế.
 giữ bracket, OCO và kích hoạt. RI kiểm receipt. AG kiểm trên a535935,
 Codex nhận từng vòng, đối chiếu, sửa lỗi đã tái hiện và kiểm lại trên
 ứng viên. Ghi riêng guard, ca trùng và kết quả chưa đủ quan sát.
+
+<a id="ag366-375-reconcile"></a>
+### AG366–375 · Đối soát trên a535935
+
+[Bộ kiểm](ag_cases/reconcile_366_375.py) đọc các hàng quan sát, không
+dùng kết quả kỳ vọng do AG khai. [Biên nhận](ag_cases/reconciliation-366-375.json)
+ghim hash theo vai trò. Đã kiểm hồ sơ 333 ID mỗi bản cài, gồm 22 AG368
+v1 đã nhận và 22 AG375 chỉ chạy controller. Trong 311 ID ngoài AG368,
+232 có trường quan sát được kiểm lại và 79 chỉ giữ assertion gốc.
+Bắt 232/232 đột biến trên mỗi vai trò, không cộng vào số ID.
+
+| Phạm vi | Số hàng mỗi vai trò | Biến đổi bị bắt |
+|---|---:|---|
+| AG366, AG367 | 32 + 64 | Đảo lệnh OCO bị hủy, giữ SL đã hết quyền. |
+| AG369, AG370 | 24 + 16 | Lộ cash trước receipt, sai lineage short. AG370 chỉ có tổng lot mỗi ID và số dòng phí. |
+| AG371, AG372 | 16 + 24 | Đổi thời điểm hủy, chuyển fill cuối sang reduce-only. |
+| AG373, AG374 | 24 + 16 | Chuyển tiền vào reserve hoặc sai owner nhưng không đổi tổng. |
+| AG375 | 16 | Tăng phần còn lại sau partial. Chỉ kiểm controller. |
+
+AG374 dùng giá vốn short 110 của tài khoản 0 và 70 của tài khoản 7
+theo test_hedge_pool_close_rights.py. Lần đầu bộ kiểm Codex gán cả
+hai ở 110 khiến NAV dự kiến lệch 80. Đã sửa oracle theo từng tài khoản.
+Không phát hiện sai lệch engine trên các trường đã kiểm.
+
+AG368 attempt-002 và 003 có cùng 12 ID. Chỉ 003 duy trì cùng tập quan
+sát khi dời tick 114. Đối chiếu 8 hàng có fill và funding trên mỗi
+bản. Đỉnh đến t10 thì khớp một phần ở t12 trước fixing t13, còn đỉnh
+t16 thì cả 5 lot chịu funding trước lần thoát t20. Kiểm riêng hash
+nguồn theo từng attempt vì bộ đọc cũ yêu cầu một tệp mỗi vòng. Giữ
+check_ready.py nguyên hash do lượt khác đang đợi. Còn kiểm dãy
+requested_at không rỗng trên command thực và ca phí khác 0.
+
+Giữ trace và log tại .maturin/rolling-366-372. Các ca mới cần thiết
+theo [AG411–415](#ag411-415). Chưa suy rộng sang ứng viên e2d27fc.
