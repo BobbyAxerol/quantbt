@@ -96423,3 +96423,13 @@ Q121 kiểm phí và capacity, OMA kiểm activation, RI kiểm prefix.
 Codex chỉ đọc hồ sơ và ghi biên nhận, không build hay tạo scratch.
 Trong lúc đối soát giảm 12.288 byte và một inode trống trên volume
 chung, vẫn dư trên 5 GiB và 100.000 inode. Giữ nguyên các job khác.
+
+#### AG425 · PASS local đối chứng thời điểm TP
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag425-clock) và
+[receipt](ag_cases/verification-shared-tp.json). MAC kiểm NAV, OMA
+kiểm thời điểm TP và Q121 đối chiếu phí. Mỗi vai trò e2d27fc đạt
+24 ID độc lập. Chưa tính gói AG421–430 đang chờ. Lượt riêng
+.maturin/codex-shared-tp-425 dự toán 128 MiB, dư 5 GiB và 100.000
+inode. Dọn scratch hết dùng, giữ 14 tệp. Trên volume chung giảm
+552.960 byte trống, tăng 10 inode. Không đổi runtime hay CI.

@@ -10177,3 +10177,20 @@ kiện ở bar sau. Đã yêu cầu AG giữ nhánh này, bổ sung cùng lịch
 callback strategy và tình huống giá Open đúng limit, 1 lot đối với
 lệnh 2 lot và peer tranh cùng Open. Phải đối soát thứ tự, từng fill,
 phí, tiền và lượng còn treo trước khi đổi capacity tương lai.
+
+<a id="ag425-clock"></a>
+### AG425 · Tách thời điểm khớp khỏi NAV cuối
+
+[Phiếu](QUANTBT_AG_ROLLING_R421_R425_VI.md) · [Ca độc lập](../tests/q12116/test_shared_tp_tick_clocks.py)
+· [Biên nhận](ag_cases/verification-shared-tp.json).
+
+Khi capacity B bằng 0, chuỗi giá khớp của A có thể giống nhau dù TP
+đến sớm một bar. Đối chứng trực tiếp qua portfolio native_event,
+hai backend, hai clock V4/V5, capacity B bằng 0 hoặc 1. A mở 1 tại
+95, multiplier 2, TP cách 10%. Đổi High tại bar 4 qua 104,25, 104,50
+và 104,75. Với High 104,25, chỉ bán nếu bar 5 có giá chạm. Đúng
+104,50 thì phải bán ngay tại bar 4. Đổi riêng High cuối giữa 104,25
+và 106. Xác minh thời điểm, liên kết parent, giá, phí 0,190 và 0,209,
+lượng tiêu thụ từng mã, vị thế và NAV từng bar bằng đơn vị 0,001.
+Không được đổi các bar trước. 24 ID mỗi vai trò, mỗi ID hai đường.
+Đây là kiểm riêng trên trọng số, không xác nhận mọi profile margin.
