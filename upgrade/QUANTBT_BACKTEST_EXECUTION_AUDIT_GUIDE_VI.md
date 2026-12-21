@@ -10403,3 +10403,33 @@ Kiểm source 182/182 gồm 72 ca trên, 24 ca ba mã với sáu hoán vị
 và 86 ca P07. Không suy diễn cho WFO, lịch ngoài danh sách được
 chọn hoặc backend khác. Cổng installed cần cả hai vai trò, cùng
 ELF và từng byte package khớp source trên patch đã ghim.
+
+<a id="ag441-445-packets"></a>
+### AG441–445 và AG431/433/435 lần hai · Đối chiếu bản ghi
+
+[Phiếu](QUANTBT_AG_ROLLING_R441_R450_VI.md)
+· [Intake](ag_cases/baseline-441-445.json)
+· [Chi tiết tám lượt](ag_cases/baseline-review-431-445.json)
+· [Kiểm giao dịch](ag_cases/reconcile_441_443.py)
+· [Kiểm callback và restore](ag_cases/reconcile_444_445.py).
+
+Trên a535935, AG441–445 có 227 ID mỗi vai trò, 211 mới và 16 hồi
+quy. Ba lần kiểm lại có 91 ID, không cộng vào số ca mới. Hai tệp
+quan sát của từng lượt khớp hash. Trong 318 ID, có 280 chuỗi được
+dựng lại trên từng tệp. Phần còn lại gồm guard và ca đối chứng,
+không đếm như chuỗi tiền đã tái lập.
+
+- AG431/433/435 có 12, 16 và 48 chuỗi. Kiểm số dư khóa theo
+  receipt, thứ tự ACK và fill, điều chỉnh phí và tiền giữ lại.
+- AG441/442/443 có 48, 60 và 48 chuỗi. Kiểm cạnh tranh FOK/IOC
+  ở depth 2–4, thanh lý theo owner sát ngưỡng và trailing sau
+  đảo chiều. Bắt đột biến phí 1/256.
+- AG444 có 24 chuỗi. Session Rust được gọi trực tiếp nên bộ đếm
+  public bằng 0. V4 hủy phần còn lại trước khớp bar 5, V5 nhận
+  cancel sau khớp và báo mã 3. Kiểm alias first và stop. Ca
+  không gửi cancel là đối chứng.
+- AG445 có 24 chuỗi. 10 lot còn 4, PnL −202. Hai lot retry cùng
+  lần còn cash 92. Tách thành hai lượt ở hai phút còn 90 do phí
+  tăng 2. Kiểm callback trước receipt, từng fill và cả batch.
+  Các phép dịch ±1 ns này không chứng minh thứ tự giữa retry và
+  lệnh sau trong mọi agenda.

@@ -96548,3 +96548,14 @@ source dùng ngân sách 128 MiB mỗi lượt. Sau dọn scratch, dung lượng
 trống lần lượt tăng 1.298.432 và 1.605.632 byte, inode tăng 45 và
 34. Lượt installed 512 MiB ở .maturin/codex-calendar-438-after
 chỉ dọn thư mục trong inventory khi đã kiểm. CI vẫn dừng.
+
+#### AG441–445 và AG431/433/435 lần hai · Intake
+
+[Guide và số liệu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-445-packets).
+Xác minh manifest, hai bản ghi từng lượt, cleanup AG441–445 và
+280 chuỗi có thể tính lại trong 318 ID mỗi vai trò trên a535935.
+Chưa xác nhận lại trên e2d27fc. Q121 và OMA kiểm lại từng ID,
+origin và ELF. AG444 qua session Rust, không suy ra từ bộ đếm
+public. Hai lượt Codex ở .maturin/codex-ag441-443 và codex-ag444-445
+mỗi lượt 128 MiB, một worker, dư 5 GiB và 100.000 inode, chỉ dọn
+scratch khi đã xác minh. Không thay đổi hợp đồng của RI hoặc MAC.
