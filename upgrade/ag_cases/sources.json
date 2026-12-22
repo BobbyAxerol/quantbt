@@ -4748,5 +4748,45 @@
     "witness": "599b.json",
     "witness_sha256": "05e3af3d56d79dca4c364063ad9b097f372e509de964e74ddd629e48603d4561",
     "sha256": "e137488b8cbe3ebc1bfe9769d580a6cfbcce42f3a41164404f6d95a2f6ffa3ff"
+  },
+  {
+    "id": "AG606",
+    "file": "test_ag_r606_seeded_bracket_walks.py",
+    "source_sha256": "8d0cdb90f75a07d8e5f4efd1065c3c93b532ec5ba12b00c759f82bedc5baad93",
+    "witness": "606.json",
+    "witness_sha256": "afa7753c19e825e3cd9339c037b95f0b0cc4c594a526e4c47480ccbcf4aa2acd",
+    "sha256": "4112df3b110d7ee1d801df4f472f509cda0058539f1ca73674360c89e103538a"
+  },
+  {
+    "id": "AG607",
+    "file": "test_ag_r607_owner_exit_add_contention.py",
+    "source_sha256": "b6c5330e650aa505d5aa2f91f63b2e17ae21b8db48137328a6a3e7f54a44ef25",
+    "witness": "607.json",
+    "witness_sha256": "3dce7b27c501b09ed5a7f9d41c221584cd838eaf7fe6ee037041ed68ad354ec4",
+    "sha256": "e4d04a90eeb4f58e43d346c62afa4dad37fb6913a25084ebcc0e636eab47623c"
+  },
+  {
+    "id": "AG608",
+    "file": "test_ag_r608_owned_partial_priority.py",
+    "source_sha256": "0a626d9804c14fa512173d35e1a4bc7c8b16dfd2ba3b34228f241ece2e955729",
+    "witness": "608.json",
+    "witness_sha256": "fe981d5bda9f1443a3f89f9ed7e53f44785660d0d555cc7c57d35d12ac9087ae",
+    "sha256": "da79f2b15630ea1e25fa4af3a5730829ec960bc267a125688720a87aa6af617e"
+  },
+  {
+    "id": "AG609",
+    "file": "test_ag_r609_owned_stop_gap_recovery.py",
+    "source_sha256": "5ab0e36bdf899c0b65f63ada4b1566e1234351a89d33e2d898bc33ddf679a841",
+    "witness": "609.json",
+    "witness_sha256": "23eba5b905b93e46de972fd3e126790e47f8a82d8d2ae78ea9d8e3ed4dce345e",
+    "sha256": "fa080f3a165d42fa6a9fa16e227c81be82341f65d9b81dd34d1b2e00d3cd247e"
+  },
+  {
+    "id": "AG610",
+    "file": "test_ag_r610_contingent_bracket_contract.py",
+    "source_sha256": "1fcff2ee96c72170803102fa38d1f2918eb58aa3032be3752f62a8db35c825bb",
+    "witness": "610.json",
+    "witness_sha256": "96a3ad1cb3700e6b28dd9fe455821e629e1e0bceaef4ab34fc28597b0c39bd78",
+    "sha256": "0ed451058b1c9e7d695378f70ca6ba7481106ca4b041c440a13d6f544172d2c5"
   }
 ]

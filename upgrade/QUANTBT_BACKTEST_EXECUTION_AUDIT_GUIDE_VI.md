@@ -11905,3 +11905,30 @@ Rà 591 tệp kiểm định. Đếm theo định danh JUnit, không theo số h
 AG606 chưa nghiệm thu. Bản đầu có bốn sai kiểu dữ liệu và bốn lần
 chạm guard đồng hồ V5. Đã yêu cầu AG bảo toàn số lượng thực và
 thêm bar đệm, kiểm lại hai clock và khoảng trống bảo vệ sau TP.
+
+<a id="ag606-610-installed"></a>
+#### AG606–610 · TP từng phần, stop qua gap và VWAP
+
+[Phiếu](QUANTBT_AG_ROLLING_R606_R625_VI.md) · [Đối soát](ag_cases/reconcile_606_610.py)
+· [Biên nhận](ag_cases/verification-606-610.json).
+Ghim AG 04e38c7 với hai bản cài a535935, chạy lại hai vai trò
+24d798a trước sửa win rate. Đạt 128 ID mỗi vai trò, gồm 118 nhãn
+mới theo AG và 10 hồi quy. So riêng 90 cấu hình, gồm nhánh partial
+của AG606 và hai cặp VWAP của AG610. Phát hiện 1.194 thay đổi đơn
+trường trong dữ liệu đối soát. Tổng trước sửa đạt 4.051 ID AG và
+404 ID Codex theo JUnit. Kiểm 596 tệp nguồn lưu.
+
+- AG606 vào bốn lot, TP hai hoặc ba lot hủy SL theo chính sách
+  OCO đã chọn. Qua gap còn hai hoặc một lot chịu rủi ro. V4 và
+  V5 có mốc vào riêng. Yêu cầu AG606-B kiểm số lượng gốc trước
+  làm tròn. Xem [cảnh báo về phần dư](../docs/ohlcv_execution.md).
+- AG607 kiểm thứ tự giảm trước tăng trong fixture tranh bốn lot.
+  Giá vốn beta tính từ fill. AG608 kiểm chuyển một lot giữa lần
+  chốt lời và lần chạm stop, cùng thứ tự hai owner. Chưa suy từ
+  fixture này ra mọi phép sửa TP hay FIFO tổng quát.
+- AG609 giữ stop đã kích hoạt sau hồi giá, tách TP 115 và 116.
+  AG610 chỉ kiểm hàm tính mức, chưa có matcher giữa hai fill.
+  Giao AG610-B kiểm route thực thi hoặc chỉ ra guard cụ thể.
+
+Giữ các lần đỏ do đồng hồ, kiểu dữ liệu và kỳ vọng trong fixture.
+Bộ kiểm không chứng nhận bản sửa win rate 40cfa91 hoặc parity venue.

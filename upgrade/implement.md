@@ -97288,3 +97288,14 @@ quyền sử dụng depth, Q121 kiểm mandate, phí và funding, RI kiểm
 cutoff. Đạt 98/98 mỗi vai trò 24d798a. Một worker, 128 MiB, chừa
 5 GiB và 100.000 inode. Giữ 61 tệp, hai môi trường và artifact.
 Dọn scratch tăng 45.056 byte và 11 inode. Chờ AG606 và WR01–08.
+
+#### AG606–610 · Kiểm phần dư, ưu tiên và mức bảo vệ
+
+[Guide, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag606-610-installed).
+Tại eab554e, AG 04e38c7, phối hợp b519fce. OMA kiểm bracket
+và stop, Q121 đối soát giá vốn và tiền, RI đọc theo receipt.
+128/128 mỗi vai trò 24d798a. Một worker, 128 MiB, chừa 5 GiB
+và 100.000 inode. Giữ 41 tệp, hai môi trường và artifact.
+Dọn scratch tăng 45.056 byte và 11 inode. AG nhận toàn bộ kiểm
+độc lập WR01–08, tiếp AG611–645 và bổ sung AG606-B, AG610-B
+theo kết quả review. CI và phát hành tiếp tục tạm dừng.
