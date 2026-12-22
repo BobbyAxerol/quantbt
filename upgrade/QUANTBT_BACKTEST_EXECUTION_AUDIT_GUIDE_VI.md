@@ -11153,3 +11153,18 @@ chiếu vốn giữa owner, RI đọc clock và FX. Nộp từng vòng độc l�
 AG chạy trên bản cài a535935 và Codex kiểm lại trên ứng viên.
 Cần có partial thực, giữ từng receipt cùng ID và chứng minh đúng
 nhánh trước khi ghi độ phủ. Không suy kết quả venue từ dữ liệu giả lập.
+
+<a id="ag519-partial"></a>
+### AG519 · Maintenance sau TP khớp một phần
+
+[Test Rust](../tests/q12116/test_partial_tp_fee_mm_boundary.py) ·
+[Biên nhận](ag_cases/verification-519-partial.json). Lần đầu 24 ca
+mỗi vai trò dừng vì thiếu stop bắt buộc trước khi khớp. Giữ nguồn
+đó tại v1.py và hai JUnit lỗi. Đặt stop ngoài wick một tick,
+long theo OHLC và short theo OLHC, phí 1/1024. Mở hai lot tại 128.
+TP chốt một lot tại 132 hoặc 124. Tính phí cả hai fill, đánh giá
+lot còn lại ở 64 hoặc 192. Dùng phân số để tính vốn khiến equity
+chạm MM 8 hoặc 24. Chỉ tăng vốn một ULP thì giữ được lot cuối.
+Tại biên hoặc thấp hơn một ULP, thanh lý đúng một lot. Kiểm cả
+cùng phút và phút sau, direct và prepared. Mỗi bản cài 24/24.
+Không suy rộng sang đường giá chưa quan sát, funding hoặc trượt giá.

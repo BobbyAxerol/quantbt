@@ -96926,3 +96926,13 @@ ID cần kiểm chứng nhánh, input và oracle độc lập, warm/cold khi
 hỗ trợ, JUnit hai bản cài, bằng chứng âm, cleanup và giới hạn.
 Một worker Primus, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode.
 CI và phát hành vẫn dừng.
+
+#### AG519 · Chốt Rust partial sau TP1
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag519-partial).
+Q121 và OMA chốt 24 ca bổ sung trên cả hai bản cài 24d798a,
+ELF 96d246d8. Sửa fixture thiếu stop, giữ log 24 lỗi đầu vào.
+Đủ 28 ca một lot và 24 ca partial, không cộng lại hồ sơ một lot.
+Giữ 39 file, dọn 3.616.768 byte và 113 inode trong ngân sách đã
+ghim 128 MiB. Không đổi runtime. AG526 tiếp tục với hai TP và
+runner theo phiếu đã giao, CI và phát hành vẫn dừng.
