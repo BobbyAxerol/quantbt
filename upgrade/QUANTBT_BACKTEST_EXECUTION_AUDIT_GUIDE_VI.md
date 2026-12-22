@@ -11394,3 +11394,17 @@ xếp hạng sau TP. Đã kiểm các ID mới ở depth 2, FX 2,69, 2,70
 và 2,71 trên cả hai feedback. Chỉ lần cuối thiếu MM sau IOC đầu,
 bán tiếp ba lot và còn cash 179. Hai mức trước giữ cash 196.
 Kết quả này giữ riêng với 1.992 ID của lô nghiệm thu AG.
+
+<a id="ag566-585"></a>
+### AG566–585 · Chuyển vị thế, quyền khớp và sức mua dùng chung
+
+[20 vòng chi tiết](QUANTBT_AG_ROLLING_R566_R585_VI.md) nối
+[AG546–565](#ag546-565). AG kiểm độc lập theo từng ID. OMA đọc dấu
+tồn sau mỗi fill và vòng đời trail, hủy, sửa. Q121 kiểm số dư,
+quyền dùng lại lượng đã trả, tier phí và độ sâu theo mức. RI chỉ
+đọc dữ kiện đã nhận. Codex kiểm lại trên ứng viên với oracle riêng.
+Đòi hỏi hai bộ JUnit khớp trace, xác minh từng lệnh tiền đề và đối
+chứng âm trước khi chấp nhận một kết luận. Giữ riêng ca bị chặn
+và ba hồ sơ bổ sung 538-B, 543-B, 544-B. Dùng lại giao thức S4,
+một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Ghi rõ
+cleanup và giới hạn từng route. Không kết luận parity venue.

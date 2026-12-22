@@ -97063,3 +97063,15 @@ với bộ test 5097338. Không cộng lại vào tổng ID AG. Dọn scratch
 riêng sau kiểm hash, giữ 17 tệp, tăng 45.056 byte và 11 inode
 trống. Tiếp tục kiểm AG543–545 và ba phép bổ sung 543-B, 538-B,
 544-B theo CHANNEL. Không đổi runtime, CI hoặc phát hành.
+
+#### AG566–585 · Nối bốn lô sau AG565
+
+[Guide, phiếu và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag566-585).
+Rà tại 59d85ea với AG 04e38c7, đối chứng a535935 và ứng viên
+24d798a. Chỉ thêm phiếu và kế hoạch. Không sửa symbol của OMA,
+Q121 hoặc RI. AG nối 566–570, 571–575, 576–580 và 581–585,
+gửi từng READY, báo trước ở 580. Codex nhận lần lượt, kiểm hash,
+sổ độc lập và hai bản cài rồi mới ghi nhận ID. Đang kiểm 543–545,
+dự toán 128 MiB cho hai vai trò, dọn riêng scratch sau đối soát.
+Giữ nợ kiểm bổ sung từng execution, dấu vị thế và ví phía client.
+CI, push và phát hành tiếp tục dừng.
