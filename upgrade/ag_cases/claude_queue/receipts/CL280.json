@@ -1,0 +1,34 @@
+{
+  "attempt": "CL280-01",
+  "profile": "Offline synthetic. Distinct prefixes with matching financial states",
+  "receipt": ".maturin/claude-review-01/receipts/CL280-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "620bdd4ae23e8617b6b39c5ed5c60bfff04b9db0cc6314c8fcb30568cd1f4116",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_which_field_tells_two_prefixes_apart_before_joining": 72
+  },
+  "trace_kinds": {
+    "control": 24,
+    "lineage": 48
+  },
+  "sha256": {
+    "test_copy.py": "abab22c6fcd6ea91bcbfdbbd6e635313173bcbaf5097c867a1c1b5925c666f05",
+    "plan_copy.md": "3e75db69de2fdbafab376371515510f2baa57f7517f1a87254dee85d3c082d52",
+    "direct.xml": "e90a58e0022f9d9f8dd854a73108dca929a08be81818eb24a9ce488112195d8f",
+    "rebuilt.xml": "a4490b2ccd752dc03e27b02b022c6e303be964dda59c82a39840978295b68e42",
+    "direct.trace.jsonl": "61b7216aa82c640b641918207bbc576d92ec3e88e6b109b150e16bfd41bf901b",
+    "rebuilt.trace.jsonl": "61b7216aa82c640b641918207bbc576d92ec3e88e6b109b150e16bfd41bf901b",
+    "report.md": "bb52061814e6e2663090061be4e3e04eb07dc6a1b8ad92105e037158f034b182",
+    "cleanup.json": "ffe28d509c1635639f29df4e095ce2709202334c9a3a77d9e07bd252498b1cf5"
+  },
+  "reviewer_reported": {
+    "requests": "72",
+    "comparisons": "60"
+  }
+}
