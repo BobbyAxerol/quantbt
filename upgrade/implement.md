@@ -97746,3 +97746,18 @@ Mỗi lượt Primus tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Exit
 từng ID cần profile, delta mới, witness, JUnit, trace, pin, cleanup và
 review của Codex. Ghi thiếu capability, finding và retest theo ID.
 Không thay đổi quyền CI, remote, phát hành hoặc hoạt động tài khoản.
+
+### 2026-12-22 · Bàn giao CL220–299 và đợt đầu CL300–379
+
+[Guide và điều kiện đóng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl300-intake)
+và [biên nhận theo từng commit](ag_cases/verification-claude-cl300-intake.json).
+Chốt 18:42:35 UTC. 80 ID trước có 5.117 ca mỗi role, 16 ID mới có 951.
+Tách CL224-03 khỏi lượt bổ sung CL224-05. Mỗi CL mới được ghi riêng,
+61 commit từ afd88f6 đến c9d9688, gồm CL224 hiệu chỉnh, bốn ID hoàn tất
+muộn, CL260–299 và 16 ID đầu CL300–379. Đã kiểm author và committer.
+Không cộng 390 ca Codex tái lập trên mỗi bản cài. Đã thu hồi năm scratch
+riêng, tăng 163.840 byte trống và 40 inode tại lúc đo, kiểm lại 194 tệp.
+Không sửa runtime ở bước kiểm này. F10–F13 và bảy PARTIAL giữ điều kiện
+theo guide. Claude ACK đúng hash CL380–539 lúc 18:38:41 UTC và tiếp tục
+cuốn chiếu theo nhóm. Gói kế nhận từ CL345-02, CL346-01, CL302-03 và
+các bàn giao sau mốc trên, đối chiếu theo ID thay vì chỉ lấy số lớn nhất.

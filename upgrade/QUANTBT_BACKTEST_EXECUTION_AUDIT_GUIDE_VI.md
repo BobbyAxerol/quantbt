@@ -12685,3 +12685,44 @@ mức giá trước khi so OKX. Ghim Nautilus cài thực, loại sổ và cách
 depth, tách tape có thứ tự khỏi bar giả lập. Mỗi ID có oracle tiền độc lập,
 đối chứng, cặp trace installed và điều kiện đóng. Mỗi commit local gắn
 một ID đã kiểm. Không suy chứng nhận sàn từ kết quả mô phỏng.
+
+<a id="cl300-intake"></a>
+### CL220–299 và 16 ID đầu CL300–379 · Kiểm biên nhận và chạy lại
+
+[Biên nhận và 61 SHA theo ID](ag_cases/verification-claude-cl300-intake.json).
+Chốt 18:42:35 UTC ngày 22/12/2026. Kiểm hai bản cài của core b0da76d4,
+ELF 078bb6e2, nguồn import, hash fixture và manifest từng attempt, JUnit
+cùng tên và trạng thái từng ca, trace giống từng byte, cleanup. Đây là
+bằng chứng quan sát. Ca ghim hành vi sai vẫn có thể xanh.
+
+| Nhóm | ID | Ca mỗi bản cài | READY | PARTIAL | FINDING |
+|---|---:|---:|---:|---:|---:|
+| CL220–259 | 40 | 2.678 | 32 | 6 | 2 |
+| CL260–299 | 40 | 2.439 | 38 | 1 | 1 |
+| CL300–301, 320–323, 340–344, 360–364 | 16 | 951 | 15 | 0 | 1 |
+
+Sửa phép đếm trước đó. CL224-03 có 56 ca trong ma trận. CL224-05 có
+24 ca bổ sung về giá cũ khi bật lại stop. CL233-05 là ma trận, không cộng
+các lượt chẩn đoán. Không cộng số lượt chạy lại vào số phép thử.
+Bảy PARTIAL là CL222, 223, 239, 250, 253, 257 và 292. Giữ guard và
+điều kiện mở lại theo phiếu, đặc biệt amend child không tương đương amend
+lệnh thường. Không thay bằng chứng của route thiếu bằng route lân cận.
+
+Codex chạy lại 390 ca mỗi vai trò qua Primus, log và trace ở
+`.maturin/codex-cl300-intake`. Mỗi hàng dưới đây còn điều kiện nghiệp vụ.
+
+| Ca và owner | Kết quả tái hiện và phép kiểm cần chốt |
+|---|---|
+| [CL268](ag_cases/claude_queue/receipts/CL268.json) · Q121/OMA F11 | FOK mua 3 khi chỉ có depth 2, khớp 0. Lệnh 500 bị từ chối do cận reserve. So quyền của lệnh đóng đã nhận trước và sau việc trả hold, cả lệnh khớp ngay và lệnh chờ. |
+| [CL278](ag_cases/claude_queue/receipts/CL278.json) · Q121/OMA F10 | 12/100 trace có hủy, 38 khác quy tắc đề xuất. Phải tách rebate chưa nhận khỏi khoản đã post khi funding trừ tiền. Đối chiếu lại cả sáu cutoff, ví, IM và quyền khớp. |
+| [CL293](ag_cases/claude_queue/receipts/CL293.json) · Q121/OMA F12 | Hai limit cùng chủ tại 110. Bid ngoài 110 hoặc 112 dẫn tới STP_CANCEL_TAKER. Bid 93 hay trống để GTC nằm chéo. Không thấy tự khớp. Chốt mode STP, độ ưu tiên và vai trò thanh khoản ngoài trước khi thay logic. |
+| [CL289](ag_cases/claude_queue/receipts/CL289.json) · Q121/RI | Trùng operation bị cả V1 và V2 chặn. Trùng source event bị V2 chặn. 16 ca V2 list và nested cùng từ chối nhưng thông báo khác nhau do kiểm ở tầng khác nhau. |
+| [CL341](ag_cases/claude_queue/receipts/CL341.json) · Q121/RI F13 | Trên cùng mã, phát lại 2 lot tại 100, giữ source event và đổi operation. Thoát 104. Lợi nhuận chuẩn 800 trừ 4 cent phí còn 796. V1 nối hai đoạn ghi 4 lot và 1.593 cent sau phí 7. Win rate cả hai đều 1. Chạy liền chặn DuplicateConflict, V2 từ chối khi nối. |
+
+F13 có hai điểm kiểm. Đoạn replay độc lập đã ghi tiền trước khi nối.
+Khi chuyển giữa đoạn, bên cấp lịch sử cần duy trì danh tính sự kiện nguồn
+để chặn phát lại trước posting. Bộ đọc V1 hiện chỉ kiểm operation theo
+[phạm vi V1](../docs/outcome_accounting.md). Cần kiểm danh tính xuyên đoạn
+và khóa tương thích với V2. Test lại hợp đồng khi trùng mã, khác mã,
+trùng ID nhưng khác payload, đổi thứ tự phân trang và restore. Chặn đọc
+báo cáo chưa đủ để hoàn tác tiền đã ghi. Giữ các vấn đề F10–F13 mở.
