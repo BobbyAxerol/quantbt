@@ -96971,3 +96971,16 @@ JUnit hai vai trò, hash nguồn, oracle mới, đối chứng thay đổi một
 trường và cleanup. Một worker AG, 1 GiB mỗi vòng, dự phòng 5 GiB và
 100.000 inode. Chờ bằng chứng theo từng nhánh. Không đổi hợp đồng,
 CI, phát hành hoặc tài nguyên máy.
+
+#### AG526–534 · Đọc lại lịch sử và giữ phạm vi nghiệm thu
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-534-intake).
+Đối chiếu tại c2c8108, Q121 và OMA giữ execution và risk, MAC giữ
+cấp vốn, RI kiểm receipt. Không ghép hoặc đổi runtime. Chốt 268 ID
+trên a535935, kho 507 file. Đối soát độc lập thấy 1.012/1.012 phép
+thử âm trên 190 dòng chính. Giữ riêng sai khác file AG528–530.
+Một worker đọc biên nhận, 16 MiB, chừa 5 GiB và 100.000 inode.
+Giữ bảy file, không tạo scratch, chênh lệch 0 byte và 0 inode.
+Đợi hai bản cài 24d798a theo từng nhóm, chưa cộng vào 1.510 ID.
+Check AG526–532 và probe AG533–534 có thư mục riêng, tối đa
+128 MiB mỗi nhóm. AG535 chờ bằng chứng riêng. CI và phát hành dừng.

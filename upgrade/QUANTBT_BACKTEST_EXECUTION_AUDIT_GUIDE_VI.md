@@ -11231,3 +11231,37 @@ depth và thời điểm khôi phục. Q121 kiểm thanh lý, phí và funding.
 MAC đối soát quyền dùng vốn giữa owner. RI kiểm receipt và FX qua
 import. Chỉ ghi độ phủ cho tổ hợp đã chạy. Kiểm hash sau bàn giao
 và phân biệt thay đổi source đang làm với bản sao đã niêm phong.
+
+<a id="ag526-534-intake"></a>
+### AG526–534 · Đối soát gói niêm phong trước khi kiểm ứng viên
+
+[Phiếu](QUANTBT_AG_ROLLING_R526_R535_VI.md) ·
+[Manifest và trạng thái](ag_cases/intake-526-534.json) ·
+[Oracle](ag_cases/reconcile_526_534.py).
+
+Gói a535935 có 268 ID mỗi vai trò, gồm 248 mới và 20 hồi quy.
+Đã xác minh JUnit, trace, workload, nguồn và manifest. Tại lúc
+kiểm, file đang làm AG528–530 khác bản đã chạy. Giữ riêng hash
+hai bản. Đọc đúng bản sao trong manifest của từng lượt đạt, đối
+chiếu cả hai vai trò. Kho lưu rút gọn docstring và chuyển import
+tương đối sang tests.q12116, kiểm AST phần còn lại. Chưa chuyển
+trạng thái sang PASS trên 24d798a.
+
+| ID | Số ca | Phần đã kiểm độc lập |
+|---|---:|---|
+| AG526 | 32 | Hai TP, phí 1/1024, số lot còn lại và MM khi vốn sát biên |
+| AG527 | 34 | FOK thay thế và IOC cạnh tranh stop trên V4 Open và V5 Close |
+| AG528 | 24 | Hai lần đảo chiều, gap qua trailing, turnover và phí |
+| AG529 | 26 | Fixing 10 lot, IOC bốn lot, phí và publication theo receipt |
+| AG530 | 30 | Lượng đứng trước, hai owner, shrink và phí mỗi print |
+| AG531 | 32 | Ba owner hai mã, thứ tự target, IM và NAV sau IOC |
+| AG532 | 32 | Sửa buy, phong tỏa từng phần, phí và rebate của peer |
+| AG533 | 26 | Sai ID trong batch, retry và số dư ba đồng tiền |
+| AG534 | 32 | Print cũ hoặc mới sau cancel, IOC chen một lot và lệnh còn sống |
+
+Dựng lại các trường chọn lọc từ đầu vào, kiểm 190 dòng chính và
+1.012 thay đổi đơn trường. Không cộng đôi theo vai trò. Đã sửa phép
+tính AG534 ban đầu thiếu lot của IOC 15, giữ bản đầu trong hồ sơ.
+AG531 thay thời điểm quyết định và opportunity của B. Không dùng
+cho kết luận chỉ dời receipt. AG535 kiểm riêng clock FX trước và
+sau import. Cần giữ lịch sử đồng phí thống nhất từ chặng có fill.

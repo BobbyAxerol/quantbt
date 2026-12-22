@@ -4004,5 +4004,77 @@
     "witness": "525.json",
     "witness_sha256": "3cf1f47fb39667b109ea6c402e46d6b7211af1402aae6c9f2137f4cc70d3bd4b",
     "sha256": "4c28dfea912217721a8dfe140f677be2efda3ac887c444272423d7e4a75756bd"
+  },
+  {
+    "id": "AG526",
+    "file": "test_ag_r526_rust_multi_tp_3lot_two_tp_runner_fee_mm.py",
+    "source_sha256": "1a57a56ba22c1a9ea4a85d201bc2e940d2d7b253eb60116fedd61d896b25425c",
+    "witness": "526.json",
+    "witness_sha256": "c5fb4e97c2002e3155699687ab01cbca6147fcbdede9de7f57d0546806061145",
+    "sha256": "811e78c0ab9b82a1c89486217b5a2c288da40977feb9fbbd0a8d34c90257834f"
+  },
+  {
+    "id": "AG527",
+    "file": "test_ag_r527_oco_replace_sibling_other_owner_ioc_cap012_restore.py",
+    "source_sha256": "4305a260b725914998f075664205ee2bb10d4c74950c142d22a9b7b1881988ad",
+    "witness": "527.json",
+    "witness_sha256": "3bfa67614d7316a72a752ee974be9a74e685447896d920546b9dad028cf247dc",
+    "sha256": "6d9d662623b9154d97d3c08878dbb8cb1a595838af23cd4b505f1e755f2b9236"
+  },
+  {
+    "id": "AG528",
+    "file": "test_ag_r528_double_reversal_extremum_trigger_collision_gap.py",
+    "source_sha256": "aa80b86af686f7e9ae1d465cac54ebeed070a972828919c45a58dafe93e8ba47",
+    "witness": "528.json",
+    "witness_sha256": "c78edd7e96232c4238cbb1c970e9c9d168e565a2fb72d7c5e3ef5a326b6956eb",
+    "sha256": "c38ee056db090ce718ef6b9dbc7cf7926b4a12e68cf3890f0a8cd0fcf2f1589b"
+  },
+  {
+    "id": "AG529",
+    "file": "test_ag_r529_bar1m_funding_receipt_shift_over_partial_ioc.py",
+    "source_sha256": "c2698b1a6a523b6bca275e17e3dd020f6329b332544d7aa942304f3151b63e0b",
+    "witness": "529.json",
+    "witness_sha256": "06b162c215336c133b9a54d8dc0e9ce6e10c0904ff40cd1f609366b438f2ad7f",
+    "sha256": "e7e62626ef3427e45e2ee919a2fb43f265e0ecf185be96568f6d40106194b0a4"
+  },
+  {
+    "id": "AG530",
+    "file": "test_ag_r530_hedge_pool_split_print_around_shrink_min_fee.py",
+    "source_sha256": "e50431f137c70a441fa9e545ffde6bdb4602f797528e4ce271527e050f7c4eff",
+    "witness": "530.json",
+    "witness_sha256": "1cbc81bbc01feb506f18dbff9ded11a91273f77ff95a5fee98a0ccfe135e904c",
+    "sha256": "32f55bcadb4f428815282c2cff1608b1e38ccd864958c1e15ba3b37c9ff8870c"
+  },
+  {
+    "id": "AG531",
+    "file": "test_ag_r531_shared_ioc_3owners_release_receipt_delay_2mkts.py",
+    "source_sha256": "a4b6e562e1820828827b628b6f1a532c72a06bdbc7cebe26dfb6d7bd888d72cb",
+    "witness": "531.json",
+    "witness_sha256": "45df93af0647ead6611629693ff28541ac8de77a8a7731ab8687da763d091f57",
+    "sha256": "3577c361f5b34127b8097adc3b8dc81a1367aa18fd9c56bde4ba6b0b973d0596"
+  },
+  {
+    "id": "AG532",
+    "file": "test_ag_r532_spot_partial_sell_bust_late_rebate_peer_short1.py",
+    "source_sha256": "1cd1209a0dbd69f33706d9d1dcf9e877363a056a9508e2c3260e984085dec3de",
+    "witness": "532.json",
+    "witness_sha256": "503a247e08915924011cda1904eb2867a99d738f659f38e4cab7af14f80b6273",
+    "sha256": "ea5ac2231e659f482aba6d7e9075f1707ecd412f219c1fdafdd1c0d1c010d0e3"
+  },
+  {
+    "id": "AG533",
+    "file": "test_ag_r533_shared_spot_batch_invert_receipt_bad_id_retry_restore.py",
+    "source_sha256": "3da02f72dac0d55fec5de6b5101e1ae21305969215fee1d2e7eb81a41d62e0bd",
+    "witness": "533.json",
+    "witness_sha256": "62b2c3d8cd69873cae9b6f940f1fa95ad8da6d4f6e75853ee426e19f4f1e611b",
+    "sha256": "c5826ab845e658bfdab9ed17c7e30975eb6473471898edd0babadbd3b44aa0b4"
+  },
+  {
+    "id": "AG534",
+    "file": "test_ag_r534_late_print_same_px_lot_post_cancel_release_no_resurrect.py",
+    "source_sha256": "9f3698853e9bcdc67b00edd8bdb9d09792e282cb3e9c8a8dd4b2a67023596255",
+    "witness": "534.json",
+    "witness_sha256": "620a32e269f0e31aa95d94f99ccfcb086170cadd87b29a2928e0890b0b6617d9",
+    "sha256": "fa9dbb00d2e6f71067d8f63b38891a85496d94df10cc479e6aa0d265dccb5b1f"
   }
 ]

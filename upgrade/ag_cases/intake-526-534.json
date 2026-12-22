@@ -1,0 +1,319 @@
+{
+  "cleanup": {
+    "after": [
+      527658909696,
+      80854894
+    ],
+    "allocated_upper_bound": 45056,
+    "before": [
+      527658909696,
+      80854894
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "manifest": "76e85295f31dfb44f9213b6001de7f3b3a1e017c5f19ff1093aba181b43f747f",
+    "removed": [],
+    "retained": 7,
+    "status": "PASS_CLEANUP"
+  },
+  "counts": {
+    "cases": 268,
+    "mutations": 1012,
+    "new": 248,
+    "primary": 190
+  },
+  "model": "b906318606cd93a2dd2fb34a329dec266085834ff98ba4962f9e324ea7220191",
+  "rounds": {
+    "526": {
+      "archive_sha256": "811e78c0ab9b82a1c89486217b5a2c288da40977feb9fbbd0a8d34c90257834f",
+      "checks": {
+        "changes_detected": 168,
+        "rows": 24
+      },
+      "observed_source": "1a57a56ba22c1a9ea4a85d201bc2e940d2d7b253eb60116fedd61d896b25425c",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 36,
+          "simulate": 36
+        },
+        "count": 32,
+        "entries": 30,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "d15e06879d3d8f41df42aae5b5c394701143c5658f4375827eebaf847955f7cf",
+        "round": "AG526",
+        "source": "test_ag_r526_rust_multi_tp_3lot_two_tp_runner_fee_mm.py",
+        "source_sha256": "1a57a56ba22c1a9ea4a85d201bc2e940d2d7b253eb60116fedd61d896b25425c",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag526-a535-direct-v3",
+          "ag526-a535-rebuilt-v1"
+        ],
+        "workload": "c5fb4e97c2002e3155699687ab01cbca6147fcbdede9de7f57d0546806061145"
+      }
+    },
+    "527": {
+      "archive_sha256": "6d9d662623b9154d97d3c08878dbb8cb1a595838af23cd4b505f1e755f2b9236",
+      "checks": {
+        "changes_detected": 120,
+        "rows": 24
+      },
+      "observed_source": "4305a260b725914998f075664205ee2bb10d4c74950c142d22a9b7b1881988ad",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 73,
+          "event_driven": 74,
+          "event_driven_chronological": 74,
+          "simulate": 73
+        },
+        "count": 34,
+        "entries": 25,
+        "kinds": {
+          "new": 30,
+          "regression": 4
+        },
+        "manifest": "b4ea83728d6dc7c53595d483b4c7c125528118d58ada0824fe3bb441651b62ca",
+        "round": "AG527",
+        "source": "test_ag_r527_oco_replace_sibling_other_owner_ioc_cap012_restore.py",
+        "source_sha256": "4305a260b725914998f075664205ee2bb10d4c74950c142d22a9b7b1881988ad",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag527-a535-direct-v2",
+          "ag527-a535-rebuilt-v1"
+        ],
+        "workload": "3bfa67614d7316a72a752ee974be9a74e685447896d920546b9dad028cf247dc"
+      }
+    },
+    "528": {
+      "archive_sha256": "c38ee056db090ce718ef6b9dbc7cf7926b4a12e68cf3890f0a8cd0fcf2f1589b",
+      "checks": {
+        "changes_detected": 64,
+        "rows": 16
+      },
+      "observed_source": "30691084ba54085d67a357a6380ac423c575a9c69e9eded325eec4e293ff2ba9",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 66,
+          "intrabar_bracket_chronological": 66,
+          "simulate": 66
+        },
+        "count": 24,
+        "entries": 32,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "ea6ad74e8106365701040dfae860e97f2dd931814e4842bd7145fe216955e9ef",
+        "round": "AG528",
+        "source": "test_ag_r528_double_reversal_extremum_trigger_collision_gap.py",
+        "source_sha256": "aa80b86af686f7e9ae1d465cac54ebeed070a972828919c45a58dafe93e8ba47",
+        "status": "HISTORICAL_ONLY",
+        "stems": [
+          "ag528-a535-direct-v3",
+          "ag528-a535-rebuilt-v1"
+        ],
+        "workload": "c78edd7e96232c4238cbb1c970e9c9d168e565a2fb72d7c5e3ef5a326b6956eb"
+      }
+    },
+    "529": {
+      "archive_sha256": "e7e62626ef3427e45e2ee919a2fb43f265e0ecf185be96568f6d40106194b0a4",
+      "checks": {
+        "changes_detected": 180,
+        "rows": 18
+      },
+      "observed_source": "1ce311200b6d01c9d4a88091025b9a6020141138be0292f79449afca623c2b91",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 28,
+          "event_driven": 28,
+          "simulate": 28
+        },
+        "count": 26,
+        "entries": 25,
+        "kinds": {
+          "new": 24,
+          "regression": 2
+        },
+        "manifest": "45691ba1a3ba4520fc64a841d93f30c6bdbdee720c265940a01cd0fe07352379",
+        "round": "AG529",
+        "source": "test_ag_r529_bar1m_funding_receipt_shift_over_partial_ioc.py",
+        "source_sha256": "c2698b1a6a523b6bca275e17e3dd020f6329b332544d7aa942304f3151b63e0b",
+        "status": "HISTORICAL_ONLY",
+        "stems": [
+          "ag529-a535-direct-v2",
+          "ag529-a535-rebuilt-v1"
+        ],
+        "workload": "06b162c215336c133b9a54d8dc0e9ce6e10c0904ff40cd1f609366b438f2ad7f"
+      }
+    },
+    "530": {
+      "archive_sha256": "32f55bcadb4f428815282c2cff1608b1e38ccd864958c1e15ba3b37c9ff8870c",
+      "checks": {
+        "changes_detected": 72,
+        "rows": 18
+      },
+      "observed_source": "155321a303ef7ea742051a3c1e2e632c05d37ff4115daa2caea5c47cbfafee5b",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 42,
+          "event_driven": 42,
+          "simulate": 42
+        },
+        "count": 30,
+        "entries": 27,
+        "kinds": {
+          "new": 28,
+          "regression": 2
+        },
+        "manifest": "fb0381b1e316ced4bf0d0125e9fbc62fc014729af2028bf33ac93aa95fab19d1",
+        "round": "AG530",
+        "source": "test_ag_r530_hedge_pool_split_print_around_shrink_min_fee.py",
+        "source_sha256": "e50431f137c70a441fa9e545ffde6bdb4602f797528e4ce271527e050f7c4eff",
+        "status": "HISTORICAL_ONLY",
+        "stems": [
+          "ag530-a535-direct-v2",
+          "ag530-a535-rebuilt-v1"
+        ],
+        "workload": "1cbc81bbc01feb506f18dbff9ded11a91273f77ff95a5fee98a0ccfe135e904c"
+      }
+    },
+    "531": {
+      "archive_sha256": "3577c361f5b34127b8097adc3b8dc81a1367aa18fd9c56bde4ba6b0b973d0596",
+      "checks": {
+        "changes_detected": 144,
+        "rows": 24
+      },
+      "observed_source": "a4b6e562e1820828827b628b6f1a532c72a06bdbc7cebe26dfb6d7bd888d72cb",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 2,
+          "event_driven": 2,
+          "simulate": 2
+        },
+        "count": 32,
+        "entries": 32,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "2939a01b28d4c3cb7ad9f421ec50505421a6b463d6527cec494ba98eb650a619",
+        "round": "AG531",
+        "source": "test_ag_r531_shared_ioc_3owners_release_receipt_delay_2mkts.py",
+        "source_sha256": "a4b6e562e1820828827b628b6f1a532c72a06bdbc7cebe26dfb6d7bd888d72cb",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag531-a535-direct-v3",
+          "ag531-a535-rebuilt-v1"
+        ],
+        "workload": "45df93af0647ead6611629693ff28541ac8de77a8a7731ab8687da763d091f57"
+      }
+    },
+    "532": {
+      "archive_sha256": "ea5ac2231e659f482aba6d7e9075f1707ecd412f219c1fdafdd1c0d1c010d0e3",
+      "checks": {
+        "changes_detected": 120,
+        "rows": 24
+      },
+      "observed_source": "1cd1209a0dbd69f33706d9d1dcf9e877363a056a9508e2c3260e984085dec3de",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 36,
+          "event_driven": 36,
+          "simulate": 36
+        },
+        "count": 32,
+        "entries": 25,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "aaef877e5b2c4a7ded73dfb2c4d6692da0e72764d0aa6e7f9a277041538f852b",
+        "round": "AG532",
+        "source": "test_ag_r532_spot_partial_sell_bust_late_rebate_peer_short1.py",
+        "source_sha256": "1cd1209a0dbd69f33706d9d1dcf9e877363a056a9508e2c3260e984085dec3de",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag532-a535-direct-v2",
+          "ag532-a535-rebuilt-v1"
+        ],
+        "workload": "503a247e08915924011cda1904eb2867a99d738f659f38e4cab7af14f80b6273"
+      }
+    },
+    "533": {
+      "archive_sha256": "c5826ab845e658bfdab9ed17c7e30975eb6473471898edd0babadbd3b44aa0b4",
+      "checks": {
+        "changes_detected": 72,
+        "rows": 18
+      },
+      "observed_source": "3da02f72dac0d55fec5de6b5101e1ae21305969215fee1d2e7eb81a41d62e0bd",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 46,
+          "event_driven": 46,
+          "simulate": 46
+        },
+        "count": 26,
+        "entries": 18,
+        "kinds": {
+          "new": 24,
+          "regression": 2
+        },
+        "manifest": "7929d3d9686c6f3f713ca8ac4a17bd1ab5b1939d60da3d33f0cbd6fe665db81e",
+        "round": "AG533",
+        "source": "test_ag_r533_shared_spot_batch_invert_receipt_bad_id_retry_restore.py",
+        "source_sha256": "3da02f72dac0d55fec5de6b5101e1ae21305969215fee1d2e7eb81a41d62e0bd",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag533-a535-direct-v1",
+          "ag533-a535-rebuilt-v1"
+        ],
+        "workload": "62b2c3d8cd69873cae9b6f940f1fa95ad8da6d4f6e75853ee426e19f4f1e611b"
+      }
+    },
+    "534": {
+      "archive_sha256": "fa9dbb00d2e6f71067d8f63b38891a85496d94df10cc479e6aa0d265dccb5b1f",
+      "checks": {
+        "changes_detected": 72,
+        "rows": 24
+      },
+      "observed_source": "9f3698853e9bcdc67b00edd8bdb9d09792e282cb3e9c8a8dd4b2a67023596255",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 35,
+          "event_driven": 35,
+          "simulate": 35
+        },
+        "count": 32,
+        "entries": 25,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "fc6529f25b2f1adcc939339aefcff74dd4129f01d394f1d81059e54d95ec0d01",
+        "round": "AG534",
+        "source": "test_ag_r534_late_print_same_px_lot_post_cancel_release_no_resurrect.py",
+        "source_sha256": "9f3698853e9bcdc67b00edd8bdb9d09792e282cb3e9c8a8dd4b2a67023596255",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag534-a535-direct-v2",
+          "ag534-a535-rebuilt-v1"
+        ],
+        "workload": "620a32e269f0e31aa95d94f99ccfcb086170cadd87b29a2928e0890b0b6617d9"
+      }
+    }
+  },
+  "runtime": "a535935",
+  "scope": "Readback of sealed a535935 only. No current candidate execution claimed. Active AG528–530 sources differed at intake. Archive binds sibling imports to tests.q12116.",
+  "status": "SEALED_AG_READBACK"
+}
