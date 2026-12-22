@@ -4140,5 +4140,29 @@
     "witness": "542.json",
     "witness_sha256": "8e92ef026dc15531b55a28d15a4ddf3e2d339ed9659f45b60dda3e58ef53acee",
     "sha256": "abe568ee9b6c2ffdc9be749dfa503ddb3fcf24f3afc5ed09c3ca8ad761318340"
+  },
+  {
+    "id": "AG543",
+    "file": "test_ag_r543_two_gtc_fx_expiry_amend_total_im_reserve.py",
+    "source_sha256": "adca7cb56db0fdd0e2d60f2244b276271a7eab67eff5a66b061fdf6c2fc0f270",
+    "witness": "543.json",
+    "witness_sha256": "d4da3f0113fe1f734fc88003ee08afe4ff88482966d869d3c86dd27ded35b2fb",
+    "sha256": "47e351b7712369c9197c734c1277feedcc02aeabe5a33778755a2911b7456a81"
+  },
+  {
+    "id": "AG544",
+    "file": "test_ag_r544_shared_fee_downward_bill_rebate_receipt_order_ioc.py",
+    "source_sha256": "6ade4da1cb4b4b09088c1fcb26c297deb871aa9c3927c25d952eeef7d198fdad",
+    "witness": "544.json",
+    "witness_sha256": "91280c9c75f8abdecff5081d39c2b150a4f601fe34a69a1aa0a2ba26e6adb8b4",
+    "sha256": "389903bed6ac6f8d47fdeabec3bb55e4dc09d7b36ec944a2c8a0f0acfa7bfa5d"
+  },
+  {
+    "id": "AG545",
+    "file": "test_ag_r545_imported_transfer_fee_receipt_shift_fx_cutoff_restore.py",
+    "source_sha256": "5d2bf9896d85b01676de483e24760b9cd7f34b905891b882641dc03a2d99633e",
+    "witness": "545.json",
+    "witness_sha256": "ecfaf4671d59bffebc2e5b7b5f7928d1cde2d5fdc0ad4a84126278fce2cc5579",
+    "sha256": "15a087b46e661e145600d4467fdda1a5721bd2fbb603846d9b0c213c69149474"
   }
 ]

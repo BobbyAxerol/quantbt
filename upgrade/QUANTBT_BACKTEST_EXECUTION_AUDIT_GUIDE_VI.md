@@ -11408,3 +11408,24 @@ chứng âm trước khi chấp nhận một kết luận. Giữ riêng ca bị 
 và ba hồ sơ bổ sung 538-B, 543-B, 544-B. Dùng lại giao thức S4,
 một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Ghi rõ
 cleanup và giới hạn từng route. Không kết luận parity venue.
+
+<a id="ag543-545-intake"></a>
+### AG543–545 · Đối soát hồ sơ trước khi kiểm ứng viên
+
+[Phiếu](QUANTBT_AG_ROLLING_R536_R545_VI.md) · [Nguồn và kiểm tra](ag_cases/intake-543-545.json) · [Oracle](ag_cases/reconcile_543_545.py).
+AG a535935 có 74 ID gồm 68 mới và 6 hồi quy. Trong 50 ca chính,
+phát hiện 1.210/1.210 đột biến trên trường kinh tế. Giữ bản gốc.
+
+- AG543 có 16 nhãn exits trong ca chính chỉ chọn lệnh 30 và 40.
+  Khi khớp, cả hai làm tăng short từ 3 lên 6 hoặc 7 lot. Loại
+  nhãn này khỏi đối soát quyền thoát. Credit 2 không đủ cho
+  lệnh 20. Dùng AG543-B riêng cho biên lệnh 30 và 40.
+- AG544 kiểm sức mua trước IOC với 2, 3 và 4 token. Phí cần
+  3 token sau rebate, bill và correction. AG544-B kiểm ví client.
+- AG545 có bút toán 703 trước restore. Lượt đầu của bộ kiểm Codex
+  đặt t36 cố định, đã sửa thành thời điểm trả cộng 6 ns theo
+  profile, cho t36 hoặc t38. Khoản tăng phí 703 không đổi phí
+  702. Quy đổi hai ví dùng giá thực thi 5, giữ riêng FX tính phí.
+
+Giữ log lỗi nạp module của phiên cài đầu. Chỉ tính lượt chạy
+với fixture cùng package và JUnit đầy đủ. Không suy lỗi runtime.

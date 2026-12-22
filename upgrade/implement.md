@@ -97075,3 +97075,12 @@ sổ độc lập và hai bản cài rồi mới ghi nhận ID. Đang kiểm 543
 dự toán 128 MiB cho hai vai trò, dọn riêng scratch sau đối soát.
 Giữ nợ kiểm bổ sung từng execution, dấu vị thế và ví phía client.
 CI, push và phát hành tiếp tục dừng.
+
+#### AG543–545 · Nhận 74 ID từ AG
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag543-545-intake).
+Kiểm tại 334eac2. Chỉ sửa hồ sơ kiểm, giữ hợp đồng runtime
+Q121, OMA và RI. Xác nhận 518 nguồn lưu, 50 ca chính, 1.210
+thử âm. Ngân sách 16 MiB, giữ cả 8 tệp trong codex-intake-543-545,
+không có scratch, chênh lệch 0 byte và 0 inode. Chờ hai JUnit
+ứng viên, bổ sung 538-B, 543-B và 544-B. CI vẫn tạm dừng.
