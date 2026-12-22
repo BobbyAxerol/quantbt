@@ -1,0 +1,41 @@
+{
+  "attempt": "CL278-01",
+  "profile": "Offline synthetic. F10 funding debit before rebate realization",
+  "receipt": ".maturin/claude-review-01/receipts/CL278-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6eb4a0b2ddf260a56a73b6b73bf048cd7085cab5a33251dc8978d0d73c9fbdea",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_control_without_funding": 4,
+    "test_pinned_today_not_approved_funding_debit_around_the_rebate_fill": 96
+  },
+  "trace_kinds": {
+    "new": 96,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "004d537164d8f75976e75889358221b609f4ae9639779902fd01f8d20d5b163d",
+    "plan_copy.md": "c16f7dbd9839626b0579adbfe5d358de0185a6848555394c7ded147d4425993b",
+    "direct.xml": "dad4727e9d3ed6775e5bfef072212d7681f9d5d7684009a3f8402a4f73f1053b",
+    "rebuilt.xml": "eb8337259638458aa2c55c8eb64fc0ee5d367240f81a34f2867c50db9d1b542a",
+    "direct.trace.jsonl": "79c593efb523324b5b1073436e3794787df671f11519202bd894a9134734e05e",
+    "rebuilt.trace.jsonl": "79c593efb523324b5b1073436e3794787df671f11519202bd894a9134734e05e",
+    "report.md": "2aa8436781dfb5735fe1bdbb177d70f4e85e65a25b3de4572eb59153fc4a38c4",
+    "cleanup.json": "8ca955317ac60aeacd3782533fa2d6cbcf7e63eccae0891300b0fb6d97df0b5f"
+  },
+  "reviewer_reported": {
+    "requests": "100",
+    "comparisons": "4 ca"
+  },
+  "rows_with_differs": 38,
+  "independent_replay": {
+    "cases": 100,
+    "trace": "79c593efb523324b5b1073436e3794787df671f11519202bd894a9134734e05e"
+  },
+  "witness": "12 traces include cancellation and 38 differ from the proposed rule. Open."
+}
