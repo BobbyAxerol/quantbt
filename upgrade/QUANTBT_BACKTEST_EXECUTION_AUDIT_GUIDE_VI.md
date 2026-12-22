@@ -12228,3 +12228,27 @@ phí, reset và quyền dùng thanh khoản. Tám fixture cùng nội dung trên
 cây AG và cây tích hợp. Q121 giữ sổ, OMA giữ quyết định khớp, AG tự
 xây oracle và kiểm bản sửa. Codex chịu trách nhiệm nhận, sửa và chạy lại.
 Kết thúc bằng ma trận có cả các ca chưa đạt, giữ pin riêng cho từng lần.
+
+<a id="wr-episode-multi"></a>
+### WR-D3/D4 · PnL từng mã khi các lần đóng xen kẽ
+
+Q121/metrics. Với mã A đóng một phần, B ghi lời hoặc lỗ rồi A đóng
+hết, phép trừ hai số tổng tài khoản có thể làm đổi dấu ở điểm hòa vốn.
+Ghim hệ số theo thứ tự mã vào identity của audit FillReplay V2 nhiều
+mã. Khi lượng thực khép kín, tách đảo chiều tại zero, kiểm giá trị các
+fill của từng mã với sổ tổng rồi tính net theo phí và funding đã ghi.
+Giữ cách đọc cũ khi archive thiếu hệ số hoặc lượng chỉ về gần zero.
+[Hợp đồng](../docs/metrics/REPORTING_CONTRACT_V1.md) và
+[biên nhận](ag_cases/verification-wr-interleaved.json).
+
+- 12/36 ca liên mã sai trước sửa. Trên core b0da76d4 và ELF a4da3cbe
+  đạt 36/36. WR-D3 từ 7/23 sai trên d2b2 xuống 3/23 trên a0bc03c7,
+  sau sửa đạt 23/23. AG656 đạt 30/30 và AG kiểm lại độc lập.
+- Mỗi bản cài đạt 1.297 hồi quy và ca mới, 23 WR-D3, 30 AG656,
+  22 ca identity và hai ví cùng NAV, 14 WR-D4 và 16 AG656-B.
+  Các số là lượt chạy, có đối chứng lặp giữa các lô. Kiểm đủ
+  899 tệp, hash ELF, JUnit và manifest AG. Sau seal, file WR-D4
+  tại AG từng khác bản chạy ở hai dòng helper. Dùng test_copy v4
+  đã ghim, AG đã phục hồi và Codex kiểm byte. Giữ lỗi setup cũ.
+- Slot main dựng lại core qua hai đường. Dung lượng trống tăng
+  69.165.056 byte khi thu hồi scratch. Không chứng nhận release.

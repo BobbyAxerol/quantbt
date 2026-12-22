@@ -328,7 +328,8 @@ def run_fill_replay_v2_native(
     )
     try:
         return _adapt_payload(tape=tape, payload=payload, account=account, fills=fills,
-                              funding_tape=funding, expect_receipts=expect_receipts)
+                              funding_tape=funding, expect_receipts=expect_receipts,
+                              sizes=tuple(map(float, contract_sizes_array)))
     except BaseException as error:
         error.quantbt_native_fill_replay_output = payload
         error.quantbt_execution_complete = True
@@ -337,7 +338,7 @@ def run_fill_replay_v2_native(
 
 def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], account,
                    fills: FillReplayTapeV2, funding_tape: FundingReplayTapeV2,
-                   expect_receipts: bool) -> NativeFillReplayV2Result:
+                   expect_receipts: bool, sizes=()) -> NativeFillReplayV2Result:
     profile = str(payload["output_profile"])
     has_receipts = _RECEIPT_CAPABILITY in payload
     if has_receipts and not expect_receipts:
@@ -463,7 +464,8 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         metadata=metadata,
     )
     from .outcome_source import build_fill_replay_outcome_source
-    source = build_fill_replay_outcome_source(result=result, tape=tape, account=account)
+    source = build_fill_replay_outcome_source(result=result, tape=tape, account=account,
+                                              sizes=sizes if len(sizes) > 1 else ())
     if source is not None:
         metadata["executed_outcome_source_v1"] = source
     if has_receipts:

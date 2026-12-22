@@ -97434,3 +97434,10 @@ tám đối chứng sau AG671. Dùng một worker, 1 GiB mỗi ID, chừa 5 GiB
 và 100.000 inode. Nghiệm thu từng ID theo request, oracle, trace, hai
 vai trò, ca âm và cleanup. Tách lỗi fixture và kiểm đã có. Chưa ký
 các ID chỉ mới giao, không chuyển sang CI.
+
+#### WR-D3/D4 · Exit từng mã
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-episode-multi).
+Q121/metrics đạt 1.402 lượt mỗi vai trò trong phạm vi nhiều mã,
+đảo chiều, ranh giới phí và retry. Giữ giới hạn identity archive cũ,
+lượng không khép kín và khác biệt giả thuyết phí. AG657-B độc lập.

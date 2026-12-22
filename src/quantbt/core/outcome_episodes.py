@@ -1,4 +1,6 @@
 """Position episodes from recorded native realized deltas; no price matcher."""
+from dataclasses import replace
+from fractions import Fraction
 import math
 
 from ..verification.canonical_trace_v2 import CanonicalEventKindV2 as Kind
@@ -6,9 +8,47 @@ from .outcome_source import OutcomeInvalid
 from .position_episodes import PositionEpisodesV1, near
 
 
+def _record_linear_cashflow(flows, episodes, row, size):
+    """Reconcile a closed symbol against its own signed executions.
+
+    No lots are rematched. At flat, cost basis cancels and the signed
+    notional of the accepted legs gives the exact gross independent of
+    peer fills. Never infer a new quantity from marks or from a signal.
+    """
+    symbol = row.symbol_id
+    before, after = row.position_before, row.position_after
+    reverse = after != 0 and before != 0 and (before > 0) != (after > 0)
+    if not math.isfinite(row.price) or row.price <= 0:
+        raise OutcomeInvalid("positive recorded price required for symbol attribution")
+    price = Fraction(row.price)
+    quantity, notional = flows.get(symbol, (0, 0))
+    leg = Fraction(-before if reverse else row.qty)
+    quantity += leg
+    notional += leg * price
+    if after and not reverse:
+        flows[symbol] = quantity, notional
+        return
+    if reverse:
+        flows[symbol] = Fraction(after), Fraction(after) * price
+    else:
+        flows.pop(symbol, None)
+    if quantity:
+        # A normalized fractional-lot close may not prove exact flatness.
+        return
+    record = episodes.records[-1]
+    gross = float(-notional * Fraction(size))
+    near(record.gross_pnl, gross, "symbol gross versus recorded account deltas")
+    if gross != record.gross_pnl:
+        episodes.records[-1] = replace(
+            record, gross_pnl=gross,
+            net_pnl=math.fsum((gross, -record.allocated_fee, -record.allocated_funding_cost)),
+        )
+
+
 def collect_position_episodes(source, trace, *, timestamps_ns):
     episodes = PositionEpisodesV1(source)
     positions = episodes.positions
+    flows = {}
     cash, realized, fees, funding = source.initial_cash, 0., 0., 0.
     fills = funding_events = liquidation_fills = 0
     previous_time = source.opening_ns
@@ -37,6 +77,8 @@ def collect_position_episodes(source, trace, *, timestamps_ns):
                 quantity=row.qty, realized=delta_realized, fee=row.fee, sequence=row.sequence,
                 bar=row.bar_index, timestamp=row.effective_timestamp_ns,
                 reason="liquidation_fill" if row.event_kind == Kind.LIQUIDATION_FILL else "position_flat")
+            if source.linear_contract_sizes:
+                _record_linear_cashflow(flows, episodes, row, source.linear_contract_sizes[col])
             if row.event_kind == Kind.LIQUIDATION_FILL: liquidation_fills += 1
             else: fills += 1
             fees += row.fee
