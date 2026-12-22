@@ -11289,3 +11289,36 @@ kiểm vốn chung, RI kiểm thời điểm đọc. Giao trước bốn lô, n�
 mỗi lô. AG bàn giao từng ID và báo nhu cầu bổ sung khi còn năm ID.
 Mọi kết quả cần chỉ rõ hợp đồng, oracle, clock, nguồn, vai trò và
 giới hạn. Không thay đổi nhánh phát hành.
+
+<a id="ag526-535-installed"></a>
+### AG526–535 · Đối soát hai bản cài trên 24d798a
+
+[Phạm vi và nguồn](#ag526-534-intake) · [Kết quả](ag_cases/verification-526-535.json)
+· [Kiểm FX](ag_cases/reconcile_535.py) · [Phiếu](QUANTBT_AG_ROLLING_R526_R535_VI.md).
+
+Codex chạy độc lập trên wheel trực tiếp và wheel dựng từ sdist.
+Cả hai có SHA bắt đầu aa2fca2c, ELF 96d246d8. Mỗi vai trò đạt
+292/292 ID, gồm 270 mới theo phiếu và 22 hồi quy. Đối chiếu ID,
+nguồn import, JUnit và từng dòng với AG a535935. Hợp với 1.510
+ID đã đạt trên ứng viên thành 1.802 ID riêng biệt mỗi vai trò.
+Đây là số ID pytest, gồm cả guard. Đối chiếu độc lập 214 dòng
+chọn lọc và phát hiện 1.104 biến đổi một trường trên bản sao
+hồ sơ. Giữ riêng các phép kiểm này với số ca chạy engine.
+
+AG535 bổ sung 24 ID. Q121 kiểm hai chế độ isolated và cross sau
+khi nhập checkpoint. Tại t40, quote t27 còn hiệu lực với tuổi
+tối đa 13 và hết hạn với 12. Quote mới t39 khả dụng tại t39 hoặc
+t40 cho phí quy đổi 2, đến t41 thì không thể cứu quote cũ hết
+hạn. Cả khi báo cáo từ chối gắn FX quá hạn, bốn số dư vẫn là
+1269, 0, 1104, 0. RI kiểm phí, revision và kết quả đóng trên
+một lần nối phiên. Hai lần nối kiểm trạng thái và số dư. Có 16
+ca biên, bốn thay đổi tương lai, hai hồi quy và hai guard.
+
+AG526 giữ JUnit lần đầu thiếu workload. Lượt đủ trace chuyển
+JSONL theo vai trò, giữ dữ liệu từng dòng. AG535 rebuilt lần
+đầu dừng mã 143 sau 14 dòng, chưa có JUnit. Đã kiểm cả 14 dòng
+trùng lần chạy đủ 24 ca. Hai lần thử thiếu bằng chứng không được
+cộng. Bản đã chạy AG528–530 giữ nguyên theo manifest và test_copy.
+AG xác nhận ba tệp đang làm có hash khác. Chưa xác định tác nhân,
+không chuyển kết luận sang các tệp này. Giữ giới hạn AG531 ở trên.
+Không phát hiện sai lệch runtime trong phạm vi đối chiếu.

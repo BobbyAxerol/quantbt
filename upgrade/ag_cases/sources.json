@@ -4076,5 +4076,13 @@
     "witness": "534.json",
     "witness_sha256": "620a32e269f0e31aa95d94f99ccfcb086170cadd87b29a2928e0890b0b6617d9",
     "sha256": "fa9dbb00d2e6f71067d8f63b38891a85496d94df10cc479e6aa0d265dccb5b1f"
+  },
+  {
+    "id": "AG535",
+    "file": "test_ag_r535_imported_fx_expiry_at_fee_avail_cutoff_reconnect.py",
+    "source_sha256": "100cc81a8db3fe9e8055d8e2077303e88b6f519babbf9ee753c7ca7688182bf9",
+    "witness": "535.json",
+    "witness_sha256": "d6f01331310c666bb91fc0a868388b6555dfee41b7e21d2fc1110ec2a0fdddf0",
+    "sha256": "299234dbe956a5c690ac4cb865817716b78c6f0607ec9e4eae02b9cd89aade53"
   }
 ]

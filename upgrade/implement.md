@@ -97004,3 +97004,21 @@ kiểm thử theo ủy quyền hiện có. AG giữ a535935, Codex rà riêng
 inode. Exit từng ID cần nguồn đã niêm phong, JUnit hai vai trò,
 trace từng fill, đối chứng âm, cleanup và giới hạn. Phiếu mới
 chưa có kết quả. Giữ CI và phát hành tạm dừng.
+
+#### AG526–535 · Nghiệm thu installed và tiếp nhận AG536–565
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-535-installed)
+· [Biên nhận](ag_cases/verification-526-535.json).
+Đã rà giao tại 2ff7411. Q121 và OMA giữ matching, tiền và margin,
+MAC giữ vốn chung, RI giữ clock báo cáo. PASS_SCOPED trên 24d798a
+cho 292/292 mỗi vai trò, 1.802 ID cộng dồn. Kiểm 508 tệp lưu trữ.
+Giữ log AG526 thiếu workload và lần AG535 bị ngắt. AG528–530 chỉ
+áp dụng cho nguồn đã niêm phong. Không sửa runtime, không suy
+parity venue hay paper/live.
+
+Ba thư mục nghiệm thu, mỗi nhóm tối đa 128 MiB, chừa 5 GiB và
+100.000 inode. Đã kiểm lsof, dọn ba scratch riêng và kiểm lại
+185 tệp giữ nguyên. Chênh lệch trống cộng qua ba lần dọn là
++7.278.592 byte và +237 inode. AG đã ACK hai phiếu, START
+AG536–540 lúc 05:14 UTC ngày 22/12/2026, nối tới AG565 và báo
+bổ sung tại AG560. Codex nhận riêng từng ID. CI và phát hành dừng.

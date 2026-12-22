@@ -1,0 +1,395 @@
+{
+  "controls": {
+    "changes_detected": 1104,
+    "rows": 214
+  },
+  "evidence": {
+    "codex-ag526-535": {
+      "cleanup": {
+        "after": [
+          527586897920,
+          80854171
+        ],
+        "allocated_upper_bound": 5812224,
+        "before": [
+          527583281152,
+          80854058
+        ],
+        "free_bytes_delta": 3616768,
+        "free_inodes_delta": 113,
+        "manifest": "05878e6ececabf8e40dfe742cb95ade74026340cebc04ff29ba79e5b63dac3c3",
+        "removed": [
+          ".maturin/codex-ag526-535/scratch"
+        ],
+        "retained": 100,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "68ddcb73cf567c9ecc5a7203456554358f1b8ee254bc2feaa85e638a1c050104",
+      "review": "fc3b6c907764f267e7d58b88a2a1fc89d7f5e02daf25f058b35e237ffa553537"
+    },
+    "codex-ag526-535-recheck": {
+      "cleanup": {
+        "after": [
+          527590109184,
+          80854291
+        ],
+        "allocated_upper_bound": 4595712,
+        "before": [
+          527586492416,
+          80854178
+        ],
+        "free_bytes_delta": 3616768,
+        "free_inodes_delta": 113,
+        "manifest": "04cf215bca499324c6a9d66b7ba872a52a8bfefa3d0b8b333077ffd60350a5b4",
+        "removed": [
+          ".maturin/codex-ag526-535-recheck/scratch"
+        ],
+        "retained": 48,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "af6f5576470bc4cc5425d89d802278e5ade3cf779097e292400097e943a009f5",
+      "review": "a8b6bf28436bf1ed1d8f072befc6402f876d1babbfb5c10bd59978d89df4e602"
+    },
+    "codex-ag533-535": {
+      "cleanup": {
+        "after": [
+          527586799616,
+          80854180
+        ],
+        "allocated_upper_bound": 585728,
+        "before": [
+          527586754560,
+          80854169
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "54c3d009eac6500cfc985e9f8ae26c340123b2348129442b1ef1216d109d34ad",
+        "removed": [
+          ".maturin/codex-ag533-535/scratch"
+        ],
+        "retained": 37,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "b25f65a802bac5875629d2bfbeb2de06c9d401208b6c6ec7ed20d8a9e0bc20b0",
+      "review": "74bcfcbbd942978e1e6764fdda8eeb9c6b97c5b29a82acc95b393a2794adc5ab"
+    }
+  },
+  "first_attempt_526": {
+    "direct": {
+      "first_junit": "197c65486f83c393eeec2bda5b16917c36e38580ebcdbff2c4c7d1df5041f50b",
+      "missing_workload": true,
+      "retry_trace": "3357288c145b793c974c70329c4663a0c71c68a7401406b304962e588ede4a03"
+    },
+    "rebuilt": {
+      "first_junit": "5d20363af6b5633cdc6a9a24ff7f8286052c9484e029d72ca95327d46e082655",
+      "missing_workload": true,
+      "retry_trace": "efc79af5a2482e76d6752c076180d13fde0dd440656a8ae69795b3628eaa310a"
+    }
+  },
+  "intake_526_534": "956de56bdaaf1d8f47ffb76a975c164fa205835e1e9216e397ce04c9c5cbc78a",
+  "interrupted_535": {
+    "counted": 0,
+    "exit_code": 143,
+    "junit": false,
+    "partial_rows": 14,
+    "proof": "36a9f671a2d5ad63cc9303fbac0a5299edfcd11266558e94fe88c833b7328266"
+  },
+  "limits": [
+    "AG526 uses a role-specific trace. Only test directory prefixes and envelope fields were normalized. The original 32 cases per role without workload are excluded as retries.",
+    "AG531 changes decision time and opportunity together. No isolated receipt-shift claim.",
+    "AG535 has 16 cutoff cases, four future changes, two regression IDs and two guards. Stale denotes OutcomeUnavailable during FX binding. Only single-hop rows measure reported fee and FX revision.",
+    "AG535 rebuilt first attempt exited with 143 before JUnit. Only the complete subsequent run counts.",
+    "Single-field negative controls refer to receipt comparisons. They are not additional pytest cases or engine mutations."
+  ],
+  "oracles": {
+    "installed_rows.py": "30dc571a0aa57b558541a939395b21e37b9bbe93c672f676468d6e8416c241a4",
+    "reconcile_526_534.py": "b906318606cd93a2dd2fb34a329dec266085834ff98ba4962f9e324ea7220191",
+    "reconcile_535.py": "b021dcaf6aab3b86f9bc7013e857ef227d8ee0317e15caf944c3f1bb6e7035f6"
+  },
+  "packet_535": {
+    "attempt": 1,
+    "calls": {
+      "backtest": 28,
+      "event_driven": 28,
+      "simulate": 28
+    },
+    "count": 24,
+    "entries": 34,
+    "kinds": {
+      "new": 22,
+      "regression": 2
+    },
+    "manifest": "f15c04bd003f267f1bcefe02021d8d4695fda464b1ea655fa9bb43baf793c647",
+    "round": "AG535",
+    "source": "test_ag_r535_imported_fx_expiry_at_fee_avail_cutoff_reconnect.py",
+    "source_sha256": "100cc81a8db3fe9e8055d8e2077303e88b6f519babbf9ee753c7ca7688182bf9",
+    "status": "PRELIMINARY",
+    "stems": [
+      "ag535-a535-direct-v3",
+      "ag535-a535-rebuilt-v1"
+    ],
+    "workload": "d6f01331310c666bb91fc0a868388b6555dfee41b7e21d2fc1110ec2a0fdddf0"
+  },
+  "rounds": {
+    "526": {
+      "checks": {
+        "changes_detected": 168,
+        "rows": 24
+      },
+      "count": 32,
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "ba29c247d9171b825fe5766cb6c9f44a97326e265bd8cdd495a2649a2caf0b7e",
+          "log": "4198e0deaf7d9974eb76405e7f964df3ec826691b970c18472bca989020f755d",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "822f51aa6f3672cbf7ec1d202c6f77bb2532270033bb385559417f491228ca34"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "ccece032a3263e49fb3eafcb3f558e9ed836f94a48baac3b5c039d5d77bbb00d",
+          "log": "a69ffb6fe90988a30cf44fd033db51f2a9b0b44bfb9a50aae93942bbe5c5f84a",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "822f51aa6f3672cbf7ec1d202c6f77bb2532270033bb385559417f491228ca34"
+        }
+      }
+    },
+    "527": {
+      "checks": {
+        "changes_detected": 120,
+        "rows": 24
+      },
+      "count": 34,
+      "roles": {
+        "direct": {
+          "count": 34,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "c47461248495d7d8a2d65627af27b6afe1564fecec461f2c2605b5b305ac80d9",
+          "log": "61eab815dfb707dd26de7e5932cd85f44d91e0d720f73bcd5c03e321b71eceed",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "cc62728bf018b6e56a1bcbdb742c2ae550272cd2b98728b1376db39c72fae289"
+        },
+        "rebuilt": {
+          "count": 34,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "8b1f95f2137464c9507ad3abd3627cb1e7ae54ee15d2ef6f1ac355b930ea0d72",
+          "log": "945c937fe744c2a08c58de17ed8851a487fd19721e500e33d8af053a9d374d2c",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "cc62728bf018b6e56a1bcbdb742c2ae550272cd2b98728b1376db39c72fae289"
+        }
+      }
+    },
+    "528": {
+      "checks": {
+        "changes_detected": 64,
+        "rows": 16
+      },
+      "count": 24,
+      "roles": {
+        "direct": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "114dcf71a8201db9d6f7e4c596b26a941377783cf5afc6aaada8c9f5a6580b7b",
+          "log": "eec3e0705bea026ea47e5ba76a8efc4db81273b005002586927c5b81a217e98b",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "764df95b9675f4fe59c4234630a12beaf5c9adabcd0515387f1a04dc65b10de4"
+        },
+        "rebuilt": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "7e5090c7f363b53e807d4fbcbfe710ba060eb6e1144e1448fbf23b3754f95845",
+          "log": "3d77d1cd6a9d07c7430d4cd6848d218c5b53702d95861804b7de9ed41bf0d3da",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "764df95b9675f4fe59c4234630a12beaf5c9adabcd0515387f1a04dc65b10de4"
+        }
+      }
+    },
+    "529": {
+      "checks": {
+        "changes_detected": 180,
+        "rows": 18
+      },
+      "count": 26,
+      "roles": {
+        "direct": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "bf80175c793c7672bb78319b69d288fcc03836f53801dd45602b956bf4f8f932",
+          "log": "9e2c37a52eff967dff0682fc052175e0bf1de7b8f7ba74621e3af1c973c80e9e",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "da82d0092cd8db88e42533e3a7ac5ab1474096cbb6287db2231cf3f53573f380"
+        },
+        "rebuilt": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "2710181aed1b16dab09c39679fff123853721c2357e3593378db65d66f30a562",
+          "log": "7cbb70e4fb4961a8f87f7bc5962204e1d7ada36ac8f21b5c292ff67849a104e0",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "da82d0092cd8db88e42533e3a7ac5ab1474096cbb6287db2231cf3f53573f380"
+        }
+      }
+    },
+    "530": {
+      "checks": {
+        "changes_detected": 72,
+        "rows": 18
+      },
+      "count": 30,
+      "roles": {
+        "direct": {
+          "count": 30,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "7a9754b3258c91f0fc0329be4ef7fd1f74cc6543086591c9cd4513eee17f798a",
+          "log": "18af15939be57e56ba5e7303c891b749a154c9b976551b36a8b96c5ab623fd46",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "179bacfb91eb3160ecdbd2c0a93cefbb043bd3201be4cd72682b3690a832ac34"
+        },
+        "rebuilt": {
+          "count": 30,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "0cbcb0eaa9657ad8036da1c6524eaf629f4321881f6d90f1d02e5afd0380ff3b",
+          "log": "618f0871ae9e18684ca2d2ace77dd1e03067cc30e31728386d0d8ddf154d53f8",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "179bacfb91eb3160ecdbd2c0a93cefbb043bd3201be4cd72682b3690a832ac34"
+        }
+      }
+    },
+    "531": {
+      "checks": {
+        "changes_detected": 144,
+        "rows": 24
+      },
+      "count": 32,
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "01488d7cd94b7dfdb24a36fc2d14b2c3341da5ac65928d367a2f087f0d27b541",
+          "log": "3c462a7dc402d57410d945cf29f10199108af1223c5beef3da01911f26a39cbe",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "bcf58eb804f10d9e774146fd8e4487c92d670223a78244131015905056218a09"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "db6bb8725b7ab399aed88722db1be388c39668ae21a6b7dec3cdb10ea4111b59",
+          "log": "f41b08e3e1630de0c8a2881e303741fc658cb49efb0b286dc6415cc1a79f79e1",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "bcf58eb804f10d9e774146fd8e4487c92d670223a78244131015905056218a09"
+        }
+      }
+    },
+    "532": {
+      "checks": {
+        "changes_detected": 120,
+        "rows": 24
+      },
+      "count": 32,
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "f253042b6f50f877cee2aa32e69df2297e9881d84e2f9d35a424b169766c8d69",
+          "log": "ae8fff71955f3523d0d0371b6b93bd132224d8c3dec0271cf8c0d8d1a4ecfc89",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e378c174d7dbfab269f34603209b606a8b610dd06e1b4ffcf4003cde67a40d87"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "319b1be3f4fe0c79b43a5cc51590012cf9c5bb3adb3cf61067cef87c61902b72",
+          "log": "8ed3dcc3721e0f0fc04f01eb179c125afa3fa27b183fed392ba68233727d7ad5",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e378c174d7dbfab269f34603209b606a8b610dd06e1b4ffcf4003cde67a40d87"
+        }
+      }
+    },
+    "533": {
+      "checks": {
+        "changes_detected": 72,
+        "rows": 18
+      },
+      "count": 26,
+      "roles": {
+        "direct": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "69e29616dc0d450932e20117203bbdc2e49282254d57485616f97252018866ac",
+          "log": "eacbdfffe739889982ac9438a6957916a789cba98ffd1c3d709b2bd5f898b7fe",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "17b80e82d33414558293f85a183b907955f7cebf3ff2a4d55104610efdc24794"
+        },
+        "rebuilt": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "23853d6e2d03537790a2f1d68fed7dcc5637a2fd96a0278614c908941ba79182",
+          "log": "fb127ab0b9226556c91dc9b224a8b3bb3e6da66347580d26c374266f411f2359",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "17b80e82d33414558293f85a183b907955f7cebf3ff2a4d55104610efdc24794"
+        }
+      }
+    },
+    "534": {
+      "checks": {
+        "changes_detected": 72,
+        "rows": 24
+      },
+      "count": 32,
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "c9a33ae3919fb908a2f81c8c955b7f23a8e31acd474d830de86506194f9f0b80",
+          "log": "f2a85435e8eb2bac0f0d20c2e5f45f158bb4f6f8729ac83bf2ce17e97d02f550",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "712241922ecc4d45f91a1609cd1eec0f6d0e8b3173ef5f98217371128f3b3739"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "fdaeb282e3e69c1e21d2eb798a3f613d6cbcaa1bf78edf2228a9381af8c6d0ea",
+          "log": "329959141625d222fcc9e813d4e0b1628d932305ceb5a6d0a4b30f5146a6f14d",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "712241922ecc4d45f91a1609cd1eec0f6d0e8b3173ef5f98217371128f3b3739"
+        }
+      }
+    },
+    "535": {
+      "checks": {
+        "changes_detected": 92,
+        "rows": 24
+      },
+      "count": 24,
+      "roles": {
+        "direct": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "8401be2a9c937500d77cc4d974c34da7e9359dfe0ce9e13cfbffa3e3ad387d66",
+          "log": "5a60c678ea5140c1474248ef508296a76461217e266dc0e91cab73c2b2da880b",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "dfffd0d883ba5a81fd6ed142b89ccd706a082abd8e7e5f4190913412cf6ea391"
+        },
+        "rebuilt": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "0ae32f8707607c101e4422ece75b304f86e4632f003f724b9617cc28b67f5c75",
+          "log": "de2c1be426b301414aa2b25624e02add047c1cc090cc6af12f278259e96456ea",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "dfffd0d883ba5a81fd6ed142b89ccd706a082abd8e7e5f4190913412cf6ea391"
+        }
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "scope": "PASS_SCOPED on two installed roles. 292 distinct IDs per role. No exchange or live parity claim.",
+  "union": {
+    "added": 292,
+    "distinct_per_role": 1802,
+    "new": 270,
+    "previous": 1510,
+    "regression": 22,
+    "sorted_ids_sha256": "5db461cd6343aa27bf210aad27808d07e2a6687ac9bdae35d1a7e3352696dd6f"
+  }
+}
