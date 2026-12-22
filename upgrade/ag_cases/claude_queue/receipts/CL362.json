@@ -1,0 +1,34 @@
+{
+  "attempt": "CL362-01",
+  "profile": "Offline synthetic. Replenished depth around stop retries",
+  "receipt": ".maturin/claude-review-01/receipts/CL362-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ce80ed5ab85a4ad9e6c3b2b6424ac6b5fc3e421ac507782637744ce012357903",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_holder_depth_never_returns": 2,
+    "test_holder_depth_returns_around_a_retry": 36,
+    "test_restore_at_the_shared_instant": 2,
+    "test_waiting_depth_returns_around_its_admitting_retry": 6
+  },
+  "trace_kinds": {
+    "new": 42,
+    "guard": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "91dc6fc8817f6a5d7c656cacea86571a2cda6d7ef5a8844bc1172b5f44a02005",
+    "plan_copy.md": "23f459e066394393f495ca53dcbf46024a244fbf764d58e26298b63c90ea600c",
+    "direct.xml": "f52614c7c2d5d53bc2c0d0abe638b21a05d2f12bd67754306ad100eeb7e194ff",
+    "rebuilt.xml": "8437efdedfe751845e2d78055454c817469f4858e4475d07565cead0f77622ce",
+    "direct.trace.jsonl": "546f7ee7a5a786a7551ae6df9a226b3cc2e58ce7362720ffd5df71a8811699b0",
+    "rebuilt.trace.jsonl": "546f7ee7a5a786a7551ae6df9a226b3cc2e58ce7362720ffd5df71a8811699b0",
+    "report.md": "4d2024e8f8da4d9105e06482cd7e4648c22d9d795dc6e57764479dd09bdd7bdb",
+    "cleanup.json": "ac55d96b37edca28ee62062a4b2635fdd9b6b29fa9e5a88a6fa49b3cffb637dd"
+  }
+}
