@@ -1,0 +1,30 @@
+{
+  "attempt": "CL342-01",
+  "profile": "Offline synthetic. Two corrections after linked NET entry",
+  "receipt": ".maturin/claude-review-01/receipts/CL342-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "143846654ecc8e7b0aa2fcbe1b830b212421bbb0c8316b22293e8c098b242ab5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_the_second_correction_differs_only_in_revision_identity": 84
+  },
+  "trace_kinds": {
+    "control": 12,
+    "guard": 72
+  },
+  "sha256": {
+    "test_copy.py": "51d17782064199ef3010edbaf1024af3c577a9a2fed4e17f4dd2535f2157c47e",
+    "plan_copy.md": "36a1d50cf09279c7b362c3749255d5539fb880c6712669a129a1328356bf759c",
+    "direct.xml": "40b6f23ea4a68aee0eeabec4cf9e257c0f413ed63cd1b51f3552ccce99f82dd2",
+    "rebuilt.xml": "ce27b4892ce04b05868a70e17d65be2934f654d2f56730c105a3bb0d0d8c6597",
+    "direct.trace.jsonl": "400408b8c46c5fe02e744716997e190f40cbeb084b788e427cf4da2bc724d110",
+    "rebuilt.trace.jsonl": "400408b8c46c5fe02e744716997e190f40cbeb084b788e427cf4da2bc724d110",
+    "report.md": "0dcafb9f59cb8662b2d05528b2e1740f62396ae6ab53382486dce8b7cdafad92",
+    "cleanup.json": "c92ae2a3487f59d99ff7497d98b69abb3a6ead9d0aeb1b723b6f702825254250"
+  }
+}
