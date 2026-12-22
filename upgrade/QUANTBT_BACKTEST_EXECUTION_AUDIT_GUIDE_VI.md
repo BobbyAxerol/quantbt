@@ -12026,3 +12026,18 @@ Nạp helper tương đối từ tests/q12116 cùng nội dung với AG.
 Giữ lần đầu AG dùng cutoff chưa bao gồm spot, thiếu financial clocks
 và bỏ quan sát ban đầu. V2 là phiên bản đối chiếu. Chờ WR08 và
 hai kiểm tra bổ sung về giá vốn cùng quy tắc làm tròn.
+
+<a id="ag652-671"></a>
+### AG652–671 · Kiểm tương tác và đối soát phần còn thiếu
+
+[Phiếu 20 vòng](QUANTBT_AG_ROLLING_R652_R671_VI.md) nối AG645.
+ID 646–651 đã cấp cho WR. Đối chiếu 20 fixture có cùng SHA trên
+AG 04e38c7, cây phối hợp b519fce và cây tích hợp 219619d. OMA
+giữ quyền lệnh và thời điểm khớp, Q121 giữ số dư và phân bổ,
+RI đọc theo cutoff. AG chạy hai vai trò a535935, Codex kiểm
+độc lập trên ứng viên, giữ lỗi cũ, phân biệt helper, guard, engine
+và kiểm ID thực sự chạy đến assertion. Dùng một worker, mỗi vòng
+tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Exit từng vòng
+cần oracle từ request, ca âm, JUnit, SHA và cleanup. Exit lô cần
+ma trận và xử lý nhánh còn thiếu, không đếm lại cùng ca. Không
+đổi policy hoặc mặc định. CI và phát hành vẫn dừng.

@@ -97341,3 +97341,14 @@ trò trước sửa Rust, không cộng AG602-B và AG604-B lần nữa.
 Một worker, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 35 tệp,
 dọn scratch tăng 45.056 byte và 11 inode. Tiếp WR08 và WR02-B,
 WR03-B. Không đổi ngưỡng hòa, chưa chạy CI hoặc phát hành.
+
+#### AG652–671 · Kiểm sau AG645 và thu hẹp các khoảng chưa có bằng chứng
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag652-671)
+và [phiếu](QUANTBT_AG_ROLLING_R652_R671_VI.md). AG giữ phần lớn
+kiểm thử lệnh, tài khoản chung, reconnect, funding và FX. Q121,
+OMA, RI đối chiếu trên cây tích hợp trước khi chốt. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Kiểm fixture cả ba
+cây, giữ nguồn, JUnit, hash và biên nhận dọn từng lô. Tại AG671
+rà ma trận, bổ sung thiếu sót theo ID và thu nhỏ từng lỗi. Chưa
+kết luận các vòng chưa chạy. Không mở CI hoặc phát hành.
