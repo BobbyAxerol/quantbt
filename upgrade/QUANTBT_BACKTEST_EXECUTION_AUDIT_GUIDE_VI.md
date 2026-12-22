@@ -12598,3 +12598,30 @@ với Claude. Các phép kiểm này tái lập hành vi. Chưa ký đúng nghi�
 - CL175. Tỷ giá có event sau C5 nằm ngoài khoảng lấy dữ liệu của
   _lower_points trong planning/point_risk.py. Dòng trước đã bị cắt hạn.
   Không dùng tỷ giá ngoài phạm vi để điền NAV cuối. Giữ kiểm tại biên C5.
+
+<a id="cl220-cl259"></a>
+### CL220–259 · Quyền thoát lệnh và nguồn lịch sử
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL220_CL259_VI.md) và
+[unified plan](implement.md#cl220-cl259). Với OCO, so trigger đầu,
+fill đầu, hủy có hiệu lực và ACK. Giữ riêng trạng thái TP treo chưa
+khớp, partial và hủy sạch. Với trailing, ghi lúc flat và đỉnh/đáy dùng
+để tính stop. Kiểm ngưỡng ký quỹ bằng đơn vị ví thật. Khi nối lịch sử,
+dựng lại episode từ nguồn gốc và so với một chuỗi khác có cùng trạng
+thái biên. Kiểm ảnh hưởng lên phí, PnL, win rate và thời gian nắm giữ.
+
+**Đối chứng CL194-07 và CL219-03** · [Biên nhận](ag_cases/verification-claude-cl220-intake.json).
+Hai bản cài trùng trace từng byte với Claude, lần lượt 35 và 96 ca mỗi bản.
+
+- Với trigger-OCO ở CL194, mua 7 tại 100, TP 104 đã trigger nhưng
+  chưa khớp, giá về 97 rồi không quay lại. Stop không trigger và còn
+  7 lot. Nếu TP đã khớp 1 lot thì stop bán 6 lot tại 97. Nếu TP đã
+  bị hủy sạch trước đó thì stop có thể bán cả 7 lot. Giữ riêng profile
+  trigger và fill. Q121/OMA đối chiếu điều kiện bật lại trong CL220–229.
+- CL219 dùng with_outcome_history. Cả 54 đối chứng thiếu hoặc sai trạng
+  thái bị từ chối. Cả 18 chuỗi khác nguồn có cùng trạng thái biên được
+  nhận. Trong 12 ca, báo cáo lệch phí và PnL so với chuỗi gốc. Một ca
+  ghi phí 0,08 và net 11,92 thay vì 0,10 và 11,90. Tiền trong ledger
+  không đổi. Chưa thấy đổi số lượt thắng. Q121/RI kiểm nguồn lịch sử
+  và các trường hợp sát hòa vốn tại CL251–254. Khi đọc kết quả, chỉ
+  nối các đoạn đã xác minh cùng lịch sử gốc.

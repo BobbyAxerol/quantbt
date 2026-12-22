@@ -97657,3 +97657,30 @@ Q121/OMA tiếp tục kiểm F7, F8, IM và route thiếu ở CL165. RI/APF gi�
 CL170 về liên kết archive, CL179 về episode sau restore. OMA kiểm biên
 FX CL175. Đã dọn hai scratch độc lập, tăng 65.536 byte trống và 16 inode,
 giữ 61 tệp. Không cấp PASS toàn gói từ các ca mô tả hiện trạng.
+
+<a id="cl220-cl259"></a>
+### CL220–259 · Giao kiểm định tiếp và nhận bàn giao CL180–219
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL220_CL259_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl220-cl259).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK lúc 17:05:48 UTC,
+START bốn nhóm lúc 17:06:10 UTC. W df4cf3e, Q121 95d4679,
+RI 3000958, OMA 26aaa56. Chỉ nối tài liệu và bằng chứng, giữ nguyên
+nguồn, pin core b0da76d4 và ELF 078bb6e2. Q121/OMA đối chiếu quyền
+OCO CL220–229, trailing CL230–239, ký quỹ và reserve CL240–249.
+Sau khi xác định posting và cutoff, Q121 cùng RI/APF kiểm nối lịch sử
+và báo cáo CL250–259. Giữ quy tắc CL180–219 về Primus, tối đa 1 GiB
+tăng mỗi lượt, dự phòng 5 GiB và 100.000 inode. Claude nộp từng ID
+với oracle, đối chứng, trace, JUnit hai bản và cleanup. Codex kiểm
+độc lập trước khi ký. CI và phát hành tiếp tục tạm dừng.
+
+**Tiếp nhận CL180–219** · [Biên nhận](ag_cases/verification-claude-cl220-intake.json).
+Kiểm 40 manifest lượt chốt, 2.678 ca đạt mỗi vai trò, trùng JUnit theo
+ID và trace. 35 READY và 5 PARTIAL theo bảng Claude. CL199-02 giữ
+hạn chế F7 dù được nhận đủ bảng. F1–F8 tiếp tục mở. Q121/RI giữ CL211
+về correction, CL213 đa tiền tệ, CL215 attribution, CL217 kết quả
+khi từ chối và CL219 nguồn lịch sử. Codex tái lập CL194 và CL219.
+Đã dọn hai scratch, tăng 65.536 byte trống và 16 inode, giữ 62 tệp.
+Claude xác nhận chia đủ 40 ID của CL220–259 lúc 17:07:20 UTC, nộp
+từng ID. Dùng đính chính PARTIAL cho CL230-01 cho tới lượt thay thế.
+Không tính các ca ghim hành vi thành phê duyệt nghiệp vụ.
