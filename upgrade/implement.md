@@ -97103,3 +97103,14 @@ Hai vai trò đạt cùng tập 2.117 ID AG và 12 ID Codex. Kiểm 520
 nguồn. Giữ 50 tệp và log lượt đầu, dọn scratch, tăng 45.056
 byte và 11 inode trống. Chờ AG544-B và các lô 546–585 qua
 CHANNEL, không suy parity sàn. CI, push và phát hành vẫn dừng.
+
+#### AG586–605 · Thêm 20 vòng nối sau AG585
+
+[Guide và hợp đồng kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag586-605).
+Rà 9deefc7 với AG 04e38c7 và cây phối hợp b519fce. Chỉ thêm tài
+liệu. Đã kiểm mỗi fixture có mặt trên cả ba cây, không trùng tên
+fixture của hai lô 546–585. Bốn lô 586–590, 591–595, 596–600 và
+601–605. AG báo trước ở 600. Giữ nguyên hợp đồng Q121, RI, OMA.
+Chờ AG544-B. Trong lúc chờ kiểm tĩnh bản thảo AG546–575, ngân sách
+16 MiB, không tạo cache, giữ nguồn và log. Chưa cộng thêm ID runtime.
+CI, push và phát hành dừng.

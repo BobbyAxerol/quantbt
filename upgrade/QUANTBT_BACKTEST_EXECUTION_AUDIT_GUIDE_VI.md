@@ -11470,3 +11470,17 @@ Tổng 2.117 ID AG mỗi vai trò và 12 ID Codex riêng. Không nhân
 đôi theo artifact. Kiểm không trùng theo ID, không coi mọi ca
 là chiến lược khác nhau. Không phát hiện sai lệch runtime mới
 trong phạm vi này.
+
+<a id="ag586-605"></a>
+### AG586–605 · Khớp tại biên thời gian, quyền đóng và đáo hạn
+
+[Phiếu và tiêu chí từng vòng](QUANTBT_AG_ROLLING_R586_R605_VI.md)
+nối [AG566–585](#ag566-585). OMA rà thời điểm chạm và tranh chấp
+depth, Q121 đối soát reserve, margin, funding và khoản phải trả,
+RI kiểm cutoff dữ liệu đã nhận. AG chạy đối chứng a535935. Codex
+kiểm riêng trên ứng viên 24d798a, không ghi nhận lượt chỉ chuẩn bị
+mã. Yêu cầu hai JUnit, nguồn cùng helper đã ghim, trace từng fill,
+oracle độc lập, thử âm, thử phục hồi khi hỗ trợ và biên nhận dọn.
+Giữ một job AG, chừa 5 GiB và 100.000 inode, tối đa 1 GiB mỗi
+vòng. Duy trì job đang chờ và kiểm tĩnh các ca kế tiếp. Không
+suy parity venue từ tình huống tổng hợp.
