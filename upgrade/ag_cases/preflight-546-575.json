@@ -1,0 +1,471 @@
+{
+  "checker": "c421f8547d7fb8678fbaeebb34b3884fc233256558d877c3c1b0fde654d04c77",
+  "controls": 12,
+  "engine_cases": 0,
+  "evidence": {
+    "codex-preflight-546-575": {
+      "cleanup": {
+        "after": [
+          527417090048,
+          80851824
+        ],
+        "allocated_upper_bound": 909312,
+        "before": [
+          527417090048,
+          80851824
+        ],
+        "free_bytes_delta": 0,
+        "free_inodes_delta": 0,
+        "manifest": "d2869adfaa17c9c3e423e8ff313d7ea1a8cd661b40a558df660e6dda2c0c032c",
+        "removed": [],
+        "retained": 76,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "5f24485f7edb83a680b7445f2ce655ee81e830f077c5fcbb5e2a89add4b07e28",
+      "review": "dc3e64abff23516cd2d1bb941758111b18194206278b860a0cc78658759dfbb3"
+    }
+  },
+  "first": {
+    "flags": {
+      "argument shadows helper request": 6,
+      "fills from expectation": 2,
+      "identical got and exp expressions": 26,
+      "raw_row_count from expectation": 4,
+      "raw_total_lots from expectation": 4
+    },
+    "functions": 121,
+    "helpers": 61,
+    "lines": {
+      "test_ag_r548_gap_stop_gtd_expiry_and_peer_depth.py": [
+        [
+          271,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r555_hedge_pool_maker_queue_shift_edit.py": [
+        [
+          134,
+          "fills from expectation"
+        ],
+        [
+          135,
+          "raw_row_count from expectation"
+        ],
+        [
+          136,
+          "raw_total_lots from expectation"
+        ],
+        [
+          184,
+          "identical got and exp expressions"
+        ],
+        [
+          193,
+          "raw_row_count from expectation"
+        ],
+        [
+          194,
+          "raw_total_lots from expectation"
+        ],
+        [
+          205,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py": [
+        [
+          272,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r558_bar1m_funding_episode_delay_inversion.py": [
+        [
+          133,
+          "argument shadows helper request"
+        ],
+        [
+          226,
+          "identical got and exp expressions"
+        ],
+        [
+          245,
+          "argument shadows helper request"
+        ],
+        [
+          253,
+          "argument shadows helper request"
+        ],
+        [
+          255,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r560_owned_bar_funding_consecutive_revisions.py": [
+        [
+          129,
+          "argument shadows helper request"
+        ],
+        [
+          197,
+          "argument shadows helper request"
+        ],
+        [
+          240,
+          "identical got and exp expressions"
+        ],
+        [
+          257,
+          "argument shadows helper request"
+        ],
+        [
+          269,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r562_group_amend_reconciliation_atomic_retry.py": [
+        [
+          171,
+          "identical got and exp expressions"
+        ],
+        [
+          195,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r563_amended_reversal_journal_fee_refund.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py": [
+        [
+          184,
+          "identical got and exp expressions"
+        ],
+        [
+          210,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r565_closed_book_invariance_1tick_pickle.py": [
+        [
+          214,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r566_trailing_reversal_old_peak_isolation.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ],
+        [
+          229,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r568_halt_trailing_shifted_quote_funding.py": [
+        [
+          216,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py": [
+        [
+          210,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r571_event_qty_amend_invalid_then_waiver.py": [
+        [
+          176,
+          "identical got and exp expressions"
+        ],
+        [
+          195,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r572_reduce_only_3level_mid_shift_sweep.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ],
+        [
+          227,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r574_late_print_reserve_frontier_shift.py": [
+        [
+          114,
+          "identical got and exp expressions"
+        ],
+        [
+          122,
+          "fills from expectation"
+        ],
+        [
+          123,
+          "raw_row_count from expectation"
+        ],
+        [
+          124,
+          "raw_total_lots from expectation"
+        ],
+        [
+          181,
+          "identical got and exp expressions"
+        ],
+        [
+          190,
+          "raw_row_count from expectation"
+        ],
+        [
+          191,
+          "raw_total_lots from expectation"
+        ]
+      ],
+      "test_ag_r575_definition_fee_collision_epoch3.py": [
+        [
+          170,
+          "identical got and exp expressions"
+        ],
+        [
+          189,
+          "identical got and exp expressions"
+        ]
+      ]
+    },
+    "report_sha256": "62fbc5c961a5ca8393f1d1fcf77f1466c3ae2172c7b813a4b1186f59abecc733",
+    "sources": {
+      "test_ag_r546_two_default_brackets_partial_and_amend.py": "6b85cea1b6d6bc7dde4b35ad65bcc429bcb958ceeae705bc6e23daeddfdf7b71",
+      "test_ag_r547_limit_bracket_pre_entry_tp_tick_walk.py": "37fe66b613752e8d49a03746ecc3da9275bd726978958dd8630909b6298a0588",
+      "test_ag_r548_gap_stop_gtd_expiry_and_peer_depth.py": "b6e1aae2a248a414d93bdf5abbdb2a44d1adb25e46c8ee64208b9167612e85c6",
+      "test_ag_r549_reopen_stop_partial_new_position_isolation.py": "21da3b079468e68933d032cefab754fff15fab014f633e916dada70597953115",
+      "test_ag_r550_owned_amend_before_at_after_trigger_bar.py": "cdf88c90d468724b689ca4401c3c96ffea3c13d7e7074fa06cfc1ee664f5ac29",
+      "test_ag_r551_depth_quote_fok_1lot_shift_and_ioc.py": "8fb1b14bb996911ce74e726c18252daf9c826f0ad7ca14c4d522afc0a3cb9a17",
+      "test_ag_r552_depth_definition_epoch_gap_and_reset.py": "761b83927d1e841bd187e257738ea0e1eee5b42b72d44afe8e4a68f7d157cfd4",
+      "test_ag_r553_fee_schedule_maker_late_print_clock.py": "e0bdc8daf25224199dc0649ebd47c1ed5702ffb3091baf48fe1af3fd5854d3b3",
+      "test_ag_r554_hedge_pool_split_total_reduction_funding.py": "f9112c155be9ee074c060c9d567c2fb02b04a476d5fbbf12ca902b24f3f2a4a9",
+      "test_ag_r555_hedge_pool_maker_queue_shift_edit.py": "a11fb418995b599f277ba2c672a6a3a49a44598b93ca7a2bdd1ea6ae3fb44e3f",
+      "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py": "0aa2a5ba53bb60e3e39a583bb8fdc4300f6bd592ae324ee1855129480e1f2d8e",
+      "test_ag_r557_bar1m_joint_margin_shock_restore.py": "05a4144e3370d483deda888911672dd3ff0056c33c32c47dd571f74cae637ce8",
+      "test_ag_r558_bar1m_funding_episode_delay_inversion.py": "097efa3f4e566e72a497ee45c8a53b8999e4ea2fde1e4467d6959fb2adab5be6",
+      "test_ag_r559_shared_reduction_authority_owner_short.py": "294ac34408c474b6e95cf7f2667fc70fbcff86bff24214f585b18da445990495",
+      "test_ag_r560_owned_bar_funding_consecutive_revisions.py": "b5f946e3df2e0806693553b4f92cde7f3591d26333571384d26b8fc4f90e2397",
+      "test_ag_r561_funding_bankruptcy_disclosure_signed_cash.py": "f20d4476ade8bf21e725ef194921dc1d2ad9484b91b1f51a3396b5eb68a6b201",
+      "test_ag_r562_group_amend_reconciliation_atomic_retry.py": "cec78d8e67c7b33c1871fc2b186f424dafbe8ac3ba8969e4cfd0aff1394fa54f",
+      "test_ag_r563_amended_reversal_journal_fee_refund.py": "aca17dbec915abd7adeed977f2c9073fe034c07c12754d431d092c6e690ae9bb",
+      "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py": "3093553f6bba9925f88c2f794d05c0f713f0329733abd61186ca058d3c5bb1fa",
+      "test_ag_r565_closed_book_invariance_1tick_pickle.py": "e27ab3a5cf8d710eb56ef30a8012ae0e9b26b6cd149540858e560e882f8b723c",
+      "test_ag_r566_trailing_reversal_old_peak_isolation.py": "99adf4ccdde3b617001d5115cd412470877a4a3cdaf7d2740cb84c066fca0412",
+      "test_ag_r567_gap_risk_trailing_clip1_shifted_q2.py": "3c42257a7094ea5aa51deaed5f28de2c475d658b45753e1c9d4380b66692d989",
+      "test_ag_r568_halt_trailing_shifted_quote_funding.py": "46790f4287cab227c0af1c3c4ff0d2a50a213fb41537c259b6a9229273b97784",
+      "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py": "32603d57f981e8fae9e28d80316244ce1e3e48e43578fddfa1c8fc1d1bb6a1fe",
+      "test_ag_r570_chase_cancel_authority_reused_id_feed.py": "5dcd8b2b9b0339f50a5a4d5c86f3aff3d0edecff6bf65be730913b821ae761b2",
+      "test_ag_r571_event_qty_amend_invalid_then_waiver.py": "b9d6a3099bb92d09bf2fd0cef15e4baa712866f8777a194e4a0267e08b9904a6",
+      "test_ag_r572_reduce_only_3level_mid_shift_sweep.py": "70b2f6cc4e3398769a8059aed1cf8c953a8771cf2b21f9060999f838bf242118",
+      "test_ag_r573_same_tick_reserve_competition_swap.py": "e20feb9adb30340050b85e573561b0d6fcf336a59fdf2fd4be99d21094c3d153",
+      "test_ag_r574_late_print_reserve_frontier_shift.py": "4d7f2f3e9228ec4e75b3aa79755b326cf26604376be68f23cbeb932a8d1f4e29",
+      "test_ag_r575_definition_fee_collision_epoch3.py": "bf06aaf20e2b5d6403f9f107460e8a17767ebed747cc3f5fe76fe77663550af5"
+    }
+  },
+  "second": {
+    "flags": {
+      "fills from expectation": 1,
+      "identical got and exp expressions": 24,
+      "raw_row_count from expectation": 2,
+      "raw_total_lots from expectation": 2
+    },
+    "functions": 121,
+    "helpers": 62,
+    "lines": {
+      "test_ag_r548_gap_stop_gtd_expiry_and_peer_depth.py": [
+        [
+          271,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py": [
+        [
+          272,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r558_bar1m_funding_episode_delay_inversion.py": [
+        [
+          226,
+          "identical got and exp expressions"
+        ],
+        [
+          255,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r560_owned_bar_funding_consecutive_revisions.py": [
+        [
+          240,
+          "identical got and exp expressions"
+        ],
+        [
+          269,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r562_group_amend_reconciliation_atomic_retry.py": [
+        [
+          171,
+          "identical got and exp expressions"
+        ],
+        [
+          195,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r563_amended_reversal_journal_fee_refund.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py": [
+        [
+          184,
+          "identical got and exp expressions"
+        ],
+        [
+          210,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r565_closed_book_invariance_1tick_pickle.py": [
+        [
+          214,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r566_trailing_reversal_old_peak_isolation.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ],
+        [
+          229,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r568_halt_trailing_shifted_quote_funding.py": [
+        [
+          216,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py": [
+        [
+          210,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r571_event_qty_amend_invalid_then_waiver.py": [
+        [
+          176,
+          "identical got and exp expressions"
+        ],
+        [
+          195,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r572_reduce_only_3level_mid_shift_sweep.py": [
+        [
+          206,
+          "identical got and exp expressions"
+        ],
+        [
+          227,
+          "identical got and exp expressions"
+        ]
+      ],
+      "test_ag_r574_late_print_reserve_frontier_shift.py": [
+        [
+          114,
+          "identical got and exp expressions"
+        ],
+        [
+          122,
+          "fills from expectation"
+        ],
+        [
+          123,
+          "raw_row_count from expectation"
+        ],
+        [
+          124,
+          "raw_total_lots from expectation"
+        ],
+        [
+          181,
+          "identical got and exp expressions"
+        ],
+        [
+          190,
+          "raw_row_count from expectation"
+        ],
+        [
+          191,
+          "raw_total_lots from expectation"
+        ]
+      ],
+      "test_ag_r575_definition_fee_collision_epoch3.py": [
+        [
+          170,
+          "identical got and exp expressions"
+        ],
+        [
+          189,
+          "identical got and exp expressions"
+        ]
+      ]
+    },
+    "report_sha256": "3d3b2046532740096732a907a5498d3805b29a9d7707d15a9f4926b128d10c4a",
+    "sources": {
+      "test_ag_r546_two_default_brackets_partial_and_amend.py": "6b85cea1b6d6bc7dde4b35ad65bcc429bcb958ceeae705bc6e23daeddfdf7b71",
+      "test_ag_r547_limit_bracket_pre_entry_tp_tick_walk.py": "37fe66b613752e8d49a03746ecc3da9275bd726978958dd8630909b6298a0588",
+      "test_ag_r548_gap_stop_gtd_expiry_and_peer_depth.py": "b6e1aae2a248a414d93bdf5abbdb2a44d1adb25e46c8ee64208b9167612e85c6",
+      "test_ag_r549_reopen_stop_partial_new_position_isolation.py": "21da3b079468e68933d032cefab754fff15fab014f633e916dada70597953115",
+      "test_ag_r550_owned_amend_before_at_after_trigger_bar.py": "cdf88c90d468724b689ca4401c3c96ffea3c13d7e7074fa06cfc1ee664f5ac29",
+      "test_ag_r551_depth_quote_fok_1lot_shift_and_ioc.py": "8fb1b14bb996911ce74e726c18252daf9c826f0ad7ca14c4d522afc0a3cb9a17",
+      "test_ag_r552_depth_definition_epoch_gap_and_reset.py": "761b83927d1e841bd187e257738ea0e1eee5b42b72d44afe8e4a68f7d157cfd4",
+      "test_ag_r553_fee_schedule_maker_late_print_clock.py": "e0bdc8daf25224199dc0649ebd47c1ed5702ffb3091baf48fe1af3fd5854d3b3",
+      "test_ag_r554_hedge_pool_split_total_reduction_funding.py": "f9112c155be9ee074c060c9d567c2fb02b04a476d5fbbf12ca902b24f3f2a4a9",
+      "test_ag_r555_hedge_pool_maker_queue_shift_edit.py": "5e04266ef9f8ce82be2f018de479fb6278152793487c705df0fd6b17fec76373",
+      "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py": "0aa2a5ba53bb60e3e39a583bb8fdc4300f6bd592ae324ee1855129480e1f2d8e",
+      "test_ag_r557_bar1m_joint_margin_shock_restore.py": "05a4144e3370d483deda888911672dd3ff0056c33c32c47dd571f74cae637ce8",
+      "test_ag_r558_bar1m_funding_episode_delay_inversion.py": "8af5222dff81607bad911e585bce7edcbfb77c18149c62a6df2ec62d0a585be6",
+      "test_ag_r559_shared_reduction_authority_owner_short.py": "294ac34408c474b6e95cf7f2667fc70fbcff86bff24214f585b18da445990495",
+      "test_ag_r560_owned_bar_funding_consecutive_revisions.py": "3cf60dd6cd9c8dd1075ba705c482e1c400d7fb3054d0bcf524fe69d31b7f974e",
+      "test_ag_r561_funding_bankruptcy_disclosure_signed_cash.py": "f20d4476ade8bf21e725ef194921dc1d2ad9484b91b1f51a3396b5eb68a6b201",
+      "test_ag_r562_group_amend_reconciliation_atomic_retry.py": "cec78d8e67c7b33c1871fc2b186f424dafbe8ac3ba8969e4cfd0aff1394fa54f",
+      "test_ag_r563_amended_reversal_journal_fee_refund.py": "aca17dbec915abd7adeed977f2c9073fe034c07c12754d431d092c6e690ae9bb",
+      "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py": "3093553f6bba9925f88c2f794d05c0f713f0329733abd61186ca058d3c5bb1fa",
+      "test_ag_r565_closed_book_invariance_1tick_pickle.py": "e27ab3a5cf8d710eb56ef30a8012ae0e9b26b6cd149540858e560e882f8b723c",
+      "test_ag_r566_trailing_reversal_old_peak_isolation.py": "99adf4ccdde3b617001d5115cd412470877a4a3cdaf7d2740cb84c066fca0412",
+      "test_ag_r567_gap_risk_trailing_clip1_shifted_q2.py": "3c42257a7094ea5aa51deaed5f28de2c475d658b45753e1c9d4380b66692d989",
+      "test_ag_r568_halt_trailing_shifted_quote_funding.py": "46790f4287cab227c0af1c3c4ff0d2a50a213fb41537c259b6a9229273b97784",
+      "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py": "32603d57f981e8fae9e28d80316244ce1e3e48e43578fddfa1c8fc1d1bb6a1fe",
+      "test_ag_r570_chase_cancel_authority_reused_id_feed.py": "5dcd8b2b9b0339f50a5a4d5c86f3aff3d0edecff6bf65be730913b821ae761b2",
+      "test_ag_r571_event_qty_amend_invalid_then_waiver.py": "b9d6a3099bb92d09bf2fd0cef15e4baa712866f8777a194e4a0267e08b9904a6",
+      "test_ag_r572_reduce_only_3level_mid_shift_sweep.py": "70b2f6cc4e3398769a8059aed1cf8c953a8771cf2b21f9060999f838bf242118",
+      "test_ag_r573_same_tick_reserve_competition_swap.py": "e20feb9adb30340050b85e573561b0d6fcf336a59fdf2fd4be99d21094c3d153",
+      "test_ag_r574_late_print_reserve_frontier_shift.py": "4d7f2f3e9228ec4e75b3aa79755b326cf26604376be68f23cbeb932a8d1f4e29",
+      "test_ag_r575_definition_fee_collision_epoch3.py": "bf06aaf20e2b5d6403f9f107460e8a17767ebed747cc3f5fe76fe77663550af5"
+    }
+  },
+  "status": "STATIC_ONLY",
+  "updated": [
+    "test_ag_r555_hedge_pool_maker_queue_shift_edit.py",
+    "test_ag_r558_bar1m_funding_episode_delay_inversion.py",
+    "test_ag_r560_owned_bar_funding_consecutive_revisions.py"
+  ]
+}

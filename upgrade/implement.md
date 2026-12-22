@@ -97114,3 +97114,12 @@ fixture của hai lô 546–585. Bốn lô 586–590, 591–595, 596–600 và
 Chờ AG544-B. Trong lúc chờ kiểm tĩnh bản thảo AG546–575, ngân sách
 16 MiB, không tạo cache, giữ nguồn và log. Chưa cộng thêm ID runtime.
 CI, push và phát hành dừng.
+
+#### AG546–575 · Rà bản thảo khi chờ AG544-B
+
+[Guide và hai lần kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag546-575-draft).
+Tại bd345d3, không đổi symbol runtime. AG sửa fixture và cách
+ghi trace, Codex kiểm 12 đối chứng cho bộ đọc, rà lại 30 tệp.
+Chỉ chấp nhận kết quả tĩnh. Giữ 76 tệp kiểm, không tạo scratch,
+chênh lệch 0 byte và 0 inode. Cần JUnit và biên nhận hai vai
+trò theo từng ID. Không thay lịch hoặc tài nguyên của job khác.

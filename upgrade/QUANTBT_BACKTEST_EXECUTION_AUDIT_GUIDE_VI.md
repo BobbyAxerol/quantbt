@@ -11484,3 +11484,24 @@ oracle độc lập, thử âm, thử phục hồi khi hỗ trợ và biên nh�
 Giữ một job AG, chừa 5 GiB và 100.000 inode, tối đa 1 GiB mỗi
 vòng. Duy trì job đang chờ và kiểm tĩnh các ca kế tiếp. Không
 suy parity venue từ tình huống tổng hợp.
+
+<a id="ag546-575-draft"></a>
+### AG546–575 · Rà bản thảo trước khi chạy
+
+[Kiểm tĩnh](ag_cases/draft_preflight.py) · [Hai lượt đối chiếu](ag_cases/preflight-546-575.json).
+Áp dụng cho [546–565](#ag546-565) và mười ID đầu của
+[566–585](#ag566-585). Kiểm cú pháp, tham số helper gọi trực tiếp,
+tên fixture và trường đưa vào bản ghi. Không nạp module AG. Không
+suy kết quả runtime, không kiểm được mọi nguồn gián tiếp, lệnh
+gọi động hoặc tham số giải nén. Trùng biểu thức trong got/exp là
+tín hiệu cần đọc assert và dữ kiện gốc. Một số guard có assert
+riêng nhưng bản ghi vẫn cần lấy từ exception thực.
+
+Hai lần đọc 30 tệp, 121 hàm test. Lượt đầu có 61 module trợ giúp
+trực tiếp. Sau khi AG sửa 555, 558, 560, Ruff không còn lỗi trong
+F811, F821, F822, F823. Hết sáu lần gọi nhầm fixture request.
+Bản thứ hai còn 24 vị trí cùng biểu thức và 5 trường dùng kỳ
+vọng để ghi lượng hoặc fill. Đã phản hồi qua CHANNEL. Cần so
+AG555 shrink với cap đã giao ở test_hedge_pool_maker_transition,
+AG546 cần tách tổng số fill khỏi số bán, AG574 phải đọc từng
+fill thật. Khi nguồn thay đổi, đối chiếu lại theo SHA mới.
