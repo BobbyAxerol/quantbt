@@ -97449,3 +97449,12 @@ lượng không khép kín và khác biệt giả thuyết phí. AG657-B độc 
 gọi AG662 và đối chứng cùng NAV của AG661. Không tính AG657-B vào
 kết quả này. Tiếp nhận AG667–671, phụ lục AG657-C và AG661-B theo
 cùng dự toán, giữ ngưỡng 5 GiB và 100.000 inode dự phòng.
+
+#### AG667–671 · Bàn giao funding, FX và expiry
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag667-671).
+Q121/OMA và reporting đạt 100/100 ca mỗi vai trò b0da76d4/a4da3cbe.
+Khép năm ID này theo phạm vi, giữ lịch sử fixture và giới hạn của hook.
+Các đối chứng bảo vệ cùng giá vốn tiếp tục theo AG657-B/C và AG672-B.
+Kiểm peer đang khớp một phần khi lệnh khác sửa hoặc hủy, đối chiếu
+quyền giảm và khoản giữ sau từng fill, cùng ngân sách AG672.

@@ -12269,3 +12269,25 @@ khác NAV. [12 ca bổ sung](../tests/q12116/test_wallet_funding_equal_nav.py)
 kiểm NAV 1.003 ở cả hai nhánh, thay đúng funding theo ví có FX 2 và 1.
 Lệnh phải dùng tiền ở đúng ví tại arrival. Giữ AG657-B riêng vì bộ
 gốc không phủ cùng lịch nhận. Đã tăng 40.960 byte trống sau cleanup.
+
+<a id="ag667-671"></a>
+### AG667–671 · Funding, FX và expiry
+
+[Biên nhận](ag_cases/verification-ag667-671.json) trên core b0da76d4,
+ELF a4da3cbe. Codex chạy lại đúng ID, kiểm hash helper và cả workload
+qua hai bản cài. Kết quả mỗi vai trò có 90 ca mới, 10 hồi quy, không
+lệch nội dung giữa hai bản hoặc so với biên nhận gốc.
+
+| ID | Ca đạt | Điều kiện kiểm |
+|---|---:|---|
+| AG667 | 14 | Gắn bill đến muộn vào đúng episode trước khi mở lại, cả khôi phục BAR1M |
+| AG668 | 16 | Tách sửa giá và FX, kiểm return bằng phân số và cutoff |
+| AG669 | 20 | Thay lúc nhận một khoản trong chuỗi action, giữ nguyên số dư cuối |
+| AG670 | 12 | Hai quyền cùng đáo hạn, chỉ một đã chi, sửa sau khôi phục |
+| AG671 | 38 | Hoán vị ba khoản funding triệt tiêu gần hết, kiểm tiền và báo cáo |
+
+AG669 giữ lần sai của fixture trước khi phân biệt receipt với lúc đủ
+điều kiện hoàn tất action. AG668 và AG670 gọi qua helper ngoài hook,
+không suy ra tổng số lượt gọi engine. Đã giữ 69 tệp và tăng 40.960
+byte trống sau kiểm hash và cleanup. Chưa dùng kết quả này để ký bản
+native sửa reserve.
