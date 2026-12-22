@@ -12479,3 +12479,17 @@ phòng 1 do phí lớn nhất 9 và lãi thấp nhất 8 được tính riêng. 
 chia 1+3 và 1+1+1+1 với dư 0 hoặc 1. Đã gửi lại Claude sửa oracle.
 Đây là giới hạn của cách giữ tiền hiện hành, chưa cam kết bảo toàn
 mọi lệnh đóng trước lệnh tăng tới muộn. Giữ F3 riêng.
+
+<a id="claude-cl16"></a>
+### CL16 · Quyền dùng thanh khoản sau FOK
+
+[Biên nhận](ag_cases/verification-claude-cl16.json) · 28/28 mỗi bản
+cài, gồm 12 lịch và 16 lần cắt tại t4–7. Codex chạy lại CL16-01, đối
+chiếu từng khoản tiền, mức giá và lot bằng phép quét độc lập. Trước
+FOK t6 có thể đã tiêu một lot ở 100. Nếu giá 100 giảm độ sâu từ ba
+xuống hai lot tại t5 hoặc t6, limit 101 thiếu một lot. FOK bị hủy
+toàn bộ, không thu phí, không đụng mức 102 và 103. IOC t8 nhận toàn
+bộ phần còn. Khi tăng limit lên 102, FOK dùng một lot ở 102, IOC chỉ
+còn một lot ở giá đó. Giảm độ sâu t7 giữ nguyên các fill trước đó.
+Hai ví có 20.000 mỗi ví và phí 1 mỗi lần khớp từng mức. Chốt riêng
+displayed_overlay_clip_v1, chưa suy ra thứ tự xếp hàng thực trên sàn.

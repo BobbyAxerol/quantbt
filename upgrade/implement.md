@@ -97543,3 +97543,8 @@ hai bản cài hiện hành. Codex tái hiện 40 ca đỏ CL11 và kiểm 24 đ
 chứng riêng đều đạt. Q121/OMA chịu trách nhiệm điều tra ngưỡng IM
 và Overflow, retest với dữ kiện sát biên và đơn vị tiền thật. Claude
 bổ sung trace lỗi và chỉnh oracle CL10, CL12. Chưa đóng các vòng này.
+
+**CL16 ACCEPTED local** · [Phép quét FOK và IOC](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-cl16).
+Q121/OMA đạt 28/28 mỗi vai trò, gồm 16 ca restore. Codex tái lập
+hai bản cài, dựng lại depth và tiền hai ví, kiểm cleanup. Không có
+lỗi còn mở trong ma trận này. CL10–15 tiếp tục đối chiếu riêng.

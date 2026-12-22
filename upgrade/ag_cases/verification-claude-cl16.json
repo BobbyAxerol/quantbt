@@ -1,0 +1,34 @@
+{
+  "replay": ".maturin/codex-cl16",
+  "source": "9346c93",
+  "claude_manifest": "3c67104d6a8b6f0875ba742c6985b0566be9906b35eb734598f1aad82beb87a9",
+  "test": "4fa9f1bd39653d616457315fdd7d071f794b8f8c41b723aa0e1786eaa83c3fa8",
+  "junit": {
+    "direct": "c8f7884442db5f0fb2edf674144ed0991ab4764fac5ca90cfee47704d167e6ef",
+    "rebuilt": "34473c5b44feb5f103f608d72e7428c80f7fc70fd3a3d9baf948432321ac8ebb"
+  },
+  "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "trace": "4076fcbd60767839c1923ebf1a59fcd87b11bc2574159b1fb69db22d18836505",
+  "passed_per_role": 28,
+  "restore_cases": 16,
+  "scope": "FOK sweep with displayed overlay withdrawal, IOC remainder and two cash wallets",
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 17,
+    "removed": [
+      ".maturin/codex-cl16/scratch"
+    ],
+    "before": [
+      523488227328,
+      80815085
+    ],
+    "after": [
+      523488272384,
+      80815096
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 163840,
+    "manifest": "1e3446889bab05bf110510aad031c2340a1f7fcf9de9ebbbd1364fb9bac51b34"
+  }
+}
