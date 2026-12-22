@@ -1,0 +1,34 @@
+{
+  "attempt": "CL229-05",
+  "profile": "Offline synthetic. Shared wallet stop priority across two symbols",
+  "receipt": ".maturin/claude-review-01/receipts/CL229-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e2ac5ec34ce6416c5b8e7ee18ab9aec699f0e396a84f79f13b37251b81ad5334",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_control_only_the_touched_symbol_releases": 4,
+    "test_earlier_touch_wins_the_wallet": 4,
+    "test_pinned_today_not_approved_tie_order_ignores_ids": 8,
+    "test_restore_with_the_stops_pending": 4,
+    "test_same_instant_touch": 16
+  },
+  "trace_kinds": {
+    "new": 20,
+    "guard": 16
+  },
+  "sha256": {
+    "test_copy.py": "d0ab171f138644cd394d57885e31de93296549a8a27d93adda76a4faab54a7f4",
+    "plan_copy.md": "608678482ad3219892b8af7c4725c9aecb9332428228326534080762d4010226",
+    "direct.xml": "45e3b35679fa6b182719e13b6a2107b644a9d6f04ead24072b4bcfa1994fe748",
+    "rebuilt.xml": "9363326eb6d6656c101ef8ba4477c4557dcaf08a9631d4348f1ef5e441e35d0e",
+    "direct.trace.jsonl": "f747d35c61452ace968337fec01ac2469de9f955adc26ce8b0bd3b6760bd43fb",
+    "rebuilt.trace.jsonl": "f747d35c61452ace968337fec01ac2469de9f955adc26ce8b0bd3b6760bd43fb",
+    "report.md": "41eb9de19d1886273c6d73603f164f386477ff326b7be89588cd8334f097fc17",
+    "cleanup.json": "386692f6b7240284e8c663d78d217d6588c5e3573c43de563cd8bf1e1274406a"
+  }
+}
