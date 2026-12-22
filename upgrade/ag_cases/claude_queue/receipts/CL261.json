@@ -1,0 +1,35 @@
+{
+  "attempt": "CL261-01",
+  "profile": "Offline synthetic. Short reserve sensitivity to one price tick",
+  "receipt": ".maturin/claude-review-01/receipts/CL261-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "00269cd2ef544f9a9372d0813e2c7fa4b294f5a196a457e831502932493b369e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_control_short_one_ns_apart": 8,
+    "test_pinned_today_not_approved_bound_by_one_tick": 48
+  },
+  "trace_kinds": {
+    "pinned_today": 48,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "ce1350f4453a48e909cd730c990e5235a1ac2853bc88cf0654ff33ed92aff2b6",
+    "plan_copy.md": "67b7711c1c4adf19ce71ef552b99639e128dec0c672b0744282cc1e969313204",
+    "direct.xml": "d7b2c251400091fc17708135b852d3efd1ccd356e747d84d3c1334b4f639de41",
+    "rebuilt.xml": "5598ccdcbfee15a1f12a42e6439e11f6987019e3faa08a02d406d87477989e51",
+    "direct.trace.jsonl": "567e47e20246a552e9e4cc37a684d6adef272061102b67f65b7719632f487620",
+    "rebuilt.trace.jsonl": "567e47e20246a552e9e4cc37a684d6adef272061102b67f65b7719632f487620",
+    "report.md": "c2c070fa7122af88efc0c461e292793ddf59753e671c88a2b8236cdb33bcff38",
+    "cleanup.json": "b989fa002f869410249c23c3a95b8ed2fa20eb932e85b176390d659efc0af704"
+  },
+  "reviewer_reported": {
+    "requests": "56",
+    "comparisons": "24; 16; 8"
+  }
+}
