@@ -12178,3 +12178,23 @@ Dung lượng trống tăng 1.046.507.520 byte sau cleanup.
 AG kiểm lại WR-D3 trên d2b2 còn 7/23 ca sai. Kiểm trên a0bc03c7
 cùng core 2741e044 còn 3/23, gồm hệ số 0,1 hai phía và hai mã
 xen kẽ. Chưa ký phần này, cần kiểm sổ tổng và từng vị thế.
+
+<a id="wr-scaled"></a>
+### WR-D3 · Hệ số hợp đồng và các lần đóng bù trừ
+
+Q121 kiểm riêng sổ linear trước khi thay bộ đọc. Mua rồi bán cùng
+các mức giá theo partition khác nhau phải cho lãi gộp bằng 0 với
+cả hai phía. 34/40 ca mới sai trên ELF a0bc03c7. Khi nhân phần giá
+vốn còn lại với hệ số không biểu diễn chính xác, một phần dư bị mất.
+Giữ phần dư của cả hai tích qua từng posting vào cash, realized và
+từng mã. Kiểm fingerprint khi chỉ đổi phần dư. Đây vẫn là phép tính
+binary64 với ba phần dư hữu hạn. Không làm tròn PnL về 0 theo ngưỡng.
+
+[40 ca](../tests/q12116/test_fill_replay_multiplier_zero.py) và
+[biên nhận](ag_cases/verification-wr-scaled.json) trên core 94e49ef0,
+native f6bb28a8 và ELF a4da3cbe, CP312 dev offline. Mỗi vai trò đạt
+1.498/1.498 bắt buộc, gồm 997 hồi quy. WR03-B giả thuyết A giữ riêng
+15/18, ba ca khác khớp hợp đồng C về phí. Rust đạt 1.956, 12 ca
+đòi input riêng được gọi độc lập thành công. Giới hạn 6 GiB, giữ
+5 GiB và 100.000 inode. Sau thu hồi bản sao và target riêng, dung
+lượng trống tăng 1.017.569.280 byte. Vẫn cần kiểm bộ đọc liên mã.

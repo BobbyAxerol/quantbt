@@ -5,7 +5,7 @@
 //! later event/target/portfolio/package migrations must call this state rather
 //! than reimplementing fill arithmetic beside it.
 
-use super::finite_sum::accumulate;
+use super::finite_sum::{PostingTail, accumulate, post};
 use std::collections::{BTreeMap, BTreeSet};
 
 use quantbt_domain::enums::Side;
@@ -301,8 +301,8 @@ pub struct LinearGrossCrossAccountV1 {
     pub equity: f64,
     pub available_equity: f64,
     pub liquidation_state: LiquidationStateV1,
-    realized_tail: f64,
-    cash_tail: f64,
+    realized_tail: PostingTail,
+    cash_tail: PostingTail,
     fee_tail: f64,
     funding_tail: f64,
     signed_fill_totals: Vec<f64>,
@@ -332,8 +332,8 @@ impl LinearGrossCrossAccountV1 {
             equity: initial_cash,
             available_equity: initial_cash,
             liquidation_state: LiquidationStateV1::Healthy,
-            realized_tail: 0.0,
-            cash_tail: 0.0,
+            realized_tail: [0.; 3],
+            cash_tail: [0.; 3],
             fee_tail: 0.0,
             funding_tail: 0.0,
             signed_fill_totals: vec![0.0; n_symbols],
@@ -532,10 +532,13 @@ impl LinearGrossCrossAccountV1 {
         }
         // The transaction guard must distinguish hidden precision even if
         // the visible VWAP is unchanged. Keep zero-tail fingerprints stable.
-        for (slot, value) in std::iter::once(&self.realized_tail)
+        for (slot, value) in self
+            .realized_tail
+            .iter()
             .chain(&self.positions.basis_tail)
-            .chain(&self.positions.realized_tail)
-            .chain([&self.cash_tail, &self.fee_tail, &self.funding_tail])
+            .chain(self.positions.realized_tail.iter().flatten())
+            .chain(&self.cash_tail)
+            .chain([&self.fee_tail, &self.funding_tail])
             .enumerate()
         {
             if *value != 0.0 {
@@ -621,7 +624,7 @@ impl LinearGrossCrossAccountV1 {
             self.positions.qty[index] * mark * self.config.contract_sizes[index] * event.rate;
         let (mut cash, mut cash_tail) = (self.cash, self.cash_tail);
         let (mut funding_paid, mut funding_tail) = (self.funding_paid, self.funding_tail);
-        accumulate(&mut cash, &mut cash_tail, -charge);
+        post(&mut cash, &mut cash_tail, -charge);
         accumulate(&mut funding_paid, &mut funding_tail, charge);
         let unrealized: f64 = self.positions.unrealized.iter().sum();
         let equity = cash + unrealized;
@@ -847,13 +850,13 @@ impl LinearGrossCrossAccountV1 {
             self.config.contract_sizes[index],
         );
         self.signed_fill_totals[index] += fill.signed_qty;
-        // Post the two parts to both accumulators. Subtracting the fee from
+        // Post all parts to both accumulators. Subtracting the fee from
         // the rounded fill first loses small amounts before they reach cash.
-        for amount in [delta.realized_pnl, pnl_tail] {
-            accumulate(&mut self.realized_pnl, &mut self.realized_tail, amount);
-            accumulate(&mut self.cash, &mut self.cash_tail, amount);
+        for amount in std::iter::once(delta.realized_pnl).chain(pnl_tail) {
+            post(&mut self.realized_pnl, &mut self.realized_tail, amount);
+            post(&mut self.cash, &mut self.cash_tail, amount);
         }
-        accumulate(&mut self.cash, &mut self.cash_tail, -fill.fee);
+        post(&mut self.cash, &mut self.cash_tail, -fill.fee);
         accumulate(&mut self.fees_paid, &mut self.fee_tail, fill.fee);
         self.positions.mark_symbol(
             fill.symbol,
@@ -1059,9 +1062,9 @@ mod tests {
     fn exact_transaction_fingerprint_includes_sub_tick_basis() {
         let original = account();
         let mut changed = original.clone();
-        changed.cash_tail = f64::EPSILON;
+        changed.cash_tail[2] = f64::EPSILON;
         assert_ne!(original.fingerprint(), changed.fingerprint());
-        changed.cash_tail = 0.0;
+        changed.cash_tail[2] = 0.0;
         changed.positions.basis_tail[0] = f64::EPSILON;
         assert_ne!(original.fingerprint(), changed.fingerprint());
         assert_eq!(

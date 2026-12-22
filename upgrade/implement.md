@@ -97406,3 +97406,12 @@ AG652–656 bàn giao bốn ca từ chối IOC còn lượng chờ. OMA xử lý
 trên V4/V5 Python và Rust, kiểm cả GTC được khớp một phần cùng peer,
 giữ clock chấp nhận lệnh và trạng thái từ chối cuối riêng. Dự toán
 1 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode cho lô core riêng.
+
+#### WR-D3 · Sổ tiền khi áp dụng hệ số hợp đồng
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-scaled).
+Q121 đạt 40/40 ca hệ số, hai bản cài và Rust theo phạm vi trên.
+Giữ ba sai khác của giả thuyết A riêng. Bước tiếp theo của Q121 và
+metrics là đọc gross từng mã khi có posting xen kẽ, kiểm win rate
+và nhận dạng archive trên hai vai trò. Dự toán 1.536 MiB cho core
+và 1 GiB cho lô AG, dự phòng 5 GiB và 100.000 inode. CI vẫn dừng.

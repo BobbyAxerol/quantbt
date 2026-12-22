@@ -54,3 +54,38 @@ impl FiniteSum {
         Ok(value)
     }
 }
+
+// A price difference with a basis correction is already a two-part
+// number. Multiplication can leave two more low parts. Carry these
+// through offsetting fills, including when the net becomes exactly zero.
+pub(super) type PostingTail = [f64; 3];
+
+#[inline]
+pub(super) fn post(total: &mut f64, tail: &mut PostingTail, mut value: f64) {
+    if value == 0. {
+        return;
+    }
+    let next = *total + value;
+    value = addition_error(*total, value, next);
+    *total = next;
+    if value == 0. && *tail == [0.; 3] {
+        return;
+    }
+    for part in tail.iter_mut() {
+        let sum = *part + value;
+        value = addition_error(*part, value, sum);
+        *part = sum;
+        if value == 0. {
+            break;
+        }
+    }
+    // A large cancellation may promote the low parts into the visible sum.
+    for i in (1..tail.len()).rev() {
+        let sum = tail[i - 1] + tail[i];
+        tail[i] = addition_error(tail[i - 1], tail[i], sum);
+        tail[i - 1] = sum;
+    }
+    let sum = *total + tail[0];
+    tail[0] = addition_error(*total, tail[0], sum);
+    *total = sum;
+}

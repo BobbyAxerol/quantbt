@@ -1,4 +1,4 @@
-use super::finite_sum::{FiniteSum, accumulate, addition_error};
+use super::finite_sum::{FiniteSum, PostingTail, accumulate, addition_error, post};
 use quantbt_domain::enums::Side;
 use quantbt_domain::ids::SymbolId;
 
@@ -84,7 +84,13 @@ fn entry_tail(old: (f64, f64), fill: (f64, f64), average: f64, prior: f64) -> f6
 
 // Keep the low part until the cumulative posting. Large gains and losses
 // on two partial exits can cancel, exposing even a single rounded fill.
-fn linear_pnl(qty: f64, price: f64, average: f64, basis_tail: f64, multiplier: f64) -> (f64, f64) {
+fn linear_pnl(
+    qty: f64,
+    price: f64,
+    average: f64,
+    basis_tail: f64,
+    multiplier: f64,
+) -> (f64, PostingTail) {
     let change = price - average;
     let mut value = qty * change;
     let mut tail = qty.mul_add(change, -value);
@@ -95,8 +101,14 @@ fn linear_pnl(qty: f64, price: f64, average: f64, basis_tail: f64, multiplier: f
     );
     accumulate(&mut value, &mut tail, -qty.signum() * basis_tail);
     let mut scaled = value * multiplier;
-    let mut scaled_tail = value.mul_add(multiplier, -scaled);
-    accumulate(&mut scaled, &mut scaled_tail, tail * multiplier);
+    let mut scaled_tail = [value.mul_add(multiplier, -scaled), 0., 0.];
+    let low = tail * multiplier;
+    post(&mut scaled, &mut scaled_tail, low);
+    post(
+        &mut scaled,
+        &mut scaled_tail,
+        tail.mul_add(multiplier, -low),
+    );
     (scaled, scaled_tail)
 }
 
@@ -113,7 +125,7 @@ pub struct PositionBook {
     pub initial_margin: Vec<f64>,
     pub maintenance_margin: Vec<f64>,
     pub(super) basis_tail: Vec<f64>,
-    pub(super) realized_tail: Vec<f64>,
+    pub(super) realized_tail: Vec<PostingTail>,
     active_symbols: Vec<SymbolId>,
     active_position: Vec<Option<usize>>,
 }
@@ -131,7 +143,7 @@ impl PositionBook {
             initial_margin: vec![0.0; n_symbols],
             maintenance_margin: vec![0.0; n_symbols],
             basis_tail: vec![0.0; n_symbols],
-            realized_tail: vec![0.0; n_symbols],
+            realized_tail: vec![[0.; 3]; n_symbols],
             active_symbols: Vec::new(),
             active_position: vec![None; n_symbols],
         }
@@ -157,8 +169,8 @@ impl PositionBook {
         qty: f64,
         price: f64,
         contract_size: f64,
-    ) -> (PositionDelta, f64) {
-        let mut pnl_tail = 0.;
+    ) -> (PositionDelta, PostingTail) {
+        let mut pnl_tail = [0.; 3];
         let index = symbol.0 as usize;
         let old = self.qty[index];
         let prior = self.basis_tail[index];
@@ -210,16 +222,13 @@ impl PositionBook {
         };
         self.qty[index] = remaining;
         self.avg_entry[index] = delta.new_avg_entry;
-        accumulate(
-            &mut self.realized[index],
-            &mut self.realized_tail[index],
-            delta.realized_pnl,
-        );
-        accumulate(
-            &mut self.realized[index],
-            &mut self.realized_tail[index],
-            pnl_tail,
-        );
+        for amount in std::iter::once(delta.realized_pnl).chain(pnl_tail) {
+            post(
+                &mut self.realized[index],
+                &mut self.realized_tail[index],
+                amount,
+            );
+        }
         self.update_active(symbol);
         (delta, pnl_tail)
     }
@@ -270,7 +279,6 @@ impl PositionBook {
             &mut self.qty,
             &mut self.avg_entry,
             &mut self.basis_tail,
-            &mut self.realized_tail,
             &mut self.mark,
             &mut self.realized,
             &mut self.unrealized,
@@ -280,6 +288,7 @@ impl PositionBook {
         ] {
             values.fill(0.0);
         }
+        self.realized_tail.fill([0.; 3]);
         self.active_symbols.clear();
         self.active_position.fill(None);
     }
@@ -416,7 +425,7 @@ mod tests {
             );
             copy.reset();
             assert_eq!(copy.basis_tail, [0., 0.]);
-            assert_eq!(copy.realized_tail, [0., 0.]);
+            assert_eq!(copy.realized_tail, [[0.; 3]; 2]);
         }
     }
 
@@ -464,8 +473,29 @@ mod tests {
                 }
                 book.apply_fill(symbol, Side::Sell, 1., 100., 1.);
                 assert_eq!(book.realized[0], 0., "lots {lots}, first {first}");
-                assert_eq!(book.realized_tail[0], 0.);
+                assert_eq!(book.realized_tail[0], [0.; 3]);
                 assert_eq!(book.basis_tail[0], 0.);
+            }
+        }
+    }
+
+    #[test]
+    fn exact_flat_gross_after_fractional_multiplier_and_partial_fills() {
+        let s = SymbolId(0);
+        for n in 3..=64 {
+            for k in 1..n {
+                for m in [1., 10., 0.125, 0.1, 0.01, 0.0001, 0.3, 0.2] {
+                    let mut book = super::PositionBook::new(1);
+                    book.apply_fill(s, Side::Buy, f64::from(k), 100., m);
+                    book.apply_fill(s, Side::Buy, f64::from(n - k), 101., m);
+                    book.apply_fill(s, Side::Sell, 1., 100., m);
+                    book.apply_fill(s, Side::Sell, f64::from(n - k), 101., m);
+                    if k > 1 {
+                        book.apply_fill(s, Side::Sell, f64::from(k - 1), 100., m);
+                    }
+                    assert_eq!(book.realized[0], 0., "n={n} k={k} multiplier={m}");
+                    assert_eq!(book.realized_tail[0], [0.; 3]);
+                }
             }
         }
     }
