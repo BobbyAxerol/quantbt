@@ -11279,3 +11279,13 @@ Khi REVIEW, đối chiếu file đang làm và nguồn niêm phong. Không
 chạy mã AG qua bộ đọc. Codex xác minh độc lập và commit riêng.
 Kiểm tra lịch sử thiếu manifest, nguồn không hợp lệ, ID không lặp,
 biên và tách biệt tệp trạng thái qua [ba test](ag_cases/test_handoff_monitor.py).
+
+<a id="ag546-565"></a>
+### AG546–565 · Theo dõi quyền lệnh và bút toán sau khớp
+
+[Phiếu và thứ tự](QUANTBT_AG_ROLLING_R546_R565_VI.md). Nối AG536–545.
+OMA kiểm bracket và depth, Q121 đối soát ledger và funding, MAC
+kiểm vốn chung, RI kiểm thời điểm đọc. Giao trước bốn lô, năm ID
+mỗi lô. AG bàn giao từng ID và báo nhu cầu bổ sung khi còn năm ID.
+Mọi kết quả cần chỉ rõ hợp đồng, oracle, clock, nguồn, vai trò và
+giới hạn. Không thay đổi nhánh phát hành.

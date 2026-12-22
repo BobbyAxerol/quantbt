@@ -96994,3 +96994,13 @@ niêm phong. Dự toán kiểm 16 MiB, chừa 5 GiB và 100.000 inode.
 Giữ sáu file, trống đổi 0 byte, 0 inode. Snapshot chung tối đa
 3 MiB và tệp tạm thay nguyên tử. Trạng thái sơ bộ không thay
 nghiệm thu installed. Không khởi động thêm lượt test từ bộ đọc.
+
+#### AG546–565 · Nối việc khi kiểm định độc lập
+
+[Guide cùng 20 yêu cầu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag546-565).
+Đã rà tại c3adb44 với Q121, RI, OMA, MAC và NEXT-07. Chỉ giao
+kiểm thử theo ủy quyền hiện có. AG giữ a535935, Codex rà riêng
+ứng viên. Một worker AG, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Exit từng ID cần nguồn đã niêm phong, JUnit hai vai trò,
+trace từng fill, đối chứng âm, cleanup và giới hạn. Phiếu mới
+chưa có kết quả. Giữ CI và phát hành tạm dừng.
