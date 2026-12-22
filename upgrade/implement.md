@@ -97525,3 +97525,21 @@ ghi 648/680 mỗi vai trò. Ngoài F1/F2, CL09 cần Q121/OMA xác định
 quyền lệnh đóng khi lệnh tăng đến sau làm thiếu tiền. Không lấy số dư
 âm làm đáp án chấp nhận. Claude kiểm tiếp trong CL12, Codex giữ riêng
 quyết định hợp đồng trước khi tích hợp.
+
+<a id="cl40-cl59"></a>
+#### Claude CL40–59 · Bàn giao cuốn chiếu sau CL39
+
+Bobby yêu cầu giao liên tục và nhận từng phần. [Phiếu chi tiết](QUANTBT_CLAUDE_EXECUTION_CL40_CL59_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl40-cl59).
+Giao thêm 20 vòng từ W 9331ad7, giữ pin CL10–39 và các mốc Q121,
+RI, OMA. Không thay đổi nhánh nguồn hay runtime. CL40–49 kiểm reserve,
+fee tier, chase và vòng đời stop. CL50–59 kiểm BAR1M, maintenance,
+funding, expiry, portfolio và archive. Áp dụng exit, scope local và
+ngân sách CL10–39 theo từng attempt. Claude báo ngay từng ID và khi
+còn năm vòng độc lập. Codex kiểm lại trước khi ký. Tạm dừng CI và public.
+
+[Biên nhận CL10–12](ag_cases/verification-claude-cl10-12.json) gắn với
+hai bản cài hiện hành. Codex tái hiện 40 ca đỏ CL11 và kiểm 24 đối
+chứng riêng đều đạt. Q121/OMA chịu trách nhiệm điều tra ngưỡng IM
+và Overflow, retest với dữ kiện sát biên và đơn vị tiền thật. Claude
+bổ sung trace lỗi và chỉnh oracle CL10, CL12. Chưa đóng các vòng này.

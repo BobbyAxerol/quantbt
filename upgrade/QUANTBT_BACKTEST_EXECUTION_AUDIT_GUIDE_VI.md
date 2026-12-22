@@ -12448,3 +12448,34 @@ lệnh tăng nhận sau với cam kết chỉ xét lệnh đang chờ khi nhận
 đóng trong [tài liệu](../docs/alpha_portfolio.md). Đã trả Claude kiểm
 lại quyền đóng và biên hết hạn. Đây là kiểm tra biên nhận cùng tính
 lại các ngưỡng, chưa chạy lại độc lập toàn bộ các vòng của Claude.
+
+<a id="cl40-cl59"></a>
+### Claude CL40–59 · Kiểm chéo khi quyền lệnh và tài sản thay đổi
+
+[20 vòng tiếp theo](QUANTBT_CLAUDE_EXECUTION_CL40_CL59_VI.md) dùng
+cùng giao thức với CL10–39. Giao trước để Claude tiếp tục các phần độc
+lập trong lúc Codex kiểm lại các ca đỏ. Ghi cả ngoại lệ trước khi tạo
+trace. Thử guard không thay thế phép thử kinh tế.
+
+**Biên nhận CL10–12 lượt 01** · [Kết quả](ag_cases/verification-claude-cl10-12.json)
+và [đối chứng bổ sung](ag_cases/test_cl10_12_dispatch_cash.py). Codex chạy
+riêng trên hai bản cài. JUnit cùng tập ID và trạng thái, trace khớp byte
+với Claude. CL10 đạt 234/234, CL12 đạt 48/48, CL11 đạt 179/219. Chín
+lỗi Overflow ở CL11 có trong JUnit nhưng xảy ra trước khi ghi trace.
+Với mức vốn lớn nhất, số đơn vị tiền đầu vào khoảng 2,072 × 10^17,
+vẫn nằm trong miền i64. Cần chỉ đúng phép tính gây tràn. Đối chiếu bằng
+phân số cho 207 ca kinh tế còn lại cho thấy 22 lần từ chối SELL giảm
+vị thế, 8 lần từ chối mở và một lần nhận mở khi thiếu 0,00000001 so
+với IM theo oracle thập phân. Ba ca khác kiểm ngưỡng sai số.
+Q121/OMA giữ F2, F4 và công đoạn tràn ở trạng thái mở. Không nới sai
+số chung theo quy mô vì như vậy có thể bỏ qua thiếu tiền thật.
+
+**Đối chứng hai lượt 02** · 24/24 mỗi vai trò. Khi cancel đi trước
+print t14, order 11 nhận thêm một lot, đã trả hai phí và còn hai phí
+dự phóng. 14 lot với IM 20 mỗi lot cần 284, từ chối ở 283. Cả hai
+phía qua bốn điểm restore đều khớp chạy liền. Với lệnh đóng sau một
+lot thêm, giá vốn mới cho lãi 19/7 mỗi lot. Ba lot còn lại cần dự
+phòng 1 do phí lớn nhất 9 và lãi thấp nhất 8 được tính riêng. Kiểm
+chia 1+3 và 1+1+1+1 với dư 0 hoặc 1. Đã gửi lại Claude sửa oracle.
+Đây là giới hạn của cách giữ tiền hiện hành, chưa cam kết bảo toàn
+mọi lệnh đóng trước lệnh tăng tới muộn. Giữ F3 riêng.

@@ -1,0 +1,86 @@
+{
+  "pin": "9331ad7",
+  "rounds": {
+    "CL10": {
+      "tests_per_role": 234,
+      "failed_per_role": 0,
+      "junit": {
+        "direct": "9106ef8a9b60e123d937be6d1674d899e5be1e6da5bf95e9ca79f324d58798eb",
+        "rebuilt": "b91dab66008b2d8f71aa08b6b9b89d3dbb85786ba4f2d27f3ec598d15608a5ba"
+      },
+      "manifest": "292ce139d121c649cd3ae35d698f0d78818df35290e8ef37a1ec67f5899efb2e",
+      "trace_sha256": "24225fd29f052db31c7e94aee51f61ddfab351b5e494dce682948589c00f64b8"
+    },
+    "CL11": {
+      "tests_per_role": 219,
+      "failed_per_role": 40,
+      "junit": {
+        "direct": "4c4b965299e0ad93d581e7cfbc3064ba89eb1b73c8ca5af2d3dd388a2995d789",
+        "rebuilt": "62b0359bd568997b381498b56a84f79b99e2ef482d9a9772ff5542fc46f0bf98"
+      },
+      "manifest": "c167d845b57c9ed8f4f40b80d8672549609c14e40db49bc614405be1959506bc",
+      "trace_sha256": "80b75ab6837a7d1c4a2018437d0b07703a1b223616148151315f34489bd0f406",
+      "overflow_no_trace": [
+        "test_one_unit_decides_at_each_scale[close-99.1-10000000-.00000001--1]",
+        "test_one_unit_decides_at_each_scale[close-99.1-10000000-.00000001-0]",
+        "test_one_unit_decides_at_each_scale[close-99.1-10000000-.00000001-1]",
+        "test_one_unit_decides_at_each_scale[close-100.3-10000000-.00000001--1]",
+        "test_one_unit_decides_at_each_scale[close-100.3-10000000-.00000001-0]",
+        "test_one_unit_decides_at_each_scale[close-100.3-10000000-.00000001-1]",
+        "test_one_unit_decides_at_each_scale[close-101-10000000-.00000001--1]",
+        "test_one_unit_decides_at_each_scale[close-101-10000000-.00000001-0]",
+        "test_one_unit_decides_at_each_scale[close-101-10000000-.00000001-1]"
+      ],
+      "decision_mismatches": {
+        "open_reject": 8,
+        "open_accept": 1,
+        "close_reject": 22
+      }
+    },
+    "CL12": {
+      "tests_per_role": 48,
+      "failed_per_role": 0,
+      "junit": {
+        "direct": "aa752ba081430a422ebe6296d040b831ffb2b13c257dd6354b84caeed060804d",
+        "rebuilt": "9257a8648c4861860d0b209eae2b2be4a3565008d4429c82a603cad65a3f24ff"
+      },
+      "manifest": "dd8a4fb6fa3106377f44ffe9d6df9a3d043e563c4f8b26de87e01269aa6f49cf",
+      "trace_sha256": "c5fa820cb07391a03419d97b771cabdae6901ff47300351a5a6c23e76a892264"
+    },
+    "control": {
+      "tests_per_role": 24,
+      "failed_per_role": 0,
+      "junit": {
+        "direct": "92e1073ff634e7f1811265da8c8e7725bde477ffeb469d5ca65aa97f9f10bb19",
+        "rebuilt": "f2a4cc5c9e0c6dc9b373aac1409e9ca0cb061205b781317033e5a76f055611a9"
+      }
+    }
+  },
+  "status": "Independent rerun. CL11 open. CL10/12 first attempts only plus two controls.",
+  "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "controls": [
+    "CL10 two paid and two projected fees, 14 lots at 20. 283 rejected, 284 accepted, both directions and cuts 14 through 17.",
+    "CL12 post-fill reserve of 1 = maximum fees 9 minus minimum gain 8 across partitions of 3. Both directions, two partitions and spare 0/1."
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 47,
+    "removed": [
+      ".maturin/codex-cl10-12/scratch"
+    ],
+    "before": [
+      523505508352,
+      80815217
+    ],
+    "after": [
+      523505553408,
+      80815228
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 1028096,
+    "manifest": "8f4618e2368fbb5dcc818bceaaecb39b2ac986975df0cb9d942e11e808745e21"
+  },
+  "artifacts": ".maturin/codex-cl10-12",
+  "control_file": "upgrade/ag_cases/test_cl10_12_dispatch_cash.py"
+}
