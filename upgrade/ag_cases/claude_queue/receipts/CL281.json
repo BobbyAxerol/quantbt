@@ -1,0 +1,34 @@
+{
+  "attempt": "CL281-03",
+  "profile": "Offline synthetic. Entry fee reassignment across symbols",
+  "receipt": ".maturin/claude-review-01/receipts/CL281-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cdb36a275eef045b5aac5f04c7f95bed88d26739fcfd92f55439836fd83b6047",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 90,
+  "trace_rows_per_role": 90,
+  "distinct_trace_request_hashes": 90,
+  "test_groups": {
+    "test_moving_entry_fee_between_symbols_at_the_cut": 90
+  },
+  "trace_kinds": {
+    "lineage": 72,
+    "control": 18
+  },
+  "sha256": {
+    "test_copy.py": "b1586816c9cceb5c650a3d7db2a56127a66664b856967e06eb35f55ac9937a31",
+    "plan_copy.md": "e8a25bc678eccd41ec337034800603fe4374ae71a692e8a506c14ee0f2a98f86",
+    "direct.xml": "982dc15da5ead7cea426c581e2732b5c46ee3c34ebf55f4dfb821c9e63fcdf4c",
+    "rebuilt.xml": "d504f94657e64e891adbfbb79c3854c5fc247544c96bbfc486f6bf551597ad5d",
+    "direct.trace.jsonl": "3362edbaef41bc85a0b52d8c9b505bc25ce6bd26312d6183f77a57eb80679c18",
+    "rebuilt.trace.jsonl": "3362edbaef41bc85a0b52d8c9b505bc25ce6bd26312d6183f77a57eb80679c18",
+    "report.md": "38201fd48c5de7400ba5f4c8176196d3ba33be38b229925b75518ee4902f7ef1",
+    "cleanup.json": "02586511793d056fa40f0e6e5fcb1429cf4ffe1c196a98caf07729c24458c442"
+  },
+  "reviewer_reported": {
+    "requests": "90",
+    "comparisons": "72"
+  }
+}
