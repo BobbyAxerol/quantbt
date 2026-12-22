@@ -3940,5 +3940,69 @@
     "witness": "519.json",
     "witness_sha256": "def491834232caa17ff2d86bc114d11d8db0e109fe1f8d5b0ce62d601584e42f",
     "sha256": "a39f2c023f8341ebe65b19fd58a77d5c8b26dfc3d3ed03d61b06de9b92ae9812"
+  },
+  {
+    "id": "AG517",
+    "file": "test_ag_r517_venue_order_effects_adapter_total_leaves_okx_binance.py",
+    "source_sha256": "e6998bd97992c5b39617a948a00522e9f5a04237e6176a9143ba0d3f148e35fa",
+    "witness": "517.json",
+    "witness_sha256": "26962165032712920e78cc0de7a745957de3cfb1fd077ad8cb5ada8439c9a167",
+    "sha256": "ad4451b8f54311dca257d561fff13b60ce77915b5eafb5766b3fe9c2ae48300f"
+  },
+  {
+    "id": "AG518",
+    "file": "test_ag_r518_oma_bar1m_lifecycle_three_revisions_cancel_between_receipts.py",
+    "source_sha256": "4ec9077605e91114c3f15960cceff885242b3a829e3a92608187f92d9f95fc42",
+    "witness": "518.json",
+    "witness_sha256": "4cd0ddf1c331c88a61562a22f839b7c0e1f4bf250127ad678d06298d236b02d5",
+    "sha256": "e82c23a4e428980b9182a2641058e3cd4f1a6db845602605309e9b8d4ef57133"
+  },
+  {
+    "id": "AG520",
+    "file": "test_ag_r520_hedge_bar1m_pool_roster_last_liquidity_mark_restore.py",
+    "source_sha256": "b578bafb2f39082a677fbfa4dc3fed0184d22f45a3a13a0657aba26a04710e0d",
+    "witness": "520.json",
+    "witness_sha256": "cc8743d84c547bef05e24f37a283f2b6e561349d6a4471e01f0656c817f8335a",
+    "sha256": "23dc20c33f44a523c0e5333f93d0635f04fa055e255e7e01f8bb4dee1b4f6ef9"
+  },
+  {
+    "id": "AG521",
+    "file": "test_ag_r521_shared_capital_pressure_shrink_to_filled_fee_flip_queue.py",
+    "source_sha256": "09ebd04aba21c348e82ee1f5a3c1032fb76c2fe606c76ff43fda3a8b770d18e3",
+    "witness": "521.json",
+    "witness_sha256": "8878c070820649d33bcbeda7b5a51dd12c8d08124d9f54158ae5175801731687",
+    "sha256": "64c7ef1b850d73709523afc64f20fe36c83fd6375aceadd260e8ad345b5cfbba"
+  },
+  {
+    "id": "AG522",
+    "file": "test_ag_r522_working_spot_transfers_partial_return_authority_clock.py",
+    "source_sha256": "6b03e935c6e8193bfe8c5e8180158b278b87c7ff2ece40dc661b78c8a3f4b23a",
+    "witness": "522.json",
+    "witness_sha256": "804d383c95aa6a199c75b090e13e70cefe2fef10e6c012d4fba442451b6057df",
+    "sha256": "5844060fe256f5b4c6fb1fa340c7b0e67dda6aadf5c35a09f63216eb8e30e6e3"
+  },
+  {
+    "id": "AG523",
+    "file": "test_ag_r523_physical_action_amend_receipts_reject_ack_shift_cost_basis.py",
+    "source_sha256": "d103c67372f1afce08b0fff7eda8c18b45a841d4ba2231158973f0f4b39245d5",
+    "witness": "523.json",
+    "witness_sha256": "a9102fb7d74819ffa0122ffdc9e55e3e779a0dcbb09b8c7408ec0e9e7182760b",
+    "sha256": "cb089884ca2f3f56d14551701eca16184d6ff9202050f3ac4ad9aa6870cb499b"
+  },
+  {
+    "id": "AG524",
+    "file": "test_ag_r524_imported_terminal_order_receipts_two_detaches_id_guard.py",
+    "source_sha256": "643b644d0ced76c26e8a9791266b9eba9a0105187c2a91878c30f01dc5580aa4",
+    "witness": "524.json",
+    "witness_sha256": "a3b52f3404242b4aa8b9669d4034558ce13804d1103365a3dd3cec1145b71aba",
+    "sha256": "65b324f2074ce4aa5f778dc4294da03450eaf01f97b1e017289b8b5c1a23df58"
+  },
+  {
+    "id": "AG525",
+    "file": "test_ag_r525_imported_action_funding_completion_zero_bill_nonzero_fee_missing_witness.py",
+    "source_sha256": "f822327eb64e8c65b8ed285faf7d8af293d4fa6b6a86da40148cd56658a3d030",
+    "witness": "525.json",
+    "witness_sha256": "3cf1f47fb39667b109ea6c402e46d6b7211af1402aae6c9f2137f4cc70d3bd4b",
+    "sha256": "4c28dfea912217721a8dfe140f677be2efda3ac887c444272423d7e4a75756bd"
   }
 ]

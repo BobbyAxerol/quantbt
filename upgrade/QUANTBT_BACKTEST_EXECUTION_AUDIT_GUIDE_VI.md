@@ -11168,3 +11168,57 @@ chạm MM 8 hoặc 24. Chỉ tăng vốn một ULP thì giữ được lot cuố
 Tại biên hoặc thấp hơn một ULP, thanh lý đúng một lot. Kiểm cả
 cùng phút và phút sau, direct và prepared. Mỗi bản cài 24/24.
 Không suy rộng sang đường giá chưa quan sát, funding hoặc trượt giá.
+
+<a id="ag517-525-installed"></a>
+### AG517–525 · Khớp ba revision và hai amend cùng thời điểm
+
+[Phiếu gốc](QUANTBT_AG_ROLLING_R516_R525_VI.md) ·
+[Biên nhận](ag_cases/verification-517-525.json) ·
+[Đối soát](ag_cases/reconcile_517_525.py) ·
+[Pool](ag_cases/reconcile_520.py).
+
+Trên hai bản cài 24d798a có 137 ID thuộc tám vòng trong bảng.
+[AG516](ag_cases/verification-501-516.json) có 24 ID và
+[AG519](ag_cases/verification-519.json) có 28 ID đã chốt trước.
+Tổng AG516–525 là 189 ID, gồm 169 mới và 20 hồi quy theo phiếu AG.
+Đã đối chiếu theo ID đầy đủ, tham số và kết quả của từng vai trò.
+Hai phép đối soát riêng tính lại các trường chọn lọc từ input trên
+118 dòng, bắt 356 thay đổi chủ đích. Không nhân đôi theo vai trò.
+
+| ID | Số ca | Bằng chứng và giới hạn |
+|---|---:|---|
+| AG517 | 18 | OMA kiểm adapter OKX và Binance, phân biệt total và leaves khi fill tới trước ACK. |
+| AG518 | 18 | BAR1M kiểm hai revision, amend dưới lượng đã khớp, cancel và restore. |
+| AG520 | 16 | Cộng từng fill C3 theo order, không ghi đè. Phân biệt 16 và 17 lot depth, ví sau IOC, mark và shortfall. |
+| AG521 | 20 | A giảm total ở t8, C gửi ở t9. Tách làm tròn phí trên từng lệnh khi xét IM với phong tỏa theo lot. |
+| AG522 | 24 | Chuyển quyền bán spot, hoàn base, đối soát hai ví và phí chuyển, phân biệt print trước và sau quyền. |
+| AG523 | 14 | Q121 kiểm horizon quanh ACK từ chối amend, giá vốn của revision gốc và completion. |
+| AG524 | 13 | RI và Q121 kiểm hai lần tách phiên, clock funding, PnL và ID lệnh. |
+| AG525 | 14 | Tách bill làm tròn 0 với phí khác 0 và thiếu bằng chứng sau import. |
+
+Bốn ca H1b của AG524 ban đầu báo khác kiểu 2.0 và 2 ở chỉ số 0.
+Sau khi so với oracle kinh tế, sao chép kết quả và chỉ tăng PnL
+một đơn vị. Cả hai bản cài phát hiện đúng chỉ số 1 ở cả bốn ca.
+Giữ riêng JUnit và nguồn trước sửa. Không cộng lại bốn ID.
+
+#### Kiểm bổ sung của Codex
+
+- [Ba revision](../tests/q12116/test_three_revision_bar1m_exit.py).
+  Lệnh bán ba lot. Hai phút đầu lần lượt bán một lot giá 108 và
+  109. Với limit mới 110, phút cuối giá 109 giữ một lot phong tỏa
+  và cash 20.217. Giá 110 hoặc 111 khớp hết với cash 20.327 hoặc
+  20.328. So revision, ACK, fill, trạng thái caller và phần việc sau
+  cold restore tại C4−1 và C4+19 ns, hai feedback. Giữ lần đầu
+  12 lỗi ACTUAL_COVERAGE_MISMATCH mỗi vai trò do thiếu khoảng hiệu
+  lực tới C5. Chỉ nối hiệu lực hàng thứ hai rồi chạy lại cả hai file.
+- [Hai amend](../tests/q12116/test_shared_peer_amend_tie.py).
+  MAC và Q121 kiểm A giảm 5 về 3 lot đã khớp, B tăng 4 lên 6
+  cùng t8. Đặt nguồn B trước A thì cần IM cho 11 lot, bị từ chối
+  và còn 4 lot. Đặt sau A chỉ cần 9 lot, B tăng thành công.
+  Khi đó C cần vốn 210 cho long hoặc 211 cho short để thêm một lot.
+  Thử đúng ngưỡng và lệch một đơn vị. Đối chiếu reserve, FIFO,
+  funding, phí, vị thế, thanh lý và NAV theo từng posting.
+
+Mỗi file 12/12 trên từng vai trò. Cùng 24 ca [partial TP](#ag519-partial),
+có 48 ca bổ sung ngoài 189 ID của AG. Đây là kiểm định theo hợp đồng
+mô phỏng. Chưa chứng nhận thứ tự nguồn hoặc thanh khoản của sàn thật.

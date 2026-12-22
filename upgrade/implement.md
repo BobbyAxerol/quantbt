@@ -96936,3 +96936,27 @@ ELF 96d246d8. Sửa fixture thiếu stop, giữ log 24 lỗi đầu vào.
 Giữ 39 file, dọn 3.616.768 byte và 113 inode trong ngân sách đã
 ghim 128 MiB. Không đổi runtime. AG526 tiếp tục với hai TP và
 runner theo phiếu đã giao, CI và phát hành vẫn dừng.
+
+#### AG517–525 · Nghiệm thu trên hai vai trò cài đặt
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag517-525-installed)
+· [Kết quả và cleanup](ag_cases/verification-517-525.json).
+OMA kiểm revision, ACK và pool. MAC kiểm vốn chung. Q121 kiểm
+ledger và RI kiểm thời điểm đọc kết quả. Đã rà phần giao Q121, RI,
+OMA, NEXT-07 và MAC. Không đổi runtime hoặc đồng bộ nhánh.
+
+Ứng viên 24d798a, wheel trực tiếp và wheel từ sdist aa2fca2c,
+ELF 96d246d8. Đạt 137 ID AG517–518 và AG520–525 mỗi vai trò.
+Đủ 189 ID AG516–525 khi tính AG516 và AG519 đã chốt. Thêm 12 ca
+ba revision và 12 ca hai chủ sửa lệnh cùng timestamp. Giữ JUnit
+đầu vào lỗi của bộ ba revision, khắc phục khoảng hiệu lực trước
+khi nghiệm thu. Sửa đối chứng âm AG524 và phép cộng fill AG520.
+Tổng tích lũy 1.510 ID duy nhất mỗi vai trò theo hợp JUnit,
+gồm 1.297 trước đó, 28 AG519, 24 partial TP, 137 và 24 ca trên.
+Hai vai trò có cùng tập ID. Kho kiểm lại khớp 498 file AG.
+
+Một worker Primus, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode.
+Giữ 20 file ở codex-pool-520 và 107 ở codex-517-525. Mỗi lô
+tăng trống 45.056 byte và 11 inode sau dọn scratch. Tiếp nhận
+[AG526–535](QUANTBT_AG_ROLLING_R526_R535_VI.md) theo từng ID.
+Giữ điều kiện riêng cho parity paper/live. CI và phát hành dừng.
