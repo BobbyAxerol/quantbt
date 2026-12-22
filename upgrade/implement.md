@@ -97493,3 +97493,35 @@ Sửa native tại carry/orders/resources và giữ giới hạn tám cam kết.
 12 ca có dữ liệu riêng. Đã giữ bản lỗi và thu hồi scratch. AG672-B
 opening_only có CL01 riêng. Claude tiếp tục kiểm quyền động theo CL02.
 Chưa chạy hosted CI hoặc phát hành.
+
+<a id="cl10-cl39"></a>
+#### Claude CL10–CL39 · Kiểm định liên tục ba mươi vòng bổ sung
+
+**Goal** Kiểm định trạng thái khớp, vốn khả dụng và báo cáo sau CL09
+theo [ma trận 30 vòng](QUANTBT_CLAUDE_EXECUTION_CL10_CL39_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl10-cl39).
+Bobby đã duyệt. Claude ACK ngày 22/12/2026. Trạng thái đang thực hiện.
+
+Mốc W 7053859, Q121 95d4679, RI 3000958, OMA 26aaa56. Giao tài liệu
+và quyền kiểm thử, giữ nguyên ba nhánh và runtime. Q121/OMA giữ hợp
+đồng reserve, matching và pool. RI/APF kiểm đầu ra sau posting và
+receipt. Claude chạy phần lớn ca trên core b0da76d4, ELF 078bb6e2,
+Codex xác minh riêng rồi mới sửa, ghim lại artifact và nghiệm thu.
+CI, push và phát hành tiếp tục tạm dừng.
+
+- CL10–19 kiểm tiền, queue, FOK/IOC, post-only và OCO.
+- CL20–29 kiểm đường giá, V4/V5, trailing, BAR1M, funding và liquidation.
+- CL30–39 kiểm FX, correction, shared account, portfolio và win rate.
+
+**Exit từng ID** Đáp án độc lập, ca mới và ca âm, cutoff, kiểm hai bản
+cài, JUnit, trace, hash, cleanup và kết luận của Codex. Một worker
+cho Claude, tăng tối đa 1 GiB mỗi attempt, chừa 5 GiB và 100.000 inode.
+Claude nộp từng phần rồi chạy tiếp. Ghi owner, ảnh hưởng, phản ví dụ
+và điều kiện retest cho mọi nợ. F1/F2 ở CL03/07 chờ xác minh và sửa
+theo bằng chứng. Chưa tính PASS cho gói hoặc parity sàn.
+
+CL10–12 đã nhận START. [Đối chiếu CL02–09](ag_cases/verification-claude-cl02-09-intake.json)
+ghi 648/680 mỗi vai trò. Ngoài F1/F2, CL09 cần Q121/OMA xác định
+quyền lệnh đóng khi lệnh tăng đến sau làm thiếu tiền. Không lấy số dư
+âm làm đáp án chấp nhận. Claude kiểm tiếp trong CL12, Codex giữ riêng
+quyết định hợp đồng trước khi tích hợp.

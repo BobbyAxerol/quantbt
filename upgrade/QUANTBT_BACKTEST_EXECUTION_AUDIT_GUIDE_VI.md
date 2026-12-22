@@ -12413,3 +12413,38 @@ main chờ 328 giây, thoát 0 với 1.956 ca đạt. 12 ca có dữ liệu riê
 đều đạt khi chạy tách. Đã kiểm 614 tệp Rust và 899 tệp SDK, giữ
 hai bản cài cho Claude, tăng 1.016.381.440 byte và 3.046 inode trống.
 Không cộng số lần tái lập, ca guard và lượt cài thành số lỗi khác nhau.
+
+<a id="cl10-cl39"></a>
+### Claude CL10–CL39 · Ba mươi vòng kiểm chéo theo clock và ledger
+
+[Phiếu chi tiết](QUANTBT_CLAUDE_EXECUTION_CL10_CL39_VI.md) kế thừa
+[quy trình hai bản cài](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md).
+Bobby duyệt thêm 30 vòng độc lập. Claude ACK lúc 12:31:17 UTC ngày
+22/12/2026 sau CL01–09. ACK là xác nhận nhận việc. Bàn giao từng ID
+trước khi chạy ID kế và kiểm lại bản sửa theo pin Codex giao riêng.
+
+Q121/OMA theo dõi hai điểm rủi ro bằng CL11. CL03-02 và CL07-01 ghi nhận
+phép so trực tiếp tại nonworsening_close trong risk/pool_admission.rs
+và shortfall tại nhánh repriced_pending trong carry/orders/risk.rs.
+Cần bảo toàn quyết định khi chuyển cent không đổi NAV và khi NAV bằng
+IM, đồng thời vẫn chặn thiếu thật một đơn vị. Chỉ chốt khi có đối chứng
+độc lập ở nhiều quy mô, test lại trên artifact sửa và biên nhận cleanup.
+Các lần chạy lại cùng lỗi không làm tăng số lỗi. Các trường hợp guard
+hoặc thiếu route phải nêu công khai bên cạnh số ca kinh tế đã kiểm.
+
+**Đối chiếu đầu vào CL02–09** · [Chi tiết từng lượt](ag_cases/verification-claude-cl02-09-intake.json).
+Kiểm 13 manifest. Ở tám lượt cuối của từng ID, hai vai trò có cùng
+test ID, kết quả JUnit và trace khớp byte. Mỗi vai trò đạt 648/680.
+CL03 có 10 ca đỏ. CL07 nhắc lại F1 với 6 ca và có thêm 8 ca F2 trong
+45 đối chứng một tài khoản. Với mark m và gap g cent, lấy vốn
+1000 − 8m + g/100. NAV trừ IM là vốn cộng 10(m − 100) trừ 2m, đúng
+g/100. Cả tám quyết định lệch đều nằm ở g bằng 0.
+
+CL09-02 có 8 ca đỏ. Sáu lot giá 100 và sáu lot thêm giá 102 đưa giá
+vốn lên 101. Thoát ở 103 qua bốn fill, phí 3 mỗi fill, cần thêm 4.
+Ở cả hai phía khi chỉ còn 0–3, câu trả lời giả định khớp cả hai lệnh
+đòi số dư âm. Engine đã chặn và giữ tiền. Q121/OMA cần tách kiểm tra
+lệnh tăng nhận sau với cam kết chỉ xét lệnh đang chờ khi nhận lệnh
+đóng trong [tài liệu](../docs/alpha_portfolio.md). Đã trả Claude kiểm
+lại quyền đóng và biên hết hạn. Đây là kiểm tra biên nhận cùng tính
+lại các ngưỡng, chưa chạy lại độc lập toàn bộ các vòng của Claude.
