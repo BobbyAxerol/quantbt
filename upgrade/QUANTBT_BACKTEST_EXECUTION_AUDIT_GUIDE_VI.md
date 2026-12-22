@@ -11371,3 +11371,15 @@ kiểm thêm năm giá trị thiếu hụt quanh sai số. Chỉ sửa test.
 AG538 ghi số fill FOK từ native nhưng gộp lượng trong trace. AG538-B
 cần từng fill và IOC chứng minh depth dư. AG543-B tách reserve của
 lệnh 30 và 40, kiểm lệnh 20 thực sự đã khớp trước khi dùng funding.
+
+<a id="ag536-542-installed"></a>
+### AG536–542 · 190 ID trên hai vai trò của 24d798a
+
+[Biên nhận](ag_cases/verification-536-542.json) ·
+[Phạm vi và oracle](#ag536-542-intake). Mỗi vai trò đạt 190/190,
+khớp JUnit, nguồn import, SHA wheel aa2fca2c và ELF 96d246d8.
+Đối chiếu workload sau khi chỉ chuẩn hóa thư mục module. Các ID
+không giao với 1.802 ID đã đạt, tổng 1.992 mỗi vai trò. Hai
+feedback cùng đạt điểm NAV bằng MM ở AG542. Không ghi nhận lỗi
+runtime mới trong các hàng này. Lần chạy ba tệp sau sửa kỳ vọng
+được quản lý riêng. AG543 trở đi chưa gộp vào kết quả.

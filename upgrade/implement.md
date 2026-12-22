@@ -97045,3 +97045,12 @@ và 0 inode. Biên nhận tại .maturin/codex-mm-frontier-542.
 Chờ JUnit và so workload của AG536–542 trên ứng viên rồi chạy
 ba tệp bằng primus-build, dự toán 128 MiB, chừa 5 GiB và 100.000
 inode. Cần JUnit từng vai trò và cleanup trước khi tính installed.
+
+#### AG536–542 · Đã kiểm trên hai bản cài của 24d798a
+
+[Guide và JUnit đã ghim](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-542-installed).
+Rà tại 5097338. PASS_SCOPED cho 190/190 mỗi vai trò, gồm 175 ID
+mới theo phiếu và 15 hồi quy. Tổng 1.992 ID, giữ giới hạn receipt
+và từng profile của OMA, Q121, RI. Đã dọn scratch riêng cho lô này,
+giữ 105 tệp, chênh lệch +3.616.768 byte và +113 inode. Còn chờ
+hồi quy ba tệp pool và kiểm AG543 trở đi. CI và phát hành dừng.
