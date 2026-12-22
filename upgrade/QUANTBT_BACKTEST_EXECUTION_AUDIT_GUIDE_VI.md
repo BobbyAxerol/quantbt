@@ -12546,3 +12546,24 @@ trigger t12 dẫn tới 6 hoặc 30 lần thử ngay tại t12 với budget 8 ho
 32. Vị thế vẫn còn 5 lot kể cả khi mở lại t13. Đây là phát hiện đang
 mở. Cần so thời hạn, trạng thái khi halt và quyền đóng còn lại trước
 khi chốt các điều kiện thử lại. Chưa thay đổi runtime.
+
+<a id="cl140-cl179"></a>
+### CL140–179 · Quyền bảo vệ khi đổi vị thế
+
+[Phiếu kiểm định](QUANTBT_CLAUDE_EXECUTION_CL140_CL179_VI.md) và
+[unified plan](implement.md#cl140-cl179). Bốn nhóm kiểm lot còn sống sau
+khi qua zero, retry và quyền dùng depth, sai số ledger, cutoff và archive.
+Chỉ dùng dữ kiện tổng hợp trên hai bản cài đã ghim. Ghi riêng kết quả
+theo vị thế NET và theo lot của parent. Reduce-only ngăn đảo phía nhưng
+không tự chứng minh quyền đóng inventory mới. Đối chiếu account, fill,
+phí, lượng còn được bảo vệ tại trigger, receipt, retry và restore.
+
+**Kiểm độc lập F7** · [Biên nhận](ag_cases/verification-claude-cl140-launch.json).
+Codex chạy lại CL103-04 và CL128-03 trong thư mục riêng, hai bản cài
+trùng trace với Claude. CL103 đạt 80/100. Ở một ca, t4 mua 5, t8 bán hết,
+t20 mua lại 3. Lần thử lại của bảo vệ trước bán 3 tại 112 lúc t24.
+Cash 20.020 thay vì 19.987 theo giả thiết chỉ bảo vệ lot parent.
+CL128 đạt 98/98 nhưng hai ca mô tả cả hai feedback đều chấp nhận
+bracket bán 10 tại 91 sau khi toàn bộ 10 lot gốc đã được bán và mua lại.
+Giữ F7 mở. Cần đối chứng khi đóng một phần, qua zero và đổi owner,
+xác định quyền theo từng profile trước khi đổi runtime.

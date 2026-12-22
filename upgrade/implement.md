@@ -97604,3 +97604,30 @@ lúc 14:02:58 UTC. Không thay đổi quy tắc khớp hoặc chạy CI.
 
 Claude ghi START lúc 14:03:19 UTC và chia 40 ID cho bốn trợ lý,
 mỗi ID một người. Claude giữ vai trò kiểm, niêm phong và bàn giao.
+
+<a id="cl140-cl179"></a>
+### CL140–179 · Giao và kiểm định cuốn chiếu
+
+[Phiếu](QUANTBT_CLAUDE_EXECUTION_CL140_CL179_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl140-cl179).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK 15:05:27 UTC. Nền W 86bb65b,
+Q121 95d4679, RI 3000958, OMA 26aaa56. Giữ core b0da76d4 và ELF 078bb6e2.
+Q121/OMA kiểm quyền bảo vệ CL140–149, halt và IOC CL150–159, ledger
+CL160–169. RI/APF cùng Q121 kiểm readback, FX và so chéo CL170–179.
+Claude giao từng ID, Codex tái lập trước khi ký và sửa. Exit từng ID
+cần oracle, đối chứng, trace, cả hai JUnit, pin và cleanup. Giữ nguyên
+launcher trước, khóa chung, tối đa một probe và một quick đủ điều kiện.
+Tăng tối đa 1 GiB mỗi lượt, giữ 5 GiB và 100.000 inode sau dự toán.
+Không cấp nghiệm thu runtime từ kiểm launcher. CI và phát hành tạm dừng.
+
+**Tiếp nhận CL100–139 và exit bộ chạy** · [Biên nhận](ag_cases/verification-claude-cl140-launch.json).
+Kiểm 40 manifest theo bảng tổng kết Claude, 3.511 ca mỗi bản, 3.388 đạt
+và 123 đỏ. JUnit trùng ID và trace trùng byte theo vai trò. Claude ghi
+25 READY, 11 FINDING, 4 PARTIAL (116, 117, 126, 138). Theo dõi các
+lượt bổ sung riêng. Chưa ký chấp nhận nghiệp vụ. CL103 và CL128 cùng
+cho thấy F7, dù test CL128 mô tả đúng hành vi hiện tại nên xanh.
+Bộ chạy đạt 14 kiểm tra, gồm khóa chung, mã thoát và chống ghi đè.
+Hai lượt tái lập tách khỏi queue. Thu hồi 65.536 byte và 16 inode,
+giữ 59 tệp kiểm chứng. Đã báo READY lúc 15:09:39 UTC ngày 22/12/2026.
+
+Claude ghi START lúc 15:10:48 UTC, ưu tiên CL140 trên probe. Chia bốn nhóm, mỗi ID một người.
