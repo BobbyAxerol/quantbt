@@ -1,0 +1,34 @@
+{
+  "attempt": "CL282-03",
+  "profile": "Offline synthetic. Lifetime economics under a substituted prefix",
+  "receipt": ".maturin/claude-review-01/receipts/CL282-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1a24578762950bb1e128f9fb2329f8aac20bbc92ca02046e376cfe036e1f9052",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_the_joined_lifetime_follows_the_prefix_that_was_supplied": 54
+  },
+  "trace_kinds": {
+    "control": 18,
+    "lineage": 36
+  },
+  "sha256": {
+    "test_copy.py": "aa55e146806717a3a0edbaf5973161405cbc228acb432998f96f7d54246d170c",
+    "plan_copy.md": "51f9f9c1d2807439971578652339d981500d75a9ae9935d579805edc4b109f1a",
+    "direct.xml": "61d5fd335711ffc36712d3ce83bf288d291e2696b5836fefcf5b13766be18d39",
+    "rebuilt.xml": "3b930938aa30416c7acc45a51921a266acded2c2bfcf5ce6a8596dd964dc30eb",
+    "direct.trace.jsonl": "b384d737fb6966cb4d7a295e0c83857e2f8ac343c0a1ed332ccb65bf6203739c",
+    "rebuilt.trace.jsonl": "b384d737fb6966cb4d7a295e0c83857e2f8ac343c0a1ed332ccb65bf6203739c",
+    "report.md": "a3fbbcf31a0ecefca86b570d23bafe7bfe2e740cfb160ca3135491748ee136d8",
+    "cleanup.json": "ccccf66e87af11244ef84ee2ad2e3df21bf5496ba103aaa892ebbfc2e2b99cb8"
+  },
+  "reviewer_reported": {
+    "requests": "54",
+    "comparisons": "36"
+  }
+}
