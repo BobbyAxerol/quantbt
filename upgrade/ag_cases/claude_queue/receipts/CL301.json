@@ -1,0 +1,36 @@
+{
+  "attempt": "CL301-03",
+  "profile": "Offline synthetic. Spot self-cross before the first external quote",
+  "receipt": ".maturin/claude-review-01/receipts/CL301-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "99f75c7cf9e96e86f3f4c26cb2188cf7891954a0d139c1efefa53b47ccb57744",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 66,
+  "test_groups": {
+    "test_hold_is_released_at_cancel_effective": 8,
+    "test_only_the_order_shown_by_the_book_takes_an_opposing_print": 12,
+    "test_pinned_today_not_approved_late_quote": 40,
+    "test_time_of_release_at_the_quote": 8
+  },
+  "trace_kinds": {
+    "main": 20,
+    "control": 20,
+    "time": 8,
+    "prints": 12,
+    "cancel": 8
+  },
+  "sha256": {
+    "test_copy.py": "beeeee96873946dfed8bded4527a25cebcc5e2946c2b3435ab92ce7659c4c9c8",
+    "plan_copy.md": "c1658c455245ff2994d8c2a8fb482d52938ca7cbcd6f16f8e397cdcb2c55f445",
+    "direct.xml": "20ae20a40029f8d505e1115306b74d305555f5bcb33e58e0fa4f30b2fa9bb5fb",
+    "rebuilt.xml": "58750856e597d5e1de1ec5d90bc17becd75cd5d2e68ed39cbbfcd0209a8d9e5a",
+    "direct.trace.jsonl": "fc0bf8bb873a3b6d85040028a3484c2dc33171a078977e916f16259c000db48e",
+    "rebuilt.trace.jsonl": "fc0bf8bb873a3b6d85040028a3484c2dc33171a078977e916f16259c000db48e",
+    "report.md": "65e2ebf7cef83d4f8c5ce7a0de9ac6cf6473029d2461e3c936f38c588ecd2371",
+    "cleanup.json": "fe9b6013e0c591ae97b62b5e39aa878bc0ac7d7666c227069ec383b1c76adf17"
+  }
+}
