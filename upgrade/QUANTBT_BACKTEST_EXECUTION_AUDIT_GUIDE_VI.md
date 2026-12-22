@@ -11322,3 +11322,32 @@ cộng. Bản đã chạy AG528–530 giữ nguyên theo manifest và test_copy.
 AG xác nhận ba tệp đang làm có hash khác. Chưa xác định tác nhân,
 không chuyển kết luận sang các tệp này. Giữ giới hạn AG531 ở trên.
 Không phát hiện sai lệch runtime trong phạm vi đối chiếu.
+
+<a id="ag536-542-intake"></a>
+### AG536–542 · Kiểm nguồn và dựng lại các quyết định khớp
+
+[Phiếu](QUANTBT_AG_ROLLING_R536_R545_VI.md) ·
+[Manifest từng vòng](ag_cases/intake-536-542.json) ·
+[Phép kiểm độc lập](ag_cases/reconcile_536_542.py).
+
+Trên a535935, cả hai vai trò khớp 190 ID và nguồn sau khi đóng
+gói, gồm 175 ID mới theo phiếu và 15 hồi quy. So từng dòng với
+bản sao trong manifest, kiểm hash 515 tệp lưu trữ. Giữ cả log
+lỗi và lần thử lại. Bản lưu chỉ đổi docstring và chuyển import
+tương đối sang tests.q12116, so AST sau chuẩn hóa.
+
+| Vòng | ID | Kết quả đối chiếu từ input |
+|---|---:|---|
+| 536 | 24 | Hai TP chiếu trùng tick khớp hai lot khi wick tới TP1. Cách một tick chỉ khớp một lot tại wick đó. Đối chiếu turnover, phí, NAV và dư theo hai phía. |
+| 537 | 25 | Hủy có hiệu lực t6 hoặc t8 quanh clip t7, client nhận sau ba đơn vị. Trailing chỉ đóng lượng thực mở, qua khôi phục t9. Chỉ kiểm cancel ở nhánh chính. |
+| 538 | 25 | Chase và FOK trong cùng phiên. Khi dừng do khoảng cách, cả hai ask vượt limit. Khi hết hạn, FOK năm lot chỉ đủ nếu mức hai có ít nhất ba lot. |
+| 539 | 32 | Dựng lại sổ hai mức và inventory bốn lot. FOK thiếu quyền giảm không lấy depth. IOC lấy phần hợp lệ và chịu phí mỗi fill. |
+| 540 | 28 | Hai epoch có cùng sequence 10. Tại t10 giá ask 99 từ t8 chỉ đủ mới khi tuổi tối đa là 2. Kiểm tín hiệu từ callback và khớp qua replay riêng. |
+| 541 | 24 | Thanh lý bốn lot ở 65 hoặc 66 để cash 156 hoặc 160. Nếu mark hồi lên 80, giữ 10 lot và cash 298. Kiểm cả hai feedback. |
+| 542 | 32 | Dựng lại NAV và MM bằng phân số sau từng IOC. Khi d1 bằng 2 và FX bằng 2,70 thì NAV bằng MM, chưa kích hoạt lần hai. |
+
+Kiểm 130 dòng chính. Với mỗi trường con, đổi cùng giá trị ở
+got và exp, tính lại độc lập rồi buộc phát hiện đúng đường dẫn
+sai. Đạt 2.712 biến đổi, gồm giá và lượng từng fill. Đây là phép
+thử độ nhạy bộ đối soát. Không cộng vào số ID engine. Xác nhận
+trên ứng viên 24d798a cần JUnit và workload riêng từng vai trò.

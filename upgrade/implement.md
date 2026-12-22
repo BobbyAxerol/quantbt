@@ -97022,3 +97022,15 @@ Ba thư mục nghiệm thu, mỗi nhóm tối đa 128 MiB, chừa 5 GiB và
 +7.278.592 byte và +237 inode. AG đã ACK hai phiếu, START
 AG536–540 lúc 05:14 UTC ngày 22/12/2026, nối tới AG565 và báo
 bổ sung tại AG560. Codex nhận riêng từng ID. CI và phát hành dừng.
+
+#### AG536–542 · Đối soát trước khi chạy lại trên ứng viên
+
+[Guide, phạm vi và chứng cứ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-542-intake).
+Đã rà phần giao tại 762f0b5. OMA giữ matching và vòng đời,
+Q121 giữ phí và MM, RI giữ receipt. Đối soát hồ sơ AG a535935
+đạt 190 ID mỗi vai trò và 2.712 phép đổi trường trên 130 dòng.
+Ngân sách đọc lại 16 MiB, giữ sáu tệp, không có scratch, trống
+đổi 0 byte và 0 inode. Tách lần chạy trên 24d798a, một worker,
+128 MiB, chừa 5 GiB và 100.000 inode. Chưa cộng vào 1.802 ID.
+MAC và Q121 theo dõi AG543-B về ngưỡng nhận lệnh thứ hai và
+reserve trước fill. AG tiếp tục tới 565. CI và phát hành dừng.

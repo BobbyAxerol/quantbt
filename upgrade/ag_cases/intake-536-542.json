@@ -1,0 +1,231 @@
+{
+  "counts": {
+    "cases": 190,
+    "mutations": 2712,
+    "new": 175,
+    "primary": 130
+  },
+  "model": "1eeae3273a3c72d9894340611d870a04fadb7fceb46530109b6ba6a68c8b0976",
+  "rounds": {
+    "536": {
+      "archive_sha256": "ec7fad57e148ba7ce2402e1ae6659da771e122eba7ceb214877863dfc20a8aaf",
+      "checks": {
+        "changes_detected": 448,
+        "rows": 16
+      },
+      "observed_source": "d6c6e117dda5fe1b51c717afb416cf6b59ab1a074c6746f3a77f8ccb46671869",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 25
+        },
+        "count": 24,
+        "entries": 32,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "0f63ce1966ae78b8e8eeb97e10fbcb739e9a0627c2b89945a99a65893c35d172",
+        "round": "AG536",
+        "source": "test_ag_r536_tp_decimal_tick_collision_residual_fees.py",
+        "source_sha256": "d6c6e117dda5fe1b51c717afb416cf6b59ab1a074c6746f3a77f8ccb46671869",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag536-a535-direct-v3",
+          "ag536-a535-rebuilt-v1"
+        ],
+        "workload": "072658cf97532b18c1df9542f412941621bcf0b770ecdb78f764df803345a482"
+      }
+    },
+    "537": {
+      "archive_sha256": "236b8dc94c022e4fda72da5e01805c1d8051f6db94ff11f6462215af9ce5e836",
+      "checks": {
+        "changes_detected": 564,
+        "rows": 16
+      },
+      "observed_source": "ffdc1751df13efc6c4fc4caf66f35e071c9141f08f474cc06580ec5ef9d9b1b8",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 29,
+          "event_driven": 29,
+          "simulate": 29
+        },
+        "count": 25,
+        "entries": 46,
+        "kinds": {
+          "new": 23,
+          "regression": 2
+        },
+        "manifest": "bc88862b8152dee854b1183056f2f33d376dc7bf9e56afd08a367085f3c00279",
+        "round": "AG537",
+        "source": "test_ag_r537_trailing_split_parent_amend_cancel_after_arm.py",
+        "source_sha256": "ffdc1751df13efc6c4fc4caf66f35e071c9141f08f474cc06580ec5ef9d9b1b8",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag537-a535-direct-v5",
+          "ag537-a535-rebuilt-v1"
+        ],
+        "workload": "2d36276a0cae20606e1e0ea834245a62065bc98cc04f4d1c2f517528065f41ec"
+      }
+    },
+    "538": {
+      "archive_sha256": "3dd4bc2654e66a1b002ee93fc8e622525a74fdb96d6ce8e8c21a1ac1443b1057",
+      "checks": {
+        "changes_detected": 160,
+        "rows": 16
+      },
+      "observed_source": "6b390c29c129624d001a0d253e12e063915d8e536e10df2e0c006619a3d0b522",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 37,
+          "event_driven": 37,
+          "simulate": 37
+        },
+        "count": 25,
+        "entries": 25,
+        "kinds": {
+          "new": 22,
+          "regression": 3
+        },
+        "manifest": "a1896a40a4a3634c6047eb6f86f0833b48097b46e8b7207735eba2308baeea7b",
+        "round": "AG538",
+        "source": "test_ag_r538_chase_level2_volume_stop_and_fok_residual.py",
+        "source_sha256": "6b390c29c129624d001a0d253e12e063915d8e536e10df2e0c006619a3d0b522",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag538-a535-direct-v2",
+          "ag538-a535-rebuilt-v1"
+        ],
+        "workload": "c6c25e4a89a46dd34db8371a67fa58ed5c05d1cc981c63b793ed1b7ec2450bc7"
+      }
+    },
+    "539": {
+      "archive_sha256": "a242262db8955354ed24f8a4c9a5c55426e16f0037d9304c8341c7d78e4a6da5",
+      "checks": {
+        "changes_detected": 594,
+        "rows": 24
+      },
+      "observed_source": "c3c08610e1b736c7ab05e639dbf627fbc511fb1dd444d2f66aee31ca7a2dfbb0",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 36,
+          "event_driven": 36,
+          "simulate": 36
+        },
+        "count": 32,
+        "entries": 25,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "60be8f3ab2082986eec9eef3251e9217547d596c092bbb25c4f7a8ad13b1516a",
+        "round": "AG539",
+        "source": "test_ag_r539_two_reduce_only_fok_ioc_order_swap_depth.py",
+        "source_sha256": "c3c08610e1b736c7ab05e639dbf627fbc511fb1dd444d2f66aee31ca7a2dfbb0",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag539-a535-direct-v2",
+          "ag539-a535-rebuilt-v1"
+        ],
+        "workload": "edd77f5e3199b37cad2056b94faacf83bc2f6581bc5fcc511a872bb6ce42ae84"
+      }
+    },
+    "540": {
+      "archive_sha256": "17496cd440fbd18e6cdd8c3679bb73445cf1a6ce644f6344adc000e852cadd89",
+      "checks": {
+        "changes_detected": 378,
+        "rows": 18
+      },
+      "observed_source": "dc8bfade9e6698f9c0727a62f797f70860faf8f7e0adc58e848924a3a77db188",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 56,
+          "event_driven": 56,
+          "simulate": 56
+        },
+        "count": 28,
+        "entries": 34,
+        "kinds": {
+          "new": 26,
+          "regression": 2
+        },
+        "manifest": "7b0b1e80f6b921eada8df84f52e1b85067fe9cb894049d95c515c4864bcc2706",
+        "round": "AG540",
+        "source": "test_ag_r540_reconnect_second_gap_same_seq_two_epochs_expiry.py",
+        "source_sha256": "dc8bfade9e6698f9c0727a62f797f70860faf8f7e0adc58e848924a3a77db188",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag540-a535-direct-v3",
+          "ag540-a535-rebuilt-v1"
+        ],
+        "workload": "486f3a1d117a968279f43e45e0766b6b2db436c251c8fea04bcf3aba5f66794f"
+      }
+    },
+    "541": {
+      "archive_sha256": "d3f056bf3329544bb8c8a03b0f4bc391e9e32d9ea70243258a700f3217a7ed02",
+      "checks": {
+        "changes_detected": 256,
+        "rows": 16
+      },
+      "observed_source": "e84feb9131cbbafe2dfd565713e03f5024a8eda598e4d743da15e9bbe634273e",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 28,
+          "event_driven": 28,
+          "simulate": 28
+        },
+        "count": 24,
+        "entries": 18,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "0eb50074ec0cc4e6d678413ebfdf9d04fb98e5b825c4f3e9c1bdd7f8be840525",
+        "round": "AG541",
+        "source": "test_ag_r541_bar1m_cross_minute_recover_rebreach_1tick_ioc.py",
+        "source_sha256": "e84feb9131cbbafe2dfd565713e03f5024a8eda598e4d743da15e9bbe634273e",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag541-a535-direct-v1",
+          "ag541-a535-rebuilt-v1"
+        ],
+        "workload": "7d8f69b85e282e8bf5fe343851eb9da07acf323055478ece795adba2c5b29b5e"
+      }
+    },
+    "542": {
+      "archive_sha256": "abe568ee9b6c2ffdc9be749dfa503ddb3fcf24f3afc5ed09c3ca8ad761318340",
+      "checks": {
+        "changes_detected": 312,
+        "rows": 24
+      },
+      "observed_source": "0b3783b6264ee70c37ca93c828c9d994d1221f6efe64ba1442642c6a220a137f",
+      "packet": {
+        "attempt": 1,
+        "calls": {},
+        "count": 32,
+        "entries": 25,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "72e565ec29ad7a69ed48b796e2e46cd8760b9fc1c9296c3a2080b84502b9cd8e",
+        "round": "AG542",
+        "source": "test_ag_r542_repeated_mandate_depth_shift_fx_fee_threshold.py",
+        "source_sha256": "0b3783b6264ee70c37ca93c828c9d994d1221f6efe64ba1442642c6a220a137f",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag542-a535-direct-v2",
+          "ag542-a535-rebuilt-v1"
+        ],
+        "workload": "8e92ef026dc15531b55a28d15a4ddf3e2d339ed9659f45b60dda3e58ef53acee"
+      }
+    }
+  },
+  "runtime": "a535935",
+  "status": "SEALED_AG_READBACK"
+}
