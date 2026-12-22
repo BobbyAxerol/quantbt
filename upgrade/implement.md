@@ -97169,3 +97169,13 @@ trace. Giữ 40 tệp trong 16 MiB, không scratch, delta 0 byte và
 2.333 ID mỗi vai trò. Hai lượt 128 MiB riêng, một worker,
 giữ 81 tệp. Hai scratch đã dọn, dung lượng trống tăng 90.112
 byte và 22 inode. AG607 kiểm hai chủ có tồn. CI vẫn dừng.
+
+#### AG549–565 · Xác nhận ứng viên theo phạm vi
+
+[Hợp đồng, giới hạn và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag549-565-installed).
+Kiểm 72548b4, phối hợp b519fce và AG 04e38c7. Trên 24d798a
+đạt 443/443 mỗi vai trò. Kiểm 308 ca chính và 2.734 thay đổi
+âm. Tổng 2.668 ID AG và 108 Codex mỗi bản. Một worker, 128
+MiB, giữ 236 tệp và hai consumer. Scratch đã dọn, dung lượng
+trống tăng 45.056 byte và 11 inode. Tách mốc FX của AG557,
+kế tiếp AG566–585. CI và phát hành vẫn dừng.

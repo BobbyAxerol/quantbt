@@ -11598,3 +11598,27 @@ không có inventory trong ca này. Hai chủ có tồn cần AG607.
 Hợp theo tên module và ID có tham số, mỗi vai trò có 2.225
 ID AG và 108 ID Codex gồm 12 ca phí trước đó. Không nhân
 đôi theo artifact hoặc coi các ID là số chiến lược độc lập.
+
+<a id="ag549-565-installed"></a>
+### AG549–565 · Tách quyền lệnh, thời điểm định giá và sổ tài khoản
+
+[Phiếu](QUANTBT_AG_ROLLING_R546_R565_VI.md), [mô hình kiểm](ag_cases/reconcile_549_565.py)
+và [biên nhận từng ID](ag_cases/verification-549-565.json).
+Từ a535935 sang 24d798a, đối chiếu 17 nguồn đã niêm phong với
+bản lưu, JUnit, trace, workload, wheel và ELF. Mỗi bản cài
+đạt 443 ID, gồm 409 mới và 34 hồi quy. Trong 308 ca H1a,
+dựng lại từ tham số và hằng số fixture, phát hiện 2.734
+thay đổi từng trường. Bộ đếm này đo độ nhạy của phép đối
+chiếu, không cộng thêm ca engine. Kho lưu có 541 tệp.
+
+| Phạm vi | Kết quả trên hợp đồng đã chạy | Giới hạn của bằng chứng |
+|---|---|---|
+| OMA 549–553 | Xem cả thứ tự fill gốc khi mở lại. Lúc sửa stop ở bar 2 V4 đến tại Open, V5 đến tại Close. FOK 202 trả phí ngoài ngân sách mua được hai lot, IOC kế tiếp mua 101. Nếu tính phí trong ngân sách, IOC mua 100. Kiểm epoch và phí maker. | 549 đi thẳng qua session. Số lần gọi endpoint bằng 0. Không dùng giá đã sắp lại để suy thứ tự. |
+| Q121 và OMA 554–558 | Giảm total qua hai lần sửa, kiểm bill và số dư hai chủ, maker/taker, quyền mandate khi close 1/2/8/9 lot, mark phục hồi và funding của đúng episode. | 556 chạy stream trực tiếp. 557 giữ FX cố định và đổi mark, cần ca dời FX riêng. 554 đổi opportunity tương lai sau guard của profile funding, không chứng minh funding tùy ý. |
+| MAC và Q121 559–561 | Quyền từng alpha, custody bill sau revision 4, cash âm sau funding và deficit một lần ở bar 3. | Đối chiếu lượng nhận theo từng owner và cash theo fixture. Không mở rộng công thức sang tài khoản venue. |
+| Q121 và RI 562–565 | Correction nhóm, khoanh vốn, phí đảo qua zero chia 3/5 và 2/5, biên IM một phần tám, PnL khi thay giá sau flat và đọc lại pickle. | 565 thay giá sau flat. Chưa chứng minh thay FX ngoại tệ sau flat. |
+
+Giữ các lượt lỗi trước khi sửa phép kiểm. AG549 sai calendar,
+550 dùng chung clock, 554 vượt profile, 560 đọc nhầm trường,
+562 ép giá thiếu thành số, 565 dùng side dạng chuỗi và đổi
+giá ngay tại lúc đóng. Không ghi nhận lỗi engine từ các lần đó.

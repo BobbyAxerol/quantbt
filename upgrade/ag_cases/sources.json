@@ -4212,5 +4212,141 @@
     "witness": "548.json",
     "witness_sha256": "b2625b3e3776ab6659276f225c488ce9791ac856c0d101b6623a9b8bdf886f6c",
     "sha256": "94d197b35ea41a138efe9437d08527d2508db20a196ca05100190c1c157e1533"
+  },
+  {
+    "id": "AG549",
+    "file": "test_ag_r549_reopen_stop_partial_new_position_isolation.py",
+    "source_sha256": "c1192f5b59b0acd9c35ba57f970ef057e953aac64d5620c15437b4f678afa8a6",
+    "witness": "549.json",
+    "witness_sha256": "0de5e01dad8e08e84c8ca510e37fade86772cf213fb60c14ef98d4540baed163",
+    "sha256": "b8335b8fbf40d3a34f7a81a6ffbfad44f22fd995f7eb04e25c6bb3c959d6fd19"
+  },
+  {
+    "id": "AG550",
+    "file": "test_ag_r550_owned_amend_before_at_after_trigger_bar.py",
+    "source_sha256": "abddb90f1d604a5e7ab68ccac257b8a67f7dca8541fd9eb8e6a61339a0a115cd",
+    "witness": "550.json",
+    "witness_sha256": "d1307dfa6431c8f39f75c47a22005b3794021fd81a1ab3723d71c89b72f6e567",
+    "sha256": "a5f50c4bcb6d716ab3dde9c9ca5172768966f1d606c535cedfc93bbace760f10"
+  },
+  {
+    "id": "AG551",
+    "file": "test_ag_r551_depth_quote_fok_1lot_shift_and_ioc.py",
+    "source_sha256": "be0c1a62b32cb527ea7140cef5c50708a0a7d616a4feff5809a530c1bf430098",
+    "witness": "551.json",
+    "witness_sha256": "8c1e8efc6c73c3acd4ee6212536c3474ca53e9959fd0d1954cfb9c566c11a0c5",
+    "sha256": "e9d0dff2e21df4918438b12bbdaeb767ac7d7bff6adf2c96368eede93c81caa1"
+  },
+  {
+    "id": "AG552",
+    "file": "test_ag_r552_depth_definition_epoch_gap_and_reset.py",
+    "source_sha256": "761b83927d1e841bd187e257738ea0e1eee5b42b72d44afe8e4a68f7d157cfd4",
+    "witness": "552.json",
+    "witness_sha256": "a434c249acea8997b5b4f101c5dab3e911b2692edbe53953ffe38a8576ea65ec",
+    "sha256": "7d6ea6ed74fc82b91cd274ac0f8239b9a5bf024cd57f0632f25d25c5282f3ca9"
+  },
+  {
+    "id": "AG553",
+    "file": "test_ag_r553_fee_schedule_maker_late_print_clock.py",
+    "source_sha256": "e0bdc8daf25224199dc0649ebd47c1ed5702ffb3091baf48fe1af3fd5854d3b3",
+    "witness": "553.json",
+    "witness_sha256": "1ee60a69e2b8326fca74cb93bff4ae853a01c0250b42c5e754c7a3ffb72f2de0",
+    "sha256": "17206c9d57da0323798ac02a18f1cd4066e1e4226605d3ed4687ce167f2d96f1"
+  },
+  {
+    "id": "AG554",
+    "file": "test_ag_r554_hedge_pool_split_total_reduction_funding.py",
+    "source_sha256": "3531a811f951dc79762c53aad006f75d9175193efbe7472392cbabcc15cc2544",
+    "witness": "554.json",
+    "witness_sha256": "3d1e55c747cf14efd797ba053fc9a2e0fcba2fdd5063f84f45127410bfd85203",
+    "sha256": "8041b38d8ba432d35d4a76a753142e1adfa43edf066d9af026388ba1dd261e5c"
+  },
+  {
+    "id": "AG555",
+    "file": "test_ag_r555_hedge_pool_maker_queue_shift_edit.py",
+    "source_sha256": "0361c5718a9697dfbb0ea4357f087cdcfb09816461b1e7d1236635a2a2a22597",
+    "witness": "555.json",
+    "witness_sha256": "c8e2a277d34f609e253e05bddd68862cb8849cdc0edc32fa850d1567f3aa549f",
+    "sha256": "8594ddfaf41ba3aeec5c29616322636c0da526f59f1681487940fc804c857354"
+  },
+  {
+    "id": "AG556",
+    "file": "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py",
+    "source_sha256": "d6613c37a54cc92284916284ead934903b477396fce994dac45570eaeacd49c6",
+    "witness": "556.json",
+    "witness_sha256": "f71005f7b86c7de05f902e7d627b09f6ed90bde5e11df3aabe56886788d2bcdf",
+    "sha256": "8f2aeacf9f32bc1f2ce720185747f887c767ac15062e8a39975a71d930d69aab"
+  },
+  {
+    "id": "AG557",
+    "file": "test_ag_r557_bar1m_joint_margin_shock_restore.py",
+    "source_sha256": "05a4144e3370d483deda888911672dd3ff0056c33c32c47dd571f74cae637ce8",
+    "witness": "557.json",
+    "witness_sha256": "1f8c528458707fee41a653812f50084ede8be4312016f5e1d0b60acc4d5231fc",
+    "sha256": "7dce042b0f3684e1d56bdc32ab7f47cfddec01922361bcac1a357687be6f3e95"
+  },
+  {
+    "id": "AG558",
+    "file": "test_ag_r558_bar1m_funding_episode_delay_inversion.py",
+    "source_sha256": "9042e9e8d2febd206a728ae78c1be56fb0ca5ed736fc5149af67c4410aedcd7e",
+    "witness": "558.json",
+    "witness_sha256": "50d8cda0fb54ae0408502914e94b086b74fb51b13f09713f0aaa262508f89269",
+    "sha256": "2b2e3daffddffc3d3b7c7b64787f7afb45ec1523880b731d885858ec292fdcc2"
+  },
+  {
+    "id": "AG559",
+    "file": "test_ag_r559_shared_reduction_authority_owner_short.py",
+    "source_sha256": "294ac34408c474b6e95cf7f2667fc70fbcff86bff24214f585b18da445990495",
+    "witness": "559.json",
+    "witness_sha256": "bfe528a51c45cc71704e4a44445de5abd8fe41ccf6b8f974c825b0fe505a251c",
+    "sha256": "3a201b971acd5ecee6214b00edd545f51b5bb4baca8ea61e3b95fded097cb129"
+  },
+  {
+    "id": "AG560",
+    "file": "test_ag_r560_owned_bar_funding_consecutive_revisions.py",
+    "source_sha256": "ff78ffedad271a2d839e101d90c1061fcd79263e8f97671a382c247edfd91591",
+    "witness": "560.json",
+    "witness_sha256": "5fbb024f70c390ab97844b3f90adcd7a8ad6be4015468f9446e94858d5cead42",
+    "sha256": "1a0980a2e857992bfa93f19e48944f34f8a58fca2893aa266d43fc52c3e20679"
+  },
+  {
+    "id": "AG561",
+    "file": "test_ag_r561_funding_bankruptcy_disclosure_signed_cash.py",
+    "source_sha256": "e4847ba0019980eacda6b45fa7d6807a6e5beb652b88928465b12233f60e9178",
+    "witness": "561.json",
+    "witness_sha256": "ddc49b16214181d5113532b423a1e6411a3956e9a7261960f6925641714f223e",
+    "sha256": "c2530fa38da7ad267e61d14144a72080b3fd496044331dfc7332d22de3d1de4c"
+  },
+  {
+    "id": "AG562",
+    "file": "test_ag_r562_group_amend_reconciliation_atomic_retry.py",
+    "source_sha256": "1d29ab839973976eb8a7573f8b8ddf938ec2e9d795a66f2edffd3981660d943c",
+    "witness": "562.json",
+    "witness_sha256": "e83a7caf9b94dce0723243c7c7035919ce7b03d203906c15b7df86fd8265ea37",
+    "sha256": "b2d1247b95d5cf0782d5a43fae5455b1a5d88a03ea9a937eb40291f4f2b9fb22"
+  },
+  {
+    "id": "AG563",
+    "file": "test_ag_r563_amended_reversal_journal_fee_refund.py",
+    "source_sha256": "b8de84f18da1b62612a51a1c7cbe971759207cb645bec00de2eab69a7eb14b5e",
+    "witness": "563.json",
+    "witness_sha256": "1608b1f9cc8e66cc0d32f65ffd81871c47916ece13712437408dcb1667e71d0c",
+    "sha256": "d968464e5f251594dc48ff48c8b8d25786841df3a52e3ac7408e805fafd69604"
+  },
+  {
+    "id": "AG564",
+    "file": "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py",
+    "source_sha256": "4cc7018ac639ff9120dcf8acb652d56ba87d449ec3c9a41d0568cc416ece8334",
+    "witness": "564.json",
+    "witness_sha256": "0f5f0d4f6c3bed9688ec6a18c06cbd74398978a8d3ea6a9c71692883e199f1bf",
+    "sha256": "4e22ab90bc5183d2209b338eff09de22136ef392154071a7f2144f442e754440"
+  },
+  {
+    "id": "AG565",
+    "file": "test_ag_r565_closed_book_invariance_1tick_pickle.py",
+    "source_sha256": "18a64c3553d580b47400cc597fa101762097c506aaf425a1cf41847dd662dd55",
+    "witness": "565.json",
+    "witness_sha256": "9fefbb6bdf4e210bee382365b8946aa2fe28a6e3ac0112fc70c83fae3b5fff23",
+    "sha256": "093d6d0a7b2452614a1ff8dd5204780e547bf7c79ff506e356440f5deea0b6c9"
   }
 ]
