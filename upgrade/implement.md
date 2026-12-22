@@ -97142,3 +97142,12 @@ tính độc lập 84 ca, bắt 1.810 sai khác chủ động. Đọc nguồn
 trong 16 MiB, giữ 5 tệp, không scratch, delta 0 byte và 0 inode.
 Chờ hai JUnit và workload ứng viên. Tách quyền reduce khác
 chủ ra khỏi kết quả AG548. Không đổi runtime hoặc cổng CI.
+
+#### AG549–610 · Rà đề và oracle trong khi đợi AG549
+
+[Đối chiếu Q121 và OMA](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag549-610-drafts).
+Tại 2b73f23, AG 04e38c7, phối hợp b519fce. Kiểm tĩnh 62 tệp,
+đối chiếu 24 cấu hình FOK, gửi lại AG551 và AG606–610. Giữ
+70 tệp trong ngân sách 16 MiB, không scratch, delta 0 byte và
+0 inode. Nợ hai bản cài và đối chứng sau sửa. Ghi rõ rủi ro
+SL bị hủy khi partial. Không thay engine hoặc cấu hình host.

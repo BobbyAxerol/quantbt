@@ -11537,3 +11537,27 @@ giữa hai mã cùng tick. Đi từng tick của hai đường giả định đ�
 loại TP trước entry, đối chiếu short đối xứng. AG548 chỉ kiểm
 cạnh tranh cùng chủ. Giữ lần lỗi AG546 v1 và AG548 v1 để kiểm
 lại giả định, bổ sung đối chứng khác chủ. RI đọc theo receipt.
+
+<a id="ag549-610-drafts"></a>
+### AG549–610 · Đối chiếu đề bài với bản thảo
+
+[Biên nhận tĩnh](ag_cases/preflight-549-610.json). Kiểm 62
+bản thảo, 251 hàm tại SHA ghi từng tệp, không còn cảnh báo
+trong bộ kiểm chữ ký và Ruff F811, F821–823. Số ca engine
+được cộng bằng 0. Cần kiểm lại sau sửa.
+
+Q121 đối chiếu [hai ngân sách quote](../docs/upgrades/q121-10/policy_examples.md#quote-budgets-and-lot-caps).
+Trong 24 tổ hợp của AG551, oracle bản thảo không nhận đơn vị
+ngân sách. Với fee 1, extra 0, mức 100 còn một lot và mức 101
+còn bốn lot, FOK có 202 đơn vị notional đủ mua hai lot, trả
+phí riêng. IOC theo sau khớp 101, cash 19.695 từ 20.000.
+Fee-inclusive cần 203 để mua hai lot. Với 202, FOK phải trả
+lại depth và IOC mua 100, cash 19.899. Chờ so fill, phí và
+depth cả hai bản cài. Chưa kết luận về runtime.
+
+OMA đã yêu cầu bổ sung đúng phiếu AG606–610. Cần đo phần
+dư và thời điểm mất SL sau TP partial, hoán đổi inventory
+giữa owner, chuyển một lot trong tổng depth cố định, hai
+stop gặp gap và hai lịch fill có cùng VWAP cuối. Ghi giới hạn
+nếu route không hỗ trợ. [Hướng dẫn OCO](../docs/ohlcv_execution.md#own-the-tp-and-sl-when-migrating-a-callback)
+phân biệt bảo vệ của structured bracket và owned protection.

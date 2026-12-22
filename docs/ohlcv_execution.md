@@ -363,6 +363,15 @@ For a fixed-size bracket, link both protective commands to the actual entry
 and give them the same OCO group. The full-fill activation policy starts
 protection at the committed entry, including during the same candle.
 
+Check the exit policy separately. A bracket from `build_bracket_order_plan`
+declares `cancel_sibling_on_first_exit_fill`. If an entry fills two lots
+and the take-profit sells one, the stop-loss is canceled at that first
+sale. The remaining lot can still lose value on a gap through the former
+stop. Check working quantity, the sibling cancellation and the actual
+position before treating the remainder as protected. A new stop can
+protect it only after that stop becomes eligible. This example applies
+to the structured OCO policy. Owned protection has its own lifecycle.
+
 For tapes built from `OrderIntent`, a metadata `parent_order_id` names the
 actual lifecycle order ID. A `parent_tag` resolves within the instrument,
 strategy and package of the child. A tag must identify one parent in

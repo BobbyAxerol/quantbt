@@ -1,0 +1,134 @@
+{
+  "checker": "c421f8547d7fb8678fbaeebb34b3884fc233256558d877c3c1b0fde654d04c77",
+  "drafts": "7d054b442c9d1f9a2e52e80d569a848f8e1a769778c761d6a57c6e8932a67519",
+  "engine_cases": 0,
+  "evidence": {
+    "codex-preflight-549-610": {
+      "cleanup": {
+        "after": [
+          527357403136,
+          80851081
+        ],
+        "allocated_upper_bound": 864256,
+        "before": [
+          527357403136,
+          80851081
+        ],
+        "free_bytes_delta": 0,
+        "free_inodes_delta": 0,
+        "manifest": "3af23853c4d920e8c9ab2cae594277bd6c951c3002206ef6be292dd6f71ba7fc",
+        "removed": [],
+        "retained": 70,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "6273db7d0a07d486d011d333a9910a8d4affe58d43059232252334938477aa41",
+      "review": "a031e33667619027a387c00958e59df35075f2a43bdeb5597c451230e80dd09e"
+    }
+  },
+  "files": 62,
+  "functions": 251,
+  "helpers": 103,
+  "pending_scope_review": [
+    606,
+    607,
+    608,
+    609,
+    610
+  ],
+  "quote_draft_discrepancies": [
+    {
+      "budget": 202,
+      "cash": 19695,
+      "extra": 0,
+      "fee": 1,
+      "fills": [
+        [
+          10,
+          100,
+          1
+        ],
+        [
+          10,
+          101,
+          1
+        ],
+        [
+          11,
+          101,
+          1
+        ]
+      ],
+      "first": 1,
+      "fok": true,
+      "mode": "quote_notional",
+      "required": 201
+    }
+  ],
+  "quote_grid": "04e834aa5e5762cc32361360ed63481d08efec5657b352dab5001c9d9a846022",
+  "quote_vectors": 24,
+  "sources": {
+    "test_ag_r549_reopen_stop_partial_new_position_isolation.py": "21da3b079468e68933d032cefab754fff15fab014f633e916dada70597953115",
+    "test_ag_r550_owned_amend_before_at_after_trigger_bar.py": "884f5dee552ce550e610f305e65d3bba2d4cf45fae4de2a0e9d993dd438be0ee",
+    "test_ag_r551_depth_quote_fok_1lot_shift_and_ioc.py": "8fb1b14bb996911ce74e726c18252daf9c826f0ad7ca14c4d522afc0a3cb9a17",
+    "test_ag_r552_depth_definition_epoch_gap_and_reset.py": "761b83927d1e841bd187e257738ea0e1eee5b42b72d44afe8e4a68f7d157cfd4",
+    "test_ag_r553_fee_schedule_maker_late_print_clock.py": "e0bdc8daf25224199dc0649ebd47c1ed5702ffb3091baf48fe1af3fd5854d3b3",
+    "test_ag_r554_hedge_pool_split_total_reduction_funding.py": "f9112c155be9ee074c060c9d567c2fb02b04a476d5fbbf12ca902b24f3f2a4a9",
+    "test_ag_r555_hedge_pool_maker_queue_shift_edit.py": "0361c5718a9697dfbb0ea4357f087cdcfb09816461b1e7d1236635a2a2a22597",
+    "test_ag_r556_maintenance_bracket_reconnect_depth_cuts.py": "d6613c37a54cc92284916284ead934903b477396fce994dac45570eaeacd49c6",
+    "test_ag_r557_bar1m_joint_margin_shock_restore.py": "05a4144e3370d483deda888911672dd3ff0056c33c32c47dd571f74cae637ce8",
+    "test_ag_r558_bar1m_funding_episode_delay_inversion.py": "9042e9e8d2febd206a728ae78c1be56fb0ca5ed736fc5149af67c4410aedcd7e",
+    "test_ag_r559_shared_reduction_authority_owner_short.py": "294ac34408c474b6e95cf7f2667fc70fbcff86bff24214f585b18da445990495",
+    "test_ag_r560_owned_bar_funding_consecutive_revisions.py": "f3a8986b25d9ae522524df3d74c62c564df331155d12a363629f789dabd7b28a",
+    "test_ag_r561_funding_bankruptcy_disclosure_signed_cash.py": "e4847ba0019980eacda6b45fa7d6807a6e5beb652b88928465b12233f60e9178",
+    "test_ag_r562_group_amend_reconciliation_atomic_retry.py": "ba2b3bf9c7713a7b8e85a4ff2627fdd15b7600cb76cd9ab28a9a4ef7a1f940dd",
+    "test_ag_r563_amended_reversal_journal_fee_refund.py": "b8de84f18da1b62612a51a1c7cbe971759207cb645bec00de2eab69a7eb14b5e",
+    "test_ag_r564_cross_asset_funding_im_frontier_v4_v5.py": "4cc7018ac639ff9120dcf8acb652d56ba87d449ec3c9a41d0568cc416ece8334",
+    "test_ag_r565_closed_book_invariance_1tick_pickle.py": "b69c98848623fd2d696a1b7adde523709a518b6ef0d1c1cc80405bdaf1d7099f",
+    "test_ag_r566_trailing_reversal_old_peak_isolation.py": "38d1d516c8fe27470ae5efdf0de76d851d7b634e5954ea23dd276aec1da91620",
+    "test_ag_r567_gap_risk_trailing_clip1_shifted_q2.py": "9a87ad2076889b2fdb9dad70a37b8f2083e3ce07ae845a3531b1db5938afb56b",
+    "test_ag_r568_halt_trailing_shifted_quote_funding.py": "1673cbd82864ec7d32ca19e5b4d11e89ff830a71ffdacce1c6aa10c2dbcd5c3d",
+    "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py": "89f106f6feffe096cd9e9c292d9e9214aeead53e5f7555af6c4366858a3523c0",
+    "test_ag_r570_chase_cancel_authority_reused_id_feed.py": "d7144e81587c0bd7123bba6639ed694c4725c41d31d4de99759683349e50fa38",
+    "test_ag_r571_event_qty_amend_invalid_then_waiver.py": "60ae3c00fed0fe08d1d29ed30535e3a9f35b67b1ae9979922e574e0099e3bfb6",
+    "test_ag_r572_reduce_only_3level_mid_shift_sweep.py": "8b29cde0c2cb1df046a364574b4464a0e2be86b8cbc42c47035ee55b4ac51d7c",
+    "test_ag_r573_same_tick_reserve_competition_swap.py": "58af444300f426d59f90dfffc5c276c8fe1c9c8d3f60d1c64be2dddc519273f3",
+    "test_ag_r574_late_print_reserve_frontier_shift.py": "4944f41a3199b1430d8ab3c267a24b0b73622d4f179943077f68f041b92570fa",
+    "test_ag_r575_definition_fee_collision_epoch3.py": "e9e27861f05404d63cf267003a91db249b7e8950cd347dfdfed65993b77bb961",
+    "test_ag_r576_fee_inventory_rights_split_buy.py": "310cc005bdb5a70a386f6a9d4dfdbfe5f7dbfe18e3c2c516cbd544dc8e5e5b78",
+    "test_ag_r577_shared_spot_quote_wallets_debt_shift.py": "1b4bfd100e007f83b3ed7a5f81cd7677635ceba9a959ddff6a69e8ae5285bd2d",
+    "test_ag_r578_spot_cross_market_revisions.py": "9d278848732ef7fb35784520cd10f0f2c9c66e6b06cbb40f6a65abb32251827f",
+    "test_ag_r579_sibling_fee_priority_cross_symbol.py": "080a276efbd82d867f71f0c22b62549071413b137ee875556e286c9f630afa99",
+    "test_ag_r580_spot_fee_debt_frontier_rebate.py": "562addf111a0b45afce5317860d201456846acab693856f81e241b911547cfae",
+    "test_ag_r581_cross_symbol_bid_reentry.py": "ee257f8fff52a1929376f3cfd028ad4d23300e461c14a8bcede922b361838fea",
+    "test_ag_r582_reserve_release_priority.py": "dbe6e9e0b460366e7db03f6debaeb78b7169f6189ac0d647b2dc72b3be53ab69",
+    "test_ag_r583_fee_tier_working_cash.py": "6882921ce96868a008dfbe130ff377038384c25b8df947266d44ed65df3305bd",
+    "test_ag_r584_venue_amend_custody.py": "9961efe4dc27e68865792d1f742ab737b0130706280d57cf33c26eacffc366f4",
+    "test_ag_r585_chronological_input_funding_replacement.py": "4044510d03157d55eb642252fdcfb321744022eb1decd76325d97a01baf25a68",
+    "test_ag_r586_bar1m_rational_frontier.py": "8c76c05a27d2cff3acbe842314aa66efaddb9ea8345672f6df2a05b457151c93",
+    "test_ag_r587_bar1m_gap_child_carry.py": "33c6f1d8f161182c8c31fe3fa4019a35e7aacbb0a60f6b8e8b2510e0af63aa7a",
+    "test_ag_r588_minute_protection_gap_competition.py": "aa7de5a666bff6ea35b0c4f75c0b251ff7937f473674e433e19d235b441e79fc",
+    "test_ag_r589_oco_capacity_replacement.py": "ac98210f8597f10bebb1e18a7b083c51156be4941d73246cff81029adbab7b2d",
+    "test_ag_r590_protection_after_parent_change.py": "77463e375312bcb34633733503a7c2aea4b5c85fb95d4966d31fe040de5634fc",
+    "test_ag_r591_hedge_pool_queue_resync.py": "cb0bcb83a78251681d710579b3953d227ed61e0a12bb8624810dc28c4e7b29ea",
+    "test_ag_r592_hedge_pool_shared_print.py": "c0ff2c5fc8d786d2c239ede5f1d32e0066a5f9b1ae08bf4a0cd5dffb43f58992",
+    "test_ag_r593_hedge_bar1m_risk_touch.py": "1408fd45825d259cba33abc970b0d55223334a62650e31d199c4daed24ed6a49",
+    "test_ag_r594_hedge_pool_close_rights.py": "6167ab99890531e7874650774cda1440c3ee037bfbea67b13e39b228234c581d",
+    "test_ag_r595_hedge_pool_manual_frontier.py": "2a08b3e45bca33d504b10a201455b30fcfa19ed289d11fad8842e276cee46c46",
+    "test_ag_r596_delayed_hedge_pool_race.py": "6e292e2d77d7fe291be3286c408e41f804b9f82d0f4d0380aecf2eec112458a1",
+    "test_ag_r597_owner_receipt_rights.py": "bc8948aa669fe4de0025bc046ea15e12e96df56f433849e6369b97dfd1c54fe7",
+    "test_ag_r598_order_funding_collisions.py": "c7f30951f1b93bca5a83f8111e6d99ac2388dde4aeb6e4274d0a11f6291dc219",
+    "test_ag_r599_inverted_correction_receipts.py": "2eab6395708cb10a2cb4cdf45f74fed9e6a82563f0f576a780527016d0b03141",
+    "test_ag_r600_gap_owner_liquidation.py": "1a05b2955d15a1aa1a41b6f40e8b7a3d188d9ef7754193a8732407036b86d585",
+    "test_ag_r601_expiry_boundary_handoff.py": "f93921d2e4dc251217cf7105a710f6a648ff7e6511bd64414e5449c7799effc6",
+    "test_ag_r602_physical_action_hedged_expiry.py": "889eb09a796de5d784761d46cec2e10eab6f9c3b79afcb8cdfed0830b0af9c05",
+    "test_ag_r603_paid_expiry_correction_composition.py": "9c5d150adb64e6fa8e578149594c481dfff00c60c8b4c0143368f4896f78dbe9",
+    "test_ag_r604_product_claim_correction_fx.py": "d5eeec5303c565940b5850603b4360e9cb94d7ff9f9843ef1f33fde2d61aceb7",
+    "test_ag_r605_reopen_expiry.py": "84e1dae1f54bf54579b9c2a4134833b4cec430700755df46739a37db9a43f9fb",
+    "test_ag_r606_seeded_bracket_walks.py": "a5223dcca21888b15136701377a4d3056f1e18968b83353c570461159a903d12",
+    "test_ag_r607_owner_exit_add_contention.py": "1eb7722d5b232d6e5a72d461556312a453b71c375ee5edec4980a20b7a67e08d",
+    "test_ag_r608_owned_partial_priority.py": "b3b193f63e4b76369a03478bae3320e4c544d79aad23b709057effff50bcc053",
+    "test_ag_r609_owned_stop_gap_recovery.py": "f85f4c80ecea173b4ef6cc9b05a5369e3883928088afdf5c95b743070f0e95d1",
+    "test_ag_r610_contingent_bracket_contract.py": "d52e4778483650487651343d20024e7980c8b89d520dc6c6e53c40e2453f9c47"
+  },
+  "status": "STATIC_ONLY"
+}
