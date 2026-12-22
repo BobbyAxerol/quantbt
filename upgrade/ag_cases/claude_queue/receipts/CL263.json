@@ -1,0 +1,35 @@
+{
+  "attempt": "CL263-03",
+  "profile": "Offline synthetic. Amended close against a fresh order",
+  "receipt": ".maturin/claude-review-01/receipts/CL263-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a39047f513bc668c5c045499a9418d46492a3fca18315413c75d1417d666fd4c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_control_market_third": 2,
+    "test_pinned_today_not_approved_amend_against_new": 24
+  },
+  "trace_kinds": {
+    "pinned_today": 24,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "1036a07add63019a24563991b9b8f87db34d7ce169be5a14d611777ba35e531d",
+    "plan_copy.md": "d24ee7b0c86531b61e274ab8c14939193a62d48c33d2b79bee0888ea5bb3cc9d",
+    "direct.xml": "74dc6b5df8c690b6717fb15f5878b9ce134f469ecc2a41088ccab58fb812da19",
+    "rebuilt.xml": "e1f468939eb23d7debfdb6ddcea755909f4d1398b183f52a1b1581af6d5c672b",
+    "direct.trace.jsonl": "53da3cbad0c880579af22a3603cf68590471a68cc8ae7c4c41a6d4cab730983d",
+    "rebuilt.trace.jsonl": "53da3cbad0c880579af22a3603cf68590471a68cc8ae7c4c41a6d4cab730983d",
+    "report.md": "0493976e57f43cfcb00d9c3e7d39b574992899161b8df8c2032951b72c9a13e4",
+    "cleanup.json": "fa2a5133df14fcdae32160ac4b876ef6b54e03c5ef3ce7932e0b082f32e6a6de"
+  },
+  "reviewer_reported": {
+    "requests": "26",
+    "comparisons": "4; 4; 4; 12"
+  }
+}
