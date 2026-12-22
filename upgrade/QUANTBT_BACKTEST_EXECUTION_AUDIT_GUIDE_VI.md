@@ -11429,3 +11429,14 @@ phát hiện 1.210/1.210 đột biến trên trường kinh tế. Giữ bản g�
 
 Giữ log lỗi nạp module của phiên cài đầu. Chỉ tính lượt chạy
 với fixture cùng package và JUnit đầy đủ. Không suy lỗi runtime.
+
+<a id="ag543-545-installed"></a>
+### AG543–545 · Đối soát hai bản cài
+
+[Biên nhận từng vai trò và cleanup](ag_cases/verification-543-545.json).
+Ứng viên 24d798a đạt 24, 26 và 24 ca mỗi vai trò. Hai bộ ID
+khớp, giữ nguyên từng hàng workload sau chuẩn hóa đường dẫn
+module. SHA wheel aa2fca2c, ELF 96d246d8. Tổng 2.066 ID mỗi vai
+trò sau khi kiểm không trùng với 1.992 ID trước. Lô AG536–545
+đủ 264 ID, 243 mới và 21 hồi quy. Giữ giới hạn của
+[oracle](#ag543-545-intake). Các lượt B và observer kiểm riêng.

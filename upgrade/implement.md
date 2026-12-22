@@ -97084,3 +97084,12 @@ Q121, OMA và RI. Xác nhận 518 nguồn lưu, 50 ca chính, 1.210
 thử âm. Ngân sách 16 MiB, giữ cả 8 tệp trong codex-intake-543-545,
 không có scratch, chênh lệch 0 byte và 0 inode. Chờ hai JUnit
 ứng viên, bổ sung 538-B, 543-B và 544-B. CI vẫn tạm dừng.
+
+#### AG543–545 · Chốt ứng viên 24d798a
+
+[Biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag543-545-installed).
+Kiểm tại f32d0e0. OMA, Q121 và RI giữ nguyên hợp đồng. Đạt
+74/74 từng vai trò, tổng 2.066 ID mỗi vai trò. Dọn scratch riêng,
+giữ 71 tệp, tăng 45.056 byte và 11 inode trống. Chuyển kiểm bổ
+sung FOK, collateral và ví phí qua callback. Ngân sách 128 MiB,
+một worker, chỉ dọn scratch của codex-ag538b-543b sau kiểm hash.
