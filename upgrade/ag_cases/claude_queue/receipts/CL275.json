@@ -1,0 +1,36 @@
+{
+  "attempt": "CL275-02",
+  "profile": "Offline synthetic. Maker and taker legs on one GTC order",
+  "receipt": ".maturin/claude-review-01/receipts/CL275-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "25ec116df71032da16c58f466c13642b03bdb533be1fa7fac26b32ee2a012819",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_guard_next_order_while_a_plain_gtc_rests": 16,
+    "test_restore_between_the_two_prints": 4,
+    "test_two_roles_in_one_lifecycle": 48
+  },
+  "trace_kinds": {
+    "new": 48,
+    "guard": 20
+  },
+  "sha256": {
+    "test_copy.py": "b1b8c9aadd4764fd9ece02b5cf1a6422843a53ae92c0813f0e6f8b2ff417fae1",
+    "plan_copy.md": "86a0f654d79cd069939a5156960759454333d46147285da5cd9fd5399c79f1c5",
+    "direct.xml": "4340cf58151c85287f88ba2cfc9f95607f4c7d9fcdce9b53c39f188c35b756dd",
+    "rebuilt.xml": "f4e6bf656f8faafd4cd4a20e118e8a0a9a74f78335c1686d6f7179299c62c6b0",
+    "direct.trace.jsonl": "34ba118d4d261f13453b8e9c78518f42e726170b1357cbe394bf3c1acdcd7469",
+    "rebuilt.trace.jsonl": "34ba118d4d261f13453b8e9c78518f42e726170b1357cbe394bf3c1acdcd7469",
+    "report.md": "74858c5149c8f570f1beeea2906a7cd5619c8444958b8f600d1abcbb7558b517",
+    "cleanup.json": "e95839c220c0f14bd55258649dec4de72736d57f78ad3d786039f228fda0fbba"
+  },
+  "reviewer_reported": {
+    "requests": "64",
+    "comparisons": "phí bằng nhau, cùng vai"
+  }
+}
