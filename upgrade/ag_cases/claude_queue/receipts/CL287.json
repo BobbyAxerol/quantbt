@@ -1,0 +1,36 @@
+{
+  "attempt": "CL287-02",
+  "profile": "Offline synthetic. Local fee corrections in linked history",
+  "receipt": ".maturin/claude-review-01/receipts/CL287-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "be4925a8e7eef21f1b237f9de30efff7136e59804ad478dc4ae51565e4c6cb74",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_a_segment_that_holds_its_own_fee_correction_joins_like_the_full_run": 24,
+    "test_guard_a_correction_of_a_prefix_fill_is_not_replayable_in_the_next_segment": 12,
+    "test_the_uninterrupted_run_restates_only_the_fee": 48
+  },
+  "trace_kinds": {
+    "new": 72,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "1aed64fd618accae2923cd8bf0675fa33d6daf84bd9f6c8e48ef3020d007d8ca",
+    "plan_copy.md": "9d79852861d36dfeb6a558a6a1397546ec1b5505ccc5c5a01cb1fa0359c7fc6a",
+    "direct.xml": "b02a9da020ccc71560d2f162d2f9ec84c70f4a140f4e25d242921821e2a68477",
+    "rebuilt.xml": "42db7bb6421f36dcdc417126a741f9d43865b13df3044ac931002b04da5e23a0",
+    "direct.trace.jsonl": "76dd2700ff4392fb59f1dd040f90c2c8adc8378f10ef26eb4e40788b3acc9478",
+    "rebuilt.trace.jsonl": "76dd2700ff4392fb59f1dd040f90c2c8adc8378f10ef26eb4e40788b3acc9478",
+    "report.md": "12449e3fe11dc785b54f0563f1e35297cac8c320d37a5cb0349f5ab5fa75d06d",
+    "cleanup.json": "15e03bb579d181842c96faa429f53be2b6bdabfd754064aa0737327930902c06"
+  },
+  "reviewer_reported": {
+    "requests": "84",
+    "comparisons": "24; 24"
+  }
+}
