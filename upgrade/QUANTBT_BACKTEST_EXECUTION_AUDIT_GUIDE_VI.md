@@ -11143,3 +11143,13 @@ restore. Phát hiện 36 thay đổi chủ đích trên các dòng này. Ở mar
 lượt 101,5 hoặc 12,8. Mark 100 thì đủ MM ở cả hai volume. Đối chiếu
 trên dữ liệu AG, chưa chạy lại trên 24d798a. Khi chạy lại phải cộng
 lot từ từng report trước khi gom theo ID để phát hiện fill bị ghi đè.
+
+<a id="ag526-535"></a>
+### AG526–535 · Kiểm khi chuyển trạng thái
+
+[Phiếu đối chứng](QUANTBT_AG_ROLLING_R526_R535_VI.md). OMA kiểm
+từng khớp và quyền lệnh, Q121 đối chiếu dòng tiền và risk, MAC đối
+chiếu vốn giữa owner, RI đọc clock và FX. Nộp từng vòng độc lập.
+AG chạy trên bản cài a535935 và Codex kiểm lại trên ứng viên.
+Cần có partial thực, giữ từng receipt cùng ID và chứng minh đúng
+nhánh trước khi ghi độ phủ. Không suy kết quả venue từ dữ liệu giả lập.

@@ -96915,3 +96915,14 @@ Bộ đối chiếu độc lập trên 12 dòng từ gói 16 ID của AG đã đ
 Một worker đọc JSON, 8 MiB, giữ 5 GiB và 100.000 inode. Giữ 9 file,
 trống đổi 0 byte và 0 inode. Chờ nghiệm thu installed trên 24d798a
 sau lượt partial AG519, gồm kiểm tổng lượng từng fill tại C3.
+
+#### AG526–535 · Bàn giao liên tục sau AG525
+
+[Guide và phiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-535).
+Đã rà tại a071b2a với Q121, RI, OMA, NEXT-07 và MAC. Chỉ thêm test,
+chưa đổi hợp đồng hay đồng bộ nhánh. AG kiểm trước trên lịch sử,
+Codex nhận theo ID, tái hiện và sửa trên nhánh tích hợp. Exit từng
+ID cần kiểm chứng nhánh, input và oracle độc lập, warm/cold khi
+hỗ trợ, JUnit hai bản cài, bằng chứng âm, cleanup và giới hạn.
+Một worker Primus, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode.
+CI và phát hành vẫn dừng.
