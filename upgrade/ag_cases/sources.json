@@ -4164,5 +4164,21 @@
     "witness": "545.json",
     "witness_sha256": "ecfaf4671d59bffebc2e5b7b5f7928d1cde2d5fdc0ad4a84126278fce2cc5579",
     "sha256": "15a087b46e661e145600d4467fdda1a5721bd2fbb603846d9b0c213c69149474"
+  },
+  {
+    "id": "AG538-B",
+    "file": "test_ag_r538b_fok_per_level_reports_and_trailing_ioc.py",
+    "source_sha256": "86c46596ee66250fabe3b249f2a384066aa8e1a5e1866bb1600829e094583d0e",
+    "witness": "538b.json",
+    "witness_sha256": "a356e1d4e426716f0186686447faf663cf497bf51e9fa37111be9a9a726e991f",
+    "sha256": "d9094455ca1c8d1e0e18196e8e2a8c7614ab4c6a3d8fb9c85a6ff4011ed39ae1"
+  },
+  {
+    "id": "AG543-B",
+    "file": "test_ag_r543b_order40_credit_boundary_hold_and_amend.py",
+    "source_sha256": "f40ce7f7f9010258c13828510591697e6f21e4a124e169dff102dc8856437da4",
+    "witness": "543b.json",
+    "witness_sha256": "ca0971205f607985986056cff7e20225552b9bfa1cc54944be38da5971b500f6",
+    "sha256": "0d9ff0aa3dc8530fda765139e3be98e0e0bd082404be86ad12fcf28dcbc795fd"
   }
 ]

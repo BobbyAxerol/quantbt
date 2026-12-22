@@ -97093,3 +97093,13 @@ Kiểm tại f32d0e0. OMA, Q121 và RI giữ nguyên hợp đồng. Đạt
 giữ 71 tệp, tăng 45.056 byte và 11 inode trống. Chuyển kiểm bổ
 sung FOK, collateral và ví phí qua callback. Ngân sách 128 MiB,
 một worker, chỉ dọn scratch của codex-ag538b-543b sau kiểm hash.
+
+#### AG538-B, AG543-B · Kiểm depth, GTC và receipt ví phí
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag538b-543b).
+Rà tại 50c2971. OMA và Q121 kiểm 51 ID bổ sung, RI chỉ đọc
+dữ kiện đã nhận. Codex thêm 12 ca kiểm 15 cutoff, tách AG544-B.
+Hai vai trò đạt cùng tập 2.117 ID AG và 12 ID Codex. Kiểm 520
+nguồn. Giữ 50 tệp và log lượt đầu, dọn scratch, tăng 45.056
+byte và 11 inode trống. Chờ AG544-B và các lô 546–585 qua
+CHANNEL, không suy parity sàn. CI, push và phát hành vẫn dừng.

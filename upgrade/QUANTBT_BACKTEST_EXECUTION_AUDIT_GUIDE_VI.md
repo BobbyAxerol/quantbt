@@ -11440,3 +11440,33 @@ module. SHA wheel aa2fca2c, ELF 96d246d8. Tổng 2.066 ID mỗi vai
 trò sau khi kiểm không trùng với 1.992 ID trước. Lô AG536–545
 đủ 264 ID, 243 mới và 21 hồi quy. Giữ giới hạn của
 [oracle](#ag543-545-intake). Các lượt B và observer kiểm riêng.
+
+<a id="ag538b-543b"></a>
+### AG538-B, AG543-B và kiểm riêng ví phí
+
+[Biên nhận](ag_cases/verification-538b-543b.json) ·
+[Bộ kiểm hồ sơ bổ sung](ag_cases/check_b_supplement.py) ·
+[12 ca client](../tests/q12116/test_fee_receipt_frontier.py).
+Hai hồ sơ B dùng nhãn riêng. Ghim manifest, nguồn và từng log
+import, wheel và ELF, đối chiếu hai JUnit của AG và kiểm trên
+hai bản cài 24d798a. Không suy commit từ header rút gọn của AG.
+
+- AG538-B đạt 3/3. Khi mức 101 có hai lot, mức 102 có hai,
+  ba hoặc bốn lot, FOK năm lot để IOC nhận lần lượt bốn, không
+  hoặc một lot. Đã kiểm từng hàng và hai lần giữ rồi trả 510.
+- AG543-B đạt 48/48. Kiểm hai fill tiền đề và lượng giữ trước
+  khi có quote. Lệnh 40 đổi từ từ chối sang nhận tại 13 → 14.
+  Mark và FX khả dụng tại t26 đưa biên của 30 về 46 → 47.
+  Phát hiện đủ 51 lần thay đồng thời số thực và số dự kiến
+  trong hai hồ sơ. Không dùng nhãn exits của AG543.
+- Codex kiểm riêng 12/12 trên mỗi vai trò, 15 mốc mỗi ca, bốn
+  lịch receipt và ba số dư mở. Kiểm tổng khả dụng và phong tỏa
+  phía client, từng fill và phí, bốn ví cuối và NAV. Lượt đầu
+  bỏ sót correction funding từ 0 xuống −4% trên một lot giá 100
+  nên dự đoán thiếu 4 BTC. Giữ cả hai log lỗi và oracle đầu.
+  Đây là lỗi test. AG544-B vẫn cần bàn giao độc lập.
+
+Tổng 2.117 ID AG mỗi vai trò và 12 ID Codex riêng. Không nhân
+đôi theo artifact. Kiểm không trùng theo ID, không coi mọi ca
+là chiến lược khác nhau. Không phát hiện sai lệch runtime mới
+trong phạm vi này.
