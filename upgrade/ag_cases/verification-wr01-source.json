@@ -1,0 +1,60 @@
+{
+  "attempts": {
+    "first": {
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "old_fail": 14,
+      "pre_fix_junit": {
+        "direct": "5debe1bedc3be1c81a23ad76344d40b053557d8143bb6201e28190dea2ec9f94",
+        "rebuilt": "435d3b3a3a9b3df538cfcb5b8a6a35314c91b562c71c5d1eac23859937d9870a"
+      },
+      "source_fail": 2,
+      "source_junit": "d7a99ed1ad584d588cc264ba0ef4a18aa0f3e75a529828784bbe56c4eb51c142",
+      "source_pass": 30,
+      "test": "e7c01fe006d9d1e95f6914c4f93a37587072bb05a1ba5d72aea47c742f61e004",
+      "trace": "fc0af5318d10e26c667be8e8e84263f75fe7cccddfb1d11e1e73d63f8539d0e0"
+    },
+    "updated": {
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "old_fail": 12,
+      "pre_fix_junit": {
+        "direct": "02c82827fb93cb3f3b03df50143fcbcd5687e1046caa9e632537c0b73832f465",
+        "rebuilt": "b8c0bd511d0a422f078481d2fd1cca6ad30ecb2f987de0d20b41a183681023a4"
+      },
+      "source_fail": 0,
+      "source_junit": "bf06befb1db9ebd8d0a87cf219f842a764915de3d6f3d0e5b65a3f1addaf66e1",
+      "source_pass": 32,
+      "test": "e8749cb3f15f2cb4238173c86f02bcdddd0d61ca6f4836ce026627d4db450be2",
+      "trace": "3fdc77a4bec7156707b334fea0b21218b0c68626f5560e0a2c2d053e4ecc4758"
+    }
+  },
+  "baseline": "a535935",
+  "evidence": {
+    "codex-wr01-intake": {
+      "cleanup": {
+        "after": [
+          526528090112,
+          80845455
+        ],
+        "allocated_upper_bound": 372736,
+        "before": [
+          526528057344,
+          80845447
+        ],
+        "free_bytes_delta": 32768,
+        "free_inodes_delta": 8,
+        "manifest": "903df5e3e4bc723fa5c29a6bd60513bb91f648e70405fb134dd78f0803d4afc4",
+        "removed": [
+          ".maturin/codex-wr01-intake/scratch"
+        ],
+        "retained": 23,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "358da7eb0d88049b94143910fbf4a25f5e1e5f27f259f983e5d5ad79b4051dcc",
+      "review": "342db7b5b44b4429800483553c412c4a3403ae3c6878ba734ccceae972a2d149"
+    }
+  },
+  "independently_recalculated_engine_cases": 28,
+  "manifest": "7ca4b462148c70fed33520862de21af83241e449e9bb8bea55ca375c101d4ccc",
+  "runtime": "40cfa91",
+  "status": "PASS_SOURCE_INSTALLED_PENDING"
+}

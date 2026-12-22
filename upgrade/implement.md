@@ -97299,3 +97299,13 @@ và 100.000 inode. Giữ 41 tệp, hai môi trường và artifact.
 Dọn scratch tăng 45.056 byte và 11 inode. AG nhận toàn bộ kiểm
 độc lập WR01–08, tiếp AG611–645 và bổ sung AG606-B, AG610-B
 theo kết quả review. CI và phát hành tiếp tục tạm dừng.
+
+#### WR01 · AG646 kiểm win rate sau chia lệnh
+
+[Phạm vi và exit](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md) ·
+[Oracle và JUnit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-source-ag646).
+Nền e266826, AG 04e38c7. Hai wheel cũ a535935 cùng sai 12/32,
+source 40cfa91 đạt 32/32. Q121 kiểm lại cả hai wheel sau sửa
+với cùng fixture, giữ v1 và v2. Một worker, 128 MiB, chừa 5 GiB
+và 100.000 inode. Giữ 23 tệp, dọn scratch tăng 32.768 byte và
+8 inode. Chưa đóng installed, CI và phát hành vẫn tạm dừng.

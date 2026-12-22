@@ -11932,3 +11932,23 @@ trường trong dữ liệu đối soát. Tổng trước sửa đạt 4.051 ID 
 
 Giữ các lần đỏ do đồng hồ, kiểu dữ liệu và kỳ vọng trong fixture.
 Bộ kiểm không chứng nhận bản sửa win rate 40cfa91 hoặc parity venue.
+
+<a id="wr01-source-ag646"></a>
+#### WR01 · Kiểm độc lập win rate khi chia lệnh vào
+
+Theo [gói WR01–08](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md), Q121 sở hữu
+phí và episode, OMA kiểm fill, RI đọc tỷ lệ theo đơn vị đã đóng.
+[Fixture AG646 v2](ag_cases/wr01_646.py) và [biên nhận đối chiếu](ag_cases/verification-wr01-source.json)
+tách riêng khỏi registry hồi quy trước sửa.
+
+- Hai bản cài a535935 cùng trượt 12/32 ca v2. Phí cộng tuần tự
+  có thể đổi phân loại lãi, hòa, lỗ dù NAV hiển thị vẫn bằng nhau.
+  V1 có thêm hai thất bại do kiểm sai đường dẫn sai khác H3
+  trong đối chứng âm. Giữ JUnit của cả hai lần.
+- Source 40cfa91 với ELF 96d246d84d đạt 30/32 v1, 32/32 v2.
+  Đối chiếu ID và tập lỗi từng bản. Dựng lại 28 ca engine V4 Rust
+  orders và strategy từ chiều, giá, lượng và phí thực ghi từng fill.
+  Cộng phí bằng Fraction, làm tròn một lần khi xuất binary64, kiểm
+  net PnL và win rate với điều kiện lãi dương. Bốn ca còn lại kiểm
+  ở lớp báo cáo và đối chứng. Giữ log lần kiểm đường dẫn dừng trước
+  pytest. Chờ chạy v2 trên hai bản cài sau sửa trước khi đóng WR01.
