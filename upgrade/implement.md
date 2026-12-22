@@ -97425,3 +97425,12 @@ OMA chốt AG656 theo hai phía và hai backend, Q121 giữ nguyên các fill
 STP, thời điểm hủy và ngưỡng thiếu tiền. Q121 sửa native trong bản
 sao riêng, dự toán 6 GiB với 5 GiB và 100.000 inode dự phòng, chạy
 Rust, cả hai bản cài và lưu lần đỏ. AG làm đối chứng độc lập.
+
+#### AG672–679 · Khoanh vùng sau lỗi reserve
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag672-679)
+và [phiếu kiểm](QUANTBT_AG_ROLLING_R672_R679_VI.md). AG tiếp quản
+tám đối chứng sau AG671. Dùng một worker, 1 GiB mỗi ID, chừa 5 GiB
+và 100.000 inode. Nghiệm thu từng ID theo request, oracle, trace, hai
+vai trò, ca âm và cleanup. Tách lỗi fixture và kiểm đã có. Chưa ký
+các ID chỉ mới giao, không chuyển sang CI.

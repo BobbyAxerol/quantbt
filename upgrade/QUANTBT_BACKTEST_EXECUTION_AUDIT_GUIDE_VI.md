@@ -12218,3 +12218,13 @@ riêng đạt 796 ID, gồm 611 lượt đầu, 100 public cold không JIT và
 lần đầu. Core trung gian đóng gói qua lane check, bản ghép đóng gói
 lại qua main. Dung lượng trống tăng 59.891.712 byte sau cleanup.
 Không chuyển biên nhận này thành xác nhận mọi lệnh OCO hay venue.
+
+<a id="ag672-679"></a>
+### AG672–679 · Kiểm chéo quyền giảm và tiền đang giữ
+
+[Phiếu tám ID](QUANTBT_AG_ROLLING_R672_R679_VI.md). Sau AG671, ưu tiên
+các tập con của lệnh chờ có thể làm đổi giá vốn, sự cách ly hai phía,
+phí, reset và quyền dùng thanh khoản. Tám fixture cùng nội dung trên
+cây AG và cây tích hợp. Q121 giữ sổ, OMA giữ quyết định khớp, AG tự
+xây oracle và kiểm bản sửa. Codex chịu trách nhiệm nhận, sửa và chạy lại.
+Kết thúc bằng ma trận có cả các ca chưa đạt, giữ pin riêng cho từng lần.
