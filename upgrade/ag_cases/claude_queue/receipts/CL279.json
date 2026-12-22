@@ -1,0 +1,36 @@
+{
+  "attempt": "CL279-02",
+  "profile": "Offline synthetic. Rebate between maker fill and receipt",
+  "receipt": ".maturin/claude-review-01/receipts/CL279-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e699fe3919c1f1abe40109417d945c721c22ef121bb6fac8d3a81eab2563d319",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_pinned_today_not_approved_next_order_between_fill_and_receipt": 40,
+    "test_restore_between_the_maker_fill_and_its_receipt": 40
+  },
+  "trace_kinds": {
+    "new": 40,
+    "guard": 40
+  },
+  "sha256": {
+    "test_copy.py": "816d797f88a00846bcf289266b5137aaf66b3d2e4e441b67520827814d8ce8a8",
+    "plan_copy.md": "a215fff2023065fc6f64908a9b618d8c695c60996d322da6251135d6845a3979",
+    "direct.xml": "3bee2fe0dd96675bf1efc30ad8704c29fb268742fbfc2c7100f41ad73b2eaab9",
+    "rebuilt.xml": "0462138f1292e8a326c0c1354e9233104fd33857bf60b955c6d553d96cde6309",
+    "direct.trace.jsonl": "f969055ef51308a87b390b0fc520a8eb25127032db617089e4b5b3e7a44ed0bc",
+    "rebuilt.trace.jsonl": "f969055ef51308a87b390b0fc520a8eb25127032db617089e4b5b3e7a44ed0bc",
+    "report.md": "32528bef42e717011c7d2e6ccf784e0afdb2fabf5fb15f0bbae3012c2972202f",
+    "cleanup.json": "cbf23b9a74d284935c652c6aed35a0cb25d231988acdc325d2db14b98f3b47ad"
+  },
+  "reviewer_reported": {
+    "requests": "80",
+    "comparisons": "20; 20"
+  },
+  "rows_with_differs": 20
+}
