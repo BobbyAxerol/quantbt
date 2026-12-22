@@ -12344,3 +12344,20 @@ có sẵn trên từng vai trò, xác minh import, SHA, JUnit và thu hồi
 thư mục scratch trống. Tăng 32.768 byte trống. CL00 không thêm ca
 nghiệp vụ. Kênh điều phối là CHANNEL.md trong ag-coordination-79-85,
 chỉ một bên giữ vai trò kiểm định tại mỗi thời điểm.
+
+<a id="claude-cl01"></a>
+### CL01 · Quyền giảm theo lượng mở đầu
+
+Claude nhận CL01–CL06 lúc 12:06:07 UTC. [Test CL01](ag_cases/test_cl01_partial_hold.py)
+và [biên nhận](ag_cases/verification-claude-cl01.json). Claude và Codex
+chạy riêng cùng 35 ID trên direct và rebuilt. Từng vai trò có 24 ca
+kinh tế và 11 guard, bốn trace trùng từng byte. Codex dựng lại ví theo
+từng fill và lệnh còn lại qua cả bốn tổ hợp Long/Short và cancel/amend.
+Kiểm số lượng được nhận theo clock của client, tiền giữ theo clock sổ.
+
+AG672-B H1b ghi nhận guard hợp lệ ở opening_only. Giữ nguyên bốn ca
+từ chối. Với split mở đầu A có 4 lot và B có 2, A đóng 2/4 ở t20
+với khoản lỗ 10 và phí 1. Tiền còn phải giữ là 14 gồm lỗ tiềm năng
+10, phí tối đa 2 cho A và 2 cho B. Tiền khả dụng 19.975, tổng ví
+19.989. Ca này không xác nhận quyền động dựa trên receipt mới.
+Thu hồi riêng scratch đối chứng của Codex, tăng 45.056 byte trống.

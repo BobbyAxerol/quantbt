@@ -97476,3 +97476,10 @@ tích. Codex sửa runtime, kiểm chéo trên hai bản cài, ghi nợ và comm
 Mỗi attempt 1 GiB, chừa 5 GiB và 100.000 inode. Chốt khi có biên nhận
 từng ID, cleanup, kết quả retest đối với bản sửa và bảng bàn giao.
 AG672-B H1b vẫn mở. Giữ CI và phát hành tạm dừng.
+
+#### CL01 · Exit phần quyền mở đầu của AG672-B
+
+[Guide và chứng cứ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-cl01).
+Q121/OMA nhận 35/35 mỗi bản cài. Bốn lỗi thuộc fixture và đối chứng
+quyền, giữ engine. Claude đã nhận CL02 và CL02-B để kiểm quyền động và
+thứ tự cùng tick ở AG673. Giữ nguyên các điều kiện của phiếu Claude.
