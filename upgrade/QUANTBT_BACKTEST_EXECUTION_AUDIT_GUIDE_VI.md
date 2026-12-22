@@ -11734,3 +11734,19 @@ Số ID khác nhau không đo số hành vi mới.
   Lần hai nhân trực tiếp OrderSide với lượng. Cả hai lần dừng
   trong test, giữ log và JUnit riêng. Bản cuối kiểm guard lịch,
   sắp xếp dữ liệu cho prepared và dùng OrderSide.sign.
+
+<a id="ag626-645"></a>
+### AG626–645 · Kiểm thứ tự khớp, quyền chi và ranh giới rủi ro
+
+[Phiếu 20 vòng](QUANTBT_AG_ROLLING_R626_R645_VI.md) nối
+[AG606–625](#ag606-625) sau khi AG bàn giao AG625. OMA phụ trách
+đường giá và thứ tự entry, stop, TP, quote, hiệu lực sửa lệnh.
+Q121 đối soát quyền chi, nợ, phí, funding và thanh lý theo từng
+phía. RI đọc đúng dữ kiện đã công bố. AG chạy hai bản cài a535935,
+một worker, 1 GiB tăng thêm mỗi vòng, chừa 5 GiB và 100.000 inode.
+Mỗi vòng lưu request thực, oracle độc lập, JUnit hai vai trò, trace,
+đối chứng âm và cleanup. Đối chiếu cả tham số sau dựng request,
+nhận diện hồi quy theo hành vi và tách receipt khỏi posting.
+Thiếu tổ hợp thì ghi PARTIAL kèm guard và ca hợp lệ gần nhất.
+Codex kiểm lại trên ứng viên trước khi nghiệm thu. Tại AG640,
+AG báo số việc còn lại để chuẩn bị lô kế tiếp.

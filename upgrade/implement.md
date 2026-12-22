@@ -97220,3 +97220,16 @@ tăng 180.224 byte và 44 inode, giữ 182 tệp cùng hai consumer.
 Kế tiếp kiểm riêng B của AG571, AG574, AG582, AG584 và
 [AG586–605](QUANTBT_AG_ROLLING_R586_R605_VI.md). Chưa đổi runtime,
 chưa chạy CI hoặc phát hành.
+
+#### AG626–645 · Giao trước bốn lô sau AG625
+
+[Guide, phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag626-645)
+và [20 tình huống](QUANTBT_AG_ROLLING_R626_R645_VI.md).
+Rà tại d5b9381, AG 04e38c7 và phối hợp b519fce. Hai mươi fixture
+trùng hash trên cả ba cây, không trùng tên đầu bài AG546–625.
+OMA kiểm intrabar và BAR1M trước, Q121 kiểm depth và rủi ro theo
+phía, RI chỉ đọc kết quả đã công bố. Không đổi nguồn runtime,
+hợp đồng hoặc thứ tự công việc hiện tại. Áp dụng bài học AG571,
+AG574 và AG584 về đầu vào thực, receipt và hồi quy lặp.
+Chỉ mới giao việc. Đợi biên nhận từng ID rồi kiểm độc lập trên
+ứng viên. CI và phát hành tiếp tục tạm dừng.
