@@ -11637,3 +11637,31 @@ quote, NAV 326, MM 60. Cả hai feedback qua cold restore
 tại C3 +10 ns. FX muộn 1 ns bị chặn với BAR1M_RISK_CAUSAL_ORDER
 trước khi vào native. Giữ riêng 16 trường hợp thực thi và
 8 trường hợp chặn. Phạm vi chỉ đổi clock khả dụng của FX.
+
+<a id="ag566-570-installed"></a>
+#### AG566–570 và AG566-B · Stop cũ, đảo chiều và tài sản giữ chỗ
+
+[Phạm vi AG](QUANTBT_AG_ROLLING_R566_R585_VI.md) và
+[biên nhận](ag_cases/verification-566-570.json) trên hai bản cài
+24d798a. Mỗi bản đạt 183 ID AG (173 mới, 10 hồi quy) và 120 ID
+[Codex](../tests/q12116/test_trailing_retained_stop.py).
+[Mô hình độc lập](ag_cases/reconcile_566_570.py) dựng lại 142 bộ
+đầu vào chính và phát hiện 2.594 lần sửa từng trường đầu ra trên
+mỗi bộ kết quả. Không tính phép sửa trường thành ca backtest.
+
+* AG566 và B chạy fast intrabar chronological, reference, Numba và
+  Rust. Thay đỉnh cũ không đổi phí hay vị thế khi đảo chiều. Với
+  stop đã có, chỉ quan sát Low 98 chưa thể xác định stop 95 còn
+  hoạt động. Codex cho phút sau xuyên cả hai mức hoặc gap qua cả
+  hai. Long từ 100, High 110, Close 106. NaN, 0, −1 và khoảng
+  rộng 14 vẫn thoát tại 95. Khoảng 4 siết lên 102. Gap mở 92 khớp
+  tại 92. Kiểm short đối xứng, hai path và phí 1/256. Chưa suy ra
+  hành vi trailing V4/V5 từ route này.
+* AG567 kiểm quote sau partial một lot. Việc qua hạn được tách
+  sang AG567-B. AG568 giữ bill trên năm lot, tách thời điểm quote
+  và receipt. AG569 phân biệt sửa bằng lượng đã khớp với lệnh đã
+  terminal. AG570 kiểm quyền hủy của owner và thuật toán trong cả
+  hai chế độ feedback.
+* AG570 lượt đầu exit 143, thiếu JUnit rebuilt. Giữ nguyên log và
+  chỉ tính lần chạy lại đầy đủ hai vai trò. Tổng phân biệt theo ID
+  JUnit đạt 2.851 AG và 252 Codex mỗi bản. Kiểm SHA 547 tệp AG.

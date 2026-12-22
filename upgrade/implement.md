@@ -97187,3 +97187,13 @@ Rà tại 73f0906, AG 04e38c7, phối hợp b519fce. OMA và Q121
 đạt 24/24 mỗi vai trò 24d798a, gồm 16 cold restore và 8 guard
 trước native. Một worker, giới hạn 128 MiB. Giữ 13 tệp, dọn
 scratch riêng tăng 45.056 byte và 11 inode. Không đổi engine.
+
+#### AG566–570 và AG566-B · Trailing, partial và sửa hủy
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag566-570-installed).
+Nền 2e969ca, AG 04e38c7, phối hợp b519fce. Q121 và OMA
+đạt 183 AG cùng 120 Codex trên từng bản cài 24d798a.
+Đã loại lượt AG570 bị ngắt. Hai đợt nối tiếp, mỗi đợt một
+worker, 128 MiB, giữ 5 GiB và 100.000 inode. Giữ 113 tệp cùng
+hai consumer, dọn scratch riêng tăng 7.233.536 byte và 226 inode.
+Tiếp tục AG567-B và AG571–575. Chưa chạy CI hoặc phát hành.

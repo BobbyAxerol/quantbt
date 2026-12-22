@@ -4348,5 +4348,53 @@
     "witness": "565.json",
     "witness_sha256": "9fefbb6bdf4e210bee382365b8946aa2fe28a6e3ac0112fc70c83fae3b5fff23",
     "sha256": "093d6d0a7b2452614a1ff8dd5204780e547bf7c79ff506e356440f5deea0b6c9"
+  },
+  {
+    "id": "AG566",
+    "file": "test_ag_r566_trailing_reversal_old_peak_isolation.py",
+    "source_sha256": "7060229ab9641ca73f7a5d62251912a7be3547ac0bd393f85fb16b16d6e0f688",
+    "witness": "566.json",
+    "witness_sha256": "96ca824c8ead9545eb9fa93a84cfcb722ef344e34c9bdfd7eba6858dc6dedbb3",
+    "sha256": "84bb03a563a816952edbce3ed51d4f3d8a64aa2fb9423abe1402cf765d45efff"
+  },
+  {
+    "id": "AG566-B",
+    "file": "test_ag_r566b_trailing_sign_active_and_entry_controls.py",
+    "source_sha256": "c1175893cee956ee2b89efcdc61307c0837d325e323dbe0dfc11af12b5277580",
+    "witness": "566b.json",
+    "witness_sha256": "da893e605607a0902d347c76e551282effad747a93299b259fd45e5cffaf63dc",
+    "sha256": "a69301772fc309e72d7d77be41d94de7ef22eea4c6e018542d6915565773bbd1"
+  },
+  {
+    "id": "AG567",
+    "file": "test_ag_r567_gap_risk_trailing_clip1_shifted_q2.py",
+    "source_sha256": "727ee0328a0cc14a5e960abe82a71f8b87eee1d28a5010c28ee07b12d7dc89b6",
+    "witness": "567.json",
+    "witness_sha256": "04a36f529ac7d9bef87d349ebe1f6686a2102bb5b035c083fc906697a259fe1f",
+    "sha256": "24afd366fc0354126125e283962702fff9621bc8367578b6d47ad4eaa180fe63"
+  },
+  {
+    "id": "AG568",
+    "file": "test_ag_r568_halt_trailing_shifted_quote_funding.py",
+    "source_sha256": "1673cbd82864ec7d32ca19e5b4d11e89ff830a71ffdacce1c6aa10c2dbcd5c3d",
+    "witness": "568.json",
+    "witness_sha256": "1c368494af34f4656d5bc3b2a9c3cb3629c186cb95d968e7d75a72bc02c8b2c4",
+    "sha256": "3efd11273647d100229492baebb35f02db0813fdfad0906b4b06f3121a8a1fd5"
+  },
+  {
+    "id": "AG569",
+    "file": "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py",
+    "source_sha256": "6e8b37d3521b767b0c658c2738dec88d4466acad8e1ef339f51f1c17bc60233f",
+    "witness": "569.json",
+    "witness_sha256": "2dec7fb0f9a65517dbe72eb3b18057c80bef2f7355516d2f732288e59f400cce",
+    "sha256": "7f45f318419df84838eb1a8a518d83b24ceee83c2bb88f78fc4e42a4db03ed06"
+  },
+  {
+    "id": "AG570",
+    "file": "test_ag_r570_chase_cancel_authority_reused_id_feed.py",
+    "source_sha256": "80823dc03469d2dc20968df0f3025f2886e050cb0cdd1bb46d0f10ec6b0b08af",
+    "witness": "570.json",
+    "witness_sha256": "4c89a864946cfe7f002fbbce7ca920cf4e215059fe0a789d02b40ae632dc3a93",
+    "sha256": "75d9ae4c0e2f8c0392af219c6f457a4532e1f3a21a63ebfa43b920eb4fd4d533"
   }
 ]
