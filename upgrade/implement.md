@@ -97197,3 +97197,14 @@ Nền 2e969ca, AG 04e38c7, phối hợp b519fce. Q121 và OMA
 worker, 128 MiB, giữ 5 GiB và 100.000 inode. Giữ 113 tệp cùng
 hai consumer, dọn scratch riêng tăng 7.233.536 byte và 226 inode.
 Tiếp tục AG567-B và AG571–575. Chưa chạy CI hoặc phát hành.
+
+#### AG567-B và AG571–575 · Hạn GTD, sửa lượng và depth
+
+[Guide, giới hạn và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag567b-575-installed).
+Nền 98914ad, AG 04e38c7, phối hợp b519fce. Q121 và OMA chốt
+154 ID AG và 48 ID Codex trên mỗi bản cài 24d798a. AG571 chỉ
+xác nhận handler. AG574 chưa xác nhận đảo receipt. Đã gửi yêu
+cầu bổ sung riêng. Hai lượt tuần tự, mỗi lượt 128 MiB, một
+worker, giữ 5 GiB và 100.000 inode. Giữ 112 tệp cùng hai
+consumer. Dọn scratch tăng 90.112 byte và 22 inode. Kế tiếp
+AG576–585 trên cùng artifact. CI và phát hành vẫn tạm dừng.

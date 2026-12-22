@@ -4396,5 +4396,53 @@
     "witness": "570.json",
     "witness_sha256": "4c89a864946cfe7f002fbbce7ca920cf4e215059fe0a789d02b40ae632dc3a93",
     "sha256": "75d9ae4c0e2f8c0392af219c6f457a4532e1f3a21a63ebfa43b920eb4fd4d533"
+  },
+  {
+    "id": "AG567-B",
+    "file": "test_ag_r567b_gap_trailing_deadline_expiry.py",
+    "source_sha256": "f3f97b90a96ca9eeda930ee3decb9e6642ec8c370bc15917a47b657dd0fcfe15",
+    "witness": "567b.json",
+    "witness_sha256": "1dbeba2f2fd5f64368ab6ef20ab795db3ca94d234e4f92a5b299370475ee7a8b",
+    "sha256": "447c1aba3d14e322968335f1b54c5a2c8388236bcf8f10e74188676d7a15f126"
+  },
+  {
+    "id": "AG571",
+    "file": "test_ag_r571_event_qty_amend_invalid_then_waiver.py",
+    "source_sha256": "60ae3c00fed0fe08d1d29ed30535e3a9f35b67b1ae9979922e574e0099e3bfb6",
+    "witness": "571.json",
+    "witness_sha256": "f6e38da9d144af8360568324184bd81e077b76b9510bf27b00063670701126e2",
+    "sha256": "3c97253a6b156b6fb4e38730e29cc76a1ad129127f3637b8cabef31c160688ca"
+  },
+  {
+    "id": "AG572",
+    "file": "test_ag_r572_reduce_only_3level_mid_shift_sweep.py",
+    "source_sha256": "96bd8c4c4ae6cad254f2c13bedae37defbced22377f1580e7a7d6ea4244255d1",
+    "witness": "572.json",
+    "witness_sha256": "1f0dbf66f23f6038e274eb8665d0afa1f0f334b4bdf2752f2258153b275dc0f5",
+    "sha256": "403bfec1dd50713ffa1a7cb679d0d1f9413ff5aa046e112f713ee27e685174a7"
+  },
+  {
+    "id": "AG573",
+    "file": "test_ag_r573_same_tick_reserve_competition_swap.py",
+    "source_sha256": "58af444300f426d59f90dfffc5c276c8fe1c9c8d3f60d1c64be2dddc519273f3",
+    "witness": "573.json",
+    "witness_sha256": "e59fc6dfd0cd950a9209069bab857663472c474020759bd8fd6cb32dc3c84108",
+    "sha256": "1bf53058b022474ae17b22b4433368c20da01aa17f3af9096ee38381ded4c700"
+  },
+  {
+    "id": "AG574",
+    "file": "test_ag_r574_late_print_reserve_frontier_shift.py",
+    "source_sha256": "4944f41a3199b1430d8ab3c267a24b0b73622d4f179943077f68f041b92570fa",
+    "witness": "574.json",
+    "witness_sha256": "61dcb29e4e6078c33dc373e409e751fa0b0258d8062519fae08287318fe1c29d",
+    "sha256": "5e965760a5cbd430e29a59947a4f719b46bda2959b09ba89f843a50eb729b8af"
+  },
+  {
+    "id": "AG575",
+    "file": "test_ag_r575_definition_fee_collision_epoch3.py",
+    "source_sha256": "c6ebc9d92911ea07306326e50140e8138017be8d087c38258af620d62228700b",
+    "witness": "575.json",
+    "witness_sha256": "2c490cc1c85cd2b667d980d217f6efa7edd2e74a6c404967369981c1e155df8e",
+    "sha256": "c6dd4f09e26a75f0e8e7658ccb8151b86ce5bf2cdde707d08856a5d1801b2047"
   }
 ]

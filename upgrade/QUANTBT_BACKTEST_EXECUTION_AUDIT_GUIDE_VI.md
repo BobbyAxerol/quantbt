@@ -11665,3 +11665,37 @@ mỗi bộ kết quả. Không tính phép sửa trường thành ca backtest.
 * AG570 lượt đầu exit 143, thiếu JUnit rebuilt. Giữ nguyên log và
   chỉ tính lần chạy lại đầy đủ hai vai trò. Tổng phân biệt theo ID
   JUnit đạt 2.851 AG và 252 Codex mỗi bản. Kiểm SHA 547 tệp AG.
+
+<a id="ag567b-575-installed"></a>
+#### AG567-B và AG571–575 · Hạn của stop và quyền sử dụng tồn kho
+
+[Biên nhận](ag_cases/verification-567b-575.json) và
+[mô hình độc lập](ag_cases/reconcile_567b_575.py) nối
+[đợt trước](#ag566-570-installed). Hai vai trò 24d798a đều đạt
+154 ID AG (142 mới, 12 hồi quy) và 48 ID Codex. Đối chiếu
+112 dòng chính, 108 bộ tham số thực sau khi bỏ nhãn thừa. Bắt
+2.756 biến đổi từng trường kết quả. AG567-B có hai ID hồi quy
+đích danh. Đã kiểm lại manifest của B ở 538, 543, 544, 566 và 567.
+
+* AG567-B. [Điều kiện trong Rust](../rust/crates/quantbt-engine/src/orders/algorithms_v1/protection.rs)
+  dừng từ deadline. Sau một lot tại t9, quote khả dụng t12 khớp
+  thêm bốn lot, NAV 20.071 ngay cả khi nhận t14. Tại t13 hoặc
+  t14, phần còn lại hết hạn GTD_EXPIRED, NAV 20.015. Có 16 ca
+  qua restore tại t7, t9, t11 hoặc t13. Giữ lần AG direct-v1
+  sai kỳ vọng, 14/26. Tại Codex, thiếu thư mục JUnit trong bước
+  chuẩn bị đầu, đã giữ log và chỉ tính lần chạy đủ hai bản.
+* AG571 H1a ghi qty_bad nhưng gửi cố định 0,05. Tám ID chỉ
+  kiểm bốn chuỗi. [48 chuỗi Codex](../tests/q12116/test_amend_minimum_sequence.py)
+  truyền đủ sáu mức đầu, hai mức tiếp theo rồi 1,1 để kiểm
+  phục hồi. Kiểm mã reject 4, giá, trigger và lượng sau cả
+  ba lệnh với ID gốc hoặc alias, có và không miễn minimum.
+  Đây là phép kiểm handler trên lệnh chờ. FIFO sau partial,
+  phí tối thiểu và revision phải kiểm riêng trên route có fill.
+* AG572 giữ bảy lot trên ba mức, FOK reduce thiếu vị thế giữ
+  depth cho probe. AG573 đối chiếu giá, tồn và phí khi tách
+  print. AG574 H1a dời thời điểm khả dụng của print, độ trễ
+  báo cáo cố định. Chưa chứng minh đảo receipt hai fill quanh
+  amend. AG575 chặn depth cũ khi đổi lưới thực, giữ đối chứng
+  alias. Đã giao AG571-B và AG574-B qua CHANNEL.
+* Tổng theo JUnit mỗi bản là 3.005 ID AG và 300 ID Codex.
+  Các ID có thể trùng hành vi. Đối chiếu SHA 553 tệp AG.

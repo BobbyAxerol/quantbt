@@ -1,4 +1,4 @@
-"""Validate the short AG538-B/543-B receipts against their installed artifact pins."""
+"""Validate supplemental AG receipts against their installed artifact pins."""
 
 from hashlib import sha256
 import json
@@ -99,8 +99,20 @@ def check(root: Path, number: int, manifest_hash: str):
         records = json.loads(data)
         require(len(cases) == len(ids) == len(records) == row["count"], "case count")
         require({r["test_id"] for r in records} == ids, "workload IDs")
+        regressions = set()
+        if number == 567:
+            regressions = {
+                f"tests/q12116/{source.name}::test_ag567b_h2_regression_deadline90_fills_all[{side}]"
+                for side in (-1, 1)
+            }
+            require(len(records) == 28 and regressions <= ids, "deadline controls")
         require(
-            all(r["round"] == label and r["kind"] == "new" for r in records), "labels"
+            all(
+                r["round"] == label
+                and r["kind"] == ("regression" if r["test_id"] in regressions else "new")
+                for r in records
+            ),
+            "labels",
         )
         results[role] = data, trace["counts"]
     require(results["direct"] == results["rebuilt"], "role divergence")
