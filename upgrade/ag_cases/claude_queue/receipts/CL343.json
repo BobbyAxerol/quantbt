@@ -1,0 +1,30 @@
+{
+  "attempt": "CL343-01",
+  "profile": "Offline synthetic. V1 linked history pagination invariance",
+  "receipt": ".maturin/claude-review-01/receipts/CL343-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2dd44392f3e37f1afb7ea92cce2a26703d37cba2aea2c7f69dcebae1a819eb37",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_only_the_page_split_of_the_later_segment_changes": 64
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 56
+  },
+  "sha256": {
+    "test_copy.py": "13a96c0048bd5e1d8778ec5a3d1bcffd6e16a7dcd567154f1207077713b6bd84",
+    "plan_copy.md": "c17093df57a290497108c90d38a6139b6d9a0f2a1ef89f725a9d9ed0836467d2",
+    "direct.xml": "6db9c4d0586633a52e259a29715c3b7d6f89e50c5332fbb79eb4aa88e0c2f741",
+    "rebuilt.xml": "61ac48118d70a3c21487b7d9d5333a46beced66eabb47b7db99342afcb52c563",
+    "direct.trace.jsonl": "23ffaf81b47b9b6dd9424b9cee5fbe30f9c1c9a8bcfb02543287733f04fede8a",
+    "rebuilt.trace.jsonl": "23ffaf81b47b9b6dd9424b9cee5fbe30f9c1c9a8bcfb02543287733f04fede8a",
+    "report.md": "aa62c947cbf5e189cdb3e020f08f8b32c826f943b6b922f649ac057fff2f1878",
+    "cleanup.json": "ce3376228a93b50fc301b0e8fa830d999a7a91420a8b9d8e15ed5a995b48cac1"
+  }
+}
