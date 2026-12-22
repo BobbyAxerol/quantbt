@@ -97631,3 +97631,29 @@ Hai lượt tái lập tách khỏi queue. Thu hồi 65.536 byte và 16 inode,
 giữ 59 tệp kiểm chứng. Đã báo READY lúc 15:09:39 UTC ngày 22/12/2026.
 
 Claude ghi START lúc 15:10:48 UTC, ưu tiên CL140 trên probe. Chia bốn nhóm, mỗi ID một người.
+
+<a id="cl180-cl219"></a>
+### CL180–219 · Kiểm chéo bảo vệ, nguồn vốn và báo cáo
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL180_CL219_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl180-cl219).
+Theo yêu cầu Bobby ngày 22/12/2026, Claude ACK lúc 15:38:06 UTC và
+START lúc 15:39:03 UTC. Nền W 5af6426. Q121 95d4679, RI 3000958,
+OMA 26aaa56. Chỉ nối plan, guide và phiếu mới, không sửa các nhánh
+nguồn. Giữ pin b0da76d4 và ELF 078bb6e2. Q121/OMA kiểm STP và khả
+năng bảo vệ CL180–189, quyền đóng CL190–199 và IM CL200–209.
+Sau khi chốt posting và cutoff, RI/APF cùng Q121 đối soát CL210–219.
+Claude giao từng ID, Codex kiểm độc lập. Giữ kiểm hai bản cài, oracle
+và trace từng ca, cleanup rồi mới ký. Giữ quy tắc CL140–179 về slot
+và mức tăng 1 GiB mỗi lượt với dự phòng 5 GiB và 100.000 inode.
+Tiếp tục tạm dừng CI và phát hành.
+
+**Tiếp nhận CL140–179** · [Biên nhận](ag_cases/verification-claude-cl180-intake.json).
+Đã kiểm 40 manifest lượt chốt, từng JUnit và trace hai bản. Mỗi vai trò
+2.241 đạt, 2 bỏ qua ở CL170 khi không có dòng phí. Claude ghi 35 READY,
+4 PARTIAL và một FINDING. Codex chạy lại CL154 và CL167 trên cả hai bản,
+tái lập F8 và sự thay đổi admission tại biên ký quỹ. Chưa sửa runtime.
+Q121/OMA tiếp tục kiểm F7, F8, IM và route thiếu ở CL165. RI/APF giữ
+CL170 về liên kết archive, CL179 về episode sau restore. OMA kiểm biên
+FX CL175. Đã dọn hai scratch độc lập, tăng 65.536 byte trống và 16 inode,
+giữ 61 tệp. Không cấp PASS toàn gói từ các ca mô tả hiện trạng.

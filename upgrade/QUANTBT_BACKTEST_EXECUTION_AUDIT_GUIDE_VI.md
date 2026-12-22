@@ -12567,3 +12567,34 @@ CL128 đạt 98/98 nhưng hai ca mô tả cả hai feedback đều chấp nhận
 bracket bán 10 tại 91 sau khi toàn bộ 10 lot gốc đã được bán và mua lại.
 Giữ F7 mở. Cần đối chứng khi đóng một phần, qua zero và đổi owner,
 xác định quyền theo từng profile trước khi đổi runtime.
+
+<a id="cl180-cl219"></a>
+### CL180–219 · Khả năng bảo vệ và độ chính xác ký quỹ
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL180_CL219_VI.md) và
+[unified plan](implement.md#cl180-cl219). Phân biệt việc nhận cấu hình,
+khớp entry, quyền đóng, STP và xử lý từng phần. Với ngưỡng IM phải nêu
+đơn vị ví trong request, số tiền chính xác, quy tắc dung sai và phép tính
+thực tế. Giữ riêng oracle kinh tế và phép kiểm tái lập hành vi cũ.
+
+**Kiểm độc lập CL154 và CL167** · [Biên nhận](ag_cases/verification-claude-cl180-intake.json).
+Trên hai bản cài đã ghim, 86 ca CL154 và 88 ca CL167 trùng ID và trace
+với Claude. Các phép kiểm này tái lập hành vi. Chưa ký đúng nghiệp vụ.
+
+- F8. Trong 30 ca nhắm vào STP, 18 ca dùng SyntheticDepthStpBundleV1
+  và reduce-only mở được 5 lot rồi bị từ chối thoát với
+  STP_POLICY_REQUIRES_ORDINARY_LOTS. Gồm hai phía, ba chế độ STP,
+  trailing, bracket và đóng hẹn giờ. Còn 5 lot, cash 19.995, lỗ chưa
+  chốt 35. Mười hai đối chứng đóng hết, cash 19.955. Lệnh đóng thường
+  chỉ dùng làm đối chứng. Không bỏ reduce-only để lách điều kiện.
+  Q121/OMA kiểm ngoại lệ package_position_close trong stp.rs trước
+  khi chốt xử lý tổ hợp bảo vệ thiếu capability.
+- CL167. Request và trace dùng đơn vị ví 10⁻⁸. Bỏ qua mô tả cũ 10⁻⁹
+  trong docstring. Với từng scale K, dùng phân số tính IM bằng
+  10 × K × mark / 5 và NAV sau khớp bằng cash + 10 × K × (mark − 100).
+  Vừa đủ vốn thì 22/22 lệnh mở được nhận. Thiếu hai đơn vị thì cả 22
+  bị từ chối. Thiếu một đơn vị thì 11 được nhận và 11 bị từ chối.
+  Tách chính sách dung sai và độ ổn định số khi kiểm CL200–209.
+- CL175. Tỷ giá có event sau C5 nằm ngoài khoảng lấy dữ liệu của
+  _lower_points trong planning/point_risk.py. Dòng trước đã bị cắt hạn.
+  Không dùng tỷ giá ngoài phạm vi để điền NAV cuối. Giữ kiểm tại biên C5.
