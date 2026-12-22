@@ -11952,3 +11952,35 @@ tách riêng khỏi registry hồi quy trước sửa.
   net PnL và win rate với điều kiện lãi dương. Bốn ca còn lại kiểm
   ở lớp báo cáo và đối chứng. Giữ log lần kiểm đường dẫn dừng trước
   pytest. Chờ chạy v2 trên hai bản cài sau sửa trước khi đóng WR01.
+
+<a id="wr01-03-installed"></a>
+#### WR01–03 · Đối chiếu hai bản cài tại 60fb0d8
+
+[Biên nhận từng vai trò và từng lần đỏ](ag_cases/verification-wr01-03-installed.json).
+Nguồn 60fb0d8 chứa runtime 40cfa91. Wheel trực tiếp và wheel từ
+sdist cùng SHA-256 3945582f7c75…, 899 tệp đối chiếu mỗi bản,
+ELF 96d246d84d…. Mỗi vai trò đạt 875 hồi quy và 24 ca public V4.
+Bộ AG bổ sung giữ riêng từng version, đối chiếu ID JUnit, hash
+fixture, origin và tập lỗi với hai bản cài a535935.
+
+| Gói AG | Trước sửa | Ứng viên | Quyết định |
+| --- | --- | --- | --- |
+| [WR01 v2](ag_cases/wr01_646.py) | 20/32 | 32/32 | Đạt phạm vi chia lệnh vào, thay thế trạng thái chờ installed phía trên. |
+| [WR02 v2](ag_cases/wr02_647_v2.py) | 9/12 | 10/12 | Rebate đạt. Một lỗi fixture truyền observation_cutoff_ns thay cho observed_at_ns. Một lỗi kinh tế cần WR02-B. |
+| [WR03 v1](ag_cases/wr03_648_v1.py) | 15/30 | 28/30 | Giữ hai sai khác V4 và yêu cầu WR03-B xác định chính sách lượng tử. |
+
+**WR02-B, Q121 accounting.** Mua một lot giá 100 và chín lot
+giá 101, bán mười lot giá 101. Tổng phí 1, gross bằng
+1010 − 100 − 909 = 1. Kết quả hòa bị xếp lỗ. Dùng giá vốn
+binary64 100,9 trong (101 − 100,9) × 10 − 1 tái hiện đúng sai
+số −5,684341886080802e−14. Kiểm ở producer realized trước khi sửa,
+đối chiếu lệnh gộp, đổi thứ tự, hai chiều, partial và giá kế cận.
+Không dùng epsilon để che sai lệch. Giữ v2 khi AG cập nhật fixture.
+
+**WR03-B, Q121 reporting.** Đảo chiều 3:1 long sang short và 1:7
+short sang long. Từ phí thực ghi, Fraction kiểm lại được cả hai
+kết quả. AG giữ phân số cho tới khi xuất mỗi trường, còn engine
+làm tròn phí chia cho từng chân rồi tính tổng phí và net từ các
+trường binary64 đã ghi. Hai ca vẫn thắng 2/2, khác một bước
+biểu diễn. Yêu cầu đối chứng quanh hòa vốn và đóng/mở riêng,
+giữ phép so sánh gốc tới khi chốt quy tắc làm tròn.

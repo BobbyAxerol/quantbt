@@ -1,0 +1,216 @@
+{
+  "baseline": "a535935",
+  "build_source": "60fb0d84528cae4ac89e1c63f370b7306540bd79",
+  "core": "40cfa91",
+  "evidence": {
+    "codex-winrate-installed": {
+      "cleanup": {
+        "after": [
+          526448971776,
+          80843424
+        ],
+        "allocated_upper_bound": 162332672,
+        "before": [
+          526392541184,
+          80838752
+        ],
+        "free_bytes_delta": 56430592,
+        "free_inodes_delta": 4672,
+        "manifest": "c0be86c5732784d7b845cdecd37096686f8de4c697cf1554122b36dc66b43a74",
+        "removed": [
+          ".maturin/codex-winrate-installed/scratch/producer",
+          ".maturin/codex-winrate-installed/scratch/rebuild",
+          ".maturin/codex-winrate-installed/scratch/build-deps",
+          ".maturin/codex-winrate-installed/scratch/numba",
+          ".maturin/codex-winrate-installed/scratch/tmp",
+          ".maturin/codex-winrate-installed/scratch/matplotlib",
+          ".maturin/codex-winrate-installed/scratch/hypothesis"
+        ],
+        "retained": 1893,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "3c3be13215d96bcb7c47f37900109bcf44c75b142d2e282fdb39aa9af0824b89",
+      "review": "417910bf2739003490e191724f41d22af19dd59901772ec57606a2608570de5e"
+    },
+    "codex-wr02-intake": {
+      "cleanup": {
+        "after": [
+          526424276992,
+          80843391
+        ],
+        "allocated_upper_bound": 679936,
+        "before": [
+          526424219648,
+          80843377
+        ],
+        "free_bytes_delta": 57344,
+        "free_inodes_delta": 14,
+        "manifest": "105fd19a9b922fa4c87693d1e1bedc46ece27ea69027926d64c1831f93ecc0d8",
+        "removed": [
+          ".maturin/codex-wr02-intake/scratch"
+        ],
+        "retained": 45,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "1b57f8bc57e9068870514c8b5d0d443b173359042b2b50f38cd372266c633163",
+      "review": "a9450b390d1daeccff34de31b37b607bb4057d9075729f3f1570c75f23fe7b91"
+    }
+  },
+  "regression": {
+    "core": "07d2a0bba3aee2ea76f77de2549c2a8b0d8765e09aa03f36e3288bf1b903aa19",
+    "diff": "259211d9f34251e1407f3529e3f270b30041f230ba7e2b5c19d71ee7043b29c4",
+    "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+    "pre_cleanup": {
+      "after": [
+        526831128576,
+        80846211
+      ],
+      "allocated_upper_bound": 135168,
+      "before": [
+        526831095808,
+        80846203
+      ],
+      "free_bytes_delta": 32768,
+      "free_inodes_delta": 8,
+      "manifest": "b827340ae935ab8c94c6d027acfbb1a0df350265d714e6d23fbda036770adfe0",
+      "removed": [
+        ".maturin/codex-winrate-601/scratch"
+      ],
+      "retained": 13,
+      "status": "PASS_CLEANUP"
+    },
+    "pre_fix": {
+      "failed": 24,
+      "junit": "025dfdc2b4cfb7671a393dd56851e62a64e3ae384c8a2fc8139edbe48e14e909",
+      "passed": 12,
+      "pre_fix": "24d798a",
+      "role": "direct",
+      "source_recheck": "4210ed669b89ec1f626d9ced54dd452ac553be4407322e3bed86495353ffaa14",
+      "status": "REPRODUCED",
+      "test_sha256": "c046f5a4c7b7429d86a841708a0f55401d9e3923c847a6148af22577f0e85684"
+    },
+    "public_v4": {
+      "count": 24,
+      "ids": "1e7d4419e6f4293fbdb9b2dd10e8da302c004a713c2507b162c4c36d6ce3be06",
+      "junit": "a4d7dbc70e4e114ef83a439473929486b68c7bb4c6b1e42fffe5a0f9afeee144",
+      "log": "6b56727f00d68eea89c35ea04fc272e2d14c42b5b7e3858a779cacccc4350690"
+    },
+    "roles": {
+      "direct": {
+        "files": 899,
+        "public": {
+          "count": 24,
+          "ids": "1e7d4419e6f4293fbdb9b2dd10e8da302c004a713c2507b162c4c36d6ce3be06",
+          "junit": "6884b6110c6d7fbca8cb67c22037b20422ffbfa1bf6913cc3387d513bc56c1a9",
+          "log": "d17d8a250d863d281f2f75a272dccc13648c7a5a19ef55611e56aa1a1ed1ef28"
+        },
+        "target": {
+          "count": 875,
+          "ids": "c5073324dd13ddb9b3c312079f5aac0866cb75d320766a46a6de3c864c2dbcf2",
+          "junit": "b5488c80a099b8b7bb4d3fd1fc38761b8e3a0a5b6e1a5be2187fa443a82c277c",
+          "log": "e7640344a28c3ba0be0a8b8e6518e44370c4797f0f9ac1915b00d4fc66e07f29"
+        },
+        "wheel": "3945582f7c7527eedd5df65aa38ced452a849421c84a5f80668ba3ff54b3ab03"
+      },
+      "rebuilt": {
+        "files": 899,
+        "public": {
+          "count": 24,
+          "ids": "1e7d4419e6f4293fbdb9b2dd10e8da302c004a713c2507b162c4c36d6ce3be06",
+          "junit": "fbcfde939db8ba1881b0a453b6d3513d0726941d428b1da3d829cbb01b42a584",
+          "log": "31f46ae9e93383ad44ccaae968ff185e11b3f5dac102fe735fb905efde1046da"
+        },
+        "target": {
+          "count": 875,
+          "ids": "c5073324dd13ddb9b3c312079f5aac0866cb75d320766a46a6de3c864c2dbcf2",
+          "junit": "cc31a54e94210014c5441e4ca7c2942e16343f71de95e2ede7d383d847502a87",
+          "log": "6400d78a3b349321a544373f49827840ade97179434fc912d707b456055b417c"
+        },
+        "wheel": "3945582f7c7527eedd5df65aa38ced452a849421c84a5f80668ba3ff54b3ab03"
+      }
+    },
+    "sdist": "c30ab54e28bed29fcdbdff1da22b803d1a4e11b98b64e1fe711dc7c0938e7d13",
+    "source": {
+      "count": 875,
+      "ids": "c5073324dd13ddb9b3c312079f5aac0866cb75d320766a46a6de3c864c2dbcf2",
+      "junit": "4210ed669b89ec1f626d9ced54dd452ac553be4407322e3bed86495353ffaa14",
+      "log": "05e2e6caae70cc9a9c6beb2a376f2556973d9d1f2a834ffe47ea077da4670bc5"
+    },
+    "status": "PASS_INSTALLED_SCOPED"
+  },
+  "status": "WR01_PASS_WR02_WR03_REVIEW",
+  "wr01": {
+    "count": 32,
+    "direct": {
+      "after_junit": "94d8c01d79067bb4923325f75bd3ac1baed0a9c81dd34f7e15ef9a49de01a247",
+      "before_junit": "02c82827fb93cb3f3b03df50143fcbcd5687e1046caa9e632537c0b73832f465",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "5635b6dfe6d900fd16062335668dba35f50597aba5b52ff9195924acb1a81d34"
+    },
+    "fail": 0,
+    "failed_ids": [],
+    "pre_fix_fail": 12,
+    "rebuilt": {
+      "after_junit": "dd32c0f26c24244b8ad3c424d68c571443fe68278c1f7c5bc64bce67ffb660d3",
+      "before_junit": "b8c0bd511d0a422f078481d2fd1cca6ad30ecb2f987de0d20b41a183681023a4",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "5635b6dfe6d900fd16062335668dba35f50597aba5b52ff9195924acb1a81d34"
+    },
+    "test": "e8749cb3f15f2cb4238173c86f02bcdddd0d61ca6f4836ce026627d4db450be2",
+    "version": 2
+  },
+  "wr02": {
+    "count": 12,
+    "direct": {
+      "after_junit": "d749d25038c097200062e0f751ed6421a098df7a85659e52d1fdb039ef197fcc",
+      "before_junit": "41b7c3df0cf2a7a9dfa0216f9e805aaaa66fa88082bef7768b7a41dcb345bac0",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "9edd0551d3241ab2f103a3d8c49c0cc93f2a8bb6bef6f823e2a1e7771c4d3fd7"
+    },
+    "expected_net": 0.0,
+    "fail": 2,
+    "failed_ids": [
+      "test_wr02_h1a_fill_replay_partial_and_split_fees[split_ten_tenths_breakeven]",
+      "test_wr02_h1c_shift_last_receipt_action_roster_v2"
+    ],
+    "fee": 1.0,
+    "net": -5.684341886080802e-14,
+    "pending": [
+      "WR02-B average entry drift",
+      "fixture ActionCompletionV1 keyword invalid"
+    ],
+    "pre_fix_fail": 3,
+    "rebuilt": {
+      "after_junit": "06834dea1bbb3c670b82167440488a77545602b8c9d154a4a35158d4e7fd4cc1",
+      "before_junit": "6773e81faedf5fc8be7254c9ecc0b29bf59a65958dd5a0f072e65c71a8493bc0",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "9edd0551d3241ab2f103a3d8c49c0cc93f2a8bb6bef6f823e2a1e7771c4d3fd7"
+    },
+    "test": "f2c3441f7b1700f1c23067470bd7200bb9c47f73682db779c90552f6cddb5912",
+    "version": 2
+  },
+  "wr03": {
+    "count": 30,
+    "direct": {
+      "after_junit": "4ec741259d3a4777a6e0f0e2fe02b7110a5516bec3d6de5b55918af1fa447983",
+      "before_junit": "54c941671f07cfa525d79bdc36bcf2bb3a26939f8beeb739c3e47ead6f617a5e",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "6ccfba466580f31502fd196ef1d8b5f386aec8c58f4e4ddb8f62c59e7c4235c0"
+    },
+    "fail": 2,
+    "failed_ids": [
+      "test_wr03_h1b_v4_rust_reversal_vs_separate[1:7-1-7-short_to_long]",
+      "test_wr03_h1b_v4_rust_reversal_vs_separate[3:1-3-1-long_to_short]"
+    ],
+    "pending": "WR03-B two rounding paths reproduced. No win-rate difference for these two cases.",
+    "pre_fix_fail": 15,
+    "rebuilt": {
+      "after_junit": "6e783b3f378c9c7665e898cd23e2ea350d5ee6e311f6226f9bbd6e776a9bed0b",
+      "before_junit": "cec860d922f42a4b8b87c0b48ce9d25356ae113d1035794d60c60df66419a9de",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "6ccfba466580f31502fd196ef1d8b5f386aec8c58f4e4ddb8f62c59e7c4235c0"
+    },
+    "test": "326b589b69f266b038520f0493067c396eb1c05d503af1a81bab4d9000f353a5",
+    "version": 1
+  }
+}

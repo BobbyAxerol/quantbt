@@ -97309,3 +97309,15 @@ source 40cfa91 đạt 32/32. Q121 kiểm lại cả hai wheel sau sửa
 với cùng fixture, giữ v1 và v2. Một worker, 128 MiB, chừa 5 GiB
 và 100.000 inode. Giữ 23 tệp, dọn scratch tăng 32.768 byte và
 8 inode. Chưa đóng installed, CI và phát hành vẫn tạm dừng.
+
+#### WR01–03 · Bàn giao installed tại 60fb0d8
+
+[Guide và các lỗi còn mở](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-03-installed).
+Nguồn 60fb0d8, AG 04e38c7. Mỗi wheel đạt 899/899 hồi quy và
+WR01 v2 32/32. WR02 v2 10/12 và WR03 v1 28/30. Giữ nguyên
+bằng chứng đỏ. Q121 phụ trách realized, phí và net. AG kiểm
+WR02-B, WR03-B và các gói đã giao. Codex đối chiếu trước khi
+đóng từng mục. Giữ hai môi trường và artifact. Một worker,
+512 MiB build, 128 MiB kiểm bổ sung, chừa 5 GiB và 100.000
+inode. Dọn scratch tăng lần lượt 56.430.592 và 57.344 byte,
+4.672 và 14 inode. CI và phát hành vẫn tạm dừng.
