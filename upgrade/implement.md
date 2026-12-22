@@ -97160,3 +97160,12 @@ tính AG551 đạt 24/24 sau sửa. OMA yêu cầu đổi capacity AG606.
 RI cần biên nhận từng ID, bộ kiểm mới nhận ra 15 bản chỉ ghi
 trace. Giữ 40 tệp trong 16 MiB, không scratch, delta 0 byte và
 0 inode. Chờ JUnit và so workload trước khi nghiệm thu runtime.
+
+#### AG544-B và AG546–548 · Hai bản cài và quyền giảm khác chủ
+
+[Guide, test và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag544b-548-installed).
+Đối chiếu 04f2996 với phối hợp b519fce, AG 04e38c7 và runtime
+24d798a. Q121 và OMA đạt 204/204 mỗi vai trò. Tổng hợp JUnit
+2.333 ID mỗi vai trò. Hai lượt 128 MiB riêng, một worker,
+giữ 81 tệp. Hai scratch đã dọn, dung lượng trống tăng 90.112
+byte và 22 inode. AG607 kiểm hai chủ có tồn. CI vẫn dừng.

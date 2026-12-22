@@ -11579,3 +11579,22 @@ AG606–610 đã cập nhật bản thảo. AG606 cần cấp fill_capacity
 trước khi mô phỏng thay vì lấy volume làm trần khớp.
 AG610 so giá theo hai chuỗi cùng VWAP, còn thiếu lần thực thi
 tại điểm chạm giữa các fill. Chưa cộng ca engine.
+
+<a id="ag544b-548-installed"></a>
+### AG544-B, AG546–548 · Quyền giảm và số dư qua hai bản cài
+
+[Biên nhận](ag_cases/verification-544b-548.json) tiếp
+[đối soát nguồn](#ag544b-548). Trên 24d798a, mỗi bản cài đạt
+108 ca AG và [96 ca khác chủ](../tests/q12116/test_gap_oco_owner_frontier.py).
+Xác minh SHA wheel, ELF, origin, ID JUnit, từng workload và
+oracle 84 ca chính. Ghi nhận riêng lần đỏ do đặt sai kỳ vọng
+về thời điểm hủy SL và quyền reduce. Python và Rust V4/V5,
+hai hướng, IOC và hai hạn GTD, depth 1 hoặc 2. Khi beta
+không có inventory, lệnh reduce của beta không chiếm lot
+của alpha. Thêm một lệnh hợp lệ của alpha để kiểm phần depth
+còn lại, so phí và vị thế từng bar, NAV cuối. Chỉ kiểm beta
+không có inventory trong ca này. Hai chủ có tồn cần AG607.
+
+Hợp theo tên module và ID có tham số, mỗi vai trò có 2.225
+ID AG và 108 ID Codex gồm 12 ca phí trước đó. Không nhân
+đôi theo artifact hoặc coi các ID là số chiến lược độc lập.
