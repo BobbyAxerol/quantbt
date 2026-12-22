@@ -96960,3 +96960,14 @@ Giữ 20 file ở codex-pool-520 và 107 ở codex-517-525. Mỗi lô
 tăng trống 45.056 byte và 11 inode sau dọn scratch. Tiếp nhận
 [AG526–535](QUANTBT_AG_ROLLING_R526_R535_VI.md) theo từng ID.
 Giữ điều kiện riêng cho parity paper/live. CI và phát hành dừng.
+
+#### AG536–545 · Giao tiếp sau AG535
+
+[Hướng dẫn và phiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-545).
+Tiếp tục theo ủy quyền kiểm định cuốn chiếu. Đã đối chiếu phần giao
+Q121, RI, OMA, NEXT-07 và MAC tại 42d2a81. Chỉ giao test. AG thử
+từng ID trên a535935, Codex kiểm độc lập trên ứng viên. Exit cần
+JUnit hai vai trò, hash nguồn, oracle mới, đối chứng thay đổi một
+trường và cleanup. Một worker AG, 1 GiB mỗi vòng, dự phòng 5 GiB và
+100.000 inode. Chờ bằng chứng theo từng nhánh. Không đổi hợp đồng,
+CI, phát hành hoặc tài nguyên máy.

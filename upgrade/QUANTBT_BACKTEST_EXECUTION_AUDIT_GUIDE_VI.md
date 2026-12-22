@@ -11222,3 +11222,12 @@ Giữ riêng JUnit và nguồn trước sửa. Không cộng lại bốn ID.
 Mỗi file 12/12 trên từng vai trò. Cùng 24 ca [partial TP](#ag519-partial),
 có 48 ca bổ sung ngoài 189 ID của AG. Đây là kiểm định theo hợp đồng
 mô phỏng. Chưa chứng nhận thứ tự nguồn hoặc thanh khoản của sàn thật.
+
+<a id="ag536-545"></a>
+### AG536–545 · Quyền khớp và dòng tiền qua nhiều lần cập nhật
+
+[Phiếu](QUANTBT_AG_ROLLING_R536_R545_VI.md). OMA kiểm lệnh bảo vệ,
+depth và thời điểm khôi phục. Q121 kiểm thanh lý, phí và funding.
+MAC đối soát quyền dùng vốn giữa owner. RI kiểm receipt và FX qua
+import. Chỉ ghi độ phủ cho tổ hợp đã chạy. Kiểm hash sau bàn giao
+và phân biệt thay đổi source đang làm với bản sao đã niêm phong.
