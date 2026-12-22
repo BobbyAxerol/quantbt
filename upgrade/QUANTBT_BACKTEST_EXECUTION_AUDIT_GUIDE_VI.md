@@ -12127,3 +12127,29 @@ bản này làm đối chứng. Q121 xử lý phần dư khi phân bổ giá v�
 khi nhân hệ số hợp đồng và khi cộng dồn. RI kiểm báo cáo theo dấu
 thật, kể cả hai mức phí liền kề. Không dùng dung sai để biến một
 khoản lãi hoặc lỗ thật thành hòa vốn.
+
+<a id="ag621-645-installed"></a>
+#### AG621–645 · Kiểm lại kết quả trên bản cài
+
+[Biên nhận và nguồn theo ID](ag_cases/verification-ag621-645.json).
+Nguồn AG 04e38c7, baseline a535935, kiểm lại trên direct và
+rebuilt của 18d816d, core 94e49ef0 và ELF d2b2adb0. Đạt 439/439
+mỗi vai trò, gồm 399 ca mới và 40 hồi quy. Khớp danh sách ID,
+nguồn helper, origin, workload từng ca và hai JUnit. Không có
+chênh lệch workload so với bản AG trên các trường đã xuất trừ
+định danh test và vai trò. Hai lượt cài không nhân đôi độ phủ.
+
+| ID | Ca mỗi vai trò | Phạm vi đã kiểm |
+| --- | ---: | --- |
+| AG621–625 | 44 | Nợ nhập, receipt vị thế và FX, lịch sử revision |
+| AG626–630 | 112 | Đường nội nến, tick TP, maintenance và trailing qua gap |
+| AG631–635 | 98 | BAR1M, bảo vệ, funding và maintenance qua nhiều market |
+| AG636–640 | 115 | FOK, chase, quyền dùng depth, reconnect và đổi grid |
+| AG641–645 | 70 | Hedge, funding, closeout và risk theo phía |
+
+Số trên gồm kiểm helper và oracle. AG624-B, AG625-B, AG629-B
+kiểm bổ sung trên luồng thực, tách khỏi kết quả này. Q121 giữ
+ledger và cutoff, OMA giữ quy tắc khớp, RI giữ readback. Không
+suy rộng sang dữ liệu venue hoặc tự động kế thừa sang ELF mới.
+Dọn bốn thư mục tạm, giữ 286 tệp bằng chứng, dung lượng trống
+tăng 5.206.016 byte.

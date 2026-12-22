@@ -97386,3 +97386,12 @@ Hai lượt sửa kế tiếp dùng bản sao Rust độc lập dưới .maturin
 tối đa 6 GiB tăng thêm mỗi lượt, dự phòng 5 GiB và 100.000 inode.
 Mỗi lượt cần kiểm giá trị trước/sau từng lần đóng, dấu PnL và kết
 quả hai vai trò, Rust workspace, giữ ca lỗi gốc và xác minh cleanup.
+
+#### AG621–645 · Đối chiếu hai vai trò cài đặt
+
+Theo [AG606–625](QUANTBT_AG_ROLLING_R606_R625_VI.md) và
+[AG626–645](QUANTBT_AG_ROLLING_R626_R645_VI.md).
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag621-645-installed).
+439/439 mỗi vai trò trên d2b2. Một worker mỗi lô trong ngân sách
+1 GiB, chừa 5 GiB và 100.000 inode, đã kiểm hash sau cleanup.
+Ba lượt B chờ chứng cứ riêng cho revision và risk. Chưa ký CI.
