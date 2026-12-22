@@ -97133,3 +97133,12 @@ fixture 546–605. Giữ thứ tự chạy, AG báo trước ở 620.
 Codex kiểm AG544-B và AG546–548 trên 24d798a, bổ sung đối
 chứng khác chủ cho AG548. Dự toán mỗi lượt 128 MiB, dọn
 scratch riêng, giữ nguồn và logs. CI và phát hành dừng.
+
+#### AG544-B và AG546–548 · Nhận nguồn a535935
+
+[Phạm vi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag544b-548).
+Tại 276cbca, AG 04e38c7 và phối hợp b519fce, đối chiếu 108 ID,
+tính độc lập 84 ca, bắt 1.810 sai khác chủ động. Đọc nguồn
+trong 16 MiB, giữ 5 tệp, không scratch, delta 0 byte và 0 inode.
+Chờ hai JUnit và workload ứng viên. Tách quyền reduce khác
+chủ ra khỏi kết quả AG548. Không đổi runtime hoặc cổng CI.

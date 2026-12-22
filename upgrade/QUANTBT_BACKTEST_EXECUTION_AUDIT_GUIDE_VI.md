@@ -11517,3 +11517,23 @@ phí, tiền, nợ và revision. RI chỉ đọc phần đã công bố. Giữ c
 một worker, 1 GiB mỗi vòng, dự phòng 5 GiB và 100.000 inode.
 Mỗi ID cần hash nguồn, hai JUnit, bằng chứng âm, trace quan sát
 và cleanup. Tách guard, ca gần nhất và giới hạn khi thiếu route.
+
+<a id="ag544b-548"></a>
+### AG544-B và AG546–548 · Đối soát độc lập trước khi chạy lại
+
+[Hồ sơ nguồn](ag_cases/intake-544b-548.json) và
+[oracle](ag_cases/reconcile_544b_548.py) trên a535935. Đối chiếu
+hai bản ghi, manifest, SHA nguồn, AST sau đổi đường dẫn import
+và 524 tệp trong kho. 108 ID gồm 102 mới và 6 hồi quy. Tính
+lại 84 ca chính, phát hiện 1.810 thay đổi đơn trường trong kết
+quả. Các thay đổi này kiểm bộ so sánh. Chưa cộng vào tổng
+installed của ứng viên 24d798a.
+
+Q121 kiểm available và reserved ở 11 mốc theo thời điểm nhận
+rebate, bill, correction và IOC. OMA kiểm hai bracket, SL bị
+hủy ngay sau phần TP đầu theo policy đã chọn. Một lot BTC còn
+mở đến bar 3. Bảng chuẩn hóa theo mã không xác nhận thứ tự
+giữa hai mã cùng tick. Đi từng tick của hai đường giả định để
+loại TP trước entry, đối chiếu short đối xứng. AG548 chỉ kiểm
+cạnh tranh cùng chủ. Giữ lần lỗi AG546 v1 và AG548 v1 để kiểm
+lại giả định, bổ sung đối chứng khác chủ. RI đọc theo receipt.
