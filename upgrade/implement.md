@@ -97483,3 +97483,13 @@ AG672-B H1b vẫn mở. Giữ CI và phát hành tạm dừng.
 Q121/OMA nhận 35/35 mỗi bản cài. Bốn lỗi thuộc fixture và đối chứng
 quyền, giữ engine. Claude đã nhận CL02 và CL02-B để kiểm quyền động và
 thứ tự cùng tick ở AG673. Giữ nguyên các điều kiện của phiếu Claude.
+
+#### AG657-B/C và AG672 · Exit dự phòng đóng lệnh theo giá vốn
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag657-protection).
+Q121/OMA chốt theo tập con lệnh tăng đang làm việc trên cùng vị thế.
+Sửa native tại carry/orders/resources và giữ giới hạn tám cam kết.
+Đạt 116 ca gộp cùng 2.708 hồi quy mỗi bản cài, Rust 1.956 cộng
+12 ca có dữ liệu riêng. Đã giữ bản lỗi và thu hồi scratch. AG672-B
+opening_only có CL01 riêng. Claude tiếp tục kiểm quyền động theo CL02.
+Chưa chạy hosted CI hoặc phát hành.

@@ -12361,3 +12361,55 @@ với khoản lỗ 10 và phí 1. Tiền còn phải giữ là 14 gồm lỗ ti�
 10, phí tối đa 2 cho A và 2 cho B. Tiền khả dụng 19.975, tổng ví
 19.989. Ca này không xác nhận quyền động dựa trên receipt mới.
 Thu hồi riêng scratch đối chứng của Codex, tăng 45.056 byte trống.
+
+<a id="ag657-protection"></a>
+### AG657-B/C, AG661-B và AG672 · Dự phòng khi giá vốn có thể đổi
+
+[Biên nhận](ag_cases/verification-ag657-protection.json) ·
+[Hợp đồng](../docs/alpha_portfolio.md) ·
+[Kiểm giá vốn](../tests/q12116/test_protection_pending_basis.py) ·
+[Tập con](../tests/q12116/test_protection_basis_subsets.py) ·
+[Ngưỡng margin](../tests/q12116/test_protection_margin_floor.py).
+
+Q121/OMA, lệnh reduce-only có risk trên vị thế futures mô phỏng.
+Sáu lot có tổng giá vốn 616. Lệnh mua 300 chờ 2 tại 120 nâng giá vốn
+có thể có lên 107. Ở t31, dự phòng của stop 103 cần 428 thay vì
+412. Hai đơn vị phí cho lệnh 300 thuộc về lệnh đó. Dự phòng thiếu
+khiến stop 203 của chủ khác bị từ chối sai ở t35 ngay cả khi vốn
+20.000. Kiểm cả tập rỗng và từng tập con các lệnh tăng đang làm việc
+trên cùng tài khoản, mã và phía vị thế, theo thứ tự completion đã có.
+Lấy mức lớn nhất theo đồng tiền. Không cộng các kịch bản loại trừ
+nhau. Không tự khớp hay bỏ kiểm margin. Giới hạn tám cam kết của
+profile, tối đa bảy lệnh tăng trước lệnh đóng.
+
+| Kiểm | Trước và sau |
+|---|---|
+| AG657-B | 2/18 lỗi H1b ở giá 108 và 120. Sau sửa cả hai được nhận ở t35. Giữ hai lỗi H1c của fixture cũ. STP tại t36 hoặc t42 mới sinh retry 204 ở t41 hoặc t47. Khớp lịch sử sửa 18/18. |
+| Giá vốn và tập con | 12/15 và 6/10 lỗi trên a4da3cbe. Sau sửa 15/15 và 10/10. Giữ lần tính gộp hai biên phí và lỗ sai 4 ca, cùng fixture mở nhầm Long cho Short sai 5 ca. |
+| AG657-C và C2 | C gốc còn ba kỳ vọng 414 cố định trên bản sửa. Tính lại từng phân hoạch số lot đạt 11/11. C2 đạt 12/12 sau khi tách ngưỡng ví với IM. Giữ ba ca đỏ ban đầu ở biên ví. |
+| AG672 | Đúng cùng 8/18 ca sai trên hai nền trước sửa. Lệnh 126 có thể khớp riêng trước lệnh 90. Cả hai vai trò đạt 18/18. Giữ lần đầu dùng sai biên vốn ở bốn ca. |
+| AG661-B | Đạt 14/14 cùng NAV quy đổi. Giữ hai lỗi fixture v1 do amend có độ trễ bằng 0. Kiểm trước và sau lúc ví nhận credit. |
+| MM và IM | 18/18 theo ba giá và sáu mức vốn quanh ngưỡng. |
+
+Nếu lệnh tăng hết hạn, ví cần 627. Khi vẫn chờ ở 120, giữ đủ 653
+cho tiền mặt chưa đảm bảo hai lot dư sau đóng còn đủ ký quỹ. Phí đã
+trả 3, funding 6, phí dự phóng 3, lỗ thực hiện 636, lỗ chưa thực hiện
+14. MM 10 cho mốc 672 và IM 40 cho mốc 702. Với lệnh 126, IM cần
+714. Khi có cả 90 và 126, hai bút toán lỗ làm tròn riêng 415 và 208,
+lỗ chưa chốt 19,2 và IM 80. Làm tròn lên 735,2 thành 736 để quyết
+định theo đơn vị ví. Không làm tròn trước UPL thành 19.
+
+Giữ lần lọc Rust đầu tiên không chọn ca nào và 13 lỗi import do bản
+sao thiếu SDK. Đã bổ sung 899 tệp khớp hash và kiểm lại 18 ca SDK.
+Phạm vi chứng cứ là cơ chế dự phòng và admission theo các đường đã
+khai báo. Không suy ra khớp thực trên sàn, mọi lịch sửa lệnh, mọi
+sản phẩm phái sinh hoặc khả năng thanh toán ở mức giá ngoài profile.
+
+**Exit local**. Cả hai wheel core b0da76d4 với ELF 078bb6e2 đạt
+116/116 ca từ tệp tích hợp và 2.708/2.708 hồi quy qua 22 module.
+13 lỗi import đầu tiên thuộc bản sao thiếu SDK. Lần sau in 1.956
+kết quả đạt nhưng wrapper trả 143 nên giữ riêng. Lần xác nhận qua
+main chờ 328 giây, thoát 0 với 1.956 ca đạt. 12 ca có dữ liệu riêng
+đều đạt khi chạy tách. Đã kiểm 614 tệp Rust và 899 tệp SDK, giữ
+hai bản cài cho Claude, tăng 1.016.381.440 byte và 3.046 inode trống.
+Không cộng số lần tái lập, ca guard và lượt cài thành số lỗi khác nhau.

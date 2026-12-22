@@ -7,6 +7,7 @@ use crate::{
 };
 
 mod linear;
+mod pending_basis;
 
 #[derive(Clone, Copy)]
 enum ReservationProjectionV1<'a> {
@@ -45,12 +46,20 @@ impl CarrySessionV1 {
         prefix: &[FinancialOperationV1],
         volume: Option<&CommittedFeeVolumeV1>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_at_prefix(
-            order,
-            (event.economic_at, event.available_at),
-            prefix,
-            ReservationProjectionV1::Ordinary(volume),
-        )
+        let clocks = (event.economic_at, event.available_at);
+        let project = |path: &[FinancialOperationV1]| {
+            self.order_required_resources_at_prefix(
+                order,
+                clocks,
+                path,
+                ReservationProjectionV1::Ordinary(volume),
+            )
+        };
+        let mut required = project(prefix)?;
+        if order.place.reduce_only && self.mode == FinancialAdmissionV1::ModelProposal {
+            self.cover_pending_basis(order, clocks, prefix, &mut required, project)?;
+        }
+        Ok(required)
     }
 
     pub(super) fn order_required_resources_after_group(

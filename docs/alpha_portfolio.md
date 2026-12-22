@@ -322,6 +322,19 @@ strategy used only information available at its decision.
   have the same sign and sum to the physical opening position of 10 lots.
   Same-direction entries can share a book. Each bracket can only close
   quantity actually acquired through that parent.
+* On the modeled futures order route with risk enabled, a reduce-only
+  close must also cover a change in the physical average entry. Its cash
+  bound includes subsets of already working additions on the same account,
+  instrument and position side, in the completion order used for risk.
+  The engine takes the largest debit per currency and keeps the split-fee
+  bound separate from settlement rounding. It never posts a hypothetical
+  fill or transfers a peer's reserve. An accepted stop can still be
+  cancelled by self-trade prevention when a quote arrives.
+  For example, six long lots with total entry value 616 and an outstanding
+  buy of two at 120 have a possible average entry of 107. With a lowest
+  sell price of 1 and a minimum fee of 1 per fill, a four-lot stop needs
+  up to 428 in that settlement currency. This example assumes unit contract
+  size and one-lot fills. The reservation grants no extra right to close.
 * By default reserve manual reduce-only rights against the owner's opening share.
   Count the largest requested total across revisions once per order.
   Sum separate orders even if a cancellation is scheduled. A projected
