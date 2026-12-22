@@ -97684,3 +97684,31 @@ khi từ chối và CL219 nguồn lịch sử. Codex tái lập CL194 và CL219.
 Claude xác nhận chia đủ 40 ID của CL220–259 lúc 17:07:20 UTC, nộp
 từng ID. Dùng đính chính PARTIAL cho CL230-01 cho tới lượt thay thế.
 Không tính các ca ghim hành vi thành phê duyệt nghiệp vụ.
+
+<a id="cl260-cl299"></a>
+### CL260–299 · Kiểm định cuốn chiếu và tiếp nhận CL220–259
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL260_CL299_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl260-cl299).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK lúc 17:32:56 UTC,
+START lúc 17:34:44 UTC. W d68a405, Q121 95d4679, RI 3000958,
+OMA 26aaa56. Giữ pin core b0da76d4 và ELF 078bb6e2. Chỉ nối plan,
+guide và bằng chứng, giữ nguyên nguồn các nhánh. Q121/OMA kiểm
+reserve CL260–269, rebate và admission CL270–279, matching CL290–299.
+Q121 cùng RI/APF đối chiếu lịch sử CL280–289 trên posting đã xác nhận.
+Mỗi ID cần oracle độc lập, đối chứng, trace, JUnit hai bản, xác minh
+hash và cleanup. Giữ quy tắc Primus của CL220–259, 1 GiB tăng mỗi
+lượt, chừa tổng 5 GiB và 100.000 inode. Claude nộp từng phần và báo
+khi còn mười ID. Codex xác minh độc lập. CI và phát hành tạm dừng.
+
+**Tiếp nhận cuốn chiếu CL220–259 lúc 17:36 UTC** ·
+[Biên nhận](ag_cases/verification-claude-cl260-intake.json).
+Kiểm manifest, JUnit và trace của 36 ID đã nộp. Mỗi vai trò đạt 2.424
+ca. 29 READY, 5 PARTIAL (222, 223, 250, 253, 257), 2 FINDING (233, 245).
+CL230-02 thay CL230-01. Chỉ tính CL233-05 vào bảng chính. Tại mốc này
+còn CL229, CL239, CL258, CL259 cần biên nhận riêng. Q121/OMA giữ
+F11 về lệnh thoát bị hủy và F10 về thẩm quyền dự phóng rebate. Q121/RI
+giữ ràng buộc nguồn sau khi CL251 tái lập sai win rate do ghép nhầm.
+132 ca kiểm lại trên từng bản cài. Thu hồi ba scratch, tăng 98.304
+byte trống và 24 inode, giữ 83 tệp. Chưa đổi runtime hay ký nghiệm thu
+toàn bộ. Giữ các nợ trước cho tới khi có bằng chứng đóng từng mục.

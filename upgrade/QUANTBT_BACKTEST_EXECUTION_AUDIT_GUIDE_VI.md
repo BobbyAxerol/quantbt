@@ -12625,3 +12625,41 @@ Hai bản cài trùng trace từng byte với Claude, lần lượt 35 và 96 ca
   không đổi. Chưa thấy đổi số lượt thắng. Q121/RI kiểm nguồn lịch sử
   và các trường hợp sát hòa vốn tại CL251–254. Khi đọc kết quả, chỉ
   nối các đoạn đã xác minh cùng lịch sử gốc.
+
+<a id="cl260-cl299"></a>
+### CL260–299 · Lệnh cạnh tranh vốn và xác minh nguồn kết quả
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL260_CL299_VI.md) và
+[unified plan](implement.md#cl260-cl299). So từng lệnh đang giữ tiền
+với lệnh bị hủy trong bước khớp. Phân biệt rebate đã ghi sổ và khoản
+dự kiến nếu lệnh khớp. Tách profile spot khỏi phái sinh. Giữ định danh
+từng đoạn trước khi nối lịch sử, đối chiếu phí theo cent và số episode
+thắng, thua, hòa. Phân biệt trigger và fill khi TP thiếu thanh khoản.
+
+**Kiểm độc lập CL233, CL245 và CL251** · [Biên nhận](ag_cases/verification-claude-cl260-intake.json).
+Codex chạy lại 4 ca chẩn đoán CL233-10, 56 ca CL245-05 và 72 ca CL251-02.
+Trên từng bản cài, kết quả trùng ID và trace với Claude. Đây là kiểm
+tái lập, không cộng vào số ca của bảng chính.
+
+- F11. Long 5 tại 100, ba lệnh thường −5, +3, −3 đến cùng t10.
+  Lệnh 500 đã nhận rồi bị hủy với RESERVATION_BOUND_EXCEEDED. Hai
+  lệnh sau khớp. Không có mandate thì còn 5 lot. Với trailing trong
+  ca gốc, lệnh khác đóng hết ở t12. Hạ cận trên từ 101 xuống 100
+  trong đối chứng thì lệnh 500 khớp tại t10. Kiểm riêng cận giữ tiền
+  của lệnh thứ ba và lệnh nào bị hủy. Quy tắc cover_pending_basis
+  hiện gắn với reduce-only trong orders/resources.rs.
+- F10. Với scale 1, mức IM dự kiến 300 và tiền sau phí 299, lệnh
+  post-only thứ ba được nhận khi hai rebate 0,50 còn chờ. Thiếu thêm
+  một đơn vị 10⁻⁸ thì bị từ chối. Tổng tiền khả dụng và dự phòng cuối
+  khớp phép tính riêng từ phí taker và rebate đã thực khớp ở 56 ca.
+  Chưa xác nhận từng khoản dự phòng tại từng clock. Tách quy tắc
+  [budget có phí](../docs/adr/ADR-Q121-008-order-acceptance-and-feedback.md)
+  và [dự phóng phí futures](../docs/upgrades/q121-16-4/U04_CARRY_PRICE_FEE_WITNESS_DESIGN.md).
+  Chưa kết luận hạch toán sai từ chênh lệch chính sách admission.
+- CL251. Trong 60 cặp nối có cùng trạng thái biên, 48 cặp đổi phí và
+  net, 32 cặp đổi số episode thắng/thua/hòa, 20 cặp đổi win rate.
+  12 đối chứng chạy liền khớp bảng độc lập. Ví dụ gốc có gross 200 cent,
+  phí mở 199, đóng 1, net 0. Lịch sử khác phân bổ 1 cent cho vòng trước,
+  phí mở còn 198, đóng 1, net +1. Một episode từ hòa thành thắng.
+  Dùng số đã đính chính theo trace. Không suy ra lỗi công thức win rate
+  khi dùng đúng nguồn. Khi nối phải xác minh định danh lịch sử gốc.
