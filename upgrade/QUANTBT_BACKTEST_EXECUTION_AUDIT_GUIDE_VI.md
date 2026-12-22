@@ -12493,3 +12493,34 @@ bộ phần còn. Khi tăng limit lên 102, FOK dùng một lot ở 102, IOC ch�
 còn một lot ở giá đó. Giảm độ sâu t7 giữ nguyên các fill trước đó.
 Hai ví có 20.000 mỗi ví và phí 1 mỗi lần khớp từng mức. Chốt riêng
 displayed_overlay_clip_v1, chưa suy ra thứ tự xếp hàng thực trên sàn.
+
+<a id="cl60-cl99"></a>
+### CL60–99 · Thiết kế và kiểm chéo theo nhóm độc lập
+
+[Phiếu 40 vòng](QUANTBT_CLAUDE_EXECUTION_CL60_CL99_VI.md) tiếp nối
+[CL40–59](QUANTBT_CLAUDE_EXECUTION_CL40_CL59_VI.md). Áp dụng chỉ dẫn
+song song của Bobby ngay cho phần còn dở. Mỗi ID giữ một launcher,
+một worker và hai vai trò nối tiếp. Thay giới hạn tổng một job của
+phiếu tiếp quản bằng tối đa một probe và một quick độc lập khi đã đo
+đủ dư RAM, có thư mục riêng và được [Primus](#primus-s4) cấp slot.
+Nếu chưa đủ điều kiện, thiết kế oracle vòng sau và niêm phong vòng
+trước trong lúc chạy một job. Không can thiệp hàng chờ hoặc đổi host.
+
+Chốt từng ID bằng hai bản cài đã ghim, oracle độc lập, ca âm, kiểm
+cutoff, restore khi có, hash và cleanup. Bàn giao ngay từng lần.
+Phân biệt dữ liệu mô phỏng, guard, lỗi fixture, sai lệch runtime và
+các giả định ngoài profile. Q121/OMA giữ matching, reserve và ledger.
+RI/APF kiểm phát hành kết quả theo receipt. Codex xác minh riêng
+trước khi nghiệm thu. Giữ nợ CL11 và mọi ID dở của các gói trước.
+
+**Nhận bàn giao 12:53:47 UTC ngày 22/12/2026** · Claude đã ACK CL40–99.
+[Chín manifest](ag_cases/verification-claude-cl10-20-intake.json) đã được
+kiểm hash, trạng thái cleanup, origin, ELF, exit, JUnit, workload và
+trace của hai vai trò. Tập ID và trace từng lượt khớp. 920/990 ca đạt
+trên mỗi vai trò, bao gồm 28 ca CL16 đã nghiệm thu riêng. CL11-02
+có 22 ca từ chối đóng, 8 ca từ chối mở, một ca nhận khi thiếu tiền
+so với oracle và 39 ca tràn. Trong 39 ca có 30 phép thử thay biên
+giá vẫn tái hiện lỗi. Chưa kết luận đây là 39 lỗi khác nhau.
+CL20-01 có 80 ca kinh tế thiếu hash request. Yêu cầu bổ sung định
+danh input và ghi rõ đường bước giá tổng hợp. Chưa dùng các trace
+này để công bố parity venue hoặc ký nghiệm thu toàn bộ.

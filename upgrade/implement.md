@@ -97548,3 +97548,34 @@ bổ sung trace lỗi và chỉnh oracle CL10, CL12. Chưa đóng các vòng nà
 Q121/OMA đạt 28/28 mỗi vai trò, gồm 16 ca restore. Codex tái lập
 hai bản cài, dựng lại depth và tiền hai ví, kiểm cleanup. Không có
 lỗi còn mở trong ma trận này. CL10–15 tiếp tục đối chiếu riêng.
+
+<a id="cl60-cl99"></a>
+#### Claude CL60–99 · Bốn nhóm kiểm chéo độc lập
+
+Bobby duyệt giao thêm 30–50 vòng và tối ưu song song ngày 22/12/2026.
+Chọn 40 vòng trong [ma trận CL60–99](QUANTBT_CLAUDE_EXECUTION_CL60_CL99_VI.md)
+theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl60-cl99).
+Mục tiêu là phát hiện quyết định sai khi nhiều cơ chế tương tác.
+Mốc W 3068573, Q121 95d4679, RI 3000958, OMA 26aaa56. Không sửa ba
+nhánh nguồn. Giữ core b0da76d4 và ELF 078bb6e2 cho tới khi có bàn giao
+mới. Không cấp PASS cho vòng mới từ kết quả của vòng trước.
+
+- CL60–69 kiểm điểm chạm, V4/V5 và BAR1M trên đường giá đã biết.
+- CL70–79 kiểm algo, depth, FOK, chase và phần tương thích Nautilus.
+- CL80–89 kiểm ngưỡng vốn, margin, funding, lãi và thanh lý.
+- CL90–99 kiểm quyền shared account, portfolio, replay và báo cáo.
+
+Claude giao từng ID ngay sau khi kiểm, báo khi còn năm ID độc lập.
+Cho phép chồng việc chuẩn bị, chạy và bàn giao, tối đa hai ID chạy
+hoặc chờ theo điều kiện trong guide. Mỗi attempt tăng tối đa 1 GiB,
+sau khi dự trù mọi job vẫn phải chừa 5 GiB và 100.000 inode. Codex
+xác minh hai bản cài, chốt từng ID và ghi owner, ảnh hưởng, cách tái
+hiện, điều kiện sửa và retest cho mọi nợ. Claude đã ACK CL40–99
+lúc 12:53:47 UTC. CI, push, phát hành và giao dịch tiếp tục tạm dừng.
+
+[Tiếp nhận chín lượt CL10–17 và CL20](ag_cases/verification-claude-cl10-20-intake.json)
+đối chiếu hai vai trò đạt 920/990 mỗi bên. Đây là trạng thái của các
+lượt được gửi, không cộng lại CL16 hoặc các attempt cũ. CL11 còn
+70 ca đỏ, Q121/OMA cần định vị phép tính tràn và sai lệch ngưỡng IM.
+Claude bổ sung định danh input cho CL20. Codex kiểm độc lập từng phạm
+vi trước khi chốt. CL60–99 đang chờ thi hành.
