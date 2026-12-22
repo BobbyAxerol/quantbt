@@ -48,7 +48,7 @@ class PositionEpisodesV1:
         self.records = []
 
     def fill(self, *, symbol, before, after, quantity, realized, fee, sequence, bar, timestamp, reason,
-             exact_opening_clock=True):
+             exact_opening_clock=True, realized_residual=0.):
         if not 0 <= symbol < len(self.positions) or not math.isfinite(quantity) or quantity == 0 or not math.isfinite(fee):
             raise OutcomeInvalid("actual signed fill/symbol/fee facts required")
         near(before, self.positions[symbol], "per-symbol position continuity", quantity=True)
@@ -68,6 +68,8 @@ class PositionEpisodesV1:
                 raise OutcomeInvalid("missing actual episode opening history")
             if realized:
                 episode.realized.append(realized)
+            if realized_residual:
+                episode.realized.append(realized_residual)
             reversing = after != 0 and (after > 0) != (before > 0)
             if reversing:
                 # Split the recorded fee before rounding either share. Subtracting

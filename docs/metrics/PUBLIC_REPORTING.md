@@ -34,6 +34,15 @@ computing net PnL and apportions reversal fees using both actual quantities.
 The default threshold is zero. An explicit currency tolerance classifies
 both boundaries as breakeven. This cannot recover precision lost upstream.
 
+For linear FillReplay V2, buying one contract at 100 and nine at 101
+then selling ten at 101 earns exactly 1 gross at unit multiplier.
+Total fees of 1 produce a breakeven. The native book carries the remainder
+of the entry notional through marks and partial exits. Recomputing PnL
+from the displayed average of 100.9 can turn this example into a loss.
+Use the recorded realized amounts and keep the original trace when
+reproducing an older result. A report alone cannot repair an earlier
+native posting. Replay the same fills with a compatible native build.
+
 Use `closed_trade.win_rate` for closed episodes, `closed_action.win_rate` for
 completed actions with an authoritative roster and `period.win_rate` for
 positive return periods. The ratios are fractions, so a value of 0.25

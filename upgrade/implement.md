@@ -97352,3 +97352,37 @@ OMA, RI đối chiếu trên cây tích hợp trước khi chốt. Một worker,
 cây, giữ nguồn, JUnit, hash và biên nhận dọn từng lô. Tại AG671
 rà ma trận, bổ sung thiếu sót theo ID và thu nhỏ từng lỗi. Chưa
 kết luận các vòng chưa chạy. Không mở CI hoặc phát hành.
+
+#### WR02-B–WR08 và AG611–615 · Giá vốn, cash và đối chiếu thuật toán
+
+[Guide và số liệu trước sửa](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02b-ag615).
+Từ 219619d, AG 04e38c7 và phối hợp b519fce. OMA giữ khớp,
+Q121 giữ sổ linear và giá vốn, RI giữ cutoff. Nghiệm thu lần
+lượt ledger, báo cáo rồi hai bản cài cùng ELF. Giữ binary64
+và hợp đồng làm tròn từng phần phí V1. Bảo toàn các thất bại
+theo giả thuyết A. Exit cần oracle độc lập khi tách fill, đảo
+chiều, phí đúng biên, archive, đối chứng âm, Rust workspace,
+JUnit và hash của cả hai vai trò. Hai job Rust tối đa, một
+worker cho từng lượt Python. Ngân sách tăng 8 GiB, chừa 5 GiB
+và 100.000 inode. Kiểm danh sách scratch trước dọn. CI và phát
+hành tạm dừng. Chờ kết quả installed cuối, chưa ký nghiệm thu.
+
+Đối chiếu thêm [AG616–620](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag616620--quyền-đóng-và-thanh-lý).
+Đối chứng 60fb0d8 đạt 158 + 144 = 302 ca mỗi vai trò cho AG611–620.
+Tách WR02-C theo cùng root cause WR02-B. WR03-C đạt 22/22 sau
+khi sửa chữ ký fixture. Giữ receipt nền, danh sách ID và lần lỗi
+tại `.maturin/wr02b-native/ag-final/{prior-review,prot-old-review,intake}.json`.
+Trước khi nhận main, giữ bản ghim trước bổ sung cash tại
+`.maturin/wr02b-native/before-cash`. Dựng Python từ 219619d cộng
+hai reader trong `correction/`. Sau khi build2 đối chiếu xong mã
+Python cũ, khớp hai reader vào source theo hash của core-v2 rồi
+kiểm lại JUnit, workspace, cleanup và commit. Giữ nguyên các lượt
+đã đặt. Không nhận kết quả nền thay cho bản mới.
+
+**Kết quả cục bộ d2b2** được ghi ở [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02-bwr08-và-ag611620--kết-quả-trên-d2b2).
+Đã chốt phần giá vốn, cash và đọc sai phân trong ma trận trên.
+Giữ riêng hai đối chứng hòa vốn mới, chưa dùng d2b2 cho phát hành.
+Hai lượt sửa kế tiếp dùng bản sao Rust độc lập dưới .maturin với
+tối đa 6 GiB tăng thêm mỗi lượt, dự phòng 5 GiB và 100.000 inode.
+Mỗi lượt cần kiểm giá trị trước/sau từng lần đóng, dấu PnL và kết
+quả hai vai trò, Rust workspace, giữ ca lỗi gốc và xác minh cleanup.

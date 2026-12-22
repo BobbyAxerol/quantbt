@@ -7,6 +7,22 @@ pub(super) struct FiniteSum {
     correction: f64,
 }
 
+/// Round the running total once and carry the discarded part to the next posting.
+pub(super) fn accumulate(total: &mut f64, residual: &mut f64, amount: f64) {
+    let next = *total + amount;
+    let tail = *residual + addition_error(*total, amount, next);
+    *total = next + tail;
+    *residual = addition_error(next, tail, *total);
+}
+
+pub(super) fn addition_error(a: f64, b: f64, sum: f64) -> f64 {
+    if a.abs() >= b.abs() {
+        (a - sum) + b
+    } else {
+        (b - sum) + a
+    }
+}
+
 impl FiniteSum {
     pub(super) fn add(&mut self, value: f64) -> FinancialResult<()> {
         let next = self.sum + value;
@@ -15,11 +31,7 @@ impl FiniteSum {
         }
         // Neumaier summation also retains the residual when the new term
         // exceeds the magnitude of the running sum.
-        let residual = if self.sum.abs() >= value.abs() {
-            (self.sum - next) + value
-        } else {
-            (value - next) + self.sum
-        };
+        let residual = addition_error(self.sum, value, next);
         let correction = self.correction + residual;
         if !correction.is_finite() {
             return Err(FinancialErrorV1::Overflow);

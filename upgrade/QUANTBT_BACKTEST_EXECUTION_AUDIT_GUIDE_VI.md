@@ -12041,3 +12041,89 @@ tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Exit từng vòng
 cần oracle từ request, ca âm, JUnit, SHA và cleanup. Exit lô cần
 ma trận và xử lý nhánh còn thiếu, không đếm lại cùng ca. Không
 đổi policy hoặc mặc định. CI và phát hành vẫn dừng.
+
+<a id="wr02b-ag615"></a>
+#### WR08, WR02-B, WR03-B, AG606-B, AG610-B và AG611–615
+
+Tiếp nhận từ AG 04e38c7 trên a535935, đối chiếu tại 219619d,
+phối hợp b519fce. Q121 giữ giá vốn, posting và số tiền còn lại.
+OMA giữ khớp và revision. RI đọc số liệu theo cutoff, không khớp lại.
+Hai bản cài đối chứng 60fb0d8 dùng ELF 96d246d84d. So từng ID
+với JUnit gốc của cả hai vai trò. Khi chuyển fixture ra ngoài
+package, sửa đường import helper của WR08 và AG606-B sang
+`tests.q12116`, giữ lần lỗi collection và giữ nguyên assertion.
+
+| Phạm vi | Kết quả trên mỗi bản đối chứng trước sửa Rust |
+| --- | --- |
+| [WR08 v3](ag_cases/wr08_651_v3.py) | 15/15. Reader lạnh đọc đủ bốn trang và kiểm không nạp engine. Giữ hai lần AG chưa đạt vì thiếu trang và môi trường đọc. Đặt `AG_CAND_TOOLS_DIR` là thư mục gốc worktree khi chạy. |
+| [AG606-B](ag_cases/ag606b_signed_residual.py) | 14/14. Lượng khớp có dấu, sibling bị hủy và phần dư sau gap, kể cả 2,5 và 1,25. |
+| [AG610-B](ag_cases/ag610b_stop.py) | 12/12. Stop hoạt động giữa hai lần vào, giảm đúng vị thế. Giữ đối chứng không stop và tách resolver khỏi matcher. |
+| [AG611](ag_cases/test_ag_r611_algorithm_depth_age.py) và [AG612](ag_cases/test_ag_r612_algorithm_feedback_budget.py) | 32/32 và 28/28. Tuổi giá, thứ tự nhận, khối lượng TWAP sau ACK và biên deadline. AG611 direct v1 sai chuỗi kiểm mutation, dùng v2 với cùng ID như rebuilt v1. |
+| [AG613](ag_cases/test_ag_r613_algorithm_quote_commitments.py) | 36/36. Phí tối thiểu khi tách fill và quyền dùng một đơn vị quote cuối. |
+| [AG614](ag_cases/test_ag_r614_chase_reopen_priority.py) và [AG615](ag_cases/test_ag_r615_chase_revision_races.py) | 32/32 và 30/30. FIFO sau post-only, reset epoch, print lặp, hai revision và race hủy. |
+| [WR02-B v2](ag_cases/wr02b_647b_v2.py) | 42/46 sai như AG trên a535935. Sai số giá vốn tác động PnL đã và chưa thực hiện, cash, equity và số giao dịch hòa. |
+| [WR03-B](ag_cases/wr03b_648b_model_a.py) | Giữ nguyên 6/18 lệch trên a535935 và 3/18 lệch trên 60fb0d8 so với giả thuyết A. Cả 12 quan sát engine của 60fb0d8 khớp C, 4 ca biên cùng 2 guard đạt. |
+
+[Hợp đồng V1](../docs/metrics/REPORTING_CONTRACT_V1.md) phân bổ
+từng phần phí như hai posting riêng rồi cộng từng thành phần và
+tính net. Mô hình A giữ phân số đến tổng phí episode. Ở ca 1:7
+short sang long, phí thứ hai theo V1 là 1,3930000000000002, theo
+A là 1,393. Giá phẳng 3:1 cũng tách hai quy tắc. Không đổi ngưỡng
+hòa hoặc tự chuyển policy. Giữ các phép thử giả thuyết A ngoài
+roster đòi tất cả xanh.
+
+Với vốn 10.000, phí đầu 1, đóng từng lot, 16/24 ca bổ sung
+sai cash trước sửa. Tám ca đóng một lần có cash đúng nhưng sai
+realized. [Oracle cash độc lập](../tests/q12116/test_fill_replay_cash_partitions.py)
+dùng tổng dòng tiền khi về flat. [Đối chứng giá vốn](../tests/q12116/test_fill_replay_basis_precision.py)
+giữ hai phía, một bước binary64 quanh phí 1 và đổi chiều.
+[Thoát bù nhau](../tests/q12116/test_offsetting_exit_precision.py)
+gồm hai lần thoát 117 và 85. [Readback](../tests/q12116/test_realized_readback_precision.py)
+giữ phần dư phép trừ hai số tích lũy. [Stop giữa hai lần vào](../tests/q12116/test_between_entries_stop.py)
+kiểm cả V4/V5 Python và Rust với hai đường giá.
+
+- [WR02-C](ag_cases/wr02c_647c_v1.py) mở rộng kiểm cash. Trên
+  60fb0d8, 32/36 ca không đạt, hai đối chứng 8 lot và hai kiểm
+  mutation đạt. Các phân hoạch trùng oracle riêng chỉ tính theo
+  bộ kiểm, không cộng thành số lỗi độc lập.
+- [WR03-C](ag_cases/wr03c_648c_funding.py) tách giả thuyết khỏi
+  hợp đồng. V1 của AG truyền ba keyword không tồn tại và thiếu
+  position ở sáu ca, gây TypeError cả trên a535935 lẫn 60fb0d8.
+  Đổi duy nhất lời gọi sang `funding(symbol=0, position=b, cost=0.01)`.
+  Mô hình C đạt 22/22 trên cả hai bản cài 60fb0d8, gồm mười lần
+  funding, hai biên kề và hai hướng đảo chiều. Giữ lỗi fixture
+  riêng khỏi sai lệch kinh tế. Không ngoại suy sang venue.
+
+#### AG616–620 · Quyền đóng và thanh lý
+
+Trên từng bản cài trước sửa, 144/144, cùng danh sách ID với AG.
+Giữ lần AG619 direct v1 nhầm phí cơ sở theo lot và AG620 direct
+v1 đọc đối tượng thay vì số lot. V2 direct cùng rebuilt v1 đã
+đối chiếu lại. Đây là kết quả theo fixture mô phỏng.
+
+| Mục | Số ca mỗi vai trò | Điều kiện |
+| --- | ---: | --- |
+| [AG616](ag_cases/test_ag_r616_protection_cash_partition.py) | 40 | Quyền đóng lot cuối và tiền giữa các nhánh bảo vệ |
+| [AG617](ag_cases/test_ag_r617_protection_book_recovery.py) | 36 | Khôi phục book và thứ tự kích hoạt bảo vệ |
+| [AG618](ag_cases/test_ag_r618_protection_maintenance_race.py) | 32 | Thứ tự sửa lệnh và thanh lý tại biên maintenance |
+| [AG619](ag_cases/test_ag_r619_spot_liquid_owned_reduction.py) | 20 | Lượng spot thực có sau nợ và phí base, IOC và FOK |
+| [AG620](ag_cases/test_ag_r620_netted_risk_attribution.py) | 16 | Funding tại fixing, closeout, phân bổ vị thế bù trừ và NAV |
+
+#### WR02-B–WR08 và AG611–620 · Kết quả trên d2b2
+
+[Biên nhận hai vai trò](ag_cases/verification-wr02b-joint.json).
+Cùng core `94e49ef0`, sdist `f2d40b18`, ELF `d2b2adb0`, 899 tệp
+khớp source. Mỗi vai trò đạt 1.321 lượt theo roster, thêm 24 ca cash.
+Các lượt kiểm lại có trùng ca nên không cộng dồn thành số ID duy nhất.
+AG611–620 đạt 302/302. WR02-B đạt 46/46, WR02-C 36/36, WR03-C 22/22.
+Giữ nguyên ba khác biệt giả thuyết A trong 18 ca WR03-B, cả 12 quan
+sát engine khớp hợp đồng C. Rust workspace đạt 1.954 ca và 12 ca
+input stream đạt khi chạy riêng đúng thứ tự. Giữ log lỗi thiếu NumPy
+ở lượt đầu. Đã thu hồi 1.146.957.824 byte theo chênh lệch ổ đĩa.
+
+Giới hạn mới phát hiện trên cả hai vai trò gồm 76/88 ca hòa vốn gộp
+và 34/40 ca tách lệnh với nhiều multiplier bị phân loại sai. Giữ
+bản này làm đối chứng. Q121 xử lý phần dư khi phân bổ giá vốn,
+khi nhân hệ số hợp đồng và khi cộng dồn. RI kiểm báo cáo theo dấu
+thật, kể cả hai mức phí liền kề. Không dùng dung sai để biến một
+khoản lãi hoặc lỗ thật thành hòa vốn.

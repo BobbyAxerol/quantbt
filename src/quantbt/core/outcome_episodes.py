@@ -1,4 +1,6 @@
 """Position episodes from recorded native realized deltas; no price matcher."""
+import math
+
 from ..verification.canonical_trace_v2 import CanonicalEventKindV2 as Kind
 from .outcome_source import OutcomeInvalid
 from .position_episodes import PositionEpisodesV1, near
@@ -27,7 +29,11 @@ def collect_position_episodes(source, trace, *, timestamps_ns):
         if row.event_kind in {Kind.FILL_COMMITTED, Kind.LIQUIDATION_FILL}:
             col = row.symbol_id
             near(cash_change, delta_realized-row.fee, "fill realized/fee/cash identity")
-            episodes.fill(symbol=col, before=row.position_before, after=row.position_after,
+            # Preserve the low bits lost on subtraction. In particular,
+            # two opposite partial exits can have a tiny net delta even
+            # when both cumulative realized amounts are authoritative.
+            tail = math.fsum((row.realized_pnl_after, -row.realized_pnl_before, -delta_realized))
+            episodes.fill(symbol=col, realized_residual=tail, before=row.position_before, after=row.position_after,
                 quantity=row.qty, realized=delta_realized, fee=row.fee, sequence=row.sequence,
                 bar=row.bar_index, timestamp=row.effective_timestamp_ns,
                 reason="liquidation_fill" if row.event_kind == Kind.LIQUIDATION_FILL else "position_flat")
