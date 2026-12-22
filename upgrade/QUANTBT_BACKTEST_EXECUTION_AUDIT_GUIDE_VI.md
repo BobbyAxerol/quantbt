@@ -11351,3 +11351,23 @@ got và exp, tính lại độc lập rồi buộc phát hiện đúng đường
 sai. Đạt 2.712 biến đổi, gồm giá và lượng từng fill. Đây là phép
 thử độ nhạy bộ đối soát. Không cộng vào số ID engine. Xác nhận
 trên ứng viên 24d798a cần JUnit và workload riêng từng vai trò.
+
+<a id="ag542-mm-oracle"></a>
+### AG542 · Sửa kỳ vọng ở ngưỡng thanh lý pool
+
+Tại [kiểm tra mandate](../rust/crates/quantbt-engine/src/account/carry/orders/risk/maintenance.rs),
+profile pool thông thường yêu cầu thiếu hụt lớn hơn sai số. NAV
+bằng MM không kích hoạt lệnh mới trong fixture không áp haircut.
+Giữ riêng phép so của OKX và Binance. [Oracle Decimal](../tests/q12116/test_pool_fx_reassessment.py)
+được dùng trong ba fixture gồm [lần giảm thứ hai](../tests/q12116/test_repeated_mandate_fx_frontier.py)
+và [xếp hạng sau TP](../tests/q12116/test_ranked_closeout_after_tp_fx.py).
+
+Ở depth 2 và FX 2,70, bán hai lot giá 95 tốn phí 2, còn cash 196,
+tám lot và NAV bằng MM ở 44,10. Kỳ vọng cũ cho bán tiếp ba lot.
+Đã đối chiếu hai feedback của AG542 với cùng trạng thái ở ngưỡng
+(depth thứ hai của AG là 5). Bổ sung FX 2,69, 2,70 và 2,71 cho
+depth thứ hai bằng 3. Phép tính độc lập bằng phân số khớp 18 điểm,
+kiểm thêm năm giá trị thiếu hụt quanh sai số. Chỉ sửa test.
+AG538 ghi số fill FOK từ native nhưng gộp lượng trong trace. AG538-B
+cần từng fill và IOC chứng minh depth dư. AG543-B tách reserve của
+lệnh 30 và 40, kiểm lệnh 20 thực sự đã khớp trước khi dùng funding.

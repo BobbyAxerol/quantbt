@@ -3,12 +3,20 @@ from dataclasses import replace
 from decimal import Decimal
 
 import pytest
-from .test_pool_fx_reassessment import pool, setup
+from .test_pool_fx_reassessment import pool, pooled_breach, setup
 
 
 @pytest.mark.parametrize("feedback", pool.FEEDBACK_POLICIES)
-@pytest.mark.parametrize("depth", [1, 2, 4])
-@pytest.mark.parametrize("fx", ["2.00", "2.25", "2.50", "2.75", "3.00"])
+@pytest.mark.parametrize(
+    "fx,depth",
+    [
+        (fx, depth)
+        for fx in ("2.00", "2.25", "2.50", "2.75", "3.00")
+        for depth in (1, 2, 4)
+    ]
+    # Selling two lots leaves NAV and MM both at 44.10 for FX 2.70.
+    + [("2.69", 2), ("2.70", 2), ("2.71", 2)],
+)
 def test_repeated_reduction_uses_remaining_lots_per_wallet(feedback, depth, fx):
     # Opening capital 219, fees 2 in each wallet, funding debit 9.
     # A sale at 95 realizes a loss of 5/lot, with a flat fee of 2.
@@ -23,10 +31,15 @@ def test_repeated_reduction_uses_remaining_lots_per_wallet(feedback, depth, fx):
     cash, lots = 208, 10
     expected = []
     for order, available in [(pool.ARRIVAL_ORDER, depth), (302, 3)]:
-        if 2 * (cash + 10 - 10 * lots) - 77 * index <= (180 * lots + 1100 * index) / 100:
+        nav = 2 * (cash + 10 - 10 * lots) - 77 * index
+        mm = (180 * lots + 1100 * index) / 100
+        if pooled_breach(nav, mm):
             expected.append((order, available, 95))
             cash -= available * 5 + 2
             lots -= available
+    if depth == 2 and index == Decimal("2.70"):
+        assert expected == [(pool.ARRIVAL_ORDER, 2, 95)]
+        assert cash == 196 and lots == 8
     assert [(r["order_id"], r["fill_delta_lots"], r["fill_price_ticks"]) for r in pool.fills(cold)
             if r["order_id"] in (302, pool.ARRIVAL_ORDER)] == expected
     assert {(r["account"], r["currency"]): (r["available"], r["reserved"])

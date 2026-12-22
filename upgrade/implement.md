@@ -97034,3 +97034,14 @@ Ngân sách đọc lại 16 MiB, giữ sáu tệp, không có scratch, trống
 128 MiB, chừa 5 GiB và 100.000 inode. Chưa cộng vào 1.802 ID.
 MAC và Q121 theo dõi AG543-B về ngưỡng nhận lệnh thứ hai và
 reserve trước fill. AG tiếp tục tới 565. CI và phát hành dừng.
+
+#### AG542 · Ngưỡng kích hoạt lần thanh lý thứ hai
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag542-mm-oracle).
+Đã kiểm phần giao tại 8ccf446. OMA và Q121 sửa kỳ vọng của ba
+fixture pool, giữ nguyên engine. Đọc lại số học 18 điểm và năm
+đối chứng biên đạt. Dự toán 16 MiB, giữ bảy tệp, trống đổi 0 byte
+và 0 inode. Biên nhận tại .maturin/codex-mm-frontier-542.
+Chờ JUnit và so workload của AG536–542 trên ứng viên rồi chạy
+ba tệp bằng primus-build, dự toán 128 MiB, chừa 5 GiB và 100.000
+inode. Cần JUnit từng vai trò và cleanup trước khi tính installed.

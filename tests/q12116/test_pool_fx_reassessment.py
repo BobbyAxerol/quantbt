@@ -10,6 +10,12 @@ from .test_oma_bar1m_cross_pool_delayed_maintenance import ARRIVAL_AT
 from .test_oma_bar1m_cross_pool_funding import PAYMENT, funded_case
 
 
+def pooled_breach(eligible: D, maintenance: D) -> bool:
+    """Generic pool only. The mandates use a positive deficit beyond tolerance."""
+    tolerance = D("1e-8") + D("1e-12") * max(abs(eligible), abs(maintenance))
+    return maintenance - eligible > tolerance
+
+
 def setup(capital, fx, rate, *, delay=-10):
     request, market = pool.two_settlements_two_latches()
     f = request.financial
@@ -67,7 +73,7 @@ def test_arrival_revalues_whole_pool_before_each_reduction(feedback, capital, fx
     for order, depth in ((pool.ARRIVAL_ORDER, 4), (302, 3), (None, 0)):
         nav = 2 * (cash + 10 - 10 * lots) + fx * (23 - 100)
         mm = (2 * 90 * lots + fx * 1100) / 100
-        if nav > mm or not depth:
+        if not depth or not pooled_breach(nav, mm):
             break
         sold.append((order, depth, 95))
         cash -= 5 * depth + 2

@@ -7,7 +7,7 @@ import pytest
 
 from tests.q12116 import test_bar1m_pooled_composition as pool
 from tests.q12116.test_partial_tp_before_pool_closeout import _case
-from tests.q12116.test_pool_fx_reassessment import setup as fx_setup
+from tests.q12116.test_pool_fx_reassessment import pooled_breach, setup as fx_setup
 
 
 def _combined(reverse, fx, shift):
@@ -49,7 +49,7 @@ def test_partial_tp_precedes_fx_and_ranked_shared_iocs(feedback, reverse, fx, sh
 
     for order, limit in reversed(mandates) if reverse else mandates:
         nav, mm = risk()
-        if nav > mm or not depth:
+        if not depth or not pooled_breach(nav, mm):
             break
         size = min(limit, depth, lots)
         expected.append((order, size, 95, pool.C5))
