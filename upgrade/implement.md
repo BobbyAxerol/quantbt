@@ -97579,3 +97579,28 @@ lượt được gửi, không cộng lại CL16 hoặc các attempt cũ. CL11 c
 70 ca đỏ, Q121/OMA cần định vị phép tính tràn và sai lệch ngưỡng IM.
 Claude bổ sung định danh input cho CL20. Codex kiểm độc lập từng phạm
 vi trước khi chốt. CL60–99 đang chờ thi hành.
+
+<a id="cl100-cl139"></a>
+#### Claude CL100–139 · Bổ sung từ ca đỏ và phạm vi còn thiếu
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL100_CL139_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl100-cl139).
+Bobby giao tiếp, Claude ACK lúc 13:58:40 UTC ngày 22/12/2026.
+W 7725558, Q121 95d4679, RI 3000958, OMA 26aaa56. Giữ pin core
+b0da76d4 và ELF 078bb6e2, không thay đổi các nhánh nguồn.
+CL100–110 ưu tiên trailing khi halt và biên vốn, CL111–123 kiểm
+quyền lệnh, FX và shared account, CL124–139 kiểm intrabar, khớp
+và đối soát. Q121/OMA giữ runtime và ledger, RI/APF giữ readback.
+Claude bàn giao từng ID, Codex kiểm độc lập rồi mới sửa và ký.
+Giữ điều kiện song song, ngân sách và exit của CL60–99. Không cấp
+PASS cho gói mới khi nghiệm thu launcher. Tạm dừng CI và phát hành.
+
+**Exit launcher** · [Biên nhận](ag_cases/verification-claude-cl100-launch.json).
+Đạt 14 kiểm tra, giữ launcher hai chữ số nguyên vẹn trong D, đối chứng
+8/8 mỗi bản cài. Codex tái lập 26 ca đỏ CL49 trên cả hai bản, giữ riêng
+khỏi kết quả CL100–139. F5 tiếp tục do Q121/OMA kiểm nguy cơ dùng
+hết lượt thử khi halt, ưu tiên CL100–105. Đã báo READY cho Claude
+lúc 14:02:58 UTC. Không thay đổi quy tắc khớp hoặc chạy CI.
+
+Claude ghi START lúc 14:03:19 UTC và chia 40 ID cho bốn trợ lý,
+mỗi ID một người. Claude giữ vai trò kiểm, niêm phong và bàn giao.

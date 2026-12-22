@@ -5,7 +5,15 @@ D=.maturin/claude-review-01
 Q=.maturin/codex-ag657-protection
 id=${1:?CL01 etc}
 attempt=${2:?01 etc}
-[[ "$id" =~ ^CL[0-9]{2}$ && "$attempt" =~ ^[0-9]{2}$ ]]
+[[ "$id" =~ ^CL([0-9]{2}|1[0-3][0-9])$ && "$attempt" =~ ^[0-9]{2}$ ]]
+inputs=("$0" "$D/pins.sha256")
+if [[ ${#id} == 5 ]]; then
+ [[ "$attempt" != 00 ]] || exit 2
+ grep -Fq 'người giữ vai trò kiểm định là **Claude**' ../ag-coordination-79-85/REVIEW_OWNER.md || exit 3
+ plan="$D/tests/$id-$attempt.plan.md"
+ [[ -s "$plan" ]] || exit 6
+ inputs+=("$plan" "$(dirname "$0")/claude_next.sh")
+fi
 file="$D/tests/test_$id.py"
 test -f "$file"
 r="$D/receipts/$id-$attempt"
@@ -14,8 +22,12 @@ df -B1 . >"$r/free-before"
 df -i . >"$r/inodes-before"
 test "$(df -B1 --output=avail .|tail -1)" -gt 6442450944
 test "$(df --output=iavail .|tail -1)" -gt 100000
-sha256sum "$file" "$D/roles.sh" "$D/pins.sha256" >"$r/inputs.sha256"
+sha256sum "$file" "${inputs[@]}" >"$r/inputs.sha256"
 cp "$file" "$r/test_copy.py"
+if [[ ${#id} == 5 ]]; then
+ cp "$plan" "$r/plan_copy.md"
+ cp "$0" "$r/roles_copy.sh"
+fi
 mkdir "$r/scratch"
 export TMPDIR="$PWD/$r/scratch" MPLCONFIGDIR="$PWD/$r/scratch/mpl" NUMBA_CACHE_DIR="$PWD/$r/scratch/numba" HYPOTHESIS_STORAGE_DIRECTORY="$PWD/$r/scratch/hypothesis"
 export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 MPLBACKEND=Agg AUD_CORE=installed AG_CAND_TOOLS_DIR="$PWD"

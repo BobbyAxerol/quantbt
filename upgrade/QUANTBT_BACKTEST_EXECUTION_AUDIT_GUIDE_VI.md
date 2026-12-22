@@ -12524,3 +12524,25 @@ giá vẫn tái hiện lỗi. Chưa kết luận đây là 39 lỗi khác nhau.
 CL20-01 có 80 ca kinh tế thiếu hash request. Yêu cầu bổ sung định
 danh input và ghi rõ đường bước giá tổng hợp. Chưa dùng các trace
 này để công bố parity venue hoặc ký nghiệm thu toàn bộ.
+
+<a id="cl100-cl139"></a>
+### Claude CL100–139 · Mở rộng ID và điều tra phần còn mở
+
+[Ma trận 40 vòng](QUANTBT_CLAUDE_EXECUTION_CL100_CL139_VI.md) và
+[launcher](ag_cases/claude_next.sh) giữ hai lượt cài nối tiếp, dùng chung
+khóa ID và lane với CL01–99. Bản chạy cũ và pin không thay đổi.
+Các thử nghiệm launcher dùng bản sao chỉ thay thư mục nhận kết quả,
+không chiếm CL100 hoặc CL139 của Claude. Ưu tiên tình huống CL49,
+lệnh giảm rủi ro, sai số ngưỡng, FX và quyền sử dụng vốn. Kiểm các ca
+thiếu bằng chứng trên đúng profile. Không suy rộng parity venue.
+
+**Kiểm launcher và đối chứng CL49-05** · [Biên nhận](ag_cases/verification-claude-cl100-launch.json).
+Trên bản sao chỉ thay D để tách dữ liệu, đạt 14 kiểm tra, gồm từ chối
+ID sai, lane bận, trùng ID, ghi đè, thiếu plan và chuyển mã thoát
+của bộ kiểm đỏ. CL00 đạt 8/8 mỗi vai trò. Lần chạy lại CL49-05 có
+46/72 đạt mỗi vai trò và 26 ca đỏ trùng ID. Trace trùng byte với
+bản Claude. Trong 12 ca native thay phía, budget và thời điểm mở lại,
+trigger t12 dẫn tới 6 hoặc 30 lần thử ngay tại t12 với budget 8 hoặc
+32. Vị thế vẫn còn 5 lot kể cả khi mở lại t13. Đây là phát hiện đang
+mở. Cần so thời hạn, trạng thái khi halt và quyền đóng còn lại trước
+khi chốt các điều kiện thử lại. Chưa thay đổi runtime.
