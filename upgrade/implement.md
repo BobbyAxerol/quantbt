@@ -97395,3 +97395,14 @@ Theo [AG606–625](QUANTBT_AG_ROLLING_R606_R625_VI.md) và
 439/439 mỗi vai trò trên d2b2. Một worker mỗi lô trong ngân sách
 1 GiB, chừa 5 GiB và 100.000 inode, đã kiểm hash sau cleanup.
 Ba lượt B chờ chứng cứ riêng cho revision và risk. Chưa ký CI.
+
+#### WR-D3 · Phân bổ giá vốn khi đóng từng phần
+
+[Guide, kiểm số dư và seed 546](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-zero).
+Chốt phạm vi lệnh đóng từng phần trên ELF a0bc03c7 và core 94e49ef0.
+Giữ các lỗi đã tái hiện của hệ số hợp đồng và báo cáo hai mã để
+kiểm lại qua ledger, không đổi dung sai và không dùng ngưỡng win.
+AG652–656 bàn giao bốn ca từ chối IOC còn lượng chờ. OMA xử lý
+trên V4/V5 Python và Rust, kiểm cả GTC được khớp một phần cùng peer,
+giữ clock chấp nhận lệnh và trạng thái từ chối cuối riêng. Dự toán
+1 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode cho lô core riêng.

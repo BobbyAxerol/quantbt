@@ -187,19 +187,26 @@ impl PositionBook {
         } else {
             // A reversal realizes the entire old basis. Only the excess
             // inventory opens at the execution price, with a fresh basis.
-            let share = delta.closed_qty / old.abs();
+            // Compute the larger part first. Its magnitude is between half
+            // and all of the original tail, so subtraction is exact. Two
+            // independent products would create PnL on a flat round trip.
+            let (allocated, retained) = if remaining == 0.0 || delta.opened_qty > 0.0 {
+                (prior, 0.0)
+            } else if delta.closed_qty >= remaining.abs() {
+                let allocated = prior * (delta.closed_qty / old.abs());
+                (allocated, prior - allocated)
+            } else {
+                let retained = prior * (remaining / old);
+                (prior - retained, retained)
+            };
             (delta.realized_pnl, pnl_tail) = linear_pnl(
                 old.signum() * delta.closed_qty,
                 price,
                 self.avg_entry[index],
-                prior * share,
+                allocated,
                 contract_size,
             );
-            if remaining == 0.0 || delta.opened_qty > 0.0 {
-                0.0
-            } else {
-                prior * (remaining / old)
-            }
+            retained
         };
         self.qty[index] = remaining;
         self.avg_entry[index] = delta.new_avg_entry;
@@ -440,6 +447,26 @@ mod tests {
             book.apply_fill(s, Side::Sell, 1., 85., 1.);
             book.apply_fill(s, Side::Sell, lots - 2., 101., 1.);
             assert_eq!(book.realized[0], 1., "lots {lots}");
+        }
+    }
+
+    #[test]
+    fn partial_closes_conserve_the_entire_entry_tail() {
+        let symbol = SymbolId(0);
+        for lots in 2..=64 {
+            for first in 1..lots {
+                let mut book = super::PositionBook::new(1);
+                book.apply_fill(symbol, Side::Buy, 1., 100., 1.);
+                book.apply_fill(symbol, Side::Buy, f64::from(lots - 1), 101., 1.);
+                book.apply_fill(symbol, Side::Sell, f64::from(first), 101., 1.);
+                for _ in first..lots - 1 {
+                    book.apply_fill(symbol, Side::Sell, 1., 101., 1.);
+                }
+                book.apply_fill(symbol, Side::Sell, 1., 100., 1.);
+                assert_eq!(book.realized[0], 0., "lots {lots}, first {first}");
+                assert_eq!(book.realized_tail[0], 0.);
+                assert_eq!(book.basis_tail[0], 0.);
+            }
         }
     }
 }

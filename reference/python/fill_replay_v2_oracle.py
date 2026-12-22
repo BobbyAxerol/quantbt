@@ -7,7 +7,8 @@ the Rust accounting authority rather than to provide a second runtime engine.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from fractions import Fraction
 import math
 import struct
 import sys
@@ -133,6 +134,11 @@ class LinearAccountStateV2:
     signed_fill_totals: tuple[float, ...]
     funding_event_ids: frozenset[int]
     liquidation_state: int = LiquidationState.HEALTHY
+    # Exact totals of recorded binary inputs. Only round the visible snapshot.
+    exact_realized: Fraction = Fraction()
+    exact_fees: Fraction = Fraction()
+    exact_funding: Fraction = Fraction()
+    exact_basis: tuple[Fraction, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -403,17 +409,13 @@ def _process_funding(
             )
             continue
         charge = state.qty[row.symbol] * state.marks[row.symbol] * spec.contract_sizes[row.symbol] * row.rate
-        state = LinearAccountStateV2(
-            cash=state.cash - charge,
-            realized_pnl=state.realized_pnl,
-            fees_paid=state.fees_paid,
-            funding_paid=state.funding_paid + charge,
-            qty=state.qty,
-            average_entry=state.average_entry,
-            marks=state.marks,
-            signed_fill_totals=state.signed_fill_totals,
+        paid = state.exact_funding + Fraction(charge)
+        state = replace(
+            state,
+            cash=float(Fraction(spec.initial_cash) + state.exact_realized - state.exact_fees - paid),
+            funding_paid=float(paid),
+            exact_funding=paid,
             funding_event_ids=state.funding_event_ids | frozenset((row.event_id,)),
-            liquidation_state=state.liquidation_state,
         )
         accepted += 1
         after = _snapshot(state, spec)
@@ -534,25 +536,25 @@ def _apply_fill_unchecked(
 ) -> LinearAccountStateV2:
     symbol = row.symbol
     old_qty = state.qty[symbol]
-    old_average = state.average_entry[symbol]
+    basis = list(state.exact_basis or (Fraction(),) * len(state.qty))
+    old_average = basis[symbol]
     delta = row.signed_qty
     new_qty = old_qty + delta
-    realized = 0.0
+    realized = state.exact_realized
+    fees = state.exact_fees + Fraction(row.fee)
+    price = Fraction(row.price)
     if old_qty == 0.0 or _same_sign(old_qty, delta):
-        if old_qty == 0.0:
-            new_average = row.price
-        else:
-            new_average = (abs(old_qty) * old_average + abs(delta) * row.price) / abs(new_qty)
+        old_weight, added = Fraction(abs(old_qty)), Fraction(abs(delta))
+        basis[symbol] = (old_weight * old_average + added * price) / (old_weight + added)
     else:
-        closed = min(abs(old_qty), abs(delta))
-        realized = closed * (row.price - old_average) * math.copysign(1.0, old_qty) * spec.contract_sizes[symbol]
-        opened = max(abs(delta) - closed, 0.0)
+        closed = Fraction(min(abs(old_qty), abs(delta)))
+        signed = closed if old_qty > 0 else -closed
+        realized += signed * (price - old_average) * Fraction(spec.contract_sizes[symbol])
         if new_qty == 0.0:
-            new_average = 0.0
-        elif opened > 0.0:
-            new_average = row.price
-        else:
-            new_average = old_average
+            basis[symbol] = Fraction()
+        elif abs(delta) > abs(old_qty):
+            basis[symbol] = price
+    new_average = float(basis[symbol])
     if abs(new_qty) <= POSITION_ZERO:
         new_qty = 0.0
     qty = list(state.qty)
@@ -562,9 +564,13 @@ def _apply_fill_unchecked(
     average_entry[symbol] = new_average
     signed_fill_totals[symbol] += delta
     return LinearAccountStateV2(
-        cash=state.cash + realized - row.fee,
-        realized_pnl=state.realized_pnl + realized,
-        fees_paid=state.fees_paid + row.fee,
+        cash=float(Fraction(spec.initial_cash) + realized - fees - state.exact_funding),
+        realized_pnl=float(realized),
+        fees_paid=float(fees),
+        exact_realized=realized,
+        exact_fees=fees,
+        exact_funding=state.exact_funding,
+        exact_basis=tuple(basis),
         funding_paid=state.funding_paid,
         qty=tuple(qty),
         average_entry=tuple(average_entry),
@@ -585,33 +591,11 @@ def _observe_marks(
     normalized = tuple(float(value) for value in marks)
     if any(not math.isfinite(value) or value <= 0.0 for value in normalized):
         raise ValueError("marks must be finite and > 0")
-    return LinearAccountStateV2(
-        cash=state.cash,
-        realized_pnl=state.realized_pnl,
-        fees_paid=state.fees_paid,
-        funding_paid=state.funding_paid,
-        qty=state.qty,
-        average_entry=state.average_entry,
-        marks=normalized,
-        signed_fill_totals=state.signed_fill_totals,
-        funding_event_ids=state.funding_event_ids,
-        liquidation_state=state.liquidation_state,
-    )
+    return replace(state, marks=normalized)
 
 
 def _with_liquidation_state(state: LinearAccountStateV2, liquidation_state: int) -> LinearAccountStateV2:
-    return LinearAccountStateV2(
-        cash=state.cash,
-        realized_pnl=state.realized_pnl,
-        fees_paid=state.fees_paid,
-        funding_paid=state.funding_paid,
-        qty=state.qty,
-        average_entry=state.average_entry,
-        marks=state.marks,
-        signed_fill_totals=state.signed_fill_totals,
-        funding_event_ids=state.funding_event_ids,
-        liquidation_state=liquidation_state,
-    )
+    return replace(state, liquidation_state=liquidation_state)
 
 
 def _snapshot(state: LinearAccountStateV2, spec: LinearReplaySpecV2) -> AccountSnapshotV2:

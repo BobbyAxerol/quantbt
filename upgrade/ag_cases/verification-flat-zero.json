@@ -1,0 +1,196 @@
+{
+  "control": {
+    "engine": "d11edd1231adfaa063cb7ca6111723a8ed98b60fd46e0291e8e001700865b6a1",
+    "roster": "00fb9c8d30834c409463cb7c05b941b9e17ddc30b1595eed4830af9d16fdfa56",
+    "separate": 12
+  },
+  "core": "94e49ef0bb9f300965ff9d962821949e290286173a7542c06877fd7669d6884d",
+  "evidence": {
+    "wr-zero-gross": {
+      "cleanup": {
+        "after": [
+          525206364160,
+          80821837
+        ],
+        "allocated_upper_bound": 1246412800,
+        "before": [
+          524159856640,
+          80818383
+        ],
+        "free_bytes_delta": 1046507520,
+        "free_inodes_delta": 3454,
+        "manifest": "7540d7e4e7fd418e9a41d1b30608fa3d0a0a0aa95c6933b32f6b02ea5ffbd3ea",
+        "removed": [
+          ".maturin/wr-zero-gross/scratch/target",
+          ".maturin/wr-zero-gross/scratch/tmp",
+          ".maturin/wr-zero-gross/scratch/hypothesis",
+          ".maturin/wr-zero-gross/scratch/numba",
+          ".maturin/wr-zero-gross/scratch/matplotlib",
+          ".maturin/wr-zero-gross/scratch/replica"
+        ],
+        "retained": 2285,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "efb3d160ec24d7459233fd83a52663ff7288f3322703efc05810b2462bcb1860",
+      "review": "51b3a3882139532b7e128556784ea48b0c58b9681c198bc817c604a96b566ec9"
+    }
+  },
+  "focus": {
+    "ignored": 0,
+    "log": "b7f7e11cd22929bfcaac464f50ffaa962406fa320365be23bbb016ac78f61930",
+    "passed": 6
+  },
+  "limits": "Intermediate ELF a0bc03c7. AG WR-D3 still fails 3/23 on new core. Supersede for fractional multipliers.",
+  "native": "742735cbcd4dbeed75851214c564429bbf84c549c88402fa2c17a98927526fbf",
+  "retained": {
+    "regression-sdk.log": "unsupported CLI switch with auto-loading disabled",
+    "regression.log": "Hypothesis seed 546 revealed per-fee legacy reference rounding flipped discrete canonical hash. Reference now uses exact Fraction; no change to comparator.",
+    "workspace.log": "missing SDK in Rust sandbox, first import failed and poisoned SDK lock. Repeated with 899 verified source files."
+  },
+  "roles": {
+    "direct": {
+      "alternative_A": "3 differences in original hypothesis A, confirmed independently under contract C",
+      "before": {
+        "count": 88,
+        "failed": 76,
+        "sha256": "33f98d2f42783bf9f489eb960adfd53759ff0e72ddfcf75005820ffcf9c2c95a"
+      },
+      "cases": {
+        "647b": {
+          "count": 46,
+          "failed": 0,
+          "xml": "a54fc17cc6247aa5143122cdb1c5055d68e5d4d24c7d632c4dd6ea501a6aeaa8"
+        },
+        "647c": {
+          "count": 36,
+          "failed": 0,
+          "xml": "5f49fb07d070b15f8fcd64105cceeae35355c1dd5703b0790d7fe882a08d9048"
+        },
+        "648b": {
+          "count": 18,
+          "failed": 3,
+          "xml": "64b5697d41a5daa519061ef19ee25942eb5a40bd7112aad818b5a8b010ffa70a"
+        },
+        "648fixed": {
+          "count": 22,
+          "failed": 0,
+          "xml": "37f8e3d780ae6a285708c3281c2d322b126495a793944a4cc90bd43736d7aa0c"
+        },
+        "651": {
+          "count": 15,
+          "failed": 0,
+          "xml": "b1dc819f1f51187b598597c3ea91a28fc96fecb1670d06568592a61a27dce051"
+        },
+        "between": {
+          "count": 64,
+          "failed": 0,
+          "xml": "64304bfb3fd6a96cb12fee00474b4c79554775a2d62b371c7191193a243c28e9"
+        },
+        "cash": {
+          "count": 24,
+          "failed": 0,
+          "xml": "784b03bad58a8180e2c59aed001ea12b72d77fd12cb44cf2dce94b7d9ac3d240"
+        },
+        "frontier": {
+          "count": 166,
+          "failed": 0,
+          "xml": "7475a2c94a49039bcd4b056929f3c332d028ae979fd67ca27c46a7f546b1d0fa"
+        },
+        "regression": {
+          "count": 997,
+          "failed": 0,
+          "xml": "8fc01baec949cc468ec0cd71bbe886c840565ced18ce04f50b1c484d2ffb3dc9"
+        },
+        "zero": {
+          "count": 88,
+          "failed": 0,
+          "xml": "9d039fb1baaa3aabbe90b914711a525e1c97ee8261a568fefdfa84055e157af9"
+        }
+      },
+      "elf": "a0bc03c7a125c81e5caa82cc1298d009d93ad85c8cbd2fa869733baeede16161",
+      "files": 899,
+      "required": 1458
+    },
+    "rebuilt": {
+      "alternative_A": "3 differences in original hypothesis A, confirmed independently under contract C",
+      "before": {
+        "count": 88,
+        "failed": 76,
+        "sha256": "200e101b45197e2d099cd3af4f3543b8f72bac043991394dc08590a74f9c7572"
+      },
+      "cases": {
+        "647b": {
+          "count": 46,
+          "failed": 0,
+          "xml": "a7d74d3cdc8988284cca5d67614cd9f6e1275a0343572b190a6b319ec0ff7e3f"
+        },
+        "647c": {
+          "count": 36,
+          "failed": 0,
+          "xml": "1d3dddcf5c50f4e0631ac340edf338faf37c7e32aa6d7fff5db12f9bc1376135"
+        },
+        "648b": {
+          "count": 18,
+          "failed": 3,
+          "xml": "3ced80bb1496743160788e3dc9386e393bf5eae06356dde54614ab89e949a0fb"
+        },
+        "648fixed": {
+          "count": 22,
+          "failed": 0,
+          "xml": "594830604ab61882fdcc0340463bc8802f0bc2ada89af40f3083911e8aeab254"
+        },
+        "651": {
+          "count": 15,
+          "failed": 0,
+          "xml": "c8739527596da915492bd96df6657cc13f3f82358e19314980d8dd41d3fc11e3"
+        },
+        "between": {
+          "count": 64,
+          "failed": 0,
+          "xml": "b461b0fd95ef5af0d4318f80b83aa378d872021970bef462c46d669493cda227"
+        },
+        "cash": {
+          "count": 24,
+          "failed": 0,
+          "xml": "8ed6379c3b7f1a491ea23bb1f517b9d7a12456a9e7e164f56eef14d8414edd67"
+        },
+        "frontier": {
+          "count": 166,
+          "failed": 0,
+          "xml": "43bd0f8cd03165f295322719db98c9c53a1b4d1e5e75f5b26e819a6771aa2727"
+        },
+        "regression": {
+          "count": 997,
+          "failed": 0,
+          "xml": "68988811b1d81714d6cbb11a5bf1f434f5fba5ef855199c8e1e96684f838931f"
+        },
+        "zero": {
+          "count": 88,
+          "failed": 0,
+          "xml": "ee716f8d5b695c6377260b0e392fcabd3fb96504751ef6fa4c664e89b6d4ecc6"
+        }
+      },
+      "elf": "a0bc03c7a125c81e5caa82cc1298d009d93ad85c8cbd2fa869733baeede16161",
+      "files": 899,
+      "required": 1458
+    }
+  },
+  "rust": {
+    "ignored": 12,
+    "log": "3f9b93813f2e0264643c5e61f5edb65e68ae63632d92dd364440d53347ad4291",
+    "passed": 1955
+  },
+  "sdist": "f2d40b18bc7de199a4533b63458a7b2c1589fcbcb137b9df3222be8ae3d9cee2",
+  "seed_546": {
+    "direct": {
+      "count": 17,
+      "junit": "5d93c0e08c866a838a454b7627e97b213b5f66c0aea83efa3b109303ae847cfc"
+    },
+    "rebuilt": {
+      "count": 17,
+      "junit": "17c621d9ca4eaf6a6cb9fd1144126b9d932e5f9b32e0f7fd301bb9f76a8ff677"
+    }
+  },
+  "source": "d6d4e6ad7171430a91df11676279934a235b7caa8cbbc2214d06738abc88fa33",
+  "status": "PASS_INSTALLED_SCOPED"
+}

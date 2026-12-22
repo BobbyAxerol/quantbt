@@ -12153,3 +12153,28 @@ ledger và cutoff, OMA giữ quy tắc khớp, RI giữ readback. Không
 suy rộng sang dữ liệu venue hoặc tự động kế thừa sang ELF mới.
 Dọn bốn thư mục tạm, giữ 286 tệp bằng chứng, dung lượng trống
 tăng 5.206.016 byte.
+
+<a id="wr-zero"></a>
+#### WR-D3 · Phân bổ phần dư và đối chứng cash
+
+[Biên nhận a0bc03c7](ag_cases/verification-flat-zero.json).
+Khi đóng từng phần, tính phần lớn hơn của sai số giá vốn trước,
+lấy phần kia bằng hiệu. [88 ca](../tests/q12116/test_fill_replay_flat_zero.py)
+từ 76 sai xuống 0 trên mỗi vai trò. Rust kiểm thêm 2.016 cách chia
+lần đầu. Workspace đạt 1.955 và 12 ca luồng nhập chạy riêng sau
+khi bổ sung đủ 899 tệp SDK vào bản sao. Lưu lần thiếu SDK làm lỗi
+import và 12 lỗi dây chuyền. Cả hai vai trò đạt 1.458 ca bắt buộc,
+tách ba sai khác của giả thuyết A.
+
+Hypothesis phát hiện seed 546, ba mã bốn bar. Sau hai phí, cộng
+phân số chính xác cho 999999,9349742525. Oracle cũ làm tròn sau
+từng lần trừ cho 999999,9349742526, đổi hash trạng thái ở sequence
+4. Đã sửa [oracle độc lập](../reference/python/fill_replay_v2_oracle.py)
+và ghim [hai khoản phí](../tests/q12116/test_fill_replay_canonical_boundary.py).
+Giữ phép so hash, kiểm lại 13 dòng của seed, hai lượt 17 ca và
+997 ca hồi quy mỗi vai trò. Lưu lần CLI không nạp plugin.
+Dung lượng trống tăng 1.046.507.520 byte sau cleanup.
+
+AG kiểm lại WR-D3 trên d2b2 còn 7/23 ca sai. Kiểm trên a0bc03c7
+cùng core 2741e044 còn 3/23, gồm hệ số 0,1 hai phía và hai mã
+xen kẽ. Chưa ký phần này, cần kiểm sổ tổng và từng vị thế.
