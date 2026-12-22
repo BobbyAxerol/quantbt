@@ -1,0 +1,378 @@
+{
+  "cases": {
+    "657": {
+      "baseline_calls": {
+        "backtest": 19,
+        "event_driven": 19,
+        "simulate": 19
+      },
+      "count": 18,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "7cbfad5b5175ce1d6e44dd6ea90000b1f7cc959077741956e141483a55199171",
+        "workload": "ece973b5e0188de0503ff9142555c51aeb1d17b9811ab6c0da39e535d5affb34",
+        "xml": "5809a52278df457801b8268c28d84eb34731400a50900572bdce081c8318de2e"
+      },
+      "kinds": {
+        "new": 16,
+        "regression": 2
+      },
+      "manifest": "802d99dcf30acc853ce93f5c04ba200a48ed08197b2e1f10cbeebb4c0c8f490b",
+      "pin": "a9b06fcee2d94990cf04e5ecfd3c25a8f9d7adc0c7e9fe1b9b82d18856677d52",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "7cbfad5b5175ce1d6e44dd6ea90000b1f7cc959077741956e141483a55199171",
+        "workload": "ece973b5e0188de0503ff9142555c51aeb1d17b9811ab6c0da39e535d5affb34",
+        "xml": "9aee0423041317b90682d8a8a348ff1750875824cb72e5be311f2a18eb073954"
+      },
+      "sha256": "faa9b659408ba0ecb02314afd64abc1e116f13a22522eba76eac322a40053122",
+      "source": "test_ag_r657_shared_basis_competition.py",
+      "stems": [
+        "ag657-a535-direct-v2",
+        "ag657-a535-rebuilt-v1"
+      ]
+    },
+    "658": {
+      "baseline_calls": {
+        "backtest": 26,
+        "event_driven": 26,
+        "simulate": 26
+      },
+      "count": 24,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f43b5f02b1b524e282027cbc37d13bff7fbb91642f93e6e9aad53daef2aa72ba",
+        "workload": "6feb93f6146ab1d54a65e4783a728b1947027f57e4d17b3f96bbfb755d94ce5c",
+        "xml": "b7faef1b1695f6fb78ae0cec778a75599ee3484079364f4d4d19d44860cd8600"
+      },
+      "kinds": {
+        "new": 22,
+        "regression": 2
+      },
+      "manifest": "5c0675646dfab1c02bb760414082a11e4d1f8a7360797a2bf7ded27caeb694cf",
+      "pin": "0a0878893a1af2677f5b4348449bef2f5ac88d12ae646153ef496d7f41bb3efb",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f43b5f02b1b524e282027cbc37d13bff7fbb91642f93e6e9aad53daef2aa72ba",
+        "workload": "6feb93f6146ab1d54a65e4783a728b1947027f57e4d17b3f96bbfb755d94ce5c",
+        "xml": "1f56b67dd27767b9ccc22855dfb38e662339788503247e7181cc9562c69924cf"
+      },
+      "sha256": "ebdf933e593b4250314515256bfe7f9e1d7907ca6305f231eacc7b9a91a6bded",
+      "source": "test_ag_r658_shared_fee_currency.py",
+      "stems": [
+        "ag658-a535-direct-v2",
+        "ag658-a535-rebuilt-v1"
+      ]
+    },
+    "659": {
+      "baseline_calls": {
+        "backtest": 27,
+        "event_driven": 27,
+        "simulate": 27
+      },
+      "count": 27,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "d6a85e73f660c8bd0b811f695017409390f156de5ece73439f41a0421382dd90",
+        "workload": "839925f80c5ab6834b6f0ed3ec1d345816823956db07fd64f93eedaa681c7339",
+        "xml": "a8e8342c1b267e34383adba7bb39194a4a5edcdf7c053522244513b9c5509c43"
+      },
+      "kinds": {
+        "new": 25,
+        "regression": 2
+      },
+      "manifest": "fcae685d10809b1992f3ace58e66d94519fd1fc66a1bb706364f09e3adb140d6",
+      "pin": "d74f351e47b6b04812aa95b2be7e3776870d37875e692471a497074a1fc753d2",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "d6a85e73f660c8bd0b811f695017409390f156de5ece73439f41a0421382dd90",
+        "workload": "839925f80c5ab6834b6f0ed3ec1d345816823956db07fd64f93eedaa681c7339",
+        "xml": "ac0997b59c2c1fef386dbda56630c64daa1a596976b061c410a9b24096439e7f"
+      },
+      "sha256": "af8c81b6d1e67162199abfe86b81b01078e1da22f18b05bc94cf3c674cc5f5ad",
+      "source": "test_ag_r659_shared_mark_fx_admission.py",
+      "stems": [
+        "ag659-a535-direct-v2",
+        "ag659-a535-rebuilt-v1"
+      ]
+    },
+    "660": {
+      "baseline_calls": {
+        "backtest": 27,
+        "event_driven": 27,
+        "simulate": 27
+      },
+      "count": 26,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "e12c502f00be1ecc29fdb77fe52a39e2b75752cdb68961c52d797f86c518dae3",
+        "workload": "0ae07ec732bd1ea654e10e799881ac76477aa81239cd9811b434f2981380ff26",
+        "xml": "3ace015f3e1072a115206d535365c31a0ed0f1ba3a66f6209faf4b7fbd68fff8"
+      },
+      "kinds": {
+        "new": 24,
+        "regression": 2
+      },
+      "manifest": "790c451be6795e9e8f7c12dc9eb17f6f5efff4ef06ae266ab5af494575530086",
+      "pin": "b6ad10a2e599553c752ea831ed96dc1daf23674c70699ec8d6bd2dcb41764ee5",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "e12c502f00be1ecc29fdb77fe52a39e2b75752cdb68961c52d797f86c518dae3",
+        "workload": "0ae07ec732bd1ea654e10e799881ac76477aa81239cd9811b434f2981380ff26",
+        "xml": "576d2426578268801b84c711558e7c1e66cc4ede5f9e363f85c9f0cf88884086"
+      },
+      "sha256": "f920c9fc39ddada07379997b35845b088045baacf872dc56d87caad736a0e518",
+      "source": "test_ag_r660_shared_spot_quote_wallets.py",
+      "stems": [
+        "ag660-a535-direct-v2",
+        "ag660-a535-rebuilt-v1"
+      ]
+    },
+    "661": {
+      "baseline_calls": {
+        "backtest": 23,
+        "event_driven": 23,
+        "simulate": 23
+      },
+      "count": 22,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f6f958a209361482d0e8f49fb5a0baf5cfff533854f637b36349c604ceb040b5",
+        "workload": "dfc533dbd77288d68969d2e5be81f4f1ebfe2ef0844c53f8a980b35018dd485a",
+        "xml": "cc0f698a979a6f693fd6826505783e3ae75c13ee0ff4ee5c5905b80d19263045"
+      },
+      "kinds": {
+        "new": 20,
+        "regression": 2
+      },
+      "manifest": "fe014cb5d8d99a50ec68953a497472d5e303e334e1ebfef9464d1ca47ab3744c",
+      "pin": "0c4394827f5eb91a815082a83f26f17d2e7859f9e29b08d25a9f29dc74812cec",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f6f958a209361482d0e8f49fb5a0baf5cfff533854f637b36349c604ceb040b5",
+        "workload": "dfc533dbd77288d68969d2e5be81f4f1ebfe2ef0844c53f8a980b35018dd485a",
+        "xml": "0b49712d6637300e38fd707683947b2a81e4690a9cc406b073ce09122fffbdfc"
+      },
+      "sha256": "8e3ec62765d4617ab352136ebe418609474036fcfff48e457090549b3e696018",
+      "source": "test_ag_r661_shared_wallet_competition.py",
+      "stems": [
+        "ag661-a535-direct-v2",
+        "ag661-a535-rebuilt-v1"
+      ]
+    },
+    "662": {
+      "baseline_calls": {},
+      "count": 22,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "56a3d64b1350267482500086390df8b1ec0453e32b129aa5835de76357e08025",
+        "workload": "ef983aea5e5a93442567459e31a7d50ada4a73553cd7f0406449af8f5ff25ae7",
+        "xml": "43f84adf945c783515ae11047a7c88b7d296b1702b9ba2fb65e3e991c34ac0bc"
+      },
+      "kinds": {
+        "new": 20,
+        "regression": 2
+      },
+      "manifest": "f43f7a12d729803061f1d4a3cd462e4f04b46197ae4007cf9d0ac4750eb8c2a5",
+      "pin": "d6b7a1c9f1bb004d279490c69e6213400db3bec5fbbf8ac76374f40883f54e3c",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "56a3d64b1350267482500086390df8b1ec0453e32b129aa5835de76357e08025",
+        "workload": "ef983aea5e5a93442567459e31a7d50ada4a73553cd7f0406449af8f5ff25ae7",
+        "xml": "0bd7124b85a74b0c5b6c4a5d759e0c840e3460717d047e651089f195b3383200"
+      },
+      "sha256": "63c375ca27d032c64ee6e4cc09b896a352ef8791d723be96164a8edf8b6d5c36",
+      "source": "test_ag_r662_maintenance_bracket_reconnect.py",
+      "stems": [
+        "ag662-a535-direct-v2",
+        "ag662-a535-rebuilt-v1"
+      ]
+    },
+    "663": {
+      "baseline_calls": {
+        "backtest": 36,
+        "event_driven": 36,
+        "simulate": 36
+      },
+      "count": 23,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "b8c6675e099c353717906f5d78e5418d0a079ca7b635bcdc96adc60bce4d699e",
+        "workload": "e91dda8775b41a2812fc277649416fe0defc01f6b82aafb025d70942d8e11c0a",
+        "xml": "c23cc555ba254cbd20f4133b00f90c5e65266a8e71bf38ef1188a4a9eda7d302"
+      },
+      "kinds": {
+        "new": 21,
+        "regression": 2
+      },
+      "manifest": "169936651f682eb8d1d843b37270c73e1f87b1fc4a34770e7442bbc3c424e6b4",
+      "pin": "006fe68c79b37077debde60d1e74eb83bde1f1cb9beb3535ccaa9b39e999e667",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "b8c6675e099c353717906f5d78e5418d0a079ca7b635bcdc96adc60bce4d699e",
+        "workload": "e91dda8775b41a2812fc277649416fe0defc01f6b82aafb025d70942d8e11c0a",
+        "xml": "f96ae86737a8a5c533d422c6af18d7ccbbb3ec6061acd451c68bb1f1ee4e4c71"
+      },
+      "sha256": "110dcfebe3bf5f8c0f7a0f506f5c1235c1d983a5ba3f155709b5f10119f4b5a6",
+      "source": "test_ag_r663_reconnect_command_ownership.py",
+      "stems": [
+        "ag663-a535-direct-v2",
+        "ag663-a535-rebuilt-v1"
+      ]
+    },
+    "664": {
+      "baseline_calls": {
+        "backtest": 26,
+        "event_driven": 26,
+        "simulate": 26
+      },
+      "count": 22,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "5c967b64c939e8af91490d1f8dc325a42a5eb0b39c00c65db9d03bf70711f1a6",
+        "workload": "56479c6a809bf9e95749ad83ce78495574b21a26845c5460b08524ef4456d263",
+        "xml": "5957b8846e78784a77d369f79efdd7ab69e9eb091af57026b378691c36f874f6"
+      },
+      "kinds": {
+        "new": 20,
+        "regression": 2
+      },
+      "manifest": "8f9f0d4df3e3945e4b0b9e2ac11976a42fbee97d3d824871b3a619d57c457c24",
+      "pin": "1eca21ab5beeab816bf89b60de5978b23066c30a4b63a30449f001c629419053",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "5c967b64c939e8af91490d1f8dc325a42a5eb0b39c00c65db9d03bf70711f1a6",
+        "workload": "56479c6a809bf9e95749ad83ce78495574b21a26845c5460b08524ef4456d263",
+        "xml": "3bc817091c3b4b4b8e3d3581e3963d0f9cda7e0d28dd3ea3644035fa2d574768"
+      },
+      "sha256": "59c221774ec0ee81eda38914e9b62c96c346952232bc4755eaa1bf31c03a8d71",
+      "source": "test_ag_r664_reconnect_receipt_depth_same_ts.py",
+      "stems": [
+        "ag664-a535-direct-v2",
+        "ag664-a535-rebuilt-v1"
+      ]
+    },
+    "665": {
+      "baseline_calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 18,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "9aa84f76c7892f1e3c5d19c36b6924dfaa3cec3097bfc9f8c70318d76993962a",
+        "workload": "3c76f3ff11dd278971cfc933daa72f80ef8d1e8343b12ce801848c9f9fd1ffce",
+        "xml": "105b91c25e1ed0e28b54f9369ebcb59a80a748c88158e230cc84278761545122"
+      },
+      "kinds": {
+        "new": 16,
+        "regression": 2
+      },
+      "manifest": "4f6a7fac82d9abb3bd890098ee205c62bec62953ab437bcc52e836712efe2f16",
+      "pin": "40104700e3d9ed02e0b05b640d51b762d48305b117cedd8472c507ace4415178",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "9aa84f76c7892f1e3c5d19c36b6924dfaa3cec3097bfc9f8c70318d76993962a",
+        "workload": "3c76f3ff11dd278971cfc933daa72f80ef8d1e8343b12ce801848c9f9fd1ffce",
+        "xml": "282d72c2aecd2b05600722e73199f484a104fe2e3c17e46024efe5492abc4019"
+      },
+      "sha256": "8bb7a739d47787144ca0a3d62dc8aa135e42702e78db376becfe7229f9658b0f",
+      "source": "test_ag_r665_recorded_gross_margin_native.py",
+      "stems": [
+        "ag665-a535-direct-v2",
+        "ag665-a535-rebuilt-v1"
+      ]
+    },
+    "666": {
+      "baseline_calls": {
+        "backtest": 24,
+        "event_driven": 24,
+        "simulate": 24
+      },
+      "count": 22,
+      "direct": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f97c8ac76aedfd0e565624d1c68622091f4466be73f0932ec58ece9c7dffc57e",
+        "workload": "e8f2df4f99b506cad6b5a85c4f4ca5bacdd7d2f0b6502e2900dcd431a2f60d1e",
+        "xml": "25f04a3b23fbf94a081976efb17a319b1d64de1c473aef00e0aeaede57f3e021"
+      },
+      "kinds": {
+        "new": 20,
+        "regression": 2
+      },
+      "manifest": "54016784803cb5a762600ac63c55d6a9d15d1f42e33d3027e429664ef1f217e1",
+      "pin": "284983069cbb3ae7d97728320c5b9fd5dfc9907b371283ff10bf6a2630c6490e",
+      "rebuilt": {
+        "drift": [],
+        "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+        "trace": "f97c8ac76aedfd0e565624d1c68622091f4466be73f0932ec58ece9c7dffc57e",
+        "workload": "e8f2df4f99b506cad6b5a85c4f4ca5bacdd7d2f0b6502e2900dcd431a2f60d1e",
+        "xml": "391c1fe7e22e85fd7e12f939515ac75620c9c311e8f2dc894fdfcf9038541a06"
+      },
+      "sha256": "f1426463077675f189c1a58095b959038e77342707429cc4bca3125f353f7c73",
+      "source": "test_ag_r666_same_tick_reserve_competition.py",
+      "stems": [
+        "ag666-a535-direct-v2",
+        "ag666-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+  "evidence": {
+    "codex-ag652-671": {
+      "cleanup": {
+        "after": [
+          525011738624,
+          80817275
+        ],
+        "allocated_upper_bound": 97386496,
+        "before": [
+          525011697664,
+          80817265
+        ],
+        "free_bytes_delta": 40960,
+        "free_inodes_delta": 10,
+        "manifest": "9b675d562c4c36203d0b05c0c6f6c941eb95b4b90251c50b8b0d25c5fe5f1216",
+        "removed": [
+          ".maturin/codex-ag652-671/scratch/numba",
+          ".maturin/codex-ag652-671/scratch/tmp",
+          ".maturin/codex-ag652-671/scratch/matplotlib",
+          ".maturin/codex-ag652-671/scratch/hypothesis"
+        ],
+        "retained": 1973,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "0fc3ca1ce66b6f71637ca88ddcc82c0273cdee26ad162f055d161da8ebb55399",
+      "review": "f23a79b36c43429ed6b8146f2b5bf4979529fb68614b609634e9a0069c671d22"
+    }
+  },
+  "helper662": "b00a4dc96bf3f2c6923e8a239ebb056efefdf8ad381587a89d73eae9cfb604ec",
+  "kinds": {
+    "new": 204,
+    "regression": 20
+  },
+  "limits": "AG657-B excluded, tested independently. AG662 harness counted no calls via helper alias. AG661 v2 is a different-NAV control. Equal NAV exercised independently.",
+  "native": "f6bb28a80ca18d439190f766df2522822753f269ec5436be120544d31b1f36f6",
+  "sdist": "4ae084b8a6fa1e2e521e667fbc4b96b79182718dfcf539f18bb2081907cabf7d",
+  "status": "PASS_INSTALLED_SCOPED"
+}

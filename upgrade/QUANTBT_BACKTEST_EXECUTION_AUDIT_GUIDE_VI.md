@@ -12252,3 +12252,20 @@ Giữ cách đọc cũ khi archive thiếu hệ số hoặc lượng chỉ về 
   đã ghim, AG đã phục hồi và Codex kiểm byte. Giữ lỗi setup cũ.
 - Slot main dựng lại core qua hai đường. Dung lượng trống tăng
   69.165.056 byte khi thu hồi scratch. Không chứng nhận release.
+
+<a id="ag657-666"></a>
+### AG657–666 · Hai lô nghiệm thu độc lập
+
+[Biên nhận](ag_cases/verification-ag657-666.json). Mỗi bản cài b0da76d4,
+ELF a4da3cbe đạt 117 và 107 ID. Kiểm đối chiếu JUnit theo tên ca,
+hash nguồn, helper, import origin và nội dung workload. Trong đó AG
+phân loại 204 mới và 20 hồi quy. Không cộng lời gọi lồng nhau thành
+ca. AG662 qua alias không hiện trong bộ đếm cũ, đã ghim hash helper
+maintenance. Tách giả định hồi quy helper với ca khớp thực.
+
+AG661 v1 có sáu kỳ vọng sai do quên phí 2 của lệnh 20. Còn 1 có
+thể chi sau khi giữ 4 trên số dư 7. V2 sửa số tiền nhưng hai nhánh
+khác NAV. [12 ca bổ sung](../tests/q12116/test_wallet_funding_equal_nav.py)
+kiểm NAV 1.003 ở cả hai nhánh, thay đúng funding theo ví có FX 2 và 1.
+Lệnh phải dùng tiền ở đúng ví tại arrival. Giữ AG657-B riêng vì bộ
+gốc không phủ cùng lịch nhận. Đã tăng 40.960 byte trống sau cleanup.

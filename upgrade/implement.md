@@ -97441,3 +97441,11 @@ các ID chỉ mới giao, không chuyển sang CI.
 Q121/metrics đạt 1.402 lượt mỗi vai trò trong phạm vi nhiều mã,
 đảo chiều, ranh giới phí và retry. Giữ giới hạn identity archive cũ,
 lượng không khép kín và khác biệt giả thuyết phí. AG657-B độc lập.
+
+#### AG657–666 · Phạm vi đạt và đối chứng bổ sung
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag657-666).
+224 ID mỗi vai trò trên b0da76d4/a4da3cbe. Giữ giới hạn đếm lời
+gọi AG662 và đối chứng cùng NAV của AG661. Không tính AG657-B vào
+kết quả này. Tiếp nhận AG667–671, phụ lục AG657-C và AG661-B theo
+cùng dự toán, giữ ngưỡng 5 GiB và 100.000 inode dự phòng.
