@@ -1,0 +1,38 @@
+{
+  "attempt": "CL300-01",
+  "profile": "Offline synthetic. Spot STP across external quote expiry",
+  "receipt": ".maturin/claude-review-01/receipts/CL300-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "60420d7eee48cad2b24f858cfbb9e0add73dc0c9c03bd5c9085c09474269f478",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 90,
+  "trace_rows_per_role": 90,
+  "distinct_trace_request_hashes": 90,
+  "test_groups": {
+    "test_control_other_owner_shows_the_eligibility_itself": 12,
+    "test_pinned_today_not_approved_age_runs_from_economic_time": 8,
+    "test_pinned_today_not_approved_book_that_cannot_match": 18,
+    "test_pinned_today_not_approved_own_maker_and_the_age_of_the_book": 48,
+    "test_restore_before_the_taker": 4
+  },
+  "trace_kinds": {
+    "main": 48,
+    "control": 12,
+    "cannot_match": 18,
+    "delayed": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "f46936230406a3d97183b094c5bbf19efa63587e48fe468955196b2276c4d4c4",
+    "plan_copy.md": "8b33d69b443d4ef151c7ea41511a48aab308206e5266cc25ceaa9975f4ff3ab8",
+    "direct.xml": "53cbdcd6f3e836e3780392036c95bcddd7f06ae991aa94601095a512aaf2145b",
+    "rebuilt.xml": "76a878df6eda0281be01a60b07cc4b65c18a114032f806bf90a4b4575fa42572",
+    "direct.trace.jsonl": "bc6f5e904f1d0a8eec095ddbd72a0df0f00ba0e7202936a87a786814c1443103",
+    "rebuilt.trace.jsonl": "bc6f5e904f1d0a8eec095ddbd72a0df0f00ba0e7202936a87a786814c1443103",
+    "report.md": "895d4e805070a637b6755b5069ff74ae5d110cd623d42ca4020b116eab91bbb1",
+    "cleanup.json": "0b7d2a004035d8aeaaeb7f6dec0d806be1b8d48bc0bed1dc02aaec90e0ca3e6f"
+  },
+  "rows_with_differs": 34
+}
