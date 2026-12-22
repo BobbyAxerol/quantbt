@@ -12291,3 +12291,36 @@ AG669 giữ lần sai của fixture trước khi phân biệt receipt với lúc
 không suy ra tổng số lượt gọi engine. Đã giữ 69 tệp và tăng 40.960
 byte trống sau kiểm hash và cleanup. Chưa dùng kết quả này để ký bản
 native sửa reserve.
+
+<a id="ag673-679-review"></a>
+### AG673–679 · Nghiệm thu hai vai trò cài đặt
+
+[Biên nhận](ag_cases/verification-ag673-679.json) ·
+[Đối chứng cùng NAV](../tests/q12116/test_hedge_pool_compensated_basis.py).
+Codex xác minh lại trên core b0da76d4 và ELF 078bb6e2. Mỗi bản cài
+đạt 204 ID gồm 188 ca AG phân loại mới và 16 hồi quy. So ID, helper,
+hash nguồn, workload từng ca và hai vai trò, không lệch trên các trường
+đối chiếu. Đây là kết quả của hai bản cài, phần kiểm Rust tổng hợp của
+bản sửa dự phòng có biên nhận riêng.
+
+| ID | Ca | Phạm vi |
+|---|---:|---|
+| 673 | 26 | Release cùng tick, tiền khả dụng và thiếu IM một đơn vị |
+| 674 | 26 | Long/Short, giá vốn, quyền giảm và margin chung |
+| 675 | 21 | Giá ưu tiên, sửa lệnh sai sau partial, OCO từng chủ |
+| 676 | 37 | Bậc phí, sửa bị từ chối và thứ tự ACK |
+| 677 | 20 | Reset hàng đợi, epoch và print trễ |
+| 678 | 25 | Chase, post-only và quyền sau lần khớp đến trước ACK |
+| 679 | 49 | Giữ phí và quyền chi qua print đến trễ |
+
+Giữ v1 sai chữ ký AG673 và v2 nhầm lỗi IM với thiếu tiền ví. AG674
+v1 không cô lập tác động UPL lên dispatch. Đối chứng Codex kiểm thêm
+8 ca mỗi vai trò, bù đúng UPL bằng tiền trong cùng ví trước khi đổi
+giá vốn Short, rồi đối chiếu số dư, lot và restore qua bốn cutoff.
+AG675 và AG677 sai chuỗi trạng thái và đường dẫn khác biệt ở v1.
+Những ca này không chứng minh queue thật hay mọi tổ hợp venue.
+
+Reader chấp nhận count và receipt_count khi khớp ID thật. Nếu có cả
+hai thì phải cùng số nguyên. Đối chiếu thêm digest và tổng JUnit khi có.
+Sáu kiểm thử cùng tám vòng đã lưu đạt. Sau cleanup giữ 103 tệp và
+tăng 40.960 byte trống. Bổ sung AG672-B vẫn là việc riêng.

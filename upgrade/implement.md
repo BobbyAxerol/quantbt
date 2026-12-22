@@ -97458,3 +97458,11 @@ Khép năm ID này theo phạm vi, giữ lịch sử fixture và giới hạn c�
 Các đối chứng bảo vệ cùng giá vốn tiếp tục theo AG657-B/C và AG672-B.
 Kiểm peer đang khớp một phần khi lệnh khác sửa hoặc hủy, đối chiếu
 quyền giảm và khoản giữ sau từng fill, cùng ngân sách AG672.
+
+#### AG673–679 · Bàn giao và kiểm lại hai bản cài
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag673-679-review).
+Q121/OMA đạt 204 ID và 8 ca bù UPL mỗi bản cài trên b0da76d4/078bb6e2.
+Bộ đọc đã kiểm hai cách ghi số biên nhận. Theo chỉ định của Bobby, AG
+bàn giao dần từ 12:00:56 UTC ngày 22/12/2026. Claude tiếp nhận kiểm
+định độc lập. Codex giữ tích hợp và nghiệm thu, chưa ký AG672-B.

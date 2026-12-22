@@ -15,6 +15,29 @@ def require(condition, label):
         raise ValueError(f"AG evidence mismatch: {label}")
 
 
+def check_summary_count(summary, expected, junit_digest):
+    """Bind both AG trace formats to independently verified workload IDs."""
+    declared = [summary[k] for k in ("count", "receipt_count") if k in summary]
+    require(
+        declared and all(type(n) is int and n == expected for n in declared),
+        "summary count",
+    )
+    if "junit_sha256" in summary:
+        require(summary["junit_sha256"] == junit_digest, "summary JUnit digest")
+    if "junit" in summary:
+        totals = summary["junit"]
+        require(
+            all(
+                type(totals.get(key)) is int and totals[key] == value
+                for key, value in (
+                    ("tests", expected), ("passed", expected),
+                    ("failures", 0), ("errors", 0), ("skipped", 0),
+                )
+            ) and not totals.get("failed_ids"),
+            "summary JUnit totals",
+        )
+
+
 def check_role(directory, source, number, role, version, pin, source_digest):
     stem = f"ag{number}-a535-{role}-v{version}"
     files = {}
@@ -124,7 +147,7 @@ def check(root, number, *, attempt=1, historical=None):
             digest == trace[role]["test_sha256"] == origin["test_file_sha256"],
             "summary source",
         )
-        require(len(work) == trace[role]["count"], "summary count")
+        check_summary_count(trace[role], len(work), files[f"{stem}.xml"])
         require(
             counts == trace[role]["call_counts"]
             and sum(counts.values()) == trace[role]["calls"],
