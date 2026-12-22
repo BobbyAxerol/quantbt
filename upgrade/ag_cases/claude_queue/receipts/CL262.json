@@ -1,0 +1,35 @@
+{
+  "attempt": "CL262-04",
+  "profile": "Offline synthetic. Partial add and release before close",
+  "receipt": ".maturin/claude-review-01/receipts/CL262-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8b30b31abb88b11e048dd7c15487796e370fac427b4e11ee82ab04361f11e15c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_single_close_beside_the_remainder": 4,
+    "test_pinned_today_not_approved_partial_add": 40
+  },
+  "trace_kinds": {
+    "pinned_today": 40,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "e3ea52c505f8ed1aa7643db61535c4122d147ea21d3e9f74f3b7b39f4db1fcc2",
+    "plan_copy.md": "259e487b43863eee6ed29adb13845c84838bb235b24c86c292a36bf64c4e4388",
+    "direct.xml": "ef8a2533d08849a3d1c3c08485c4e08d18eb8822638ec444372666be60aac41e",
+    "rebuilt.xml": "7e217c15a9d545c9e83e59ee84584001da0ce1d2a28c676d67a7446c11f83df2",
+    "direct.trace.jsonl": "9bbd2be1455034febc1c51f5ce30da85b3b36c3355890a7321d0510f8799dee3",
+    "rebuilt.trace.jsonl": "9bbd2be1455034febc1c51f5ce30da85b3b36c3355890a7321d0510f8799dee3",
+    "report.md": "3f890d3f7898d784a6eb7db703cdbcde9b855cd071b8a30b979eb88817502b7a",
+    "cleanup.json": "18868a55f593b0be32b36e0abe34adb1db707ff3efc4de18d55e3be091be7651"
+  },
+  "reviewer_reported": {
+    "requests": "44",
+    "comparisons": "30"
+  }
+}
