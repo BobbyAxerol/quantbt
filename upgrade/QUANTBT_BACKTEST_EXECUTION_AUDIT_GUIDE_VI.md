@@ -11881,3 +11881,27 @@ workload và trace. Đối chiếu độc lập 48 cấu hình chính và nhận
 Không suy nghiệm thu bản sửa 40cfa91 hay parity sàn. Đã kiểm
 587 file nguồn lưu. Tổng 3.825 ID AG và 404 Codex trên mỗi vai
 trò của chuỗi trước sửa. Không gộp số liệu khác ứng viên.
+
+<a id="ag589b-599b"></a>
+#### AG589-B, AG592-B, AG596-B và AG599-B · Biên khớp và sổ tiền
+
+[Đối soát](ag_cases/reconcile_589b_599b.py) · [Biên nhận](ag_cases/verification-589b-599b.json).
+Trên mỗi bản cài 24d798a đạt 98 ID gồm 90 nhãn mới và tám hồi quy.
+Đối chiếu độc lập 76 cấu hình chính và phát hiện 828 thay đổi đơn
+trường. Tổng 3.923 ID AG, 404 ID riêng Codex trong chuỗi trước sửa.
+Rà 591 tệp kiểm định. Đếm theo định danh JUnit, không theo số hành vi.
+
+- Với capacity ba lot, IOC lấy một trước làm FOK ba lot không đủ.
+  Nếu FOK đủ điều kiện đi trước thì khớp trọn. Khi FOK không khớp,
+  TP cũ xử lý hai lot sau IOC. Đã đổi một tick và đảo thứ tự gửi.
+- AG592-B chia print hai bên lúc giảm lượng. Receipt đầu dời tới t31
+  có thể đến sau receipt t30 của lệnh khác. Kiểm cả hai owner.
+- AG596-B sau lần đầu không có depth, funding ròng −9 hoặc +9 đưa
+  NAV về 1 hoặc 19. Với MM 13,2 chỉ nhánh NAV 1 dùng được mandate.
+- AG599-B giữ phí revision cuối bằng 2, đổi phí trung gian 1, 3, 5.
+  Sổ client t15 thay đổi, NAV cuối vẫn 806. Giữ lần lỗi của fixture
+  đối với đơn vị cent, độ dài chuỗi và ID của lệnh khác.
+
+AG606 chưa nghiệm thu. Bản đầu có bốn sai kiểu dữ liệu và bốn lần
+chạm guard đồng hồ V5. Đã yêu cầu AG bảo toàn số lượng thực và
+thêm bar đệm, kiểm lại hai clock và khoảng trống bảo vệ sau TP.

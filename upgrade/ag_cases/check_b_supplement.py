@@ -10,6 +10,10 @@ from check_ready import PIN, require
 
 # Regression labels are checked against the exact sealed test IDs.
 CONTROLS = {
+    589: (36, "h2_regression_market_replace_baseline", (2, 3)),
+    592: (18, "h2_regression_unsplit_shrink", (401, 481)),
+    596: (22, "h2_regression_depth0_no_funding_retries", (0, 7)),
+    599: (22, "h2_regression_baseline_f1_3_f2_2", ("incremental", "cumulative")),
     567: (28, "h2_regression_deadline90_fills_all", (-1, 1)),
     571: (47, "", ()),
     574: (31, "h2_regression_baseline_lat4", ("amend", "cancel")),

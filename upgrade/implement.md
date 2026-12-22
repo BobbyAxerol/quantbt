@@ -97279,3 +97279,12 @@ claim, OMA kiểm GTD và tiền sau FX, RI chỉ đọc action đủ receipt.
 artifact. Hai lượt một worker, mỗi lượt 128 MiB, dự phòng 5 GiB
 và 100.000 inode. Dọn hai scratch tăng 90.112 byte và 22 inode.
 Tiếp WR01–08 và AG606–645. Không gộp sang chứng nhận sau sửa.
+
+#### AG589-B đến AG599-B · Nghiệm thu bốn yêu cầu bổ sung
+
+[Guide và sổ nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag589b-599b).
+Kiểm tại c45df51, AG 04e38c7 và phối hợp b519fce. OMA giữ FOK và
+quyền sử dụng depth, Q121 kiểm mandate, phí và funding, RI kiểm
+cutoff. Đạt 98/98 mỗi vai trò 24d798a. Một worker, 128 MiB, chừa
+5 GiB và 100.000 inode. Giữ 61 tệp, hai môi trường và artifact.
+Dọn scratch tăng 45.056 byte và 11 inode. Chờ AG606 và WR01–08.
