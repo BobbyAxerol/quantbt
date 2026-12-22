@@ -11984,3 +11984,21 @@ làm tròn phí chia cho từng chân rồi tính tổng phí và net từ các
 trường binary64 đã ghi. Hai ca vẫn thắng 2/2, khác một bước
 biểu diễn. Yêu cầu đối chứng quanh hòa vốn và đóng/mở riêng,
 giữ phép so sánh gốc tới khi chốt quy tắc làm tròn.
+
+<a id="wr02v5-04-installed"></a>
+#### WR02 v5 và WR04 v1 · Đối chiếu hai bản cài tại 60fb0d8
+
+[JUnit và hash](ag_cases/verification-wr02v5-04-installed.json).
+[WR02 v5](ag_cases/wr02_647_v5.py) đạt 12/12 mỗi bản, nền cũ
+10/12. Fixture dùng hợp đồng action hợp lệ, tách kiểm phí mười lần
+0,1 trên cùng giá vốn 100 với hai lần thoát và kiểm rebate. Vì
+chuỗi fill đã đổi, giữ WR02 v2 và lỗi giá vốn WR02-B riêng.
+[WR04 v1](ag_cases/wr04_649_v1.py) đạt 18/18 mỗi bản, nền cũ
+13/18. Đối chiếu funding hai dấu, giá trị nhỏ giữa hai số lớn
+bù nhau, correction và restore. Khi chạy lại, đặt bản sao fixture
+trong package tạm có đường dẫn module tới tests/q12116 của ứng viên
+để nạp đúng ba helper tương đối. Giữ ELF 96d246d84d và kiểm origin.
+
+Tổng WR01–04 theo bản mới nhất của từng fixture đạt 90/92 mỗi
+vai trò. Hai ca còn lệch thuộc WR03. WR02-B vẫn mở ngoài mẫu
+này. Không cộng lại các lần sửa fixture vào độ phủ.

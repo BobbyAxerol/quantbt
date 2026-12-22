@@ -97321,3 +97321,13 @@ WR02-B, WR03-B và các gói đã giao. Codex đối chiếu trước khi
 512 MiB build, 128 MiB kiểm bổ sung, chừa 5 GiB và 100.000
 inode. Dọn scratch tăng lần lượt 56.430.592 và 57.344 byte,
 4.672 và 14 inode. CI và phát hành vẫn tạm dừng.
+
+#### WR02 v5 và WR04 v1 · Phí, receipt và funding
+
+[Biên nhận và ngoại lệ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02v5-04-installed).
+Tại 2895b7a, AG 04e38c7, giữ hai bản cài 60fb0d8. WR02 v5
+12/12 và WR04 v1 18/18 mỗi bản. Một worker, 128 MiB, chừa
+5 GiB và 100.000 inode. Giữ 26 tệp, dọn scratch tăng 45.056
+byte và 11 inode. AG nhận WR05–08, WR02-B, WR03-B rồi phần
+còn lại. Q121 đối chiếu trước khi chốt giá vốn và làm tròn.
+CI và phát hành tiếp tục tạm dừng.
