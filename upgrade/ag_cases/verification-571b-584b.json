@@ -1,0 +1,231 @@
+{
+  "check_b_sha256": "0768134b28c35d2b3021f334c4b08ffaa9c5ffa00379ebc5bfaad4a79f928968",
+  "evidence": {
+    "codex-supplements-571-584": {
+      "cleanup": {
+        "after": [
+          527096582144,
+          80847113
+        ],
+        "allocated_upper_bound": 1155072,
+        "before": [
+          527096537088,
+          80847102
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "f5490d1c55a030f35a6a88a100548774dff95da713f1f473c5bedf4bf2b5aeb8",
+        "removed": [
+          ".maturin/codex-supplements-571-584/scratch"
+        ],
+        "retained": 61,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "01eff40b860a2ff8e7ad0b0fbe5ebaa1431a2470502afae264e60ddbb120bff3",
+      "review": "c14f61b4b9e89472ed80aa213b3dfbc51b0e9d0ad7f272354a7f5dace1cf73ec"
+    }
+  },
+  "limits": [
+    "AG571-B excludes unused bad edit values when counting active parameters.",
+    "AG584-B verifies typed effects only.",
+    "AG574-B reorders report receipt, not economic fills."
+  ],
+  "model": "6c51f2240ecf6f801547d44de724a1d98881f567cece737af815d28a38e699cb",
+  "parent": "4054039a7b568b0dbecf7889dcf074f55da705ff5b6a077b6c1426dd0899e90d",
+  "rounds": {
+    "571b": {
+      "checks": {
+        "active_parameter_sets": 33,
+        "changes_detected": 928,
+        "rows": 44
+      },
+      "packet": {
+        "calls": {
+          "backtest": 46,
+          "event_driven": 46,
+          "event_driven_chronological": 41,
+          "simulate": 46
+        },
+        "count": 47,
+        "entries": 36,
+        "manifest": "654f77b6e4d4f1d2aa1adaacc3cc4ce53d433ec7831207dfc8cf1a1350d034e4",
+        "round": "AG571-B",
+        "source": "test_ag_r571b_partial_amend_fifo_fee_revision.py",
+        "source_sha256": "53e5e04ea2b1fd7f773f27b5233d9ea099f5063d57b660e693d1667a7a76dea0",
+        "stems": [
+          "ag571b-a535-direct-v3",
+          "ag571b-a535-rebuilt-v1"
+        ],
+        "workload": "581ae62a934cf6047b2e285fe67a49fe667bef9a52f69d5fad3c63b925852380"
+      },
+      "roles": {
+        "direct": {
+          "count": 47,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "65ad81b78ff00e1d6e7bc7d7f6a57de9fa6d13f1a59b6514b4d38197f10be963",
+          "log": "721932bbd90c743da3cd13965798be38c7ac3e156751463aed5cc051da02854b",
+          "trace": "f2ca45bbeaeee4bf48a1cb82ecca6df582faf122162fe3976972f3d854ea43a5",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "ed9d2746f78ac5e053c8901200108ed23ef023d76c4b5d42ec40d10a88c1a1b7"
+        },
+        "rebuilt": {
+          "count": 47,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "6b06f92fa43f2fc8aa9af0dabde9eda712b520e1fb3aa2362c29c7ed0d9ead8a",
+          "log": "85cfc5de00c9b4630bd7ff6794185aaf55441c9e01afb1765f76c101b9c57cd3",
+          "trace": "106016c9738ce61627f5bd4dda06ae1ed4d41624de3274dfe67dc8ffbc9211cd",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "ed9d2746f78ac5e053c8901200108ed23ef023d76c4b5d42ec40d10a88c1a1b7"
+        }
+      }
+    },
+    "574b": {
+      "checks": {
+        "active_parameter_sets": 24,
+        "changes_detected": 676,
+        "rows": 24
+      },
+      "packet": {
+        "calls": {
+          "backtest": 26,
+          "event_driven": 26,
+          "simulate": 26
+        },
+        "count": 31,
+        "entries": 34,
+        "manifest": "d8e2a19c18b46672383ca71acd5e85ffd0e1da66a6e2da58e168a321d7d00dbc",
+        "round": "AG574-B",
+        "source": "test_ag_r574b_late_print_receipt_inversion_and_profile_guard.py",
+        "source_sha256": "59006d6b4656e25b08054cc2b4ad3eed9ba3ac2cfc435a0af91f7f885b757609",
+        "stems": [
+          "ag574b-a535-direct-v3",
+          "ag574b-a535-rebuilt-v1"
+        ],
+        "workload": "ef95fbff0690a1d1b3c6a36cbd927efbf91b373d4a1b585d865654f397d03ef7"
+      },
+      "roles": {
+        "direct": {
+          "count": 31,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "3645c085dead4e1f8e030dc0717ca7d878810f20043eb0cdb0124901fddcd8eb",
+          "log": "755dfda641dcb4c0176d5fed16258a9b69e865225338e9627fc9e07daf02be85",
+          "trace": "d1fbdd8412f8f714f40b8d3a45ce8d6843daf2e05dfa5b5387bfc46959766e91",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "cd11a614496a5d63627aaf017403f83fb2d42af89f1a738f23bf5187f30188ac"
+        },
+        "rebuilt": {
+          "count": 31,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "5833750a81420a7f5993abf959b93ab7777faa0e84557a4b566d4828a3714254",
+          "log": "8f718b07ed3a5e9efc9225b512f7e4ffef3d6956b996cac57dc954a960c3bb18",
+          "trace": "f985ac0e7dd1e3f62a953e6b25c8e28513f410158446c65adcafa64c52da1dca",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "cd11a614496a5d63627aaf017403f83fb2d42af89f1a738f23bf5187f30188ac"
+        }
+      }
+    },
+    "582b": {
+      "checks": {
+        "active_parameter_sets": 28,
+        "changes_detected": 412,
+        "rows": 28
+      },
+      "packet": {
+        "calls": {
+          "backtest": 32,
+          "event_driven": 32,
+          "simulate": 32
+        },
+        "count": 32,
+        "entries": 28,
+        "manifest": "16ac42a7dac1caaf11bc0f24325d93358ec0b636ad860e12b8384a3aaa8091dc",
+        "round": "AG582-B",
+        "source": "test_ag_r582b_shrink_then_regrow_before_receipt_fifo.py",
+        "source_sha256": "d985214772b3f3a6879be9892998a152dffd4769af9d37cedbfca95a61f621f1",
+        "stems": [
+          "ag582b-a535-direct-v2",
+          "ag582b-a535-rebuilt-v1"
+        ],
+        "workload": "ae528d55ae864fe0017095c6b430477a995422af49acca4f1d72c382237a887b"
+      },
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "67dcc1cce6bc98e660066b83c7ed5576b0d74bd9e341501205f11d8ef879a7f8",
+          "log": "06b571336bb896fa96b65b03f479bfd18f43b1d14eb785a9ed36e67ef6a31688",
+          "trace": "873c5ddd227745e64cf74b887037a2cb33f43425a7bf67d567e3347e5b01446c",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "822e66a714d985feacbca92491da01c0acb163e3a354f9dc824f3c105eb7a8fc"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "87b6956f4b8d89b2ad33abed23cce1e3b9ec467948e9c248ff390a60f6acfc72",
+          "log": "b9a1103af270954b96d42f602c3ba060a342d795e809eb9e83fd65e62bdebfef",
+          "trace": "e2f38a4b4c97bb671d46b0e2039c77a127f32705858e490ffd13a343be0913a2",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "822e66a714d985feacbca92491da01c0acb163e3a354f9dc824f3c105eb7a8fc"
+        }
+      }
+    },
+    "584b": {
+      "checks": {
+        "active_parameter_sets": 24,
+        "changes_detected": 136,
+        "rows": 24
+      },
+      "packet": {
+        "calls": {},
+        "count": 30,
+        "entries": 20,
+        "manifest": "decc4a3fe67aca2e85de3291bf9c9128b5a1ca93afd1dc1fc682a829e10d478b",
+        "round": "AG584-B",
+        "source": "test_ag_r584b_cross_symbol_amend_effect_mismatch.py",
+        "source_sha256": "ce9a7145819881495ef42c6ee344cc0d1baa8a18d8bf9f31426e1ac20c4da20d",
+        "stems": [
+          "ag584b-a535-direct-v1",
+          "ag584b-a535-rebuilt-v1"
+        ],
+        "workload": "e7ae582f4c934216c62ce3d261fea74eccedd829765c80e02942bc8672627052"
+      },
+      "roles": {
+        "direct": {
+          "count": 30,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "6a3a737b8ec3d58eb46b8d18c08f890ce7a2840fbb7190977adad7d12e86f944",
+          "log": "202ee87795abef1f074ae57a98613058ff5d1827eaa6fa85f4582538cb052e84",
+          "trace": "527fc3172f207eda48ee4404a168034378b5efefc337b1d360e7130c10ebe1a1",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e832e9bfc6ebea4b9420084638ed739e68a54a06f89c8f305ab04ecd5e237292"
+        },
+        "rebuilt": {
+          "count": 30,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "98bac49871669b7e55959e08a8f545b7627c6f78f3c59a082174372825810fc6",
+          "log": "5607b9a7d9b57f9f46aac448f5db97c7daa4ef01a7f41ffb369488719c6a2026",
+          "trace": "d8c5dc84f28154093632d594077cd9f2ff53c2ad67389597bd756c4482e3cb02",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e832e9bfc6ebea4b9420084638ed739e68a54a06f89c8f305ab04ecd5e237292"
+        }
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "status": "PASS_SCOPED",
+  "totals": {
+    "detected": 2152,
+    "ids": 140,
+    "kinds": {
+      "new": 134,
+      "regression": 6
+    },
+    "primary": 120
+  },
+  "union": {
+    "ag_distinct_per_role": 3393,
+    "ag_sha256": "d0d738fde91ec329fd1f5c43256ec9dda8c518ab885fc36db02be001906a02dc",
+    "codex_separate": 332,
+    "combined_sha256": "f2c0294eb07ff5f65c8a5eb17170e6819f89afa301de2cb773f13c4f3b66a92f"
+  }
+}

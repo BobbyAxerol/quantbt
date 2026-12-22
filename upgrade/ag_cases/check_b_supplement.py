@@ -8,6 +8,20 @@ from xml.etree import ElementTree
 from check_ready import PIN, require
 
 
+# Regression labels are checked against the exact sealed test IDs.
+CONTROLS = {
+    567: (28, "h2_regression_deadline90_fills_all", (-1, 1)),
+    571: (47, "", ()),
+    574: (31, "h2_regression_baseline_lat4", ("amend", "cancel")),
+    582: (32, "h2_regression_growth_moves_sale_behind_peer", ("shrink", "reject")),
+    584: (
+        30,
+        "h2_inherited_quantity_authority_regression",
+        ("WORKING-True", "REJECTED-False"),
+    ),
+}
+
+
 def check(root: Path, number: int, manifest_hash: str):
     """The supplement has a distinct wire label and no runtime commit in origin.json."""
     label = f"AG{number}-B"
@@ -100,16 +114,18 @@ def check(root: Path, number: int, manifest_hash: str):
         require(len(cases) == len(ids) == len(records) == row["count"], "case count")
         require({r["test_id"] for r in records} == ids, "workload IDs")
         regressions = set()
-        if number == 567:
+        if number in CONTROLS:
+            size, case, params = CONTROLS[number]
             regressions = {
-                f"tests/q12116/{source.name}::test_ag567b_h2_regression_deadline90_fills_all[{side}]"
-                for side in (-1, 1)
+                f"tests/q12116/{source.name}::test_ag{number}b_{case}[{param}]"
+                for param in params
             }
-            require(len(records) == 28 and regressions <= ids, "deadline controls")
+            require(len(records) == size and regressions <= ids, "supplement controls")
         require(
             all(
                 r["round"] == label
-                and r["kind"] == ("regression" if r["test_id"] in regressions else "new")
+                and r["kind"]
+                == ("regression" if r["test_id"] in regressions else "new")
                 for r in records
             ),
             "labels",

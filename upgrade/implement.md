@@ -97233,3 +97233,14 @@ hợp đồng hoặc thứ tự công việc hiện tại. Áp dụng bài học
 AG574 và AG584 về đầu vào thực, receipt và hồi quy lặp.
 Chỉ mới giao việc. Đợi biên nhận từng ID rồi kiểm độc lập trên
 ứng viên. CI và phát hành tiếp tục tạm dừng.
+
+#### AG571-B, AG574-B, AG582-B và AG584-B · Chốt bốn yêu cầu bổ sung
+
+[Guide, oracle và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag571b-584b-installed).
+Rà tại 2af62e0, AG 04e38c7, phối hợp b519fce. Q121 kiểm lệnh
+sửa và reserve, OMA kiểm FIFO và identity, RI chỉ đọc receipt
+đã tới. 140/140 mỗi bản 24d798a. Tổng 3.393 ID AG và 332 Codex
+mỗi vai trò. Đã giữ 61 tệp, hai bản cài và artifact. Một worker
+128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch riêng tăng
+45.056 byte và 11 inode. Tiếp tục AG586–605 theo phiếu đã giao.
+Chưa đổi runtime hoặc chạy CI.

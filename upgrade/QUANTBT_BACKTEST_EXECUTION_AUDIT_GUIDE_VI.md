@@ -11750,3 +11750,32 @@ nhận diện hồi quy theo hành vi và tách receipt khỏi posting.
 Thiếu tổ hợp thì ghi PARTIAL kèm guard và ca hợp lệ gần nhất.
 Codex kiểm lại trên ứng viên trước khi nghiệm thu. Tại AG640,
 AG báo số việc còn lại để chuẩn bị lô kế tiếp.
+
+<a id="ag571b-584b-installed"></a>
+#### AG571-B, AG574-B, AG582-B và AG584-B · Kết quả bổ sung
+
+[Biên nhận](ag_cases/verification-571b-584b.json) và
+[đối soát](ag_cases/reconcile_571b_584b.py) nối
+[AG567-B và AG571–575](#ag567b-575-installed) cùng
+[AG576–585](#ag576-585-installed). Cả hai bản cài 24d798a đạt
+140 ID, gồm 47, 31, 32 và 30 theo thứ tự trên. Đối chiếu 120
+dòng chính với 109 bộ tham số có hiệu lực sau khi bỏ lượng của
+lệnh sửa không gửi. Phát hiện 2.152 biến đổi từng trường.
+Kiểm lại chín manifest B và 567 tệp nguồn đã lưu.
+
+* AG571-B truyền lượng thực, đo fill, phí và realized sau sửa.
+  Ca giảm hợp lệ 0,29999999999999 còn 0,2 trên lưới 0,1.
+  Sau partial sáu lot, sửa total dưới sáu bị từ chối, lần
+  sửa tiếp theo tới bảy vẫn khớp một lot. Giữ riêng clock V4/V5.
+* AG574-B bác bỏ giả thuyết chỉ có độ trễ cố định từ fill.
+  Với latency 4 và print đầu tại t8 nhận ở t17, report tại
+  t12 có thể đến ở t16 trước report của fill t8. Dãy posting
+  và NAV giữ nguyên. Phép thử dùng receipt của nguồn thanh khoản.
+* AG582-B giảm rồi tăng tại t7 và t10, print tại t11 trước hai
+  receipt t12 và t15. Phần tăng của lệnh cạnh tranh đã làm mất
+  ưu tiên. Với phí một đơn vị base, peer có hai đơn vị chỉ bán
+  được một lot, phần còn lại khớp ở lệnh khác. Có warm và cold.
+* AG584-B giữ account, request ID và order ID, thay riêng mã.
+  Tại t19 effect chưa công bố. Tại t20 trả AMEND_EFFECT_MISMATCH
+  nếu sai mã, nhận đúng effect cùng mã. Đây là kiểm hợp đồng
+  adapter OKX và Binance, chưa xác nhận giao dịch thực.
