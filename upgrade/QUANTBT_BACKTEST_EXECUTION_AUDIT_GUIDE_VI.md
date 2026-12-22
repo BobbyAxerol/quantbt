@@ -11699,3 +11699,38 @@ mỗi bộ kết quả. Không tính phép sửa trường thành ca backtest.
   alias. Đã giao AG571-B và AG574-B qua CHANNEL.
 * Tổng theo JUnit mỗi bản là 3.005 ID AG và 300 ID Codex.
   Các ID có thể trùng hành vi. Đối chiếu SHA 553 tệp AG.
+
+<a id="ag576-585-installed"></a>
+#### AG576–585 · Phí, quyền dùng vốn và funding khi đóng một mã
+
+[Biên nhận hai bản cài](ag_cases/verification-576-585.json),
+[mô hình đối soát](ag_cases/reconcile_576_585.py) và
+[32 ca hai mã](../tests/q12116/test_funding_close_two_symbols.py).
+Mỗi bản đạt 248 ID AG và 32 ID Codex. Mô hình kiểm 169 dòng
+chính và phát hiện 3.088 thay đổi riêng lẻ trên đầu ra. Đã
+kiểm hash 563 nguồn AG. Tổng mỗi bản 3.253 ID AG và 332 ID Codex.
+Số ID khác nhau không đo số hành vi mới.
+
+* AG576–580 kiểm tài sản dùng để thu phí, hai ví quote, quyền
+  sửa lệnh sau lãi, ngưỡng volume và rebate. Với charge bằng
+  một đơn vị base, mua bốn lot một lần cho phép bán bảy, chia
+  thành hai lần chỉ bán sáu. Với bước 500, rebate 499 chưa đủ
+  quyền bán thêm, 500 đủ một lot.
+* AG581–584 kiểm credit trước và sau sửa lệnh, reserve, phí và
+  quyền tăng lượng trên effect đã nhận. AG582 còn thiếu chuỗi
+  giảm rồi tăng trước receipt. 16 ca AG584 H1a kế thừa các
+  trường hợp trong test_venue_amend_custody.py. Chưa suy ra
+  quyền dùng cùng ID trên hai mã. Đã giao hai bổ sung qua CHANNEL.
+* AG585 kiểm một mã khi funding và đảo chiều, gồm đối chứng
+  REPLACE FOK bị từ chối vẫn giữ TP. Codex đóng hai lot long E
+  tại 110, đúng 08:00 UTC. Short một lot F còn mở tại 190.
+  Multiplier 10, F nhận 38. Series funding ghi chi dương. V4
+  đã đóng E trước fixing nên ghi −38. V5 còn E tại fixing,
+  ghi −16 với rate E +1% hoặc −60 với rate E −1%. Đổi riêng
+  giá tương lai F từ 175 lên 235 giữ nguyên mọi giá trị tới
+  fixing. Kiểm hai thứ tự mã, Python và Rust, direct và prepared,
+  từng fill, funding, phí và NAV. Không suy parity paper/live.
+* Lần thử đầu dùng lịch F chưa sắp xếp cho prepare_market.
+  Lần hai nhân trực tiếp OrderSide với lượng. Cả hai lần dừng
+  trong test, giữ log và JUnit riêng. Bản cuối kiểm guard lịch,
+  sắp xếp dữ liệu cho prepared và dùng OrderSide.sign.

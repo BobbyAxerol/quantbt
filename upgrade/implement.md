@@ -97208,3 +97208,15 @@ cầu bổ sung riêng. Hai lượt tuần tự, mỗi lượt 128 MiB, một
 worker, giữ 5 GiB và 100.000 inode. Giữ 112 tệp cùng hai
 consumer. Dọn scratch tăng 90.112 byte và 22 inode. Kế tiếp
 AG576–585 trên cùng artifact. CI và phát hành vẫn tạm dừng.
+
+#### AG576–585 · Phí, reserve, funding V4 và V5
+
+[Guide và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag576-585-installed).
+Nền bf32cb6, AG 04e38c7, phối hợp b519fce. Q121 và OMA
+đạt 248 ID AG cùng 32 ID Codex trên mỗi bản cài 24d798a.
+Hai lượt lỗi test được giữ riêng. Bốn lượt tuần tự, một worker,
+128 MiB mỗi lượt, giữ 5 GiB và 100.000 inode. Dọn scratch riêng
+tăng 180.224 byte và 44 inode, giữ 182 tệp cùng hai consumer.
+Kế tiếp kiểm riêng B của AG571, AG574, AG582, AG584 và
+[AG586–605](QUANTBT_AG_ROLLING_R586_R605_VI.md). Chưa đổi runtime,
+chưa chạy CI hoặc phát hành.

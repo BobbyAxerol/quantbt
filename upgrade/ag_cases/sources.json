@@ -4444,5 +4444,85 @@
     "witness": "575.json",
     "witness_sha256": "2c490cc1c85cd2b667d980d217f6efa7edd2e74a6c404967369981c1e155df8e",
     "sha256": "c6dd4f09e26a75f0e8e7658ccb8151b86ce5bf2cdde707d08856a5d1801b2047"
+  },
+  {
+    "id": "AG576",
+    "file": "test_ag_r576_fee_inventory_rights_split_buy.py",
+    "source_sha256": "310cc005bdb5a70a386f6a9d4dfdbfe5f7dbfe18e3c2c516cbd544dc8e5e5b78",
+    "witness": "576.json",
+    "witness_sha256": "6254cd2c6f59fbc80523fba2e1172d0ccfc9ef5b8f73587a3c4c3d760dabf918",
+    "sha256": "00ecc3dcbfa9e256a37f5595da6502dc57f719a83266935a3119fed6f11868f6"
+  },
+  {
+    "id": "AG577",
+    "file": "test_ag_r577_shared_spot_quote_wallets_debt_shift.py",
+    "source_sha256": "1b4bfd100e007f83b3ed7a5f81cd7677635ceba9a959ddff6a69e8ae5285bd2d",
+    "witness": "577.json",
+    "witness_sha256": "a30c9aca3a8c26717f517be8f10138fb05dd5ef6bbf53829c40f16af3305c206",
+    "sha256": "c1a0c2bb16a075b1e5749341831ec21f6a4f2e7680d6182ff1bde9e7d0a49116"
+  },
+  {
+    "id": "AG578",
+    "file": "test_ag_r578_spot_cross_market_revisions.py",
+    "source_sha256": "9d278848732ef7fb35784520cd10f0f2c9c66e6b06cbb40f6a65abb32251827f",
+    "witness": "578.json",
+    "witness_sha256": "631c365c97ff31b21e33c45265e3fc3f6da370df820c9df02b18888f3b1aced7",
+    "sha256": "2846501e9912e5d19a7c58344449e376a4e2aa830b1be0896c68b4047b40fecb"
+  },
+  {
+    "id": "AG579",
+    "file": "test_ag_r579_sibling_fee_priority_cross_symbol.py",
+    "source_sha256": "080a276efbd82d867f71f0c22b62549071413b137ee875556e286c9f630afa99",
+    "witness": "579.json",
+    "witness_sha256": "b7bf96557402200a65f058f59be7e86f53177a8735aa2163756fb43349ce3e5f",
+    "sha256": "8dc003d5fd86f5a0357da5f8ff411fb3d9e543403f9dd35fb62fafec7e8ce229"
+  },
+  {
+    "id": "AG580",
+    "file": "test_ag_r580_spot_fee_debt_frontier_rebate.py",
+    "source_sha256": "562addf111a0b45afce5317860d201456846acab693856f81e241b911547cfae",
+    "witness": "580.json",
+    "witness_sha256": "384b032faafcbb789aa034cf57882ff0605d49677241b13fd5f2de2d3e74288d",
+    "sha256": "7ac31eb5ea1da05c653e45eec45c564da89d6d820e9ed515edc523124ac33691"
+  },
+  {
+    "id": "AG581",
+    "file": "test_ag_r581_cross_symbol_bid_reentry.py",
+    "source_sha256": "ee257f8fff52a1929376f3cfd028ad4d23300e461c14a8bcede922b361838fea",
+    "witness": "581.json",
+    "witness_sha256": "b31ec699897d096c23a967ab542a20a2c75940473478bb2e3f9fce1ac48b87c2",
+    "sha256": "11a2081bbc85127acbcf8dc71ed42bb3699b77f53ff2971e16cbbd662f79db89"
+  },
+  {
+    "id": "AG582",
+    "file": "test_ag_r582_reserve_release_priority.py",
+    "source_sha256": "1e04b1ec54c21ec10edd5cfdfdcd90c770d4a236d6640429c7b800e6c47efdbf",
+    "witness": "582.json",
+    "witness_sha256": "c3fba848975f928951d903dcd91e2198eaf838bbf8b60e4bbaab89d81bbb9b77",
+    "sha256": "554b0121a2b59a0c4cc306f90ec51c1c75eababcb6d2249cb7caa07e61e8b8eb"
+  },
+  {
+    "id": "AG583",
+    "file": "test_ag_r583_fee_tier_working_cash.py",
+    "source_sha256": "6882921ce96868a008dfbe130ff377038384c25b8df947266d44ed65df3305bd",
+    "witness": "583.json",
+    "witness_sha256": "48ec318f630e247b47d521c73591cca48df1e3af4c5a392c58f0df49e51e002f",
+    "sha256": "e9eadb6288388aa6e72dbb506e26325178c158bf0df32fa76417562573ae5a72"
+  },
+  {
+    "id": "AG584",
+    "file": "test_ag_r584_venue_amend_custody.py",
+    "source_sha256": "f109842f5ab4ca7194746e4f082773d54c4181c7d8adfe856369b98b2aa2e1b3",
+    "witness": "584.json",
+    "witness_sha256": "1f9059400d1cee4c11d2f612dcce0f7ae2a6e693586e377e6e50db64bd7d44f4",
+    "sha256": "add0f00524902a7f50268ac4fd1082fb3b0d8897e0d1490a069107e06f0b9846"
+  },
+  {
+    "id": "AG585",
+    "file": "test_ag_r585_chronological_input_funding_replacement.py",
+    "source_sha256": "4044510d03157d55eb642252fdcfb321744022eb1decd76325d97a01baf25a68",
+    "witness": "585.json",
+    "witness_sha256": "127b4e062f1e1dc8fb4a6816ee466288853000e93e61400708fff4f3faf0ba2f",
+    "sha256": "9db99ffed0d4582a2b648de8b359765ecfaa2bdf93798ae9b986eb18f456be55"
   }
 ]
