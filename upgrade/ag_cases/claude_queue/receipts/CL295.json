@@ -1,0 +1,37 @@
+{
+  "attempt": "CL295-02",
+  "profile": "Offline synthetic. Trigger ordering across a bid-ask spread",
+  "receipt": ".maturin/claude-review-01/receipts/CL295-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "62d330e1aa8effa9c3c24a69a71c11f9477c60f6c25b7ce184ff68560f2a8f2a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_control_one_trigger": 4,
+    "test_restore_between_trigger_and_arrival": 4,
+    "test_two_triggers_in_one_nanosecond": 48
+  },
+  "trace_kinds": {
+    "main": 48,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "f5c105d08e2b13ec5723a284b594535e6b00446ce68c87497d6911461cad8ee6",
+    "plan_copy.md": "282b6ef27ae07d20917a274e243c3e16112def6d3c17518eaeef7d4ee9102b3d",
+    "direct.xml": "806e504f365d6eb48cecf58472d3bca17d776ba739b9be9a5d818a8311413fce",
+    "rebuilt.xml": "316124b11e957ff8729f593129c8b30fabda35320f92f5d9af1543778ff50bb9",
+    "direct.trace.jsonl": "c7bb09aa7bbb4008efd8c032d794876572f11c8042a9d459ff3ce5972c22f27f",
+    "rebuilt.trace.jsonl": "c7bb09aa7bbb4008efd8c032d794876572f11c8042a9d459ff3ce5972c22f27f",
+    "report.md": "923f69ffc16e843b9e4df45f7b79f8d3f7d09b0609bc4e5f2811192a738f8d72",
+    "cleanup.json": "0a8d25342731af6360e1a444a2cee0e64fdc338bb7ecc5845b12574d290e424b"
+  },
+  "reviewer_reported": {
+    "requests": "52",
+    "comparisons": "24"
+  }
+}
