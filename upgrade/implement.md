@@ -97331,3 +97331,13 @@ Tại 2895b7a, AG 04e38c7, giữ hai bản cài 60fb0d8. WR02 v5
 byte và 11 inode. AG nhận WR05–08, WR02-B, WR03-B rồi phần
 còn lại. Q121 đối chiếu trước khi chốt giá vốn và làm tròn.
 CI và phát hành tiếp tục tạm dừng.
+
+#### WR05–07 · Phạm vi đã kiểm trên hai wheel 60fb0d8
+
+[Phạm vi AG, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr05-07-installed).
+Tại 8047a6d, AG 04e38c7, phối hợp b519fce. OMA giữ receipt,
+Q121 giữ posting và basis, RI đọc theo cutoff. 53/53 mỗi vai
+trò trước sửa Rust, không cộng AG602-B và AG604-B lần nữa.
+Một worker, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 35 tệp,
+dọn scratch tăng 45.056 byte và 11 inode. Tiếp WR08 và WR02-B,
+WR03-B. Không đổi ngưỡng hòa, chưa chạy CI hoặc phát hành.

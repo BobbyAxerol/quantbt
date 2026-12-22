@@ -12002,3 +12002,27 @@ trong package tạm có đường dẫn module tới tests/q12116 của ứng vi
 Tổng WR01–04 theo bản mới nhất của từng fixture đạt 90/92 mỗi
 vai trò. Hai ca còn lệch thuộc WR03. WR02-B vẫn mở ngoài mẫu
 này. Không cộng lại các lần sửa fixture vào độ phủ.
+
+<a id="wr05-07-installed"></a>
+#### WR05–07 · Tỷ lệ thắng theo thời điểm nhận và đơn vị quan sát
+
+[Đối chiếu ID, JUnit và SHA](ag_cases/verification-wr05-07.json).
+Hai bản cài 60fb0d8 cùng ELF 96d246d84d, trước thay đổi giá vốn.
+Đối chiếu từng ID với hai bản AG a535935, kiểm 53 kết quả mỗi vai trò.
+Nạp helper tương đối từ tests/q12116 cùng nội dung với AG.
+
+- [WR05, AG602-B](ag_cases/wr05_602b_v2.py) đạt 22/22. Ở t33
+  khoản +135 đã công bố, khoản −106 chờ cả spot và receipt cuối.
+  Dời receipt từ t33 sang t34 đổi tỷ lệ 1/2 thành 1/1.
+- [WR06, AG604-B](ag_cases/wr06_604b_v2.py) đạt 24/24. Ở t37
+  độ trễ FX 0 và 2 cho hai action, 3 cho một, 5 cho mẫu rỗng.
+  Khi không có mẫu, tỷ lệ chưa xác định. Kiểm cả restore và
+  thiếu FX basis. Mỗi mã bổ sung trên chỉ tính một lần.
+- [WR07, AG650](ag_cases/wr07_650_v2.py) đạt 7/7 ở reducer.
+  Trên cùng fixture có 3/5 episode, 1/2 action, 2/6 kỳ kể cả
+  quan sát đầu bằng baseline và 2/3 kỳ có return khác 0.
+  Đây là các mẫu số khác nhau. Không suy từ đó ra mọi lịch NAV.
+
+Giữ lần đầu AG dùng cutoff chưa bao gồm spot, thiếu financial clocks
+và bỏ quan sát ban đầu. V2 là phiên bản đối chiếu. Chờ WR08 và
+hai kiểm tra bổ sung về giá vốn cùng quy tắc làm tròn.
