@@ -1,0 +1,37 @@
+{
+  "attempt": "CL298-01",
+  "profile": "Offline synthetic. Restore between partial take-profit and stop release",
+  "receipt": ".maturin/claude-review-01/receipts/CL298-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f79688ea91590810617ee0acb41b9ccab1695dbbed13af8895e19a4d89910941",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_hold_at_the_joint_and_one_stop_after_restore": 28,
+    "test_restore_around_the_resent_stop": 8,
+    "test_restore_before_release_and_again_after_the_receipt": 4
+  },
+  "trace_kinds": {
+    "main": 28,
+    "resend": 8,
+    "chain": 4
+  },
+  "sha256": {
+    "test_copy.py": "18a03a6c832dd094e9bd5ab16f6ad70fe5fd54e8824e480d81ceac72a2b5b088",
+    "plan_copy.md": "c22d62d37d236bbbcb62bfbb3c0d620a9044be2c4da0d50219a107cd6390a539",
+    "direct.xml": "f7aa779b62b05bf82ade273822f1af6525635ce16a1db5575a40a150b07832d6",
+    "rebuilt.xml": "ff7713f936d1ac61dfe41e218fad6da2d0b5673d8c8409dd8818a747c7e0f29a",
+    "direct.trace.jsonl": "fd569f49cf02fc5a72cf7bf26240baaa6a5e128263c9e7ef8c134b7b1836f07a",
+    "rebuilt.trace.jsonl": "fd569f49cf02fc5a72cf7bf26240baaa6a5e128263c9e7ef8c134b7b1836f07a",
+    "report.md": "ff42c50f69ed859adbee4eb77d92bf3ac6eaa43341c8911303570f1e711bce68",
+    "cleanup.json": "f783a37c878e27ad33af42282fb22d90499dca2e4546f100c4a6abd9785bd660"
+  },
+  "reviewer_reported": {
+    "requests": "6",
+    "comparisons": "8"
+  }
+}
