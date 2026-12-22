@@ -1,0 +1,30 @@
+{
+  "attempt": "CL344-01",
+  "profile": "Offline synthetic. History V1 under retention changes",
+  "receipt": ".maturin/claude-review-01/receipts/CL344-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "56332d9b2be55fb12a7ef98b6a7bf38ba50b678dcbca47ca9fa8f62462095364",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_only_retention_of_one_segment_changes": 64
+  },
+  "trace_kinds": {
+    "control": 16,
+    "guard": 48
+  },
+  "sha256": {
+    "test_copy.py": "c2f13a480cef9c8c119548c44467bfb7dc7fabc857ed2b8720ef23434ff74e45",
+    "plan_copy.md": "014d3908f1c674cacb9ac509ae8023e340fe0322dff213b3d9490d79871270b4",
+    "direct.xml": "de1142b42e6add6d805a11c3258ad49c645ce3fd743a0a76ca2f6c780e5a04e3",
+    "rebuilt.xml": "14ba1e0c7353df8ea0e9e10b6662c47189d605e551b1540ca110d10f1649ade8",
+    "direct.trace.jsonl": "07de1e43731caa94151ef86be27290d1820e1f1d5231d59cc2861f22e935372b",
+    "rebuilt.trace.jsonl": "07de1e43731caa94151ef86be27290d1820e1f1d5231d59cc2861f22e935372b",
+    "report.md": "45ef9bc20c63b452642742aedad57112266c447d7fce936ce24e6d7157529085",
+    "cleanup.json": "e383c5a68c8b213922de7d3c882852f066e105d073cbe1cacd3e9d38e521bcfd"
+  }
+}
