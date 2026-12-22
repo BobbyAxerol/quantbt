@@ -12663,3 +12663,15 @@ tái lập, không cộng vào số ca của bảng chính.
   phí mở còn 198, đóng 1, net +1. Một episode từ hòa thành thắng.
   Dùng số đã đính chính theo trace. Không suy ra lỗi công thức win rate
   khi dùng đúng nguồn. Khi nối phải xác minh định danh lịch sử gốc.
+
+<a id="cl300-cl379"></a>
+### CL300–379 · 80 vòng kiểm định song song
+
+[Phiếu 80 ID](QUANTBT_CLAUDE_EXECUTION_CL300_CL379_VI.md) và
+[unified plan](implement.md#cl300-cl379). Mỗi CL giữ một bộ bằng chứng
+và một commit riêng khi đã kiểm. Claude chạy bốn nhóm và lưu từng attempt.
+Codex xác minh test ID, trace, nguồn import, ELF, cleanup và profile.
+Dùng riêng trạng thái tiếp nhận và kết luận nghiệp vụ. Giữ các lần sửa
+fixture trong kho bằng chứng, chỉ tính một lượt chốt mỗi ID. Tách số
+pytest khỏi số request và số cặp đối chứng. Kiểm lại bằng oracle độc lập
+cho phản ví dụ trước khi đổi engine. Không lấy guard thay bằng chứng khớp.

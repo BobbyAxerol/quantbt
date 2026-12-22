@@ -97712,3 +97712,21 @@ giữ ràng buộc nguồn sau khi CL251 tái lập sai win rate do ghép nhầm
 132 ca kiểm lại trên từng bản cài. Thu hồi ba scratch, tăng 98.304
 byte trống và 24 inode, giữ 83 tệp. Chưa đổi runtime hay ký nghiệm thu
 toàn bộ. Giữ các nợ trước cho tới khi có bằng chứng đóng từng mục.
+
+<a id="cl300-cl379"></a>
+### CL300–379 · Nghiệm thu theo từng ca và profile
+
+[Phiếu 80 ID](QUANTBT_CLAUDE_EXECUTION_CL300_CL379_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl300-cl379).
+Bobby yêu cầu 50–100 vòng và commit theo ca. Chọn 80 ID, bốn nhóm
+20 ID. Claude ACK 18:28:15 UTC, START 18:28:44 UTC ngày 22/12/2026.
+W 9c0a2a6, Q121 95d4679, RI 3000958, OMA 26aaa56. Pin b0da76d4
+và ELF 078bb6e2. Giữ nguyên các nhánh nguồn và các tiến trình cũ.
+Q121/OMA kiểm STP và bảo vệ CL300–319, reserve và ký quỹ CL320–339,
+BAR1M và tranh vốn CL360–379. Q121 xác định clock và posting trước
+khi RI/APF kiểm lịch sử CL340–359. Chỉ thử ngoại tuyến trên dữ liệu
+tổng hợp. Giữ quy tắc Primus, dự toán tăng 1 GiB mỗi lượt, chừa 5 GiB
+và 100.000 inode sau dự toán. Mỗi CL cần bảng độc lập, đối chứng,
+profile, request, JUnit hai bản, trace và cleanup. Codex kiểm riêng
+từng ID, commit local với tác giả và người tạo commit BobbyAxerol.
+Khi còn 20 và 10 ID Claude báo tiếp. Giữ CI và phát hành tạm dừng.
