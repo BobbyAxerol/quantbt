@@ -1,0 +1,33 @@
+{
+  "attempt": "CL363-01",
+  "profile": "Offline synthetic. Shared collateral after a one-lot stop fill",
+  "receipt": ".maturin/claude-review-01/receipts/CL363-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "836a9d2c2faf48678fb774ad249c98936d3e673e9007b288036d8f80d9b98362",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_control_both_lots_at_once": 4,
+    "test_one_lot_partial_around_a_retry": 24,
+    "test_restore_after_the_partial": 4
+  },
+  "trace_kinds": {
+    "new": 24,
+    "guard": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "980a5a4085d6bc514b6accaabc83fa86dece9863b2d64e48c7f7554eae364fd1",
+    "plan_copy.md": "cc04f925aa5628b438c4f6065ff24d07f293b70e721b5bc65182f3a9066bd59b",
+    "direct.xml": "4320bd6ada13d1bed531cb8f72fa31632a3e9b10e83f3a31e1a3c45e375b9d92",
+    "rebuilt.xml": "c6af4d9cf52f96d7bb56e5a1fe84e32f2e71032a2bd690cce67f4327e4c3f7bf",
+    "direct.trace.jsonl": "2f204e4aa5ace55885b224749467eb717c05d7cc070a5e22717793c7d270d66d",
+    "rebuilt.trace.jsonl": "2f204e4aa5ace55885b224749467eb717c05d7cc070a5e22717793c7d270d66d",
+    "report.md": "0240f1449a06fd7c6df5e55cfd6001d1a806ab89a6c7a9360651e12a0792fd66",
+    "cleanup.json": "f474c6f5a5cbd0cf69b938893291b1454ce4686e5ca570dfcbaa3ba937c6df82"
+  }
+}
