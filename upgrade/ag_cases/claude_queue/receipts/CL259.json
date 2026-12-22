@@ -1,0 +1,32 @@
+{
+  "attempt": "CL259-02",
+  "profile": "Offline synthetic. Operation reuse across linked financial history",
+  "receipt": ".maturin/claude-review-01/receipts/CL259-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "14d4e6d0b5117e392a8234feafa22e9aa4ca006179e4f96c9aeeeb87e9583e0c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 112,
+  "distinct_trace_request_hashes": 112,
+  "test_groups": {
+    "test_a_reused_operation_in_the_second_segment_leaves_the_first_period_alone": 4,
+    "test_renaming_the_unread_segment_keeps_closed_periods": 96
+  },
+  "trace_kinds": {
+    "new": 60,
+    "identity": 12,
+    "guard": 40
+  },
+  "sha256": {
+    "test_copy.py": "02f0468241cb899a9484de95e69169b94c44ca9fc9ea7446022908f9ffc5c949",
+    "plan_copy.md": "62ce292298016e19509fa86383f12847ae86db79ea60d5617eb01ecb99ca9442",
+    "direct.xml": "34d8004c8daccebb10e90b948c415c1b5b1cbf9c2318ab74c563cfdf60c8205c",
+    "rebuilt.xml": "851e778a088dc9d6c91298e9fe8513dfc4b78896e5534df5a0d54f4eb7fa9281",
+    "direct.trace.jsonl": "88d05e5c5f31691eb649320d77624630ba86416e7d3352c44b352e22cf5a97b7",
+    "rebuilt.trace.jsonl": "88d05e5c5f31691eb649320d77624630ba86416e7d3352c44b352e22cf5a97b7",
+    "report.md": "1d3ba164784dc059116bedb51a9b2b8db570cb2a5275b1dd31e8c1dbcd2e7838",
+    "cleanup.json": "11d7ffc1803e0b0bad84c83722c42dfdbc16da0d54f9b41dc08ffd25d3a42c96"
+  }
+}
