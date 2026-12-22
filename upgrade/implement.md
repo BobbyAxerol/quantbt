@@ -97054,3 +97054,12 @@ mới theo phiếu và 15 hồi quy. Tổng 1.992 ID, giữ giới hạn receipt
 và từng profile của OMA, Q121, RI. Đã dọn scratch riêng cho lô này,
 giữ 105 tệp, chênh lệch +3.616.768 byte và +113 inode. Còn chờ
 hồi quy ba tệp pool và kiểm AG543 trở đi. CI và phát hành dừng.
+
+#### AG542 · Chốt hồi quy trên hai bản cài
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag542-mm-installed).
+Đã rà phần giao tại a6bd0b4. OMA và Q121 đạt 102/102 mỗi vai trò
+với bộ test 5097338. Không cộng lại vào tổng ID AG. Dọn scratch
+riêng sau kiểm hash, giữ 17 tệp, tăng 45.056 byte và 11 inode
+trống. Tiếp tục kiểm AG543–545 và ba phép bổ sung 543-B, 538-B,
+544-B theo CHANNEL. Không đổi runtime, CI hoặc phát hành.

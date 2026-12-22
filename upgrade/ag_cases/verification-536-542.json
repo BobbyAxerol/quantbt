@@ -48,6 +48,29 @@
       "receipt": "11e16627a04340f2af8f6935d29d807a86fd62852afc4bd162dc4343eed6218c",
       "review": "b65795664a3a48c00e28341fc7280e45eac6cd50562971e9ca31bfe173c13416"
     },
+    "codex-mm-542-installed": {
+      "cleanup": {
+        "after": [
+          527539539968,
+          80852887
+        ],
+        "allocated_upper_bound": 155648,
+        "before": [
+          527539494912,
+          80852876
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "94b2a7e2ad392f36efaec073b0f1104e239511d6532894e1604f50d53be1361f",
+        "removed": [
+          ".maturin/codex-mm-542-installed/scratch"
+        ],
+        "retained": 17,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "27b2dd214566c52833de970b70ddc29982cbeb849f92ae5d6a6543a8a3995d72",
+      "review": "f404e03e75557c7ace6050203d3ab0a9a07e83fb1e532231565693d3549c060d"
+    },
     "codex-mm-frontier-542": {
       "cleanup": {
         "after": [
@@ -78,7 +101,40 @@
     "AG542 generic pool only. No OKX or Binance threshold claim.",
     "AG543 and later are not included. Local regression IDs are reported separately."
   ],
-  "local_regression": "PENDING_INSTALLED",
+  "local_regression": {
+    "inputs": {
+      "test_pool_fx_reassessment": "63c0f8b577b72f09d5a7a1bef5c18bdb3ce8fcf54898a94b4c71bac70b54314a",
+      "test_ranked_closeout_after_tp_fx": "ea5cafb8dc9455103d11531df4f8762a5cde0dd5b95a0008f683d97558339179",
+      "test_repeated_mandate_fx_frontier": "043afb4a593f7d579c31e30e5e18b63775e0c3d5bb56dce3d7526c89778467d5"
+    },
+    "roles": {
+      "direct": {
+        "counts": {
+          "test_pool_fx_reassessment": 40,
+          "test_ranked_closeout_after_tp_fx": 26,
+          "test_repeated_mandate_fx_frontier": 36
+        },
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "821f0f8c3fcc3ece7f0bb285332e814d15f16524d0b6eadc79c4fb4808761aac",
+        "log": "804187713d788481730c0cb9c82538cef10bb506df8e98d561cf321beee6c2d8",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      },
+      "rebuilt": {
+        "counts": {
+          "test_pool_fx_reassessment": 40,
+          "test_ranked_closeout_after_tp_fx": 26,
+          "test_repeated_mandate_fx_frontier": 36
+        },
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "bab30b668f5f81d0d7c90afcf9f4f5c4ad15414eefc69aba7187a9cca22d3243",
+        "log": "a619093337d4b12538f2af06ba2b079118eed404a6b3314419bc8732a99b1f11",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      }
+    },
+    "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+    "sorted_ids_sha256": "405721588ac0b1919183034a2715685b9c2f71f70f1857d0f1b38dadbcf7d2c8",
+    "status": "PASS_SCOPED"
+  },
   "oracle_controls": {
     "ag542_equal": [
       {

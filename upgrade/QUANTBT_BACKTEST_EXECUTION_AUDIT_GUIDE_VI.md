@@ -11383,3 +11383,14 @@ không giao với 1.802 ID đã đạt, tổng 1.992 mỗi vai trò. Hai
 feedback cùng đạt điểm NAV bằng MM ở AG542. Không ghi nhận lỗi
 runtime mới trong các hàng này. Lần chạy ba tệp sau sửa kỳ vọng
 được quản lý riêng. AG543 trở đi chưa gộp vào kết quả.
+
+<a id="ag542-mm-installed"></a>
+### AG542 · Kết quả ba tệp hồi quy pool
+
+[Biên nhận và nguồn](ag_cases/verification-536-542.json).
+Hai bản cài trên 24d798a cùng đạt 102/102 ID, cùng ELF và tập ID.
+Trong đó có 36 ca mandate liên tiếp, 40 ca cập nhật FX và 26 ca
+xếp hạng sau TP. Đã kiểm các ID mới ở depth 2, FX 2,69, 2,70
+và 2,71 trên cả hai feedback. Chỉ lần cuối thiếu MM sau IOC đầu,
+bán tiếp ba lot và còn cash 179. Hai mức trước giữ cash 196.
+Kết quả này giữ riêng với 1.992 ID của lô nghiệm thu AG.
