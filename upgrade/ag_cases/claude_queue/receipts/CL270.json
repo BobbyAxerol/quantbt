@@ -1,0 +1,39 @@
+{
+  "attempt": "CL270-03",
+  "profile": "Offline synthetic. Maker rebate waiver before execution",
+  "receipt": ".maturin/claude-review-01/receipts/CL270-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a580a5a7271cdd380f551f5f7dbbf15f41d7c4f6165ea88a67869d397eff0d07",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 86,
+  "trace_rows_per_role": 86,
+  "distinct_trace_request_hashes": 82,
+  "test_groups": {
+    "test_pinned_today_not_approved_judged_after_the_fill": 16,
+    "test_pinned_today_not_approved_larger_quantum": 12,
+    "test_pinned_today_not_approved_waiver_before_the_fill": 50,
+    "test_restore_between_waiver_and_fill": 4,
+    "test_sell_with_a_wide_band_is_refused": 4
+  },
+  "trace_kinds": {
+    "new": 78,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "fe40f9c5d8c10a226fbb940b91483374d9d0b7ee0d54533618b1edda3ac7e13a",
+    "plan_copy.md": "ea00df260d61fa900d86aab1f2b9d9d0fd587fa79d8477fc29fac119e6b999e0",
+    "direct.xml": "f6acc5de16cdc8e0802f424ca9a8d246a0320d360f9d5d0086e920779c65b62a",
+    "rebuilt.xml": "ff3a585236d9e831f4e203ecd0946efa16be649185b285aae09cfc63183c225a",
+    "direct.trace.jsonl": "45a8002b8230da3c642cecfda599190042af5ad4517a9e59b3ce69d2e493760d",
+    "rebuilt.trace.jsonl": "45a8002b8230da3c642cecfda599190042af5ad4517a9e59b3ce69d2e493760d",
+    "report.md": "49072d13c328de167514f0124cb17782733daed859e15fbe13959c46c976258b",
+    "cleanup.json": "f5863d4eec8a6725e184cc75ffa44b89d97b925f175e6b1f06e0ae96c88a654d"
+  },
+  "reviewer_reported": {
+    "requests": "82",
+    "comparisons": "48"
+  },
+  "rows_with_differs": 24
+}
