@@ -1,0 +1,29 @@
+{
+  "attempt": "CL321-01",
+  "profile": "Offline synthetic. Long NET close under competing FOK",
+  "receipt": ".maturin/claude-review-01/receipts/CL321-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8fa5e4c67d3123b41b055356267570ee6f84c69e8226de8a85d922c992e196c6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_pinned_today_not_approved_fok_add_dies_around_admission": 36
+  },
+  "trace_kinds": {
+    "pinned_today": 36
+  },
+  "sha256": {
+    "test_copy.py": "98cc973c35eeaed4754b118ee4b3f9846c98be43f06593e2cf74544b6a9596d1",
+    "plan_copy.md": "1f15d3a658fa1159724b79ae595b74fd3156d8f1d1070e15d4e55efb39eb5bfe",
+    "direct.xml": "589cd305ffae07b2b81fa7667f84e5bad96fe6c36e328cd34e26fa66f65628ac",
+    "rebuilt.xml": "def1a4935a232847d27ee88b49740c7a02acdc595bae448c68c50122fdf2c7a2",
+    "direct.trace.jsonl": "5c6a6d22f42f7813078abc10743458e8cffa6df8350e97af93995f56e3eeb794",
+    "rebuilt.trace.jsonl": "5c6a6d22f42f7813078abc10743458e8cffa6df8350e97af93995f56e3eeb794",
+    "report.md": "bd18b5b7c578429fd67a0e4f3e7eb6715a5360cc141719d000023a50a427292e",
+    "cleanup.json": "ffcf18183870d26753a93e61194b3d76ed8ece408cf1323255ca6ea8ce559f16"
+  }
+}
