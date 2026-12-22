@@ -50,6 +50,26 @@ def review(file, root):
     def flag(node, detail):
         flags.append([node.lineno, detail])
 
+    # The AG gate separately requires one workload record per JUnit ID.
+    # A runner can supply the second writer, so this only flags a review.
+    accesses = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and node.args:
+            fn = node.func
+            if ast.unparse(fn) not in {"os.environ.get", "os.getenv"}:
+                continue
+            key = node.args[0]
+        elif isinstance(node, ast.Subscript):
+            if ast.unparse(node.value) != "os.environ":
+                continue
+            key = node.slice
+        else:
+            continue
+        if isinstance(key, ast.Constant) and isinstance(key.value, str):
+            accesses.setdefault(key.value, node)
+    if "AG_TRACE_PATH" in accesses and "AG_WORKLOAD_RECEIPT_PATH" not in accesses:
+        flag(accesses["AG_TRACE_PATH"], "verify workload writer for trace-only draft")
+
     for item in tree.body:
         if not isinstance(item, ast.ImportFrom) or not item.module:
             continue

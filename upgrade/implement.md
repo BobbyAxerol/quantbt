@@ -97151,3 +97151,12 @@ Tại 2b73f23, AG 04e38c7, phối hợp b519fce. Kiểm tĩnh 62 tệp,
 70 tệp trong ngân sách 16 MiB, không scratch, delta 0 byte và
 0 inode. Nợ hai bản cài và đối chứng sau sửa. Ghi rõ rủi ro
 SL bị hủy khi partial. Không thay engine hoặc cấu hình host.
+
+#### AG611–625 · Kiểm đường ghi workload và oracle AG551
+
+[Phạm vi kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag611-625-writer).
+Trên 915a9ca, AG 04e38c7, phối hợp b519fce. Q121 kiểm phép
+tính AG551 đạt 24/24 sau sửa. OMA yêu cầu đổi capacity AG606.
+RI cần biên nhận từng ID, bộ kiểm mới nhận ra 15 bản chỉ ghi
+trace. Giữ 40 tệp trong 16 MiB, không scratch, delta 0 byte và
+0 inode. Chờ JUnit và so workload trước khi nghiệm thu runtime.

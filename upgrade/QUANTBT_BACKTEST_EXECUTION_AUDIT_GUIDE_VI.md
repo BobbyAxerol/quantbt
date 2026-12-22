@@ -11561,3 +11561,21 @@ giữa owner, chuyển một lot trong tổng depth cố định, hai
 stop gặp gap và hai lịch fill có cùng VWAP cuối. Ghi giới hạn
 nếu route không hỗ trợ. [Hướng dẫn OCO](../docs/ohlcv_execution.md#own-the-tp-and-sl-when-migrating-a-callback)
 phân biệt bảo vệ của structured bracket và owned protection.
+
+<a id="ag611-625-writer"></a>
+### AG611–625 · Kiểm đầu ra theo từng ID
+
+[Biên nhận](ag_cases/preflight-611-625.json). Bộ kiểm tĩnh
+[draft_preflight](ag_cases/draft_preflight.py) đánh dấu truy cập
+AG_TRACE_PATH khi thiếu AG_WORKLOAD_RECEIPT_PATH. Nếu runner có
+writer riêng, xác minh biên nhận thực so với JUnit. Bảy ca kiểm
+cảnh báo và 62 bản thảo đối chứng đạt. Có 15 cờ tại lần chụp
+AG611–625. Cần so kết quả sau sửa. Với AG624 và AG625 tách
+hàm đọc, dữ kiện giả lập và replay trên public route.
+
+Tính lại oracle AG551 đã sửa trên đúng 24 cấu hình đã ghim.
+Fill, phí, lots, cash và reserve đều khớp phép tính độc lập.
+AG606–610 đã cập nhật bản thảo. AG606 cần cấp fill_capacity
+trước khi mô phỏng thay vì lấy volume làm trần khớp.
+AG610 so giá theo hai chuỗi cùng VWAP, còn thiếu lần thực thi
+tại điểm chạm giữa các fill. Chưa cộng ca engine.
