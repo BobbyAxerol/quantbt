@@ -96984,3 +96984,13 @@ Giữ bảy file, không tạo scratch, chênh lệch 0 byte và 0 inode.
 Đợi hai bản cài 24d798a theo từng nhóm, chưa cộng vào 1.510 ID.
 Check AG526–532 và probe AG533–534 có thư mục riêng, tối đa
 128 MiB mỗi nhóm. AG535 chờ bằng chứng riêng. CI và phát hành dừng.
+
+#### AG535–545 · Theo dõi bàn giao khi chờ worker
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag535-monitor).
+Codex giữ bộ đọc sau rà phần giao tại 16e692d. Không thay đổi
+runtime. Ba kiểm thử thư viện chuẩn đạt, đọc thực AG535 chưa
+niêm phong. Dự toán kiểm 16 MiB, chừa 5 GiB và 100.000 inode.
+Giữ sáu file, trống đổi 0 byte, 0 inode. Snapshot chung tối đa
+3 MiB và tệp tạm thay nguyên tử. Trạng thái sơ bộ không thay
+nghiệm thu installed. Không khởi động thêm lượt test từ bộ đọc.

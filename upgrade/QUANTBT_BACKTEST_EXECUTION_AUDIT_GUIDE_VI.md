@@ -11265,3 +11265,17 @@ tính AG534 ban đầu thiếu lot của IOC 15, giữ bản đầu trong hồ s
 AG531 thay thời điểm quyết định và opportunity của B. Không dùng
 cho kết luận chỉ dời receipt. AG535 kiểm riêng clock FX trước và
 sau import. Cần giữ lịch sử đồng phí thống nhất từ chặng có fill.
+
+<a id="ag535-monitor"></a>
+### AG535–545 · Theo dõi tiếp nhận khi các slot đang chạy
+
+[Bộ đọc dùng chung](ag_cases/watch_next_handoffs.py) nhận thêm
+`--rounds 535 545` để chọn cả hai đầu mút. Mặc định vẫn là
+AG376–410. Chạy với Python 3.12 -IB và `--watch` đọc attempt
+mới nhất mỗi phút, khóa và ghi riêng CODEX_STATUS_AG535_545.json
+trong ag-coordination-79-85. Dừng khi đủ hồ sơ sơ bộ hoặc sau
+sáu giờ. Tệp có trạng thái RUNNING phải có mốc utc còn mới.
+Khi REVIEW, đối chiếu file đang làm và nguồn niêm phong. Không
+chạy mã AG qua bộ đọc. Codex xác minh độc lập và commit riêng.
+Kiểm tra lịch sử thiếu manifest, nguồn không hợp lệ, ID không lặp,
+biên và tách biệt tệp trạng thái qua [ba test](ag_cases/test_handoff_monitor.py).
