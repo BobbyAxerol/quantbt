@@ -12675,3 +12675,13 @@ Dùng riêng trạng thái tiếp nhận và kết luận nghiệp vụ. Giữ c
 fixture trong kho bằng chứng, chỉ tính một lượt chốt mỗi ID. Tách số
 pytest khỏi số request và số cặp đối chứng. Kiểm lại bằng oracle độc lập
 cho phản ví dụ trước khi đổi engine. Không lấy guard thay bằng chứng khớp.
+
+<a id="cl380-cl539"></a>
+### CL380–539 · Kiểm execution qua đêm
+
+[160 phép kiểm](QUANTBT_CLAUDE_EXECUTION_CL380_CL539_VI.md) và
+[plan](implement.md#cl380-cl539). Ghi mode STP của taker, master và ưu tiên
+mức giá trước khi so OKX. Ghim Nautilus cài thực, loại sổ và cách tiêu thụ
+depth, tách tape có thứ tự khỏi bar giả lập. Mỗi ID có oracle tiền độc lập,
+đối chứng, cặp trace installed và điều kiện đóng. Mỗi commit local gắn
+một ID đã kiểm. Không suy chứng nhận sàn từ kết quả mô phỏng.

@@ -97730,3 +97730,19 @@ và 100.000 inode sau dự toán. Mỗi CL cần bảng độc lập, đối ch�
 profile, request, JUnit hai bản, trace và cleanup. Codex kiểm riêng
 từng ID, commit local với tác giả và người tạo commit BobbyAxerol.
 Khi còn 20 và 10 ID Claude báo tiếp. Giữ CI và phát hành tạm dừng.
+
+<a id="cl380-cl539"></a>
+### 2026-12-22 · CL380–539 · 160 vòng tiếp theo
+
+[Phiếu từng ID](QUANTBT_CLAUDE_EXECUTION_CL380_CL539_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl380-cl539).
+Bobby giao chạy tiếp qua đêm. Claude ACK lúc 18:34:28 UTC. W 5e9eef6,
+Q121 95d4679, RI 3000958, OMA 26aaa56. Chỉ kiểm offline core b0da76d4,
+ELF 078bb6e2. Q121/OMA kiểm matching, STP và depth CL380–419 rồi
+intrabar CL420–459. Q121 đối chiếu ledger với risk OMA CL460–499 trước
+khi kiểm phân bổ, endpoint và RI/APF CL500–539. Tách mode OKX, phần giao
+Nautilus và phép dựng sổ độc lập. Giao từng phần, giữ job đang chạy.
+Mỗi lượt Primus tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Exit
+từng ID cần profile, delta mới, witness, JUnit, trace, pin, cleanup và
+review của Codex. Ghi thiếu capability, finding và retest theo ID.
+Không thay đổi quyền CI, remote, phát hành hoặc hoạt động tài khoản.
