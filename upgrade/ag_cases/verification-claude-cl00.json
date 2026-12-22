@@ -1,0 +1,34 @@
+{
+  "status": "PASS_CLEANUP",
+  "test": "CL00",
+  "new_cases": 0,
+  "checks_per_role": 8,
+  "removed": [
+    "scratch (empty directories only)"
+  ],
+  "before": [
+    522762199040,
+    80813507
+  ],
+  "after": [
+    522762231808,
+    80813515
+  ],
+  "delta": 32768,
+  "files": {
+    "direct.log": "11b6cf0cc9f5285892f12b7b0efa6715fa353851394a4c3bde0bdd3b94f8aece",
+    "inodes-after": "70d73f9199a072cefa33231695f63e99a42e7365f26430e1214f7a82c91a1c2a",
+    "test_copy.py": "96b6d2697bcffe98403a32d45373795efaf352a3c0b1c5f0624c4f07415e8ee7",
+    "inodes-before": "afbfc3dce362f4ca5dd6c3fc12a6c5dd7355894ffeddc674f16ec397867984b0",
+    "rebuilt.log": "d09f92b00a037f4bc488b594d92dcbd1950195c9636438202a1431b410239c9a",
+    "inputs.sha256": "b83a1fa9e2da5080bd79505d0c463ee182a6eb483b23cff4a7b267e5d8868eb3",
+    "free-after": "4e8ddb11d0cc6f471902c90f79b0006ffd61ca3fd113ab3ca4a2cd021e43998d",
+    "free-before": "ab148669df700a05277fd5f5f40aef7867ab20c2b3be7ef4a9bd9245389abdba",
+    "direct.xml": "d8de18a880fdd56258ac41a76b93606019ef817c1d009118283254c71dcfb88d",
+    "rebuilt.xml": "7976e5d0d181901c46b0f11a3899e0bc88e4f1819b46c478f3e98009f40b4782",
+    "rebuilt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "direct.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "pins": "104cab9f8c855aa5d6d916f7f998f5db46ebf3850693e368230187cae90cbb5f",
+  "runner": "432e2d6b5de461ba9b6b275e6a43554f10d9d2261aa776e1f523bb124b006996"
+}

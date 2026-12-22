@@ -97466,3 +97466,13 @@ Q121/OMA đạt 204 ID và 8 ca bù UPL mỗi bản cài trên b0da76d4/078bb6e2
 Bộ đọc đã kiểm hai cách ghi số biên nhận. Theo chỉ định của Bobby, AG
 bàn giao dần từ 12:00:56 UTC ngày 22/12/2026. Claude tiếp nhận kiểm
 định độc lập. Codex giữ tích hợp và nghiệm thu, chưa ký AG672-B.
+
+#### Claude CL01–CL06 · Kiểm định độc lập sau AG
+
+[Chuyển giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-execution-01)
+và [phiếu](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Đã giao qua kênh
+chung, chỉ tính bắt đầu khi có ACK. Claude giữ quyền kiểm thử và phân
+tích. Codex sửa runtime, kiểm chéo trên hai bản cài, ghi nợ và commit.
+Mỗi attempt 1 GiB, chừa 5 GiB và 100.000 inode. Chốt khi có biên nhận
+từng ID, cleanup, kết quả retest đối với bản sửa và bảng bàn giao.
+AG672-B H1b vẫn mở. Giữ CI và phát hành tạm dừng.

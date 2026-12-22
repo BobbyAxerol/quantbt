@@ -12324,3 +12324,23 @@ Reader chấp nhận count và receipt_count khi khớp ID thật. Nếu có c�
 hai thì phải cùng số nguyên. Đối chiếu thêm digest và tổng JUnit khi có.
 Sáu kiểm thử cùng tám vòng đã lưu đạt. Sau cleanup giữ 103 tệp và
 tăng 40.960 byte trống. Bổ sung AG672-B vẫn là việc riêng.
+
+<a id="claude-execution-01"></a>
+### Chuyển giao kiểm định từ AG sang Claude
+
+Bobby chỉ định Claude thay AG tới khi có lệnh đổi lại. AG ghi YIELDED
+lúc 12:03:35 UTC ngày 22/12/2026, không còn job trong batch. Hai bản
+chụp đã kiểm và cách ly theo prefix manifest 1398da0cf70b03e3 và
+3a9bcb1cc462127c. AG672-B v2 đạt 13/17 trên mỗi vai trò. Bốn ca H1b
+bị chặn ngay khi gắn quyền, chưa kiểm được lượng lệnh còn lại sau
+khớp. Ba phần bổ sung 674/677/679 đạt sơ bộ 6/6 mỗi vai trò ở v2.
+Giữ lịch sử v1 và đối chiếu thêm theo từng event.
+
+[Phiếu thực hiện](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md) ·
+[Prompt](QUANTBT_CLAUDE_START_VI.md) ·
+[Bộ chạy](ag_cases/claude_installed_roles.sh) ·
+[CL00](ag_cases/verification-claude-cl00.json). Codex kiểm 8/8 ca
+có sẵn trên từng vai trò, xác minh import, SHA, JUnit và thu hồi
+thư mục scratch trống. Tăng 32.768 byte trống. CL00 không thêm ca
+nghiệp vụ. Kênh điều phối là CHANNEL.md trong ag-coordination-79-85,
+chỉ một bên giữ vai trò kiểm định tại mỗi thời điểm.
