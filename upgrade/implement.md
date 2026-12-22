@@ -97244,3 +97244,16 @@ mỗi vai trò. Đã giữ 61 tệp, hai bản cài và artifact. Một worker
 128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch riêng tăng
 45.056 byte và 11 inode. Tiếp tục AG586–605 theo phiếu đã giao.
 Chưa đổi runtime hoặc chạy CI.
+
+#### AG586–600 · BAR1M, funding và thanh lý tại Open
+
+[Guide, biên nhận và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag586-600-installed).
+Rà tại d8f7c0f, AG 04e38c7, phối hợp b519fce. Mỗi bản cài
+24d798a đạt 352 ID AG, 24 ca giữ mốc hủy và 48 ca giữ vốn.
+Tổng theo JUnit 3.745 ID AG và 404 Codex. Đối chiếu 582 nguồn.
+Ba lượt tuần tự mỗi lượt một worker và 128 MiB, giữ 5 GiB
+và 100.000 inode. Giữ 108 tệp và hai môi trường, dọn scratch
+tăng 135.168 byte và 33 inode. OMA theo dõi AG589-B, AG592-B.
+Q121 theo dõi AG596-B và AG599-B. RI chỉ đọc sau receipt.
+Tiếp AG601–605 và các phiếu đã giao. Không đổi engine, CI và
+phát hành tiếp tục tạm dừng.

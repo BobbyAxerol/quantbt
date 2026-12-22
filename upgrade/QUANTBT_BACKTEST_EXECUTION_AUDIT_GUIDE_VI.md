@@ -11779,3 +11779,44 @@ Kiểm lại chín manifest B và 567 tệp nguồn đã lưu.
   Tại t19 effect chưa công bố. Tại t20 trả AMEND_EFFECT_MISMATCH
   nếu sai mã, nhận đúng effect cùng mã. Đây là kiểm hợp đồng
   adapter OKX và Binance, chưa xác nhận giao dịch thực.
+
+<a id="ag586-600-installed"></a>
+#### AG586–600 · Thứ tự khớp ở ranh giới và margin chung
+
+[Phạm vi](QUANTBT_AG_ROLLING_R586_R605_VI.md),
+[biên nhận](ag_cases/verification-586-600.json) và
+[đối soát](ag_cases/reconcile_586_600.py). Mỗi bản cài 24d798a
+chạy 15 module chung trong một tiến trình. Giữ nguyên JUnit, log,
+trace và workload gốc của cả nhóm. Đủ 352 ID trên mỗi vai trò.
+Kiểm membership và hash riêng từng vòng. Dựng lại 234 dòng chính,
+bắt 4.412 thay đổi từng trường. 322 nhãn new do AG khai gồm các
+lưới đã có, như AG586 và AG600. Không tính thành 322 hành vi mới.
+
+* [24 ca BAR1M](../tests/q12116/test_bar1m_fixed_cancel_frontier.py)
+  giữ nguyên mốc cancel cho hai nến chỉ khác High một tick.
+  Tính thời điểm theo Fraction trên đoạn đi lên của OHLC và
+  OLHC. Tại cả hai đầu khoảng phân biệt được, đỉnh thấp cho
+  hủy trước chạm và đỉnh cao cho khớp trước hủy. Kiểm riêng
+  thời điểm công bố, tiền và base ở cả hai chế độ feedback.
+* AG587–590 kiểm gap của stop limit, phần TP còn lại, tranh
+  capacity và OCO. Đối chiếu AG590 tách trường hợp client
+  không có parent fill muộn. OCO theo fill giữ cam kết TP
+  tới lúc khớp, nên số lần thu phí có thể khác OCO theo trigger.
+  Cách chia child chỉ được kiểm trong profile đã ghim.
+* AG591–599 kiểm epoch, sửa lượng, mark và FX, quyền giảm theo
+  phía, fixing và correction. Tại AG598, fixing t14 dẫn hai
+  fill ở t14, chỉ hai lot trước đó được hưởng. Tại t15 là tám
+  lot, tới t16 còn bảy. Tách tiền posting với quyền đọc của
+  client. AG599 dựng lại cả tiền khả dụng và hold từ revision
+  cuối, kể cả khi revision trước đã làm lệnh terminal.
+* [48 ca Open cố định vốn](../tests/q12116/test_gap_fixed_capital_owners.py)
+  bổ sung cho AG600 vốn thay đổi tiền đầu phiên. Tại mỗi
+  phía, giữ tiền, phí, hai owner và depth mười lot. Đổi giá
+  Open quanh biên 20 tick bất lợi. Tại 19 tick, thoát theo stop
+  a rồi z. Tại 20 và 21 tick, thanh lý z rồi a, cộng phí 1/128.
+  Khi đã flat, đổi wick 22 sang 48 tick không đổi fill, phí
+  và equity. Kiểm accounting audit trên V4/V5 Python và Rust.
+* Bốn đối chứng đang giao riêng qua CHANNEL. AG589-B giữ capacity
+  và đổi giá REPLACE, AG592-B chia print qua effect, AG596-B
+  kiểm retry sau lần IOC rỗng và AG599-B tách phí giữa hai
+  correction. Chưa xác nhận các tổ hợp này qua lô đã nhận.

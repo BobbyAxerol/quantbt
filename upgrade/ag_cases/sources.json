@@ -4556,5 +4556,125 @@
     "witness": "584b.json",
     "witness_sha256": "e7ae582f4c934216c62ce3d261fea74eccedd829765c80e02942bc8672627052",
     "sha256": "b2905118efd9653a9bb6dd31f6e97b88f0af27e97df9718d29deacf514712a86"
+  },
+  {
+    "id": "AG586",
+    "file": "test_ag_r586_bar1m_rational_frontier.py",
+    "source_sha256": "8c76c05a27d2cff3acbe842314aa66efaddb9ea8345672f6df2a05b457151c93",
+    "witness": "586.json",
+    "witness_sha256": "9e594dfe2f9335de40a163194fabcc096c3747984eb9f39de4d968c9b39a905f",
+    "sha256": "1e5e924af2c92eb1632bd8302a74341f85a23adca43b352efded9ae357b8cab3"
+  },
+  {
+    "id": "AG587",
+    "file": "test_ag_r587_bar1m_gap_child_carry.py",
+    "source_sha256": "33c6f1d8f161182c8c31fe3fa4019a35e7aacbb0a60f6b8e8b2510e0af63aa7a",
+    "witness": "587.json",
+    "witness_sha256": "135452266aff34908b48dc12279f5e92758233dbe8b25d9523deee99e9b3758a",
+    "sha256": "32ac1555ac38a695f6f4284f9652bf45e1a079cc61ea88e4cd4667abd13a804e"
+  },
+  {
+    "id": "AG588",
+    "file": "test_ag_r588_minute_protection_gap_competition.py",
+    "source_sha256": "aa7de5a666bff6ea35b0c4f75c0b251ff7937f473674e433e19d235b441e79fc",
+    "witness": "588.json",
+    "witness_sha256": "77872076d62abe60abeb1475c7f19a86b17277552bec2c85d17d0bca9bc9c4a1",
+    "sha256": "1cd359d3c00e50808e6972661dfb4ccd4a994133e9e271eebf646ec98ebca471"
+  },
+  {
+    "id": "AG589",
+    "file": "test_ag_r589_oco_capacity_replacement.py",
+    "source_sha256": "ac98210f8597f10bebb1e18a7b083c51156be4941d73246cff81029adbab7b2d",
+    "witness": "589.json",
+    "witness_sha256": "9f64a4e878ca19865542a01255ba567dcf61ffe059e1c541e560ed94bb7cb0d5",
+    "sha256": "fbee82d25691c2ab8f9aeb81cbeb71c94be133d75089a55fb287febe7e8f4b81"
+  },
+  {
+    "id": "AG590",
+    "file": "test_ag_r590_protection_after_parent_change.py",
+    "source_sha256": "77463e375312bcb34633733503a7c2aea4b5c85fb95d4966d31fe040de5634fc",
+    "witness": "590.json",
+    "witness_sha256": "8e7aca372efb82b9f27f903289dc8e2c980171b73c2687d0215f1df463e53f19",
+    "sha256": "601bb74be1be7f4b2d6efe3d1bccaa26e08b43a8dca3781d2c63b5d550441855"
+  },
+  {
+    "id": "AG591",
+    "file": "test_ag_r591_hedge_pool_queue_resync.py",
+    "source_sha256": "cb0bcb83a78251681d710579b3953d227ed61e0a12bb8624810dc28c4e7b29ea",
+    "witness": "591.json",
+    "witness_sha256": "3189c60b624313cc09640c4208db036f96a5329d3e74b4727ad4e8540f820f93",
+    "sha256": "6178e11984d6085afbb085a1fd13911021f7f045181b127620fdf9db1439f891"
+  },
+  {
+    "id": "AG592",
+    "file": "test_ag_r592_hedge_pool_shared_print.py",
+    "source_sha256": "6a036d38670d8c5c12c7bf677017e9758df08b2b04bdf9b4b5549e616fbd6136",
+    "witness": "592.json",
+    "witness_sha256": "3872f1b5a5b80252858523baa0fe30e15a42885ec4e5f6366fe9fae305535feb",
+    "sha256": "39514fd2ff0bc6abcb0763d434aa87bea5f729c3fa881629e8e8189f35431509"
+  },
+  {
+    "id": "AG593",
+    "file": "test_ag_r593_hedge_bar1m_risk_touch.py",
+    "source_sha256": "1408fd45825d259cba33abc970b0d55223334a62650e31d199c4daed24ed6a49",
+    "witness": "593.json",
+    "witness_sha256": "ded5aea799b4ac3a9dcf662efb6168cd32b9ff051a3fd0d6d75bb6dc8607743a",
+    "sha256": "1aa83e87b59f90e406d2dbf802a267e7a2647c76b843f06c9ed16f1041940303"
+  },
+  {
+    "id": "AG594",
+    "file": "test_ag_r594_hedge_pool_close_rights.py",
+    "source_sha256": "6167ab99890531e7874650774cda1440c3ee037bfbea67b13e39b228234c581d",
+    "witness": "594.json",
+    "witness_sha256": "ff7e70e4494768450e9c4d3b0ca5b14eb793dbcc6a957b5765d0d265618463f7",
+    "sha256": "e1bfae19f124deee1d1ac7a53658b06940295510582a263f156d54fc3dae4ed1"
+  },
+  {
+    "id": "AG595",
+    "file": "test_ag_r595_hedge_pool_manual_frontier.py",
+    "source_sha256": "2a08b3e45bca33d504b10a201455b30fcfa19ed289d11fad8842e276cee46c46",
+    "witness": "595.json",
+    "witness_sha256": "e68a31141e74336326cd98c6c75a506f5c4e038621873491ae6793d7e6aa1ec4",
+    "sha256": "beebf715f531131eeb69ad3257f172994d927a7c1b27b77084746752dfc2626c"
+  },
+  {
+    "id": "AG596",
+    "file": "test_ag_r596_delayed_hedge_pool_race.py",
+    "source_sha256": "6e292e2d77d7fe291be3286c408e41f804b9f82d0f4d0380aecf2eec112458a1",
+    "witness": "596.json",
+    "witness_sha256": "0191c1b195f8de3e62675ca1f87f252205c22755e6fcfac94e49b886e0ad9ab5",
+    "sha256": "9f481f6ed9c74ea584f9a532ed672e0acff2f7d75ec15abdd4c1ac3f0bdc9ef3"
+  },
+  {
+    "id": "AG597",
+    "file": "test_ag_r597_owner_receipt_rights.py",
+    "source_sha256": "bc8948aa669fe4de0025bc046ea15e12e96df56f433849e6369b97dfd1c54fe7",
+    "witness": "597.json",
+    "witness_sha256": "f5ed2bdd6cb6a68be547360178d60d8c65fd2bd0be596ee3ca712bc0d5425113",
+    "sha256": "2a1b8c56357c4bbe81623b7b437d5ee53f9621dcdf238339582cbdfb0210e8ff"
+  },
+  {
+    "id": "AG598",
+    "file": "test_ag_r598_order_funding_collisions.py",
+    "source_sha256": "c7f30951f1b93bca5a83f8111e6d99ac2388dde4aeb6e4274d0a11f6291dc219",
+    "witness": "598.json",
+    "witness_sha256": "c9a8c011aaaaa1fda1d3ec44e88d7427b7a7c32e8fa2a4c51e088bd60a603cd1",
+    "sha256": "d734e19f580f68c697ad80676157ec4feafce501948e2313abfcc48c8d1f25e7"
+  },
+  {
+    "id": "AG599",
+    "file": "test_ag_r599_inverted_correction_receipts.py",
+    "source_sha256": "2eab6395708cb10a2cb4cdf45f74fed9e6a82563f0f576a780527016d0b03141",
+    "witness": "599.json",
+    "witness_sha256": "bf0c6ebdaf0b374a9aec6336772a2c38afd3b53eeeb40d18cadb1dbd611481f5",
+    "sha256": "1720b8e01a30eced13d85f73bf2cd7cfe9fc16a1749e208b80e5be1a28ba78db"
+  },
+  {
+    "id": "AG600",
+    "file": "test_ag_r600_gap_owner_liquidation.py",
+    "source_sha256": "1a05b2955d15a1aa1a41b6f40e8b7a3d188d9ef7754193a8732407036b86d585",
+    "witness": "600.json",
+    "witness_sha256": "1c04b6108a580564d5e4f461a4bab2b23a547b2846b0ad48caacf372e867662c",
+    "sha256": "4971fc761108674589cd0c9ffd661151eff15ab78b9bd6f68b37a36785d9a9fb"
   }
 ]
