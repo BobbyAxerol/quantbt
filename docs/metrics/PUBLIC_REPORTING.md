@@ -26,6 +26,20 @@ by actual closed/opened quantity. Embedded slippage is not charged twice.
 Open episodes remain open and do not enter closed win rate. Breakevens stay in
 the closed denominator; zero closed episodes has undefined win rate, not 0%.
 
+For example, one closed position earning 1 gross with ten recorded fees of
+0.1 and no funding breaks even. It contributes one closed episode and zero
+wins. Splitting the entry across fills at the same total recorded cost must
+preserve that classification. The episode reducer sums each component before
+computing net PnL and apportions reversal fees using both actual quantities.
+The default threshold is zero. An explicit currency tolerance classifies
+both boundaries as breakeven. This cannot recover precision lost upstream.
+
+Use `closed_trade.win_rate` for closed episodes, `closed_action.win_rate` for
+completed actions with an authoritative roster and `period.win_rate` for
+positive return periods. The ratios are fractions, so a value of 0.25
+displays as 25%. The separate `period.nonzero_win_rate` excludes zero
+returns. Long and short state hit rates describe account bars.
+
 The automatic group requires the exact full result, source identity, calendar,
 complete required source facts and terminal account reconciliation. Scoped clones cannot reuse
 the full population implicitly. Compact/score output and other routes without

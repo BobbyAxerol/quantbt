@@ -11820,3 +11820,36 @@ lưới đã có, như AG586 và AG600. Không tính thành 322 hành vi mới.
   và đổi giá REPLACE, AG592-B chia print qua effect, AG596-B
   kiểm retry sau lần IOC rỗng và AG599-B tách phí giữa hai
   correction. Chưa xác nhận các tổ hợp này qua lô đã nhận.
+
+<a id="wr01-08"></a>
+#### WR01–08 · Tỷ lệ thắng sau phí và funding
+
+[Phiếu giao AG](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md) ·
+[Biên nhận source](ag_cases/win-rate-source.json) ·
+[Quy ước](../docs/metrics/PUBLIC_REPORTING.md).
+
+Tại nền 68a3612, Q121 giữ nguồn posting, OMA giữ matching và RI
+đọc đúng tập các vị thế đã đóng. Không thay giá khớp, số dư, ngưỡng
+hòa vốn hoặc mẫu số. Phạm vi sửa là PositionEpisodesV1 dùng chung
+cho FillReplay, event, intrabar và bar có bằng chứng. Native financial
+dùng bộ đếm và Fraction riêng. Không gán kết quả của đường này sang
+đường khác. Đã đối chiếu worktree AG 04e38c7 và phối hợp b519fce.
+Không ghi vào nguồn AG. CI và phát hành tạm dừng.
+
+Wheel 24d798a trượt 24 trong 36 ca kiểm mới. Phí 0,1 cộng mười lần
+cho tổng thấp hơn 1 khi cộng tuần tự, đủ biến một vị thế hòa thành
+thắng. Đảo từ ba lot sang một lot với phí 0,4 làm phần phí mở lại
+nhỏ hơn 0,1. Hai bút toán lớn bù nhau có thể nuốt khoản lãi hoặc
+funding nằm giữa. Giờ mỗi nhóm posting ghi nhận được cộng chính xác
+rồi làm tròn một lần ở độ chính xác báo cáo. Chia phí đảo theo tỷ lệ
+hai lượng thực trước khi chuyển mỗi phần về binary64. Các dòng tiền
+đang mở được giữ tạm tới khi chốt episode hoặc kết thúc quan sát.
+
+Source cùng ELF đã ghim đạt 875 ca, thêm 24 ca V4 Rust qua orders
+và strategy. Mỗi phía thử vào sáu lot một lần hoặc sáu lần, giữ giá
+và thay phí quanh hòa vốn. Test ở cấp fact riêng kiểm một bước số
+thực ở hai phía của 1, rebate, funding và gross. Chưa suy rộng sang
+làm tròn tiền của venue hoặc sai số phát sinh trước khi thu posting.
+AG kiểm độc lập toàn bộ WR01–08, gửi từng ID. AG602-B và AG604-B
+trùng WR05–06 nên chỉ ghi một lần. Chờ nghiệm thu wheel trực tiếp
+và wheel dựng từ sdist riêng trên đúng nội dung source.

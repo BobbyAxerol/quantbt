@@ -97257,3 +97257,15 @@ tăng 135.168 byte và 33 inode. OMA theo dõi AG589-B, AG592-B.
 Q121 theo dõi AG596-B và AG599-B. RI chỉ đọc sau receipt.
 Tiếp AG601–605 và các phiếu đã giao. Không đổi engine, CI và
 phát hành tiếp tục tạm dừng.
+
+#### WR01–08 · Sửa phân loại thắng, hòa và thua theo vị thế đã đóng
+
+[Guide và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-08)
+· [Phiếu độc lập](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md).
+Rà tại 68a3612, AG 04e38c7, phối hợp b519fce. Q121 kiểm tổng phí,
+gross và funding, OMA kiểm lượng đảo chiều, RI kiểm tập mẫu hợp lệ.
+Ca đỏ 24/36 trên bản trước, source đạt 899/899 gồm 60 ca mới.
+Một worker mỗi lượt, 128 MiB cho đối chứng và 512 MiB cho ứng viên,
+giữ tối thiểu 5 GiB và 100.000 inode. Dọn cache hai lượt source và
+ca đỏ tăng 1.531.904 byte, giữ JUnit và manifest. Exit source đạt.
+Chờ kiểm hai bản cài và biên bản AG. Chưa chạy CI hoặc công bố.
