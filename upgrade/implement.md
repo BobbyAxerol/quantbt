@@ -97269,3 +97269,13 @@ Một worker mỗi lượt, 128 MiB cho đối chứng và 512 MiB cho ứng vi�
 giữ tối thiểu 5 GiB và 100.000 inode. Dọn cache hai lượt source và
 ca đỏ tăng 1.531.904 byte, giữ JUnit và manifest. Exit source đạt.
 Chờ kiểm hai bản cài và biên bản AG. Chưa chạy CI hoặc công bố.
+
+#### AG601–605 · Biên nhận trước thay đổi win rate
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag601-605-installed).
+AG 04e38c7, phối hợp b519fce, kiểm chồng tại 40cfa91. Q121 giữ
+claim, OMA kiểm GTD và tiền sau FX, RI chỉ đọc action đủ receipt.
+80/80 mỗi vai trò trên 24d798a. Giữ 66 tệp, hai môi trường và
+artifact. Hai lượt một worker, mỗi lượt 128 MiB, dự phòng 5 GiB
+và 100.000 inode. Dọn hai scratch tăng 90.112 byte và 22 inode.
+Tiếp WR01–08 và AG606–645. Không gộp sang chứng nhận sau sửa.

@@ -1,0 +1,163 @@
+{
+  "evidence": {
+    "codex-ag603-605": {
+      "cleanup": {
+        "after": [
+          526733406208,
+          80846271
+        ],
+        "allocated_upper_bound": 520192,
+        "before": [
+          526733361152,
+          80846260
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "471e5083900cc98c2b8906f2b8b62375618cc44585f8763c20d11f1d8bc45994",
+        "removed": [
+          ".maturin/codex-ag603-605/scratch"
+        ],
+        "retained": 37,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "75be13e3a2f37771bb94615219f0fe52dbbaaa396ca8e6f179c62f016b18f870",
+      "review": "5fd65d24c8ddcfb64dfd34b0d0ee1bd0a8fa77353147a58ac169afadef5486b8"
+    }
+  },
+  "group_label": "AG603-605",
+  "group_roles": {
+    "direct": {
+      "count": 56,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "153c1a3e49d02c232ea4952903899aa31a60f11325dd86f26219b016e232da3f",
+      "log": "5c58d34bd6a6c1011a70f34acb81a9450649ea262aadff0a3aac76815e9c0c95",
+      "trace": "8547df7a9a026cd48d5c435e79a7439c9aaaefb4ea14759512088efe90e3b87a",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+      "workload": "497633a2664a0e7d5facde055e7bc48501616b22f035fd6cc514e704c2dca398"
+    },
+    "rebuilt": {
+      "count": 56,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "94d36eb9a49c72c22ddc4996d47576aa02792dcfea60267b2ef010f3fb797ad9",
+      "log": "c50ade674acec2f1ecd78700b9ccfa50f656c1d48ae87af06315e5afc3d7ebdf",
+      "trace": "068d481c81bbc91b68e9008acce6787ff63f620c62601a67ff17c66019d9e9b0",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+      "workload": "497633a2664a0e7d5facde055e7bc48501616b22f035fd6cc514e704c2dca398"
+    }
+  },
+  "limits": [
+    "Submitted labels include inherited fixtures. No venue or paper parity.",
+    "Tested on 24d798a, before win-rate attribution change."
+  ],
+  "model": "c2e2d719b63e834417d9fc8219ff58d59bf641637ad459e2d0d95b914ca65b7c",
+  "parent": "a0efdc48851060e9e6a7d3464ad60ebe7ca0b5acc250f30ecd9368e816173b24",
+  "rounds": {
+    "603": {
+      "checks": {
+        "changes_detected": 56,
+        "rows": 8
+      },
+      "id_sha256": "dc5cc0d8659caf2c4b71abe226caf93f12a6d7151b3186bf0ef999cb51ce4f45",
+      "packet": {
+        "attempt": 1,
+        "calls": {},
+        "count": 14,
+        "entries": 34,
+        "kinds": {
+          "new": 12,
+          "regression": 2
+        },
+        "manifest": "31ed8554a78937c70a03b8c2f7a9929eda7b13643aa228a18ac57e54ab98cc76",
+        "round": "AG603",
+        "source": "test_ag_r603_paid_expiry_correction_composition.py",
+        "source_sha256": "629f1f589205b8d8e8437283f269d7afecfff9ae77bc2bc9ca3d35c775f2d74e",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag603-a535-direct-v3",
+          "ag603-a535-rebuilt-v1"
+        ],
+        "workload": "0caae50ad158a36f2cf2102da99122ba0f12cda8b7a13e6aed3b19480e4da93e"
+      }
+    },
+    "604": {
+      "checks": {
+        "changes_detected": 92,
+        "rows": 4
+      },
+      "id_sha256": "714a1cdc8ede0ae6ee00e943b0e4d925f2970593161c87c3065ba9320f095e7f",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 6,
+          "event_driven": 6,
+          "simulate": 6
+        },
+        "count": 10,
+        "entries": 18,
+        "kinds": {
+          "new": 8,
+          "regression": 2
+        },
+        "manifest": "7545d73e83c94ac5194fed0d84365ac3391b37c460bbf6d5cbe7d2dceb3f682a",
+        "round": "AG604",
+        "source": "test_ag_r604_product_claim_correction_fx.py",
+        "source_sha256": "d5eeec5303c565940b5850603b4360e9cb94d7ff9f9843ef1f33fde2d61aceb7",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag604-a535-direct-v1",
+          "ag604-a535-rebuilt-v1"
+        ],
+        "workload": "70ce29fb92e94dc77e6c6e276cf51a8a59a61083f4230fcd24c78a9f1942e60f"
+      }
+    },
+    "605": {
+      "checks": {
+        "changes_detected": 264,
+        "rows": 24
+      },
+      "id_sha256": "0aeec41b055e0112ee1ffbae09663d080fee8a800cc4c4574062a3cd383b21a0",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 36,
+          "event_driven": 36,
+          "event_driven_chronological": 36,
+          "simulate": 36
+        },
+        "count": 32,
+        "entries": 20,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "6ecf1b7150db5b2fa1f8dfec8fee550d2909d4db3c45c0a2cbee5a5cd95d2157",
+        "round": "AG605",
+        "source": "test_ag_r605_reopen_expiry.py",
+        "source_sha256": "84e1dae1f54bf54579b9c2a4134833b4cec430700755df46739a37db9a43f9fb",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag605-a535-direct-v1",
+          "ag605-a535-rebuilt-v1"
+        ],
+        "workload": "95f6edfa540911ed7cc2b2dc9d821a95feed0cc933db83813747fcc66190719e"
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "status": "PASS_SCOPED",
+  "totals": {
+    "detected": 412,
+    "ids": 56,
+    "kinds": {
+      "new": 50,
+      "regression": 6
+    },
+    "primary": 36
+  },
+  "union": {
+    "ag_distinct_per_role": 3825,
+    "ag_sha256": "24c5fa2c041d4361a67b79392c7c6a0053b3fcbf73d76bed608df1b984edc60b",
+    "codex_separate": 404,
+    "combined_sha256": "eb12fcb3ac96ff94b56b0c00add0c98ab3c7e3bf081f6fa79d2416b02f468511"
+  }
+}

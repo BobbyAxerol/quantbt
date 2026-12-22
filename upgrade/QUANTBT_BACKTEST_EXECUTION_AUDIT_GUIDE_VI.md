@@ -11853,3 +11853,31 @@ làm tròn tiền của venue hoặc sai số phát sinh trước khi thu postin
 AG kiểm độc lập toàn bộ WR01–08, gửi từng ID. AG602-B và AG604-B
 trùng WR05–06 nên chỉ ghi một lần. Chờ nghiệm thu wheel trực tiếp
 và wheel dựng từ sdist riêng trên đúng nội dung source.
+
+<a id="ag601-605-installed"></a>
+#### AG601–605 · Đáo hạn, báo cáo trễ và lệnh thay thế
+
+[Phiếu](QUANTBT_AG_ROLLING_R586_R605_VI.md) · [Đối soát độc lập](ag_cases/reconcile_601_605.py)
+· [AG601–602](ag_cases/verification-601-602.json) · [AG603–605](ag_cases/verification-603-605.json).
+AG gửi 80 ID gồm 70 nhãn mới và 10 hồi quy. Hai bản cài 24d798a
+trước sửa win rate đều đạt 24 + 56. Kiểm SHA, JUnit, từng dòng
+workload và trace. Đối chiếu độc lập 48 cấu hình chính và nhận ra
+580 thay đổi đơn trường. Không coi lưới kế thừa là hành vi mới.
+
+- AG601 giữ hai claim 5, không lặp bút toán khi đổi chủ tại t16
+  hoặc t17. Không chứng nhận biến đổi mark tạm chưa được gửi.
+- AG602 có một action hoàn tất tại t29 với +135. Khoản −106 của
+  action còn lại vào mẫu tại t33, tổng còn +29. WR05 kiểm trực
+  tiếp tỷ lệ và dịch riêng giờ nhận.
+- AG603 so dấu sửa claim khi hai phía đối nhau. AG604 tái lập
+  tiền sau FX và phí, tổng +78 hoặc +62. WR06 riêng cho trễ FX.
+  Chưa chứng minh mọi thứ tự correction và holder.
+- AG605 tái lập ngân sách 3 rồi 5 lot, số lot thật và phí tại
+  biên GTD V4/V5. Sử dụng lưới đã có. Tên test mới không tăng
+  độ phủ hợp đồng. Bản gửi đầu lỗi helper được giữ. Lần kiểm
+  AG603–605 đầu chặn trước chạy do source win rate thay đổi.
+  Kiểm lại toàn bộ package cài cũ theo SHA rồi chạy với cùng ELF.
+
+Không suy nghiệm thu bản sửa 40cfa91 hay parity sàn. Đã kiểm
+587 file nguồn lưu. Tổng 3.825 ID AG và 404 Codex trên mỗi vai
+trò của chuỗi trước sửa. Không gộp số liệu khác ứng viên.
