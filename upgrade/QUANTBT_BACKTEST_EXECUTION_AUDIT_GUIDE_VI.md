@@ -11505,3 +11505,15 @@ vọng để ghi lượng hoặc fill. Đã phản hồi qua CHANNEL. Cần so
 AG555 shrink với cap đã giao ở test_hedge_pool_maker_transition,
 AG546 cần tách tổng số fill khỏi số bán, AG574 phải đọc từng
 fill thật. Khi nguồn thay đổi, đối chiếu lại theo SHA mới.
+
+<a id="ag606-625"></a>
+### AG606–625 · Phần dư sau partial, quyền chủ lệnh và phí
+
+[Phiếu 20 vòng](QUANTBT_AG_ROLLING_R606_R625_VI.md) nối
+[AG586–605](#ag586-605). AG tiếp tục chạy các ID đã chuẩn bị
+theo thứ tự. Chỉ soạn trước khi có thời gian chờ. OMA kiểm thứ
+tự khớp và bảo vệ phần dư. Q121 xác minh hạn mức lệnh con,
+phí, tiền, nợ và revision. RI chỉ đọc phần đã công bố. Giữ cùng
+một worker, 1 GiB mỗi vòng, dự phòng 5 GiB và 100.000 inode.
+Mỗi ID cần hash nguồn, hai JUnit, bằng chứng âm, trace quan sát
+và cleanup. Tách guard, ca gần nhất và giới hạn khi thiếu route.

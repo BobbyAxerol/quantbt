@@ -97123,3 +97123,13 @@ ghi trace, Codex kiểm 12 đối chứng cho bộ đọc, rà lại 30 tệp.
 Chỉ chấp nhận kết quả tĩnh. Giữ 76 tệp kiểm, không tạo scratch,
 chênh lệch 0 byte và 0 inode. Cần JUnit và biên nhận hai vai
 trò theo từng ID. Không thay lịch hoặc tài nguyên của job khác.
+
+#### AG606–625 · Nối bốn lô sau AG605
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag606-625).
+Rà tại 5819f10, AG 04e38c7, phối hợp b519fce. Không đổi
+contract Q121, OMA, RI. Đủ 20 fixture trên ba cây, khác tên
+fixture 546–605. Giữ thứ tự chạy, AG báo trước ở 620.
+Codex kiểm AG544-B và AG546–548 trên 24d798a, bổ sung đối
+chứng khác chủ cho AG548. Dự toán mỗi lượt 128 MiB, dọn
+scratch riêng, giữ nguồn và logs. CI và phát hành dừng.
