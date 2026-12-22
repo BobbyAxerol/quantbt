@@ -274,6 +274,13 @@ the affected user commands separately from the lifecycle events.
 Generated children also occupy rows, so a positional lookup by the
 original input index can select a different order.
 
+With fill capacity enabled in V4/V5, an accepted command may later
+fail its margin check at match time. Read the command result and the
+final order lifecycle separately. A terminal rejection has zero
+`working_qty`. Earlier partial fills still belong to the account.
+A rejection does not add cancelled quantity or consume depth. A live
+GTC remainder can still have working lots until it becomes terminal.
+
 For example, five lots protected at 95 may sell only two lots when the
 stop triggers. The remaining three have a market exit pending. Setting
 `stop_loss_pct=None` on either leg at that point rejects the whole edit

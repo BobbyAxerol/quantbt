@@ -48,7 +48,7 @@ def cold(monkeypatch):
         spec.loader.exec_module(result)
         return result
 
-    for suffix in ("", ".core", ".backends", ".verification", ".metrics", ".metrics.reporting"):
+    for suffix in ("", ".core", ".contracts", ".backends", ".verification", ".metrics", ".metrics.reporting"):
         module(suffix, __path__=[])
 
     real_import = builtins.__import__
@@ -81,13 +81,14 @@ def cold(monkeypatch):
 
     # V4 projection also resolves close-ingress, risk witness and fill helpers.
     for suffix in (
+        ".contracts._shared", ".contracts.numeric", ".core.constraints", ".core.venue_command",
         ".core.generated_close_ingress_contracts", ".core.close_ingress",
         ".core.generated_native_event_contracts", ".core.event_contracts",
         ".core.portfolio_conditional", ".core.capacity_closeout", ".core.entry_basis",
         ".verification.canonical_trace_v2", ".core.outcome_source",
         ".metrics.report_contracts", ".metrics.reporting.snapshots",
         ".metrics.reporting.inputs", ".metrics.reporting.ledger_inputs",
-        ".core.position_episodes", ".core.native_closeout_facts",
+        ".metrics.reporting.amounts", ".core.position_episodes", ".core.native_closeout_facts",
     ):
         load(suffix, "src/quantbt" + suffix.replace(".", "/") + ".py")
     wire = load(".backends.native_event_chronology_wire", "src/quantbt/backends/native_event_chronology_wire.py")

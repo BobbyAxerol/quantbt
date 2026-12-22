@@ -12198,3 +12198,23 @@ native f6bb28a8 và ELF a4da3cbe, CP312 dev offline. Mỗi vai trò đạt
 đòi input riêng được gọi độc lập thành công. Giới hạn 6 GiB, giữ
 5 GiB và 100.000 inode. Sau thu hồi bản sao và target riêng, dung
 lượng trống tăng 1.017.569.280 byte. Vẫn cần kiểm bộ đọc liên mã.
+
+<a id="ag656-margin"></a>
+### AG656 · Phân biệt lệnh được nhận và khớp bị từ chối
+
+OMA và Q121. Trên V4/V5 với fill capacity, bốn ca sai ở cả Python và
+phép chiếu Rust. REPLACE FOK 2 lot tại 64 cần 8 IM và 2 phí. Peer IOC
+cần 5. So vốn 14 với 15. Dùng giá 64 từ request, giữ nguyên bản gốc
+của AG có chú thích cũ ghi 128. Khi từ chối lúc khớp, lượng chờ về
+zero, giữ nguyên receipt nhận command và các fill trước đó. Kiểm hai
+phía, IOC và GTC qua [16 ca](../tests/q12116/test_capacity_match_rejection.py).
+Xem [cách đọc](../docs/ohlcv_execution.md) và
+[biên nhận](ag_cases/verification-ag652-656.json).
+
+Mỗi bản cài core 2741e044, ELF a0bc03c7 đạt 181 ca, gồm AG652–656
+và 624-B, 625-B, 629-B. Trong đó 165 mới và 16 hồi quy. Hồi quy
+riêng đạt 796 ID, gồm 611 lượt đầu, 100 public cold không JIT và
+85 projection cold sau bổ sung import cho loader. Giữ 185 lỗi setup
+lần đầu. Core trung gian đóng gói qua lane check, bản ghép đóng gói
+lại qua main. Dung lượng trống tăng 59.891.712 byte sau cleanup.
+Không chuyển biên nhận này thành xác nhận mọi lệnh OCO hay venue.

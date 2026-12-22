@@ -2037,6 +2037,11 @@ class _NativeEventReactiveSession:
                                                          or getattr(state,'policy_disabled',False))
 
     def _terminalize_state(self, state: _ReactiveOrderState) -> None:
+        if (state.status == ORDER_STATUS_REJECTED and self.chronology is not None
+                and self.chronology.fill_capacity is not None):
+            # A match-time rejection retires the leaves without a cancel.
+            # Preserve the original command and any earlier partial fills.
+            state.working_qty = 0.0
         state.active = False
         state.waiting_parent = False
         state.policy_disabled = False

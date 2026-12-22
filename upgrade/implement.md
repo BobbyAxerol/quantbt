@@ -97415,3 +97415,13 @@ Giữ ba sai khác của giả thuyết A riêng. Bước tiếp theo của Q121
 metrics là đọc gross từng mã khi có posting xen kẽ, kiểm win rate
 và nhận dạng archive trên hai vai trò. Dự toán 1.536 MiB cho core
 và 1 GiB cho lô AG, dự phòng 5 GiB và 100.000 inode. CI vẫn dừng.
+
+#### AG652–656 · Admission và kết quả khớp
+
+[Biên nhận và tiêu chí](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag656-margin).
+OMA chốt AG656 theo hai phía và hai backend, Q121 giữ nguyên các fill
+đã hạch toán. AG657-B tái hiện lỗi khác trên ELF a4da3cbe ở 108 và
+120. Kiểm giá vốn sau các lệnh tăng vị thế đang chờ, reserve từng stop,
+STP, thời điểm hủy và ngưỡng thiếu tiền. Q121 sửa native trong bản
+sao riêng, dự toán 6 GiB với 5 GiB và 100.000 inode dự phòng, chạy
+Rust, cả hai bản cài và lưu lần đỏ. AG làm đối chứng độc lập.
