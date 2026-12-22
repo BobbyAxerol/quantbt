@@ -97179,3 +97179,11 @@ Kiểm 72548b4, phối hợp b519fce và AG 04e38c7. Trên 24d798a
 MiB, giữ 236 tệp và hai consumer. Scratch đã dọn, dung lượng
 trống tăng 45.056 byte và 11 inode. Tách mốc FX của AG557,
 kế tiếp AG566–585. CI và phát hành vẫn dừng.
+
+#### AG557 · Bổ sung kiểm FX tại breach và arrival
+
+[Ca kiểm, giới hạn và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag557-fx-deadline).
+Rà tại 73f0906, AG 04e38c7, phối hợp b519fce. OMA và Q121
+đạt 24/24 mỗi vai trò 24d798a, gồm 16 cold restore và 8 guard
+trước native. Một worker, giới hạn 128 MiB. Giữ 13 tệp, dọn
+scratch riêng tăng 45.056 byte và 11 inode. Không đổi engine.

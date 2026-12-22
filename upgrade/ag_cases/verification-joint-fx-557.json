@@ -1,0 +1,47 @@
+{
+  "distinct_per_role": 24,
+  "evidence": {
+    "codex-joint-fx-557": {
+      "cleanup": {
+        "after": [
+          527245705216,
+          80849056
+        ],
+        "allocated_upper_bound": 118784,
+        "before": [
+          527245660160,
+          80849045
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "9db766e435feec17cb4e17590c8bb392a139be8e1355190890b1c3014fb53282",
+        "removed": [
+          ".maturin/codex-joint-fx-557/scratch"
+        ],
+        "retained": 13,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "9d97aec307bcc8a9092807b31206b6c4ed4e9ff41311a1fd0367da1127b66783",
+      "review": "568b1350673b1d52aafc83b16762365fdf643378b473005ab2fea5d7bf24dcdd"
+    }
+  },
+  "ids_sha256": "c6f6a194cd165ebe4b70d5bd5db9a921f08696f62c72359556e42830f818d620",
+  "roles": {
+    "direct": {
+      "count": 24,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "27202772f878bff564937527248a5553e7ba1751cfa53609bcbc9330fda77bd5",
+      "log": "399d528a5222054e4e674a9f3631f2217e622868d0a89bf8f39aadf66640b48e",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+    },
+    "rebuilt": {
+      "count": 24,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "d21e66547e0de0006cc45c07ec9c9256195598cd1eda26fa5c42f5955738369f",
+      "log": "6bcffc4416fb80247e1247bbbc2b03d8d5c3c17b97c424586b00adcb1488f58e",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+    }
+  },
+  "source": "73a87655ea3911020a4126985dda07d0260b546bccf0afbfe0a788f2fdaa6f04",
+  "status": "PASS_SCOPED"
+}

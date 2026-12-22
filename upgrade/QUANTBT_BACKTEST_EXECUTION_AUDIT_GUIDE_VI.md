@@ -11622,3 +11622,18 @@ Giữ các lượt lỗi trước khi sửa phép kiểm. AG549 sai calendar,
 550 dùng chung clock, 554 vượt profile, 560 đọc nhầm trường,
 562 ép giá thiếu thành số, 565 dùng side dạng chuỗi và đổi
 giá ngay tại lúc đóng. Không ghi nhận lỗi engine từ các lần đó.
+
+<a id="ag557-fx-deadline"></a>
+### AG557 · Kiểm FX đúng biên mandate
+
+[Ca dời FX](../tests/q12116/test_joint_margin_fx_cutoff.py) và
+[biên nhận](ag_cases/verification-joint-fx-557.json) nối
+[kiểm stress](#ag549-565-installed). Hai trader, cùng pool,
+shock mark 40, giữ FX 2, nhận FX tại check +5 ns. Tại cả
+breach và arrival, đặt available sớm 1 ns hoặc đúng check
+đều đủ điều kiện. Mark 65 khớp IOC giảm 2 lot tại 83, còn
+67 quote, NAV 44, MM 15. Mark 100 không khớp IOC, còn 103
+quote, NAV 326, MM 60. Cả hai feedback qua cold restore
+tại C3 +10 ns. FX muộn 1 ns bị chặn với BAR1M_RISK_CAUSAL_ORDER
+trước khi vào native. Giữ riêng 16 trường hợp thực thi và
+8 trường hợp chặn. Phạm vi chỉ đổi clock khả dụng của FX.
