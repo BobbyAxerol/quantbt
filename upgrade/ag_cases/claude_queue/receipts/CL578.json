@@ -1,0 +1,163 @@
+{
+  "attempt": "CL578-01",
+  "profile": "Synthetic offline. test_restore, test_the_maker_on_the_book_at_arrival_decides",
+  "receipt": ".maturin/claude-review-01/receipts/CL578-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "06d15924a69dfaa1371621ef4ba683dfa9588c4f3ef9043594f40a62cc520826",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_restore": 12,
+    "test_the_maker_on_the_book_at_arrival_decides": 28,
+    "test_without_the_cancel_the_old_maker_blocks": 2
+  },
+  "trace_kinds": {
+    "control": 22,
+    "new": 8,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "e565ade413af3a1085b7c5be88bf97849d202afe5e4d0ddb3d17563eac07854d",
+    "plan_copy.md": "551de2f14420615b37079aea807864eda3d7f991b91ded35a0419d020c9c1f35",
+    "direct.xml": "633341f14d3d84c9c4fcdc38fcbb43c403aca8240d72b82b8fa978155d82742e",
+    "rebuilt.xml": "2373af0d59f1fac6d2829e51e9c02f6debab20814fa5c6d2956d7ea0cd023b6f",
+    "direct.trace.jsonl": "30c1691ec1a835870e4cd737fb90af803c84814d4b7f715720cca90860a36f5e",
+    "rebuilt.trace.jsonl": "30c1691ec1a835870e4cd737fb90af803c84814d4b7f715720cca90860a36f5e",
+    "report.md": "ef7bdd91c63fcf9ec1f63ff2d3680f35229eb248ad27224656b5d790ea85cc2b",
+    "cleanup.json": "49f21ab27d5f41780359935518d4c63edfaa34adf0d7b79aba7caaeb77b64342"
+  },
+  "failed_ids": [
+    "test_the_maker_on_the_book_at_arrival_decides[in-flight-receipt-fast--1]",
+    "test_the_maker_on_the_book_at_arrival_decides[in-flight-receipt-fast-1]",
+    "test_the_maker_on_the_book_at_arrival_decides[in-flight-receipt-late--1]",
+    "test_the_maker_on_the_book_at_arrival_decides[in-flight-receipt-late-1]",
+    "test_the_maker_on_the_book_at_arrival_decides[same-clock-admitted-first-receipt-fast--1]",
+    "test_the_maker_on_the_book_at_arrival_decides[same-clock-admitted-first-receipt-fast-1]",
+    "test_the_maker_on_the_book_at_arrival_decides[same-clock-admitted-first-receipt-late--1]",
+    "test_the_maker_on_the_book_at_arrival_decides[same-clock-admitted-first-receipt-late-1]"
+  ],
+  "reported_distinct_hashes": 42,
+  "assignment": "Hủy rồi đặt lại ở cùng giá giữa send và arrival. Ghi ID maker thực và thời điểm release, kiểm biến thể chỉ delay receipt.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_the_maker_on_the_book_at_arrival_decides[in-flight-receipt-fast-1]",
+    "request_hash": "1d3d0710dffdefb2fc47c20a12263c0ebcf96ad6d9433cae12b25217051daf8e",
+    "observed": {
+      "11": {
+        "M1": "Working",
+        "maker_hold": [
+          0,
+          5
+        ]
+      },
+      "12": {
+        "M1": "Terminal",
+        "maker_hold": [
+          0,
+          0
+        ]
+      },
+      "15": {
+        "M1": "Terminal",
+        "M2": [
+          "Working",
+          []
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ],
+        "maker_hold": [
+          0,
+          5
+        ]
+      },
+      "200": {
+        "M1": "Terminal",
+        "M2": [
+          "Working",
+          []
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ],
+        "maker_hold": [
+          0,
+          5
+        ]
+      }
+    },
+    "expected": {
+      "11": {
+        "M1": "Working",
+        "maker_hold": [
+          0,
+          5
+        ]
+      },
+      "12": {
+        "M1": "Terminal",
+        "maker_hold": [
+          0,
+          0
+        ]
+      },
+      "15": {
+        "M1": "Terminal",
+        "M2": [
+          "Working",
+          []
+        ],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ],
+        "maker_hold": [
+          0,
+          5
+        ]
+      },
+      "200": {
+        "M1": "Terminal",
+        "M2": [
+          "Working",
+          []
+        ],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ],
+        "maker_hold": [
+          0,
+          5
+        ]
+      }
+    }
+  }
+}
