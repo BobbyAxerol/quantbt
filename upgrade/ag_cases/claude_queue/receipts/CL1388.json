@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1388-01",
+  "profile": "Synthetic offline. test_alone_the_limit_still_binds, test_changed_after_it_was_triggered",
+  "receipt": ".maturin/claude-review-01/receipts/CL1388-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "8682bb876b8ca82595aca4a82312573ee887de9b6dfecf0b0f4d9ee387568790",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_alone_the_limit_still_binds": 16,
+    "test_changed_after_it_was_triggered": 6,
+    "test_changed_before_it_was_triggered": 8,
+    "test_control_without_a_change": 8,
+    "test_guard_the_native_order_has_no_trigger": 2
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 22,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "565c1813b9af793afa58458dddbcb6ef5467a3d6aa7129ae0bfb14948883afc0",
+    "plan_copy.md": "20fbd539aff2073c269bfd00306fb8639da103cffe47ddfe51de645554caecf5",
+    "direct.xml": "241e1d075a74662da7327e5768ce7c1063778293268b53b7e06c87ffec90022f",
+    "rebuilt.xml": "acfb42bf5735953346d61008b721ccfad15575d3056a4df38711c300e42b312f",
+    "direct.trace.jsonl": "3c25776f2392cd6b4b723a44d53ecd61383a2e2e820e9cec75d715107921cdaf",
+    "rebuilt.trace.jsonl": "3c25776f2392cd6b4b723a44d53ecd61383a2e2e820e9cec75d715107921cdaf",
+    "report.md": "e9dabbae8c56366ccb53c222e1fb77d177f18db5d0c0ac64461c8ba6f5fcb874",
+    "cleanup.json": "b7d65751ebd25f36f170008573aba0be8a2ad353e33ef6c4193e60d9a2aba199"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Priority của lệnh GTC. Kiểm thay trigger không thay limit sau khi lệnh đã kích hoạt.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F16"
+}
