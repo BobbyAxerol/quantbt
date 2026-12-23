@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1526-01",
+  "profile": "Synthetic offline. test_rate_after_the_reserve, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1526-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9d4ceff1991e1194fa14cfd3d78074c1b511c4ccd36f0064763518f309c73cc3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_rate_after_the_reserve": 12,
+    "test_restore": 6
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "704655131463992702f0ae3b5770d75f651f8b9eef19fb40ade9a91f0be5d5c8",
+    "plan_copy.md": "2cf9ab3c6da971e2cad1998af0c77920f51d5135246fc0395efa1ae7fb6d2aa2",
+    "direct.xml": "0ff95e1232c45a063d93d9ba376fcaa503510733b23ac75aedad4a4ea294659f",
+    "rebuilt.xml": "5eecdc9681a294a2eeb90d6f29b650283939e9ddf5562870cd75efbece8e7954",
+    "direct.trace.jsonl": "841891b0ddbe9a419457babc558e9d9ac82aaef65129a9617c5b42e7d806d6a6",
+    "rebuilt.trace.jsonl": "841891b0ddbe9a419457babc558e9d9ac82aaef65129a9617c5b42e7d806d6a6",
+    "report.md": "b82f19516f953862ade1bd2dd358b77fa973e28a0bdb8c0f35fc71537667fc34",
+    "cleanup.json": "652d2d079cdcee8c7a2579fd3d69796cf276a58adc16c55488e80859fc694b8a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "FX đổi giữa nhận lệnh và giữ IM. Kiểm nhận FX mới sau reserve.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18"
+}
