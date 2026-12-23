@@ -1,0 +1,39 @@
+{
+  "attempt": "CL644-02",
+  "profile": "Synthetic offline. test_restore_around_the_seal, test_state_at_both_receipts",
+  "receipt": ".maturin/claude-review-01/receipts/CL644-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6476805876bfaad852ac4bd3aa8cd860c3c39bb4f25bc4169dc9c2d4b8067eec",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_restore_around_the_seal": 4,
+    "test_state_at_both_receipts": 8,
+    "test_stop_depth": 16
+  },
+  "trace_kinds": {
+    "not-approved": 24,
+    "new": 20,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "dd6c22521ec0bb62ca88232da3f9ecc72a1c596c26fb0964603433aac327a6f6",
+    "plan_copy.md": "47b74d418ba7a02ea09a0582e8162ef2ac929f41dc5ffd2b23b14105f8f13007",
+    "direct.xml": "8bcfa6a00a1db49b1b9a3b1111105057cc947bfa1840edc90d2b88a5a64695a9",
+    "rebuilt.xml": "bf87ff5697061a93ac2e8134995dccdf378336424a9c927902627828cb22b762",
+    "direct.trace.jsonl": "d4aa94a47ce8ae4eb1b116bf39849580983e52466955e6c8fff479dfa45cb27e",
+    "rebuilt.trace.jsonl": "d4aa94a47ce8ae4eb1b116bf39849580983e52466955e6c8fff479dfa45cb27e",
+    "report.md": "1b13bddd96515b78a426592d346b51599823bee3e5338c9eb8fefdd9d0f733a5",
+    "cleanup.json": "249fca1170de70b5e987d2967de164133243c991357dc08a005bf976aa2aa904"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "BAR1M, entry đã hết, stop chỉ khớp một lot rồi mất depth. Kiểm exit thật, phần ảo và trạng thái ở hai receipt.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F17"
+}
