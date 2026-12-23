@@ -1,0 +1,38 @@
+{
+  "attempt": "CL999-03",
+  "profile": "Synthetic offline. test_control_two_trailing_without_a_liquidation, test_guard_no_algorithm_beside_maintenance",
+  "receipt": ".maturin/claude-review-01/receipts/CL999-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "f687d2bbcefb498b3f9c714a4daf2c83314a8e04d80f8bb644a826abd02d6c60",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_control_two_trailing_without_a_liquidation": 4,
+    "test_guard_no_algorithm_beside_maintenance": 4,
+    "test_restore_without_the_liquidation": 2
+  },
+  "trace_kinds": {
+    "guard": 4,
+    "control": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "dc061020744ce0415a0c07e9c5300002dc0fa50dc3f11bd7a80f7c7910880155",
+    "plan_copy.md": "7334055c698c36f4d601fad55ae0ed40616fa0cc2e362ce900055b54112311dc",
+    "direct.xml": "0bceedd37d8eaf7df34587d3d5ad0d6a7872f09fb75b617ac834005a285b1432",
+    "rebuilt.xml": "709e5f9977828fd74213c51dccc3077bbd4e29ba096b5fcfa5229474bda6b19b",
+    "direct.trace.jsonl": "5a2495fa041853a677f558fa0f5a91e9a969d9b1a010a4c71647404db0de3a83",
+    "rebuilt.trace.jsonl": "5a2495fa041853a677f558fa0f5a91e9a969d9b1a010a4c71647404db0de3a83",
+    "report.md": "bee02dd7e6bb832a034762b5d4ab7c3bcf44fea0a03bb31c386c798ad7f1781f",
+    "cleanup.json": "8ec467be66bc76fd4c3d28fe0ecd9561bd2ddd02c794da4ca2500b7bdfa87ecf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "Hai trailing trên một instrument. Kiểm một cha bị liquidation còn cha kia còn hạn.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F17"
+}
