@@ -1,0 +1,37 @@
+{
+  "attempt": "CL826-03",
+  "profile": "Synthetic offline. test_fill_replay_denominator, test_only_expired_orders",
+  "receipt": ".maturin/claude-review-01/receipts/CL826-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "399683a513f653c67bb086a2b92396820d38fbf84a6bb0027a1489e208dbc8d4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_fill_replay_denominator": 12,
+    "test_only_expired_orders": 8,
+    "test_score_retention_is_unavailable": 6
+  },
+  "trace_kinds": {
+    "new": 16,
+    "guard": 10
+  },
+  "sha256": {
+    "test_copy.py": "d512c2ddf1b6ebe26c2481c68882f35daf3c0112258e9a264274c0ca49b1e660",
+    "plan_copy.md": "67a58d52be6eea72cf636afa67eaf819b277a61ca25fb299916988f527bfe394",
+    "direct.xml": "7aa22f62228bfdb22752323fd7a02c31fbb053f6a51ec7f51934ea1e023ebcf6",
+    "rebuilt.xml": "17fa66406146b0a4e89fc1dfca00f5921ed286689c3fdf1cf83f51c2e1c918d0",
+    "direct.trace.jsonl": "fb1102b4f727be463be506a6ca0db206c31a3d782d6c6d580cd6a1ddb137ef37",
+    "rebuilt.trace.jsonl": "fb1102b4f727be463be506a6ca0db206c31a3d782d6c6d580cd6a1ddb137ef37",
+    "report.md": "8015de167b1630b7e78560b651c39952532139074e990cef36d89105f0c25c5e",
+    "cleanup.json": "59e73b047806419b65477f838effac9b401e20c606608a5983b5dcada3a03ed0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Một claim chỉ có các lệnh hết hạn. So null, zero và unsupported cho win rate ở các route có mẫu số rỗng.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F13"
+}
