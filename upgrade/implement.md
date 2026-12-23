@@ -98010,3 +98010,20 @@ Giữ nhãn lúc bàn giao, hạ CL652 về PARTIAL sau khi đọc chéo. Đã g
 năm phép kiểm bổ sung và nối CL684–723 với CL724–843. Claude ACK và
 START cả hai phiếu. Tiếp tục nhận từng ID và so receipt theo đúng pin.
 Chưa đóng toàn bộ roster hay cấp quyền thực hiện hosted CI.
+
+<a id="cl844-cl963"></a>
+### CL844–963 · 120 vòng kiểm định bổ sung ngày 23/12/2026 UTC
+
+Mục tiêu là kiểm lại quyền dùng lot và vốn khi lệnh cạnh tranh, từ thứ tự
+trigger trong nến đến ledger, mẫu số win rate và khôi phục. Theo
+[phiếu và ma trận 120 ID](QUANTBT_CLAUDE_EXECUTION_CL844_CL963_VI.md)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Claude tiếp nhận
+cuốn chiếu tám dải, mỗi dải 15 ID và một người đọc chéo dùng chung.
+Giữ nguyên pin hai vai trò, một probe và một quick qua Primus. Claude
+tăng tối đa 1 GiB, Codex dùng tiếp ngân sách 12 GiB, chừa 5 GiB và
+100.000 inode. Giữ nguyên seal, JUnit, trace, artifact và receipt cleanup.
+
+Exit từng ID cần oracle riêng, đối chứng thay một biến, hash khớp hai vai
+trò và giải trình mọi ca đỏ. Codex kiểm độc lập, ghi commit local từng ID,
+giữ riêng nợ theo owner F13/F15/F16/F17/F18 và chạy lại phần bị ảnh hưởng
+trên ứng viên khi sửa. Giao việc chưa phải nghiệm thu. Không mở CI hay phát hành.
