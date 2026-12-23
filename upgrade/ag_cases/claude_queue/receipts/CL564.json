@@ -1,0 +1,72 @@
+{
+  "attempt": "CL564-02",
+  "profile": "Synthetic offline. test_restore, test_two_wallets",
+  "receipt": ".maturin/claude-review-01/receipts/CL564-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "fd1e070f386a78434a52574af9bdaed8e43d2bf2a40aff2d175f6459ad64d5e2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_restore": 2,
+    "test_two_wallets": 32
+  },
+  "trace_kinds": {
+    "mid": 16,
+    "end": 16,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "2bc6afae38de0e7a5f9cb90439feeeef92ebfe097820458a595b7a8bafe38265",
+    "plan_copy.md": "940d8a53e9509574f5eb871369265cfdef599ee56c88b871eeae7b46945c66be",
+    "direct.xml": "b7230c45931bebbfbbbceea455e0627efb8dc7e1c93e0e30f350aaa8b64f8a38",
+    "rebuilt.xml": "e5dfea9904ea93cc6f555ce7645e748684b40b37a92f77df71cf1b473a628f71",
+    "direct.trace.jsonl": "d36f0c8c110046787d7919945a9b7e574a8250c6aced4a6b8aab2984fac9d68f",
+    "rebuilt.trace.jsonl": "d36f0c8c110046787d7919945a9b7e574a8250c6aced4a6b8aab2984fac9d68f",
+    "report.md": "6b0663b7c912fb4766d17d0080e9e04990706809e35e9fc8ab44205a16f61b89",
+    "cleanup.json": "8fa1f4674f111af9a4d3e18af48e1df90671f45c3d156a26f402ec2e8e2e6540"
+  },
+  "failed_ids": [
+    "test_restore[open]",
+    "test_restore[reduce]",
+    "test_two_wallets[cross-11-open-wallet-B-17]",
+    "test_two_wallets[cross-11-open-wallet-B-40]",
+    "test_two_wallets[cross-11-reduce-wallet-B-17]",
+    "test_two_wallets[cross-11-reduce-wallet-B-40]"
+  ],
+  "reported_distinct_hashes": 34,
+  "assignment": "Hai ví cùng pool và cùng mã. Treo giảm dư một lot ở ví A, đóng ở B. Đối chứng thay duy nhất account, tách collateral chung khỏi quyền lot.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_two_wallets[cross-11-open-wallet-B-17]",
+    "request_hash": "92473251d6e5ae9c9984323990bd727b86e55fda34150ab805cfc43f50565c09",
+    "observed": {
+      "cash": {
+        "0": 99900,
+        "1": 99900
+      },
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "other_working": 0,
+      "reduce_working": 11
+    },
+    "expected": {
+      "cash": {
+        "0": 99900,
+        "1": 99900
+      },
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "other_working": 3,
+      "reduce_working": 11
+    }
+  }
+}
