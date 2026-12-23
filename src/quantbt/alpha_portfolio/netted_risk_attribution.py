@@ -124,9 +124,16 @@ def _native_movements(pages, clock, fills, transfers, *, account, instrument, pr
     if used != known.keys():
         raise OutcomeInvalid("the native result is missing an allocated fill")
     for transfer in transfers:
-        decision = dispatch.events.get(transfer.decision_event_id)
-        if (decision is None or decision["actor"] != "Client"
-                or decision["at_ns"] != transfer.decision_at or decision["phase"] != "Decision"):
+        # Sequential feedback can wake the actor before a scheduled decision
+        # at the same nanosecond. Only that exact callback owns the transfer.
+        event_id, callback_id = transfer.decision_event_id, transfer.callback_id
+        decision = dispatch.events.get(event_id) if type(event_id) is int else None
+        if (decision is None or decision["actor"] != "Client" or decision["role"] != "order"
+                or type(transfer.decision_at) is not int or decision["at_ns"] != transfer.decision_at
+                or decision["received_at"] != transfer.decision_at
+                or decision["phase"] not in ("Decision", "Feedback")
+                or (callback_id is None and decision["phase"] != "Decision")
+                or (callback_id is not None and (type(callback_id) is not int or callback_id != event_id))):
             raise OutcomeInvalid("internal transfer lacks its native decision clock")
         movements.append((transfer.decision_at, transfer.decision_at, decision["dispatch_ordinal"],
                           ((transfer.seller, -transfer.lots), (transfer.buyer, transfer.lots))))

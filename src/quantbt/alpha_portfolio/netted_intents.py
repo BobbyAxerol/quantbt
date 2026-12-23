@@ -51,6 +51,7 @@ class InternalLotTransferV1:
     price_ticks: int
     decision_at: int
     decision_event_id: int | None = None
+    callback_id: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -231,7 +232,7 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
             checked_count(row.quote_fee_counts + fee),
         )
 
-    def _plan(self, batch, decision_event_id, nav):
+    def _plan(self, batch, decision_event_id, callback_id, nav):
         if type(batch) is NettedNavBatchV1:
             targets = dict(batch.resolve(nav, self._quote_per_tick_lot))
             if sum(map(abs, targets.values())) > self._cap:
@@ -252,7 +253,8 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
             positions[buyer] += amount
             positions[seller] -= amount
             transfers.append(InternalLotTransferV1(seller, buyer, amount, batch.reference_ticks, batch.decision_at,
-                                                   decision_event_id if self._retain_lots else None))
+                                                   decision_event_id if self._retain_lots else None,
+                                                   callback_id if self._retain_lots else None))
             buy_idx += int(pending[buyer] == 0)
             sell_idx += int(pending[seller] == 0)
         gross = sum(map(abs, positions.values()))
@@ -386,7 +388,7 @@ class NettedAlphaIntentsV1(RequestBoundOrders):
                    for order, (_, due) in self._maintenance.items()):
                 return
             nav = context.received_nav if type(batch) is NettedNavBatchV1 else None
-            self._plan(batch, context.observations.event_id, nav)
+            self._plan(batch, context.observations.event_id, context.decision_id, nav)
         batch = self._at[self._batch]
         delta = sum(self._pending.values())
         if not delta or context.received_at >= batch.expires_at:

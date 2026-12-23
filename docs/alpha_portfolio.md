@@ -174,6 +174,15 @@ financial audit and actual-clock pages, then call
 the retained native result identity, paid funding at each original fixing
 with its latest revision and receipt clock, and each actual liquidation fill.
 
+A transfer records the order callback that changed the virtual books.
+With sequential feedback this can be a client Feedback event before the
+scheduled Decision at the same nanosecond. Attribution follows the native
+dispatch ordinal of that callback. Keep the caller checkpoint together
+with the corresponding native checkpoint and its trusted digest. Earlier
+snapshots without a callback ID support scheduled Decision readback only.
+To recover historical feedback transfers without that witness, replay
+from an earlier verified state.
+
 Funding is apportioned by signed virtual lots at the native fixing. A net
 long position can include a short sleeve with an offsetting credit. The
 deterministic integer split preserves every paid native count, including

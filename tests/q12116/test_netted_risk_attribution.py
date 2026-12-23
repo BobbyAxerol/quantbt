@@ -194,3 +194,24 @@ def test_netting_and_bb_refuse_a_physical_hedge_binding_at_ingress(monkeypatch):
     monkeypatch.setattr(NativeFinancialStreamSessionV2, "__init__", forbidden)
     with pytest.raises(ValueError, match="NET account"):
         actor.open(request)
+
+
+@pytest.mark.parametrize("cut", [None, 8, 30])
+def test_transfer_at_order_feedback_is_bound_to_the_exact_callback(cut):
+    quote = replace(_opportunity(1, at=4, symbol=0, side=1, price=PX, lots=10), maximum_age_ns=2)
+    request = _qualified_request(native_request(times=(3, 8, 30, 35), opportunities=(quote,),
+                                                carry=_funding_payload(10, 10)).financial)
+    batches = tuple(NettedTargetBatchV1(decision_at=t, expires_at=t + 5, reference_ticks=PX,
+                    reference_received_at=t - 1, limit_ticks=PX, targets=(("a", a), ("b", 10 - a)))
+                    for t, a in [(3, 10), (8, 0), (30, 10)])
+    actor, result = _run(request, lambda: _actor(request, opening=(("a", 0), ("b", 0)), batches=batches), cut=cut)
+    bill, = actor.financial_attribution(result).funding
+    assert dict(bill.entitled_lots).get("b") == 10
+    assert dict(bill.amount_counts).get("b") == -1
+    first, second = actor.internal_transfers
+    assert (first.decision_at, second.decision_at) == (8, 30)
+    # Another t8 receipt and the scheduled t8 callback are both real but neither caused this transfer.
+    for forged in (first.decision_event_id - 2, (1 << 56) + 2, second.decision_event_id):
+        actor._transfers[0] = replace(first, decision_event_id=forged)
+        with pytest.raises(OutcomeInvalid, match="decision clock"):
+            actor.financial_attribution(result)
