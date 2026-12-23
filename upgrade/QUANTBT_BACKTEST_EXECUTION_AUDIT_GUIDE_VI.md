@@ -12863,3 +12863,113 @@ Không cộng thêm 223 ca focus vì chúng đã có trong workspace.
 cả hai xảy ra trước khi có phép đo. Chạy lại với fixture đã sửa. Không
 ghi đè bản cài cũ. Phục hồi bằng core cũ và ELF 078bb6e2 trong môi
 trường riêng chỉ để đối chứng. Tiếp tục CL564–603 theo từng phiếu.
+
+<a id="cl603-intake"></a>
+### CL564–603 · Kiểm độc lập trên hai cặp bản cài
+
+Ngày 23/12/2026 UTC. [Phiếu 40 vòng](QUANTBT_CLAUDE_EXECUTION_CL564_CL603_VI.md)
+và [sổ từng ID](ag_cases/verification-claude-cl603-intake.json). Claude
+giữ core b0da76d4 và ELF 078bb6e2. Codex xác minh manifest, import,
+JUnit, request, trace, cleanup rồi chạy độc lập các test đã niêm trên
+core cùng hash và ELF 7f25113e của [F14](#cl-f14-installed). Mỗi
+bản cài dùng một worker. Số ca tính trên một vai trò. Đếm lại cả hai
+vai trò sẽ nhân đôi cùng một kịch bản.
+
+40 ID chính gồm 1.634 ca mỗi vai. Từ 152 ca đỏ
+còn 104 trên F14. 1 lượt bổ sung có 34 ca,
+0 đỏ trên F14. Số ca pytest gồm cả các đối chứng và ô
+chỉ ghi hành vi. Nhiều ca có thể cùng một nguyên nhân. Ngoài bảng,
+Codex chạy thêm 46 ca độc lập, 23 đỏ mỗi vai về F15 và F18.
+
+| Nhóm | Vòng | Ca mỗi vai | Đỏ ban đầu | Đỏ trên F14 |
+|---|---:|---:|---:|---:|
+| F13 | 5 | 150 | 2 | 2 |
+| F14 | 8 | 296 | 48 | 0 |
+| F15 | 5 | 190 | 26 | 26 |
+| F16 | 2 | 68 | 22 | 22 |
+| F17 | 10 | 729 | 0 | 0 |
+| F18 | 10 | 201 | 54 | 54 |
+| Bổ sung | 1 | 34 | 0 | 0 |
+
+#### Phát hiện ảnh hưởng tới tài khoản
+
+1. **F18 · Q121/OMA.** [CL571](ag_cases/claude_queue/receipts/CL571.json)
+   và [kiểm bổ sung](ag_cases/verification-cl571-independent.json).
+   NET hai mã. A long 10 ở 100, B short 6 ở 110. Sau hai phí, tiền
+   là 10.800 cent. Cùng mark 60, NAV bằng 10.800 − 40.000 + 30.000
+   = 800 cent. MM bằng 960 cent. TP mua trên B tăng từ 6 lên 7 lot
+   chặn IOC thanh lý A, để A còn 10 thay vì 8, tiền 10.800 thay vì
+   3.700 cent. Khôi phục tại t13 cho cùng kết quả. Sáu kiểm riêng qua
+   stream dùng committed_carry_prices_v2 xác nhận mốc thiếu MM. Báo cáo
+   trên frame cố định còn dùng giá 100 của A, cho NAV 40.800 và MM
+   1.360 cent. Không dùng frame đó làm oracle tại lúc xử lý mandate.
+   Thử thêm 20 ca giá 85 với depth 1–5, trần 4 và phí 100 cent. TP 5, 6
+   giữ đúng lượng và tiền so với bỏ TP. TP 7, 12 chặn cả mười lần.
+   CL572 còn hủy phần dư lệnh đã khớp một phần ở phía hedge độc lập.
+   Cần xét khóa vị thế trong orders/risk.rs trước khi bác completion.
+   Kiểm giữ quyền ở cùng khóa, giới hạn tám packet, tiền giữ và trường
+   hợp lệnh bị cắt về 0. CL573 chưa chốt quyền với spot chung tài sản
+   cơ sở. Giữ guard SELL trên pool thiếu hụt theo hợp đồng đã công bố.
+2. **F15 · Q121/RI.** [Đối chứng CL599](ag_cases/verification-cl599-independent.json).
+   Với SEQUENTIAL_FEEDBACK, orders/dispatch.rs ghi quyết định ngay khi
+   nhận Feedback. Trong 20 ca riêng gồm 10 cặp chạy liền và restore sau
+   chuyển quyền, ID lưu trùng callback thực sự đổi sổ. Cả 12 ca đổi sổ
+   ở Feedback bị netted_risk_attribution.py từ chối. Tám ca tại Decision
+   đọc được. Loại sáu kỳ vọng chỉ cho phép Decision của CL599 khỏi
+   kết luận lỗi nghiệp vụ. Giữ JUnit gốc. CL600–602 còn tái hiện ở
+   correction và trường hợp nhận bill mã khác. Cần xác minh đúng event
+   dẫn callback, actor, ordinal, receipt và quyền tại fixing. Tránh gán
+   sang Decision kế tiếp hay nhận mọi Feedback. CL603 bác 24 bản sao
+   sai khi đọc, chưa có kiểm archive và chưa chứng minh phân biệt hai
+   report hợp lệ cùng ns. Kiểm lại các ca âm này sau khi sửa.
+3. **F16 · Q121.** CL582–583 còn cho SELL qua minimum khi so bằng cận
+   trên dùng để tính dự phòng. Cần kiểm minimum theo hợp đồng giá lệnh,
+   giữ dự phòng theo cận, thử sát biên trước và sau amend.
+4. **F13 · Q121/RI.** CL598 nối hai đoạn V1 ghi lại cùng source event
+   khi đổi operation ID, phí 20 thành 25 cent, net 280 thành 275 cent.
+   V2 từ chối. Kiểm định danh trước posting và tại phép nối. Giữ ca
+   đối chứng hai fill thật cùng giá và các namespace độc lập.
+
+#### F17 · OMA/Q121 · Bảo vệ lệnh và đường giá
+
+- CL584-08 bổ sung 34 ca. Sau khi stop bị bác do minimum, có thể còn
+  3 lot cần bảo vệ, 0 lệnh bảo vệ đang làm việc và trạng thái Running.
+  Thêm giờ gọi chiến lược hoặc chỉ tăng thanh khoản không làm phát sinh
+  retry. Report của lệnh khác có thể kích hoạt retry hoặc chuyển sang
+  Incomplete. CL587 giữ tách OCO và hàng của hai chủ nhưng có trường
+  hợp native dùng hết lượt, bỏ 5 lot không có stop. Khi thiết kế alpha
+  phải đọc lượng bảo vệ thực tế, trạng thái task và lệnh đang làm việc.
+  Chưa có cam kết về retry sau reject tĩnh. Cần chốt khi nào thử lại,
+  giới hạn và lý do báo thiếu bảo vệ trước khi sửa hành vi.
+- CL588 kiểm FOK không dùng mất depth khi thiếu một lot, IOC khớp một
+  phần và GTC giữ 101 cho phần dư. Snapshot lặp không cho lệnh sau dùng
+  lại lượng đã khớp. Còn câu hỏi về phần dư khi snapshot tăng cùng giá.
+  CL589 kiểm cancel trước và sau partial. Sáu ca cancel trùng thanh
+  khoản chỉ ghi hành vi. [20 ca đo trần giá](ag_cases/verification-cl589-band.json)
+  ngoài bảng giữ giá thoát 110 và tiền 20.000. Với short tại 100, chỉ
+  đổi trần 600 lên 601 cho 40 lot hoặc 433 lên 434 cho 60 lot làm
+  chuyển từ đóng đủ sang từ chối. Trên các ca bị bác, native báo thiếu
+  tiền 30 lần, client 20 lần. Cần chốt cận vốn cho cover thị trường
+  reduce-only. Không thể suy ra quyền khớp chỉ từ giá thực hiện sau đó.
+- CL590 dùng 84 ca với Python, Rust và NautilusTrader 1.230.0. Nến
+  100/106/96/100, mua 98 TP 103 SL 97. OHLC và OLHC cho lãi gộp −1,
+  chuỗi 100 → 106 → 98 → 104 → 96 → 100 cho +5. Mỗi bước giá là
+  một nến phẳng tổng hợp. Bốn ca khác quy tắc stop của Nautilus chỉ
+  ghi nhận. Không suy ra biên PnL hay parity phí. CL591–593 kiểm
+  OCO khác chủ, liquidation ở Open và restore sau seal. CL591 có
+  128 ca, vượt dự toán 100. Sau lỗi callback CL593 cần checkpoint
+  từ trước lỗi để đọc lại kết quả. Chưa có kiểm reconnect thực.
+
+#### Nghiệm thu hồ sơ và giới hạn
+
+Đối chiếu đủ 86 manifest kể cả lượt loại. Riêng CL588-04, người viết
+sửa số dòng tài liệu từ 40–44 thành 34–38 sau khi niêm. Bản khôi phục
+riêng khớp đúng hash gốc. Đã so từng byte và lưu cả hai hash trong sổ.
+Không thay manifest. Từ nay ghi đính chính riêng. Đã kiểm các commit
+theo ID và kết luận FINAL. 22 FINDING, 14 READY, 4 PARTIAL trên pin
+ban đầu. CL573 còn quyền spot chung base, CL585 thiếu ACK sau gap,
+CL586 thiếu tương đương trailing trên BAR1M và CL603 thiếu archive.
+48 ca chuyển xanh đều thuộc F14, gồm cả amend tăng cỡ nay bị từ chối
+khi maker đối ứng cùng nhóm còn hiệu lực lúc đến. Không dùng kết quả
+của F14 để đóng các mục khác. Giữ pin gốc để rollback trong môi trường
+riêng. Không có nghiệm thu venue, paper/live hay CI trong lượt này.

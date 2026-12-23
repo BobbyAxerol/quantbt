@@ -97865,3 +97865,31 @@ launcher main còn chờ và sẽ thoát theo khóa khi được cấp. Không d
 job. Không chuyển pin Claude, không mở CI hay phát hành.
 CL564–603 đang chạy, 15 ID đầu đã có commit riêng. F13, F15, F16,
 F17 và F18 giữ gate riêng. F18 còn 28/73 ca đỏ trên cả hai vai.
+
+### 2026-12-23 · CL564–603 · Hoàn tất kiểm chứng hồ sơ, còn lỗi nghiệp vụ
+
+[Guide và các mốc đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl603-intake)
+· [Biên nhận từng ID](ag_cases/verification-claude-cl603-intake.json).
+Giao theo 055367c. Q121 95d4679, RI 3000958, OMA 26aaa56 và nhánh
+causal-execution-conformance b519fce giữ nguyên. Codex nhận trên
+fix/causal-portfolio-clock-438, kiểm lại cùng core và ELF của 0cf36d2.
+Không đồng bộ code. Các phần giao gồm admission, mandate, lệnh con,
+sự kiện chuyển quyền và báo cáo. Thứ tự tích hợp đề xuất là Q121/OMA
+xử lý F18 trước, Q121/RI kiểm lại F15 và F13, Q121 kiểm minimum F16
+và OMA xác nhận retry F17. Sau sửa phải chạy lại ca đỏ và đối chứng
+cùng profile trên cả wheel trực tiếp và wheel dựng từ sdist.
+
+- 40 ID và một bổ sung có commit riêng, 86 manifest được kiểm.
+  Mỗi vai 1.634 ca chính từ 152 còn 104 đỏ. Sáu kỳ vọng CL599 đã
+  rút khỏi kết luận nghiệp vụ, giữ nguyên JUnit. CL584 bổ sung 34/34.
+  Ngoài bảng, Codex thêm 46 ca riêng có 23 lỗi đọc hoặc thanh lý và
+  20 ca chẩn đoán dải giá. Giữ giới hạn và đính chính CL588 trong guide.
+- Intake tối đa 128 MiB, mỗi lô kiểm lại 256 MiB, Primus probe một
+  worker nối tiếp hai vai, dự phòng 5 GiB và 100.000 inode. Dọn
+  91 thư mục trống riêng sau khi kiểm, xác minh lại 328 tệp. Chênh
+  lệch dung lượng trống khi dọn ba lượt lần lượt +131.072, +12.288
+  và −45.056 byte, gồm hoạt động đồng thời trên host. Giữ bản cài,
+  log, JUnit, trace và fixture trong .maturin/codex-cl603-intake
+  và các thư mục bằng chứng đã ghim. Không ngắt tiến trình.
+- Claude đã gửi FINAL và WAITING. Đề nghị duyệt riêng sửa F18 theo
+  khóa vị thế và kiểm phục hồi mandate. CI, push và phát hành tạm dừng.
