@@ -1,0 +1,94 @@
+{
+  "attempt": "CL542-02",
+  "profile": "Synthetic offline. test_cancel, test_mirror",
+  "receipt": ".maturin/claude-review-01/receipts/CL542-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c873be8def3ff073c3e08d717d6e437da72fadcb988a03614a4ee53d7e00b0cd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_cancel": 24,
+    "test_mirror": 8,
+    "test_retry_after_late_cancel": 4,
+    "test_same_ns_later_id": 4
+  },
+  "trace_kinds": {
+    "mid": 12,
+    "end": 12,
+    "same_ns": 4,
+    "retry": 4,
+    "mirror_mid": 4,
+    "mirror_end": 4
+  },
+  "sha256": {
+    "test_copy.py": "a739bcf03a606efa7cf1b440fed9c9dd987cb9de364be5714e05106762ed6623",
+    "plan_copy.md": "3ed7467fa1714a9ce5fd10c8034b244eb01f5dae070fd8003b1b63beb5981ddf",
+    "direct.xml": "e25e28ba263f497b2f52cd171f701522b8325420a81339a993e3af3b130693b5",
+    "rebuilt.xml": "39bd09d10ac15a1a965ed1fd44616d47d44af068227bd429a696a6741d493418",
+    "direct.trace.jsonl": "6c58cc78b94f9ec09a60a80719f67690fbcdf255e9d7b1fcd6dbbe656ec81b6b",
+    "rebuilt.trace.jsonl": "6c58cc78b94f9ec09a60a80719f67690fbcdf255e9d7b1fcd6dbbe656ec81b6b",
+    "report.md": "6ac9d604c4fd44e2d47dd6a20215be97bdd757c4c4ad187fc5050d12e2741b98",
+    "cleanup.json": "42c4429d3efdd6beecc9bad55e880f26ab03d6259c617ed360376f0d1e305af6"
+  },
+  "failed_ids": [
+    "test_cancel[11-17-0-17]",
+    "test_cancel[11-17-0-40]",
+    "test_cancel[11-17-3-17]",
+    "test_cancel[11-17-3-40]",
+    "test_mirror[11-close_first-40]",
+    "test_mirror[11-reduce_first-17]",
+    "test_mirror[11-reduce_first-40]",
+    "test_retry_after_late_cancel[11-0]",
+    "test_retry_after_late_cancel[11-3]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Cancel lệnh quá cỡ ngay trước, đúng và sau arrival của lần đóng side kia. Tách ACK khỏi hiệu lực.",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_cancel[11-17-0-17]",
+    "request_hash": "07e40380e871702e8c4662098c633ebc7bf6bf6d6d34d439583f4951b96ba4b1",
+    "observed": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -6,
+          110.0,
+          0
+        ]
+      },
+      "cash": 99800,
+      "working": {
+        "103": 0,
+        "104": 0
+      }
+    },
+    "expected": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -6,
+          110.0,
+          0
+        ]
+      },
+      "cash": 99800,
+      "working": {
+        "103": 0,
+        "104": 2
+      }
+    }
+  }
+}
