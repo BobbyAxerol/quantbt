@@ -1,0 +1,47 @@
+{
+  "attempt": "CL793-01",
+  "profile": "Synthetic offline. test_amend_around_the_age_limit, test_control_without_amend",
+  "receipt": ".maturin/claude-review-01/receipts/CL793-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "180e0f58a868250ac72940ed3ece724e74c49b0af83b1b444d2ac474110c7517",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_amend_around_the_age_limit": 30,
+    "test_control_without_amend": 2,
+    "test_mid_state": 6,
+    "test_new_mark_before_the_amend": 2,
+    "test_new_mark_known_too_late": 2,
+    "test_recorded": 3,
+    "test_restore": 5,
+    "test_same_amend_sent_again_after_the_new_mark": 2
+  },
+  "trace_kinds": {
+    "limit": 30,
+    "control": 4,
+    "late": 2,
+    "again": 2,
+    "mid": 6,
+    "restore": 5,
+    "not-approved": 3
+  },
+  "sha256": {
+    "test_copy.py": "e3239af4ee8eb283e939cd60e50c5e38d4f7a020372cfa8702d5ae33a0f0b601",
+    "plan_copy.md": "d1f0019d3c8dd16eab8ed0b43e04b3c4001fd7c26157fb88d0de6db991bbc712",
+    "direct.xml": "5cd0e97b7345747865291edda2ae827a79a9ba137ab919c01e111d953734af94",
+    "rebuilt.xml": "4aebcd4d1d8c2d968e985700f79e03b1feb4540971ad36a08232aa83a95b8958",
+    "direct.trace.jsonl": "c0c73a969733c03cb05af427e286d074cd71ed3a4e0e6e5218a3ebc1bd10c9de",
+    "rebuilt.trace.jsonl": "c0c73a969733c03cb05af427e286d074cd71ed3a4e0e6e5218a3ebc1bd10c9de",
+    "report.md": "d2a61e1feb8999604b2f8156cbea9a1cc0b65af53f4a9a2aa99bd2d5d0e889cc",
+    "cleanup.json": "622875b133e1b198616b6fe07ffdac6e491d23e8bd309cbcbaa7735c9b393266"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Sửa lệnh tăng khối lượng tại đúng lúc mark hết hạn. Không chiếm thêm reserve nếu nguồn giá không hợp lệ.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F18"
+}
