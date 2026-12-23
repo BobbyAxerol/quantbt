@@ -1,0 +1,44 @@
+{
+  "attempt": "CL794-03",
+  "profile": "Synthetic offline. test_control_ample_wallet, test_fill_replay_refuses_reductions_in_deficit",
+  "receipt": ".maturin/claude-review-01/receipts/CL794-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "56dae3434fe179088b1a9919719a3a8af69737e803fdda786a861b9e2c2d7f35",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 76,
+  "trace_rows_per_role": 76,
+  "distinct_trace_request_hashes": 76,
+  "test_groups": {
+    "test_control_ample_wallet": 8,
+    "test_fill_replay_refuses_reductions_in_deficit": 8,
+    "test_prefix_right_after_the_first_reduction": 4,
+    "test_price_recovers_after_the_deficit": 8,
+    "test_recorded_band_solvent_but_short_of_the_fee": 16,
+    "test_reductions_pass_in_deficit_and_the_increase_does_not": 16,
+    "test_wallet_that_pays_both_reductions": 16
+  },
+  "trace_kinds": {
+    "end": 40,
+    "control": 8,
+    "not-approved": 16,
+    "mid": 4,
+    "replay": 8
+  },
+  "sha256": {
+    "test_copy.py": "2d869d802c1389391a49285eb94cea62766104841065327bbaa9821856bfe15e",
+    "plan_copy.md": "16850d1ceb187cb5be7326b287a3fb22b55ed1f785dc8c78360251f3b7709911",
+    "direct.xml": "3c5f472661944419161364e094b50c8f0a8ad23fcc34a927013bd459249c4b0d",
+    "rebuilt.xml": "1379d8bf4f4784d684c2b2917238d228d29cdc2e57f84a10de20688a6e5e26db",
+    "direct.trace.jsonl": "a1b0dafae4b69f702995955284bd04638408ee05f58e127f2b8e7c3ad5ecea88",
+    "rebuilt.trace.jsonl": "a1b0dafae4b69f702995955284bd04638408ee05f58e127f2b8e7c3ad5ecea88",
+    "report.md": "13d014a791f984f31d98a3cc27f597674ef442d319cefb4d66a8895805f8ca74",
+    "cleanup.json": "816f208a8c4d9413058703e1c70c8efdca4622340091fd9f5bc6bd834d24d32d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 76,
+  "assignment": "Tắt MMR trong profile hỗ trợ, phí làm cash âm. Kiểm đường giảm rủi ro và số deficit còn phải báo cáo.",
+  "pass_count_by_junit_per_role": 76,
+  "parent": "F18"
+}
