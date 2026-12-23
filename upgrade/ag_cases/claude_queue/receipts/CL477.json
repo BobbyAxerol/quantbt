@@ -1,0 +1,42 @@
+{
+  "attempt": "CL477-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL477-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "632831d18cfc15a202d46a829bdf0291d39fafb4430b79c0ad210a055b5a626f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_control_increase_needs_exactly_the_new_im": 4,
+    "test_increase_is_refused_between_mm_and_im": 6,
+    "test_increase_is_refused_for_im_alone_when_mm_of_the_new_total_is_covered": 6,
+    "test_reduction_is_accepted_between_mm_and_im": 18,
+    "test_restore_keeps_the_refusal": 4
+  },
+  "trace_kinds": {
+    "add": 6,
+    "add_im": 6,
+    "cut": 18,
+    "im_edge": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "101ed4aea54169e2c32b7c7484cd0484155318c0ef1778efe7fb34babab53bda",
+    "plan_copy.md": "0ce83c019d7404905cbdc284539462ec71228788a8741b191a993947a5f36d9c",
+    "direct.xml": "190763396751c0ab7660b82e51fadf08b1342dc7459140a89e7d3882749c4385",
+    "rebuilt.xml": "29c6130976574cd7486cc990f447ce1839f4c452df67a133309417fed4c6a0a4",
+    "direct.trace.jsonl": "8eaefda31542b6947d1db401f2d84ec919680570dce6791acbbadf82d9f912e1",
+    "rebuilt.trace.jsonl": "8eaefda31542b6947d1db401f2d84ec919680570dce6791acbbadf82d9f912e1",
+    "report.md": "ea23397c41ca07beffa4f0c550144ecdcc30d4e7c548ebc7ceee4f45a2f0a325",
+    "cleanup.json": "fadcd75ca4a3425d6a45e15185f5d1f6ccf4ecf3a58576e1801576d1d8c2ceef"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Biên IM và MM sau phí, vượt MM một đơn vị nhưng thiếu IM.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}
