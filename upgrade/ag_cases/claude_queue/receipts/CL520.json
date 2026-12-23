@@ -1,0 +1,62 @@
+{
+  "attempt": "CL520-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL520-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "efb4e145306e92896a6e70600790041ca5965133329fa98a7ed82b2e4dd71a22",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_duplicate_after_posting": 8,
+    "test_duplicate_before_posting": 2,
+    "test_economics": 6,
+    "test_join_without_duplicate": 24,
+    "test_prefix_frozen": 2
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 24,
+    "guard": 10
+  },
+  "sha256": {
+    "test_copy.py": "ea208557a863b4d348a96030ffdeea051101ab94d804db4c3f17f8648c2e71fb",
+    "plan_copy.md": "65dd168cc8c7d352bbca980865629922d428b56d0063042732382e36dc8d1bc1",
+    "direct.xml": "c40406e1c55f3f1ce14a125139a53785dcdf712a6987f6334ba27749dad0c4e4",
+    "rebuilt.xml": "e32d31b654763c197ab90c9883a89d5fa6abcbcba1592cdd86479aed38b1b994",
+    "direct.trace.jsonl": "69ab7fd2cf3c55d8d50925c454787134a3687f4a0b341264fe23951ea8e90424",
+    "rebuilt.trace.jsonl": "69ab7fd2cf3c55d8d50925c454787134a3687f4a0b341264fe23951ea8e90424",
+    "report.md": "33c757e43b72da667f175d868ce68a452ca8f00bd24df99cb36fef5d5026cf30",
+    "cleanup.json": "a532587ada19c465abe752f0176db779c500d6c2d504982e6213e25dc9b79b9c"
+  },
+  "failed_ids": [
+    "test_duplicate_after_posting[-1-v1-list]",
+    "test_duplicate_after_posting[-1-v1-nested]",
+    "test_duplicate_after_posting[1-v1-list]",
+    "test_duplicate_after_posting[1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 42,
+  "assignment": "Win rate theo giao dịch đã đóng, reversal qua zero có phí.",
+  "finding": "F13",
+  "sample_trace": {
+    "test_id": "test_duplicate_after_posting[1-v1-list]",
+    "request_hash": "87a3e2fa532ba1864482da922d1574a9a0609a84791efecfe2e3ba779be7dea6",
+    "expected": "REFUSED",
+    "observed": {
+      "counts": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "fee_cents": 24,
+      "net_cents": 176,
+      "win_rate": 0.5
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}
