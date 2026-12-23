@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1014-01",
+  "profile": "Synthetic offline. test_every_order_of_the_three_hand_overs, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1014-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d7f164a5424d7e895214f6d26d39e39799bdb37725a1205436b764dc22205bd6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_every_order_of_the_three_hand_overs": 24,
+    "test_restore_after_every_callback": 4,
+    "test_two_callbacks_for_the_two_reports": 8
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "a9912ee621f3bd12cdde3c3c56186606676741eb4b8b36a3d15f6fcda2a2e4bf",
+    "plan_copy.md": "9f89248ecb9931d3f7b00047dac95063bb6798bebd299fa5b754a222b20b0af1",
+    "direct.xml": "f28b7d0d2ec7cbfd377e2f594672950c92b4166b47b8eee8baa39974c535ea15",
+    "rebuilt.xml": "6460a0b5dfa0717724d782569ac2c12c65b1fca2d10be84d6b6559f8e952b92c",
+    "direct.trace.jsonl": "e5b2245d30714337c4543f13ca78ddaf9c37be32a4655921c545f3a90fa133cb",
+    "rebuilt.trace.jsonl": "e5b2245d30714337c4543f13ca78ddaf9c37be32a4655921c545f3a90fa133cb",
+    "report.md": "76ac3124136cda30727218096ec5a537463af9a7c5c177a2e72bc6d193746a3e",
+    "cleanup.json": "4e50833427eb5863e68af26a2307558b5d18236c5342995959566ed66338f12b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Ba alpha cùng mã nhượng lô nội bộ. Kiểm thứ tự giao lô khác thứ tự receipt.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}
