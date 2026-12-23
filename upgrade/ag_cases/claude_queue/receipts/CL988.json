@@ -1,0 +1,38 @@
+{
+  "attempt": "CL988-02",
+  "profile": "Synthetic offline. test_guard_a_take_profit_has_no_time_in_force, test_restore_between_the_crosses",
+  "receipt": ".maturin/claude-review-01/receipts/CL988-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b30d9eff755f039c3d2626bbf0a6feffff2c83428c719a42a98a254e41ed0de2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_guard_a_take_profit_has_no_time_in_force": 1,
+    "test_restore_between_the_crosses": 4,
+    "test_two_crosses_without_tp_liquidity": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 4,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "f5281fccda1ee7c59090c7ae52802ceac5c9032d7f1bdf5f867a5ddaea7c59e5",
+    "plan_copy.md": "3e17b873fda4d4001f102df743965be8b5694224dbdda2154f355223ca3663a7",
+    "direct.xml": "2c3c66a8f6b56a49a34ae46137da26809cbb83db91388ff90398e4e50d010dbf",
+    "rebuilt.xml": "cdbfd5b73e7f87516ad2c34037ee8ce9ecf984fb23942f71a6af5feed67306d9",
+    "direct.trace.jsonl": "ab3b1bbfbe65ddcd26747e839f210b76bbdee8fddbd999e30339a60a268316e7",
+    "rebuilt.trace.jsonl": "ab3b1bbfbe65ddcd26747e839f210b76bbdee8fddbd999e30339a60a268316e7",
+    "report.md": "6835667ca85da91a847167e8d0513a89bdb05b9dfd6a049c743d5c6153584bef",
+    "cleanup.json": "c2d265ba36eb77150c1ab44a505e7779a310c77e865e0a5ee98da10b4abb4322"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Stop trong lúc TP không có thanh khoản. Kiểm TP IOC hết hạn rồi giá xuyên stop lần hai.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F17"
+}
