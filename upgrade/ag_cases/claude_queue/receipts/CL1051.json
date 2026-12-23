@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1051-01",
+  "profile": "Synthetic offline. test_minimum_applies_to_a_real_debt, test_no_interest_for_the_debt_free_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL1051-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "32c50523bd5ca4a498c345203a5cb800a1971d8feb8d1ecd15a46288dd58e792",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_minimum_applies_to_a_real_debt": 2,
+    "test_no_interest_for_the_debt_free_gap": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "6b7fa134ca9442fab01f0ec1b43ad7ee8639fff0ef505cf0866c6c0221d3b2bf",
+    "plan_copy.md": "1e8dd33c9e4602eaaee39b12afd3d2801bde4a48987d1763d450c9cbe74aa5e7",
+    "direct.xml": "d6490fc4e380647ff192c27e7dd923efced5c6a4a1047c2ec1a26c378c25534d",
+    "rebuilt.xml": "479aed8d6f68c6af33717f973b871deb6f9221e7dd39d320d4e95f4c1e28c9a8",
+    "direct.trace.jsonl": "7293c86a43291b9c55fc03e844596067fc2e93e808b0956f721a905368d906e0",
+    "rebuilt.trace.jsonl": "7293c86a43291b9c55fc03e844596067fc2e93e808b0956f721a905368d906e0",
+    "report.md": "85802e5f5298cb656ed5201112c2b1f7d0d5943afe5e8b4ac664b340fd7ecde7",
+    "cleanup.json": "999c89ff2a3a1937e27042998250c2a28f9443cd9606f0f319327f2480b72dba"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "Lãi vay qua biên thời gian. Kiểm trả hết rồi tái vay sau kỳ không nợ.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F15"
+}
