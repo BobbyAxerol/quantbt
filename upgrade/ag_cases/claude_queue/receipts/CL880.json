@@ -1,0 +1,38 @@
+{
+  "attempt": "CL880-02",
+  "profile": "Synthetic offline. test_cold_restore_around_the_receipts, test_one_callback_entry_per_event",
+  "receipt": ".maturin/claude-review-01/receipts/CL880-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9ce0b8604480abe1827ba2b72285636b5bbb5c3c7bf069098e7af74247454f5b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_cold_restore_around_the_receipts": 6,
+    "test_one_callback_entry_per_event": 6
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 2,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "36a613225a1764bdc388e71c6362170da89570dcc0d5b2c3f56e6d64ee6bd7ce",
+    "plan_copy.md": "391cf60dbad9fa5e2886f048e9b454c3b12661078cd7bac681f163827391bbf0",
+    "direct.xml": "6e2e6d4d7bc3e85f38552d35ca3c9f51f32c311aa3d6ea56aae1705573dbb9eb",
+    "rebuilt.xml": "d89f42670a3a3354ba0e43ce7fde7490435c869a84bcda54ff6efaf8b90bbe4d",
+    "direct.trace.jsonl": "0cf4f5c8d6a9435633b92952340c894899c7d503866941cb4b7070f60d64610b",
+    "rebuilt.trace.jsonl": "0cf4f5c8d6a9435633b92952340c894899c7d503866941cb4b7070f60d64610b",
+    "report.md": "804efa7e62acd0bb540cfe945691946541849a9f8126f8daec115704a0521ea0",
+    "cleanup.json": "2ff694fdc79f6d3602d2b2a5744c8faa3a40820a42dd8d5f333d8d1b00a32c87"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Fill hai lần trước lần ACK đầu tiên, đối chiếu số callback theo loại event",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15"
+}
