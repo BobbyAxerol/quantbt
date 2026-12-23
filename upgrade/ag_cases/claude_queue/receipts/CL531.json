@@ -1,0 +1,39 @@
+{
+  "attempt": "CL531-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL531-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bb32806ab2caa48dced1d4012549a3d2ee23d50306f4bf36446a13c8edfd757c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 19,
+  "test_groups": {
+    "test_repeat_of_the_same_schedule_is_identical": 1,
+    "test_same_visible_revision_gives_same_fold": 1,
+    "test_schedule_selects_by_visible_revision": 3,
+    "test_search_is_identical_across_schedules": 1
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 9,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "30f4dd8872855aa7846aeb80cd47b0aa72792d53783e9f90a2c67f455b14f4da",
+    "plan_copy.md": "2a1a45f34c5a23b5831038162804718711192bf430f594b22943d02b7f796064",
+    "direct.xml": "39ed00cbc75a2c0af3842919b0e79f2b2278b81e381605d8b24ff50dc31a33e7",
+    "rebuilt.xml": "3483c17e57a226e704f820c24ac45481bc95adba4fd5e5161a25182426ed9d4a",
+    "direct.trace.jsonl": "de6298799f2745ea308ad663133376ca56b387a7c8c61c2655c9cb785234f176",
+    "rebuilt.trace.jsonl": "de6298799f2745ea308ad663133376ca56b387a7c8c61c2655c9cb785234f176",
+    "report.md": "c7b57aed10715dfc488b284ec59fc2b2d838aeff158104120f48b69c02d05be8",
+    "cleanup.json": "1fe9f2753ef48ef059d301017bb3f175817117f15b8851439b1ee7d26519199f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 19,
+  "assignment": "WFO và snapshot huấn luyện, cùng seed nhưng thay lịch availability.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 6
+}
