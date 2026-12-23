@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1103-02",
+  "profile": "Synthetic offline. test_both_at_one_clock, test_each_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL1103-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2621382d02639598af5cc2224839f3bf5884dd166318515fd081cb699dc2bcae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_both_at_one_clock": 4,
+    "test_each_clock": 20,
+    "test_restore": 6
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 4,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "3e504b76b39725be4904b75a6a090e8dd4ac12ccba082f6cdb672eef675bbb5c",
+    "plan_copy.md": "def9743c1b4273c9256733a30c9b78e16b52c5a13606235619bd6e8280c98d49",
+    "direct.xml": "d4d54b552e01272a6ee32e8e60b761539b706dc05701d4cd17820598244bb9fd",
+    "rebuilt.xml": "8c25b0a15b3fd8d8f6bda363b0345c80f6ad816022515b27dc02618095bdc07f",
+    "direct.trace.jsonl": "b6fae0faf9ff0ad17f89ebb324a2272e28ec440c9538452a8d0daa87ee089130",
+    "rebuilt.trace.jsonl": "b6fae0faf9ff0ad17f89ebb324a2272e28ec440c9538452a8d0daa87ee089130",
+    "report.md": "5e8d2f7ca38cf6335a3ef8ee55522ed8cad627054daf73f53feb387528b4c2a2",
+    "cleanup.json": "b6225f05b096c6ef8683b3381310c786a68aa95158f1678989b31a55a9dd6034"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Iceberg và slice. Kiểm oversubscribe khi hai parent cùng dự toán depth.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F16"
+}
