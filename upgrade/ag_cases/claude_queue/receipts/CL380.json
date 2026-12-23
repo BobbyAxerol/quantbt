@@ -1,0 +1,41 @@
+{
+  "attempt": "CL380-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL380-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "294bd1e93bad02a61b6ae5f4ad513ddf46ecb119b75137b2746a1eac0277c428",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 27,
+  "test_groups": {
+    "test_checkpoint_around_the_taker": 3,
+    "test_enough_before_maker": 18,
+    "test_later_book_does_not_change_the_past": 3,
+    "test_maker_at_external_price_is_not_behind": 3,
+    "test_one_more_lot_reaches_the_maker": 3
+  },
+  "trace_kinds": {
+    "new": 19,
+    "guard": 2,
+    "control": 6,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "dffbf0a98ec11a6961118a87500c9bebacb8be8b24c2af076e3807881b61537c",
+    "plan_copy.md": "374696a7104cf1ee6227cbc4117ecd9ffd39d38d4ebf503eb4dadad2910ca76d",
+    "direct.xml": "d4d4cf0f7fdac88c98c320ea24a5c78bf0e5c0f21071cca1f7e6533480022f99",
+    "rebuilt.xml": "a9b042311d67b1f51a78ca64f32e1525bd49346a7b15401c8f8c2e22a2a8ff9b",
+    "direct.trace.jsonl": "dbdb4f0dbe816274bb124b25107258a7ae8f5068e0ef2863c2c830f71afbc488",
+    "rebuilt.trace.jsonl": "dbdb4f0dbe816274bb124b25107258a7ae8f5068e0ef2863c2c830f71afbc488",
+    "report.md": "41f6b29009b549cbe5580b2aec83a0f67d933b00576486ad9fbc1d096af657e7",
+    "cleanup.json": "7c138524778b7c0b7ac1bc25e4df3c6605f4cc6fbd2763d7b3ac224fe7c83c51"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 27,
+  "assignment": "Taker gặp maker cùng master sau mức ngoài tốt hơn, đủ toàn bộ trước maker.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 30
+}
