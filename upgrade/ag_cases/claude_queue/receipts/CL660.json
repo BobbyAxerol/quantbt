@@ -1,0 +1,38 @@
+{
+  "attempt": "CL660-02",
+  "profile": "Synthetic offline. test_bill_per_symbol, test_books_and_money_per_symbol",
+  "receipt": ".maturin/claude-review-01/receipts/CL660-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "613a7310254b216501ef4a6fe02ac417151ff3db2bc6a21ddbeb202e5ed65b9e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_bill_per_symbol": 12,
+    "test_books_and_money_per_symbol": 12,
+    "test_pinned_today_not_approved_transfer_given_to_the_other_symbol": 24
+  },
+  "trace_kinds": {
+    "control": 12,
+    "contract": 12,
+    "not-approved": 24
+  },
+  "sha256": {
+    "test_copy.py": "f0455581813c503a36ed27b1f32ae1222a3abff741bb3593e118b071a9b40e24",
+    "plan_copy.md": "fc8f249ffd544b315c9b17a245d64f64b15ca8a77f1cfb66746eff1b9469bbc3",
+    "direct.xml": "f440ea7012036cdac030b276d24b154e7ad313d41485ff64bbed749c1b45a62e",
+    "rebuilt.xml": "621ddde0be972654255ce7e2f997a48af71ff9baa55947dcefc771059f1bdfe9",
+    "direct.trace.jsonl": "fd3c4a90a53a08d795d5c5637fe9da45ed1b3d598597cf2a905b61dc5ab4fe2d",
+    "rebuilt.trace.jsonl": "fd3c4a90a53a08d795d5c5637fe9da45ed1b3d598597cf2a905b61dc5ab4fe2d",
+    "report.md": "7064a1047a1f13b32275a1f95f4c1ec9dd93446ce1c6fa31f146db4d91e29a4a",
+    "cleanup.json": "474e44f6e96b8253a605022be213d0f40258ec36b43fc20da5938e427a07cdd6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Hai mã có cùng số lô, đổi instrument của transfer trên bản sao. Kiểm không lấy inventory mã kia.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15"
+}
