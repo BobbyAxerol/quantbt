@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1058-01",
+  "profile": "Synthetic offline. test_cold_resume, test_correction_after_the_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL1058-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4f83ac3450a39a8cc617e3e9c59e76f8ecc5bcce06bed99e951f3c88281ee6d1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_cold_resume": 20,
+    "test_correction_after_the_cancel": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 20
+  },
+  "sha256": {
+    "test_copy.py": "e95b031482a8124ceab8b3b9fd42b975f8e1534704f4547bb9b08b8b023a1151",
+    "plan_copy.md": "df9c37c3721d18c5b229bca7c0dbbde21a08a72d2b4de4aababe4fda41c8601a",
+    "direct.xml": "1c83a81970286852b69ca2b07c8bd2a78a8bfc685781393fb4a7a759751f2341",
+    "rebuilt.xml": "5f6b37c2bc45f41171dde4e6bb48a24276ce47da4b8b701246f42e3bca37f14a",
+    "direct.trace.jsonl": "d15943acf096f3028972a1829a45411ab2cd08b339f09fdf576c457994d56586",
+    "rebuilt.trace.jsonl": "d15943acf096f3028972a1829a45411ab2cd08b339f09fdf576c457994d56586",
+    "report.md": "62b79697bac4ae4b166abbdee55aeb9299d83b11f37689405e524c84783c5655",
+    "cleanup.json": "b27ea881cb9964deeb880056c40301d7f232ded09bedc8452ede40daa001aadd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Thanh toán và hủy cùng tick. Kiểm sửa bill cũ sau hủy đủ và cold resume.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15"
+}
