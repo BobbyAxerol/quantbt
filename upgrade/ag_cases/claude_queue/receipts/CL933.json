@@ -1,0 +1,40 @@
+{
+  "attempt": "CL933-03",
+  "profile": "Synthetic offline. test_a_rival_buy_takes_the_free_tokens, test_a_rival_sale_takes_the_base_x_released",
+  "receipt": ".maturin/claude-review-01/receipts/CL933-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "db522c6d66905dfd33e8abd990a5c671ac2afbc0041ff609bffd5599a49d065f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_a_rival_buy_takes_the_free_tokens": 1,
+    "test_a_rival_sale_takes_the_base_x_released": 1,
+    "test_each_clock": 12,
+    "test_restore_between_the_two_sales": 15,
+    "test_x_still_holds_when_r_is_served": 2
+  },
+  "trace_kinds": {
+    "new": 13,
+    "control": 3,
+    "restore": 15
+  },
+  "sha256": {
+    "test_copy.py": "ec40a5875357a8671df010502ef0c71c66b9eaefe0841ac97c84a6e6ec92d6fb",
+    "plan_copy.md": "9764f7639ea4fad6f8e93673bcc750c0d664b03e4dd88c48d17e2daebc648f52",
+    "direct.xml": "7f2aedccf2e3ee58a954e14915059460c2b70de15eb947e779662022ab120c45",
+    "rebuilt.xml": "06aa4d6ec688df1ad060b2ed462a8cd3ce13102b78273f5ecd1ae5aa3d5d07c4",
+    "direct.trace.jsonl": "6f62c327fe44319283c1697301ac8536abe22d995f3d47753180151718c11197",
+    "rebuilt.trace.jsonl": "6f62c327fe44319283c1697301ac8536abe22d995f3d47753180151718c11197",
+    "report.md": "6523e3401c49d9f7a92642fdb6b918e12d0417e787c94dae5a1e7260d8a25983",
+    "cleanup.json": "a5f9f9a4d51a4394c2275e9bba7005c935c1e98c9f36803ea6a280125670d5a7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 31,
+  "assignment": "Reduce-only bị clip do owner khác đóng trước, kiểm phần phí dự trù thừa",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F16"
+}
