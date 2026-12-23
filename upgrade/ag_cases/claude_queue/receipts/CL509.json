@@ -1,0 +1,36 @@
+{
+  "attempt": "CL509-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL509-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bb1c1684611cb1c03f47393a4660cb7e62bce9dcfed3abed55ae515c453d46f3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_a_book_after_the_cutoff_does_not_revive_the_attempt": 6,
+    "test_one_stale_book_rolls_back_all_legs": 18
+  },
+  "trace_kinds": {
+    "main": 18,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "2b80ffe9101aaf333866743d8094986fdaf65724250472ed5a82356e2a7b132d",
+    "plan_copy.md": "715ac396b51763994fad59ecce1bad1acfc481e8e10ce2bb1bf5bdfcb0d94a7a",
+    "direct.xml": "3cc6fb0e242e6ab3f848c96752c99c8eb1be3197a095ccee190e300d6ae1998d",
+    "rebuilt.xml": "78434553462c7fcff17d47c3bbd7bc623f05cc7143045df6a445a22dd9ea2587",
+    "direct.trace.jsonl": "97f40a10a21bf7749b165af55a35c42a62da269913537d174dca0d75bc45e568",
+    "rebuilt.trace.jsonl": "97f40a10a21bf7749b165af55a35c42a62da269913537d174dca0d75bc45e568",
+    "report.md": "7125d2ba8ed1160d8b82684611e659424474aa2251241c7e045f1cbc38ec2754",
+    "cleanup.json": "fb7dd17ca7b92aeb80d8a944c43439400b31ee40f5c0725517494db6a7857ed2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Atomic triangle và rollback, chân ba stale đúng cutoff.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 24
+}
