@@ -1,0 +1,40 @@
+{
+  "attempt": "CL949-01",
+  "profile": "Synthetic offline. test_a_padded_row_without_a_flag, test_common_calendar",
+  "receipt": ".maturin/claude-review-01/receipts/CL949-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8ca21aa103618006f83fa03985a9e67146997ad4a1b3c1890e04291695b781ec",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_a_padded_row_without_a_flag": 2,
+    "test_common_calendar": 8,
+    "test_the_holiday_is_not_filled_in": 20,
+    "test_two_accounts_on_their_own_calendars": 4
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 4,
+    "guard": 20,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "685b1708b6af0cb0b83039cc094a8262c2408a6df74210969140ae89cc89bc34",
+    "plan_copy.md": "097e843f6a41b5ea55ad12fb1c09f55a8351def1340ac9cb0f4f3f5484f7d14f",
+    "direct.xml": "01c9d229ec1946c238aa5954bacffce2429201855c45c93b790becebaa5da1fe",
+    "rebuilt.xml": "2b90a333efe6aa8523a7421e09ba024209d40da89b8e14a0df5fb985058ca9b3",
+    "direct.trace.jsonl": "df9cc9c8325fe0b00565820c514ec6452841e564b97c87981617485c34788406",
+    "rebuilt.trace.jsonl": "df9cc9c8325fe0b00565820c514ec6452841e564b97c87981617485c34788406",
+    "report.md": "42a5ea85e775d7393655dd1150c08b07810745352781d7539a5e2b9f54953aaa",
+    "cleanup.json": "bd1a01b25ec940447fe185bac2607c4fa2d6e8653b4bdd43a0bfe168cead30aa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "V4 và V5 dùng lịch lệch phiên, một mã có ngày nghỉ giữa hai ngày khớp",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F13"
+}
