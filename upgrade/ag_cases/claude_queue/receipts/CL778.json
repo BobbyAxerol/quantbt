@@ -1,0 +1,42 @@
+{
+  "attempt": "CL778-01",
+  "profile": "Synthetic offline. test_guard_the_same_fee_source_twice_is_refused, test_modeled_fill_keeps_a_row_for_every_rule",
+  "receipt": ".maturin/claude-review-01/receipts/CL778-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ac8aa76c4230324f8909e9992fee3a604cef0e5b9dbf701752d06ab8704d8142",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_guard_the_same_fee_source_twice_is_refused": 1,
+    "test_modeled_fill_keeps_a_row_for_every_rule": 20,
+    "test_pinned_today_not_approved_order_of_the_two_with_an_empty_wallet": 2,
+    "test_recorded_fill_keeps_both_sources": 6,
+    "test_restore_between_two_fills_keeps_four_rows": 2
+  },
+  "trace_kinds": {
+    "new": 20,
+    "restore": 2,
+    "contract": 6,
+    "not-approved": 2,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "5759726bccf332ef1420e5845557677cc50e7c504c070a9f73acca270ec02476",
+    "plan_copy.md": "dc21b22f519bb1c0cc8da932ed7d9c3d7364fec4122fbc1ca4766967a8fbd06a",
+    "direct.xml": "a090b0ca31b1652fe29890b1e0b14168597ebf906ed113eddd3d7ab44e0945fa",
+    "rebuilt.xml": "9ae03b2cf540fd8c9c4ffdac04b05915bd6b359cafb35df4cf938cba9dd6828a",
+    "direct.trace.jsonl": "cdf93edbfe40b63ce59a91b919789da48a4dd685c88ff91d2a306b4d0606c6fc",
+    "rebuilt.trace.jsonl": "cdf93edbfe40b63ce59a91b919789da48a4dd685c88ff91d2a306b4d0606c6fc",
+    "report.md": "6cb2ac26737257bd2242e7b3422444ffc17e132663583310aff5aad9d68bd214",
+    "cleanup.json": "cdc12e53089f8a499e75265e03e04862a4d0ceebe29cfa18a366f78602c1a3ba"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 31,
+  "assignment": "Một fill có rebate và phí thanh toán đồng thời. Tổng net bằng zero, vẫn cần chứng cứ riêng từng khoản.",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F15"
+}
