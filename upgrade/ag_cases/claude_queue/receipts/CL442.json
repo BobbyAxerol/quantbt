@@ -1,0 +1,39 @@
+{
+  "attempt": "CL442-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL442-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c2e0781fc944eb9318c695ed5fc09d1a62feb5dcd9761e1a094590f0ea52c60e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_client_locus": 2,
+    "test_future_observation_keeps_the_prefix": 2,
+    "test_pinned_manual_reduce_between_the_tiers": 24,
+    "test_restore_after_the_manual_reduce": 4
+  },
+  "trace_kinds": {
+    "pinned_today": 26,
+    "restore": 4,
+    "prefix": 2
+  },
+  "sha256": {
+    "test_copy.py": "cb69176a1858ac32558ccf6c64b77be156a484048dc68c9d05aa746b04cb683f",
+    "plan_copy.md": "efe4bcb42c222b8a2969031afbc6c4ee219e53d349e6a40b17985a5d6481f56e",
+    "direct.xml": "e052d9f88a3fdc3bd5158088a69ff40f41e4c297ff0fa3e1ca2f26fd5bf3b7e9",
+    "rebuilt.xml": "b3edc1cd93ebc956ed8867fd14d530516a1bb5e26398b8b9f59b3ce126a246bf",
+    "direct.trace.jsonl": "4e2d05e0601fda42a54b7ad2621898c6a55c6d3a4248334bbee97541f8322d01",
+    "rebuilt.trace.jsonl": "4e2d05e0601fda42a54b7ad2621898c6a55c6d3a4248334bbee97541f8322d01",
+    "report.md": "a493696dd6f505f3cba58dfc853e01182c55c1986d6da7034aa66fda1db4d7b6",
+    "cleanup.json": "9767dcf933b6ec698035d4804a94a1d34b40f7f43c2568e899b94eeca1f46b79"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "OCO phân bổ nhiều tầng, giảm tay giữa TP1 và TP2.",
+  "pinned_behavior_cases": 24,
+  "pass_count_by_junit_per_role": 32
+}
