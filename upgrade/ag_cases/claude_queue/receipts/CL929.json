@@ -1,0 +1,38 @@
+{
+  "attempt": "CL929-01",
+  "profile": "Synthetic offline. test_arrival_alone_decides, test_restore_between_the_arrivals",
+  "receipt": ".maturin/claude-review-01/receipts/CL929-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "df8df8e38568745d7b9fce28043329748fd7d97c062a81f1d334dbb3fc2c757d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 75,
+  "trace_rows_per_role": 75,
+  "distinct_trace_request_hashes": 75,
+  "test_groups": {
+    "test_arrival_alone_decides": 60,
+    "test_restore_between_the_arrivals": 9,
+    "test_the_listing_of_the_commands_is_not_a_key": 6
+  },
+  "trace_kinds": {
+    "new": 54,
+    "control": 12,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "428ae1f3effc479c798759e26a378131007a475e5d6eff6178a5a421f2637a52",
+    "plan_copy.md": "3e6c8692dffca7a6ae4225ecdfc3a6735f8ad531c0b3ced292fdd48726f31031",
+    "direct.xml": "2e0c0cf83a32678257c12e0705579c0fa257311ea1cd6b77fec48d99ad0e18f2",
+    "rebuilt.xml": "a2f51ce71fd822323295291d375df924851644ebb2180a72202a18fd041ec16a",
+    "direct.trace.jsonl": "fbeafc5e4d57b1c55ff9b6d582d0fc652bbfac033bd85fa86026012beb29d941",
+    "rebuilt.trace.jsonl": "fbeafc5e4d57b1c55ff9b6d582d0fc652bbfac033bd85fa86026012beb29d941",
+    "report.md": "5bf5d8b8b3de3e0508e88da171b4e81ae04ae79e2a5908974debbd59faf6cadd",
+    "cleanup.json": "9bb1064981dac9a8e792a100b085126a14641642b91603dc10a0df3dfdfcaf84"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 75,
+  "assignment": "Hai FOK tranh nhau một lot cuối, hoán vị arrival giữ nguyên book",
+  "pass_count_by_junit_per_role": 75,
+  "parent": "F16"
+}
