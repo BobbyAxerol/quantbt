@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1380-01",
+  "profile": "Synthetic offline. test_all_on_one_clock, test_nobody_reduces_and_nobody_checks",
+  "receipt": ".maturin/claude-review-01/receipts/CL1380-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "1c4e01b6dabe2c30c30a2a691ce99727ef3ffc7c8f1d0803a2eff94bd051ad3b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 50,
+  "trace_rows_per_role": 50,
+  "distinct_trace_request_hashes": 50,
+  "test_groups": {
+    "test_all_on_one_clock": 6,
+    "test_nobody_reduces_and_nobody_checks": 2,
+    "test_one_price_tick": 6,
+    "test_partial_crosses_the_bound": 12,
+    "test_rest_of_the_order_still_waits": 2,
+    "test_restore": 16,
+    "test_state_on_the_way": 6
+  },
+  "trace_kinds": {
+    "tick": 6,
+    "cross": 12,
+    "control": 4,
+    "not-approved": 6,
+    "restore": 16,
+    "mid": 6
+  },
+  "sha256": {
+    "test_copy.py": "d555b842ba77bd35c6dc0273351a267f5e1ba901e4fc71f46722c9cc56643717",
+    "plan_copy.md": "5b272711b6a635f7d6a48ceca538c6aae4ad9d9dfc72a167646864f5e258fc95",
+    "direct.xml": "0cb2ba7332047b4fa0055ec412d7ab490d9c25485b52ec051e66b6d72594b1e3",
+    "rebuilt.xml": "b579fc072c06775d3491154697a4e6dab30afe472d2727f3f864331e722cf5f1",
+    "direct.trace.jsonl": "7ced69c635f9e004a621c4ecc0e50c4f28b9c1736a4e02cb80ef5edd67c983ef",
+    "rebuilt.trace.jsonl": "7ced69c635f9e004a621c4ecc0e50c4f28b9c1736a4e02cb80ef5edd67c983ef",
+    "report.md": "10ce41c149f36ce855de8083bb26c825982e837827e1138cfd511cf34d8be4d6",
+    "cleanup.json": "2e8c4a459233ad373352cf9a242d935fc2fe710ab4e193758593588b8583be67"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 50,
+  "assignment": "Điểm chuyển giữa hai bậc rủi ro. Kiểm partial làm tổng vượt bậc rồi reduce ở cùng tick.",
+  "pass_count_by_junit_per_role": 50,
+  "parent": "F18"
+}
