@@ -1,0 +1,63 @@
+{
+  "attempt": "CL657-01",
+  "profile": "Synthetic offline. test_each_owner_entitlement_at_the_fixing, test_net_zero_moves_leave_books_and_money",
+  "receipt": ".maturin/claude-review-01/receipts/CL657-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "91093331769b784c78dee9104ff67f4491f861296cbb8595865766e912c9cb9d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_each_owner_entitlement_at_the_fixing": 48,
+    "test_net_zero_moves_leave_books_and_money": 48
+  },
+  "trace_kinds": {
+    "control": 48,
+    "contract": 48
+  },
+  "sha256": {
+    "test_copy.py": "a0cd2072444dcac264d109b8433ad3e3aa26118eec2746240c059103b8562327",
+    "plan_copy.md": "9458cc2cb8a808f26bc85fe7020f965ff6a2d779a56792060650cdfa35d2a301",
+    "direct.xml": "827b8d4a5544a4376343b560598b9bf7c186c4693ae7d569bdcdc3c1667fd263",
+    "rebuilt.xml": "6d207bf9482aec5cb74bf1c0c10c5ccb3f47ecbe889d61dd7f49c0653916667e",
+    "direct.trace.jsonl": "f165e04a3d4820c9a118513122d8778a3f1b0dd2c6eb9de670fe692ce37bb4e9",
+    "rebuilt.trace.jsonl": "f165e04a3d4820c9a118513122d8778a3f1b0dd2c6eb9de670fe692ce37bb4e9",
+    "report.md": "583decda801b99758e86edc335bf4a986e88a240c1938caf9aab677aee2f4ca0",
+    "cleanup.json": "4c5c2b0a8512fe836fdf18b976b0adf3b0972fb979a6c1371dc8b790463a590d"
+  },
+  "failed_ids": [
+    "test_each_owner_entitlement_at_the_fixing[long-every-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-every-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-every-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-every-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-none-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-none-sequential-fix-between-8-12]"
+  ],
+  "reported_distinct_hashes": 96,
+  "assignment": "Funding fixing nằm giữa hai lần nhượng lot đối ứng, net cuối bằng zero. Đối soát entitlement từng chủ.",
+  "pass_count_by_junit_per_role": 88,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-between-8-12]",
+    "request_hash": "0a796a825a1b059feecba0d2fae79d09602ca119e7128f7d69a0392428dbb604",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}
