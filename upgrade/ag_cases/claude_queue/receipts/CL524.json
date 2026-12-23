@@ -1,0 +1,36 @@
+{
+  "attempt": "CL524-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL524-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "479d042f9f814e33a4fefa7b1d388990d68fe8c0fb4e74cc94834944a6fb7753",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_later_data_does_not_change_the_earlier_point": 2,
+    "test_point_is_known_only_with_the_fill_receipt": 16
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "91eb45e25ddc7770fcbdcc0885a4d7adc7a83e47c7c0b1ecc4833912d598d6de",
+    "plan_copy.md": "a2d69aca06536a423ee1c3d91735c2331fba56319e465e1eca0278ff11d8414a",
+    "direct.xml": "b4adeb6b5748180f7fc9b9a51174ab7d3b87be5738a2a820c3c1715ae6f319b4",
+    "rebuilt.xml": "f6a165809a3f78ae16ef9c760060d5395ed0b284eead668ee3f2c80988611330",
+    "direct.trace.jsonl": "e728fcdc8f831795b615c8aa75b74d84ac6cebfed02994918ab2ad5e072049f1",
+    "rebuilt.trace.jsonl": "e728fcdc8f831795b615c8aa75b74d84ac6cebfed02994918ab2ad5e072049f1",
+    "report.md": "f66eeeed467852589f9263efa28300e9180e82fe8f01e4e52b21d656825971a2",
+    "cleanup.json": "056c66af31117b22223f3f3262ade027aa620ad49c2102b9609588c5daf93b70"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Ledger, APF và RI theo receipt, NAV mở tới sau exposure.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 18
+}
