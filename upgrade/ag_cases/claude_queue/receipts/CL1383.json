@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1383-03",
+  "profile": "Synthetic offline. test_charge_corrected_after_the_sale, test_correction_of_a_fee_inside_the_running_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL1383-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7db818bbf0821c44fa24f6d81919047e601fe5ff1825f0ffcace59cd53224755",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 78,
+  "trace_rows_per_role": 78,
+  "distinct_trace_request_hashes": 76,
+  "test_groups": {
+    "test_charge_corrected_after_the_sale": 26,
+    "test_correction_of_a_fee_inside_the_running_account": 2,
+    "test_correction_on_the_clock_of_the_check": 2,
+    "test_fee_corrected_after_the_sale": 18,
+    "test_restore": 14,
+    "test_restore_with_a_late_fee_fact": 10,
+    "test_state_on_the_way": 6
+  },
+  "trace_kinds": {
+    "control": 12,
+    "facts": 14,
+    "live": 18,
+    "mid": 6,
+    "restore": 24,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "e601578a7b75cfcf3baec4e1cdb24ca799ec441e4061535cf795bea656d885c1",
+    "plan_copy.md": "9a5e13249a1a88fbfef9525848e8d5d1719c94c86dd913f39bda029af55f05c5",
+    "direct.xml": "1f13436d243b76cbc536c5f9f2a2738910442533ebe84710a3246413572d525f",
+    "rebuilt.xml": "fd154e7ba95f2a5cc1cfca01ed07328535ac819529b8b656354207f5cb7deff5",
+    "direct.trace.jsonl": "5ed648dec36c0fbbee73d9feb6405b373c13f65d9bd21aab5d458fa22cda1fc6",
+    "rebuilt.trace.jsonl": "5ed648dec36c0fbbee73d9feb6405b373c13f65d9bd21aab5d458fa22cda1fc6",
+    "report.md": "4c478046cd2937abcf83ac44358e7113f109e1e472a6d5a2ac9058e2d94888d4",
+    "cleanup.json": "ecb6e574dd8ee26287e35d0a88ee892f75bf7772c6af169cc77509d7ea6d0c2d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 76,
+  "assignment": "Điểm chuyển giữa hai bậc rủi ro. Kiểm phí rebate được sửa sau khi đã cắt, kiểm không hồi sinh vị thế.",
+  "pass_count_by_junit_per_role": 78,
+  "parent": "F18"
+}
