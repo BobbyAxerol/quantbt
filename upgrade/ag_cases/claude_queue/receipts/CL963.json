@@ -1,0 +1,43 @@
+{
+  "attempt": "CL963-01",
+  "profile": "Synthetic offline. test_a_missing_middle_correction, test_a_missing_middle_correction_after_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL963-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ec04b77efd354b764d60e1bb39e2f5874b5536e1acf7ef54953dbc9fb723dc94",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_a_missing_middle_correction": 10,
+    "test_a_missing_middle_correction_after_restore": 2,
+    "test_an_ack_cannot_be_added_behind_the_packet": 4,
+    "test_an_ack_does_not_stand_in_for_a_lost_fill": 3,
+    "test_restored_history_must_still_have_the_ack": 4,
+    "test_the_ack_after_the_cut_is_not_part_of_the_packet": 2,
+    "test_the_audit_shows_which_ack_is_absent": 6
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 9,
+    "guard": 9,
+    "restore": 1
+  },
+  "sha256": {
+    "test_copy.py": "594ccd739f95d9b9d2e702c94d61464fe6645c080024fb1a35e9c02d64283bf1",
+    "plan_copy.md": "f4ac5e98b2bb94476f8fa25f2a9ea08b32cb1d33ecfc0ec57b84b2c5f7af346a",
+    "direct.xml": "3a5fe29e7053b3fb57c7416c1834316e382360ff12bca15e573ebc0628252c8c",
+    "rebuilt.xml": "7891a85abfd3465d618938ddcec06eebcb330dce2d150948046dd5f5bfd20a0f",
+    "direct.trace.jsonl": "e072f885231604510e66b8e0b479b56cd7f3df1c1cd6ae9a3f6e61e7d020d71d",
+    "rebuilt.trace.jsonl": "e072f885231604510e66b8e0b479b56cd7f3df1c1cd6ae9a3f6e61e7d020d71d",
+    "report.md": "820698fdc52a12122ad3da671355bdbfd87e1262a3dff0aecb710b047ecb5cf1",
+    "cleanup.json": "9ae8c4687e4a4481a795907628592767b3b6d4921891e2540521ceaa9fe0fe02"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 31,
+  "assignment": "Bỏ một ACK trong lịch sử vẫn khớp cash cuối, kiểm phát hiện sai chuỗi",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F13"
+}
