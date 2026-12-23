@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1045-01",
+  "profile": "Synthetic offline. test_no_silent_netting_between_wallets",
+  "receipt": ".maturin/claude-review-01/receipts/CL1045-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4ea93eb939e40a1fc9976c8a56ba7be1c87c4c8fddcd7c6defb01d8a284b0eb5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_no_silent_netting_between_wallets": 16
+  },
+  "trace_kinds": {
+    "contract": 16
+  },
+  "sha256": {
+    "test_copy.py": "2f89660e24220b2695e19f191faf290cd5179cf9212f5cf5aa0b213c0745cbfc",
+    "plan_copy.md": "e31df12b8ce44888baf2cfbec4d3d63ba6cae58d87a68051c92733ce5536e81c",
+    "direct.xml": "1019efda03d356ab71c6516790db3a53d073ff657e4d658b7a30e042ae48d7f7",
+    "rebuilt.xml": "9de1cea3f14722e21dcb20fee1adcc5500b2ee686cf67e31bcffac851f36c054",
+    "direct.trace.jsonl": "159f7c91aa6e891a87968af62f0c94bd9e838347f5dde2e49abe27676b0dda92",
+    "rebuilt.trace.jsonl": "159f7c91aa6e891a87968af62f0c94bd9e838347f5dde2e49abe27676b0dda92",
+    "report.md": "29f75d12e96bfea0392bf7fe748c5ab6ec3f1d998aa74e97255c10b802036463",
+    "cleanup.json": "646955cad6deba18c0acc6ab257f2caa1941295e334326091132b1cd0cf60638"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Funding adjustment có nhiều ví. Kiểm debit trên ví không thể vay và ví khác đủ.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
