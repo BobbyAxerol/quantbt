@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1440-02",
+  "profile": "Synthetic offline. test_control_without_the_cancel_the_price_matters, test_the_later_price_does_not_touch_the_canceled_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL1440-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "6430d9c0f10637ad9ec1559a89341eff8bcf9a92ffd875efe1e127b00317c8e9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_control_without_the_cancel_the_price_matters": 2,
+    "test_the_later_price_does_not_touch_the_canceled_order": 2
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "2a2f2afec04ac8e85ce58f4a7e4945f5a8ad9901bf04674acc35db194ec87066",
+    "plan_copy.md": "2bf166b739852a00f5d404a10e47c30e081e96578f58f6c5c44c80047f02f400",
+    "direct.xml": "dfca66789b75ca7e779d373a9f240725271038f53f1a58bb5ffc8efe9c9c09c6",
+    "rebuilt.xml": "b82ec88d73d6165f4b033c384f6427119e1afa4588c585c529dad5f227acb07b",
+    "direct.trace.jsonl": "a00f3dd2aa9ba624249f496b4abd2b0952f0235f5398c95fe972d85de5fee712",
+    "rebuilt.trace.jsonl": "a00f3dd2aa9ba624249f496b4abd2b0952f0235f5398c95fe972d85de5fee712",
+    "report.md": "f28711bea1801436bc24e99a5574cc65f34977a36ead9b70d60206c9fdd2ca75",
+    "cleanup.json": "70dc47819164524055b359c4acb469db8c317c1e1771911dfcfa437d7ad61ac0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "Đối chiếu giá và số dư qua nhiều endpoint. Kiểm chỉ đổi giá sau cutoff của lệnh bị hủy, APF giữ nguyên history.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13"
+}
