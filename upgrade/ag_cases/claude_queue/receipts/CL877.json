@@ -1,0 +1,36 @@
+{
+  "attempt": "CL877-02",
+  "profile": "Synthetic offline. test_quota_of_two_intents",
+  "receipt": ".maturin/claude-review-01/receipts/CL877-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "44f2e59abe6ae6a8d732f6a4550f43d8e68068636bd498e6e11ae1766bd5b2f8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_quota_of_two_intents": 16
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "6239734e79b76a93f5d76ce8675f817a5b26a435b16bc58b26d84fff3c4b931d",
+    "plan_copy.md": "01cfaa62331a9cea701eee6da9ba0a5ecda4fd7fe3bae74c0e311e842b18230f",
+    "direct.xml": "47658187593d6876b2a23e87fef5f460519e9bd80bd36b71b62e263818d75454",
+    "rebuilt.xml": "29bc8cde3957746ee59bfa46133ac7b748e66d61f529107dd7aff0d10e32f28b",
+    "direct.trace.jsonl": "fb4f03aadff9be66401f53aa57a0b01a7761fc061f95df8cd89f7689cc3d5685",
+    "rebuilt.trace.jsonl": "fb4f03aadff9be66401f53aa57a0b01a7761fc061f95df8cd89f7689cc3d5685",
+    "report.md": "33fb1f9cb47349fb22e4e380d24a185f5545bdd4a79d8581e02546b01cc798b0",
+    "cleanup.json": "8df57f919a8aff512a895a7916fbe821ddace49f82f124310f4687a724642e8e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Split một alpha thành hai intent, kiểm quota khi cash vừa thiếu đơn vị cuối",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
