@@ -1,0 +1,40 @@
+{
+  "attempt": "CL843-02",
+  "profile": "Synthetic offline. test_every_audit_section_is_equal, test_first_divergence_is_the_changed_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL843-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b7b651b0abc395ef744d9a4f69dedb8e1919a72917298e941114f4fa4e10b8b2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_every_audit_section_is_equal": 4,
+    "test_first_divergence_is_the_changed_posting": 6,
+    "test_nav_path_through_a_directory_archive": 2,
+    "test_one_checksum": 18,
+    "test_outside_the_common_support": 2
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 18,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "33a2dd12d255dd5f841ef570eeef9427bc580e5c1bd63618cadbbec4765aed67",
+    "plan_copy.md": "65e9c95cb797087aa33a2e62fb736cc6aed08f95c2c81b6ef53f7369270ced85",
+    "direct.xml": "041d82bab2891bdfec4e8c13e9f2c49e3c1ca363d59ea48d8ddd8d6ac4c7ed8a",
+    "rebuilt.xml": "0cd6ddbdab0be47da337a33f1529accd601fb6fc63551b6c91d877c74ee442fb",
+    "direct.trace.jsonl": "19a85a85b528305ea90d86bdc714fda0bc98b87cbfe0265aebd0163189beb8de",
+    "rebuilt.trace.jsonl": "19a85a85b528305ea90d86bdc714fda0bc98b87cbfe0265aebd0163189beb8de",
+    "report.md": "71c4cc8f45a1cd99b676ad62fb8d5f4bec4f1581b8f11192b990ee9b216e83a4",
+    "cleanup.json": "713876830de59c926ffde922201de5363d13c69fecb76781a342a36f862622eb"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Đối chiếu cùng kịch bản đầu-cuối qua direct, prepared và archive trong giao chung. Ghi capability, checksum các posting và nêu điểm đầu tiên sai lệch.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F13"
+}
