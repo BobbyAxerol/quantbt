@@ -1,0 +1,253 @@
+{
+  "attempt": "CL333-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL333-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "730c2ceff823838adcb04afcf0607ec9aa17aec0f286ff8c264482adb0545e12",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 98,
+  "test_groups": {
+    "test_pinned_today_not_approved_half_rebate_before_the_fill": 70,
+    "test_pinned_today_not_approved_judged_after_the_fill": 12,
+    "test_pinned_today_not_approved_larger_quantum": 12,
+    "test_restore_between_waiver_and_fill": 2,
+    "test_sell_with_a_wide_band_is_refused": 4
+  },
+  "trace_kinds": {
+    "new": 94,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "d351c08c3d49fbdb42c63fb790496e181d420d177981b22e73e0e935295a6a8c",
+    "plan_copy.md": "35fa8ae6e6811012ad75c63bdfb01ec3a56773549cfaa0e9ea7cfaddf5d96dcb",
+    "direct.xml": "18021bb83f936c94499b54efb1b72d1602102d3c33a65e91e37f2b7fdcd463e7",
+    "rebuilt.xml": "20cf0315efc55f07819ff4ca56fb74b39ea54895e9f407258104c261cbc16d1f",
+    "direct.trace.jsonl": "3ed67e352122a4dc5891712f7588392828660a0fc020c0c11b5fa9ad4cf52dc7",
+    "rebuilt.trace.jsonl": "3ed67e352122a4dc5891712f7588392828660a0fc020c0c11b5fa9ad4cf52dc7",
+    "report.md": "64b08a6a8b5756c934374e98cee43603f4cbe584f79c1d112441031e9dc42ebb",
+    "cleanup.json": "20efd129d24675ebe6a08f4fb3c05ea338c52c4f57202e64f11d2beb13d4582a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 98,
+  "assignment": "Maker rebate bị giảm một nửa thay vì về 0. So tác động trên lệnh cũ và lệnh mới.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_half_rebate_before_the_fill[1-2-one]",
+    "request_hash": "ddd5cb74b6468ed197f02df0a191ebc9ac8716ca289d8ec5a1f20d54c6eaf860",
+    "expected": [
+      {
+        "horizon": 12,
+        "position": [
+          5
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29850000000,
+          100000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 14,
+        "position": [
+          10
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29925000000,
+          50000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 18,
+        "position": [
+          10
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29925000000,
+          50000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 24,
+        "position": [
+          15
+        ],
+        "third": "accepted",
+        "third_end": "filled",
+        "wallet": [
+          30000000000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "observed": [
+      {
+        "horizon": 12,
+        "position": [
+          5
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29850000000,
+          100000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 14,
+        "position": [
+          10
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29925000000,
+          50000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 18,
+        "position": [
+          10
+        ],
+        "third": "accepted",
+        "third_end": null,
+        "wallet": [
+          29925000000,
+          50000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 24,
+        "position": [
+          15
+        ],
+        "third": "accepted",
+        "third_end": "filled",
+        "wallet": [
+          30000000000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "proposed": [
+      {
+        "horizon": 12,
+        "position": [
+          5
+        ],
+        "third": "refused",
+        "third_end": null,
+        "wallet": [
+          29900000000,
+          50000000,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 14,
+        "position": [
+          10
+        ],
+        "third": "refused",
+        "third_end": null,
+        "wallet": [
+          29975000000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 18,
+        "position": [
+          10
+        ],
+        "third": "refused",
+        "third_end": null,
+        "wallet": [
+          29975000000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "horizon": 24,
+        "position": [
+          10
+        ],
+        "third": "refused",
+        "third_end": null,
+        "wallet": [
+          29975000000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "pinned_behavior_cases": 94,
+  "pass_count_by_junit_per_role": 100
+}
