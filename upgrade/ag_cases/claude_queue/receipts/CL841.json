@@ -1,0 +1,36 @@
+{
+  "attempt": "CL841-01",
+  "profile": "Synthetic offline. test_one_run_at_every_horizon, test_warm_and_restored_owner_reach_the_same_books",
+  "receipt": ".maturin/claude-review-01/receipts/CL841-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c4dbe4ccac3caf1e05e1ecd1a0c0a79ea219f8abf43133517038076a78518be5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_one_run_at_every_horizon": 16,
+    "test_warm_and_restored_owner_reach_the_same_books": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 20
+  },
+  "sha256": {
+    "test_copy.py": "ca70d742da87661c5dfd1f7a75cab6018aaba76b0f29898f1f13bedcc6b06627",
+    "plan_copy.md": "292339526b40b57d5797809d18e264fb45cfcdcc8d997f55a2ea4b0153b28f8b",
+    "direct.xml": "e5a1c3c5a1b8c0f97103394ef731fb94cea3c5073bb5c2320ef8598fdfb75ec5",
+    "rebuilt.xml": "157c7d2781f39a686ed25faa5f9adc324a636de543fefd6b77e5ab733e2719fd",
+    "direct.trace.jsonl": "3d394960cf01e09d5e63cbe5eef11e34f3d6e2ccc33aa1f1c067cffae8802827",
+    "rebuilt.trace.jsonl": "3d394960cf01e09d5e63cbe5eef11e34f3d6e2ccc33aa1f1c067cffae8802827",
+    "report.md": "df36749be5d5ee09c8801ab49b5e057178f9df207f47f457373d0aa777c52abc",
+    "cleanup.json": "9194b9c0f1d8a6c14773149a06f9f46b961b336a2ed808de0d780afe79331f8b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Warm và cold restore giữa mark và settlement. So vòng đã đóng với realized được post sau cùng và clock công bố.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}
