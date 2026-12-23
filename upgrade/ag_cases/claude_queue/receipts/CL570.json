@@ -1,0 +1,56 @@
+{
+  "attempt": "CL570-01",
+  "profile": "Synthetic offline. test_cancel_frees_one_slot, test_slots",
+  "receipt": ".maturin/claude-review-01/receipts/CL570-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a3b6306b285587751d3ccb756186c28bc797888544f61df1e953d169a710b67c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_cancel_frees_one_slot": 2,
+    "test_slots": 11
+  },
+  "trace_kinds": {
+    "slots": 11,
+    "freed": 2
+  },
+  "sha256": {
+    "test_copy.py": "b260079acf04c21cc4206cbeabde9016334d8e68b4f0983b2183fb2e6a540371",
+    "plan_copy.md": "6bd2dcc292a2b2e7ddd94f41bbade497ecc52e3b99d7d1af8987b9d073e5f9aa",
+    "direct.xml": "21cc0ee3febe2a93d2ef67bb81653ef67372caf2e36aca68f81426d2f7b77968",
+    "rebuilt.xml": "74c9438f9647ab911274efecf631123484910c99cf1a1ecaf443f63624b80468",
+    "direct.trace.jsonl": "c1631ff1f5e0a6c0a51b2c36d077085d4b4a88cf6ed7df668df154218d3d102d",
+    "rebuilt.trace.jsonl": "c1631ff1f5e0a6c0a51b2c36d077085d4b4a88cf6ed7df668df154218d3d102d",
+    "report.md": "aaa18f4cf3996ae0bf2cbaf980bc692a593174a177180ad42ccacff944829d90",
+    "cleanup.json": "9211db465fd1763e2d0f9fc584b0788fd67580c7fd7a2d50459b5e7bb9e0f2ae"
+  },
+  "failed_ids": [
+    "test_cancel_frees_one_slot[11]",
+    "test_slots[6-11-last]",
+    "test_slots[7-11-last]"
+  ],
+  "reported_distinct_hashes": 13,
+  "assignment": "Đủ tám commitment rồi thêm thứ chín khi có reduce bị cắt. Kiểm slot logic riêng với số packet và thứ tự từ chối.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_slots[6-11-last]",
+    "request_hash": "9bb2951cb48b5645b3e17590338502ccd02c59ce3c270b07d728db5e9725fa16",
+    "observed": {
+      "accepted": false,
+      "earlier_refused": [],
+      "reason": "pending reduce-only completion requires path-dependent sizing",
+      "resting": 6
+    },
+    "expected": {
+      "accepted": true,
+      "earlier_refused": [],
+      "reason": null,
+      "resting": 6
+    }
+  }
+}
