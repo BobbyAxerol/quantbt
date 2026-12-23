@@ -1,0 +1,44 @@
+{
+  "attempt": "CL788-03",
+  "profile": "Synthetic offline. test_control_one_check, test_outside_level_after_the_first_is_used_up",
+  "receipt": ".maturin/claude-review-01/receipts/CL788-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "7052f0f9abe29971b574b33336a448179ce4a0d2ea8b0f9548b410a499fbb3ec",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 25,
+  "trace_rows_per_role": 25,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_control_one_check": 2,
+    "test_outside_level_after_the_first_is_used_up": 3,
+    "test_recorded_liqcash_witness": 9,
+    "test_recorded_newer_outside_quote": 2,
+    "test_restore_between_checks": 2,
+    "test_second_check_after_the_first": 5,
+    "test_state_between_checks": 2
+  },
+  "trace_kinds": {
+    "end": 8,
+    "not-approved": 11,
+    "control": 2,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "119a33bdededbfd5e0279930c3f680d96d8eb8650328edd3be2068e6eaa199b3",
+    "plan_copy.md": "80c585df9ef1a108118fbb81c44d4011ce9cc912305dffc4e117fd5f6da445a1",
+    "direct.xml": "27c27c08d156f72b34f1d94c6e76547cc8d25697038b7e63196f9cdf11423382",
+    "rebuilt.xml": "ee1cf48843280e84cce36b168890aad9060648454a0b7d78403bc713c783e829",
+    "direct.trace.jsonl": "027aaf3acdfb8dbf274e81ff80eaba1bdda935c2ec469027b51b88d1423c6964",
+    "rebuilt.trace.jsonl": "027aaf3acdfb8dbf274e81ff80eaba1bdda935c2ec469027b51b88d1423c6964",
+    "report.md": "b1ffe8c397d21546fe444b9a2c094c67fd398bc08768450d4568a16894fcdc7c",
+    "cleanup.json": "8b2ac78795aa8499e6c65b71daa3adb6a0bdb498df3a23363dfc41f9f6f51ac6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 25,
+  "assignment": "Hai mandate tiêu cùng depth, đưa giá mức thứ hai ra ngoài band. Kiểm không cho bên sau dùng lại mức đầu.",
+  "pass_count_by_junit_per_role": 25,
+  "parent": "F18"
+}
