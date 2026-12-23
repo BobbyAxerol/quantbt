@@ -1,0 +1,44 @@
+{
+  "attempt": "CL507-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL507-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "1c95fe38032eb90e9bcef6f2aaca53a8be3c1c6b7be723cae4b66157dd54d8cc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_basket_control_quote_fee_on_the_first_leg": 12,
+    "test_legs_control_quote_fee_on_the_first_leg": 4,
+    "test_legs_sell_after_the_base_rebate": 12,
+    "test_nautilus_legs": 12,
+    "test_partial_atomic_basket_refuses_a_base_currency_fee": 6,
+    "test_three_leg_only_policies_refuse_this_two_leg_basket": 2
+  },
+  "trace_kinds": {
+    "main": 12,
+    "guard": 8,
+    "control": 16,
+    "peer": 12
+  },
+  "sha256": {
+    "test_copy.py": "c7d1016840a3545bf7be6e3d60fdfd00feef016939953aa442ea5788b86a50bc",
+    "plan_copy.md": "4dcde1fe92ab4f920fdec27087cbc048a86858f2b9c0c22bbedeab34666289f1",
+    "direct.xml": "6d841c0736ef881bd760b38756234d80998e0111ef148ec8c5fd64fc8ff85080",
+    "rebuilt.xml": "84b52f7ad1a6b9ff8018d9b545f60eb3692b4ba4d0c183b3fdc96a0aa60b3786",
+    "direct.trace.jsonl": "a22ba0177bef317df06dd0f481850a5cfa120a3409e6302fc4dbddada74be1d4",
+    "rebuilt.trace.jsonl": "a22ba0177bef317df06dd0f481850a5cfa120a3409e6302fc4dbddada74be1d4",
+    "report.md": "dced5fd57bb9d680675405662714a480357a2a2e4d6e4c8365e646b2434da2f6",
+    "cleanup.json": "840ba6f2af075dfd2b09d0c4974f7597e00cdf87951eb7c68d18d8b1e25e0bc5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Basket nhiều chân so execution từng chân, chân đầu có rebate bằng base.",
+  "coverage_gap": "Basket nguyên tử từ chối phí bằng đồng base",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}
