@@ -1,0 +1,42 @@
+{
+  "attempt": "CL904-01",
+  "profile": "Synthetic offline. test_equal_rates_add_one_lot, test_equal_rates_from_flat",
+  "receipt": ".maturin/claude-review-01/receipts/CL904-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3a44cdaddc374f74c550177ba047eb0e144a3d4079800fcda89fbe4cea3e38ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_equal_rates_add_one_lot": 3,
+    "test_equal_rates_from_flat": 10,
+    "test_mid_state": 4,
+    "test_restore": 5,
+    "test_same_equity_two_questions": 24
+  },
+  "trace_kinds": {
+    "two-questions": 24,
+    "equal-rates": 3,
+    "from-flat": 10,
+    "mid": 4,
+    "restore": 5
+  },
+  "sha256": {
+    "test_copy.py": "cd43c3a86586d696886d01d0f7d5fbb51685e19422898998d94dbb749ef864a4",
+    "plan_copy.md": "687daaff0e28ed8b4a6b2073dd7b0931dc2edfa7436803d1a78b596e02a10689",
+    "direct.xml": "8da3a709443f739ea2f8d4f80f73f9c991e43ffae9aee71697abed61a4e0bc6c",
+    "rebuilt.xml": "011a5f4aef117cff8ae59bb4f9f42563474d3efa139c2b2517cefdcb9bf443fc",
+    "direct.trace.jsonl": "a87d175785139b7938b8af7a1020367ac0c1431890bef35e3f98c775a1bccdf2",
+    "rebuilt.trace.jsonl": "a87d175785139b7938b8af7a1020367ac0c1431890bef35e3f98c775a1bccdf2",
+    "report.md": "cd805fd81cb5c11b19f529f1710f89f2b78a56b778ab537db3a1032a7834e184",
+    "cleanup.json": "2e16148893d308afb6489ee0be565d12b8d961a4ff3480f27cffd9fde8e6313d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "NAV bằng MM khi đã giữ vị thế, so mở mới tại cùng ngưỡng và lệch một quantum",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F18"
+}
