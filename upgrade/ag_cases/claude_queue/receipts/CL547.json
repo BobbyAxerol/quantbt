@@ -1,0 +1,192 @@
+{
+  "attempt": "CL547-01",
+  "profile": "Synthetic offline. test_remaining_maker_at_arrival",
+  "receipt": ".maturin/claude-review-01/receipts/CL547-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "67311de5ebc2bd062c144fb2251cf5f60fd055db5dc944d8e7e502af651735ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_remaining_maker_at_arrival": 16
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 12
+  },
+  "sha256": {
+    "test_copy.py": "61f3196c4ebdde7fa6a926d4a172357c74eea91acbb5cb02d22fc2408bbd34bf",
+    "plan_copy.md": "1a7b92e008ad68baabc537bc919ef67a85ef5237664bb90df3a117094c0fbedd",
+    "direct.xml": "93857a6e604c18f7ec82f551a7daa29b1ae8fe80bd1469675945b7a5aa8ba34f",
+    "rebuilt.xml": "bf099fa589a1a1eb7963609875e60a439bb32306a61b9b60a5bc2c1d3ac4bbf8",
+    "direct.trace.jsonl": "40595286ae662ee4b9f831f093d544bc55d014ace0d0aa4a438acc1b37063fab",
+    "rebuilt.trace.jsonl": "40595286ae662ee4b9f831f093d544bc55d014ace0d0aa4a438acc1b37063fab",
+    "report.md": "54c1a52f9f0b6b7bcfe641f6956f0960cc3a9236c72ba7379395ab4d1f4e9c23",
+    "cleanup.json": "f14b3f2c4125db3ee872e9079f51bb2209d3f170119beacb55ddcbcae3d19899"
+  },
+  "failed_ids": [
+    "test_remaining_maker_at_arrival[maker-accepted-after-send-one-lot-left-ask-102--1]",
+    "test_remaining_maker_at_arrival[maker-accepted-after-send-one-lot-left-ask-102-1]",
+    "test_remaining_maker_at_arrival[maker-accepted-after-send-one-lot-left-no-outside-ask--1]",
+    "test_remaining_maker_at_arrival[maker-accepted-after-send-one-lot-left-no-outside-ask-1]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Partial maker còn 1 lot và maker hết sạch trước arrival. Phân biệt giá ngoài không chạm với thiếu depth.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_remaining_maker_at_arrival[maker-accepted-after-send-one-lot-left-ask-102-1]",
+    "request_hash": "6b994cacec20727d3bd1ba68a38e22feff152b91d23fe5131a50c2221955ee4e",
+    "observed": [
+      {
+        "maker_fills": [
+          [
+            101,
+            4
+          ]
+        ],
+        "maker_working": 1,
+        "money": [
+          [
+            [
+              20404,
+              0
+            ],
+            [
+              45,
+              1
+            ]
+          ],
+          [
+            [
+              19495,
+              505
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        ],
+        "taker": [
+          "Working",
+          []
+        ]
+      },
+      {
+        "maker_fills": [
+          [
+            101,
+            4
+          ]
+        ],
+        "maker_working": 1,
+        "money": [
+          [
+            [
+              20404,
+              0
+            ],
+            [
+              45,
+              1
+            ]
+          ],
+          [
+            [
+              19495,
+              505
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        ],
+        "taker": [
+          "Working",
+          []
+        ]
+      }
+    ],
+    "expected": [
+      {
+        "maker_fills": [
+          [
+            101,
+            4
+          ]
+        ],
+        "maker_working": 1,
+        "money": [
+          [
+            [
+              20404,
+              0
+            ],
+            [
+              45,
+              1
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        ],
+        "taker": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ]
+      },
+      {
+        "maker_fills": [
+          [
+            101,
+            4
+          ]
+        ],
+        "maker_working": 1,
+        "money": [
+          [
+            [
+              20404,
+              0
+            ],
+            [
+              45,
+              1
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        ],
+        "taker": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ]
+      }
+    ]
+  }
+}
