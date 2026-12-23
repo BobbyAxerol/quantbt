@@ -1,0 +1,37 @@
+{
+  "attempt": "CL730-02",
+  "profile": "Synthetic offline. test_amend_to_a_crossed_level, test_entry_one_below_the_signal_close",
+  "receipt": ".maturin/claude-review-01/receipts/CL730-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "238872a2b6a6ba9e0bb0e5f70508b294d8832087883e8da421c44b6efa8ab6b5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_amend_to_a_crossed_level": 48,
+    "test_entry_one_below_the_signal_close": 8,
+    "test_without_the_amend": 8
+  },
+  "trace_kinds": {
+    "new": 48,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "1a7d2dd073a5eac9f43a2bac453f565cb8c2ebc8870c8eab965fff044efb47cd",
+    "plan_copy.md": "b3719b3b49c495a15d28bda7aced7445a751cd2246fec0e822fbb7667ab654d6",
+    "direct.xml": "4c8a0faa892494daf57ec18936620275a98dc6efbe197afc6d42268fb6b6a32f",
+    "rebuilt.xml": "13b79da3ffbb554857649009d528a9b35f13c6df6364b09530a1ae49752517e1",
+    "direct.trace.jsonl": "f77f62108bff2f27b6c4b02abe04fe2254522945cdcae5f564abf55f69904689",
+    "rebuilt.trace.jsonl": "f77f62108bff2f27b6c4b02abe04fe2254522945cdcae5f564abf55f69904689",
+    "report.md": "7459438adc1b4c1b1b6fc41e12e5375122d91777480822b5a9e55387ccb1181b",
+    "cleanup.json": "48660b14ac6bceee28826c138282c1772aa949fceebc4e2193e4c66029cb1f00"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Amend stop thành mức vừa bị vượt trên đoạn trước. Giữ đường tương lai, kiểm hiệu lực ở Open kế và trigger qua gap.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}
