@@ -1,0 +1,78 @@
+{
+  "attempt": "CL543-04",
+  "profile": "Synthetic offline. test_amend, test_flat_or_flip",
+  "receipt": ".maturin/claude-review-01/receipts/CL543-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a412df9e02854af2d4a267b385fde8df1652ae1ebf5bb6cf59f5e024f17b4865",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 29,
+  "trace_rows_per_role": 29,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_amend": 6,
+    "test_flat_or_flip": 2,
+    "test_hedge_refuses_ordinary_sell_on_long": 1,
+    "test_restore": 2,
+    "test_sell_rests_first": 2,
+    "test_shrink": 16
+  },
+  "trace_kinds": {
+    "mid": 8,
+    "end": 8,
+    "amend": 6,
+    "flat_flip": 2,
+    "restore": 2,
+    "hedge_guard": 1,
+    "sell_first": 2
+  },
+  "sha256": {
+    "test_copy.py": "1613b96e3efd38b7b3fe20783f467e59ad70a5a861ec062d016d1f429597bc90",
+    "plan_copy.md": "1ec0d856e180ff57da459f175820f74e53979e5ca46cae0538bd3bbd7269b829",
+    "direct.xml": "2506715714d23e119bfb7b11e33dea8053df35a9ba05ed1922f0c6ac9a3c3235",
+    "rebuilt.xml": "0af4125b6b0ec4ee9beca9ab9c6ac81d8cfb5992581061e633b05a35fbd4714d",
+    "direct.trace.jsonl": "d77871c8a760ee8d5b5989e83fa648f5ba3b58648491e619ca30fb858290f5e5",
+    "rebuilt.trace.jsonl": "d77871c8a760ee8d5b5989e83fa648f5ba3b58648491e619ca30fb858290f5e5",
+    "report.md": "c3a16a0f3fee5459b58b462633da542c6fb667f72ed72e479472811d28f12bd6",
+    "cleanup.json": "e8ae8ad1f1993ed8ba0ef25e6a46f06f961e2b21054806358ea5b0e40c2dd04b"
+  },
+  "failed_ids": [
+    "test_amend[10-3-7-open]",
+    "test_amend[10-3-7-reduce]",
+    "test_amend[11-0-None-open]",
+    "test_amend[11-0-None-reduce]",
+    "test_flat_or_flip[10]",
+    "test_flat_or_flip[13]",
+    "test_restore[open]",
+    "test_restore[reduce]",
+    "test_shrink[10-3-open-21]",
+    "test_shrink[10-3-open-40]",
+    "test_shrink[10-3-reduce-21]",
+    "test_shrink[10-3-reduce-40]"
+  ],
+  "reported_distinct_hashes": 29,
+  "assignment": "Chia reduce quá cỡ thành hai lệnh đều hợp lệ riêng. So thứ tự từng phần, qua checkpoint.",
+  "pass_count_by_junit_per_role": 17,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_shrink[10-3-open-21]",
+    "request_hash": "c846b96476e46a0eed07b05b60b35d2e5112f7b3884eca1dfffad14187efc9e1",
+    "observed": {
+      "cash": 99800,
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "other_working": 3
+    },
+    "expected": {
+      "cash": 100900,
+      "lots": {
+        "0": 7,
+        "1": 6
+      },
+      "other_working": 3
+    }
+  }
+}
