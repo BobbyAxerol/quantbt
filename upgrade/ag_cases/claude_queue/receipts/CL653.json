@@ -1,0 +1,77 @@
+{
+  "attempt": "CL653-02",
+  "profile": "Synthetic offline. test_guard_reused_identity, test_next_task_has_no_carried_lock",
+  "receipt": ".maturin/claude-review-01/receipts/CL653-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "9794a03789a7f044d6b3a86c2feb60b5adb0c492eb37b8fcf69e5d738f46363a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_guard_reused_identity": 4,
+    "test_next_task_has_no_carried_lock": 8,
+    "test_repeat_inside_next_task": 4,
+    "test_repeat_inside_one_task": 8,
+    "test_restore_between_tasks": 12,
+    "test_second_request_same_ids": 4
+  },
+  "trace_kinds": {
+    "known-F17": 12,
+    "new": 12,
+    "restore": 12,
+    "published-guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "1ea46f1c834ba64a654404e01d5d8a20da3c1fc44386239b707fcaf23b891a73",
+    "plan_copy.md": "af61981a98a5a4ff633ab76d220a02890a985c6487b25a0cc35585ff6402a4b5",
+    "direct.xml": "e3870dda8b58d87357b958bf64ab749a0c4b2785478ffefed8ddc808202ec138",
+    "rebuilt.xml": "d277aad9eed64d90ef6318f1da38f35d8585d5f906085ab7df177ec0787a4067",
+    "direct.trace.jsonl": "734a564c100ca463af624832040cb526dac60299ab590a40df58e70a5501277e",
+    "rebuilt.trace.jsonl": "734a564c100ca463af624832040cb526dac60299ab590a40df58e70a5501277e",
+    "report.md": "dd21ec6d301be18d5c909713c7376358e77e964c0e0a6fd095b70c99cd77cf46",
+    "cleanup.json": "52941c2adb83e35f785ca3c83e1ea2c903f97529b261dc64dab9f0d987b040c5"
+  },
+  "failed_ids": [
+    "test_repeat_inside_next_task[-1-client]",
+    "test_repeat_inside_next_task[-1-native]",
+    "test_repeat_inside_next_task[1-client]",
+    "test_repeat_inside_next_task[1-native]",
+    "test_repeat_inside_one_task[-1-client-one-trigger]",
+    "test_repeat_inside_one_task[-1-client-second-trigger]",
+    "test_repeat_inside_one_task[-1-native-one-trigger]",
+    "test_repeat_inside_one_task[-1-native-second-trigger]",
+    "test_repeat_inside_one_task[1-client-one-trigger]",
+    "test_repeat_inside_one_task[1-client-second-trigger]",
+    "test_repeat_inside_one_task[1-native-one-trigger]",
+    "test_repeat_inside_one_task[1-native-second-trigger]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Stop bị bác rồi mở phiên kế với cùng client tag. Không mang khóa retry của thế hệ cũ sang.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_repeat_inside_one_task[1-native-one-trigger]",
+    "request_hash": "00903fd743e1691ddbb155cb0715dbcfbeafb5b49745420fa965a2f6f14b2bf7",
+    "observed": {
+      "most_repeats_of_one_key": 5,
+      "tasks": [
+        [
+          "Incomplete",
+          "MAXIMUM_ACTIONS"
+        ]
+      ]
+    },
+    "expected": {
+      "most_repeats_of_one_key": 1,
+      "tasks": [
+        [
+          "Incomplete",
+          "MINIMUM_CHILD_REMAINDER"
+        ]
+      ]
+    }
+  }
+}
