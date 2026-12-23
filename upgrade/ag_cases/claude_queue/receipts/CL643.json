@@ -1,0 +1,42 @@
+{
+  "attempt": "CL643-03",
+  "profile": "Synthetic offline. test_algorithm_route_exact_retry, test_guard_algorithm_route_has_no_reconnect",
+  "receipt": ".maturin/claude-review-01/receipts/CL643-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b4fa59b7e0873d0c64a01f402ebb349cd091bd4ee84daf07c496b0a688fab1aa",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_algorithm_route_exact_retry": 16,
+    "test_guard_algorithm_route_has_no_reconnect": 2,
+    "test_guard_conflicting_redelivery": 4,
+    "test_pinned_today_not_approved_fill_recorded_after_deadline": 4,
+    "test_pinned_today_not_approved_redelivery_with_new_receive_clock": 4,
+    "test_reconnect_then_redelivery": 8
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 12,
+    "not-approved": 8,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "aba37dbbd3170eda2974a964df7d06bad88755cc81160dda50914fc25f2b546f",
+    "plan_copy.md": "6cd4c49fa0691e25f85c8a47ca32c13fdd61a51722f58d1c3ca3d5e7ffb0ff40",
+    "direct.xml": "a9a6ab2d569d3a6356abdb040638ecb3cd3d63d9cef1a3a32812ee21e7e6a9a3",
+    "rebuilt.xml": "b9535e394d406021170aa4fe71a527e6fd14df9460c2346decf8cb9222ace822",
+    "direct.trace.jsonl": "e16ef8887d8ee80cc104234fdbedc66caa0e3f6ec18261e531d34e9d9e4852b7",
+    "rebuilt.trace.jsonl": "e16ef8887d8ee80cc104234fdbedc66caa0e3f6ec18261e531d34e9d9e4852b7",
+    "report.md": "b78cbe454b18378501592fbd32e75d95972ecb4893081d6f212af15aba3840ed",
+    "cleanup.json": "124af99390a392e4b65b2cba355c3029b7b736749f7ebe7ad8b8bac4b453f236"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Sau reconnect, thêm report trùng và đổi thanh khoản sau deadline. Đối chiếu cash và trạng thái bảo vệ.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F17"
+}
