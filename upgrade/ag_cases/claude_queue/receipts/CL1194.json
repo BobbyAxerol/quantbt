@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1194-01",
+  "profile": "Synthetic offline. test_a_shared_forced_close_uses_running_quotas, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1194-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8f66e974711f14162965463152506d2589a69c37f50e1142cec4bbea547c43c3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 98,
+  "trace_rows_per_role": 98,
+  "distinct_trace_request_hashes": 98,
+  "test_groups": {
+    "test_a_shared_forced_close_uses_running_quotas": 8,
+    "test_restore_after_every_callback": 18,
+    "test_the_last_lot_has_one_owner": 72
+  },
+  "trace_kinds": {
+    "control": 32,
+    "new": 48,
+    "restore": 18
+  },
+  "sha256": {
+    "test_copy.py": "e6435bdd68e33189088bf0d7a1e45a0f48b3b8813434f4422d97e032a9039aef",
+    "plan_copy.md": "fe96aef14f2607e34d470cf1070e1172d3e8ef7dee701b492ed715eb875c2a68",
+    "direct.xml": "d5566e7446fce26c9323cac2cda607766e74cdba7fcbb58a553ef8118047f3a0",
+    "rebuilt.xml": "8632308fc398cf4adb9498c8dc3ebbd7b355a141671a1369b1bc6f8d07613b54",
+    "direct.trace.jsonl": "b8c18838f7caf5719771264dfa18e646c927d3a3838f9c7bb9cdb48ace81d1ff",
+    "rebuilt.trace.jsonl": "b8c18838f7caf5719771264dfa18e646c927d3a3838f9c7bb9cdb48ace81d1ff",
+    "report.md": "06720120e1bb5b1520304d8523c9bcb871063be677ad3af0f56a930bf4fd774d",
+    "cleanup.json": "77fd18b3dc3f69dccfc38fd354c4fe1811144e123132064174c07592f1e54387"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 98,
+  "assignment": "CL742, yêu cầu vượt phần đang sở hữu. Kiểm hai owner cùng đòi lot cuối do rounding sau partial.",
+  "pass_count_by_junit_per_role": 98,
+  "parent": "F15"
+}
