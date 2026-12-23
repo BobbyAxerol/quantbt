@@ -12778,3 +12778,26 @@ Các điểm cần lưu ý khác gồm thiếu phút V4/V5 (CL448), volume 0 khi
 khai capacity (CL449), phần vị thế còn lại sau thanh lý thiếu depth (CL458)
 và debt trước F13. Chưa xác nhận các trường hợp trên là lỗi mới ngoài
 hợp đồng đã công bố. Giữ chúng trong review từng profile.
+
+<a id="cl563-intake"></a>
+### CL540–563 · Đọc lại hai bản cài và kiểm tra F14
+
+[Biên nhận từng lượt](ag_cases/verification-claude-cl563-intake.json)
+gắn commit với SHA manifest, JUnit và trace. Trên core b0da76d4 và ELF
+078bb6e2, 24 lượt chính có 764 ca mỗi vai trò, 176 đỏ. Ba lượt bổ sung
+CL543-04, CL544-04 và CL546-03 có 127 ca, 26 đỏ. Loại CL544-03 do bảng
+tay sai thứ tự khi giá bằng nhau. Mỗi cặp trùng kết quả từng ca và trace.
+Đây là kiểm chứng biên nhận, không phải số lỗi độc lập hay lần chạy lại
+trên ứng viên. Giữ các điều kiện của [F13–18](#cl539-intake).
+
+| Chủ trì | Ca đỏ chính + bổ sung mỗi vai trò | Việc phải xác minh |
+|---|---:|---|
+| Q121/OMA F14 | 41 + 14 | Post-only mới hoặc mất ưu tiên xét maker còn hiệu lực cùng nhóm tại arrival. Không dùng sequence trước cấp ưu tiên. IOC/FOK không thể treo. Giảm cùng giá giữ chỗ trên depth, quote đổi không phải print. Kiểm lại CL398, CL544–547 và hai bổ sung, hướng mua bán, tiền giữ, mất quyền khớp và restore. |
+| Q121/OMA F18 | 26 + 12 | Tách cắt lệnh treo quá cỡ khác khóa khỏi giới hạn cùng vị thế. Mười ca CL543-04 cùng vị thế còn là câu hỏi hợp đồng. Kiểm thứ tự đảo, zero, thanh lý và readback tài nguyên. |
+| Q121/RI F13 và F15 | 56 và 36 | Kiểm trùng event giữa đoạn V1, ownership và clock ở wake của transfer, payment hoặc correction. |
+| Q121 F16 và OMA F17 | 9 và 8 | Tách notional SELL khỏi reserve. Kiểm retry bracket trước ngưỡng 64 microstep. |
+
+Đường sửa F14 áp dụng cho sổ giả lập của QuantBT. Giữ quy tắc ưu tiên
+khi match và phí hiện hành. Cả hai hướng GTC chạm và khớp hết trong
+cùng timestamp cần hợp đồng riêng nếu công bố hành vi sàn. Không dùng
+các assert chấp nhận hai kết quả làm oracle cho trường hợp đó.

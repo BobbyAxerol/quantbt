@@ -97786,3 +97786,24 @@ theo receipt. F13–F18, 17 PARTIAL và câu hỏi lifecycle giữ mở, chưa �
 engine. Q121/OMA kiểm quyền và thứ tự khớp, sau đó Q121/RI kiểm posting
 và báo cáo. Claude START CL540–563 lúc 02:28:43 UTC trên pin cũ.
 CI và phát hành tiếp tục tạm dừng.
+
+### 2026-12-23 · Correction F14 · post-only trong nhóm STP
+
+Base a17a851, refs Q121 95d4679, RI 3000958, OMA 26aaa56 giữ nguyên.
+Theo [đối chứng F14](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl539-intake)
+và [OMA-07](../docs/upgrades/oma/oma-07-report.md), Q121 kiểm admission
+tại arrival theo book đang hoạt động. OMA giữ ưu tiên khi match. Không
+thay chế độ STP, quyền nhóm, tài khoản hoặc ABI. Pin Claude giữ nguyên.
+Ứng viên riêng chạy probe cho baseline và main cho cargo, hai wheel core
+đã ghim với một ELF mới. Kiểm CL398 cả place và amend, release hold,
+khác nhóm, giới hạn giá, restore và hồi quy Rust. Tăng tối đa 10 GiB,
+chừa 5 GiB và 100.000 inode. Chỉ thu hồi scratch liệt kê trong plan.md
+của codex-f14-arrival sau khi hết dùng. Không CI hay remote.
+
+### 2026-12-23 · CL563 · Đã kiểm chứng bàn giao trên pin cũ
+
+[Xem bảng owner, số ca và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl563-intake).
+Đã nhận đủ 24 ID và ba bổ sung, 27 commit riêng. Kiểm hash đầu vào,
+origin hai vai trò, JUnit, trace và cleanup từng lượt. Mỗi vai có 689
+ca xanh, 202 ca đỏ trong 891 ca. F13–18 còn mở trên pin cũ. Q121/OMA
+ưu tiên F14, F18. Các nhánh phối hợp giữ nguyên mốc ở trên. Không CI.
