@@ -1,0 +1,43 @@
+{
+  "attempt": "CL688-04",
+  "profile": "Synthetic offline. test_fill_oco_contrast, test_one_bracket",
+  "receipt": ".maturin/claude-review-01/receipts/CL688-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "21a7a14fb84a27d08d702924e0ef62ea28d050a4316d18fc3ceedcfa56a04fe3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_fill_oco_contrast": 8,
+    "test_one_bracket": 4,
+    "test_q_oco_not_approved_single_bracket": 4,
+    "test_q_oco_not_approved_two_brackets": 24,
+    "test_restore_before_the_stop_print": 4,
+    "test_two_brackets_without_working_targets": 4
+  },
+  "trace_kinds": {
+    "not-approved": 44,
+    "guard": 28,
+    "new": 4,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "a6e5944fe0ffd6a7524999d74c43287994d779e800e3fc7566d0336323c3acd8",
+    "plan_copy.md": "a5899d3d129c7a2456f333b6c3cf340d988a3bfd65f45a5e81b8c1b9c24522f8",
+    "direct.xml": "f0ce54fe58510b8a374957a7f522612f304a47653e5fcbfa0591c6c348792e62",
+    "rebuilt.xml": "5c601f7ee99958d0dd0312f5bb7b771f0151878a40a8126f2461764c6365dd8a",
+    "direct.trace.jsonl": "499cb0ed4bab8639e6dfeef6948f1fc3fa9c96861cf1283cf3b4ad0619fc4d26",
+    "rebuilt.trace.jsonl": "499cb0ed4bab8639e6dfeef6948f1fc3fa9c96861cf1283cf3b4ad0619fc4d26",
+    "report.md": "5e599291141c050bedd85af5138489ec7f0343d95c7cc2b08a0903ef9f1ab4cf",
+    "cleanup.json": "034f0d766e385357b1ff8cbff04bcf62c07b3c708058b3dd1cfb582d2fd4d1db"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Hai mức TP giá sát nhau bị gộp về cùng tick. Kiểm thứ tự phân bổ trên một lot và lot dư sau hủy.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}
