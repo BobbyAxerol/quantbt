@@ -1,0 +1,42 @@
+{
+  "attempt": "CL912-01",
+  "profile": "Synthetic offline. test_client_acts_only_after_it_hears, test_control_without_the_update",
+  "receipt": ".maturin/claude-review-01/receipts/CL912-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "87476207ed2291fad1531d2164f410efe196a032000175984a7c66fc5b321c21",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 23,
+  "test_groups": {
+    "test_client_acts_only_after_it_hears": 4,
+    "test_control_without_the_update": 1,
+    "test_haircut_changes_at_the_cutoff": 7,
+    "test_recorded": 3,
+    "test_stress": 9
+  },
+  "trace_kinds": {
+    "cutoff": 7,
+    "clock": 4,
+    "control": 1,
+    "not-approved": 3,
+    "stress": 9
+  },
+  "sha256": {
+    "test_copy.py": "8c73c0bfab5df1fe8c24b3fab3ad34b48a55d0160249793eae9b4fc6d997eea3",
+    "plan_copy.md": "db7aba59c98127e06a9766ebd4306c88e7111418bc37d14338fabf207ee51e1a",
+    "direct.xml": "456732caf9c6332c57f798ec0712e08c1feb404804c64a6e1417439c3584fae0",
+    "rebuilt.xml": "5aec20dcc72469d82c71427cbc0b66901e2da6cbb1d12775446e4536de861933",
+    "direct.trace.jsonl": "9b9b460983cbbbcdb1d44a3937ff1ff4401392341a394c595d2fe73ffc6b8a08",
+    "rebuilt.trace.jsonl": "9b9b460983cbbbcdb1d44a3937ff1ff4401392341a394c595d2fe73ffc6b8a08",
+    "report.md": "5e6c1f7d78fed9073e44a367e8ba1751a491736b94d0bea15ac8d52088482739",
+    "cleanup.json": "79616a6d8fc4319ce5154b07f3746a4c1ab3181dea1cc438bb3fe3de32f5d2bb"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 23,
+  "assignment": "Haircut một ví phụ đổi tại cutoff khi mark chính giữ nguyên, kiểm stress",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F18"
+}
