@@ -1,0 +1,40 @@
+{
+  "attempt": "CL400-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL400-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9f659a2390c549fc70f9e1450c450199f391f25c2f5538856e72103edd8a25e4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_later_print": 2,
+    "test_nautilus": 18,
+    "test_quantbt": 18,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 30,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "5ba9ea5439c281d5b00c2fc2f264db740868cec1fde6a19f7b11fe1291be6f09",
+    "plan_copy.md": "560e282468d573dcecdffda539d4d1782485b6a0b3971eac7652472c51cee2a0",
+    "direct.xml": "c5e63a896134033c5584e0570a10ce27dc0654001536347ced24659551c7124b",
+    "rebuilt.xml": "40db3ece8cad16e2e0a66c66e3793390f9b91d83b8a7a7e770210203edfc7b56",
+    "direct.trace.jsonl": "524eb60fae6c79e88b69e0c72ff94fd037ee10d0e3451c64b9ae8e9ab15b62d1",
+    "rebuilt.trace.jsonl": "524eb60fae6c79e88b69e0c72ff94fd037ee10d0e3451c64b9ae8e9ab15b62d1",
+    "report.md": "a579e54b87e2e248c60414f5b684643b8e046bac741f67b7b94bea0c57be452f",
+    "cleanup.json": "b393de4f9face7b95335ffac3e22eadc86e042d8eee30319983a70662755acc1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Ưu tiên hàng đợi tại một mức, giảm size đầu hàng.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}
