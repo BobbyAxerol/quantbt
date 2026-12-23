@@ -1,0 +1,35 @@
+{
+  "attempt": "CL505-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL505-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "05fd2ee7f8f99869b2b75a1acd14c61abd6566848c1d0228bbae1240c7a57589",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_multiplier_of_leg_b": 48
+  },
+  "trace_kinds": {
+    "main": 48
+  },
+  "sha256": {
+    "test_copy.py": "013970f92438d9766c534d6dc56dea27c5159ff924017e2aecd46df9f2d7f5a4",
+    "plan_copy.md": "877d7e178a1c6034af529f34b469fad65ad1dde372810751015a49932999bc95",
+    "direct.xml": "888d97331345df5bdf022836def2e2a56cc02c976c11cb9e60f1f91d03df9225",
+    "rebuilt.xml": "d81618bf448c3849d786b2709b1c781e1d24acfaeb3ef2ab6b61c059d6991c9a",
+    "direct.trace.jsonl": "fe06804c5141a11f7faad064273d28100d4ba3e7dd00cc215f069abea1bdda36",
+    "rebuilt.trace.jsonl": "fe06804c5141a11f7faad064273d28100d4ba3e7dd00cc215f069abea1bdda36",
+    "report.md": "ce37443a8019fc18e6961a0268eb4221137d059227f5681ecf98c28df6e1c1d5",
+    "cleanup.json": "b2f03d45faf1cb165f4b79bf4ed1e975661d706ad76a067c446318851492cd2b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Basket nhiều chân so execution từng chân, đổi multiplier riêng chân B.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}
