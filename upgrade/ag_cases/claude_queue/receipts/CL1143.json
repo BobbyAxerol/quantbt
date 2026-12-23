@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1143-01",
+  "profile": "Synthetic offline. test_two_late_marks",
+  "receipt": ".maturin/claude-review-01/receipts/CL1143-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "f3260f2778987c590bb34963e69c7588c8580d840efe4b139c305323d5e167a4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_two_late_marks": 16
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "326e5584860dbccc08442b4879dd078a32ff0ea6485947e609d56970e3ea63a4",
+    "plan_copy.md": "dfabed2117f95c6040a8ba2d570e7aad616221abc2aecb8e76f4a0358afa1ee3",
+    "direct.xml": "0530fcb9404236509fbd73a9a6cb96f3526cdc724bc4dd88d4f5955f03477cca",
+    "rebuilt.xml": "4a23bc233df0edd43a094ec0d8bdac11a6c218048e4e68da778947762be2d1c1",
+    "direct.trace.jsonl": "f432513150696e2b602d1bf095947d00a8cd0fe02edbd21c44d411c5d6775196",
+    "rebuilt.trace.jsonl": "f432513150696e2b602d1bf095947d00a8cd0fe02edbd21c44d411c5d6775196",
+    "report.md": "9a3e08411e95b51eb0f0a28390cd30f72fee4601a43ca341a66f84134ce1b9cd",
+    "cleanup.json": "98de232afaaa35b24bca235b840d7393d2dab38b9a44454997a221eccec1876d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "APF và RI với khoảng trống định giá. Kiểm hồi phục sau hai mark trễ đảo thứ tự.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F13"
+}
