@@ -13079,3 +13079,18 @@ trên ELF cũ, đúng lỗi cần kiểm lại sau 541e2f8. Chỉ đạt khi ELF
 trả Incomplete, MINIMUM_CHILD_REMAINDER và đúng một lần bác.
 Bằng chứng tại `.maturin/codex-cl643/receipts/residual634b.xml`
 và `residual634.cleanup`. Không ghi đè lần chạy trước.
+
+<a id="cl654-recheck"></a>
+#### CL614–623, CL629–632 và CL654 · Tái kiểm source
+
+[Đối soát từng ID và cleanup](ag_cases/verification-cl621-cl654-source.json).
+Đối chiếu tên ca và hash bản niêm, JUnit và trace trên source 32a98bc
+với ELF F14. Cả 116 ca từng đỏ trên pin của Claude trong 15 ID này đã
+đạt. JUnit thô 998 đạt, 12 sai khác với kỳ vọng cũ trong 1.010 ca.
+Tám ô CL614 từng chấp nhận tráo ID. Nay 52 lần thay bằng ID khác bị bác,
+bản hợp lệ vẫn đọc được. Bốn ô CL623 từng không đọc được khi dùng
+SEQUENTIAL. Nay cả ba policy đều đọc được và các test entitlement đạt.
+Không đổi kỳ vọng trong bản niêm. Số này gồm 100 ca CL621 và loại 82
+ca repo trong cùng JUnit. Lần gọi sai danh sách file không có ca chạy,
+đã lưu log riêng. Dung lượng khả dụng của host giảm 29.786.112 byte
+trong cửa sổ đo. Giữ nguyên môi trường, chứng cứ và job đang xếp hàng.

@@ -1,0 +1,145 @@
+{
+  "runtime": "32a98bc source with F14 ELF 7f25113e, offline synthetic only",
+  "groups": {
+    "CL621": {
+      "count": 100,
+      "fixed": 16,
+      "changed_pins": 0,
+      "junit": "wave7/third.xml",
+      "sha256": "037c9e0f9fa132b0a5cab8984cf21f1a2f3a69946fdd06ee7dcec99e187c2c00",
+      "intake": "d418d4864879b9f41ba97081bab4627c047235525a56264f8a3412088b0944a5"
+    },
+    "CL629": {
+      "count": 60,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "wave9/py.xml",
+      "sha256": "8245258a6b00c39b26d1f547667f67952e68bf3a1e7aded7914934acec6889f6",
+      "intake": "06574cd2b77096b2e8e192b45ba1123d09a1c2ab5bd04f5898cee7af8a4c5198"
+    },
+    "CL630": {
+      "count": 32,
+      "fixed": 0,
+      "changed_pins": 0,
+      "junit": "wave9/py.xml",
+      "sha256": "8245258a6b00c39b26d1f547667f67952e68bf3a1e7aded7914934acec6889f6",
+      "intake": "4bcc30f98b1a40891c6850512e32a5dbbc5082d69db9ac0b8c39662431725775"
+    },
+    "CL632": {
+      "count": 68,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "wave9/py.xml",
+      "sha256": "8245258a6b00c39b26d1f547667f67952e68bf3a1e7aded7914934acec6889f6",
+      "intake": "0cf5ee9e3c2e73d833cf477a3330ca1e59eac9175431f593903a06ff55a191ec"
+    },
+    "CL654": {
+      "count": 72,
+      "fixed": 12,
+      "changed_pins": 0,
+      "junit": "wave9/py.xml",
+      "sha256": "8245258a6b00c39b26d1f547667f67952e68bf3a1e7aded7914934acec6889f6",
+      "intake": "f11b8a570097851f9cf4b292f662d3caf0a9632f322f3afc10fed039a307ba8d"
+    },
+    "CL631": {
+      "count": 84,
+      "fixed": 24,
+      "changed_pins": 0,
+      "junit": "wave10/py.xml",
+      "sha256": "3a8f6a35acb6ad67438ba479dc9ffec487a23aa9720e28371e9d8dbf42f8b415",
+      "intake": "e6bd4c6f6e13f82a03ca698e9f5307958e48e3cc06bf9f1582831bc5f2359aa9"
+    },
+    "CL614": {
+      "count": 72,
+      "fixed": 4,
+      "changed_pins": 8,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "64cad4e1d2fe24b5cde41bb7fb49dadc2c0b0b391d8076266adf1d2ba39195db"
+    },
+    "CL615": {
+      "count": 58,
+      "fixed": 4,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "390df699db890f047e4f4ca9179eed9d85fed4d4e89e7ae453cb0b51cca00d21"
+    },
+    "CL616": {
+      "count": 56,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "b1dac0d039aa17ee0e0f7e8c762937c71c68a623354cab3e9fa1cc35a6cf8055"
+    },
+    "CL617": {
+      "count": 80,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "0863283f0a334f11e9a4a098d56a17d2b30e38074594ec0246634071ce124fff"
+    },
+    "CL618": {
+      "count": 60,
+      "fixed": 4,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "d8770980dc95bfbee8c5323ae761724ef75a7553a90b7f510d7ee0637e6ad5a4"
+    },
+    "CL619": {
+      "count": 48,
+      "fixed": 0,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "bce7dc15d0cddddd7d3a517ca59df7bb2340cf33ef7542b8ea3ff5df81c5f432"
+    },
+    "CL620": {
+      "count": 72,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "84ca3039d249b8473fd80a96322e6b3404957cb8adba41e4d0162ead65c0b059"
+    },
+    "CL622": {
+      "count": 64,
+      "fixed": 8,
+      "changed_pins": 0,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "33cca3a71b4bf72480a30bd04dae4e74ced83005aebbe3326bc3d01ef881dd18"
+    },
+    "CL623": {
+      "count": 84,
+      "fixed": 4,
+      "changed_pins": 4,
+      "junit": "recheck_f15/final.xml",
+      "sha256": "d9a7232e60057328a9e955b264e978d7f5bf155725182cd31f4c63f8ff5b828f",
+      "intake": "793fc75897a5587c8eff031c7039e443f4b24783e700a01ff711e52cea7f8b7e"
+    }
+  },
+  "forgeries_rejected": 52,
+  "policy_checks": 4,
+  "trace": "ae5adf7905a9fff71c27f9e441f1a6861d1ee8092bdb24a6bf09a21bbd663447",
+  "scope": "Only the listed Claude test IDs. Excludes 82 repository cases sharing the CL621 JUnit file.",
+  "raw_junit": {
+    "passed": 998,
+    "failed": 12,
+    "skipped": 0
+  },
+  "observations": {
+    "CL614": "Eight historical expectations changed. 52 alternate report IDs rejected across 24 controls. Originals readable.",
+    "CL623": "Four historical expectations changed. All three policies read the entitlement at the receipt time."
+  },
+  "cleanup": {
+    "retained": "Synthetic fixtures, traces, logs, JUnit, pinned ELF and ongoing build scratch in .maturin/codex-cl643. No removal. First recheck_f15 invocation had no tests due to shell expansion.",
+    "free_bytes_before": 518883528704,
+    "free_inodes_before": 80747874,
+    "free_bytes_after": 518853742592,
+    "free_inodes_after": 80747024
+  }
+}

@@ -97949,3 +97949,9 @@ theo pin. Chưa mở hosted CI.
 [Đính chính và điều kiện đóng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl634-child).
 Đối chiếu order thật và committed lots trên cả hai policy. Lỗi trạng thái
 đã tái hiện trên ELF cũ. Giữ OPEN cho hai vai trò với ELF ứng viên.
+
+#### CL654 · Đối chiếu 15 bộ đã bàn giao
+
+[Phân loại 1.010 ca và 12 khác biệt với kỳ vọng cũ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl654-recheck).
+Tại mốc này đã tiếp nhận 38/40 ID CL604–643 và CL654 của phiếu mới.
+Còn CL633 và CL638 đợi niêm. Chưa đóng nghiệm thu installed của ứng viên.
