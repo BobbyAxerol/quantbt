@@ -12726,3 +12726,11 @@ Khi chuyển giữa đoạn, bên cấp lịch sử cần duy trì danh tính s�
 và khóa tương thích với V2. Test lại hợp đồng khi trùng mã, khác mã,
 trùng ID nhưng khác payload, đổi thứ tự phân trang và restore. Chặn đọc
 báo cáo chưa đủ để hoàn tác tiền đã ghi. Giữ các vấn đề F10–F13 mở.
+
+<a id="cl540-cl563"></a>
+### CL540–563 · Đối chứng cho F13–F18
+
+[24 phép phân lập](QUANTBT_CLAUDE_EXECUTION_CL540_CL563_VI.md) theo
+[plan](implement.md#cl540-cl563). Mỗi ca giữ rõ pin cũ, yếu tố thay đổi,
+hợp đồng đang kiểm và ảnh hưởng ví, inventory hoặc báo cáo. Chỉ xác nhận
+bản sửa sau khi chạy lại đúng ca cũ và đối chứng trên pin mới.

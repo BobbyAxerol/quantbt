@@ -97761,3 +97761,15 @@ Không sửa runtime ở bước kiểm này. F10–F13 và bảy PARTIAL giữ 
 theo guide. Claude ACK đúng hash CL380–539 lúc 18:38:41 UTC và tiếp tục
 cuốn chiếu theo nhóm. Gói kế nhận từ CL345-02, CL346-01, CL302-03 và
 các bàn giao sau mốc trên, đối chiếu theo ID thay vì chỉ lấy số lớn nhất.
+
+<a id="cl540-cl563"></a>
+### 2026-12-23 · CL540–563 · Phân lập F13–F18
+
+Bobby yêu cầu tiếp tục. [Phiếu 24 ID](QUANTBT_CLAUDE_EXECUTION_CL540_CL563_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl540-cl563).
+W ceb3dbc, Q121 95d4679, RI 3000958, OMA 26aaa56 giữ nguyên. Tách
+quyền reduce, admission và STP của Q121/OMA khỏi đọc lại kết quả Q121/RI.
+Đối chứng synthetic trên b0da76d4 và ELF 078bb6e2. Mỗi lượt Primus
+tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Cần profile, oracle,
+trace, JUnit, cleanup và đối chiếu độc lập theo ID. Không chuyển pin,
+không thay mặc định hay mở CI. Claude nhận qua CHANNEL khi có ACK.
