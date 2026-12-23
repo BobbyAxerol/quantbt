@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1190-01",
+  "profile": "Synthetic offline. test_not_approved_the_asked_counts, test_restore_between_reserve_and_fill",
+  "receipt": ".maturin/claude-review-01/receipts/CL1190-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a71b8da5c97001931687e3c9a4aaf32309d4b35bc521b86923093a933cf0df1c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 66,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 66,
+  "test_groups": {
+    "test_not_approved_the_asked_counts": 6,
+    "test_restore_between_reserve_and_fill": 24,
+    "test_two_symbols_share_one_claim": 36
+  },
+  "trace_kinds": {
+    "control": 20,
+    "new": 16,
+    "restore": 24,
+    "not-approved": 6
+  },
+  "sha256": {
+    "test_copy.py": "632f3d5a4719448e33b74cb618bff5a242629de730b8c7c224471e9fc66f29ad",
+    "plan_copy.md": "db224b15bd9d3c4e5422ff24d1de5445be30d3e065a0b26275062cc4fca36723",
+    "direct.xml": "38a5b88e1359563fbacd5353d1da7c1bd7cebc13004de99baef93c9affefb7dd",
+    "rebuilt.xml": "832444a84750aab2d16bd5e322c1ee9a32562bde7df6b2d1b6747f7f6f3ab58c",
+    "direct.trace.jsonl": "976a174a06d1d6bbf4d4318eed0f0d7fc84df883703d1bf791a76568d418e646",
+    "rebuilt.trace.jsonl": "976a174a06d1d6bbf4d4318eed0f0d7fc84df883703d1bf791a76568d418e646",
+    "report.md": "1885e53638ba85abb3e7603c0cad795104a35dc60807716e3959d58a93d7c20e",
+    "cleanup.json": "f2e2e35697bc56bfaba4cb60bd9a4e977e1012c93e613bca8e3870300eb9c244"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 66,
+  "assignment": "CL877, cận vốn của alpha. Kiểm hai mã khác hệ số contract dùng chung budget, đảo mã có hệ số lớn.",
+  "pass_count_by_junit_per_role": 66,
+  "parent": "F15"
+}
