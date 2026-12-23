@@ -98027,3 +98027,16 @@ Exit từng ID cần oracle riêng, đối chứng thay một biến, hash khớ
 trò và giải trình mọi ca đỏ. Codex kiểm độc lập, ghi commit local từng ID,
 giữ riêng nợ theo owner F13/F15/F16/F17/F18 và chạy lại phần bị ảnh hưởng
 trên ứng viên khi sửa. Giao việc chưa phải nghiệm thu. Không mở CI hay phát hành.
+
+### CL843 · Nghiệm thu cuốn chiếu trên 32a98bc và giao tiếp ngày 23/12/2026
+
+[Đối chiếu và nợ theo owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl843-rolling-review)
+và [hash từng nhóm](ag_cases/verification-cl683-installed-final.json).
+Đã nhận 40/40 CL684–723 và 104/120 CL724–843 đến 80eb034. Claude ACK
+CL844–963 theo hash 8a538a92, bắt đầu hai dải V4/V5 và BAR1M. Giữ riêng
+quyết định CL652, CL697, CL820 và bản gốc CL729 đã khôi phục. Codex xác
+minh hai vai trên 28 nhóm, 7.254/7.308 lượt xanh mỗi vai. Còn F10/CL707
+trên hai wheel. Exit cần chặn dùng rebate tương lai và vẫn cho dùng vốn
+đã có, chạy lại CL707 và ca liên quan trên hai vai. Giữ nợ report carry.
+Hai nhóm mới dùng Primus probe nối tiếp, tối đa 256 MiB đĩa mỗi nhóm.
+Không xóa bằng chứng hoặc môi trường còn dùng. Giữ CI và phát hành tạm dừng.

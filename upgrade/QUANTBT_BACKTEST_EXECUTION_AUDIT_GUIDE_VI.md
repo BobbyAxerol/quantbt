@@ -13211,3 +13211,32 @@ Exit từng ID cần oracle riêng, đối chứng thay một biến, hash khớ
 trò và giải trình mọi ca đỏ. Codex kiểm độc lập, ghi commit local từng ID,
 giữ riêng nợ theo owner F13/F15/F16/F17/F18 và chạy lại phần bị ảnh hưởng
 trên ứng viên khi sửa. Giao việc chưa phải nghiệm thu. Không mở CI hay phát hành.
+
+<a id="cl843-rolling-review"></a>
+### CL644–843 · Kiểm độc lập và bàn giao CL844–963
+
+[Biên nhận installed](ag_cases/verification-cl683-installed-final.json)
+trên source 32a98bc, ELF f7bd0976, wheel trực tiếp và từ sdist cùng
+39148704. Mỗi vai trò có 7.308 lượt chạy trong 28 nhóm, 7.254 xanh và
+54 đỏ. Các lượt có giao nhau và gồm cả ô chỉ quan sát. Giữ nguyên JUnit.
+
+| Số đỏ mỗi vai | Kết luận và điều kiện đóng |
+|---|---|
+| 16 | Đúng roster lịch sử V3 bị chặn. Guard V3 kiểm riêng. |
+| 24 | CL614/623/656/599 giữ kỳ vọng cũ. Đã kiểm từ trace việc từ chối đổi nguồn, đọc ba đường callback và clock Feedback đúng ordinal. |
+| 4 | CL633 ghi tiền đúng, từ chối report khi CarryBundle rỗng. CL720 đối chứng 38 ca. Q121/RI giữ giới hạn cho đến khi chốt quyền đọc theo schema. |
+| 8 | CL694 đếm thiếu callback. Kiểm bốn cặp Feedback mỗi ca và chạy CL694-03 với oracle sửa. |
+| 2 | F10/CL707. Rebate 800 cent của A tại t22 cấp sức mua cho B ở t20. B lên 9 thay vì 1 lot. Q121/OMA cần tách tiền đã post, kiểm lại ngưỡng 7.100 cent, lệch một cent và đổi thứ tự hai mốc. |
+
+CL694-03, CL707-03 và CL716-03 đạt 20/20 mỗi vai. Đổi rebate thành tiền
+sẵn có kiểm đúng ngưỡng nhưng chưa đóng F10. CL688 có 28 quan sát được
+đối chiếu sau niêm theo [quy tắc trigger-OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md#when-a-triggered-tp-remains-unfilled).
+Oracle mức tối thiểu sai 12/23 trên pin cũ, không lệch trên hai wheel mới.
+
+Pin Claude cũ có đủ 40 ID CL684–723, 1.632 ca mỗi vai, 40 đỏ. Sau đọc
+chéo có 29 READY, 9 FINDING và 2 PARTIAL gồm CL697 và CL703. Đến 80eb034
+đã kiểm 104/120 ID CL724–843, 4.517 ca mỗi vai, hai ca đỏ CL775 thuộc F15.
+CL820 chỉ có số episode nên giữ PARTIAL. CL729 có bản gốc khôi phục đúng
+hash và bản thêm một dòng giới hạn lưu riêng. Không nâng các lần đo bổ sung
+thành xác nhận toàn ID. Claude đã ACK [120 vòng kế](QUANTBT_CLAUDE_EXECUTION_CL844_CL963_VI.md)
+và nhận thêm đối chứng tại NAV bằng zero, FX hết hạn và giảm nhu cầu vay.
