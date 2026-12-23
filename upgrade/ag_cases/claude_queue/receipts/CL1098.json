@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1098-02",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_cancel_while_the_amend_is_on_its_way",
+  "receipt": ".maturin/claude-review-01/receipts/CL1098-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "8290936ca631cee78688606c794d55ff69d252fb0fff82706a61ae61761e6602",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_each_clock": 22,
+    "test_recorded_cancel_while_the_amend_is_on_its_way": 4,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 20,
+    "restore": 8,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "58e0ed827174fa7f06528272be4473c803179fca9fddc24e4357131d50657be7",
+    "plan_copy.md": "8fcf66481f2f4e6672f74a4a60ac70c20c5f2bfce61255aacbddd97f2b00e247",
+    "direct.xml": "82c5a0577d9ffb141550b16c8a0a665a5618bed877f143143d95651c7e574bb8",
+    "rebuilt.xml": "855889cb06b30be52a1d2fcba667173f2dea3f82ee9b6aa8f0ca8e06e033693d",
+    "direct.trace.jsonl": "492d28a9bd2ca9f6ebd1de8245da0ee371cdb409cdd3015f59cd4045c8617175",
+    "rebuilt.trace.jsonl": "492d28a9bd2ca9f6ebd1de8245da0ee371cdb409cdd3015f59cd4045c8617175",
+    "report.md": "a1f5a7a8c140b548f8a2f88a448f7d535d462a1a469a623ee8fb63573ae67cdc",
+    "cleanup.json": "06812ec9f70ae26c21000a7bbd183236a4eace34c90db3c48a442c99444544d4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Lệnh đuổi giá theo ngân sách. Kiểm cancel parent trước ack replace của con.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}
