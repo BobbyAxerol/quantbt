@@ -1,0 +1,42 @@
+{
+  "attempt": "CL475-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL475-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "39a2d04252a3ca919fa4215b49a7be57fb122a7c78c25e5fc29900ccf4b10351",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_a_second_order_sees_the_hold_until_the_release": 6,
+    "test_filled_before_the_expiry_keeps_the_fill_when_cancel_lands": 3,
+    "test_money_is_released_once": 12,
+    "test_restore_around_the_late_cancel": 6,
+    "test_terminal_outcome_of_the_order_is_the_first_one": 3
+  },
+  "trace_kinds": {
+    "release": 12,
+    "terminal": 3,
+    "second": 6,
+    "filled": 3,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "8e41851e921aac89e3ed3986e55d5b0e6537758ca38e3cd4159b144bc7241bcd",
+    "plan_copy.md": "24cfd04cce6dbb47dc8ba0d41fde309133f9227eb0dee8f417f94f7d0fac36a6",
+    "direct.xml": "1f0d491c5065575099db5c890aecb07341a735a1798bcadc1c3ddc54961abcd1",
+    "rebuilt.xml": "9c729278f4f4957d986f11fbb8377399f3a9ab037b0da269450a456cb37ef013",
+    "direct.trace.jsonl": "e55ae4d6400786463359572f863a78d55d6e9bb110029edeb26a8ce9761e7172",
+    "rebuilt.trace.jsonl": "e55ae4d6400786463359572f863a78d55d6e9bb110029edeb26a8ce9761e7172",
+    "report.md": "d516c2fc761859b6a70b035237a920d5f42135d4451c470df1af732541768e9b",
+    "cleanup.json": "6eb3e7f2f1a026c2da04aeaea2d9684fac64e97ff52b8e061c5818d1078d7009"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Reserve và quyền dùng tiền, cancel trễ sau expiry.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 30
+}
