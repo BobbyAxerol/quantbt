@@ -98124,3 +98124,11 @@ Không chạm job khác, không đồng bộ, CI, push hoặc phát hành.
 phiếu CL1284–1443 lúc 13:07:05 UTC ngày 23/12, nhận cuốn chiếu tám dải
 20 ID. Nhóm lịch sử nhận F19, kiểm riêng quyền ghi posting khi nhập
 journal. Chưa nghiệm thu toàn phiếu mới.
+
+[F19 · CL1256 đã tái hiện trên 32a98bc](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl1256-f19).
+Sau khi nhập journal, fill mới dùng lại ID cũ có thể ghi phí và vị thế
+lần hai. Bảy ca đỏ mỗi vai trên hai lượt, chưa sửa runtime. Q121 giữ
+OPEN và kiểm lại trường hợp có quyền correction. Tại 93cad3f đã lưu
+biên nhận của 158/192 ID CL964–1155 và 33/128 ID CL1156–1283. Giữ kết
+luận theo từng lần kiểm. Claude rút READY của CL1139 và CL1146 để bổ
+sung đối chứng có funding. Không coi ID đã tiếp nhận là đã đạt.

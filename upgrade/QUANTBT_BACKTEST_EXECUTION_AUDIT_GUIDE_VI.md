@@ -13364,3 +13364,29 @@ chưa so được phí tối thiểu của portfolio. CL845-03 bổ sung ca gap 
 CL844. Không lấy lượt skip CL859-05, lượt thiếu trace CL861-03 hoặc
 lượt lệch trace CL958-01 để xác nhận đạt. Giữ bằng chứng gốc và mọi
 lần chạy lại. Pin hiện hành cần kiểm riêng từng thay đổi runtime.
+
+<a id="cl1256-f19"></a>
+### F19 · CL1256, ghi lại fill dùng ID cũ khi mở chủ mới
+
+[Biên nhận kiểm độc lập](ag_cases/verification-cl1256-imported-journal.json)
+trên 32a98bc, wheel trực tiếp và từ sdist 39148704, ELF f7bd0976.
+[Hợp đồng nhập journal](../docs/upgrades/q121-08/public-order-contract.md)
+giữ ID nguồn và ID bút toán đã dùng. Với lệnh còn treo và journal được
+nhập ở t8, một PositionFill qua request.operations ở t9 được ghi tiếp
+dù dùng lại nguồn 32 hoặc operation 32. Chủ alpha còn 107 thay vì 109
+và short 1 thay vì flat. Trên tài khoản khác cùng journal, beta cũng
+chịu thêm phí 2 và có 2 lot thay vì 1. Đây là thay đổi bút toán thật.
+F13 chỉ liên quan đến ghép báo cáo.
+
+Mỗi vai có 5 ca đỏ trong 13 ca CL1256-03, bỏ hai ca fixture và một ca
+chỉ quan sát khỏi kết luận. Tại CL1256-04, hai ca nguồn mới đều đạt.
+Hai ca dùng lại nguồn đều sai khi restore trước hoặc sau fill, sai lệch
+còn ở t35. JUnit và trace hai vai đã kiểm, trace khớp pin Claude.
+Hai lượt Primus probe nhận ngay, giữ bằng chứng, không xóa tệp. Trống
+toàn host giảm 413.462.528 byte, còn 513.087.348.736 byte.
+
+Q121 giữ F19 OPEN. Exit cần từ chối dùng lại ID trước khi ghi, giữ tiền
+và vị thế, cho phép nguồn mới và correction liên kết hợp lệ, kiểm cả
+khi đổi tài khoản trong cùng journal. Kiểm lại các điểm restore, nguồn
+từ recorded report và lịch sử qua nhiều chủ trên cả hai vai. Claude
+nhận CL1404–1423, Codex giữ sửa engine và nghiệm thu ứng viên riêng.
