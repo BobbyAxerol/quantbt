@@ -2177,3 +2177,62 @@ fn inverted_correction_of_prior_execution_preserves_live_chase_limit() {
         assert_eq!((s.children[0].filled, s.children[0].working), (1, 9));
     }
 }
+
+#[test]
+fn minimum_rejection_closes_task_on_receipt_before_any_later_wake() {
+    for reason in ["QUANTITY_MINIMUM", "NOTIONAL_MINIMUM"] {
+        let mut state = state(bracket_expiring_at(None));
+        decide(&mut state, 0, 100);
+        report(
+            &mut state,
+            0,
+            1,
+            OrderReportKindV1::Filled,
+            [10, 10, 0, 0],
+            1,
+        );
+        state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
+        decide(&mut state, 2, 100);
+        let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, [0, 0, 0, 10], 3);
+        rejected.accepted_count = 0;
+        rejected.reason = Some(reason);
+        state.on_report(&rejected).unwrap();
+        let out = state.output();
+        assert_eq!(out.reason, Some("MINIMUM_CHILD_REMAINDER"));
+        assert_eq!(out.status, AlgorithmStatusV1::Incomplete);
+        assert_eq!((out.open_protection_lots, out.exit_committed_lots), (10, 0));
+        state.on_report(&rejected).unwrap();
+        assert_eq!(out, state.output());
+        assert!(decide(&mut state, 3, 100).commands.is_empty());
+    }
+}
+
+#[test]
+fn minimum_refusal_does_not_block_next_target_or_stop() {
+    let mut state = state(bracket_expiring_at(None));
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    let tp = decide(&mut state, 2, 100);
+    assert_eq!(placed(&tp, 0).demand, OrderDemandV1::Lots(4));
+    let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, [0, 0, 0, 4], 3);
+    rejected.accepted_count = 0;
+    rejected.reason = Some("QUANTITY_MINIMUM");
+    state.on_report(&rejected).unwrap();
+    assert!(decide(&mut state, 3, 100).commands.is_empty());
+    state.on_observation(TriggerSourceV1::Last, 120, 4).unwrap();
+    let next = decide(&mut state, 4, 100);
+    assert_eq!(next.commands.len(), 1);
+    assert_eq!(placed(&next, 0).demand, OrderDemandV1::Lots(6));
+    assert_eq!(
+        placed(&next, 0).style,
+        OrderStyleV1::Limit { price_ticks: 119 }
+    );
+}

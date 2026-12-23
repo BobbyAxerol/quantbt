@@ -94,3 +94,20 @@ cancellation nor the creation of a child consumes market liquidity.
 Replay historical inputs from before the stop when comparing revisions.
 An older run could leave the released inventory without a new stop
 until another decision event. Historical ledger entries remain as recorded.
+
+### Minimum-size rejections in active protection
+
+After a terminal QUANTITY_MINIMUM or NOTIONAL_MINIMUM rejection, the
+actor suppresses a repeat of the same leg, lot count and order style
+(including limit ticks). It checks the last child of that role using
+received reports. A different size or quantized limit can be submitted.
+A fresh quote alone does not reset this policy. A rejected profit target
+does not consume the free lots earmarked for other exits. The OCO winner
+and cancellation rules still apply.
+
+If a triggered stop cannot place the residual and every child has
+terminated, the task reports Incomplete with MINIMUM_CHILD_REMAINDER.
+Read the open lots and working quantity separately. The position remains
+on the account until an actual exit. An entry or sibling still working
+can change the free quantity. Expiry and transient funding or balance
+failures keep their existing retry policies.

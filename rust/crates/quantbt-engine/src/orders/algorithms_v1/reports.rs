@@ -167,6 +167,21 @@ impl AlgorithmStateV1 {
         }
         let (_, entry_lots, _) = self.entry_totals()?;
         let (exit_lots, exit_commitment) = self.exit_totals()?;
+        // A modeled stop may never receive another price or decision wake.
+        // Report the stranded position on the terminal admission receipt.
+        if place_rejection
+            && self.children[index].role == AlgorithmChildRoleV1::Stop
+            && matches!(report.reason, Some("QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM"))
+            && self.children.iter().all(|child| child.terminal)
+            && entry_lots > exit_lots
+            && self.children[index].place.demand == OrderDemandV1::Lots(entry_lots - exit_lots)
+        {
+            self.stop(
+                "MINIMUM_CHILD_REMAINDER",
+                AlgorithmCancelCauseV1::ProtectionCorrection,
+                at,
+            );
+        }
         if protective(&self.spec.policy)
             && i128::from(exit_lots) + i128::from(exit_commitment) > i128::from(entry_lots)
         {

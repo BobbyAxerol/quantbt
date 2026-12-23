@@ -373,6 +373,31 @@ impl AlgorithmStateV1 {
         })
     }
 
+    // Reject receipts are wakes too. Re-emitting the same undersized leg
+    // on its own receipt drains the action budget before the stop can fire.
+    // A new quantity or a re-quantized limit is a distinct proposal.
+    fn minimum_refused(&self, role: AlgorithmChildRoleV1, lots: i64, style: OrderStyleV1) -> bool {
+        self.children
+            .iter()
+            .rev()
+            .find(|child| child.role == role)
+            .is_some_and(|child| {
+                child.terminal
+                    && child.place.demand == OrderDemandV1::Lots(lots)
+                    && child.place.style == style
+                    && child
+                        .last_report_key
+                        .and_then(|(_, id)| self.reports.get(&id))
+                        .is_some_and(|row| {
+                            row.kind == OrderReportKindV1::Rejected
+                                && matches!(
+                                    row.reason,
+                                    Some("QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM")
+                                )
+                        })
+            })
+    }
+
     pub(super) fn emit_protection(
         &mut self,
         at: i64,
@@ -423,6 +448,17 @@ impl AlgorithmStateV1 {
                 },
                 None => OrderStyleV1::Market,
             };
+            if self.minimum_refused(AlgorithmChildRoleV1::Stop, free, style) {
+                // Do not cancel siblings or an entry that can still increase the lot count.
+                if self.children.iter().all(|child| child.terminal) {
+                    self.stop(
+                        "MINIMUM_CHILD_REMAINDER",
+                        AlgorithmCancelCauseV1::ProtectionCorrection,
+                        at,
+                    );
+                }
+                return Ok(());
+            }
             self.place_child(
                 AlgorithmChildRoleV1::Stop,
                 OrderDemandV1::Lots(free),
@@ -459,19 +495,15 @@ impl AlgorithmStateV1 {
                 })?;
             let size = (allocation - used).max(0).min(free);
             if size > 0 {
-                let placed = self.place_child(
-                    AlgorithmChildRoleV1::TakeProfit { target },
-                    OrderDemandV1::Lots(size),
-                    OrderStyleV1::Limit {
-                        price_ticks: quantize(
-                            spec.limit_ticks,
-                            -self.spec.template.side,
-                            multiple,
-                        )?,
-                    },
-                    at,
-                    commands,
-                )?;
+                let role = AlgorithmChildRoleV1::TakeProfit { target };
+                let style = OrderStyleV1::Limit {
+                    price_ticks: quantize(spec.limit_ticks, -self.spec.template.side, multiple)?,
+                };
+                if self.minimum_refused(role, size, style) {
+                    continue;
+                }
+                let placed =
+                    self.place_child(role, OrderDemandV1::Lots(size), style, at, commands)?;
                 if !placed {
                     break;
                 }
