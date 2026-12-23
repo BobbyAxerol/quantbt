@@ -1,0 +1,42 @@
+{
+  "attempt": "CL491-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL491-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cf2fa933743c8822cabf87b5f8b808efd419883f971039328ff74751f2c018d5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_fee_enters_the_debt": 3,
+    "test_long_debt": 7,
+    "test_nothing_new_once_flat_and_in_debt": 4,
+    "test_restore": 4,
+    "test_short_debt": 4
+  },
+  "trace_kinds": {
+    "long": 7,
+    "short": 4,
+    "fee": 3,
+    "flat": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "c2709f030154b473a2645c292410e402eadf554e91c2ba2ad0dd86d5eebb94f0",
+    "plan_copy.md": "300e2c3063dff352051b34b83945e16c689f611cabc8c82aef8c5e32e1f0c8f0",
+    "direct.xml": "9102d457f3b6feee05d3765fae610e7f0a667e8e7c479fb5e9edff3684e3717a",
+    "rebuilt.xml": "af98c5a36ecb42258469062b94c7686e1a836c7de12e9512553ca8452d7e2aca",
+    "direct.trace.jsonl": "e664e54f006c1df2ad795df73571b67b484412a4c2d4f754277689b42f37a2d8",
+    "rebuilt.trace.jsonl": "e664e54f006c1df2ad795df73571b67b484412a4c2d4f754277689b42f37a2d8",
+    "report.md": "264d3fc07fd12462c5eacce4048dff3eb1da1ade3d2b0370aa8091f3dd75531c",
+    "cleanup.json": "dee3524ba3a522c54db486d51f7515b82bffdde7dbb9724f0e46d2f473a72f8c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Thứ tự thanh lý trì hoãn, vẫn nợ sau khi đóng hết.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 22
+}
