@@ -1,0 +1,44 @@
+{
+  "attempt": "CL795-02",
+  "profile": "Synthetic offline. test_between_the_partials, test_forced_partials_across_a_bound",
+  "receipt": ".maturin/claude-review-01/receipts/CL795-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6bd7ca78e8b701e4ac5f2644167c0d44e657efa2601a3cfbb4c27c9458e19434",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 86,
+  "trace_rows_per_role": 86,
+  "distinct_trace_request_hashes": 86,
+  "test_groups": {
+    "test_between_the_partials": 4,
+    "test_forced_partials_across_a_bound": 34,
+    "test_formula_at_each_bound": 24,
+    "test_mark_alone_moves_the_tier": 4,
+    "test_ordinary_increase_by_one_lot": 16,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "formula": 24,
+    "end": 34,
+    "mid": 4,
+    "mark": 4,
+    "order": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "82d420d24bb8e24507b51f2fa1fdd44b20131d657e8195f41b212304d6b539ee",
+    "plan_copy.md": "7e061ae982c0bc741de3d931aa8f430209e9e33325c8ff8a83d6d8ff01bbe3ed",
+    "direct.xml": "f62f6b5229de5d8c46fc0ccc5b5adef0f5983dfbffc6172c03814ac4f965b047",
+    "rebuilt.xml": "53f41c5cbfd6cb91077e9d9aa50dcfa9b31a10bc14f5338f76b39d60b1adbbe7",
+    "direct.trace.jsonl": "9cb7856f666274da79ff3210314c564c86459d5059d1d4cbf934445273f3a8bf",
+    "rebuilt.trace.jsonl": "9cb7856f666274da79ff3210314c564c86459d5059d1d4cbf934445273f3a8bf",
+    "report.md": "51677a1df8e47d2707ea055aa24a7b51e7e5de329dcabd6fb8c4f7c454a933da",
+    "cleanup.json": "60c7818f652dcba47f86e5d9affd3ffb27eb6987c69043e084c5cc23e06f2341"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 86,
+  "assignment": "Nhiều tier cùng danh nghĩa đúng ngưỡng bậc. Đổi một lot trước và sau partial, ghi công thức áp cho từng bậc.",
+  "pass_count_by_junit_per_role": 86,
+  "parent": "F18"
+}
