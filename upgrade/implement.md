@@ -97854,3 +97854,14 @@ quay lui, không ngắt job. Check F14 giữ nguyên PID, admission sau tổng
 1.224 giây chờ. Dự toán cho hồ sơ S5 là 8 MiB, chừa 5 GiB, 100.000 inode.
 Không còn thư mục test tạm. Lưu số liệu dung lượng, inode, hash, log
 và mẫu chuyển tiếp riêng. Không thay cấu hình package, CI hoặc remote.
+
+### 2026-12-23 · F14 · Đạt cục bộ trong phạm vi kiểm
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl-f14-installed).
+Source 0cf36d2. 1.285/1.285 và CL574–581 thêm 296/296 mỗi vai, cùng
+ELF. Rust đạt 1.956 ca và 12 control. Thu hồi riêng scratch chính
++1.017.843.712 byte, giữ 2.429 tệp có hash. Chỉ check dựng native,
+launcher main còn chờ và sẽ thoát theo khóa khi được cấp. Không dừng
+job. Không chuyển pin Claude, không mở CI hay phát hành.
+CL564–603 đang chạy, 15 ID đầu đã có commit riêng. F13, F15, F16,
+F17 và F18 giữ gate riêng. F18 còn 28/73 ca đỏ trên cả hai vai.

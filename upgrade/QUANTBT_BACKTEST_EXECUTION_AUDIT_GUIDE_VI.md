@@ -12832,3 +12832,34 @@ check cho build chỉ áp dụng với lượt F14 đã duyệt.
 trên host có đúng SHA. 25 kiểm trước và 8 kiểm mới đạt. Bản phục hồi
 S4, hướng dẫn khóa và số liệu chuyển tiếp lưu ở upgrade/local/primus-build-s5.
 Chỉ thay attach.py. Số đo sáu start tick giữ nguyên qua 11 mẫu.
+
+<a id="cl-f14-installed"></a>
+### F14 · FIXED_LOCAL trên 0cf36d2
+
+[Biên nhận từng vai trò, SHA và cleanup](ag_cases/verification-f14-arrival.json).
+Q121/OMA kiểm trên cặp core có cùng hash b0da76d4, native dev mới
+7f25113e và bản đối chứng 078bb6e2, cùng roster 1.285 ca. Bản cũ
+1.215 đạt, 70 lỗi. Bản mới 1.285 đạt. Cùng tên ca, 265 test ID và hash
+request trên mỗi pin. Cả hai vai trò cho trace giống nhau trên từng pin.
+Rust workspace đạt 1.956, 12 ca cần control đã chạy riêng và đạt.
+Không cộng thêm 223 ca focus vì chúng đã có trong workspace.
+
+- CL574–581 kiểm thêm 296 ca mỗi vai, 48 lỗi trên pin cũ, 0 lỗi
+  trên pin mới. Bao gồm GTD hết hạn hoặc cancel ±1 ns, hai maker khác
+  nhóm sau print, retry, GTC còn dư sau hai mức giá, cancel rồi đặt lại,
+  sửa giá hai lần, callback và sáu thứ tự FOK cùng ns. Xác nhận cả phần
+  tiền giữ và quyền được khớp. Ghi nhận không có oracle tách khỏi ca có
+  kết quả bắt buộc. Phạm vi synthetic depth, không suy ra parity sàn.
+- F18 vẫn mở. CL564–566 kiểm thêm 73 ca mỗi vai, 28 ca đỏ trên cả hai
+  pin và trace giống nhau. Hai ví cùng pool, vị thế giảm do recorded fill
+  sau khi đặt đúng cỡ, hoặc hai TP treo ở hai mã đều có thể chặn quyền
+  của khóa khác. Q121/OMA cần kiểm completion theo account, instrument và
+  side, giữ guard cùng khóa, spot và giới hạn packet. Với capped bằng 0
+  phải kiểm lệnh khác có thể làm vị thế mở lại, tránh gán nhầm mask.
+  CL584 còn câu hỏi về actor Running khi stop bị bác mà không còn
+  lệnh bảo vệ. Không tính các ô chưa có hợp đồng là PASS nghiệp vụ.
+
+Đã giữ lại lỗi trích đoạn fixture Rust và dấu nháy launcher CL574,
+cả hai xảy ra trước khi có phép đo. Chạy lại với fixture đã sửa. Không
+ghi đè bản cài cũ. Phục hồi bằng core cũ và ELF 078bb6e2 trong môi
+trường riêng chỉ để đối chứng. Tiếp tục CL564–603 theo từng phiếu.
