@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1082-01",
+  "profile": "Synthetic offline. test_order_of_the_list_does_not_matter, test_rank",
+  "receipt": ".maturin/claude-review-01/receipts/CL1082-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b97987304f760ceaf32e618604f4ab5220f79b60db7610d8e9bf6f4ef53fe0b3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 27,
+  "trace_rows_per_role": 27,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_order_of_the_list_does_not_matter": 3,
+    "test_rank": 16,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "rank": 12,
+    "control": 4,
+    "listing": 3,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5ee3935646247ad7beb6326a2087ae45bde99e47b5f63b4d24d28cb93180c230",
+    "plan_copy.md": "53018d98e9d4708d8b7f5fe7d723cd7207ae034ddcadcd770bff63be785a5e54",
+    "direct.xml": "864cb2fc33c2179078593c8d9a873aac2389c276bf09df836fea7212e0be6acf",
+    "rebuilt.xml": "7518d3f13e38f5983326671033811f5822ddb6a7709c01d3760cfdef763b8950",
+    "direct.trace.jsonl": "e42320590d6701c945ad79e3e992651aaa82686fb038e22765a812ac101aa9c8",
+    "rebuilt.trace.jsonl": "e42320590d6701c945ad79e3e992651aaa82686fb038e22765a812ac101aa9c8",
+    "report.md": "5bdae0b3c0ff8b95b5aa18471dc8011a3948c0478c3c10063917c593cae48e6e",
+    "cleanup.json": "1ddbd748a9ffd6ab3bf7b656a1c8618a938d7b7d3151e5ac82533a58d4c95196"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Đối soát rủi ro sau pool cạn. Kiểm ứng viên ADL PnL bằng nhau khác equity.",
+  "pass_count_by_junit_per_role": 27,
+  "parent": "F18"
+}
