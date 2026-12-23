@@ -1,0 +1,90 @@
+{
+  "attempt": "CL671-01",
+  "profile": "Synthetic offline. test_one_tick_beyond_the_limit, test_restore_between_the_two_orders",
+  "receipt": ".maturin/claude-review-01/receipts/CL671-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "117fbe8396c19d146daf8eab928c6581b9c307a7a8e14c2ba105d23f7c5520e8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_one_tick_beyond_the_limit": 24,
+    "test_restore_between_the_two_orders": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "a25b72fc28abf8c426613ad1e5385c87c59a85c6ea8122fbb1cfbbabe1f5fb37",
+    "plan_copy.md": "6638e42c484db25a4c20525ae78a292d1b68d429287237ea2734a22a69630319",
+    "direct.xml": "57a0140d3254c38566e4681d8761b73a5b53470f531a8b28da9b272966a29fd0",
+    "rebuilt.xml": "51787afa2d118b807491c01355f218457aa61af055bf2572f7f858af14b3c6e6",
+    "direct.trace.jsonl": "ef7fe612e8d1b18143e4d6b987b6e16269e35bda75f033e3d28fac684cee1ea5",
+    "rebuilt.trace.jsonl": "ef7fe612e8d1b18143e4d6b987b6e16269e35bda75f033e3d28fac684cee1ea5",
+    "report.md": "f8b2fc9bfb915e91a3c7a02babb3924b861d42202295ba3896261d10a3efdc30",
+    "cleanup.json": "c9a474faff8cec4147c3aa57556b19860904f18529b67f3419f811191fe54d67"
+  },
+  "failed_ids": [
+    "test_one_tick_beyond_the_limit[sell-coarse-price-fok-over]",
+    "test_one_tick_beyond_the_limit[sell-coarse-price-fok-wide-over]",
+    "test_one_tick_beyond_the_limit[sell-coarse-price-ioc-over]",
+    "test_one_tick_beyond_the_limit[sell-coarse-size-fok-over]",
+    "test_one_tick_beyond_the_limit[sell-coarse-size-fok-wide-over]",
+    "test_one_tick_beyond_the_limit[sell-coarse-size-ioc-over]",
+    "test_restore_between_the_two_orders[sell-fok-over]",
+    "test_restore_between_the_two_orders[sell-ioc-over]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "FOK quét hai mức, tổng đủ nhưng mức cuối vượt limit một tick. So IOC và depth còn lại.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_one_tick_beyond_the_limit[sell-coarse-price-fok-over]",
+    "request_hash": "f53717490ca75656a98ce1717b112439cd906d0f02261b711e6a7ed1b168e32d",
+    "observed": {
+      "base_hold": "0",
+      "base_units": "47",
+      "fills": {
+        "10": [],
+        "11": [
+          [
+            "100",
+            "2"
+          ],
+          [
+            "99",
+            "1"
+          ]
+        ]
+      },
+      "minimum_refused10": false,
+      "quote_cents": 2029870,
+      "quote_hold": 0
+    },
+    "expected": {
+      "base_hold": "0",
+      "base_units": "47",
+      "fills": {
+        "10": [],
+        "11": [
+          [
+            "100",
+            "2"
+          ],
+          [
+            "99",
+            "1"
+          ]
+        ]
+      },
+      "minimum_refused10": true,
+      "quote_cents": 2029870,
+      "quote_hold": 0
+    }
+  }
+}
