@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1104-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1104-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "98cb43275a8fafda83695ca5cd8d89e417c79dd1413fe5275494818480f68383",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_each_clock": 16,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "1d8b5445b0e66262a499499aacd53a620de54b3873dec6d461aa0c3afbd9171e",
+    "plan_copy.md": "6881408dba4b1b2555a6dd2a59b998e77c5ad1074eeb7b2081fe1684734c8d49",
+    "direct.xml": "cb32cebf47e406a65d6d483a32543bfba07cc3303753e868d58eaaba09e476cb",
+    "rebuilt.xml": "290b783a1f2d460f4ab3bbd5db81411dd74e7e552704ffa7598461b023deacf7",
+    "direct.trace.jsonl": "9c6a632cdf4b803bb485cacf5b633ce7dca4144064dd37562f6e5051afae6cd1",
+    "rebuilt.trace.jsonl": "9c6a632cdf4b803bb485cacf5b633ce7dca4144064dd37562f6e5051afae6cd1",
+    "report.md": "eb1d164f7a992ba7521ff1618d0ac040aff2f27e1827a73af888b781f3c80b21",
+    "cleanup.json": "49b95df098a10e5dbad6ceff26f845c44a7615a8f78199ee60589040193482f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Kiểm reserve sau chuỗi IOC và GTC. Kiểm quote chéo nhiều tầng có phí khác nhau.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16"
+}
