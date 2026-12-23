@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1367-01",
+  "profile": "Synthetic offline. test_control_first_check, test_fee_beside_the_released_margin",
+  "receipt": ".maturin/claude-review-01/receipts/CL1367-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b896f964b1941e187e2a2f6f3f4ca506ae0977fcc5cc621c1d9a5d6048d1f8dc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_first_check": 4,
+    "test_fee_beside_the_released_margin": 4,
+    "test_fee_equal_to_the_released_margin": 2,
+    "test_mid_state": 4,
+    "test_one_cent_after_the_fee": 8,
+    "test_one_lot_for_a_fee_of_100": 4,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "after-fee": 8,
+    "last-part": 8,
+    "not-approved": 2,
+    "control": 4,
+    "mid": 4,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "b3097d023cf73485133adf27d71b55164b2faba695bc2b06eaf890e3303cf647",
+    "plan_copy.md": "86916d81b3b39b8a7add262eea4bb33bdf272e1808b75943a892b8953b4d1b05",
+    "direct.xml": "6e6fb544353103c5353ad2dc10432971b5f06164c674dab2190779b99b1f2060",
+    "rebuilt.xml": "69635960940f0d6c9d28fc679a042530a34437b801a73d428c6bd503ba97e6aa",
+    "direct.trace.jsonl": "dda2a233a774e6b42bdb84b87bf3284bd0bc0679f8bd40ba1c684c14194e06c0",
+    "rebuilt.trace.jsonl": "dda2a233a774e6b42bdb84b87bf3284bd0bc0679f8bd40ba1c684c14194e06c0",
+    "report.md": "3933e3dd432069733acca2f9550ed9c83da8ab7b404941825c0776c6f546e580",
+    "cleanup.json": "891e317625c4e59b0f577de5b929e7ff93bd28d50b77c1533ececacf0e47e286"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Dư nợ ít hơn một đơn vị thanh toán. Kiểm thanh lý một phần sinh thêm shortfall sau phần phí cuối.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F18"
+}
