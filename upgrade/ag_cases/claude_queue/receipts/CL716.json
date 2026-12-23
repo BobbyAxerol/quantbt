@@ -1,0 +1,75 @@
+{
+  "attempt": "CL716-01",
+  "profile": "Synthetic offline. test_one_run_before_posting, test_repeated_neutral_segment",
+  "receipt": ".maturin/claude-review-01/receipts/CL716-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "087658c683d647dc8e2df764de7db6d850b48bff19400adbf1abde52d3aadf15",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_one_run_before_posting": 6,
+    "test_repeated_neutral_segment": 12,
+    "test_same_result_object_twice": 4
+  },
+  "trace_kinds": {
+    "guard": 16,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "63bc3999f2fd027f2c5ca23caa174ce86522ef16ec6c672855d5414da984b0b4",
+    "plan_copy.md": "a50fe3f1688b7d1fc11e7c33d1188a2ab01c8b8ea3db4ecd65394c91c2982bf3",
+    "direct.xml": "8cc9e8ab9c8ed60c5a33f6ac54d1d5bc8c076ff60fc04e4f5f7da7ac786b53b8",
+    "rebuilt.xml": "bed11b4ae73763c8f6dea226cef30091b6877c5804c003b56e6ea2252501f8c6",
+    "direct.trace.jsonl": "2cf474342288036c992d48fbad0d4c8015eb57d4ec01195fea5d033f4283a07d",
+    "rebuilt.trace.jsonl": "2cf474342288036c992d48fbad0d4c8015eb57d4ec01195fea5d033f4283a07d",
+    "report.md": "e7fa5477f2789923b34a25599bfd46f5a12e4370863a502efc1670f8e9de78fa",
+    "cleanup.json": "220ee1e4f0a4b0b75ec49f61f2bb79b4f5e33fb0dd33c4d5fe3f655cf6e795bf"
+  },
+  "failed_ids": [
+    "test_repeated_neutral_segment[new-operation-old-source--1-v1]",
+    "test_repeated_neutral_segment[new-operation-old-source-1-v1]"
+  ],
+  "reported_distinct_hashes": 22,
+  "assignment": "Lặp một đoạn trung tính với source gốc hoặc ID mới. Tách duplicate đã biết với hai vòng thật được quyền tồn tại.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_repeated_neutral_segment[new-operation-old-source-1-v1]",
+    "request_hash": "1411a471198604bbefb3b1eecaa7bec9a9ea631208d8e7f797207056e009eb7e",
+    "observed": {
+      "counts": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fee_cents": 0.0,
+      "held": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          10,
+          13
+        ]
+      ],
+      "net_cents": 200.0,
+      "segments": 4,
+      "status": "available",
+      "win_rate": 0.333333333
+    },
+    "expected": {
+      "status": "refused",
+      "why": "identity"
+    }
+  }
+}
