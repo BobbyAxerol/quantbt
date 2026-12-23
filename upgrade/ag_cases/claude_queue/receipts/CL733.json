@@ -1,0 +1,35 @@
+{
+  "attempt": "CL733-01",
+  "profile": "Synthetic offline. test_resolution",
+  "receipt": ".maturin/claude-review-01/receipts/CL733-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c0102e23fb4ce55ed556e6388d37453d187f70a2b64fc925ae535da61cacd27b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_resolution": 96
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 72
+  },
+  "sha256": {
+    "test_copy.py": "665542160e2198882df020f22ef924b1569bef1adcd5cfa0dc5c42e1f59f78aa",
+    "plan_copy.md": "06c298bf44c1397e44a697113196a23058fb9fecaa1ec078245665f743664e31",
+    "direct.xml": "bd903416df6b28dd12d73d4c3df5379e08b17c8067058141ce625017e67c0173",
+    "rebuilt.xml": "4b995c276189bd0c91f5e7cc69459dc29c33059c418770128b0b369462b846fb",
+    "direct.trace.jsonl": "a7f2ef9c302eab9fa0976b6ca2beaf088f210ec3865869d4987ca084e0c295bc",
+    "rebuilt.trace.jsonl": "a7f2ef9c302eab9fa0976b6ca2beaf088f210ec3865869d4987ca084e0c295bc",
+    "report.md": "ac7c1719fea134f06e43160c1afc9a03aa6d29ba0d7baec936594cfb0123cb78",
+    "cleanup.json": "be55ec32ab8756188f6bc6fa3324100899950b91b65ee993c15440153a78d0ac"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Đổi độ phân giải đường đơn điệu thành nhiều tick, giữ mọi ngưỡng có cùng lần vượt. So fill và PnL khi không thêm quyền dùng volume.",
+  "pass_count_by_junit_per_role": 96,
+  "parent": "F17"
+}
