@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1329-01",
+  "profile": "Synthetic offline. test_control_the_reduction_is_filled_in_full, test_lots_come_in_while_a_reduction_is_clipped",
+  "receipt": ".maturin/claude-review-01/receipts/CL1329-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "43b39fa224fa73d7bc33f357f8063b57272e5d3f5102d0ae2e8c2d530491e562",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_control_the_reduction_is_filled_in_full": 4,
+    "test_lots_come_in_while_a_reduction_is_clipped": 8,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 4,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "27db65d33667d230bdbfa0d1c8150beb4750d194d1f524711cb4f7c1a7b61387",
+    "plan_copy.md": "90c89c1591c9b496cfd7dfc88c707b3fd8b6682c65b8e00ef17475ecc46989c8",
+    "direct.xml": "461980cf534bac4db9f9cc7371368334ff6cd477ff15339909e3333b337ff901",
+    "rebuilt.xml": "a47f1220172febebf8c769037d31165126161c77e6391d38eeb9d4f62ff9014d",
+    "direct.trace.jsonl": "342f4c9b432eb67d3b7a6844f6eaebe5b4c5b326f3f57877bdab2c2758472d5f",
+    "rebuilt.trace.jsonl": "342f4c9b432eb67d3b7a6844f6eaebe5b4c5b326f3f57877bdab2c2758472d5f",
+    "report.md": "ea36693bfc9af1c34f0fb70f58389624f72246e5d2602b93fd66488cc24583e0",
+    "cleanup.json": "3014758d2f8ccb6cbb85e57909ea77c12c8b65ae20d0949498982068d41a52ea"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Resource trước và sau bù trừ. Kiểm nhận lot qua transfer khi đang có lệnh reduce bị clip.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
