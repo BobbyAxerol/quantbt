@@ -1,0 +1,39 @@
+{
+  "attempt": "CL568-01",
+  "profile": "Synthetic offline. test_mid, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL568-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2a8f436a39e244afb04dca4d6f910a180a7a3a4989d946c59262d79d600eef1b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 23,
+  "trace_rows_per_role": 23,
+  "distinct_trace_request_hashes": 23,
+  "test_groups": {
+    "test_mid": 6,
+    "test_restore": 2,
+    "test_sequence": 15
+  },
+  "trace_kinds": {
+    "end": 13,
+    "not-approved": 3,
+    "mid": 5,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "0754e47d6c16aee10b209ad444db9b051199e1c4606b8f01ca356f9e0e9b0a61",
+    "plan_copy.md": "c348f5a03ee6661a5d4c54e22c7056f4a5c24fac3bb3f20b37c8734d5049c935",
+    "direct.xml": "938b88e2e1469f8481b82aa25f5057c2b0bd3e46330339c50b84ff23d270c621",
+    "rebuilt.xml": "0acbd73c932df75b2b46d84130ee3bf09b0d08f4fa7cb773d5a54f40acfeca7d",
+    "direct.trace.jsonl": "8134cc0e794e43f2e15b8da4a1a07bca422a1cd9aabc2c2728ad332086e780ef",
+    "rebuilt.trace.jsonl": "8134cc0e794e43f2e15b8da4a1a07bca422a1cd9aabc2c2728ad332086e780ef",
+    "report.md": "cc72d2dbdd549c1b2b04f7ba46ab6b7a64e293fc71aa508f1636a20a86062e68",
+    "cleanup.json": "2cb10de319ed28938442e04a465e8fc011c6746c501c6445eb1825a575d50216"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 23,
+  "assignment": "Một lệnh tăng ở cùng side với reduce quá cỡ. Khớp tăng trước rồi giảm và đảo thứ tự. Không cho phép suy độc lập khi số lot thực có thể đổi.",
+  "pass_count_by_junit_per_role": 23,
+  "parent": "F18"
+}
