@@ -1,0 +1,36 @@
+{
+  "attempt": "CL846-01",
+  "profile": "Synthetic offline. test_child_of_the_second_step, test_first_step_alone",
+  "receipt": ".maturin/claude-review-01/receipts/CL846-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "43f213955adab0c6e7b3700b2b4c6ac3096d9bb23b8232e5f594166c8a2dd11a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_child_of_the_second_step": 32,
+    "test_first_step_alone": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 48
+  },
+  "sha256": {
+    "test_copy.py": "5a2a336dbd382217088db47cc0f8d62729b3826dc051ebbe039400e6c10898bc",
+    "plan_copy.md": "67dceaa36474d5e0db8a90645d46d00d50b986f191b116e1c7401f949fb3af90",
+    "direct.xml": "296d9a1c3ed6963cdcc67beefe9484064e03f83dc13d805a26a3dfbd402ad73f",
+    "rebuilt.xml": "7c0e080d8a395c319972b4bbea391a2e25a5532e2fa4ea4a38836912e9b77e30",
+    "direct.trace.jsonl": "ca0b9be1d2736eb781bf1e3fe6489c6fbd88d7c911e868b829f3ad1646a0a6d0",
+    "rebuilt.trace.jsonl": "ca0b9be1d2736eb781bf1e3fe6489c6fbd88d7c911e868b829f3ad1646a0a6d0",
+    "report.md": "1f1c445b6f53999bdfa6bfc5ab180cbc96059077d9032300b062f6fd26343cdd",
+    "cleanup.json": "33c34e99a4bd392edd9f59fa084106af8abe6b542fcf63d29dc6126b37b4c34b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Hai BUY LIMIT bậc thang, chỉ lệnh sau sinh stop chạm tại Close",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}
