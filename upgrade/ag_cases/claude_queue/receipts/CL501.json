@@ -1,0 +1,40 @@
+{
+  "attempt": "CL501-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL501-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "27d2549bad483804e701949330abc15604edb0277209b6652f9e7f425a7e4810",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_amend_counts_the_largest_total": 6,
+    "test_control_the_plain_engine_has_no_owner_limit": 10,
+    "test_own_entry_fills_give_rights_only_under_received_fills": 16,
+    "test_requested_totals_against_the_share": 16
+  },
+  "trace_kinds": {
+    "shape": 16,
+    "control": 10,
+    "amend": 6,
+    "received": 16
+  },
+  "sha256": {
+    "test_copy.py": "a2607e3bb0710ab7668c2edebece8733c42a63593a5fa86e63db8c701a7c569f",
+    "plan_copy.md": "fadad8640aefa24daa7b08aedef2b9911aa4a0f043b0ca1f1d9fa3778ec1fae4",
+    "direct.xml": "a7ea4401593271b329899fe2161473108aa5090cc1529f2db197f79857a01fa3",
+    "rebuilt.xml": "ddfcc11327fbab03a8af3c449cd83620156918108092088203147114bef53021",
+    "direct.trace.jsonl": "dc3b1ac647a346f45f2a2d465c62710dd8a5df26d714ea2b4fd555c303b88c50",
+    "rebuilt.trace.jsonl": "dc3b1ac647a346f45f2a2d465c62710dd8a5df26d714ea2b4fd555c303b88c50",
+    "report.md": "efabc3316c0f30e92af8f2b02645730a504de35d653fe6fe42c560a62720464f",
+    "cleanup.json": "36cd2bb667572fc8464af1f8b67ec210c1c91c6fac1373bbc0af567d52d6ae97"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Chia inventory giữa alpha cùng mã, hai owner gửi reduce vượt quyền.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}
