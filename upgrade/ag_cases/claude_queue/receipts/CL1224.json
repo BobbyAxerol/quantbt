@@ -1,0 +1,43 @@
+{
+  "attempt": "CL1224-01",
+  "profile": "Synthetic offline. test_between_the_two, test_control_far_from_zero",
+  "receipt": ".maturin/claude-review-01/receipts/CL1224-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "46b68a69173cb99f2651959881c23f4efcb8ccd5a14c311dd82f3c46d452d8fe",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_between_the_two": 4,
+    "test_control_far_from_zero": 8,
+    "test_one_clock": 4,
+    "test_order_of_arrival": 24,
+    "test_reduction_that_costs_the_last_nav": 6,
+    "test_restore": 12
+  },
+  "trace_kinds": {
+    "arrival": 24,
+    "control": 8,
+    "mid": 4,
+    "restore": 12,
+    "not-approved": 10
+  },
+  "sha256": {
+    "test_copy.py": "b246c466d9cf0949ce9ad8fe4aa6fa5cea5b5d0a1d6757b110bf17895c64c1c5",
+    "plan_copy.md": "fc6c21d582f3a9188a600e25718a2097e826659c91751f1a5a1ae4677c049c42",
+    "direct.xml": "73d50a9484babbdf3054e93462f7c4e1bc58ec55713ae71ef1915ef5ba3e6fbd",
+    "rebuilt.xml": "04f68feb0f6c552c955d38c63f37e93db716f7c7fb4117df5c663672c9d6aae6",
+    "direct.trace.jsonl": "eb33c05e4a4ad58c337d0a130182e0dad6528cc8559235b242b8a0a9357e3200",
+    "rebuilt.trace.jsonl": "eb33c05e4a4ad58c337d0a130182e0dad6528cc8559235b242b8a0a9357e3200",
+    "report.md": "773190929a661ed7caf0a7b8f2ea9cf69805910209bae9f4f3090b50fcfccbfd",
+    "cleanup.json": "43f4ec6d48da6ac9aa8c7fefaa0e86037a2382d10169de68a74d35abd2f3a7e7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 58,
+  "assignment": "CL794/904, NAV quanh zero. Kiểm đồng thời giảm hai mã lỗ và lãi, chỉ đảo thứ tự arrival.",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F18"
+}
