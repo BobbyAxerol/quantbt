@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1085-02",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_default_route_with_enough_in_front",
+  "receipt": ".maturin/claude-review-01/receipts/CL1085-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b0b9c024360c0d0fe301af151473bba0f0ebdd65063c32a3866c8c583438e0ad",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_each_clock": 34,
+    "test_recorded_default_route_with_enough_in_front": 4,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "new": 30,
+    "control": 4,
+    "restore": 10,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "5508f449591f5772d995bc4b321edc8e7b413534145d775070b64dcc3a2392d9",
+    "plan_copy.md": "e6b3467f92ea1a8caf2808a3fc8eeb3c3e67f264b1a7da9fcb5cf59b1cd2df0c",
+    "direct.xml": "699d4c1bbf0015f60f2cfc90e280947470036f02ec342e2d93a21c5b504999ee",
+    "rebuilt.xml": "2ed5e21c293dc83d8de89bc27b865c816a436e722fed944628e543626a67ffa1",
+    "direct.trace.jsonl": "bdb91b0effc6d6bd3be5d897291d575574009fdb134bdf4b20a96615ac37ee49",
+    "rebuilt.trace.jsonl": "bdb91b0effc6d6bd3be5d897291d575574009fdb134bdf4b20a96615ac37ee49",
+    "report.md": "b0848fdf1789ce24bae556170b66f96acfe51d77c32b641aaad8d30f8ea8f6dc",
+    "cleanup.json": "8442f285fb8268c89431733c409886a4d9b62fa51854c0954365a498d5f486c4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "FOK sau biến động queue. Kiểm lệnh cùng chủ nằm ở tầng thứ hai.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F16"
+}
