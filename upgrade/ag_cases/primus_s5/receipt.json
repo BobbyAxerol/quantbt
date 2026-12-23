@@ -1,0 +1,35 @@
+{
+  "status": "PASS_SCOPED",
+  "before": {
+    "primus-build": "6bfe475081f59c61f0a6835955e2aad6797a1dc3b1f2ccdda5ead5b1f623905c",
+    "attach.py": "3390032e8e742be65c30196f47c3b674f069a7d39ab3d559bd34749c0178d57e",
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "f0e5f78acef9d037831f76b5db33c225fec3a37c55c55ea0d9ab766b7237d0c0",
+    "primus-quick.slice": "c1317d392b25e33e16b501dfd590d4a0605a1c692c5f94c0cb19ae9a46d2b0ea"
+  },
+  "after": {
+    "primus-build": "6bfe475081f59c61f0a6835955e2aad6797a1dc3b1f2ccdda5ead5b1f623905c",
+    "attach.py": "01deb4c82b7f9fba8ce05658e68654c47250157ac58a59a20f3e514e3cacd3d2",
+    "primus-build.slice": "02a8b5cef5b345ba0315abf338c3eec7f156e62bb1c76cf7c33a67e1a2c61dc5",
+    "primus-check.slice": "6302eba1e303f578aaf056518dff2a7a28c5ae5268319788edfce8f9aed52ca7",
+    "primus-probe.slice": "f0e5f78acef9d037831f76b5db33c225fec3a37c55c55ea0d9ab766b7237d0c0",
+    "primus-quick.slice": "c1317d392b25e33e16b501dfd590d4a0605a1c692c5f94c0cb19ae9a46d2b0ea"
+  },
+  "tests": 33,
+  "unchanged_start_ticks": 6,
+  "snapshots": 11,
+  "check_pid": "1878911",
+  "first_observed_check_s": 7.507,
+  "check_wait_s": 1224,
+  "prior_main_pid": 1595140,
+  "retained": {
+    "at-deploy.json": "7c74272cb990e6a9c13ab8352736b315ea741e0ef5b762a526499c2dbe9fcfa3",
+    "after.json": "1da60cae149126e70676c4d48e163875cd30daf7dcd076cfcffc3cb4e3bce16b",
+    "live.jsonl": "d59675a8fb8b496d551ba4ab8e952d6c3b4143c0544d013d980f8f1aa21d64ae",
+    "pressure.patch": "dac8767dd035ab6338fe0239a3a531222de6af2a38751bb851ad139a4826d773",
+    "tests.log": "35b911716bac2e1c57b488632182c586d42f6d7d6def31297195d294da759682",
+    "predeploy.log": "a2ee598510ed34cf9fc1b05aa1975396efa5c0dd8ad324e63bcdf631262a2d03",
+    "installed.log": "bda644e01e7fae19b2abb6d8b1878f126045beee239e1d0c25fdb604248ca211"
+  }
+}

@@ -12812,3 +12812,23 @@ quyền và attribution. Claude phân lập trên pin cũ. Codex kiểm bằng c
 theo từng ID, so dữ kiện native, tái hiện ca sai và giữ gate bản sửa riêng.
 Đã giao phiếu không đồng nghĩa với hoàn thành. Không gộp lỗi của oracle
 với sai lệch engine. Giữ mọi debt chưa có bằng chứng trực tiếp.
+
+<a id="primus-s5"></a>
+### S5 · Cấp check khi áp lực bộ nhớ chỉ được ghi nhận ở main
+
+Bobby duyệt ngày 23/12/2026 UTC. Kế thừa [S4](#primus-s4). Trên
+máy Bobby, với PSI full 10 giây từ 1%, check được xét khi main là
+slice duy nhất tăng memory.high và đủ bằng chứng cục bộ của S4. Còn
+ít nhất 4 GiB dưới dự toán trần sau khi tính cả job mới, kiểm hai lần
+cách nhau 500 ms dưới khóa. Không nới 27 GiB, FIFO, giới hạn cgroup,
+hay cho check mượn slot. Khi tải thay đổi không suy rằng luôn còn chỗ.
+Dùng đúng launcher đã cài, không chạy helper từ checkout. Quyền dùng
+check cho build chỉ áp dụng với lượt F14 đã duyệt.
+
+[Biên nhận](ag_cases/primus_s5/receipt.json),
+[diff](ag_cases/primus_s5/pressure.patch) và
+[kiểm offline](ag_cases/primus_s5/review_policy.py). Chạy
+`/usr/bin/python3 -IB upgrade/ag_cases/primus_s5/review_policy.py`
+trên host có đúng SHA. 25 kiểm trước và 8 kiểm mới đạt. Bản phục hồi
+S4, hướng dẫn khóa và số liệu chuyển tiếp lưu ở upgrade/local/primus-build-s5.
+Chỉ thay attach.py. Số đo sáu start tick giữ nguyên qua 11 mẫu.

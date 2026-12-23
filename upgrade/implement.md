@@ -97844,3 +97844,13 @@ probe hoặc quick hợp lệ, một worker, tăng 1 GiB tối đa, dự phòng 
 và 100.000 inode. Exit từng ID gồm manifest, hai vai trò, JUnit, trace,
 đối chứng, giới hạn và cleanup. Codex kiểm độc lập và commit theo ID.
 F14 có ứng viên riêng. Chưa đóng F13–18. Không CI hoặc phát hành.
+
+### 2026-12-23 · Primus S5 · Hoàn thành trên host cục bộ
+
+Bobby duyệt [S5 và điều kiện chặn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s5)
+sau khi check bị chặn bởi áp lực cục bộ dù đủ RAM. 33 kiểm offline
+đạt trên bản trùng hash đã cài, kiểm lại riêng 8 ca S5. Giữ S4 để
+quay lui, không ngắt job. Check F14 giữ nguyên PID, admission sau tổng
+1.224 giây chờ. Dự toán cho hồ sơ S5 là 8 MiB, chừa 5 GiB, 100.000 inode.
+Không còn thư mục test tạm. Lưu số liệu dung lượng, inode, hash, log
+và mẫu chuyển tiếp riêng. Không thay cấu hình package, CI hoặc remote.
