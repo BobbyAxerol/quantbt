@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1139-01",
+  "profile": "Synthetic offline. test_zone",
+  "receipt": ".maturin/claude-review-01/receipts/CL1139-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8881cdcf30e287e2f7270223b63a5a07ad50785124676b8ef4a98881bcef8e30",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_zone": 48
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 36
+  },
+  "sha256": {
+    "test_copy.py": "7690a939ec74fc270591507eb7fc22dcbba95f568e1d25f5f6fc0bae76a90e2c",
+    "plan_copy.md": "54fcca5c64921e265b44615f797e5e83d7d3a9b0286b579198aa94535359ba48",
+    "direct.xml": "50ce9213b7980833f61ed0165d4d8e108b8e723904f0652343244ec2b0fba164",
+    "rebuilt.xml": "fb12350e7c1d67bbea2d5173491a619775948e6634b0201396a36648a5e1d60e",
+    "direct.trace.jsonl": "6172494cb47aedf45f00d0d2ba067b60cf6e97c1d27dcb078ab69c69824e1df1",
+    "rebuilt.trace.jsonl": "6172494cb47aedf45f00d0d2ba067b60cf6e97c1d27dcb078ab69c69824e1df1",
+    "report.md": "46d6b00f77fa1209bb2b7e00225af27ea74af8c9968003854aac9b9562e280fd",
+    "cleanup.json": "37b38abc7ddbdc36387e7dc2ae6a96866c4fd5224349ee1137b3fc453534b557"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Cùng fills qua native và replay. Kiểm đổi timezone hiển thị của economic time.",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F13"
+}
