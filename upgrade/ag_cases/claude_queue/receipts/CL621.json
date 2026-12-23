@@ -1,0 +1,111 @@
+{
+  "attempt": "CL621-04",
+  "profile": "Synthetic offline. test_attribution_of_both_symbols, test_money_books_and_the_held_target",
+  "receipt": ".maturin/claude-review-01/receipts/CL621-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "015c25951815c91eac9b45b5079330ce6e9c7d35c568c5fcc79f53739d6bed08",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_attribution_of_both_symbols": 48,
+    "test_money_books_and_the_held_target": 48,
+    "test_pinned_today_not_approved_same_rate_correction_opens_no_wake": 4
+  },
+  "trace_kinds": {
+    "control": 48,
+    "contract": 48,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "b442261c360b91a391ed401f026a753c81f2c4f5757cbeef2165abefc7cdd7d5",
+    "plan_copy.md": "5fe659b3d8d848d7fbdfbdbaba926e6f0f78b5b7a9329236c4fd229c17777ba7",
+    "direct.xml": "0dfa61f29f862aacd2334582dabbe42601d7c538bc11a4b97aa9574f19539b0b",
+    "rebuilt.xml": "5a14b5b120a5f5ff2741f198d06e1fa5085b4c538710c97e3c72cac835bbbac5",
+    "direct.trace.jsonl": "20dbb4439af4bb7110034049825377eb4b554760979a38aff7bdda719b67d14e",
+    "rebuilt.trace.jsonl": "20dbb4439af4bb7110034049825377eb4b554760979a38aff7bdda719b67d14e",
+    "report.md": "60ef36d12686baeb14f21fb57e5395849c3b7090f5469482a6e5787c67faf0ea",
+    "cleanup.json": "8f5dd0a3d7f9f59d1fda0461256a33e3131995e2bd8e83ae2556bf05fcf400df"
+  },
+  "failed_ids": [
+    "test_attribution_of_both_symbols[long-every-sealed-batch-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[long-every-sealed-batch-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[long-every-sequential-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[long-every-sequential-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[long-none-sealed-batch-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[long-none-sealed-batch-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[long-none-sequential-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[long-none-sequential-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[short-every-sealed-batch-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[short-every-sealed-batch-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[short-every-sequential-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[short-every-sequential-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[short-none-sealed-batch-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[short-none-sealed-batch-move-on-liquidation-receipt]",
+    "test_attribution_of_both_symbols[short-none-sequential-move-on-correction-receipt]",
+    "test_attribution_of_both_symbols[short-none-sequential-move-on-liquidation-receipt]"
+  ],
+  "reported_distinct_hashes": 100,
+  "assignment": "Wake thanh lý ở mã khác, đọc lại phân bổ khi còn pending target.",
+  "pass_count_by_junit_per_role": 84,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_attribution_of_both_symbols[long-none-sequential-move-on-liquidation-receipt]",
+    "request_hash": "730c3fb155a2c5548426a552d5bb12cbc9cbce4ac19072444c06ef4cb1cdbd78",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": {
+      "0": {
+        "closeouts": [],
+        "funding": [
+          {
+            "amounts": {
+              "a": -20,
+              "b": 0
+            },
+            "entitled": {
+              "a": 10,
+              "b": 0
+            },
+            "received": 20
+          }
+        ]
+      },
+      "1": {
+        "closeouts": [
+          {
+            "portions": [
+              [
+                "c",
+                -32,
+                2
+              ]
+            ],
+            "realized": [
+              [
+                "c",
+                -576
+              ]
+            ],
+            "received": 14
+          }
+        ],
+        "funding": [
+          {
+            "amounts": {
+              "c": -12,
+              "d": 4
+            },
+            "entitled": {
+              "c": 120,
+              "d": -40
+            },
+            "received": 12
+          }
+        ]
+      }
+    }
+  }
+}
