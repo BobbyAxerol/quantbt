@@ -1,0 +1,44 @@
+{
+  "attempt": "CL535-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL535-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1554860010cfd2c590e85fcc49f03349556334ddaa8d932d5c24451f76fa7031",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 21,
+  "trace_rows_per_role": 21,
+  "distinct_trace_request_hashes": 21,
+  "test_groups": {
+    "test_finalized_owner_refuses_append_without_restore": 1,
+    "test_finalized_session_refuses_the_late_report": 2,
+    "test_late_delivery_time_does_not_change_the_chunk_before_it": 3,
+    "test_one_run_posts_a_late_report_only_inside_the_horizon": 6,
+    "test_report_after_finalization_is_posted_from_the_pre_final_archive": 2,
+    "test_report_after_the_chunk_end_is_posted_by_the_resumed_session": 3,
+    "test_report_dated_inside_the_sealed_chunk_is_refused": 2,
+    "test_the_same_late_report_twice_posts_once": 2
+  },
+  "trace_kinds": {
+    "new": 7,
+    "control": 4,
+    "restore": 5,
+    "guard": 5
+  },
+  "sha256": {
+    "test_copy.py": "450902007f4c52472601fab4aeb30df1ca5b7551528e65f054153a432e02a793",
+    "plan_copy.md": "c48e5fbe213bc88fda4d9394095b4b47bfb39131016647f19d4a6d2b7faea546",
+    "direct.xml": "3b1614794d68cf088a62576c38338572a4c888255e46831daeaf7da0c349238a",
+    "rebuilt.xml": "b4b32ed55612b00ad5ea7eb69b5e0d7a05b876197af51bdedcf683b8d47cd6b8",
+    "direct.trace.jsonl": "5055b54e1ff5a9fe792d71088b98e6489aef746befaebc4190aa71bee5913624",
+    "rebuilt.trace.jsonl": "5055b54e1ff5a9fe792d71088b98e6489aef746befaebc4190aa71bee5913624",
+    "report.md": "db52ae932ef933cda800ad84ddd477c9fc1d5a2df808448d4d09c9441e529b98",
+    "cleanup.json": "1c83f8735e7deb666ac318f07427f93f1762be5ba6f7f2a08138b6e9d964e1ff"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 21,
+  "assignment": "Replay và archive sau mất kết nối, report trễ sau kết thúc phiên.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 21
+}
