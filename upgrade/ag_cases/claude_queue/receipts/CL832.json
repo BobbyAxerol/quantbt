@@ -1,0 +1,38 @@
+{
+  "attempt": "CL832-03",
+  "profile": "Synthetic offline. test_booked_but_not_received_last_fill, test_orders_without_a_margin_profile",
+  "receipt": ".maturin/claude-review-01/receipts/CL832-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c1186e81d8d4f4fbbc6287cde768fedeb059593b0ef9b163b3411a1dabd32fae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_booked_but_not_received_last_fill": 2,
+    "test_orders_without_a_margin_profile": 4,
+    "test_three_units_one_amount_of_money": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 2,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "67b6249413636b055a7f6ba01fa940ebf5219d0e1f8350e39b3393ec089a02f2",
+    "plan_copy.md": "c4bc16b40e8ddf14611d8fb0bd453725c128a41f12ee7aa15b04d1abe639d7e4",
+    "direct.xml": "548fe5b6d997f302eace81ef21d3b39deab7aa06d19a887a3cfd7c69aac4857a",
+    "rebuilt.xml": "bac0425adc7188cb6f9ee31d36b347ecb81bc98fafb3fefd9c24075b5cc0cdc5",
+    "direct.trace.jsonl": "5e9bb53334c6d23a0bd9275ebd331ad33613bd135aab8d0445d3c08451b0d35c",
+    "rebuilt.trace.jsonl": "5e9bb53334c6d23a0bd9275ebd331ad33613bd135aab8d0445d3c08451b0d35c",
+    "report.md": "f8b4abae4624acf204fd419d6ba840d585dfb0f1ade8df611626a91a9f662396",
+    "cleanup.json": "541a29cf5e31d87d621a9a30d25a814106595671eebd5d2a4c32602d7dacb08b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Tách order outcome với trade episode khi action gồm hai instrument có PnL trái dấu. So tỷ lệ thắng theo từng đơn vị.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13"
+}
