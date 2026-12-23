@@ -1,0 +1,151 @@
+{
+  "attempt": "CL577-01",
+  "profile": "Synthetic offline. test_other_group_remainder_does_not_block, test_post_only_sees_the_remainder",
+  "receipt": ".maturin/claude-review-01/receipts/CL577-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e62cc3d329c7c337448bb1b63a76c90c8730a1e6e82cb936ae8071d414c57731",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_other_group_remainder_does_not_block": 4,
+    "test_post_only_sees_the_remainder": 16,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 8,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "24595a719907ef424c93482360cf3a769d3abbf06d837567f6153fe7bb0b6b87",
+    "plan_copy.md": "c11d4cf8e422595f28b76a64d87668b951404423bb85b80ae5abd5b3eddafdab",
+    "direct.xml": "df9e1b2990351ea4560271c70277d91454f74f32c633ec3d92a0cad9b6dc8b25",
+    "rebuilt.xml": "ff8fe24684b4ea9dcb90c2f9f2022f351c2eb9a1cf1c505b700a119767cefdae",
+    "direct.trace.jsonl": "ffb0ada05b60f98bb918ba254cdbf042301bdf0c99c87ef503aea4031591596c",
+    "rebuilt.trace.jsonl": "ffb0ada05b60f98bb918ba254cdbf042301bdf0c99c87ef503aea4031591596c",
+    "report.md": "d78d2f10e4ceecea5240bd58e5b12eb75112806ae5cb7073f41e041dd462c5cf",
+    "cleanup.json": "1c5caf7d0b96e1233e6ffaf1c58937e4c94143a724bd3ff88374d56cf4bdc283"
+  },
+  "failed_ids": [
+    "test_post_only_sees_the_remainder[gtc-after-send-10--1]",
+    "test_post_only_sees_the_remainder[gtc-after-send-10-1]",
+    "test_post_only_sees_the_remainder[gtc-after-send-6--1]",
+    "test_post_only_sees_the_remainder[gtc-after-send-6-1]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "GTC khớp một phần qua nhiều mức, post-only tới sau nhìn thấy đúng phần còn lại. Kiểm phí và lượng ngoại còn khả dụng cho lệnh thứ ba.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_post_only_sees_the_remainder[gtc-after-send-6-1]",
+    "request_hash": "94773cb65608faf7b32e5c74da213c62e44b8848c8e0746b8fe931ba8c9c192f",
+    "observed": {
+      "M": {
+        "base_hold": 1,
+        "base_total": 45,
+        "fills": [
+          [
+            102,
+            2
+          ],
+          [
+            101,
+            3
+          ]
+        ],
+        "quote_total": 20502,
+        "state": [
+          5,
+          1,
+          "PartiallyFilled"
+        ]
+      },
+      "P": {
+        "base_hold": 0,
+        "base_total": 50,
+        "fills": [],
+        "quote_hold": 510,
+        "quote_total": 20000,
+        "reason": [],
+        "state": [
+          0,
+          5,
+          "Working"
+        ]
+      },
+      "T": {
+        "base_hold": 0,
+        "base_total": 45,
+        "fills": [
+          [
+            90,
+            5
+          ]
+        ],
+        "quote_total": 20445,
+        "state": [
+          5,
+          0,
+          "Terminal"
+        ]
+      }
+    },
+    "expected": {
+      "M": {
+        "base_hold": 1,
+        "base_total": 45,
+        "fills": [
+          [
+            102,
+            2
+          ],
+          [
+            101,
+            3
+          ]
+        ],
+        "quote_total": 20502,
+        "state": [
+          5,
+          1,
+          "PartiallyFilled"
+        ]
+      },
+      "P": {
+        "base_hold": 0,
+        "base_total": 50,
+        "fills": [],
+        "quote_hold": 0,
+        "quote_total": 20000,
+        "reason": [
+          "POST_ONLY_WOULD_TAKE"
+        ],
+        "state": [
+          0,
+          0,
+          "Terminal"
+        ]
+      },
+      "T": {
+        "base_hold": 0,
+        "base_total": 45,
+        "fills": [
+          [
+            90,
+            5
+          ]
+        ],
+        "quote_total": 20445,
+        "state": [
+          5,
+          0,
+          "Terminal"
+        ]
+      }
+    }
+  }
+}
