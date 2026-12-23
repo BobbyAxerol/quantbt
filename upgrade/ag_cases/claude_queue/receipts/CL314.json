@@ -1,0 +1,76 @@
+{
+  "attempt": "CL314-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL314-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "943bc056a5a17a9f5a56b20450e07a56adb19f56affe67ea1baa85b051e00630",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 66,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 66,
+  "test_groups": {
+    "test_control_fill_oco_latches_the_first_crossing": 18,
+    "test_pinned_today_not_approved_trigger_oco_rearm": 48
+  },
+  "trace_kinds": {
+    "main": 48,
+    "control": 18
+  },
+  "sha256": {
+    "test_copy.py": "3607dc1929493d8799d763ea4865c69726e6b2e000710ac7f432f2ec7def135f",
+    "plan_copy.md": "0c8296cde499dfe53a70f835193562a4e95711aa98467746688ebe7a4d4bbbd6",
+    "direct.xml": "f6346dbbe7999717d6150ac4592ea0ee4df8ea54846fb2b70933fcf0b1c35603",
+    "rebuilt.xml": "571d64da0b2e5b5bc0a87ba47a23d343e81ad2ed1ac0482c645173619803cdab",
+    "direct.trace.jsonl": "97feab81254dd9ee615a4ba938b20ae454597327f73ed4bfaab33b68e85f4b2e",
+    "rebuilt.trace.jsonl": "97feab81254dd9ee615a4ba938b20ae454597327f73ed4bfaab33b68e85f4b2e",
+    "report.md": "8f3f64bd0e25418f96324fd03a4d76a34a23baf60a4bc760b9dc35dea8732357",
+    "cleanup.json": "b7ceec0fc8689305b16e691d7584c259d463d472c4a0755248634526812439ec"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 66,
+  "assignment": "TP treo chưa khớp, quote hợp lệ trở lại khi stop đã qua ngưỡng hai lần. Đo rearm thực.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_trigger_oco_rearm[spot-long-unfilled-two-crossings-0]",
+    "request_hash": "99e00641f9dece06d80812459143c66d862248068dc24451bbeab06b72dfe9ef",
+    "expected": {
+      "cash": 20028,
+      "exits": [
+        [
+          50,
+          104,
+          7
+        ]
+      ],
+      "open": 0,
+      "stop_trigger": false
+    },
+    "observed": {
+      "cash": 20028,
+      "exits": [
+        [
+          50,
+          104,
+          7
+        ]
+      ],
+      "open": 0,
+      "stop_trigger": false
+    },
+    "proposed": {
+      "cash": 19979,
+      "exits": [
+        [
+          30,
+          97,
+          7
+        ]
+      ],
+      "open": 0,
+      "stop_trigger": true
+    }
+  },
+  "pinned_behavior_cases": 48,
+  "pass_count_by_junit_per_role": 66
+}
