@@ -12734,3 +12734,47 @@ báo cáo chưa đủ để hoàn tác tiền đã ghi. Giữ các vấn đề F
 [plan](implement.md#cl540-cl563). Mỗi ca giữ rõ pin cũ, yếu tố thay đổi,
 hợp đồng đang kiểm và ảnh hưởng ví, inventory hoặc báo cáo. Chỉ xác nhận
 bản sửa sau khi chạy lại đúng ca cũ và đối chứng trên pin mới.
+
+<a id="cl539-intake"></a>
+### 2026-12-23 · CL300–539 · Nhận đủ bằng chứng, còn lỗi kinh tế
+
+[Biên nhận và SHA theo từng ID](ag_cases/verification-claude-cl539-intake.json).
+Đối chiếu từng SHA của hai bảng cuối với manifest đã niêm, file input,
+test, runner, plan, trạng thái và tên ca JUnit, exit, đường import, ELF,
+tập test ID và trace giống từng byte trên direct và rebuilt. Bốn ID
+CL325, CL398, CL432 và CL503 có hai lượt bổ sung mỗi ID. Tính một ID
+nhưng giữ cả hai lượt. Không cộng lại 16 ID trước hoặc lượt Codex chạy lại.
+
+| Phạm vi | ID | Lượt chốt | READY | PARTIAL | FINDING | JUnit mỗi vai trò | Đỏ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| CL300–379 | 80 | 81 | 78 | 1 | 1 | 5.182 | 0 |
+| CL380–539 | 160 | 163 | 135 | 16 | 9 | 5.633 | 65 |
+| Tổng | 240 | 244 | 213 | 17 | 10 | 10.815 | 65 |
+
+READY là tình trạng bàn giao. Một số test ghi nhận cả hành vi sai.
+Các lượt chốt có tổng 5.194 và 5.475 hash theo từng lượt sau khi bỏ
+null. Không suy số request phân biệt toàn cục từ tổng này. Có dấu vết
+Nautilus trong cả 32 ID được giao đối chứng N. Vẫn phải xét tương thích
+mô hình depth, queue, bar và clock theo từng hàng. OKX chưa được xác minh
+cho CL407, CL452–455 và CL494–495. Đây là mô phỏng offline.
+
+Codex tái lập trên pin cũ b0da76d4 và ELF 078bb6e2, toàn bộ 12 lượt
+của ID đỏ và F15 đều khớp bản bàn giao. Mỗi vai trò có 323 đạt và 65
+đỏ. Giữ 512 tệp ở `.maturin/codex-cl539-intake`, thu hồi 12 scratch
+sau khi job kết thúc, đo tăng 1.900.544 byte trống và 120 inode.
+
+| Vấn đề | Đỏ mỗi vai trò | Xác minh và phép thử sau sửa |
+|---|---:|---|
+| [F18](ag_cases/claude_queue/receipts/CL481.json) · Q121/OMA | 15 | Tại orders/risk.rs, guard cắt cỡ chạy trước khi phân biệt position key. Long 10 treo reduce 11 làm hủy buy đóng Short 2, cash 99.800 thay vì 100.100. Giữ giới hạn cạnh tranh cùng vị thế, kiểm quyền độc lập khác side và mã, hold và restore. |
+| [F14](ag_cases/claude_queue/receipts/CL398.json) · Q121/OMA | 12 | Khi post-only được gửi trước thời điểm maker cùng nhóm vào book nhưng tới sau, bộ lọc sequence ở orders/stp.rs có thể bỏ qua maker. Lệnh mới giữ 505 quote. Kiểm cả amend, từ chối theo book lúc arrival và giữ lệnh cũ nếu sửa bị từ chối theo [hợp đồng nhóm](../docs/upgrades/oma/oma-07-report.md). |
+| [F16](ag_cases/claude_queue/receipts/CL409.json) · Q121 | 8 | orders/admission.rs dùng giá reserve kiểm cả minimum notional. SELL trị giá 10.015 cent vượt qua ngưỡng 20.000 do giá trần. Tách giá kiểm limit khỏi cận dự phòng, đối chứng BUY, market, phí và partial. Xác minh hợp đồng riêng của route. |
+| [F17](ag_cases/claude_queue/receipts/CL439.json) · OMA | 10 | Bốn ca dừng vì vượt 64 microstep khi reject tĩnh và retry cùng ns. Kiểm ngưỡng 22/23, dừng có lý do và không mất ledger. Sáu ca khác kiểm chính sách giữ sibling sau reject. Xem [guide OMA §11.1](QUANTBT_OMA_INSTITUTIONAL_EXCHANGE_SIMULATION_UPGRADE_GUIDE_V1_2_VI.md#oma11) và [hạn mức hành động](../docs/upgrades/q121-16/FILL_BRACKET_EXPIRY_REPORT.md). Không nâng trần để che lỗi. |
+| [F15](ag_cases/claude_queue/receipts/CL503.json) · Q121/RI | 0 | 10 ca ghim lỗi đọc lại. Chuyển quyền lúc report hoặc funding receipt dùng event ID của wake, trong khi netted_risk_attribution.py chỉ nhận Decision. Kiểm đúng actor, phase, ordinal và quyền funding tại fixing, từ chối ID giả. |
+| F13 · Q121/RI | 16 | [CL520](ag_cases/claude_queue/receipts/CL520.json), [521](ag_cases/claude_queue/receipts/CL521.json), [523](ag_cases/claude_queue/receipts/CL523.json), [527](ag_cases/claude_queue/receipts/CL527.json). Replay lặp đảo chiều làm net 186 xuống 176 cent trong khi win rate giữ 0,5. Hai hòa có thể thành một thắng, một hòa. Kiểm trùng trước posting và khi nối V1. |
+| [CL517](ag_cases/claude_queue/receipts/CL517.json) · Arbitrage | 4 | Calendar nhận lifecycle ROLLING hoặc EXPIRY_SETTLEMENT nhưng vẫn giữ OLD sau expiry. Ma trận đã nêu giới hạn. Cần chốt guard hoặc metadata công khai ở cả event và vectorized, giữ đối chứng OPEN_ENDED. |
+
+Danh sách 17 PARTIAL và nguyên nhân nằm trong trường partial của biên nhận.
+Các điểm cần lưu ý khác gồm thiếu phút V4/V5 (CL448), volume 0 khi không
+khai capacity (CL449), phần vị thế còn lại sau thanh lý thiếu depth (CL458)
+và debt trước F13. Chưa xác nhận các trường hợp trên là lỗi mới ngoài
+hợp đồng đã công bố. Giữ chúng trong review từng profile.
