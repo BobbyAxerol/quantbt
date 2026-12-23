@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1198-01",
+  "profile": "Synthetic offline. test_not_approved_recorded_transfer_before_the_credit, test_nothing_to_share_before_the_credit",
+  "receipt": ".maturin/claude-review-01/receipts/CL1198-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7d4a6a2dffad83917bfb8f75190a5a434e22e265a2950f8bd2c26e1b81ecaa9c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 39,
+  "trace_rows_per_role": 39,
+  "distinct_trace_request_hashes": 37,
+  "test_groups": {
+    "test_not_approved_recorded_transfer_before_the_credit": 3,
+    "test_nothing_to_share_before_the_credit": 6,
+    "test_one_share_comes_back": 6,
+    "test_total_is_kept_from_credit_to_allocation": 24
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 24,
+    "guard": 6,
+    "not-approved": 3
+  },
+  "sha256": {
+    "test_copy.py": "9489ce5b598a60f27f5924ac797e2ee770dce58746c5c1c20c7278a528ab65cc",
+    "plan_copy.md": "f81c44c132561a2dbe44ba7547194282b95e23c1e9d8544168afc3c834f0d65e",
+    "direct.xml": "6dfb420c7843c2c562ca0734f7b1fb64bd5855fa754bb455cdceffdcd2591697",
+    "rebuilt.xml": "e123ea56e01cb289e818e87c7a30662095a4ebb015c557ce1e87c307cc91d469",
+    "direct.trace.jsonl": "89f51b58c1ababa285974defac7832e6e4656d82ca37173303465ce5467fcf76",
+    "rebuilt.trace.jsonl": "89f51b58c1ababa285974defac7832e6e4656d82ca37173303465ce5467fcf76",
+    "report.md": "c57259927f7abc945caae7c9897c018e9d258cc9c7459de643a8fe74537a1ad9",
+    "cleanup.json": "a603d6f58e9d5ead9c9816bb405da0df2575bc9592f4c29ba1803813958dc6b8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 37,
+  "assignment": "CL881/759, sửa phí sau chuyển quyền. Kiểm credit cũ được hoàn về account trước khi phân bổ, kiểm tổng.",
+  "pass_count_by_junit_per_role": 39,
+  "parent": "F15"
+}
