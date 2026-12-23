@@ -1,0 +1,81 @@
+{
+  "attempt": "CL613-01",
+  "profile": "Synthetic offline. test_guard_same_key, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL613-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "60fe55b06cfaf413be5216f68dfda24877ef69badebd17a12729ea0fa17dce11",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_guard_same_key": 2,
+    "test_restore": 4,
+    "test_two_partials": 16
+  },
+  "trace_kinds": {
+    "mid": 8,
+    "end": 8,
+    "restore": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "c3a9954550b3f1524395877d089297f959128fb616ebc192adc95ee549e88749",
+    "plan_copy.md": "e4ae688e5585e0ac53c62eb74d97c23eea78deb0acdb26fe80723d566d63dbb0",
+    "direct.xml": "349812a0d86e9edee880f3b9260706d68ab7bb3727f09305926e76cad7620042",
+    "rebuilt.xml": "e6634cf3ff0dc0f9860b87b73185d5cfd3f9647288631bdb9413d8d0d7f9c47c",
+    "direct.trace.jsonl": "922eceefa6c82d73b4a3f1426295289063cdc31a4d7f84d6cc9487c5df4c477c",
+    "rebuilt.trace.jsonl": "922eceefa6c82d73b4a3f1426295289063cdc31a4d7f84d6cc9487c5df4c477c",
+    "report.md": "e3afdbe4f6a154ec9426ade8df75ae810bd3358e9b6cea93e06ef3470050ab79",
+    "cleanup.json": "d9a5714228bb4bf3816c63ae817e26387f21781970f043c9b57674ac0dcb04ed"
+  },
+  "failed_ids": [
+    "test_restore[open-amend11]",
+    "test_restore[open-rec1]",
+    "test_restore[reduce-amend11]",
+    "test_restore[reduce-rec1]",
+    "test_two_partials[open-amend11-end]",
+    "test_two_partials[open-rec1-end]",
+    "test_two_partials[open-rec10-end]",
+    "test_two_partials[reduce-amend11-end]",
+    "test_two_partials[reduce-rec1-end]",
+    "test_two_partials[reduce-rec10-end]"
+  ],
+  "reported_distinct_hashes": 22,
+  "assignment": "Partial hai lần, TP thành dư giữa hai lần khớp mã khác. Restore ngay trước lần cuối.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_two_partials[open-rec1-end]",
+    "request_hash": "c2e2ea2dafcb57ca98a64ab7debbb6e3be1f790463799ce68bc40468ef06357b",
+    "observed": {
+      "c_fills": [
+        2
+      ],
+      "cash": 100100,
+      "lots": {
+        "0": 9,
+        "1": 6,
+        "2": 6
+      },
+      "on_c": 0,
+      "reserved": 0
+    },
+    "expected": {
+      "c_fills": [
+        2,
+        4
+      ],
+      "cash": 100000,
+      "lots": {
+        "0": 9,
+        "1": 6,
+        "2": 10
+      },
+      "on_c": 0,
+      "reserved": 0
+    }
+  }
+}
