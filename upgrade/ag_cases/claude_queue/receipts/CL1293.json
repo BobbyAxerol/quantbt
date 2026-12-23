@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1293-01",
+  "profile": "Synthetic offline. test_group_name_again",
+  "receipt": ".maturin/claude-review-01/receipts/CL1293-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "43b13a1ad4bd1d1422ddcbda66885513457032feba8c1fbf014a5b6c8c24e959",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_group_name_again": 24
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 8,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "a5552e8bd0ace1ac70acf97e7a99c8349ba876d2b80860c9deeb6cfa9e77d0e6",
+    "plan_copy.md": "34ac1c536c33dcb9c950e8f16849fe1304fef9e9bde590dd8bc2d437b9b89c96",
+    "direct.xml": "5cc5c77f7abcddb1deb02febab4624305b7a535c80053cca414745855fa66325",
+    "rebuilt.xml": "517b2332611908869f044e8ce55f1ed63365e1ed4d425d6a0555ea834034675f",
+    "direct.trace.jsonl": "4d7c2795ac5319c19e987a55e624ed6baf7e3feb1b4e7608b0a119a1bfccebe2",
+    "rebuilt.trace.jsonl": "4d7c2795ac5319c19e987a55e624ed6baf7e3feb1b4e7608b0a119a1bfccebe2",
+    "report.md": "0c963fe3ff9d2aaa5b0a2c0d834e6500a3e6937605116ae15623cab2ca830687",
+    "cleanup.json": "f61aad5988ac52580e308765e20161930767113511c2e2609fb73d862e8557de"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Cụm OCO có hai chủ và hai mã. Kiểm tên nhóm trùng sau khi cả hai sibling đã terminal.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}
