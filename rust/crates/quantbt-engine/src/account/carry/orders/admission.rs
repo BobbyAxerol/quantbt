@@ -129,7 +129,7 @@ impl CarrySessionV1 {
                     self.modeled_immediate_fee_role(&next, event.available_at)
                         .unwrap_or(OrderLiquidityRoleV1::Taker)
                 };
-                reason = self.validate_working_order(&mut next, event, role)?;
+                reason = self.validate_working_order(&mut next, event, role, retained_maker)?;
                 if reason.is_none() {
                     let risk = match self.order_quota_base(&next) {
                         Err(error) => Err(error),
@@ -353,6 +353,7 @@ impl CarrySessionV1 {
         order: &mut NativeOrderV1,
         event: &CarryEventV1,
         role: OrderLiquidityRoleV1,
+        retained_maker: bool,
     ) -> FinancialResult<Option<&'static str>> {
         if !self.account.plan.accounts.contains(&order.place.account) {
             return Ok(Some("UNKNOWN_ACCOUNT"));
@@ -489,7 +490,10 @@ impl CarrySessionV1 {
                 return Ok(Some("INSUFFICIENT_NATIVE_CURRENCY"));
             }
         }
+        // Shrinking a resting maker leaves it in place. A newer quote
+        // alone cannot turn that revision into an arriving taker.
         if order.place.post_only
+            && !retained_maker
             && (self.book_would_take(order, event.available_at)?
                 || self.synthetic_stp_crosses_maker(order)
                 || self

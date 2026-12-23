@@ -597,3 +597,20 @@ ahead, a print of one, two or three lots fills zero, one or two lots of
 the resting order. This check includes a rejected crossing post-only order
 and a two-lot IOC that consumes the original opposing depth. Replay the
 snapshot sequence as well as the trade sequence when diagnosing a missing fill.
+
+### Post-only checks at arrival in the native depth model
+
+For a new post-only order, a price change or a size increase, the engine
+checks the eligible book when the revision reaches admission. With
+[synthetic group STP](../oma/oma-07-report.md#synthetic-group-stp-and-the-fok-transaction),
+a crossing maker from that group can block admission even if the maker
+joined after submission. An IOC or FOK awaiting its matching step cannot
+rest. The matching step continues to use price and accepted priority.
+
+A same-price reduction on an already resting maker keeps its place and
+releases the excess reserve. A newer quote through the limit does not
+by itself execute that order or make the reduction a new taker. An
+unsuccessful aggressive amendment keeps the previous revision and hold.
+Use prints and the declared queue model to establish eligible passive
+fills. These rules describe simulated depth and do not establish actual
+exchange queue position.

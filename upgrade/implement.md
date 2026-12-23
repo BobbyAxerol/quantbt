@@ -97807,3 +97807,27 @@ của codex-f14-arrival sau khi hết dùng. Không CI hay remote.
 origin hai vai trò, JUnit, trace và cleanup từng lượt. Mỗi vai có 689
 ca xanh, 202 ca đỏ trong 891 ca. F13–18 còn mở trên pin cũ. Q121/OMA
 ưu tiên F14, F18. Các nhánh phối hợp giữ nguyên mốc ở trên. Không CI.
+
+### 2026-12-23 · F14 · Đã sửa tại source, chờ kiểm native
+
+Từ 785eb48, cùng runtime a17a851. Đã đối chiếu lại ba ref ở trên.
+[Hợp đồng depth](../docs/upgrades/q121-09/queue_latency_limits.md#post-only-checks-at-arrival-in-the-native-depth-model)
+và [điều kiện F14](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl563-intake).
+Q121 sửa admission.rs và stp.rs. OMA giữ priority lúc match. Lệnh đang
+treo giảm cùng giá không nhận priority mới, kể cả khi quote ngoài vượt
+qua limit mà chưa có print. Lệnh mới, tăng size hoặc đổi giá vẫn kiểm
+crossing. Không phân loại IOC/FOK là maker treo lúc nhận lệnh cùng ns.
+Không đổi API, ledger, phí hay checkpoint. Đối chứng cũ 3 đỏ trong
+12 ca sát biên. 11 test mới thuộc test_oma_matching_constraints.py.
+
+Tại .maturin/codex-f14-arrival, trích nguyên predicate Rust, thay môi
+trường bằng kiểu tối thiểu và cờ cho book. Vòng TIF có 24 sai trong
+2.304 tổ hợp trên cũ, vòng có điều kiện retained và giá ngoài có 6.952
+sai trong 36.864 tổ hợp. Bản sửa đạt cả hai, 0 lệch bộ lọc priority
+khi match. Hai ma trận giao nhau. Giữ guard.log của lần trích thừa
+nhánh, probe đã sửa tại post.sh. matrix-cleanup.json ghi +29.016.064
+byte sau khi bỏ bốn binary tạm. Đã kiểm lại hash. Đây là kiểm tách
+nhánh, chưa chứng nhận engine. Bobby cho dùng check riêng F14. Hai
+launcher main và check đã chờ từ trước dùng chung khóa, một lần dựng.
+Exit còn thiếu Rust workspace, wheel mới trên hai vai trò, đối chiếu
+trace, JUnit và cleanup cuối. Giữ pin cũ để quay lui. F18 tách riêng.
