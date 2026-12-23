@@ -1,0 +1,42 @@
+{
+  "attempt": "CL720-02",
+  "profile": "Synthetic offline. test_one_run_without_funding, test_pinned_today_not_approved_checkpoint_without_a_bundle",
+  "receipt": ".maturin/claude-review-01/receipts/CL720-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9268a74ed6a56972354cca8476d2fa9055917a40b3f6654c85d20120f1764e9d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_one_run_without_funding": 4,
+    "test_pinned_today_not_approved_checkpoint_without_a_bundle": 2,
+    "test_segment_with_an_empty_bundle": 12,
+    "test_segment_without_any_bundle": 6,
+    "test_three_funded_segments": 10,
+    "test_uninterrupted_run": 4
+  },
+  "trace_kinds": {
+    "new": 10,
+    "control": 12,
+    "guard": 14,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "526e44b2e3b6e105ff93b6922f3b5cbbbd3e32c988b499222a8597b2323394a6",
+    "plan_copy.md": "56dd494f51bf69d4768ed998879a16031cd286fbe699159330a15ff55342d876",
+    "direct.xml": "e0963f547a1457ac9010411f2479e29445b32005a3d8fc19ebccb2f32dcbc417",
+    "rebuilt.xml": "c186300c2655e3ca540069d58a7a7ffef950f608b47d74d1ec89717c49ff8f96",
+    "direct.trace.jsonl": "fc79de3089dc52fa9d0f7f584435213024cf63950afab23f93ed32b68ab24834",
+    "rebuilt.trace.jsonl": "fc79de3089dc52fa9d0f7f584435213024cf63950afab23f93ed32b68ab24834",
+    "report.md": "6f12e43a6c8bcd94571a4a01e6bfc492e19fd2cfbd043c166cd69110dd0778d1",
+    "cleanup.json": "e4f78a83c99d565652ff206e17ca2b4041583edec832606fad3aeefe17db4913"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "V2 có funding thật ở cả ba đoạn, đổi đúng một đoạn sang CarryBundle rỗng. So chạy liền, cold restore và lý do từ chối.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F13"
+}
