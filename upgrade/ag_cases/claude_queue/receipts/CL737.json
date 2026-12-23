@@ -1,0 +1,36 @@
+{
+  "attempt": "CL737-02",
+  "profile": "Synthetic offline. test_one_leg_untouched, test_two_grids",
+  "receipt": ".maturin/claude-review-01/receipts/CL737-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d4a74e0ad30f94a0d2cb85e944dc95b7ddadced0e32945a6b4ccab10ebb507ab",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_one_leg_untouched": 16,
+    "test_two_grids": 64
+  },
+  "trace_kinds": {
+    "new": 64,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "c68ada3a62dfad31aadadf10d0fa6ac846ab623523a3429129d45cec6a9f5b67",
+    "plan_copy.md": "0ddf22c6f7dfe2cc933655da9d7a63e6bf2832c84f597a2ed6cca7f8a7a1d057",
+    "direct.xml": "e4ac2b29a93a3048a4e3f0937aa5c5f9fb43af0367e3dbbf36fd1fbbebb49d2c",
+    "rebuilt.xml": "cdd26f870bc5d3834324c8087c7b876cd291586bfef399e56eab9c4b11f03e02",
+    "direct.trace.jsonl": "2a7f1a01c101280cc27d46ba7dae2a0763f3dad133bb732b812dee36c1b7f819",
+    "rebuilt.trace.jsonl": "2a7f1a01c101280cc27d46ba7dae2a0763f3dad133bb732b812dee36c1b7f819",
+    "report.md": "a940070a31fcca7005caf87c217b26fe07c87def872ecceb855c97f3565d9362",
+    "cleanup.json": "1533ff21d14e92a4f39282c76f4dc13d75500ed547cd1ff7874f2302a0905c4d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 80,
+  "assignment": "Hai chiến lược dùng cùng client tag trên hai instrument có tick khác nhau. So route direct và prepared với lưới đổi chỗ.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F17"
+}
