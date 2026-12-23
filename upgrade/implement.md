@@ -98067,3 +98067,10 @@ Exit có oracle, đối chứng, trace từng vai, hash, cleanup, verdict theo
 profile và nợ có owner. Codex kiểm ca nghi vấn và xác nhận bản sửa riêng.
 Giữ F10/CL707, báo cáo carry và khác biệt NAV bằng zero mở đến khi có
 bằng chứng. Không dùng kết quả trên pin cũ thay kiểm ứng viên hiện hành.
+
+[CL889 · F10 tái hiện trên hai vai](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl889-rebate).
+Claude đã ACK ma trận 192 ID và launcher. Đến 6ed615d, lưu riêng
+116/120 ID CL724–843 và 7 ID CL844–963. CL792-03 đã xác minh báo cáo
+gốc f90985ea sau khi một cụm từ được sửa ngoài bản niêm. Hai lượt
+CL889-01/02 là đối chứng bổ sung của F10, chưa thay phần thứ tự bill
+của ID này. Giữ nợ Q121/OMA mở, chưa cho phép dùng rebate chưa ghi sổ.

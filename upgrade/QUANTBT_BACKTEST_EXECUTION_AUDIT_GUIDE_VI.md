@@ -13269,3 +13269,21 @@ Exit có oracle, đối chứng, trace từng vai, hash, cleanup, verdict theo
 profile và nợ có owner. Codex kiểm ca nghi vấn và xác nhận bản sửa riêng.
 Giữ F10/CL707, báo cáo carry và khác biệt NAV bằng zero mở đến khi có
 bằng chứng. Không dùng kết quả trên pin cũ thay kiểm ứng viên hiện hành.
+
+<a id="cl889-rebate"></a>
+### CL889 · Rebate chờ ghi sổ và sức mua của mã thứ hai
+
+Claude ACK hash 13fa00e6 của phiếu 192 vòng và ba hash launcher lúc
+06:42:47 UTC. Đã nhận kết luận kỹ thuật và kiểm chéo CL889-01/02.
+[Đối chứng độc lập hai wheel](ag_cases/verification-cl889-rebate.json)
+trên 32a98bc cho trace giống pin Claude. Mỗi vai có 1/2 và 9/34 ca đỏ,
+đều thuộc F10 đã biết. Ngưỡng B lúc t20 là 7.100 cent. Với 6.300 cent,
+rebate 800 của A ghi lúc t19 cho phép nhận B. Nếu tới t21 mới ghi thì
+B vẫn được nhận sớm, tại t20 có 9 thay vì 1 lot và 6.200 thay vì 6.300
+cent. Đổi riêng receipt và khôi phục ở t19, t20 hoặc t21 vẫn tái hiện.
+Đối chứng vốn sẵn có 7.099/7.100/7.101 cent đều đúng. Giữ riêng MM sau
+fill. Theo [quy tắc về rebate](../docs/upgrades/q121-09/queue_latency_limits.md),
+Q121/OMA phải loại khoản chưa post khỏi sức mua lệnh khác, giữ quyền
+dùng khoản đã post và chạy lại CL707, CL889 cùng đối chứng hai vai.
+Không sửa runtime ở bước giao việc. Primus quick chờ 6 và 4 giây, giữ
+bằng chứng, dung lượng trống toàn host giảm 1.994.752 byte.

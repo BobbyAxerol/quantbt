@@ -1,0 +1,397 @@
+{
+  "installed": {
+    "input_hash": "1a8172ab3f84a0064516fe341e738cd9b4fe170643404c4ef31570f06fda97db",
+    "native_elf": "f7bd097685f29fa04a1ac7f285a9843cb90764eeb7ed458951524b4c28d90d39",
+    "package_files": 899,
+    "build": "CPython 3.12, dev native, offline local check only",
+    "artifacts": {
+      "direct": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "rebuilt": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "sdist": "4cbbc2c3e2612e368196f20e6064509987ace7e45f770b1a861ffbda45a93681",
+      "native": "8a37a3c55df758500ca40ce545e4b6f84567b4cf04de26b4d8f143f28bceebba"
+    }
+  },
+  "verified_groups": {
+    "wave22": {
+      "direct": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "junit": "9dfcceeb418f92622eeafa171e0c5eacead46c68579f54f1afc731b4760407d5",
+        "trace": "bf4e79f8c7384b70c979005d37b75b8a756e0186ffd0e87291dc866fb21c22d0"
+      },
+      "rebuilt": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "junit": "f4071fdb88b4040bf63da82d1d8d83891c818b1a4692c03661dfb0df62a33c4b",
+        "trace": "bf4e79f8c7384b70c979005d37b75b8a756e0186ffd0e87291dc866fb21c22d0"
+      },
+      "manifest": "5bb7a946071cfefc619bc9b1074a07a987d6ba88d54b6815947d4e4068fa66cc",
+      "fixture": "6cd7a06b44a051487e64c99a52651b9606b586183d88b01d4b10fbe9591496a2",
+      "job": [
+        "primus-build lane=quick admitted wait_s=6 slot=quick",
+        "rss=253932 elapsed=16.40"
+      ],
+      "failed_ids": [
+        "test_only_the_posting_clock_of_the_rebate_moves[posted-one-tick-after]"
+      ],
+      "examples": [
+        {
+          "at": 19,
+          "expected": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "kind": "contract",
+          "observed": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "reports": [
+            [
+              101,
+              1,
+              1,
+              null
+            ],
+            [
+              101,
+              3,
+              2,
+              null
+            ],
+            [
+              102,
+              1,
+              3,
+              null
+            ],
+            [
+              102,
+              3,
+              4,
+              null
+            ],
+            [
+              201,
+              1,
+              11,
+              null
+            ],
+            [
+              201,
+              3,
+              19,
+              null
+            ],
+            [
+              302,
+              1,
+              20,
+              null
+            ],
+            [
+              302,
+              3,
+              20,
+              null
+            ]
+          ],
+          "request_hash": "fd616526ffa07e21486b769ab5966e62563bbbb691163718bccb0e46ae4e6bb8",
+          "round": "CL889",
+          "seed": 0,
+          "test_id": "test_only_the_posting_clock_of_the_rebate_moves[posted-one-tick-before]"
+        },
+        {
+          "at": 21,
+          "expected": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7100,
+            "lots": [
+              5,
+              1
+            ]
+          },
+          "kind": "contract",
+          "observed": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "reports": [
+            [
+              101,
+              1,
+              1,
+              null
+            ],
+            [
+              101,
+              3,
+              2,
+              null
+            ],
+            [
+              102,
+              1,
+              3,
+              null
+            ],
+            [
+              102,
+              3,
+              4,
+              null
+            ],
+            [
+              201,
+              1,
+              11,
+              null
+            ],
+            [
+              302,
+              1,
+              20,
+              null
+            ],
+            [
+              302,
+              3,
+              20,
+              null
+            ],
+            [
+              201,
+              3,
+              21,
+              null
+            ]
+          ],
+          "request_hash": "ffa8a9c8b8ec86cdd2b576b9cff9ef2d20e7109224518faa6630d3295a94b2e4",
+          "round": "CL889",
+          "seed": 0,
+          "test_id": "test_only_the_posting_clock_of_the_rebate_moves[posted-one-tick-after]"
+        }
+      ]
+    },
+    "wave23": {
+      "direct": {
+        "tests": 34,
+        "passed": 25,
+        "failed": 9,
+        "junit": "f6b5406506560eafc59a5a08ea3ac5c142e92b6dd87622d8bd22b096e3d885fe",
+        "trace": "e9c8d0eaa60f0792f80403d19b4bf6d4762515338534c60f74a2235a4b095820"
+      },
+      "rebuilt": {
+        "tests": 34,
+        "passed": 25,
+        "failed": 9,
+        "junit": "e36f2b4b2745ed51a9658770bed56d88ae01db9f431b010ecf0b23400dd27f29",
+        "trace": "e9c8d0eaa60f0792f80403d19b4bf6d4762515338534c60f74a2235a4b095820"
+      },
+      "manifest": "2c49a04823af25f9552aa766d397cba4c21ca2e20a97edbab8bbcab2397e39db",
+      "fixture": "2430ed578b4bf187cdbf2c6b0796ec5886130533bb52bf4443b6e8bb47b26c29",
+      "job": [
+        "primus-build lane=quick admitted wait_s=4 slot=quick",
+        "rss=258196 elapsed=21.97"
+      ],
+      "failed_ids": [
+        "test_only_the_receipt_moves[posted-after-exact-15]",
+        "test_only_the_receipt_moves[posted-after-exact-1]",
+        "test_only_the_receipt_moves[posted-after-exact-5]",
+        "test_restore[posted-after-19]",
+        "test_restore[posted-after-20]",
+        "test_restore[posted-after-21]",
+        "test_state_on_the_admission_clock[posted-after-20]",
+        "test_threshold_with_the_rebate[posted-after-exact]",
+        "test_threshold_with_the_rebate[posted-after-one-cent-over]"
+      ],
+      "examples": [
+        {
+          "at": 19,
+          "cut": null,
+          "expected": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "horizon": 20,
+          "kind": "mid",
+          "lag": 0,
+          "money": 6300,
+          "observed": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "rebate": 800,
+          "reports": [
+            [
+              101,
+              1,
+              1,
+              null
+            ],
+            [
+              101,
+              3,
+              2,
+              null
+            ],
+            [
+              102,
+              1,
+              3,
+              null
+            ],
+            [
+              102,
+              3,
+              4,
+              null
+            ],
+            [
+              201,
+              1,
+              11,
+              null
+            ],
+            [
+              201,
+              3,
+              19,
+              null
+            ],
+            [
+              302,
+              1,
+              20,
+              null
+            ],
+            [
+              302,
+              3,
+              20,
+              null
+            ]
+          ],
+          "request_hash": "921be6526b58935b8cecdde3e2b20515d67fbcbb5aa1f290aae954211e7997c1",
+          "round": "CL889",
+          "seed": 0,
+          "test_id": "test_state_on_the_admission_clock[posted-before-20]"
+        },
+        {
+          "at": 21,
+          "cut": null,
+          "expected": {
+            "a_working": 4,
+            "b_working": 0,
+            "cash": 6300,
+            "lots": [
+              1,
+              1
+            ]
+          },
+          "horizon": 20,
+          "kind": "mid",
+          "lag": 0,
+          "money": 6300,
+          "observed": {
+            "a_working": 4,
+            "b_working": 0,
+            "cash": 6200,
+            "lots": [
+              1,
+              9
+            ]
+          },
+          "rebate": 800,
+          "reports": [
+            [
+              101,
+              1,
+              1,
+              null
+            ],
+            [
+              101,
+              3,
+              2,
+              null
+            ],
+            [
+              102,
+              1,
+              3,
+              null
+            ],
+            [
+              102,
+              3,
+              4,
+              null
+            ],
+            [
+              201,
+              1,
+              11,
+              null
+            ],
+            [
+              302,
+              1,
+              20,
+              null
+            ],
+            [
+              302,
+              3,
+              20,
+              null
+            ]
+          ],
+          "request_hash": "32ae89112a24d023dc63418227a3d591f95ee22b88562ca4996522e7142894bb",
+          "round": "CL889",
+          "seed": 0,
+          "test_id": "test_state_on_the_admission_clock[posted-after-20]"
+        }
+      ]
+    }
+  },
+  "cleanup": {
+    "free_bytes_before": 516639731712,
+    "free_bytes_after": 516637736960,
+    "inodes_after": 80708306,
+    "removed": 0,
+    "retained": "Keep evidence and installed pair for regression. No scratch removed. Primus quick, 256 MiB disk budget per run."
+  },
+  "source": "32a98bc",
+  "status": "REPRODUCED_OPEN",
+  "issue": "F10 / CL707 / CL889",
+  "scope": "Two linear markets in one account. B requires 7100 cents at t20. Credit the rebate only on posting."
+}
