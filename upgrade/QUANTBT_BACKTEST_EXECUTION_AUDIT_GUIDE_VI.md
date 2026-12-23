@@ -13258,3 +13258,14 @@ cùng launcher.log và launcher.sha256 ở .maturin/codex-cl643/intake964.
 Không xóa tệp. Dung lượng trống toàn host giảm 15.626.240 byte, còn
 516.646.473.728 byte và 80.709.240 inode. Đây là kiểm trình điều phối.
 Phải kiểm receipt đầu bốn chữ số trước khi xác nhận chạy installed.
+
+[Phiếu CL964–1155 và tiêu chí nghiệm thu từng ID](QUANTBT_CLAUDE_EXECUTION_CL964_CL1155_VI.md).
+Claude chấm hai vai trên pin b0da76d4/078bb6e2, bàn giao từng ID và
+kiểm chéo từng nhóm bốn ID. Tám dải 24 vòng gồm V4/V5, BAR1M, phân bổ,
+khả dụng vốn F10, risk, depth, win rate và archive liên endpoint. Chung
+một probe và một quick đủ điều kiện qua Primus. Giữ trần tăng 1 GiB
+cho Claude, ngân sách Codex 12 GiB, chừa 5 GiB và 100.000 inode.
+Exit có oracle, đối chứng, trace từng vai, hash, cleanup, verdict theo
+profile và nợ có owner. Codex kiểm ca nghi vấn và xác nhận bản sửa riêng.
+Giữ F10/CL707, báo cáo carry và khác biệt NAV bằng zero mở đến khi có
+bằng chứng. Không dùng kết quả trên pin cũ thay kiểm ứng viên hiện hành.
