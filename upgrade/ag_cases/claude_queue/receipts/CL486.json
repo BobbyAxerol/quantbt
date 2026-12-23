@@ -1,0 +1,42 @@
+{
+  "attempt": "CL486-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL486-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e476ac63af64aab9a6b57c43997b37ded9eb9c3e9eb4bbb5576f34430c12686a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_empty_third_wallet_needs_no_price": 3,
+    "test_half_factor_on_third_wallet": 4,
+    "test_restore": 3,
+    "test_stale_third_price": 12,
+    "test_third_wallet_size_decides": 8
+  },
+  "trace_kinds": {
+    "size": 8,
+    "factor": 4,
+    "stale": 12,
+    "empty": 3,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "9afac4058abf238eaf9522cfa3b7e681ab87928ec9fc558dc823b9d0aa9c761d",
+    "plan_copy.md": "95d788b7e517b2e4e7940e3e8f3f2ae2b2ee65fb5929b5d2b73c14bea83202c8",
+    "direct.xml": "87aeda5698f143310b5977ea7593d393cf238862a4623cf505e9a09aff69c61a",
+    "rebuilt.xml": "65afd25430a85b5c2c8363a5163e0e29c6e2015e374216c3fb8e285ffd93c9f3",
+    "direct.trace.jsonl": "6ac05fabde67772f01cf086caa3ba72da92401f754883f2b0369f4a9927e291e",
+    "rebuilt.trace.jsonl": "6ac05fabde67772f01cf086caa3ba72da92401f754883f2b0369f4a9927e291e",
+    "report.md": "53085df7ae774cb068f5c28b59ed827c565c771574fb16a4047dfe1d4961b880",
+    "cleanup.json": "f887cc623651848db84d2e15058f2ee0db892ccc7f37b34354864741a670c336"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Cross pool nhiều settlement, ví collateral thứ ba hết giá.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 30
+}
