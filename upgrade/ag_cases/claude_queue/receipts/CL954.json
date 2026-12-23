@@ -1,0 +1,39 @@
+{
+  "attempt": "CL954-02",
+  "profile": "Synthetic offline. test_cache_of_the_other_expiry, test_nav_path_is_the_same_on_every_route",
+  "receipt": ".maturin/claude-review-01/receipts/CL954-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a71d53c0e63ebf671943ba06f84a955717cecc49435963e96a3c09e8d8035150",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_cache_of_the_other_expiry": 12,
+    "test_nav_path_is_the_same_on_every_route": 4,
+    "test_one_expiry_three_routes": 24,
+    "test_settlement_stamped_with_the_other_expiry": 4
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 18,
+    "guard": 10
+  },
+  "sha256": {
+    "test_copy.py": "f222584e3b81b3469e47a15b0350e04285d68a30f59ad35dc8e8bea4ba379b6a",
+    "plan_copy.md": "1f47a97f798b5bb7b08c7fb823139b89ba7218c2b62bea647e7e83df7ccc6cdb",
+    "direct.xml": "636a03e2d34692c3cafcf7f7074d839f1742f6c89a91b63cab8fef1845d42813",
+    "rebuilt.xml": "b0f86f5274e7f78b10aa34eac40262ebefbdc92ece715481986095e40fbd4772",
+    "direct.trace.jsonl": "e3a545b5bccb5980c7d486e518cb6ee10040a3a4a8885c09c6502a1a6dd61831",
+    "rebuilt.trace.jsonl": "e3a545b5bccb5980c7d486e518cb6ee10040a3a4a8885c09c6502a1a6dd61831",
+    "report.md": "5af27d94116e115b686f191f8590b4056aff70c3b4cbb6e5cee82b7c94e7ff00",
+    "cleanup.json": "3742dfc700718002ca6cc6804ce1e1ca2c0adfd05d4bc76e1eae101f2be50628"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "So direct và prepared sau thay đổi duy nhất expiry instrument",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F13"
+}
