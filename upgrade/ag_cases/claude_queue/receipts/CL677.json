@@ -1,0 +1,73 @@
+{
+  "attempt": "CL677-01",
+  "profile": "Synthetic offline. test_one_fill_two_allocations, test_two_fills_across_history",
+  "receipt": ".maturin/claude-review-01/receipts/CL677-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "f09e7801a69fc0eccf194366f7926d2e829ea967aff0e507d1621d257506ff49",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_one_fill_two_allocations": 18,
+    "test_two_fills_across_history": 32,
+    "test_two_fills_one_run": 8
+  },
+  "trace_kinds": {
+    "control": 46,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "e7b963b2ec44f7b66a80ca0de24115c3a18526d26a089762e7adc3ccf9c1f138",
+    "plan_copy.md": "8a201c8fb67bd94d3afe4f250c7e1b96e0234af3692196b75f1382275f613656",
+    "direct.xml": "1af47fb3c899eeb36857151b7b31feb8e56c7f743185976510ab16e9d985db76",
+    "rebuilt.xml": "61fa2bc48f25702b2a80060789088c86ef377c8e31b4504c1602e71f52ff338e",
+    "direct.trace.jsonl": "155438ecc6cddf00d2c3863c848ef0061b077c5c08e46456742bab76f2ee601b",
+    "rebuilt.trace.jsonl": "155438ecc6cddf00d2c3863c848ef0061b077c5c08e46456742bab76f2ee601b",
+    "report.md": "8574270b8855c40cc327f354edc6f05d007d986d158a62b88c3d72edc86df477",
+    "cleanup.json": "ed738b17fb658f5e6b219af5f3bc5a2133d8c983b309c75cd32c8923f2622d99"
+  },
+  "failed_ids": [
+    "test_two_fills_across_history[split-same-between--1--10-v1]",
+    "test_two_fills_across_history[split-same-between--1-10-v1]",
+    "test_two_fills_across_history[split-same-between-1--10-v1]",
+    "test_two_fills_across_history[split-same-between-1-10-v1]"
+  ],
+  "reported_distinct_hashes": 58,
+  "assignment": "Một fill đảo chiều tách close và open hợp lệ. Phân biệt hai allocation và hai lần post cùng nguồn.",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_two_fills_across_history[split-same-between-1-10-v1]",
+    "request_hash": "397aa26dd9b34dfa6546dc10c0b0478526689dd96816acb1fe5379e8d279040e",
+    "observed": [
+      {
+        "counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fee_cents": 26.0,
+        "gross_cents": 200.0,
+        "net_cents": 174.0,
+        "win_rate": 0.5
+      },
+      {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 14.0,
+        "gross_cents": 200.0,
+        "net_cents": 186.0,
+        "win_rate": 1.0
+      }
+    ],
+    "expected": "identity"
+  }
+}
