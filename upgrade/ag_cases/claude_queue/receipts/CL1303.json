@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1303-01",
+  "profile": "Synthetic offline. test_wick_on_rejected_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL1303-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5bc40708eeda965c40154971be5db4e7fca4f1d613b965ed0f35b60aed3067ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_wick_on_rejected_revision": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "bf1df9c32853c6a6f5508497c89e32a47353e279a5c165ba56272ab00ac0488b",
+    "plan_copy.md": "30a68142663e4a284a86aeb7927bd59fc170fb575c3329aaa1785429b7ab09d1",
+    "direct.xml": "876251b3fa504635bdcee2c59bcccb14a69f9b0915a8366bfdb3c2ada21f3c66",
+    "rebuilt.xml": "9068c72f782c29ce2f4c435a0e42caaf0e5d4421e20b60a30a20bc7ca2facd20",
+    "direct.trace.jsonl": "342134af253f35174949831dd31093c7ccaa6f3953734dcb0e3edaa6b970b546",
+    "rebuilt.trace.jsonl": "342134af253f35174949831dd31093c7ccaa6f3953734dcb0e3edaa6b970b546",
+    "report.md": "a72045cff19cc80549d0134e0ad587510da0a038fb6b39329c3dd035d587028a",
+    "cleanup.json": "95425c79282626d6a3e40cee156122ba9cbfbd5e57d6da8636c5b363e381706f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Tape sau chuẩn bị lại. Kiểm nến mất Close giữa chuỗi, wick chạm đúng revision đã bị bác.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
