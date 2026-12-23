@@ -1,0 +1,40 @@
+{
+  "attempt": "CL470-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL470-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2ff1d1ffdc3bf38b8fb923b685185f16bb2aebefb20647cbddfa8e73320784c5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_correction_that_needs_one_more_atom": 2,
+    "test_long_pays_only_with_the_whole_amount": 12,
+    "test_receiver_needs_no_coin": 2,
+    "test_stream_keeps_the_prefix_and_refuses_the_suffix": 2
+  },
+  "trace_kinds": {
+    "boundary": 12,
+    "receive": 2,
+    "correction": 2,
+    "stream": 2
+  },
+  "sha256": {
+    "test_copy.py": "b6e820904f6f634a18c90295d210d84992695ec6ca4cc16c75e385ddb8677b04",
+    "plan_copy.md": "2998502d295e0e9971430bfd4c4fdca27b7335dd22c8d4c3e8936edf103f14a5",
+    "direct.xml": "674cf387209e904c3699199f9add31a315ec6e97b8c6cdbc80e777c508d91793",
+    "rebuilt.xml": "0afa2d3e23c1d95a7e6790dbd8eba7eebe1474e873419a0324c192f86e2bb2fa",
+    "direct.trace.jsonl": "b0e50b174c3b97d27dc0a95c857eeaf19e31ce35bdb4523de8592bdfde30c506",
+    "rebuilt.trace.jsonl": "b0e50b174c3b97d27dc0a95c857eeaf19e31ce35bdb4523de8592bdfde30c506",
+    "report.md": "a772fb57a26946c709fef19f4ad80ee49c3685353ca6ec56740f723738dbd589",
+    "cleanup.json": "9d12ae786923a761c5bd4bbd150059f425dd3c1356f8b4df6cc4d5094c6a078d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Funding inverse và tiền thế chấp, ví coin thiếu một đơn vị.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 18
+}
