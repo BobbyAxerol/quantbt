@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1221-01",
+  "profile": "Synthetic offline. test_control_price_moves_after_the_check, test_one_tick",
+  "receipt": ".maturin/claude-review-01/receipts/CL1221-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "9f7c0b7d29c75e92a9e695cc4197346f2f395e90d4ecd9cadfc3b2a064d6f05e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 45,
+  "trace_rows_per_role": 45,
+  "distinct_trace_request_hashes": 45,
+  "test_groups": {
+    "test_control_price_moves_after_the_check": 2,
+    "test_one_tick": 20,
+    "test_pool_price_moves_in_flight": 6,
+    "test_restore": 9,
+    "test_size_shrinks_under_the_check": 8
+  },
+  "trace_kinds": {
+    "tick": 20,
+    "not-approved": 11,
+    "control": 2,
+    "restore": 9,
+    "pool": 3
+  },
+  "sha256": {
+    "test_copy.py": "89ce8d0c9650d54322e33a5298ebc413a08547cafacd99bd1e451cd6108fe4b5",
+    "plan_copy.md": "5fdfce47302c1df47da96d73d689679584f108057160477d77cf22cf2dee82af",
+    "direct.xml": "49d3c3f09214ba93b21b8775d6b0c55a2bb01446bcf52fe2ac244ffc1f4163b5",
+    "rebuilt.xml": "3df3bbb74dce4ddc745f182fc046f19994416b89ae3af575d986095e126bb688",
+    "direct.trace.jsonl": "1be164a315d712ffb6b78ce61811f814711db3639aa85c617677da02bc83d427",
+    "rebuilt.trace.jsonl": "1be164a315d712ffb6b78ce61811f814711db3639aa85c617677da02bc83d427",
+    "report.md": "f8734e0c15d31a5dab752f827291c0d3fee7b92fd7c99d76192f83180017fb03",
+    "cleanup.json": "51bc9bc0aa99cb72aa122bb86f07f502b24a07fa95e77d4936d538c3ec22c319"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 45,
+  "assignment": "CL788, thanh lý vượt tiền trả lỗ. Kiểm giá đổi một tick làm size khả thi giảm trong khi mandate giữ nguyên.",
+  "pass_count_by_junit_per_role": 45,
+  "parent": "F18"
+}
