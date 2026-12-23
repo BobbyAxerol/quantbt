@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1308-02",
+  "profile": "Synthetic offline. test_own_buy_expiry_around_the_stop, test_restore_between_expiry_and_quote",
+  "receipt": ".maturin/claude-review-01/receipts/CL1308-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "063351b121c5459fb051cbdb47562473e47292308d6cfc4dda14c5d2958ccf12",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_own_buy_expiry_around_the_stop": 32,
+    "test_restore_between_expiry_and_quote": 16
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 8,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "c1bbdbae782635eae1e955fe8064915d89259accee7e241e81452f7503618890",
+    "plan_copy.md": "96b122a8e1d2a384c4ad97b21e036016caf08dd3280bd8099203b893183e0950",
+    "direct.xml": "28c84b95c28454953efe0c95cb389fa25415ae6220be4a105da985d18a2220a4",
+    "rebuilt.xml": "cab5aa98f66d4141356922589f9f4d5bfa2f553baf8fcbbd62b8284dc73f5c85",
+    "direct.trace.jsonl": "5767a68a9f2e6c8d1d262229ed77969a6e3a0da0af01b559b2d7f4c9dd58756d",
+    "rebuilt.trace.jsonl": "5767a68a9f2e6c8d1d262229ed77969a6e3a0da0af01b559b2d7f4c9dd58756d",
+    "report.md": "3a9be9f402c9b3b27adf8741033af55e964527258b60d0cea20018a5c48de509",
+    "cleanup.json": "b454173f925ed8d259c6834a5b2367daa3ad14ded026f02a5f6da20e5ffee45d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL868, STP làm stop phải đợi. Kiểm đối ứng của cùng tài khoản hết hạn ngay sau trigger.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}
