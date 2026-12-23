@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1223-02",
+  "profile": "Synthetic offline. test_control_money_after_the_last_check, test_control_money_before_the_first_check",
+  "receipt": ".maturin/claude-review-01/receipts/CL1223-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fa55cd0db0f45ed1317c234e00cbb9abcfef6348f7f2b841a6a22ce606138b34",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_control_money_after_the_last_check": 2,
+    "test_control_money_before_the_first_check": 2,
+    "test_money_and_check_on_one_clock": 1,
+    "test_money_between_two_checks": 18,
+    "test_restore": 10,
+    "test_restore_two_lots": 2,
+    "test_state_between": 5,
+    "test_two_refusals_then_one_sale": 2
+  },
+  "trace_kinds": {
+    "topup": 20,
+    "mid": 5,
+    "control": 4,
+    "not-approved": 1,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "f3037e5d72770888db67798e4f25cd33460e0478fd45813aa1d569620896afaf",
+    "plan_copy.md": "c58ba30e88b683ee912d0e64a7b0f5c2fdc96e15b0361c820405e9dcce383d42",
+    "direct.xml": "b41ce97b532123732efe903e364a46732c602a05b832015a21fc0d8a5e3d2493",
+    "rebuilt.xml": "44f808fbfc2597ae745396c8ddbcf760292ab550665e737dddf1476c55b8341e",
+    "direct.trace.jsonl": "c81f14e16bb52c8f750f2ea8d55b788ac54f1fc770e99fe0372e84cc9795766c",
+    "rebuilt.trace.jsonl": "c81f14e16bb52c8f750f2ea8d55b788ac54f1fc770e99fe0372e84cc9795766c",
+    "report.md": "2d0c19d0a8e50424d074f97a47882fa79bbb985c83de06d5f62ab74b319f2df0",
+    "cleanup.json": "65cedc9d58000c7895805483233626ca8a61e17320d7ecafe93ab1fb4ce332e3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "CL788, thanh lý vượt tiền trả lỗ. Kiểm bổ sung tiền sau reject trước mandate kế, chống ghi đôi lỗ.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F18"
+}
