@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1309-02",
+  "profile": "Synthetic offline. test_own_buy_changed_before_the_quote, test_restore_between_change_and_quote",
+  "receipt": ".maturin/claude-review-01/receipts/CL1309-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8cdb07fa9637e6c323e45c7544a75bccb6eac36504830509fb512a5b21ae0f37",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_own_buy_changed_before_the_quote": 56,
+    "test_restore_between_change_and_quote": 16
+  },
+  "trace_kinds": {
+    "new": 32,
+    "recorded": 16,
+    "control": 8,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "9258b653d67fd04c8ef77b27a00eda61ecf5cca95bb750a6055aa566bd20e1cd",
+    "plan_copy.md": "37ba5420ed400ce11ea8dd2df01988b0c57c172bbfd4af09638e56194c53c69f",
+    "direct.xml": "95427d8000ef7dda33f3831b3f5b2e7ef66b59dadda6a82094d32bd25d378658",
+    "rebuilt.xml": "b139d06f7ebe51c16d3d6291e5f932ee6d770a747b28b5b276b6361c6882cf7a",
+    "direct.trace.jsonl": "a72270e0f0e54aef86d6da805ed1a2e4d2d6af5d5f5b1754f5b4bd53f1dcab5f",
+    "rebuilt.trace.jsonl": "a72270e0f0e54aef86d6da805ed1a2e4d2d6af5d5f5b1754f5b4bd53f1dcab5f",
+    "report.md": "0652c115222c9a455581267963b0b4f5b18b0807618a5559975010cd808b8a05",
+    "cleanup.json": "dfd60b354cfc72511e68c3fbb787db85c5272ea11f17e744bd4b98aefaa9dbca"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "CL868, STP làm stop phải đợi. Kiểm đối ứng được sửa thành không marketable ở clock kế.",
+  "pass_count_by_junit_per_role": 72,
+  "parent": "F17"
+}
