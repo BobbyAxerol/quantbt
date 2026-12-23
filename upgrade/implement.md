@@ -98182,3 +98182,42 @@ F19 về dùng lại ID là ca riêng. Claude đã START CL1584–1603.
 Primus probe vào ngay cả hai lượt. Giữ log, fixture, trace và JUnit.
 Hai thư mục tmp trống. Không xóa dữ liệu. Dung lượng khả dụng toàn máy
 giảm 27.607.040 byte giữa hai lần đo có tiến trình khác chạy cùng.
+
+<a id="cl1604-cl2603"></a>
+### CL1604–2603 · Kiểm định liên tục qua đêm
+
+Bobby giao thêm 1.000 ID. [Quy trình chung](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md)
+và [phiếu liền trước](QUANTBT_CLAUDE_EXECUTION_CL1444_CL1603_VI.md).
+Chốt tiến độ vào 10h sáng gần nhất 24/12/2026 giờ Việt Nam (03:00 UTC),
+tiếp tục tới khi hoàn thành phần đã giao. Không cam kết chạy khi quota bị ngắt.
+
+- [CL1604–1803](QUANTBT_CLAUDE_EXECUTION_CL1604_CL1803_VI.md) · Khớp intrabar và liên kết báo cáo V6
+- [CL1804–2003](QUANTBT_CLAUDE_EXECUTION_CL1804_CL2003_VI.md) · Cạnh tranh thanh khoản, quyền thoát và phí
+- [CL2004–2203](QUANTBT_CLAUDE_EXECUTION_CL2004_CL2203_VI.md) · Danh mục, sizing và win rate
+- [CL2204–2403](QUANTBT_CLAUDE_EXECUTION_CL2204_CL2403_VI.md) · Profile giao dịch, clock và reconnect
+- [CL2404–2603](QUANTBT_CLAUDE_EXECUTION_CL2404_CL2603_VI.md) · Kiểm chéo, biến đổi dữ liệu và dựng lại ledger
+
+Claude giữ b0da76d4 / 078bb6e2, tám nhóm soạn đề, một người đọc chéo.
+Mỗi nhóm nhận 25 ID mỗi phiếu, xong dải nào nối dải kế của nhóm đó.
+Ghi nhận ID đang giữ dưới flock. Ưu tiên đối chứng F20 giữa V2 và V6,
+F19 trùng ID, F10 rebate và các giao điểm matching, risk, reporting.
+Chỉ dùng probe và quick theo hợp đồng trước. Một worker mỗi lượt.
+Giữ task đã xếp nếu phiên bị gián đoạn. Không chạy lại lượt đã có đủ
+manifest, JUnit, hash, trace và kết luận. Sau bốn ID và cuối dải phải có
+đọc chéo. Mỗi phiếu có FINAL chọn một kết luận cho từng ID, kèm debt và
+kết quả sửa fixture riêng. Codex kiểm từng biên nhận, kiểm lại phản ví dụ
+trên ứng viên và giữ quyền tích hợp. Số ID giao chưa phải số ID đạt.
+
+Nền 09f5e01, Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Đã đối chiếu thay đổi từ nền chung. Phần giao chỉ ở hợp đồng đã công bố,
+không sửa symbol, runtime, pin hoặc nhánh song song. Kiểm cục bộ ma trận,
+liên kết và launcher dưới 16 MiB tăng thêm. Claude giữ tổng tăng tối đa
+1 GiB cho năm phiếu, Codex giữ ngân sách 12 GiB quay vòng. Chừa 5 GiB
+và 100.000 inode. Kiểm trước mỗi lượt, giữ nguyên artifact, log, receipt,
+không xóa khi chưa xác nhận scratch tái tạo được. Không CI hoặc phát hành.
+
+Kiểm phiếu trước khi giao đạt 1.000 ID liên tiếp, 40 dải, 44 liên kết,
+không trùng nguyên văn tình huống với các ma trận cũ đã đọc. Launcher
+bốn chữ số khớp hash đã ghim. Không tạo scratch kiểm phiếu hoặc xóa tệp.
+Toàn máy còn 511.998.820.352 byte và 80.669.002 inode sau kiểm, giảm
+16.601.088 byte khả dụng từ lúc nhận việc, có tiến trình khác chạy cùng.
