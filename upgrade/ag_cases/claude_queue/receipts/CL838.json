@@ -1,0 +1,37 @@
+{
+  "attempt": "CL838-01",
+  "profile": "Synthetic offline. test_action_waits_for_the_second_receipt, test_client_view_between_two_closes_of_one_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL838-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "daf9322c59336c8fa7634ee25ce1be69711d6ac6cbd79b37f923a0d1acf696d6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_action_waits_for_the_second_receipt": 12,
+    "test_client_view_between_two_closes_of_one_clock": 16,
+    "test_known_lots_follow_the_receipts": 4
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "cadfff1cd5360d346340eef0eda2345b87289a4ce2c6475f9e4d87260ec135a0",
+    "plan_copy.md": "0b3527cb729cd25b9cd88ce91cc8f5d687dc84a6e11f108a303facd9b04912cd",
+    "direct.xml": "7cab45597d4ca8839c384e0b1bf937b2ba4bc2e6d5e14ea01222849c2f914d4e",
+    "rebuilt.xml": "967092802bcab84f6ead93289af401416f836d3274216988d6a8f09095bdbb67",
+    "direct.trace.jsonl": "da42a921c9bb21f429572b6a3d126a77416f5f14c6de72c288d9364e770513e5",
+    "rebuilt.trace.jsonl": "da42a921c9bb21f429572b6a3d126a77416f5f14c6de72c288d9364e770513e5",
+    "report.md": "2c5ab03f9723ee4cf1242c1a9e2f6bc6811a2fdb1c19880c6a3ce442fe57431b",
+    "cleanup.json": "c197cc6e49c59b4a4a93384c584ba0ebfee965dfefc67a0e5e40f2367dbae4d7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Cùng clock đóng hai symbol, callback thứ hai dời trễ. So exposure đã biết với return có NAV chưa khả dụng.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F13"
+}
