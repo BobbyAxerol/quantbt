@@ -1,0 +1,70 @@
+{
+  "attempt": "CL1517-01",
+  "profile": "Synthetic offline. test_loss_on_the_closing_part, test_restore_one_short",
+  "receipt": ".maturin/claude-review-01/receipts/CL1517-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5d1d5ca2f33db3f393a5e29d8c23a9ffdb98ef14b844ece76dc3bc12fbdcdfb7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 9,
+  "trace_rows_per_role": 9,
+  "distinct_trace_request_hashes": 9,
+  "test_groups": {
+    "test_loss_on_the_closing_part": 6,
+    "test_restore_one_short": 3
+  },
+  "trace_kinds": {
+    "new": 3,
+    "control": 3,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "8fafafdbf6a668c7e265d0d7165ed961a6486f87bc06ce4ad3b584e01b48a7fc",
+    "plan_copy.md": "d0cff79268a86071e00167a3b1f0dccd69b493ed57d1386681788743c3db69ed",
+    "direct.xml": "3fba4388d80087b3b44cc1d08999268fdda2512db1f1249b83d758d2ff6c54bf",
+    "rebuilt.xml": "c00c49b9a3bcd880abf6304e4a52bc100aa41e81fbb79ac204c62a2499e45108",
+    "direct.trace.jsonl": "99616d6751a490cdbeb99abe5fb338a06fdbb59406edf695406a5e08ba2a82bc",
+    "rebuilt.trace.jsonl": "99616d6751a490cdbeb99abe5fb338a06fdbb59406edf695406a5e08ba2a82bc",
+    "report.md": "d68984edee3524a255ed38ec101f51c42467d2108b92b1b4b4c69449f9a67097",
+    "cleanup.json": "91016ede2091d4c311a636901a73774faa4b2280bce06853c9c791b9e55489ee"
+  },
+  "failed_ids": [
+    "test_loss_on_the_closing_part[rebate-248]",
+    "test_loss_on_the_closing_part[rebate-259]",
+    "test_restore_one_short[10]",
+    "test_restore_one_short[11]",
+    "test_restore_one_short[9]"
+  ],
+  "reported_distinct_hashes": 9,
+  "assignment": "Rebate bù phí khi đảo qua zero. Kiểm phần đóng lỗ hết tiền.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_loss_on_the_closing_part[rebate-248]",
+    "request_hash": "95f55069a78b77ceeb292669679d55d289806bb5a7a5254cb343b32b943b713f",
+    "observed": {
+      "cash": 210,
+      "fills": [
+        [
+          10,
+          12
+        ]
+      ],
+      "lots": [
+        -7
+      ],
+      "rejected": []
+    },
+    "expected": {
+      "cash": 248,
+      "fills": [],
+      "lots": [
+        5
+      ],
+      "rejected": [
+        10
+      ]
+    }
+  }
+}
