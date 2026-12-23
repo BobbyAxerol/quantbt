@@ -1,0 +1,40 @@
+{
+  "attempt": "CL782-02",
+  "profile": "Synthetic offline. test_buckets_before_at_and_after_the_shared_clock, test_control_one_of_the_three_moves_one_tick_later",
+  "receipt": ".maturin/claude-review-01/receipts/CL782-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c86f2659c066a6be9e474ef9eb828c15d69dd84e7ed8a75331aa68ce27c895b1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_buckets_before_at_and_after_the_shared_clock": 4,
+    "test_control_one_of_the_three_moves_one_tick_later": 12,
+    "test_each_event_on_the_shared_clock_moves_its_own_buckets": 4,
+    "test_only_the_bill_and_the_fee_change_the_total": 4,
+    "test_restore_on_the_shared_clock": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "bb5f8f597d2853d37407b3a9184ac00876f823a8384f9ad83307dc6f050ee8d5",
+    "plan_copy.md": "7c1416d5c68d7c4fdc996177bf7dac5fb33de0d5eaea4e126563f79299be9fed",
+    "direct.xml": "d2ee6eee1e1f6b3f0b2a709c274626cba099dd52f7aa4dbd14c1fe4261dc4f05",
+    "rebuilt.xml": "94b453a60f5c11581185123b9531584f17e7ce834707537a980932b7d6b1bdd8",
+    "direct.trace.jsonl": "447cb941dd7e25c990c0ddb13d2a0f7987766d0fb58d58d8a66fc84e551b536b",
+    "rebuilt.trace.jsonl": "447cb941dd7e25c990c0ddb13d2a0f7987766d0fb58d58d8a66fc84e551b536b",
+    "report.md": "d2bfd8ac6870c4b94d8068baa183c427ccfa30af263f21ea1ac2a5f1c26ec5ff",
+    "cleanup.json": "cde7a83e1a9ca91e160f5337a9df1e2385e48d4abe34949841c1988b9b856339"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Cắt tại thời điểm có cả funding, fee và release collateral. Đối soát bằng tổng các bucket trước và sau từng posting.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15"
+}
