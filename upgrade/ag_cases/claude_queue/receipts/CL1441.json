@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1441-02",
+  "profile": "Synthetic offline. test_book_at_every_clock_of_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL1441-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "242080e51b8ae2a01ad70dfb4aaa34c8562e586de062c0a92a018047d8b6d7a9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_book_at_every_clock_of_one_run": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "d6e13ca47a308cb5188751024365bab9d7eb2653f3f4258f9667d12e77417469",
+    "plan_copy.md": "420405befa4af1741ef7490ea7b2a4e7bdcde793282d59a4fc5b329054a6e106",
+    "direct.xml": "e92572e94996d888a6a0d5d66640f317d61d46410c330be7534eb1fd488da2f6",
+    "rebuilt.xml": "0a377248ae732924c48f7afde32ae8f8aa87567641835b48695455add6cda078",
+    "direct.trace.jsonl": "c688139d819f0b47b2139f2bbc950d0b7e02cc85ba1f2239e4fbe9507c7344fb",
+    "rebuilt.trace.jsonl": "c688139d819f0b47b2139f2bbc950d0b7e02cc85ba1f2239e4fbe9507c7344fb",
+    "report.md": "03f99086bc940342c43c3c5fbf4246cdcb5c52c5c4676e71d7e63e5476f5acca",
+    "cleanup.json": "51bf451e404ffd248a0af3cf2001d132358f1fd91094337b36854833b6a0eccf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "Đối chiếu giá và số dư qua nhiều endpoint. Kiểm cùng trade tape có rebate late, so ledger và exposure ở từng receipt.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13"
+}
