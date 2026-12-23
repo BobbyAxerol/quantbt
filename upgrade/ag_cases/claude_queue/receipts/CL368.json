@@ -1,0 +1,38 @@
+{
+  "attempt": "CL368-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL368-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "beead52da738a5148a7e50f4d194bde9f4c9e95b3612b181ff9806a537c3bfcd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 92,
+  "trace_rows_per_role": 92,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_mark_replaces_last": 36,
+    "test_only_the_policy_source_counts": 48,
+    "test_restore_with_the_mark_peak": 8
+  },
+  "trace_kinds": {
+    "new": 76,
+    "control": 8,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "2ebbd3a742daed6daf00dccdfea89585b016cd7208b661b510120b9556770f98",
+    "plan_copy.md": "a4a7470ad21360caf9b956fd35f03fcacce85978f53efc63f2a9318beba752bc",
+    "direct.xml": "58b8dc6987b99216b429bdbf84090547f9e8e2f11518d7601463bc3a8061ab9d",
+    "rebuilt.xml": "82110fc33024b143c7bdd9cccdd487e9f24dbfe479e355f6dbce76588e367838",
+    "direct.trace.jsonl": "7498a8bb9b34c3b0cc78c440f4dd54d9c3be527b1fd0c184c5183024b2516026",
+    "rebuilt.trace.jsonl": "7498a8bb9b34c3b0cc78c440f4dd54d9c3be527b1fd0c184c5183024b2516026",
+    "report.md": "2db3803cfd6f40950a32e4dc039c57e9a8e5d3a03201e6ec20c9abd24fe4c495",
+    "cleanup.json": "7805378da8af9617a949d540ab193e3ca5853c8d6b33dfef2d6da3884cf95352"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Khi halt có đỉnh mới, thay nguồn quan sát Last bằng Mark nếu hỗ trợ. So high-water và quyền kích hoạt.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 92
+}
