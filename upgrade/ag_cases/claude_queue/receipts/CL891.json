@@ -1,0 +1,40 @@
+{
+  "attempt": "CL891-01",
+  "profile": "Synthetic offline. test_control_the_two_changes_swapped, test_pinned_today_not_approved_a_late_revision_of_the_older_quote_wins",
+  "receipt": ".maturin/claude-review-01/receipts/CL891-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "aba9b722ac7163e10ae209e7326ded74aadd61f20ba60ce3f3b549b7c24a9ad7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_control_the_two_changes_swapped": 2,
+    "test_pinned_today_not_approved_a_late_revision_of_the_older_quote_wins": 2,
+    "test_restore": 8,
+    "test_two_rebates_through_two_fx_changes": 4
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 2,
+    "restore": 8,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "c57ae311bc60ba0ebf6ed7e605bcac16d2a2c6369f76ef88a8d4b9e8b249b937",
+    "plan_copy.md": "6d9df796a8901ad030aed5446da500329e98a08b5c9306fc8b6bd9168eadc143",
+    "direct.xml": "8f2fc6084f5c6abf7191c5f9870e23388e61c02a15f6c4b68aecbbae91fe97e8",
+    "rebuilt.xml": "541538f2d2cbd66820d454a893905321395eb230598e49c92a2674db8b7de7b3",
+    "direct.trace.jsonl": "1cbe3e865dd72cd7f350445fdea40f955d9f22043808336b32d217be5b59dc4d",
+    "rebuilt.trace.jsonl": "1cbe3e865dd72cd7f350445fdea40f955d9f22043808336b32d217be5b59dc4d",
+    "report.md": "5eccf51b4f9d6c088a78ab718b8695e50433b4324e3c5fcc2547dd904c881600",
+    "cleanup.json": "f152cb38ee4359645fc127fe854162ef4816d3aa9b8ccabaeecbc6de3e7632aa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Rebate nhận trễ qua hai lần đổi FX, khóa rate và clock từng bút toán",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
