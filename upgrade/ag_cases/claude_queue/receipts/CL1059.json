@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1059-01",
+  "profile": "Synthetic offline. test_bill_after_the_position_is_flat, test_close_on_the_fixing_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL1059-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "58919c515a4d9761c15588b05d1e0eb2d753dbce4211bfe63c196e2bc7f81da3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_bill_after_the_position_is_flat": 6,
+    "test_close_on_the_fixing_clock": 3,
+    "test_cold_resume_between_close_and_bill": 4
+  },
+  "trace_kinds": {
+    "new": 9,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "2b8bc2f1c8ce9312c2c055dd7ce8520aba4d2a60e5cd5d5233e60f8fcd4b11c8",
+    "plan_copy.md": "654160a86b407745c375514315c9630166df58b304c14ae98baa7855f6aa3998",
+    "direct.xml": "c6787d91d790b7ae7b0120f66f817ea02baebba3030270eba09f79b870bec853",
+    "rebuilt.xml": "af12c1913f0350b3f117dbe00cbbad2392c170082a7930658d6b3784bbf24900",
+    "direct.trace.jsonl": "98d01c5465d737adcb6cc943c8c659769d6a195c292fac2713a017108f12346f",
+    "rebuilt.trace.jsonl": "98d01c5465d737adcb6cc943c8c659769d6a195c292fac2713a017108f12346f",
+    "report.md": "51dbdc267e0bd15b3d12f2ff8288bbb23e57be9e9d3f225f2fee1b305fcafcfb",
+    "cleanup.json": "71fccf93f0f239cfe9d756752acb5ab7a392768fd613581ed821e3c24bd33535"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 13,
+  "assignment": "Thanh toán và hủy cùng tick. Kiểm bill cuối ngày khi vị thế bị tất toán trước đó.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F15"
+}
