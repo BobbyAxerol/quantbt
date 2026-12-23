@@ -1,0 +1,34 @@
+{
+  "attempt": "CL458-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL458-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f632e225453420f5d327dab84824074cce1b4d0e1608bfcabbdc2fc5aaabdeb5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_short_depth_then_the_stop_level": 28
+  },
+  "trace_kinds": {
+    "quantbt": 28
+  },
+  "sha256": {
+    "test_copy.py": "9509d1cd11761d1b5b1a7209332237a521203b98bd2fb24863ca62b6a7171c92",
+    "plan_copy.md": "bc4da7806f128c2ed5b4acba05ce136a2a98179e5d8a8cb32869ec53502ac027",
+    "direct.xml": "68e510eafaf6105e5cf8e0836524ffd19d8947b49e98ced647f3270b15bf5677",
+    "rebuilt.xml": "1156baa448551b9e444d869b74f574cb951ced50093764404ee847cced442b96",
+    "direct.trace.jsonl": "bc6253291b9f171eb971f95fea5e1e81dbe975e98ac56664b9fcd8d158e05569",
+    "rebuilt.trace.jsonl": "bc6253291b9f171eb971f95fea5e1e81dbe975e98ac56664b9fcd8d158e05569",
+    "report.md": "ff63597d4230acfebd365846e4df8cd16937b3691b6a74e39362da1c48f61820",
+    "cleanup.json": "318a1e7489bb31cc16fe30ac79fc5e1fd56d25773b48adca9b8603a85af7b7fd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Thanh lý với bảo vệ đang chờ, IOC thiếu depth rồi SL.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 28
+}
