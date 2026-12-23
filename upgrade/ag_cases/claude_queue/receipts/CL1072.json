@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1072-01",
+  "profile": "Synthetic offline. test_mandate_of_two_lots, test_mark_puts_the_notional_on_the_bound",
+  "receipt": ".maturin/claude-review-01/receipts/CL1072-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "965320b7a7bafab709186dbc1a7ce056f131f23b90e6a78f34ba3465b52102ef",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_mandate_of_two_lots": 4,
+    "test_mark_puts_the_notional_on_the_bound": 8,
+    "test_price_paid_for_the_tier": 10,
+    "test_restore_across_the_bound": 6,
+    "test_restore_after_the_client": 2,
+    "test_who_closes_the_lot": 4
+  },
+  "trace_kinds": {
+    "bound": 8,
+    "client": 2,
+    "control": 2,
+    "price": 10,
+    "not-approved": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "2de19e9d03daeb36161647319ed9642aab75c4f8cc29b3b748c5629b2e96dad7",
+    "plan_copy.md": "fd8759e76eae7bd9b2523677bfed4a28d0c2e938cb7dc423b6cebadcd1b8a5d8",
+    "direct.xml": "3a9b21fc0c068c85cc50cf968b4a48172dbaae905aa9c86fd362c8483dda77bc",
+    "rebuilt.xml": "5bfc4b1f934445beacb9f35159c5fd86af423a8222a640b7d19dfb2935f2edad",
+    "direct.trace.jsonl": "8bc5fad55509a793c909fd0fb6de9b5eecf3b23924e79e555a3408b9ae8221cd",
+    "rebuilt.trace.jsonl": "8bc5fad55509a793c909fd0fb6de9b5eecf3b23924e79e555a3408b9ae8221cd",
+    "report.md": "6db820aec80b7341b85096ba2c184d3aa8744e6bebc79c42de3b8ab6f70bb960",
+    "cleanup.json": "f2eb00339d0bb8f438953ea5269132aa82ced7b71cc023c0efefb0821162b31a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Liquidation dựa trên bậc margin. Kiểm đóng một lot làm đổi đúng bậc.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F18"
+}
