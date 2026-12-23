@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1017-01",
+  "profile": "Synthetic offline. test_ack_of_the_old_order_around_the_new_fill, test_restore_between_the_new_fill_and_the_old_ack",
+  "receipt": ".maturin/claude-review-01/receipts/CL1017-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bb69f0fe3c491912002a028a1b6f0d09fa617d9dfe3c3e4798ca50d16e8b3291",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_ack_of_the_old_order_around_the_new_fill": 10,
+    "test_restore_between_the_new_fill_and_the_old_ack": 12
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 8,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "df94241b2ca011266dee6735684fdee2eac7e8f3e359af04727837104c4590cd",
+    "plan_copy.md": "0c2743df24df05d7735f8c94d0421eb3c57e08af563bda98755c775bd9d3f9a9",
+    "direct.xml": "eecddc088ea1e971afb45cc3deeddb2ba643f03323169a3557a1bf83b83e80e9",
+    "rebuilt.xml": "000469c6c971d1fd3fbc3ba2ba7c9613c6e826991fa6db83a2c2a9e4edc89ee2",
+    "direct.trace.jsonl": "226b692f85fd850233b5b0e7fee776b1f524885bd0977e7a6780f9888bb01076",
+    "rebuilt.trace.jsonl": "226b692f85fd850233b5b0e7fee776b1f524885bd0977e7a6780f9888bb01076",
+    "report.md": "d76a1e25a6d93224b62e5d1bb0a22133655a527788114b8ada501d48c5f6dabc",
+    "cleanup.json": "57b48ff9722f6568138c6ead680a2f4b5b0c7e25963b6490771c89e361eb5174"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Đóng rồi mở lại cùng tag trong một dispatch. Kiểm một ACK cũ tới sau fill mới.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F15"
+}
