@@ -1,0 +1,39 @@
+{
+  "attempt": "CL584-08",
+  "profile": "Synthetic offline. test_a_passed_deadline_is_reported_incomplete, test_after_the_refused_stop",
+  "receipt": ".maturin/claude-review-01/receipts/CL584-08",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5f107e1ec48b01b317d8f8112981703096b68df0bad9e46cff6ecd07213dbe53",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_a_passed_deadline_is_reported_incomplete": 2,
+    "test_after_the_refused_stop": 24,
+    "test_restore_after_the_refusal": 8
+  },
+  "trace_kinds": {
+    "not-approved": 24,
+    "new": 14,
+    "control": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "1dc29478a802a3fe1c8a0e3e361015b743a0095d4f85d01e8a970dda7a055f98",
+    "plan_copy.md": "279cd5f549d9915ad325f41d9170ffa49173b9ea3c813040ad684dbdb9ceec5e",
+    "direct.xml": "dfeb358b36c4b459d090999b66d88d13050727a6e83cf93054e93f6821063d00",
+    "rebuilt.xml": "1a23a5ae6c412a53f5e516e53e93bad10b22e72ec78ecc91316798ad518fad95",
+    "direct.trace.jsonl": "91ccb3fa81b6d60140dc53bc825588a4f12846557c33c337a8eaa36b17169c6f",
+    "rebuilt.trace.jsonl": "91ccb3fa81b6d60140dc53bc825588a4f12846557c33c337a8eaa36b17169c6f",
+    "report.md": "0c5b87abd8b8ddf4c1465e90ab74845a19df828c0d798108e961b4d3c6dabd69",
+    "cleanup.json": "6bbe97f5868b9954e536179c28a9901eb4e7c9a097dcafda927578513db3313e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 58,
+  "assignment": "BAR1M, stop chạm sau entry ở đỉnh shared waypoint rồi quay đầu qua stop lần hai. Kiểm retry budget mỗi lần đi qua, không dùng lại một điểm.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F17"
+}
