@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1112-01",
+  "profile": "Synthetic offline. test_each_account_keeps_its_own_close, test_fill_replay_with_shared_labels",
+  "receipt": ".maturin/claude-review-01/receipts/CL1112-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ef9f2c7745cfdfa73b9cec8440b47008db3ad614bfb4432e9995c7485d950ab6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_each_account_keeps_its_own_close": 48,
+    "test_fill_replay_with_shared_labels": 12
+  },
+  "trace_kinds": {
+    "control": 18,
+    "new": 42
+  },
+  "sha256": {
+    "test_copy.py": "108143ffbdf6e3b7d511e5871a0a222cce588b9e78aab90a27a9e6d397e2a026",
+    "plan_copy.md": "5bd767be10df969026c76c044f5b010dd48adbd05367b96cf5087f57af0e05af",
+    "direct.xml": "fed652b62c5d5fb4330560187daa8f727e206dc05275682f4dc44c42bcbee85f",
+    "rebuilt.xml": "ba3c189350647d09d4256cfc732ad259ba920faecc3539be7a494abf6494c2dd",
+    "direct.trace.jsonl": "5c40dbb663f14d164fa85cb48135580144d355e3e74db1f90ef0f53364c055e7",
+    "rebuilt.trace.jsonl": "5c40dbb663f14d164fa85cb48135580144d355e3e74db1f90ef0f53364c055e7",
+    "report.md": "954f174c6bf1fcbab15620116e59a6bf14d6b38b1a7f7797edd05488ba99864b",
+    "cleanup.json": "4111c5677f22e595fccf73d45b7fc32ae373be86f003538382e6c53bc413b6b0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Định danh giao dịch đã đóng. Kiểm cùng ID fill khác side ở hai tài khoản.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F13"
+}
