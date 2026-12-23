@@ -1,0 +1,38 @@
+{
+  "attempt": "CL484-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL484-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f17e6e43220ffc4fd15736a2c55b18e8e824618cbe841168aaf4b4098090eef1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_renewed_fx": 12,
+    "test_restore": 4,
+    "test_ttl_around_check_and_arrival": 20
+  },
+  "trace_kinds": {
+    "ttl": 20,
+    "renew": 12,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "4312d95e41ddc85781ae2ee720fe0fe3cf1d2d8939be30b6278ae7eb63d3cfe1",
+    "plan_copy.md": "db0e83178c3ee91b9c78ffbec3c007139afa803321cf6418a6891d3331558b5c",
+    "direct.xml": "69ac4962f505e2a15e73d9c47ec3b82d783a1b75da49a56cbb27d3779661c76b",
+    "rebuilt.xml": "34decc76e469e13cb0a97f84826e2ac1fc8191803c36e2a0542535f1df56b20a",
+    "direct.trace.jsonl": "63ff5f5b6169aaaf40845aecf34d6e2bdd81ad2519a30c2656575bc62908ceb8",
+    "rebuilt.trace.jsonl": "63ff5f5b6169aaaf40845aecf34d6e2bdd81ad2519a30c2656575bc62908ceb8",
+    "report.md": "71d372700eaff06d17b3b40360155a819d670337cbf35f1df6e22bc6a70f7b19",
+    "cleanup.json": "99a81b9222f695c70eefd122cb08d1883f5aec5cb5b68d14c6f6b8874ce9b228"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Cross pool nhiều settlement, FX chạm TTL lúc breach.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 36
+}
