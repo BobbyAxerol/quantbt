@@ -1,0 +1,439 @@
+{
+  "attempt": "CL1240-01",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_slice_due_at_the_deadline",
+  "receipt": ".maturin/claude-review-01/receipts/CL1240-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "cde0cbcdf8d4fb548417e43bf7dd3459b908ae5643b02b6f6433058e001a1449",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_each_clock": 17,
+    "test_recorded_slice_due_at_the_deadline": 1,
+    "test_restore_after_the_refusal": 10
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 13,
+    "restore": 10,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "75739d2a46af9e12f27ab8821e6055dba61bb45ceee462f8ec75a793b05a0868",
+    "plan_copy.md": "c35a08b5d14464101c58e7c0b2371017db557d08245d2fb7e1809b62a76152f0",
+    "direct.xml": "5df69c20c7b6118c0ea6b455458b339df4a9c832dfc98bcd093f03b6b53b1f65",
+    "rebuilt.xml": "1f9e70899dcda72420c23cdef5aea4eb21e7a2361fbd8c30f09fe3c04480c64d",
+    "direct.trace.jsonl": "a1ddc162852521605e242e72269a08d6714bc960ea152e46f5ac8f36d85ce40b",
+    "rebuilt.trace.jsonl": "a1ddc162852521605e242e72269a08d6714bc960ea152e46f5ac8f36d85ce40b",
+    "report.md": "5e73e0ce76ec8784cd3db523d4aa928700567345456da9468bf373c23baf3556",
+    "cleanup.json": "3dec0798670b512c12b4d730fd7dc862c9102a9b9abb04b1ad423a752cbcc887"
+  },
+  "failed_ids": [
+    "test_each_clock[-1-back-deadline-21]",
+    "test_each_clock[-1-back-deadline-23]",
+    "test_each_clock[-1-back-one-late-next-slice]",
+    "test_each_clock[-1-other-order-lets-go-in-time]",
+    "test_each_clock[1-back-at-the-slice]",
+    "test_restore_after_the_refusal[-1-back-deadline-23-13]",
+    "test_restore_after_the_refusal[-1-back-deadline-23-19]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "CL919/920, giới hạn lệnh con. Kiểm slice bị bác vì giá đổi rồi giá quay lại trước deadline.",
+  "pass_count_by_junit_per_role": 21,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_each_clock[1-back-at-the-slice]",
+    "request_hash": "bbe441064b4d214ff2e6ecb63356098d666619135280c773a3180b3461f3a01e",
+    "observed": {
+      "2": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "22": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            12,
+            100
+          ]
+        ]
+      },
+      "45": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            12,
+            100
+          ]
+        ]
+      },
+      "8": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      }
+    },
+    "expected": {
+      "2": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "22": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ],
+          [
+            22,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19200,
+              0
+            ],
+            [
+              308,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            12,
+            100
+          ]
+        ]
+      },
+      "45": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ],
+          [
+            22,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19200,
+              0
+            ],
+            [
+              308,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            12,
+            100
+          ]
+        ]
+      },
+      "8": {
+        "fills": [
+          [
+            2,
+            100,
+            0,
+            4
+          ]
+        ],
+        "money": [
+          [
+            [
+              19600,
+              0
+            ],
+            [
+              304,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      }
+    }
+  }
+}
