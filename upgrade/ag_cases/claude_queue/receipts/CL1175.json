@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1175-01",
+  "profile": "Synthetic offline. test_second_crossing_after_the_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1175-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2c3fab190a26da36dcd59c3c23b726af154ccc00f93947e9cafd3df0c2a941ae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_second_crossing_after_the_refusal": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "1f84f77be256a8af4fdc259bdb4a386bca149fcc016c4c90aa96e2a4b75181d0",
+    "plan_copy.md": "db90f168420cdfc5d96a2e183b46892d9112b4a373eb285980f0289541b7b29c",
+    "direct.xml": "16d6cb2f1e9d63f44d381002852bb9452a8059504f20f15497def7dd97e5665e",
+    "rebuilt.xml": "532c33fa270b4e734b0f0b879a28222135e77bf79d8ac1ab158cf467396824ee",
+    "direct.trace.jsonl": "48733e8f9fb92ce85c97ca9cb8e8975b40648056af35a102d2437ff02696c4b0",
+    "rebuilt.trace.jsonl": "48733e8f9fb92ce85c97ca9cb8e8975b40648056af35a102d2437ff02696c4b0",
+    "report.md": "2c9fa06cc067aedbcd83ddeca990304c2d63e3bfc5274ecfac92c6ac0c0f6abb",
+    "cleanup.json": "8a180ea21a71f50e95d7d5153a10987343637e236696a0384af1ca2f74d45371"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "CL746/910, hủy bảo vệ trước liquidation bị từ chối. Kiểm tái lập bảo vệ sau reject, thử lần xuyên thứ hai trong cùng path.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F17"
+}
