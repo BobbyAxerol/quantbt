@@ -1,0 +1,37 @@
+{
+  "attempt": "CL591-01",
+  "profile": "Synthetic offline. test_control_different_group_names, test_same_group_name",
+  "receipt": ".maturin/claude-review-01/receipts/CL591-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "337577ec24cb9ebcdef02fc88a603555dd95c0c7e6293d48de01b178f10c4a79",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 128,
+  "trace_rows_per_role": 128,
+  "distinct_trace_request_hashes": 128,
+  "test_groups": {
+    "test_control_different_group_names": 16,
+    "test_same_group_name": 112
+  },
+  "trace_kinds": {
+    "new": 96,
+    "guard": 16,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "882392417074754120e05c1b671ff72dee160da25de854ea4e3851c9d0b13ee7",
+    "plan_copy.md": "79cc6eb974225b2a0df5c74492a83b89c8d65db115718d3c58010267d93aad36",
+    "direct.xml": "2f7dce627a7f06d8b4ce44e1b618ae54fc665fb9d24b0bb0a3ee15c02f010a70",
+    "rebuilt.xml": "6f928cd24d865fdb3482c8aa65390bf544d04295939f41e8d2411da316b8ae32",
+    "direct.trace.jsonl": "6456b76aa043de7e546d31b004327899ea70df0f3113117f2f0f30279a67566c",
+    "rebuilt.trace.jsonl": "6456b76aa043de7e546d31b004327899ea70df0f3113117f2f0f30279a67566c",
+    "report.md": "ba4c35bb466a5739f80aa4a7ff452e998b17dfbb1d1071023401d0abe689b762",
+    "cleanup.json": "9198da1e34350812b38e955f9f34dfa322a81a7c11281f142eac2c049a589dc9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 128,
+  "assignment": "V4/V5 hai OCO khác chủ dùng cùng tên nhóm rồi thay lệnh khi giá gap qua cả hai. Đối chiếu Python và Rust trong giao được hỗ trợ.",
+  "pass_count_by_junit_per_role": 128,
+  "parent": "F17"
+}
