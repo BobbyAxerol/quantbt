@@ -1,0 +1,41 @@
+{
+  "attempt": "CL309-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL309-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "03bb67c36781f6a29e90e6e5b8ccc88a50b618b1d42e3776b17545354e3f19ca",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_control_restore_after_the_quote": 4,
+    "test_restore_before_the_quote": 32,
+    "test_restore_then_cancel_later": 16,
+    "test_two_restores_before_the_quote": 4
+  },
+  "trace_kinds": {
+    "main": 16,
+    "control": 16,
+    "cancel": 16,
+    "twice": 4,
+    "after_quote": 4
+  },
+  "sha256": {
+    "test_copy.py": "4771f57c0afbf4bcd86a99b8b98247ead5a21cc2987e48851bbaca547310a1d5",
+    "plan_copy.md": "03c03aabf975ce28b9e182415aa86d9e73726169343448b93aca101ea0daa940",
+    "direct.xml": "3b4faf74870c2f4afaa9b72c6c4a5783ee28ec7a6847e52c1f19bb5ef0c6b74b",
+    "rebuilt.xml": "ce0e602daa134f863763761e2024ed2d95ca643b94c394bc4b4fbb76b0b201aa",
+    "direct.trace.jsonl": "f573a342ee23e7e34a8fb523e9ee31dc7b3148caedec8b6d21511391b269a4d7",
+    "rebuilt.trace.jsonl": "f573a342ee23e7e34a8fb523e9ee31dc7b3148caedec8b6d21511391b269a4d7",
+    "report.md": "5303b8854415758117ccb18e05006a93f608be0c589ef04de7ae953cce967cff",
+    "cleanup.json": "9bd1fd1de2f56d43c0e7019ce33f54e00ab722cef06280c9cc5c15128a94e96f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Restore lúc cặp lệnh đã chéo nhưng chưa có quote. So số lần hủy và ID terminal.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 56
+}
