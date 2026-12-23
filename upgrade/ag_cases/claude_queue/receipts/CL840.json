@@ -1,0 +1,37 @@
+{
+  "attempt": "CL840-03",
+  "profile": "Synthetic offline. test_a_larger_count_is_refused_and_not_rounded, test_one_count_rounds_keep_their_sign",
+  "receipt": ".maturin/claude-review-01/receipts/CL840-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "54a6aa9af6220e5b1da15f36e6173340f34e96a658f5ad8085877d69b4c916d8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_a_larger_count_is_refused_and_not_rounded": 2,
+    "test_one_count_rounds_keep_their_sign": 12,
+    "test_two_rounds_at_the_largest_count": 6
+  },
+  "trace_kinds": {
+    "new": 18,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "f89defc47e3099a870a6a97b5436f9da230aae3a6c808d4e0994756ebce37123",
+    "plan_copy.md": "3d6ec082c28759d66bd9af01d938385a084a1c58a080f86e0953870d200968c9",
+    "direct.xml": "ae0c44897a9272ba0ffcf4e637ca728aeadcecbfa437d5298a64e557d05bcc18",
+    "rebuilt.xml": "47e36802605de113edf4e48c70bdb868282883bd2c38f674ca41a10f3e4e7700",
+    "direct.trace.jsonl": "d9cba6a7a3ce2ef5618455d5b7fa2b6a4b370c14c71aae6d5e72313a6f6a9a97",
+    "rebuilt.trace.jsonl": "d9cba6a7a3ce2ef5618455d5b7fa2b6a4b370c14c71aae6d5e72313a6f6a9a97",
+    "report.md": "f360b6acbb4eb28ea4eef90e98cae256dc5051acca4045e04bf7f68a0febea12",
+    "cleanup.json": "6e75160fd69c465b90d6479d5ae85d99e4b8fafbfe9c8be63a950fb4b1f676fd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Phí có native count rất nhỏ và NAV lớn. Phân loại dấu realized từ posting, tránh dùng chênh NAV binary64.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F13"
+}
