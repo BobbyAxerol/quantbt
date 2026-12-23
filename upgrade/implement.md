@@ -98100,3 +98100,21 @@ Tại 69c2f3c có biên nhận đầu tiên của 114 ID CL844–963 và 32 ID C
 Tiếp tục kiểm theo từng lần bổ sung. Claude đã nối lại sau khi hết hạn mức
 phiên, chốt lượt đã chạy trước khi nhận dải kế. Giữ mở các câu hỏi về
 bảo vệ khi thanh lý bị bác, STP, FX muộn và sức mua F10 trên ứng viên.
+
+<a id="cl1284-cl1443"></a>
+### CL1284–1443 · Kiểm tra journal xuyên phiên và khớp lệnh
+
+[Ma trận 160 ID](QUANTBT_CLAUDE_EXECUTION_CL1284_CL1443_VI.md) và
+[quy trình phối hợp](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Bobby giao
+tiếp ngày 23/12/2026 UTC. Claude nhận tám dải 20 ID, kiểm từng ID và
+đọc chéo mỗi bốn ID, ưu tiên CL1256/F19, F10 và trạng thái bảo vệ sau
+reject. Q121 phụ trách posting, OMA xét lifecycle, RI kiểm readback.
+Codex kiểm độc lập trước khi sửa và xác nhận trên ứng viên riêng.
+Ghi rõ oracle, giới hạn, JUnit, trace hai vai, lỗi có đối chứng, owner
+và biên nhận cleanup. Không nâng kết quả pin cũ lên xác nhận bản sửa.
+
+Đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Chỉ ghi kế hoạch và bằng chứng trong cây đang dùng. Claude dùng một
+probe và một quick đủ điều kiện, tăng tối đa 1 GiB, Codex tiếp tục
+trong 12 GiB. Chừa 5 GiB và 100.000 inode. Giữ bản cài, log và manifest.
+Không chạm job khác, không đồng bộ, CI, push hoặc phát hành.
