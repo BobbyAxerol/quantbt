@@ -13493,3 +13493,40 @@ sau đính chính. Chưa suy ra khả năng dùng rebate từ ca thiếu FX.
 Claude ACK đủ năm phiếu lúc 17:12:37 UTC ngày 23/12/2026. SHA256 của
 CL1604_CL2603.sha256 là c5d2a26eee870d2943aedbe26a3cd816f76e5c1ab7b9f7cbdc8401e6b04a416c.
 Mỗi nhóm đã nhận thứ tự dải qua cả năm phiếu, ghi START khi chốt dải cũ.
+
+<a id="cl2604-cl3603"></a>
+### CL2604–3603 · Năm phiếu dự phòng cho tám nhóm
+
+Bobby yêu cầu giao tiếp qua sáng. [Hàng trước](implement.md#cl1604-cl2603)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Nối 1.000 ID sau
+dải tương ứng của từng nhóm, không tăng số worker hay mở thêm lane.
+
+- [CL2604–2803](QUANTBT_CLAUDE_EXECUTION_CL2604_CL2803_VI.md) · Quyền khớp sau amend và liên kết chéo
+- [CL2804–3003](QUANTBT_CLAUDE_EXECUTION_CL2804_CL3003_VI.md) · Clock, thanh khoản và phân bổ tiền
+- [CL3004–3203](QUANTBT_CLAUDE_EXECUTION_CL3004_CL3203_VI.md) · Nguồn dữ liệu và sức mua sau partial
+- [CL3204–3403](QUANTBT_CLAUDE_EXECUTION_CL3204_CL3403_VI.md) · Đơn vị, giới hạn số và checkpoint
+- [CL3404–3603](QUANTBT_CLAUDE_EXECUTION_CL3404_CL3603_VI.md) · Phản ví dụ phân biệt và kiểm bù
+
+Mỗi phiếu có tám dải, mỗi dải 25 ca. Claude giữ b0da76d4 / 078bb6e2,
+một người đọc chéo sau bốn ID và khi hết dải. Ghi ACK theo hash,
+START khi nhận dải và FINAL theo ID. Báo tiến độ lúc 03:00 UTC ngày
+24/12/2026. Nếu phiên bị gián đoạn, so khóa, manifest và hai vai trước
+khi tiếp tục. Ưu tiên ca kiểm bù. CL1634-01, CL1636-01, CL1638-01 đã
+rút READY vì chưa tách được trigger khỏi fill. Dùng trạng thái quan sát
+trực tiếp hoặc đối chứng phân biệt được hai thời điểm. Kiểm thêm F19
+và F20 khi tổng đúng nhưng bản ghi có thể gắn sai chủ. Chỉ kết luận
+theo route và oracle đã đo. Codex giữ trách nhiệm kiểm chứng độc lập.
+
+Nền 9cedc6e, Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Đã so phần giao từ nền chung, chỉ giao kiểm các hợp đồng sẵn có. Không
+đổi symbol, mã nguồn, pin, hạ tầng hoặc nhánh song song. Claude giữ
+tổng trần tăng 1 GiB gồm hàng đang chạy. Codex giữ 12 GiB quay vòng,
+riêng kiểm phiếu dưới 16 MiB, chừa 5 GiB và 100.000 inode. Giữ logs,
+receipt và môi trường. Chỉ thu hồi scratch đã duyệt sau từng lượt.
+Không CI hoặc phát hành.
+
+Kiểm trước giao đủ 1.000 ID liên tiếp, 40 dải, 44 liên kết đúng đích,
+không có ID trùng hoặc dòng tình huống trùng nguyên văn với ma trận cũ.
+Launcher giữ đúng hash. Không có scratch cần xóa. Hệ thống còn
+511.828.299.776 byte và 80.654.700 inode, toàn máy giảm 8.122.368
+byte khả dụng từ đầu lượt trong khi các tiến trình khác cùng chạy.
