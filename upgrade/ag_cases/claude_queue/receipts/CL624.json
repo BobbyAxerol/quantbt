@@ -1,0 +1,95 @@
+{
+  "attempt": "CL624-01",
+  "profile": "Synthetic offline. test_minimum_at_the_limit_price, test_pinned_today_not_approved_remainder_below_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL624-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6895271aa005a7943e6d5ad903d5e57c018a264595dc2deea9dcdb7dacbdb6c3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_minimum_at_the_limit_price": 16,
+    "test_pinned_today_not_approved_remainder_below_the_minimum": 4,
+    "test_restore_between_placement_and_print": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 4,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "3a53e2bf720647f3f57de1aa8259ffde1766e9e3de340e8b9174e3b298bc615c",
+    "plan_copy.md": "ccde102892bb659aa2e7bf5bd48a9f1f18eabfec1e13654fe825cbaf601e5eee",
+    "direct.xml": "61370c188a4e561650c840347a265e429cbcecd24a4dfe0b82ec2da7f1818b84",
+    "rebuilt.xml": "86a3f10ab74a1373ce9dccaf9342fdd0aefa817fbe4f64f8862c5b9aee0302d1",
+    "direct.trace.jsonl": "243c08835a15c42fdeab6672a00099ec2d1159407c7b2b50845377ddab64c4c8",
+    "rebuilt.trace.jsonl": "243c08835a15c42fdeab6672a00099ec2d1159407c7b2b50845377ddab64c4c8",
+    "report.md": "ebfe213de8c5c31fc4463f6d5375acdb551cfb8305e07d111be5cdc3ac17972c",
+    "cleanup.json": "a84a2c8235ae32e403deeb8adf966407420bed7d2a4548d20f503d5bc38c5fd3"
+  },
+  "failed_ids": [
+    "test_minimum_at_the_limit_price[-1-position-400000-1]",
+    "test_minimum_at_the_limit_price[-1-position-5000-1]",
+    "test_minimum_at_the_limit_price[-1-spot-400000-1]",
+    "test_minimum_at_the_limit_price[-1-spot-5000-1]",
+    "test_restore_between_placement_and_print[position-1]",
+    "test_restore_between_placement_and_print[spot-1]"
+  ],
+  "reported_distinct_hashes": 24,
+  "assignment": "SELL limit đúng minimum theo giá lệnh, band trên rất rộng, partial còn dưới minimum.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_minimum_at_the_limit_price[-1-spot-5000-1]",
+    "request_hash": "45519871bc33501e426a59db707c66d4f8d5b6fdf38c0faca0aa303c145c3eb1",
+    "observed": {
+      "after": {
+        "base_hold": 2,
+        "cash_cents": 2010055,
+        "fills": [
+          [
+            2013,
+            1
+          ]
+        ],
+        "inventory": 49,
+        "quote_hold": 0,
+        "reasons": []
+      },
+      "before": {
+        "base_hold": 3,
+        "cash_cents": 2000000,
+        "fills": [],
+        "inventory": 50,
+        "quote_hold": 0,
+        "reasons": []
+      }
+    },
+    "expected": {
+      "after": {
+        "base_hold": 0,
+        "cash_cents": 2000000,
+        "fills": [],
+        "inventory": 50,
+        "quote_hold": 0,
+        "reasons": [
+          "NOTIONAL_MINIMUM"
+        ]
+      },
+      "before": {
+        "base_hold": 0,
+        "cash_cents": 2000000,
+        "fills": [],
+        "inventory": 50,
+        "quote_hold": 0,
+        "reasons": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    }
+  }
+}
