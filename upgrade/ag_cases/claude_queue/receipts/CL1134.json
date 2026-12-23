@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1134-01",
+  "profile": "Synthetic offline. test_idle_symbol",
+  "receipt": ".maturin/claude-review-01/receipts/CL1134-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "263b842a816d9c5da8af2731fa0fde0431482b49654dbc98940c6deffcc05203",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_idle_symbol": 48
+  },
+  "trace_kinds": {
+    "new": 48
+  },
+  "sha256": {
+    "test_copy.py": "862ae97bb566819c517c8b6e66601063be2999176658c74e5f4bcfebe918666d",
+    "plan_copy.md": "14ab90fa57745dd5b89091520b4deac193c276e939c58fd05875e7624054790d",
+    "direct.xml": "f06cebce0048b2e303b44712fa60af9b43eabfddc46a659c7548ea08c929806b",
+    "rebuilt.xml": "eeca66fd752dceff1bdf35918c29225ec347ca9e1603b2c61f29fff0a76f4419",
+    "direct.trace.jsonl": "e0017b3566d99dd33ac33463886d4667f3724197d40ac70da03d330548434edf",
+    "rebuilt.trace.jsonl": "e0017b3566d99dd33ac33463886d4667f3724197d40ac70da03d330548434edf",
+    "report.md": "1fd8fbb01f631709e525669685a711792e8efda0ac7922e196bb9640bc888662",
+    "cleanup.json": "24ef7768b6b393d84782d5062121aa41b8945c2e29990e38650e484cdbeba017"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Portfolio và event trên lịch lệch pha. Kiểm thay giá carry ở mã không giao dịch.",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F13"
+}
