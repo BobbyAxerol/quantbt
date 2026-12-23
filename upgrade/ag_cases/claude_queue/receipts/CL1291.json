@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1291-02",
+  "profile": "Synthetic offline. test_new_id_after_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL1291-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5fa481c54f5cc21b5547659fe846b126bfc7703a92f24b24023039164ea9780f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_new_id_after_cancel": 32
+  },
+  "trace_kinds": {
+    "new": 24,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "6157bcb99ffe49272252c96ad717eccf5f4d49e711284652b0ee6ec56200eec9",
+    "plan_copy.md": "022bf7d2d10cb26ceebe49b6987f5a72a588d67a9110d7c8d640886e9c9becf7",
+    "direct.xml": "4dd59162ac3f1a044db67d23a813769e844e2a84d75d4da57ec195c986a0a064",
+    "rebuilt.xml": "7038a72441dd12decd77f8c4d88ff8ecae0f78301c11051586bd7aefa51c5482",
+    "direct.trace.jsonl": "9cafbba6b56855a73a340e9279e3ffc4daae443ef3e041b79d65b8e285998717",
+    "rebuilt.trace.jsonl": "9cafbba6b56855a73a340e9279e3ffc4daae443ef3e041b79d65b8e285998717",
+    "report.md": "4040517d670aae1eb476b14b00147c889a66356500c179a59dbf48f41f98af06",
+    "cleanup.json": "dae0c5a1decd1b358fdb1737465b400511157588f2466e878597415d63764410"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Đổi loại lệnh tại giá vượt trigger. Kiểm khôi phục sau ACK cũ rồi đặt lại bằng ID mới.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
