@@ -1,0 +1,38 @@
+{
+  "attempt": "CL770-02",
+  "profile": "Synthetic offline. test_bill_of_the_position_held_at_the_fixing, test_one_and_two_fills_agree_only_without_a_fixing_between",
+  "receipt": ".maturin/claude-review-01/receipts/CL770-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "119346a9300cad846b2be287281ed247c8fe2345fbd8cd8587dd9369bcb4ce39",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_bill_of_the_position_held_at_the_fixing": 30,
+    "test_one_and_two_fills_agree_only_without_a_fixing_between": 8,
+    "test_restore_while_flat_between_the_two_fills": 4
+  },
+  "trace_kinds": {
+    "new": 30,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "0cb0e53ebca8b7d8a1a1274107e1339ab75d25b6f4d01e66b508964ef590ff72",
+    "plan_copy.md": "cfa9c69cf3daec81aab55fa4b0cfe9b2281d5df8e344734ae5c3806f4bc4aa5d",
+    "direct.xml": "7581a3d75899d97faa38cdbc38b06d5fa44ed9d71d51a11c17dba5901e5071bc",
+    "rebuilt.xml": "b819fd1fd8e958c23b57a3c8fb2a323e08be2aa1f07107f07c3e7969e1fa09bb",
+    "direct.trace.jsonl": "9a4c0d28f751968e3c99f5afed48d423e480591e793b12aee9bc293632935984",
+    "rebuilt.trace.jsonl": "9a4c0d28f751968e3c99f5afed48d423e480591e793b12aee9bc293632935984",
+    "report.md": "fb051198096fb3f703a04df006bfe68b644af3829d2c96d222f00b97ac54e35c",
+    "cleanup.json": "77e90a5301ec0e95e3961f4c243d0353da06fd37e4bd10b178b51aaf11ea1114"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Đổi chiều qua zero ở đúng mốc funding bằng một fill hoặc hai fill. Chỉ yêu cầu tương đương nếu fixing không xen giữa.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F15"
+}
