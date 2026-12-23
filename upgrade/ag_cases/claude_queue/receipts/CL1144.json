@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1144-02",
+  "profile": "Synthetic offline. test_two_empty_segments",
+  "receipt": ".maturin/claude-review-01/receipts/CL1144-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c052c64a8759c1c5cd7752f01a0fb088025549ad310dac00bf0919d4c3024458",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_two_empty_segments": 48
+  },
+  "trace_kinds": {
+    "new": 48
+  },
+  "sha256": {
+    "test_copy.py": "12153f084dbbd994863baaec917599f70538a18d5831d0e8ae685dbdb52ffb5d",
+    "plan_copy.md": "9b748a7acddf02e4dc084332ac88c082cfb8fe4a6871c478bd7c82f59b2eb365",
+    "direct.xml": "f20b304020faa6194a6901f71c208e69984c39a19e639343883d54a5f1cabf4e",
+    "rebuilt.xml": "c8b797d13900fd4a96d77c144e3c3a85d397683d23b906874f0f99b398dcefe3",
+    "direct.trace.jsonl": "c2656c5619d1a4c9c50bbb5002c96754943eb8ab7566537e2f1b11e4e118b2ca",
+    "rebuilt.trace.jsonl": "c2656c5619d1a4c9c50bbb5002c96754943eb8ab7566537e2f1b11e4e118b2ca",
+    "report.md": "ae43294ea05bc2aeb286b3b2db6fb8c864978bfa4370bbb784644438bb6a0d74",
+    "cleanup.json": "b117e419c93b1dc4a2f718a7bcf71d2ef6a3bd0c10ee27feff866c381f481eb2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Lịch sử carry liên đoạn. Kiểm hai đoạn rỗng giữa hai bill thật.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F13"
+}
