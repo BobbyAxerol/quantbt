@@ -1,0 +1,46 @@
+{
+  "attempt": "CL1083-02",
+  "profile": "Synthetic offline. test_bankrupt_trader_after_the_correction, test_control_without_a_correction",
+  "receipt": ".maturin/claude-review-01/receipts/CL1083-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d2348cb1d5ba1be7ebd061fc9969b5175d6ed2d4ea7d34cd4b1d11c8f3817458",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_bankrupt_trader_after_the_correction": 10,
+    "test_control_without_a_correction": 4,
+    "test_correction_after_the_deficit_is_settled": 16,
+    "test_correction_reopens_the_deficit": 4,
+    "test_correction_uses_the_last_count": 2,
+    "test_guard": 2,
+    "test_nothing_changes_before_it_arrives": 4
+  },
+  "trace_kinds": {
+    "correction": 16,
+    "reopened": 10,
+    "before": 4,
+    "control": 4,
+    "boundary": 2,
+    "not-approved": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "9618cf92a119169cd7908770d913c72ca764018d8a391a3f1c91edc1f6a4f4b7",
+    "plan_copy.md": "2900bc04e463ce10bb4f57981ff3f25058f03c9563267b5a1dd98027d8106e39",
+    "direct.xml": "eff732d52e183f852d24c3297bf3c6cb2017ebeff61bba49a3d72c147f6b1997",
+    "rebuilt.xml": "ec9487c0955a920aa3cd2eceb4f10aecdfca999ae843f6c7a3f225bcff6c1853",
+    "direct.trace.jsonl": "1e5d0192b3fe0e86822c8ba07f706746776ed43d9a952c51d4949d6541f50a5a",
+    "rebuilt.trace.jsonl": "1e5d0192b3fe0e86822c8ba07f706746776ed43d9a952c51d4949d6541f50a5a",
+    "report.md": "b30d63f3a2c4720cb0bd64506f59f9b9b8aaac2b2b2b1538d48166b6f3e75d13",
+    "cleanup.json": "ca6b42d14501b4022c33afad95b8fa2e4d50012d1c2d467676bbd43a79729de1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Đối soát rủi ro sau pool cạn. Kiểm correction sau khi đã chốt deficit.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F18"
+}
