@@ -1,0 +1,47 @@
+{
+  "attempt": "CL905-03",
+  "profile": "Synthetic offline. test_a_sale_that_enlarges_the_deficit_is_refused, test_after_the_check_open",
+  "receipt": ".maturin/claude-review-01/receipts/CL905-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b7afff61fccd50311e524f788c95bfc7c49b4adf936e8c48e0bc3ace6cad8ded",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 62,
+  "test_groups": {
+    "test_a_sale_that_enlarges_the_deficit_is_refused": 4,
+    "test_after_the_check_open": 6,
+    "test_after_the_check_reduce": 2,
+    "test_after_the_check_the_mark_falls_again": 2,
+    "test_back_to_the_level": 26,
+    "test_limit_worse_than_the_mark": 16,
+    "test_mid_state_while_the_order_is_in_flight": 2,
+    "test_restore_after_the_spared_check": 2,
+    "test_restore_in_flight": 4
+  },
+  "trace_kinds": {
+    "level": 26,
+    "enlarges": 4,
+    "after": 10,
+    "mid": 2,
+    "restore": 6,
+    "not-approved": 16
+  },
+  "sha256": {
+    "test_copy.py": "fb1deea64cacc96e1f28e6b526a4811cf61ff2c205b8038347e4f061013c460f",
+    "plan_copy.md": "c0f4cd66f0196aa06cb99fcbbeb8f4703e8a6677dbe364c2e8587ee77c1ce20b",
+    "direct.xml": "b6fa3ddd59571a50fb938007c48863e0b43fd56e48fb66edd41aa208bf877287",
+    "rebuilt.xml": "3fb683f8e938fd94ae9d74992a24be1b3885f3f5e9f2c11c4571ec2caea4a87d",
+    "direct.trace.jsonl": "85f56acc294fcdd79bd2a721e42d91c0a3ff14936eefaa1bf6def4a0f0abc2fa",
+    "rebuilt.trace.jsonl": "85f56acc294fcdd79bd2a721e42d91c0a3ff14936eefaa1bf6def4a0f0abc2fa",
+    "report.md": "0c6ed99e2f33b8b1295e6f296b54ed35832ecc91bac23c52e5f0f0ed94c02514",
+    "cleanup.json": "55e3e5c1cf2f257e2e352d1c523de6d83106e0f8fdad1d628a8115c59954dab4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 62,
+  "assignment": "Mark rơi dưới MM rồi hồi đúng MM khi mandate tới, kiểm quyền tiếp tục",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F18"
+}
