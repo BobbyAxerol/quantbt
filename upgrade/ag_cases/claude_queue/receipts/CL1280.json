@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1280-03",
+  "profile": "Synthetic offline. test_first_eligible_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL1280-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0d4e5af37f488bf48daf7f95249b71f1d0762db9ace3da9c7dca41c92445a1f6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 55,
+  "trace_rows_per_role": 55,
+  "distinct_trace_request_hashes": 55,
+  "test_groups": {
+    "test_first_eligible_minute": 55
+  },
+  "trace_kinds": {
+    "new": 44,
+    "control": 11
+  },
+  "sha256": {
+    "test_copy.py": "a846b33c6e7cb2ed19a5f296fe0eadd636a7c14c96a1f1e02fb02e9f1fdba120",
+    "plan_copy.md": "ea0fa86fc9809fbada8b46bb82d02926d8d3464c3937df87894235ae207eb43b",
+    "direct.xml": "6c6a3da1c5433809434ed316d845d4fb0232dfd6acbab3e4ae9b8f304db52800",
+    "rebuilt.xml": "cf50f77c30fd8f605d4d638cb7f59850595bb79adf78c77d96de70d0439c5e6f",
+    "direct.trace.jsonl": "ba496a33b232aad0cbaa8891183ae6a4d3f910744460cc90b3fea428f7f88eb5",
+    "rebuilt.trace.jsonl": "ba496a33b232aad0cbaa8891183ae6a4d3f910744460cc90b3fea428f7f88eb5",
+    "report.md": "b919b931aeb8d2af1b95c6d9f178248471a46837ffe536595b1e2b8cd4482408",
+    "cleanup.json": "cfddba31fb21e96d92f5dde3f2385c371c745164191ff5bb891ab10b871aacd4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 55,
+  "assignment": "Đối soát liên route cùng dữ liệu. Kiểm V4/V5 và BAR1M trên ba phút đơn điệu có một gap, so thời điểm đủ điều kiện.",
+  "pass_count_by_junit_per_role": 55,
+  "parent": "F13"
+}
