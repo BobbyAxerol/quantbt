@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1106-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1106-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "77dd32909f37e182a3106520b27ed20a5ca0e520844d666de4b2a8d3becf50d8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_each_clock": 26,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 22,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "11b63f30b261e3a24885beeb4e465435eaf452e02a8d9fe55425e278ab443019",
+    "plan_copy.md": "00ac66be103d3f7e5748d9610ec3998b0251e0a54062809de9525f2fc065262f",
+    "direct.xml": "cd688125a86e8c1103e80ed50dc07ced9c09e07f2dcb0d3afcd06974dc9a373b",
+    "rebuilt.xml": "65d35ef75a0a1498a69092f8dc4b25d3dda3536073d829c9fc9bce7181b611a8",
+    "direct.trace.jsonl": "99a326e280cfbedb8f85d66e7f9b4fc3d789788e3d328912e86ba87e630b7a66",
+    "rebuilt.trace.jsonl": "99a326e280cfbedb8f85d66e7f9b4fc3d789788e3d328912e86ba87e630b7a66",
+    "report.md": "495c7207b2de1bfcb7930a732d8754f68f31b46fdbc725af2a5712607445b2eb",
+    "cleanup.json": "c74b243e34c83fecd15038bb4857c73d6c9955dcd2d8d6207ae7c32a427daf38"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Kiểm reserve sau chuỗi IOC và GTC. Kiểm cancel do self-trade rồi ngay lập tức resubmit.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}
