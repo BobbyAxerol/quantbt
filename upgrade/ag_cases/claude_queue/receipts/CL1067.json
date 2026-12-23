@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1067-01",
+  "profile": "Synthetic offline. test_dated_before_but_available_after, test_next_check_at_sixteen",
+  "receipt": ".maturin/claude-review-01/receipts/CL1067-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "93140649d58a50810a2d6ec146d41a5ff08c03a722b7503b01a37d2606dc8503",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 53,
+  "trace_rows_per_role": 53,
+  "distinct_trace_request_hashes": 53,
+  "test_groups": {
+    "test_dated_before_but_available_after": 2,
+    "test_next_check_at_sixteen": 2,
+    "test_nothing_happens_when_only_the_rate_arrives": 9,
+    "test_one_ns_around_the_check": 24,
+    "test_rate_and_check_on_one_clock": 4,
+    "test_restore": 12
+  },
+  "trace_kinds": {
+    "end": 22,
+    "control": 4,
+    "late": 2,
+    "mid": 9,
+    "restore": 12,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "44a8ff024320b64b26e9a39ac18e288f6d8ceb686a206352e34f53f4aef72dc4",
+    "plan_copy.md": "fb818ae7c9ed3ab37e19cb02e6549e9d30213a36b891cfd212819e060a88130d",
+    "direct.xml": "81a0356dd1f0b03f26ba4f05c046ea4d420a33b5d7244ea6d651871ae286574f",
+    "rebuilt.xml": "11744b55f6f6499f28cec2912d3992a1b9b131112212c32d978ab75366bad9fc",
+    "direct.trace.jsonl": "33519a256e92ba826910493836de68c86b445a34df0a66cb6506313fab687850",
+    "rebuilt.trace.jsonl": "33519a256e92ba826910493836de68c86b445a34df0a66cb6506313fab687850",
+    "report.md": "08c5e368e07572ec257b2cffb00f1f06a34c6803bb68567d73f0cc2d27e65a27",
+    "cleanup.json": "95483fbeb7973211b09dedbf4c74a20731baa45e3b84e18568550b9b849695b5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 53,
+  "assignment": "Mark và FX hết hạn khác nhau. Kiểm làm mới FX sau thời điểm kiểm MM một ns.",
+  "pass_count_by_junit_per_role": 53,
+  "parent": "F18"
+}
