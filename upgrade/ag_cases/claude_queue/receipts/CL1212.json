@@ -1,0 +1,62 @@
+{
+  "attempt": "CL1212-02",
+  "profile": "Synthetic offline. test_threshold_uses_the_new_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL1212-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "32583490d62fdac124b0be86932f3688ece529cca5b7107ee2d3b259640b5c54",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_threshold_uses_the_new_revision": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "2e9a8dd5d5343fd36f09a5b5d6897d05faa914940d19a33592d32d8fbc194262",
+    "plan_copy.md": "ea9716d30a8812567bfdb535a87bd8a4f35ac600f76a95bb23d81db79960d8c9",
+    "direct.xml": "cfc55edaf051f3457f5be001e56da132791b2181875c054ca73adc27af3f126c",
+    "rebuilt.xml": "7939181a616304cab615f5f4d8ab343538d59113babc7af2331740b7e8efd5d2",
+    "direct.trace.jsonl": "ee501d404e3f9f1247403876bb9494c24adced68b588324e07563ec34c456c93",
+    "rebuilt.trace.jsonl": "ee501d404e3f9f1247403876bb9494c24adced68b588324e07563ec34c456c93",
+    "report.md": "eb1e80197b9bd34dda2e980a60ab0f7e4ba86137cb388981748a5d6fbaeecaa9",
+    "cleanup.json": "a020f4f0239615e6b4ffc0158825fd3a3ede4d2cca889dba00d789423a7fe9d3"
+  },
+  "failed_ids": [
+    "test_threshold_uses_the_new_revision[amended-pending-one-short]",
+    "test_threshold_uses_the_new_revision[not-amended-one-short]",
+    "test_threshold_uses_the_new_revision[same-total-one-short]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "F10, hai khoản tiền cạnh tranh với release. Kiểm cùng principal nhưng A bị đổi revision làm giảm rebate dự kiến.",
+  "pass_count_by_junit_per_role": 5,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_threshold_uses_the_new_revision[amended-pending-one-short]",
+    "request_hash": "bf321b6d77a880f0d0dfc5a3d6166972190aa4e8e6ec9e898cd9de0fa10d9917",
+    "observed": {
+      "cash": 6399,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        3,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 6499,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        3,
+        1
+      ]
+    }
+  }
+}
