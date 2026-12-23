@@ -1,0 +1,40 @@
+{
+  "attempt": "CL465-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL465-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bf833e6843cbc6fe4cb0ba4f38f2f59c510513546433405458db06c7b669a578",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_without_reduce_fill": 6,
+    "test_fixing_takes_what_is_held_at_the_boundary": 24,
+    "test_future_second_slice_does_not_change_the_prefix": 2,
+    "test_restore_after_the_fixing": 8
+  },
+  "trace_kinds": {
+    "partial": 24,
+    "control": 6,
+    "restore": 8,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "6ccef9b153b15a33678cc641d29297bbf4b76f3ada2aa5cc415d224a0ad08f6a",
+    "plan_copy.md": "d1b61923a7b9b2a9db43a0d43fc8dfdb209f1639b450307b7a873812bb5f973b",
+    "direct.xml": "de506053a230752660df6767ec75ea6828fe74b886dad3499c60632dfc73c005",
+    "rebuilt.xml": "d38f9839ddf66d6f34d013fa9098dff2f8f475a7b801e9c5a390f8d7e9a58dc5",
+    "direct.trace.jsonl": "f679346c7d573220691ff5f6dcfb44f8e4a4bfbf7d6c967bfc08d3f56b6f620c",
+    "rebuilt.trace.jsonl": "f679346c7d573220691ff5f6dcfb44f8e4a4bfbf7d6c967bfc08d3f56b6f620c",
+    "report.md": "caf92a11c24ea05b00752ceaf0537361f691191f9705b21ccb7b57b3de660317",
+    "cleanup.json": "97c68020176555f8bc294944798fe4c3222f1e6f6684463bcb0bbc7378e2ad44"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Funding hợp đồng linear, fixing sau reduce partial.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 40
+}
