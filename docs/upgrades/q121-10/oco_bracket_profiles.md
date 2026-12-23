@@ -45,6 +45,22 @@ child while its mandate remains active. The [funding and expiry example](../../.
 shows how to check this across a disconnect. A protective GTD stays fixed
 on retries. A rejected expired retry leaves the position open.
 
+### When a triggered TP remains unfilled
+
+In the generic trigger-OCO profile, a TP can win the trigger and then
+remain working without a fill. While that family owns the trigger and
+all TP fills are zero, a stop crossing alone cannot preempt the working
+TP. The position can remain exposed through the end of the replay.
+
+The [controller](../../../rust/crates/quantbt-engine/src/orders/algorithms_v1/protection.rs)
+can rearm protection for residual inventory once all existing stop children
+are terminal and either a TP has filled at least one lot or every TP child
+is terminal. Check the protection revision and the cancel receipts before
+counting lots available to a new stop. Each bracket owns its own state.
+In the CL688 two-bracket replay, a one-lot TP fill rearmed the first
+bracket. The second bracket still held three lots with a working TP and
+no stop exit. This example covers the generic simulator profile only.
+
 ### Parent changes and protective retries
 
 With a partly filled entry, the remaining bid or ask can still be working
