@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1430-01",
+  "profile": "Synthetic offline. test_control_tokens_left_over, test_fee_only_currency",
+  "receipt": ".maturin/claude-review-01/receipts/CL1430-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "42064444b8688ab03a2faf961010b8ede48b38758a3e45d1eb6ce87a04ef43c0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_control_tokens_left_over": 2,
+    "test_fee_only_currency": 6
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "528a366fdbee54585751f9932c20dc831efdb85c56e2adc234660468987ea717",
+    "plan_copy.md": "02f78c6e6302cf9ae2fa52d0d8019cb2530df5796a0e14756de2b31006b781ee",
+    "direct.xml": "006484c153ae433f4e2009990881dd77abca45c0b9da79db4659adfdc3727e39",
+    "rebuilt.xml": "b373881a8f65faf8c1d9083d949832e3441553f67b143819458c74625c2967eb",
+    "direct.trace.jsonl": "192c09d1e185bc15d0b22e070828c5de2f2f9ea8590f44fdf6884aac72834962",
+    "rebuilt.trace.jsonl": "192c09d1e185bc15d0b22e070828c5de2f2f9ea8590f44fdf6884aac72834962",
+    "report.md": "d161f824b6bb21d8712ab48e9fa109355ad5d5ca2daea74491fa2d68e58a20a1",
+    "cleanup.json": "3ec5f8865b7a10b44707fbcd650e1019c0e5d6b44387cdb601ce814af4c76f5e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL891, sửa FX cũ sau FX mới. Kiểm chỉ dùng FX cho phí, NAV có nguồn riêng không đổi.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F13"
+}
