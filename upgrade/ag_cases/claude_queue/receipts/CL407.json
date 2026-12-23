@@ -1,0 +1,44 @@
+{
+  "attempt": "CL407-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL407-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "fdda469a24b54351623df678f1476f3f7e0ae02ac8876e6649cc4b803a80ee41",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_binance_refuses_the_flag": 1,
+    "test_client_side_cancel_after_refusal_is_not_atomic": 6,
+    "test_native_command_has_no_cancel_on_fail": 3,
+    "test_okx_payload_carries_the_flag": 2,
+    "test_received_effect_after_a_failed_amend": 2,
+    "test_restore": 6,
+    "test_without_a_cancel_the_order_stays": 2
+  },
+  "trace_kinds": {
+    "guard": 4,
+    "control": 6,
+    "new": 6,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "dc7043618cbd8d0df76789b393d9e38798e7c018b7ccdcbdd2542696cde0c8fc",
+    "plan_copy.md": "ad7611edc3fdd5dd8bf5b659c2a74dd08242e5ac0340c8513c03742628f8c26d",
+    "direct.xml": "0fbcb4b70b7b120844a7ca1be0af50b78e3225f67312c96d25c74d9aebbe11aa",
+    "rebuilt.xml": "4a4a7c72c9ed3939891d83b8d4ba69a28f2160ff97bfc5e0957629b8d540ff61",
+    "direct.trace.jsonl": "90f5a51fd55784200b72b586591a682ab7b9817ed5682bb66c80df70e9b8f07f",
+    "rebuilt.trace.jsonl": "90f5a51fd55784200b72b586591a682ab7b9817ed5682bb66c80df70e9b8f07f",
+    "report.md": "db317e574d695930a10d9c48cf3046eb143c2692330680924e2c2845af50d9d4",
+    "cleanup.json": "ea3e704002ef3999578ad89e8c43770ab03a64de55353dd839b88a2d1b61b3b4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Amend chồng hủy và fill, amend lỗi có cxlOnFail.",
+  "coverage_gap": "Lệnh native không có cxlOnFail; hủy từ client không nguyên tử",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 22
+}
