@@ -1,0 +1,35 @@
+{
+  "attempt": "CL883-02",
+  "profile": "Synthetic offline. test_only_received_marks_size_the_decision",
+  "receipt": ".maturin/claude-review-01/receipts/CL883-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "25bdbcba348c51ebd68edbfdab7a2ac0419b70054e33052051d7d6b4e6e2b16c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_only_received_marks_size_the_decision": 10
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "1d97cacf4dfc0389eb894c8a3889af2acb41a62f7d7a78396a99ba649692ebfe",
+    "plan_copy.md": "a4fd2bfe8ca4a3c8a0d1c81c4c4f78780be25bb75311cd8185ff06297d09fc7a",
+    "direct.xml": "d4848a114f7af93b8ea304edcfc1df9c0c715e6967645e905f796347150f7d1c",
+    "rebuilt.xml": "f4782a57af0245cf34d1af6a9eeb60c3d102fd6e50639e732c28b0e6b35263c3",
+    "direct.trace.jsonl": "a8a9511b9364a324642c56ee1adc0b0c39e44e37c70c2b872d6f2b2ea9f96d30",
+    "rebuilt.trace.jsonl": "a8a9511b9364a324642c56ee1adc0b0c39e44e37c70c2b872d6f2b2ea9f96d30",
+    "report.md": "e064981820b73ffdec795aa34b1ab2920bb118cfaeb71145b5877d472c690f8e",
+    "cleanup.json": "86fdf22b9c6c580315430918defba6b4b8ce869c2da0d2449495d375aa6318cd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "Owner nhận snapshot có mark trễ, biến đổi duy nhất NAV chưa nhận",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F15"
+}
