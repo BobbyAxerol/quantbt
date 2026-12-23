@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1049-01",
+  "profile": "Synthetic offline. test_forty_in_one_step_or_four, test_loan_and_step_on_the_same_instant",
+  "receipt": ".maturin/claude-review-01/receipts/CL1049-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "98a8dab92288387d1857f4590db623fe3af0806fb51574df3102b59970bca10c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_forty_in_one_step_or_four": 2,
+    "test_loan_and_step_on_the_same_instant": 2,
+    "test_second_part_of_the_loan": 9,
+    "test_small_loan_rounds_once_per_event": 2
+  },
+  "trace_kinds": {
+    "control": 3,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "cddc020e9e73244922f4e919d2444b1f70d94e17d7a3241777e7b42529f53c10",
+    "plan_copy.md": "9fa586a6980a28702b608e269d67f3baf57561405394046be2cb251a1d90a262",
+    "direct.xml": "26dad0b17db91fa3458e40e47075a42752d925c959130ed79669b16c7cf501f4",
+    "rebuilt.xml": "508e77c5eb82bd9ba2998308e5b8563ceb0fc27d25a8b668d9c17de9886a397a",
+    "direct.trace.jsonl": "608b3962efe8769db5afda17eefbb9957b28ab84b866627af299562aff23f12d",
+    "rebuilt.trace.jsonl": "608b3962efe8769db5afda17eefbb9957b28ab84b866627af299562aff23f12d",
+    "report.md": "a02b5b3d09c0206cf3692e88630e8a08194918df0ace5454fbddfe0ae0e60ef5",
+    "cleanup.json": "fe4b971186d57be37ad8556c1feaa80ef0882577b9126a229f6df4a254933ee0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Lãi vay qua biên thời gian. Kiểm vay chia tại bước lãi đầu.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F15"
+}
