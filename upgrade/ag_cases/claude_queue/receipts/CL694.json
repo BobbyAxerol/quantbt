@@ -1,0 +1,155 @@
+{
+  "attempt": "CL694-02",
+  "profile": "Synthetic offline. test_money_books_and_bill, test_observed_parent_of_each_report_wake",
+  "receipt": ".maturin/claude-review-01/receipts/CL694-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "af2e5d2f64e6566fe48113cb9e751a02617c63e7accaf5e464881f7b301762c7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_money_books_and_bill": 24,
+    "test_observed_parent_of_each_report_wake": 8,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "known-F15-shape": 8,
+    "not-approved": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "e66feeebfc5cf53a695fdfecd7ce9f9860034c329299b836fad66604e7d3b9cf",
+    "plan_copy.md": "d3f81fc00f6e6cd0a3187b898110e99602ad8fb5394081ee7849ad708ec57ca1",
+    "direct.xml": "7f98b654068a47e1f2b97d5783b5267a285a9331356ec33e19edcb22c9e6a3b4",
+    "rebuilt.xml": "6da14c892a1304648a9b178817d62fd2fcde975f5aba94ee1d6f2a20223c7421",
+    "direct.trace.jsonl": "c0552cbfe27d74b492fcb4da5d29305f480b06853e8af0ea55d6b2c94ffc428c",
+    "rebuilt.trace.jsonl": "c0552cbfe27d74b492fcb4da5d29305f480b06853e8af0ea55d6b2c94ffc428c",
+    "report.md": "979e4d815f2554a7ffa27f39b6d07d4d1655ef841a4e2591022d4732f51a7df9",
+    "cleanup.json": "34eaf6fc17a6ea60fd0c824c8534c76f6983a3dfbe3ed7d5ae606b499ea42e89"
+  },
+  "failed_ids": [
+    "test_money_books_and_bill[long-seq0-is-sym0-sequential-on-report-ns]",
+    "test_money_books_and_bill[long-seq0-is-sym1-sequential-on-report-ns]",
+    "test_money_books_and_bill[short-seq0-is-sym0-sequential-on-report-ns]",
+    "test_money_books_and_bill[short-seq0-is-sym1-sequential-on-report-ns]",
+    "test_observed_parent_of_each_report_wake[long-seq0-is-sym0-scheduled]",
+    "test_observed_parent_of_each_report_wake[long-seq0-is-sym0-sequential]",
+    "test_observed_parent_of_each_report_wake[long-seq0-is-sym1-scheduled]",
+    "test_observed_parent_of_each_report_wake[long-seq0-is-sym1-sequential]",
+    "test_observed_parent_of_each_report_wake[short-seq0-is-sym0-scheduled]",
+    "test_observed_parent_of_each_report_wake[short-seq0-is-sym0-sequential]",
+    "test_observed_parent_of_each_report_wake[short-seq0-is-sym1-scheduled]",
+    "test_observed_parent_of_each_report_wake[short-seq0-is-sym1-sequential]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Hai report tách biệt có cùng economic, available và received. Chỉ đảo source sequence, map từng parent sang callback theo log native.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_money_books_and_bill[long-seq0-is-sym0-sequential-on-report-ns]",
+    "request_hash": "89a6dd87fdbb121da69607678db9b837a6d9166ce14b10eaab3c2006f7f15725",
+    "observed": {
+      "bill": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "0": {
+          "a": 0,
+          "b": 10
+        },
+        "1": {
+          "c": 0,
+          "d": 6
+        }
+      },
+      "cash": 19968,
+      "external_fills": [
+        6,
+        10
+      ],
+      "transfers": {
+        "0": [
+          [
+            "a",
+            "b",
+            10,
+            8
+          ]
+        ],
+        "1": [
+          [
+            "c",
+            "d",
+            6,
+            8
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "bill": {
+        "0": [
+          {
+            "amounts": {
+              "a": 0,
+              "b": -10
+            },
+            "entitled": {
+              "a": 0,
+              "b": 10
+            },
+            "received": 30
+          }
+        ],
+        "1": [
+          {
+            "amounts": {
+              "c": 0,
+              "d": -6
+            },
+            "entitled": {
+              "c": 0,
+              "d": 6
+            },
+            "received": 30
+          }
+        ]
+      },
+      "books": {
+        "0": {
+          "a": 0,
+          "b": 10
+        },
+        "1": {
+          "c": 0,
+          "d": 6
+        }
+      },
+      "cash": 19968,
+      "external_fills": [
+        6,
+        10
+      ],
+      "transfers": {
+        "0": [
+          [
+            "a",
+            "b",
+            10,
+            8
+          ]
+        ],
+        "1": [
+          [
+            "c",
+            "d",
+            6,
+            8
+          ]
+        ]
+      }
+    }
+  }
+}
