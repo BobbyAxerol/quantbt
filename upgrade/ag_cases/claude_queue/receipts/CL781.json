@@ -1,0 +1,41 @@
+{
+  "attempt": "CL781-02",
+  "profile": "Synthetic offline. test_a_packet_taken_right_after_the_refusal_still_holds_the_old_amount, test_changed_amount_is_refused_and_the_sealed_state_stands",
+  "receipt": ".maturin/claude-review-01/receipts/CL781-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2da921657e579f878fad7c6008028e88e0bcf839cc8a11f28fb2bcc9b09c9452",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_a_packet_taken_right_after_the_refusal_still_holds_the_old_amount": 8,
+    "test_changed_amount_is_refused_and_the_sealed_state_stands": 16,
+    "test_control_exact_resend_is_ignored": 4,
+    "test_pinned_today_not_approved_the_same_session_goes_on_after_the_refusal": 4,
+    "test_pinned_today_not_approved_two_sessions_do_not_give_the_same_packet_bytes": 2
+  },
+  "trace_kinds": {
+    "guard": 16,
+    "restore": 8,
+    "not-approved": 6,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "c4c4c3ab92ea4654d7c34161bdda516b1c03281608abaaeac2e3bf251195854b",
+    "plan_copy.md": "7c50a3692baf0389ca496de33e36a43ed6d963c8362a8b1ea72e6284c47dbec6",
+    "direct.xml": "020616194d4b9d56ef544eab9f0a0b38e49b8a150b75c21a7aa704db3d1f5528",
+    "rebuilt.xml": "74a92ae06e46b7f45ed9c7d23d8970f7c718bb5d9e1d57cd91036bf567ef143e",
+    "direct.trace.jsonl": "a203975b5c3841152ae10f8a33c2d9074d7a8258dce539c76945206b124ce083",
+    "rebuilt.trace.jsonl": "a203975b5c3841152ae10f8a33c2d9074d7a8258dce539c76945206b124ce083",
+    "report.md": "520176a246e2248ae3003bc1dd820b896d301f3a09d95ede384a4c32e763b309",
+    "cleanup.json": "184dcea2fad5bd61aa4c3937c55dcabf4d413a291026d50883dec67a7b896c56"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Gửi lại cùng posting ID với số tiền khác một quantum sau restore. Kiểm không làm đổi phiên đã chốt.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F15"
+}
