@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1528-01",
+  "profile": "Synthetic offline. test_control_one_cent_with_a_live_and_a_dead_rate, test_empty_wallet_with_a_dead_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1528-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "92531e9cfaebddb7e5b40ffaef4cbe0f06634ce8ba8cb0fb5af13e2f845e49c4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_control_one_cent_with_a_live_and_a_dead_rate": 2,
+    "test_empty_wallet_with_a_dead_rate": 4,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "7674340c35fc1098dbd15e82606a9ea608ddb06593e9a5c983772d02ad31835a",
+    "plan_copy.md": "568554a1a3085c1ecedf2f258e8a236e7781e2f2a0e5db882d161e1d747e301c",
+    "direct.xml": "7b8330459aef3ff4f3a463a3fd6757b1194819fc2e79fed4837d636cb0d91392",
+    "rebuilt.xml": "8215ea1b7929033610f1c152d9e7734fc1f9ec043dad9d2915657686806ebbe8",
+    "direct.trace.jsonl": "1c6fa273d8116e3a7fc2c8e59826c1be0a4e389fe91d45ce2dfd7bf64c8ca220",
+    "rebuilt.trace.jsonl": "1c6fa273d8116e3a7fc2c8e59826c1be0a4e389fe91d45ce2dfd7bf64c8ca220",
+    "report.md": "ca49a96d79d45c508bf89541a61d1394f05f5764b39e708d17c0f6cc58e4f802",
+    "cleanup.json": "958248823f23e78d6b12b78485cd60be8e3b5c73eccaa773222d29d1c21b2cc1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "Hai ví cùng settlement tham chiếu. Kiểm chỉ FX ví không sử dụng hết hạn.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F18"
+}
