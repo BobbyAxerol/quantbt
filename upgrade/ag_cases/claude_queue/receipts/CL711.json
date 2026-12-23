@@ -1,0 +1,41 @@
+{
+  "attempt": "CL711-03",
+  "profile": "Synthetic offline. test_guard_ceiling_one_tick_above_the_limit, test_released_reserve_is_spendable_to_the_cent",
+  "receipt": ".maturin/claude-review-01/receipts/CL711-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8b8c41aa5559170af744bee8dd170dde9458970fd2b973accfb37f053fd023d4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_guard_ceiling_one_tick_above_the_limit": 2,
+    "test_released_reserve_is_spendable_to_the_cent": 14,
+    "test_restore_between_the_fill_and_the_cancel": 4,
+    "test_spent_released_and_turnover": 16,
+    "test_the_clock_of_the_cancel": 6
+  },
+  "trace_kinds": {
+    "new": 30,
+    "control": 6,
+    "restore": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "009f904ee920e7add674cc061e78acaa05e2bfbc6a1e939f38e24bf3b59ce512",
+    "plan_copy.md": "0b77161e7677969bda1ac0241ff216adcff7ebaf0b9c9d27d036a618dd9dcc7f",
+    "direct.xml": "9ee8202251c143bfa152a320ce92b42fd57b1aaa5aac6354dc86d025bd937083",
+    "rebuilt.xml": "83570d8a02443028bfe6bd51eed13e68b5eb6de864e64422586de8254a956743",
+    "direct.trace.jsonl": "55c6dc18c5e5e9519723a3c4e3606da3fd14339df706bc71df0d5b21ea7f5304",
+    "rebuilt.trace.jsonl": "55c6dc18c5e5e9519723a3c4e3606da3fd14339df706bc71df0d5b21ea7f5304",
+    "report.md": "bc73591168f557b931589d7bac07e106829e9a39a7c96c581c616d136475de87",
+    "cleanup.json": "5839704d48f4b42152141bfc36a958aac510aa98a901684ac631d7f4082517d3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Partial qua hai mức phí khác nhau, hủy phần dư ngay khi đủ minimum. Phân biệt tiền đã chi, reserve được nhả và turnover.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F16"
+}
