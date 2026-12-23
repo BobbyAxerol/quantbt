@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1124-01",
+  "profile": "Synthetic offline. test_transfer_then_outside_close",
+  "receipt": ".maturin/claude-review-01/receipts/CL1124-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5b4c8a89a6d8cf756bfa436f08ff5a44d4c9e8b4e4a0ec9b8533a857e011d002",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_transfer_then_outside_close": 24
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 18
+  },
+  "sha256": {
+    "test_copy.py": "43e67cdaf0674bda27374e4b94bc86d7a25bbae27e53ee4f9c0e8732729875ae",
+    "plan_copy.md": "5038fa4d31cdcdf1c6c4ddb42b4d336ab14f50184f3b81330b640401dfa6cd0c",
+    "direct.xml": "3d1ca156582dd609889af1acedf3860b55b83b69b62d41a359a6fb488dfa9c43",
+    "rebuilt.xml": "a0c3998ebcd01959b1273c6d1312f0d95d321e79690d1b74cdc273c3f6807044",
+    "direct.trace.jsonl": "71e429880fc641b5454221c848bbe81af35627d74c11e0eae1661adaadfead91",
+    "rebuilt.trace.jsonl": "71e429880fc641b5454221c848bbe81af35627d74c11e0eae1661adaadfead91",
+    "report.md": "92e016d49dd210a67bce445aa49f506510ed24d9c128de4ce66d170934c8774d",
+    "cleanup.json": "c9bab9861a45f77e44d7601b2a13635ff99b679904ee4ef26e350c295770f869"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Báo cáo account so với alpha. Kiểm một alpha flat nhờ transfer rồi alpha khác đóng ngoài.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}
