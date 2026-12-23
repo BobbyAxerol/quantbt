@@ -1,0 +1,40 @@
+{
+  "attempt": "CL955-01",
+  "profile": "Synthetic offline. test_arrays_of_one_cutoff_with_the_funding_of_the_other, test_funding_after_the_cutoff_does_not_move_the_fingerprint",
+  "receipt": ".maturin/claude-review-01/receipts/CL955-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e97277e5fd9a0ad81deeac91b30d9a4b70118997e9629d758df61f9fb0d1d33e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 33,
+  "trace_rows_per_role": 33,
+  "distinct_trace_request_hashes": 33,
+  "test_groups": {
+    "test_arrays_of_one_cutoff_with_the_funding_of_the_other": 3,
+    "test_funding_after_the_cutoff_does_not_move_the_fingerprint": 3,
+    "test_one_cache_two_cutoffs": 3,
+    "test_two_portfolio_contexts": 6,
+    "test_two_runners_of_one_endpoint": 18
+  },
+  "trace_kinds": {
+    "new": 27,
+    "guard": 3,
+    "control": 3
+  },
+  "sha256": {
+    "test_copy.py": "eeb3f9d0a55e5004c26efa4fd7d7e1ae6b7225f81277924072af1f04c983d7b6",
+    "plan_copy.md": "10658667545624cdf2193112cdbf41ecc21a02cacad8007c362f860573e7ccd2",
+    "direct.xml": "2c987e2a648fb37d282bdbe84e32b409af8406aad9913c36c24eef1bf0526469",
+    "rebuilt.xml": "96dc9a5b653187449c2fe5a1ff93de70d066912a7c9b17bd1ba3f773c83fbe7b",
+    "direct.trace.jsonl": "518c08bc6046d1b2a0527fd6501cbef07e3f6a7b96c3dd276287f27e2b55b578",
+    "rebuilt.trace.jsonl": "518c08bc6046d1b2a0527fd6501cbef07e3f6a7b96c3dd276287f27e2b55b578",
+    "report.md": "092d5e8fb41ee6152e26fa442503a74557078d5d721786a492a74c078ad58c65",
+    "cleanup.json": "366a6b28bd32a237b5dc1d6158148f7ab45e3e6aaee81a53ae25510ce76a1c48"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 33,
+  "assignment": "Hai cache chung lịch khác funding cutoff, kiểm identity và đầu ra",
+  "pass_count_by_junit_per_role": 33,
+  "parent": "F13"
+}
