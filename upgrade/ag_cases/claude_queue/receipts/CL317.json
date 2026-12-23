@@ -1,0 +1,36 @@
+{
+  "attempt": "CL317-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL317-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3c8144743b20c53a69d38035fdd46184acd10b0ccfdd78c72dc4642ddfb5b360",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_bracket_deadline_inside_the_take_profit_cancel_window": 12,
+    "test_gtd_expiry_and_cancel_terminal": 72
+  },
+  "trace_kinds": {
+    "grid": 72,
+    "bracket": 12
+  },
+  "sha256": {
+    "test_copy.py": "4278e3874d611798e6d5951cd4d63a80b03cb267a951ebf78dddb614b20af6d5",
+    "plan_copy.md": "a588d1160099bf589e082726da782a8aa48377a2b304b0c396415f5f4bb1d827",
+    "direct.xml": "fcf742ff1415393124bcd39552378845b563c8d66023200138ef670c2cb25d19",
+    "rebuilt.xml": "f41cc6582d68034dea6b6e3606e5d34ca8885d9ac004c7eee3d92e89a42a6208",
+    "direct.trace.jsonl": "49e97004b4ded214f502c182f0fa3f4c9ddbf985664418ac84733f5487849170",
+    "rebuilt.trace.jsonl": "49e97004b4ded214f502c182f0fa3f4c9ddbf985664418ac84733f5487849170",
+    "report.md": "d9417c162cbbac56e0c25387839907c6284a90219f6198dd510b8963225d591e",
+    "cleanup.json": "d35e8edacf99481aeee06190f54283bc7912d683b6116abb850d4594cc367db2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Dời ACK qua lúc hết hạn GTD trong cửa sổ cancel. Tách expiry khỏi cancel terminal.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 84
+}
