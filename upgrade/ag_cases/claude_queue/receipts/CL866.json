@@ -1,0 +1,38 @@
+{
+  "attempt": "CL866-01",
+  "profile": "Synthetic offline. test_extreme_across_the_gap, test_guard_the_policy_has_no_amendable_extreme",
+  "receipt": ".maturin/claude-review-01/receipts/CL866-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "74473d3599dee8200275fa3096da5104b00d26da570691fe7ca521473cb00937",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_extreme_across_the_gap": 16,
+    "test_guard_the_policy_has_no_amendable_extreme": 2,
+    "test_restore_between_the_extreme_and_the_gap": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 16,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "69c931b185b887f90448ec4534fe35731c6b3399ba4d8dfc2f58f42625df79d1",
+    "plan_copy.md": "8fb70dca9ba7d98f685f55934cd498ea3bc9e4ca8a6c01beea3355375bcb69ac",
+    "direct.xml": "e1091ef2b5ac31a50e17663211a7199f0f91de17ae8443d06db965dbff146d94",
+    "rebuilt.xml": "e226f12305bede422245d22af09382a482f5d18519e662e97cbf7572baf8a58a",
+    "direct.trace.jsonl": "37ec3e8ae77c0bea819610fbeb43206939a0d543311da0c50ee9542a4c82e077",
+    "rebuilt.trace.jsonl": "37ec3e8ae77c0bea819610fbeb43206939a0d543311da0c50ee9542a4c82e077",
+    "report.md": "b0f9529a51502c342f87d742fad0b6c540cd90513f091ae2839e826488d289b2",
+    "cleanup.json": "bbbf76fadb7da11885394c9d88acb793857a89dee1108a27ccdae02eade1180a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Trailing hạ đỉnh bằng amend ngay phút gap, đối chiếu đỉnh mới với cũ",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F17"
+}
