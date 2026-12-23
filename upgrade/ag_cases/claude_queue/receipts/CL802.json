@@ -1,0 +1,37 @@
+{
+  "attempt": "CL802-01",
+  "profile": "Synthetic offline. test_fee_money_one_count_short, test_restore_after_the_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL802-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b22aac340a706ec81c7c764a6ef57ca5c753e1492c3c133f5ab6a3303428f508",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_fee_money_one_count_short": 24,
+    "test_restore_after_the_refusal": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "8101a360fe69176f7ee889e950fe0a9322c43886cdf1c60b57cd9048da264d39",
+    "plan_copy.md": "0414390eb647497e22b874b76079d4dca28376150c10a4b4f199798684712884",
+    "direct.xml": "1a7b94de070f78b48908bb8c3b3fac5633bde7ab5024c46901c6c5049b36e26a",
+    "rebuilt.xml": "67f174bc46f8b236c0ef37774ad777fc20faa6bf4f90f7d5aca6da5a39b7c024",
+    "direct.trace.jsonl": "dc062ad85f8e561fdd1504070267a88a5c96cb83af6b73ebd36ca6154242a6a7",
+    "rebuilt.trace.jsonl": "dc062ad85f8e561fdd1504070267a88a5c96cb83af6b73ebd36ca6154242a6a7",
+    "report.md": "56f6220bfd7f35ac7e23c8f04313309651296c4e8ae818755b85dd8fe9040520",
+    "cleanup.json": "0c00769abdb11763df7d4b63a73fd22bee1777e68aa2cba1e8a8aa8ef0ca7307"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "FOK bị bác vì thiếu tiền phí, lệnh sau có đúng tiền. Kiểm không tiêu quote hoặc tạo fee ở ca đầu.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F16"
+}
