@@ -347,6 +347,13 @@ FOK also passes through admission before any depth is consumed. Market
 orders retain the bounded reference. Margin and fee reservations can use
 a different upper bound.
 
+Compare in native quote counts using the bound fill math and currency
+rounding. For example, three linear lots with multiplier 7 at 100.05
+give 2101.05. With quantum 1 and half-even rounding, the count is
+2101 on both sides. A minimum of 2102 rejects the order. With quantum
+0.01 the count is 210105. These are model rules for the supplied
+currency configuration.
+
 An oversized pending reduce-only request on a position keeps its real
 leaves. The risk preview caps its completion at the reducible lots when
 other packets cannot alter that account, instrument and position side.
