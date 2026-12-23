@@ -1,0 +1,39 @@
+{
+  "attempt": "CL749-01",
+  "profile": "Synthetic offline. test_a_deadline_inside_the_minute_is_refused, test_control_minute_route_with_a_declared_empty_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL749-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "941d03bf8b39e0ce2916f90e64d5f8e511705252798a53862cf8ee791718969b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 66,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 66,
+  "test_groups": {
+    "test_a_deadline_inside_the_minute_is_refused": 8,
+    "test_control_minute_route_with_a_declared_empty_minute": 2,
+    "test_minute_route_refuses": 8,
+    "test_order_routes_keep_the_order_and_invent_no_price": 48
+  },
+  "trace_kinds": {
+    "new": 32,
+    "control": 18,
+    "guard": 16
+  },
+  "sha256": {
+    "test_copy.py": "e4a49fca0156109d800f472da6a0a568a4a1d29cc057b1c6b03584023cd87b07",
+    "plan_copy.md": "7e46d8ee46ea4cff8d4cf637f321d8c23c142d845dd62ee644e3380ce65c82a2",
+    "direct.xml": "47a3411ea0978133f070d7ade911aa6f134d83d88a7020f204cf1a8ac4ef74e5",
+    "rebuilt.xml": "3ee32bdf61c46fc3904ddbb5a60cb8e56bd153d7ff0cbff3a7ae572450967a75",
+    "direct.trace.jsonl": "ac9bac93e0838c0a3c7579d17590942ed593ab2a773aae5b6636d96a8e8b4d99",
+    "rebuilt.trace.jsonl": "ac9bac93e0838c0a3c7579d17590942ed593ab2a773aae5b6636d96a8e8b4d99",
+    "report.md": "aee3dc927df6b4ac44c5f2c67bca768e15b7ef256c9015907d3b59db3885289b",
+    "cleanup.json": "1149f5db1965e6cf807cf610258deeab1333b6259093ad08f4a50ce9fb979efa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 66,
+  "assignment": "Thiếu cả phút đúng lúc GTD hết hạn. So giao thức giữ lệnh và từ chối dữ liệu, không tự bù giá chạm.",
+  "pass_count_by_junit_per_role": 66,
+  "parent": "F17"
+}
