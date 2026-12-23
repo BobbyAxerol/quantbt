@@ -97943,3 +97943,9 @@ Giữ slot, ID nguồn và microstep đúng theo policy. Hai ca mới và tám
 ca CL621 tái hiện hồi quy đã đạt trong 182 ca source với ELF F14.
 Giữ nợ kiểm installed hai vai trò, đối chiếu CL654–656 và rollback
 theo pin. Chưa mở hosted CI.
+
+#### CL634–04 · OMA/Q121 kiểm trạng thái child
+
+[Đính chính và điều kiện đóng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl634-child).
+Đối chiếu order thật và committed lots trên cả hai policy. Lỗi trạng thái
+đã tái hiện trên ELF cũ. Giữ OPEN cho hai vai trò với ELF ứng viên.

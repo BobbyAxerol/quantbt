@@ -13065,3 +13065,17 @@ cùng đối chứng. Xem `.maturin/codex-cl643/wave7/{py,third}.xml`,
 Loại lần soạn fixture red621.xml do thiếu slot khai báo và một ô tráo
 ID thành chính nó. Chờ kiểm hai vai trò trên ELF mới. CL654 trở đi kiểm
 thêm hoán vị cùng ns và sai nguồn. Không suy diễn parity venue.
+
+<a id="cl634-child"></a>
+#### CL634–04 · Đính chính cách đọc lượng bảo vệ
+
+OMA/Q121 giữ nguyên hồ sơ cũ và đính chính theo
+`.maturin/claude-review-01/corrections/CL634-04.md`.
+[Hướng dẫn](../docs/upgrades/q121-10/oco_bracket_profiles.md) và
+`test_bar1m_stop_below_minimum_reports_unprotected_remainder` đã tách
+lượng parent với cam kết thoát. Hai policy trên ELF F14 đều giữ 3 lot,
+0 lot cam kết và không còn lệnh bán hoạt động. Cả hai vẫn báo Running
+trên ELF cũ, đúng lỗi cần kiểm lại sau 541e2f8. Chỉ đạt khi ELF ứng viên
+trả Incomplete, MINIMUM_CHILD_REMAINDER và đúng một lần bác.
+Bằng chứng tại `.maturin/codex-cl643/receipts/residual634b.xml`
+và `residual634.cleanup`. Không ghi đè lần chạy trước.

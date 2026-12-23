@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.order_execution import FEEDBACK_POLICIES
 from quantbt.core.order_algorithms import AlgorithmBracket, ExecutionAlgorithmBundle, ProfitTarget
 from tests.algorithms_q12110.test_q12110_public import observation, opportunity, reports, task, template
 from tests.q12116.test_oma_ordinary_margin import gross
@@ -40,10 +41,10 @@ def test_rejected_target_does_not_spend_stop_actions(side, locus):
     assert out.nav == 20000 - 30
 
 
-def test_bar1m_stop_below_minimum_reports_unprotected_remainder():
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_bar1m_stop_below_minimum_reports_unprotected_remainder(feedback):
     from quantbt.contracts.contingent import QuantitySpecV1
-    from quantbt.core.order_execution import FEEDBACK_POLICIES
-    from tests.algorithms_q12110.test_q12110_public import balances
+    from tests.algorithms_q12110.test_q12110_public import balances, orders
     from tests.contracts.test_oma_minute_resolution import bundle
     from tests.q12116.test_oma_bar1m_modeled_suffix import TimedActor
     from tests.q12116.test_oma_bar1m_public_close import ASSETS, endpoint
@@ -64,12 +65,14 @@ def test_bar1m_stop_below_minimum_reports_unprotected_remainder():
     instrument = replace(book.instruments[0], upper_price_ticks=110, minimum_quote_notional_count=600)
     book = replace(book, instruments=(instrument,), algorithm_bundle=replace(book.algorithm_bundle, tasks=tasks))
     req = FinancialExecutionRequestV1(financial=replace(fin, order_bundle=book))
-    for feedback in FEEDBACK_POLICIES:
-        out = endpoint().simulate(financial_request=req, market_inputs=data, strategy=TimedActor(),
-                                  feedback_policy=feedback)
-        state, = out.summary(include_completion=True)["algorithms"]["tasks"]
-        assert sum(balances(out)[0, 1][:3]) == 3
-        assert state["counts"]["known_working_count"] == 0
-        assert state["actor_known_status"] == "Incomplete"
-        assert state["reason"] == "MINIMUM_CHILD_REMAINDER"
-        assert sum(r["reason"] == "NOTIONAL_MINIMUM" for r in reports(out)) == 1
+    out = endpoint().simulate(financial_request=req, market_inputs=data, strategy=TimedActor(),
+                              feedback_policy=feedback)
+    state, = out.summary(include_completion=True)["algorithms"]["tasks"]
+    assert sum(balances(out)[0, 1][:3]) == 3
+    assert state["counts"]["known_open_protection_lots"] == 3
+    assert state["counts"]["known_exit_committed_lots"] == 0
+    exits = [row for row in orders(out) if row["side"] == -1]
+    assert exits and all(not row["working"] for row in exits)
+    assert state["actor_known_status"] == "Incomplete"
+    assert state["reason"] == "MINIMUM_CHILD_REMAINDER"
+    assert sum(r["reason"] == "NOTIONAL_MINIMUM" for r in reports(out)) == 1

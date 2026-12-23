@@ -111,3 +111,12 @@ Read the open lots and working quantity separately. The position remains
 on the account until an actual exit. An entry or sibling still working
 can change the free quantity. Expiry and transient funding or balance
 failures keep their existing retry policies.
+
+For a bracket, `known_working_count` measures working entry demand.
+A fully filled entry can have zero working demand while its exit is active.
+Read `known_open_protection_lots` for open exposure and
+`known_exit_committed_lots` for lots committed to exit children.
+`known_virtual_protection_lots` tracks activation and can stay positive
+after a stop is rejected. Inspect the exit order rows and their working
+flags to check whether an exit is actually resting. Compare native state
+at execution time and client knowledge at report receipt separately.
