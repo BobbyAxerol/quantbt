@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1029-01",
+  "profile": "Synthetic offline. test_control_inside_only_no_fill_no_fee, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1029-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "879e066f826073941a4bbc00f48eabdd14aba65e3d0ac24a8c0cb5437d14cd76",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_control_inside_only_no_fill_no_fee": 4,
+    "test_restore_after_every_callback": 4,
+    "test_signed_counts_are_kept_when_everything_is_closed": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 4,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "f53a3126643421caaeca24161681660fe60a36bed3b4aab373f58c3cda71ac03",
+    "plan_copy.md": "d10321525d0b9a422b3093421403a611c7fc3b32d8157523e730e8b51b85e5aa",
+    "direct.xml": "960918c4182636987dcc2cbb2ecc462364631a613217090c24241c244cdcd42c",
+    "rebuilt.xml": "4f1e4ab6e84703723f9932c3dce6b601b1cfc83e76568a15288ac0db4ed2e3c1",
+    "direct.trace.jsonl": "10c1e29f8e3c4f68cc2278055c22d686afa3bf69574b9f07deb21b67ae763787",
+    "rebuilt.trace.jsonl": "10c1e29f8e3c4f68cc2278055c22d686afa3bf69574b9f07deb21b67ae763787",
+    "report.md": "2ec76b6d4ffe6972b39d703d889332463b7dc22994ab55ef09f356e1976e2726",
+    "cleanup.json": "b0d44def5e8cbbdfd16166d48975508fb1ad2451eecf41f4c55784c810c5cdbd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Phân bổ phí giữa ba chủ lẻ lot. Kiểm phí âm một count và tổng gross bằng zero.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}
