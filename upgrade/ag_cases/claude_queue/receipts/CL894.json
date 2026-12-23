@@ -1,0 +1,39 @@
+{
+  "attempt": "CL894-01",
+  "profile": "Synthetic offline. test_control_the_fixing_one_tick_earlier_or_later, test_guard_two_fixings_of_one_clock_without_two_fills",
+  "receipt": ".maturin/claude-review-01/receipts/CL894-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d6f282319361fef004a1e7f1670d9863e452f709bbfcb46f4cd59fc74e314c26",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_control_the_fixing_one_tick_earlier_or_later": 2,
+    "test_guard_two_fixings_of_one_clock_without_two_fills": 4,
+    "test_the_named_fill_decides_the_lots": 16,
+    "test_two_fixings_of_one_clock_with_their_own_fill": 2
+  },
+  "trace_kinds": {
+    "contract": 18,
+    "guard": 4,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "9677e8cb9aed44c2140fdca2e786a25dd3f6cf6638ad6dc180756f5073aa91cc",
+    "plan_copy.md": "a6f51f631766c3b71cf193106b5dec6d353692212c8fedc64328c84cdbe6ebe3",
+    "direct.xml": "36a72cc9c126b882309c87cb45b9daf731f11f14b8c63e574bc53f6466eaf5eb",
+    "rebuilt.xml": "d09c38a45642054ea8c29acda8c4ee8cd2a70b8db7e0e215f9b07cf1470132b0",
+    "direct.trace.jsonl": "c345d3f3d845d756c1201919a8fe23d0111f16c23874770af56d29a85c0bd229",
+    "rebuilt.trace.jsonl": "c345d3f3d845d756c1201919a8fe23d0111f16c23874770af56d29a85c0bd229",
+    "report.md": "89c98303f806ca977dd0b73d9975316526578bbbf7d3b4724cc432f8a069a923",
+    "cleanup.json": "8849e68a11c45008390ee3a877357c650e68379b88cedc4f0680d9c5c5813764"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Fixing giữa hai partial chung timestamp, thay sequence một đơn vị",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}
