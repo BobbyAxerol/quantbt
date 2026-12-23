@@ -1,0 +1,38 @@
+{
+  "attempt": "CL684-01",
+  "profile": "Synthetic offline. test_gap_below_stop, test_restore_after_the_entry",
+  "receipt": ".maturin/claude-review-01/receipts/CL684-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "be633c5d40c8d2cd404d2bc9bcda362e3c84073ec78e58ac443816cdee8a7c93",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_gap_below_stop": 24,
+    "test_restore_after_the_entry": 8
+  },
+  "trace_kinds": {
+    "not-approved": 24,
+    "control": 8,
+    "new": 16,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "93e07615dc3c8f00018cbabaf741c6f6590283d35b1d93cca54c0851c77bda7c",
+    "plan_copy.md": "aa9d7a2f26b519ca27ba4353f90fd241c4301b6343e57ca6a061784491a315d8",
+    "direct.xml": "f92fd66826454d2a5036c99be3eadf672ffb3b5801c0d23b172face8b0d2437e",
+    "rebuilt.xml": "e58243791fd77cd0252b623a09437854d591a5d58fd26551b354871bcbaf72f2",
+    "direct.trace.jsonl": "af4c4882143f5648c08e18cfb58d6d3ada42c7442c6a39d6e36c864ad3986e26",
+    "rebuilt.trace.jsonl": "af4c4882143f5648c08e18cfb58d6d3ada42c7442c6a39d6e36c864ad3986e26",
+    "report.md": "8197adac34f9381ba001aab47e505b961e0deb1855432cf424a5acd2a7227bc4",
+    "cleanup.json": "8742ca8d3ff063761adf0f002fae3871cd3773ceff776160378042b4045bd1e0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Long limit trong gap xuống dưới SL. So entry đã có hiệu lực và entry gửi sau Open, ghi giá và thời điểm thoát khả thi đầu tiên.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
