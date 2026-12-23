@@ -1,0 +1,36 @@
+{
+  "attempt": "CL727-01",
+  "profile": "Synthetic offline. test_first_bar_after_the_gap, test_no_calendar_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL727-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "978a4e1a26447dfd76de9d87de389ecde6c60b116bd520d8912f646b9f17af6c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_first_bar_after_the_gap": 96,
+    "test_no_calendar_gap": 4
+  },
+  "trace_kinds": {
+    "new": 96,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "c2a5c2faba0947a164aed08ff7999953fa985da2a248339c298eedb61f4f6526",
+    "plan_copy.md": "84899b7fa7e2e877ed9b7d63875cd2b165a7d262e71cb1edab01912ad8a90539",
+    "direct.xml": "4627e9bf8609181c3f79f09c0629038741a1595e1668b3095cb0fc838a11ca05",
+    "rebuilt.xml": "c2945b40cd3edab7f71d5070833160751c05753aa1f56dc6610d18ba8ace41fc",
+    "direct.trace.jsonl": "0b740f669b7b3a540ed1afbc92309886c3196c557e71ae1433af9ccd7c3d7cbe",
+    "rebuilt.trace.jsonl": "0b740f669b7b3a540ed1afbc92309886c3196c557e71ae1433af9ccd7c3d7cbe",
+    "report.md": "81f7561e5da52f2c918d1435bcb3e52c86c84bd70125c2b1980a396ce425b7d9",
+    "cleanup.json": "7ac0c32c8395b2d5f61199d06134c80686a084cd1663549d67815f77a7e242e0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 100,
+  "assignment": "LIMIT đang chờ qua khoảng trống calendar. Bar đầu sau gap mở tốt hơn limit và chạm SL, không dùng Close bar cũ để quyết định giá.",
+  "pass_count_by_junit_per_role": 100,
+  "parent": "F17"
+}
