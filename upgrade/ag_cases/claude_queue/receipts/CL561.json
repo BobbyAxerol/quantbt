@@ -1,0 +1,65 @@
+{
+  "attempt": "CL561-02",
+  "profile": "Synthetic offline. test_a_real_second_trade_joins, test_real_trade_once",
+  "receipt": ".maturin/claude-review-01/receipts/CL561-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2d7f6f24d2662dbd9d3f17ac4ddf51c12af6fa64e446425b67ea761f0be6b29d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_a_real_second_trade_joins": 16,
+    "test_real_trade_once": 4,
+    "test_resent_in_one_run_is_refused": 4,
+    "test_resent_round_trip_is_not_counted_twice": 16
+  },
+  "trace_kinds": {
+    "control": 20,
+    "guard": 20
+  },
+  "sha256": {
+    "test_copy.py": "b15f58a05862051e27f425036e56deac37eeb728a75a7d5f66493aeef7f6d1e4",
+    "plan_copy.md": "a88f1401d910c54037c224a095a8db67fc13df0807348f3e2aeedcb91ab528a8",
+    "direct.xml": "c26fb2117e1694fb365b67b3b8f6025b4b1f218b218cddf7c15984426cf4ebee",
+    "rebuilt.xml": "b4f89b66f29ed292eca8177cef5f571f7ef65443d4eac76ad6d5d048eabeca6c",
+    "direct.trace.jsonl": "bf6577cf6b18375f9aaaf9d91cf15eafcab01e0e68d93ef1a58447941f9e0262",
+    "rebuilt.trace.jsonl": "bf6577cf6b18375f9aaaf9d91cf15eafcab01e0e68d93ef1a58447941f9e0262",
+    "report.md": "cf6edb5c11d59ce98d05d22ca2f3b3f478ddb5496185d767f2d142b19660fc44",
+    "cleanup.json": "2a8097e739d3506a96dada74c71ac968c6ca85541ce42895a36108d9ada3a0e5"
+  },
+  "failed_ids": [
+    "test_resent_round_trip_is_not_counted_twice[-1-after-a-win-list-v1]",
+    "test_resent_round_trip_is_not_counted_twice[-1-after-a-win-nested-v1]",
+    "test_resent_round_trip_is_not_counted_twice[-1-alone-list-v1]",
+    "test_resent_round_trip_is_not_counted_twice[-1-alone-nested-v1]",
+    "test_resent_round_trip_is_not_counted_twice[1-after-a-win-list-v1]",
+    "test_resent_round_trip_is_not_counted_twice[1-after-a-win-nested-v1]",
+    "test_resent_round_trip_is_not_counted_twice[1-alone-list-v1]",
+    "test_resent_round_trip_is_not_counted_twice[1-alone-nested-v1]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Lặp fill làm đổi hòa thành lỗ hoặc thắng sau phí. Tách win rate, mẫu số và cash khỏi fee.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_resent_round_trip_is_not_counted_twice[1-after-a-win-list-v1]",
+    "request_hash": "a6864240ecebaf65f3290f9f77626cf82a88e4c55549c645591bc61ff04ace30",
+    "observed": {
+      "cash_cents": 194,
+      "counts": [
+        3,
+        1,
+        0,
+        2
+      ],
+      "fee_cents": 406,
+      "net_cents": 194,
+      "open_lots": [],
+      "win_rate": 0.3333333333333333
+    },
+    "expected": "REFUSED"
+  }
+}
