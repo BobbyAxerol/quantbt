@@ -1,0 +1,46 @@
+{
+  "attempt": "CL1362-02",
+  "profile": "Synthetic offline. test_a_second_repayment_around_the_correction, test_control_without_a_correction",
+  "receipt": ".maturin/claude-review-01/receipts/CL1362-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c3b4e1e3a338bbd1657cc61c8c3fd58413113fb89685c7fd06bd309ea18fb53f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 61,
+  "trace_rows_per_role": 61,
+  "distinct_trace_request_hashes": 61,
+  "test_groups": {
+    "test_a_second_repayment_around_the_correction": 8,
+    "test_control_without_a_correction": 2,
+    "test_control_without_a_repayment": 2,
+    "test_linked_correction_after_the_repayment": 12,
+    "test_only_the_deposit_is_there_to_repay": 8,
+    "test_record_a_correction_that_raises_the_fee": 2,
+    "test_record_an_ioc_when_only_the_maker_pays_a_fee": 3,
+    "test_restore_with_orders": 16,
+    "test_the_correction_pays_only_the_later_order": 8
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 10,
+    "restore": 16,
+    "not-approved": 5,
+    "replay": 6
+  },
+  "sha256": {
+    "test_copy.py": "c299edede99d6f5744b0de18b9cb7757f55306a8d1922826ed45292139674ee8",
+    "plan_copy.md": "f492dd7dade87fea9c735e853ac40eaf285c152f28b97761d1133aa2514eed17",
+    "direct.xml": "2affae03322344cf27217f2bae358bd8e64ab1e18e542dee8a0d00c16fac204a",
+    "rebuilt.xml": "a834edb5a006f6df32a947749d13b4f7c70dd47094b2448fcad036b48f503f00",
+    "direct.trace.jsonl": "9831f098c9b84b0362fefffb8d53ecb562a576a6208e90d91714a17356bd4dd7",
+    "rebuilt.trace.jsonl": "9831f098c9b84b0362fefffb8d53ecb562a576a6208e90d91714a17356bd4dd7",
+    "report.md": "08dfcb2c7663bf45a99642b58271f650ffe15f23f31e341267a4b95d3d97e226",
+    "cleanup.json": "3c829a8565b8f6c545609560a553dd7467a79fa2308ea9c72b180c88433fa3f4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 61,
+  "assignment": "Tiền nạp, khoản vay và hoàn phí. Kiểm trả nợ một phần bằng tiền mới trước khi có correction phí.",
+  "pass_count_by_junit_per_role": 61,
+  "parent": "F10"
+}
