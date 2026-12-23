@@ -1,0 +1,37 @@
+{
+  "attempt": "CL640-01",
+  "profile": "Synthetic offline. test_partial_exit_peak_and_gap, test_replaced_exit_price_keeps_the_past",
+  "receipt": ".maturin/claude-review-01/receipts/CL640-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bd865e1618e324b1825e34a596be07adfabd93ef32241f2b4bccfbfe799bf8b9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_partial_exit_peak_and_gap": 20,
+    "test_replaced_exit_price_keeps_the_past": 4,
+    "test_restore_continues_the_same": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 20
+  },
+  "sha256": {
+    "test_copy.py": "3e1e38c1ba8b9dd670b0e9c563ad695b8e76a869771d2731f9a4759f41bc2135",
+    "plan_copy.md": "3311faa12a8ee75d26e2697fbc170ec63f2179cceb00aabc93f323f94ea3c74d",
+    "direct.xml": "c458e6be27797aa4fc1320c41f4850891dd2c45d0855558bd17f7a131807d2ce",
+    "rebuilt.xml": "f08eef893d9d790c80e452595ea56928f7cab122ac4f22ed09e1748008d6006d",
+    "direct.trace.jsonl": "5f976f090a05f251519ec0f0bd4a1b2b6258fa3a8b4125b534660c911911e4df",
+    "rebuilt.trace.jsonl": "5f976f090a05f251519ec0f0bd4a1b2b6258fa3a8b4125b534660c911911e4df",
+    "report.md": "830425c0899409efc8c2f77c0cd5c3a686c7277ac3ad5a34ea79ed145027aa90",
+    "cleanup.json": "e88f5d714c033a07a7c80a0c190dfa3449d645c58a2506a35256dff3b39b4ef2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Trailing đổi đỉnh sau khi partial thoát, gap qua stop ở phút sau và kiểm activation.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
