@@ -1,0 +1,145 @@
+{
+  "test_owner": "Codex",
+  "description": "F15. The virtual book changes at the exact Feedback callback on 12 cells. Readback rejects all 12. The later Decision must not be substituted. Free slots pass. Same outcome after checkpoint at transfer.",
+  "scope": "Independent extra diagnostics per role on 0cf36d2. Counts excluded from main intake.",
+  "fixture": "CL599-02",
+  "fixture_sha256": "569e6dc01983dc52ee7832f8a571074f75f3f16fec104e5bbc173734aff082ad",
+  "cleanup": {
+    "groups": [
+      "clock",
+      "depth",
+      "mark",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6"
+    ],
+    "removed_empty_dirs": 63,
+    "preserved": 236,
+    "hashes": "cb1dacd3291c254712b2bbe00861a1d86ceb4b1fa6d8f49bcf202d58b05e2eaa",
+    "free_bytes_delta": 131072,
+    "free_inodes_delta": 69,
+    "before": [
+      520230318080,
+      80752747
+    ],
+    "after": [
+      520230449152,
+      80752816
+    ]
+  },
+  "probes": {
+    "clock": {
+      "tests": 20,
+      "read_errors": 12,
+      "cold_pairs": 10,
+      "sample": {
+        "actor_log": [
+          [
+            3,
+            72057594037927937,
+            0
+          ],
+          [
+            8,
+            144115188075855874,
+            0
+          ],
+          [
+            8,
+            144115188075855876,
+            10
+          ],
+          [
+            8,
+            72057594037927938,
+            10
+          ],
+          [
+            30,
+            144115188075855877,
+            10
+          ],
+          [
+            35,
+            72057594037927939,
+            10
+          ]
+        ],
+        "ledger": {
+          "books": {
+            "a": 0,
+            "b": 10,
+            "c": 0
+          },
+          "cash": 19980,
+          "fees": {
+            "a": 10,
+            "b": 0,
+            "c": 0
+          },
+          "outstanding": [],
+          "physical": 10,
+          "transfers": [
+            [
+              "a",
+              "b",
+              10,
+              8
+            ]
+          ]
+        },
+        "phase": "Feedback",
+        "ordinal": 11,
+        "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+        "expected": [
+          {
+            "amounts": {
+              "a": -10,
+              "b": 0,
+              "c": 0
+            },
+            "entitled": {
+              "a": 10,
+              "b": 0,
+              "c": 0
+            },
+            "received": 30,
+            "revision": 0
+          }
+        ],
+        "changed_at_event": 144115188075855876
+      },
+      "hashes": {
+        "rebuilt.workload.json": "592035ed63611e615fcd6ff7df34bfcc44926c34be76bad4deb857cec13f2dd9",
+        "direct.log": "d8720d7b7f0733268966ff41ec6ec93e2a0a9442f54d5728fc56fb6e77fd6573",
+        "plan.md": "b5985d28db6abf9c4bec8fb3293fd494c89490027dcf36eea2cb6e4b89b11c81",
+        "direct.trace.jsonl": "e1f58e967713f65ea30e08b5b62d8c8d8d90a26c8aa8f4cba152bfc4dc8aac4f",
+        "ids.json": "87adec5b4462f1ce7a22c94b952fb41f3a402e8412d8f596b934b32a8d8028a1",
+        "rebuilt.log": "d9c31ae366408392ff8206ae0a9786483d83d7e6731274fcffa5d39230c02390",
+        "rebuilt-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "rebuilt.trace.jsonl": "e1f58e967713f65ea30e08b5b62d8c8d8d90a26c8aa8f4cba152bfc4dc8aac4f",
+        "run.log": "065e3fedc6ddf873bb1b1fa80a8663875996e5e24b2a62815e82ea190c0b3883",
+        "before": "94f62579f9aa4fe95fbe70a6eba2dc07b57a8cbdb40a34e13c1c185ee956a5cb",
+        "direct-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "direct.workload.json": "592035ed63611e615fcd6ff7df34bfcc44926c34be76bad4deb857cec13f2dd9",
+        "run.sh": "c64c04a768e90be11b9541f8e2b13bcded21c20b60b7d284a47d55d0667729a1",
+        "direct.xml": "555f31d280823bd34a689212275cabad4cedac846918e491bb025b55dc65bfb5",
+        "rebuilt.xml": "473dff2230197a45c7a2f70b777ea9f08686be29d32e15e6fdef59fa6d285c78",
+        "test.sha256": "d4a43f0554a78549c44f65f0c5bb0e19a3ee8b3cb62927213cfcc26f3c858a91",
+        "rebuilt.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "direct.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "test_sha256": "4137804253a6cab548e512b404bb2a4d5eb22592047e3eff87c9fee101ec6956",
+      "receipt": ".maturin/codex-cl603-intake/clock",
+      "input_hashes": {
+        "test_CL556.py": "8635baabea6f9f6cd63d7956d05eca5908449172c592cf9414e56a249dfc6472",
+        "test_CL599.py": "569e6dc01983dc52ee7832f8a571074f75f3f16fec104e5bbc173734aff082ad",
+        "test_CL380.py": "dffbf0a98ec11a6961118a87500c9bebacb8be8b24c2af076e3807881b61537c",
+        "test_clock.py": "4137804253a6cab548e512b404bb2a4d5eb22592047e3eff87c9fee101ec6956"
+      }
+    }
+  }
+}
