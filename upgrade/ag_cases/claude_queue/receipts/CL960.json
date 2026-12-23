@@ -1,0 +1,38 @@
+{
+  "attempt": "CL960-01",
+  "profile": "Synthetic offline. test_apf_at_the_cursor_and_at_the_opening_receipt, test_no_public_service_gives_a_number_before_the_receipt",
+  "receipt": ".maturin/claude-review-01/receipts/CL960-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "543a306abc59a4f6914701442a3ec51c94f36302c62469f60794c1c117838933",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_apf_at_the_cursor_and_at_the_opening_receipt": 32,
+    "test_no_public_service_gives_a_number_before_the_receipt": 8,
+    "test_ri_labels_follow_the_opening_not_its_receipt": 32
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 56,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "7a549ec43b3efeb54e1e0d157260abd1ba2da1112562157fa39ca376030cc3f5",
+    "plan_copy.md": "2bc40d99e20b7c7546644198e2cacd3cd9db4a7add3c66fedf4ae4115b0798e0",
+    "direct.xml": "d8f11614c81a8796d8a799a8d831f8f38f9d86ef47c60028e69079c0b6646750",
+    "rebuilt.xml": "9e1fa3f13c1aa6e11e8f5d35a6a624807e0f33d60707ccc7b717589d0bee22e7",
+    "direct.trace.jsonl": "db47424463a96a0df6fd262cfd8492dddf581fce72a50ea032a2d4a1526b110e",
+    "rebuilt.trace.jsonl": "db47424463a96a0df6fd262cfd8492dddf581fce72a50ea032a2d4a1526b110e",
+    "report.md": "84491f9bbc6f74ee54a348037eb2d087fa730754f805cb630e308ff866e5f3ff",
+    "cleanup.json": "916a9be04a85adbdf4101769b9a439f1ace31366a904f2b286964f126c399b8b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 72,
+  "assignment": "RI và APF tại cursor có exposure nhưng NAV mở đến chậm",
+  "pass_count_by_junit_per_role": 72,
+  "parent": "F13"
+}
