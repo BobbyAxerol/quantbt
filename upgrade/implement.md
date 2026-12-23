@@ -97905,3 +97905,13 @@ Mỗi lượt build và kiểm local dùng Primus, tăng tối đa 12 GiB, chừ
 5 GiB và 100.000 inode. Chỉ thu hồi target và scratch tạm đã kiểm,
 giữ artifacts, logs và receipt. Exit theo từng nhóm có kiểm ngược,
 hồi quy, hai vai cài và cleanup. CI và phát hành tiếp tục tạm dừng.
+
+#### CL604–643 · Checkpoint 1 · SOURCE_REVIEWED, INSTALLED_PENDING
+
+[Guide, owner, ca đỏ và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-source)
+và [biên nhận](ag_cases/verification-cl643-source.json). Năm sửa đổi
+đã tách commit. Trên 541e2f8 Rust đạt 1.960 ca, 12 ignored. Chốt tạm
+18 ID đầu, 780 ca mỗi vai trên pin cũ. Còn tiếp nhận cuốn chiếu,
+kiểm trên ELF mới với cả hai cách đóng gói, đối chiếu ngưỡng F16,
+bảo vệ F17 và thanh lý F18 sau restore. Target và log còn dùng,
+chưa thu hồi. CI và phát hành vẫn dừng.

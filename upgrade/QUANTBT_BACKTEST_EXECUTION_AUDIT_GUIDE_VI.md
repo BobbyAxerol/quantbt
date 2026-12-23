@@ -12984,3 +12984,35 @@ chặn giả mạo. F16 tách minimum khỏi reserve. F13 chặn trùng khi nố
 trước khi trả kết quả. F17 kiểm số lần thử sau reject, tình trạng bảo vệ
 và quyền thoát. Giữ quy tắc dự phòng và giá đã công bố. Kiểm cả ca sai
 và đối chứng trên hai vai trò cài độc lập. Mỗi ca phải ghi giới hạn.
+
+<a id="cl643-source"></a>
+### CL604–643 · Checkpoint 1 trên 541e2f8 · Chờ installed
+
+[Biên nhận source và hash](ag_cases/verification-cl643-source.json).
+Trên pin Claude b0da76d4 và 078bb6e2, 18 ID đầu có 19 lượt niêm,
+780 ca mỗi vai và 91 ca đỏ theo JUnit gốc. CL639-01 là 64 ca owned
+bracket, CL639-03 là 36 ca OCO thường. Không cộng hai vai thành số
+ca khác nhau. Các fixture sai và lần gọi wave3 không tìm thấy file
+được giữ riêng. Các kết luận áp dụng cho mô phỏng local.
+
+| Owner | Commit | Đối chứng và phạm vi |
+|---|---|---|
+| Q121/OMA F18 | 70fe320 | Cắt lượng giảm về tồn có thể đóng khi khóa độc lập, kể cả zero. Cùng khóa có thể đổi tồn vẫn bị bác. Kiểm thêm hedge và IOC sau breach 800 so với MM 960. |
+| Q121/RI F15 | 8947f50 | Lưu cả callback và event thay đổi sổ. Đọc theo dispatch thật khi Feedback đến trước Decision. Snapshot cũ thiếu witness chỉ hỗ trợ Decision. Cần giữ digest đáng tin cho cả gói. |
+| Q121 F16 | af5d81e | Dùng limit và lượng còn lại cho minimum. Cận trên vẫn dùng cho reserve. [23 ô quan sát](ag_cases/verification-cl628-minimum.json) có thêm 12 sai khác SELL trên pin cũ, gồm hai ô làm tròn. |
+| Q121/RI F13 | 556028a | Chặn trùng source event kể cả khi đổi operation giữa các đoạn V1. Giữ kết quả độc lập, không công bố tỷ lệ thắng từ join lỗi. |
+| OMA/Q121 F17 | 541e2f8 | Chặn phát lại cùng child bị bác vì minimum. Trả Incomplete khi stop bị bác trên lượng dư không thể đổi và mọi child đã terminal. Lượng thật vẫn còn trong ledger. |
+
+Rust workspace 1.960 đạt, 12 ignored. Python source với ELF F14
+7f25113e đạt 40/40 ca lịch sử và phân bổ. Lượt money có 288/302.
+Sáu kỳ vọng CL599 chỉ cho Decision trái với log đổi sổ trực tiếp,
+20/20 đối chứng độc lập qua cả restore đạt. Tám ô CL614 cố định hành
+vi cũ nhận ID giả, kiểm lại 24 ô tráo ID đều không nhận ID khác.
+Giữ 14 ca đỏ gốc. Các lượt wave2, wave3 chạy lại, paths, owned lần
+lượt đạt 94, 168, 96, 64. CL641 chỉ dùng Nautilus trên đường từng
+tick chung semantics. Không diễn giải OHLC/OLHC thành biên PnL.
+
+Codex giữ mở phần replay native, hai wheel, các lượt Claude tiếp theo
+và cleanup cuối. Khi đổi runtime phải kiểm lại input, SDK và ELF.
+Giữ vùng scratch đang dùng trong .maturin/codex-cl643. Không suy
+parity paper/live hoặc công thức riêng của sàn từ các kiểm này.
