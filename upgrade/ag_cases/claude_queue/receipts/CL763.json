@@ -1,0 +1,39 @@
+{
+  "attempt": "CL763-01",
+  "profile": "Synthetic offline. test_control_without_a_third_batch, test_current_rights_after_the_partial_report",
+  "receipt": ".maturin/claude-review-01/receipts/CL763-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fe73064e6008a67f8e3c18c396c224501db60741b2642c9064b171f41e6f41d8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_control_without_a_third_batch": 2,
+    "test_current_rights_after_the_partial_report": 4,
+    "test_observed_third_slot_before_the_partial_receipt": 6,
+    "test_restore_after_every_callback": 2
+  },
+  "trace_kinds": {
+    "new": 10,
+    "control": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "0479ae8ecae066284d3d671b08158516d89c04e33ed19c45be76298e2e382cdd",
+    "plan_copy.md": "ccda90b1517d7ea979c5600a503d11542cc10e922293e3f891aebf1c2d3dfc16",
+    "direct.xml": "1323b17877bf331be865d20bc28720111bcdd65f0f8f6c705c0000ab9ae7f2a3",
+    "rebuilt.xml": "d67a8e8d0d7f87b83e8e355af2cf3f2575184d668259b9807f69fea5c36c09e5",
+    "direct.trace.jsonl": "f2e07e1b1337d130105b4ced32cd708e1454c46724f0d504cd7c031cd815c2b8",
+    "rebuilt.trace.jsonl": "f2e07e1b1337d130105b4ced32cd708e1454c46724f0d504cd7c031cd815c2b8",
+    "report.md": "5af75ba0482e89d61becf1bb2379784f121c72a9172dcd00cb59333dbe81b66e",
+    "cleanup.json": "d9cea6de4abfb91ede22dd5d234d877954ef8258ebbecc958ff42b77b87a9be1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Ba chủ cùng giảm, tổng giảm lớn hơn tồn thật do partial chưa nhận. So quyền đã commit và quyền hiện hành.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F15"
+}
