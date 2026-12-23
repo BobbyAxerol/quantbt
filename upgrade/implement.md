@@ -97995,3 +97995,10 @@ và phạm vi archive bằng đối chứng một biến và oracle độc lập
 Codex đối chiếu hai vai, hash, JUnit, trace và ghi nợ theo route, owner,
 kết quả và điều kiện đóng. Exit cần đủ ID, cleanup, FINAL và tái kiểm
 bản sửa riêng. Không tự ký PARTIAL. Giữ CI và phát hành tạm dừng.
+
+#### CL679 và CL699 · Phạm vi kết quả và phần lẻ funding
+
+[16 ID đã đối chiếu và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl679-source).
+Bổ sung hướng dẫn xác minh đủ đoạn trước khi công bố win rate và thứ tự
+nhận phần lẻ theo bill. Không thay cơ chế accounting. Theo dõi trên
+hai vai trò và giữ nợ đối chứng tập đoạn độc lập ở CL714, CL814–828.

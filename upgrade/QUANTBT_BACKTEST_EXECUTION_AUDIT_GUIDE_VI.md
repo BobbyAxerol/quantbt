@@ -13146,3 +13146,22 @@ và phạm vi archive bằng đối chứng một biến và oracle độc lập
 Codex đối chiếu hai vai, hash, JUnit, trace và ghi nợ theo route, owner,
 kết quả và điều kiện đóng. Exit cần đủ ID, cleanup, FINAL và tái kiểm
 bản sửa riêng. Không tự ký PARTIAL. Giữ CI và phát hành tạm dừng.
+
+<a id="cl679-source"></a>
+### CL656–663 và CL674–681 · Hai lần kiểm độc lập về clock và lịch sử
+
+[Đối soát 16 ID](ag_cases/verification-cl644-cl683-transfer-history.json).
+Hai dải này khác 15 ID trong lượt CL621 dù tổng số ca cùng bằng 1.010.
+Trên source 32a98bc và ELF F14, 92 ca đỏ theo pin cũ đều đạt.
+JUnit thô có 1.004 đạt và 6 ô CL656 khác với kỳ vọng đã ghim.
+Trong 24 đối chứng tráo ID, cả 52 lần tráo đều bị bác. Giữ hồ sơ lỗi
+nạp fixture CL678 và lượt launcher thiếu script riêng. Đã kiểm lại sau
+khi bổ sung các tệp import theo đúng hash. Chưa thay kết quả installed.
+
+Q121/RI xác nhận dấu hiệu CL679 trên cả hai hướng và cả V1/V2.
+[Điều kiện công bố win rate](../docs/outcome_accounting.md#linked-native-fill-history)
+đòi đủ lịch sử gốc. Ranh giới bằng nhau không xác thực đủ đoạn. Tiếp tục
+CL714 và CL814–828. [Cách chia funding](../docs/alpha_portfolio.md)
+bổ sung ví dụ CL699 theo split_counts và thứ tự sorted của held.
+Giữ nguyên cách ghi sổ. Tài khoản bảo toàn từng count, các chủ có thể
+chịu phần dư lặp lại. Giữ đính chính CL651 và CL699 ngoài receipt cũ.

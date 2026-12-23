@@ -187,7 +187,19 @@ Funding is apportioned by signed virtual lots at the native fixing. A net
 long position can include a short sleeve with an offsetting credit. The
 deterministic integer split preserves every paid native count, including
 rounding and corrections. A zero native bill at zero net exposure yields
-zero attributed cash. Opt-in maintenance reduces sleeves on the affected
+zero attributed cash.
+
+Each funding bill and its fee use separate cumulative allocations in
+ascending owner ID order. For each prefix, multiply the signed native
+count by cumulative signed lots and divide by net lots, truncating toward
+zero. The difference from the preceding prefix belongs to this owner.
+For lots 1, 8 and 1 and a debit of one native count, the allocations are
+0, 0 and −1. Three such bills assign all three debits to the last owner.
+There is no fractional carry between bills. Renaming owners can change
+who receives the remainder. Use the native total for account reconciliation
+and disclose this rounding effect when comparing small sleeves.
+
+Opt-in maintenance reduces sleeves on the affected
 side pro rata, using the actual filled lots. Opposite virtual lots keep
 their ownership. The closeout record apportions the physical realized
 quote counts and actual fees. Virtual mark PnL already incorporates trade
