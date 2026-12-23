@@ -83,6 +83,36 @@ def _audit(result, request):
     return binding.result_identity, pages, clock
 
 
+def _callback_sources(events):
+    """Recover the legacy order wake pairs from the bound native clock.
+
+    wake_for_order_receipt schedules one Decision per Feedback in dispatch
+    order. schedule_order_actions allocates increasing ids, copies all three
+    times and advances the microstep. A scheduled user slot has microstep 0.
+    """
+    parents, children = defaultdict(list), defaultdict(list)
+    for row in events.values():
+        if row["actor"] != "Client" or row["role"] != "order":
+            continue
+        times = (row["at_ns"], row["economic_at"], row["available_at"], row["received_at"])
+        if row["phase"] == "Feedback":
+            parents[times, row["microstep"] + 1].append((row["dispatch_ordinal"], row["event_id"]))
+        elif row["phase"] == "Decision" and row["microstep"] > 0:
+            children[times, row["microstep"]].append(row["event_id"])
+    sources = {}
+    for key, ids in children.items():
+        receipts = parents.get(key, ())
+        # Legacy parents do not themselves run the callback.
+        for _, parent in receipts:
+            sources[parent] = None
+        if len(receipts) != len(ids):
+            continue
+        for child, (ordinal, parent) in zip(sorted(ids), sorted(receipts)):
+            if ordinal < events[child]["dispatch_ordinal"]:
+                sources[child] = parent
+    return sources
+
+
 def _native_movements(pages, clock, fills, transfers, *, account, instrument, price_quantum):
     known = {row.report_id: row for row in fills}
     links = {row["operation_id"]: (row["order_id"], row["report_id"])
@@ -123,17 +153,23 @@ def _native_movements(pages, clock, fills, transfers, *, account, instrument, pr
         used.add(report_id)
     if used != known.keys():
         raise OutcomeInvalid("the native result is missing an allocated fill")
+    generated = None
     for transfer in transfers:
         # Sequential feedback can wake the actor before a scheduled decision
         # at the same nanosecond. Only that exact callback owns the transfer.
         event_id, callback_id = transfer.decision_event_id, transfer.callback_id
         decision = dispatch.events.get(event_id) if type(event_id) is int else None
-        if (decision is None or decision["actor"] != "Client" or decision["role"] != "order"
+        expected = event_id
+        if decision is not None and (decision["phase"] == "Feedback" or decision["microstep"] > 0):
+            if generated is None:
+                generated = _callback_sources(dispatch.events)
+            expected = generated.get(event_id, event_id if decision["phase"] == "Feedback" else None)
+        if (decision is None or expected is None or decision["actor"] != "Client" or decision["role"] != "order"
                 or type(transfer.decision_at) is not int or decision["at_ns"] != transfer.decision_at
                 or decision["received_at"] != transfer.decision_at
                 or decision["phase"] not in ("Decision", "Feedback")
                 or (callback_id is None and decision["phase"] != "Decision")
-                or (callback_id is not None and (type(callback_id) is not int or callback_id != event_id))):
+                or (callback_id is not None and (type(callback_id) is not int or callback_id != expected))):
             raise OutcomeInvalid("internal transfer lacks its native decision clock")
         movements.append((transfer.decision_at, transfer.decision_at, decision["dispatch_ordinal"],
                           ((transfer.seller, -transfer.lots), (transfer.buyer, transfer.lots))))

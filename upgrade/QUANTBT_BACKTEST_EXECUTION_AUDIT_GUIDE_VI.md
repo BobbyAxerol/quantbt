@@ -13047,3 +13047,21 @@ Exit cần biên nhận từng ID, đính chính có liên kết, cleanup và FI
 Ghi nợ theo ID, owner, route, ca tái hiện và điều kiện đóng. PARTIAL
 không tính đạt. Giữ hạn mức Claude 1 GiB, Codex 12 GiB cho đợt đang chạy,
 chừa 5 GiB và 100.000 inode. Không đổi job, nhánh khác, CI hoặc phát hành.
+
+<a id="cl621-source"></a>
+### CL621 · Quyền chuyển lot khi callback được đánh thức bởi receipt
+
+Q121/RI phát hiện hồi quy từ 8947f50 ở 8/100 ca CL621 và hai ca mới
+trước và sau checkpoint lúc nhận funding. Với delivery mặc định,
+`wake_for_order_receipt` tạo Decision ở microstep kế. Ghép Feedback theo
+thứ tự dispatch với Decision theo ID cấp tăng, cùng actor, role và các
+clock mà `schedule_order_actions` đã sao chép. Cấm dùng sự kiện nguồn
+làm sự kiện dispatch. Hai policy feedback trực tiếp giữ ID sự kiện thực.
+Giữ điều kiện digest tin cậy của snapshot và khả năng đọc Decision cũ.
+
+Source và ELF F14 7f25113e đạt 182/182, gồm 100 ca CL621 và 82 hồi quy
+cùng đối chứng. Xem `.maturin/codex-cl643/wave7/{py,third}.xml`,
+`receipts/red621b.xml` và `receipts/cl621.cleanup` trong cùng đợt.
+Loại lần soạn fixture red621.xml do thiếu slot khai báo và một ô tráo
+ID thành chính nó. Chờ kiểm hai vai trò trên ELF mới. CL654 trở đi kiểm
+thêm hoán vị cùng ns và sai nguồn. Không suy diễn parity venue.

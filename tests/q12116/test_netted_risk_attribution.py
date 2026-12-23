@@ -23,9 +23,9 @@ def _actor(request, *, opening=INTENTS, batches=()):
                               opening_mark_ticks=PX, gross_lot_cap=240, batches=batches)
 
 
-def _run(request, make, *, cut=None):
+def _run(request, make, *, cut=None, policy="SEQUENTIAL_FEEDBACK"):
     actor = make()
-    owner = NativeFinancialStreamSessionV2(request, feedback_policy="SEQUENTIAL_FEEDBACK")
+    owner = NativeFinancialStreamSessionV2(request, feedback_policy=policy)
     try:
         while (view := owner.advance_orders()) is not None:
             context = FinancialOrderContext(view, 8)
@@ -36,7 +36,7 @@ def _run(request, make, *, cut=None):
                 owner.close()
                 owner, state = NativeFinancialStreamSessionV2.restore(request, packet,
                     expected_sha256=sha256(packet).hexdigest(), caller_schema=CALLER,
-                    feedback_policy="SEQUENTIAL_FEEDBACK")
+                    feedback_policy=policy)
                 actor = make()
                 actor.restore_state(state)
                 cut = None
@@ -197,21 +197,41 @@ def test_netting_and_bb_refuse_a_physical_hedge_binding_at_ingress(monkeypatch):
 
 
 @pytest.mark.parametrize("cut", [None, 8, 30])
-def test_transfer_at_order_feedback_is_bound_to_the_exact_callback(cut):
+@pytest.mark.parametrize("policy", [None, "SEQUENTIAL_FEEDBACK", "SEALED_BATCH_FEEDBACK"])
+def test_transfer_at_order_feedback_is_bound_to_the_exact_callback(cut, policy):
     quote = replace(_opportunity(1, at=4, symbol=0, side=1, price=PX, lots=10), maximum_age_ns=2)
     request = _qualified_request(native_request(times=(3, 8, 30, 35), opportunities=(quote,),
                                                 carry=_funding_payload(10, 10)).financial)
     batches = tuple(NettedTargetBatchV1(decision_at=t, expires_at=t + 5, reference_ticks=PX,
                     reference_received_at=t - 1, limit_ticks=PX, targets=(("a", a), ("b", 10 - a)))
                     for t, a in [(3, 10), (8, 0), (30, 10)])
-    actor, result = _run(request, lambda: _actor(request, opening=(("a", 0), ("b", 0)), batches=batches), cut=cut)
+    actor, result = _run(request, lambda: _actor(request, opening=(("a", 0), ("b", 0)), batches=batches),
+                         cut=cut, policy=policy)
     bill, = actor.financial_attribution(result).funding
     assert dict(bill.entitled_lots).get("b") == 10
     assert dict(bill.amount_counts).get("b") == -1
     first, second = actor.internal_transfers
     assert (first.decision_at, second.decision_at) == (8, 30)
-    # Another t8 receipt and the scheduled t8 callback are both real but neither caused this transfer.
-    for forged in (first.decision_event_id - 2, (1 << 56) + 2, second.decision_event_id):
+    for forged in {first.decision_event_id - 2, (1 << 56) + 2, second.decision_event_id} - {first.decision_event_id}:
         actor._transfers[0] = replace(first, decision_event_id=forged)
+        with pytest.raises(OutcomeInvalid, match="decision clock"):
+            actor.financial_attribution(result)
+
+
+@pytest.mark.parametrize("cut", [None, 30])
+def test_exact_callback_for_generated_decision_after_funding_receipt(cut):
+    request = _closeout_request(32)
+    batch = NettedTargetBatchV1(decision_at=30, expires_at=40, reference_ticks=82 * 10_000,
+        reference_received_at=29, limit_ticks=82 * 10_000, targets=(("1h", 86), ("4h", -80), ("6h", 42)))
+    actor, result = _run(request, lambda: _actor(request, batches=(batch,)), cut=cut, policy=None)
+    transfer, = actor.internal_transfers
+    assert (transfer.seller, transfer.buyer, transfer.lots) == ("1h", "6h", 10)
+    assert transfer.callback_id != transfer.decision_event_id
+    assert actor.financial_attribution(result).funding[0].entitled_lots == INTENTS
+    actor._transfers[0] = replace(transfer, decision_event_id=transfer.callback_id)
+    with pytest.raises(OutcomeInvalid, match="decision clock"):
+        actor.financial_attribution(result)
+    for forged in (transfer.callback_id + 1, transfer.decision_event_id):
+        actor._transfers[0] = replace(transfer, callback_id=forged)
         with pytest.raises(OutcomeInvalid, match="decision clock"):
             actor.financial_attribution(result)

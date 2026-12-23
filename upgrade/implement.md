@@ -97935,3 +97935,11 @@ Exit cần biên nhận từng ID, đính chính có liên kết, cleanup và FI
 Ghi nợ theo ID, owner, route, ca tái hiện và điều kiện đóng. PARTIAL
 không tính đạt. Giữ hạn mức Claude 1 GiB, Codex 12 GiB cho đợt đang chạy,
 chừa 5 GiB và 100.000 inode. Không đổi job, nhánh khác, CI hoặc phát hành.
+
+#### CL621 · Q121/RI khôi phục phân bổ theo lịch
+
+[Hợp đồng, đối chứng âm và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl621-source).
+Giữ slot, ID nguồn và microstep đúng theo policy. Hai ca mới và tám
+ca CL621 tái hiện hồi quy đã đạt trong 182 ca source với ELF F14.
+Giữ nợ kiểm installed hai vai trò, đối chiếu CL654–656 và rollback
+theo pin. Chưa mở hosted CI.
