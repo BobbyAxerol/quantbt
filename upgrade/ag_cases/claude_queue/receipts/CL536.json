@@ -1,0 +1,53 @@
+{
+  "attempt": "CL536-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL536-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "8065625a0df04648816d8d9a423bb3749747eaffa6fe50e471cd21f9ae40db0f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_both_routes_match_the_hand_ledger": 18,
+    "test_future_close_keeps_the_prefix": 4,
+    "test_pinned_today_not_approved_tape_content_is_not_in_identity": 4,
+    "test_public_identity": 8
+  },
+  "trace_kinds": {
+    "main": 24,
+    "control": 6,
+    "pinned_today_not_approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "ecfa86187c803934551ce3c1bcb64f5c6c807c5c08451102f051a7095fcf0008",
+    "plan_copy.md": "11b48d1471f5dbe9ae20b9299c886ed06ecc4b81799cd227da8ff2d63e3e20ee",
+    "direct.xml": "5e97f22f4bb9420d8c60e27d6bf3e3246c94a46c881059b1f3e634e31a17b0c6",
+    "rebuilt.xml": "c5e0794e557d2091f5c5e444d12a9e2b25dc9a7241b0b756d89648712ce8c2a7",
+    "direct.trace.jsonl": "0b580cdb10d7ce97cd1affbb973369341badd22aa28d1037456e0ad5f1456d91",
+    "rebuilt.trace.jsonl": "0b580cdb10d7ce97cd1affbb973369341badd22aa28d1037456e0ad5f1456d91",
+    "report.md": "356ecd33fd978fc14ca728f4efce22689e055a919015cf2d1448c25204968612",
+    "cleanup.json": "719174980e7d4ca1b2c38b15b79855c32069f69c615c616718f7c71ae2341a0b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Kiểm xuyên endpoint và provenance, scalar một mã so portfolio.",
+  "coverage_gap": "Identity công khai không gồm giá và tín hiệu",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_tape_content_is_not_in_identity[scalar-price]",
+    "request_hash": "7f5d6becc6736390d2e4fef122d696cca33923fc9d370f8d96b897cdd8cf10cd",
+    "expected": {
+      "economics": true,
+      "moved": []
+    },
+    "observed": {
+      "economics": true,
+      "moved": []
+    },
+    "proposed": "publish a price and signal content digest, or document that metadata identifies config only"
+  },
+  "pinned_behavior_cases": 4,
+  "pass_count_by_junit_per_role": 34
+}
