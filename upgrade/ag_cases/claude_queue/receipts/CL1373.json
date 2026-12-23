@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1373-02",
+  "profile": "Synthetic offline. test_check_on_the_clock_where_another_order_ends, test_client_closes_a_leg",
+  "receipt": ".maturin/claude-review-01/receipts/CL1373-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b27e41e6779ade62d2df3ef60a63a43de1a14244251551306f29707d899df64c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 74,
+  "trace_rows_per_role": 74,
+  "distinct_trace_request_hashes": 74,
+  "test_groups": {
+    "test_check_on_the_clock_where_another_order_ends": 4,
+    "test_client_closes_a_leg": 14,
+    "test_forced_close_of_a_leg": 24,
+    "test_hedge_pool": 16,
+    "test_restore": 8,
+    "test_the_other_leg_after_the_stale_one_is_gone": 8
+  },
+  "trace_kinds": {
+    "leg": 24,
+    "control": 12,
+    "client": 14,
+    "restore": 8,
+    "pool": 12,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "3d561aeb77aca2e832a3d023fb8445794f7cf7f6989d2e08c5fdaa4f183341c1",
+    "plan_copy.md": "8c08ef08f4c3988893611070bdd70a042e5252875d7fdbc32ae8040b02c5c368",
+    "direct.xml": "dfda480fbf748662f43bcceb5924a39b20f590cb08408ede403803f2603ea46f",
+    "rebuilt.xml": "38ec586a1dfcb936be1a27610beb78c32d02ad165e91ae66b2f2b4e393d39816",
+    "direct.trace.jsonl": "2d984761c8033f15980b9813f61f855d7e2e174536dd03e79e771f0a1fe7da26",
+    "rebuilt.trace.jsonl": "2d984761c8033f15980b9813f61f855d7e2e174536dd03e79e771f0a1fe7da26",
+    "report.md": "e03d51cca23bfb6f3d619dc164285a7f3ae0d1e1b41df938c122061dc03bfcb5",
+    "cleanup.json": "48be0c0628dabbb71971b14e5036039990e03f5dc5b6924d570009b98bd6fb27"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 74,
+  "assignment": "Tài khoản hedge mất một nguồn giá. Kiểm chỉ một side có fee currency stale, kiểm đóng bên còn lại.",
+  "pass_count_by_junit_per_role": 74,
+  "parent": "F18"
+}
