@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1053-01",
+  "profile": "Synthetic offline. test_observe_proposal_that_needs_the_rebate_for_the_loss, test_proposal_with_the_loss_already_funded",
+  "receipt": ".maturin/claude-review-01/receipts/CL1053-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "16e4a40830ab4c1b15ccb1442c8a16eef99a1b2e05a18931db3269a1361a1fda",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_observe_proposal_that_needs_the_rebate_for_the_loss": 4,
+    "test_proposal_with_the_loss_already_funded": 6,
+    "test_recorded_rebate_exceeds_the_loss": 6
+  },
+  "trace_kinds": {
+    "new": 12,
+    "observe": 4
+  },
+  "sha256": {
+    "test_copy.py": "b0a80c664b1b361c01eec1fa9e2b421dd5392b4e058d35615795641b0c540ee2",
+    "plan_copy.md": "bde08988df74e5f99a783db67b204b011dae9ff2a3f368eb55600e90757bae01",
+    "direct.xml": "8d0a3b34f03a36381ae7d5b4d4e84cbdf41a9e4c43769c1379d7a60495149e6b",
+    "rebuilt.xml": "d205b971de9a6e44db7c7a332708cd3ea97b89b1de6cbbb5c4c25b12f651a9fd",
+    "direct.trace.jsonl": "df5e75186977b32202c9d01c421eb9b0e322e3ca35f74a36d4e37a2198682242",
+    "rebuilt.trace.jsonl": "df5e75186977b32202c9d01c421eb9b0e322e3ca35f74a36d4e37a2198682242",
+    "report.md": "6377ac4093a2825c6adc4d920769d7dfd84686dd60d32d95867facafd108be5a",
+    "cleanup.json": "3ce94dad79dfcf068483117e69a553a27322eb58ff23a75eda9524051f5d83c7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Phí đóng sau khi quay qua zero. Kiểm maker rebate lớn hơn realized loss một count.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
