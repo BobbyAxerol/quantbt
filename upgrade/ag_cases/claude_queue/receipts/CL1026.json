@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1026-01",
+  "profile": "Synthetic offline. test_correction_goes_to_the_owner_of_the_fixing, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1026-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "06af9f618f2769632a8a28e77b96d9e942033e4d1874be6ed0c0aca3ea1ce299",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_correction_goes_to_the_owner_of_the_fixing": 20,
+    "test_restore_after_every_callback": 12
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 16,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "62f192ea73f888be33ae489a3504fe2ee746ca6e34ddc8ec1be8cd87db679530",
+    "plan_copy.md": "df976688d10965a48ee78f7770144b6d9e7678f46874a582cd28da16ea2358b5",
+    "direct.xml": "8eb474f9cd3ed2f89f642edadd83038355b3fc0a7ca6507963b8ec4ed3471213",
+    "rebuilt.xml": "c3404594501363050bbdf1a17d5e97676964dd14b7d307546c10b4bf86c1e99b",
+    "direct.trace.jsonl": "575fda7f6e2cb9ff2bbb316d62d55462b29b464c1c3953ee47a46f153c199a3e",
+    "rebuilt.trace.jsonl": "575fda7f6e2cb9ff2bbb316d62d55462b29b464c1c3953ee47a46f153c199a3e",
+    "report.md": "f68fec2fe4675164fdc89c2137566d0919d0874df8d40d6dba09f28063b99a46",
+    "cleanup.json": "831587937d9e262cc522965c902973305e3047b2af8454da054a267ab1dcbf21"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Chuyển lô cạnh tranh với funding. Kiểm correction khi owner cũ đã không còn lot.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15"
+}
