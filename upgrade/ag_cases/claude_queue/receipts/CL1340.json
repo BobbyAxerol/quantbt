@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1340-02",
+  "profile": "Synthetic offline. test_control_nobody_is_poor, test_guard_one_order_number_twice_in_one_journal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1340-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "ebf64245e956998ee693dd7490a247bf1250e4abc7d2e966854ea2a594a56a5f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_control_nobody_is_poor": 2,
+    "test_guard_one_order_number_twice_in_one_journal": 2,
+    "test_restore": 8,
+    "test_same_tag_two_accounts_one_is_liquidated": 4,
+    "test_the_same_order_number_in_two_journals": 4
+  },
+  "trace_kinds": {
+    "new": 4,
+    "restore": 8,
+    "control": 6,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "39d6baaa20717beb0802f4d9ca6a45d444e8a943651987742cc90206a9d2efa5",
+    "plan_copy.md": "ee7d8cfa8c917a7bafbb01ee8940c8044c114443e241d58019e8b56aa32a8907",
+    "direct.xml": "69a15615f50d4d76eda1c25b5824410c8052f105725629304fde40b8a6b676d0",
+    "rebuilt.xml": "e7fee69d79435736b8a565bf86f599c416e7c80b04d4dda2e81861526a79941d",
+    "direct.trace.jsonl": "921b1bb8e5763a9ae872486ed337eb7541b0272b3f3f349b51dc24b1d97b4988",
+    "rebuilt.trace.jsonl": "921b1bb8e5763a9ae872486ed337eb7541b0272b3f3f349b51dc24b1d97b4988",
+    "report.md": "bb323d4fee49268f3098e6c816a2aef1b7bf6b6d6bed7b591a01f3f5fdfd7026",
+    "cleanup.json": "483447338692de24a40fd3596a63b304cd5870df0a87c3f466e4f1b4db113f16"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Tách tài khoản cùng instrument. Kiểm cùng local order ID khác account, chỉ một bên bị liquidation.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F15"
+}
