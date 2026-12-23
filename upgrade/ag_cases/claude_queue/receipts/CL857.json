@@ -1,0 +1,35 @@
+{
+  "attempt": "CL857-01",
+  "profile": "Synthetic offline. test_mirrored_round_trip",
+  "receipt": ".maturin/claude-review-01/receipts/CL857-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "82d0d273fbb417522e0690abd664008a762bc2c6a2c8bfdc427ac9c542bff9d9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_mirrored_round_trip": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "a7445f1b1bb61eb9afd890b4dbe136c84f55d3c8708091a08843dfbbb668e847",
+    "plan_copy.md": "dd8717b6aff08b92a374082cb82d4ce0616b9a9bed41f042091779b82ea6c896",
+    "direct.xml": "a19127828b944fcc044633deafcff4371da3c46cf4bcbcf1a7aa95507b9458eb",
+    "rebuilt.xml": "c90b011975a38b247d07c00cc0583ca60a16d763ae6df9bb6cc79d0843ac54fa",
+    "direct.trace.jsonl": "b388d1cac7eda6383538f1d552c8ffde4ad244f637a91d73261035ec31ea70d5",
+    "rebuilt.trace.jsonl": "b388d1cac7eda6383538f1d552c8ffde4ad244f637a91d73261035ec31ea70d5",
+    "report.md": "b3194fc9cb615b89e0ddfe94cdb516729418c4bb2e23e721d1a559f6396f0005",
+    "cleanup.json": "7e551d2b8e245499663a7d0ea58e54b0d262c4f09fc8e7ff2b3b9242e97fd0d2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Phản chiếu giá long short với spread cố định và phí mỗi lot",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
