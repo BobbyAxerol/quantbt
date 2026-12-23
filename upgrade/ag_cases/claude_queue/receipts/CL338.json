@@ -1,0 +1,34 @@
+{
+  "attempt": "CL338-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL338-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cc4d03b20ccf617cb13d18585d5b744fc0ddd77c1410aa146e7f54f73b8b6db7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_pinned_today_not_approved_rebate_account_equals_cash_already_posted": 24
+  },
+  "trace_kinds": {
+    "new": 24
+  },
+  "sha256": {
+    "test_copy.py": "d156ad1158a602bfea9a8c7c66b38c69a17f0f95e1bdc0b48a57dbeb96fd59db",
+    "plan_copy.md": "e43e14ab0d98a1760194003ea43b8d88ab4455c853d27b167ca57afa1d029aad",
+    "direct.xml": "2d6b599f6dec3c23e5d6fb11b589125049924bb235c722e53f0b8970941e0f1f",
+    "rebuilt.xml": "44582b53527fff42dfde8ed8e885ae7756e0a547cc91919a6333a50ecd95759f",
+    "direct.trace.jsonl": "9d3edeac0bbc6a7e606aa8c0eb3c81ceed143e2d3e03bc6c4c9a59b47eba67bc",
+    "rebuilt.trace.jsonl": "9d3edeac0bbc6a7e606aa8c0eb3c81ceed143e2d3e03bc6c4c9a59b47eba67bc",
+    "report.md": "654eb1600094d0a7a1dc37e69025ca7b29b840eaa0f696747e62601d0b6affdb",
+    "cleanup.json": "444865cac6b6225421654b8bb0ecf2290f3e35b425621ddcfec1620143f0abc1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Đối chứng tài khoản không rebate, thêm lượng tiền tương đương đã post, giữ tổng dự kiến. So quyền dùng tiền trước fill.",
+  "pinned_behavior_cases": 24,
+  "pass_count_by_junit_per_role": 24
+}
