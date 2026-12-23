@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1000-02",
+  "profile": "Synthetic offline. test_two_restores_around_the_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL1000-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "50cb832470fdeb28279081d2b2e0cc651f42557501a757e31c9a261de63176c7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_two_restores_around_the_cancel": 8
+  },
+  "trace_kinds": {
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "a2fb687349b3db898edd327474b3e36dae9dba3ab653d34ae359be36669cb79b",
+    "plan_copy.md": "80b31e901d89d1fb6ea1aeb804aa6543f2eced4f6eae62db18a96b9f03a1744a",
+    "direct.xml": "340b97b609d5edd8d4ce31cfe9cd7a3b032c15d89576d4c0ccaffff64cee87f9",
+    "rebuilt.xml": "ba58be778682336e6bcfc77d6f4c0b8e039d71b60f38c2939c5fea2ed1552d45",
+    "direct.trace.jsonl": "6455a05906f9d85a09fbf43273ef049b339016fab5a97f42b972f66c766827aa",
+    "rebuilt.trace.jsonl": "6455a05906f9d85a09fbf43273ef049b339016fab5a97f42b972f66c766827aa",
+    "report.md": "4a548272408c5ce9f158bdd1d2c0db30f09dab1b661bebf14106c6251a9076a5",
+    "cleanup.json": "5492065ea0bb5d6b0a4a95166a27663edc91e933bb52fc31a5c851e455034806"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Bảo vệ qua restore hai lần. Kiểm cut sau trigger trước cancel rồi sau cancel trước ACK.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F17"
+}
