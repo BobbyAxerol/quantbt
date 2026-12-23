@@ -1,0 +1,43 @@
+{
+  "attempt": "CL787-02",
+  "profile": "Synthetic offline. test_capital_around_the_mandate, test_control_no_capital",
+  "receipt": ".maturin/claude-review-01/receipts/CL787-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c5b0b4a4716d7ef114da5d89b23acf00bbd92ad36a6550bcf5f8e5719c9155cb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_capital_around_the_mandate": 6,
+    "test_control_no_capital": 1,
+    "test_control_no_latency": 2,
+    "test_recorded_boundaries": 2,
+    "test_restore_in_flight": 2,
+    "test_state_in_flight": 2
+  },
+  "trace_kinds": {
+    "end": 6,
+    "control": 3,
+    "mid": 2,
+    "restore": 2,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "4a40d9e0da764621b904ddbf50c1975a07f1db6c992029ea511e75afbfcda01a",
+    "plan_copy.md": "a1090c7dad29e8c3f03607e82740345185cd528c1a8c3f39ed86e588cc1273fc",
+    "direct.xml": "b10b7889105c4466582ab086998b848e1bdc7dc5cbc9950a868444a9e864439a",
+    "rebuilt.xml": "ddca29a979662227168ec24398f6d3cad751d7eb5727e863d7cb3a9725825d40",
+    "direct.trace.jsonl": "bf26803c44e607a7305df1908506ee47aef8e50e3e6ec680c862b6bc9fb985a4",
+    "rebuilt.trace.jsonl": "bf26803c44e607a7305df1908506ee47aef8e50e3e6ec680c862b6bc9fb985a4",
+    "report.md": "371e1adea8fe0f09387cc413bd8f585a060f5b9e436622ce560a7ed94bf4bc92",
+    "cleanup.json": "c4cd301d99d2c530d361bb2d5e5ff6826d0db9246adf86d30d671178dfdbd95d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 15,
+  "assignment": "Mandate đã tạo, khoản nạp đến giữa breach và arrival. Ghi rõ quy tắc tái kiểm shortfall tại lúc IOC tới.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F18"
+}
