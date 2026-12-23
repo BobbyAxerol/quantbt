@@ -1,0 +1,39 @@
+{
+  "attempt": "CL776-01",
+  "profile": "Synthetic offline. test_a_correction_posts_only_in_the_wallet_of_its_bill, test_a_wrong_wallet_would_show_in_the_reporting_total",
+  "receipt": ".maturin/claude-review-01/receipts/CL776-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "096c52a7349b7435cfc9ff2a1e4b4681f9fe46b54919bad901e6dc4b7d9e3e41",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_a_correction_posts_only_in_the_wallet_of_its_bill": 24,
+    "test_a_wrong_wallet_would_show_in_the_reporting_total": 2,
+    "test_guard_no_way_to_name_another_settlement": 8,
+    "test_guard_wrong_cause_never_moves_the_other_wallet": 2
+  },
+  "trace_kinds": {
+    "contract": 24,
+    "guard": 10,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "da84e8e08c39bdf38ff382281a9a0b326271e73727b55198c672a9cda92efd4a",
+    "plan_copy.md": "d66c4185a28661c6ec2a657c15dff9dbaf957ed2538a9e7136d051860a910db9",
+    "direct.xml": "066eeadc314ff3afec55bb4f4b5b3e9ce0b09b505cf0a529c6fd921c41718117",
+    "rebuilt.xml": "0cd16c5beb94094e306bec33be8e49960eea327ca76ffed39e164a10bd12d9f6",
+    "direct.trace.jsonl": "cf7321b7ee741227a48e4e47a2497f996fb42d919680618e5835079550443acd",
+    "rebuilt.trace.jsonl": "cf7321b7ee741227a48e4e47a2497f996fb42d919680618e5835079550443acd",
+    "report.md": "9877dd0c6ea5f8f906395c6d0eac107f36226694c2ecd961ae8f9440890ead20",
+    "cleanup.json": "5e457851f209f46bf6edf024b9b178f6e1f172e41fb7253ff76d293522b55719"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Correction gắn cùng bill nhưng khác settlement. Chặn ghi sai ví hoặc ghi rõ profile thiếu hỗ trợ.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}
