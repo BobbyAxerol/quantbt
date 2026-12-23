@@ -1,0 +1,45 @@
+{
+  "attempt": "CL911-02",
+  "profile": "Synthetic offline. test_expired_fx_against_fx_in_time, test_forced_sale_after_the_missing_mark_arrives",
+  "receipt": ".maturin/claude-review-01/receipts/CL911-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a15b9189ac18d061e69552b56632a6c33c6d93eff3fcee385df19159d9dd54b3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_expired_fx_against_fx_in_time": 5,
+    "test_forced_sale_after_the_missing_mark_arrives": 1,
+    "test_forced_sale_with_every_source": 2,
+    "test_new_order_needs_every_mark": 8,
+    "test_recorded_audit_of_the_check": 24,
+    "test_restore_fx": 4,
+    "test_restore_marks": 2
+  },
+  "trace_kinds": {
+    "order": 8,
+    "control": 2,
+    "renewed-later": 1,
+    "restore": 6,
+    "fx": 4,
+    "not-approved": 25
+  },
+  "sha256": {
+    "test_copy.py": "69f6f22531223fd34559b269cccb623c2802b7fcd2da3ddf5074780a138750c8",
+    "plan_copy.md": "517acf586bfd911892af761474a6215c7c850e0e8800d63f39cf129bc9eb7675",
+    "direct.xml": "8082b496036af305f2e89156fd0bb9bc7ad7f81d5a08dd797a970f1d6d20ebc8",
+    "rebuilt.xml": "91abeca27672c93d3949643709a8f30202efb9280557913c629dd3813a619ffd",
+    "direct.trace.jsonl": "bec4b65051818a98e961e8310be41c248137e54e4b4d731d842a8322981bf570",
+    "rebuilt.trace.jsonl": "bec4b65051818a98e961e8310be41c248137e54e4b4d731d842a8322981bf570",
+    "report.md": "19aa75bf17023eeb43ed5b811ec170c0914fefe0af96dffa236d7e9c49bf1f83",
+    "cleanup.json": "c2f9e1ef5850ad43fbfe81d023e0119a65b39c560d16301fa967b1275693ee28"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Một mã stale mark, đổi duy nhất mark mới của mã còn lại cùng ví",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F18"
+}
