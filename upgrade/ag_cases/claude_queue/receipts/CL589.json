@@ -1,0 +1,46 @@
+{
+  "attempt": "CL589-05",
+  "profile": "Synthetic offline. test_cancel_around_the_activating_partial, test_cancel_around_the_second_partial",
+  "receipt": ".maturin/claude-review-01/receipts/CL589-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bc4255bbe4dae8cd1a6df96d40361c225cb813e3e606601d707f96ec04faf68a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 63,
+  "trace_rows_per_role": 63,
+  "distinct_trace_request_hashes": 63,
+  "test_groups": {
+    "test_cancel_around_the_activating_partial": 6,
+    "test_cancel_around_the_second_partial": 6,
+    "test_cancel_on_the_client_activation_ns": 3,
+    "test_cancel_terminal_activates": 6,
+    "test_guard_spot_takes_no_short_bracket": 2,
+    "test_margin_route": 24,
+    "test_replaced_future": 2,
+    "test_restore": 8,
+    "test_wide_band_short_cover_is_recorded": 2,
+    "test_without_cancel": 4
+  },
+  "trace_kinds": {
+    "new": 39,
+    "not-approved": 8,
+    "control": 14,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "ed9a77e9e2932c1871e2c1eb6e755a102d98742f6c0c2c9fd169ce673afb468e",
+    "plan_copy.md": "f934311872e56079d5d343dabc7ab55104ba14d49649529d999573ddc150efb3",
+    "direct.xml": "9d721662308e5cb04aabc2ea1e51b27706c60666ec591e045b6fbf41ea06ea82",
+    "rebuilt.xml": "d331d13363ba2b845a924088913c3c34a609af66a2a70721a9f25573d928e630",
+    "direct.trace.jsonl": "f6c2e0531cb151e3ce6609dd5760b23f1db218f844e7cfaf64018b149d05b908",
+    "rebuilt.trace.jsonl": "f6c2e0531cb151e3ce6609dd5760b23f1db218f844e7cfaf64018b149d05b908",
+    "report.md": "40554fe0b644adbbbcce433beb9761a484246b28fd0673a4f1bc56e63fae1cd8",
+    "cleanup.json": "3e25396b3c1adc8d0ee4067db4a32084200c80bff179a1c3b02930f074d881e3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 63,
+  "assignment": "Chốt cancel có hiệu lực cùng ns với activation con sau partial. Dịch cancel ±1 ns, kiểm lượng được bảo vệ và release sau terminal.",
+  "pass_count_by_junit_per_role": 63,
+  "parent": "F17"
+}
