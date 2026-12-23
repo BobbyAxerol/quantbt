@@ -1,0 +1,64 @@
+{
+  "attempt": "CL555-01",
+  "profile": "Synthetic offline. test_an_unrelated_order_at_the_clock, test_cause_only_the_microstep_limit_raised",
+  "receipt": ".maturin/claude-review-01/receipts/CL555-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "922c32ed9ebea4e7885f1ed4ce478220935f617fcdcefa03fb9381d2115fcebc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_an_unrelated_order_at_the_clock": 8,
+    "test_cause_only_the_microstep_limit_raised": 4,
+    "test_pinned_today_not_approved_largest_budget_that_runs": 4
+  },
+  "trace_kinds": {
+    "cross": 8,
+    "cause": 4,
+    "measure": 4
+  },
+  "sha256": {
+    "test_copy.py": "b9112d6cb6f3bb16cdcb06c719a1bc36050e8cbfadbf970bae8464b3a2dbf901",
+    "plan_copy.md": "ea11520ec7347952cd8b8df8ecbfa963b851c22d3b2bcabf7174446cdba001d6",
+    "direct.xml": "dc2dae5b765165a2abbd03ee069f01725a3c1963b4696541cc31038b05ff88df",
+    "rebuilt.xml": "e29e1a190825497b8d45577fef16fb4aed65b6babf259260015f2ed341fc6fe6",
+    "direct.trace.jsonl": "8fd7f65d393f98f1b0e4bd565c856598c0fb170579a0f89dd2dd2363b6386f85",
+    "rebuilt.trace.jsonl": "8fd7f65d393f98f1b0e4bd565c856598c0fb170579a0f89dd2dd2363b6386f85",
+    "report.md": "82436cb34b8eb03e90f335981d77b84cf83dd89c47f3b94dcc2c34dc795fcf43",
+    "cleanup.json": "aeb24f0139aa5473699a8480cb18364d0d7f5e14c64486ecfbb3983eda79c594"
+  },
+  "failed_ids": [
+    "test_an_unrelated_order_at_the_clock[none-23]",
+    "test_an_unrelated_order_at_the_clock[one-ns-earlier-23]",
+    "test_an_unrelated_order_at_the_clock[same-ns-23]",
+    "test_an_unrelated_order_at_the_clock[same-ns-refused-23]"
+  ],
+  "reported_distinct_hashes": 12,
+  "assignment": "Giữ latency 0, chọn budget 22 và 23. Đặt một lệnh độc lập cùng clock để kiểm ảnh hưởng chéo.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_an_unrelated_order_at_the_clock[none-23]",
+    "request_hash": "857afc3c46974aaeca7717c901becda40a216702d05d29eca7eb837d8db4bc50",
+    "observed": {
+      "error": "InvalidInput(\"generated order causal batch\")",
+      "ran": false
+    },
+    "expected": {
+      "base": 5,
+      "fills": [
+        [
+          5,
+          1,
+          100,
+          5
+        ]
+      ],
+      "quote": 19500,
+      "ran": true
+    }
+  }
+}
