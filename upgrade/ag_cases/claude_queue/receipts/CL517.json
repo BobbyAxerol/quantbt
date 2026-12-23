@@ -1,0 +1,57 @@
+{
+  "attempt": "CL517-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL517-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "ee248882e2ccb0d19a1c01c187269ab0b3d6435fad9ff834db05987229f28728",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_control_open_ended_holds_through_the_stamp": 2,
+    "test_endpoint_contract_size_overrides_the_leg_multiplier": 2,
+    "test_expiry_lifecycle_is_executed_refused_or_disclosed": 4,
+    "test_new_contract_uses_its_own_multiplier": 6,
+    "test_partial_no_roll_while_the_signal_is_unchanged": 2
+  },
+  "trace_kinds": {
+    "main": 10,
+    "guard": 2,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "40720dc4bed175e349635a5e82fbeaa4ba5296d8a14210ad583dc29c3a5e93c5",
+    "plan_copy.md": "905a47a407ef935646f9e46120ae7d80c84af65061ba7f06b7dc9e21ec023828",
+    "direct.xml": "fd19fd9845c5e98bda2d0c1e8b7fc2121cfe5dd0013e5a6b9383fdbc4ef9837f",
+    "rebuilt.xml": "06327203ff3769805b4b63cceda9b4ef36a3b25c58c8af0e854d5afc7466c685",
+    "direct.trace.jsonl": "1abd622b4742e82814bc281fdf3ed2f61375dc8a9220895b34492b90173c5d81",
+    "rebuilt.trace.jsonl": "1abd622b4742e82814bc281fdf3ed2f61375dc8a9220895b34492b90173c5d81",
+    "report.md": "e80af591bac3cb3be49330e0555dabd15cbe47dd8631b5003b804b11c4536aea",
+    "cleanup.json": "4a66415d29dda48d52cea41107471e4228d550426a4bf6ef1817438e9df959d2"
+  },
+  "failed_ids": [
+    "test_expiry_lifecycle_is_executed_refused_or_disclosed[expiry_settlement-native_event]",
+    "test_expiry_lifecycle_is_executed_refused_or_disclosed[expiry_settlement-native_vectorized]",
+    "test_expiry_lifecycle_is_executed_refused_or_disclosed[rolling-native_event]",
+    "test_expiry_lifecycle_is_executed_refused_or_disclosed[rolling-native_vectorized]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Stat-arb, basis và lịch kỳ hạn, đổi multiplier sau roll.",
+  "coverage_gap": "ROLLING và EXPIRY_SETTLEMENT được nhận nhưng không thực hiện, không cảnh báo",
+  "finding": "Q-LIFECYCLE",
+  "sample_trace": {
+    "test_id": "test_expiry_lifecycle_is_executed_refused_or_disclosed[rolling-native_event]",
+    "request_hash": "1f60cd366c7620367bf3971899f968255e9b7b607da29cd86b81662f71ef5dc9",
+    "expected": {
+      "refused_or_flat_or_disclosed": true
+    },
+    "observed": {
+      "refused_or_flat_or_disclosed": false
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 12
+}
