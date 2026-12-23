@@ -1,0 +1,76 @@
+{
+  "attempt": "CL1422-01",
+  "profile": "Synthetic offline. test_restored_just_before_the_second_import, test_the_sealed_owners_are_equal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1422-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "fabe88fa76588719dc572cebdfddad83db6839d0764fbb158db94822e35a6798",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restored_just_before_the_second_import": 15,
+    "test_the_sealed_owners_are_equal": 1
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 4,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "a6c7f06da932f03df5986c26867cb85a7210cc6e3a7a0714eeefd8e171c350a5",
+    "plan_copy.md": "e732b1f76164aeddd26cae883f2f6828638e01b9b7269dda5d8598545a80b131",
+    "direct.xml": "a6bc211c0d2089f1d0c1f757748764f64e8c033882eed2175f46efb8c1ff5b29",
+    "rebuilt.xml": "197f04cd956b2618405d0bc940e643b090d7fb23bb9b294e60a93c3736d19d8b",
+    "direct.trace.jsonl": "668e2e1fa16de5758feb2cfed121b51e32700a8a1d644be8510a52c7a370e200",
+    "rebuilt.trace.jsonl": "668e2e1fa16de5758feb2cfed121b51e32700a8a1d644be8510a52c7a370e200",
+    "report.md": "8e2299b1e643788ebdfd60e9afe07cbfb0c3edfe3621b4ff1382f23a357f0553",
+    "cleanup.json": "b9924ec1c276b1fa4dac0a9826becfd156f7a6b64ad5aa7c0ed355d93555b678"
+  },
+  "failed_ids": [
+    "test_restored_just_before_the_second_import[never-operation of owner 1]",
+    "test_restored_just_before_the_second_import[never-operation of owner 2]",
+    "test_restored_just_before_the_second_import[never-source of owner 1]",
+    "test_restored_just_before_the_second_import[never-source of owner 2]",
+    "test_restored_just_before_the_second_import[owner 2-operation of owner 1]",
+    "test_restored_just_before_the_second_import[owner 2-operation of owner 2]",
+    "test_restored_just_before_the_second_import[owner 2-source of owner 1]",
+    "test_restored_just_before_the_second_import[owner 2-source of owner 2]",
+    "test_restored_just_before_the_second_import[owners 1 and 2-operation of owner 1]",
+    "test_restored_just_before_the_second_import[owners 1 and 2-operation of owner 2]",
+    "test_restored_just_before_the_second_import[owners 1 and 2-source of owner 1]",
+    "test_restored_just_before_the_second_import[owners 1 and 2-source of owner 2]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Tập ID cần bảo toàn sau restore. Kiểm restore ngay trước lần import thứ hai, so với chạy không ngắt.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_restored_just_before_the_second_import[never-source of owner 1]",
+    "request_hash": "4934e5ffcaff89902542ee1616badc231cd4d47df966e76d384c4eb14e635571",
+    "observed": {
+      "cash": {
+        "0": 110,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1032,
+          0,
+          14
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}
