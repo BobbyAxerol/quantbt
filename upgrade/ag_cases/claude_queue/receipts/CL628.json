@@ -1,0 +1,65 @@
+{
+  "attempt": "CL628-01",
+  "profile": "Synthetic offline. test_minimum_against_the_limit_value, test_pinned_today_not_approved_rounding_or_fill_price",
+  "receipt": ".maturin/claude-review-01/receipts/CL628-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "717d239ced35f59da4f7dcdc0c4fcfa3425a3fe96f66d211515643460c277e1c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_minimum_against_the_limit_value": 20,
+    "test_pinned_today_not_approved_rounding_or_fill_price": 7,
+    "test_restore_after_admission": 4
+  },
+  "trace_kinds": {
+    "new": 10,
+    "control": 10,
+    "not-approved": 7,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "0d6393660a0252d874da183aecc21fede7604dbe81b98f44a712a17100330a0a",
+    "plan_copy.md": "ef7eac9ae2093e73617c71fdee864e316d3ebbda60868257ed94417e4d9e36e5",
+    "direct.xml": "9be0cafeb6e26b31dfdf33e587f60c910b9f7c074191adddce1497a5de92d0e6",
+    "rebuilt.xml": "e25aeb508a4c58d503035bc2e245561194047dfb22e25a5005f88dfc685aacc1",
+    "direct.trace.jsonl": "3221ff173acba4b4ebc5a2eb6bd07d4cff99e9e2b0987af40e7a07b5c7521161",
+    "rebuilt.trace.jsonl": "3221ff173acba4b4ebc5a2eb6bd07d4cff99e9e2b0987af40e7a07b5c7521161",
+    "report.md": "064992baf6c40bccdec5967d76d181e8e461ac134fcb6517d8c1b624fdb7699c",
+    "cleanup.json": "7df667651b28522c4310a55b82956d06e65f0d70b3a0bd125879118177cd4791"
+  },
+  "failed_ids": [
+    "test_minimum_against_the_limit_value[-1-fok-0.01-210106-False]",
+    "test_minimum_against_the_limit_value[-1-fok-1-2103-False]",
+    "test_minimum_against_the_limit_value[-1-resting-0.01-210106-False]",
+    "test_minimum_against_the_limit_value[-1-resting-1-2103-False]",
+    "test_restore_after_admission[-1-210106-False]"
+  ],
+  "reported_distinct_hashes": 31,
+  "assignment": "Multiplier lẻ và quantum tiền khác tick, BUY và SELL hai phía ngưỡng.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_minimum_against_the_limit_value[-1-resting-0.01-210106-False]",
+    "request_hash": "c511086dd669a074bf5591a43d077deebe2d4342e1f8712fb04d59863cbf8be8",
+    "observed": {
+      "cash_counts": 2000000,
+      "fills": [],
+      "hold_counts": 525,
+      "position": 0,
+      "reasons": []
+    },
+    "expected": {
+      "cash_counts": 2000000,
+      "fills": [],
+      "hold_counts": 0,
+      "position": 0,
+      "reasons": [
+        "NOTIONAL_MINIMUM"
+      ]
+    }
+  }
+}
