@@ -1,0 +1,83 @@
+{
+  "attempt": "CL598-01",
+  "profile": "Synthetic offline. test_append_on_a_v1_prefix, test_one_run_two_currencies",
+  "receipt": ".maturin/claude-review-01/receipts/CL598-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "22443f6a7ec703f3085ba6eb9eb640aae40022ba2368ba271a3f4f8e0c25d507",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_append_on_a_v1_prefix": 12,
+    "test_one_run_two_currencies": 8
+  },
+  "trace_kinds": {
+    "guard": 12,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "54a6c965e0975d7b4167c2d0e5d2e66632f6320f124eea79379abd756ba379a6",
+    "plan_copy.md": "0ef305792f3032b0e17b358989ce5a04bc42b5b73c3d9911f9ff21a5e6a93666",
+    "direct.xml": "10a5398924b26b49c7285e8dc14e582cd17fbcf36bafe171ee130b265300d68a",
+    "rebuilt.xml": "1a8b884fa3897228fed6d6a53a40c3d7feb493f65b2fb868e2a5e86559f971b0",
+    "direct.trace.jsonl": "c99103cd507c55bc7149973045979976a64402e759011a442f6e528ede873e0d",
+    "rebuilt.trace.jsonl": "c99103cd507c55bc7149973045979976a64402e759011a442f6e528ede873e0d",
+    "report.md": "3f8335b95388472b011c5e6b6044e7b6d058bc97d673d9c5ee1a45df62bbf27d",
+    "cleanup.json": "4f67d327ce965378ace37181eb0f4c6dad450e5d44d96fb6aed53a374003864e"
+  },
+  "failed_ids": [
+    "test_append_on_a_v1_prefix[event-v1--1]",
+    "test_append_on_a_v1_prefix[event-v1-1]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Lặp source event khi chuyển V1 sang V2 bằng route hỗ trợ. So duplicate byte-identical với xung đột fee currency, giữ nguyên trạng thái trước lỗi.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_append_on_a_v1_prefix[event-v1-1]",
+    "request_hash": "9284ff4458177879acd357b6262f46b53cc16ed3dd05181ba16b281d79b82a21",
+    "observed": {
+      "prefix_unchanged": true,
+      "retry": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 20,
+        "net_cents": 280,
+        "win_rate": 1.0
+      },
+      "view": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 25,
+        "net_cents": 275,
+        "win_rate": 1.0
+      }
+    },
+    "expected": {
+      "prefix_unchanged": true,
+      "retry": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 20,
+        "net_cents": 280,
+        "win_rate": 1.0
+      },
+      "view": "REFUSED"
+    }
+  }
+}
