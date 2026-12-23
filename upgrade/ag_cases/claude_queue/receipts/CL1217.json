@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1217-01",
+  "profile": "Synthetic offline. test_b_uses_only_the_posted_credit, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1217-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e1dd20749653f5a58cba4f50876841e6c54230023fea6ec37819b3d987d38c88",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_b_uses_only_the_posted_credit": 6,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "new": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "65925ce49c4035718d666d7e1d752979467bdfe0d8d1669b6e72809f633af30f",
+    "plan_copy.md": "c8da4d4f13a9f8b90987779640e7fc15d8482925522c87d1dccc363106af5de8",
+    "direct.xml": "584929367ca167438ea1307f6421a72434c409367b0018886cff8f061a6e439c",
+    "rebuilt.xml": "fd2d440955179d764fc68e39e8fb24d1eac412ce6b9598b51f121c23de986c87",
+    "direct.trace.jsonl": "741cae4dbb02168b20a3c357cac7764f84a667df91a822191bc03e2c5b8100f2",
+    "rebuilt.trace.jsonl": "741cae4dbb02168b20a3c357cac7764f84a667df91a822191bc03e2c5b8100f2",
+    "report.md": "58ed7c6e4a5fcdb4539ac6e320bcbd789a9de806abbc5a94ded43eeb91f87990",
+    "cleanup.json": "24eb6e228fe945292dac05e8c497819bd37c891f94a83d9ca51b60955961fe7c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "F10, sự kiện đến muộn. Kiểm trễ fee correction tới sau admission rồi so timeline funding.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F10"
+}
