@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1176-01",
+  "profile": "Synthetic offline. test_own_order_cancelled_after_the_reject, test_restore_around_the_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL1176-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "0e74476cffee1ddf7085ed61077be3b60b43b132a8282f43b32b3b0544b36f43",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_own_order_cancelled_after_the_reject": 16,
+    "test_restore_around_the_cancel": 6
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "58bb668f0c4d2065146dcc918181e5bb1c7a3008745138adfe848d2b9c19ec0c",
+    "plan_copy.md": "0a05e96788709750f21fc8cc197722272762a8b695f4111103116e79b78946c6",
+    "direct.xml": "312b2482c9e7d45408b73b5608f56b0f97e337b56032624216364713408c953c",
+    "rebuilt.xml": "2a7d1a53415e2b883f4c0a3c3a9833e84124cf5a0b9a27f2d3ced3abde9969fa",
+    "direct.trace.jsonl": "0533147c2e932d07aa7f03d56abb4891999b3327398c59474a062d5c8fed0638",
+    "rebuilt.trace.jsonl": "0533147c2e932d07aa7f03d56abb4891999b3327398c59474a062d5c8fed0638",
+    "report.md": "4f5e7074988c5a34dd9c8a6576e0e390ef819dd1df1fd36931a24dd470c51cf7",
+    "cleanup.json": "a749af43e60b43fb1d5e33cdf9c06cd3daf6f1ccf3f20157fb9af0012c2abd9c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "CL868, stop bị STP_CANCEL_TAKER. Kiểm lệnh tự đối ứng bị hủy một ns sau reject, đếm lần retry.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F17"
+}
