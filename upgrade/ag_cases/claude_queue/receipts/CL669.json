@@ -1,0 +1,122 @@
+{
+  "attempt": "CL669-02",
+  "profile": "Synthetic offline. test_restore_between_the_two_amends, test_two_amends_at_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL669-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d151997cd872def20f9aa0b11bdc096ea8ade215d0c00173f518c882bc5ac393",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_restore_between_the_two_amends": 8,
+    "test_two_amends_at_the_minimum": 24
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "94403f6ba30b750adaa67c58eeabc0530365337b00e13ad3d794052d04c8168a",
+    "plan_copy.md": "c9747b7869dc81b74e8dc46b0c30e8ad332f7f4b1b63b16c9bef16ecdbed0b3e",
+    "direct.xml": "c3e5cfcac457001a46e25192ba74fd1338abe3a02bbda256c0025508e1c84064",
+    "rebuilt.xml": "0216209139c844847ace570cd8e93c4cb975bf9782aa0f8c2dd5e5407b052d45",
+    "direct.trace.jsonl": "17076ffe6f96913bd387b15fc7ae93af257f55051f564d7b3a39bc3e787a8d83",
+    "rebuilt.trace.jsonl": "17076ffe6f96913bd387b15fc7ae93af257f55051f564d7b3a39bc3e787a8d83",
+    "report.md": "853ff05cb6144aaacda12bf3aace8044f009da1cb88ab7dee3001c29e9e8da8e",
+    "cleanup.json": "0f8dc0ba3639f12e874a51cc3b1ce6bae4b0b941bfa34858d7f4917973809e65"
+  },
+  "failed_ids": [
+    "test_restore_between_the_two_amends[sell-position-down-up]",
+    "test_restore_between_the_two_amends[sell-position-up-down]",
+    "test_restore_between_the_two_amends[sell-spot-down-up]",
+    "test_restore_between_the_two_amends[sell-spot-up-down]",
+    "test_two_amends_at_the_minimum[sell-position-down-up-at-p0]",
+    "test_two_amends_at_the_minimum[sell-position-down-up-over-low]",
+    "test_two_amends_at_the_minimum[sell-position-up-down-at-p0]",
+    "test_two_amends_at_the_minimum[sell-position-up-down-over-low]",
+    "test_two_amends_at_the_minimum[sell-spot-down-up-at-p0]",
+    "test_two_amends_at_the_minimum[sell-spot-down-up-over-low]",
+    "test_two_amends_at_the_minimum[sell-spot-up-down-at-p0]",
+    "test_two_amends_at_the_minimum[sell-spot-up-down-over-low]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Hai lần amend giá ngược nhau quanh minimum với lượng còn lại cố định. Kiểm revision và reserve khi bác.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_two_amends_at_the_minimum[sell-spot-down-up-at-p0]",
+    "request_hash": "9ce46a094ed946b86514e147397ea152ed16ba655d72c3c41f93625b23ec390d",
+    "observed": {
+      "100": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2017,
+        "quote_hold": 0,
+        "refused": [],
+        "revision": 3,
+        "working": 5
+      },
+      "25": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2013,
+        "quote_hold": 0,
+        "refused": [],
+        "revision": 1,
+        "working": 5
+      },
+      "35": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2009,
+        "quote_hold": 0,
+        "refused": [],
+        "revision": 2,
+        "working": 5
+      }
+    },
+    "expected": {
+      "100": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2017,
+        "quote_hold": 0,
+        "refused": [
+          [
+            20,
+            "NOTIONAL_MINIMUM"
+          ]
+        ],
+        "revision": 3,
+        "working": 5
+      },
+      "25": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2013,
+        "quote_hold": 0,
+        "refused": [],
+        "revision": 1,
+        "working": 5
+      },
+      "35": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "price": 2013,
+        "quote_hold": 0,
+        "refused": [
+          [
+            20,
+            "NOTIONAL_MINIMUM"
+          ]
+        ],
+        "revision": 1,
+        "working": 5
+      }
+    }
+  }
+}
