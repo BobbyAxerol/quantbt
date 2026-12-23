@@ -1,0 +1,42 @@
+{
+  "attempt": "CL803-02",
+  "profile": "Synthetic offline. test_lots_around_each_threshold, test_market_fok_accepts_only_unspendable_dust",
+  "receipt": ".maturin/claude-review-01/receipts/CL803-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9e78922d60e7e47c94097a8fa93dab968130270ede195c2a79b93de84ef01e7a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 45,
+  "trace_rows_per_role": 45,
+  "distinct_trace_request_hashes": 45,
+  "test_groups": {
+    "test_lots_around_each_threshold": 25,
+    "test_market_fok_accepts_only_unspendable_dust": 3,
+    "test_notional_cap_leaves_the_fee_outside": 4,
+    "test_pinned_today_not_approved_wallet_close_to_the_budget": 3,
+    "test_restore_around_the_market_order": 4,
+    "test_what_is_left_of_the_book": 6
+  },
+  "trace_kinds": {
+    "new": 34,
+    "control": 4,
+    "not-approved": 3,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "d3418e0dba22a8050eced10dd0a8417c948049324e1166af6e43899166707807",
+    "plan_copy.md": "beb9397c5c8d378dee8da00263b5499b806a36d2ac5d5213c5f81b9a03a5a806",
+    "direct.xml": "704f085271ba23927fcad915cede0ed183f4c720e542c9ba4979fb1b4fcb6e5f",
+    "rebuilt.xml": "67dd5e109df6c02f2d1cd1bb7a027a6bdb9c1d76e70eff2bbaca71708c5f9dbd",
+    "direct.trace.jsonl": "129f8bb9994d09df310b5807a8ecc230e4d18d84d9b7f5340063a06ee75203af",
+    "rebuilt.trace.jsonl": "129f8bb9994d09df310b5807a8ecc230e4d18d84d9b7f5340063a06ee75203af",
+    "report.md": "f28bff4fce3dfcdca0776fba38c3e14f7d53a49774ef6cbe8a85d054d3bd6e8a",
+    "cleanup.json": "325b07f0900490730392d5ccc36140916c587a1e28c346077c1e0e63c953a188"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 45,
+  "assignment": "Market buy có cap theo quote và nhiều tick giá. Giải phương trình số lot với phí từng mức bằng số nguyên.",
+  "pass_count_by_junit_per_role": 45,
+  "parent": "F16"
+}
