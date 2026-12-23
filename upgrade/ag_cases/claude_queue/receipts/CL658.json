@@ -1,0 +1,69 @@
+{
+  "attempt": "CL658-01",
+  "profile": "Synthetic offline. test_books_fees_and_both_moves, test_each_owner_entitlement_at_the_fixing",
+  "receipt": ".maturin/claude-review-01/receipts/CL658-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7e31db76bf464342172521a7792d12b596dad32aa46c2a29c3be04220e74def9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_books_fees_and_both_moves": 48,
+    "test_each_owner_entitlement_at_the_fixing": 48
+  },
+  "trace_kinds": {
+    "control": 48,
+    "contract": 48
+  },
+  "sha256": {
+    "test_copy.py": "30bfa629743f70b25fc194b21f9ddde41031b0600084ea7cb959a45616d2cb54",
+    "plan_copy.md": "8d9741a97c5c4357866706c1289b8bc11abee47f8676af2fb4bbb851615e8ad3",
+    "direct.xml": "71e33d0d6f12f07e1bf4347cfe1af3824d41263584249ad1926782e8b9059754",
+    "rebuilt.xml": "0429dccb8829e34f0ef4687daff875d24d48fa931b745563dc30b290d0c98d21",
+    "direct.trace.jsonl": "aca8232c760fa3347bdfbcab486ea912057f5761e219e6eb17ee70a82553169d",
+    "rebuilt.trace.jsonl": "aca8232c760fa3347bdfbcab486ea912057f5761e219e6eb17ee70a82553169d",
+    "report.md": "d2a854c3d5a76002285dbf673a03697b0824d203dedbca01d904fbac7167db0a",
+    "cleanup.json": "7067350839bf541465efa2084e6c600995fadb662759597ca745a6097ed7d63f"
+  },
+  "failed_ids": [
+    "test_each_owner_entitlement_at_the_fixing[long-after-second-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-after-second-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-before-second-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-before-second-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-after-second-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-after-second-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-before-second-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-before-second-sequential-fix-between-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-none-sequential-fix-after-8-12]",
+    "test_each_owner_entitlement_at_the_fixing[short-none-sequential-fix-between-8-12]"
+  ],
+  "reported_distinct_hashes": 96,
+  "assignment": "Chuyển A sang B rồi B sang C ở hai callback, người giữa không giữ cuối kỳ. Cắt trước lần hai.",
+  "pass_count_by_junit_per_role": 84,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_each_owner_entitlement_at_the_fixing[long-none-sequential-fix-between-8-12]",
+    "request_hash": "0a796a825a1b059feecba0d2fae79d09602ca119e7128f7d69a0392428dbb604",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10,
+          "c": 0
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10,
+          "c": 0
+        },
+        "received": 30
+      }
+    ]
+  }
+}
