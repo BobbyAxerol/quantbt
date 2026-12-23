@@ -1,0 +1,224 @@
+{
+  "attempt": "CL311-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL311-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "90203fee197c473b24c906d19afa37dc6af2b4c8881796fa186b726750032388",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_control_entry_only_task_alone": 8,
+    "test_control_protected_task_alone": 8,
+    "test_control_same_low_ceiling_without_stp": 4,
+    "test_declaration_order_and_policy_ids": 8,
+    "test_pinned_today_not_approved_both_tasks": 16,
+    "test_shared_order_table_ceiling": 8,
+    "test_two_tasks_share_the_displayed_depth": 8
+  },
+  "trace_kinds": {
+    "main": 8,
+    "control": 8,
+    "alone": 16,
+    "swapped": 8,
+    "shared_depth": 8,
+    "ceiling": 8,
+    "ceiling_control": 4
+  },
+  "sha256": {
+    "test_copy.py": "2cf7d24b560f0f402241acde439f31957579de00d5e51f15b822a532b686f67a",
+    "plan_copy.md": "817fc57510df326c6d7d14877f5b00d84a69087872a37f87405b11bb85b68eaf",
+    "direct.xml": "87af20c7881363b219e02c32cd8c1ec66cff3ace41404010f3b2dafd28a49d69",
+    "rebuilt.xml": "d5e403e97c38236ea6efb4586adf8c7e6756aafb5b01611552f66ab60322e78b",
+    "direct.trace.jsonl": "631327d0971c8b7fafce68f73fddc87c7f95ec6c3d3f32166ea4aeb39b0ed1dc",
+    "rebuilt.trace.jsonl": "631327d0971c8b7fafce68f73fddc87c7f95ec6c3d3f32166ea4aeb39b0ed1dc",
+    "report.md": "c82b9272a24ed4893b9ad8a8aa8c74490f8b78e910669456ee1a3ebc4fa81b94",
+    "cleanup.json": "5c8c76e5c4e79497add3565fa5da64f815c518c00e91d095f71a3c8f26eecd5d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Hai task chung tài khoản, một task chỉ vào, một task có protection. So guard theo task và theo bundle.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_both_tasks[1-stp-native-before-stop]",
+    "request_hash": "9f72c9c525edcef2139e267e0850dcc4c2171e1c4879131b0968d04baae5e02a",
+    "expected": {
+      "cash": 19993,
+      "enter_lots": [
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "exit_requests": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "lot_refusals": 29,
+      "position": [
+        7
+      ],
+      "protect_fills": [
+        [
+          2,
+          100
+        ]
+      ]
+    },
+    "observed": {
+      "cash": 19993,
+      "enter_lots": [
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "exit_requests": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "lot_refusals": 29,
+      "position": [
+        7
+      ],
+      "protect_fills": [
+        [
+          2,
+          100
+        ]
+      ]
+    },
+    "proposed": {
+      "cash": 19977,
+      "enter_lots": [
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ],
+        [
+          1,
+          100
+        ]
+      ],
+      "exit_requests": [
+        12
+      ],
+      "lot_refusals": 0,
+      "position": [
+        5
+      ],
+      "protect_fills": [
+        [
+          2,
+          100
+        ],
+        [
+          -2,
+          93
+        ]
+      ]
+    }
+  },
+  "pinned_behavior_cases": 16,
+  "pass_count_by_junit_per_role": 60
+}
