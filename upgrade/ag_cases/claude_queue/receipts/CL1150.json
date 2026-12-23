@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1150-01",
+  "profile": "Synthetic offline. test_cancelled_after_metric, test_observation_of_a_cancelled_evaluation",
+  "receipt": ".maturin/claude-review-01/receipts/CL1150-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "32dad2aec281927e68b5e167df2a8de7a8fce0551455cdbf82e213f39747a5e5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_cancelled_after_metric": 6,
+    "test_observation_of_a_cancelled_evaluation": 4
+  },
+  "trace_kinds": {
+    "control": 5,
+    "guard": 5
+  },
+  "sha256": {
+    "test_copy.py": "f1aff2dfeaba2af2a72722d4a331022d970600d8d35c14a74c218bab13b2aef5",
+    "plan_copy.md": "2b42a7babc6dd1cdfe0bd35384ef7572c8ff7f3d76c412dd012133e28e0756e2",
+    "direct.xml": "a404a0a79c06dee3a929696b5028ef10501ff32d2dec0cc711a55cf811914572",
+    "rebuilt.xml": "510c90452532973d522882e627e6b3dc84d5e75949f4646d0cd970dee5dca15c",
+    "direct.trace.jsonl": "016b19ab5276ddd7fd5de543c38e6af80b48609e88f15da68d82aa907f3f0b8e",
+    "rebuilt.trace.jsonl": "016b19ab5276ddd7fd5de543c38e6af80b48609e88f15da68d82aa907f3f0b8e",
+    "report.md": "eff732308ee34371aee4b617598710c1b73f851f5bb3b55877edbd3093d0606e",
+    "cleanup.json": "1d0df707b78e83fcce49a7cc739dff2682dbf4cf4e5a0e8fda93b30dfc25c45e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "WFO readback trên archive nhỏ đã có. Kiểm kết quả bị hủy sau khi sinh metric.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F13"
+}
