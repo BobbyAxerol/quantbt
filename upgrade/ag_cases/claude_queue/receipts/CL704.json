@@ -1,0 +1,40 @@
+{
+  "attempt": "CL704-01",
+  "profile": "Synthetic offline. test_control_a_fully_filled_so_nothing_to_release, test_hold_while_the_cancel_pends",
+  "receipt": ".maturin/claude-review-01/receipts/CL704-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9f75db28bb1a4333712f4cbf12adf11db6f41db47f61ba46529714d5519449b1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_control_a_fully_filled_so_nothing_to_release": 9,
+    "test_hold_while_the_cancel_pends": 2,
+    "test_ioc_around_the_cancel": 9,
+    "test_restore_between_cancel_and_effect": 2
+  },
+  "trace_kinds": {
+    "end": 9,
+    "control": 9,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "61046fcaf14172e897f84e11d2962d23f251c8104de0949cd18cb173f2aa0a02",
+    "plan_copy.md": "a5d70d702bf2578aefbd34d31d635841759c7e447aab98fcc469f061064bec73",
+    "direct.xml": "12b35e8eb0767759f233fad9e34f6f7d10d1c9215b92472899dccdf8c24407ec",
+    "rebuilt.xml": "71a80b99a5529c0cd49482d1f4bf10df1421d1862900e220410364487d87fc36",
+    "direct.trace.jsonl": "db43ca88b7b20113cedc7747095cdcab2f42e143dd12ce5437e41622c5dbbfdf",
+    "rebuilt.trace.jsonl": "db43ca88b7b20113cedc7747095cdcab2f42e143dd12ce5437e41622c5dbbfdf",
+    "report.md": "c05880dcdceb909a4d8804b631db3740266605323423df41da19b1b1b07cd8e9",
+    "cleanup.json": "8d2bd6a193f6b4aa0768f70066ef29ece98449e87ab57428affaa183beb28502"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Chỉ còn một quantum headroom. IOC mở mã B trùng thời điểm giải phóng reserve do hủy partial mã A. Kiểm trước, tại và sau hiệu lực.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F18"
+}
