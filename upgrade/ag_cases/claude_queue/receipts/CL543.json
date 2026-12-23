@@ -1,0 +1,37 @@
+{
+  "attempt": "CL543-02",
+  "profile": "Synthetic offline. test_restore, test_split",
+  "receipt": ".maturin/claude-review-01/receipts/CL543-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ba24c8305731cde06a1149f4ce0da927c454054e79b864f453102704efa948b9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_restore": 14,
+    "test_split": 28
+  },
+  "trace_kinds": {
+    "mid": 14,
+    "end": 14,
+    "restore": 14
+  },
+  "sha256": {
+    "test_copy.py": "6b0bbd65bdc01623514bf1aac1e2fe21c74f4685cc12edecbf2fa1a47e04f3ea",
+    "plan_copy.md": "a4ea7c53b3e7c3aa56e2934f0440a94fcf6ea58761f343f72cb59557f10964fc",
+    "direct.xml": "25d1eb7556d462706b5ae4ccde6d8f6a6ecd387c1ac28cd55baa5be8ff19c413",
+    "rebuilt.xml": "5597ac61ae948d63a97b242f1818c4a6ec19e5c785203193af62bb92e5a43628",
+    "direct.trace.jsonl": "901c2c8a16e3f3ec9486418aacd801ada8a062ab1e1250b79f3650dbc9d55e4a",
+    "rebuilt.trace.jsonl": "901c2c8a16e3f3ec9486418aacd801ada8a062ab1e1250b79f3650dbc9d55e4a",
+    "report.md": "f44fe255f8e2737d22a7ced8f5ec453b408b1cd3fbebaf0dd2cae01f5f7a5b2b",
+    "cleanup.json": "bda929ea8092f41277be23252a19ed70ff3523ff4573c45796e878fb43a79ba5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Chia reduce quá cỡ thành hai lệnh đều hợp lệ riêng. So thứ tự từng phần, qua checkpoint.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F18"
+}
