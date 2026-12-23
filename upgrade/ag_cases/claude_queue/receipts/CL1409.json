@@ -1,0 +1,70 @@
+{
+  "attempt": "CL1409-01",
+  "profile": "Synthetic offline. test_other_lots_and_the_neighbour_id",
+  "receipt": ".maturin/claude-review-01/receipts/CL1409-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ea7bf614130f746188f039b07fc7b19b7e30ae99264ff1c2550d19c0dd1ab8a5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_other_lots_and_the_neighbour_id": 16
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 7,
+    "guard": 3
+  },
+  "sha256": {
+    "test_copy.py": "7db9ac88ab1fdc7108ff89cbd4a84a7a569e6bd4f176437725b07c8cfeeb564b",
+    "plan_copy.md": "5d6dfc674288e2f87b9253a3fc96b44b95e71d0c9048cfe4dbce01b9ed8dbbe8",
+    "direct.xml": "6cca9efdcbf963036fbdad67bb77b0675f1a02e1628231791f44cc3da9c9d280",
+    "rebuilt.xml": "385e2528bf1f03d65f6f1eea527b76343c3d67618bac92d655dd1dcd741f0e63",
+    "direct.trace.jsonl": "633f9eb871eb187ef0f677a7cb467a7b22b1450d0377efc7b3f8928d3253c386",
+    "rebuilt.trace.jsonl": "633f9eb871eb187ef0f677a7cb467a7b22b1450d0377efc7b3f8928d3253c386",
+    "report.md": "d8dd41aabc184b0f70e16fab904e67ba9b2541989aee13b266b750bc8cf6b133",
+    "cleanup.json": "f270e45fd6587f7098465a9612f5117d0515791ba980cf46ada927cc2603b193"
+  },
+  "failed_ids": [
+    "test_other_lots_and_the_neighbour_id[-1-cut 8-operation 32, source + 1]",
+    "test_other_lots_and_the_neighbour_id[1-cut 8-operation + 1, source 2000]",
+    "test_other_lots_and_the_neighbour_id[1-cut 8-operation - 1, source 2000]",
+    "test_other_lots_and_the_neighbour_id[1-cut 8-operation 32, source + 1]",
+    "test_other_lots_and_the_neighbour_id[1-cut 8-operation 32, source - 1]",
+    "test_other_lots_and_the_neighbour_id[1-cuts 6 8-operation + 1, source 2000]",
+    "test_other_lots_and_the_neighbour_id[1-cuts 6 8-operation 32, source + 1]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Operation đã dùng, nguồn mới. Kiểm đổi số lot khi nguồn mới chỉ cách một ID.",
+  "pass_count_by_junit_per_role": 9,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_other_lots_and_the_neighbour_id[1-cut 8-operation 32, source + 1]",
+    "request_hash": "c88d523db0602640a6bf331aee808648130edd071e6ea9c4b92547d206a7e2fa",
+    "observed": {
+      "cash": {
+        "0": 122,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          32,
+          2001,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}
