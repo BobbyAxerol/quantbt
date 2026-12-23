@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1382-01",
+  "profile": "Synthetic offline. test_least_cash_above_the_bound, test_least_cash_after_the_return",
+  "receipt": ".maturin/claude-review-01/receipts/CL1382-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "dec82bee499e21974465e4d7475d1ff43e0253aefe4fc61dea0194bfa16c0eab",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_least_cash_above_the_bound": 4,
+    "test_least_cash_after_the_return": 4,
+    "test_mark_passes_the_bound": 20,
+    "test_restore": 16,
+    "test_state_on_the_way": 8,
+    "test_there_and_back_on_one_clock": 2
+  },
+  "trace_kinds": {
+    "pass": 18,
+    "control": 2,
+    "least": 8,
+    "mid": 8,
+    "not-approved": 2,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "131021efde09bd4671bbd4190558a9545a5d287cec9bba982f484208eee6cfeb",
+    "plan_copy.md": "aab004e27ead7dee6b094c1affa1a4761bbbea11f850baac6a85ae24199dcaf4",
+    "direct.xml": "c760350919dc55a24580496ccb3f0f9e4c4fb9c1806e7009b98015c4c76dead9",
+    "rebuilt.xml": "bcaba30167cdb01f88ab753d21e9334068c80ae8f7f5ee73dc1b875c2a4f7af9",
+    "direct.trace.jsonl": "f521cdb60e02c3a15af841455d0b5812833656e35d6207641ade5a4e669580b4",
+    "rebuilt.trace.jsonl": "f521cdb60e02c3a15af841455d0b5812833656e35d6207641ade5a4e669580b4",
+    "report.md": "caddb30d97874a19f9f8441680a2c6ca9af24e8dab978abdd884291f095dc0b7",
+    "cleanup.json": "2e2cc20d68a776af298a5eb5e2be4279f98ebada482363afdbdea547a3ebc652"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 54,
+  "assignment": "Điểm chuyển giữa hai bậc rủi ro. Kiểm giá mark đi qua bậc không có giao dịch rồi quay lại.",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F18"
+}
