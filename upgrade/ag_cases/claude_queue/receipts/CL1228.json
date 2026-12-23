@@ -1,0 +1,51 @@
+{
+  "attempt": "CL1228-02",
+  "profile": "Synthetic offline. test_a_loan_of_the_same_size, test_close_after_the_refresh",
+  "receipt": ".maturin/claude-review-01/receipts/CL1228-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5463896076e0ba452db3d1afcb224eed8129234a51a96ddd6ea88c1e692f86c5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_a_loan_of_the_same_size": 4,
+    "test_close_after_the_refresh": 8,
+    "test_close_meets_its_price_after_the_rate_expired": 4,
+    "test_closed_to_zero_before_the_rate_expires": 4,
+    "test_new_close_while_expired": 2,
+    "test_not_closed": 8,
+    "test_one_cent_left": 4,
+    "test_repaid_while_expired": 1,
+    "test_resting_close_after_the_refresh": 1,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "empty-wallet": 4,
+    "one-cent": 4,
+    "resting-close": 2,
+    "control": 2,
+    "after-refresh": 6,
+    "not-approved": 6,
+    "not-closed": 8,
+    "loan": 4,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "cca40d59d7447e8da5d70930ed66c3eccb4d8594304610ce0798581278657411",
+    "plan_copy.md": "d292cecfaaf8bcd4a1417ff2ae3b99dee6b567eb71ff34cd656466ff3cd9f7b3",
+    "direct.xml": "f169b801a1c210a1e5969587529d7a3cb57a6131b1b8810b52f978efb367efeb",
+    "rebuilt.xml": "fa893cbdc821673f98a87caf0fc2c851b87600d254c41f1378cd72c568907b24",
+    "direct.trace.jsonl": "ef88126635b7c4fb610be48e74b18d77a68d34d8eeeb54684cafc0e84b5d1b25",
+    "rebuilt.trace.jsonl": "ef88126635b7c4fb610be48e74b18d77a68d34d8eeeb54684cafc0e84b5d1b25",
+    "report.md": "01c684499226794ca9a88d4475f8aa32e33d1b968cb138571536701632e10b44",
+    "cleanup.json": "93c47766e179a4d5bfb62fdc6e426e0538d96456c14c4d765637e49f1f384cbf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "CL1064, FX cũ khi cần giảm rủi ro. Kiểm đóng vị thế làm nợ ví stale giảm về zero.",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F18"
+}
