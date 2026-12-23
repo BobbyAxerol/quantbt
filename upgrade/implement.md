@@ -98074,3 +98074,22 @@ Claude đã ACK ma trận 192 ID và launcher. Đến 6ed615d, lưu riêng
 gốc f90985ea sau khi một cụm từ được sửa ngoài bản niêm. Hai lượt
 CL889-01/02 là đối chứng bổ sung của F10, chưa thay phần thứ tự bill
 của ID này. Giữ nợ Q121/OMA mở, chưa cho phép dùng rebate chưa ghi sổ.
+
+<a id="cl1156-cl1283"></a>
+### CL1156–1283 · Bàn giao 128 vòng sau khi Claude tiếp tục phiên
+
+Bobby giao tiếp ngày 23/12/2026 UTC. Theo
+[ma trận và tiêu chí nghiệm thu](QUANTBT_CLAUDE_EXECUTION_CL1156_CL1283_VI.md)
+và [quy trình chung](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md).
+Mục tiêu là xác minh thứ tự giá và lệnh, bảo vệ sau khi thanh lý bị bác,
+vốn có thể dùng, độ mới FX và lịch sử. Tám nhóm chốt phần dở rồi nhận
+mỗi nhóm 16 ID. Claude nghiệm thu hai vai trên pin cũ, báo từng ID và
+kiểm chéo mỗi bốn ID. Codex kiểm nguồn, JUnit, trace, oracle và bản sửa
+trên ứng viên riêng. Giữ mỗi ID thiếu hợp đồng hoặc dữ kiện ở PARTIAL.
+Không coi số lượt xanh là số hành vi đã xác nhận.
+
+Giữ một probe, một quick đủ điều kiện, tăng tối đa 1 GiB cho Claude,
+Codex tiếp tục trong 12 GiB. Chừa 5 GiB và 100.000 inode, giữ artifacts,
+JUnit, trace, log và cleanup từng lượt. Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d không đổi tại checkpoint. Phần giao chỉ là
+plan và bằng chứng, không ghép nhánh, CI, push hay phát hành.
