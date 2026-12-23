@@ -1,0 +1,46 @@
+{
+  "attempt": "CL1370-02",
+  "profile": "Synthetic offline. test_client_close, test_hedge_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL1370-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3ce09de01409abfcd48ffb782ebb21e8eaf3b6939b1e2791a36248eb532cfb1b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 53,
+  "trace_rows_per_role": 53,
+  "distinct_trace_request_hashes": 53,
+  "test_groups": {
+    "test_client_close": 4,
+    "test_hedge_account": 8,
+    "test_hedge_recorded": 3,
+    "test_hedge_restore": 5,
+    "test_mid_state": 3,
+    "test_net_account": 22,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "net": 20,
+    "control": 3,
+    "client": 3,
+    "not-approved": 4,
+    "mid": 3,
+    "restore": 13,
+    "hedge": 7
+  },
+  "sha256": {
+    "test_copy.py": "011bcc0cbcb334c5d10a641441753c4a805cc03a7c925d07cadc455620586288",
+    "plan_copy.md": "d69d89ca0d7590388bd4526271a99b1ad634d57614064667b0bea9b337581def",
+    "direct.xml": "79c0998fb6715a5f1bb2b0a02ab6f2bc6dcc0d30597caf3204068a67e58df479",
+    "rebuilt.xml": "b31a60a0e860a96864f08a29307369aefe56485780868f3e4660f20a459e1c0a",
+    "direct.trace.jsonl": "ff6599df2b11d8845c78c65e04378cfd37bafd1a815e3480bf271d957dcc5366",
+    "rebuilt.trace.jsonl": "ff6599df2b11d8845c78c65e04378cfd37bafd1a815e3480bf271d957dcc5366",
+    "report.md": "0fc60520b06a4dae53acd4c16ecd5fe6a79912404c879814f2eb403a16e8d267",
+    "cleanup.json": "f95cb855b92c8db46078c95d7641eb4dc7563ec8f3e3d1a01017892d8dbf1b2d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 53,
+  "assignment": "Sự kiện liquidation bị chặn. Kiểm chỉ có lệnh tự đối ứng ở giá thực thi tốt nhất.",
+  "pass_count_by_junit_per_role": 53,
+  "parent": "F18"
+}
