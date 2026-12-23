@@ -1,0 +1,61 @@
+{
+  "attempt": "CL614-03",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_money_and_the_one_callback_that_moves_the_lots",
+  "receipt": ".maturin/claude-review-01/receipts/CL614-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6cc7821430443a1f9ca7b3d712c96776a92445daf649dfada47a04d43d450f73",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 24,
+    "test_money_and_the_one_callback_that_moves_the_lots": 24,
+    "test_pinned_today_not_approved_other_report_id_in_a_copy": 24
+  },
+  "trace_kinds": {
+    "control": 24,
+    "contract": 24,
+    "not-approved": 24
+  },
+  "sha256": {
+    "test_copy.py": "648a9afb9d881478dd5ed26de485cbef8a884d9676c1e0c0a2ef245815f3fd2c",
+    "plan_copy.md": "e54aa1f34c69503d05cd5767f4a150d143eab51b102ba0d4d4b4e78fca38b45e",
+    "direct.xml": "388e349b654030c62af583dd9b3fb0c24c1a8392f96b0c57aae0758069ca2fd7",
+    "rebuilt.xml": "bf8aba913d2234e4efc6c313af3539c6f3442d9cda79d0b600457a0afb3a9d14",
+    "direct.trace.jsonl": "60aea0c06a70acb2ffa98355d6e0593f06d6889329ca13331c2c5f9e31cfb527",
+    "rebuilt.trace.jsonl": "60aea0c06a70acb2ffa98355d6e0593f06d6889329ca13331c2c5f9e31cfb527",
+    "report.md": "88ab610d1021f5e0202223ed7da3dd6a5b9b2878142f93c68c1042864a9098c9",
+    "cleanup.json": "6dacea6f21c1e6342d11b1152385d597ed1cf3d9134afa5c511a5308de17663d"
+  },
+  "failed_ids": [
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-seven-first-sequential-on-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-three-first-sequential-on-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-seven-first-sequential-on-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-three-first-sequential-on-report-ns]"
+  ],
+  "reported_distinct_hashes": 72,
+  "assignment": "Hai feedback cùng ns trước slot. Xác định event thực đổi quyền và giả mạo ID của report kia.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_belongs_to_the_holder_at_the_fixing[long-seven-first-sequential-on-report-ns]",
+    "request_hash": "95574e39f055c040489196f33e745d0326e11c1513100ff31a601130c9471f5c",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}
