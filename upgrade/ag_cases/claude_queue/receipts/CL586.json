@@ -1,0 +1,43 @@
+{
+  "attempt": "CL586-04",
+  "profile": "Synthetic offline. test_guard_bar1m_takes_no_trailing, test_just_before_and_at_the_signal",
+  "receipt": ".maturin/claude-review-01/receipts/CL586-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5c40b01b277b460f8fa953c326bad20c93b5800f465f7542c9ba4fe3dce06662",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 94,
+  "trace_rows_per_role": 94,
+  "distinct_trace_request_hashes": 90,
+  "test_groups": {
+    "test_guard_bar1m_takes_no_trailing": 2,
+    "test_just_before_and_at_the_signal": 8,
+    "test_peak_and_size_move_together": 8,
+    "test_remaining_lots_after_partial_exit": 32,
+    "test_replaced_future_keeps_the_past": 4,
+    "test_restore_continues_the_same": 16,
+    "test_signal_around_the_parent_fill": 24
+  },
+  "trace_kinds": {
+    "new": 40,
+    "control": 48,
+    "not-approved": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "147bcd56b423e9763fdbe476153dfe6dce6f9b54f0d6416f9ed0cda315a123ee",
+    "plan_copy.md": "908b3bf48252aa4d992f09a3854a5d5133ab06754bb49fc3c4a9b99ace11768e",
+    "direct.xml": "7f292b9ee3d9dcc26f184d94b86b0c2ab3c77593c53665705e04fb08872013c6",
+    "rebuilt.xml": "ef5dce9a1b2a8ab48fc58d8387be6557cd8809915cf5da291945f6876c16f36f",
+    "direct.trace.jsonl": "65a866d690a728888ae8a85dc5ffc846f66f4443e783b98b28a9e26136f6e55d",
+    "rebuilt.trace.jsonl": "65a866d690a728888ae8a85dc5ffc846f66f4443e783b98b28a9e26136f6e55d",
+    "report.md": "b98b18222cdaed887f41bca0f071f21eeddd8b6ad13338b3a35a7d29cfebfd82",
+    "cleanup.json": "fe0a3716d594c625bbb7e601ecef4d3aed694f0e5f65a241cde8dc2d6ab94705"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 90,
+  "assignment": "Trailing cùng lúc cập nhật đỉnh và thay size phần còn lại sau partial. So đường tick với BAR1M chỉ trên đường đơn điệu tương đương.",
+  "pass_count_by_junit_per_role": 94,
+  "parent": "F17"
+}
