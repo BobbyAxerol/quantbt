@@ -1,0 +1,39 @@
+{
+  "attempt": "CL665-01",
+  "profile": "Synthetic offline. test_b_keeps_its_right, test_mid_after_mandate",
+  "receipt": ".maturin/claude-review-01/receipts/CL665-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a52dc5468f6efffe21cbb94cb3fcf43ca319e0429c8d630e84f61492396142c0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_b_keeps_its_right": 12,
+    "test_mid_after_mandate": 4,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "end": 8,
+    "guard": 4,
+    "mid": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "2c19ed9326ab15d2f9bbd4d7529880e6403605691f7d7edefb22738e82abb642",
+    "plan_copy.md": "4046bf52495c8fffc7e8517ebc66333d2ba2d3030e64fd4578fbad4d4c2068cf",
+    "direct.xml": "4beeea36a3a3fc6380069cf18e4c1dbd88430fc6c92fc993227f49f8c2d7893a",
+    "rebuilt.xml": "75a8da4fabd53aab1ea8afd07f89b990baaea6c82b9db3d0b5e8b4edb9d863e8",
+    "direct.trace.jsonl": "2544643917d22f4950ffd168bca15088f6a5a31b32f2cad261b34b68c9ac23e1",
+    "rebuilt.trace.jsonl": "2544643917d22f4950ffd168bca15088f6a5a31b32f2cad261b34b68c9ac23e1",
+    "report.md": "677faaecfe05fde84542d2aa34e0ed19fca09fff59fe8e5b02a37df1f9600658",
+    "cleanup.json": "c1f3ab553c59f8b94a831c1930e15329e2d522e701f1b21f4f0c4b5dede3e89e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Hai trader chung mã, cùng side, khác sức mua. Liquidation A không tiêu quyền giảm của B.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F18"
+}
