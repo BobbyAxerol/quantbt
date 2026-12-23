@@ -1,0 +1,47 @@
+{
+  "attempt": "CL1074-02",
+  "profile": "Synthetic offline. test_control_both_fill_first, test_control_nothing_waits",
+  "receipt": ".maturin/claude-review-01/receipts/CL1074-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7fd1ff0417b67da3f36a1eebf37320c8b1ffb64f156fab9da37bff239051e67d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_both_fill_first": 2,
+    "test_control_nothing_waits": 2,
+    "test_report_counts_held_lots_only": 2,
+    "test_report_does_not_credit_waiting_reductions": 2,
+    "test_restore_adding": 6,
+    "test_restore_block": 10,
+    "test_second_order_after_the_mark": 2,
+    "test_second_order_crosses_the_bound": 6,
+    "test_waiting_orders_block_the_check": 12
+  },
+  "trace_kinds": {
+    "adding": 6,
+    "report": 4,
+    "not-approved": 2,
+    "block": 12,
+    "control": 4,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "69d076f7e796a0d7597b210a57df58b492675a62adfbe7577dd0f7ff54a7c54f",
+    "plan_copy.md": "7d5bae4bedd02a6e7660257398749375d8ed56a445d4fa0b5babb5b8ebfb9950",
+    "direct.xml": "d4d687e0c220f979eb00ef5f11d3061765bab226041e8294d4c247be1f28b287",
+    "rebuilt.xml": "b70e8e5b55762d6d852329f3285c860a6a2b7b6a303f04f6d0e1a97694517409",
+    "direct.trace.jsonl": "e69f569656423360d82b0215659de7ea9b46056bafbdaace695717dc0d9cba63",
+    "rebuilt.trace.jsonl": "e69f569656423360d82b0215659de7ea9b46056bafbdaace695717dc0d9cba63",
+    "report.md": "2c5562334b0253335c673762508e9ff9a8fddee614758c0ca0fa0707f17903b6",
+    "cleanup.json": "21fe4a1042ea8473ea66d850c4fe3010c4732130261eb3a24d90a30a3ffc5ba2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Liquidation dựa trên bậc margin. Kiểm hai lệnh treo làm đổi notional dùng xét bậc.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F18"
+}
