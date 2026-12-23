@@ -1,0 +1,36 @@
+{
+  "attempt": "CL642-03",
+  "profile": "Synthetic offline. test_restore_inside_the_wait, test_stop_touched_while_the_tp_waits",
+  "receipt": ".maturin/claude-review-01/receipts/CL642-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "174dc6e888b2a8da49eda2d74fb53a8cf878ece822f58413afe3c6727a186e3f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_restore_inside_the_wait": 4,
+    "test_stop_touched_while_the_tp_waits": 24
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "6aad27a3bdf95bfef93fdc5456c5f5bb8c1d5e1da970519c571484c9c1fb91fd",
+    "plan_copy.md": "7bb5594bd8dbcaf9985f6456406749fb67e14f5cbe4acc64708732296da87e69",
+    "direct.xml": "7ca7a59f9693021ca64c10b64ff5107c90a6058a0e7c034913ac728e0b8a9338",
+    "rebuilt.xml": "7b71ada696d164317accccb7a6fbc8f88cdf69964e59e062c5334f3d4b2779ea",
+    "direct.trace.jsonl": "f2fb014af9bdad85f1852bf1dce26307388dc1c71cc5a8806dc788db701b6439",
+    "rebuilt.trace.jsonl": "f2fb014af9bdad85f1852bf1dce26307388dc1c71cc5a8806dc788db701b6439",
+    "report.md": "ce87e28f72b36ea3ce2483ca476177fa25d615ba5152a7d36da62b33c41b7f3d",
+    "cleanup.json": "60543390f2a8c0f0716c170e519fb41fd683260f68ce258bbb2c49eb04f6890f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Cancel/replace sau partial, stop bị chạm khi chờ ACK. Kiểm hold và phí thực.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F17"
+}
