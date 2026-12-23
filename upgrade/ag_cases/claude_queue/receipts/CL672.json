@@ -1,0 +1,158 @@
+{
+  "attempt": "CL672-03",
+  "profile": "Synthetic offline. test_amended_value_against_the_minimum, test_full_depth_cross_and_the_queue_left",
+  "receipt": ".maturin/claude-review-01/receipts/CL672-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c4cdf4c5737f723d122bbdcad397857fe48d32c1bfc80bd5fbe6fceb4ca95f22",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_amended_value_against_the_minimum": 8,
+    "test_full_depth_cross_and_the_queue_left": 8,
+    "test_recorded_unequal_fees_second_order": 2,
+    "test_restore_before_the_amend": 4,
+    "test_short_depth_leaves_a_maker_remainder_at_the_new_price": 4
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 4,
+    "restore": 4,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "61390fbd856769067a5813bb1168c26286e376b9e0c09ece2bd07b7be73ebdcf",
+    "plan_copy.md": "a32dd1101b326c257c862e1f86926829f6aba0460a7a8fa942e522b9fbed3b67",
+    "direct.xml": "9266e49cdbd79f2c394d9eb4ac48bc490d424719483716fd97de7c96ee64bbb6",
+    "rebuilt.xml": "5fc3692b345405bf2da19d8c63d9aae417c5054cc50e3bd3a779cf19eae2cf2f",
+    "direct.trace.jsonl": "3c33c77683bd7d18bcfd099a875eeb87f2863c3c9ed3570a21cbb6ec28fe807f",
+    "rebuilt.trace.jsonl": "3c33c77683bd7d18bcfd099a875eeb87f2863c3c9ed3570a21cbb6ec28fe807f",
+    "report.md": "bc3d8f5209847d3c3d48cb3ffdc5eb23a5c20565be75779cccb3655d866cbf94",
+    "cleanup.json": "71a7db898f25fe50a639cd5999ae6811d5cc4e66a2939a40687c79cde9c753f8"
+  },
+  "failed_ids": [
+    "test_amended_value_against_the_minimum[sell-position-over]",
+    "test_amended_value_against_the_minimum[sell-spot-over]"
+  ],
+  "reported_distinct_hashes": 26,
+  "assignment": "Lệnh maker qua amend thành taker, thay riêng post-only. Đối chiếu priority, fee và số tiền giải phóng.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_amended_value_against_the_minimum[sell-spot-over]",
+    "request_hash": "1465f87d41a98557223d77db22b9e5c9c9ffc776c5b37cdb2ba354948dd01fc0",
+    "observed": {
+      "100": {
+        "amend_refused": false,
+        "base_hold": 0,
+        "cash_cents": 2040020,
+        "fills": {
+          "10": [
+            [
+              2003,
+              4
+            ]
+          ],
+          "11": []
+        },
+        "inventory": 46,
+        "order10": [
+          2003,
+          2,
+          0
+        ],
+        "quote_hold": 0
+      },
+      "25": {
+        "amend_refused": false,
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "order10": [
+          2013,
+          1,
+          5
+        ],
+        "quote_hold": 0
+      },
+      "40": {
+        "amend_refused": false,
+        "base_hold": 0,
+        "cash_cents": 2040020,
+        "fills": {
+          "10": [
+            [
+              2003,
+              4
+            ]
+          ],
+          "11": []
+        },
+        "inventory": 46,
+        "order10": [
+          2003,
+          2,
+          0
+        ],
+        "quote_hold": 0
+      }
+    },
+    "expected": {
+      "100": {
+        "amend_refused": true,
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "order10": [
+          2013,
+          1,
+          5
+        ],
+        "quote_hold": 0
+      },
+      "25": {
+        "amend_refused": false,
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "order10": [
+          2013,
+          1,
+          5
+        ],
+        "quote_hold": 0
+      },
+      "40": {
+        "amend_refused": true,
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "order10": [
+          2013,
+          1,
+          5
+        ],
+        "quote_hold": 0
+      }
+    }
+  }
+}
