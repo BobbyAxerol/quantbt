@@ -1,0 +1,42 @@
+{
+  "attempt": "CL469-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL469-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "49a3f8784cefc0002a815d69ce3abc5c41b67771b6b1e9f38cab8632e00c8f4d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_correction_posts_difference_of_rounded_amounts": 8,
+    "test_each_bill_rounds_alone": 2,
+    "test_exact_coin_rounding_is_refused_for_inverse": 2,
+    "test_one_reference_tick_moves_the_tie": 4,
+    "test_tie_rounds_by_the_coin_mode": 32
+  },
+  "trace_kinds": {
+    "tie": 32,
+    "near_tie": 4,
+    "two": 2,
+    "correction": 8,
+    "exact": 2
+  },
+  "sha256": {
+    "test_copy.py": "70c12fc96acd5150a3716c71783bc35b0524fdb7f7ae752380e4f5f806a50d14",
+    "plan_copy.md": "430b525a62dfc921cbf18007bd4fdb9805843ecf1d6c7580ba512bddd7b9c9cb",
+    "direct.xml": "2f1fb88d58054fffaeb0e1c82d780f215d49da2d052284141510b6d34e504a54",
+    "rebuilt.xml": "806b2a486b4b227b72478b85d6e3fc74ac4309944a3887ed6b7176daef4df6da",
+    "direct.trace.jsonl": "d510683d1f6747f5a5fed2fa5b5364a4582f92337e64d2626a730d7bf8ec1fc8",
+    "rebuilt.trace.jsonl": "d510683d1f6747f5a5fed2fa5b5364a4582f92337e64d2626a730d7bf8ec1fc8",
+    "report.md": "c7170d39f9ac2eaaada1fe6a25a3d70f6418f6037b9453c720ac53fa0559c2a7",
+    "cleanup.json": "84838ec417ba2653bb424f16596871f7fdb77aa7609ac0252775019af0fe9825"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Funding inverse và tiền thế chấp, rounding theo coin nhỏ nhất.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}
