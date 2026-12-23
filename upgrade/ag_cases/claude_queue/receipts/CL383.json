@@ -1,0 +1,41 @@
+{
+  "attempt": "CL383-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL383-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "24b5bfdcb44c7473b62a75bad74286139a187346fd7b8a86859bdc6c26bf43ca",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_checkpoint_around_the_taker": 4,
+    "test_identity_of_the_taker": 24,
+    "test_renaming_the_subaccount_changes_only_the_label": 6,
+    "test_without_the_bundle_only_the_physical_account_protects": 4
+  },
+  "trace_kinds": {
+    "new": 18,
+    "guard": 6,
+    "control": 6,
+    "pinned": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "24ce18d160d1806b2789d96c48fcc915ac8a6bc3a75e3ce45af799b442be230d",
+    "plan_copy.md": "dda7aaaa721fba21a6b2ebbffc195c6035caf1648477c5c20bb8f03a2f9dd6b1",
+    "direct.xml": "aebb45e27a1ad1e6ecf3ed4772dd79791081c79075725891e276b1c38b9dbf6c",
+    "rebuilt.xml": "c52063a9ad01c804976442d19c62fb678c6ecae41f3780feab13d84f0a742134",
+    "direct.trace.jsonl": "d0d4c7cff394afdaa2cf07db6983cfc69dcbdfd4b876c1372bf37135ec15c407",
+    "rebuilt.trace.jsonl": "d0d4c7cff394afdaa2cf07db6983cfc69dcbdfd4b876c1372bf37135ec15c407",
+    "report.md": "241a1ba926fc3459ee254a10af1e11966d8bea9980cbc6d47aba7db77d43d9c2",
+    "cleanup.json": "f66f15049b97f97a01203b25de85c1deb859c88a01e0ca8b0edada6b7ea2ab2b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Taker gặp maker cùng master sau mức ngoài tốt hơn, đổi subaccount giữ master.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}
