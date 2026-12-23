@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1369-01",
+  "profile": "Synthetic offline. test_bid_expired_before_the_second_check, test_control_bid_at_the_first_check",
+  "receipt": ".maturin/claude-review-01/receipts/CL1369-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f779eca9142bdf38b8dc30efd8fe2ec34ee6700bd33727f6f9a45f90322e1bf4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 70,
+  "trace_rows_per_role": 70,
+  "distinct_trace_request_hashes": 69,
+  "test_groups": {
+    "test_bid_expired_before_the_second_check": 2,
+    "test_control_bid_at_the_first_check": 2,
+    "test_mid_state": 6,
+    "test_no_check_behind_the_bid": 4,
+    "test_other_bids": 4,
+    "test_restore": 12,
+    "test_the_bid_comes_back": 40
+  },
+  "trace_kinds": {
+    "back": 44,
+    "no-check": 6,
+    "control": 2,
+    "mid": 6,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "403c25ed17a0003bbb35ab6f55643a61790c4606402298153a964612212272d1",
+    "plan_copy.md": "6abb3f34673776229d42ccd262c3aefc79ed1153498c7547304e5b78af4946fa",
+    "direct.xml": "b702327e1beacface8a5713ae2630fd8b1ade3e3132744fdbb92d1d799e815c7",
+    "rebuilt.xml": "f1529df856039539e12a1d82306c22f6ef5ed04198c7985f5b6ec432fc56b73a",
+    "direct.trace.jsonl": "a344142bb71c8ea870aa53283ef2e8a7589771a16baa9da0976b8ffd42c42f9e",
+    "rebuilt.trace.jsonl": "a344142bb71c8ea870aa53283ef2e8a7589771a16baa9da0976b8ffd42c42f9e",
+    "report.md": "de5f700c3d310e02e9a9b358df611fd1aced175072ac4d1ede28528ed47999cd",
+    "cleanup.json": "8e07702cf3bbcd7cfc019cd80f109e4f01e288b250d332cab94d8fe70020c2ff"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 69,
+  "assignment": "Sự kiện liquidation bị chặn. Kiểm không có quote đúng kỳ, quote quay lại sau recovery.",
+  "pass_count_by_junit_per_role": 70,
+  "parent": "F18"
+}
