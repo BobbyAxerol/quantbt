@@ -98118,3 +98118,9 @@ Chỉ ghi kế hoạch và bằng chứng trong cây đang dùng. Claude dùng m
 probe và một quick đủ điều kiện, tăng tối đa 1 GiB, Codex tiếp tục
 trong 12 GiB. Chừa 5 GiB và 100.000 inode. Giữ bản cài, log và manifest.
 Không chạm job khác, không đồng bộ, CI, push hoặc phát hành.
+
+[Đã đối chiếu CL844–963](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl963-reviewed).
+Đủ 120 ID, 105 READY, 10 PARTIAL, 5 FINDING trên pin cũ. Claude ACK
+phiếu CL1284–1443 lúc 13:07:05 UTC ngày 23/12, nhận cuốn chiếu tám dải
+20 ID. Nhóm lịch sử nhận F19, kiểm riêng quyền ghi posting khi nhập
+journal. Chưa nghiệm thu toàn phiếu mới.

@@ -13351,3 +13351,16 @@ Chỉ ghi kế hoạch và bằng chứng trong cây đang dùng. Claude dùng m
 probe và một quick đủ điều kiện, tăng tối đa 1 GiB, Codex tiếp tục
 trong 12 GiB. Chừa 5 GiB và 100.000 inode. Giữ bản cài, log và manifest.
 Không chạm job khác, không đồng bộ, CI, push hoặc phát hành.
+
+<a id="cl963-reviewed"></a>
+### CL844–963 · 120 ID đã đối chiếu hai vai trên pin Claude
+
+[Manifest chốt theo ID và trạng thái từng lượt](ag_cases/verification-cl844-cl963-final.json).
+Mỗi vai có 4.669 lượt trong bảng chốt, gồm 35 đỏ và cả ô chỉ quan sát.
+105 ID đạt phạm vi kiểm, 10 PARTIAL và năm FINDING thuộc nhóm đã biết.
+F17 gồm CL861–862, F10 gồm CL889–890, F16 gồm CL920. CL889-03 chỉ
+kiểm thứ tự bill và đạt, các ca rebate ở lượt 01–02 vẫn đỏ. CL950
+chưa so được phí tối thiểu của portfolio. CL845-03 bổ sung ca gap của
+CL844. Không lấy lượt skip CL859-05, lượt thiếu trace CL861-03 hoặc
+lượt lệch trace CL958-01 để xác nhận đạt. Giữ bằng chứng gốc và mọi
+lần chạy lại. Pin hiện hành cần kiểm riêng từng thay đổi runtime.
