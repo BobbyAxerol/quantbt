@@ -1,0 +1,79 @@
+{
+  "attempt": "CL1442-01",
+  "profile": "Synthetic offline. test_the_repeated_mark",
+  "receipt": ".maturin/claude-review-01/receipts/CL1442-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "22caa8f68f61cecbbbf64b15e00ce3c07b4567169c159d423c432aa4484ee8ab",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_the_repeated_mark": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "7895a9d8fe6c0b439e6dfc1143f66b17903652464d0593bc6a02af7ded099c93",
+    "plan_copy.md": "31f26de44b5abf83ff6ebb4ce0eadc9cdf4dee62a8454d5152450eed2c1c68aa",
+    "direct.xml": "2929bbeca281c6f363d7d1e30fe1b042bc05aa5dd9833e7a7c7deee91a14a374",
+    "rebuilt.xml": "c163dc4922a28e9b77775aada7067270e4282735bdb724692d69f3ca0071633c",
+    "direct.trace.jsonl": "6629044b000dba9b5ccd77827572c5e54a48b3d83066316c810178eb161062a2",
+    "rebuilt.trace.jsonl": "6629044b000dba9b5ccd77827572c5e54a48b3d83066316c810178eb161062a2",
+    "report.md": "d00afa285baea0c79dbfe48440a97a2b5b4e9c6703055f3e61ca3d6daa66ccff",
+    "cleanup.json": "fb00597a9f370365f066998ba8b5d3898caa7b4b4c8241b3b4e4158f94fc0dd7"
+  },
+  "failed_ids": [
+    "test_the_repeated_mark[long-gain]",
+    "test_the_repeated_mark[long-loss]",
+    "test_the_repeated_mark[short-gain]",
+    "test_the_repeated_mark[short-loss]"
+  ],
+  "reported_distinct_hashes": 4,
+  "assignment": "Đối chiếu giá và số dư qua nhiều endpoint. Kiểm thêm dòng mark không làm thay đổi giá, so mẫu số win và PnL.",
+  "pass_count_by_junit_per_role": 0,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_the_repeated_mark[long-gain]",
+    "request_hash": "11704cc2c2d9e07a66a30e04931ff7d80ca2f8ca191c9665c7452458de18e8a5+52b194c5749dcc300e4642a468577bbe8b10c78225855ca4de8fbcd8d0849be1",
+    "observed": [
+      {
+        "cash": 20005,
+        "closed": null,
+        "nav": 20005.0,
+        "net": null,
+        "status": "unavailable",
+        "wins": null
+      },
+      {
+        "cash": 20005,
+        "closed": null,
+        "nav": 20005.0,
+        "net": null,
+        "status": "unavailable",
+        "wins": null
+      }
+    ],
+    "expected": [
+      {
+        "cash": 20005,
+        "closed": 1.0,
+        "nav": 20005.0,
+        "net": 5.0,
+        "status": "available",
+        "wins": 1.0
+      },
+      {
+        "cash": 20005,
+        "closed": 1.0,
+        "nav": 20005.0,
+        "net": 5.0,
+        "status": "available",
+        "wins": 1.0
+      }
+    ]
+  }
+}
