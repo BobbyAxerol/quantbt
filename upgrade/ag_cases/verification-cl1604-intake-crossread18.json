@@ -1,0 +1,458 @@
+{
+  "scope": "Original attempts only. Apply subsequent corrections before ID acceptance.",
+  "commits": "7da38d3..79d1577",
+  "counts": {
+    "READY": 59,
+    "PARTIAL": 18,
+    "FINDING": 20
+  },
+  "source_sha256": "c555ca8941ae4a192ad9945d221a93ef4c48d6e1ded7ac9be61fbb841707b4fc",
+  "cross_read": [
+    "# Quyết định sau đọc chéo phần 18 (23/12/2026, 17:11 UTC)",
+    "Rút READY, chờ lượt bù (báo cáo gốc giữ nguyên):",
+    "- CL1332-02: việc b không nhận phí chỉ có ở lớp client. Lượt bù dùng route gọi alpha theo biên nhận của chính nó.",
+    "- CL1335-01: cột \"sau\" là bản sao của cột \"trước\". Lượt bù đọc lại sổ sau khi bị từ chối, và để bản sao chỉ ở phiên ba.",
+    "- CL1276-06: gói tự dựng không có vòng giao dịch. Lượt bù lấy gói từ một lần chạy thật có vòng đầu đóng lãi.",
+    "- CL1375-02, CL1285-02, CL1303-01: câu đầu của phiếu (mất nguồn giá; qua phiên; chuẩn bị lại) không có trong ô nào. Lượt bù thêm đúng cảnh đó.",
+    "Đính chính lời, giữ trạng thái:",
+    "- CL1354-03, CL1509-01 (FINDING F10): khi mất FX mọi lệnh đều bị bác, kể cả ví đủ tiền. Các ô đó không chứng minh rebate không tài trợ. FINDING đứng nhờ các ô đỏ F10.",
+    "- CL1399-01: sáu ô \"mọi clock trước thay đổi giống hệt\" chạy trên băng đã cắt nên không tính; bằng chứng là bảng đọc ở t39.",
+    "- CL1426-01: ô phân biệt là full_rate 0,25, không phải early_object_unchanged.",
+    "- CL1383-03: tiền hoàn đi bằng bút toán phí riêng; correction liên kết bị từ chối và chỉ ghi.",
+    "- CL1288-02: không đo việc thay lệnh giữa Open và Low của cùng một cây."
+  ],
+  "reopened": {
+    "CL1276": {
+      "withdrawn": "CL1276-06",
+      "withdrawn_manifest": "7eb8f6c478fbf2bc36d2d15ad9c7424765f0bbf8a225550459915bab04f2e77c",
+      "recorded_attempt": "CL1276-04",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    },
+    "CL1285": {
+      "withdrawn": "CL1285-02",
+      "withdrawn_manifest": "ab449295ecdd7858737a32afc8551e29c0ebbce42c46545f3d71f2c9e060b41f",
+      "recorded_attempt": "CL1285-02",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    },
+    "CL1303": {
+      "withdrawn": "CL1303-01",
+      "withdrawn_manifest": "5bc40708eeda965c40154971be5db4e7fca4f1d613b965ed0f35b60aed3067ac",
+      "recorded_attempt": "CL1303-01",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    },
+    "CL1332": {
+      "withdrawn": "CL1332-02",
+      "withdrawn_manifest": "8647e9370e55959ba134a0e43104f018283fa60849b0e09e75993276f2070f1a",
+      "recorded_attempt": "CL1332-02",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    },
+    "CL1335": {
+      "withdrawn": "CL1335-01",
+      "withdrawn_manifest": "3b42c18e608d6f8ab8b35573cab921fcb72b724be08bc815db90868dfe936559",
+      "recorded_attempt": "CL1335-01",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    },
+    "CL1375": {
+      "withdrawn": "CL1375-02",
+      "withdrawn_manifest": "1bdb44a7121b666d8578de515c990fbb92eb81ccf0affb31b6128ed0ec946b61",
+      "recorded_attempt": "CL1375-01",
+      "owner": "Claude",
+      "status": "REOPENED_PENDING_RETEST"
+    }
+  },
+  "attempts": {
+    "CL1280": [
+      "CL1280-03",
+      "READY"
+    ],
+    "CL1282": [
+      "CL1282-03",
+      "PARTIAL"
+    ],
+    "CL1283": [
+      "CL1283-03",
+      "READY"
+    ],
+    "CL1308": [
+      "CL1308-02",
+      "READY"
+    ],
+    "CL1309": [
+      "CL1309-02",
+      "READY"
+    ],
+    "CL1310": [
+      "CL1310-03",
+      "READY"
+    ],
+    "CL1311": [
+      "CL1311-01",
+      "READY"
+    ],
+    "CL1331": [
+      "CL1331-02",
+      "READY"
+    ],
+    "CL1332": [
+      "CL1332-02",
+      "READY"
+    ],
+    "CL1333": [
+      "CL1333-01",
+      "READY"
+    ],
+    "CL1334": [
+      "CL1334-01",
+      "PARTIAL"
+    ],
+    "CL1335": [
+      "CL1335-01",
+      "READY"
+    ],
+    "CL1336": [
+      "CL1336-01",
+      "READY"
+    ],
+    "CL1337": [
+      "CL1337-01",
+      "READY"
+    ],
+    "CL1338": [
+      "CL1338-01",
+      "PARTIAL"
+    ],
+    "CL1339": [
+      "CL1339-01",
+      "READY"
+    ],
+    "CL1340": [
+      "CL1340-02",
+      "PARTIAL"
+    ],
+    "CL1341": [
+      "CL1341-01",
+      "PARTIAL"
+    ],
+    "CL1342": [
+      "CL1342-01",
+      "READY"
+    ],
+    "CL1343": [
+      "CL1343-01",
+      "READY"
+    ],
+    "CL1351": [
+      "CL1351-02",
+      "PARTIAL"
+    ],
+    "CL1352": [
+      "CL1352-01",
+      "PARTIAL"
+    ],
+    "CL1353": [
+      "CL1353-02",
+      "READY"
+    ],
+    "CL1354": [
+      "CL1354-03",
+      "FINDING"
+    ],
+    "CL1362": [
+      "CL1362-02",
+      "READY"
+    ],
+    "CL1363": [
+      "CL1363-02",
+      "READY"
+    ],
+    "CL1389": [
+      "CL1389-02",
+      "READY"
+    ],
+    "CL1390": [
+      "CL1390-02",
+      "READY"
+    ],
+    "CL1393": [
+      "CL1393-02",
+      "PARTIAL"
+    ],
+    "CL1395": [
+      "CL1395-02",
+      "READY"
+    ],
+    "CL1396": [
+      "CL1396-01",
+      "PARTIAL"
+    ],
+    "CL1397": [
+      "CL1397-01",
+      "READY"
+    ],
+    "CL1398": [
+      "CL1398-02",
+      "READY"
+    ],
+    "CL1399": [
+      "CL1399-01",
+      "READY"
+    ],
+    "CL1400": [
+      "CL1400-01",
+      "READY"
+    ],
+    "CL1401": [
+      "CL1401-01",
+      "READY"
+    ],
+    "CL1402": [
+      "CL1402-01",
+      "READY"
+    ],
+    "CL1403": [
+      "CL1403-01",
+      "READY"
+    ],
+    "CL1436": [
+      "CL1436-02",
+      "PARTIAL"
+    ],
+    "CL1438": [
+      "CL1438-02",
+      "PARTIAL"
+    ],
+    "CL1440": [
+      "CL1440-02",
+      "PARTIAL"
+    ],
+    "CL1441": [
+      "CL1441-02",
+      "PARTIAL"
+    ],
+    "CL1443": [
+      "CL1443-02",
+      "PARTIAL"
+    ],
+    "CL1444": [
+      "CL1444-01",
+      "READY"
+    ],
+    "CL1504": [
+      "CL1504-01",
+      "FINDING"
+    ],
+    "CL1505": [
+      "CL1505-01",
+      "READY"
+    ],
+    "CL1506": [
+      "CL1506-01",
+      "FINDING"
+    ],
+    "CL1507": [
+      "CL1507-01",
+      "READY"
+    ],
+    "CL1508": [
+      "CL1508-01",
+      "FINDING"
+    ],
+    "CL1509": [
+      "CL1509-01",
+      "FINDING"
+    ],
+    "CL1510": [
+      "CL1510-01",
+      "FINDING"
+    ],
+    "CL1511": [
+      "CL1511-01",
+      "FINDING"
+    ],
+    "CL1512": [
+      "CL1512-01",
+      "FINDING"
+    ],
+    "CL1513": [
+      "CL1513-01",
+      "FINDING"
+    ],
+    "CL1514": [
+      "CL1514-01",
+      "PARTIAL"
+    ],
+    "CL1515": [
+      "CL1515-01",
+      "PARTIAL"
+    ],
+    "CL1516": [
+      "CL1516-01",
+      "FINDING"
+    ],
+    "CL1517": [
+      "CL1517-01",
+      "FINDING"
+    ],
+    "CL1518": [
+      "CL1518-01",
+      "READY"
+    ],
+    "CL1524": [
+      "CL1524-01",
+      "READY"
+    ],
+    "CL1525": [
+      "CL1525-01",
+      "PARTIAL"
+    ],
+    "CL1526": [
+      "CL1526-01",
+      "READY"
+    ],
+    "CL1527": [
+      "CL1527-01",
+      "PARTIAL"
+    ],
+    "CL1528": [
+      "CL1528-01",
+      "READY"
+    ],
+    "CL1529": [
+      "CL1529-02",
+      "READY"
+    ],
+    "CL1530": [
+      "CL1530-01",
+      "READY"
+    ],
+    "CL1531": [
+      "CL1531-01",
+      "READY"
+    ],
+    "CL1544": [
+      "CL1544-01",
+      "READY"
+    ],
+    "CL1545": [
+      "CL1545-01",
+      "READY"
+    ],
+    "CL1546": [
+      "CL1546-01",
+      "READY"
+    ],
+    "CL1547": [
+      "CL1547-01",
+      "READY"
+    ],
+    "CL1548": [
+      "CL1548-01",
+      "READY"
+    ],
+    "CL1549": [
+      "CL1549-01",
+      "READY"
+    ],
+    "CL1550": [
+      "CL1550-01",
+      "READY"
+    ],
+    "CL1551": [
+      "CL1551-01",
+      "READY"
+    ],
+    "CL1552": [
+      "CL1552-01",
+      "READY"
+    ],
+    "CL1553": [
+      "CL1553-01",
+      "READY"
+    ],
+    "CL1554": [
+      "CL1554-01",
+      "READY"
+    ],
+    "CL1555": [
+      "CL1555-02",
+      "READY"
+    ],
+    "CL1556": [
+      "CL1556-01",
+      "READY"
+    ],
+    "CL1557": [
+      "CL1557-01",
+      "READY"
+    ],
+    "CL1558": [
+      "CL1558-01",
+      "READY"
+    ],
+    "CL1559": [
+      "CL1559-01",
+      "READY"
+    ],
+    "CL1560": [
+      "CL1560-01",
+      "READY"
+    ],
+    "CL1561": [
+      "CL1561-01",
+      "READY"
+    ],
+    "CL1562": [
+      "CL1562-01",
+      "READY"
+    ],
+    "CL1563": [
+      "CL1563-01",
+      "READY"
+    ],
+    "CL1584": [
+      "CL1584-05",
+      "READY"
+    ],
+    "CL1585": [
+      "CL1585-01",
+      "FINDING"
+    ],
+    "CL1586": [
+      "CL1586-01",
+      "FINDING"
+    ],
+    "CL1587": [
+      "CL1587-01",
+      "FINDING"
+    ],
+    "CL1588": [
+      "CL1588-01",
+      "FINDING"
+    ],
+    "CL1589": [
+      "CL1589-01",
+      "FINDING"
+    ],
+    "CL1592": [
+      "CL1592-01",
+      "FINDING"
+    ],
+    "CL1593": [
+      "CL1593-01",
+      "FINDING"
+    ],
+    "CL1594": [
+      "CL1594-01",
+      "FINDING"
+    ],
+    "CL1595": [
+      "CL1595-01",
+      "FINDING"
+    ]
+  }
+}

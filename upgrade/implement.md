@@ -98221,3 +98221,17 @@ không trùng nguyên văn tình huống với các ma trận cũ đã đọc. L
 bốn chữ số khớp hash đã ghim. Không tạo scratch kiểm phiếu hoặc xóa tệp.
 Toàn máy còn 511.998.820.352 byte và 80.669.002 inode sau kiểm, giảm
 16.601.088 byte khả dụng từ lúc nhận việc, có tiến trình khác chạy cùng.
+
+### Tiếp nhận khi giao CL1604–2603 · Đính chính sau đọc chéo 18
+
+[97 biên nhận cũ và sáu ID cần kiểm bù](ag_cases/verification-cl1604-intake-crossread18.json)
+từ 7da7daf tới 79d1577 có 59 READY, 18 PARTIAL và 20 FINDING theo lần
+chạy gốc. Trong đó F10 có 11 ID và F20 có 9 ID. Đây là nhiều ca cùng họ.
+Rút READY của CL1332-02 và CL1335-01 trong 97 lượt trên. CL1276-06,
+CL1285-02, CL1303-01 và CL1375-02 ở các lượt khác cũng phải kiểm bù.
+Claude giữ sáu ID đến khi đủ bằng chứng. Giữ ca gốc và đối chiếu lại
+sau đính chính. Chưa suy ra khả năng dùng rebate từ ca thiếu FX.
+
+Claude ACK đủ năm phiếu lúc 17:12:37 UTC ngày 23/12/2026. SHA256 của
+CL1604_CL2603.sha256 là c5d2a26eee870d2943aedbe26a3cd816f76e5c1ab7b9f7cbdc8401e6b04a416c.
+Mỗi nhóm đã nhận thứ tự dải qua cả năm phiếu, ghi START khi chốt dải cũ.
