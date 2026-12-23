@@ -1,0 +1,40 @@
+{
+  "attempt": "CL742-02",
+  "profile": "Synthetic offline. test_account_target_before_activation_never_reverses, test_native_multi_target_bars_trail_only_the_rest",
+  "receipt": ".maturin/claude-review-01/receipts/CL742-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2ea01e304a07155af4e3fe182eabf103f8ad6f3706a58977407f5a4176b4a8c6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_account_target_before_activation_never_reverses": 12,
+    "test_native_multi_target_bars_trail_only_the_rest": 2,
+    "test_restore_between_target_and_trailing": 8,
+    "test_two_alphas_protect_only_their_own_rest": 12
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 22,
+    "not-approved": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "66068097e8e46ff6efd91137bb1341149fc5a2971f63f2052cb577e07b83dc25",
+    "plan_copy.md": "de1b279fb8482367b819a58d0309afba8a5fc97ea0a5310dcc21791096c54a21",
+    "direct.xml": "f7a0fda2217e5bb7ae89861afe8897c3a7a22b328867d57d264211a26b63dece",
+    "rebuilt.xml": "656bcc7163bea0c752bda484249a3ee4beb34e3cdc36a035e87dd105a747a986",
+    "direct.trace.jsonl": "8e41729f4208386c33ba928ae48d811af876927a0a3f49222726b355ea67a33e",
+    "rebuilt.trace.jsonl": "8e41729f4208386c33ba928ae48d811af876927a0a3f49222726b355ea67a33e",
+    "report.md": "2f6b26e910edbdcc3c2c5cdb01019a55d8434d5666e16aad2e76484677752728",
+    "cleanup.json": "6636ab28ece3dbc4cacd8fc5b97113fa1fb72c0cdf02033d5f331bc95dca8031"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Partial target khớp trước khi trailing bật. Kiểm lượng còn được phép bảo vệ ở hai locus.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F17"
+}
