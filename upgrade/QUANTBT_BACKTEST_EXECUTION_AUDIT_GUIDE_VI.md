@@ -13132,3 +13132,17 @@ chỉ cho phép một lượt dựng với source đã ghim. Giữ trần tăng 
 dự phòng 5 GiB và 100.000 inode. Giữ lại log, wheel, sdist, ELF và receipt.
 Không dùng quick hoặc probe để build. Hai vai trò installed phải cùng
 ELF, khớp package source và đối chiếu từng ca, kể cả các ô ghim lỗi cũ.
+
+<a id="cl724-cl843"></a>
+### CL724–843 · 120 vòng, tám nhóm soạn và một người đọc chéo
+
+Bobby duyệt tăng số nhóm ngày 23/12/2026. Theo [phiếu chi tiết 120 ID](QUANTBT_CLAUDE_EXECUTION_CL724_CL843_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl684-cl723),
+tám nhóm mỗi nhóm nhận 15 ID sau khi giao phần cũ. Thay mức bốn nhóm
+soạn trước đó. Không tăng số lượt chạy đồng thời hoặc ngân sách.
+Kiểm wick, trigger, matcher, sở hữu, funding, margin, reserve, win rate
+và phạm vi archive bằng đối chứng một biến và oracle độc lập. Tách
+đường giá mô phỏng với chứng cứ venue. Claude giao từng ID trên pin cũ.
+Codex đối chiếu hai vai, hash, JUnit, trace và ghi nợ theo route, owner,
+kết quả và điều kiện đóng. Exit cần đủ ID, cleanup, FINAL và tái kiểm
+bản sửa riêng. Không tự ký PARTIAL. Giữ CI và phát hành tạm dừng.
