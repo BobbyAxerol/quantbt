@@ -1,0 +1,66 @@
+{
+  "attempt": "CL1205-01",
+  "profile": "Synthetic offline. test_restore, test_threshold_follows_the_posted_part",
+  "receipt": ".maturin/claude-review-01/receipts/CL1205-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a06a5dd862f04606476258f34cb6defa91d0cb3908b8a826550ef31ace0698d1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_restore": 2,
+    "test_threshold_follows_the_posted_part": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "ac4cbfa6c3b0b256e3f2338c75ef03a98c53bcf427ba75b7dde17ffa75583e00",
+    "plan_copy.md": "44d1b8b7749d94cf4fa765aae3c4090cac26842d4d31e8d0f194420ae34f360b",
+    "direct.xml": "e48e925805fbd306c8efed8cadb55c08be92fe838fc4a86b93877512e458d376",
+    "rebuilt.xml": "2ef055d23aed2149907d83f8ddb1d4e19bc3295f0e8b847fd4420970ad20761b",
+    "direct.trace.jsonl": "a3edd701caff13fa96ae652c77824b5c9833f4af257dc21f1a1c397c242cb924",
+    "rebuilt.trace.jsonl": "a3edd701caff13fa96ae652c77824b5c9833f4af257dc21f1a1c397c242cb924",
+    "report.md": "2cad29978a78352429a30b5a62a5d2cde29b5fc7b322615bf8744b53574848df",
+    "cleanup.json": "397f1f4c822b015bf059bdc9a369fcca9291d2db19b9edaa5831f30d3bedde2d"
+  },
+  "failed_ids": [
+    "test_restore[19]",
+    "test_restore[21]",
+    "test_threshold_follows_the_posted_part[300+500-one-short]",
+    "test_threshold_follows_the_posted_part[500+300-one-short]",
+    "test_threshold_follows_the_posted_part[all-late-one-short]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "CL889, rebate của A chưa post khi nhận B. Kiểm split rebate 800 thành 300 đã post và 500 còn treo, kiểm ngưỡng thiếu 1.",
+  "pass_count_by_junit_per_role": 5,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_threshold_follows_the_posted_part[300+500-one-short]",
+    "request_hash": "4397c8e958ee33e1415953041d67e7e12902a56b15127e881bb5296a1db76b0e",
+    "observed": {
+      "cash": 9499,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        9,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 9599,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        9,
+        1
+      ]
+    }
+  }
+}
