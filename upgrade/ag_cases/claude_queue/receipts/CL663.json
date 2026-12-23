@@ -1,0 +1,38 @@
+{
+  "attempt": "CL663-01",
+  "profile": "Synthetic offline. test_bill_to_the_holder_at_the_fixing, test_delivery_boundaries_do_not_change_any_ns_end_state",
+  "receipt": ".maturin/claude-review-01/receipts/CL663-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a3125304ea2bcb8e769ae47b58f66c2b22285e4e11b1d126312ab970ebdac782",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_bill_to_the_holder_at_the_fixing": 24,
+    "test_delivery_boundaries_do_not_change_any_ns_end_state": 8,
+    "test_replaced_future_leaves_the_prefix_with_ids": 12,
+    "test_state_at_the_end_of_each_ns": 24
+  },
+  "trace_kinds": {
+    "control": 44,
+    "contract": 24
+  },
+  "sha256": {
+    "test_copy.py": "781ba3babf045cf73c92f92f079a2fd8a75bae16e164ff13c610816e78e4f141",
+    "plan_copy.md": "4f8a97e0ff8f58cf4f6d91688fad3046d8777e3799547f593bde78adaed954a4",
+    "direct.xml": "51e125ed544776c8603357a39a8dad3ab474e4ea0b0968d72d459b57b279065b",
+    "rebuilt.xml": "4bed267f7184c76e8d544065a9620d9aca38625c6727ecba44ffaeec04b3557e",
+    "direct.trace.jsonl": "81dcf4c8983184de367a8a0e6af55c93c62ca34f5c7028b65f1bed7c87ccda0c",
+    "rebuilt.trace.jsonl": "81dcf4c8983184de367a8a0e6af55c93c62ca34f5c7028b65f1bed7c87ccda0c",
+    "report.md": "f45f4ef40d676807fef4077131293ceca3a14137acfdd53880b4d3fbac2cdf80",
+    "cleanup.json": "86904b897de815f8c79d21219d02bcedd86519d8649ad32f3c21cdbbd528085d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 68,
+  "assignment": "Cùng chuỗi report chia hai batch khác ranh giới. Kiểm prefix bất biến khi các decision đã cố định.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F15"
+}
