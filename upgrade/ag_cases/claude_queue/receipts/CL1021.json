@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1021-01",
+  "profile": "Synthetic offline. test_net_book_refuses_the_same_two_orders, test_restore_keeps_the_sides_apart",
+  "receipt": ".maturin/claude-review-01/receipts/CL1021-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ffbdef0eb78930790743672e7307959613edadba9f94632c8c30014e134d42d0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_net_book_refuses_the_same_two_orders": 2,
+    "test_restore_keeps_the_sides_apart": 9,
+    "test_side_filter_while_the_net_is_zero": 9
+  },
+  "trace_kinds": {
+    "new": 9,
+    "restore": 9,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "c9b70781a5d9bf70e1ef43b64a14f56c4755a678de8854f986ccea59dc5592de",
+    "plan_copy.md": "b699ff1efe52fe146007bad3883696fb67dc938d5b34936f099df03d5816e397",
+    "direct.xml": "f13da6932a93041a34800d5b7f234b0c81ffcd29e02c9962374b65447d64a301",
+    "rebuilt.xml": "e94de73e0f469c4c2ea7d01ebae7c1d16c4192a825331712426d88cb119c3097",
+    "direct.trace.jsonl": "27cdf981ee3c733e1af189c9eab9e185428c7c98fa0b01afd4ea9120187cd601",
+    "rebuilt.trace.jsonl": "27cdf981ee3c733e1af189c9eab9e185428c7c98fa0b01afd4ea9120187cd601",
+    "report.md": "c6a9824d51a74598145e8530d7fc8d5dff4b63a816b575b6cca089c0dcc566b7",
+    "cleanup.json": "9bb0465c0b9b11f7797786ac442e608b753f8f94cbdc1cd29813d962f441d730"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Hai endpoint dùng chung tài khoản. Kiểm lọc theo side khi vị thế net bằng zero.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F15"
+}
