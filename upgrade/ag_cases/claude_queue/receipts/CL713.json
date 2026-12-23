@@ -1,0 +1,41 @@
+{
+  "attempt": "CL713-02",
+  "profile": "Synthetic offline. test_pinned_today_not_approved_amend_to_the_same_total, test_pinned_today_not_approved_two_amends_in_one_ns",
+  "receipt": ".maturin/claude-review-01/receipts/CL713-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4495fcde14dc7fefa6d13a069fc7ed4dd3540aa17c765ef032f763d71cb473ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_pinned_today_not_approved_amend_to_the_same_total": 2,
+    "test_pinned_today_not_approved_two_amends_in_one_ns": 2,
+    "test_restore_keeps_the_place": 6,
+    "test_same_owner_same_queue": 4,
+    "test_who_gets_the_single_lot": 20
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16,
+    "restore": 6,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "048348c632b9a40ba60b60da7e9f8540d265e414d6ffe7a2e435a896925a8e8f",
+    "plan_copy.md": "6248f195ea04d3e45bc8550320e671292e3a87e06ab6caa9595d4accd0d9dd6d",
+    "direct.xml": "d28bc81a5d9dac62320ae8592ba84e53e3e2a829088a1b91a18d63f89d6a8f46",
+    "rebuilt.xml": "3985832af4665873d277f35801fd80ed88e00dfe9189e6007d9d863ee3393af9",
+    "direct.trace.jsonl": "6f420dfe1b2aff5843745709368f89047aa853833918fb018ab2b73ce26ce796",
+    "rebuilt.trace.jsonl": "6f420dfe1b2aff5843745709368f89047aa853833918fb018ab2b73ce26ce796",
+    "report.md": "7b54cea8274bb7a9cdd8dea8acc0ae8d2e9b2852836f51c03c1c9110bfc12f99",
+    "cleanup.json": "4ad0436d3479be957517f2389316d01161b9aa2c548634dd151fd05889439eab"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Hai lệnh cùng giá, lệnh trước giảm lượng rồi tăng lại. So quyền ưu tiên khi có đúng một lot ở mức chạm. Chỉ chấm nếu có hợp đồng queue.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}
