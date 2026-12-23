@@ -1,0 +1,348 @@
+{
+  "attempt": "CL575-02",
+  "profile": "Synthetic offline. test_only_the_remaining_own_group_maker_blocks, test_restore_around_the_print",
+  "receipt": ".maturin/claude-review-01/receipts/CL575-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "10ac774f6f0d93287a4343087f964e347ec8f742d4feded1fec3c3105aae8331",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_only_the_remaining_own_group_maker_blocks": 32,
+    "test_restore_around_the_print": 8
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 16,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "28c12e341040183849690b08cba7007e498f440b38b3099c2e9da7d684ba7dbd",
+    "plan_copy.md": "8bee6e69816e7df0380d19723a927c692d1f9e5c924ce6a61e872e4e394dbdff",
+    "direct.xml": "1af27f421f39f74290ca71329302a1df6df5f35e9c7779977b9e279dc9347955",
+    "rebuilt.xml": "74cf2b3d51683de97c0223e6ada4c6c265bef1b27f7c37111d183d9f76f7e59f",
+    "direct.trace.jsonl": "5d65c5b6fd2f11f1a23f2de0e74c9cb87159332d033b6100e503f3ca9be4a5e6",
+    "rebuilt.trace.jsonl": "5d65c5b6fd2f11f1a23f2de0e74c9cb87159332d033b6100e503f3ca9be4a5e6",
+    "report.md": "bc1cc77609813415d67212d42ebacce3501401499640842737a1b6ab03d02ab3",
+    "cleanup.json": "c73b5e2ae5183b823859ff6bf2a96361680a8ef1a8684e3fb8382c62aebfb762"
+  },
+  "failed_ids": [
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-first-emptied--1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-first-emptied-1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-no-print--1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-no-print-1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-one-lot-left--1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-other-first-one-lot-left-1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-own-first-no-print--1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-own-first-no-print-1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-own-first-one-lot-left--1]",
+    "test_only_the_remaining_own_group_maker_blocks[makers-after-send-own-first-one-lot-left-1]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Hai maker cùng giá ở hai nhóm. Một maker hết bằng print ngay trước arrival, đổi thứ tự vào hàng. Kiểm quyền chặn của maker còn lại.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_only_the_remaining_own_group_maker_blocks[makers-after-send-own-first-no-print-1]",
+    "request_hash": "288703944011f6f0731b9997566a3fccef8346bfacee0d1a4f1b1e35e258b494",
+    "observed": {
+      "100": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "taker": {
+          "money": [
+            [
+              19495,
+              505
+            ],
+            [
+              50,
+              0
+            ]
+          ],
+          "reason": [],
+          "state": [
+            0,
+            5,
+            "Working"
+          ]
+        }
+      },
+      "19": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        }
+      },
+      "20": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "taker": {
+          "money": [
+            [
+              19495,
+              505
+            ],
+            [
+              50,
+              0
+            ]
+          ],
+          "reason": [],
+          "state": [
+            0,
+            5,
+            "Working"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "100": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "taker": {
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ],
+          "reason": [
+            "POST_ONLY_WOULD_TAKE"
+          ],
+          "state": [
+            0,
+            0,
+            "Terminal"
+          ]
+        }
+      },
+      "19": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        }
+      },
+      "20": {
+        "other": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "own": {
+          "filled_working_state": [
+            0,
+            5,
+            "Working"
+          ],
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              45,
+              5
+            ]
+          ]
+        },
+        "taker": {
+          "money": [
+            [
+              20000,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ],
+          "reason": [
+            "POST_ONLY_WOULD_TAKE"
+          ],
+          "state": [
+            0,
+            0,
+            "Terminal"
+          ]
+        }
+      }
+    }
+  }
+}
