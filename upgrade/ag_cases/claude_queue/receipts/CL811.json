@@ -1,0 +1,38 @@
+{
+  "attempt": "CL811-01",
+  "profile": "Synthetic offline. test_quote_moves_while_the_amend_is_pending, test_restore_with_an_amend_on_the_way",
+  "receipt": ".maturin/claude-review-01/receipts/CL811-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6835c9532cff9b2d79e0a1a59ab12104d74f246c4f3eaf41dea7ecf3c1d79fe2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 59,
+  "trace_rows_per_role": 59,
+  "distinct_trace_request_hashes": 59,
+  "test_groups": {
+    "test_quote_moves_while_the_amend_is_pending": 48,
+    "test_restore_with_an_amend_on_the_way": 8,
+    "test_second_amend_that_the_wallet_cannot_hold": 3
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 39,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "3aa441f7c905d5a92bb3875d2fd3ef13b577a6e5c07ef1d1eb89b8d5673af4f7",
+    "plan_copy.md": "7adb2d29e67ebcfed106fd95335c7c12046e8336115d36822bcbf13603055b5c",
+    "direct.xml": "ddb2a6991e5dec70c0365b95a280aa3d41285ffae59f373b64a7fcba2fe62122",
+    "rebuilt.xml": "9e544cdd7f84ffe8cb6ac3e5b6eb1790c3dfdb36179a1263258b833cca80bb36",
+    "direct.trace.jsonl": "fa41416a0e12b5b1c55348074472334e482d6483a6339458bbb7bbb4f23debe2",
+    "rebuilt.trace.jsonl": "fa41416a0e12b5b1c55348074472334e482d6483a6339458bbb7bbb4f23debe2",
+    "report.md": "93c9e29440e1a80d1922cf8f138d4915c4da2bd19a7d18827f71643048b8a052",
+    "cleanup.json": "5cbd0eb48db1887ddbcf4d406772a8f6e1246a6f1527e0cf02be2eb72766dfe6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 59,
+  "assignment": "Lệnh đuổi giá chỉ đổi quote một tick khi amend trước còn pending. So số lần submit, priority và giữ tiền thừa.",
+  "pass_count_by_junit_per_role": 59,
+  "parent": "F16"
+}
