@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1514-01",
+  "profile": "Synthetic offline. test_observe_the_budget, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1514-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "fb9b71fdba253942b3fc79df18b0723f92ab92f6392b2704a674c7e9bbec5831",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_observe_the_budget": 4,
+    "test_restore": 2,
+    "test_role_decides_the_fee": 2
+  },
+  "trace_kinds": {
+    "new": 1,
+    "control": 1,
+    "restore": 2,
+    "observe": 4
+  },
+  "sha256": {
+    "test_copy.py": "dca2e7515595c5e8cd5c5bba844cb65a0aaa50df973e21e9c29a35b68b71f84e",
+    "plan_copy.md": "c7181355b450dfe5a25a82b9f4d16e26a90e42761c880ce6db811ffe31a5216a",
+    "direct.xml": "a8e7b926092902487a41e326bfc84a6773255efc4ae2a9d815bb216ebe944cd2",
+    "rebuilt.xml": "cc2dee660041e74916910ac6d8e01602fc1189a2470b975e9f4fa4165d623ea4",
+    "direct.trace.jsonl": "df7aaf3b154937689b1b79cdc5a05f3550a3ac7e8f28a138c0ffc6955a3e223e",
+    "rebuilt.trace.jsonl": "df7aaf3b154937689b1b79cdc5a05f3550a3ac7e8f28a138c0ffc6955a3e223e",
+    "report.md": "a2c471e438581651ced901facc947cdf57c5e1331baaff8ee83f2efb4b955a45",
+    "cleanup.json": "2765930f50848d120b9e9bf3a752935b277b35afb8cf3cfd32cd2b91da26618b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Amend khi dự kiến nhận rebate. Kiểm đổi giá thành marketable.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F10"
+}
