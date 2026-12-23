@@ -1,0 +1,43 @@
+{
+  "attempt": "CL784-01",
+  "profile": "Synthetic offline. test_between_steps, test_control_ample_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL784-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "07908da5c88c9cfc6b11d2a149f9811439c5fe0c7ef34cf4df0a52887fd1a249",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_between_steps": 2,
+    "test_control_ample_account": 2,
+    "test_control_no_mandate": 2,
+    "test_recorded_equality": 2,
+    "test_restore_before_the_mandate": 2,
+    "test_two_orders_then_the_mandate": 4
+  },
+  "trace_kinds": {
+    "end": 4,
+    "not-approved": 2,
+    "control": 4,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "ef3592eb3773d661c8970d098974824ba788cca8ce439673400c8ed0ced88c94",
+    "plan_copy.md": "88e5c601ea8466e1fa0b6d508212198c6ed66b09125bd8fd1d227b91f10eaa07",
+    "direct.xml": "85d29f56b745cce25c5c49b166020de1bc25e4f133ee2d5400f100964f8bdd06",
+    "rebuilt.xml": "aff282b976cfe6e8da0daca5bad726788305de9a712df62426776c2872781890",
+    "direct.trace.jsonl": "4302d856628f159f5231013181a78d8372f283a4f613005b812afa8f81bad5a6",
+    "rebuilt.trace.jsonl": "4302d856628f159f5231013181a78d8372f283a4f613005b812afa8f81bad5a6",
+    "report.md": "d790d25136f8adb14ce337618669d8e8fd327d5f474849d4d99fc44a074a89a9",
+    "cleanup.json": "bae0e4f2b44f96b71440bb50d1296d1e21cabaded946efc81b1c82827b6fa05b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Equity vừa bằng MM sau trả phí taker, lệnh tăng và giảm ở hai mã. Kiểm eligibility riêng mỗi lệnh và tổng pool.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F18"
+}
