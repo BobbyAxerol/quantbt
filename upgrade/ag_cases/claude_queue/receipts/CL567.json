@@ -1,0 +1,86 @@
+{
+  "attempt": "CL567-03",
+  "profile": "Synthetic offline. test_headroom_with_resting_tp, test_restore_then_read",
+  "receipt": ".maturin/claude-review-01/receipts/CL567-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "86260c2ce8d27ed59763d4e91598465ee71dbcecd06096a010fae057ecbb06b7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_headroom_with_resting_tp": 20,
+    "test_restore_then_read": 2
+  },
+  "trace_kinds": {
+    "read": 20,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "e84d45355fbf4604ab6c5a5a613dc9d7702aad889326ffcaf36b076a8b82bb17",
+    "plan_copy.md": "ddc13db9c3997d520f2a16fd73fc61c5cf5a3763364ff415e5d91ea5074deec0",
+    "direct.xml": "72d02cdd795b8c9ebf6be29154cad95f6dae14d62e096ae6b7577f1fd54b82af",
+    "rebuilt.xml": "4dc4ffc481de329e02cd88d139a83a619d7b89d932267e99df3b87d0460d4441",
+    "direct.trace.jsonl": "a10990e658b494c5b6bcb5787535a0e2310eb1340741eace0900829af7fb83bf",
+    "rebuilt.trace.jsonl": "a10990e658b494c5b6bcb5787535a0e2310eb1340741eace0900829af7fb83bf",
+    "report.md": "ff280e779e1eb01329c73af7ea31876cc7e07e15f9680608ee06bb703ce51c9d",
+    "cleanup.json": "d479cab0ac3f115bf7e95c141e67b75cb8a79ba771f297c50966660281bd8482"
+  },
+  "failed_ids": [
+    "test_headroom_with_resting_tp[11-long-20]",
+    "test_headroom_with_resting_tp[11-long-30]",
+    "test_headroom_with_resting_tp[11-short-20]",
+    "test_headroom_with_resting_tp[11-short-30]",
+    "test_headroom_with_resting_tp[14-long-20]",
+    "test_headroom_with_resting_tp[14-long-30]",
+    "test_headroom_with_resting_tp[14-short-20]",
+    "test_headroom_with_resting_tp[14-short-30]",
+    "test_restore_then_read[11]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "Đo completion headroom và reserve khi TP đơn treo đúng cỡ hoặc dư một lot, trước mọi khớp. Kiểm cả lý do khi không có snapshot.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_headroom_with_resting_tp[11-long-20]",
+    "request_hash": "6c111c334d3f38d406c82d6864473a880a377e10c6933c36a7de61be600930d9",
+    "observed": {
+      "headroom": null,
+      "lots": [
+        11
+      ],
+      "margin": {
+        "initial_margin": 200.0,
+        "maintenance_margin": 50.0
+      },
+      "nav": 20000.0,
+      "positions": [
+        10
+      ],
+      "reserved": [
+        0
+      ],
+      "status": "UNAVAILABLE"
+    },
+    "expected": {
+      "headroom": 19800.0,
+      "lots": [
+        11
+      ],
+      "margin": {
+        "initial_margin": 200.0,
+        "maintenance_margin": 50.0
+      },
+      "nav": 20000.0,
+      "positions": [
+        10
+      ],
+      "reserved": [
+        0
+      ],
+      "status": "QUALIFIED"
+    }
+  }
+}
