@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1375-01",
+  "profile": "Synthetic offline. test_candidate_closes_by_its_own_order, test_candidate_without_lots_at_the_takeover",
+  "receipt": ".maturin/claude-review-01/receipts/CL1375-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "645f9fb3ff6c9b0ac9e443bb173a7a29cf46b703822817bb4cd9ad14e9d268ce",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_candidate_closes_by_its_own_order": 1,
+    "test_candidate_without_lots_at_the_takeover": 16,
+    "test_mid_state": 3,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "takeover": 12,
+    "control": 4,
+    "mid": 3,
+    "restore": 10,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "12cc4570b300e1d50198b33ba4984ef32be15fafd2848014123745c090ebd028",
+    "plan_copy.md": "2554607dd5136f5a94a5dd40eadf008b472577b6ab74088b40bb8e4c1fb7091f",
+    "direct.xml": "f4bcf6c02062d5fcd0962b3c62568380b7f3af64285eaa9798d2ce1ad6699f0d",
+    "rebuilt.xml": "4c7937046b9405e78765237a2c7975428394d17831853c4f8448adb1525a29c6",
+    "direct.trace.jsonl": "c83af2f019b4aedcacb250985f166f3561390f61c6e19ba0930e4c096c226253",
+    "rebuilt.trace.jsonl": "c83af2f019b4aedcacb250985f166f3561390f61c6e19ba0930e4c096c226253",
+    "report.md": "b1cdaa9dae652332d1d7f8439295c895d427943ca87d9e92ecdd4abf5d081173",
+    "cleanup.json": "9f88ded9e35c1af2cf9876f1c5d52f1f79e5fea77856f37ccc5b2b7a678183bf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Tài khoản hedge mất một nguồn giá. Kiểm đích ADL không còn lot ở thời điểm thực thi sau khi xếp hạng.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F18"
+}
