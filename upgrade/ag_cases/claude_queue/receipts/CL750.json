@@ -1,0 +1,38 @@
+{
+  "attempt": "CL750-02",
+  "profile": "Synthetic offline. test_bar_volume_as_depth, test_candle_capacity_at_the_stop",
+  "receipt": ".maturin/claude-review-01/receipts/CL750-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "dd1874fe10b87e23428d1a6f39172ebbc76a5b363755e92f441f05663aaa2bf9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_bar_volume_as_depth": 20,
+    "test_candle_capacity_at_the_stop": 40,
+    "test_restore_inside_the_last_minute": 8
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 48,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "ac4c60a3d40da8f0580714516211ab718b7f7dd12f2e345ea351fe2790cfbeba",
+    "plan_copy.md": "8da27373b980cba25a3ea258f74c2ca881794f5c2ac30052281bc630d72036db",
+    "direct.xml": "f7eda8f8da84e8ec7578e515854afad85d146ab00d74ab608f6d22cb66d280c6",
+    "rebuilt.xml": "c6f6fdf2300eb7d170030bbd3f8aa39856f3eb0ec6d53df0b65bb1ad441530d1",
+    "direct.trace.jsonl": "8d3a5142c34ffe80dec4d3c0e5a0430cd870d494319ba6d52ff12d16a7e87537",
+    "rebuilt.trace.jsonl": "8d3a5142c34ffe80dec4d3c0e5a0430cd870d494319ba6d52ff12d16a7e87537",
+    "report.md": "3a9e094711032025f07925294d11473df8e2dc6031dcae3226aec487593df433",
+    "cleanup.json": "261187cd5cde15a2950938fc8b12d7c84a78b21a7cc912ed8496749c7ae6d1d6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 68,
+  "assignment": "Chia phút cuối thành hai đoạn với cùng điểm đóng và volume cộng đúng. Cố định depth riêng tại entry và stop.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F17"
+}
