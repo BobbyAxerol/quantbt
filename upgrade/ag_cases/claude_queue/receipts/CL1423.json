@@ -1,0 +1,52 @@
+{
+  "attempt": "CL1423-01",
+  "profile": "Synthetic offline. test_only_the_fee_history_is_left",
+  "receipt": ".maturin/claude-review-01/receipts/CL1423-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e7eefa6eda496a5673f7f9019f9b1d0d33bafcd0770332bdaea8d6d3b9e26932",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_only_the_fee_history_is_left": 15
+  },
+  "trace_kinds": {
+    "control": 5,
+    "guard": 4,
+    "new": 3,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "90e623ff469f855d14765193c72f5edd709f5090ea85a261d1c879e0ec4b12a4",
+    "plan_copy.md": "fb93a85726cc17b71ba153236ded57469369d6fe16272fd075d48e8a2dd20854",
+    "direct.xml": "bebadb524e9f196436b48eb4ed40846b704bfa14cb2c1dbd7248f1aca7959aec",
+    "rebuilt.xml": "96b139cf0b4db7eecd45f969fafd247aa536394ba069ef4374a05f23c831e94b",
+    "direct.trace.jsonl": "3251caf4e34c3541749bd0a6b2f447184d60940838fbd51c130cfc36f9f1377f",
+    "rebuilt.trace.jsonl": "3251caf4e34c3541749bd0a6b2f447184d60940838fbd51c130cfc36f9f1377f",
+    "report.md": "6b16a39b9d398c3411fa3ed5a566bd4411f0901f5040f9d340697dc82e457f13",
+    "cleanup.json": "0afb564b1b8b90c8da5e8f82d9c33942c5fb4fa9cd763c902d7c7c91d5560c7a"
+  },
+  "failed_ids": [
+    "test_only_the_fee_history_is_left[operation of the fee history-cut 15, restored]",
+    "test_only_the_fee_history_is_left[operation of the fee history-cut 15]",
+    "test_only_the_fee_history_is_left[operation of the order fill-cut 15, restored]",
+    "test_only_the_fee_history_is_left[operation of the order fill-cut 15]"
+  ],
+  "reported_distinct_hashes": 15,
+  "assignment": "Tập ID cần bảo toàn sau restore. Kiểm restore khi origin đã terminal và chỉ còn lịch sử phí.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_only_the_fee_history_is_left[operation of the order fill-cut 15]",
+    "request_hash": "095cbcea205a32da03f45e696566ad6a5f3742603eb327f3558ff83f4276e731",
+    "observed": {
+      "refused": "native action operation is outside its declared lifetime/knowledge horizon"
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}
