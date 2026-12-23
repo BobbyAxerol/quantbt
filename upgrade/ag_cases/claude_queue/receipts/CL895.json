@@ -1,0 +1,37 @@
+{
+  "attempt": "CL895-01",
+  "profile": "Synthetic offline. test_every_step_from_the_bill_to_the_refund, test_the_fee_of_the_forced_close_is_not_given_back",
+  "receipt": ".maturin/claude-review-01/receipts/CL895-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cdd584911886ac4cc74cb5f6ba25908f4bcb4780f1a39873cacb090be3d879f2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_every_step_from_the_bill_to_the_refund": 2,
+    "test_the_fee_of_the_forced_close_is_not_given_back": 2,
+    "test_the_refund_lowers_the_overdraft_and_makes_no_debt": 24
+  },
+  "trace_kinds": {
+    "contract": 26,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "49deb11929c33c888e25173ecefcafa0c4c6281c8df82ad5c25b5873916b0587",
+    "plan_copy.md": "f9b87577ce43edb2e1351036e5bf05af306d0e527184294bed1c4104d3f7a1e6",
+    "direct.xml": "2428f3131b0a554aa7b8d308071e1815311eba3b987fa416984fa8eb4e74f0a4",
+    "rebuilt.xml": "a370dcabc3535e8076d76e42f4695a5abd4c476ee04b139dac3d5c777c128e1e",
+    "direct.trace.jsonl": "090fdf071c24176e400063e03cef8cb405d0235161ec4e354aaa183ffa1ec030",
+    "rebuilt.trace.jsonl": "090fdf071c24176e400063e03cef8cb405d0235161ec4e354aaa183ffa1ec030",
+    "report.md": "3e4365b5bd2c30ad104c38a55a2fe445b8e90d5684e36fd5ab058408ff7d0be1",
+    "cleanup.json": "c0815f17afac5ab5b74590def7b2e95ff8e18d6be1fe5bf06b0e9e11831967ff"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Sửa rate về zero sau liquidation, kiểm cash và deficit tách biệt",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}
