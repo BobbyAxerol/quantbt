@@ -1,0 +1,48 @@
+{
+  "attempt": "CL488-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL488-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "131591fc31898f1c95247b751788fbc6469bccfd1b1759a54ceb034efb3de770",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_breach_after_the_check_issues_nothing": 2,
+    "test_breach_threshold_without_recovery": 6,
+    "test_long_price_recovers_before_arrival": 4,
+    "test_partial_recovery_with_a_quote_at_the_new_price": 4,
+    "test_recovers_then_breaches_again_before_arrival": 2,
+    "test_recovery_time_relative_to_arrival": 6,
+    "test_restore_between_check_and_arrival": 4,
+    "test_short_price_recovers_before_arrival": 4
+  },
+  "trace_kinds": {
+    "threshold": 6,
+    "recover": 4,
+    "recover-short": 4,
+    "time": 6,
+    "twice": 2,
+    "late": 2,
+    "restore": 4,
+    "requote": 4
+  },
+  "sha256": {
+    "test_copy.py": "692d49deed267be778aa585a4eeef95473a3c6967da18e7f91737c421e024f41",
+    "plan_copy.md": "a17df0de65360c90ed4e580c6d61440ead12d170ae2df51844c9b483b587af20",
+    "direct.xml": "73ba34a11eaf3a52b26e6ab928aa1707a60267ff14f2b632c6369e77757373f4",
+    "rebuilt.xml": "731ece6c2b8ab66fe977ffa6d9c31e4c1e6a3dba748374c983324f2a12515bf4",
+    "direct.trace.jsonl": "b765ff331da55a443e2b307a6468a8354bf02caaec16c1bcd6c998386b7a58e1",
+    "rebuilt.trace.jsonl": "b765ff331da55a443e2b307a6468a8354bf02caaec16c1bcd6c998386b7a58e1",
+    "report.md": "d0e050622d4a467e43c2acbb4138dad8fbf844208539ae917e7404226811ebaf",
+    "cleanup.json": "513c3bb5c3e755915ad8a6771b460cc8be1c98bb74d6c2a6ac7202491e079816"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Thứ tự thanh lý trì hoãn, giá hồi trước arrival.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 32
+}
