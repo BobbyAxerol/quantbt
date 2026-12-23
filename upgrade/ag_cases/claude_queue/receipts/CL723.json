@@ -1,0 +1,40 @@
+{
+  "attempt": "CL723-01",
+  "profile": "Synthetic offline. test_cut_last_page_is_not_read_as_complete, test_full_history",
+  "receipt": ".maturin/claude-review-01/receipts/CL723-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6f90d3c43ca926e21728d1805fbc61b788bc530971ac0330e1f0f3d25d94579c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 43,
+  "trace_rows_per_role": 43,
+  "distinct_trace_request_hashes": 43,
+  "test_groups": {
+    "test_cut_last_page_is_not_read_as_complete": 16,
+    "test_full_history": 4,
+    "test_history_with_a_cut_page_then_reloaded": 8,
+    "test_missing_segment": 12,
+    "test_pinned_today_not_approved_header_shrunk_with_the_page": 3
+  },
+  "trace_kinds": {
+    "control": 4,
+    "guard": 36,
+    "not-approved": 3
+  },
+  "sha256": {
+    "test_copy.py": "2c37f298b2a98fcc11546fd56b1cd66b3f01b9d423e39122e47abe279495b2ae",
+    "plan_copy.md": "43aa04d49b02630ef9277a54ae6b6da7c872cebbc0ca543d0cf41c2fdfece6aa",
+    "direct.xml": "91beca396654eb9b4625724dcec29280135c25edf88b9e25ee5d984e8847beb6",
+    "rebuilt.xml": "ede87c87e447602e22b0b3348722e05addfd43cb5d762b27c05f23814e547b31",
+    "direct.trace.jsonl": "2513508c6f4be3ef892bf2e9464cf4b5557e3bd78abecb5f22b9ce0f0ec91506",
+    "rebuilt.trace.jsonl": "2513508c6f4be3ef892bf2e9464cf4b5557e3bd78abecb5f22b9ce0f0ec91506",
+    "report.md": "afaa376d0dce54285f444f909e979de7541ecd8f3c79c6962d2cb4ab63c9416a",
+    "cleanup.json": "6c318bb1763dbd3a64faf8818f96d1fd38442b10d28ff8462b2006c3bdcbbb9b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 43,
+  "assignment": "Rút ngắn trang cuối nhưng giữ tổng tiền, rồi nạp lại page cuối hợp lệ. Kiểm phân biệt page thiếu, segment thiếu và lịch sử đủ.",
+  "pass_count_by_junit_per_role": 43,
+  "parent": "F13"
+}
