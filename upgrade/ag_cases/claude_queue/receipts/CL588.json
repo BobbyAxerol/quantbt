@@ -1,0 +1,38 @@
+{
+  "attempt": "CL588-04",
+  "profile": "Synthetic offline. test_next_visit_changes_only_the_depth, test_reading_before_and_after_the_arrival",
+  "receipt": ".maturin/claude-review-01/receipts/CL588-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "036812e2d6caf0916abd91710b78665a3b0e6713a05f06fd2bcd8b4f80c8335e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_next_visit_changes_only_the_depth": 36,
+    "test_reading_before_and_after_the_arrival": 6,
+    "test_restore_between_the_visits": 6
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 22,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "a2d31eaf16e388af25864198241692a9e031b03e66104e73d77e2265940e3683",
+    "plan_copy.md": "e9ef4ab54ad2c2f6cfa5b60673d8239379019aef0a6c38bdba08c352ca9f5dae",
+    "direct.xml": "bf612a2d307854038ed6145ea8f7d6f88f3a65183490112939d39f364a19b1cf",
+    "rebuilt.xml": "99109d771416700b371aa23b61202e704c2e3b999783cf6ce3b0b440cf7de08c",
+    "direct.trace.jsonl": "13a8ba9c782c914c43c7770de3c14ed991d96b9fc5ff80ed05e7676aa98e53dd",
+    "rebuilt.trace.jsonl": "13a8ba9c782c914c43c7770de3c14ed991d96b9fc5ff80ed05e7676aa98e53dd",
+    "report.md": "146179d68470af53c74da3c4d5803a64767bacd4184886eaafc418ad3012c2c0",
+    "cleanup.json": "b9da853c5eac4bacab0c63111fcccd621c96286a7e029571cb8d023fd15b7894"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Ngưỡng reject động do thiếu một lot so với thiếu một quantum phí. Đổi riêng depth ở lần thăm sau, không mượn depth đã qua.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}
