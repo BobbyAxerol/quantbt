@@ -1,0 +1,67 @@
+{
+  "attempt": "CL618-01",
+  "profile": "Synthetic offline. test_a_transfer_creates_no_fill_fee_or_realized_amount, test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL618-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "182324447606574204a92e12656aaaf05270409e9b2dbb06dc1bed2e769072da",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_a_transfer_creates_no_fill_fee_or_realized_amount": 24,
+    "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback": 24,
+    "test_control_the_cancel_report_reaches_the_moving_callback": 12
+  },
+  "trace_kinds": {
+    "control": 24,
+    "contract": 24,
+    "not-approved": 12
+  },
+  "sha256": {
+    "test_copy.py": "93a945225dcfe0c90e5409ff3c1b31bbba31c34d61ee1a75b8da5f73b334cb3d",
+    "plan_copy.md": "f8bd698e4d725e37368f9f98e8c528413d609ea6fa40eb3643c6e51c79c969c9",
+    "direct.xml": "180c69e536f8b3f9dcf5236c9c051e2c529009a7e11555aa8ef6cfc745b43103",
+    "rebuilt.xml": "63b717b24c901f014fbc1419cc33f5e9660d5035efc2a9eba2e9e524bac87e5f",
+    "direct.trace.jsonl": "98e27f76fc0b64efd51197cc549a1f38e4dd50cc24a347d98fb88eb466367dec",
+    "rebuilt.trace.jsonl": "98e27f76fc0b64efd51197cc549a1f38e4dd50cc24a347d98fb88eb466367dec",
+    "report.md": "7723d149c6791f284e3e264f9b3979e2b881141e720f7f6b86041a86b7891775",
+    "cleanup.json": "c171c95e0412c9a1bb0412322688df7537e016dc64e354b342bbcd8762976500"
+  },
+  "failed_ids": [
+    "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback[long-every-sequential-on-cancel-ns]",
+    "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback[long-none-sequential-on-cancel-ns]",
+    "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback[short-every-sequential-on-cancel-ns]",
+    "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback[short-none-sequential-on-cancel-ns]"
+  ],
+  "reported_distinct_hashes": 60,
+  "assignment": "Trả lô trong callback nhận cancel. Kiểm không tạo realized hoặc fee giả.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_goes_to_the_new_holder_and_the_clock_is_the_moving_callback[long-none-sequential-on-cancel-ns]",
+    "request_hash": "d201c527de88d20d7edc4beaaff60e641798972f03c061969d32f28e4e324f70",
+    "observed": [
+      true,
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": [
+      true,
+      [
+        {
+          "amounts": {
+            "a": 0,
+            "b": -6
+          },
+          "entitled": {
+            "a": 0,
+            "b": 6
+          },
+          "received": 30
+        }
+      ]
+    ]
+  }
+}
