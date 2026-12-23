@@ -1,0 +1,42 @@
+{
+  "attempt": "CL746-03",
+  "profile": "Synthetic offline. test_hand_ledger_boundaries, test_mark_between_seal_and_receipt",
+  "receipt": ".maturin/claude-review-01/receipts/CL746-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "84279cedadb618bc33b31710372b5a1b5773072cf75b0c983af12cb8c8b2be67",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 29,
+  "trace_rows_per_role": 29,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_hand_ledger_boundaries": 1,
+    "test_mark_between_seal_and_receipt": 12,
+    "test_nav_uses_the_mark_available_at_the_read_clock": 5,
+    "test_recorded_a_point_after_the_last_seal": 1,
+    "test_restore_between_seal_and_receipt": 4,
+    "test_the_mark_before_the_seal_decides_minute_1": 6
+  },
+  "trace_kinds": {
+    "new": 17,
+    "control": 7,
+    "restore": 4,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "4643cb4147d5d6a69306d1f4801923257e8fc624ae5ee6f573be64eb7312dc92",
+    "plan_copy.md": "0742e11957fe4c54fba8c0ee9afa34436e4e214e0de6ee5acc8ec030367e7f82",
+    "direct.xml": "1c5db86c67e0243a152ca61fae5ea9a57877c386c9070e3c32eef58ce0010f33",
+    "rebuilt.xml": "623e7a5eeed52476a2f367cac4c44b9bba3263513b473491cc5d6735732adefa",
+    "direct.trace.jsonl": "8be495d16ba6f89706dd980dd461f11bc43bd187cd6c84905d351be83d88ee2b",
+    "rebuilt.trace.jsonl": "8be495d16ba6f89706dd980dd461f11bc43bd187cd6c84905d351be83d88ee2b",
+    "report.md": "de4e5a6639c19899d5d59fd0fbbaec8b6de913c90c4e6ec13f2c429f094e359e",
+    "cleanup.json": "dbf984c0efafb65c2df7e15831ad80db4bfa44fdd38c5dfa8dfaeaeebfd2a3b2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 29,
+  "assignment": "Đổi riêng mark sau seal trước client receipt. Kiểm snapshot nào được dùng cho liquidation và báo cáo NAV.",
+  "pass_count_by_junit_per_role": 29,
+  "parent": "F17"
+}
