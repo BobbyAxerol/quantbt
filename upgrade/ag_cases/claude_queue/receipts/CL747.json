@@ -1,0 +1,39 @@
+{
+  "attempt": "CL747-01",
+  "profile": "Synthetic offline. test_a_late_candle_is_refused_before_any_callback, test_nothing_of_minute_2_before_its_publication",
+  "receipt": ".maturin/claude-review-01/receipts/CL747-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "32caa7946ab70f38dcda43b21c330f3e887cd1d035f74117f763cb9cfece73c0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_a_late_candle_is_refused_before_any_callback": 2,
+    "test_nothing_of_minute_2_before_its_publication": 24,
+    "test_restore_around_the_publication": 8
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16,
+    "restore": 8,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "6b2f944ff491c5f14d9272c9e847c7f71ff6d5d5ba61cd9d0ba241e5c955f51c",
+    "plan_copy.md": "43a3a041ce627779c2ea6a259f3080e353a8eeb1fc1d2ead7db48c4e066e4dff",
+    "direct.xml": "65640f8643e66199c45b7bab90224209fe7e74e6fcfb090aadc3d4a7d3d1541c",
+    "rebuilt.xml": "b03cc285bf58e1fe028fd188720675121481c0d3cd32aa647ce40428002501f2",
+    "direct.trace.jsonl": "06207ce068add1e50d1489daed17da7aa70f273a735bffc1909ff6bd0fd226ce",
+    "rebuilt.trace.jsonl": "06207ce068add1e50d1489daed17da7aa70f273a735bffc1909ff6bd0fd226ce",
+    "report.md": "870cd0aced8a02511768106d794344d41bd0ac33c5ab7381d7aaec36d0914b12",
+    "cleanup.json": "f791ccc6767ae8644654c074c8c3eee8fa4d39c87dc8c36f892012ffa29c80f1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Giá chỉ chạm trong phút có dữ liệu chưa khả dụng. Thay đường phút đó và kiểm trước publication không lộ trigger.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F17"
+}
