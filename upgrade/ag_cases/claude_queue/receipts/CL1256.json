@@ -1,0 +1,123 @@
+{
+  "attempt": "CL1256-03",
+  "profile": "Synthetic offline. test_control_with_a_fresh_source, test_cut_without_a_working_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL1256-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "40f0851a221ed4aae1d926bb29ae35d24209f158ced18e8d6335a288453eb27c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_control_with_a_fresh_source": 1,
+    "test_cut_without_a_working_order": 2,
+    "test_exact_copy_posts_nothing": 1,
+    "test_one_run": 2,
+    "test_spent_operation_id": 1,
+    "test_spent_source_inside_a_recorded_report": 1,
+    "test_spent_source_on_the_other_account": 1,
+    "test_spent_source_with_a_new_operation": 4
+  },
+  "trace_kinds": {
+    "control": 3,
+    "guard": 9,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "f0eac86cdc6dbadb5ea622717d3cf650a742b31ab59c0bf087d3b58a9b6cea32",
+    "plan_copy.md": "6b7e65b0ed6bf00f25c7c2ed428251ab58b91b43b4fb76cd1ca57d95447f47f2",
+    "direct.xml": "911b6c73002ffd3997246e05e728d73b3b0996d88dfdaf8703216938538ff2aa",
+    "rebuilt.xml": "70ff7b99d35aa9a6e359e19b626a12c6f7356630b0d6de662be6235f571451ab",
+    "direct.trace.jsonl": "c400a92dbde3489e7573c21269f16a7b2f592b5372109041d12d30893e2b3849",
+    "rebuilt.trace.jsonl": "c400a92dbde3489e7573c21269f16a7b2f592b5372109041d12d30893e2b3849",
+    "report.md": "185c9349ae24f1733634587d7bc47ebfebc8b2b1d34711ea97eed6ac866da393",
+    "cleanup.json": "f6adcb6e540cec36cefdaa027b3baef756c2198abcf76dff30c72eb4564f1dc2"
+  },
+  "failed_ids": [
+    "test_spent_operation_id",
+    "test_spent_source_on_the_other_account",
+    "test_spent_source_with_a_new_operation[2^53+1]",
+    "test_spent_source_with_a_new_operation[small pooled]",
+    "test_spent_source_with_a_new_operation[small]"
+  ],
+  "reported_distinct_hashes": 13,
+  "assignment": "CL827, nguồn trùng qua lịch sử. Kiểm source ID lớn trùng nhưng segment khác chỉ có correction.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_spent_source_with_a_new_operation[small]",
+    "request_hash": "681a20246fce581aa56c467ce5f04cb82e64b79ace28c9a9f44e5d20264c9d5f",
+    "observed": {
+      "at 11": {
+        "cash": [
+          [
+            107,
+            0
+          ],
+          [
+            90,
+            10
+          ]
+        ],
+        "cash posted": {
+          "34": -2
+        },
+        "lots": {
+          "0": -1,
+          "1": 1
+        },
+        "lots posted": [
+          [
+            34,
+            0,
+            -1
+          ]
+        ],
+        "operations": [
+          [
+            "PositionFill",
+            34,
+            32,
+            9
+          ]
+        ]
+      },
+      "at 35": {
+        "cash": [
+          [
+            107,
+            0
+          ],
+          [
+            92,
+            0
+          ]
+        ],
+        "cash posted": {
+          "34": -2
+        },
+        "lots": {
+          "0": -1
+        },
+        "lots posted": [
+          [
+            34,
+            0,
+            -1
+          ]
+        ],
+        "operations": [
+          [
+            "PositionFill",
+            34,
+            32,
+            9
+          ]
+        ]
+      }
+    },
+    "expected": "refused"
+  }
+}
