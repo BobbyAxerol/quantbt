@@ -1,0 +1,60 @@
+{
+  "attempt": "CL601-02",
+  "profile": "Synthetic offline. test_books_after_every_step, test_funding_stays_with_the_holder_at_the_fixing",
+  "receipt": ".maturin/claude-review-01/receipts/CL601-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e50c8b4133f3cf0ed50a710e7dfbab69bcc9ccf1bab75ca8cdcb2de42aac3ff8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_books_after_every_step": 8,
+    "test_funding_stays_with_the_holder_at_the_fixing": 8
+  },
+  "trace_kinds": {
+    "control": 8,
+    "report_wake": 8
+  },
+  "sha256": {
+    "test_copy.py": "86ca6195f51fa9e500a12171e5bbd589904c73d039489128aa13af9a638c75ae",
+    "plan_copy.md": "24e1475af2f67da3edba2b071fa6165d647c2fd1424446bb85052912ecddb12a",
+    "direct.xml": "2db02f10c16b9b394f27699a169f5afddd736f60f810afd42b9232876be0c50a",
+    "rebuilt.xml": "12a329c30b5ddd658b593a1aaf88b72f8514d8e4d747943231ba9ee4ddce343f",
+    "direct.trace.jsonl": "59cb028bead009c90552b9989c7add9070b403503625d979204205ae7844af7b",
+    "rebuilt.trace.jsonl": "59cb028bead009c90552b9989c7add9070b403503625d979204205ae7844af7b",
+    "report.md": "337142bbc70b4887ca95ca4079656d7a25b18d6e76556aab9ac14aecaf0b6d9e",
+    "cleanup.json": "78be19e3a652c10b6a9844b58ba007850b401ff47bb0bcaa061739639821caaa"
+  },
+  "failed_ids": [
+    "test_funding_stays_with_the_holder_at_the_fixing[long-flat-on-receipt]",
+    "test_funding_stays_with_the_holder_at_the_fixing[long-moved-on-receipt]",
+    "test_funding_stays_with_the_holder_at_the_fixing[short-flat-on-receipt]",
+    "test_funding_stays_with_the_holder_at_the_fixing[short-moved-on-receipt]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Một alpha chuyển hết, nhận lại sau receipt kế, rồi đóng. Kiểm cost basis, phí, realized và tổng phân bổ sau từng bước.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_funding_stays_with_the_holder_at_the_fixing[long-flat-on-receipt]",
+    "request_hash": "75f36acb7ed6f8a953fe768d5cb6d227fd4454c015c47d9bfa27dfcc40699767",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30,
+        "revision": 0
+      }
+    ]
+  }
+}
