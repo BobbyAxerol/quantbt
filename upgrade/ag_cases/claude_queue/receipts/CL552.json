@@ -1,0 +1,43 @@
+{
+  "attempt": "CL552-02",
+  "profile": "Synthetic offline. test_cause_only_the_microstep_limit_raised, test_control_each_bracket_alone_goes_on",
+  "receipt": ".maturin/claude-review-01/receipts/CL552-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "622c6d532cad47833ce868eb476b177509b17af572eac12d565164586e062dd4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 23,
+  "trace_rows_per_role": 23,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_cause_only_the_microstep_limit_raised": 3,
+    "test_control_each_bracket_alone_goes_on": 8,
+    "test_pinned_today_not_approved_largest_budget_at_the_default": 1,
+    "test_pinned_today_not_approved_microsteps_needed": 4,
+    "test_the_pair_goes_on": 5,
+    "test_the_pair_goes_on_when_two_prints_of_one_ns_start_them": 2
+  },
+  "trace_kinds": {
+    "control": 8,
+    "pair": 5,
+    "cause": 3,
+    "measure": 5,
+    "pair-two-prints": 2
+  },
+  "sha256": {
+    "test_copy.py": "2b6abc99313cf37e61839c523b6e65b4f17d057af94ecf97afd0ee56d5fc2ff2",
+    "plan_copy.md": "c4680c98131ee0b5a6294be3b4641503df415b6921286fd5c9ea364e7438e8ad",
+    "direct.xml": "30a55c8d9253323885f3fd78aad450bef3dae6f17f0e34395ca26971101b418e",
+    "rebuilt.xml": "15775cb8969d848e98aa9a2a45be6055ecc6732258a129f3e12ea29caf9c7c60",
+    "direct.trace.jsonl": "e989b48f55ce05971cce57dc9d32dcb7083642b898e93045c987edde1ced7077",
+    "rebuilt.trace.jsonl": "e989b48f55ce05971cce57dc9d32dcb7083642b898e93045c987edde1ced7077",
+    "report.md": "9a2cf5fd05c2847e62720074a9e7efc00106c7db72ea85608109d2aef860d4fd",
+    "cleanup.json": "05efa47393fe4b0f0c5fa6151d702ac386a398a2344c853d378361138df18789"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Xen hai bracket bị bác cùng ns. So khi riêng lẻ dưới giới hạn microstep nhưng tổng vượt.",
+  "pass_count_by_junit_per_role": 23,
+  "parent": "F17"
+}
