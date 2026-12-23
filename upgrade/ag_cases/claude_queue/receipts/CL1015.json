@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1015-01",
+  "profile": "Synthetic offline. test_c_takes_its_limit_and_the_rest_goes_outside, test_control_c_takes_everything",
+  "receipt": ".maturin/claude-review-01/receipts/CL1015-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a3753b012e558a8ea724c49adfe8f13b461a103045cb95278811b75ba15826ec",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_c_takes_its_limit_and_the_rest_goes_outside": 20,
+    "test_control_c_takes_everything": 2,
+    "test_gross_guard_counts_the_middle_of_the_hand_over": 4,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 4,
+    "restore": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "cbcba80122ddc11fd0c398bf935a8a0ccae57681f59c56e91ca434d831478a2e",
+    "plan_copy.md": "a9b0f1bdc49b71344b5f1ed2fafc0ec6ae4cd89cceaef25006041e899e2ffc69",
+    "direct.xml": "c87ad0359ce7407eaac1289a67703f71c04c8e3e61ebbed26f9f2521487e7318",
+    "rebuilt.xml": "bdb22025aff4699a6af81b3960245c78b022ed90f71328c9d2a1b3cdedea9b5a",
+    "direct.trace.jsonl": "4fa79a41d25f8b8f36407aad8c84b721b3565ec86a408623ff3b5c74777c58d5",
+    "rebuilt.trace.jsonl": "4fa79a41d25f8b8f36407aad8c84b721b3565ec86a408623ff3b5c74777c58d5",
+    "report.md": "9adcb8b75417479bac4424683c13fe49ecef338b5fa804ae4126a8f5acb9f9ca",
+    "cleanup.json": "de28d9ef6daa070f202a4717d2e4e37c2d6376f4d3212cea2f73bdb5babf908d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Ba alpha cùng mã nhượng lô nội bộ. Kiểm C bị giới hạn lot nhỏ hơn phần nhượng.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15"
+}
