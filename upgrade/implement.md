@@ -98146,3 +98146,17 @@ hoặc thiếu chứng cứ giữ mở. Kiểm lại độc lập bản sửa tr
 Claude giữ D, tăng tối đa 1 GiB. Codex giữ K trong 12 GiB quay vòng.
 Chừa 5 GiB và 100.000 inode. Giữ bản niêm, không xóa job hoặc dữ liệu,
 không CI hay phát hành. Kết thúc bằng FINAL theo từng ID và danh sách nợ.
+
+### CL964–1155 · Đối chiếu sau hai bản đính chính
+
+[192 ID và hash từng lần được chọn](ag_cases/verification-cl964-cl1155-final.json)
+trên pin Claude b0da76d4 và ELF 078bb6e2 cho 153 READY, 16 FINDING và
+23 PARTIAL. Mỗi vai có 5.864 lượt, gồm quan sát và 78 ca đỏ. Các ID
+FINDING thuộc họ đã biết. CL1137 hạ xuống PARTIAL, giữ số của lượt 09.
+CL1151 do fixture lọc theo cutoff. CL1130 chỉ chứng minh từ receipt trở đi.
+
+Codex lưu riêng 28 ID cuối dải này, 87 ID của CL1156–1283 và 108 ID của
+CL1284–1443 trong các commit 75029c7 đến f357dc8. Mỗi biên nhận ghi đúng
+attempt đã kiểm. Khi chốt dải dùng cả các đính chính đã niêm. Không dùng
+CL1137-11, CL1412-03 hay CL1412-05 để xác nhận đủ trace theo từng test.
+Giữ bằng chứng gốc và launcher. Chưa nghiệm thu runtime qua các số này.
