@@ -1,0 +1,151 @@
+{
+  "attempt": "CL702-01",
+  "profile": "Synthetic offline. test_control_only_the_receipt_moves, test_inventory_step_by_step_cash_and_attribution",
+  "receipt": ".maturin/claude-review-01/receipts/CL702-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "809127f55c430642377c8dea8fd8d5774fc113a0cdd2f1800fc5cf8418c65c71",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_only_the_receipt_moves": 2,
+    "test_inventory_step_by_step_cash_and_attribution": 40,
+    "test_known_f15_witness_with_a_feedback_policy": 2
+  },
+  "trace_kinds": {
+    "contract": 42,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "ec5a91dbd046e81de0f98471a1a76d1891ec4ebd324f6430163f957cda6caf0d",
+    "plan_copy.md": "3fbfcbc334b57f0740e03b3ee572bfc49ad8a1408f46026ac05a68f084544c6e",
+    "direct.xml": "752397e2dad7dfea5c27d60d38815bf0ab99175ec016daef3f3006b5d0931a41",
+    "rebuilt.xml": "8def692ecb21fbae28b13e80a660e19397c76415035afd9a0247d2c6440ea033",
+    "direct.trace.jsonl": "9fee1d7a27abd677fa9d57ec739c2c8b5c8caa39c3fe96e14556a2f490c92506",
+    "rebuilt.trace.jsonl": "9fee1d7a27abd677fa9d57ec739c2c8b5c8caa39c3fe96e14556a2f490c92506",
+    "report.md": "7910fafc47d6443a62b78eeb7a6786541a65ce2ec0d2ad199ee12fb90a6e98cf",
+    "cleanup.json": "75612c520a57b8a6a7289f8e3220bc9e729b1cd72755e272e278406ae8bcddb7"
+  },
+  "failed_ids": [
+    "test_known_f15_witness_with_a_feedback_policy[long]",
+    "test_known_f15_witness_with_a_feedback_policy[short]"
+  ],
+  "reported_distinct_hashes": 44,
+  "assignment": "Transfer tại đúng lần reconnect sau forced close, thay riêng receipt thứ hai từ trước sang sau fixing. Chốt inventory khả dụng từng bước.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_known_f15_witness_with_a_feedback_policy[long]",
+    "request_hash": "18da53f8c2ff4eb65b558fb3cffdea2a5c8ebfe1a93acf9050be3533ec82cf80",
+    "observed": [
+      [
+        [
+          16,
+          64,
+          0
+        ],
+        [
+          17,
+          48,
+          16
+        ],
+        [
+          25,
+          36,
+          12
+        ],
+        [
+          30,
+          48,
+          0
+        ]
+      ],
+      1014,
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": [
+      [
+        [
+          16,
+          64,
+          0
+        ],
+        [
+          17,
+          48,
+          16
+        ],
+        [
+          25,
+          36,
+          12
+        ],
+        [
+          30,
+          48,
+          0
+        ]
+      ],
+      1014,
+      {
+        "closeouts": [
+          [
+            1005,
+            11,
+            16,
+            {
+              "a": -16
+            },
+            2,
+            {
+              "a": -288
+            }
+          ],
+          [
+            1006,
+            20,
+            25,
+            {
+              "a": -12,
+              "b": -4
+            },
+            2,
+            {
+              "a": -216,
+              "b": -72
+            }
+          ]
+        ],
+        "funding": [
+          [
+            7,
+            17,
+            {
+              "a": 80,
+              "b": 0
+            },
+            {
+              "a": -8,
+              "b": 0
+            }
+          ],
+          [
+            24,
+            30,
+            {
+              "a": 36,
+              "b": 12
+            },
+            {
+              "a": -36,
+              "b": -12
+            }
+          ]
+        ]
+      }
+    ]
+  }
+}
