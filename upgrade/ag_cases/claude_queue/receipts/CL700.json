@@ -1,0 +1,96 @@
+{
+  "attempt": "CL700-02",
+  "profile": "Synthetic offline. test_control_the_same_free_sequence_with_the_next_revision_is_accepted, test_control_without_the_hand_back",
+  "receipt": ".maturin/claude-review-01/receipts/CL700-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6aa91aae18b16ea06712eac3c39647134022427a47fd08cb9d7b53a8ec9fd587",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_control_the_same_free_sequence_with_the_next_revision_is_accepted": 2,
+    "test_control_without_the_hand_back": 4,
+    "test_equal_new_revision_keeps_every_owner_share_of_an_odd_total": 2,
+    "test_guard_conflicting_body_or_revision_is_refused": 6,
+    "test_known_f15_witness_equal_new_on_a_feedback_clock": 2,
+    "test_money_page_and_owner_bill": 32
+  },
+  "trace_kinds": {
+    "contract": 36,
+    "control": 6,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "7a4cf3e77161e028ea7565a84b96b4b633900533e8dfbc3eca63628c309b6f8b",
+    "plan_copy.md": "e5627bfe3f467bc162aecf5862778407382d820c4e1f419d2ee7edb7894491b1",
+    "direct.xml": "c03e8a9eab80bfc1e5508d24b58345e8e2102ecd5a76229cb2b1616ff5f80d34",
+    "rebuilt.xml": "435a98f6046c161977c22b5d862bd5fd18daffbc6da11ee6f00f3c2cfde6cead",
+    "direct.trace.jsonl": "1f72975a1be000a5106e23d782a1bbcae080ef622d4e9fca0c66cfbf4cd3e3a8",
+    "rebuilt.trace.jsonl": "1f72975a1be000a5106e23d782a1bbcae080ef622d4e9fca0c66cfbf4cd3e3a8",
+    "report.md": "b517f290d89231cf74509fddb0e0ce2065e17c96b436cd1712fc3dd5b9813175",
+    "cleanup.json": "728e162cd4d0688e22a31c1fbf1c94a7280562e64c1b3da536c93ec986e7105d"
+  },
+  "failed_ids": [
+    "test_known_f15_witness_equal_new_on_a_feedback_clock[long]",
+    "test_known_f15_witness_equal_new_on_a_feedback_clock[short]"
+  ],
+  "reported_distinct_hashes": 48,
+  "assignment": "Hai correction cùng số tiền khác revision. So gửi lại revision và bản mới có giá trị bằng nhau, kiểm không ghi trùng tiền.",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_known_f15_witness_equal_new_on_a_feedback_clock[long]",
+    "request_hash": "41b0d7fb25ae9411e168fdf48c078b13b3c77f98b58d9baf7fbb880ae38872ba",
+    "observed": {
+      "bill": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "a": 10,
+        "b": 0
+      },
+      "cash": 19970,
+      "page": [
+        [
+          2,
+          -20
+        ]
+      ],
+      "posted": [
+        -10,
+        -10
+      ]
+    },
+    "expected": {
+      "bill": [
+        {
+          "amounts": {
+            "a": -6,
+            "b": -14
+          },
+          "entitled": {
+            "a": 3,
+            "b": 7
+          },
+          "received": 33
+        }
+      ],
+      "books": {
+        "a": 10,
+        "b": 0
+      },
+      "cash": 19970,
+      "page": [
+        [
+          2,
+          -20
+        ]
+      ],
+      "posted": [
+        -10,
+        -10
+      ]
+    }
+  }
+}
