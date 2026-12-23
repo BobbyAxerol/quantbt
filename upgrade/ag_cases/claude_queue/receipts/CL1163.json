@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1163-01",
+  "profile": "Synthetic offline. test_order_keeps_its_own_calendar",
+  "receipt": ".maturin/claude-review-01/receipts/CL1163-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "d483e3ff680a820e18dd1b54abbf88f21060193a2d4e9c5a984d4187069655ba",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_order_keeps_its_own_calendar": 32
+  },
+  "trace_kinds": {
+    "control": 8,
+    "guard": 16,
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "e75f99f7d24e0b427d4125376a3c2857672f69eb0495aa6c370ce2e335e9a706",
+    "plan_copy.md": "29f9621f8f8bc6e8317fe756269719126370ad91a599c89eb2cba0cdcdbd5d5b",
+    "direct.xml": "8fe43644f8372bc9900ea96d92e9b2615b79a472ea6b58dc6fa6614dc1b617bb",
+    "rebuilt.xml": "6a7590980b4fa292568cb2aa76fa85288dd392429f9a5e2b057a4e6574f13fa3",
+    "direct.trace.jsonl": "cf42cc32c7fe4adb348a11de5cdd13eb4999c819370b6f693853d740ab4da1e3",
+    "rebuilt.trace.jsonl": "cf42cc32c7fe4adb348a11de5cdd13eb4999c819370b6f693853d740ab4da1e3",
+    "report.md": "e3eb4d91d5bb9825ece28dc1f65a97539d48defc08e70e5c8bcd421e33170b71",
+    "cleanup.json": "aaf818897736983b3ded43ace45afddf47931655a83d6e2555b96d5aa87a8e02"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL844, entry vượt trigger ở gap. Kiểm thêm một mã có lịch mở giữa hai nến, kiểm lệnh không chạy theo lịch mã phụ.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}
