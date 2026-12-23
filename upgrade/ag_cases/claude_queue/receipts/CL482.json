@@ -1,0 +1,42 @@
+{
+  "attempt": "CL482-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL482-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8aaaaa8beed9f122f033e5313c417d0e55c410246405b207185055e1ed27f1ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 41,
+  "trace_rows_per_role": 41,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_cash_between_the_two_payments": 12,
+    "test_payment_clock": 3,
+    "test_per_side_funding": 18,
+    "test_restore": 4,
+    "test_short_payment_first": 4
+  },
+  "trace_kinds": {
+    "sides": 18,
+    "swapped": 4,
+    "thin": 12,
+    "clock": 3,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "17adae644a4d045acbe3493804cfd4e4f553833d536de1c1912386bc8278b439",
+    "plan_copy.md": "1907ed88b8423bfa37a519484fa41b97bb6a422f781b1064b02879aef5841e10",
+    "direct.xml": "389b9cbf8c1ee4165b55048ccef337b147bd086785294251164d2e88534136ad",
+    "rebuilt.xml": "03a9a14ea04fe1f09f21e3d384624c2d7e7e0f83481df890b1296d4a5bbe6b89",
+    "direct.trace.jsonl": "5430333466fdc5c915c4061e148303cbad62e2001e6e249ca73be25869d02823",
+    "rebuilt.trace.jsonl": "5430333466fdc5c915c4061e148303cbad62e2001e6e249ca73be25869d02823",
+    "report.md": "01716e636f56d1bbab497547734c8fb4dd118c6023279913001f480d17d781a3",
+    "cleanup.json": "9766ae2fd0f515ed436a0b99a4c714539c007a4ef8218f35c72cfe7e4ce63456"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "Hedge cùng instrument, funding net zero nhưng gross dương.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 41
+}
