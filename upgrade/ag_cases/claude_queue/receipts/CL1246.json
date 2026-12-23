@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1246-01",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_rest_below_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL1246-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0abe1e7e9e235a2b03260ab917d4f1c005d5f97e8d698a153f2c8773e102306f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_each_clock": 24,
+    "test_recorded_rest_below_the_minimum": 2,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 4,
+    "restore": 8,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "791e25cd1c98ed7f40ea1856727827aaa8d50356f3ad4b00367d7944bd59809f",
+    "plan_copy.md": "b2ff91276b6dfe57537729f7099fad826a90deacc8e8125057666a1b34399831",
+    "direct.xml": "1c98e198d5a0137900ceb0fa574186d9457cc3feeec5cf33c446b2a854ec0d69",
+    "rebuilt.xml": "5e09076b605d386aaa00fab4c51d073c65b2193d5f03c3b112724a728354ecb7",
+    "direct.trace.jsonl": "1573ce27639870dab4b7256e8dbb88799acb823f57bf9ef20a5169f34dea8c78",
+    "rebuilt.trace.jsonl": "1573ce27639870dab4b7256e8dbb88799acb823f57bf9ef20a5169f34dea8c78",
+    "report.md": "8170cac6068f5b03e41ead41c8b3f2275c1d721b4edcaca371cd3bb381d43843",
+    "cleanup.json": "a63c4f8b1b79aacea04fa9b0d97fa31951dd3b5b502d35ebe9a2a649d40275f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "CL869, quyền hủy trong cùng giao dịch. Kiểm cancel pending trùng GTD và fill maker ở đúng mức min.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}
