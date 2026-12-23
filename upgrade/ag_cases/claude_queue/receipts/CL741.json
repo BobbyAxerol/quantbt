@@ -1,0 +1,38 @@
+{
+  "attempt": "CL741-01",
+  "profile": "Synthetic offline. test_no_depth_at_all_keeps_the_order_and_the_position, test_restore_inside_the_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL741-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4a1a237d78f2988a1d72a81869e96dea186699992a16aebad88028b6d6ba196f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_no_depth_at_all_keeps_the_order_and_the_position": 4,
+    "test_restore_inside_the_gap": 8,
+    "test_two_minutes_without_depth": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 20,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "8fa54de32e889d8eed37c4e4285d536a6498a953631c1d3147085ce6906fa71f",
+    "plan_copy.md": "63dead21d2cc96a4f753da85b864285adec022c5a6547a8667f6ef0d5b5f5281",
+    "direct.xml": "4c8f374fa3abd7c3694273e912efed0b9f05ddbe1572c7b9c42e54f582b3d986",
+    "rebuilt.xml": "e659c65ba510259658f6226ffaf460124ab1fc326c91690f58ef300a1dfccb91",
+    "direct.trace.jsonl": "741a1687da603e52ca73b281bd43cb06f2ca4d1536dad253930a24d84c6e11b1",
+    "rebuilt.trace.jsonl": "741a1687da603e52ca73b281bd43cb06f2ca4d1536dad253930a24d84c6e11b1",
+    "report.md": "bb116644c07b8f67e0c8f52444fb9b8122c947fdb31135581f3c8877dcc14609",
+    "cleanup.json": "47a331ac35d912823df029df3de455c70f5bae01a996a404da2fa4d78812c48d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Stop đã kích hoạt, mất thanh khoản hai phút, giá phục hồi. Không tự biến stop-market thành limit.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F17"
+}
