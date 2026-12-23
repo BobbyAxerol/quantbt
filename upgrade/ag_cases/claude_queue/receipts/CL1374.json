@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1374-01",
+  "profile": "Synthetic offline. test_client_acts_only_after_it_hears, test_control_without_the_update",
+  "receipt": ".maturin/claude-review-01/receipts/CL1374-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "54acdd77b06ff8a912295991f7c4c3b91f1123dba7f972c18e3f067980c8bb11",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 37,
+  "trace_rows_per_role": 37,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_client_acts_only_after_it_hears": 4,
+    "test_control_without_the_update": 1,
+    "test_factor_of_the_third_wallet_changes": 7,
+    "test_hedge_pool": 10,
+    "test_no_count_and_two_counts": 3,
+    "test_recorded": 3,
+    "test_stress": 9
+  },
+  "trace_kinds": {
+    "cutoff": 10,
+    "clock": 4,
+    "control": 1,
+    "not-approved": 3,
+    "stress": 9,
+    "pool": 10
+  },
+  "sha256": {
+    "test_copy.py": "44980d2c628db5d461eeea5217860e4e8d75ea4b22d5a819c28760322920b40f",
+    "plan_copy.md": "cfb438ef81b40e3bcff7fb2ec80e0e9f460b3f2954d3ddd2980b682160ca1f86",
+    "direct.xml": "de05b770fb555f7646fdff3ee4e6be50e5eebb32ceff77db80171b125fa7e1ce",
+    "rebuilt.xml": "48df0c6ffbe3cb6665768a4e8534d2e82f8894b87448542204b1250699eeb331",
+    "direct.trace.jsonl": "b56af875e0aa5a113e1bca3718e941ee5f32faafd53b559401d45c12e9a6d8b7",
+    "rebuilt.trace.jsonl": "b56af875e0aa5a113e1bca3718e941ee5f32faafd53b559401d45c12e9a6d8b7",
+    "report.md": "9e4d088e330d4553880ad91ff60fa0f257419a43f446a91b6f6662d461646860",
+    "cleanup.json": "41f931c980411aec1534aadc32b4b02dcc0b38273330c1d1426857c090b1146f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Tài khoản hedge mất một nguồn giá. Kiểm haircut thay đổi ở ví collateral thứ ba có số dư một count.",
+  "pass_count_by_junit_per_role": 37,
+  "parent": "F18"
+}
