@@ -1,0 +1,46 @@
+{
+  "attempt": "CL1363-02",
+  "profile": "Synthetic offline. test_control_only_the_paying_wallet, test_control_posted_rebate_of_the_paying_wallet",
+  "receipt": ".maturin/claude-review-01/receipts/CL1363-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4e70623231ab552b5486bf32edc8fdc124a9cfba3ba85cad901a9a0d847df7de",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 62,
+  "trace_rows_per_role": 62,
+  "distinct_trace_request_hashes": 62,
+  "test_groups": {
+    "test_control_only_the_paying_wallet": 4,
+    "test_control_posted_rebate_of_the_paying_wallet": 4,
+    "test_expected_rebate_of_the_paying_wallet": 8,
+    "test_free_money_in_another_wallet": 6,
+    "test_only_an_explicit_and_finished_transfer_pays": 10,
+    "test_rebate_of_another_wallet": 8,
+    "test_record_a_credit_on_the_clock_of_the_order": 2,
+    "test_restore": 16,
+    "test_the_rebate_of_the_order_itself": 4
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 24,
+    "f10": 12,
+    "not-approved": 2,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "27a130a585bf254a6975efd7427b6fce96c208964377ee813ae25e6d2a9d8aaa",
+    "plan_copy.md": "42ca2b3d8eb547b49e6f640a28131d62615449a03fab09bc1e81b6a05368751e",
+    "direct.xml": "76c80857a259c97350053d24f34f5f946febcfdd1895a94d99123a2fbd94dd03",
+    "rebuilt.xml": "1ac3b5c45df9d8826bbf7b50f1b5800e615c128dbba95d734be87ef6ae95277e",
+    "direct.trace.jsonl": "37876c7b87e878e157fee62e109ffadd256aa70b54e0b42b9b53ac98ffa1a625",
+    "rebuilt.trace.jsonl": "37876c7b87e878e157fee62e109ffadd256aa70b54e0b42b9b53ac98ffa1a625",
+    "report.md": "839aeb61112fd721dc17c1a71ea72fb65c17a397150ddf441df0a34782cc958f",
+    "cleanup.json": "6e59ae1165a812535b42ae381a30753893057ed2dd0077e8f68efa22b1e692d1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 62,
+  "assignment": "Tiền nạp, khoản vay và hoàn phí. Kiểm tiền dự báo đã nằm ở ví khác không cho phép chuyển tự động.",
+  "pass_count_by_junit_per_role": 62,
+  "parent": "F10"
+}
