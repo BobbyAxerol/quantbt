@@ -1,0 +1,67 @@
+{
+  "attempt": "CL573-04",
+  "profile": "Synthetic offline. test_linear_two_keys_control, test_spot_tp_over_balance_is_recorded",
+  "receipt": ".maturin/claude-review-01/receipts/CL573-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "d4bf47fa1c69116ebc5cee99ecd0cbf13410b570dbf56861827f438509c839ea",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_linear_two_keys_control": 4,
+    "test_spot_tp_over_balance_is_recorded": 6,
+    "test_spot_tp_within_balance": 8
+  },
+  "trace_kinds": {
+    "spot": 8,
+    "not-approved": 6,
+    "linear": 4
+  },
+  "sha256": {
+    "test_copy.py": "5054fb11ac7a2644350029d047c8d9da2c9be26978eb3fd5e958f338cb030330",
+    "plan_copy.md": "92e7bee0361ddf5ecdf8d5c95848482dbb6bc376012a912af80070450626f0b4",
+    "direct.xml": "ff37b664106d3bf7d9dbe22b27a9634a9e628fe415162f497da4bda9cec552e4",
+    "rebuilt.xml": "af70d32bd9192c81adc344be27a52dd7c6383b6369ae89a5fd897d10a499470e",
+    "direct.trace.jsonl": "72000218f60b83b9366d82ae23c8c2a18c926af030fcf64507176b6f26a3c2e7",
+    "rebuilt.trace.jsonl": "72000218f60b83b9366d82ae23c8c2a18c926af030fcf64507176b6f26a3c2e7",
+    "report.md": "05850c35d4b9c422e2b87fbc542c6479bb804d7703785012fdbbc8d263fa0e3c",
+    "cleanup.json": "9b3a589af5bd8def6725f971e42d90ba3265df788cd82899d136f284305dde3f"
+  },
+  "failed_ids": [
+    "test_linear_two_keys_control[11-open]",
+    "test_linear_two_keys_control[11-reduce]"
+  ],
+  "reported_distinct_hashes": 18,
+  "assignment": "Hai mã spot dùng chung base so với hai linear khác khóa. Ghi rõ guard spot khi không hỗ trợ, không mượn quy tắc hedge cho ví dùng chung.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_linear_two_keys_control[11-open]",
+    "request_hash": "e1b8fdb0bc964f96119dbb0a413347e4e1c439c00b115ea6baf86758a358c8f1",
+    "observed": {
+      "cash": 99800,
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    },
+    "expected": {
+      "cash": 99700,
+      "lots": {
+        "0": 10,
+        "1": 9
+      },
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    }
+  }
+}
