@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1245-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1245-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4d5357cc8670e509079d5f92f662f71f6d0fd43b592bd0784421f8aa04be0a69",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_each_clock": 24,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 20,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "ce5598b64fac43dfc1c18eb413d7c3a502905fb26ad316bb7b410f62cce2aeca",
+    "plan_copy.md": "45ed8e89a9032d20f553b82634556454c2f30ab3f71f748f9e86362027094557",
+    "direct.xml": "cdb69f834ab587cab0ba916e74637a17a923eae716750cebee509f410d71a149",
+    "rebuilt.xml": "759a5718894189732fba2c42363f7fb2f79227f79b5f24e4e733137544c00651",
+    "direct.trace.jsonl": "0e3c3c458eb0d3fee94771e7d72733cbaaf1c0d5412305e7fc47917b9b239215",
+    "rebuilt.trace.jsonl": "0e3c3c458eb0d3fee94771e7d72733cbaaf1c0d5412305e7fc47917b9b239215",
+    "report.md": "3d1f9395ee2f0f5237023b9bed53d6ec0db0dfb3c33ec556e605126f4c098753",
+    "cleanup.json": "b928328c50dbd2efb644bd68a04625447549d9ef8d72e47bdc8f979a2cf95903"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL869, quyền hủy trong cùng giao dịch. Kiểm cancel/replace tại cùng giá sau FOK thiếu một lot của đối thủ.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F16"
+}
