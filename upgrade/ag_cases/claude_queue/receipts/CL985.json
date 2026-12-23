@@ -1,0 +1,36 @@
+{
+  "attempt": "CL985-01",
+  "profile": "Synthetic offline. test_buy_on_arrival, test_buy_resting_then_the_quote_moves",
+  "receipt": ".maturin/claude-review-01/receipts/CL985-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3d3a15349b7fe132c65288ba0a4cf88f482d50f8507237b86d64e326961d5d1c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_buy_on_arrival": 10,
+    "test_buy_resting_then_the_quote_moves": 3
+  },
+  "trace_kinds": {
+    "new": 9,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "e03c81f7df218df58aa7c9ccb94b9c88553c94892a736e25da42542fab33a324",
+    "plan_copy.md": "d8f19e577df731828b2c76224394b0d83217a3361f8f97da03d0209b94cbeb32",
+    "direct.xml": "e48553417659481771e43a02333bd6349d04965e4e6c2b06bc281eca976e724e",
+    "rebuilt.xml": "a3e617e20109a19bc74e7f3cf668bc3cdb75cb6c8fba33c063b20f6d43242c0d",
+    "direct.trace.jsonl": "b53e8c1871b644414fa82b221563ee32ed1258cb04452cc05396e850a9b3b0e3",
+    "rebuilt.trace.jsonl": "b53e8c1871b644414fa82b221563ee32ed1258cb04452cc05396e850a9b3b0e3",
+    "report.md": "266279331b89f1b875bd587399988912a6c5b48049bdf674a8b6afcf720f8914",
+    "cleanup.json": "83214000dd024f4c48ebb8083c3f1cb9077cf95aa264ad2ed455001a20c49d7c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 13,
+  "assignment": "Đường giá với tick 0,05 và spread ba tick. Kiểm BUY LIMIT chỉ bid chạm.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F17"
+}
