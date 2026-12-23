@@ -1,0 +1,39 @@
+{
+  "attempt": "CL649-01",
+  "profile": "Synthetic offline. test_gap_bar1m, test_gap_ordered",
+  "receipt": ".maturin/claude-review-01/receipts/CL649-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "35bbae2dc83bd335389bec3f6cbfeb6a439c8a5f1c7b81f572fddbef632fc60c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_gap_bar1m": 6,
+    "test_gap_ordered": 16,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "not-approved": 22,
+    "control": 4,
+    "new": 18,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "fe1f2b0033857be772b86338e741a1403d303fe7704198ad343d1b51b0a2a532",
+    "plan_copy.md": "c42e89b1ac85c55152398e5cbb68d951560e48383c8315c37032fd863828af0a",
+    "direct.xml": "a07931e3c5468596723645f9bc31f5c3194d5aed8b6f5aef93e8915a90a331ab",
+    "rebuilt.xml": "e9a830919e4db58a68d0bf9d14f02c78b93fee5072fffc04513cde696b6333d5",
+    "direct.trace.jsonl": "d880fd5a4dab5f575afc29ae4db0b277d65df88da0f4cb2531876745b2342b13",
+    "rebuilt.trace.jsonl": "d880fd5a4dab5f575afc29ae4db0b277d65df88da0f4cb2531876745b2342b13",
+    "report.md": "5bbef2c0526159481c8daa117beb3526ff2c7cb51e78f7f1108751cc1f6e0e1d",
+    "cleanup.json": "ee0f8e341606fd8391b11576770e0fab4cd0d56a84a35b954d2244d4028634aa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Gap mở xuyên cả stop và limit của stop-limit. Đối chiếu có và không có lần hồi về limit.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F17"
+}
