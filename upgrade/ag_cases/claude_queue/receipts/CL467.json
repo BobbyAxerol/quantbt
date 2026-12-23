@@ -1,0 +1,42 @@
+{
+  "attempt": "CL467-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL467-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8641300029837ac2b3f2b69cb8ea074b832b4230801105fa45a25b9800826d3a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_correction_after_reconnect_posts_only_the_difference": 20,
+    "test_exact_retransmission_is_ignored_and_a_conflict_fails": 2,
+    "test_late_client_receipt_of_the_correction": 2,
+    "test_money_before_and_at_the_correction": 4,
+    "test_reconnect_between_two_revisions": 4
+  },
+  "trace_kinds": {
+    "reconnect": 20,
+    "between": 4,
+    "states": 4,
+    "late_receipt": 2,
+    "retransmit": 2
+  },
+  "sha256": {
+    "test_copy.py": "9b67a1d0f536f5e5bec30116a7adb7a829833540b6577c668f62432ea5b97247",
+    "plan_copy.md": "b238bbc094e5a98996f5d0fa5e952b0a14234cdd8be310c23b6c86e0b8b3a2af",
+    "direct.xml": "c7f0754bf294214b7b4cf53d7190abb2283d7d9e9e95fbbc7d06d22dbde21a0d",
+    "rebuilt.xml": "b509c6986c0b7b6d4629fe1d866b60c47985fb362bf7fd7ce083749ea4205015",
+    "direct.trace.jsonl": "3a25654a2a38ec756d4b7797cb43509f136de7de1a19d9f7cecb507480fb8d0d",
+    "rebuilt.trace.jsonl": "3a25654a2a38ec756d4b7797cb43509f136de7de1a19d9f7cecb507480fb8d0d",
+    "report.md": "55bdfc4146ebb006c8a88a228b632f47877be8322b16c4d92d40335a93b2a2b4",
+    "cleanup.json": "b02d4116ee95ca78a397c24ec08a9eadef33a2658b92a7042cf4b7489d2784e0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Funding hợp đồng linear, sửa rate sau reconnect.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 32
+}
