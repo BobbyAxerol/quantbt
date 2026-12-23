@@ -1,0 +1,73 @@
+{
+  "attempt": "CL1595-01",
+  "profile": "Synthetic offline. test_each_money_row_keeps_its_own_numbers, test_only_the_first_partial_is_closed_at_t15",
+  "receipt": ".maturin/claude-review-01/receipts/CL1595-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "9bf2f3698cbc076b993308d6f8196fb2c7257076c79970e0c9276163117d2313",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 70,
+  "trace_rows_per_role": 70,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_each_money_row_keeps_its_own_numbers": 24,
+    "test_only_the_first_partial_is_closed_at_t15": 8,
+    "test_the_operation_of_the_first_cannot_be_used_again": 2,
+    "test_the_report": 36
+  },
+  "trace_kinds": {
+    "control": 19,
+    "guard": 18,
+    "new": 15,
+    "restore": 18
+  },
+  "sha256": {
+    "test_copy.py": "43e713fb6a860d9918df57c85f5f712892a76176922b10055e1d2ce4744d6d26",
+    "plan_copy.md": "893f8f89abd0f396d9edaff138ba8f2560489e18a61c70b3349592183f0ea998",
+    "direct.xml": "39235d7363ccfbc1110cae306dbcb30326b6cb3825efb26cb648876c9d310592",
+    "rebuilt.xml": "f2136e8573423ecb0d91f9a775f311e9150c6864741dac70c4a9551d1ae42a60",
+    "direct.trace.jsonl": "887e6f02b712d743129dff33825de00e755ba8e1f4889937e8ca7bb8c2b41513",
+    "rebuilt.trace.jsonl": "887e6f02b712d743129dff33825de00e755ba8e1f4889937e8ca7bb8c2b41513",
+    "report.md": "17e22f589aa438d5609c010c254bfe8bb6ad17548faf83812de44766c1e7c9a4",
+    "cleanup.json": "726464188f864d8ff1e5689d4629a206f61cd7b088f03a1f96f320800ab97ff3"
+  },
+  "failed_ids": [
+    "test_only_the_first_partial_is_closed_at_t15[32/33 34/32-plan V6]",
+    "test_only_the_first_partial_is_closed_at_t15[32/33 34/35-plan V6]",
+    "test_only_the_first_partial_is_closed_at_t15[36/33 34/36-plan V6]",
+    "test_the_report[32/33 34/32-plan V6 after FX-one run]",
+    "test_the_report[32/33 34/32-plan V6 after FX-restored at the end]",
+    "test_the_report[32/33 34/32-plan V6 after FX-restored between the partials]",
+    "test_the_report[32/33 34/32-plan V6-one run]",
+    "test_the_report[32/33 34/32-plan V6-restored at the end]",
+    "test_the_report[32/33 34/32-plan V6-restored between the partials]",
+    "test_the_report[32/33 34/35-plan V6 after FX-one run]",
+    "test_the_report[32/33 34/35-plan V6 after FX-restored at the end]",
+    "test_the_report[32/33 34/35-plan V6 after FX-restored between the partials]",
+    "test_the_report[32/33 34/35-plan V6-one run]",
+    "test_the_report[32/33 34/35-plan V6-restored at the end]",
+    "test_the_report[32/33 34/35-plan V6-restored between the partials]",
+    "test_the_report[36/33 34/36-plan V6 after FX-one run]",
+    "test_the_report[36/33 34/36-plan V6 after FX-restored at the end]",
+    "test_the_report[36/33 34/36-plan V6 after FX-restored between the partials]",
+    "test_the_report[36/33 34/36-plan V6-one run]",
+    "test_the_report[36/33 34/36-plan V6-restored at the end]",
+    "test_the_report[36/33 34/36-plan V6-restored between the partials]"
+  ],
+  "reported_distinct_hashes": 68,
+  "assignment": "Hai partial cùng order có báo cáo riêng. Kiểm nguồn thứ hai bằng operation đầu.",
+  "pass_count_by_junit_per_role": 49,
+  "parent": "F20",
+  "sample_trace": {
+    "test_id": "test_the_report[32/33 34/32-plan V6-one run]",
+    "request_hash": "3898408aaf67645b9a17dfaa76a7748914521bf0a493d37bad35c9df39eccc3e",
+    "observed": "invalid: recorded monetary operation lacks its original unique order link",
+    "expected": [
+      1,
+      11,
+      6,
+      1.0
+    ]
+  }
+}
