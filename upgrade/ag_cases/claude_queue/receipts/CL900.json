@@ -1,0 +1,41 @@
+{
+  "attempt": "CL900-01",
+  "profile": "Synthetic offline. test_a_correction_beyond_the_wallet, test_a_refused_correction_leaves_no_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL900-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "818b2fccfd5ef7e43a0c5814def6250a9348cfe1dedf2b23f4d9d49e3b47945e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 35,
+  "trace_rows_per_role": 35,
+  "distinct_trace_request_hashes": 33,
+  "test_groups": {
+    "test_a_correction_beyond_the_wallet": 2,
+    "test_a_refused_correction_leaves_no_revision": 3,
+    "test_control_only_the_age_of_the_rate": 2,
+    "test_restore_across_the_last_valid_ns": 8,
+    "test_the_bill_is_posted_with_or_without_a_rate": 20
+  },
+  "trace_kinds": {
+    "contract": 22,
+    "control": 2,
+    "restore": 8,
+    "guard": 3
+  },
+  "sha256": {
+    "test_copy.py": "06f04847aefa4523af3802201796030bed21e87768a0a715cd3c6dcf5c610036",
+    "plan_copy.md": "153b00ff8a9b4151ff31660dfd84fdd97ecb95e01e249d687b087291d18b4d63",
+    "direct.xml": "3493f45c17fa870512953dc7cdd145cb43c18969d7e8531b31de15c004ea657c",
+    "rebuilt.xml": "272c26f9d31d9ecdc81217f5766541396f1e5586e55a4ebb913f77404df211fa",
+    "direct.trace.jsonl": "5d641858072f9e720ab48e2231ef53a7da1a92df19655676c3bbd78b1e888ecd",
+    "rebuilt.trace.jsonl": "5d641858072f9e720ab48e2231ef53a7da1a92df19655676c3bbd78b1e888ecd",
+    "report.md": "899efcf8017a59d72499451290002a5c8b4dc562e49f3dc00ae754ff27e743b6",
+    "cleanup.json": "aa6eac703fd0788cb60c518ce2a4658db19492d7d89de5b7133097e0e44c6584"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 33,
+  "assignment": "Funding correction có FX hết hạn đúng cutoff, kiểm rollback cả revision",
+  "pass_count_by_junit_per_role": 35,
+  "parent": "F15"
+}
