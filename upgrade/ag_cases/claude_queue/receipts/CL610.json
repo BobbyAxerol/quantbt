@@ -1,0 +1,74 @@
+{
+  "attempt": "CL610-02",
+  "profile": "Synthetic offline. test_held_money_mid, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL610-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "f7a1062a90137efd53f91be6b1f5ed7f5ec05604603b880155341adedb238444",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_held_money_mid": 4,
+    "test_restore": 2,
+    "test_second_after_first_fill": 2,
+    "test_two_on_one_key": 16
+  },
+  "trace_kinds": {
+    "end": 16,
+    "mid": 4,
+    "late": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "d1b0e0344b0a328bd4dbe445251a7eb06f06bd3b56f6b5f0f92a0d31431911bf",
+    "plan_copy.md": "efcf2357a52d16a9db7d306f8136804bd21c0652b72b49799a88920375e82acb",
+    "direct.xml": "0f0214bd489eca98706ba9c65c251adf00912c08df572dfd6cad5ae67bc39b67",
+    "rebuilt.xml": "34733883fba61a10b22dac7b00959bf6bae607861b43890d52d98d4176d24575",
+    "direct.trace.jsonl": "0a021337adb33a0cff21316cb7049200a43aa3114e3e1b893abeac4b05d08eb6",
+    "rebuilt.trace.jsonl": "0a021337adb33a0cff21316cb7049200a43aa3114e3e1b893abeac4b05d08eb6",
+    "report.md": "377dc9f01f281ef748ba4a2261bd09e07229a8c8d79527efa312daa55423e6f3",
+    "cleanup.json": "5bb56be48537158ca9022c216d03456cddca2331bb16d1a8ab86107ed9942c69"
+  },
+  "failed_ids": [
+    "test_held_money_mid[11-4]",
+    "test_two_on_one_key[11-4-first_first-open]",
+    "test_two_on_one_key[11-4-first_first-reduce]",
+    "test_two_on_one_key[11-4-second_first-open]",
+    "test_two_on_one_key[11-4-second_first-reduce]"
+  ],
+  "reported_distinct_hashes": 24,
+  "assignment": "Hai lệnh cắt cùng khóa kèm lệnh khác mã. Bác path-dependent, kiểm không giữ tiền thừa.",
+  "pass_count_by_junit_per_role": 19,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_two_on_one_key[11-4-first_first-open]",
+    "request_hash": "a898e6c3f98720d3339423a8b16b85d894d8aec39b30c44ce51d1315d9ee3033",
+    "observed": {
+      "cash": 129600,
+      "lots": {
+        "0": 0,
+        "1": 6,
+        "2": 4
+      },
+      "on_c": 0,
+      "r1": 0,
+      "r2": 0,
+      "reserved": 0
+    },
+    "expected": {
+      "cash": 129500,
+      "lots": {
+        "0": 0,
+        "1": 6,
+        "2": 7
+      },
+      "on_c": 0,
+      "r1": 0,
+      "r2": 0,
+      "reserved": 0
+    }
+  }
+}
