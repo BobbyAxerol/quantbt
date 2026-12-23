@@ -1,0 +1,72 @@
+{
+  "attempt": "CL572-01",
+  "profile": "Synthetic offline. test_partial_then_oversized, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL572-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a23540ead1e3aa291194a13ace7f2e2d7da74484b4984c7b38ad92edeb8658ce",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_partial_then_oversized": 16,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "mid": 8,
+    "end": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "d2a1964805ae59e5f68bf69190f2f896e43db954edb6f50e065893aae04ba612",
+    "plan_copy.md": "75b718b469631d2a931e961179e661a4d47c46c26c0f63e3be5d127de460a5b8",
+    "direct.xml": "b7c53ae80850e4007debff0eae7610442de97286a0d148ffa262892b8272ad91",
+    "rebuilt.xml": "5f1a2e31623decb4eb7d6d5f0e801b68181a5c55b194282381b13f984d8992f0",
+    "direct.trace.jsonl": "c1e2d325215790e620b47daea331e3f5bc1ce1b244421901abc0dc5a3f4f48a7",
+    "rebuilt.trace.jsonl": "c1e2d325215790e620b47daea331e3f5bc1ce1b244421901abc0dc5a3f4f48a7",
+    "report.md": "bf58cb937dc521d42a56395344b46ecaab3d919a431e2dda83f0a0094eb8708f",
+    "cleanup.json": "a6619435023df12004ea2d198b59d740f5ff27e428538a9bcaafb724ea41760f"
+  },
+  "failed_ids": [
+    "test_partial_then_oversized[add-11-1-40]",
+    "test_partial_then_oversized[add-11-3-40]",
+    "test_partial_then_oversized[close-11-1-40]",
+    "test_partial_then_oversized[close-11-3-40]",
+    "test_restore[add-11]",
+    "test_restore[close-11]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Cùng mã nhưng khác side, partial trên lệnh thường đang treo trước khi treo reduce dư. Kiểm giữ phần dư và phí đã thu nếu lần khớp sau bị bác.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_partial_then_oversized[close-11-1-40]",
+    "request_hash": "01983955732c38f397ca16d3ad85af93c2b6cf384c0b1f7daadc78021683e543",
+    "observed": {
+      "cash": 99900,
+      "long": 10,
+      "short": [
+        -5,
+        200
+      ],
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    },
+    "expected": {
+      "cash": 100400,
+      "long": 10,
+      "short": [
+        -2,
+        800
+      ],
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    }
+  }
+}
