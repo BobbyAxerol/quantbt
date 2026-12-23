@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1128-01",
+  "profile": "Synthetic offline. test_before_and_after_the_commission",
+  "receipt": ".maturin/claude-review-01/receipts/CL1128-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "989b4109254be1f5fb1f6fec4283b486cd6dae7508e51a58249473ec9843f26d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_before_and_after_the_commission": 16
+  },
+  "trace_kinds": {
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "11163578ad47fb7af2905d3b29f85b92f609b57ae6408d17e2134fd16f7c548c",
+    "plan_copy.md": "d6e19807ccf14630db0a937771919d6b0a61c81aff551c820093741934443dea",
+    "direct.xml": "f80678b0217e236c2058befc7d9a8d2ad7c450783414b912d9bc76630511e88c",
+    "rebuilt.xml": "b80a16599658729a906ff9a193718dfcf38e9bc931108ca5a928739671728649",
+    "direct.trace.jsonl": "490a531f328eabfb8fe4f528aac98703db315e219d04c3600fdbcd170763cb7b",
+    "rebuilt.trace.jsonl": "490a531f328eabfb8fe4f528aac98703db315e219d04c3600fdbcd170763cb7b",
+    "report.md": "25e3fac0cd5ffd825fca5be0669c583aa34bb347c71f99983d491e1e2b67a062",
+    "cleanup.json": "f68856393f3c00a1f70fcd83a98457c84dbafc5292935c279cedf90558d6789a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Sổ thời điểm công bố. Kiểm đã đóng nhưng chưa nhận commission.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F13"
+}
