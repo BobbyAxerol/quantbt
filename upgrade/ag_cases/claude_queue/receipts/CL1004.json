@@ -1,0 +1,78 @@
+{
+  "attempt": "CL1004-02",
+  "profile": "Synthetic offline. test_restore_after_the_partial_exit, test_stop_rest_below_the_minimum_notional",
+  "receipt": ".maturin/claude-review-01/receipts/CL1004-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "9e614299539febebecd644ed874d4f36d0fe3688b8f2eba4003e0cff024ad514",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_restore_after_the_partial_exit": 2,
+    "test_stop_rest_below_the_minimum_notional": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "198df63f1d14d4a2c0c78f99648928e617cd7399a6bc09bc7f581348185f7a7a",
+    "plan_copy.md": "e4300be47466ba24f50db5e5fe4b9bc18a4669ffb8961eb0de1c8eed070f5d8b",
+    "direct.xml": "2ef01c2307e87f9a3bd90ac908358d6d73a6e0effd59372742ce8cfdcc3870f8",
+    "rebuilt.xml": "b01f38091e9230e9c945c32955c25a67254e430dda95d208f0e3a66a96a20b98",
+    "direct.trace.jsonl": "acf7618f2abd4142574f0854e51db5cebf691eb8aa3423a7975ebda0b617783d",
+    "rebuilt.trace.jsonl": "acf7618f2abd4142574f0854e51db5cebf691eb8aa3423a7975ebda0b617783d",
+    "report.md": "235a5d10e78e416bb9b82fcefc7a6e29ee86de1424973449e7b19f758879a96a",
+    "cleanup.json": "b8122ba52eeb936910634cd1c1943cb5eb6273948d425f42f581af37554549b7"
+  },
+  "failed_ids": [
+    "test_stop_rest_below_the_minimum_notional[client-fill-short-at-any-price]",
+    "test_stop_rest_below_the_minimum_notional[client-trigger-short-at-any-price]",
+    "test_stop_rest_below_the_minimum_notional[native-fill-short-at-any-price]",
+    "test_stop_rest_below_the_minimum_notional[native-trigger-short-at-any-price]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "Giảm lot bảo vệ sát mức tối thiểu. Kiểm số lot đủ nhưng notional thiếu theo giá stop.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_stop_rest_below_the_minimum_notional[native-trigger-short-at-any-price]",
+    "request_hash": "c99b7d32e471a31b54cafc73c8748eff1cd22acf4cbd5748158abf82f0f0183e",
+    "observed": {
+      "exits": [
+        [
+          20,
+          1,
+          3,
+          105
+        ]
+      ],
+      "held": 2,
+      "rejected": 13,
+      "state": [
+        "Incomplete",
+        "MAXIMUM_ACTIONS"
+      ]
+    },
+    "expected": {
+      "exits": [
+        [
+          20,
+          1,
+          3,
+          105
+        ]
+      ],
+      "held": 2,
+      "rejected": 1,
+      "state": [
+        "Incomplete",
+        "MINIMUM_CHILD_REMAINDER"
+      ]
+    }
+  }
+}
