@@ -1,0 +1,38 @@
+{
+  "attempt": "CL801-01",
+  "profile": "Synthetic offline. test_fok_counts_only_what_is_left, test_repeated_or_larger_display_after_the_ioc",
+  "receipt": ".maturin/claude-review-01/receipts/CL801-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "89364b26b45fd037fde0bd17e208d9f69cf6469882a463ebe72750b863940e3a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_fok_counts_only_what_is_left": 24,
+    "test_repeated_or_larger_display_after_the_ioc": 4,
+    "test_restore_between_the_ioc_and_the_fok": 4
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "0aea65700351454b438a3bd805fd37baf93510f79a2af08b1ababc4c8989a7d0",
+    "plan_copy.md": "c73fa641a44ec2262e13f0be0b3ab7ff7c38c724c0cc128fb7eb47421f1a667c",
+    "direct.xml": "96184645c9fe4556468afc3ae690a01595553c9121a3732ad526a079dfc09fcc",
+    "rebuilt.xml": "09c299bcd5bcfad347bd3328713f81c6a50630af8385d381148166309d1729d2",
+    "direct.trace.jsonl": "d9709057882dfb5116551929bc9d8bcf4f3c2362a829011dde0417128f252840",
+    "rebuilt.trace.jsonl": "d9709057882dfb5116551929bc9d8bcf4f3c2362a829011dde0417128f252840",
+    "report.md": "1a21a2779e3abd70cdfcd1d4b0e24046a29925b172aeb22bee4f78546bcf2642",
+    "cleanup.json": "0e4ed93792b880d958be213b5fbef1f1e3d5e2c6da40089ab73817b2d29b6f27"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "FOK qua ba mức, tổng đủ nếu tính cả liquidity đã bị lấy bởi IOC trước. So khi IOC đầu không có quyền khớp.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F16"
+}
