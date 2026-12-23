@@ -1,0 +1,76 @@
+{
+  "attempt": "CL1148-01",
+  "profile": "Synthetic offline. test_restated",
+  "receipt": ".maturin/claude-review-01/receipts/CL1148-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "3348722ca618b4b67bf72fdc48079c5663d91747a7a7ac94dc9a365c307ad37a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restated": 16
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "ff3e2cb94898eb3dde7b8cdde1ce2dea2f125f6d7b35b5e0b6a0b53bde372e6c",
+    "plan_copy.md": "8e437a02217b256ba9c4d022d9356e7d0603ba8678bf4e81207171d52ed5acdb",
+    "direct.xml": "ebb566bf6b34205e901d6b26f830b4418e2a1c2b8a4dcabd4eb931a068e63769",
+    "rebuilt.xml": "9256702ede55dc9298661e5e136117db71af288eb6597543bd913cf2e82e2e5a",
+    "direct.trace.jsonl": "e516152f96324d45309c64a56719516429ab5f8509aa82a63ac59023ebe6d13c",
+    "rebuilt.trace.jsonl": "e516152f96324d45309c64a56719516429ab5f8509aa82a63ac59023ebe6d13c",
+    "report.md": "89655d451869fa1c2ff211166abab52d86e5eeb13683cc55a24b4a439871fcf1",
+    "cleanup.json": "be8845d3757621c36a36a45d8f204f2982daf6dae695ac4f7b3be88a27aaad08"
+  },
+  "failed_ids": [
+    "test_restated[5-1-5-four-folds]",
+    "test_restated[5-1-5-one-window]",
+    "test_restated[5-1-9-four-folds]",
+    "test_restated[5-1-9-one-window]",
+    "test_restated[5-2-5-four-folds]",
+    "test_restated[5-2-5-one-window]",
+    "test_restated[5-2-9-four-folds]",
+    "test_restated[5-2-9-one-window]",
+    "test_restated[5-3-5-four-folds]",
+    "test_restated[5-3-5-one-window]",
+    "test_restated[5-3-9-four-folds]",
+    "test_restated[5-3-9-one-window]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "WFO readback trên archive nhỏ đã có. Kiểm fold có nhiều revision cùng giá trị.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_restated[5-1-5-four-folds]",
+    "request_hash": "76ddb5d3b9602c89e75813e329a8ce07cb1a6300c9a51ccb1ce7694b303735cd",
+    "observed": {
+      "readback": {
+        "refused": "financial order session: UnsupportedCorrection"
+      },
+      "refused": "financial order session: UnsupportedCorrection"
+    },
+    "expected": {
+      "final": 20005.0,
+      "path": [
+        20005.0,
+        20005.0,
+        20005.0,
+        20005.0
+      ],
+      "readback": {
+        "final": 20005.0,
+        "path": [
+          20005.0,
+          20005.0,
+          20005.0,
+          20005.0
+        ]
+      }
+    }
+  }
+}
