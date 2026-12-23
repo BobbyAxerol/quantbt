@@ -12973,3 +12973,14 @@ CL586 thiếu tương đương trailing trên BAR1M và CL603 thiếu archive.
 khi maker đối ứng cùng nhóm còn hiệu lực lúc đến. Không dùng kết quả
 của F14 để đóng các mục khác. Giữ pin gốc để rollback trong môi trường
 riêng. Không có nghiệm thu venue, paper/live hay CI trong lượt này.
+
+<a id="cl604-cl643"></a>
+### CL604–643 · Gói sửa và kiểm chéo
+
+[Phiếu Claude](QUANTBT_CLAUDE_EXECUTION_CL604_CL643_VI.md).
+Trên nền ede7f1b, Codex xử lý theo [ma trận cũ](#cl603-intake).
+F18 giới hạn theo khóa và kiểm cả khi cắt về zero. F15 giữ event thực,
+chặn giả mạo. F16 tách minimum khỏi reserve. F13 chặn trùng khi nối
+trước khi trả kết quả. F17 kiểm số lần thử sau reject, tình trạng bảo vệ
+và quyền thoát. Giữ quy tắc dự phòng và giá đã công bố. Kiểm cả ca sai
+và đối chứng trên hai vai trò cài độc lập. Mỗi ca phải ghi giới hạn.

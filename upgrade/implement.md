@@ -97893,3 +97893,15 @@ cùng profile trên cả wheel trực tiếp và wheel dựng từ sdist.
   và các thư mục bằng chứng đã ghim. Không ngắt tiến trình.
 - Claude đã gửi FINAL và WAITING. Đề nghị duyệt riêng sửa F18 theo
   khóa vị thế và kiểm phục hồi mandate. CI, push và phát hành tạm dừng.
+
+<a id="cl604-cl643"></a>
+### 2026-12-23 · CL604–643 · Bobby duyệt sửa F18, F15, F16, F13, F17
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl604-cl643) và
+[phiếu Claude](QUANTBT_CLAUDE_EXECUTION_CL604_CL643_VI.md).
+Kế thừa checkpoint và chủ trì CL603, không đổi các nhánh song song.
+Codex phụ trách sửa, đối chứng và commit. Claude độc lập trên pin cũ.
+Mỗi lượt build và kiểm local dùng Primus, tăng tối đa 12 GiB, chừa
+5 GiB và 100.000 inode. Chỉ thu hồi target và scratch tạm đã kiểm,
+giữ artifacts, logs và receipt. Exit theo từng nhóm có kiểm ngược,
+hồi quy, hai vai cài và cleanup. CI và phát hành tiếp tục tạm dừng.
