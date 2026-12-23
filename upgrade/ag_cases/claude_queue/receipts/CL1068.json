@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1068-01",
+  "profile": "Synthetic offline. test_control_healthy_account, test_fee_above_the_freed_margin",
+  "receipt": ".maturin/claude-review-01/receipts/CL1068-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "da2753cb6fcbbd53d12b50e23bcb61391219dd41aba67f56192a24435e0e9c8a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 49,
+  "trace_rows_per_role": 49,
+  "distinct_trace_request_hashes": 49,
+  "test_groups": {
+    "test_control_healthy_account": 3,
+    "test_fee_above_the_freed_margin": 8,
+    "test_half_around_zero": 20,
+    "test_largest_fee_that_does_not_grow_the_shortfall": 6,
+    "test_restore": 12
+  },
+  "trace_kinds": {
+    "half": 20,
+    "fee-edge": 6,
+    "not-approved": 8,
+    "control": 3,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "ca015c3d1b31eef6aefa9fcdb2294600ee3632d5b29220fffd9d92f069360f3d",
+    "plan_copy.md": "9320fd9e398c185bd014539a1885865e09cfe970b77d34eee13cd1c769c895f5",
+    "direct.xml": "ac82ff604f0b1c3defd3eb76bd450dff81704e2461986fa9673b6634aa0beabe",
+    "rebuilt.xml": "c0616c84c6b17394d0e341dacbff701b553dcfc3a3d88676a09212b9049480ff",
+    "direct.trace.jsonl": "0febbe68dadfcf5b4c84415fa9ae8b4fb579f350cfe74a9cb17154a3a470511e",
+    "rebuilt.trace.jsonl": "0febbe68dadfcf5b4c84415fa9ae8b4fb579f350cfe74a9cb17154a3a470511e",
+    "report.md": "044bbc1f6100de7adbbe17bc25fbb7644b155aed9a1a2f44a006a9ab4c0c95d7",
+    "cleanup.json": "8f2e8c026953c69aa518f0a7a65e096993107f5932eb0ed6c72c7606d4ee1be2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 49,
+  "assignment": "NAV quá sát phí đóng. Kiểm giảm nửa vị thế tại NAV zero.",
+  "pass_count_by_junit_per_role": 49,
+  "parent": "F18"
+}
