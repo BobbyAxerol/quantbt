@@ -1,0 +1,38 @@
+{
+  "attempt": "CL655-02",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_dispatch_ordinals_follow_the_order_the_caller_saw",
+  "receipt": ".maturin/claude-review-01/receipts/CL655-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a7083278b297fd27cf2a7e5d895fb99eacfa8aa5c2dd8caa53ef3c8f9bbf927f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 12,
+    "test_dispatch_ordinals_follow_the_order_the_caller_saw": 12,
+    "test_pinned_today_not_approved_only_one_ordinal_changed_in_a_clock_copy": 36
+  },
+  "trace_kinds": {
+    "control": 12,
+    "contract": 12,
+    "not-approved": 36
+  },
+  "sha256": {
+    "test_copy.py": "f718247949cf775a7427b478aec54a465c5f35d9a92923cb3a6d14cfe811e3bc",
+    "plan_copy.md": "93bc5f836f1c1d89f6376bc19eb97fa78a4356582db771ed06fe97f33eadcf57",
+    "direct.xml": "025b4eec643d2c3c243a0a376cf742636bb907e93174bf51bb952ce3e9dca7ce",
+    "rebuilt.xml": "ae69a2e14317123941d1609e91dcc0fc2b4451f7a18e85c4cc7804b3f8c4afc7",
+    "direct.trace.jsonl": "ad4c9e0135148c631ad5330a9ece401f6cbb41ebf3ddd70a7964ffe933306c3f",
+    "rebuilt.trace.jsonl": "ad4c9e0135148c631ad5330a9ece401f6cbb41ebf3ddd70a7964ffe933306c3f",
+    "report.md": "511bd6a8e444ecde1cd62c682d1f9e721b6e2261edc57b7366da2bd1d6d9f0c6",
+    "cleanup.json": "7f86799f346f7ebff8bef7af08d169edce602cb0a9fd134f43a83549d9661a4e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Hai wake cùng ns. Đổi riêng dispatch ordinal trên bản sao, đối chiếu bằng clock độc lập.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F15"
+}
