@@ -1,0 +1,73 @@
+{
+  "attempt": "CL565-03",
+  "profile": "Synthetic offline. test_adl_counterparty_cannot_own_a_resting_order, test_control_resting_reduce_fills_position_to_zero",
+  "receipt": ".maturin/claude-review-01/receipts/CL565-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ebbc9869dc81e9c6391874f4f404939c66119ccf341d7a029724fcd1779878c8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 17,
+  "trace_rows_per_role": 17,
+  "distinct_trace_request_hashes": 17,
+  "test_groups": {
+    "test_adl_counterparty_cannot_own_a_resting_order": 1,
+    "test_control_resting_reduce_fills_position_to_zero": 2,
+    "test_mid_state_before_the_other_order": 2,
+    "test_recorded_close_then_other_symbol": 10,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "recorded": 10,
+    "mid": 2,
+    "restore": 2,
+    "self_zero": 2,
+    "adl_guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "c9894b83297bd53fe8b0ebae74148ff5e10e2a56d8cf12d8f9fcb228b139a88a",
+    "plan_copy.md": "1d806432cb70a2ee2953f1d0b07430c751d097066804f8fd4dfc94d88a77807a",
+    "direct.xml": "b3764c12cace177984bff6a31e935112dd821463f7be202ac4090831e211957c",
+    "rebuilt.xml": "61a0cd1244eb4166fde7bcbd77ab0f898bdd9db930bd96e5e0019a9b40fcf1ff",
+    "direct.trace.jsonl": "d1d0ba312b884e229ab0bdf5ba3e1e09e5c8951b13322053ab0c02037f0e7a8e",
+    "rebuilt.trace.jsonl": "d1d0ba312b884e229ab0bdf5ba3e1e09e5c8951b13322053ab0c02037f0e7a8e",
+    "report.md": "39882275cfa99f052b4baafa81e8d3a8e1292e7b82d9f6f839b08861a5c2fb5e",
+    "cleanup.json": "c93fddf19ba23818a37a11cbeb8813c34f821dffd71674011bb64c63d6161728"
+  },
+  "failed_ids": [
+    "test_recorded_close_then_other_symbol[10--10-open]",
+    "test_recorded_close_then_other_symbol[10--10-reduce]",
+    "test_recorded_close_then_other_symbol[10--3-open]",
+    "test_recorded_close_then_other_symbol[10--3-reduce]",
+    "test_restore[open]",
+    "test_restore[reduce]"
+  ],
+  "reported_distinct_hashes": 17,
+  "assignment": "Lệnh treo bị cắt về 0 trước lần nhận mã khác. Kiểm giữ nguyên mask của gói kế, đối chứng không có lệnh treo. Nếu không tạo được bằng route public ghi guard.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_recorded_close_then_other_symbol[10--10-open]",
+    "request_hash": "1a9650534b28a2e6675d0f1d386c186595da454a4aedbd05e7bdd1b17158b6a2",
+    "observed": {
+      "cash": 99800,
+      "lots": {
+        "0": 0,
+        "1": 6
+      },
+      "working": {
+        "104": 0
+      }
+    },
+    "expected": {
+      "cash": 99700,
+      "lots": {
+        "0": 0,
+        "1": 9
+      },
+      "working": {
+        "104": 0
+      }
+    }
+  }
+}
