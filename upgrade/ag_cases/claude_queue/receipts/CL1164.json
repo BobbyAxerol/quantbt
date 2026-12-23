@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1164-01",
+  "profile": "Synthetic offline. test_cancel_between_high_and_pullback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1164-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3951c6ce1506bc8828d2b63a1d0158be5f2b196340c4f860072b9a01123f57de",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_cancel_between_high_and_pullback": 24
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "9ced228a1c93422c2a4351cf611864fdd52f26605a21a8e114ba39a09b74e5ae",
+    "plan_copy.md": "3041c0121961329e4c98d87d58ff6e2a1add846f5eba5bc113b841b1663dddd5",
+    "direct.xml": "1d7feb24607ceb32496813342831f6dbdc3b8ceac895820b6bff493976f7cfa0",
+    "rebuilt.xml": "94b82f99a30bbd7b5afc70bd8799f1abc39f5ae432061a92abf53b2fc35e889c",
+    "direct.trace.jsonl": "f30a326866b284ff7fbc80a9812a1f53cc6f9e3dd12725c4f34f8f5b3fb09c9a",
+    "rebuilt.trace.jsonl": "f30a326866b284ff7fbc80a9812a1f53cc6f9e3dd12725c4f34f8f5b3fb09c9a",
+    "report.md": "fc0a30d98503f6362e9e865d461c34c722e460b1ea147ff2b1be790850383ea3",
+    "cleanup.json": "dd848ecf9003c76ab499e780752bda631f0b8fc977f9e6f6a7db110760170e8e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "CL856, phân đoạn giá qua hai nến. Kiểm giữa hai nến xuất hiện hủy sau High nhưng trước pullback.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}
