@@ -1,0 +1,73 @@
+{
+  "attempt": "CL556-01",
+  "profile": "Synthetic offline. test_attribution_is_readable_per_owner, test_cash_and_virtual_ledger",
+  "receipt": ".maturin/claude-review-01/receipts/CL556-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b688b1a659e078e2732a8b9ef40adc6803edc0817f901b90102acd7b09d6b630",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_attribution_is_readable_per_owner": 18,
+    "test_cash_and_virtual_ledger": 18,
+    "test_control_one_receiver": 4,
+    "test_restore_keeps_attribution": 4,
+    "test_restore_keeps_cash_and_ledger": 4
+  },
+  "trace_kinds": {
+    "report_wake": 12,
+    "control": 24,
+    "control_single": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "8635baabea6f9f6cd63d7956d05eca5908449172c592cf9414e56a249dfc6472",
+    "plan_copy.md": "7665dc8f84302e2d8d87c0684d43cb610c868c5fe29659b234999ac2c99a191f",
+    "direct.xml": "e1a0251e14aa092c03eeb67f469d8b696d92fb614ba794a8af1e617aba8e52ce",
+    "rebuilt.xml": "9f1a84cd6ae970b037bc798030398ebfb39c86c7014c86291dc87ff7915a535e",
+    "direct.trace.jsonl": "b0accb369f48ce6dbd2dd1ef0796d2296a2141cd2c2bc2322e1a51f3a4ab29ea",
+    "rebuilt.trace.jsonl": "b0accb369f48ce6dbd2dd1ef0796d2296a2141cd2c2bc2322e1a51f3a4ab29ea",
+    "report.md": "7da4c41747dacb281c026f6f270b4e8c7bb986e758f9846bf584341c6fa19cc0",
+    "cleanup.json": "5ab82308ec84f849e4e7b6a05cbc688ecba74c83c89ad5d3d43f125d241160c2"
+  },
+  "failed_ids": [
+    "test_attribution_is_readable_per_owner[long-on-report-corrected]",
+    "test_attribution_is_readable_per_owner[long-on-report-one-count]",
+    "test_attribution_is_readable_per_owner[long-on-report-plain]",
+    "test_attribution_is_readable_per_owner[short-on-report-corrected]",
+    "test_attribution_is_readable_per_owner[short-on-report-one-count]",
+    "test_attribution_is_readable_per_owner[short-on-report-plain]",
+    "test_control_one_receiver[long-8]",
+    "test_control_one_receiver[short-8]",
+    "test_restore_keeps_attribution[long-on-report]",
+    "test_restore_keeps_attribution[short-on-report]"
+  ],
+  "reported_distinct_hashes": 48,
+  "assignment": "Tách transfer sang hai người nhận cùng wake report. Đối chiếu lot, phí và attribution từng chủ.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_attribution_is_readable_per_owner[long-on-report-plain]",
+    "request_hash": "c1b9469cc04ae9b12b28e0884d6972b3810a60ddff8472947d9a9f9ac8e19f8e",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -6,
+          "c": -4
+        },
+        "entitled": {
+          "a": 0,
+          "b": 6,
+          "c": 4
+        },
+        "received": 30,
+        "revision": 0
+      }
+    ]
+  }
+}
