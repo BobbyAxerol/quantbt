@@ -1,0 +1,37 @@
+{
+  "attempt": "CL729-01",
+  "profile": "Synthetic offline. test_other_leg_before_the_limit, test_restore_with_the_limit_waiting",
+  "receipt": ".maturin/claude-review-01/receipts/CL729-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9d58fb2a7ef852c760fbb24b972034dd87ef168d737d0a76cf6b8ffdad21f9d6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_other_leg_before_the_limit": 48,
+    "test_restore_with_the_limit_waiting": 4
+  },
+  "trace_kinds": {
+    "not-approved": 48,
+    "new": 48,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "c13a2ab8d343483571a841962e5feed73891d31951a1a6cda66a54f05439a539",
+    "plan_copy.md": "117bb7d3e787374f27782999cb21da2c83b0e02f305533f5b8784853a841d697",
+    "direct.xml": "82c9d45adc305b8b17be7f915a48a1d4dbf6fdeed4c0cea101c5f2aeb5f78193",
+    "rebuilt.xml": "7fd3e62fb5ddcfefda13d30268c3d2ddaf48f6ae3a8acea1f6a735df6444d6be",
+    "direct.trace.jsonl": "dc4018f6702d0cec6aa5fb12145088621c4252166bd2dcae5da7b7ac60d9fd93",
+    "rebuilt.trace.jsonl": "dc4018f6702d0cec6aa5fb12145088621c4252166bd2dcae5da7b7ac60d9fd93",
+    "report.md": "49b4f4cc0b0ebf750dcb08ad2f391fa0a1a4473af29284d20f3111d3e9d6cc95",
+    "cleanup.json": "9d2b28a568fcc3fac01f6c368d60225be351f4ef70e69c5515155b123dea73f7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 100,
+  "assignment": "OCO có một chân stop-limit đã kích hoạt nhưng chưa fill. Chân kia chạm trước lần hồi về limit, xét trigger-OCO và fill-OCO tách riêng.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F17"
+}
