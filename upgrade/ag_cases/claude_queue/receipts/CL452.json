@@ -1,0 +1,40 @@
+{
+  "attempt": "CL452-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL452-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b92b56ed82d9a8150e18779152941d0a1843d43a3c0aab5cb9166eda4f176cce",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_a_redelivered_trigger_adds_nothing": 32,
+    "test_restore_around_the_redelivery": 8,
+    "test_the_identical_record_twice_is_one_record": 1,
+    "test_the_same_record_identity_with_another_price_is_refused": 1
+  },
+  "trace_kinds": {
+    "redelivery": 32,
+    "restore": 8,
+    "retry": 1,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "2eaef1e1d4544f914ec4f86c2f8c5412471a0bbf95138be9154c44a11710f6ba",
+    "plan_copy.md": "dc793c444a407f6fd7f6d7b435f03bac3a83c406b3a13f9c1903b6329433b2c0",
+    "direct.xml": "9fce35f97fe8529e2e1780ac85b64a36d8630c8b4230e5dfe2a9949959559e9c",
+    "rebuilt.xml": "267fb6d7f2fb1593efd99162edc3a9e1a70abf25b1afcfde19164073866fb452",
+    "direct.trace.jsonl": "452fec92e840e690fdd11a948f7c37ed270bcf58f6d9e8e47e24053656add1f7",
+    "rebuilt.trace.jsonl": "452fec92e840e690fdd11a948f7c37ed270bcf58f6d9e8e47e24053656add1f7",
+    "report.md": "e0ba99c10f98881b3ed93430134866f4150cec582b31416d16529f7c95f6a044",
+    "cleanup.json": "b785594d60c0b2bc90a06107ffbbdd92347033522bb619f41ab8e0d962d21538"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Lệnh algo sau reconnect, trùng trigger nhưng ACK mới.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}
