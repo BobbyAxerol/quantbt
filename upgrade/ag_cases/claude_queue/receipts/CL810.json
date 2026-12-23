@@ -1,0 +1,41 @@
+{
+  "attempt": "CL810-02",
+  "profile": "Synthetic offline. test_legs_one_after_another, test_pinned_today_not_approved_rebate_in_the_third_currency",
+  "receipt": ".maturin/claude-review-01/receipts/CL810-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "85cbb6d965404101893fb60bfcf6e3ad8e3554d710f45fb1d1987fe35644d08c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_legs_one_after_another": 10,
+    "test_pinned_today_not_approved_rebate_in_the_third_currency": 1,
+    "test_rebate_on_the_second_leg": 2,
+    "test_restore_around_the_commit": 4,
+    "test_unit_of_the_rebate": 25
+  },
+  "trace_kinds": {
+    "control": 15,
+    "new": 22,
+    "not-approved": 1,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "6b61f9d898a362582b9102b68de6880b8ed13cf34024ef2585512d53ca19110a",
+    "plan_copy.md": "6e5cfd3367e38b5dbf889c75e32c2fd6400e30ea34f5a9dabbf5c6824b42a54d",
+    "direct.xml": "1b38c3540535017895f8ebebb51222a9bac42ce68b149efc9beeb499223b7cd2",
+    "rebuilt.xml": "a09a2008b083a095a899e82ca5fd79db4747669ae624977e405ac241351c884b",
+    "direct.trace.jsonl": "bc0d8cc87c3d2204fbe3c5a552600334b42c2234a4ad95a5d56d251f272a17d8",
+    "rebuilt.trace.jsonl": "bc0d8cc87c3d2204fbe3c5a552600334b42c2234a4ad95a5d56d251f272a17d8",
+    "report.md": "1b9bd2c55659b01be62eca0d1f5704778e276b94b6b37b238636ec812e5d36d8",
+    "cleanup.json": "de24f5d26e6c0426297100295ab46529e8e014f6f7b65ac576a1e8e7c66f6253"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "Triangle dùng net output sau rebate. Giữ giá và chỉ đổi đơn vị tính phí, kiểm lot hợp lệ chân kế.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F16"
+}
