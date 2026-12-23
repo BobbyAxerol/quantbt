@@ -1,0 +1,39 @@
+{
+  "attempt": "CL922-01",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_native_owner",
+  "receipt": ".maturin/claude-review-01/receipts/CL922-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "4f15ccb2adaa2633364d2edbb628991ea6fb517bd4013483ac3136fedf4fb995",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_each_clock": 32,
+    "test_recorded_native_owner": 3,
+    "test_restore_with_the_cancel_on_the_way": 9
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 28,
+    "not-approved": 3,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "d4d2bb2486eb5fe1b49807170d4168f39906871ce9be30ba03bc3e762bd19e8a",
+    "plan_copy.md": "ab4662ac191120cb439840b669c36fe7e08805d4f41ba76b8daadec861100513",
+    "direct.xml": "d462aa500beaa4c3df654061814ba08bd731bee2e1782640117702655bce8cc4",
+    "rebuilt.xml": "df7db02b43ead82bfe1d4950bbd0bf52e3ba69292e2dd0db4bc9c21e4ce80014",
+    "direct.trace.jsonl": "510a649e73a843fcb69c8369a3e8d50f6e85b9a4084194942c24ae2bf7c77ada",
+    "rebuilt.trace.jsonl": "510a649e73a843fcb69c8369a3e8d50f6e85b9a4084194942c24ae2bf7c77ada",
+    "report.md": "53c0ee9ec3d2ebea55c21e8c0b1ee537c2f987e30716637d55896d625405c879",
+    "cleanup.json": "8ab4084c8d8240e13672a609fc1834acd54df7215781b3388e5b2955ddffe224"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Hủy parent giữa ACK và timeout khi một slice còn working",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F16"
+}
