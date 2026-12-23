@@ -1,0 +1,39 @@
+{
+  "attempt": "CL842-02",
+  "profile": "Synthetic offline. test_page_collection, test_report_never_uses_damaged_fee_evidence",
+  "receipt": ".maturin/claude-review-01/receipts/CL842-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d0b2d186ef8bd0c6db5eed100671c5c45c1a81134a945f41ca4f32a784206a25",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 63,
+  "trace_rows_per_role": 67,
+  "distinct_trace_request_hashes": 67,
+  "test_groups": {
+    "test_page_collection": 11,
+    "test_report_never_uses_damaged_fee_evidence": 44,
+    "test_whole_evidence_in_any_reading_order": 8
+  },
+  "trace_kinds": {
+    "control": 8,
+    "guard": 8,
+    "not-approved": 7,
+    "new": 44
+  },
+  "sha256": {
+    "test_copy.py": "a85ee5993d6100d21b9a1a728c77a2fc3d0c104e780236ba4f338a4a0e996877",
+    "plan_copy.md": "adcb38cbd8301fd05fa9b5a3eb4219084123c1f575e223cd67576a783410cc89",
+    "direct.xml": "82a795babd45f91ce3090a774a65398224abe64e72874c9c71bc5811f1ec0b84",
+    "rebuilt.xml": "c9eeec6bab420467a0f7ee4f5c7441b9ad3d652fdf72636a77a57805331a3236",
+    "direct.trace.jsonl": "6b485ce24770910f0fd41f0e3751de914d22e1417e88d1fad9ad8f7a7badd1f4",
+    "rebuilt.trace.jsonl": "6b485ce24770910f0fd41f0e3751de914d22e1417e88d1fad9ad8f7a7badd1f4",
+    "report.md": "cf8aa9134139362c3a4db78b0c5233ed20f8a5d35a9566f5b1904571202d7a91",
+    "cleanup.json": "4cb3a23e9196e548ae3daa4a131a158a361e549406e75b3d1c33b5cd900899e3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 67,
+  "assignment": "Một fill có hai trang bằng chứng phí. Thử mất một trang, đảo trang hoặc lặp trang, kiểm báo thiếu thay vì suy phí bằng zero.",
+  "pass_count_by_junit_per_role": 63,
+  "parent": "F13"
+}
