@@ -1,0 +1,39 @@
+{
+  "attempt": "CL807-01",
+  "profile": "Synthetic offline. test_deadline_around_the_print, test_late_print_from_before_the_deadline",
+  "receipt": ".maturin/claude-review-01/receipts/CL807-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "526c59cb044848c8c3493f3c3640b46363a412701960fb9e9a942ac4bfa4688b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_deadline_around_the_print": 16,
+    "test_late_print_from_before_the_deadline": 6,
+    "test_money_is_free_at_the_deadline": 6,
+    "test_restore_one_ns_before": 2
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 12,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "34759a5d9920b205d261d4678354e4f109ef4fa95e5805bb9832ab363a5955c3",
+    "plan_copy.md": "7577fbf1e98df5664ad21fbca95d3e58e9e6a32f59223bbe452b58b010358ccc",
+    "direct.xml": "fa0b3bb07f7c08642da04906e73e4ccd9c8c76fb1815d450832f4244d61a3047",
+    "rebuilt.xml": "47c420541195f5b4ac6ae26386fa5bb99b2014fdc38b7d11e590a41529ca3364",
+    "direct.trace.jsonl": "d9b628c43b0e2a493eaf15b41b7c4fe66f2938fc850e5939d3022bb76ff7171b",
+    "rebuilt.trace.jsonl": "d9b628c43b0e2a493eaf15b41b7c4fe66f2938fc850e5939d3022bb76ff7171b",
+    "report.md": "f38171c08fc34a760170df97f7f5426c5fd9c06c0eadb7f7b14035a92206a752",
+    "cleanup.json": "dc1b6ca8aeba47c750b5bccb72f0c618906cbc74f4f65a53d8cf678939e363b3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "GTD tại chính thời điểm có trade print. Xác định thứ tự expire và match theo scheduler, kiểm trước và sau một ns.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F16"
+}
