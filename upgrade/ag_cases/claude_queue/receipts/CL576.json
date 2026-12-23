@@ -1,0 +1,211 @@
+{
+  "attempt": "CL576-02",
+  "profile": "Synthetic offline. test_precondition_A_and_B_rest_crossed, test_reduction_after_size_increase_is_accepted",
+  "receipt": ".maturin/claude-review-01/receipts/CL576-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5b0a89fcb87b3dbb2c695ca1e8ca93b8079b4293aa9b37a71d8f511761ce8c9d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_precondition_A_and_B_rest_crossed": 2,
+    "test_reduction_after_size_increase_is_accepted": 4,
+    "test_reduction_alone": 4,
+    "test_refused_amend_leaves_the_order_then_retry_is_accepted": 4,
+    "test_restore_between_refusal_and_retry": 4,
+    "test_reusing_the_refused_revision_number_not_approved": 2
+  },
+  "trace_kinds": {
+    "control": 8,
+    "guard": 2,
+    "new": 4,
+    "not-approved": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "13abe19729ac2e3a46aeb57d7da37ab0689134229e700b4e0c5ff4f43b99095d",
+    "plan_copy.md": "8b4e67a2ee1f471975f1698ab35919d27b886b67eaa19928c77e16710fd5e7b1",
+    "direct.xml": "963bdfa5b4185c29225eda657b32daa7957f87b26d706f7d1eab41df24bdd975",
+    "rebuilt.xml": "876cea53712f106feef04797cc9ae73643631fd718704e6f8833664ff7ac4dc0",
+    "direct.trace.jsonl": "d7d037470871eab073450d31252bb6fe3de387d42afde0cb37416dfb60c18073",
+    "rebuilt.trace.jsonl": "d7d037470871eab073450d31252bb6fe3de387d42afde0cb37416dfb60c18073",
+    "report.md": "4c6c638df248f2992b569965e84a62ead33b099ce648779d99c9df5204b06bd5",
+    "cleanup.json": "18080a0019b24be397c59f3b80dd35b686ca1484aacdb5105e3258d314947b1e"
+  },
+  "failed_ids": [
+    "test_reduction_after_size_increase_is_accepted[crossed-maker--1]",
+    "test_reduction_after_size_increase_is_accepted[crossed-maker-1]",
+    "test_refused_amend_leaves_the_order_then_retry_is_accepted[cross-own-maker-101--1]",
+    "test_refused_amend_leaves_the_order_then_retry_is_accepted[cross-own-maker-101-1]"
+  ],
+  "reported_distinct_hashes": 18,
+  "assignment": "Amend tăng cỡ bên cạnh maker mới xuất hiện rồi gửi retry giảm cùng giá. Nếu lần trước bị bác thì kiểm revision, sequence và khả năng nhận retry.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_refused_amend_leaves_the_order_then_retry_is_accepted[cross-own-maker-101-1]",
+    "request_hash": "d8d3e1a39b3bce08ba8349afdc4e9bfc9d2f744b5b90930aafdef961ae5b983d",
+    "observed": {
+      "122": {
+        "A": {
+          "accepted": 5,
+          "filled": 0,
+          "price": 101,
+          "revision": 2,
+          "working": 5
+        },
+        "A_money": [
+          [
+            19495,
+            505
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason_A": []
+      },
+      "135": {
+        "A": {
+          "accepted": 5,
+          "filled": 0,
+          "price": 101,
+          "revision": 2,
+          "working": 5
+        },
+        "A_money": [
+          [
+            19495,
+            505
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason_A": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "200": {
+        "A": {
+          "accepted": 5,
+          "filled": 0,
+          "price": 101,
+          "revision": 2,
+          "working": 5
+        },
+        "A_money": [
+          [
+            19495,
+            505
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason_A": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "fills": {
+        "A": [],
+        "B": [],
+        "C": [
+          [
+            99,
+            5
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "122": {
+        "A": {
+          "accepted": 5,
+          "filled": 0,
+          "price": 99,
+          "revision": 1,
+          "working": 5
+        },
+        "A_money": [
+          [
+            19505,
+            495
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason_A": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "135": {
+        "A": {
+          "accepted": 3,
+          "filled": 0,
+          "price": 99,
+          "revision": 3,
+          "working": 3
+        },
+        "A_money": [
+          [
+            19703,
+            297
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason_A": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "200": {
+        "A": {
+          "accepted": 3,
+          "filled": 3,
+          "price": 99,
+          "revision": 3,
+          "working": 0
+        },
+        "A_money": [
+          [
+            19703,
+            0
+          ],
+          [
+            53,
+            0
+          ]
+        ],
+        "reason_A": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "fills": {
+        "A": [
+          [
+            99,
+            3
+          ]
+        ],
+        "B": [],
+        "C": [
+          [
+            99,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}
