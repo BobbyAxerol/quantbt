@@ -13034,3 +13034,16 @@ Engine đạt 1.144 ca và 12 ignored. Đã thử hai thứ tự lệnh spot và
 reduce với tồn 0 hoặc 3 để kiểm vị trí bit và kích thước packet.
 Không cộng các lượt hồi quy lặp vào số ca khác nhau. Q121/OMA còn
 kiểm hai bản đóng gói với ELF mới. Giữ nguyên CI và phát hành.
+
+<a id="cl644-cl683"></a>
+### CL644–683 · Bàn giao cuốn chiếu ngày 23/12/2026
+
+Theo [phiếu 40 vòng](QUANTBT_CLAUDE_EXECUTION_CL644_CL683_VI.md)
+và [guide nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl604-cl643),
+Claude kiểm F17, F15, F18/F16 và F13 trên hai vai trò đã ghim, mỗi nhóm
+nhận tiếp sau bàn giao. Codex kiểm độc lập từng ID qua hash, JUnit, trace,
+oracle và đối chứng âm, giữ riêng bằng chứng bản cũ và tái kiểm bản sửa.
+Exit cần biên nhận từng ID, đính chính có liên kết, cleanup và FINAL.
+Ghi nợ theo ID, owner, route, ca tái hiện và điều kiện đóng. PARTIAL
+không tính đạt. Giữ hạn mức Claude 1 GiB, Codex 12 GiB cho đợt đang chạy,
+chừa 5 GiB và 100.000 inode. Không đổi job, nhánh khác, CI hoặc phát hành.
