@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1199-01",
+  "profile": "Synthetic offline. test_not_approved_virtual_owners_and_an_outside_fee, test_order_owners_restore_with_the_funding_change",
+  "receipt": ".maturin/claude-review-01/receipts/CL1199-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cf027e6d0153873917d9ab13eecccda190b652d2e2f43500e4fd6b98eda82d11",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_not_approved_virtual_owners_and_an_outside_fee": 4,
+    "test_order_owners_restore_with_the_funding_change": 4,
+    "test_order_owners_take_a_funding_change_and_refuse_a_fee_change": 8,
+    "test_virtual_owners_restore_with_the_funding_change": 2,
+    "test_virtual_owners_take_a_funding_change": 8
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 6,
+    "guard": 4,
+    "restore": 6,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "f11698a0b6e65c5415ebf04131a803956129a4c52b197b55be6be862388356d9",
+    "plan_copy.md": "1b25714ced1bf5563045eee5028841d567b5d1f378c2454469d430d8ce54e14a",
+    "direct.xml": "45ef266b5f521070a89144e8e6785560333b11dcfd03a1ef6cc9d925908c2542",
+    "rebuilt.xml": "820375b6395f76b3c197919bceade2952aca55e1cc97893afd258bbf06af2736",
+    "direct.trace.jsonl": "c39ac22628fa8f11dc2c1a54a8a4c05fe6d3ddad88694742407a5bab1fb951cc",
+    "rebuilt.trace.jsonl": "c39ac22628fa8f11dc2c1a54a8a4c05fe6d3ddad88694742407a5bab1fb951cc",
+    "report.md": "29a57c37d78bfb712408b0ba31e9f53b240198908e86e49472038aa88f7009ad",
+    "cleanup.json": "f3e282efccf5ab823d110b064d79c0cc9d17be93248c48b366ceebca5926c25b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "CL881/759, sửa phí sau chuyển quyền. Kiểm chỉ có route funding thay cho fee, chứng minh guard riêng cho fee.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F15"
+}
