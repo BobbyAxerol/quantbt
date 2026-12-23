@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1271-01",
+  "profile": "Synthetic offline. test_two_wallets_value_on_their_own_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1271-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "73b9eab7af587ec5fb98ad26459b0ee1f01363a3b478358e9efc44e6f0fdac79",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_two_wallets_value_on_their_own_rate": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "be5baa7022df9d3df9e07239dce2fd24767fc9c2768c75f9246f7bf0d2196849",
+    "plan_copy.md": "adf1386396b2c4b3482d1ad619a87038634f8846d35310e460a6777ac785ea36",
+    "direct.xml": "04cf1e4b3558f19d7f08445b8ac88546dc82d954ad730eb0c85073fdc113b742",
+    "rebuilt.xml": "74f77fdf146043dd3b9a5b9eb8766e6b10ab57090541d79a51195f4a42520a82",
+    "direct.trace.jsonl": "4a98135d0959178c38a798ff96e3a8a4748607cd81499da24134db6475754aa5",
+    "rebuilt.trace.jsonl": "4a98135d0959178c38a798ff96e3a8a4748607cd81499da24134db6475754aa5",
+    "report.md": "ef7110785eb3bdc5c9d253f934c2a6bc41c67115366d625a754f7bcf1775250c",
+    "cleanup.json": "94a1f871e1d16d36ce47b78fa2c7f7b27b2b395278b45f67ebf481d1c9a0b96a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "CL839/891, revision FX cũ nhận muộn. Kiểm chuỗi nghịch đảo và trực tiếp cùng cặp ở hai wallet, so định giá độc lập.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13"
+}
