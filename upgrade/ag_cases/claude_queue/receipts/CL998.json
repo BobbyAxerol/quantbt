@@ -1,0 +1,36 @@
+{
+  "attempt": "CL998-03",
+  "profile": "Synthetic offline. test_one_lot_gone_before_the_new_peak, test_restore_after_the_outside_close",
+  "receipt": ".maturin/claude-review-01/receipts/CL998-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "6064aad4e65984f5442fc357027ec03e60f359a20adbcaf33327ef768f6dc284",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_one_lot_gone_before_the_new_peak": 4,
+    "test_restore_after_the_outside_close": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "9d6831fb6b0158a3619be5065e9738ac788e03058a6bc094e269e4c61c6644af",
+    "plan_copy.md": "d986c5b0d2c24af94b48cfd246190594ab90ec42b8539a833afbc4ee9ab38986",
+    "direct.xml": "fc501471ac7f156c8bf0454586cfb1f646ae1360b61a155dc36feb6cd86439a1",
+    "rebuilt.xml": "838a451488e2e7a1bd2e6c71e6a86f79152ee07ce955e0fd4d12da2a99f0d9f6",
+    "direct.trace.jsonl": "e2e590dc3195a0cfd32c4e6473c5034a115a72ad7b9105b91c602747de9a0ff8",
+    "rebuilt.trace.jsonl": "e2e590dc3195a0cfd32c4e6473c5034a115a72ad7b9105b91c602747de9a0ff8",
+    "report.md": "d7a6a6d484738098f5087bffe220c172d77dab320f145ab61acee4a8a401393c",
+    "cleanup.json": "9826437bde8e9f7567ab8e5d67dbf84c92848da1b66b147a8b81cbba8b0a9b03"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "Hai trailing trên một instrument. Kiểm giảm một lot trước cập nhật khoảng cách.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F17"
+}
