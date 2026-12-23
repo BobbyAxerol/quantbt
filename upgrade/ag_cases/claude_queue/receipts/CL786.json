@@ -1,0 +1,40 @@
+{
+  "attempt": "CL786-01",
+  "profile": "Synthetic offline. test_mark_change_around_the_check, test_recorded_same_time",
+  "receipt": ".maturin/claude-review-01/receipts/CL786-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e683c73b7a8c31a6c5a8694f90833a49237cbb5070c98840730fff52801b730f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_mark_change_around_the_check": 12,
+    "test_recorded_same_time": 2,
+    "test_restore_between_check_and_mark": 2,
+    "test_state_at_the_check": 2
+  },
+  "trace_kinds": {
+    "end": 12,
+    "not-approved": 2,
+    "restore": 2,
+    "mid": 2
+  },
+  "sha256": {
+    "test_copy.py": "fd95809fd5f239096d1c4321232686ca2a7c8dc1c1c3a90b01ebfdd6a80d8ee8",
+    "plan_copy.md": "a37a4159e1b3b7097cf8c7340c06e3317d6db486c562ae0f0f07ef04f78892ce",
+    "direct.xml": "9363e77e9cb35913d50ddaad961022189de0308229f7c5a7f936b9a03a759973",
+    "rebuilt.xml": "8f168dc3b50a68ecb3c29cfe06b739fe2357e70188df4b5859d6672c74439991",
+    "direct.trace.jsonl": "16e30bb8bf337f56176669be58d1b47b27638d353a1996bba68a6396227238d9",
+    "rebuilt.trace.jsonl": "16e30bb8bf337f56176669be58d1b47b27638d353a1996bba68a6396227238d9",
+    "report.md": "575be115337e9a71b0df7a62ee7b73a5e73ff413eb25c7a9811f3b48c342b795",
+    "cleanup.json": "cf783f330d316d855faf372715123ff49cec91efb38548d9f94ad9d7ddb5b6a5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Hai mã cùng pool có lợi nhuận trái dấu, chỉ một mark đổi sau cutoff. Kiểm không cứu thanh lý bằng mark tương lai.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18"
+}
