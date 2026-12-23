@@ -751,3 +751,44 @@ fn clipped_pending_still_blocks_another_fill_on_the_same_key_even_at_zero() {
         );
     }
 }
+
+#[test]
+fn clipped_pending_uses_real_lots_and_a_dense_mask_without_consuming_spot_cash_twice() {
+    for held in [0, 3] {
+        for reduction_first in [true, false] {
+            let (mut session, _) = fixture(10_000, held);
+            let mut reduction = working_order(if reduction_first { 101 } else { 103 }, -1, 4);
+            reduction.place.reduce_only = true;
+            let mut spot = working_order(102, 1, 1);
+            spot.place.symbol = 1;
+            pending(&mut session, reduction);
+            pending(&mut session, spot);
+            let template = session
+                .order_execution
+                .as_ref()
+                .unwrap()
+                .risk
+                .as_ref()
+                .unwrap();
+            let mut request = session.current_order_risk_request(template, 100).unwrap();
+            let (reductions, _) = read_only(&session, || {
+                session.pending_order_risk(&mut request, None, &[], true, None, |_| true)
+            })
+            .unwrap();
+            assert_eq!(request.commitments.len(), 1 + usize::from(held > 0));
+            assert_eq!(reductions.len(), usize::from(held > 0));
+            if held > 0 {
+                let index = usize::from(!reduction_first);
+                assert_eq!(reductions[0].bit, 1 << index);
+                let fill = request.commitments[index].operations.last().unwrap();
+                assert_eq!(fill.kind.position_fill().unwrap().3, -held);
+            }
+            let other = request
+                .commitments
+                .iter()
+                .find(|p| p.commitment_id == 102)
+                .unwrap();
+            assert_eq!(other.operations.len(), 1);
+        }
+    }
+}
