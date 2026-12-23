@@ -1,0 +1,65 @@
+{
+  "attempt": "CL1038-01",
+  "profile": "Synthetic offline. test_receipt_delay_does_not_change_the_posted_money, test_receipt_delay_does_not_lend_an_unposted_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1038-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "dd75cf40464cd5d70a8e47b7c1434e09c6441004c91b1f014a5ece3f7006aaad",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_receipt_delay_does_not_change_the_posted_money": 8,
+    "test_receipt_delay_does_not_lend_an_unposted_rebate": 4
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 10
+  },
+  "sha256": {
+    "test_copy.py": "1d8852a6877d287a98cb1b7ecc830f66e2180039dfed6fa74a48ae7b34a87309",
+    "plan_copy.md": "b8dbb4ac4151135f0b61219f6d88f689a20ea953e94c97009c271d96a6f2ca85",
+    "direct.xml": "1b32cdb7a66aba26d013f55f44f918fc3e8959f0dda880a8198d634581ee70a7",
+    "rebuilt.xml": "fdf6091265ba830cebdfcc08b2acba2422e112d76c2b53b9aa06b3f781ed1229",
+    "direct.trace.jsonl": "78b0fd2279e6f697261221f739341ae23c98d6e4ac8ffabe1a9bcf7ecff2ca41",
+    "rebuilt.trace.jsonl": "78b0fd2279e6f697261221f739341ae23c98d6e4ac8ffabe1a9bcf7ecff2ca41",
+    "report.md": "b7755b3f9b712fc562e0eca7075055eb7341ab50b75f46760ba545838a7e837b",
+    "cleanup.json": "b563ce85d483ca131bf4964334640966288f782d07944240ab8a6471559109d0"
+  },
+  "failed_ids": [
+    "test_receipt_delay_does_not_lend_an_unposted_rebate[0-enough-with-rebate]",
+    "test_receipt_delay_does_not_lend_an_unposted_rebate[0-one-short-without]",
+    "test_receipt_delay_does_not_lend_an_unposted_rebate[30-enough-with-rebate]",
+    "test_receipt_delay_does_not_lend_an_unposted_rebate[30-one-short-without]"
+  ],
+  "reported_distinct_hashes": 12,
+  "assignment": "F10, rebate A trước admission B với cash thiếu một count. Kiểm trì hoãn receipt trong khi posting giữ nguyên.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_receipt_delay_does_not_lend_an_unposted_rebate[0-enough-with-rebate]",
+    "request_hash": "3aacd6af73a32d9eb22fdaa0dec0b3904b31dcf77df31475adf75b1b8a0599f4",
+    "observed": {
+      "cash": 7000,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7100,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}
