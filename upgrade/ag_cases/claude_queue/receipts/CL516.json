@@ -1,0 +1,36 @@
+{
+  "attempt": "CL516-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL516-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "daaf83d1fb501fc7179b025e7cbbf1f0748917210a76c6762f7ff7f92878aaf0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_funding_leaves_one_leg_short": 20,
+    "test_later_prices_keep_the_decision": 4
+  },
+  "trace_kinds": {
+    "main": 20,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "8d48e5b09645b8b559dc7cf367c2ad79b472f8286d2f9864c3c34fd2c2b8e9d7",
+    "plan_copy.md": "deb499feaa57fb204df458b99aa356932eae90b2e7d420c3f2d1323113556384",
+    "direct.xml": "b22d2afc9937196708fa754805477bc0b804f5d1c2b586a60984c83998bc0579",
+    "rebuilt.xml": "93731c779bf28f0a5ffde428c14158b1f5875c7eec2aa88e89102a629a28ee99",
+    "direct.trace.jsonl": "d4e7b86bc2ca7e337a4b2a47221527a945690de28d32f4a5f356b7a97dee0c66",
+    "rebuilt.trace.jsonl": "d4e7b86bc2ca7e337a4b2a47221527a945690de28d32f4a5f356b7a97dee0c66",
+    "report.md": "af45787277c090969f53cef31e9b13d8321939d1e8fb281537ed98bf8eefbdc9",
+    "cleanup.json": "0d984f1b47ff381ac42738b640ed2277cf1d23a77f74f409e1b9f8d875b072d0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Stat-arb, basis và lịch kỳ hạn, funding khiến một chân thiếu vốn.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 24
+}
