@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1267-01",
+  "profile": "Synthetic offline. test_weeks_against_the_month",
+  "receipt": ".maturin/claude-review-01/receipts/CL1267-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "de52f39c9cd08adaa1f2d40696513a80d090485f467c80db2c7b136ba9995fb4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_weeks_against_the_month": 18
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "79dcd01ea45d7e377cc3615fdaa868ab448afc1af422ffb3c1f03d7c88d8796e",
+    "plan_copy.md": "cbc09fcf72c693f37de18ac2e5fb5b345a9f5f39d9407c07198ddf0e35534c20",
+    "direct.xml": "9f8cc6bf28fac925fb2f745c158a24d93e2438f8af353f80d25ff0e610e879d6",
+    "rebuilt.xml": "1995cd016ec9099ee84622ff084e78802eed24e830b6d9fc562a7fec99cbb685",
+    "direct.trace.jsonl": "1c74265d77a10c89bf855c30f6ad916ab3e9682a71e9a9edacc30f0712c57271",
+    "rebuilt.trace.jsonl": "1c74265d77a10c89bf855c30f6ad916ab3e9682a71e9a9edacc30f0712c57271",
+    "report.md": "a2de44c911b4dcbe237906042c3d6604920a9af62af03e9650ff324ab02bb494",
+    "cleanup.json": "1bd4381198b5c8a045cdfc1f5aa95e18c702ab81f6345dade649daa92857b144"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "CL1108, mẫu số win rate sau phân bổ. Kiểm gộp tuần có hòa vốn, lỗ và lệnh chỉ bị reject, đối chiếu tỷ lệ toàn kỳ.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13"
+}
