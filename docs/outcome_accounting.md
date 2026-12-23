@@ -437,3 +437,11 @@ remain binary64. An overflow during conversion or accumulation raises the
 financial overflow error. Missing or premature prices follow the valuation
 capability's unavailable status. Historical receipts retain their original
 valuation output.
+
+### Linked native fill history
+
+For a V1 history join, give each distinct fill a stable operation ID and
+a stable source event ID across all segments. Reusing either ID for a
+later fill invalidates the join, even if the opening and closing balances
+agree. Deduplicate imported facts before replay. A refused join leaves
+the original results available and publishes no combined win rate.

@@ -14,13 +14,15 @@ from quantbt.core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .financial_outcome_report_fixture import make_case, synthetic_rows, synthetic_request, SyntheticNativeDouble
 
 
-def segment(which,quantum='0.01',rounding='half_even'):
+def segment(which,quantum='0.01',rounding='half_even', *, event=None):
     rows = synthetic_rows('A02',quantum=quantum)
     rows['account.plan_currencies'][0]['rounding']='HalfEven' if rounding=='half_even' else 'Floor'
     i = which
     for section in ('operations', 'fees', 'cash_postings', 'position_postings'):
         rows['account.' + section] = [deepcopy(rows['account.' + section][i])]
         row = rows['account.' + section][0]
+        if event is not None and 'source_event_id' in row:
+            row['source_event_id'] = event
         if section == 'operations':
             row.update(row=0, root_row=0)
         elif section == 'fees':
@@ -125,3 +127,11 @@ def test_carry_native_currency_units_and_rounding_cannot_change_silently(quantum
     current=segment(1,quantum=quantum,rounding=rounding)
     with pytest.raises(OutcomeInvalid,match='currency'):
         current.with_outcome_history(previous)
+
+
+def test_source_event_reuse_with_new_operation_cannot_publish_a_win():
+    entry = segment(0)
+    with pytest.raises(OutcomeInvalid, match="source event"):
+        segment(1, event=901).with_outcome_history(entry)
+    clean = segment(1, event=903).with_outcome_history(entry)
+    assert values(clean.summary()["closed_outcomes_v1"])["net_pnl"] == pytest.approx(19.92)
