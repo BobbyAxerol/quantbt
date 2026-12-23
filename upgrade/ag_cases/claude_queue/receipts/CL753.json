@@ -1,0 +1,40 @@
+{
+  "attempt": "CL753-01",
+  "profile": "Synthetic offline. test_control_the_same_clock_at_noon, test_midnight_funding_belongs_to_the_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL753-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "239dd81783a342d901e69bb239028d469dc2cbe71a9a021a183c89091f059acf",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_control_the_same_clock_at_noon": 4,
+    "test_midnight_funding_belongs_to_the_account": 16,
+    "test_restore_around_midnight": 12,
+    "test_session_id_does_not_own_the_bracket": 42,
+    "test_the_day_alone_changes_nothing_and_funding_only_cash": 6
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 52,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "fb3d4cd82b4771fe287e64306b0802842ce44091b829b288a23139691cff04cd",
+    "plan_copy.md": "28769af5d8b60cd132e0d0523346e05b80a05749ab4836da3c519411360898b8",
+    "direct.xml": "78114f6dc787a0359987c2c4c224863941a39209e116b55e9042a37eb64af080",
+    "rebuilt.xml": "70bd303d7d59739face7789ad2aa1b297cb587134e0bc13a9e3fc0c3e83005fc",
+    "direct.trace.jsonl": "f11eeec2fb40ed57324bec612c2eeb7dd35d4352342f0edcf5efedccca1849b2",
+    "rebuilt.trace.jsonl": "f11eeec2fb40ed57324bec612c2eeb7dd35d4352342f0edcf5efedccca1849b2",
+    "report.md": "50e7115953e2e723b1b71008ae51828929c3498c9ec49b0f8d3dbcd95c545a6b",
+    "cleanup.json": "7b5be306394f6b338d3aebb511666fef2e024f866f8f080040fc33c5f26421ec"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 80,
+  "assignment": "Qua ranh giới ngày UTC khi bracket còn sống. Tách rollover, funding và thay đổi session ID, kiểm đúng owner.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F17"
+}
