@@ -1,0 +1,68 @@
+{
+  "attempt": "CL707-02",
+  "profile": "Synthetic offline. test_between_posting_and_order, test_control_no_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL707-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a3ea26436c3c49a1054be8775c41f33fa6dce6e6cd735e5a2a2e4bd0914f6051",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_between_posting_and_order": 2,
+    "test_control_no_rebate": 6,
+    "test_rebate_around_the_admission": 6,
+    "test_receipt_still_in_flight": 2,
+    "test_recorded_same_time": 2,
+    "test_restore_after_the_rebate": 2
+  },
+  "trace_kinds": {
+    "end": 8,
+    "control": 6,
+    "mid": 2,
+    "restore": 2,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "552158c70ac65564c7001e3ed3877313aa1f0e6debde2cac317f809b3e6128fe",
+    "plan_copy.md": "454bcdaa7f0fcb8e66ad86c80bf966f2080b0efcfe1de364cd4f2a42a3f7c527",
+    "direct.xml": "4e8389f688217195a6535b84f2bcabdd6ba62e271be17c4eaf4aceca9a26aa5b",
+    "rebuilt.xml": "63d7109a173eae05185350820ca66d214fbacd5129013d14b34d2c5801d2b8b8",
+    "direct.trace.jsonl": "f25db11dbd63c0673fecd1f7e837e3487991d8c67f8b36600753a9f4e5c685b8",
+    "rebuilt.trace.jsonl": "f25db11dbd63c0673fecd1f7e837e3487991d8c67f8b36600753a9f4e5c685b8",
+    "report.md": "e29584a08c2b146212a482dcbec86f557639e41366ce809fda59b3bfab5c30ee",
+    "cleanup.json": "3b5a469c687661db262d0d3cce602176339fb4c6a8f6539d23334c498f02e82b"
+  },
+  "failed_ids": [
+    "test_rebate_around_the_admission[rebate-after-exact]",
+    "test_rebate_around_the_admission[rebate-after-one-cent-over]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Chi phí maker âm ở mã A phát sinh sau IOC B. Giữ mark và vốn, dời đúng lượt rebate qua thời điểm admission B.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_rebate_around_the_admission[rebate-after-exact]",
+    "request_hash": "4bc813bce4c530bc2e66036b4bfee772276196b59afa34049a58752968cea799",
+    "observed": {
+      "a_working": 0,
+      "b_working": 0,
+      "cash": 7000,
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "a_working": 0,
+      "b_working": 0,
+      "cash": 7100,
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}
