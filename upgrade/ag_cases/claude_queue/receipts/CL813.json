@@ -1,0 +1,40 @@
+{
+  "attempt": "CL813-03",
+  "profile": "Synthetic offline. test_family_route_keeps_two_venues_with_one_product_name, test_family_route_refuses_one_alias_for_two_columns",
+  "receipt": ".maturin/claude-review-01/receipts/CL813-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b59189b2a5dd5a90cf7638381537e79304afdc541f7a9378a30a2a5b653e1b0b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 43,
+  "trace_rows_per_role": 43,
+  "distinct_trace_request_hashes": 43,
+  "test_groups": {
+    "test_family_route_keeps_two_venues_with_one_product_name": 2,
+    "test_family_route_refuses_one_alias_for_two_columns": 1,
+    "test_restore_keeps_the_two_books_apart": 4,
+    "test_two_books_behind_one_ticker": 36
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 14,
+    "guard": 1,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "8ab0a1efdf334691f1de036088d1e618473bc018dbc4f368a1af1920d5454052",
+    "plan_copy.md": "9b336a643dbcf752dda9da52837dc9c4b5a8e871f30b7920b1e81c6678dbbb50",
+    "direct.xml": "24249ac533e1fd84ab37ddcac610475433b5faabc2e306da4b08553a409be93a",
+    "rebuilt.xml": "bec028bc483470219ea68dd3911cc8ced18fc3d2f948e312c5d6b65d094125cb",
+    "direct.trace.jsonl": "e839217e90877512bdf36b9cb891902ef9284e99fa7bd4755d2465efb77e0c59",
+    "rebuilt.trace.jsonl": "e839217e90877512bdf36b9cb891902ef9284e99fa7bd4755d2465efb77e0c59",
+    "report.md": "ba65e6421a93d92ad17c3da67e90ce30cd073e98c8b3ce588d3db18a8f633a67",
+    "cleanup.json": "a97ff1f0c6cdbe2c3986ed2e01b28bbbc5da6b5844e96d2e5d62788868ee372e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 43,
+  "assignment": "Depth cùng giá xuất hiện ở hai market độc lập, có ticker hiển thị giống nhau. Tách owner của book và quy tắc lot.",
+  "pass_count_by_junit_per_role": 43,
+  "parent": "F16"
+}
