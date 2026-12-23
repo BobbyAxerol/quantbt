@@ -520,6 +520,7 @@ impl CarrySessionV1 {
         let mut reductions = Vec::new();
         let mut repriced_pending = false;
         // Logical no-ops still consume slots, although they have no mask bit.
+        let mut clipped = Vec::new();
         let mut logical_commitments = usize::from(excluded_order_id.is_some());
         for handle in orders.indexes.active_priority_iter() {
             let pending = orders
@@ -594,20 +595,29 @@ impl CarrySessionV1 {
                     role,
                     self.reducible_order_lots(pending)?,
                 )?;
-                if capped != requested_lots {
+                if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
+                    let position = position_key_v1(
+                        pending.place.account,
+                        instrument,
+                        self.hedge_order_side(pending.place.order_id)?,
+                    )?;
+                    if capped != requested_lots {
+                        // The real order keeps its leaves. Only the preview is clipped.
+                        // A zero cap consumes a logical slot but has no mask bit.
+                        clipped.push((position, pending.place.order_id));
+                        if capped == 0 {
+                            continue;
+                        }
+                    }
+                    reductions.push(ReduceOnlyCompletion {
+                        bit: 1 << request.commitments.len(),
+                        position,
+                    });
+                } else if capped != requested_lots {
+                    // Spot symbols may spend the same base wallet.
                     return invalid(
                         "pending reduce-only completion requires path-dependent sizing",
                     );
-                }
-                if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
-                    reductions.push(ReduceOnlyCompletion {
-                        bit: 1 << request.commitments.len(),
-                        position: position_key_v1(
-                            pending.place.account,
-                            instrument,
-                            self.hedge_order_side(pending.place.order_id)?,
-                        )?,
-                    });
                 }
                 capped
             } else {
@@ -729,6 +739,25 @@ impl CarrySessionV1 {
                 initial_charge: 0.0,
                 maintenance_charge: 0.0,
             });
+        }
+        // A cap is invariant across all subsets only if no other packet
+        // can alter this position. Include later siblings and the candidate,
+        // which is not yet in commitments. Check even an initially zero cap.
+        for (position, id) in clipped {
+            let others = request
+                .commitments
+                .iter()
+                .filter(|packet| packet.commitment_id != id)
+                .flat_map(|packet| &packet.operations);
+            for op in operations.iter().chain(others) {
+                if let Some((account, instrument, side, ..)) = op.kind.position_fill()
+                    && position_key_v1(account, instrument, side)? == position
+                {
+                    return invalid(
+                        "pending reduce-only completion requires path-dependent sizing",
+                    );
+                }
+            }
         }
         Ok((reductions, repriced_pending))
     }

@@ -732,3 +732,22 @@ fn quote_completion_cannot_reuse_the_filled_lots_after_repricing() {
         }
     }
 }
+
+#[test]
+fn clipped_pending_still_blocks_another_fill_on_the_same_key_even_at_zero() {
+    for held in [0, 3] {
+        let (mut session, _) = fixture(10_000, held);
+        let candidate = working_order(100, 1, 2);
+        let mut reduction = working_order(102, -1, 4);
+        reduction.place.reduce_only = true;
+        pending(&mut session, reduction);
+        assert_eq!(
+            read_only(&session, || session.check_order_risk(
+                &candidate,
+                &[proposed(&session, &candidate, 100)],
+                100
+            )),
+            invalid("pending reduce-only completion requires path-dependent sizing")
+        );
+    }
+}
