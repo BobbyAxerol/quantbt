@@ -13016,3 +13016,21 @@ Codex giữ mở phần replay native, hai wheel, các lượt Claude tiếp the
 và cleanup cuối. Khi đổi runtime phải kiểm lại input, SDK và ELF.
 Giữ vùng scratch đang dùng trong .maturin/codex-cl643. Không suy
 parity paper/live hoặc công thức riêng của sàn từ các kiểm này.
+
+<a id="cl643-replay-24"></a>
+### CL604–643 · Checkpoint 2 · 24 ID, 25 bộ dữ kiện
+
+[Đối chiếu JUnit từng tên ca và hash test](ag_cases/verification-cl643-replay-24.json).
+Hai vai cài trên pin cũ cùng ghi 1.048 ca mỗi vai, 108 đỏ gồm 47 F18,
+36 F15 và 25 F16. Các ô quan sát được chấm sau niêm giữ riêng.
+Trên source với ELF F14, 36/36 ca F15 cũ bị lỗi đã đạt. Tám ô CL614
+giữ kỳ vọng cũ chấp nhận ID giả đã nêu ở checkpoint 1. CL620 đạt 72/72
+gồm hai mã nhận bill t30, thay correction tương lai và đảo đầu vào.
+CL634 giữ 36 ca đúng theo sổ cũ nhưng cần kiểm riêng số reject lặp
+và lượng stop thật sau khi thay native.
+
+Sau runtime 541e2f8, 153c98e chỉ bổ sung test Rust vào pending_tests.rs.
+Engine đạt 1.144 ca và 12 ignored. Đã thử hai thứ tự lệnh spot và
+reduce với tồn 0 hoặc 3 để kiểm vị trí bit và kích thước packet.
+Không cộng các lượt hồi quy lặp vào số ca khác nhau. Q121/OMA còn
+kiểm hai bản đóng gói với ELF mới. Giữ nguyên CI và phát hành.

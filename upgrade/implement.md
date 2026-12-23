@@ -97915,3 +97915,10 @@ và [biên nhận](ag_cases/verification-cl643-source.json). Năm sửa đổi
 kiểm trên ELF mới với cả hai cách đóng gói, đối chiếu ngưỡng F16,
 bảo vệ F17 và thanh lý F18 sau restore. Target và log còn dùng,
 chưa thu hồi. CI và phát hành vẫn dừng.
+
+#### CL604–643 · Checkpoint 2 · 24/40 ID
+
+[Kiểm lại tên ca và kết quả trên hai mã](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-replay-24).
+Đã xác minh 25 bộ gồm 1.048 ca mỗi vai trên pin Claude. 36/36 ca
+F15 từng đỏ đạt trên source với ELF F14. Chưa nâng trạng thái của
+ELF mới khi main đang có job khác. Giữ mọi job, log và target.
