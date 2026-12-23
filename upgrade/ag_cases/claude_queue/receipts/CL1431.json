@@ -1,0 +1,53 @@
+{
+  "attempt": "CL1431-01",
+  "profile": "Synthetic offline. test_guard_a_quote_for_the_reporting_currency",
+  "receipt": ".maturin/claude-review-01/receipts/CL1431-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b902e0bfb5d3656c8295eb918ece1ad562f2e4f1ac735785e21bc06a80d0d7be",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 2,
+  "trace_rows_per_role": 2,
+  "distinct_trace_request_hashes": 2,
+  "test_groups": {
+    "test_guard_a_quote_for_the_reporting_currency": 2
+  },
+  "trace_kinds": {
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "1cf81fb3ccae7a98ebc3cca98fa8efabadaec3e7d8e7c29b685c0973db071583",
+    "plan_copy.md": "d67293fc9045e9be9844d76e9882945f3134941a24942618194aac08e6e714f2",
+    "direct.xml": "9dff3b0eb3ea4247e836447da352082b974b0ed3f674966568c2d9c18e99439c",
+    "rebuilt.xml": "7a0bf5a0daf309daa89b81c1853ee2a928bc446c446eb6c66d5d6d37069d4f60",
+    "direct.trace.jsonl": "45d25552b9c9586d392edb05be4499296447feeff02d7dbe60a70dbc9709c8ef",
+    "rebuilt.trace.jsonl": "45d25552b9c9586d392edb05be4499296447feeff02d7dbe60a70dbc9709c8ef",
+    "report.md": "2033fb354bee78e079c7bf2c7451f5751dd0138ac475a5d3c629aa55cd325ea4",
+    "cleanup.json": "16a421353b92362797abe700e8bdb7d0e7321e69595eccd23302ad5f0f1d363a"
+  },
+  "failed_ids": [
+    "test_guard_a_quote_for_the_reporting_currency[buy]",
+    "test_guard_a_quote_for_the_reporting_currency[sell]"
+  ],
+  "reported_distinct_hashes": 2,
+  "assignment": "CL891, sửa FX cũ sau FX mới. Kiểm đảo chiều cặp FX khi có rate mới rồi sửa rate ngược cũ.",
+  "pass_count_by_junit_per_role": 0,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_guard_a_quote_for_the_reporting_currency[buy]",
+    "request_hash": "794f7cef665ce96a285a15e9a32a0d1c84277c2c1b7377ece73c2734d4426488",
+    "observed": {
+      "answer": "accepted",
+      "seen": [
+        108,
+        2756.3
+      ],
+      "without": [
+        108,
+        20759.0
+      ]
+    },
+    "expected": null
+  }
+}
