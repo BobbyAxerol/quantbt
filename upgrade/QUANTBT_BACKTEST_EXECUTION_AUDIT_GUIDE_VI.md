@@ -12801,3 +12801,14 @@ trên ứng viên. Giữ các điều kiện của [F13–18](#cl539-intake).
 khi match và phí hiện hành. Cả hai hướng GTC chạm và khớp hết trong
 cùng timestamp cần hợp đồng riêng nếu công bố hành vi sàn. Không dùng
 các assert chấp nhận hai kết quả làm oracle cho trường hợp đó.
+
+<a id="cl564-cl603"></a>
+### CL564–603 · Đóng băng đầu vào 40 vòng mới
+
+[Phiếu kiểm từng ID](QUANTBT_CLAUDE_EXECUTION_CL564_CL603_VI.md) kế thừa
+[đối chứng cũ](#cl563-intake). Q121/OMA đọc ranh giới quyền lot, priority,
+depth và giả định đường giá. Q121/RI kiểm event trùng, episode, chuyển
+quyền và attribution. Claude phân lập trên pin cũ. Codex kiểm bằng chứng
+theo từng ID, so dữ kiện native, tái hiện ca sai và giữ gate bản sửa riêng.
+Đã giao phiếu không đồng nghĩa với hoàn thành. Không gộp lỗi của oracle
+với sai lệch engine. Giữ mọi debt chưa có bằng chứng trực tiếp.

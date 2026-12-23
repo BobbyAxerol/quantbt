@@ -97831,3 +97831,16 @@ nhánh, chưa chứng nhận engine. Bobby cho dùng check riêng F14. Hai
 launcher main và check đã chờ từ trước dùng chung khóa, một lần dựng.
 Exit còn thiếu Rust workspace, wheel mới trên hai vai trò, đối chiếu
 trace, JUnit và cleanup cuối. Giữ pin cũ để quay lui. F18 tách riêng.
+
+<a id="cl564-cl603"></a>
+### 2026-12-23 · CL564–603 · 40 vòng kiểm mới
+
+Bobby duyệt trên 30 vòng. Base 0cf36d2, ba ref phối hợp giữ nguyên,
+không đổi runtime hoặc pin qua phiếu. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl564-cl603)
+và [ma trận](QUANTBT_CLAUDE_EXECUTION_CL564_CL603_VI.md). CL564–573
+kiểm risk và reduce-only, CL574–583 kiểm lệnh, CL584–593 kiểm BAR1M
+và V4/V5, CL594–603 kiểm ledger và reporting. Mỗi lượt Primus qua
+probe hoặc quick hợp lệ, một worker, tăng 1 GiB tối đa, dự phòng 5 GiB
+và 100.000 inode. Exit từng ID gồm manifest, hai vai trò, JUnit, trace,
+đối chứng, giới hạn và cleanup. Codex kiểm độc lập và commit theo ID.
+F14 có ứng viên riêng. Chưa đóng F13–18. Không CI hoặc phát hành.
