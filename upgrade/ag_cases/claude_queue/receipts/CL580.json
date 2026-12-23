@@ -1,0 +1,113 @@
+{
+  "attempt": "CL580-02",
+  "profile": "Synthetic offline. test_queue_place_is_the_same, test_refusal_and_hold_do_not_depend_on_who_sent",
+  "receipt": ".maturin/claude-review-01/receipts/CL580-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "55cfbc279cb487dbc8d28c031ab07543e81e5155a7f9ed0cd428c60cd181d8fc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_queue_place_is_the_same": 4,
+    "test_refusal_and_hold_do_not_depend_on_who_sent": 16
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 12
+  },
+  "sha256": {
+    "test_copy.py": "d7f232e7001f34c9e4767d51a7a2b10bde94b36e0df81b1961ac31ffc813ab92",
+    "plan_copy.md": "ea4e6157b1804909456e813ef4b2fdbfbbb538d5d1e7c015789e4b9764ff2ff4",
+    "direct.xml": "a278c033bc2b3167920c966b3a480acbda45a1f06748c54bd61ae75a315acfc4",
+    "rebuilt.xml": "b6ba527068711472f60a226201cf69c58114521afc11c49ffa6f1f324a6d6017",
+    "direct.trace.jsonl": "cb17c2f9f8518897c7b479890d9898b15062fd8c60867b5c1c03fb2e873d21e1",
+    "rebuilt.trace.jsonl": "cb17c2f9f8518897c7b479890d9898b15062fd8c60867b5c1c03fb2e873d21e1",
+    "report.md": "0264ca46dc3ce5301238826ba3bd334df413eebe4eb1c58a42eab0353a8530af",
+    "cleanup.json": "cefcdfd85f0034f77f03abd6983f7da0fe2c7516f292569ed480d0ce13d3294c"
+  },
+  "failed_ids": [
+    "test_refusal_and_hold_do_not_depend_on_who_sent[callback-report-before-maker-on-book-own-group--1]",
+    "test_refusal_and_hold_do_not_depend_on_who_sent[callback-report-before-maker-on-book-own-group-1]",
+    "test_refusal_and_hold_do_not_depend_on_who_sent[tape-report-before-maker-on-book-own-group--1]",
+    "test_refusal_and_hold_do_not_depend_on_who_sent[tape-report-before-maker-on-book-own-group-1]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Post-only từ callback sau report so với tape có cùng arrival và sổ. So quyền chặn, hold và vị trí hàng khi đồng hồ cho phép.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_refusal_and_hold_do_not_depend_on_who_sent[tape-report-before-maker-on-book-own-group-1]",
+    "request_hash": "3ff3b225e9b3460ab8aae0dada537488b17fa2bbed3b6a3f0959ce6c87b12929",
+    "observed": {
+      "100": {
+        "M": "Working",
+        "M_hold": [
+          0,
+          5
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      },
+      "12": {
+        "M": "Working",
+        "M_hold": [
+          0,
+          5
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      }
+    },
+    "expected": {
+      "100": {
+        "M": "Working",
+        "M_hold": [
+          0,
+          5
+        ],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      },
+      "12": {
+        "M": "Working",
+        "M_hold": [
+          0,
+          5
+        ],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
