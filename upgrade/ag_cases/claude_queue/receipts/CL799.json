@@ -1,0 +1,38 @@
+{
+  "attempt": "CL799-02",
+  "profile": "Synthetic offline. test_availability_decides_not_observation, test_restore_before_the_submit",
+  "receipt": ".maturin/claude-review-01/receipts/CL799-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0963c6e9bbc415844bb18d58c82cf7d3222e3f2ce3c8c1e79c3a7578db3013ae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_availability_decides_not_observation": 4,
+    "test_restore_before_the_submit": 4,
+    "test_snapshot_around_the_submit_clock": 36
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "63077eb688be5b321cfd6b26a49afd5511e8f0c4dbcfc6029b20a596a7123e22",
+    "plan_copy.md": "c862e59fcb180dac81b613bae88c3a8d077bdc2cde4062dcc87f4a6572120342",
+    "direct.xml": "3daeb4a2dd66a57f580ed6a501f5b2adc2a1309aaa63302506c740777d53213a",
+    "rebuilt.xml": "eab28f8b7e940b203e55a63f68820a60e4e53366299668833de80e44761b2bda",
+    "direct.trace.jsonl": "f3523f11b6df89c51cf801a9922f5b2db5a20bf97d390dfccc11a12e44765763",
+    "rebuilt.trace.jsonl": "f3523f11b6df89c51cf801a9922f5b2db5a20bf97d390dfccc11a12e44765763",
+    "report.md": "8c4461e6af2384a7c3bedb257907c00f2786ce9d98281a57d11cb36244ed44af",
+    "cleanup.json": "d93eb97e4e0e7e52dfd6ecd3eaa84045e047cf3590c4ede8baee93dd24cf0b67"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Post-only tại best đối ứng khi snapshot đến đúng giờ submit. Đổi một tick và giữ book, so bác và đứng sổ.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F16"
+}
