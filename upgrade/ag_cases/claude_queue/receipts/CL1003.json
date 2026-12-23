@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1003-03",
+  "profile": "Synthetic offline. test_an_expired_mark_decides_nothing, test_guard_no_bracket_beside_maintenance",
+  "receipt": ".maturin/claude-review-01/receipts/CL1003-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b6af6408f9619ef4dc074ef51df2ae2ec9aa222010908e3ef219d777ffc239b5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_an_expired_mark_decides_nothing": 4,
+    "test_guard_no_bracket_beside_maintenance": 2,
+    "test_record_which_clock_the_age_starts_from": 10,
+    "test_two_restores_across_the_expiry": 6
+  },
+  "trace_kinds": {
+    "new": 4,
+    "restore": 6,
+    "recorded": 10,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "7475e3fe3dd07dcb99764dbff6fd807a74edf8b265bc9b35a787c2e107ec192a",
+    "plan_copy.md": "4893232f24b461f76ed7d928fafc73e3631eaaa4ab5e5bfb5312d7992c01fc47",
+    "direct.xml": "482e040c0978feabe93d7355d92dfeeb054dcd3318dc518929c11b14d7f40aa6",
+    "rebuilt.xml": "f171889135403ff0c421593e6abcd96d4b59a12fa6319f80b1c9575f796595cf",
+    "direct.trace.jsonl": "c45c49ebb07be1753a3db149ae9d6378a0f4c17f8b1dabb0e1989415d6f3ee74",
+    "rebuilt.trace.jsonl": "c45c49ebb07be1753a3db149ae9d6378a0f4c17f8b1dabb0e1989415d6f3ee74",
+    "report.md": "51eecc22e32a1ec0a56aa231172457e4e4935ad850302720c968a1b60ff74f12",
+    "cleanup.json": "a40d135e4b18dea9609eef9cf902b8e6413cb22d7977788bbc3eaa50acb8ceb6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Bảo vệ qua restore hai lần. Kiểm cut khi mark hết hạn rồi có mark khác clock.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F17"
+}
