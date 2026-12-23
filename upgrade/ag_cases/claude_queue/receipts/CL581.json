@@ -1,0 +1,37 @@
+{
+  "attempt": "CL581-01",
+  "profile": "Synthetic offline. test_restore, test_same_clock_triple",
+  "receipt": ".maturin/claude-review-01/receipts/CL581-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "eecf8df631b09da4832109a21cad11115db5707640fbfdfc6949ea5d981dd31f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_restore": 12,
+    "test_same_clock_triple": 48
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 24,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "247f243af0ce5c7053e46d6c749ebb64613dc2963eb2a06a7c6620cbbff510aa",
+    "plan_copy.md": "3ddcc73d6b97de5f7a16fed1be6e612c1ec3c83d2cf9ed1496a818c3d2fbd078",
+    "direct.xml": "b34c8d2a2b31159c7abda84c768fa29623f5ff75e36cb085459a097b59dfbd42",
+    "rebuilt.xml": "b7ec54264b90f4eec668fa0a67d01c56da51e5309af0796101f7dd32fdc8d470",
+    "direct.trace.jsonl": "5a72d307a91f9c50c299927df801e0e261cba49b9a89b538cef8812a0508e4ec",
+    "rebuilt.trace.jsonl": "5a72d307a91f9c50c299927df801e0e261cba49b9a89b538cef8812a0508e4ec",
+    "report.md": "3ca7e47285917ff1730917dc2657139cef659030de6e8695f851b89951ef7e76",
+    "cleanup.json": "ebbf54034c2fd820f55f78d0ced050823b9d40b5db9e604d9226fc8a81240e06"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Ba lệnh cùng ns gồm FOK thiếu một lot, maker khác nhóm và post-only. Đối chiếu depth rollback và ai còn treo, tách venue khỏi mô hình nhóm.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F14"
+}
