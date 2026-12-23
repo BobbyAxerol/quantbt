@@ -1,0 +1,40 @@
+{
+  "attempt": "CL745-01",
+  "profile": "Synthetic offline. test_children_from_what_each_actor_knows, test_known_and_actual_lots_clock_by_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL745-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4d29d925f79086393010e5fc0bf189a02457aaac7a460dfe323ed423f6a2c096",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_children_from_what_each_actor_knows": 32,
+    "test_known_and_actual_lots_clock_by_clock": 4,
+    "test_pinned_today_not_approved_same_ns": 4,
+    "test_restore_before_the_last_report": 6
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 16,
+    "not-approved": 4,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "78a8ee10f4bd083026679f2c4109f68adaa25a5c4951fb015ea0d2a0fd7422c7",
+    "plan_copy.md": "4c7488a407eef4ca6c38c94445d063fd7e2e760e5c670573f78b4a3a5525b667",
+    "direct.xml": "e1c0abd01a5c75a455a0cf3f53cab04f48e3ae5b538fc60f7be3cf96bf953261",
+    "rebuilt.xml": "d81616e1ce96f3642b81c64b304036abca2a18ac2cc1b6130e2156b5462f491a",
+    "direct.trace.jsonl": "996739d12c4991d0325c3e2bf5b8f75b69e077fe8879b9c038c6a643962592fc",
+    "rebuilt.trace.jsonl": "996739d12c4991d0325c3e2bf5b8f75b69e077fe8879b9c038c6a643962592fc",
+    "report.md": "da76ae851b4f50c2054dc6f9e782b231749c9937f34ed1d88a562df863f0617e",
+    "cleanup.json": "aef0d6bd484757ed7eabbc7d656186ce43870f11ae756448c02c2ee55cb82c14"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Parent cancel có hiệu lực khi chưa thấy report lần khớp cuối. So phần lot sinh child ở engine và tại client.",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F17"
+}
