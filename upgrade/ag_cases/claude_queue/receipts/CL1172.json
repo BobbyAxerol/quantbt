@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1172-02",
+  "profile": "Synthetic offline. test_guard_the_route_takes_no_deposit, test_one_variable_the_mark",
+  "receipt": ".maturin/claude-review-01/receipts/CL1172-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "fa834ea5adc61788b92146aa24799d396a119f4f8b110d2972abf1374303605e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_guard_the_route_takes_no_deposit": 8,
+    "test_one_variable_the_mark": 8
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 4,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "6941591c8717c2f835c79f371b15498dc570598a788b4085a88ad04308297179",
+    "plan_copy.md": "5281b3925f218ae82b2c4d1290abc1e1831aadaa33aef33e61e69d1abb3794a7",
+    "direct.xml": "1bd6b541c1d3bbb4237e309cb9a1c64a1e23b8748b5af16eeb649f9c33e248f8",
+    "rebuilt.xml": "6f45b8244ad25ddb905478d013c35c525215d4744fe09c24b5615ba93c4cd029",
+    "direct.trace.jsonl": "80062c30159e3561617bb823c24bb6b5caa768404e7046937819c425ca5a4538",
+    "rebuilt.trace.jsonl": "80062c30159e3561617bb823c24bb6b5caa768404e7046937819c425ca5a4538",
+    "report.md": "f064156d7029aa58b1282da1bb26c1ff6621f21a958569203a78b0b6e974a3c7",
+    "cleanup.json": "3527cef66c753b957d872fd61dacb6bd34809d9240ba5cbbe8b29ca1c95716ea"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "CL746/910, hủy bảo vệ trước liquidation bị từ chối. Kiểm bác IOC vì thiếu cash rồi nạp đủ ngay trước stop xuyên.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F17"
+}
