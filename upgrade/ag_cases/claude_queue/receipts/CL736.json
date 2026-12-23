@@ -1,0 +1,36 @@
+{
+  "attempt": "CL736-01",
+  "profile": "Synthetic offline. test_empty_bar, test_nan_bar_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL736-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bca377f7aff6ecc27be513f86d5f9bd94744cb02a0b1eac71929e4ffd900d401",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_empty_bar": 80,
+    "test_nan_bar_is_refused": 4
+  },
+  "trace_kinds": {
+    "new": 80,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "de27223f9ce4828c5a7211f48c26ed6c0c95e989a580132f0e7b45ca843c2335",
+    "plan_copy.md": "cf69ea0744dcee8015f05dd9d39215d48d9eda6734ef0b11c81061ee742dd350",
+    "direct.xml": "193cec3db7ebc7f0f14a17f0ae928a783e48f3985e940df3fb92fcc1dfcd6396",
+    "rebuilt.xml": "ac62110e96dd82f284b174c05b1a3a0ebe5f192f2c589f11e4bfb08f9ef569f3",
+    "direct.trace.jsonl": "f398942a6b6d7e1ef1dec5a4dfccbbf257371566b62aa5fea5c8acd7ff043369",
+    "rebuilt.trace.jsonl": "f398942a6b6d7e1ef1dec5a4dfccbbf257371566b62aa5fea5c8acd7ff043369",
+    "report.md": "9783b69cb791ec57ac7de85e83ba0da41305ff407d168b71d72da62725a257c8",
+    "cleanup.json": "95d54a1d54a513345c58b01439d48f4eafaa3bab9917b41b5092ebe988196ed0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Thêm bar rỗng giữa signal và giá chạm. Phân biệt trading halt, missing thật và bar volume zero theo capability.",
+  "pass_count_by_junit_per_role": 84,
+  "parent": "F17"
+}
