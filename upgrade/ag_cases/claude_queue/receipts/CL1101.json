@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1101-01",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_freed_one_clock_after_the_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1101-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "014f8be4653664e68589933fd90ed31b8b126a6229a745fa21045433733e12f0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_each_clock": 20,
+    "test_recorded_freed_one_clock_after_the_refusal": 2,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 5,
+    "new": 15,
+    "restore": 8,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "3c63951ddf2f023acd05c75ebd9492eae49477dab37cfc42a1e14f24a9675891",
+    "plan_copy.md": "952216c10b41cd5e37430f0df0288f407ed22bf5d720c7ea38774bb6e1f1b175",
+    "direct.xml": "75b4cf386e452d682bae6e5edb665126f4c967b60f349bf4443bba10c340d2ea",
+    "rebuilt.xml": "7c46b98157a12bbd8dbcd9ba95851835c0e0e615c5b895e52145d49f41692fe1",
+    "direct.trace.jsonl": "ece899ca3a8c4952fcf9ad622dcf0a38a82114407586ed8d11c5f6c845f872d4",
+    "rebuilt.trace.jsonl": "ece899ca3a8c4952fcf9ad622dcf0a38a82114407586ed8d11c5f6c845f872d4",
+    "report.md": "a3f5a90183abafc28ffb8159cbce3cab161ccac4534b83b390f8b0bab178c039",
+    "cleanup.json": "16f6660230eb855a4792268e1ab23e0813f4634668a4d1716e706ad0e2a3011b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Iceberg và slice. Kiểm đoạn cuối đúng min lot nhưng thiếu phí.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F16"
+}
