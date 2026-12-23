@@ -1,0 +1,76 @@
+{
+  "attempt": "CL629-01",
+  "profile": "Synthetic offline. test_join_after_posting, test_one_run_before_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL629-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "90189d4c7dd3c86e59bc224dc238cb5adbaafdfb731153b94af35988289da97e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_join_after_posting": 48,
+    "test_one_run_before_posting": 12
+  },
+  "trace_kinds": {
+    "guard": 40,
+    "control": 20
+  },
+  "sha256": {
+    "test_copy.py": "fac0d0b4e19596427b342a7ea69b9bcfe7ebe209c6b7ffccb73f03196a85a40f",
+    "plan_copy.md": "89b9cfb5fde8f5b0a435738327af054d3837b1a7acd9d74b096e5530c4b50b46",
+    "direct.xml": "09560eb0ae8104964aa78bc702b9c68865d014bbcd3eebb568cbfd0efcd730ab",
+    "rebuilt.xml": "1aee10118cfd53e14b3682e2413798346112245b215cbe29089f7635bea0ed37",
+    "direct.trace.jsonl": "e363851bc7c4b1092360259acff80a8d230d1f71c1a90dc435c2450c29ac6c0a",
+    "rebuilt.trace.jsonl": "e363851bc7c4b1092360259acff80a8d230d1f71c1a90dc435c2450c29ac6c0a",
+    "report.md": "58251703cdd1ecee5da757b683ec075034634c32d398a578de90aa41ce086fbd",
+    "cleanup.json": "ee953d2bf8d1913204edc5fff7cf4587a065494ca06ad399b71122783ed0624f"
+  },
+  "failed_ids": [
+    "test_join_after_posting[event--1-101-v1-list]",
+    "test_join_after_posting[event--1-101-v1-nested]",
+    "test_join_after_posting[event--1-99-v1-list]",
+    "test_join_after_posting[event--1-99-v1-nested]",
+    "test_join_after_posting[event-1-101-v1-list]",
+    "test_join_after_posting[event-1-101-v1-nested]",
+    "test_join_after_posting[event-1-99-v1-list]",
+    "test_join_after_posting[event-1-99-v1-nested]"
+  ],
+  "reported_distinct_hashes": 60,
+  "assignment": "V1 nối ba đoạn, lặp source đoạn đầu trong đoạn cuối với operation mới.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_join_after_posting[event-1-101-v1-list]",
+    "request_hash": "88281d1e324ee4dfa3de0bb1df3327b2b211a20aefda45743c554f7169026193",
+    "observed": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 570
+      },
+      "prefix_unchanged": true,
+      "view": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 30,
+        "gross_cents": 600,
+        "net_cents": 570,
+        "win_rate": 1.0
+      }
+    },
+    "expected": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 570
+      },
+      "prefix_unchanged": true,
+      "view": "REFUSED"
+    }
+  }
+}
