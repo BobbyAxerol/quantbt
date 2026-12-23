@@ -1,0 +1,37 @@
+{
+  "attempt": "CL652-02",
+  "profile": "Synthetic offline. test_parent_cancel_around_the_child, test_restore_between_receipts",
+  "receipt": ".maturin/claude-review-01/receipts/CL652-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e7f70cc314e0d79e12e82cf3a9dd1c3bea8528c03e5b0f3b6c0d37a95461bd39",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_parent_cancel_around_the_child": 48,
+    "test_restore_between_receipts": 4
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 40,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b3898acd89f244c43974fac5e8af66adbd1442e8c4bdf7c6cd9996289f8f2ac3",
+    "plan_copy.md": "6e456e2ed9d2e0014d9cd384ca1f43fd37f87a2495494713c1c33852a1fa7d89",
+    "direct.xml": "5205f14385b21584059e008f5fba6fdf85333e6c4a12fae3708fa6ae2d5ce0f1",
+    "rebuilt.xml": "949ba4d5802df42cc5a8a458d4e1a613d5a9e67a3765f370e9d44d11a6ac974a",
+    "direct.trace.jsonl": "8ae5934ce6d15e119ef8130b59edcaf48fc6c51f8afe0984107ec34a4e44238f",
+    "rebuilt.trace.jsonl": "8ae5934ce6d15e119ef8130b59edcaf48fc6c51f8afe0984107ec34a4e44238f",
+    "report.md": "8e7b1e5325ae3d72af2d5f03fd576869112af93ad373690440c7308bd49c1629",
+    "cleanup.json": "27b8a7dfa63ac205668f76aeb14c16f6a047633726f55984145826d8b49e8eab"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Hủy parent khi child IOC đang chờ phản hồi. Cắt checkpoint ở cả hai thứ tự nhận.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F17"
+}
