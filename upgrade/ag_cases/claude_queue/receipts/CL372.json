@@ -1,0 +1,39 @@
+{
+  "attempt": "CL372-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL372-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "05576608137783d62aada5864ea42ded17a1b40d118c2763c4ae64dcb0644fc8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_candle_gap": 24,
+    "test_minute_gap": 20,
+    "test_restore_at_the_boundary": 8,
+    "test_routes_agree_on_the_overlap": 4
+  },
+  "trace_kinds": {
+    "new": 44,
+    "control": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "ae14e790b901eb36c3f09b8b10b92e3cc1274bfe5400b2b58ddc77f2a5f24239",
+    "plan_copy.md": "fb76e0026f830d6d20e0d51e72d73d6adb691b1ba08f5dfddfa5871a73f3f508",
+    "direct.xml": "9702c4248b6a5e89b8dc5c5829564b2804b35e11e7e4a7fb8539214294186a83",
+    "rebuilt.xml": "74f12b9c870b245e23890031d26da5dee38d80192f6bd987339879f2a93a35dd",
+    "direct.trace.jsonl": "c47d25a03640a4dc4694c14e63711c64135a9e922db7eddf06ad16260b2c1096",
+    "rebuilt.trace.jsonl": "c47d25a03640a4dc4694c14e63711c64135a9e922db7eddf06ad16260b2c1096",
+    "report.md": "30f8f38e90dc2b9329d4ef59db0ac1bf3ff63cb2a0b8123645a0a9eb31e0835b",
+    "cleanup.json": "c770a1e307dad22c4ec3695533d53ed94bd911e9a69b603bea4e78721fe92b3c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Gap qua limit tại Open sau amend cuối phút trước. So giá và clock giữa V4, V5 và BAR1M trên phần giao.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 56
+}
