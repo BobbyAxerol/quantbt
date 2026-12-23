@@ -97955,3 +97955,10 @@ theo pin. Chưa mở hosted CI.
 [Phân loại 1.010 ca và 12 khác biệt với kỳ vọng cũ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl654-recheck).
 Tại mốc này đã tiếp nhận 38/40 ID CL604–643 và CL654 của phiếu mới.
 Còn CL633 và CL638 đợi niêm. Chưa đóng nghiệm thu installed của ứng viên.
+
+#### CL604–643 · Checkpoint 3 · 40/40 biên nhận, INSTALLED_PENDING
+
+[Phân loại, giới hạn CL633/643 và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-intake40).
+Claude đã ACK và START CL644–683. Đã kiểm thêm hai ID CL654/655.
+Tách tái hiện trên pin, nghiệm thu source và nghiệm thu hai vai trò.
+Giữ CI, push và phát hành tạm dừng.

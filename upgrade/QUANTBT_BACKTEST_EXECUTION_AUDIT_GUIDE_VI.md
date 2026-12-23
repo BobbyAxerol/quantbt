@@ -13094,3 +13094,22 @@ Không đổi kỳ vọng trong bản niêm. Số này gồm 100 ca CL621 và lo
 ca repo trong cùng JUnit. Lần gọi sai danh sách file không có ca chạy,
 đã lưu log riêng. Dung lượng khả dụng của host giảm 29.786.112 byte
 trong cửa sổ đo. Giữ nguyên môi trường, chứng cứ và job đang xếp hàng.
+
+<a id="cl643-intake40"></a>
+#### CL604–643 · Đã nhận 40/40 ID, chưa đóng ứng viên
+
+[Biên nhận theo vai trò và tái kiểm](ag_cases/verification-cl643-intake40.json).
+Claude chạy synthetic trên core b0da76d4 và ELF 078bb6e2. Codex đã
+đối chiếu hash, JUnit và trace hai vai trò của 40 ID, gồm 27 FINDING,
+11 READY, 2 PARTIAL. Mỗi vai trò có 1.798 ca, 210 ca đỏ trên bản cũ.
+Một lỗi có thể xuất hiện ở nhiều ID. Tách 64 ca bổ sung CL639–01.
+Loại CL621–03 quá hạn mức, CL639–02 nhầm tệp và CL638–03 thiếu cột.
+Bản tổng kết ở `.maturin/claude-review-01/FINAL_CL604_CL643_VI.md`.
+
+Source 32a98bc với ELF F14 đạt 134/138 trong lượt riêng CL633, CL638 và
+CL655. Bốn đối chứng CL633 chưa đọc được đoạn restore có CarryBundle
+rỗng. Q121/RI cần kiểm hợp đồng readback có funding, giữ chặn trùng
+và kiểm đối chứng sạch trước khi mở rộng quyền. CL643 chỉ kiểm phát lại
+trong một tiến trình. Không chứng nhận reconnect thực. CL654 và CL655
+thuộc phiếu sau, đã tiếp nhận riêng. Giữ hàng đợi Primus main và nợ
+hai bản installed. Không xóa scratch đang dùng. Host giảm 37.371.904 byte.
