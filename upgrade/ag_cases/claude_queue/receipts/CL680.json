@@ -1,0 +1,36 @@
+{
+  "attempt": "CL680-01",
+  "profile": "Synthetic offline. test_cancelling_rounds, test_same_source_on_both_closes_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL680-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9e5d324cc955f8b2f6bb2554c9a8102c3ae89e1eb643d133734ef880723250ed",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_cancelling_rounds": 48,
+    "test_same_source_on_both_closes_refused": 4
+  },
+  "trace_kinds": {
+    "new": 48,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "03ea8c52f78e3211fb48aeecea7c2e0bb25c8d3b3fb72942d729e874f4c69afd",
+    "plan_copy.md": "2c34a71ef37e44066927a30ce837a0307d3effe4c6f78884863593e2a3967713",
+    "direct.xml": "5812727b72dfd97af97b0da3b5c0bcfb80131698e12f8bda6901fe0efb4e727a",
+    "rebuilt.xml": "4519524d27fd78746a8039eb7f9c739fabe51704cee9f9503df12cdd09e8035d",
+    "direct.trace.jsonl": "f9305aed5af5884b9f68308189f7d8a2ad991d9580de9b0832aaff25ee57ce68",
+    "rebuilt.trace.jsonl": "f9305aed5af5884b9f68308189f7d8a2ad991d9580de9b0832aaff25ee57ce68",
+    "report.md": "2f42617757a614dfc8401ee9d4e3c6a2525bd8401221a6899fb9b8ce22a29418",
+    "cleanup.json": "b8eb7b9cdee02d78ffb57f49fc86ea2316b830385ea4bedab0f0e8e827b5297e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Hai nguồn hợp lệ cùng dấu giờ, PnL hai chiều triệt tiêu. Chấm số vòng thắng theo vòng đóng thật.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F13"
+}
