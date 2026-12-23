@@ -13113,3 +13113,22 @@ và kiểm đối chứng sạch trước khi mở rộng quyền. CL643 chỉ k
 trong một tiến trình. Không chứng nhận reconnect thực. CL654 và CL655
 thuộc phiếu sau, đã tiếp nhận riêng. Giữ hàng đợi Primus main và nợ
 hai bản installed. Không xóa scratch đang dùng. Host giảm 37.371.904 byte.
+
+<a id="cl684-cl723"></a>
+### CL684–723 · Thứ tự khớp, số vốn khả dụng và độ phủ lịch sử
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL684_CL723_VI.md) nối
+[CL644–683](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl644-cl683).
+Claude nhận tiếp theo bốn nhóm, giới hạn chung bốn nhóm soạn, một probe
+và một quick đủ điều kiện. Giữ pin hai vai trò và ngân sách 1 GiB của
+Claude. Codex kiểm từng hash, trace, JUnit và đối chứng độc lập. Ưu tiên
+CL679 với đoạn giữa trung tính, tách kết quả trên tập con với claim toàn kỳ.
+Exit cần biên nhận từng ID, phân loại nợ theo owner và route, cleanup
+và FINAL. PARTIAL không tính đạt. Chưa có quyền mở CI hoặc phát hành.
+
+Bobby cho phép dùng slot khác cho lượt dựng ELF đang đợi. Codex dùng
+Primus check 2 CPU, 6 GiB, giữ nguyên job và hàng đợi main. Khóa chung
+chỉ cho phép một lượt dựng với source đã ghim. Giữ trần tăng 12 GiB,
+dự phòng 5 GiB và 100.000 inode. Giữ lại log, wheel, sdist, ELF và receipt.
+Không dùng quick hoặc probe để build. Hai vai trò installed phải cùng
+ELF, khớp package source và đối chiếu từng ca, kể cả các ô ghim lỗi cũ.
