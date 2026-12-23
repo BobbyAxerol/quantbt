@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1226-02",
+  "profile": "Synthetic offline. test_flip_between, test_flip_in_one_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL1226-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "11419b5cce7063b0fb8dffa6bc016d2836067616f23905a353754696cd786579",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 39,
+  "test_groups": {
+    "test_flip_between": 8,
+    "test_flip_in_one_order": 2,
+    "test_flip_without_the_margin_never_opens": 1,
+    "test_reduction_that_does_not_fill_the_hole": 3,
+    "test_restore": 9,
+    "test_separate_legs": 14,
+    "test_state": 3
+  },
+  "trace_kinds": {
+    "legs": 14,
+    "flip": 2,
+    "flip-floor": 1,
+    "not-approved": 11,
+    "mid": 3,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "df4fe0b0899e152fea9b8d69695d76035550747e2d0ef93a978558a15ac049b7",
+    "plan_copy.md": "19fab63c3662cacc343b89a5fa029ebb86df7afe1ee90df410adfe4698954fea",
+    "direct.xml": "1471102c7b28342485f44ba425b524f4c2df7bb12a9567d9bb4083896c9aa564",
+    "rebuilt.xml": "c1758f5651c08da8f888107cb1ace8e49ed1d41685fb600133b2ceaea012e48a",
+    "direct.trace.jsonl": "e8e3e09c967f210d9b1059ebf62913160f49260165dcc98ffb726fc49cbaa868",
+    "rebuilt.trace.jsonl": "e8e3e09c967f210d9b1059ebf62913160f49260165dcc98ffb726fc49cbaa868",
+    "report.md": "68e742965b57977115c747c7fbb79aaa4ae5d1a3d79f501d8c50e057b5ac90cf",
+    "cleanup.json": "94fd68635e8ff02b53f474df3d5df76a1bfcc4f5249dec1327912837f6a1de67"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 39,
+  "assignment": "CL794/904, NAV quanh zero. Kiểm một lot reduce-only và một lot lật chiều khi cash âm, tách hai chân.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F18"
+}
