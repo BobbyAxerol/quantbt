@@ -1,0 +1,34 @@
+{
+  "attempt": "CL331-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL331-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5b6f3b61bf32f9ff10e4627586664790fd3d693fca1548eec063d50df9de4b9f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_pinned_today_receipt_time_does_not_move_the_floor": 96
+  },
+  "trace_kinds": {
+    "receipt": 96
+  },
+  "sha256": {
+    "test_copy.py": "4ac4f0302ff45767104b521109c00837a47c9a5f40c5c43382bae753fa8411b3",
+    "plan_copy.md": "6fd122ceb9cfd95c201a27e6fad73fb336f6f89f69f52343d11dfa89bc617d91",
+    "direct.xml": "e6a3fde6a961b3cc8257517ea44332529561d09a7e3dc222c178bf4523d45cdc",
+    "rebuilt.xml": "ce980ba89c821926fc5dc5e3543b5ab8ff5dcf2a36a2a91c56b8e1833cd5f7f3",
+    "direct.trace.jsonl": "bc8961e8aa80b510b922bdee91e731841fbf9f0d1231ce796bb4167a8f5de075",
+    "rebuilt.trace.jsonl": "bc8961e8aa80b510b922bdee91e731841fbf9f0d1231ce796bb4167a8f5de075",
+    "report.md": "f9ae5dfbec7cb1119170fcd76abb64bb39f5ee4c6dbdd172af7a7be31234c930",
+    "cleanup.json": "30b727068576ec480353b4cad1313573c6cd80abb94d935a15e3d8e9cfeacacb"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Giữ fixing và payment, dời receipt funding qua admission. So quyết định sàn với thông tin client.",
+  "pinned_behavior_cases": 96,
+  "pass_count_by_junit_per_role": 96
+}
