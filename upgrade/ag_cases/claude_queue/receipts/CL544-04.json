@@ -1,0 +1,132 @@
+{
+  "attempt": "CL544-04",
+  "profile": "Synthetic offline. test_gtc_that_fills_completely_right_after_not_approved, test_immediate_order_never_refuses_the_post_only",
+  "receipt": ".maturin/claude-review-01/receipts/CL544-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "51fca36663f0879c3a1d8584206981a3d37b08860389d1217bd498d46fa9a8ed",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 66,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_gtc_that_fills_completely_right_after_not_approved": 2,
+    "test_immediate_order_never_refuses_the_post_only": 52,
+    "test_restore_around_arrival": 12
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 36,
+    "not-approved": 2,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "0a7a9b144aabb2079623af8c68f26d87bfef63cc767fde0194af5a4335ccf39f",
+    "plan_copy.md": "a44f41a29b2f262cd6f91271e42f937d9748899faa6c4dfbeab8e55c803f02dc",
+    "direct.xml": "75050abea8ff65cdca4837cd640866ecfd2b579037280232280d1bc9faa0c394",
+    "rebuilt.xml": "57dd2068a541ec596d2ad8ad53eb92f175f802dc7f554d14a36362786cb1a54e",
+    "direct.trace.jsonl": "3539bb22615c768a859ab5034fa23b3ba2177d7aae64565a20ffad10062ee63d",
+    "rebuilt.trace.jsonl": "3539bb22615c768a859ab5034fa23b3ba2177d7aae64565a20ffad10062ee63d",
+    "report.md": "fe845e693ff76d386bff5d42e14706e59250290c1dd1a33c43e5829af1920856",
+    "cleanup.json": "b6285ed8be37b21058f06429a63680750bb9ebbda1b37625de2300ef6a472edd"
+  },
+  "failed_ids": [
+    "test_immediate_order_never_refuses_the_post_only[gtc-one-ns-earlier-arrival--1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-one-ns-earlier-arrival-1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-one-ns-earlier-end--1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-one-ns-earlier-end-1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-same-clock-arrival--1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-same-clock-arrival-1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-same-clock-end--1]",
+    "test_immediate_order_never_refuses_the_post_only[gtc-same-clock-end-1]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Đổi client ID giữ sequence sàn, rồi đổi sequence giữ ID. Kiểm hold post-only khi có hai maker khác nhóm.",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_immediate_order_never_refuses_the_post_only[gtc-same-clock-arrival-1]",
+    "request_hash": "f9753922f187d2f4698c6fc71a0b079a0b1ec66fb55316026b5b99a6cca615dc",
+    "observed": {
+      "M": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "fills": [],
+        "money": [
+          [
+            20000,
+            0
+          ],
+          [
+            45,
+            5
+          ]
+        ]
+      },
+      "P": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "fills": [],
+        "money": [
+          [
+            19495,
+            505
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason": []
+      }
+    },
+    "expected": {
+      "M": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "fills": [],
+        "money": [
+          [
+            20000,
+            0
+          ],
+          [
+            45,
+            5
+          ]
+        ]
+      },
+      "P": {
+        "filled_working_state": [
+          0,
+          0,
+          "Terminal"
+        ],
+        "fills": [],
+        "money": [
+          [
+            20000,
+            0
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      }
+    }
+  }
+}
