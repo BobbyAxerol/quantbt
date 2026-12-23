@@ -1,0 +1,40 @@
+{
+  "attempt": "CL330-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL330-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5038eaa69da1a0bf287be2989237725fb76f0be283314b98edbe815684d0b15a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_control_without_funding": 4,
+    "test_pinned_today_not_approved_funding_credit_around_the_rebate_fill": 96
+  },
+  "trace_kinds": {
+    "new": 96,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "9419b34fa5d139d44f094e860113fcac868e5151573053a520f84f59d356c87e",
+    "plan_copy.md": "c8839534fafb5d5f352e6595776e913f92449f1794050c87785ce72ca7a5c4b1",
+    "direct.xml": "08a88dc6f4069f513ed759ee130368aad774e751eb3dc794f6a336c2bf63c041",
+    "rebuilt.xml": "5cb69e46fd89eaee25451e8186ee3a6b90b837b4df82751bacb7f0273095e187",
+    "direct.trace.jsonl": "fa316d6050036b0d62266f8288881c67e71caa698c12b3d40830cd02831cd126",
+    "rebuilt.trace.jsonl": "fa316d6050036b0d62266f8288881c67e71caa698c12b3d40830cd02831cd126",
+    "report.md": "9137ba1ef6434546ef1de54ae029b4a362af143dbe90041be33877d9bbdaf734",
+    "cleanup.json": "2a90765fb2ebe7af99e7c96c788146dbef0f24e11f2a75653a4a4b6696754f6a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 100,
+  "assignment": "Đổi funding debit sang credit có cùng trị tuyệt đối. Dời qua lúc nhận lệnh mới và maker fill.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_funding_credit_around_the_rebate_fill[1-18-18-398.5]",
+    "request_hash": "3b9fd0f842d0ea6fab6c850856026d738f88c001a54915a115ec0aefa05686cf"
+  },
+  "pinned_behavior_cases": 96,
+  "pass_count_by_junit_per_role": 100
+}
