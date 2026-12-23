@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1065-01",
+  "profile": "Synthetic offline. test_control_order_with_the_rate_in_time, test_empty_wallet_does_not_stop_the_check",
+  "receipt": ".maturin/claude-review-01/receipts/CL1065-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "deda66459e18be0641996240f3de1104659daf7029899a6388bab8ab871cb613",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_control_order_with_the_rate_in_time": 5,
+    "test_empty_wallet_does_not_stop_the_check": 8,
+    "test_limit_of_a_new_order_with_an_empty_wallet": 4,
+    "test_new_order_while_the_rate_is_expired": 5,
+    "test_restore": 6,
+    "test_wallet_that_changes_after_the_rate_expired": 2,
+    "test_wallet_with_anything_in_it_waits_for_the_rate": 12
+  },
+  "trace_kinds": {
+    "empty": 8,
+    "not-empty": 12,
+    "order": 9,
+    "control": 5,
+    "restore": 6,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "f8e7749b190e3ca5f374161b24dbb305470f83d3c9b2d4332eceb2b570de8ce7",
+    "plan_copy.md": "6e9fdc49371094cc84813e9010537680b42e963f8135dc173486b4193be9d690",
+    "direct.xml": "1cc8f803690402ac5fa387154e1b539a2e37a86f447fa2973f47829e11629c44",
+    "rebuilt.xml": "5b043de13a12d350993821045523c3a4e095a2d984dde288b9a220c02af8bfe2",
+    "direct.trace.jsonl": "7730b4ee01b904c019a639e4dd3e76af2d6ee1888615be9783544a4863c43105",
+    "rebuilt.trace.jsonl": "7730b4ee01b904c019a639e4dd3e76af2d6ee1888615be9783544a4863c43105",
+    "report.md": "b410f914d5e075aaec0122a498785a64b1f0fb1ae1fdc02183ebc5aa7e8fdc68",
+    "cleanup.json": "b27b81b820f7950034361ebc069ac75384d94c155cf610b1876011712a3e269e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Mark và FX hết hạn khác nhau. Kiểm FX của ví số dư zero stale.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F18"
+}
