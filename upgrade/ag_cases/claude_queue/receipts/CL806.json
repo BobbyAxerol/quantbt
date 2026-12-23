@@ -1,0 +1,39 @@
+{
+  "attempt": "CL806-02",
+  "profile": "Synthetic offline. test_control_native_reply_order, test_one_unit_less_refuses_the_big_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL806-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "443562d41f2cf8abf74dc98cf18325a08f00984f4579ead433d8e699e431147e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_control_native_reply_order": 4,
+    "test_one_unit_less_refuses_the_big_order": 2,
+    "test_release_once_with_reversed_replies": 16,
+    "test_restore_around_the_first_cancel": 4
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 10,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b8f44b5084f93eb4291c365ec8fba49d59155ce2817b9f26375bad5c921855c7",
+    "plan_copy.md": "01ecf64f8d2560cd608b92d2c91c60a1409866284df7a6d5360c02c039249b1e",
+    "direct.xml": "782df2dc7ed9a194a4716dee7e785f09c51048782c1f2d7b5e359f6a50b90107",
+    "rebuilt.xml": "d36ae6e745ae0729d37784e06c45775c8ed3ca70274cc7127fb7efdf45ee1ed1",
+    "direct.trace.jsonl": "d812da5d9813a8ca9734f3d477d5b89cf85d7bb28fb22a7a002e037faa924aba",
+    "rebuilt.trace.jsonl": "d812da5d9813a8ca9734f3d477d5b89cf85d7bb28fb22a7a002e037faa924aba",
+    "report.md": "28625e931960a9ddfbd9ba368356f5a5423cdb58d2a677673278dfe7493cbb95",
+    "cleanup.json": "cf65bb31a317ab0a07b670324e62c33222d77336117693d71b65086c79448a64"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Hai cancel trùng intent, ACK bị đảo thứ tự. Release đúng một lần dù không còn working order.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F16"
+}
