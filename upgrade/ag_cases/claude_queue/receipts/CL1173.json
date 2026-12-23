@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1173-01",
+  "profile": "Synthetic offline. test_refused_ioc_then_a_gap_through_the_stop",
+  "receipt": ".maturin/claude-review-01/receipts/CL1173-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2e9fe8a9f197f08a9341f35188306b7fdcb3d6782baa1ac86e009f709e005617",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_refused_ioc_then_a_gap_through_the_stop": 8
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "10ed10e74e5edb4bbdc245c0c100dd70a863d12332e12e14bd2ebbb53f7f049d",
+    "plan_copy.md": "e8d6d66ff4d8fe44be26e815db5a2efd9fad5c586044f435c6017dd94e7e010a",
+    "direct.xml": "7a4618ec3362b1f77341d852b7a78c4c06c1dca48276afbdc56cba29a88c2bcc",
+    "rebuilt.xml": "1fab9fc6ba4436c952d87604ff1ef18e47ddf4e00d2f28bdd0dbb0fa085640c1",
+    "direct.trace.jsonl": "5ba3c091b9cd15fe050c4a7a1e4e9fc56ff544da0d075e062ad416269356b762",
+    "rebuilt.trace.jsonl": "5ba3c091b9cd15fe050c4a7a1e4e9fc56ff544da0d075e062ad416269356b762",
+    "report.md": "6e490a1e7a3e5ecb233ef00a09e49acfff53edebea91f77985cb9f8c5b0edb8a",
+    "cleanup.json": "c0665abe2dc178830253d338ead18741fe7d2864ab8b314e4906a1d280f6805c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL746/910, hủy bảo vệ trước liquidation bị từ chối. Kiểm bác IOC do giá ngoài band rồi phút sau mở gap qua stop.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F17"
+}
