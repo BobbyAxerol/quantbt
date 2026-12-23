@@ -1,0 +1,71 @@
+{
+  "attempt": "CL1415-01",
+  "profile": "Synthetic offline. test_ids_after_a_correction",
+  "receipt": ".maturin/claude-review-01/receipts/CL1415-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e926e5c9db9c0e4ba8eb320fd0b8ffeb4aa413498b186143d91749b490564639",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_ids_after_a_correction": 20
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 9,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "0168568ec70ae2b740e4558f1ad2165f9a471d7e0a53427b03365fbc05a8c9d6",
+    "plan_copy.md": "4354715d86bf76d495a209e3b831ddfc5f6298bd95693c44c823f05d6b5376d0",
+    "direct.xml": "07a5feda653bb8f0dea059317fc13a164eef9c62210ab0ed053591014b9a6108",
+    "rebuilt.xml": "651e9493353b97d5c372039c3c828c6df687cd422ed0196b07a9452bf7364b18",
+    "direct.trace.jsonl": "1be7802519c98772abd5c6cf3943aca1127bebea2b8aaf40b438e5ed903c2d10",
+    "rebuilt.trace.jsonl": "1be7802519c98772abd5c6cf3943aca1127bebea2b8aaf40b438e5ed903c2d10",
+    "report.md": "278171815cae629f1fbd9bb6bdb52837195bda6d06f0ebb8c802206e59c0eb88",
+    "cleanup.json": "7f48670dfcdf2f770cb9a3eb001a9712fed00aa3a9a371e347ec59e0791035ee"
+  },
+  "failed_ids": [
+    "test_ids_after_a_correction[operation of the corrected fill-cut 10]",
+    "test_ids_after_a_correction[operation of the corrected fill-cut 8]",
+    "test_ids_after_a_correction[operation of the corrected fill-cuts 8 15]",
+    "test_ids_after_a_correction[operation of the corrected fill-restored after 8]",
+    "test_ids_after_a_correction[operation of the correction-cut 10]",
+    "test_ids_after_a_correction[operation of the correction-cuts 8 15]",
+    "test_ids_after_a_correction[source of the corrected fill-cut 10]",
+    "test_ids_after_a_correction[source of the corrected fill-cuts 8 15]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Ranh giữa correction hợp lệ và fill mới. Kiểm correction hợp lệ rồi tái dùng ID gốc cho một fill khác.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_ids_after_a_correction[source of the corrected fill-cut 10]",
+    "request_hash": "9559d190f93387f1d115effffc61bae06b2c89c3a4fe9c79e595ce88fdc48b97",
+    "observed": {
+      "cash": {
+        "0": 114,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1032,
+          0,
+          20
+        ]
+      ],
+      "lots": {
+        "0/0": 1,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}
