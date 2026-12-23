@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1334-01",
+  "profile": "Synthetic offline. test_a_command_of_the_past_changes_nothing, test_control_the_next_revision_is_taken",
+  "receipt": ".maturin/claude-review-01/receipts/CL1334-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "64e67c164969c86aa3466c1dcb4e314c363ff44624b5e8b743eeb7b96ad74bd8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_a_command_of_the_past_changes_nothing": 6,
+    "test_control_the_next_revision_is_taken": 4,
+    "test_not_approved_the_next_revision_sent_by_b": 2,
+    "test_the_late_command_meets_a_restored_order": 4
+  },
+  "trace_kinds": {
+    "new": 6,
+    "restore": 4,
+    "control": 4,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "06a6b11d356e468e5cbf700e94b902b13334b36a2dad04768791b628a83dc404",
+    "plan_copy.md": "8cdeefdc6ea6d95d86365e757db77c7d43e0d3e24601f5b348604efd0e7b7682",
+    "direct.xml": "1a517341b8bd0b7ab16c551f17857402be6cf2e7bca7dedf38012e8e29b42856",
+    "rebuilt.xml": "87f9f8edfb08e61b9a027b74bd5aa9cc2cc1b9da6bdbe1d08a7f32f4755a55dd",
+    "direct.trace.jsonl": "7e9a0dfdf16459bb3f7724f9f20f4a695a0a6379f464df5acf0d8314ed09188f",
+    "rebuilt.trace.jsonl": "7e9a0dfdf16459bb3f7724f9f20f4a695a0a6379f464df5acf0d8314ed09188f",
+    "report.md": "3283c7212c30fbc8d9008c557eff70e366c7e89f9a6e26a36f4dba351bff562e",
+    "cleanup.json": "2ea9119d4fc78d01dc40b202544502b74716c29f56dc64c72a473dfcf774e2c5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Quyền callback bị trễ. Kiểm callback cũ muốn sửa revision đã hết hiệu lực trên owner mới.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}
