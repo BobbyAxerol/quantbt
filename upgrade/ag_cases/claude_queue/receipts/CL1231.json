@@ -1,0 +1,46 @@
+{
+  "attempt": "CL1231-01",
+  "profile": "Synthetic offline. test_check_on_the_clock_of_the_repair, test_late_rate_with_an_old_source_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL1231-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e8d43d3af9ce1fff0d76ebbe4a48159d8fb0ec78ca65742007813b967f01bb68",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 71,
+  "trace_rows_per_role": 71,
+  "distinct_trace_request_hashes": 71,
+  "test_groups": {
+    "test_check_on_the_clock_of_the_repair": 1,
+    "test_late_rate_with_an_old_source_clock": 4,
+    "test_no_last_known_price": 12,
+    "test_opening_order_after_the_last_repair": 12,
+    "test_release_needs_both": 24,
+    "test_restore": 12,
+    "test_short_overlap": 6
+  },
+  "trace_kinds": {
+    "release": 24,
+    "order": 12,
+    "last-known": 12,
+    "overlap": 6,
+    "source-age": 4,
+    "not-approved": 1,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "9b6c2dc329cd6beed447f243386c6c26943eed2cc5740e9ae73b4376fda02dde",
+    "plan_copy.md": "bf105e2bfd2dca6c59e0a7fd3e7bdb6fd4d3b893f40bb61f4b31f51d5e0c03ff",
+    "direct.xml": "7a358030830e5f5fdd2ddbafa9799b69736f0ef397cca05e102e1a230c460cbd",
+    "rebuilt.xml": "05ee8cf28482b7d7e21f940d1974c70e04ce02947c2ccec3751f06c3d50dcd17",
+    "direct.trace.jsonl": "0b37f5487ce25dab6c2825c91b2a94bc3dee53164b1b3064c01550a1e9f84694",
+    "rebuilt.trace.jsonl": "0b37f5487ce25dab6c2825c91b2a94bc3dee53164b1b3064c01550a1e9f84694",
+    "report.md": "a2ea4c103129225022154a71419af5b938444f8a237d51e46a8c6f6829a86480",
+    "cleanup.json": "e6cd0d2c0bc710f1c9198002552e9cfd6d3a646f9fa282f43cbb491a9e324a26"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 71,
+  "assignment": "CL1064, FX cũ khi cần giảm rủi ro. Kiểm mark mới đến trước khi FX được sửa, kiểm release khi đủ hai nguồn.",
+  "pass_count_by_junit_per_role": 71,
+  "parent": "F18"
+}
