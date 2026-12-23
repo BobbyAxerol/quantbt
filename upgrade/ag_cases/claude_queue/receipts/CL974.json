@@ -1,0 +1,36 @@
+{
+  "attempt": "CL974-01",
+  "profile": "Synthetic offline. test_future_calendar, test_prefix_alone",
+  "receipt": ".maturin/claude-review-01/receipts/CL974-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2405c0a0277edb91402a0b6a13d249c09c55184ae87c7ed1f999f981ead4271c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_future_calendar": 48,
+    "test_prefix_alone": 8
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 32
+  },
+  "sha256": {
+    "test_copy.py": "70281449f532d37f74bb14b5ef7fb4c7e44936503a30ba52bbb1b3d7151aaf22",
+    "plan_copy.md": "ff50796cdc3a8cbda3705790471182ed596d2b41767a181e46bd389dc68d542d",
+    "direct.xml": "23457b4bb8ad8837930271137b21b2181fc2727503726dae52c9ad346d0402c3",
+    "rebuilt.xml": "491161f611d9403c79c9feb7ad243b79184ca660f4b92726e54e463507206b68",
+    "direct.trace.jsonl": "7ae9c393197fc16f4077faa554c5242261de66c18e8ef9bfcc8df8d532174af3",
+    "rebuilt.trace.jsonl": "7ae9c393197fc16f4077faa554c5242261de66c18e8ef9bfcc8df8d532174af3",
+    "report.md": "73e7701cd7d2880f57cd138de70e97962ad2b75e9f03da658edf5e147fb2316e",
+    "cleanup.json": "ba1fd6dbf4e3b762e33f54472a5488335d76de33814a67c944f60dbdf9cca913"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Lệnh chờ thiếu giá khi phiên nghỉ xen giữa. Kiểm đổi lịch nghỉ sau quyết định nhưng giữ prefix.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F17"
+}
