@@ -1,0 +1,75 @@
+{
+  "attempt": "CL354-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL354-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c04b39fc448a01452ec7b25714b5b07a2f44d2aa4e624f3df5629d6bd2ddd9dd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_net_win_count_is_not_attribution": 96
+  },
+  "trace_kinds": {
+    "new": 32,
+    "guard": 64
+  },
+  "sha256": {
+    "test_copy.py": "45da0b1b5c7d97dcf2ba6224fdf6828d1f2eedcf4f698250ec602c16418db5ec",
+    "plan_copy.md": "8e5e5170e53f2b5f098b3014f443dee4ed47edafacd1800d0d39158772422f61",
+    "direct.xml": "b7996d6f2743d5b65de75bf7145574c50aef3c049974afb12392214f8841b9e4",
+    "rebuilt.xml": "8d24682503e0897dfc754e695e29408209dca702b3b0cf7f8c7c96aaeee5b9a0",
+    "direct.trace.jsonl": "18d24b78c2934247b656ad40dcc4d9652a26c0bb3ef9e3c7f26a07a025537626",
+    "rebuilt.trace.jsonl": "18d24b78c2934247b656ad40dcc4d9652a26c0bb3ef9e3c7f26a07a025537626",
+    "report.md": "32f2b76a3099192eebb19ca1edb3150e7b2e3b01a4a6210d3162d3d4d7fb8923",
+    "cleanup.json": "9089330b761dad8ae172018f51fcb032faa001691e568a7195fb42dbac01fe44"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Hai alpha cùng đóng một phía với phí khác nhau, số thắng NET khác attribution. Kiểm trường hợp thiếu owner.",
+  "sample_trace": {
+    "test_id": "test_net_win_count_is_not_attribution[0.001-long-101-full-python]",
+    "request_hash": "d0a484b307cd146952a1c10920013be794998bf2b5eb69255f4be9c24bcdced6",
+    "expected": {
+      "counts": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "equity": 9982.377,
+      "fee": 0.623,
+      "grouping": "none",
+      "labels": [
+        "a",
+        "b",
+        "a",
+        "b"
+      ],
+      "net": -17.623
+    },
+    "observed": {
+      "counts": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "equity": 9982.377,
+      "fee": 0.623,
+      "grouping": "none",
+      "labels": [
+        "a",
+        "b",
+        "a",
+        "b"
+      ],
+      "net": -17.623
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 96
+}
