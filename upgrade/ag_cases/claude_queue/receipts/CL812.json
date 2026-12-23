@@ -1,0 +1,39 @@
+{
+  "attempt": "CL812-01",
+  "profile": "Synthetic offline. test_a_conflict_never_adds_depth, test_remaining_depth",
+  "receipt": ".maturin/claude-review-01/receipts/CL812-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fff161750d5cbad946a576fea1e26ed2a34775e4c151cb489fd704d4a1b9d541",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_a_conflict_never_adds_depth": 8,
+    "test_remaining_depth": 22,
+    "test_restore_before_the_late_quote": 6
+  },
+  "trace_kinds": {
+    "control": 10,
+    "new": 12,
+    "conflict": 8,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "127b428d9a7ba741805169989cfd45a08036fbb5d00cbad3d5d1f60d3f017d94",
+    "plan_copy.md": "64017a946b318bf363f22c315d2de1ebfb9b4d6d58b421e5a5be008fe0f4a0ec",
+    "direct.xml": "7edbe04fbb376074c5ea00dfbfbfb932c9a03333777520427417a67c49bae3fa",
+    "rebuilt.xml": "527a6e301d16beb110d5160485409080c51509c22809a3a3a4e2ccb15177315e",
+    "direct.trace.jsonl": "a72c53e7c21b89d2e1debc3cd0820e0f83c9637227b1198f61cbb43d19c97f76",
+    "rebuilt.trace.jsonl": "a72c53e7c21b89d2e1debc3cd0820e0f83c9637227b1198f61cbb43d19c97f76",
+    "report.md": "b804b873ddc361707065ac230091b51ea7f4537ed831bed3da13b1624e35924d",
+    "cleanup.json": "b0a8a75aa8008bcbe2adfe3256a11d4ff14dea23106fe6dd0c5f65404c1cf1be"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Quote mới cùng giá nhưng sequence thấp hơn sau reconnect. Kiểm bỏ stale theo hợp đồng trước khi đo remaining depth.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F16"
+}
