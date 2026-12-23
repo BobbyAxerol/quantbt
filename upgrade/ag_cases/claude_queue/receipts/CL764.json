@@ -1,0 +1,36 @@
+{
+  "attempt": "CL764-01",
+  "profile": "Synthetic offline. test_declaration_order_and_the_two_prices, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL764-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5170c2be716d8c02153a4815edded3c4a50cd09db97f26058eaa07a58f7b1f57",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_declaration_order_and_the_two_prices": 24,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "79d71ad1cb7894987279fb1e8e0bd860888aa4ff18c819e2c7f9a24ff0f0e2b4",
+    "plan_copy.md": "34b0bdf1db6a55bd3afd287a8c288b8a23f1e566b9aa4af66b7bed28d8761549",
+    "direct.xml": "04dba08cf23d4b9aa07dd7a6a75881679c47b3c3e37b1329dccbb0abbf1d51ef",
+    "rebuilt.xml": "b2e22fb64e9e88670e086d66a91cb005ecb49c6fa7e2ddd84f79de8bf8fdfba8",
+    "direct.trace.jsonl": "e6890c59615192572b544c440b8fc47aa71daa1bdb7980c3320fccaddd1ecae0",
+    "rebuilt.trace.jsonl": "e6890c59615192572b544c440b8fc47aa71daa1bdb7980c3320fccaddd1ecae0",
+    "report.md": "25645a2a52bbae48a286ff153b16403d779128a2812475296161e59cada01d99",
+    "cleanup.json": "81edf0b58adf5a8d42dcf0f9b9093ded89ba4b5e3420a56630641bf1c1058770"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Hoán vị khai báo alpha khi cùng reference và giá limit khác nhau. Tách lựa chọn giá nội bộ với giá lệnh ngoài.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}
