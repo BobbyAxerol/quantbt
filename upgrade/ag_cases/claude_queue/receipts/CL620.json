@@ -1,0 +1,78 @@
+{
+  "attempt": "CL620-01",
+  "profile": "Synthetic offline. test_bills_per_instrument_owner_at_the_fixing, test_future_replacement_leaves_the_prefix_and_money_follows_the_latest_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL620-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a2a115055683b85b77e53f336cfdb5c4c6bce0de40ed1ef20681ed61a0fa3196",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_bills_per_instrument_owner_at_the_fixing": 48,
+    "test_future_replacement_leaves_the_prefix_and_money_follows_the_latest_rate": 24
+  },
+  "trace_kinds": {
+    "control": 24,
+    "contract": 48
+  },
+  "sha256": {
+    "test_copy.py": "dad55422c4401596c51c3fc365f7560fc58645a6bceeb1abb8029c135f6316ad",
+    "plan_copy.md": "9ce6646b34c25458a874d54dde18d54a2d0b6ac89c6641501fba7e9501d2f7da",
+    "direct.xml": "7b4fd9c75944c7cbb905f362e3e90ab07d757dcbf0b55555ca3d696aed9b3900",
+    "rebuilt.xml": "154b3925ef68bf8c2e982fbc1b6a5870da151fdb25b0f0ad2b72f7c4d769601a",
+    "direct.trace.jsonl": "7c29338eaed426ee4f58016857772e77ddea2b5dd1ad106d093897fb2f8dff54",
+    "rebuilt.trace.jsonl": "7c29338eaed426ee4f58016857772e77ddea2b5dd1ad106d093897fb2f8dff54",
+    "report.md": "2e3b31923f118f0e246c812edc52f1b1c81908b4ddf7e4700d2f151e6bf84174",
+    "cleanup.json": "50d34f9ce8f9723431d2125e155e514bf9ddc428fcc240e1032d7018febad74a"
+  },
+  "failed_ids": [
+    "test_bills_per_instrument_owner_at_the_fixing[long-sequential-forward-on-bill-ns-x]",
+    "test_bills_per_instrument_owner_at_the_fixing[long-sequential-forward-on-bill-ns-y]",
+    "test_bills_per_instrument_owner_at_the_fixing[long-sequential-reversed-on-bill-ns-x]",
+    "test_bills_per_instrument_owner_at_the_fixing[long-sequential-reversed-on-bill-ns-y]",
+    "test_bills_per_instrument_owner_at_the_fixing[short-sequential-forward-on-bill-ns-x]",
+    "test_bills_per_instrument_owner_at_the_fixing[short-sequential-forward-on-bill-ns-y]",
+    "test_bills_per_instrument_owner_at_the_fixing[short-sequential-reversed-on-bill-ns-x]",
+    "test_bills_per_instrument_owner_at_the_fixing[short-sequential-reversed-on-bill-ns-y]"
+  ],
+  "reported_distinct_hashes": 72,
+  "assignment": "Hai mã, cùng giờ trả tiền và đảo lệnh, thay tương lai sau cutoff.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bills_per_instrument_owner_at_the_fixing[long-sequential-forward-on-bill-ns-x]",
+    "request_hash": "2e0ba175d0ca34811fecb92da262f4b705bb685ae76d476993464d343dea2c1e",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": {
+      "0": [
+        {
+          "amounts": {
+            "a": -10,
+            "b": 0
+          },
+          "entitled": {
+            "a": 10,
+            "b": 0
+          },
+          "received": 30
+        }
+      ],
+      "1": [
+        {
+          "amounts": {
+            "a": 0,
+            "b": 18
+          },
+          "entitled": {
+            "a": 0,
+            "b": -6
+          },
+          "received": 33
+        }
+      ]
+    }
+  }
+}
