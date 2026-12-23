@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1153-03",
+  "profile": "Synthetic offline. test_filtered_history_is_refused, test_neutral_report_once",
+  "receipt": ".maturin/claude-review-01/receipts/CL1153-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "a7b781376c3666ad77347d931f14333ffe1dfeb49d59d30c207c1c619d3b9a33",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_filtered_history_is_refused": 8,
+    "test_neutral_report_once": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "9a5ce484d3dbfb7c33aa775c6a018a0732bfd22a35d89293fefdb27763056063",
+    "plan_copy.md": "15d72eb509cfec5c7087a051032e9840fe04070a03f7673d92248040ae4b1c1a",
+    "direct.xml": "53fd047ab2cfc75e51f8dbdc4ecc02f5452c9b4ae1559f8ebecc079ab74942c9",
+    "rebuilt.xml": "70970c9f19bbd9f0289607fa223a83c6b26faf58a4bdca59749d87b52ea91e0c",
+    "direct.trace.jsonl": "511292255e2eb968f219c5f119665a0311f806dcffed18b098e762c943b5c5a7",
+    "rebuilt.trace.jsonl": "511292255e2eb968f219c5f119665a0311f806dcffed18b098e762c943b5c5a7",
+    "report.md": "931c20006b4695bdf512919a8642af99b5d238adbabc2b3140a80658bc7840ae",
+    "cleanup.json": "d697ed02bbba8d24c36f634ef5fe5cd1e2eed04e44b761c8481c666c412e0086"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Phát lại qua hai checkpoint. Kiểm lọc mất một báo cáo trung tính giữa hai trang.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F13"
+}
