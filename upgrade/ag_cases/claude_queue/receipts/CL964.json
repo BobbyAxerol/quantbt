@@ -1,0 +1,36 @@
+{
+  "attempt": "CL964-01",
+  "profile": "Synthetic offline. test_control_trigger_bar_has_lots, test_next_session_opens_inside_the_limit",
+  "receipt": ".maturin/claude-review-01/receipts/CL964-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4cb1084efd9dd5401697256db0c5262ced5fd8e5f9f75d409b669bd3f7919353",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_control_trigger_bar_has_lots": 16,
+    "test_next_session_opens_inside_the_limit": 48
+  },
+  "trace_kinds": {
+    "new": 48,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "ffcd69414d8fc6252a80e923919b28283073b761ffbb07c6eff0703ec38d5915",
+    "plan_copy.md": "eb951260557d22538e3ec46d7ce746fb436989742eaa61676db334eee0bee372",
+    "direct.xml": "3cfe2d86a7a8ce05d3ddd5ad16cc239dde2700eb75212666b887687b13360521",
+    "rebuilt.xml": "035f7ea946cc3813946d303a1135f64b637aca085612e468da1db87610fd867e",
+    "direct.trace.jsonl": "0ef0c81e6a93f4cac110025bbe23e42be683d62284a9e2a63c4f23ee999c0fc6",
+    "rebuilt.trace.jsonl": "0ef0c81e6a93f4cac110025bbe23e42be683d62284a9e2a63c4f23ee999c0fc6",
+    "report.md": "7f8699091918e1739cd144610ad81f47dd07e320be7969d5eadcb2e490c53e86",
+    "cleanup.json": "0d4b0a41099e97057102488bc0716eb3557128af3691ab39d44022867921d284"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Stop mua kích hoạt ở nến không còn offer. Kiểm giá đầu phiên kế tốt hơn limit.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}
