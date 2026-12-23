@@ -1,0 +1,44 @@
+{
+  "attempt": "CL489-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL489-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "88334e11c866778fcb74939746c164628801b273c4ffd4b6be63f7bf77bc23ed",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 25,
+  "trace_rows_per_role": 25,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_fee_at_60": 4,
+    "test_fee_at_80": 5,
+    "test_fee_decides_a_second_breach_at_83": 4,
+    "test_fewer_mandates_leave_the_rest": 2,
+    "test_restore": 5,
+    "test_short_side": 5
+  },
+  "trace_kinds": {
+    "second": 4,
+    "eighty": 5,
+    "deep": 4,
+    "short": 5,
+    "count": 2,
+    "restore": 5
+  },
+  "sha256": {
+    "test_copy.py": "93bcde49bb9f5d64e045e586e3dfbcb1c348f40b4a5103487f146c7cde2109e5",
+    "plan_copy.md": "537ca8f6590a73048da43ba2021d7957c54ca1b8108015d144116a03bd539dff",
+    "direct.xml": "c5b5c6fbfb81e34ba3f9edbb586fc794eac8b20e8a96f1bb57531cf4e4b9d7d7",
+    "rebuilt.xml": "bd1f199e91cfb4c8fce4c4f2abaf0b15ad8cd088bea5d8d544a89edf1db3eddf",
+    "direct.trace.jsonl": "131eda912f207c52f0ba8c7dc59817542b6cfc5494261e014d1a8e088bb92de9",
+    "rebuilt.trace.jsonl": "131eda912f207c52f0ba8c7dc59817542b6cfc5494261e014d1a8e088bb92de9",
+    "report.md": "f8adb90af6f42c5ff906940840f9dbd5fd18fdd9337ae543661a40646981d259",
+    "cleanup.json": "01638f8024671c9b16c65111f0fc2d7f8ebd5190c026a5208247f14e5be4cc04"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 25,
+  "assignment": "Thứ tự thanh lý trì hoãn, fee làm breach lần hai.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 25
+}
