@@ -1,0 +1,38 @@
+{
+  "attempt": "CL636-03",
+  "profile": "Synthetic offline. test_increase_after_short_child, test_restore_after_the_increase",
+  "receipt": ".maturin/claude-review-01/receipts/CL636-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9148014671f6d706a2a2e1d031ac650ee564eafff702204fda0d391f905fd508",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_increase_after_short_child": 32,
+    "test_restore_after_the_increase": 4
+  },
+  "trace_kinds": {
+    "control": 16,
+    "not-approved": 16,
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "cdf777de7fd8678b7502d522f77c83de901fba5cc2969f989c6b9de659bbd398",
+    "plan_copy.md": "7a6039073d6371d73c4d2fc278d53e4717b280c38d2dcbbbfa3fc78beea56b32",
+    "direct.xml": "ddbbbe081998e11f3dff50e682077f0463a370ce5da108a12415b3a22a9c06d0",
+    "rebuilt.xml": "12fc4691b9ca78ef83275e107725e7fa2683602ac89b981cd7afe096a0c20987",
+    "direct.trace.jsonl": "1d80d0323a7a2d9ccce9bedc8554a08339e34e6b1aecc40c6a8c9f4e7fec41bb",
+    "rebuilt.trace.jsonl": "1d80d0323a7a2d9ccce9bedc8554a08339e34e6b1aecc40c6a8c9f4e7fec41bb",
+    "report.md": "94f33be6840b86503e1be52ea972ddf3e379185b442ccb8984bfbf9db117431d",
+    "cleanup.json": "22ee78889655e74994671ac9b5bb59893262362bc264ee877ec3c8042f04b368"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Tăng thêm một lot qua partial sau khi child thiếu minimum. So trường hợp không tăng.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F17"
+}
