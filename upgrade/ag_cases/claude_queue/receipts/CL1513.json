@@ -1,0 +1,76 @@
+{
+  "attempt": "CL1513-01",
+  "profile": "Synthetic offline. test_down_to_the_minimum, test_restore_around_admission",
+  "receipt": ".maturin/claude-review-01/receipts/CL1513-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "684f2c8cc5116da0af4ff3b3220c5675909a9df45c5906b2e1effe459f1f1860",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 9,
+  "trace_rows_per_role": 9,
+  "distinct_trace_request_hashes": 9,
+  "test_groups": {
+    "test_down_to_the_minimum": 4,
+    "test_restore_around_admission": 3,
+    "test_without_the_amend": 2
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 4,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "d77663402e930fc6284e21ef58311b3607a7f2fa3bc6867dcc7f1f17c81e65dc",
+    "plan_copy.md": "62685dcdaff4128ef27513a106f35f98abc987c2d1b0ef0b0e0a998460d05366",
+    "direct.xml": "7d848215ff511ec81238cc8241d2a35636cb4afb963dd86744e8bba8a7c85069",
+    "rebuilt.xml": "f8705f681a88a2dee8e05db9526ca783f4d6f5874284940b3b859284bfbaf396",
+    "direct.trace.jsonl": "2faaaa86eca5a84c977af0dea96124395263ef59475aab2ce2e743946204e539",
+    "rebuilt.trace.jsonl": "2faaaa86eca5a84c977af0dea96124395263ef59475aab2ce2e743946204e539",
+    "report.md": "6578de7c0a229df80662278f68604b5f61a6f0ca8046ee836b8a0660fa3cedd8",
+    "cleanup.json": "46078a6d00414be35fbaf1456d20c48966d599555e859e663baaf659b7c7a440"
+  },
+  "failed_ids": [
+    "test_down_to_the_minimum[rebate-219]",
+    "test_restore_around_admission[14]",
+    "test_restore_around_admission[16]",
+    "test_restore_around_admission[17]",
+    "test_without_the_amend[239]"
+  ],
+  "reported_distinct_hashes": 9,
+  "assignment": "Amend khi dự kiến nhận rebate. Kiểm giảm một lot đúng min.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_down_to_the_minimum[rebate-219]",
+    "request_hash": "8884d6f3c71cca4463610da67fdcf4204ef8700448a51ea3b3c04c2ac1c2e4ab",
+    "observed": {
+      "cash": 220,
+      "fills": [
+        [
+          10,
+          1
+        ]
+      ],
+      "lots": [
+        6
+      ],
+      "rejected": []
+    },
+    "expected": {
+      "cash": 220,
+      "fills": [
+        [
+          10,
+          1
+        ]
+      ],
+      "lots": [
+        6
+      ],
+      "rejected": [
+        11
+      ]
+    }
+  }
+}
