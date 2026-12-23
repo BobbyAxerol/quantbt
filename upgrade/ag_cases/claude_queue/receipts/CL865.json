@@ -1,0 +1,36 @@
+{
+  "attempt": "CL865-01",
+  "profile": "Synthetic offline. test_more_depth_after_the_stop_won, test_restore_before_the_turn",
+  "receipt": ".maturin/claude-review-01/receipts/CL865-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "798b22ad0ff359bf1a87ff40593eade0aed77e33a6066d83f1cd90ceaadb6ef6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_more_depth_after_the_stop_won": 32,
+    "test_restore_before_the_turn": 16
+  },
+  "trace_kinds": {
+    "new": 32,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "073d5e6a4d0f59013f049889e89bbede087db9265f0a3ebdfbd23ddf31525a7f",
+    "plan_copy.md": "27696ab137147aa5f49dcb521bfdb114130c879fa4762c11167c57f3c5e237bb",
+    "direct.xml": "4eabb22bffc2b98f2f5364af43f596ab2829bffd3aac198de5e4b4fad77deeb2",
+    "rebuilt.xml": "155b13f5db23cdb237309a79fafa2a78fc66fb2e4b0c056e0c17fea358a0506e",
+    "direct.trace.jsonl": "043c429bed546da71fae713ee65c879d313ea0a5bb321bbade9b52c162f7bde8",
+    "rebuilt.trace.jsonl": "043c429bed546da71fae713ee65c879d313ea0a5bb321bbade9b52c162f7bde8",
+    "report.md": "45ac03937f66e013634d54e86d8db25eaee8dae911c9abc8e0beca3228765c7c",
+    "cleanup.json": "db2057ef45dc73c7afbd5d816618f6044b78d5ea5642b8b5d5299cfd9bc5cdb1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Stop-limit đang chờ quay đầu, TP nhận thêm depth sau khi stop đã thắng",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}
