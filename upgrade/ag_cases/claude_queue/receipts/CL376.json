@@ -1,0 +1,42 @@
+{
+  "attempt": "CL376-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL376-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "99dce493570af420800bc67bf8a9cb2b9d68872ed4d38d30c512f6c099e664cd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 62,
+  "trace_rows_per_role": 62,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_control_each_part_alone_is_admitted": 4,
+    "test_declared_lots_are_trace_only": 2,
+    "test_guard_refusal_comes_before_the_entry": 12,
+    "test_ioc_on_the_funding_clock": 24,
+    "test_payment_on_the_ioc_clock": 8,
+    "test_restore_around_the_shared_clock": 12
+  },
+  "trace_kinds": {
+    "guard": 12,
+    "control": 6,
+    "new": 32,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "7fb71b07ed2ab15eba381339c7a8def14389dc4622a05f6041a64a9ee686f475",
+    "plan_copy.md": "20c01458d5443f6965e9089459fc10cb23c1a40b56ffb7031d716890dd651780",
+    "direct.xml": "92e2a023ec5c9ea65ac1249bf9ba7dfdf6ac3179c8b43dc6d1fef3ae13e69066",
+    "rebuilt.xml": "a77d797168cffaacfa53a84eb9dbfd1128e9250155c32b236dff4e1a4c90bd6c",
+    "direct.trace.jsonl": "2a4a4cfb3926b82a9a2a12fd7705d36bbd1410cba34a464116c60500f3292448",
+    "rebuilt.trace.jsonl": "2a4a4cfb3926b82a9a2a12fd7705d36bbd1410cba34a464116c60500f3292448",
+    "report.md": "3ed2dd4c0a7c04c62349b0ff07ffcac405177d152882934f99b99b2f7fd1b054",
+    "cleanup.json": "c173682e2b89b7c254a99876ba4ca4fe572fa012bb4fc1fdb66051c1760cc04d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Maintenance và trailing không tương thích thì kiểm guard trước entry. Kiểm tách riêng IOC cùng đồng hồ với funding.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 62
+}
