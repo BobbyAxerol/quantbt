@@ -1,0 +1,84 @@
+{
+  "attempt": "CL548-02",
+  "profile": "Synthetic offline. test_buy_answer_does_not_move_with_the_band, test_control_admitted_order_holds_base_then_fills_as_maker",
+  "receipt": ".maturin/claude-review-01/receipts/CL548-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d6dac9fd813c81b7a2b3a11a20aa6e8aa240bef51fa333f4988835e770c6520b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_buy_answer_does_not_move_with_the_band": 4,
+    "test_control_admitted_order_holds_base_then_fills_as_maker": 2,
+    "test_control_minimum_equal_to_the_order_value_fills": 4,
+    "test_money_after_the_print": 2,
+    "test_refused_order_holds_nothing_in_the_middle_of_the_session": 2,
+    "test_restore_keeps_the_answer": 2,
+    "test_sell_answer_does_not_move_with_the_band": 4
+  },
+  "trace_kinds": {
+    "guard": 4,
+    "new": 4,
+    "control": 12,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "ecdb22f0c218f1954c4583bcc25b1a3faa656390ce27754ee0d0b52c16c6efd5",
+    "plan_copy.md": "5f3dd9bb1bd2f40800fb8956012349e48adfe6febf7116bf78124043696db638",
+    "direct.xml": "3f12a478b517fe2f9deb2ad217a7576d4acdefce0726287a38d3062ce94e62ea",
+    "rebuilt.xml": "bf318aec00719fa3719b961f60116e2b3b987ff47e232ac47f2fb6b708957202",
+    "direct.trace.jsonl": "bba3ed9aca02a83efbb7dc41e11fe6a96c4133b3a2521587ff7ff4679933e76b",
+    "rebuilt.trace.jsonl": "bba3ed9aca02a83efbb7dc41e11fe6a96c4133b3a2521587ff7ff4679933e76b",
+    "report.md": "8779e4de6762c754de7fb114f0dd0e43dcae6466b505b99ae424bc7d791147c7",
+    "cleanup.json": "0345e04e572108a3336ec81ca21abd816ff4cd5b9b46e00ebfd5c025cb5e5c55"
+  },
+  "failed_ids": [
+    "test_money_after_the_print[at]",
+    "test_refused_order_holds_nothing_in_the_middle_of_the_session[at]",
+    "test_restore_keeps_the_answer[at]",
+    "test_sell_answer_does_not_move_with_the_band[one-lot-at]",
+    "test_sell_answer_does_not_move_with_the_band[three-lots-at]"
+  ],
+  "reported_distinct_hashes": 22,
+  "assignment": "Giữ limit SELL và giá khớp, thay duy nhất upper band qua ngưỡng min notional một tick.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_sell_answer_does_not_move_with_the_band[one-lot-at]",
+    "request_hash": "ec4f6efcec8531444e2ef3ad74ead0ea16c6159449caf3d0714ccf5142f54c95",
+    "observed": {
+      "base": 49,
+      "cents": 2010005,
+      "fills": {
+        "10": [
+          [
+            2000,
+            1
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": []
+      }
+    },
+    "expected": {
+      "base": 50,
+      "cents": 2000000,
+      "fills": {
+        "10": []
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    }
+  }
+}
