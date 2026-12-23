@@ -1,0 +1,35 @@
+{
+  "attempt": "CL724-01",
+  "profile": "Synthetic offline. test_low_touch",
+  "receipt": ".maturin/claude-review-01/receipts/CL724-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4532438132eb85383cf3af9f30abb463b8b2f75e348e31e7f5126aa4a06eb8f0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_low_touch": 96
+  },
+  "trace_kinds": {
+    "control": 48,
+    "new": 48
+  },
+  "sha256": {
+    "test_copy.py": "dac1c7207a277d5afcc30cf419f92dcd6697d7ce3d512c5848d14287835ef252",
+    "plan_copy.md": "8c6be92ec9210b1549a3a8c10efa98330df48f80bd7bf3a541514a697f7b0052",
+    "direct.xml": "e8eb35760fbdd0943aa4be8d8d9a4d50ed9cf11c8156e71513beb3850a1a19c0",
+    "rebuilt.xml": "2ac55ad6e1d8c7794ecadff5e1af90c7c4dd5f878790a2e0d9436de06630a456",
+    "direct.trace.jsonl": "d8fa7fc3c97ff29ffcbcace16273a164212fcf878e3c3dd8c3f37b09b1da0146",
+    "rebuilt.trace.jsonl": "d8fa7fc3c97ff29ffcbcace16273a164212fcf878e3c3dd8c3f37b09b1da0146",
+    "report.md": "8a6262948cf613313c9ea62d0e5eb4f1e18a3d61bd453235aab9743474fa6982",
+    "cleanup.json": "9860ad683d9d3cb2fee0a137937158af047cfd3bc68165c4ce281fe9cb9c8576"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Entry BUY tại Low đúng một tick trước khi đóng. So lệnh gửi sau Low với lệnh có sẵn, ghi giá sớm nhất đủ điều kiện.",
+  "pass_count_by_junit_per_role": 96,
+  "parent": "F17"
+}
