@@ -1,0 +1,36 @@
+{
+  "attempt": "CL365-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL365-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "127be17b3a97b52f89ae639c451dee892102b96a9605eb7384a4e6a920953381",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 19,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restore_while_the_second_stop_waits": 3,
+    "test_separate_against_shared_wallet": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "1ca0e9b5c64b5830e63a4b2b62d4641bb5bd5ef67ee94080830348f91bd81655",
+    "plan_copy.md": "bd2771d0c712e15d3658d2a6fc3a890a089cef62a50dd783ba0226f7b7560836",
+    "direct.xml": "c5609fd69f6c5d660768e1c2bb6aa7979f39063614f9a9ec5f3e8af95bf86379",
+    "rebuilt.xml": "f4facb8d20b323507834317688c0c8498d9f4d7dad7d30042c2a67a3adf07ab7",
+    "direct.trace.jsonl": "8440a4da7eda10a9831042be156cdc9c503f0bf6db851de83aaea0c792eea24d",
+    "rebuilt.trace.jsonl": "8440a4da7eda10a9831042be156cdc9c503f0bf6db851de83aaea0c792eea24d",
+    "report.md": "eac8ab19d332c6286b5e9ea5ed2f4c8c2f14f49013854a6044db8ffa2e63fefc",
+    "cleanup.json": "f7e3017781df16880512f498b9632cae3f52f02d24e7a3d8dc7352b42ec707cc"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Dùng hai ví khác nhau làm đối chứng rồi chung ví, thiếu đúng một quantum phí cho stop thứ hai.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 19
+}
