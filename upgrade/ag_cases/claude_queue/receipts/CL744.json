@@ -1,0 +1,39 @@
+{
+  "attempt": "CL744-01",
+  "profile": "Synthetic offline. test_client_state_around_the_late_report, test_control_without_more_entry",
+  "receipt": ".maturin/claude-review-01/receipts/CL744-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a0dac9ac4b553dbdf663ce03b5463dafa0121ee1b306a5876e3200de18609f8c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_client_state_around_the_late_report": 4,
+    "test_control_without_more_entry": 4,
+    "test_more_entry_after_a_partial_stop": 32,
+    "test_restore_around_the_late_report": 8
+  },
+  "trace_kinds": {
+    "new": 36,
+    "control": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5bc869f2c1071e1512c96f6bfccc300776753f538372c9b648e6ad9415823d14",
+    "plan_copy.md": "2d179c927cb754bc1cca4cd4e98c35d631f32517e3ecb08ccd17db82652ef30d",
+    "direct.xml": "1e09c020858b39a299549eb4c93b428a04b818d6dcab49b9bbf914780e9af9df",
+    "rebuilt.xml": "d8bfd7818a46b1531e97440a6fd95dae0a599fe8d19239318f29287032c71ddf",
+    "direct.trace.jsonl": "8b7fa4cd691fb96010c76158b4aa09506484e328a144ec597e87237577fe013a",
+    "rebuilt.trace.jsonl": "8b7fa4cd691fb96010c76158b4aa09506484e328a144ec597e87237577fe013a",
+    "report.md": "542b7cfd06164b0dbef9109c94c8b8fa61458f842068cc3bcbe7f8513cd7f55b",
+    "cleanup.json": "e9168abc11b1518518ecfb837efdbff9a899ea4a70b6995a83ccf90225a28243"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Khớp thêm entry sau khi stop đã giảm một phần. Kiểm tái kích hoạt theo policy cumulative và incremental.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}
