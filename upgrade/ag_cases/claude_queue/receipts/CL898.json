@@ -1,0 +1,40 @@
+{
+  "attempt": "CL898-01",
+  "profile": "Synthetic offline. test_amend_to_a_smaller_total_counts_the_maker_fill, test_control_only_the_role_of_the_later_quote",
+  "receipt": ".maturin/claude-review-01/receipts/CL898-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c83c5bf3a5d1e90c8f4750acc277fc20a9b33cf8da1bf99d3f6a9a7ef96f7ea4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_amend_to_a_smaller_total_counts_the_maker_fill": 4,
+    "test_control_only_the_role_of_the_later_quote": 4,
+    "test_control_without_the_amend_the_rest_does_not_trade": 2,
+    "test_restore_around_the_amend": 6,
+    "test_the_rebate_stays_and_the_rest_pays_taker": 8
+  },
+  "trace_kinds": {
+    "contract": 12,
+    "control": 6,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "5cae73df082edc1ef5c00e385afff3a3a44537be259732334a11c73d9b2861cc",
+    "plan_copy.md": "68af14f0a494f535f1f80e3980e86e9c5a1e451eb06fbe597c5452b598bd1b56",
+    "direct.xml": "82f898b3df054b8cf6b16588ec377c674e3708c55f7fce88b0f5357679528a71",
+    "rebuilt.xml": "b099de5c0cb99fc0ddf90c07199c534c3654038d3b771543afb205ec2adc7a33",
+    "direct.trace.jsonl": "b7669e1fef612318ecada9acb127ed6d495d136d7e2522bfe1bbbe46fdc4c832",
+    "rebuilt.trace.jsonl": "b7669e1fef612318ecada9acb127ed6d495d136d7e2522bfe1bbbe46fdc4c832",
+    "report.md": "1fb94d3e99f6229c5612e10a2e0367aea359b68b768dfca9e56f4b223d99a1e1",
+    "cleanup.json": "d4efd83ae813c037cb84af8f495af11456c496e7f876893fdefdd6e2d535b45d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Maker chuyển taker sau amend, đối chiếu phí từng fill và rebate cũ",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}
