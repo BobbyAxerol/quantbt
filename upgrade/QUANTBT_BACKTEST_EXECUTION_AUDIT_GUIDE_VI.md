@@ -13390,3 +13390,17 @@ và vị thế, cho phép nguồn mới và correction liên kết hợp lệ, k
 khi đổi tài khoản trong cùng journal. Kiểm lại các điểm restore, nguồn
 từ recorded report và lịch sử qua nhiều chủ trên cả hai vai. Claude
 nhận CL1404–1423, Codex giữ sửa engine và nghiệm thu ứng viên riêng.
+
+<a id="cl1444-cl1603"></a>
+### CL1444–1603 · Liên kết bút toán và quyền sử dụng tài sản
+
+Bobby giao tiếp ngày 23/12/2026 UTC. [Ma trận 160 ID](QUANTBT_CLAUDE_EXECUTION_CL1444_CL1603_VI.md)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md) giữ tám dải 20 ID,
+một người đọc chéo mỗi bốn ID. Claude chốt dải cũ, tự nghiệm thu từng ID
+trên hai vai b0da76d4/078bb6e2. Ưu tiên tách lỗi mất liên kết F20 khỏi
+trùng ID F19. Đo sai lệch từ sự kiện đầu, kiểm đối chứng âm và restore.
+Codex kiểm manifest, JUnit, trace, cleanup rồi nhận từng ID. Sai fixture
+hoặc thiếu chứng cứ giữ mở. Kiểm lại độc lập bản sửa trên ứng viên riêng.
+Claude giữ D, tăng tối đa 1 GiB. Codex giữ K trong 12 GiB quay vòng.
+Chừa 5 GiB và 100.000 inode. Giữ bản niêm, không xóa job hoặc dữ liệu,
+không CI hay phát hành. Kết thúc bằng FINAL theo từng ID và danh sách nợ.
