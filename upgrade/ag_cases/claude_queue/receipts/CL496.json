@@ -1,0 +1,40 @@
+{
+  "attempt": "CL496-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL496-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d9fef20e7bb08705faa94cdce1035a8df8216ae4994e51c4ead6b2c9aed042f6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_currency_one_mark_against_its_rate": 18,
+    "test_no_position_loss_only_collateral_currency": 4,
+    "test_scenario_haircut_on_top_of_opposite_shocks": 8,
+    "test_two_instruments_offset_inside_one_scenario": 4
+  },
+  "trace_kinds": {
+    "fx-mark": 18,
+    "haircut": 8,
+    "offset": 4,
+    "cash-only": 4
+  },
+  "sha256": {
+    "test_copy.py": "c0e9deec430ac881f9228fcc40deec9322948a32c63fd791d3712068050bf35c",
+    "plan_copy.md": "9ddb620185823289a1c968424e5ce33d639a805c6ccea0084960b9edfb87c6fb",
+    "direct.xml": "017d5096c43476890c7ef6fbbb1deaae502411c412f607f7224e9875626fcabd",
+    "rebuilt.xml": "1f2fa7fab3d548991f43163154aae5124563a3e21c790a9661b0c1fad8d62f78",
+    "direct.trace.jsonl": "777a7ae61148d9090ff7ffac7c0c9176e81353443d6f564870095fabdc6f9099",
+    "rebuilt.trace.jsonl": "777a7ae61148d9090ff7ffac7c0c9176e81353443d6f564870095fabdc6f9099",
+    "report.md": "a86858af2b81314a53a2c0e72089557d0165ad6160ca55034cf5ad2166a13265",
+    "cleanup.json": "a1c1af7dc7479a999b65981e877a26ab156a102aca7084aaf5db68c23037bb4d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Stress portfolio theo dữ kiện khai báo, shock FX và mark ngược nhau.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 34
+}
