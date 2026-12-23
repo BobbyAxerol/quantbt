@@ -1,0 +1,36 @@
+{
+  "attempt": "CL991-01",
+  "profile": "Synthetic offline. test_restore_at_the_end_of_the_minute, test_state_at_the_end_of_the_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL991-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b58187cb0f42b366bebb644ad2f65d3366ba1642612edb97dd7bc3669458a0d2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_restore_at_the_end_of_the_minute": 8,
+    "test_state_at_the_end_of_the_minute": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "12e20da4262c1a09e6b7ef10c861445f21cf2468b779b864a3e3268804861af6",
+    "plan_copy.md": "1ee0ed66804de5d89e9e112627a9bd1031e27f480382cbbf39f1c33677fd5ece",
+    "direct.xml": "3636d856cd126ff88da3e8233b586aaff4db2ae6248c0c83db2ff0f3f0ded837",
+    "rebuilt.xml": "4bc5aceadcee6da9664e1e5e3d92afcf45aee801b36add6cb74a1dd4e2301425",
+    "direct.trace.jsonl": "2aa91eb8f8d73e3c14841f794612e9c6ee673dd2f6249ceeaddc256f5ff1d144",
+    "rebuilt.trace.jsonl": "2aa91eb8f8d73e3c14841f794612e9c6ee673dd2f6249ceeaddc256f5ff1d144",
+    "report.md": "8cc1c657683a13e7b68a75c839d2acd0be20be9f7ecd6702a4bcb60b83481fea",
+    "cleanup.json": "8d2747e6cbf1ba801d1ffd7b0f1229c6c6eec3345317e487cde99b2062b1387c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Stop trong lúc TP không có thanh khoản. Kiểm hủy TP đã phát nhưng chưa có receipt cuối phút.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}
