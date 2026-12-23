@@ -1,0 +1,63 @@
+{
+  "attempt": "CL1213-01",
+  "profile": "Synthetic offline. test_release_and_posting_are_separate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1213-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "4f681482a57c65789a4c304d4fca5250ed4b85147a0f9e1a03beeaa88ed6b537",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_release_and_posting_are_separate": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "5e92322705d866a7253f9dcbf820b76f8af1e2c61a9a390ea3fbf08453fa6672",
+    "plan_copy.md": "43d56a3a29d27f280be4afff31494fd0642637fa281ba799dea3b835aecfa966",
+    "direct.xml": "4dc8d869dece4948b7ac8b94a7f0e8266ab263b6a820335566cd1e4dfe1e5844",
+    "rebuilt.xml": "de239fb95eb14e8dbfff9cf9864be62c01b31b2ed9ba26730afaf34604fb99c8",
+    "direct.trace.jsonl": "d894b97743beb306587ae6ab75804ca5127b121a3f1284bfb13ce1c574b52f7a",
+    "rebuilt.trace.jsonl": "d894b97743beb306587ae6ab75804ca5127b121a3f1284bfb13ce1c574b52f7a",
+    "report.md": "789e482a9e2869df43f0b603d4cf3092289eb8b4b4b29b83bc24376949da4961",
+    "cleanup.json": "354c1abc74d43b7bf09fc2977cebef0ba907dfbe4f7b01c42ac2f03e70b567a8"
+  },
+  "failed_ids": [
+    "test_release_and_posting_are_separate[half-posted-released-after-B-one-short]",
+    "test_release_and_posting_are_separate[half-posted-released-before-B-exact]",
+    "test_release_and_posting_are_separate[nothing-posted-released-after-B-one-short]",
+    "test_release_and_posting_are_separate[nothing-posted-released-before-B-exact]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "F10, hai khoản tiền cạnh tranh với release. Kiểm cancel A giải phóng IM tách riêng thời điểm post phí.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_release_and_posting_are_separate[nothing-posted-released-before-B-exact]",
+    "request_hash": "bb546b5073da3d46d0d67f3a8a10fd3d36509f0916d53090091d974c0325b1d2",
+    "observed": {
+      "cash": 5100,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        1,
+        1
+      ]
+    },
+    "expected": {
+      "cash": 5000,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        1,
+        9
+      ]
+    }
+  }
+}
