@@ -98093,3 +98093,10 @@ Codex tiếp tục trong 12 GiB. Chừa 5 GiB và 100.000 inode, giữ artifacts
 JUnit, trace, log và cleanup từng lượt. Q121 95d4679, RI 3000958, OMA
 26aaa56, NEXT-07 d05872d không đổi tại checkpoint. Phần giao chỉ là
 plan và bằng chứng, không ghép nhánh, CI, push hay phát hành.
+
+[Đối chiếu CL724–843 sau đính chính](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl843-corrected).
+Đủ 120 ID đã nhận, 113 READY, hai FINDING và năm PARTIAL trên pin Claude.
+Tại 69c2f3c có biên nhận đầu tiên của 114 ID CL844–963 và 32 ID CL964–1155.
+Tiếp tục kiểm theo từng lần bổ sung. Claude đã nối lại sau khi hết hạn mức
+phiên, chốt lượt đã chạy trước khi nhận dải kế. Giữ mở các câu hỏi về
+bảo vệ khi thanh lý bị bác, STP, FX muộn và sức mua F10 trên ứng viên.

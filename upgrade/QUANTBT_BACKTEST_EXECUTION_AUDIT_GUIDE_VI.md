@@ -13306,3 +13306,30 @@ Codex tiếp tục trong 12 GiB. Chừa 5 GiB và 100.000 inode, giữ artifacts
 JUnit, trace, log và cleanup từng lượt. Q121 95d4679, RI 3000958, OMA
 26aaa56, NEXT-07 d05872d không đổi tại checkpoint. Phần giao chỉ là
 plan và bằng chứng, không ghép nhánh, CI, push hay phát hành.
+
+<a id="cl843-corrected"></a>
+### CL724–843 · Đối chiếu biên nhận sau đính chính ngày 23/12
+
+[Manifest theo ID, số đo và nguồn đính chính](ag_cases/verification-cl724-cl843-final.json).
+Tại 69c2f3c, đối chiếu đủ 120 ID trên pin Claude b0da76d4, ELF 078bb6e2.
+Mỗi vai có 4.684 lượt trong các attempt chốt, gồm cả ô quan sát và bốn
+ca đỏ thuộc CL775 (F15, đọc bill sau revision) và CL827 (F13, đọc lại
+source ID khi nối lịch sử V1). Giữ hai lỗi cho Q121/RI tái kiểm trên
+ứng viên riêng. Không tính hai vai thành hai phát hiện độc lập.
+
+- 113 READY theo phạm vi đo. CL817-07 nối đúng đoạn chỉ có reject,
+  hai vòng và một thắng. CL828-02 phát hiện mất đoạn giữa bằng manifest
+  đã lưu bên ngoài, dù số tiền không đổi và win rate từ 0,5 lên 1.
+  Giữ cả FINAL trước đính chính và hash bản bổ sung.
+- 5 PARTIAL. F15 còn CL759, CL762, CL776, CL780 về correction, quyền
+  theo cohort và quy đổi. F18 còn CL788 về thanh lý khi không đủ tiền
+  đóng toàn lượng. Không giả định có quyền tự chia nhỏ mandate.
+- 2 FINDING nêu trên. Số ca trên pin cũ không xác nhận runtime mới.
+
+Đã kiểm riêng tám lượt CL875–882 và CL1108–1109 thiếu tệp phân loại
+rời. Ánh xạ test ID sang kind từ bản bổ sung khớp từng trace đã niêm
+và JUnit hai vai. Giữ nguyên tệp gốc. CL859-05 có skip, CL861-03 thiếu
+bốn trace và CL958-01 lệch byte được giữ riêng. Dùng lượt bổ sung đúng
+phạm vi khi nhận bằng chứng. Chưa chốt hai phiếu CL844–963 và CL964–1155.
+Đợt này kiểm dữ liệu đã lưu. Không chạy engine, không xóa scratch.
+Toàn host giảm 67.977.216 byte trống, còn 516.421.472.256 byte.
