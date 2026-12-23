@@ -1,0 +1,55 @@
+{
+  "attempt": "CL1242-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1242-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2aec2677a790366ad833ee74ffd88f4eb3ebd4a9e7c1d9c249d39bb7e8d6d8a9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_each_clock": 24,
+    "test_restore": 8,
+    "test_restore_sell": 2,
+    "test_sell_with_the_band_at_the_limit": 2
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 22,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "bd55e49acd8bfee22844c55f89ecf2492a14010baa9626d484a9c156ca5bcb91",
+    "plan_copy.md": "7216f8327afb3e4c98e6592ceffe7cba3c91b4708c133654029800e825331985",
+    "direct.xml": "113ea4453af29688345e2cf65b55b42c1f13ef7ba24c5880314999d2d67223b0",
+    "rebuilt.xml": "bb48a64c4ec03fc9be2c7d251bf5209ff8a7d5bc0cd0a88f8cecfc34b9ace225",
+    "direct.trace.jsonl": "a13ec7f01c8cfc8246096d837804d157b3837694fc72f107c931fffc9c7e6d09",
+    "rebuilt.trace.jsonl": "a13ec7f01c8cfc8246096d837804d157b3837694fc72f107c931fffc9c7e6d09",
+    "report.md": "b5b197f9899c7b9bb03bda9d0a7eb02b043d6a52981e0f68e40da5d5a42e1f5c",
+    "cleanup.json": "81ce67bd099f17651918324703f1fb71422edd9920b61d243d7c845f06442872"
+  },
+  "failed_ids": [
+    "test_each_clock[-1-changed-at-the-deadline]",
+    "test_each_clock[-1-changed-while-working-300]",
+    "test_each_clock[-1-changed-while-working-301]",
+    "test_each_clock[-1-left-300-minimum-301]",
+    "test_each_clock[-1-partial-then-400]",
+    "test_each_clock[-1-partial-then-401]",
+    "test_each_clock[1-changed-at-the-deadline]",
+    "test_each_clock[1-changed-while-working-300]",
+    "test_each_clock[1-changed-while-working-301]",
+    "test_each_clock[1-partial-then-400]",
+    "test_each_clock[1-partial-then-401]",
+    "test_restore[changed-while-working-300-13]",
+    "test_restore[changed-while-working-300-15]",
+    "test_restore_sell[13]",
+    "test_restore_sell[9]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "CL919/920, giới hạn lệnh con. Kiểm parent hết hạn khi dư bằng đúng ngưỡng notional mới.",
+  "pass_count_by_junit_per_role": 21,
+  "parent": "F16"
+}
