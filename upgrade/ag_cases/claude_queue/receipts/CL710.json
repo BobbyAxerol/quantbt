@@ -1,0 +1,38 @@
+{
+  "attempt": "CL710-01",
+  "profile": "Synthetic offline. test_better_price_with_a_short_remainder, test_restore_around_the_refused_amend",
+  "receipt": ".maturin/claude-review-01/receipts/CL710-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "07338af4d2d1cbb08292579a6f3707a0afd41f130db624374de2b8b6948e8968",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_better_price_with_a_short_remainder": 26,
+    "test_restore_around_the_refused_amend": 4,
+    "test_the_refused_order_can_still_be_used": 8
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 22,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "3b235c02fdc50101764ddd0fbd0689c19a4cf496d006a8d09febd8bd6d22223a",
+    "plan_copy.md": "b2bc8d3e2855bbdded4ff74d7b0a191d61bbf23e909f6717758f5d858689384e",
+    "direct.xml": "6107ab78a718cf68d92a67bc20a2b372c872a0c44c9dd72fe15a7ecde7e35995",
+    "rebuilt.xml": "2b5661a3f49a7c150b690bf35af16dbb5dd56a41f9bab94ed15786a46c99bc60",
+    "direct.trace.jsonl": "a412664fad99f6fbc0859987cb4723e3ce2c4a9a1442dbef7f627ff0dba891c4",
+    "rebuilt.trace.jsonl": "a412664fad99f6fbc0859987cb4723e3ce2c4a9a1442dbef7f627ff0dba891c4",
+    "report.md": "f8b101ebd6ac1dbb5d688d29f83eeba79c2bf3e7ffc8d7269d2d12c908cff167",
+    "cleanup.json": "5faff34c007a3985c71df9c1d95e59bd5bfa7d401e22fccd3f71db0fd6e8d210"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Giá amend ưu tiên tốt hơn nhưng lượng dư dưới minimum sau partial. Kiểm lệnh gốc còn sống khi amend thất bại.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F16"
+}
