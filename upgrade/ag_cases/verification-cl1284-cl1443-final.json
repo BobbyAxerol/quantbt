@@ -1,0 +1,1468 @@
+{
+  "scope": "Offline synthetic. Claude final selection on b0da76d4 and 078bb6e2. Whole-ID classifications are Claude review judgments. Tests include observations and fixture errors.",
+  "final_sha256": "1628cb3da85e259cb436dab1023b7929ab9707bf85b85036972ac7b31b683fac",
+  "assignment_sha256": "208cf83fec5f2c4b8f2e28f0883e11f019619ab8a5f1ab56abf9f3815c507695",
+  "attempts": {
+    "CL1284": [
+      "CL1284-02",
+      "PARTIAL",
+      "PARTIAL",
+      48,
+      0,
+      24,
+      "d9128be751ebe4fb1239c3efdbc84d2c466ff3637ce133faa9c675e5c1677678"
+    ],
+    "CL1285": [
+      "CL1285-03",
+      "READY",
+      "READY",
+      96,
+      0,
+      0,
+      "71eb40867d1c0a6ff84cfd3c8cfc10575921586e64005d3d986fac331d023fe6"
+    ],
+    "CL1286": [
+      "CL1286-02",
+      "PARTIAL",
+      "PARTIAL",
+      48,
+      0,
+      0,
+      "a2c56d1f96298e5f04e4855169cc819c9370169dd38df46bd78934802bfa5821"
+    ],
+    "CL1287": [
+      "CL1287-02",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "f1f2677432af9ba8964d1b86f642e65e46224d08f7b9114fc29e42745e61195a"
+    ],
+    "CL1288": [
+      "CL1288-02",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "ec49dd97d57923dd976aab17b325eff1641acef2e1434c9ab8674c296fba7880"
+    ],
+    "CL1289": [
+      "CL1289-02",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "8b1783ce69c12d30263f38c4c0b7b68b3fe40a587ed6174f3d796fcb7cf10cac"
+    ],
+    "CL1290": [
+      "CL1290-02",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "9ceae99335ff68236991137682e95cfda580d1266c4e8c059de44050d209dde9"
+    ],
+    "CL1291": [
+      "CL1291-02",
+      "PARTIAL",
+      "PARTIAL",
+      32,
+      0,
+      8,
+      "5fa481c54f5cc21b5547659fe846b126bfc7703a92f24b24023039164ea9780f"
+    ],
+    "CL1292": [
+      "CL1292-02",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "9830465e94037570774b4258cc4dbbb6115d50098f064d09a949d09b57466404"
+    ],
+    "CL1293": [
+      "CL1293-01",
+      "PARTIAL",
+      "PARTIAL",
+      24,
+      0,
+      8,
+      "43b13a1ad4bd1d1422ddcbda66885513457032feba8c1fbf014a5b6c8c24e959"
+    ],
+    "CL1294": [
+      "CL1294-01",
+      "PARTIAL",
+      "PARTIAL",
+      40,
+      0,
+      16,
+      "be3f7586d6c6b7e2fc07cf4d7f8aa3c18a0bab77a836595b65561b05bf6e6c4c"
+    ],
+    "CL1295": [
+      "CL1295-01",
+      "PARTIAL",
+      "PARTIAL",
+      16,
+      0,
+      0,
+      "be98f14bc43475c55e218851f3b229784ac0dd79ca44ea223bf49ddde66ad43d"
+    ],
+    "CL1296": [
+      "CL1296-01",
+      "PARTIAL",
+      "PARTIAL",
+      40,
+      0,
+      16,
+      "685e9aa5f3077c6b91c1ee5c68c9901c5ffd810bd0cc23247017f0f5c24af3d1"
+    ],
+    "CL1297": [
+      "CL1297-02",
+      "PARTIAL",
+      "PARTIAL",
+      40,
+      0,
+      16,
+      "f47bdda3749844a5c70cf5cbd745bbb4859be3885c910e6f2129aea8bc5e1fee"
+    ],
+    "CL1298": [
+      "CL1298-01",
+      "READY",
+      "READY",
+      24,
+      0,
+      0,
+      "4b742050fee899475d14c4226a3387485ac5f666390f8c813a8771f5f0a300d5"
+    ],
+    "CL1299": [
+      "CL1299-03",
+      "PARTIAL",
+      "PARTIAL",
+      16,
+      0,
+      0,
+      "55a2339b454919c03bc5a67653af55752b751666c04ad898c133ee32978916e9"
+    ],
+    "CL1300": [
+      "CL1300-01",
+      "READY",
+      "READY",
+      64,
+      0,
+      0,
+      "85e492a799d73270e990ba2e327a1604a1f32a036fad02044776305d6d8de793"
+    ],
+    "CL1301": [
+      "CL1301-02",
+      "PARTIAL",
+      "PARTIAL",
+      32,
+      0,
+      0,
+      "2eab8af0d3484191114321cc819f8e90057995c07d0faedcf72e0d5a24e93bd1"
+    ],
+    "CL1302": [
+      "CL1302-01",
+      "READY",
+      "READY",
+      16,
+      0,
+      0,
+      "22e7c70cdc26e0eb32ac07d8f8dc48074edac24dc815201f1543bb8d80145da8"
+    ],
+    "CL1303": [
+      "CL1303-03",
+      "READY",
+      "READY",
+      68,
+      0,
+      12,
+      "a5e5a6545c3714424f651b35727c23e75329d9613d83ad38977019f57b5bfc54"
+    ],
+    "CL1304": [
+      "CL1304-01",
+      "READY",
+      "READY",
+      18,
+      0,
+      0,
+      "9a43fff83b0cbb62387a4cc762327b305e0848eba9efe742a1d7b80fff394851"
+    ],
+    "CL1305": [
+      "CL1305-01",
+      "READY",
+      "READY",
+      10,
+      0,
+      0,
+      "8987b7d78dac14d0526c11934a0a83684cceea333127e1f9ad36c8225d9328bf"
+    ],
+    "CL1306": [
+      "CL1306-01",
+      "READY",
+      "READY",
+      6,
+      0,
+      0,
+      "a4de4ab4cc9d1541bc7628f9bfd20af7a04f63bc04274d0d1b798bcd0beab01a"
+    ],
+    "CL1307": [
+      "CL1307-02",
+      "PARTIAL",
+      "PARTIAL",
+      12,
+      0,
+      0,
+      "c1fc0b543082605eee923ae9c7b256c298d6a633a70095f3747c613810e32deb"
+    ],
+    "CL1308": [
+      "CL1308-02",
+      "READY",
+      "READY",
+      48,
+      0,
+      0,
+      "063351b121c5459fb051cbdb47562473e47292308d6cfc4dda14c5d2958ccf12"
+    ],
+    "CL1309": [
+      "CL1309-02",
+      "READY",
+      "READY",
+      72,
+      0,
+      16,
+      "8cdb07fa9637e6c323e45c7544a75bccb6eac36504830509fb512a5b21ae0f37"
+    ],
+    "CL1310": [
+      "CL1310-03",
+      "READY",
+      "READY",
+      32,
+      0,
+      0,
+      "b2e58e56d3976e959b4baa384517708169a2784913056a58bb8501fce99f0a7a"
+    ],
+    "CL1311": [
+      "CL1311-01",
+      "READY",
+      "READY",
+      36,
+      0,
+      12,
+      "af3f87220d018aae9de4a964e8b9ddabccd6bb521e088a2c8e2c315715c4f49a"
+    ],
+    "CL1312": [
+      "CL1312-03",
+      "PARTIAL",
+      "PARTIAL",
+      44,
+      2,
+      14,
+      "d5d0b21c5eca566ca7409e5caaba714dc3617cb10a0566869ae2687f543dd576"
+    ],
+    "CL1313": [
+      "CL1313-02",
+      "PARTIAL",
+      "PARTIAL",
+      24,
+      0,
+      0,
+      "c838e7f6bd9b23061a8943b83ab933973be250e566af3a7f78e5e2338dbe7a93"
+    ],
+    "CL1314": [
+      "CL1314-03",
+      "PARTIAL",
+      "PARTIAL",
+      74,
+      0,
+      20,
+      "795a69c61590f7bb2c1443583b9217ecb61450745c56f2c4a89ae78cd6c7018f"
+    ],
+    "CL1315": [
+      "CL1315-02",
+      "READY",
+      "READY",
+      56,
+      0,
+      16,
+      "70457301c3ea3503ea1f43b2c6109bc019267960ce886425599e0602a64a42af"
+    ],
+    "CL1316": [
+      "CL1316-02",
+      "PARTIAL",
+      "PARTIAL",
+      36,
+      0,
+      12,
+      "b16a268a03dddeee7dd8d37c78530ce1123404aae0f1637d240e9e1a019b9fa9"
+    ],
+    "CL1317": [
+      "CL1317-02",
+      "PARTIAL",
+      "PARTIAL",
+      44,
+      0,
+      12,
+      "3f3235d65a07e9c7eb40d768e86b1b4d3d338aceb5b1aa4c31090240badffa13"
+    ],
+    "CL1318": [
+      "CL1318-05",
+      "READY",
+      "READY",
+      64,
+      0,
+      0,
+      "b0068fea4f6909ae91bb6a8bc9252ca8d1189c069270067054e48ea59d5a2ac8"
+    ],
+    "CL1319": [
+      "CL1319-02",
+      "READY",
+      "READY",
+      40,
+      0,
+      0,
+      "cb01fdaf3fb57b8f82cda75ac8189acf146b3a1d0919c573184f44687214d17a"
+    ],
+    "CL1320": [
+      "CL1320-03",
+      "PARTIAL",
+      "PARTIAL",
+      52,
+      0,
+      4,
+      "9b346e3764fbb77c6bc25c8da05d62665339b3eabb3a1696e3e4506f6cae4313"
+    ],
+    "CL1321": [
+      "CL1321-07",
+      "READY",
+      "READY",
+      12,
+      0,
+      2,
+      "f2fc86ba42359a2ed94abc3150c6ee37367ef7fc5ae5ee50d664711d04bcb0a6"
+    ],
+    "CL1322": [
+      "CL1322-03",
+      "READY",
+      "READY",
+      32,
+      0,
+      8,
+      "fc30ce4ebafedc22ee134fd71d669fb22f6f0730e20609aba92cd73b44b86071"
+    ],
+    "CL1323": [
+      "CL1323-01",
+      "READY",
+      "READY",
+      26,
+      0,
+      0,
+      "acd2745153880a7116b4004caffd471acf6ef5e00f46e7a528e02f9f7c1eb5bc"
+    ],
+    "CL1324": [
+      "CL1324-02",
+      "READY",
+      "READY",
+      30,
+      0,
+      0,
+      "e782c21b541554a0d91117d84467373d8ba821da69b0145a98e96b07d8117901"
+    ],
+    "CL1325": [
+      "CL1325-01",
+      "READY",
+      "READY",
+      18,
+      0,
+      0,
+      "7afc6d8ee9a02fb05c9e7171799f0f9dec39230490fbdbc02cb770e49a44e9a3"
+    ],
+    "CL1326": [
+      "CL1326-01",
+      "READY",
+      "READY",
+      26,
+      0,
+      0,
+      "579d17fea187e608e181112694e989729a06702054e3fe6cb77c8c805d6386a7"
+    ],
+    "CL1327": [
+      "CL1327-01",
+      "PARTIAL",
+      "PARTIAL",
+      18,
+      0,
+      0,
+      "17451a9c3646a996495463a1783331ca642ede7575908d2262e3db39123530c7"
+    ],
+    "CL1328": [
+      "CL1328-01",
+      "READY",
+      "READY",
+      16,
+      0,
+      2,
+      "d818ce2e23d265dcd0777288de957d8f6e61b247c9c46acd7a9ad3c319d134b7"
+    ],
+    "CL1329": [
+      "CL1329-02",
+      "READY",
+      "READY",
+      12,
+      0,
+      0,
+      "36700ad3968e65ac6ec8c732e8f626a311c3a9bacae6d623112d57df54c39fba"
+    ],
+    "CL1330": [
+      "CL1330-01",
+      "PARTIAL",
+      "PARTIAL",
+      18,
+      0,
+      0,
+      "20932cc090f9e4e4df4a84dccc239c2ff9ed13f4092d140eb384eb85c01a6692"
+    ],
+    "CL1331": [
+      "CL1331-02",
+      "READY",
+      "READY",
+      24,
+      0,
+      0,
+      "bd1fefd5fd63e006246a01dfdb546a8c5b7d4a063b9655345bdeb8dc702f9f96"
+    ],
+    "CL1332": [
+      "CL1332-06",
+      "READY",
+      "READY",
+      20,
+      0,
+      0,
+      "c559cf121319cc33ce4fdbab3ab8c99d19ecc69cbc14d2414829c6e1ca9264cc"
+    ],
+    "CL1333": [
+      "CL1333-01",
+      "PARTIAL",
+      "READY",
+      24,
+      0,
+      0,
+      "c3d80e463c3e5b0983141a15feaf3573c61fecf504e3f268d928547c41997766"
+    ],
+    "CL1334": [
+      "CL1334-01",
+      "PARTIAL",
+      "PARTIAL",
+      16,
+      0,
+      2,
+      "64e67c164969c86aa3466c1dcb4e314c363ff44624b5e8b743eeb7b96ad74bd8"
+    ],
+    "CL1335": [
+      "CL1335-03",
+      "READY",
+      "READY",
+      14,
+      0,
+      0,
+      "c5db8ef41b3cab63fde5475f9d76018ce1756a1536c5bc07bed909d841855228"
+    ],
+    "CL1336": [
+      "CL1336-01",
+      "READY",
+      "READY",
+      28,
+      0,
+      0,
+      "aa1f350564ad1b582f79e258829e21589bd8339c2079db136506133385b78aff"
+    ],
+    "CL1337": [
+      "CL1337-01",
+      "READY",
+      "READY",
+      22,
+      0,
+      0,
+      "bbc5d0356755244d392685161ea3b601436a76bb97c6117ea92fc8792fd12e88"
+    ],
+    "CL1338": [
+      "CL1338-01",
+      "PARTIAL",
+      "PARTIAL",
+      24,
+      0,
+      0,
+      "c2367e8d6b5182d8f5325d200ccaa7d76428685fe4d43b30151cca60c046adf4"
+    ],
+    "CL1339": [
+      "CL1339-01",
+      "READY",
+      "READY",
+      24,
+      0,
+      0,
+      "a53957f4087890e530ffd288df00c82a85124e0e57b2cb23dd8b50eeecda852d"
+    ],
+    "CL1340": [
+      "CL1340-02",
+      "PARTIAL",
+      "PARTIAL",
+      20,
+      0,
+      0,
+      "ebf64245e956998ee693dd7490a247bf1250e4abc7d2e966854ea2a594a56a5f"
+    ],
+    "CL1341": [
+      "CL1341-01",
+      "PARTIAL",
+      "PARTIAL",
+      48,
+      0,
+      0,
+      "5797557d99f59d4463c6b56e40b2f6a6e369ab81d058e3c2591b1adfdc2a01d3"
+    ],
+    "CL1342": [
+      "CL1342-02",
+      "READY",
+      "READY",
+      26,
+      0,
+      0,
+      "6a2a5a8861c014ae117ff1dc8f170d0ee9224766fccdf92f1d8dc94fb4605bd6"
+    ],
+    "CL1343": [
+      "CL1343-01",
+      "READY",
+      "READY",
+      24,
+      0,
+      0,
+      "ac270f58f289816b7e659edae230668a54cc2cc25f6ef42c903d5445876bc0ae"
+    ],
+    "CL1344": [
+      "CL1344-02",
+      "FINDING",
+      "FINDING",
+      10,
+      5,
+      0,
+      "acea8998826568b5784c77a9de4f488657c0a3e27db492c910e09b8e92591d49"
+    ],
+    "CL1345": [
+      "CL1345-02",
+      "FINDING",
+      "FINDING",
+      8,
+      2,
+      0,
+      "64fd54d547712ea07d4c4768e48163bd727991c9f457a175ddc72f0f22524c8c"
+    ],
+    "CL1346": [
+      "CL1346-02",
+      "PARTIAL",
+      "PARTIAL",
+      9,
+      3,
+      0,
+      "8a34cbe98ce5cd51e979ae6b01233b1ebefd1cb476cee2d056c28c43f7392495"
+    ],
+    "CL1347": [
+      "CL1347-01",
+      "READY",
+      "READY",
+      4,
+      0,
+      0,
+      "21f12855794e32e2fd62e0710fbc7853eb4a737bd99084760a8286108ad2b42c"
+    ],
+    "CL1348": [
+      "CL1348-01",
+      "FINDING",
+      "FINDING",
+      4,
+      1,
+      0,
+      "920b8baf1356bee1fcc6708271270ff9d63adbd2443764800ee04ea734e88e68"
+    ],
+    "CL1349": [
+      "CL1349-01",
+      "FINDING",
+      "FINDING",
+      4,
+      1,
+      0,
+      "224f4504800d311e15d236176469a58f07b0ecd2903c903d1c6bacdb57f2bada"
+    ],
+    "CL1350": [
+      "CL1350-05",
+      "PARTIAL",
+      "PARTIAL",
+      6,
+      0,
+      0,
+      "8642aaca4c0cc369371f745dffc37e6e379c3f446975f414570756b847a2105d"
+    ],
+    "CL1351": [
+      "CL1351-03",
+      "READY",
+      "READY",
+      5,
+      0,
+      1,
+      "964aea4c0cfe4b09f4e8d9b2239c7eba95e6701628292cc30ab641fe21fa2a6d"
+    ],
+    "CL1352": [
+      "CL1352-02",
+      "READY",
+      "READY",
+      11,
+      0,
+      0,
+      "6fecf1ee06dfc367a5511a3d798ce00e56d3aa65c94f98d827f05b87d0ee75ec"
+    ],
+    "CL1353": [
+      "CL1353-03",
+      "READY",
+      "READY",
+      14,
+      0,
+      0,
+      "c530d4e3d973d258f6719a4ef27d3d7a32f04873e3170cbeb16ddf3fdf6e702f"
+    ],
+    "CL1354": [
+      "CL1354-03",
+      "FINDING",
+      "FINDING",
+      8,
+      1,
+      4,
+      "6a0ba24c8fb3ef0978b29b63e74f1e7da33170b91fc055d169832c0208b64db1"
+    ],
+    "CL1355": [
+      "CL1355-04",
+      "PARTIAL",
+      "PARTIAL",
+      22,
+      0,
+      9,
+      "80abfb135c973b04b01334e9404cc24e7274c4bb136cb22c25f6129ad00bc5ea"
+    ],
+    "CL1356": [
+      "CL1356-02",
+      "FINDING",
+      "FINDING",
+      9,
+      5,
+      0,
+      "0bcc6e86d1cd4b5add9e00e750450a4701e18bde66a36824a4da995a46a989e3"
+    ],
+    "CL1357": [
+      "CL1357-01",
+      "FINDING",
+      "FINDING",
+      11,
+      5,
+      0,
+      "3208a72d3e2cf75d4575a5f183ffc91fe83a36799606200bbc3979c791c03bd8"
+    ],
+    "CL1358": [
+      "CL1358-02",
+      "READY",
+      "READY",
+      17,
+      0,
+      2,
+      "988869170b5635a3a29a728359e03a214dca8ae79acbb4c2e9ac8f3cbeff320e"
+    ],
+    "CL1359": [
+      "CL1359-01",
+      "READY",
+      "READY",
+      5,
+      0,
+      0,
+      "762b07e85cb40948d3289e6191567e2b7080769f5ad5568947edf8037f28bc45"
+    ],
+    "CL1360": [
+      "CL1360-02",
+      "FINDING",
+      "FINDING",
+      38,
+      8,
+      2,
+      "0474a660bfd43d6e43e5b0facec11ba9f9ac1ece015b49b55069e0228cf13521"
+    ],
+    "CL1361": [
+      "CL1361-01",
+      "READY",
+      "READY",
+      54,
+      0,
+      2,
+      "fded8774e9149ba429810d8df95b7cf7b30148ef6db293eac1958d6c2d1cf9ec"
+    ],
+    "CL1362": [
+      "CL1362-02",
+      "READY",
+      "READY",
+      61,
+      0,
+      5,
+      "c3b4e1e3a338bbd1657cc61c8c3fd58413113fb89685c7fd06bd309ea18fb53f"
+    ],
+    "CL1363": [
+      "CL1363-02",
+      "READY",
+      "READY",
+      62,
+      0,
+      2,
+      "4e70623231ab552b5486bf32edc8fdc124a9cfba3ba85cad901a9a0d847df7de"
+    ],
+    "CL1364": [
+      "CL1364-01",
+      "READY",
+      "READY",
+      60,
+      0,
+      1,
+      "0e5d2f6fc881d28fdf8cf44a4ef24d720b29b7c92b4230c26aeed9dbe85f97fb"
+    ],
+    "CL1365": [
+      "CL1365-01",
+      "READY",
+      "READY",
+      60,
+      0,
+      0,
+      "e381432f7406482cd1868537497203533e8d99fef8f48d4bd6056f1711e74b13"
+    ],
+    "CL1366": [
+      "CL1366-01",
+      "READY",
+      "READY",
+      60,
+      0,
+      0,
+      "86dc663a11566847a51cac300f8e4fe977ee983dbf0a4dfb2bd3e97623b12358"
+    ],
+    "CL1367": [
+      "CL1367-01",
+      "READY",
+      "READY",
+      36,
+      0,
+      2,
+      "b896f964b1941e187e2a2f6f3f4ca506ae0977fcc5cc621c1d9a5d6048d1f8dc"
+    ],
+    "CL1368": [
+      "CL1368-01",
+      "READY",
+      "READY",
+      47,
+      0,
+      5,
+      "7a07a67062ed21f8d58f9b139af47ed220d295159e3341f6c06754554cce7b90"
+    ],
+    "CL1369": [
+      "CL1369-01",
+      "READY",
+      "READY",
+      70,
+      0,
+      0,
+      "f779eca9142bdf38b8dc30efd8fe2ec34ee6700bd33727f6f9a45f90322e1bf4"
+    ],
+    "CL1370": [
+      "CL1370-02",
+      "READY",
+      "READY",
+      53,
+      0,
+      4,
+      "3ce09de01409abfcd48ffb782ebb21e8eaf3b6939b1e2791a36248eb532cfb1b"
+    ],
+    "CL1371": [
+      "CL1371-01",
+      "PARTIAL",
+      "PARTIAL",
+      50,
+      0,
+      1,
+      "b36b14fb2ea3d33c3e095f605b08c0ac863eddd8636097afa1b930e2bb12a7f1"
+    ],
+    "CL1372": [
+      "CL1372-02",
+      "READY",
+      "READY",
+      36,
+      0,
+      0,
+      "975b725fa89743ae21ad4d0e4545ae64f602817c3cd3022de1cca868c38495cf"
+    ],
+    "CL1373": [
+      "CL1373-05",
+      "PARTIAL",
+      "PARTIAL",
+      26,
+      0,
+      18,
+      "0e0708fe1470a4d1cb917ebf9e634a2a6300e12f0244ac4e18f94bb6f13359bd"
+    ],
+    "CL1374": [
+      "CL1374-01",
+      "PARTIAL",
+      "PARTIAL",
+      37,
+      0,
+      3,
+      "54acdd77b06ff8a912295991f7c4c3b91f1123dba7f972c18e3f067980c8bb11"
+    ],
+    "CL1375": [
+      "CL1375-04",
+      "PARTIAL",
+      "HOLD",
+      82,
+      0,
+      3,
+      "969c4bafac43e019be7929f8bd1cb773823976ea32c1a7d66d37ce9dab22f0fc"
+    ],
+    "CL1376": [
+      "CL1376-01",
+      "READY",
+      "READY",
+      62,
+      0,
+      3,
+      "4366367f3d4ad007b47663909407c80f84325ad40a9ad8c4d3476188d0ab0c75"
+    ],
+    "CL1377": [
+      "CL1377-02",
+      "READY",
+      "READY",
+      58,
+      0,
+      0,
+      "7bff56036e1017426583ecad206955cab64f3c04de9e3aa662d08b144f6f7409"
+    ],
+    "CL1378": [
+      "CL1378-02",
+      "READY",
+      "READY",
+      57,
+      0,
+      2,
+      "37c27cc9d6de1f335d15432a37b440814e0d9a7bbabe3995ed86cc8ebace34b3"
+    ],
+    "CL1379": [
+      "CL1379-01",
+      "READY",
+      "READY",
+      57,
+      0,
+      3,
+      "2cedaa7f44ae6422aa3667f18d88386c5abc51120676e9be8018a56f4c42e4bd"
+    ],
+    "CL1380": [
+      "CL1380-02",
+      "READY",
+      "READY",
+      24,
+      0,
+      0,
+      "2c81f18d2b10ecb2886c619ceb8e885ecd3364ad622a813fd234f9558ef83d35"
+    ],
+    "CL1381": [
+      "CL1381-02",
+      "READY",
+      "READY",
+      52,
+      0,
+      2,
+      "a8f52cb7e12b22bbdb8cb5bb4085d30252ec64809990981343c71b884da2d502"
+    ],
+    "CL1382": [
+      "CL1382-01",
+      "READY",
+      "READY",
+      54,
+      0,
+      2,
+      "dec82bee499e21974465e4d7475d1ff43e0253aefe4fc61dea0194bfa16c0eab"
+    ],
+    "CL1383": [
+      "CL1383-03",
+      "READY",
+      "READY",
+      78,
+      0,
+      4,
+      "7db818bbf0821c44fa24f6d81919047e601fe5ff1825f0ffcace59cd53224755"
+    ],
+    "CL1384": [
+      "CL1384-01",
+      "READY",
+      "READY",
+      42,
+      0,
+      0,
+      "68c6e1592a1fb87f6143d1e3c5944bec94661c4669c7f72569fc7df1c155483f"
+    ],
+    "CL1385": [
+      "CL1385-01",
+      "FINDING",
+      "FINDING",
+      35,
+      6,
+      2,
+      "e36e4cadb9bae7dd1a2afb29cad7c11b0716fa42d496c02903ba52b6faa41ff5"
+    ],
+    "CL1386": [
+      "CL1386-01",
+      "READY",
+      "READY",
+      44,
+      0,
+      0,
+      "a74168779f526e207d516c7ad6e59aebfbd054e8120f2d46f16f403c8bc46ce4"
+    ],
+    "CL1387": [
+      "CL1387-01",
+      "READY",
+      "READY",
+      42,
+      0,
+      0,
+      "46d5f46e646d12ef20a048957e3a1d092ff1cfe91926cacc445201a54a1cb7d3"
+    ],
+    "CL1388": [
+      "CL1388-01",
+      "PARTIAL",
+      "PARTIAL",
+      40,
+      0,
+      0,
+      "8682bb876b8ca82595aca4a82312573ee887de9b6dfecf0b0f4d9ee387568790"
+    ],
+    "CL1389": [
+      "CL1389-02",
+      "READY",
+      "READY",
+      7,
+      0,
+      0,
+      "44160e11c85293b02e410c77411a17b31144f847b48cdf7e9708f27b9dfd20d0"
+    ],
+    "CL1390": [
+      "CL1390-02",
+      "READY",
+      "READY",
+      8,
+      0,
+      0,
+      "28621b2359636349c2cbac78036d4ee4dcbc3f39c06ea5fdecd5483e77fca415"
+    ],
+    "CL1391": [
+      "CL1391-02",
+      "FINDING",
+      "FINDING",
+      19,
+      2,
+      0,
+      "9d147bc81e38f5f95a71c7677a30466ebad71a5d74252c00dc91e2a2dce33126"
+    ],
+    "CL1392": [
+      "CL1392-02",
+      "READY",
+      "READY",
+      5,
+      0,
+      0,
+      "db24b75b58e11bcaa0751591219b5d5b1cf2e7f869ef0225f336c14962f873d4"
+    ],
+    "CL1393": [
+      "CL1393-02",
+      "PARTIAL",
+      "PARTIAL",
+      7,
+      0,
+      0,
+      "6988512e1a83170a47ddb1d31bc4852ca741a161e96ad0df068e038118c21ca9"
+    ],
+    "CL1394": [
+      "CL1394-01",
+      "FINDING",
+      "FINDING",
+      29,
+      5,
+      0,
+      "f00581fd576250eb2c87ffdb72a90188bc8401ad5af8f063281f75d76120b832"
+    ],
+    "CL1395": [
+      "CL1395-03",
+      "READY",
+      "READY",
+      5,
+      0,
+      0,
+      "43775dd4fc3d01e033e2fd5a0e5033f83fd4f22a1230d9b7a2f17448428c59d4"
+    ],
+    "CL1396": [
+      "CL1396-02",
+      "READY",
+      "READY",
+      37,
+      0,
+      0,
+      "8f7a3495b4c73c0eac665d0b7c0b5d59928a472977ecb4f3378047f776a0cf00"
+    ],
+    "CL1397": [
+      "CL1397-01",
+      "READY",
+      "READY",
+      27,
+      0,
+      0,
+      "13c176f57fef41ad00af09eed8d9824d1216c28de0efd20bd735f2e1919d3527"
+    ],
+    "CL1398": [
+      "CL1398-02",
+      "READY",
+      "READY",
+      43,
+      0,
+      10,
+      "4f2a2c4d35cd1a966660ca0663d05c6678ce5014bf655c4777abe16804a512f6"
+    ],
+    "CL1399": [
+      "CL1399-01",
+      "READY",
+      "READY",
+      48,
+      0,
+      0,
+      "bc8ee91a041adaf11ac9bbfb01f69fb173d9678da5ca8a32800aa44b0590c46a"
+    ],
+    "CL1400": [
+      "CL1400-01",
+      "READY",
+      "READY",
+      52,
+      0,
+      0,
+      "fe740ffa66252a70ee5be6fb385ea5ee5a5dec4f16f316403cd7b4fb48a510f8"
+    ],
+    "CL1401": [
+      "CL1401-01",
+      "READY",
+      "READY",
+      74,
+      0,
+      0,
+      "ccaa54a2bbbe253854de86f82d6a110a34d0374f5cd821d532caf61bc0a9712f"
+    ],
+    "CL1402": [
+      "CL1402-01",
+      "READY",
+      "READY",
+      50,
+      0,
+      0,
+      "6f134acb8085394a49d8cb46f054a87e431fef02451f44376140065ddf1e57ed"
+    ],
+    "CL1403": [
+      "CL1403-01",
+      "READY",
+      "READY",
+      56,
+      0,
+      0,
+      "6510bcf92c0222227ed253a24f796e3756e4741c011493b4aa70cc2cda7a229e"
+    ],
+    "CL1404": [
+      "CL1404-01",
+      "FINDING",
+      "FINDING",
+      28,
+      8,
+      0,
+      "dc055a2732ba84f4db2e81a5ebab1cb981ebb1d64b51f66a7860dc55f8e4054a"
+    ],
+    "CL1405": [
+      "CL1405-01",
+      "FINDING",
+      "FINDING",
+      20,
+      9,
+      0,
+      "6e7c017979c148121f2851d9b2e2c86c38448d1602e36d26a2bf5966946f78c7"
+    ],
+    "CL1406": [
+      "CL1406-01",
+      "FINDING",
+      "FINDING",
+      19,
+      8,
+      0,
+      "d061ad3078c8419b06f32ad32f6ff6a6a1816a90f5b9c4d7e4406fe595ef0c6a"
+    ],
+    "CL1407": [
+      "CL1407-01",
+      "FINDING",
+      "FINDING",
+      18,
+      6,
+      0,
+      "cb83417aa98a660f83cdf47bfe74148e773311963279c499d3740c0117e924ff"
+    ],
+    "CL1408": [
+      "CL1408-01",
+      "FINDING",
+      "FINDING",
+      17,
+      10,
+      0,
+      "014add4ecbf16465f5fa10bf844e5dd8d0b0f18d181dd54d236695fc035c415f"
+    ],
+    "CL1409": [
+      "CL1409-01",
+      "FINDING",
+      "FINDING",
+      16,
+      7,
+      0,
+      "ea7bf614130f746188f039b07fc7b19b7e30ae99264ff1c2550d19c0dd1ab8a5"
+    ],
+    "CL1410": [
+      "CL1410-01",
+      "FINDING",
+      "FINDING",
+      22,
+      12,
+      0,
+      "dc7c737dd4876c5817d8b38882503d6142e1ac41d4e65005c765c610d3235001"
+    ],
+    "CL1411": [
+      "CL1411-01",
+      "READY",
+      "READY",
+      16,
+      0,
+      0,
+      "ab276158f2adf773456ff62bf9cd08c21fbb6f361b491c200fe1edeefe6f6050"
+    ],
+    "CL1412": [
+      "CL1412-07",
+      "FINDING",
+      "FINDING",
+      6,
+      2,
+      0,
+      "1f05d7e9e5d5ed030ce8266a0ec88a95e38a1894582eec45007cdb5a4948a8a5"
+    ],
+    "CL1413": [
+      "CL1413-01",
+      "READY",
+      "READY",
+      21,
+      0,
+      0,
+      "d2df4c7248f82fef1a47889304f3575deecaabd9617f563d5a24a6acabbc79e1"
+    ],
+    "CL1414": [
+      "CL1414-01",
+      "FINDING",
+      "FINDING",
+      20,
+      8,
+      0,
+      "c0afe2f97204f74d52251e5ab02e8a4ad35082486d27914909cc0955a7011109"
+    ],
+    "CL1415": [
+      "CL1415-01",
+      "FINDING",
+      "FINDING",
+      20,
+      8,
+      0,
+      "e926e5c9db9c0e4ba8eb320fd0b8ffeb4aa413498b186143d91749b490564639"
+    ],
+    "CL1416": [
+      "CL1416-02",
+      "FINDING",
+      "FINDING",
+      6,
+      2,
+      0,
+      "fabf5f2098df5c021db6d2a8b3f12859fb752b3c30cfc776158aa4582b71a029"
+    ],
+    "CL1417": [
+      "CL1417-01",
+      "FINDING",
+      "FINDING",
+      6,
+      2,
+      0,
+      "c200f8126d718761af1e4d34f5d0461bdd57a8ef7a66f7632a2f0b726947599b"
+    ],
+    "CL1418": [
+      "CL1418-01",
+      "FINDING",
+      "FINDING",
+      6,
+      2,
+      0,
+      "e71be7c6092a5a63fc431cac48b792f93b8d5951bcdc30d4240b6f2d1af6d2ff"
+    ],
+    "CL1419": [
+      "CL1419-01",
+      "FINDING",
+      "FINDING",
+      7,
+      3,
+      0,
+      "7d7b84bc280114db80024a362cebc19c6c91b7705c2478d05c0be7c791a7a2f4"
+    ],
+    "CL1420": [
+      "CL1420-01",
+      "FINDING",
+      "FINDING",
+      16,
+      6,
+      0,
+      "8061dec1031a9625bcd23c7e3a740ae229243f3bed1e1aad3817fac2983d6418"
+    ],
+    "CL1421": [
+      "CL1421-02",
+      "FINDING",
+      "FINDING",
+      17,
+      2,
+      2,
+      "52ca41bafef1e37094982f295ad75781283816957e37a960c031f31c0e75f7a2"
+    ],
+    "CL1422": [
+      "CL1422-01",
+      "FINDING",
+      "FINDING",
+      16,
+      12,
+      0,
+      "fabe88fa76588719dc572cebdfddad83db6839d0764fbb158db94822e35a6798"
+    ],
+    "CL1423": [
+      "CL1423-02",
+      "FINDING",
+      "FINDING",
+      12,
+      6,
+      0,
+      "3bac3e86eaa0938d784a52a76e92607d768135f5a4874e332d47cc348b22c84b"
+    ],
+    "CL1424": [
+      "CL1424-02",
+      "READY",
+      "READY",
+      12,
+      0,
+      6,
+      "518ff06ca49f3bf28661182d6ac83383eb88bbaadba145759567c311f37ef5f5"
+    ],
+    "CL1425": [
+      "CL1425-01",
+      "READY",
+      "READY",
+      6,
+      0,
+      0,
+      "d9a5247668b3bb210c8ecf7d2f7702576a92ff77701016e035349506bd53e331"
+    ],
+    "CL1426": [
+      "CL1426-01",
+      "READY",
+      "READY",
+      4,
+      0,
+      0,
+      "142b76e0c167844f3d184623295dd2e6eec5555e2ba9aa1885457a08960101fe"
+    ],
+    "CL1427": [
+      "CL1427-02",
+      "READY",
+      "READY",
+      4,
+      0,
+      0,
+      "54b8301b6cb8772f358f7ad00475e07106fec69c27fcd5b9eb712af90183557a"
+    ],
+    "CL1428": [
+      "CL1428-02",
+      "PARTIAL",
+      "PARTIAL",
+      4,
+      0,
+      2,
+      "190e81e8bf8d497487399b5267067ca651383fd85ce1684e88ca98404ec9d908"
+    ],
+    "CL1429": [
+      "CL1429-02",
+      "PARTIAL",
+      "PARTIAL",
+      2,
+      0,
+      2,
+      "7fc9fde3917a0ea820fa419dc5142010cf95b356f13ac6fafb460507cb381f53"
+    ],
+    "CL1430": [
+      "CL1430-03",
+      "READY",
+      "READY",
+      30,
+      0,
+      6,
+      "02c3ab32b8b610688b9f32b7b28519fc7652e4724341eed61f710d39d0d84bfc"
+    ],
+    "CL1431": [
+      "CL1431-01",
+      "PARTIAL",
+      "PARTIAL",
+      2,
+      2,
+      2,
+      "b902e0bfb5d3656c8295eb918ece1ad562f2e4f1ac735785e21bc06a80d0d7be"
+    ],
+    "CL1432": [
+      "CL1432-01",
+      "READY",
+      "READY",
+      4,
+      0,
+      0,
+      "46fca724f7861a33600db0892e99d9e0e1e007662dcc4718faf383fb2e7c2783"
+    ],
+    "CL1433": [
+      "CL1433-03",
+      "PARTIAL",
+      "PARTIAL",
+      8,
+      0,
+      4,
+      "824f95bece2c8054bdfe2978d8cb32ef1540b0e561ec6b3d70c5e0a4f25132a9"
+    ],
+    "CL1434": [
+      "CL1434-03",
+      "PARTIAL",
+      "PARTIAL",
+      6,
+      0,
+      0,
+      "b0bcd2e5d82adf07adaef42f6b69abb46cbb607fffe3aa8737fe95ca9a02a0cd"
+    ],
+    "CL1435": [
+      "CL1435-01",
+      "PARTIAL",
+      "PARTIAL",
+      6,
+      0,
+      4,
+      "97786f59e656fb4c092905c2e149d527f6efb26f4bcd76926f53c21f06fdd59c"
+    ],
+    "CL1436": [
+      "CL1436-06",
+      "READY",
+      "READY",
+      2,
+      0,
+      0,
+      "158aeadf3db4da9804f287c05f635be888609d2071be5466bcdc2d676019ab92"
+    ],
+    "CL1437": [
+      "CL1437-02",
+      "PARTIAL",
+      "PARTIAL",
+      8,
+      0,
+      8,
+      "66265eae603bca583139a50ca05faf896b4bae7be9a865916af8d6524a1ee40a"
+    ],
+    "CL1438": [
+      "CL1438-04",
+      "READY",
+      "READY",
+      10,
+      0,
+      0,
+      "fd8c947db7370f7c3a25e233965abeb85fd5ee24429460119e5c73ec2a9d1da3"
+    ],
+    "CL1439": [
+      "CL1439-01",
+      "PARTIAL",
+      "PARTIAL",
+      12,
+      0,
+      0,
+      "0f1c9d96e0b8955b6bcd62ac576532bb653cb0afdc4c85aa59903cb41ddaacf6"
+    ],
+    "CL1440": [
+      "CL1440-04",
+      "READY",
+      "READY",
+      6,
+      0,
+      0,
+      "538120b3fc963c5443542a67ceb19db936c178829c93dfb34a374b493e23cbdb"
+    ],
+    "CL1441": [
+      "CL1441-07",
+      "READY",
+      "READY",
+      7,
+      0,
+      1,
+      "eeb36ba24e764980fc525938ec2d0518e1f9a734b99e5ad09aa0fc4e2a752ad0"
+    ],
+    "CL1442": [
+      "CL1442-03",
+      "PARTIAL",
+      "PARTIAL",
+      4,
+      0,
+      0,
+      "1b62bc53a2504a07f78eecd056b2025563222b2e2ad569c43dfa543cb0a12ab7"
+    ],
+    "CL1443": [
+      "CL1443-04",
+      "READY",
+      "READY",
+      8,
+      0,
+      0,
+      "c3b997e55a2b379f3dcffb9eee3337f5a7b96f32ae6f44020ad27b34d6029df5"
+    ]
+  },
+  "held": {
+    "CL1375": "CL1375-04. 82 JUnit cases but 80 workload rows. Two guard trace IDs use numeric side instead of long/short, with test ID as request hash. Superseding evidence requested."
+  },
+  "columns": [
+    "attempt",
+    "whole_id",
+    "attempt_status",
+    "tests_per_role",
+    "failed_per_role",
+    "observation_rows_declared",
+    "manifest_sha256"
+  ],
+  "status_counts": {
+    "PARTIAL": 42,
+    "READY": 89,
+    "FINDING": 29
+  },
+  "tests_per_role": 4499,
+  "red_per_role": 161,
+  "verified_id_count": 159,
+  "verified_tests_per_role": 4417
+}

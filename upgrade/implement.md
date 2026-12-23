@@ -98272,3 +98272,22 @@ không có ID trùng hoặc dòng tình huống trùng nguyên văn với ma tr�
 Launcher giữ đúng hash. Không có scratch cần xóa. Hệ thống còn
 511.828.299.776 byte và 80.654.700 inode, toàn máy giảm 8.122.368
 byte khả dụng từ đầu lượt trong khi các tiến trình khác cùng chạy.
+
+### CL2604–3603 · Xác nhận bàn giao và kiểm hai phiếu trước
+
+Claude xác nhận đủ năm phiếu lúc 18:34:03 UTC ngày 23/12/2026. SHA256
+của CL2604_CL3603.sha256 là 521a75c6cfdfc49610971b2ce8c33626e720d3969f4114e5ecddf7e0490bb157.
+Tại ACK chưa chạy ID dự phòng. Nhóm nào chốt dải trước nối việc ngay.
+
+- [CL1156–1283](ag_cases/verification-cl1156-cl1283-final.json) đối chiếu
+  128/128 ID với 3.770 lượt mỗi vai, 116 đỏ.
+- [CL1284–1443](ag_cases/verification-cl1284-cl1443-final.json) đối chiếu
+  159/160 ID với 4.417 lượt mỗi vai, 161 đỏ. Giữ riêng CL1375-04.
+  Hai vai có 82 JUnit nhưng chỉ 80 dòng workload. Hai guard hedge dùng
+  tên test làm hash và ghi side dạng số khác ID trong JUnit. Claude nhận
+  yêu cầu bổ sung định danh và digest đúng, giữ bản cũ để đối chiếu.
+
+Đã kiểm hash, JUnit, trace, nguồn import, bản cài và cleanup theo từng
+attempt được chọn. Số lượt gồm cả quan sát, lỗi fixture và ca đối chứng.
+Không dùng số ca đỏ làm số lỗi độc lập. Chưa duyệt runtime, CI hay release.
+Hai tệp tổng hợp giữ trong vùng biên nhận. Không xóa tệp hay dừng job.
