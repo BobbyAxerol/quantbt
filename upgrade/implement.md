@@ -98002,3 +98002,11 @@ bản sửa riêng. Không tự ký PARTIAL. Giữ CI và phát hành tạm dừ
 Bổ sung hướng dẫn xác minh đủ đoạn trước khi công bố win rate và thứ tự
 nhận phần lẻ theo bill. Không thay cơ chế accounting. Theo dõi trên
 hai vai trò và giữ nợ đối chứng tập đoạn độc lập ở CL714, CL814–828.
+
+#### CL644–683 · 40 ID đã nhận, chín nhóm installed đã kiểm
+
+[Biên nhận, ngoại lệ lịch sử và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl683-installed-checkpoint).
+Giữ nhãn lúc bàn giao, hạ CL652 về PARTIAL sau khi đọc chéo. Đã giao
+năm phép kiểm bổ sung và nối CL684–723 với CL724–843. Claude ACK và
+START cả hai phiếu. Tiếp tục nhận từng ID và so receipt theo đúng pin.
+Chưa đóng toàn bộ roster hay cấp quyền thực hiện hosted CI.

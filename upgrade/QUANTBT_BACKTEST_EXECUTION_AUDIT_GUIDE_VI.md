@@ -13165,3 +13165,32 @@ CL714 và CL814–828. [Cách chia funding](../docs/alpha_portfolio.md)
 bổ sung ví dụ CL699 theo split_counts và thứ tự sorted của held.
 Giữ nguyên cách ghi sổ. Tài khoản bảo toàn từng count, các chủ có thể
 chịu phần dư lặp lại. Giữ đính chính CL651 và CL699 ngoài receipt cũ.
+
+<a id="cl683-installed-checkpoint"></a>
+### CL644–683 · Đã tiếp nhận đủ ID, đang kiểm installed
+
+[Biên nhận và hash các lượt chạy](ag_cases/verification-cl683-installed-checkpoint.json).
+Trên pin cũ Claude giao 40 ID, 1.915 ca mỗi vai, 186 đỏ, giữ riêng 36 ca
+CL650–03. Nhãn lúc nhận gồm 21 FINDING, 17 READY, 2 PARTIAL. Sau đọc
+chéo chuyển CL652 sang PARTIAL vì chưa có child IOC. Đợi phiếu bổ sung
+CL646, CL652, CL655, CL670 và CL682. Giữ riêng thiếu lịch sử CL679.
+Bốn ô CL677 chỉ chứng minh ID lặp chưa bị bác. Sáu ô CL670 thiếu tiền
+lệnh sau, không cho biết depth còn hay hết.
+
+Bobby cho dùng slot khác. Primus check dựng native sau 222 giây chờ.
+Đóng gói core ban đầu thiếu build. Giữ nguyên wheel native, dùng build
+1.5.0 và pyproject_hooks 1.2.0 từ cache, chạy lại sau 354 giây chờ.
+Trong lúc đợi, kernel dừng job Python khác tại trần main 8 GiB. Đã lưu
+chứng cứ main-oom ở .maturin/codex-cl643/receipts, xác minh không còn
+process hay dependency, giữ khóa và khởi tạo lại riêng slice trống.
+Hash của unit, launcher và helper giữ nguyên. Không đổi giới hạn.
+
+Hai core wheel giống nhau, 899 file khớp source, ELF f7bd0976. Chín
+nhóm đã đối chiếu ở checkpoint có 2.548 ca mỗi vai trò, 2.524 đạt và
+24 đỏ. Đúng 16 ID của [roster lịch sử V3](../tests/v3_history_roster.json)
+đều bị chặn bởi EVENT_V3_RETIRED. Bộ retirement riêng đạt 18/18.
+Tám ô CL614 lưu hành vi cũ. Cả 52 lần tráo ID bị bác và 24 bản gốc
+đọc đúng. Không tính các ca đỏ thành PASS. Lần nạp CL647 thiếu fixture
+01 được lưu riêng. Chạy lại wave16r đạt 164/164 cả hai vai. Giữ artifact,
+log, bộ cài và scratch còn dùng. Host giảm 250.171.392 byte trong cửa
+sổ đo. Chưa kết luận các nhóm đang chạy. CI và phát hành vẫn tạm dừng.
