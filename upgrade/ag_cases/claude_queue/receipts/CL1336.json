@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1336-01",
+  "profile": "Synthetic offline. test_restore_after_every_callback, test_turned_twice_ends_on_the_first_split",
+  "receipt": ".maturin/claude-review-01/receipts/CL1336-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "aa1f350564ad1b582f79e258829e21589bd8339c2079db136506133385b78aff",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_restore_after_every_callback": 8,
+    "test_turned_twice_ends_on_the_first_split": 4,
+    "test_two_counts_for_three_owners": 16
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 16,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "fc51a9aa8895cddb4e253da037fa1ef9f05c1f6079521b2dc40ea7f402c72da4",
+    "plan_copy.md": "a85cccbecd995fe7f9fdaac2bf7efc0b1d9a71e78df0751619c0dcbdd973ba28",
+    "direct.xml": "61b58f9ac0b88540ed9a3a5ce1ab47f0ab6a342a2b533d7b4f9d98861f3916d3",
+    "rebuilt.xml": "5e35bddb50ee627342504bd429d85bba78d12808f030d989370936cf196bb623",
+    "direct.trace.jsonl": "b9d7366d71b5aeeea769e5a8d95157fec673c56876ef0196cb7a8e2b46b07e09",
+    "rebuilt.trace.jsonl": "b9d7366d71b5aeeea769e5a8d95157fec673c56876ef0196cb7a8e2b46b07e09",
+    "report.md": "70e4d3d785d31cf2585bd0a6241021262cc4fc6683ac254a4189d6d7ea50228d",
+    "cleanup.json": "d86c99a6a3d11ad2d4497c211fe9bb56c973bf424103dd6830e0ec41240be4a4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Funding và phần dư của nhiều chủ. Kiểm ba owner chia hai count qua hai lần correction trái dấu.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}
