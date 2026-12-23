@@ -1,0 +1,51 @@
+{
+  "attempt": "CL1509-01",
+  "profile": "Synthetic offline. test_foreign_rebate_does_not_fund, test_observe_while_fx_is_lost",
+  "receipt": ".maturin/claude-review-01/receipts/CL1509-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "97bf925029bc4de73d305068ef215b9765806b85024011f233523e4031cba532",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_foreign_rebate_does_not_fund": 2,
+    "test_observe_while_fx_is_lost": 4,
+    "test_restore_same_currency_pending_short": 3,
+    "test_same_currency_control": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 4,
+    "restore": 3,
+    "observe": 4
+  },
+  "sha256": {
+    "test_copy.py": "898be552280fc7d8e0fdfd908b9b51bfab0f455a7f2aafd675c4f5aede2e0162",
+    "plan_copy.md": "95f3f4e43eaa7e1a5f414da59bf3f098719693dfddc40efe2f2d678fc6fc9538",
+    "direct.xml": "218df11dec08ef55ec839235c394b90dba00ca35c499ee1cff7af032bf30e532",
+    "rebuilt.xml": "99b11503e3e7aa0a0b3c4e08a64af4bbdb44303f05b17beba8ad6afd49ece0d1",
+    "direct.trace.jsonl": "52e1e50081c82fa9e76d89d747b47e372df6f89af79f5b304ea05b76f6cd7826",
+    "rebuilt.trace.jsonl": "52e1e50081c82fa9e76d89d747b47e372df6f89af79f5b304ea05b76f6cd7826",
+    "report.md": "dab12ef62a1bfbee01798acac1c8093950c791046f0ac65748a3c917a03531fa",
+    "cleanup.json": "f330d39559a1f11e5337090cdd2daa7862ba0be1761eb2e4d5378032c19659ab"
+  },
+  "failed_ids": [
+    "test_restore_same_currency_pending_short[14]",
+    "test_restore_same_currency_pending_short[16]",
+    "test_restore_same_currency_pending_short[17]",
+    "test_same_currency_control[pending-short]"
+  ],
+  "reported_distinct_hashes": 13,
+  "assignment": "Hai maker tranh cùng hạn mức. Kiểm khác đồng phí không có FX.",
+  "pass_count_by_junit_per_role": 9,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_same_currency_control[pending-short]",
+    "request_hash": "ce32215513774e9077baa77d3c7480250dcd9f08b6ed71d2be2ec12e7c19c2b4",
+    "observed": true,
+    "expected": false
+  }
+}
