@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1055-02",
+  "profile": "Synthetic offline. test_fresh_rate, test_stale_rate_is_not_a_number",
+  "receipt": ".maturin/claude-review-01/receipts/CL1055-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "82be05f2e18fa18f21415b58739667c77a77c44ee5c4ea31eedff28f4bcfd04c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_fresh_rate": 16,
+    "test_stale_rate_is_not_a_number": 16
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "51be2a341c3d4742dbfda26e6d4095292bd2d076dc2d81876c00c3e6e687e945",
+    "plan_copy.md": "3b948b5bce1b000ec6ee78a80fbab523deaff17b4df74df47aa08a922824ebfe",
+    "direct.xml": "baa1fb94017a17ac358f4804b6684b920327a04c57d2bbaa2dead4c83dc8f472",
+    "rebuilt.xml": "8fcaff4a087c2b11994e606f7be8e14bfd403d03f90ebcb2b2427bf35b09ae5e",
+    "direct.trace.jsonl": "31b2fb1a78c12c5f4ceb5a47901700ad66b288908408eb10214802f6bdbf0683",
+    "rebuilt.trace.jsonl": "31b2fb1a78c12c5f4ceb5a47901700ad66b288908408eb10214802f6bdbf0683",
+    "report.md": "d240d76658f771b36e8a9d41bc2a4193d46142cc4d42cc831ceea7a9e51757a8",
+    "cleanup.json": "59ed0d579ca1ad6a74c83f146841bd824b5a2733dc45dcf4669c30c332c4b7de"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Phí đóng sau khi quay qua zero. Kiểm phí bằng đồng thứ ba hết hạn rate lúc nhận.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15"
+}
