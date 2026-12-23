@@ -1,0 +1,50 @@
+{
+  "attempt": "CL494-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL494-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6125a3f1b1ade2d983dec2e649b4f1343feff259f7794c275c5e238940f5c74e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 41,
+  "trace_rows_per_role": 41,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_amount_at_the_shortfall_boundary": 5,
+    "test_existing_principal": 6,
+    "test_flat_pnl_with_principal_and_no_free_quota": 2,
+    "test_free_quota": 2,
+    "test_mark_changes_before_the_repayment": 6,
+    "test_restore": 4,
+    "test_sign_of_unrealized_pnl": 12,
+    "test_two_lots": 2,
+    "test_without_unrealized_loss": 2
+  },
+  "trace_kinds": {
+    "sign": 12,
+    "boundary": 5,
+    "quota": 2,
+    "principal": 6,
+    "flat": 2,
+    "mark": 6,
+    "two": 2,
+    "booked": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "131000732461b771f60ea0bbcbaa7220bc46131c71db27036b41d480f761d6e4",
+    "plan_copy.md": "ee6559d8a71d55e16740ed4cdebd5bdce84f6a0c7e39fc5090db762833618d06",
+    "direct.xml": "0ef11db102c392d86d74f01fa7890259f99a9810d02dff446574681b1874c192",
+    "rebuilt.xml": "f29797e04f998aaf321abc9250a7b75d5418a98d4cef1df659c504072ff6467e",
+    "direct.trace.jsonl": "e08fff98123192a91a278ee48260c8a765b32375acb7b814231c62ce8706792a",
+    "rebuilt.trace.jsonl": "e08fff98123192a91a278ee48260c8a765b32375acb7b814231c62ce8706792a",
+    "report.md": "a76facd5bed07c815e9dcc0bcdfdc765b514a7c744e7e98f4a688c5beb24c638",
+    "cleanup.json": "8e1cd57f8441c3f51cdd132a0d5f5056f22a4219fe7fde0aa15d934ae0a01e98"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "Vay và lãi trên margin, forced repayment khi UPL đổi dấu.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 41
+}
