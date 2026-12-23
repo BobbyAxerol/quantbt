@@ -1,0 +1,39 @@
+{
+  "attempt": "CL375-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL375-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d9c626755fc8c497eeffd7872d4d83ad057c0c247370246822c20c7b3e2de97f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 81,
+  "trace_rows_per_role": 81,
+  "distinct_trace_request_hashes": 76,
+  "test_groups": {
+    "test_bar1m_has_no_trailing_route": 1,
+    "test_known_print_order": 28,
+    "test_restore_on_the_boundary": 4,
+    "test_unordered_bars_trail_from_the_close": 48
+  },
+  "trace_kinds": {
+    "new": 76,
+    "restore": 4,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "bf92f2122442595efd1cfd83578122dd364693cf3c7ab848f8bff839fbc8b339",
+    "plan_copy.md": "bc639a2d9a8c98603318c93b8d373849ab5b781db1ff06ba3626954c87edf3ac",
+    "direct.xml": "cbd34a41efde9b2bdcf9f567f172a1d49fe55710d6d923619c956bcad0414bf6",
+    "rebuilt.xml": "a7f4dd04b68f387817bfaa52ff45108eb26f586a40444997a3b4aa08ca546343",
+    "direct.trace.jsonl": "4c4ead08ffd4a3460d255db384668b738e7c93f6494a7e6d66ccbffcfdb7ae8b",
+    "rebuilt.trace.jsonl": "4c4ead08ffd4a3460d255db384668b738e7c93f6494a7e6d66ccbffcfdb7ae8b",
+    "report.md": "b7541fbc4926a73e614c024930b2b5b53c7a5eab6dc8a0e1689cc3cd62b47738",
+    "cleanup.json": "2f61a1d8db887c5b1b17b1bb1c8e24804e2b68b33c0dd84af82535c8c694109d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 76,
+  "assignment": "Trailing nâng đỉnh và chạm stop ở hai phía biên phút. Tách đường giá biết thứ tự với bar không biết thứ tự.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 81
+}
