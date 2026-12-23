@@ -1,0 +1,909 @@
+{
+  "installed": {
+    "input_hash": "1a8172ab3f84a0064516fe341e738cd9b4fe170643404c4ef31570f06fda97db",
+    "native_elf": "f7bd097685f29fa04a1ac7f285a9843cb90764eeb7ed458951524b4c28d90d39",
+    "package_files": 899,
+    "build": "CPython 3.12, dev native, offline local check only",
+    "artifacts": {
+      "direct": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "rebuilt": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "sdist": "4cbbc2c3e2612e368196f20e6064509987ace7e45f770b1a861ffbda45a93681",
+      "native": "8a37a3c55df758500ca40ce545e4b6f84567b4cf04de26b4d8f143f28bceebba"
+    }
+  },
+  "verified_groups": {
+    "wave26": {
+      "direct": {
+        "tests": 17,
+        "passed": 10,
+        "failed": 7,
+        "junit": "7b3d58c0ad41fa59831c4ccca39f589e560aa38ac1c74313949a357019892563",
+        "trace": "23e5b0e55df59b32f152fe04068dc0c1b249a11a4beaa3e874ed705360e95ba3",
+        "failed_ids": [
+          "test_the_pair[32-long-restored]",
+          "test_the_pair[32-short-restored]",
+          "test_the_pair[33-long-one run]",
+          "test_the_pair[33-long-restored]",
+          "test_the_pair[33-short-one run]",
+          "test_the_pair[33-short-restored]",
+          "test_a_corrected_fee[33]"
+        ],
+        "log_sha256": "5971139dc325743a95c058d77eedd5b2ab7d0cd3d5388a149e0ab723a628bfe7"
+      },
+      "rebuilt": {
+        "tests": 17,
+        "passed": 10,
+        "failed": 7,
+        "junit": "03aeddbfe890e1b34d0b814b63b1957af69f66a732d0ad7cad3a7e187f1b5704",
+        "trace": "23e5b0e55df59b32f152fe04068dc0c1b249a11a4beaa3e874ed705360e95ba3",
+        "failed_ids": [
+          "test_the_pair[32-long-restored]",
+          "test_the_pair[32-short-restored]",
+          "test_the_pair[33-long-one run]",
+          "test_the_pair[33-long-restored]",
+          "test_the_pair[33-short-one run]",
+          "test_the_pair[33-short-restored]",
+          "test_a_corrected_fee[33]"
+        ],
+        "log_sha256": "138f6704c65b6aaff8c4381d9efba0632e8de90cf40090570539ca5fa071c794"
+      },
+      "test_sha256": "952abda2cbda5c2faf85398f35b990bb2cdc98a810f21936279f47755f831631",
+      "helper_sha256": "abec486a943162431da79a856c61879b877cf618dab78e7ff4c40f1ade27ceae",
+      "plan_sha256": "18f149da93fe841cd26c9425e6a3e193d4fd85ff89b6d134029048a68ba49ef6",
+      "runner_log": "b29dae948a76a3c2116587514fd6ac6ecbc816aa73cc3cd480bf0e60fd8e702b"
+    },
+    "wave27": {
+      "direct": {
+        "tests": 17,
+        "passed": 12,
+        "failed": 5,
+        "junit": "6309831844baf82359a3976bbd02edae2346d3e6aa36614abd5777d0dc4153b3",
+        "trace": "6350d7a518863268b21982305ac1aba74d418522b19527aa1ab649dd2aafc539",
+        "failed_ids": [
+          "test_the_pair[33-long-one run]",
+          "test_the_pair[33-long-restored]",
+          "test_the_pair[33-short-one run]",
+          "test_the_pair[33-short-restored]",
+          "test_a_corrected_fee[33]"
+        ],
+        "log_sha256": "f7e0af04126fd9d5970b6bb23a95840492640079e4f2d14c3647e11c5a5883c6"
+      },
+      "rebuilt": {
+        "tests": 17,
+        "passed": 12,
+        "failed": 5,
+        "junit": "98a39b0cbc0634c0f40943b828cca1169c576ba88b41d1f731f859cff942f24d",
+        "trace": "6350d7a518863268b21982305ac1aba74d418522b19527aa1ab649dd2aafc539",
+        "failed_ids": [
+          "test_the_pair[33-long-one run]",
+          "test_the_pair[33-long-restored]",
+          "test_the_pair[33-short-one run]",
+          "test_the_pair[33-short-restored]",
+          "test_a_corrected_fee[33]"
+        ],
+        "log_sha256": "e5e22e52cc8fa63d31ec5229a1437104be2beea96d1f277201bddcdcd2695083"
+      },
+      "test_sha256": "ed3a8315733aa6c0476e90b9e5d968e2573f6ff9f22119324e3aab14fe79abe5",
+      "helper_sha256": "abec486a943162431da79a856c61879b877cf618dab78e7ff4c40f1ade27ceae",
+      "plan_sha256": "58a268c12c022b405b483250c90fbb22f0eea745d74cc32b8651bcee4099a2ec",
+      "runner_log": "d3767bd2c2429c84d8f341476289ca4748c874246a10355b207f55c2c054b48f"
+    }
+  },
+  "cleanup": {
+    "free_bytes_before": 512750964736,
+    "free_bytes_after": 512723357696,
+    "inodes_after": 80674769,
+    "removed": 0,
+    "retained": "Both tmp directories empty. Keep raw runs, test copies, trace, hashes, environment and original failures. Filesystem delta includes concurrent writers.",
+    "inodes_before": 80676768
+  },
+  "candidate": "32a98bcdbea216bf1aa75508a69f4930ae56e75e",
+  "original_attempt": "CL1412-06",
+  "manifest": "ce44783a91ad5757a630d84c056b73f721c7eea78dd53edc7d5c99c83ee31be3",
+  "finding": "F20. Accepted request, source_event_id=33 and operation_id=32. carry.execution_links.source_id remains 32. Ledger arithmetic intact, outcome rejected. No general ID policy inferred.",
+  "scope": "Synthetic recorded_reports. JUnit includes two unscored observations per role per run. Preserve negative controls and fixture failures.",
+  "paired_trace": [
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "control",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            32,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1.0,
+          8.0,
+          2.0,
+          1.0
+        ]
+      },
+      "request_hash": "c392f4e034c4a767171afec3dd8885f315f3435e84973136a91846bc85c7998e",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[32-long-one run]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "control",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            32,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1.0,
+          8.0,
+          2.0,
+          1.0
+        ]
+      },
+      "request_hash": "9b3df47dd0a3958a57b66c7d94658c55f2794b79da9b982746947fe47e698725",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[32-long-restored]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "control",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            32,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1.0,
+          8.0,
+          2.0,
+          1.0
+        ]
+      },
+      "request_hash": "5b270fd24aa4d8d332ec16de317f02286f966d19a70118299fbdcbbca5786e72",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[32-short-one run]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "control",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            32,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1.0,
+          8.0,
+          2.0,
+          1.0
+        ]
+      },
+      "request_hash": "5b435059951943e0de3b5e3861d4acbb605eee8c298a1a69704146b94c388825",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[32-short-restored]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "new",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            33,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": "invalid: recorded monetary operation lacks its original unique order link"
+      },
+      "request_hash": "dedf7ac0a5d9c12d5c799b97d8cf98bc3d3ea1b47678ab13ad32b1fcbd416c8e",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[33-long-one run]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "restore",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            33,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": 1
+        },
+        "report": "invalid: recorded monetary operation lacks its original unique order link"
+      },
+      "request_hash": "48656d73b748a6216828a6617eec24cb4a9078e41f80693f510291b8be88dda0",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[33-long-restored]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "new",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            33,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": "invalid: recorded monetary operation lacks its original unique order link"
+      },
+      "request_hash": "ca03f9969eee05b0122ba1cd73fdece0f180010163e1f04e3692be122267b466",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[33-short-one run]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": [
+          1,
+          8,
+          2,
+          1.0
+        ]
+      },
+      "kind": "restore",
+      "not_approved": {
+        "ledger [kind, operation, source, revision]": [
+          [
+            "PositionFill",
+            30,
+            30,
+            0
+          ],
+          [
+            "PositionFill",
+            31,
+            31,
+            0
+          ],
+          [
+            "PositionFill",
+            32,
+            33,
+            0
+          ]
+        ],
+        "links [order, report, operation, source_id]": [
+          [
+            10,
+            732,
+            32,
+            32
+          ]
+        ]
+      },
+      "observed": {
+        "cash": {
+          "0": 108,
+          "1": 100
+        },
+        "fees": [
+          [
+            32,
+            2
+          ]
+        ],
+        "lots": {
+          "1": -1
+        },
+        "report": "invalid: recorded monetary operation lacks its original unique order link"
+      },
+      "request_hash": "3d0eb2cd861d1fdcab69bb8403735255169ce6377207cdba689d5ef677eaa9c7",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_the_pair[33-short-restored]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 107,
+          "1": 100
+        },
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          7,
+          3,
+          1.0
+        ]
+      },
+      "kind": "control",
+      "not_approved": {
+        "fee rows": [
+          [
+            32,
+            2
+          ],
+          [
+            null,
+            3
+          ]
+        ],
+        "rows": {
+          "ledger [kind, operation, source, revision]": [
+            [
+              "PositionFill",
+              30,
+              30,
+              0
+            ],
+            [
+              "PositionFill",
+              31,
+              31,
+              0
+            ],
+            [
+              "PositionFill",
+              32,
+              32,
+              0
+            ],
+            [
+              "Correction",
+              35,
+              32,
+              1
+            ]
+          ],
+          "links [order, report, operation, source_id]": [
+            [
+              10,
+              732,
+              32,
+              32
+            ],
+            [
+              10,
+              735,
+              35,
+              32
+            ]
+          ]
+        }
+      },
+      "observed": {
+        "cash": {
+          "0": 107,
+          "1": 100
+        },
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1.0,
+          7.0,
+          3.0,
+          1.0
+        ]
+      },
+      "request_hash": "05cb2a4dada2e11e65fe57eec3612559fed0b4a5fe97afbd0932fb61288f7fd8",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_a_corrected_fee[32]"
+    },
+    {
+      "expected": {
+        "cash": {
+          "0": 107,
+          "1": 100
+        },
+        "lots": {
+          "1": 1
+        },
+        "report": [
+          1,
+          7,
+          3,
+          1.0
+        ]
+      },
+      "kind": "new",
+      "not_approved": {
+        "fee rows": [
+          [
+            32,
+            2
+          ],
+          [
+            null,
+            3
+          ]
+        ],
+        "rows": {
+          "ledger [kind, operation, source, revision]": [
+            [
+              "PositionFill",
+              30,
+              30,
+              0
+            ],
+            [
+              "PositionFill",
+              31,
+              31,
+              0
+            ],
+            [
+              "PositionFill",
+              32,
+              33,
+              0
+            ],
+            [
+              "Correction",
+              35,
+              33,
+              1
+            ]
+          ],
+          "links [order, report, operation, source_id]": [
+            [
+              10,
+              732,
+              32,
+              32
+            ],
+            [
+              10,
+              735,
+              35,
+              32
+            ]
+          ]
+        }
+      },
+      "observed": {
+        "cash": {
+          "0": 107,
+          "1": 100
+        },
+        "lots": {
+          "1": 1
+        },
+        "report": "invalid: recorded monetary operation lacks its original unique order link"
+      },
+      "request_hash": "dc2d917f1b712f66c73e6c9aaa809bafdb054febd8a4d2bda4893338ff4e26f3",
+      "round": "CL1412",
+      "seed": 0,
+      "test_id": "test_a_corrected_fee[33]"
+    }
+  ],
+  "fixture_delta": [
+    "--- CL1412-06",
+    "+++ terminal readback",
+    "@@ -89,7 +89,7 @@",
+    "             out = None if restored else owner.result(finalize=True)",
+    "         if restored:",
+    "             with _restore(raw, plan, packet) as owner:",
+    "-                _advance(owner)",
+    "+                # Terminal feedback was drained before checkpoint. Read restored result once.",
+    "                 out = owner.result(finalize=True)",
+    "     except (ValueError, RuntimeError) as refused:",
+    "         return {\"refused\": f\"{type(refused).__name__}: {refused}\"[:300]}, None"
+  ]
+}

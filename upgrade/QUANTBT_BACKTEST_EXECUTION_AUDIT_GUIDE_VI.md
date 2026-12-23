@@ -13418,3 +13418,25 @@ CL1284–1443 trong các commit 75029c7 đến f357dc8. Mỗi biên nhận ghi �
 attempt đã kiểm. Khi chốt dải dùng cả các đính chính đã niêm. Không dùng
 CL1137-11, CL1412-03 hay CL1412-05 để xác nhận đủ trace theo từng test.
 Giữ bằng chứng gốc và launcher. Chưa nghiệm thu runtime qua các số này.
+
+<a id="cl1412-f20"></a>
+### F20 · CL1412, mất liên kết khi đọc kết quả đóng vị thế
+
+[Đối chứng trên hai bản cài](ag_cases/verification-cl1412-recorded-links.json)
+của 32a98bc, core 39148704 và ELF f7bd0976. CL1412-06 khớp trace Claude.
+Mỗi vai 7/17 ca đỏ. Bốn ca gọi lại advance trên phiên đã kết thúc. Bản
+sao chỉ bỏ bước gọi lại đó. Đọc kết quả sau restore cho cùng kết quả với
+chạy liền. Còn 5/17 đỏ mỗi vai, 10 đối chứng đạt và 2 ca chỉ quan sát.
+
+Lệnh 10, report 732, operation 32. Khi đổi riêng source_event_id từ 32
+sang 33, ledger chấp nhận và giữ 33, carry.execution_links vẫn xuất 32.
+Cash 108, phí 2 và lot đúng nhưng closed_outcomes trả invalid thay vì
+PnL 8. Cả long và short, liền và restore, đều tái hiện. Khi sửa phí
+lên 3, cash 107 đúng và PnL 7 vẫn không đọc được. Giữ F20 mở cho owner
+native recorded_reports và Q121 readback. Chốt nghĩa ID nguồn trên từng
+bảng, xác minh liên kết khi sửa phí, không nới guard chặn gắn nhầm lệnh.
+F19 về dùng lại ID là ca riêng. Claude đã START CL1584–1603.
+
+Primus probe vào ngay cả hai lượt. Giữ log, fixture, trace và JUnit.
+Hai thư mục tmp trống. Không xóa dữ liệu. Dung lượng khả dụng toàn máy
+giảm 27.607.040 byte giữa hai lần đo có tiến trình khác chạy cùng.
