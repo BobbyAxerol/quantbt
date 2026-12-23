@@ -70,6 +70,15 @@ fn place() -> OrderCommandV1 {
 }
 
 fn session(cash_count: i64, third_currency_fee: bool, amend: bool) -> CarrySessionV1 {
+    session_with_minimum(cash_count, third_currency_fee, amend, 0)
+}
+
+fn session_with_minimum(
+    cash_count: i64,
+    third_currency_fee: bool,
+    amend: bool,
+    minimum: i64,
+) -> CarrySessionV1 {
     let frame = FinancialValuationFrameV1 {
         as_of: 0,
         reporting_currency: USD,
@@ -144,7 +153,7 @@ fn session(cash_count: i64, third_currency_fee: bool, amend: bool) -> CarrySessi
         quantity_quantum: quantum("1"),
         minimum_lots: 1,
         maximum_lots: 10,
-        minimum_quote_notional_count: 0,
+        minimum_quote_notional_count: minimum,
         lower_price_ticks: Some(1),
         upper_price_ticks: Some(1000),
         maker_fees: fees.clone(),
@@ -381,4 +390,31 @@ fn rejected_total_amend_retains_accepted_revision_and_third_currency_reserve() {
     assert_eq!(current.actual_fill_lots, 0);
     assert_eq!(owner.next_operation, next_operation);
     assert_eq!(owner.next_priority, next_priority);
+}
+
+#[test]
+fn premium_sell_minimum_checks_submitted_price_before_reserving_at_upper_band() {
+    // One lot at limit 10 and cent precision. The band goes to 1000.
+    for (minimum, expected) in [(1000, None), (1001, Some("NOTIONAL_MINIMUM"))] {
+        let mut session = session_with_minimum(2000, false, false, minimum);
+        let opening = session.account().state().clone();
+        session.advance_through(1).unwrap();
+        let decisions = reports(&session);
+        let decision = decisions
+            .iter()
+            .find(|r| {
+                matches!(
+                    r.kind,
+                    OrderReportKindV1::Accepted | OrderReportKindV1::Rejected
+                )
+            })
+            .unwrap();
+        assert_eq!(decision.reason, expected);
+        if expected.is_some() {
+            assert_eq!(decision.kind, OrderReportKindV1::Rejected);
+            assert_eq!(session.account().state(), &opening);
+        } else {
+            assert_eq!(decision.kind, OrderReportKindV1::Accepted);
+        }
+    }
 }

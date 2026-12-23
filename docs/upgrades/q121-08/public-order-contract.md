@@ -337,3 +337,19 @@ the latest complete snapshot of that order. Keep the root request for
 stream restore across all appended generations.
 
 See the [permutation and buying power tests](../../../tests/q12116/test_inverted_correction_receipts.py).
+
+### Admission at the quote minimum
+
+For limit orders the threshold uses the submitted limit and executable
+remaining lots, including after an amendment. Equality passes this check.
+A better bid in the book does not qualify a sell limit below the minimum.
+FOK also passes through admission before any depth is consumed. Market
+orders retain the bounded reference. Margin and fee reservations can use
+a different upper bound.
+
+An oversized pending reduce-only request on a position keeps its real
+leaves. The risk preview caps its completion at the reducible lots when
+other packets cannot alter that account, instrument and position side.
+Even a zero cap counts toward the eight-packet envelope. Another fill
+on the same key can make the cap path-dependent and the guard remains
+in force. This rule does not grant a shared spot wallet extra inventory.

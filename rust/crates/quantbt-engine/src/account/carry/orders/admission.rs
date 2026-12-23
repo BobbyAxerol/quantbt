@@ -468,11 +468,17 @@ impl CarrySessionV1 {
             order.place.side,
             &self.account.plan,
         )?;
+        // Admission precedes matching, including for FOK. The fee/risk
+        // ceiling is not the submitted SELL limit. Market orders retain
+        // their bounded reference, and amendments check remaining lots.
+        let minimum_ticks = match order.place.style {
+            OrderStyleV1::Limit { price_ticks } if binding.minimum_quote_notional_count > 0 => {
+                price_ticks
+            }
+            _ => order.reserve_price_ticks,
+        };
         if math
-            .amounts(
-                lots,
-                binding.price_quantum.amount(order.reserve_price_ticks)?,
-            )?
+            .amounts(lots, binding.price_quantum.amount(minimum_ticks)?)?
             .notional_count
             < binding.minimum_quote_notional_count
         {
