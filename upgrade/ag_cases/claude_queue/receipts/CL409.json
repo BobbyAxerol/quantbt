@@ -1,0 +1,90 @@
+{
+  "attempt": "CL409-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL409-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "02d4b7cf73bc28ace855b10a75d6195875ec7930be2ad9cfc8fb0d56ede9e532",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 27,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_a_partial_fill_may_be_smaller_than_the_minimum": 4,
+    "test_boundary": 10,
+    "test_control_without_band_and_fees_the_own_price_is_tested": 2,
+    "test_refused_order_leaves_the_book_for_the_next": 2,
+    "test_restore_and_later_book": 4,
+    "test_sell_far_below_the_minimum": 3,
+    "test_the_limit_price_not_the_fill_price_is_tested": 1,
+    "test_the_limit_price_not_the_fill_price_is_tested_on_a_sell": 1
+  },
+  "trace_kinds": {
+    "guard": 6,
+    "new": 11,
+    "pinned": 6,
+    "restore": 4,
+    "control": 3
+  },
+  "sha256": {
+    "test_copy.py": "d72580ad6caa690d98cc8ce96fbff78caefac95755dcfd0b84f75070ebaa9fa9",
+    "plan_copy.md": "7b0830cc61fad996a39725ee10244a32758f9d6c8af2f6fc79d60bca25458933",
+    "direct.xml": "9299e2de055ce955f6b5e86cb6ce5dce482b4195b39d91f3b256f73a15c5485d",
+    "rebuilt.xml": "41a0f53e4cf45c2a9194f60eb7802c6d5149be1f9039fbde73decc515b506f81",
+    "direct.trace.jsonl": "247122ee6a98aef37fd34665aa71da062121916441ee661b4fdea7dfcc6dc6dd",
+    "rebuilt.trace.jsonl": "247122ee6a98aef37fd34665aa71da062121916441ee661b4fdea7dfcc6dc6dd",
+    "report.md": "4054e5177f9185270234e92ff9c5673ad49a1fb9f5cf7b6c8abf339b6c304fc6",
+    "cleanup.json": "20b2ace66b31a48bdbaae0529748a127ce8404d036d41f04f402740942119aef"
+  },
+  "failed_ids": [
+    "test_boundary[fok-short--1]",
+    "test_boundary[one-cent-short--1]",
+    "test_boundary[one-lot-short--1]",
+    "test_refused_order_leaves_the_book_for_the_next[-1]",
+    "test_restore_and_later_book[one-cent-short--1]",
+    "test_sell_far_below_the_minimum[10000]",
+    "test_sell_far_below_the_minimum[5000]",
+    "test_the_limit_price_not_the_fill_price_is_tested_on_a_sell"
+  ],
+  "reported_distinct_hashes": 30,
+  "assignment": "Giới hạn giá và phí trên nhiều mức, notional thiếu một đơn vị.",
+  "finding": "F16",
+  "sample_trace": {
+    "test_id": "test_boundary[one-cent-short--1]",
+    "request_hash": "eae749164e440f0317f75c167a773b35d77dbde6607e55c68f846ecf42cfcb5f",
+    "expected": {
+      "base": 50,
+      "cents": 2000000,
+      "fills": {
+        "10": []
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    },
+    "observed": {
+      "base": 47,
+      "cents": 2030015,
+      "fills": {
+        "10": [
+          [
+            2000,
+            3
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": []
+      }
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 19
+}
