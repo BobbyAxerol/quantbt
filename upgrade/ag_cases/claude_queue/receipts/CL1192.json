@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1192-01",
+  "profile": "Synthetic offline. test_default_policy_counts_no_new_fill, test_only_own_received_lots_may_be_sold",
+  "receipt": ".maturin/claude-review-01/receipts/CL1192-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6c16b51dc7ab32019c7364ba3a1e30ea3eb899464780b64c18e868360a3b535e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_default_policy_counts_no_new_fill": 8,
+    "test_only_own_received_lots_may_be_sold": 32,
+    "test_restore_keeps_the_answer": 16,
+    "test_without_names_the_account_fills_the_same_order": 4
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 12,
+    "restore": 16,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "286fcc69b83747ba1f7bc36f03f92dcc43af6e5ca1b61d1a9f004f290879874d",
+    "plan_copy.md": "b6e4b220bef2a0ca5c16f069d5ff095b1ae8777de36125539f8a4c0ea7fe32bc",
+    "direct.xml": "e22447a2bd5695aff82c5a3b2ac696f1de01cff6028badde7e818ac66afd908c",
+    "rebuilt.xml": "2a254e51edda3ca14d9c5143f261e47ac2d6c47b452c63caec82f36993bad285",
+    "direct.trace.jsonl": "25e08c2c9bed03e1f1a1b5c535cc5a397257864be36b7db7f0691c9cdabaaab8",
+    "rebuilt.trace.jsonl": "25e08c2c9bed03e1f1a1b5c535cc5a397257864be36b7db7f0691c9cdabaaab8",
+    "report.md": "34e8df53ff04d4dbb5bec387f964dc95918c14eae1eb4dc8bbf133d5284a1559",
+    "cleanup.json": "4418e0b1958b9d73ce07d04489b4c55d361c8ec3e0f274014243b1921a530d37"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "CL742, yêu cầu vượt phần đang sở hữu. Kiểm một owner cố bán lot do owner khác vừa mua chưa có receipt.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F15"
+}
