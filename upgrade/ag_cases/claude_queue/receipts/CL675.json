@@ -1,0 +1,67 @@
+{
+  "attempt": "CL675-01",
+  "profile": "Synthetic offline. test_fresh_event_control, test_one_run_before_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL675-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7567f142c07b4fc4e5648164811d838d8740e1daef8ab9042e3323daf1a55b8b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_fresh_event_control": 12,
+    "test_one_run_before_posting": 12,
+    "test_repeat_after_posting": 24
+  },
+  "trace_kinds": {
+    "guard": 36,
+    "control": 12
+  },
+  "sha256": {
+    "test_copy.py": "12c77ad73bc2459a112063c4ee5fc7894ce846d519254f546a268099631eb5d1",
+    "plan_copy.md": "be350b28c86834b2cda1af743b980cb246c7020b65b489b9fb9fad51adb2d900",
+    "direct.xml": "50443613cead124a3478d5f35bc5a80b06df68174dac26a344f0e90d1e724e0f",
+    "rebuilt.xml": "cd8047f1f54d424e916d377e1a26a55803792722813f0a53ed25bb0b25736514",
+    "direct.trace.jsonl": "822a300a8781e3633d2e3f6bf1d2e3937bb7a9d3186c0cf03e06e2fd2cd2c8c8",
+    "rebuilt.trace.jsonl": "822a300a8781e3633d2e3f6bf1d2e3937bb7a9d3186c0cf03e06e2fd2cd2c8c8",
+    "report.md": "c23b7320db837ecc0cb83ac62a944e3833c6611edf1a9de230f0d519e23641da",
+    "cleanup.json": "b0e47c6cfea004a38fa8bfca21c79d28b89613934b7cd684ddeb84a207c94781"
+  },
+  "failed_ids": [
+    "test_repeat_after_posting[100.99-new-op--1-v1]",
+    "test_repeat_after_posting[100.99-new-op-1-v1]",
+    "test_repeat_after_posting[101-new-op--1-v1]",
+    "test_repeat_after_posting[101-new-op-1-v1]",
+    "test_repeat_after_posting[101.01-new-op--1-v1]",
+    "test_repeat_after_posting[101.01-new-op-1-v1]"
+  ],
+  "reported_distinct_hashes": 48,
+  "assignment": "Lặp source chỉ đổi giá một tick, giữ nguyên phí và lot. Không dedup im lặng mâu thuẫn.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_repeat_after_posting[101-new-op-1-v1]",
+    "request_hash": "aa4560cc9f15f1bb515af13f3e07e64de6fb9fb3ffc8f6bb4fbbbd1b9e73c097",
+    "observed": {
+      "unchanged": true,
+      "view": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 20.0,
+        "gross_cents": 400.0,
+        "net_cents": 380.0,
+        "win_rate": 1.0
+      }
+    },
+    "expected": {
+      "unchanged": true,
+      "view": "identity"
+    }
+  }
+}
