@@ -1,0 +1,44 @@
+{
+  "attempt": "CL487-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL487-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cb64fe1b6334cff35c278e5cbb4c71096b51cd8040228b7bd2fd2ead756738d5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_fresh_quote_adds_to_residual": 5,
+    "test_other_owner_cannot_use_the_level": 4,
+    "test_residual_expires_before_second_arrival": 4,
+    "test_restore": 4,
+    "test_same_owner_same_level": 8,
+    "test_uneven_sizes": 6
+  },
+  "trace_kinds": {
+    "same": 8,
+    "sizes": 6,
+    "age": 4,
+    "other": 4,
+    "fresh": 5,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "cdadd6e09b507961cb93a10128e9be8a3cdeecfcd2a9435be4050f1460186a41",
+    "plan_copy.md": "9b234d0dc5e7341e31eec3ce5b86bd0dcd05ea909a6c5000bf0aac9c13d8db51",
+    "direct.xml": "f0012a9dd2afa7cdea3ab38d1ae953641696d513bcfa7a0a44ddf46fc89cd346",
+    "rebuilt.xml": "61120d8c411e69db5c3d46d515e58558f3fb3437683c2c16dad6ff84dbc210e9",
+    "direct.trace.jsonl": "9ea527727bef66ea612a82ba249af45a822aaf7956d2e279fb5354c35f9410dd",
+    "rebuilt.trace.jsonl": "9ea527727bef66ea612a82ba249af45a822aaf7956d2e279fb5354c35f9410dd",
+    "report.md": "4d0eb0f40180713c05e96ce2cffb122232608906539c24ece3784c5255ec5647",
+    "cleanup.json": "a5a3673f23b422ff1e67e0f801aceb67dd5e0df555abfc63f9ab78316a4f4dbb"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 31,
+  "assignment": "Cross pool nhiều settlement, hai mandate tranh cùng mức depth.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 31
+}
