@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1203-01",
+  "profile": "Synthetic offline. test_not_approved_right_ends_before_the_reports, test_old_reports_stay_with_the_old_owner",
+  "receipt": ".maturin/claude-review-01/receipts/CL1203-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4edcf15ea5ff5f6e9a3a83baf9676033f2b6d715483916cbde4de4feb38f9719",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_not_approved_right_ends_before_the_reports": 4,
+    "test_old_reports_stay_with_the_old_owner": 8,
+    "test_restore_after_each_old_report": 20,
+    "test_right_ends_on_the_report_ns": 4
+  },
+  "trace_kinds": {
+    "new": 10,
+    "restore": 22,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "540bfcb769b4fc26eed0bb77ecb6941a13fe6a8ff55a2652fe540f80890ce653",
+    "plan_copy.md": "1c83856eac0990de76fef7e66a5682ba0a25ab3172c772ce4bff8383f504bbe6",
+    "direct.xml": "d6c7541252fc1466eb36377cc3d54526a6bdd7e8ca866426e312491eb7e127b2",
+    "rebuilt.xml": "ddda813f9f45528b58c9a788fca339300bf02b842afed55710c08178022b0be9",
+    "direct.trace.jsonl": "602ccf35b736f6090b1fd72b3d72e29fd5584147cab769b622191dcb64040219",
+    "rebuilt.trace.jsonl": "602ccf35b736f6090b1fd72b3d72e29fd5584147cab769b622191dcb64040219",
+    "report.md": "da6de082e343c1cdc55da6c03ad7ae72ffeb1b1da0cf2e0574447833834c6321",
+    "cleanup.json": "ea2f1aafa155c58e59c899d28356fc5e33332f96a4363fb9ef86a1bf3473bfb0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "CL762/768, vòng đời quyền trên nhiều cohort. Kiểm chuyển owner ở mốc kết thúc rồi kiểm từng ACK cũ qua restore.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}
