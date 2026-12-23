@@ -1,0 +1,70 @@
+{
+  "attempt": "CL609-03",
+  "profile": "Synthetic offline. test_guard_mid_no_hold, test_guard_reopen",
+  "receipt": ".maturin/claude-review-01/receipts/CL609-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "99066da7728ca4e8364632f2c73da7f47accc5ef96ace7ea0c02061eee235142",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 33,
+  "trace_rows_per_role": 33,
+  "distinct_trace_request_hashes": 33,
+  "test_groups": {
+    "test_guard_mid_no_hold": 2,
+    "test_guard_reopen": 8,
+    "test_guard_resting_before_close": 2,
+    "test_other_key": 6,
+    "test_reopen_after_tp_gone": 12,
+    "test_restore": 1,
+    "test_small_reopen_after_tp_gone": 2
+  },
+  "trace_kinds": {
+    "guard": 12,
+    "other-key": 6,
+    "after-termination": 14,
+    "restore": 1
+  },
+  "sha256": {
+    "test_copy.py": "678c9631ec0130fbcc0d332d2b722417dcf56e873f0526c2fd5c097a6661bd89",
+    "plan_copy.md": "62b43655a979b3d48e5d47bbbbd7ef6dd6b47e84ab8749e477537578dd1a1508",
+    "direct.xml": "9f3adfd8c00bc61a2b2f8e205ef2bc4bc28ec34c2e5e6cee534d429b9802e1ef",
+    "rebuilt.xml": "2caa7966553251da69727cd43ad51730b11dfcf0fc1136c67f5fad5951c1bdbe",
+    "direct.trace.jsonl": "3009effc9611dd2c52450326f731db7d9d1f1f8a19029dd22d5847aa46d82c20",
+    "rebuilt.trace.jsonl": "3009effc9611dd2c52450326f731db7d9d1f1f8a19029dd22d5847aa46d82c20",
+    "report.md": "a562b4afbad49240da15c1d978089ca6ade6eca05d2f7f836d3a2eca2a934b35",
+    "cleanup.json": "b6472da7430a0ed018c51ddc0191a60530e7c2139b95f0b9f93b40265391a29b"
+  },
+  "failed_ids": [
+    "test_other_key[dead-tp-4300]",
+    "test_other_key[dead-tp-and-refused-reopen-4300]"
+  ],
+  "reported_distinct_hashes": 33,
+  "assignment": "Cùng khóa đã về zero rồi mở lại. Cần ngăn chi tiêu vượt sức mua ở nhánh mở trước.",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_other_key[dead-tp-4300]",
+    "request_hash": "f4a9ad2537c2d1075b7e90f9e8598f176e7b60914a6d5156c2fd03a21fd3bbc5",
+    "observed": {
+      "cash": 9100,
+      "lots": {
+        "0": 0,
+        "1": 6
+      },
+      "orders": 0,
+      "reserved": 0,
+      "tp": 0
+    },
+    "expected": {
+      "cash": 9000,
+      "lots": {
+        "0": 0,
+        "1": 18
+      },
+      "orders": 0,
+      "reserved": 0,
+      "tp": 0
+    }
+  }
+}
