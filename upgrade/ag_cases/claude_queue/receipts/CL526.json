@@ -1,0 +1,40 @@
+{
+  "attempt": "CL526-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL526-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "7a8680ab1bfcbfc3649c6d35a330368fd3e3987ae5d573fd5783ae90f3e540be",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_apf_route_refuses_a_fill_replay": 2,
+    "test_foreign_fee_outcomes_are_not_invented": 2,
+    "test_ledger_by_receipt": 16,
+    "test_same_correction_in_one_currency_is_reported": 4
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 8,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "2066e1f73535ddf99e740e9c919c917574cb94e931000a54ca40d063274bee5e",
+    "plan_copy.md": "475bbb557a812ba71d40a9d84c47e9150174cb9463ad8ab47f79451bea012f9e",
+    "direct.xml": "9903c612b3776381b616fff17cc2ad82075d871313e3a4b1049551921d64201c",
+    "rebuilt.xml": "2fdd72c35405c488ef0ebd542178fce3c4a33754b70b1a9801c97e72b5137edc",
+    "direct.trace.jsonl": "548bb129bbe73653822e600cd9d1008b2dcd09f8b38686faca76132f318f24c8",
+    "rebuilt.trace.jsonl": "548bb129bbe73653822e600cd9d1008b2dcd09f8b38686faca76132f318f24c8",
+    "report.md": "fccf1f7312276c71809c4c85e6f1a4c3c14a8e1e7ab7c12c6c468b9532654511",
+    "cleanup.json": "0d7879cd678af10173c1670ff12a1b8b61ee9cb71204adcffa45e8cae71d3ad1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Ledger, APF và RI theo receipt, phí FX sửa sau close.",
+  "coverage_gap": "Thiếu báo cáo đóng lệnh hai đồng tiền; APF không nhận kết quả fill replay",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 24
+}
