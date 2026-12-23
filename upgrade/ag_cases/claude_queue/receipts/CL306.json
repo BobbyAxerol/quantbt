@@ -1,0 +1,39 @@
+{
+  "attempt": "CL306-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL306-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0a6179704a1d850d20b0752b037fb201cf6957155e4c96f7f687b8260ade43be",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_next_taker_after_the_fok": 24,
+    "test_other_own_taker_styles_blocked_the_same": 12,
+    "test_restore_between_the_takers": 4
+  },
+  "trace_kinds": {
+    "main": 8,
+    "control": 16,
+    "style": 12,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "e1a9d634a3efc5c2b2e40ceb47290edc42a9ecb1c146719bc6c93d6acd2bf708",
+    "plan_copy.md": "8e835a6a1c27518096a9c115dca067414595e5decf518f3a6c6ae0ff74c87d8e",
+    "direct.xml": "f1edc2c904c18fac613c942dd8844f99f9ef4987f8b37652e43d820ceff80b0d",
+    "rebuilt.xml": "e46f93d4e3b4f04366e226bb1cebbf081489f4cf996d131ffd30353e271291a4",
+    "direct.trace.jsonl": "405d1d5c2abfb74ab4999f0250974186d42e7e995619617f21258413a72f202e",
+    "rebuilt.trace.jsonl": "405d1d5c2abfb74ab4999f0250974186d42e7e995619617f21258413a72f202e",
+    "report.md": "4c7e553f0df4e7e4405cab50bc56785c0af221f5f130cbff81e635eed870f68f",
+    "cleanup.json": "1b7f796144e5982923bdac6a40a10e81f561739747fedaaded85939e2b592fac"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "FOK cùng chủ bị chặn rồi taker khác tới. Đo lượng ngoài còn nguyên và phí từng bên.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 40
+}
