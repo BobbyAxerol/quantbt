@@ -1,0 +1,207 @@
+{
+  "test_owner": "Codex",
+  "description": "F18. Mark diagnostic in cents with committed risk reporting. Depth probe uses limit 65, eligible price 85, fee 100 and cap four. Static report in depth traces is the request frame in quote units. Never infer maintenance from that report.",
+  "scope": "Independent extra diagnostics per role on 0cf36d2. Counts excluded from main intake.",
+  "fixture": "CL571-01",
+  "fixture_sha256": "3c8c5320e85158c1b5f02337f09178d93fd6a35ff6c1d3612fbee59577371139",
+  "cleanup": {
+    "groups": [
+      "clock",
+      "depth",
+      "mark",
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b6"
+    ],
+    "removed_empty_dirs": 63,
+    "preserved": 236,
+    "hashes": "cb1dacd3291c254712b2bbe00861a1d86ceb4b1fa6d8f49bcf202d58b05e2eaa",
+    "free_bytes_delta": 131072,
+    "free_inodes_delta": 69,
+    "before": [
+      520230318080,
+      80752747
+    ],
+    "after": [
+      520230449152,
+      80752816
+    ]
+  },
+  "probes": {
+    "mark": {
+      "tests": 6,
+      "failed": 1,
+      "sample": {
+        "expected": {
+          "basis": "committed_carry_prices_v2",
+          "ledger": {
+            "cash": 3700,
+            "liquidated": 2,
+            "lots": {
+              "0": 8,
+              "1": -6
+            },
+            "tp_working": 7
+          },
+          "mm": 840,
+          "nav": 1700
+        },
+        "kind": "price_basis",
+        "observed": {
+          "basis": "committed_carry_prices_v2",
+          "ledger": {
+            "cash": 10800,
+            "liquidated": 0,
+            "lots": {
+              "0": 10,
+              "1": -6
+            },
+            "tp_working": 7
+          },
+          "mm": 960,
+          "nav": 800
+        },
+        "request_hash": "4364ad6157d83ee7a9f3a85e04b372e431f5273069c436c88a059b104a781781+4364ad6157d83ee7a9f3a85e04b372e431f5273069c436c88a059b104a781781",
+        "round": "CODEX-F18-MARK",
+        "seed": 0,
+        "static": {
+          "basis": null,
+          "ledger": {
+            "cash": 10800,
+            "liquidated": 0,
+            "lots": {
+              "0": 10,
+              "1": -6
+            },
+            "tp_working": 7
+          },
+          "mm": 1360,
+          "nav": 40800
+        },
+        "test_id": "test_prices[7-40]",
+        "tp": 7,
+        "until": 40
+      },
+      "hashes": {
+        "rebuilt.workload.json": "d0050bdaf07d4c93a36aa92f03270a31a92f6571620cc7e5e5342e5c195106be",
+        "direct.log": "2599210baa6a94f049657c25553e4582e71be6b2f500a941995e127f5b7f4d52",
+        "plan.md": "29311fb2b40a37fefd398f1573e926c6764d9dbf73b13b253d4cccc007c5cf69",
+        "direct.trace.jsonl": "668fb81d12f5252e0618b5284e49a63142f14c56b4ea25f027827120967695b2",
+        "ids.json": "c3fbc22a03c75c70009bf23a550f0e932ccd03cf98b41675046cd707f2926702",
+        "rebuilt.log": "0503055ba70d811347a5d519201b36ec09048131940818a63bbe667edb68ee5c",
+        "rebuilt-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "rebuilt.trace.jsonl": "668fb81d12f5252e0618b5284e49a63142f14c56b4ea25f027827120967695b2",
+        "run.log": "b081b5b06696dc9ecece7dc4d9843fa194f45810abfc695139972bf1f3658206",
+        "before": "5f79f28a9a133cc0a814928134ab4610eef58f31dd85e01bb2885f7851505962",
+        "direct-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "direct.workload.json": "d0050bdaf07d4c93a36aa92f03270a31a92f6571620cc7e5e5342e5c195106be",
+        "run.sh": "c70a52ec5a5e746ab4f6bb5f397c827bef127927446c7e8c274c64974095d91d",
+        "direct.xml": "be040da6770dccb8a4922e307b7ca8777d44bf46580fd81f369d060ccd3d4dba",
+        "rebuilt.xml": "ea9359a0758be9021731837a82489676b54f606ea468049d14e1e6322a99e26e",
+        "test.sha256": "66f34926ce6765dd0f3798b9e8372f15b67420a6188692e64963b3d8473f8cc8",
+        "rebuilt.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "direct.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "test_sha256": "0e109f3a5a56633bbbe629440645e3aae9b1e8639818fabdd5beec9de84f4006",
+      "receipt": ".maturin/codex-cl603-intake/mark",
+      "input_hashes": {
+        "test_CL481.py": "67f5a70628a77fe63326f108871dc2d989bf5efdeb8f3693d6a2568514211d35",
+        "test_mark.py": "0e109f3a5a56633bbbe629440645e3aae9b1e8639818fabdd5beec9de84f4006",
+        "test_CL571.py": "3c8c5320e85158c1b5f02337f09178d93fd6a35ff6c1d3612fbee59577371139"
+      }
+    },
+    "depth": {
+      "tests": 20,
+      "failed": 10,
+      "sample": {
+        "baseline": {
+          "cash": 4700,
+          "liquidated": 4,
+          "lots": {
+            "0": 6,
+            "1": -6
+          },
+          "tp_working": 0
+        },
+        "before": {
+          "cash": 10800,
+          "liquidated": 0,
+          "lots": {
+            "0": 10,
+            "1": -6
+          },
+          "tp_working": 12
+        },
+        "depth": 5,
+        "expected": {
+          "cash": 4700,
+          "liquidated": 4,
+          "lots": {
+            "0": 6,
+            "1": -6
+          },
+          "tp_working": 12
+        },
+        "kind": "depth",
+        "mm": 13.6,
+        "nav": 408.0,
+        "observed": {
+          "cash": 10800,
+          "liquidated": 0,
+          "lots": {
+            "0": 10,
+            "1": -6
+          },
+          "tp_working": 12
+        },
+        "reasons": [
+          "pending reduce-only completion requires path-dependent sizing"
+        ],
+        "request_hash": "3e070496ec226a164db44f7a1f974c7024a52b8fb1f6941feedd73586badf837+13926f8676e57fd3e06a0ef22ab9c2a280acf87aa7752a073098cd597c4458d6+75444563a3f858b45ba194e7ab78cb8a151a1250b7d95ff8b985c6ccc449d106",
+        "restored": {
+          "cash": 10800,
+          "liquidated": 0,
+          "lots": {
+            "0": 10,
+            "1": -6
+          },
+          "tp_working": 12
+        },
+        "round": "CODEX-F18",
+        "seed": 0,
+        "test_id": "test_cross_symbol_invariance[12-5]",
+        "tp": 12
+      },
+      "hashes": {
+        "rebuilt.workload.json": "db6ec156288b45acdcc24be3e3e51d0d82a0a9b97cbcd26806f2f03cf7e5d59d",
+        "direct.log": "2adf9f4822a806ee19f5f8572c490ce5f72a677a5a8461e458cd06a0a2e8565b",
+        "plan.md": "d9f694c8a2fda79f1651d2c2b5f385d9227d67427875e8e6ca3c2432b45b4360",
+        "direct.trace.jsonl": "0c910ec6f2f8aa391d304ecc3bc8b2272fc0eb709396a9f638b1a81ee4aaadf2",
+        "ids.json": "c3fbc22a03c75c70009bf23a550f0e932ccd03cf98b41675046cd707f2926702",
+        "rebuilt.log": "b0e58a4f173fd2b7ab31d8b941ab6b63cc327329092ef0426b8604c59909ca4c",
+        "rebuilt-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "rebuilt.trace.jsonl": "0c910ec6f2f8aa391d304ecc3bc8b2272fc0eb709396a9f638b1a81ee4aaadf2",
+        "run.log": "edcaecd1821e403859f393c02862f816e67853969e5ded2ef94443500ffb5952",
+        "before": "fbb99305f242293663254acaab664033a9d8e1d86299ba69ea76ebde5594d57d",
+        "direct-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+        "direct.workload.json": "db6ec156288b45acdcc24be3e3e51d0d82a0a9b97cbcd26806f2f03cf7e5d59d",
+        "run.sh": "f29ec662acefc4a982a6340a73ff32681a7e99c64fd68f79559ea131d0a9ddfa",
+        "direct.xml": "307cd316295b7aa42089e0084cc4a63bab29d7c8e3b8f36231a5a030d3ffc14e",
+        "rebuilt.xml": "2a3f8b077aa7e8b4799bb31c9622fd32e4fb4ffa0169084913b34908b7962bff",
+        "test.sha256": "f9c2baff4449955058b15e3dda73fcdbb9ed9d76f190a588a3c38c613f1ca871",
+        "rebuilt.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "direct.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "test_sha256": "f3f57d5720adc6f2318de3994a519c5f8a0c52daaf74cc900d8edfb3c1bbf9e1",
+      "receipt": ".maturin/codex-cl603-intake/depth",
+      "input_hashes": {
+        "test_CL481.py": "67f5a70628a77fe63326f108871dc2d989bf5efdeb8f3693d6a2568514211d35",
+        "test_depth.py": "f3f57d5720adc6f2318de3994a519c5f8a0c52daaf74cc900d8edfb3c1bbf9e1",
+        "test_CL571.py": "3c8c5320e85158c1b5f02337f09178d93fd6a35ff6c1d3612fbee59577371139"
+      }
+    }
+  }
+}
