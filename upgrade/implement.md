@@ -98040,3 +98040,19 @@ trên hai wheel. Exit cần chặn dùng rebate tương lai và vẫn cho dùng 
 đã có, chạy lại CL707 và ca liên quan trên hai vai. Giữ nợ report carry.
 Hai nhóm mới dùng Primus probe nối tiếp, tối đa 256 MiB đĩa mỗi nhóm.
 Không xóa bằng chứng hoặc môi trường còn dùng. Giữ CI và phát hành tạm dừng.
+
+<a id="cl964-cl1155"></a>
+### CL964–1155 · Giao 192 vòng và nghiệm thu kỹ thuật cuốn chiếu
+
+Bobby giao Claude nghiệm thu kỹ thuật ngày 23/12/2026. Codex giữ kiểm
+độc lập, sửa source và commit. Đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56 và NEXT-07 d05872d, không có thay đổi phía các nhánh đó
+tại launcher, guide hoặc plan từ nền chung. Không đồng bộ nhánh.
+Theo [handoff](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl964-cl1155).
+
+Giữ launcher cũ đến CL999. Tạo bản bốn chữ số từ ba input ghim hash,
+dùng chung khóa và giữ nguyên nơi ghi receipt. Kiểm cú pháp, hai biên
+ID, attempt sai, pin đổi và tính lặp an toàn. Dự phòng 5 GiB và 100.000
+inode, phần kiểm launcher tăng dưới 4 MiB. Giữ bộ chạy mới và log kiểm
+trong ngân sách cũ. Không dừng job, không mở CI hay phát hành.

@@ -13240,3 +13240,21 @@ CL820 chỉ có số episode nên giữ PARTIAL. CL729 có bản gốc khôi ph�
 hash và bản thêm một dòng giới hạn lưu riêng. Không nâng các lần đo bổ sung
 thành xác nhận toàn ID. Claude đã ACK [120 vòng kế](QUANTBT_CLAUDE_EXECUTION_CL844_CL963_VI.md)
 và nhận thêm đối chứng tại NAV bằng zero, FX hết hạn và giảm nhu cầu vay.
+
+<a id="cl964-cl1155"></a>
+### CL964–1155 · Nghiệm thu của Claude và kiểm độc lập của Codex
+
+[Unified plan](implement.md#cl964-cl1155). Trước CL1000 dùng launcher và
+seal hiện hành. Từ CL1000 dựng ba tệp bằng
+[prepare_four_digit.py](ag_cases/claude_queue/prepare_four_digit.py)
+từ W. Dùng đường dẫn tương đối trong D/four_digit khi gọi, giữ manifest
+riêng từng lượt. Lỗi pin hoặc output khác bản dựng phải dừng riêng dải
+chịu ảnh hưởng và báo chủ điều phối. Không thay bản ba chữ số.
+
+Kiểm tại W ngày 23/12. Hai launcher qua 64 ô ID và attempt, seal qua sáu
+ô. Đã so phần chạy và khóa với bản cũ, thử sai pin, chạy tạo hai lần và
+xác minh lại D/pins.sha256. Giữ ba output f49727f4, d284d88a và 9fb3450e,
+cùng launcher.log và launcher.sha256 ở .maturin/codex-cl643/intake964.
+Không xóa tệp. Dung lượng trống toàn host giảm 15.626.240 byte, còn
+516.646.473.728 byte và 80.709.240 inode. Đây là kiểm trình điều phối.
+Phải kiểm receipt đầu bốn chữ số trước khi xác nhận chạy installed.
