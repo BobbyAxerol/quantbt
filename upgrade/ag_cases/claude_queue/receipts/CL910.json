@@ -1,0 +1,48 @@
+{
+  "attempt": "CL910-01",
+  "profile": "Synthetic offline. test_control_no_breach, test_control_target_working_no_breach",
+  "receipt": ".maturin/claude-review-01/receipts/CL910-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c612b8075c8d8e691c4264bad2a8b641ab80a9365cecadb05767b76515bae5a1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_control_no_breach": 4,
+    "test_control_target_working_no_breach": 2,
+    "test_no_bid_at_all": 4,
+    "test_restore": 12,
+    "test_second_mandate": 6,
+    "test_stop_holds_every_lot": 20,
+    "test_target_already_terminal": 6,
+    "test_triggered_target_still_working": 6
+  },
+  "trace_kinds": {
+    "held": 20,
+    "second": 6,
+    "no-bid": 4,
+    "target-working": 6,
+    "target-terminal": 6,
+    "control": 4,
+    "not-approved": 2,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "edd06cffbe60052c508a2fb1acf7dad1a94d607cab9851181dc5a595059fc5c0",
+    "plan_copy.md": "0b210f72ce6b881ade7d556064e633a1b31f5a338c7dadc5226458cf97f8f3e9",
+    "direct.xml": "f1c9c80d50fb19b309394cbb9565bc733c648200af9b6c60c78145d6b8a35e25",
+    "rebuilt.xml": "4751bfd58c7a004f50d307d86dcbc340934d5efa72442b2b6eda06acf0326e8a",
+    "direct.trace.jsonl": "ebd1a6fa99504c52f1c53aa2ad6ca44cb71d0e760c2af81bf87e9d907c5e0d56",
+    "rebuilt.trace.jsonl": "ebd1a6fa99504c52f1c53aa2ad6ca44cb71d0e760c2af81bf87e9d907c5e0d56",
+    "report.md": "1309fc1058cd609939f2c9577a4bf08e1d5f68234cdf157408c8186701f0dd9d",
+    "cleanup.json": "24a3015f0f7a4d0e8122d91b37ca90d8518741dc83035c8a6d7b31e46171d46f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Stop đã giữ hết lot khi mandate tới, kiểm không bán quá inventory",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}
