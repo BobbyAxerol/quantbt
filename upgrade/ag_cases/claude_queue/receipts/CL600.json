@@ -1,0 +1,60 @@
+{
+  "attempt": "CL600-01",
+  "profile": "Synthetic offline. test_money_and_residual_lots, test_owner_at_the_fixing_keeps_the_latest_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL600-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "dcefe0dd1e0bd4826d70a8dba31d6ff46e94b7474da4eb8d8ac661423b10ff8f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_money_and_residual_lots": 14,
+    "test_owner_at_the_fixing_keeps_the_latest_revision": 14
+  },
+  "trace_kinds": {
+    "control": 24,
+    "report_wake": 4
+  },
+  "sha256": {
+    "test_copy.py": "86ce70e1b0e134dc70766a3c861ae7ca3cce26a0d3f99056b85d66d40ff55282",
+    "plan_copy.md": "bab90b92dca433aa524df1166fa109fc6debd20b70a370db5257a86f6d8c7db9",
+    "direct.xml": "f03bf329cc5cab5d8a98bc175f702cf93eccfb8960a0d2849242f442b3d0a9c6",
+    "rebuilt.xml": "1ae909773fdc7d6cb03f59cb90b21d8e6f2ccd2d5e7a8365a0bf000a4fae3897",
+    "direct.trace.jsonl": "df6c3e55c244b1062ea9cff76df0ba3a567f34bbefe521f894e5889f00854ebf",
+    "rebuilt.trace.jsonl": "df6c3e55c244b1062ea9cff76df0ba3a567f34bbefe521f894e5889f00854ebf",
+    "report.md": "246627e6e2605c2cec08b17d37b55dba35b2c027fa8e3237219a8b638a6916f6",
+    "cleanup.json": "62a698d81f9167e302a9e310f23e522a82b4e408b430fb883082ce510b341316"
+  },
+  "failed_ids": [
+    "test_owner_at_the_fixing_keeps_the_latest_revision[long-T34-on-y34]",
+    "test_owner_at_the_fixing_keeps_the_latest_revision[short-T34-on-y34]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Transfer từng phần khi bill có hai correction trái dấu. Thay duy nhất thời điểm nhận sau transfer, đối chiếu chủ tại fixing và residual.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_owner_at_the_fixing_keeps_the_latest_revision[long-T34-on-y34]",
+    "request_hash": "0d439bfdbb6fca4a79435e40e45cb52240979f88d80ea574b3de438b7c2b7abc",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 11,
+          "b": 0,
+          "c": 0
+        },
+        "entitled": {
+          "a": 10,
+          "b": 0,
+          "c": 0
+        },
+        "received": 34,
+        "revision": 2
+      }
+    ]
+  }
+}
