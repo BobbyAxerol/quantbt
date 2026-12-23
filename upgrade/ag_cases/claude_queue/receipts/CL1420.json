@@ -1,0 +1,71 @@
+{
+  "attempt": "CL1420-01",
+  "profile": "Synthetic offline. test_the_first_two_ids_come_back_exactly, test_two_neighbours_that_a_double_cannot_tell_apart",
+  "receipt": ".maturin/claude-review-01/receipts/CL1420-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "8061dec1031a9625bcd23c7e3a740ae229243f3bed1e1aad3817fac2983d6418",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_the_first_two_ids_come_back_exactly": 1,
+    "test_two_neighbours_that_a_double_cannot_tell_apart": 15
+  },
+  "trace_kinds": {
+    "control": 6,
+    "guard": 3,
+    "new": 4,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "6d5249c006ab7b41f23f81658e7d734a030ebfa6b7e9bdc1acccc54a5c35b95e",
+    "plan_copy.md": "9c350916e2ad5e8153676bbc439dd4552e64e1a00a7a97830e30bd774af61c46",
+    "direct.xml": "d2908bdb35801362a6355b9c93aabebeb77e271877e2713d6274a499fa95e7d7",
+    "rebuilt.xml": "bd62bb3444f29eb497bacf7ca13f8a1bb27e19c64677ce30ce92a04567bb0733",
+    "direct.trace.jsonl": "17f5d95f1431b13c78882d8ed61976b59af7d30f832c685f4b51f2911a480c20",
+    "rebuilt.trace.jsonl": "17f5d95f1431b13c78882d8ed61976b59af7d30f832c685f4b51f2911a480c20",
+    "report.md": "d11ff21337991530924b26826f8d0f507f6b7728d04f16603dfd47b4ad713c52",
+    "cleanup.json": "e3dd757d5f8961db667ea0a284c2098f0b1655fe5fbe213f1e602665ba16c9e8"
+  },
+  "failed_ids": [
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10, restored-operation of journal 2]",
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10, restored-source of journal 1]",
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10-operation of journal 1]",
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10-operation of journal 2]",
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10-source of journal 1]",
+    "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10-source of journal 2]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Tập ID cần bảo toàn sau restore. Kiểm ID 2^53 và 2^53+1 qua hai journal nối tiếp.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_two_neighbours_that_a_double_cannot_tell_apart[cuts 6 10-source of journal 1]",
+    "request_hash": "f40d720beed802ffdc78460799ea6396c5d369e3520a0afdefdfbacad78a715a",
+    "observed": {
+      "cash": {
+        "0": 110,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          9007199254740992,
+          0,
+          14
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}
