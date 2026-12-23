@@ -1,0 +1,62 @@
+{
+  "attempt": "CL554-02",
+  "profile": "Synthetic offline. test_a_recoverable_refusal_does_not_abort_the_run, test_blocker_never_canceled",
+  "receipt": ".maturin/claude-review-01/receipts/CL554-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "91237b0508411289d06cf23feef884a24cdf9110a3e05469f79ec2edf8db4ee7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 9,
+  "trace_rows_per_role": 9,
+  "distinct_trace_request_hashes": 9,
+  "test_groups": {
+    "test_a_recoverable_refusal_does_not_abort_the_run": 2,
+    "test_blocker_never_canceled": 2,
+    "test_control_no_blocker": 3,
+    "test_pinned_today_not_approved_no_attempt_after_the_cause_is_gone": 2
+  },
+  "trace_kinds": {
+    "recoverable": 4,
+    "control": 5
+  },
+  "sha256": {
+    "test_copy.py": "b0b0d72fcde7f3cc540c8b9e10450beaea8c8a9d6cf8c55c8f62c039a5972fcd",
+    "plan_copy.md": "d1cf2073123dedae656c375dba95047f5b9947c72fd21330592d8d9d61c22923",
+    "direct.xml": "c365ed7efd6e4646d7348dd1ae3a68cb65e06d4d58d271fcdf9abda96e5a1867",
+    "rebuilt.xml": "83ad3d2c9277200cb237b5b71ca403a824c19e57e33dd67e8596dd873c460c24",
+    "direct.trace.jsonl": "d9865ff31cdf73961aac5ea2c1661ffb51bb47fa15b805476dc29f2d6f2ed74e",
+    "rebuilt.trace.jsonl": "d9865ff31cdf73961aac5ea2c1661ffb51bb47fa15b805476dc29f2d6f2ed74e",
+    "report.md": "e2392bf6c4c364a4f473e3cb540611a2b80d99395fb317e14d1eef18db43aa09",
+    "cleanup.json": "6e2b7c121e22f10db128af3999cc5a213a80e12a0f55452f44a5c12dfcb2dc50"
+  },
+  "failed_ids": [
+    "test_a_recoverable_refusal_does_not_abort_the_run[23]",
+    "test_a_recoverable_refusal_does_not_abort_the_run[32]"
+  ],
+  "reported_distinct_hashes": 9,
+  "assignment": "Khác nguyên nhân reject tĩnh hoặc có khả năng hồi phục. Đo lần thử đầu sau khi điều kiện đổi.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_a_recoverable_refusal_does_not_abort_the_run[23]",
+    "request_hash": "7acda9d2e91e083841ed18eea4895d9d4c311f2b756cfc35e78871bd28d8eae2",
+    "observed": {
+      "error": "InvalidInput(\"generated order causal batch\")",
+      "ran": false
+    },
+    "expected": {
+      "base": 5,
+      "fills": [
+        [
+          5,
+          1,
+          100,
+          5
+        ]
+      ],
+      "quote": 19500,
+      "ran": true
+    }
+  }
+}
