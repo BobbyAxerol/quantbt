@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1235-01",
+  "profile": "Synthetic offline. test_control_rate_in_time, test_opening_far_from_the_limit",
+  "receipt": ".maturin/claude-review-01/receipts/CL1235-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "360b1467e315632d8af263cc5774f170dedcb61862781eb1b563c609c1edfcae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_control_rate_in_time": 6,
+    "test_opening_far_from_the_limit": 4,
+    "test_restore": 8,
+    "test_the_new_rate_tells_them_apart": 18,
+    "test_the_same_sign_at_every_distance": 20
+  },
+  "trace_kinds": {
+    "same-sign": 20,
+    "apart": 18,
+    "control": 6,
+    "order": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "b57a318629eec2e7d9e8206fa5994c79fe4e26ee7d42b2766e76cab46392d2e8",
+    "plan_copy.md": "4bcb470602d3291cdf9d9534be436b30e1d106e1906a22d6b8e50d0d62b9ad25",
+    "direct.xml": "005a28d1c67d57821bde150dca15ab6c93f85ecab4d263cd394404c36c879df0",
+    "rebuilt.xml": "2eb9d7da98ce19281586f4fa294a21ce8afdf5ad2d25d8076745b93356ca6f77",
+    "direct.trace.jsonl": "f114ddbe1641009eaa437c6751f397c9f26959f0599eb3fbd30d944545e1cb83",
+    "rebuilt.trace.jsonl": "f114ddbe1641009eaa437c6751f397c9f26959f0599eb3fbd30d944545e1cb83",
+    "report.md": "099a9a393cf1d6f1b83e93852227e40f4753d1ffb414103dfcebaafec89410e1",
+    "cleanup.json": "acb5df483d5cb16a764dbc784a84bd403770a1b78ab10cbbf0843b042d5e1af2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "CL911, báo cáo khi không thể tính MM. Kiểm cùng dấu hiệu stale khi IM đủ xa và khi thiếu MM một count.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F18"
+}
