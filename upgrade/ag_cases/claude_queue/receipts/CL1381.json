@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1381-02",
+  "profile": "Synthetic offline. test_restore, test_state_on_the_way",
+  "receipt": ".maturin/claude-review-01/receipts/CL1381-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a8f52cb7e12b22bbdb8cb5bb4085d30252ec64809990981343c71b884da2d502",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_restore": 20,
+    "test_state_on_the_way": 8,
+    "test_third_on_the_clock_of_the_cancel": 2,
+    "test_two_waiting_orders_on_the_bound": 22
+  },
+  "trace_kinds": {
+    "bound": 20,
+    "control": 2,
+    "not-approved": 2,
+    "mid": 8,
+    "restore": 20
+  },
+  "sha256": {
+    "test_copy.py": "7cde398c515ef1923b3398b4717d7066ed3239e1fe1951c18ea7312c82d4bfc8",
+    "plan_copy.md": "a1d44ceb205e27990133e4a8aadf816f403a1b07f3322aeba9f0e1950888fc29",
+    "direct.xml": "04ac987a24df7317e3f10c2c272063a1393adb2bdd518e1b93dca54a29aa9b86",
+    "rebuilt.xml": "2374dde112d694112358e700fd94dde47423625a657c3235b820919b224ae3ba",
+    "direct.trace.jsonl": "06d159e4c636e39fa3d34cce1e717c1afbb10bcd3827cf44b06acbfbde1ec19b",
+    "rebuilt.trace.jsonl": "06d159e4c636e39fa3d34cce1e717c1afbb10bcd3827cf44b06acbfbde1ec19b",
+    "report.md": "ec263c9b627223c144f5065de9c4643c2dd3d5c996dcd9394158919c101219c7",
+    "cleanup.json": "c94d33d55ba1fd89cda2609968b4e8a50f938e1a540017d9de32476b6a7c24cd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Điểm chuyển giữa hai bậc rủi ro. Kiểm hai order đang chờ khiến gross chạm đúng bậc, hủy một order.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F18"
+}
