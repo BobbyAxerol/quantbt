@@ -1,0 +1,67 @@
+{
+  "attempt": "CL1344-02",
+  "profile": "Synthetic offline. test_maker_partial_around_b, test_restore_between_the_two_parts",
+  "receipt": ".maturin/claude-review-01/receipts/CL1344-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "acea8998826568b5784c77a9de4f488657c0a3e27db492c910e09b8e92591d49",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_maker_partial_around_b": 6,
+    "test_restore_between_the_two_parts": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "f49ab8d37d770ca86cc3fe806d23651e8df8f105d499efd5d0441bfec201f97b",
+    "plan_copy.md": "5c8a9ded7798fca0b2430c940d562d7d3151415d7d3191f74ff909f27121db71",
+    "direct.xml": "7f54423b3cb3f2f358401fe3db980a40d13192d65505102ab410f449bfd0209c",
+    "rebuilt.xml": "f6fdf498904a76dbd25ad45e4829c5ad96671ec972e9b24826eaca1fa6c8a1e0",
+    "direct.trace.jsonl": "5829469c205c9972f02b1b545c0ceaa7150fed0435a250bc28efd8ee50fef7b6",
+    "rebuilt.trace.jsonl": "5829469c205c9972f02b1b545c0ceaa7150fed0435a250bc28efd8ee50fef7b6",
+    "report.md": "86c8c8d8d6632aa670cb84f577ec062ab608d7050af7fb721dcc5fd13b096a1e",
+    "cleanup.json": "d6ea689ead941512677f14c91ed78bfd90bcaacc5b133767996863b2abb60a25"
+  },
+  "failed_ids": [
+    "test_maker_partial_around_b[half-before-one-short]",
+    "test_maker_partial_around_b[none-before-exact]",
+    "test_maker_partial_around_b[none-before-one-short]",
+    "test_restore_between_the_two_parts[19-one-short]",
+    "test_restore_between_the_two_parts[21-one-short]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "Rebate chưa ghi của A đối với B. Kiểm maker A partial trước và sau B, chỉ phần đầu đủ một nửa.",
+  "pass_count_by_junit_per_role": 5,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_maker_partial_around_b[half-before-one-short]",
+    "request_hash": "b3b6c064b9cbfff78a7d5fc38b7cdd88e62caaf1caa2a3dede6e42fbcd9e3978",
+    "observed": {
+      "cash": 7399,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        -9
+      ]
+    },
+    "expected": {
+      "cash": 7499,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        -1
+      ]
+    }
+  }
+}
