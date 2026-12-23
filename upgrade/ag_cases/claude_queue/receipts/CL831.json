@@ -1,0 +1,40 @@
+{
+  "attempt": "CL831-02",
+  "profile": "Synthetic offline. test_carry_is_one_account_with_one_entry, test_embargo_gap_pays_for_two_real_rounds",
+  "receipt": ".maturin/claude-review-01/receipts/CL831-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "923de402a1c60198a5162a9c73a06335d64e10990183af3da54baaeef8008bc0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_carry_is_one_account_with_one_entry": 4,
+    "test_embargo_gap_pays_for_two_real_rounds": 4,
+    "test_equity_sizing_makes_the_capital_policy_visible": 1,
+    "test_policy_that_one_account_cannot_represent_is_refused": 4,
+    "test_reset_accounts_are_not_the_carried_account": 2
+  },
+  "trace_kinds": {
+    "new": 9,
+    "control": 2,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "659f2596c8695d648e830447c7aee7ad90904b733c4164c5244840adcd368b7a",
+    "plan_copy.md": "110a95db8c5ca7688cae6e806893bfb6a14da5b62a06da5ba6be75dcfa93d6af",
+    "direct.xml": "ad3fda357876494d52251d7eb6fd89b5600b8b5c0e2f553297b935950c04d51a",
+    "rebuilt.xml": "4aaaa653bd228345c8a8ec312869d39e00a9b921c6435fad3ee16513f5b37c88",
+    "direct.trace.jsonl": "86f130961a53f38905a3aab07ed150e70035b37d6362d325734b8dc51b99bd38",
+    "rebuilt.trace.jsonl": "86f130961a53f38905a3aab07ed150e70035b37d6362d325734b8dc51b99bd38",
+    "report.md": "12348d958be2093700d41676ef62c064139477532b9ec9431e7573e399f6954d",
+    "cleanup.json": "4265b0b8860c91506006e0c33a8e502373fd2966d5e3062e29146403a97fbf90"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 15,
+  "assignment": "Cùng WFO fold có mở vị thế qua biên. Đối chiếu reset vốn và carry theo đúng policy, không chạy optimizer.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F13"
+}
