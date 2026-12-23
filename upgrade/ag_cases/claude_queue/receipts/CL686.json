@@ -1,0 +1,39 @@
+{
+  "attempt": "CL686-02",
+  "profile": "Synthetic offline. test_no_touch_at_entry, test_restore_before_the_lot",
+  "receipt": ".maturin/claude-review-01/receipts/CL686-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a0d63fc8a56cae789098e69cf79b4abf65eae9d2619ba58c36f4ef78cc4a869c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 108,
+  "distinct_trace_request_hashes": 108,
+  "test_groups": {
+    "test_no_touch_at_entry": 24,
+    "test_restore_before_the_lot": 4,
+    "test_touch_at_entry": 28
+  },
+  "trace_kinds": {
+    "not-approved": 52,
+    "control": 4,
+    "new": 48,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "3677e2cbd9e88c4913ff33e4cd9629d27ae18ddd990309be1031b4d719805368",
+    "plan_copy.md": "767a5818ac4fb180db83981170021fb2b56d08c68ce7202707593c63e6dbf0ac",
+    "direct.xml": "42c3b5fec0b342851105fa60e49afe2131d03010a10e777e048d03cae04c580c",
+    "rebuilt.xml": "f006a8708ca54056f4e5a15c945186a9d4778dd10ddc01a746f11b49f5c608ac",
+    "direct.trace.jsonl": "c7932317b7b5b6d79f3b7f094e149c46d794a504fba0ed8dbac8a2079df62336",
+    "rebuilt.trace.jsonl": "c7932317b7b5b6d79f3b7f094e149c46d794a504fba0ed8dbac8a2079df62336",
+    "report.md": "c0eb5aeb1f455b77fdb087535db1db94e010eb31da703ad27ff10134c365180d",
+    "cleanup.json": "078e9822a5245691761a3b70bc57bf81ad4f8000930710f524547e78e06208d3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 108,
+  "assignment": "TP chạm ngay tick entry nhưng khối lượng đúng đủ entry. So khi có thêm một lot độc lập cùng giá trước và sau ACK.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F17"
+}
