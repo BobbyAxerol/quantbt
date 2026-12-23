@@ -1,0 +1,72 @@
+{
+  "attempt": "CL551-03",
+  "profile": "Synthetic offline. test_limit_outside_the_band_is_refused, test_minimum_equal_to_the_notional_fills",
+  "receipt": ".maturin/claude-review-01/receipts/CL551-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "38fa824bba7fc78dfbe284843e1b74688696020e1d3ceb7174ac6a54773db96b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 27,
+  "trace_rows_per_role": 27,
+  "distinct_trace_request_hashes": 27,
+  "test_groups": {
+    "test_limit_outside_the_band_is_refused": 3,
+    "test_minimum_equal_to_the_notional_fills": 6,
+    "test_minimum_one_cent_above_the_notional_refuses": 6,
+    "test_resting_order_holds_the_fee_at_the_price_bound": 6,
+    "test_restore_keeps_admission_and_fee": 6
+  },
+  "trace_kinds": {
+    "control": 6,
+    "guard": 6,
+    "new": 9,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "8f3460560a135e92c6403f6732f2d0445127d7f6e8aea6dcf6181aa22fccf3f5",
+    "plan_copy.md": "cff2c1c59420a3f4536c0c812740b43573cd0b79f959d8132906d8ea8e5c8cc6",
+    "direct.xml": "b4c5e14b626113273aeab6b897c153279c996660dc5841645d63f94c90cff369",
+    "rebuilt.xml": "24346f332fbcffe402ea6679cc7ab45e545d1a74c143f9e5a48ce62577c3acba",
+    "direct.trace.jsonl": "940097b46e77f207481ccf966c296ea641a16b7995ac9ac2d2cad2dd1a89ab69",
+    "rebuilt.trace.jsonl": "940097b46e77f207481ccf966c296ea641a16b7995ac9ac2d2cad2dd1a89ab69",
+    "report.md": "455320f430b85139b8d05b1d1b73c4f8ea47b89283f6e040052ceea94d51af8e",
+    "cleanup.json": "f41c8a21e115bd5c6a5f499866dbea16b76c408fa1346bb9af759f2a4e1859d8"
+  },
+  "failed_ids": [
+    "test_minimum_one_cent_above_the_notional_refuses[lots30--1]",
+    "test_minimum_one_cent_above_the_notional_refuses[mult10--1]",
+    "test_minimum_one_cent_above_the_notional_refuses[quantum10--1]"
+  ],
+  "reported_distinct_hashes": 27,
+  "assignment": "Thay multiplier và lot đối ứng giữ notional. Kiểm admission cùng hold phí, cận giá và restore.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_minimum_one_cent_above_the_notional_refuses[mult10--1]",
+    "request_hash": "dfa4f82046a3d2b5759b3bcc33ecb320b1f38028b3e4549a75869d70ad0c9721",
+    "observed": {
+      "cents": 1999700,
+      "fills": [
+        [
+          2000,
+          3
+        ]
+      ],
+      "held": 0,
+      "position": [
+        -3
+      ],
+      "reasons": []
+    },
+    "expected": {
+      "cents": 2000000,
+      "fills": [],
+      "held": 0,
+      "position": [],
+      "reasons": [
+        "NOTIONAL_MINIMUM"
+      ]
+    }
+  }
+}
