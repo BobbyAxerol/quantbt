@@ -1,0 +1,62 @@
+{
+  "attempt": "CL1219-01",
+  "profile": "Synthetic offline. test_resumed_owner_does_not_spend_a_pending_rebate, test_resumed_owner_spends_the_posted_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1219-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a7757bdf2cf57c26369a257cd8bc5b5f944aca088e695d7745ab79074129c7ca",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_resumed_owner_does_not_spend_a_pending_rebate": 4,
+    "test_resumed_owner_spends_the_posted_rebate": 12
+  },
+  "trace_kinds": {
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "28d5c6476e334aa635011e81b7860feda192cf6d24f5fb53c5938b1ac1a6fb42",
+    "plan_copy.md": "a4a99008e98ff2c80fe85428e95d983019a312ebf175cc4a10c7714bb87e58f5",
+    "direct.xml": "213c5f0d6fc99d124538b1c6d3cc4639a1d374be54d48a25b3ca716059bbcbdd",
+    "rebuilt.xml": "afe3c81c3135c03172230a6cf6a7fa93e86629de54b37cbfa2a5f1a21c779ee1",
+    "direct.trace.jsonl": "5081085575d8d39cc977fd9f84cc15948a85a9d92a280faf4a8092d073df84bf",
+    "rebuilt.trace.jsonl": "5081085575d8d39cc977fd9f84cc15948a85a9d92a280faf4a8092d073df84bf",
+    "report.md": "1599aaadd9766bfdbcb0eb1c307c563cc975d9aade0dabb18a4a7600c1d32801",
+    "cleanup.json": "bcfe3fc789d99d22db486427f0836f65aab813d4aefc2aea9762d89671ee4687"
+  },
+  "failed_ids": [
+    "test_resumed_owner_does_not_spend_a_pending_rebate[25-one-short]",
+    "test_resumed_owner_does_not_spend_a_pending_rebate[60-one-short]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "F10, sự kiện đến muộn. Kiểm khôi phục sau khi A đã post nhưng client chưa nhận, gửi B với clock mới.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_resumed_owner_does_not_spend_a_pending_rebate[25-one-short]",
+    "request_hash": "6428dd517d7a89b04d7dd03177d0ac1d83eb92335702adcefd6fe8b0b1feaa88+128e0b66f189edfd8e2f3d9ef7e8a5e9bc5e0735504ead3babb1079ea9db3fd1",
+    "observed": {
+      "cash": 7799,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7899,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}
