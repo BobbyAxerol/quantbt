@@ -1,0 +1,41 @@
+{
+  "attempt": "CL585-01",
+  "profile": "Synthetic offline. test_control_without_the_gap, test_first_match_after_the_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL585-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2b329e2cdfba7641214d5a2b552a6ff23b65aab1b55dddbc61709457e875f539",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 88,
+  "trace_rows_per_role": 88,
+  "distinct_trace_request_hashes": 88,
+  "test_groups": {
+    "test_control_without_the_gap": 16,
+    "test_first_match_after_the_gap": 48,
+    "test_not_approved_command_stamped_inside_the_gap": 8,
+    "test_not_approved_deadline_inside_the_gap": 8,
+    "test_state_at_the_last_pre_break_close": 8
+  },
+  "trace_kinds": {
+    "new": 32,
+    "guard": 16,
+    "control": 24,
+    "not-approved": 16
+  },
+  "sha256": {
+    "test_copy.py": "84d81824a9aa330bf4eb9a7a86b3993a10f5eaf5fc373fa08774cd186f92e02e",
+    "plan_copy.md": "d5238c58c7dba46f40f71e8a325dbe6e75860eb2ee4634624af83123aebeb804",
+    "direct.xml": "1f448e67aa542afb1f6f2bde6bb4a662c42caf20c1878223fd01a106746948d5",
+    "rebuilt.xml": "9c7e5cdd67a8b943483746fcf1d6eaf233012e5fc2b1f74ae297f367b119e19b",
+    "direct.trace.jsonl": "ea01f94c9a1d61b36f10e10b0fa7fb9127f6de53f2b9d08df6508da3f00f9837",
+    "rebuilt.trace.jsonl": "ea01f94c9a1d61b36f10e10b0fa7fb9127f6de53f2b9d08df6508da3f00f9837",
+    "report.md": "29f2aa928e7dcab08a1089e2207331b97e0700aaabd8671dbdc58be04ead965d",
+    "cleanup.json": "bc2a3411d27de224042ca3dbc1fff9f118feab4c101001c53f54fbea43730e20"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 88,
+  "assignment": "Trigger vào phút cuối trước nghỉ lịch, ACK sang phút đầu sau gap. Không tạo touch trong khoảng trống, đo first eligible match.",
+  "pass_count_by_junit_per_role": 88,
+  "parent": "F17"
+}
