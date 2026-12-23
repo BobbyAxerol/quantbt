@@ -1,0 +1,36 @@
+{
+  "attempt": "CL994-01",
+  "profile": "Synthetic offline. test_minimum_fee_per_entry_fill, test_restore_between_the_entry_fills",
+  "receipt": ".maturin/claude-review-01/receipts/CL994-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ea9937bdfd23d77d71fa61e41dd1ee68208bf9d03ff69e11c7a3563f36a19e0c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_minimum_fee_per_entry_fill": 8,
+    "test_restore_between_the_entry_fills": 2
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "5a9b5cd8892e455e65ddb7d7e0cd50c4ee6c7b16c72517f53dbd9a7009882533",
+    "plan_copy.md": "5cae33f159e118991a81a5f742a7a8484bd0848bc51a1cbbc3e5758e833a368d",
+    "direct.xml": "cc1ac035a46d0e46bf9c76d8ba5aef2d0f535603aa289e15df35e9c955f9c4ba",
+    "rebuilt.xml": "60164dd24aad05ff68299fea50f7892f51fb2dff5816050fbc2948c6061021d6",
+    "direct.trace.jsonl": "9d47562b6b4d8a72a82e55bf986a895c5bcdb9dfb75963b2d8c69915c39e2c70",
+    "rebuilt.trace.jsonl": "9d47562b6b4d8a72a82e55bf986a895c5bcdb9dfb75963b2d8c69915c39e2c70",
+    "report.md": "f4e7137273274e7b47cf933b1fd0a0f8f5c4b77ee2525f9e0394248b1da9e4c8",
+    "cleanup.json": "55c25fec6609469e41b1e8c9a6c97150fb95162b6ad21292aaa7827a361886da"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Bracket có entry chia ba phút. Kiểm phí min theo từng entry chia.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F17"
+}
