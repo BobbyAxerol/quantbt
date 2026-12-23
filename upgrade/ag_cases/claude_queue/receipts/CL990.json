@@ -1,0 +1,70 @@
+{
+  "attempt": "CL990-02",
+  "profile": "Synthetic offline. test_second_terminal_first",
+  "receipt": ".maturin/claude-review-01/receipts/CL990-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2342483b37cf0859b0c417788d31b2380e9ac52a4c54d973549567a50b94a6f2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_second_terminal_first": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "1bf716b14e882f1504151e8329f8a3ed4b961ff856223a6339e84e209d72edbb",
+    "plan_copy.md": "f2d0cafeaa78cc9ae4284ebae9a30403a99de3b473ea610f9bdcf1785ee02939",
+    "direct.xml": "c73d7939ea8c793c518a975ef7a488bfce57adc4839c5178abfa612956292b11",
+    "rebuilt.xml": "ce740f3368873ca2832d61d6e8bdad2b7d18da6876c8002fb1297c6b6b05b2d0",
+    "direct.trace.jsonl": "d4c2e3749cd9510a6c72004c6c4f3ae79e5cfc9b97fdf198f56adb4c93bfb88f",
+    "rebuilt.trace.jsonl": "d4c2e3749cd9510a6c72004c6c4f3ae79e5cfc9b97fdf198f56adb4c93bfb88f",
+    "report.md": "9624304ff1979d51f461825016c72504c4fc57910dc291d00cf64086a24e057c",
+    "cleanup.json": "7e0268804021dda1436ace3875312a7a87e88858c3b5d11d84c2c972d64bd05d"
+  },
+  "failed_ids": [
+    "test_second_terminal_first[-1-client-fill]",
+    "test_second_terminal_first[-1-client-trigger]",
+    "test_second_terminal_first[-1-native-fill]",
+    "test_second_terminal_first[-1-native-trigger]",
+    "test_second_terminal_first[1-client-fill]",
+    "test_second_terminal_first[1-client-trigger]",
+    "test_second_terminal_first[1-native-fill]",
+    "test_second_terminal_first[1-native-trigger]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "Stop trong lúc TP không có thanh khoản. Kiểm TP thứ hai terminal trước TP thứ nhất.",
+  "pass_count_by_junit_per_role": 0,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_second_terminal_first[1-native-trigger]",
+    "request_hash": "f89e3bf6b6e5a0e52dba1b3268c356d7be07a13029bd8375ab463554ae82b7d0",
+    "observed": {
+      "exits": [],
+      "held": 8,
+      "refused": 12
+    },
+    "expected": {
+      "exits": [
+        [
+          22,
+          1,
+          3,
+          105
+        ],
+        [
+          34,
+          1,
+          5,
+          94
+        ]
+      ],
+      "held": 0,
+      "refused": 1
+    }
+  }
+}
