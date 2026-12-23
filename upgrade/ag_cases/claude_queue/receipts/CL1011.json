@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1011-01",
+  "profile": "Synthetic offline. test_armed_stop_without_its_source, test_restore_after_the_source_stopped",
+  "receipt": ".maturin/claude-review-01/receipts/CL1011-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "ddc6d0398af0ca7a919e4bf2671b7495974e8b556090acc14cce1994ad373fe2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_armed_stop_without_its_source": 12,
+    "test_restore_after_the_source_stopped": 6
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "e8edd443a519526a531be779903b54d94a52f5d664cfb197ef511b3fed86a223",
+    "plan_copy.md": "fbc89ffc858106407b8d7c5c2f7cdbd5cae09556717e28d004be61ece18bef5d",
+    "direct.xml": "9c60f9c8d38f43b5d8352ff505b982472b714b32a420f22211feb8a3120d92b5",
+    "rebuilt.xml": "24c2419066994788b1496c9f25f1bf469b6bd5729b4fc80f39f5eb3c9e511646",
+    "direct.trace.jsonl": "0ed96ff0a63f2c24b77021c67373ebdd727b1c7a58dc6084d51c4751a1935ca7",
+    "rebuilt.trace.jsonl": "0ed96ff0a63f2c24b77021c67373ebdd727b1c7a58dc6084d51c4751a1935ca7",
+    "report.md": "bdbd22aec06bf6170de4241b62305a8a994df2d5daf38c93c16f858613035837",
+    "cleanup.json": "f1cf0dbda70ee57ce0f6f28863d0b6ccc3c0f3255cd516acb9edc96f91a961f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Đối chiếu print và bid/ask BAR1M. Kiểm stop đã armed rồi nguồn trigger ngắt giữa phút.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F17"
+}
