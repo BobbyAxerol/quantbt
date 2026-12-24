@@ -8,9 +8,24 @@ use crate::orders::liquidity_v1::{LiquidityLevelViewV1, LiquidityStateV1};
 pub(super) struct ReferenceLevels<'a> {
     pub rows: &'a [LiquidityLevelViewV1],
     pub source: Option<&'a LiquidityStateV1>,
-    /// When the current instrument definition became active. A refusal under
-    /// an earlier one says nothing about the same order now.
-    pub rules_at: i64,
+    pub rules: Option<KnownRules<'a>>,
+}
+
+/// The instrument definition this actor knows, beside the one each report was
+/// judged by. A refusal under an earlier definition says nothing about the
+/// same order now. Absent while the definition has never changed.
+#[derive(Clone, Copy)]
+pub(crate) struct KnownRules<'a> {
+    pub revision: u64,
+    pub judged_by: &'a std::collections::BTreeMap<u64, u64>,
+}
+
+impl KnownRules<'_> {
+    pub(super) fn already_judged(&self, report_id: u64) -> bool {
+        self.judged_by
+            .get(&report_id)
+            .is_some_and(|judged| *judged >= self.revision)
+    }
 }
 
 /// Price-encoding counts are quantized passively for the requested order side.

@@ -134,7 +134,7 @@ impl AlgorithmStateV1 {
                 book.market_halted(symbol) || self.told_of_halt_after(book.last_known_at(symbol))
             });
             if !halted {
-                self.emit_protection(at, multiple, levels.rules_at, &mut commands)?;
+                self.emit_protection(at, multiple, levels.rules, &mut commands)?;
             }
         }
         self.emit_cancels(at, &mut commands)?;

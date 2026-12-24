@@ -1,5 +1,5 @@
 use super::fill_bracket::FillBracketStateV1;
-use super::references::ReferenceLevels;
+use super::references::{KnownRules, ReferenceLevels};
 use super::{types::*, validation::*};
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::{
@@ -362,7 +362,7 @@ impl AlgorithmStateV1 {
             ReferenceLevels {
                 rows: levels,
                 source: None,
-                rules_at: i64::MIN,
+                rules: None,
             },
             price_tick_multiple,
         )
@@ -373,7 +373,7 @@ impl AlgorithmStateV1 {
         at: i64,
         source: Option<&LiquidityStateV1>,
         price_tick_multiple: i64,
-        rules_at: i64,
+        rules: Option<KnownRules<'_>>,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         let rows = source.map_or_else(Vec::new, |book| book.snapshots_at(at));
         self.decide_with_levels(
@@ -381,7 +381,7 @@ impl AlgorithmStateV1 {
             ReferenceLevels {
                 rows: &rows,
                 source,
-                rules_at,
+                rules,
             },
             price_tick_multiple,
         )

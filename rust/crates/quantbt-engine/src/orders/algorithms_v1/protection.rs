@@ -1,5 +1,5 @@
 use super::{
-    references::quantize,
+    references::{KnownRules, quantize},
     state::{ExitFamily, Observation},
     validation::*,
     *,
@@ -7,13 +7,17 @@ use super::{
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::execution_v1::*;
 
-/// Refusals that the same order meets again: its size and price against the
-/// instrument rules, or lots that are no longer its own to close. Returns the
+/// Refusals that the same order meets again: its size, price or style against
+/// the instrument rules, or lots that are no longer its own to close. Returns the
 /// reason reported when no other child is left to close them.
 pub(super) fn refused_remainder(reason: Option<&str>) -> Option<&'static str> {
     match reason? {
         "QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM" => Some("MINIMUM_CHILD_REMAINDER"),
-        "QUANTITY_MAXIMUM" | "PRICE_BAND" => Some("REFUSED_CHILD_REMAINDER"),
+        "QUANTITY_MAXIMUM"
+        | "PRICE_BAND"
+        | "UNBOUNDED_ORDER_PRICE"
+        | "NO_TRADABLE_PRICE_IN_BAND"
+        | "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE" => Some("REFUSED_CHILD_REMAINDER"),
         "PROTECTED_LOTS_CLOSED" => Some("PROTECTED_LOTS_CLOSED"),
         _ => None,
     }
@@ -437,15 +441,15 @@ impl AlgorithmStateV1 {
     // own receipt drains the action budget before the stop can fire, and at
     // zero latency it exhausts the clock and fails the whole run.
     // A re-quantized limit or a new definition is a distinct proposal, and so
-    // is a quantity on the other side of a refused size limit. A price outside
-    // the band is refused at any quantity. Closed lots come back only with a
-    // later entry fill.
+    // is a quantity on the other side of a refused size limit. Any other rule
+    // refuses every quantity. Closed lots come back only with a later entry
+    // fill.
     fn refused_unchanged(
         &self,
         role: AlgorithmChildRoleV1,
         lots: i64,
         style: OrderStyleV1,
-        rules_at: i64,
+        rules: Option<KnownRules<'_>>,
     ) -> Option<&'static str> {
         // Two exits can be in flight at once. The receipt of one must not send
         // the other again, so look at every refused child and not only the last.
@@ -457,25 +461,27 @@ impl AlgorithmStateV1 {
                 let OrderDemandV1::Lots(refused) = child.place.demand else {
                     return None;
                 };
+                let same_rules = rules.is_none_or(|known| known.already_judged(row.report_id));
                 let holds = row.kind == OrderReportKindV1::Rejected
                     && match row.reason? {
-                        "PROTECTED_LOTS_CLOSED" => !self.entry_filled_after(row.economic_at),
-                        "PRICE_BAND" => row.economic_at >= rules_at,
-                        "QUANTITY_MAXIMUM" => row.economic_at >= rules_at && lots >= refused,
-                        _ => row.economic_at >= rules_at && lots <= refused,
+                        "PROTECTED_LOTS_CLOSED" => !self.entry_filled_after(row.report_id),
+                        "QUANTITY_MAXIMUM" => same_rules && lots >= refused,
+                        "QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM" => same_rules && lots <= refused,
+                        _ => same_rules,
                     };
                 holds.then(|| refused_remainder(row.reason))?
             })
     }
 
-    /// Lots bought after a refusal are a new right.
-    fn entry_filled_after(&self, at: i64) -> bool {
+    /// Lots bought after a refusal are a new right. Report numbers follow the
+    /// order of events, also inside one nanosecond.
+    fn entry_filled_after(&self, refusal: u64) -> bool {
         self.children.iter().any(|child| {
             child.role == AlgorithmChildRoleV1::Entry
                 && self.reports.values().any(|row| {
                     row.order_id == child.place.order_id
-                        && row.fill_delta_lots != 0
-                        && row.economic_at > at
+                        && row.fill_delta_lots > 0
+                        && row.report_id > refusal
                 })
         })
     }
@@ -511,7 +517,7 @@ impl AlgorithmStateV1 {
         &mut self,
         at: i64,
         multiple: i64,
-        rules_at: i64,
+        rules: Option<KnownRules<'_>>,
         commands: &mut Vec<OrderCommandV1>,
     ) -> FinancialResult<()> {
         if !self.protection.activated || self.stopped.is_some() {
@@ -536,8 +542,8 @@ impl AlgorithmStateV1 {
                 return Ok(());
             }
             let limit =
-                if let Some(rules) = self.bracket_rules() {
-                    rules.stop_limit_ticks
+                if let Some(bracket) = self.bracket_rules() {
+                    bracket.stop_limit_ticks
                 } else {
                     match self.spec.policy {
                         AlgorithmPolicyV1::Trailing {
@@ -564,7 +570,7 @@ impl AlgorithmStateV1 {
                 None => OrderStyleV1::Market,
             };
             if let Some(reason) =
-                self.refused_unchanged(AlgorithmChildRoleV1::Stop, free, style, rules_at)
+                self.refused_unchanged(AlgorithmChildRoleV1::Stop, free, style, rules)
             {
                 // Do not cancel siblings or an entry that can still increase the lot count.
                 if self.children.iter().all(|child| child.terminal) {
@@ -581,10 +587,10 @@ impl AlgorithmStateV1 {
             )?;
             return Ok(());
         }
-        let Some(rules) = self.bracket_rules() else {
+        let Some(bracket) = self.bracket_rules() else {
             return Ok(());
         };
-        let targets = rules.take_profits.to_vec();
+        let targets = bracket.take_profits.to_vec();
         if self.protection.winner == Some(ExitFamily::Stop) {
             return Ok(());
         }
@@ -612,10 +618,7 @@ impl AlgorithmStateV1 {
                 let style = OrderStyleV1::Limit {
                     price_ticks: quantize(spec.limit_ticks, -self.spec.template.side, multiple)?,
                 };
-                if self
-                    .refused_unchanged(role, size, style, rules_at)
-                    .is_some()
-                {
+                if self.refused_unchanged(role, size, style, rules).is_some() {
                     continue;
                 }
                 let placed =

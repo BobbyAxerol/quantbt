@@ -124,23 +124,34 @@ until another decision event. Historical ledger entries remain as recorded.
 
 ### Rejections that repeat in active protection
 
-QUANTITY_MINIMUM, NOTIONAL_MINIMUM, QUANTITY_MAXIMUM and PRICE_BAND depend only
-on the order's own size and price. After one of these terminal rejections, the
+QUANTITY_MINIMUM, NOTIONAL_MINIMUM, QUANTITY_MAXIMUM, PRICE_BAND,
+UNBOUNDED_ORDER_PRICE and NO_TRADABLE_PRICE_IN_BAND depend only on the order
+itself and the instrument definition. After one of these terminal rejections, the
 actor suppresses the same leg and order style (including limit ticks) at every
-size the rule refuses too: any size after a price band, the same or a smaller
-size after a minimum, the same or a larger size after a maximum. It checks the
+size the rule refuses too: the same or a smaller size after a minimum, the same
+or a larger size after a maximum, any size after the others. It checks the
 received reports of all children in that role. Another size or quantized limit
-can be submitted, and so can the same order once its actor knows a new
-instrument definition. The definition itself does not wake the task: the next
-price, report or timer does.
+can be submitted, and so can the same order once its actor knows a newer
+instrument definition than the one that refused it. A Client that reads a
+refusal after it already received the newer definition sends the order again.
+A definition that repeats every rule of the one before it, fees included, is not
+newer in this sense. One that changes any rule costs one more action if it
+still refuses the exit, so leave room in `maximum_actions` when definitions
+change often. The definition itself does not wake the task: the next price,
+report or timer does.
 A fresh quote alone does not reset this policy. A rejected profit target
 does not consume the free lots earmarked for other exits. The OCO winner
 and cancellation rules still apply.
 
 If a triggered stop cannot place the residual and every child has
 terminated, the task reports Incomplete with MINIMUM_CHILD_REMAINDER after a
-minimum and REFUSED_CHILD_REMAINDER after a maximum or a price band. The task
-has ended then; a later definition does not restart it.
+minimum and REFUSED_CHILD_REMAINDER after the other rules. The task has ended
+then; a later definition does not restart it.
+While its actor knows of a market halt the task waits instead. If the market
+never reopens it ends at the deadline with DEADLINE_INCOMPLETE.
+A market exit needs an upper price band: with `upper_price_ticks=None` it is
+refused with UNBOUNDED_ORDER_PRICE and the position stays open, although a limit
+entry is accepted. Set the band before you use a market stop.
 PROTECTED_LOTS_CLOSED is also final and is reported under its own name: another
 order, an expiry or a liquidation already closed the lots of this mandate.
 

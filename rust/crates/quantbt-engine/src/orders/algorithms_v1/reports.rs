@@ -170,7 +170,9 @@ impl AlgorithmStateV1 {
         let open_lots = self.known_right(entry_lots, exit_lots);
         // A modeled stop may never receive another price or decision wake.
         // Report the stranded position on the terminal admission receipt.
-        if let Some(reason) = refused_remainder(report.reason)
+        // Elsewhere the wake of this receipt decides, with the rules it knows.
+        if !evaluate_cached_price
+            && let Some(reason) = refused_remainder(report.reason)
             && place_rejection
             && self.children[index].role == AlgorithmChildRoleV1::Stop
             && self.children.iter().all(|child| child.terminal)

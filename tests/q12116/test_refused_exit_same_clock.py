@@ -44,6 +44,22 @@ def build(locus, budget, *, target=130, target_lots=5, stop=97, stop_limit=None,
     return FinancialReplayRequest(**kept)
 
 
+def changed(raw, at, heard_at=None, microstep=0, **binding):
+    """The same request with one more instrument definition at `at`."""
+    book = raw.order_bundle
+    known = book.definition_events
+    event = OrderExecutionDefinition(event_id=40_002 + len(known), source_id=90, source_sequence=len(known), economic_at=at,
+                                     available_at=at, received_at=at if heard_at is None else heard_at, microstep=microstep,
+                                     binding=replace(book.instruments[0], definition_revision=2 + len(known), **binding),
+                                     display_alias="NEXT", price_tick_multiple=1)
+    return replace(raw, order_bundle=replace(book, definition_events=(*known, event)))
+
+
+def delayed(raw, submit, feedback):
+    book = raw.order_bundle
+    return replace(raw, order_bundle=replace(book, profile=replace(book.profile, submit_latency_ns=submit, feedback_latency_ns=feedback)))
+
+
 def view(result):
     names = dict(dict(result.native.order_execution.enum_schema)["report_kind"])
     refused = [[row["economic_at"], row["reason"]] for row in reports(result) if names[row["report_kind"]] == "Rejected"]
@@ -140,3 +156,72 @@ def test_a_refusal_that_can_clear_keeps_the_bounded_retry(budget, microstep):
 def test_a_retry_budget_above_the_clock_limit_is_an_explicit_error():
     with pytest.raises(ValueError, match="generated order causal batch"):
         run(build("client", 32, seen=((8, 97), (24, 97)), blocker=20))
+
+
+@pytest.mark.parametrize("feedback", [0, 10])
+@pytest.mark.parametrize("narrow,wide,limit,reason", [
+    ({}, {"lower_price_ticks": 60}, 70, "PRICE_BAND"),
+    ({"maximum_lots": 4}, {"maximum_lots": 1000}, None, "QUANTITY_MAXIMUM"),
+    ({"minimum_lots": 6}, {"minimum_lots": 1}, None, "QUANTITY_MINIMUM"),
+    ({"upper_price_ticks": None}, {"upper_price_ticks": 120}, None, "UNBOUNDED_ORDER_PRICE"),
+])
+@LOCI
+def test_a_refused_stop_waits_only_for_rules_its_actor_does_not_know(locus, narrow, wide, limit, reason, feedback):
+    """The rules narrow at t7, refuse the stop at t16 and widen at t20. A refusal read at t26 is already out of date.
+
+    A refusal read at once ends the task: no other child is left and nothing says that the rules will change.
+    """
+    raw = delayed(build(locus, 8, stop_limit=limit, seen=((16, 97),), offers=((30, 97, 5),)), 0, feedback)
+    raw = changed(changed(raw, 7, **narrow), 20, **wide)
+    result = run(raw)
+    done, refused, quote, base = view(result)
+    assert refused == [[16, reason]]
+    if locus == "client" and feedback:
+        assert done == ENTRY + [[30, -1, 97, 5]] and (quote, base) == (19_985, 0)
+    else:
+        ended = "MINIMUM_CHILD_REMAINDER" if reason == "QUANTITY_MINIMUM" else "REFUSED_CHILD_REMAINDER"
+        assert done == ENTRY and (quote, base) == (19_500, 5) and state(result)["reason"] == ended
+
+
+@BUDGETS
+@LOCI
+def test_a_market_stop_without_an_upper_band_is_sent_once(locus, budget):
+    raw = build(locus, budget, seen=((8, 97),))
+    book = raw.order_bundle
+    open_ended = replace(book.instruments[0], upper_price_ticks=None)
+    result = run(replace(raw, order_bundle=replace(book, instruments=(open_ended,))))
+    done, refused, quote, base = view(result)
+    assert refused == [[8, "UNBOUNDED_ORDER_PRICE"]] and done == ENTRY and (quote, base) == (19_500, 5)
+    assert state(result)["reason"] == "REFUSED_CHILD_REMAINDER"
+
+
+@pytest.mark.parametrize("budget", [4, 32])
+@LOCI
+def test_rules_that_change_later_in_the_refusal_nanosecond_release_the_target(locus, budget):
+    raw = build(locus, budget, seen=((8, 110), (30, 111)), offers=((35, 131, 5),))
+    done, refused, quote, base = view(run(changed(raw, 8, microstep=10, upper_price_ticks=150)))
+    assert refused == [[8, "PRICE_BAND"]]
+    assert done == ENTRY + [[35, -1, 131, 5]] and (quote, base) == (20_155, 0)
+
+
+@pytest.mark.parametrize("budget,repeats", [(4, 1), (8, 9)])
+@LOCI
+def test_a_definition_that_repeats_the_rules_does_not_release_a_refused_target(locus, budget, repeats):
+    """Each new definition cancels nothing here and changes no rule, so the stop keeps its action."""
+    prices = [(8 + 4 * i, 110 + i) for i in range(repeats + 1)]
+    raw = build(locus, budget, seen=(*prices, (60, 97)), offers=((70, 97, 5),))
+    for i in range(repeats):
+        raw = changed(raw, 10 + 4 * i)
+    done, refused, quote, base = view(run(raw))
+    assert refused == [[8, "PRICE_BAND"]]
+    assert done == ENTRY + [[70, -1, 97, 5]] and (quote, base) == (19_985, 0)
+
+
+@LOCI
+def test_rules_that_return_after_a_change_are_judged_again(locus):
+    """80..120, then 80..125, then 80..120: the third definition is a change, so 130 is refused once more."""
+    raw = build(locus, 8, seen=((8, 110), (30, 111), (35, 112), (60, 97)), offers=((70, 97, 5),))
+    raw = changed(raw, 10, upper_price_ticks=125)
+    done, refused, quote, base = view(run(changed(raw, 20)))
+    assert refused == [[8, "PRICE_BAND"], [30, "PRICE_BAND"]]
+    assert done == ENTRY + [[70, -1, 97, 5]] and (quote, base) == (19_985, 0)

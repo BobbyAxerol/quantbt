@@ -9,8 +9,10 @@ from hashlib import sha256
 import pytest
 
 from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+from quantbt.core.order_algorithms import AlgorithmBracket, ProfitTarget
+from tests.algorithms_q12110.test_q12110_public import observation, opportunity
 from tests.q12116.protected_tape import (
-    ENTRY_AT, EXIT_AT, drain, external, money, reports, restart, run, tape, view, with_latency,
+    ENTRY_AT, EXIT_AT, book_event, drain, external, money, replace, reports, restart, run, tape, view, with_latency,
 )
 
 LOCI = pytest.mark.parametrize("locus", ["native", "client"])
@@ -150,3 +152,46 @@ def test_a_changed_released_right_is_refused(side):
     relabelled[:8] = b"QBTFC002"  # the old layout cannot carry the extra section
     with pytest.raises(Exception, match="checkpoint"):
         restore(sealed(relabelled))
+
+
+def split_entry(side, locus, later, cut=60):
+    """Two of five lots fill at t5, another order sells them at 105 (t7) and `later` more fill at t11.
+
+    Last prints 110 at t9. The Client's target for the two sold lots reaches the venue at t11 and is
+    refused before that nanosecond's fill. A buyer at 111 comes at t20.
+    """
+    price = lambda ticks: 100 + side * ticks
+    sale = external(500, 6, 2, side, close=True)
+    sale = replace(sale, command=replace(sale.command, style="limit", price_ticks=price(5)))
+    raw = tape(side, locus, [sale], cut=cut)
+    book = raw.financial.order_bundle
+    market = [opportunity(1, 5, 2, side=side), opportunity(2, 7, 2, side=-side, price=price(5)),
+              opportunity(4, 20, 10, side=-side, price=price(11))]
+    if later:
+        market.insert(2, opportunity(3, 11, later, side=side))
+    book = replace(book, liquidity_bundle=None, opportunities=tuple(row for row in market if row.available_at <= cut))
+    policy = AlgorithmBracket(activation="incremental", oco="fill", source="last", stop_ticks=price(-20),
+                              take_profits=(ProfitTarget(trigger_ticks=price(10), limit_ticks=price(11), lots=5),))
+    mandate, = book.algorithm_bundle.tasks
+    mandate = replace(mandate, policy=policy, template=replace(mandate.template, style="limit", price_ticks=100))
+    seen = (observation(1, 9, price(10)),)
+    bundle = replace(book.algorithm_bundle, tasks=(mandate,), observations=tuple(row for row in seen if row.available_at <= cut))
+    return replace(raw, financial=replace(raw.financial, order_bundle=replace(book, algorithm_bundle=bundle)))
+
+
+@pytest.mark.parametrize("cut", [None, 9, 10, 11, 14, 16])
+@pytest.mark.parametrize("later", [0, 3])
+@LOCI
+@SIDES
+def test_lots_bought_in_the_refusal_nanosecond_are_protected(side, locus, later, cut):
+    full = split_entry(side, locus, later)
+    result = run(full) if cut is None else restart(split_entry(side, locus, later, cut=cut), full)[0]
+    fills = [[5, 2 * side, 100], [7, -2 * side, 100 + 5 * side]]
+    cash = 20_000 + 2 * 5 - 4
+    if later:
+        fills += [[11, 3 * side, 100], [20, -3 * side, 100 + 11 * side]]
+        cash += 3 * 11 - 6
+    assert view(result) == {"fills": fills, "position": [0], "cash": cash}
+    refused = [row["economic_at"] for row in reports(result) if row["reason"] == "PROTECTED_LOTS_CLOSED"]
+    # The Client asks for the sold lots once, and once more after it sold the new ones.
+    assert refused == ([] if locus == "native" else [11, 25] if later else [11])

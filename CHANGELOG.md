@@ -41,8 +41,9 @@ All notable changes to `quantbt-engine` are documented here.
 - Evaluate protection against the latest selected price even when it arrived
   before the mandate's `starts_at`. Such a price was dropped, so a stop that was
   already crossed at the entry fill waited for the next print.
-- Stop repeating an exit refused by the price band or the maximum quantity until
-  its price, its size or the instrument definition makes it acceptable. With
+- Stop repeating an exit that the instrument rules refuse (price band, size
+  limits, a market exit without an upper band) until its price, its size or a
+  newer definition known to its actor makes it acceptable. With
   zero latency the repeats could end the whole run with
   `generated order causal batch`. A stop refused this way with no other child
   left ends its task with `REFUSED_CHILD_REMAINDER`.

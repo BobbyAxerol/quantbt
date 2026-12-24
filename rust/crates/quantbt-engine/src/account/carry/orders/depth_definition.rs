@@ -2,7 +2,11 @@
 
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{algorithms_v1::AlgorithmLocusV1, execution_v1::*, liquidity_v1::*},
+    orders::{
+        algorithms_v1::{AlgorithmLocusV1, KnownRules},
+        execution_v1::*,
+        liquidity_v1::*,
+    },
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -71,34 +75,60 @@ fn publishes_depth(row: &LiquidityBookEventV1) -> bool {
 }
 
 impl OrderExecutionStateV1 {
-    /// When the latest instrument definition known to this actor became active.
-    /// A Client knows a definition only once it has received the event.
-    pub(super) fn known_rules_at(
+    /// The latest instrument definition known to this actor, once one changed.
+    /// A Client knows a definition when it has received the event, and not
+    /// before the exchange applied it. A definition that repeats the rules of
+    /// the one before it is not a change.
+    pub(super) fn known_rules(
         &self,
         symbol: u32,
         locus: AlgorithmLocusV1,
         at: i64,
         events: &BTreeMap<u64, CarryEventV1>,
-    ) -> i64 {
+    ) -> Option<KnownRules<'_>> {
         if self.definition_history.len() == self.bindings.len() {
-            return i64::MIN;
+            return None;
         }
-        if locus == AlgorithmLocusV1::Native {
-            return self.definitions.get(&symbol).map_or(i64::MIN, |row| {
-                row.stamp.effective_at.max(row.stamp.available_at)
-            });
-        }
-        events
-            .values()
-            .filter(|event| {
-                event.available_at.max(event.received_at) <= at
-                    && matches!(&event.action,
-                        CarryActionV1::Order(OrderActionV1::Definition { definition, .. })
-                            if definition.binding.symbol == symbol)
-            })
-            .map(|event| event.economic_at.max(event.available_at))
-            .max()
-            .unwrap_or(i64::MIN)
+        let applied = self.bindings.get(&symbol)?.definition_revision;
+        let revision = match locus {
+            AlgorithmLocusV1::Native => applied,
+            AlgorithmLocusV1::Client => events
+                .values()
+                .filter(|event| event.available_at.max(event.received_at) <= at)
+                .filter_map(|event| match &event.action {
+                    CarryActionV1::Order(OrderActionV1::Definition { definition, .. })
+                        if definition.binding.symbol == symbol =>
+                    {
+                        Some(definition.binding.definition_revision)
+                    }
+                    _ => None,
+                })
+                .filter(|revision| *revision <= applied)
+                .max()
+                .unwrap_or(0),
+        };
+        let mut known = self.definition_history.iter().rev().filter(|(def, _)| {
+            def.binding.symbol == symbol && def.binding.definition_revision <= revision
+        });
+        let since = known.next().map_or(revision, |(latest, tick)| {
+            known
+                .take_while(|(older, old_tick)| {
+                    old_tick == tick
+                        && latest.binding
+                            == OrderInstrumentBindingV1 {
+                                definition_revision: latest.binding.definition_revision,
+                                ..older.binding.clone()
+                            }
+                })
+                .last()
+                .map_or(latest.binding.definition_revision, |(oldest, _)| {
+                    oldest.binding.definition_revision
+                })
+        });
+        Some(KnownRules {
+            revision: since,
+            judged_by: &self.report_definitions,
+        })
     }
 
     pub(super) fn depth_predates_rules(&self, row: &LiquidityBookEventV1, observed: i64) -> bool {

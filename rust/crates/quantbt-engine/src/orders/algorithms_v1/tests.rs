@@ -2179,12 +2179,19 @@ fn inverted_correction_of_prior_execution_preserves_live_chase_limit() {
 }
 
 #[test]
-fn a_static_refusal_closes_task_on_receipt_before_any_later_wake() {
+fn a_static_refusal_closes_task_on_the_wake_of_its_receipt() {
     for (reason, remainder) in [
         ("QUANTITY_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
         ("NOTIONAL_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
         ("QUANTITY_MAXIMUM", "REFUSED_CHILD_REMAINDER"),
         ("PRICE_BAND", "REFUSED_CHILD_REMAINDER"),
+        ("UNBOUNDED_ORDER_PRICE", "REFUSED_CHILD_REMAINDER"),
+        ("NO_TRADABLE_PRICE_IN_BAND", "REFUSED_CHILD_REMAINDER"),
+        (
+            "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE",
+            "REFUSED_CHILD_REMAINDER",
+        ),
+        ("PROTECTED_LOTS_CLOSED", "PROTECTED_LOTS_CLOSED"),
     ] {
         let mut state = state(bracket_expiring_at(None));
         decide(&mut state, 0, 100);
@@ -2202,6 +2209,8 @@ fn a_static_refusal_closes_task_on_receipt_before_any_later_wake() {
         rejected.accepted_count = 0;
         rejected.reason = Some(reason);
         state.on_report(&rejected).unwrap();
+        assert_eq!(state.output().reason, None);
+        assert!(decide(&mut state, 3, 100).commands.is_empty());
         let out = state.output();
         assert_eq!(out.reason, Some(remainder));
         assert_eq!(out.status, AlgorithmStatusV1::Incomplete);
@@ -2209,6 +2218,34 @@ fn a_static_refusal_closes_task_on_receipt_before_any_later_wake() {
         state.on_report(&rejected).unwrap();
         assert_eq!(out, state.output());
         assert!(decide(&mut state, 3, 100).commands.is_empty());
+    }
+}
+
+#[test]
+fn lots_bought_later_in_the_refusal_nanosecond_are_a_new_right() {
+    for bought_after in [false, true] {
+        let mut state = state(bracket(
+            OcoCancelV1::Fill,
+            ProtectionActivationV1::PartialFill,
+        ));
+        decide(&mut state, 0, 100);
+        let kind = OrderReportKindV1::Filled;
+        report(&mut state, 0, 1, kind, [4, 4, 6, 0], 1);
+        state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+        assert_eq!(
+            placed(&decide(&mut state, 2, 100), 0).demand,
+            OrderDemandV1::Lots(4)
+        );
+        let mut rejected = notice(&state, 1, 5, OrderReportKindV1::Rejected, [0, 0, 0, 4], 3);
+        rejected.accepted_count = 0;
+        rejected.reason = Some("PROTECTED_LOTS_CLOSED");
+        state.on_report(&rejected).unwrap();
+        let id = if bought_after { 6 } else { 4 };
+        let mut fill = notice(&state, 0, id, kind, [8, 8, 2, 0], 3);
+        fill.fill_delta_lots = 4;
+        state.on_report(&fill).unwrap();
+        let sent = decide(&mut state, 3, 100).commands.len();
+        assert_eq!(sent, usize::from(bought_after));
     }
 }
 
