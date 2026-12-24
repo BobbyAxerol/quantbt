@@ -13549,3 +13549,15 @@ Tại ACK chưa chạy ID dự phòng. Nhóm nào chốt dải trước nối vi
 attempt được chọn. Số lượt gồm cả quan sát, lỗi fixture và ca đối chứng.
 Không dùng số ca đỏ làm số lỗi độc lập. Chưa duyệt runtime, CI hay release.
 Hai tệp tổng hợp giữ trong vùng biên nhận. Không xóa tệp hay dừng job.
+
+<a id="claude-c01-c05"></a>
+### Claude sở hữu C01–C05 từ READY ngày 24/12/2026
+
+[Quyết định bàn giao, oracle, ngân sách và exit](QUANTBT_CLAUDE_CONVERGENCE_C01_C05_VI.md).
+Bobby chuyển toàn bộ sửa source, build, nghiệm thu và commit local cho
+Claude tại W. C01 đến CL2603 đồng thời C02 F10/F19/F20. Giữ dự phòng
+CL2604–3603. C03 gồm cả F21/F22. C04 kiểm hai vai trên cùng ứng viên.
+C05 chốt publication và trình duyệt CI riêng. Không chờ Goal Codex.
+Nền 5f807be, runtime 32a98bc. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d không đổi. Lượt chuyển quyền chỉ cập nhật tài liệu.
+Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và receipt.

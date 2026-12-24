@@ -1,5 +1,8 @@
 # QuantBT · Claude tiếp nhận kiểm định execution từ AG
 
+**Cập nhật 24/12/2026** · [Claude sở hữu C01–C05](QUANTBT_CLAUDE_CONVERGENCE_C01_C05_VI.md) từ READY. Các hạn chế quyền ghi và commit bên dưới là lịch sử cho phạm vi này.
+
+
 **Goal `quantbt-claude-execution-review-01`** · Quyết định của Bobby ngày
 22/12/2026. Từ thông báo HANDOFF_NOW lúc 12:00:56 UTC, Claude phụ trách
 thiết kế, chạy, điều tra, đề xuất sửa, kiểm lại bản sửa và ghi bằng chứng.
