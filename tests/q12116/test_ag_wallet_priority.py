@@ -80,7 +80,7 @@ def test_gross_release_precedes_growth_across_restore(name, direction, parts):
         return actor, batch
 
     actor, batch = make_actor(name, "b")
-    actor._plan(batch, 1, 20_000)
+    actor._plan(batch, 1, 1, 20_000)
     done = 0
     for i, qty in enumerate(parts):
         r = SimpleNamespace(
