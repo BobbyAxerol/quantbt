@@ -362,6 +362,7 @@ impl AlgorithmStateV1 {
             ReferenceLevels {
                 rows: levels,
                 source: None,
+                rules_at: i64::MIN,
             },
             price_tick_multiple,
         )
@@ -372,6 +373,7 @@ impl AlgorithmStateV1 {
         at: i64,
         source: Option<&LiquidityStateV1>,
         price_tick_multiple: i64,
+        rules_at: i64,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         let rows = source.map_or_else(Vec::new, |book| book.snapshots_at(at));
         self.decide_with_levels(
@@ -379,6 +381,7 @@ impl AlgorithmStateV1 {
             ReferenceLevels {
                 rows: &rows,
                 source,
+                rules_at,
             },
             price_tick_multiple,
         )

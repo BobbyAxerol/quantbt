@@ -2,7 +2,7 @@
 
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::*, liquidity_v1::*},
+    orders::{algorithms_v1::AlgorithmLocusV1, execution_v1::*, liquidity_v1::*},
 };
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -71,6 +71,36 @@ fn publishes_depth(row: &LiquidityBookEventV1) -> bool {
 }
 
 impl OrderExecutionStateV1 {
+    /// When the latest instrument definition known to this actor became active.
+    /// A Client knows a definition only once it has received the event.
+    pub(super) fn known_rules_at(
+        &self,
+        symbol: u32,
+        locus: AlgorithmLocusV1,
+        at: i64,
+        events: &BTreeMap<u64, CarryEventV1>,
+    ) -> i64 {
+        if self.definition_history.len() == self.bindings.len() {
+            return i64::MIN;
+        }
+        if locus == AlgorithmLocusV1::Native {
+            return self.definitions.get(&symbol).map_or(i64::MIN, |row| {
+                row.stamp.effective_at.max(row.stamp.available_at)
+            });
+        }
+        events
+            .values()
+            .filter(|event| {
+                event.available_at.max(event.received_at) <= at
+                    && matches!(&event.action,
+                        CarryActionV1::Order(OrderActionV1::Definition { definition, .. })
+                            if definition.binding.symbol == symbol)
+            })
+            .map(|event| event.economic_at.max(event.available_at))
+            .max()
+            .unwrap_or(i64::MIN)
+    }
+
     pub(super) fn depth_predates_rules(&self, row: &LiquidityBookEventV1, observed: i64) -> bool {
         if !publishes_depth(row)
             || self.definition_history.len() == self.bindings.len()

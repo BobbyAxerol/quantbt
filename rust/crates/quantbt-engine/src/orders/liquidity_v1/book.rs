@@ -364,6 +364,11 @@ impl LiquidityStateV1 {
         self.halted_symbols.contains(&symbol)
     }
 
+    /// Exchange clock of the latest book fact this actor has for the symbol.
+    pub(crate) fn last_known_at(&self, symbol: u32) -> Option<i64> {
+        self.symbols.get(&symbol).map(|book| book.known_at)
+    }
+
     pub fn levels_for(
         &self,
         symbol: u32,

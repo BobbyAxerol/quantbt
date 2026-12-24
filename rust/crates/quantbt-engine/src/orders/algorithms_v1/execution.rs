@@ -126,7 +126,16 @@ impl AlgorithmStateV1 {
                 }
                 _ => {}
             }
-            self.emit_protection(at, multiple, &mut commands)?;
+            // A venue refuses every arrival while the market is halted. Keep the
+            // triggered exit and its action budget until this actor knows the
+            // market has reopened; that event wakes the policy again.
+            let symbol = self.spec.template.symbol;
+            let halted = levels.source.is_some_and(|book| {
+                book.market_halted(symbol) || self.told_of_halt_after(book.last_known_at(symbol))
+            });
+            if !halted {
+                self.emit_protection(at, multiple, levels.rules_at, &mut commands)?;
+            }
         }
         self.emit_cancels(at, &mut commands)?;
         let next_wake_at = self.next_wake(at, initial_at);

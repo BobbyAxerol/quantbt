@@ -8,6 +8,9 @@ use crate::orders::liquidity_v1::{LiquidityLevelViewV1, LiquidityStateV1};
 pub(super) struct ReferenceLevels<'a> {
     pub rows: &'a [LiquidityLevelViewV1],
     pub source: Option<&'a LiquidityStateV1>,
+    /// When the current instrument definition became active. A refusal under
+    /// an earlier one says nothing about the same order now.
+    pub rules_at: i64,
 }
 
 /// Price-encoding counts are quantized passively for the requested order side.

@@ -2179,8 +2179,13 @@ fn inverted_correction_of_prior_execution_preserves_live_chase_limit() {
 }
 
 #[test]
-fn minimum_rejection_closes_task_on_receipt_before_any_later_wake() {
-    for reason in ["QUANTITY_MINIMUM", "NOTIONAL_MINIMUM"] {
+fn a_static_refusal_closes_task_on_receipt_before_any_later_wake() {
+    for (reason, remainder) in [
+        ("QUANTITY_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
+        ("NOTIONAL_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
+        ("QUANTITY_MAXIMUM", "REFUSED_CHILD_REMAINDER"),
+        ("PRICE_BAND", "REFUSED_CHILD_REMAINDER"),
+    ] {
         let mut state = state(bracket_expiring_at(None));
         decide(&mut state, 0, 100);
         report(
@@ -2198,7 +2203,7 @@ fn minimum_rejection_closes_task_on_receipt_before_any_later_wake() {
         rejected.reason = Some(reason);
         state.on_report(&rejected).unwrap();
         let out = state.output();
-        assert_eq!(out.reason, Some("MINIMUM_CHILD_REMAINDER"));
+        assert_eq!(out.reason, Some(remainder));
         assert_eq!(out.status, AlgorithmStatusV1::Incomplete);
         assert_eq!((out.open_protection_lots, out.exit_committed_lots), (10, 0));
         state.on_report(&rejected).unwrap();

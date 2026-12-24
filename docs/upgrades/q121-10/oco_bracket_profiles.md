@@ -25,6 +25,17 @@ residual protection may re-arm through explicit reconciliation/revision; pending
 cancel amounts never become reusable early. A rejected cancel or amendment
 does not pretend protection successfully moved.
 
+### When the market is halted
+
+A triggered exit is not sent while its own actor knows that the market is
+halted. It is sent at the first reopened book that actor sees, and the wait uses
+none of `maximum_actions`. A Client controller can still send orders that reach
+the venue before it hears about the halt, from the market feed or from the
+refusal of its own exit. After such a refusal it waits for a book that is newer
+than the refusal. Bracket and trailing mandates cannot be
+combined with the synthetic depth STP bundle, which admits ordinary lot orders
+only; the engine refuses that configuration before the first event.
+
 ### When a stop has no free lots
 
 On the [client bracket example](../../../tests/q12116/test_partial_tp_commitment_gap.py),
@@ -111,22 +122,46 @@ Replay historical inputs from before the stop when comparing revisions.
 An older run could leave the released inventory without a new stop
 until another decision event. Historical ledger entries remain as recorded.
 
-### Minimum-size rejections in active protection
+### Rejections that repeat in active protection
 
-After a terminal QUANTITY_MINIMUM or NOTIONAL_MINIMUM rejection, the
-actor suppresses a repeat of the same leg, lot count and order style
-(including limit ticks). It checks the last child of that role using
-received reports. A different size or quantized limit can be submitted.
+QUANTITY_MINIMUM, NOTIONAL_MINIMUM, QUANTITY_MAXIMUM and PRICE_BAND depend only
+on the order's own size and price. After one of these terminal rejections, the
+actor suppresses the same leg and order style (including limit ticks) at every
+size the rule refuses too: any size after a price band, the same or a smaller
+size after a minimum, the same or a larger size after a maximum. It checks the
+received reports of all children in that role. Another size or quantized limit
+can be submitted, and so can the same order once its actor knows a new
+instrument definition. The definition itself does not wake the task: the next
+price, report or timer does.
 A fresh quote alone does not reset this policy. A rejected profit target
 does not consume the free lots earmarked for other exits. The OCO winner
 and cancellation rules still apply.
 
 If a triggered stop cannot place the residual and every child has
-terminated, the task reports Incomplete with MINIMUM_CHILD_REMAINDER.
+terminated, the task reports Incomplete with MINIMUM_CHILD_REMAINDER after a
+minimum and REFUSED_CHILD_REMAINDER after a maximum or a price band. The task
+has ended then; a later definition does not restart it.
+PROTECTED_LOTS_CLOSED is also final and is reported under its own name: another
+order, an expiry or a liquidation already closed the lots of this mandate.
+
+A Client controller that has not heard of a partial outside close can ask for
+more lots than its mandate still owns. While another exit of the mandate is
+resting, the venue refuses that order with `pending reduce-only completion
+requires path-dependent sizing`; it does not shrink it. The refusal repeats as
+described above and the remaining lots stay open. Use a Native mandate when
+other orders can close the same lots.
+
 Read the open lots and working quantity separately. The position remains
 on the account until an actual exit. An entry or sibling still working
-can change the free quantity. Expiry and transient funding or balance
-failures keep their existing retry policies.
+can change the free quantity.
+
+Rejections that can clear, such as an expired child, missing funds or inventory
+committed to another order, are retried until `maximum_actions`. With zero
+latency these retries share one clock, and each takes about three microsteps.
+The default `CarryBundle.max_microstep` of 64 covers a budget of 22 for one
+bracket. A larger budget can end the run with the error
+`generated order causal batch`. Raise `max_microstep` or lower
+`maximum_actions` in that case.
 
 For a bracket, `known_working_count` measures working entry demand.
 A fully filled entry can have zero working demand while its exit is active.

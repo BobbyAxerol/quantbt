@@ -35,9 +35,17 @@ All notable changes to `quantbt-engine` are documented here.
   an expiry or a liquidation already closed. It no longer sells inventory opened
   later, even in the same nanosecond. A Client exit for such lots is refused
   with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
+- Hold a triggered exit during a known market halt and send it at the reopening,
+  instead of spending the mandate's order budget on refusals. A Client also
+  learns of the halt from the refusal of its own exit.
 - Evaluate protection against the latest selected price even when it arrived
   before the mandate's `starts_at`. Such a price was dropped, so a stop that was
   already crossed at the entry fill waited for the next print.
+- Stop repeating an exit refused by the price band or the maximum quantity until
+  its price, its size or the instrument definition makes it acceptable. With
+  zero latency the repeats could end the whole run with
+  `generated order causal batch`. A stop refused this way with no other child
+  left ends its task with `REFUSED_CHILD_REMAINDER`.
 - Refuse bracket or trailing mandates together with the synthetic depth STP
   bundle before anything trades. Their exits were always rejected.
 - Cancel an arriving taker that crosses the same account's resting order when

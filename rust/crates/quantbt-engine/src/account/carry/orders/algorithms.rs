@@ -110,7 +110,12 @@ impl CarrySessionV1 {
             .price_tick_multiples
             .get(&next.spec().template.symbol)
             .ok_or(FinancialErrorV1::InvalidInput("algorithm price grid"))?;
-        let decision = next.decide_on_book(at, book, multiple)?;
+        let rules_at = if next.has_refused_exit() {
+            order.known_rules_at(next.spec().template.symbol, locus, at, &self.economic)
+        } else {
+            i64::MIN
+        };
+        let decision = next.decide_on_book(at, book, multiple, rules_at)?;
         let mut extra = Vec::new();
         let wake = decision
             .next_wake_at
