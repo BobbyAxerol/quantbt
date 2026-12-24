@@ -41,6 +41,10 @@ A packet from an older wheel does not record ended rights. If it was taken after
 
 Session packets with an ended right start with `QBTFR001`, `QBTFR002` or `QBTFR003` and carry one extra section. All other packets keep their layout. Older wheels refuse the new names.
 
+## Self-trade prevention without an outside quote
+
+An arriving limit or market order that crosses an older resting order of its account is cancelled with `STP_CANCEL_TAKER` even if the outside book is empty, stale or too far. Previously a GTC order rested across its own order, and an IOC order reported `NO_ELIGIBLE_IMMEDIATE_LIQUIDITY`. No self-trade was ever filled in either version. The separate synthetic STP bundle keeps its own rules, and with bar liquidity the check still needs an eligible bar. The route without a depth book checks when an opportunity arrives.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

@@ -37,6 +37,9 @@ All notable changes to `quantbt-engine` are documented here.
   with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
 - Refuse bracket or trailing mandates together with the synthetic depth STP
   bundle before anything trades. Their exits were always rejected.
+- Cancel an arriving taker that crosses the same account's resting order when
+  no outside quote is available, as with an outside quote.
+  [Migration](docs/upgrades/q121-16/migration.md#self-trade-prevention-without-an-outside-quote)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

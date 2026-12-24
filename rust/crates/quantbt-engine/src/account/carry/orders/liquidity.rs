@@ -287,7 +287,7 @@ impl CarrySessionV1 {
                 .expect("book")
                 .symbol_view(symbol)
                 .and_then(|source| source.bar);
-            if let Some(bar) = bar {
+            if let Some(bar) = &bar {
                 if state
                     .liquidity_arrived_at
                     .get(&order.place.order_id)
@@ -337,6 +337,18 @@ impl CarrySessionV1 {
                 order.place.tif,
                 OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
             );
+            // An arriving taker meets its own resting order whether or not
+            // anyone else quotes. A limit is not checked again once it rests.
+            if arrival
+                && bar.is_none()
+                && levels.is_empty()
+                && !order.place.post_only
+                && !synthetic_stp
+                && self.would_self_trade(&order)?
+            {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
             if order.place.post_only || levels.is_empty() {
                 if immediate {
                     self.terminate_order(
