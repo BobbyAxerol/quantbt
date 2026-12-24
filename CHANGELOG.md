@@ -11,6 +11,8 @@ All notable changes to `quantbt-engine` are documented here.
   imported action prefix. Core and native wheels must both advertise
   `financial_imported_spent_identities_v1`.
   [Session checkpoints](docs/native_session_checkpoint.md)
+- Reconcile V6 recorded reports whose source event number differs from the
+  operation ID, including later corrections of the same fill.
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

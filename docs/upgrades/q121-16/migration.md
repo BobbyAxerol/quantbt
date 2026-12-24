@@ -5,6 +5,10 @@
 Pair core and native wheels that both advertise `financial_imported_spent_identities_v1`. Operation and source IDs posted by any earlier owner in the prefix chain are refused in the successor. Give each new report its own IDs; keep the original source only for a linked correction with a later revision. A producer that restarted its numbering at a handoff must continue it instead.
 [Rule](../../native_session_checkpoint.md#sealed-modeled-working-order-handoff).
 
+## Recorded report links
+
+V6 matches a recorded fill or correction to its order through the original fill operation. The report's own `source_event_id` may be any number. Reports that were refused only because that number differed from the operation ID now reconcile. A correction must keep the source event of the fill it corrects.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.
