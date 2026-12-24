@@ -186,18 +186,18 @@ impl CarrySessionV1 {
         }
         let mut prepared = None;
         if reason.is_none() {
-            match self.prepare_order_reservation(&old, &mut next, event) {
-                Ok((packet, count)) => {
+            match self.prepare_admission_reservation(&old, &mut next, event) {
+                Ok((packet, count, raised)) => {
                     reason = self.package_cash_budget_refusal(&next, &packet.preview)?;
                     if reason.is_none() {
-                        prepared = Some((packet, count));
+                        prepared = Some((packet, count, raised));
                     }
                 }
                 Err(FinancialErrorV1::InsufficientSpendable) if maintenance_ioc => {
                     next.reservation_id = None;
                     let packet =
                         self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
-                    prepared = Some((packet, 0));
+                    prepared = Some((packet, 0, Vec::new()));
                 }
                 Err(FinancialErrorV1::InvalidInput(message @ "ORDER_QUOTA_UNSUPPORTED_DEBIT")) => {
                     reason = Some(message);
@@ -226,7 +226,7 @@ impl CarrySessionV1 {
         if self.defer_business_response(event, command)? {
             return Ok(());
         }
-        let (packet, count) = prepared.expect("preflighted order reservation");
+        let (packet, count, raised) = prepared.expect("preflighted order reservation");
         let new_priority = matches!(
             effect.priority,
             PriorityEffectV1::Acquired(_) | PriorityEffectV1::Lost { .. }
@@ -237,7 +237,7 @@ impl CarrySessionV1 {
                 .checked_add(1)
                 .ok_or(FinancialErrorV1::Overflow)?;
         }
-        self.preflight_order_install(1, count)?;
+        self.preflight_order_install(1 + raised.len(), count)?;
         let queue = if self
             .order_execution
             .as_ref()
@@ -261,6 +261,9 @@ impl CarrySessionV1 {
                 .next_priority
                 .checked_add(1)
                 .ok_or(FinancialErrorV1::Overflow)?;
+        }
+        for (peer, close) in raised {
+            self.install_order(peer, close)?;
         }
         self.install_order(handle, next.clone())?;
         self.publish_order_report(event.event_id, acceptance, effects)?;

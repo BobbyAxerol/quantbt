@@ -25,6 +25,10 @@ Equality passes; one missing unit fails. A priced currency without a balance has
 
 Float rounding is always forgiven: `2^-51` of the balances, gross exposure and margin behind the comparison, added together. A smaller shortage cannot be seen. For one unit of 0.01 that starts when the sum is near 2·10^13, for 0.000001 near 2·10^9, and for 0.00000001 near 2·10^7.
 
+## Additions after an accepted close
+
+On the modeled futures order route with risk enabled, a placement or amendment that worsens the average entry under a working reduce-only close must also fund the close's larger debit. Both reservations commit together. If the cash is missing the addition is refused with `INSUFFICIENT_NATIVE_CURRENCY` and the close keeps its hold. Previously the addition was accepted and the close could be cancelled at its first fill. Cancelling the addition later does not lower the raised hold; the next fill or amendment of the close reprices it.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

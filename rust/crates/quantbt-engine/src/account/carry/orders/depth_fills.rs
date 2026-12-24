@@ -384,6 +384,7 @@ impl CarrySessionV1 {
                 event,
                 &operations,
                 staged_volume.as_ref().map(|(_, volume)| volume),
+                None,
             )?;
             working_credit =
                 match self.derivative_credit_remainder(&next, &operations, &mut resources) {

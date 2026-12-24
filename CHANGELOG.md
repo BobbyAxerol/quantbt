@@ -25,6 +25,9 @@ All notable changes to `quantbt-engine` are documented here.
   no longer accepted. A currency without a balance does not affect the decision.
   Atomic packages, package borrows and package recovery follow the same rule.
   [Limits](docs/upgrades/q121-16/migration.md#margin-decisions-at-one-currency-unit)
+- Make a later addition fund the larger debit it causes for a reduce-only close
+  that is already working. The addition is refused when the cash is missing.
+  [Migration](docs/upgrades/q121-16/migration.md#additions-after-an-accepted-close)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

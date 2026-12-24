@@ -6,6 +6,7 @@ impl CarrySessionV1 {
     pub(super) fn cover_pending_basis(
         &self,
         close: &NativeOrderV1,
+        arriving: Option<&NativeOrderV1>,
         (economic_at, available_at): (i64, i64),
         prefix: &[FinancialOperationV1],
         required: &mut Vec<ResourceAmountV1>,
@@ -27,11 +28,21 @@ impl CarrySessionV1 {
         }
         let side = self.hedge_order_side(close.place.order_id)?;
         let mut additions = Vec::new();
-        for handle in orders.indexes.active_priority_iter() {
-            let peer = orders
+        let working = orders.indexes.active_priority_iter().map(|handle| {
+            orders
                 .orders
                 .get(handle)
-                .ok_or(FinancialErrorV1::InvalidInput("stale order risk index"))?;
+                .ok_or(FinancialErrorV1::InvalidInput("stale order risk index"))
+        });
+        // An arriving revision replaces its installed one and is priced last.
+        for peer in working
+            .filter(|row| match (row, arriving) {
+                (Ok(peer), Some(new)) => peer.place.order_id != new.place.order_id,
+                _ => true,
+            })
+            .chain(arriving.map(Ok))
+        {
+            let peer = peer?;
             if peer.place.account != close.place.account
                 || peer.place.order_id == close.place.order_id
                 || peer.place.side != -close.place.side

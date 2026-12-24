@@ -349,8 +349,10 @@ strategy used only information available at its decision.
   instrument and position side, in the completion order used for risk.
   The engine takes the largest debit per currency and keeps the split-fee
   bound separate from settlement rounding. It never posts a hypothetical
-  fill or transfers a peer's reserve. An accepted stop can still be
-  cancelled by self-trade prevention when a quote arrives.
+  fill or transfers a peer's reserve. An addition that arrives after the
+  close must fund any increase it causes, or it is refused and the close
+  keeps its reserve. An accepted stop can still be cancelled by self-trade
+  prevention when it arrives or when a quote arrives.
   For example, six long lots with total entry value 616 and an outstanding
   buy of two at 120 have a possible average entry of 107. With a lowest
   sell price of 1 and a minimum fee of 1 per fill, a four-lot stop needs

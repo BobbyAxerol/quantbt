@@ -5,6 +5,7 @@ use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::{effective_rules::CommittedFeeVolumeV1, *},
 };
+use quantbt_domain::ids::OrderHandle;
 
 mod linear;
 mod pending_basis;
@@ -34,7 +35,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
-        self.order_required_resources_after_fill(order, event, prefix, None)
+        self.order_required_resources_after_fill(order, event, prefix, None, None)
     }
 
     // The execution is priced before it earns volume. Its leaves belong to
@@ -45,6 +46,7 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         prefix: &[FinancialOperationV1],
         volume: Option<&CommittedFeeVolumeV1>,
+        arriving: Option<&NativeOrderV1>,
     ) -> FinancialResult<Vec<ResourceAmountV1>> {
         let clocks = (event.economic_at, event.available_at);
         let project = |path: &[FinancialOperationV1]| {
@@ -57,7 +59,7 @@ impl CarrySessionV1 {
         };
         let mut required = project(prefix)?;
         if order.place.reduce_only && self.mode == FinancialAdmissionV1::ModelProposal {
-            self.cover_pending_basis(order, clocks, prefix, &mut required, project)?;
+            self.cover_pending_basis(order, arriving, clocks, prefix, &mut required, project)?;
         }
         Ok(required)
     }
@@ -489,6 +491,145 @@ impl CarrySessionV1 {
         new: &mut NativeOrderV1,
         event: &CarryEventV1,
     ) -> FinancialResult<(PreparedOrderFinancialV1, usize)> {
+        let operations = self.order_reservation_operations(old, new, event)?;
+        let count = operations.len();
+        let packet =
+            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+        Ok((packet, count))
+    }
+
+    /// Reserve for an accepted placement or amendment. An addition can raise
+    /// the average entry under a close that is already working, so it must also
+    /// fund that close's larger debit. Both commit together or neither does.
+    pub(super) fn prepare_admission_reservation(
+        &self,
+        old: &NativeOrderV1,
+        new: &mut NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<(
+        PreparedOrderFinancialV1,
+        usize,
+        Vec<(OrderHandle, NativeOrderV1)>,
+    )> {
+        let mut operations = self.order_reservation_operations(old, new, event)?;
+        let raised = self.cover_working_closes(new, event, &mut operations)?;
+        let count = operations.len();
+        let packet =
+            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
+        Ok((packet, count, raised))
+    }
+
+    fn cover_working_closes(
+        &self,
+        addition: &NativeOrderV1,
+        event: &CarryEventV1,
+        operations: &mut Vec<FinancialOperationV1>,
+    ) -> FinancialResult<Vec<(OrderHandle, NativeOrderV1)>> {
+        let state = self.order_execution.as_ref().expect("order owner");
+        let mut raised = Vec::new();
+        if addition.place.reduce_only
+            || !addition.lifecycle.lifecycle().is_working()
+            || state.risk.is_none()
+            || self.mode != FinancialAdmissionV1::ModelProposal
+        {
+            return Ok(raised);
+        }
+        for handle in state.indexes.active_priority_iter() {
+            let close = state
+                .orders
+                .get(handle)
+                .ok_or(FinancialErrorV1::InvalidInput("stale order risk index"))?;
+            // Only a hold this engine sized for the whole close is resized. An
+            // unreserved maintenance slice is checked when it executes.
+            if !close.place.reduce_only
+                || close.place.account != addition.place.account
+                || close.place.symbol != addition.place.symbol
+                || close.place.side != -addition.place.side
+                || !close.lifecycle.lifecycle().is_working()
+                || self.unreserved_mandate_slice(close)
+                // Venue credit can carry this debit instead of a full hold.
+                || self.okx_derivative_credit_order(close)?.is_some()
+            {
+                continue;
+            }
+            let held = close
+                .reservation_id
+                .and_then(|id| self.account.state().reservations.get(&id))
+                .map(|hold| hold.remaining.clone())
+                .unwrap_or_default();
+            let current = self.order_required_resources(close, event)?;
+            let next =
+                self.order_required_resources_after_fill(close, event, &[], None, Some(addition))?;
+            let count = |rows: &[ResourceAmountV1], currency| {
+                rows.iter()
+                    .find(|row| row.currency == currency)
+                    .map_or(0, |row| row.count)
+            };
+            // Raise only what this addition causes. A hold that already
+            // trails its bound for another reason keeps its own rules.
+            let mut target = held.clone();
+            let mut changed = false;
+            for row in &next {
+                let extra = row
+                    .count
+                    .checked_sub(count(&current, row.currency).max(count(&held, row.currency)))
+                    .ok_or(FinancialErrorV1::Overflow)?;
+                if extra <= 0 {
+                    continue;
+                }
+                changed = true;
+                match target.iter_mut().find(|r| r.currency == row.currency) {
+                    Some(slot) => {
+                        slot.count = slot
+                            .count
+                            .checked_add(extra)
+                            .ok_or(FinancialErrorV1::Overflow)?;
+                    }
+                    None => target.push(ResourceAmountV1 {
+                        currency: row.currency,
+                        count: extra,
+                    }),
+                }
+            }
+            if !changed {
+                continue;
+            }
+            target.sort_by_key(|row| row.currency);
+            let mut close = close.clone();
+            if let Some(id) = close.reservation_id {
+                operations.push(self.order_operation(
+                    operations.len() as u64,
+                    event,
+                    FinancialOperationKindV1::Release { id },
+                )?);
+            }
+            let id = state
+                .next_operation
+                .checked_add(operations.len() as u64)
+                .ok_or(FinancialErrorV1::Overflow)?;
+            operations.push(self.order_operation(
+                operations.len() as u64,
+                event,
+                FinancialOperationKindV1::Reserve(FinancialReservationV1 {
+                    id,
+                    account: close.place.account,
+                    parent_id: close.place.task_id,
+                    package_id: 0,
+                    remaining: target,
+                }),
+            )?);
+            close.reservation_id = Some(id);
+            raised.push((handle, close));
+        }
+        Ok(raised)
+    }
+
+    fn order_reservation_operations(
+        &self,
+        old: &NativeOrderV1,
+        new: &mut NativeOrderV1,
+        event: &CarryEventV1,
+    ) -> FinancialResult<Vec<FinancialOperationV1>> {
         let mut operations = Vec::new();
         if let Some(id) = old.reservation_id {
             operations.push(self.order_operation(
@@ -548,9 +689,6 @@ impl CarrySessionV1 {
             )?);
             new.reservation_id = Some(id);
         }
-        let count = operations.len();
-        let packet =
-            self.prepare_order_financial(&operations, FinancialAdmissionV1::ModelProposal)?;
-        Ok((packet, count))
+        Ok(operations)
     }
 }
