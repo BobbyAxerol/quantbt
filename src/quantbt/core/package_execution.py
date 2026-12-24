@@ -456,8 +456,9 @@ def _validate_atomic_net_output(plan: PackagePlan, ancestors: dict[int, set[int]
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class PackageExecutionBundle:
-    """Schema-one plans and supplied facts; preserve tuple/source order.
+    """Schema-one plans and supplied facts; tuples are kept as supplied.
 
+    Plans sharing ``starts_at`` run in ``package_id`` order, not tuple order.
     At most 100000 external facts share the order/carry event budget. Quotes
     bind only modeled spread/RFQ plans and never substitute independent books.
     """

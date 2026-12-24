@@ -21,7 +21,6 @@ impl CarrySessionV1 {
         }
         self.validate_package_namespaces(specs)?;
         let mut states = BTreeMap::new();
-        let mut actions = Vec::new();
         for spec in specs {
             self.validate_package_spec(spec, event.available_at)?;
             if states
@@ -30,14 +29,21 @@ impl CarrySessionV1 {
             {
                 return Err(FinancialErrorV1::DuplicateConflict);
             }
-            actions.push((
-                OrderActionV1::PackageWake {
-                    package_id: spec.package_id,
-                    locus: spec.locus,
-                },
-                times(spec.starts_at),
-            ));
         }
+        // Every later wake ranks packages by ID; the supplied tuple is not a priority key.
+        let actions = states
+            .values()
+            .map(|state| {
+                let spec = &state.spec;
+                (
+                    OrderActionV1::PackageWake {
+                        package_id: spec.package_id,
+                        locus: spec.locus,
+                    },
+                    times(spec.starts_at),
+                )
+            })
+            .collect();
         let live_client_frame = order
             .risk
             .as_deref()

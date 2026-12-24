@@ -9,6 +9,11 @@ Pair core and native wheels that both advertise `financial_imported_spent_identi
 
 V6 matches a recorded fill or correction to its order through the original fill operation. The report's own `source_event_id` may be any number. Reports that were refused only because that number differed from the operation ID now reconcile. A correction must keep the source event of the fill it corrects.
 
+## Package priority at one start clock
+
+Packages that start at the same clock are admitted in `package_id` order, whatever the order of the `plans` tuple. Runs whose tuple was already sorted by ID do not change. If the tuple order carried a priority, renumber the packages.
+[Package graph](../q121-11/package_graph_spec.md#policies-and-recovery).
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

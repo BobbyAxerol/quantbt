@@ -17,6 +17,9 @@ All notable changes to `quantbt-engine` are documented here.
   and its walk-forward deployment, as the Numba route does. Rust runs that
   passed 50 for 50% used 50 times equity and must be repeated.
   [Contract](docs/contracts/pct_equity_transition_v1.md)
+- Rank packages with one start clock by `package_id` instead of their place in
+  the `plans` tuple.
+  [Migration](docs/upgrades/q121-16/migration.md#package-priority-at-one-start-clock)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.
