@@ -20,6 +20,11 @@ All notable changes to `quantbt-engine` are documented here.
 - Rank packages with one start clock by `package_id` instead of their place in
   the `plans` tuple.
   [Migration](docs/upgrades/q121-16/migration.md#package-priority-at-one-start-clock)
+- Decide initial and maintenance margin at one unit of the account currencies.
+  Float noise no longer cancels a working close, and a shortage of one unit is
+  no longer accepted. A currency without a balance does not affect the decision.
+  Atomic packages, package borrows and package recovery follow the same rule.
+  [Limits](docs/upgrades/q121-16/migration.md#margin-decisions-at-one-currency-unit)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

@@ -314,6 +314,7 @@ impl CarrySessionV1 {
         check_reduce_only_completions(&report, &reductions, unavailable_baseline)?;
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.
+        let money = MoneyUnitsV1::new(&self.account.plan, &request.frame)?;
         for mask in 0..candidate_bit {
             // A prior terms update can make a pending subset unexecutable.
             // The candidate still passes the empty and every executable mask.
@@ -332,7 +333,7 @@ impl CarrySessionV1 {
                 return invalid("venue Binance uniMMR requires reduce-only");
             }
             if spot_candidate || new_potential_debit {
-                check_transition(before, working, account_scope)?;
+                check_transition(before, working, account_scope, &money)?;
             }
             if repriced_pending {
                 let standalone = pool.is_none();
@@ -341,21 +342,13 @@ impl CarrySessionV1 {
                     .iter()
                     .filter(|unit| in_scope(unit.account))
                     .any(|unit| {
-                        (standalone
-                            && (unit.initial_shortfall != Some(0.0)
-                                || unit.maintenance_shortfall != Some(0.0)))
+                        (standalone && money.has_deficit(unit))
                             || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
                     });
                 if let Some(id) = pool {
-                    let pooled = pool_admission::find_pool(before, id)?;
-                    let margin_deficit = pooled.initial_shortfall != Some(0.0)
-                        || pooled.maintenance_shortfall != Some(0.0);
-                    deficit |= margin_deficit
+                    deficit |= pool_admission::has_deficit(before, id, &money)?
                         && !(bounded_sales
-                            && pool_admission::nonworsening_close(
-                                pooled,
-                                pool_admission::find_pool(after, id)?,
-                            ));
+                            && pool_admission::nonworsening_close(before, after, id, &money)?);
                 }
                 // A better pending price can remove a pre-existing deficit,
                 // changing whether the transition predicate admits a candidate.
@@ -364,12 +357,16 @@ impl CarrySessionV1 {
                 }
             }
             if let Some(id) = pool {
-                pool_admission::check_pool_transition(before, after, id)?;
+                pool_admission::check_pool_transition(before, after, id, &money)?;
             } else {
-                check_transition(before, after, account_scope)?;
+                check_transition(before, after, account_scope, &money)?;
             }
         }
         Ok(())
+    }
+
+    pub(super) fn unreserved_mandate_slice(&self, order: &NativeOrderV1) -> bool {
+        order.reservation_id.is_none() && self.pooled_side_mandate(order).is_some()
     }
 
     fn unreserved_mandate_bit(&self, request: &RiskRequestV1) -> Option<usize> {
@@ -378,9 +375,7 @@ impl CarrySessionV1 {
             .indexes
             .active_priority_iter()
             .filter_map(|handle| orders.orders.get(handle))
-            .find(|order| {
-                order.reservation_id.is_none() && self.pooled_side_mandate(order).is_some()
-            })?;
+            .find(|order| self.unreserved_mandate_slice(order))?;
         request
             .commitments
             .iter()
@@ -805,6 +800,7 @@ impl CarrySessionV1 {
         if check_reduce_only_completions(&report, &reductions, |_| false).is_err() {
             return Ok(false);
         }
+        let money = MoneyUnitsV1::new(&self.account.plan, &request.frame)?;
         Ok(report.completion_paths.iter().all(|path| {
             path.snapshot.as_ref().is_some_and(|value| {
                 value
@@ -814,8 +810,7 @@ impl CarrySessionV1 {
                     .all(|unit| {
                         !unit.flags.unavailable
                             && !unit.flags.currency_shortfall
-                            && unit.initial_shortfall == Some(0.0)
-                            && unit.maintenance_shortfall == Some(0.0)
+                            && !money.has_deficit(unit)
                             && !binance_reduce_only(unit)
                     })
             })
@@ -845,6 +840,7 @@ mod completion;
 mod live_v2;
 mod maintenance;
 mod maintenance_ingress;
+mod money_units;
 mod observations;
 mod okx_liquidation;
 mod okx_liquidation_ingress;
@@ -857,6 +853,7 @@ mod witness;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
 pub(in crate::account::carry) use maintenance_ingress::validate_maintenance_ingress;
+pub(super) use money_units::MoneyUnitsV1;
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 pub(super) use price::risk_price_rejection;

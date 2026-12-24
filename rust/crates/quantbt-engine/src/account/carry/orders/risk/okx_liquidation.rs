@@ -1,6 +1,7 @@
 //! Quote-bound modeled OKX liquidation on the existing order and account owners.
 use super::{
-    check_transition, invalid, okx_liquidation_ingress::okx_liquidation_units, policy::tolerance,
+    check_transition, invalid, money_units::MoneyUnitsV1,
+    okx_liquidation_ingress::okx_liquidation_units, policy::tolerance,
 };
 use crate::{
     account::{
@@ -155,11 +156,19 @@ impl CarrySessionV1 {
         ) else {
             return Ok(None);
         };
+        let Some(risk) = self
+            .order_execution
+            .as_ref()
+            .and_then(|orders| orders.risk.as_ref())
+        else {
+            return Ok(None);
+        };
+        let money = MoneyUnitsV1::new(&self.account.plan, &risk.frame)?;
         if next_target >= gate.target - tolerance(next_target, gate.target)
             || next_mm > gate.old_mm + tolerance(next_mm, gate.old_mm)
             || next_headroom
                 <= gate.before_headroom + tolerance(next_headroom, gate.before_headroom)
-            || !okx_completion_paths_preserved(before, &after, gate.account)
+            || !okx_completion_paths_preserved(before, &after, gate.account, &money)
         {
             return Ok(None);
         }
@@ -396,6 +405,7 @@ fn okx_completion_paths_preserved(
     before: &RiskReportV1,
     after: &RiskReportV1,
     account: AccountId,
+    money: &MoneyUnitsV1,
 ) -> bool {
     before.completion_paths.len() == after.completion_paths.len()
         && before
@@ -408,7 +418,9 @@ fn okx_completion_paths_preserved(
                         .snapshot
                         .as_ref()
                         .zip(new.snapshot.as_ref())
-                        .is_some_and(|(old, new)| check_transition(old, new, Some(account)).is_ok())
+                        .is_some_and(|(old, new)| {
+                            check_transition(old, new, Some(account), money).is_ok()
+                        })
             })
 }
 

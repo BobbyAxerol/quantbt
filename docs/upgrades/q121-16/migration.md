@@ -14,6 +14,17 @@ V6 matches a recorded fill or correction to its order through the original fill 
 Packages that start at the same clock are admitted in `package_id` order, whatever the order of the `plans` tuple. Runs whose tuple was already sorted by ID do not change. If the tuple order carried a priority, renumber the packages.
 [Package graph](../q121-11/package_graph_spec.md#policies-and-recovery).
 
+## Margin decisions at one currency unit
+
+Margin is compared in the reporting currency. A shortage counts when it exceeds the smaller of these two amounts:
+
+- half the smallest unit of the currencies the account holds, converted at the current rate;
+- `1e-8 + 1e-12·x`, where `x` is the larger of margin and collateral.
+
+Equality passes; one missing unit fails. A priced currency without a balance has no effect. Atomic packages, package borrows and package risk recovery use the same rule; previously rounding alone could refuse a funded package or unwind a funded position. The previous tolerance grew with the account (one part in 10^12), so it could accept a real shortage, and a separate exact check could cancel a close over the last bit of a float. Runs that sit within one unit of a margin limit can change in either direction. Repeat them.
+
+Float rounding is always forgiven: `2^-51` of the balances, gross exposure and margin behind the comparison, added together. A smaller shortage cannot be seen. For one unit of 0.01 that starts when the sum is near 2·10^13, for 0.000001 near 2·10^9, and for 0.00000001 near 2·10^7.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

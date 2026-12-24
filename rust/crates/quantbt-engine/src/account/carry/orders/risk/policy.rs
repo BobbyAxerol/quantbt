@@ -1,4 +1,5 @@
 use super::invalid;
+use super::money_units::MoneyUnitsV1;
 use crate::account::{native_currency::*, risk::*};
 use quantbt_domain::ids::AccountId;
 use std::collections::BTreeSet;
@@ -7,6 +8,7 @@ pub(super) fn check_transition(
     before: &RiskSnapshotV1,
     after: &RiskSnapshotV1,
     account_scope: Option<AccountId>,
+    money: &MoneyUnitsV1,
 ) -> FinancialResult<()> {
     if before.units.len() != after.units.len()
         || (account_scope.is_none() && (before.flags.unavailable || after.flags.unavailable))
@@ -62,7 +64,12 @@ pub(super) fn check_transition(
             }
         }
         check_native_liquidity_transition(before, after)?;
-        if after_im <= tolerance(after_im, 0.0) {
+        if !money.short(
+            std::iter::once(after),
+            after_im,
+            after_requirement,
+            after.eligible_collateral,
+        ) {
             continue;
         }
         let (changes, closes, reverses) = position_transition(before, after);
@@ -73,7 +80,13 @@ pub(super) fn check_transition(
         let reducing = !reverses && (requirement_improves || (closes && requirement_not_worse));
         // An unchanged other physical unit must not veto a close in this one.
         let unchanged = !changes && before == after;
-        if !unchanged && (before_im <= tolerance(before_im, 0.0) || !reducing) {
+        let had_deficit = money.short(
+            std::iter::once(before),
+            before_im,
+            before_requirement,
+            before.eligible_collateral,
+        );
+        if !unchanged && (!had_deficit || !reducing) {
             return invalid("order risk initial deficit requires a nonreversing risk reduction");
         }
     }

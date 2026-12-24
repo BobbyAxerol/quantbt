@@ -1,4 +1,5 @@
 use super::*;
+use crate::account::carry::orders::risk::MoneyUnitsV1;
 use crate::account::risk::{RiskRequestV1, RiskSnapshotV1, assess_risk_v1};
 use crate::orders::execution_v1::effective_rules::RuleFrontierV1;
 use crate::orders::liquidity_v1::LiquidityFidelityV1;
@@ -396,18 +397,16 @@ impl CarrySessionV1 {
         {
             return invalid("ATOMIC_FINAL_RISK_UNAVAILABLE");
         }
+        let Some(risk) = self.atomic_orders()?.risk.as_deref() else {
+            return invalid("ATOMIC_RISK_CONFIGURATION_CHANGED");
+        };
+        let money = MoneyUnitsV1::new(&self.account.plan, &risk.frame)?;
         for (a, b) in before.units.iter().zip(&after.units) {
             if a.account != b.account || a.liquidity.len() != b.liquidity.len() {
                 return invalid("ATOMIC_RISK_UNIT_OR_HORIZON_CHANGED");
             }
-            for (old, new) in [
-                (a.initial_shortfall, b.initial_shortfall),
-                (a.maintenance_shortfall, b.maintenance_shortfall),
-            ] {
-                if !matches!((old, new), (Some(old), Some(new)) if old.is_finite() && new.is_finite() && new <= old)
-                {
-                    return invalid("ATOMIC_FINAL_RISK_SHORTFALL_WORSENED");
-                }
+            if money.worsened(a, b) != Some(false) {
+                return invalid("ATOMIC_FINAL_RISK_SHORTFALL_WORSENED");
             }
             for (old, new) in a.liquidity.iter().zip(&b.liquidity) {
                 if (old.account, old.currency, old.horizon)
