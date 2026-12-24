@@ -62,10 +62,15 @@ impl OrderRiskCompletionWitness {
                 if (fee.currency, fee.source_id) != (bound.currency, bound.source_id) {
                     return invalid("order risk fee witness rule mismatch");
                 }
-                // Positive debit / negative rebate: maximize the signed count.
+                // Take the larger debit of the two prices.
                 // Never commit this mixed packet or report it as an actual fill.
                 fee.count = fee.count.max(bound.count);
             }
+        }
+        // A rebate becomes money when its fill posts. A projected fill must
+        // not lend it to this order or to another one.
+        for fee in &mut operation.fees {
+            fee.count = fee.count.max(0);
         }
         Ok(operation)
     }
