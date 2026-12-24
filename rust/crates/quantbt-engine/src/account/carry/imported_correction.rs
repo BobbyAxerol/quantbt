@@ -43,6 +43,15 @@ impl ImportedCorrectionHandoffV1 {
 }
 
 impl CarrySessionV1 {
+    /// Refuse predecessor facts delivered again to this imported owner.
+    /// Call it after the import and again after a checkpoint restore.
+    pub fn bind_spent_identities(
+        &mut self,
+        spent: std::sync::Arc<SpentIdentitiesV1>,
+    ) -> FinancialResult<()> {
+        self.account.bind_spent_identities(spent)
+    }
+
     pub(crate) fn imported_correction(&self) -> Option<&ImportedCorrectionHandoffV1> {
         match &self.economic.get(&IMPORTED_CORRECTION_SETUP_ID)?.action {
             CarryActionV1::Order(OrderActionV1::ImportCorrectionHistoryV1(handoff)) => {

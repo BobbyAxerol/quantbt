@@ -104,6 +104,14 @@ impl FinancialStreamCheckpointV2 {
     ) -> FinancialResult<()> {
         boundary.validate_restored(root, &self.packet.session)
     }
+    /// Checked before the target changes: a packet that already booked a
+    /// predecessor fact again is refused.
+    pub fn validate_imported_spent_identities(
+        &self,
+        spent: &crate::account::native_currency::SpentIdentitiesV1,
+    ) -> FinancialResult<()> {
+        self.packet.session.account.validate_spent_identities(spent)
+    }
     pub fn validate_imported_opening_frontier(&self, opening_at: i64) -> FinancialResult<()> {
         let session = &self.packet.session;
         super::validate_imported_opening_frontier(

@@ -61,13 +61,13 @@ class NativeFinancialStreamSessionV2:
                 DORMANT_PRODUCT_CLAIMS_CAPABILITY, FinancialActionImportV1, FX_BOUNDARY_CAPABILITY,
                 FX_INVALIDATION_BOUNDARY_CAPABILITY,
                 OPENING_FRONTIER_CAPABILITY,
-                PRODUCT_BOUNDARY_CAPABILITY,
+                PRODUCT_BOUNDARY_CAPABILITY, SPENT_IDENTITIES_CAPABILITY,
             )
             if type(imported_action_prefix) is not FinancialActionImportV1:
                 raise TypeError("exact FinancialActionImportV1 required")
             fx=imported_action_prefix._preflight_fx(request,outcome_plan)
             import_identity=imported_action_prefix.identity
-            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
+            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY,SPENT_IDENTITIES_CAPABILITY)
             component, _ = _component(request)
             if imported_action_prefix.dormant_product_claims(component):
                 import_capabilities=(*import_capabilities,DORMANT_PRODUCT_CLAIMS_CAPABILITY)

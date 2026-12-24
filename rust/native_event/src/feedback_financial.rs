@@ -342,6 +342,9 @@ impl FinancialFeedbackOwner {
                 .products
                 .activate_claims(&mut session)
                 .map_err(|error| PyValueError::new_err(error.to_string()))?;
+            session
+                .bind_spent_identities(std::sync::Arc::clone(&boundary.spent))
+                .map_err(|error| PyValueError::new_err(error.to_string()))?;
         }
         if let Some(plan) = observations {
             session

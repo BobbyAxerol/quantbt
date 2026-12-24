@@ -13,6 +13,7 @@ use quantbt_engine::account::{
     },
     native_currency::{
         FinancialErrorV1, FinancialOperationV1, FinancialPositionEffectV1, FinancialResult,
+        SpentIdentitiesV1,
     },
 };
 use quantbt_engine::orders::execution_v1::{
@@ -148,6 +149,8 @@ pub(crate) struct ImportedFinancialBoundaryV1 {
     pub correction: Option<ImportedCorrectionHandoffV1>,
     pub funding: Option<ImportedFundingBoundaryV3>,
     pub product_lifecycle: Option<ImportedProductLifecycleV1>,
+    /// Operation and source numbers already posted by the predecessors.
+    pub spent: std::sync::Arc<SpentIdentitiesV1>,
 }
 
 impl ImportedFinancialBoundaryV1 {

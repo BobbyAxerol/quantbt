@@ -7,6 +7,10 @@ All notable changes to `quantbt-engine` are documented here.
 - Keep a maker rebate out of the cash that other orders can reserve until
   its fill posts. A pending rebate no longer admits an order the account
   cannot fund.
+- Refuse operation and source IDs already posted by an earlier owner of an
+  imported action prefix. Core and native wheels must both advertise
+  `financial_imported_spent_identities_v1`.
+  [Session checkpoints](docs/native_session_checkpoint.md)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

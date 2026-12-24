@@ -126,6 +126,7 @@ impl FinancialCorrectionLineageV1 {
             FinancialAccountV1::new(self.plan.clone(), self.opening.clone(), successor.retention)?;
         view.completed_external_causes
             .clone_from(&successor.completed_external_causes);
+        view.spent.clone_from(&successor.spent);
         view.append_revised_facts(&successor.state, &self.operations, &[], &[], &[], &[]);
         view.append_revised_facts(&successor.state, &successor.history, &[], &[], &[], &[]);
         if view.history.len() != view.applied.len()

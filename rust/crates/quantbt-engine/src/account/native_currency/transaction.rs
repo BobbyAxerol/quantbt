@@ -15,6 +15,8 @@ type FinancialEffectsObserver<'a> =
 mod checkpoint;
 mod correction_lineage;
 pub use correction_lineage::FinancialCorrectionLineageV1;
+mod spent_identities;
+pub use spent_identities::SpentIdentitiesV1;
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct FinancialStateV1 {
@@ -54,6 +56,9 @@ pub struct FinancialAccountV1 {
     pub(crate) posting_count: u64,
     pub(crate) original_nonzero_fill_count: Option<u64>,
     pub(crate) owner: u64,
+    // Rebuilt from the sealed predecessor; never part of a checkpoint.
+    #[serde(skip)]
+    spent: Arc<SpentIdentitiesV1>,
 }
 
 pub(crate) struct FinancialJournalV1 {
@@ -144,6 +149,7 @@ impl FinancialAccountV1 {
             posting_count: 0,
             original_nonzero_fill_count: Some(0),
             owner,
+            spent: Arc::default(),
         };
         for (&key, balance) in &account.state.balances {
             account.validate_key(key)?;
@@ -434,6 +440,9 @@ impl FinancialAccountV1 {
                 Err(FinancialErrorV1::DuplicateConflict)
             };
         }
+        if self.spent_identity(operation) {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
         let previous_source = self
             .source_applied
             .range((operation.source_event_id, 0)..=(operation.source_event_id, u32::MAX))
@@ -636,6 +645,7 @@ impl FinancialAccountV1 {
         copy.applied = self.applied.clone();
         copy.source_applied = self.source_applied.clone();
         copy.completed_external_causes = self.completed_external_causes.clone();
+        copy.spent = Arc::clone(&self.spent);
         copy.postings = self.postings.clone();
         copy.position_postings = self.position_postings.clone();
         copy.flows = self.flows.clone();
