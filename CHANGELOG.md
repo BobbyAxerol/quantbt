@@ -32,6 +32,8 @@ All notable changes to `quantbt-engine` are documented here.
   an expiry or a liquidation already closed. It no longer sells inventory opened
   later, even in the same nanosecond. A Client exit for such lots is refused
   with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
+- Refuse bracket or trailing mandates together with the synthetic depth STP
+  bundle before anything trades. Their exits were always rejected.
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

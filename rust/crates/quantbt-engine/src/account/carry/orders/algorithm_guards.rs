@@ -7,7 +7,10 @@ use crate::{
     },
 };
 
-fn protective(spec: &AlgorithmSpecV1) -> bool {
+pub(super) const PROTECTION_UNDER_STP: &str =
+    "synthetic depth STP cannot combine with bracket or trailing protection";
+
+pub(super) fn protective(spec: &AlgorithmSpecV1) -> bool {
     matches!(
         spec.policy,
         AlgorithmPolicyV1::Bracket { .. }
@@ -50,6 +53,11 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        // Synthetic depth STP refuses each reduce-only child outside a package.
+        // Accepting the entry would leave its position without protection.
+        if self.synthetic_stp_accounts().is_some() && specs.iter().any(protective) {
+            return Err(FinancialErrorV1::InvalidInput(PROTECTION_UNDER_STP));
+        }
         for spec in specs.iter().filter(|spec| protective(spec)) {
             let targets = match &spec.policy {
                 AlgorithmPolicyV1::Bracket { take_profits, .. }

@@ -1,5 +1,6 @@
 //! Account groups and cancellations for explicitly synthetic depth. Own
 //! orders stay in the order arena, separate from the external book.
+use super::algorithm_guards::{PROTECTION_UNDER_STP, protective};
 use super::depth_fills::{DepthDebit, DepthFillPolicy};
 use crate::{
     account::{carry::*, native_currency::*},
@@ -55,6 +56,13 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput(
                 "synthetic depth STP account scope",
             ));
+        }
+        if self
+            .order_execution
+            .as_ref()
+            .is_some_and(|owner| owner.algorithms.values().any(|s| protective(s.spec())))
+        {
+            return Err(FinancialErrorV1::InvalidInput(PROTECTION_UNDER_STP));
         }
         for row in self.economic.values() {
             match &row.action {
