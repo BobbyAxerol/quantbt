@@ -113,6 +113,9 @@ unavailable is not zero. This is not current-NAV risk, realized PnL, VaR,
 collateral or guaranteed hedge safety. See the
 [capital-risk units and limits](docs/upgrades/q121-16/migration.md#apf-fixed-capital-model-risk).
 
+See the [execution review fixes](docs/upgrades/q121-16/EXECUTION_REVIEW_FIXES.md)
+for runs to repeat after the latest corrections.
+
 Read-only result reporting also provides `result.sample_coverage()` and
 `result.plot(view="coverage")`: pairwise valid/eligible support stays separate
 from evaluation and joint-training covariance samples. `result.research_warnings()`

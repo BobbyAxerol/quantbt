@@ -1,5 +1,7 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Start with the [execution review fixes](EXECUTION_REVIEW_FIXES.md) for a table of runs to repeat.
+
 ## Spent identities across an imported prefix
 
 Pair core and native wheels that both advertise `financial_imported_spent_identities_v1`. Operation and source IDs posted by any earlier owner in the prefix chain are refused in the successor. Give each new report its own IDs; keep the original source only for a linked correction with a later revision. A producer that restarted its numbering at a handoff must continue it instead.
