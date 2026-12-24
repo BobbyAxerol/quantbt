@@ -10,6 +10,8 @@ use quantbt_domain::ids::OrderHandle;
 mod linear;
 mod pending_basis;
 
+type RaisedClosesV1 = Vec<(OrderHandle, NativeOrderV1)>;
+
 #[derive(Clone, Copy)]
 enum ReservationProjectionV1<'a> {
     Ordinary(Option<&'a CommittedFeeVolumeV1>),
@@ -506,11 +508,7 @@ impl CarrySessionV1 {
         old: &NativeOrderV1,
         new: &mut NativeOrderV1,
         event: &CarryEventV1,
-    ) -> FinancialResult<(
-        PreparedOrderFinancialV1,
-        usize,
-        Vec<(OrderHandle, NativeOrderV1)>,
-    )> {
+    ) -> FinancialResult<(PreparedOrderFinancialV1, usize, RaisedClosesV1)> {
         let mut operations = self.order_reservation_operations(old, new, event)?;
         let raised = self.cover_working_closes(new, event, &mut operations)?;
         let count = operations.len();
@@ -524,7 +522,7 @@ impl CarrySessionV1 {
         addition: &NativeOrderV1,
         event: &CarryEventV1,
         operations: &mut Vec<FinancialOperationV1>,
-    ) -> FinancialResult<Vec<(OrderHandle, NativeOrderV1)>> {
+    ) -> FinancialResult<RaisedClosesV1> {
         let state = self.order_execution.as_ref().expect("order owner");
         let mut raised = Vec::new();
         if addition.place.reduce_only

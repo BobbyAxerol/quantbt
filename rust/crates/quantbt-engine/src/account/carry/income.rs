@@ -319,8 +319,13 @@ impl CarrySessionV1 {
             if (entitlement.account, entitlement.instrument) != key {
                 continue;
             }
-            match self.funding_fixing_clock(id).ok_or(FUNDING_CAUSAL_HISTORY)? {
-                FundingFixingClock::Exact(at) if op.economic_at < at => return Err(LATE_PRIOR_FILL),
+            match self
+                .funding_fixing_clock(id)
+                .ok_or(FUNDING_CAUSAL_HISTORY)?
+            {
+                FundingFixingClock::Exact(at) if op.economic_at < at => {
+                    return Err(LATE_PRIOR_FILL);
+                }
                 FundingFixingClock::AtOrBefore(at) if op.economic_at < at => {
                     return Err(FUNDING_CAUSAL_HISTORY);
                 }
