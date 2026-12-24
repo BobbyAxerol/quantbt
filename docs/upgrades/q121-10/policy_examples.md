@@ -135,7 +135,7 @@ Triggering a stop-limit does not imply a fill through a gap.
 On the native-currency algorithm route, the controller evaluates the
 latest known observation of the selected source when it learns about
 the entry fill. A price from before entry can still be current at that
-point. A newer Last replaces an older Last. A Mark update cannot replace
+point, also when it arrived before the task's `starts_at`. A newer Last replaces an older Last. A Mark update cannot replace
 Last when the policy selects Last. Neither an execution price nor a candle
 high supplies a missing observation.
 

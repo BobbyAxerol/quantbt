@@ -35,6 +35,9 @@ All notable changes to `quantbt-engine` are documented here.
   an expiry or a liquidation already closed. It no longer sells inventory opened
   later, even in the same nanosecond. A Client exit for such lots is refused
   with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
+- Evaluate protection against the latest selected price even when it arrived
+  before the mandate's `starts_at`. Such a price was dropped, so a stop that was
+  already crossed at the entry fill waited for the next print.
 - Refuse bracket or trailing mandates together with the synthetic depth STP
   bundle before anything trades. Their exits were always rejected.
 - Cancel an arriving taker that crosses the same account's resting order when

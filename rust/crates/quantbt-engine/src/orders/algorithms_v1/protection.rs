@@ -148,6 +148,12 @@ impl AlgorithmStateV1 {
         self.record_price(source, price, at, true)
     }
 
+    /// Keep the latest known price of a task that has not started. Nothing is
+    /// evaluated or traced until an entry report activates protection.
+    pub(crate) fn remember_price(&mut self, source: TriggerSourceV1, price: i64, at: i64) {
+        self.observations[source.index()] = Some(Observation { price, at });
+    }
+
     fn record_price(
         &mut self,
         source: TriggerSourceV1,
