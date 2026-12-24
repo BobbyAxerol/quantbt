@@ -28,6 +28,9 @@ All notable changes to `quantbt-engine` are documented here.
 - Make a later addition fund the larger debit it causes for a reduce-only close
   that is already working. The addition is refused when the cash is missing.
   [Migration](docs/upgrades/q121-16/migration.md#additions-after-an-accepted-close)
+- Keep an accepted order when only a hypothetical path leaves another order's
+  reserve short. A first sale was cancelled with `RESERVATION_BOUND_EXCEEDED`
+  when a buy and a second sale arrived in the same nanosecond.
 - End the right of a bracket or trailing exit to lots that another order,
   an expiry or a liquidation already closed. It no longer sells inventory opened
   later, even in the same nanosecond. A Client exit for such lots is refused

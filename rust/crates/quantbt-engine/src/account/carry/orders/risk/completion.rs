@@ -16,10 +16,9 @@ pub(super) fn check_reduce_only_completions(
         if unavailable_baseline(mask) {
             continue;
         }
-        for reduction in reductions
-            .iter()
-            .filter(|reduction| mask & reduction.bit != 0)
-        {
+        for reduction in reductions.iter().filter(|reduction| {
+            mask & reduction.bit != 0 && !unavailable_baseline(mask ^ reduction.bit)
+        }) {
             let before = completion(report, mask ^ reduction.bit)?;
             let after = match completion(report, mask) {
                 // The side-aware ledger rejects overshoot instead of creating

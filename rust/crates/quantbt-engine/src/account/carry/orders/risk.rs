@@ -306,6 +306,17 @@ impl CarrySessionV1 {
             {
                 return true;
             }
+            // A peer whose own reserve cannot pay for this hypothetical path
+            // stops there at its own fill. The candidate comes last in the
+            // path, so it neither caused the lack nor may be cancelled for it.
+            if baseline != 0
+                && matches!(
+                    report.completion_paths[baseline].rejection,
+                    Some(FinancialErrorV1::InvalidReservation)
+                )
+            {
+                return true;
+            }
             unavailable_credit.contains(&baseline)
                 && report.completion_paths.get(mask).is_some_and(|path| {
                     matches!(path.rejection, Some(FinancialErrorV1::BorrowCapacity))
