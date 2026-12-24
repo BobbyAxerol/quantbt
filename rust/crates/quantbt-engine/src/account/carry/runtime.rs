@@ -191,12 +191,17 @@ impl CarrySessionV1 {
             {
                 session.refresh_scheduled_makers(previous.0, node.at.ts.0)?;
             }
+            let posted = session.account.operation_count();
             if let Some(operation) = session.financial.get(&node.id.0).cloned() {
-                session.process_financial(operation)
+                session.process_financial(operation)?;
             } else {
                 let event = session.economic[&node.id.0].clone();
-                session.process_with_feedback(&event, delivery)
+                session.process_with_feedback(&event, delivery)?;
             }
+            if session.account.operation_count() != posted {
+                session.release_closed_protection()?;
+            }
+            Ok(())
         });
         if let Err(error) = result {
             self.failed_event = Some(node.id.0);

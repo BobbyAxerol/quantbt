@@ -342,7 +342,10 @@ strategy used only information available at its decision.
   `opening_splits=((0, 0, "a", 6), (0, 0, "b", 4))`. All shares must
   have the same sign and sum to the physical opening position of 10 lots.
   Same-direction entries can share a book. Each bracket can only close
-  quantity actually acquired through that parent.
+  quantity actually acquired through that parent. If another order closes
+  those lots first, the bracket's right to them ends and lots opened later
+  are not touched. The account keeps one net position, so with two brackets
+  on one side a right ends only once the position is smaller than it.
 * On the modeled futures order route with risk enabled, a reduce-only
   close must also cover a change in the physical average entry. Its cash
   bound includes subsets of already working additions on the same account,

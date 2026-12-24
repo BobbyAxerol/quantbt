@@ -519,6 +519,9 @@ impl CarrySessionV1 {
         }
         self.consume_order_operations(operations.len())?;
         self.install_order(handle, next)?;
+        // Another order may fill later in this same event. Compare the position
+        // with every protected right now, before new inventory can hide a close.
+        self.release_closed_protection()?;
         let state = self.order_execution.as_mut().expect("orders");
         if let Some((key, volume)) = staged_volume {
             state.fee_rules.get_mut(&key).expect("fee scope").1 = volume;

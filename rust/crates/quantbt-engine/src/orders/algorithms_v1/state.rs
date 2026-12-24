@@ -116,6 +116,11 @@ pub struct AlgorithmStateV1 {
     pub(super) protection: Protection,
     pub(super) fill_bracket: Option<FillBracketStateV1>,
     pub(super) projection: AlgorithmOutputV1,
+    /// Entry lots another order, an expiry or a liquidation already closed.
+    /// Exchange truth, so only a Native policy reads it for its own decisions.
+    /// A checkpoint carries it in a separate section, and only when nonzero.
+    #[serde(skip)]
+    pub(super) released: i64,
 }
 
 impl AlgorithmStateV1 {
@@ -211,6 +216,7 @@ impl AlgorithmStateV1 {
             },
             fill_bracket,
             projection,
+            released: 0,
         })
     }
 
@@ -516,7 +522,7 @@ impl AlgorithmStateV1 {
         }
         let protected = protective(&self.spec.policy);
         let open = if protected {
-            (lots - exit_lots).max(0)
+            self.known_right(lots, exit_lots)
         } else {
             0
         };

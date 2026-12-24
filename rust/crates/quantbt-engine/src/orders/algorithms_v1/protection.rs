@@ -8,6 +8,45 @@ use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult
 use crate::orders::execution_v1::*;
 
 impl AlgorithmStateV1 {
+    /// Lots this policy may still close, as its own actor knows them. A Client
+    /// policy cannot see an unreceived outside close; the exchange still caps
+    /// its orders.
+    pub(super) fn known_right(&self, entry: i64, exited: i64) -> i64 {
+        let released = match self.spec.locus {
+            AlgorithmLocusV1::Native => self.released,
+            AlgorithmLocusV1::Client => 0,
+        };
+        entry.saturating_sub(exited).saturating_sub(released).max(0)
+    }
+
+    pub(crate) fn protects_entries(&self) -> bool {
+        protective(&self.spec.policy)
+    }
+
+    /// Child order identity and whether it is an entry.
+    pub(crate) fn child_orders(&self) -> impl Iterator<Item = (u64, bool)> + '_ {
+        self.children.iter().map(|child| {
+            (
+                child.place.order_id,
+                child.role == AlgorithmChildRoleV1::Entry,
+            )
+        })
+    }
+
+    pub(crate) fn released_protection(&self) -> i64 {
+        self.released
+    }
+
+    pub(crate) fn release_protection(&mut self, lots: i64) -> FinancialResult<()> {
+        self.released = self.released.checked_add(lots).ok_or(Error::Overflow)?;
+        self.refresh_projection()
+    }
+
+    /// Restore the exchange fact beside an already validated projection.
+    pub(crate) fn restore_released_protection(&mut self, lots: i64) {
+        self.released = lots;
+    }
+
     pub(super) fn require_modeled_path_protection(&self) -> FinancialResult<()> {
         if self.spec.locus != AlgorithmLocusV1::Native
             || !matches!(self.spec.template.side, -1 | 1)
@@ -43,7 +82,7 @@ impl AlgorithmStateV1 {
         }
         let (_, entry_lots, _) = self.entry_totals()?;
         let (exit_lots, _) = self.exit_totals()?;
-        if entry_lots <= exit_lots {
+        if self.known_right(entry_lots, exit_lots) == 0 {
             return Ok(Vec::new());
         }
         let Some(rules) = self.bracket_rules() else {
@@ -320,7 +359,10 @@ impl AlgorithmStateV1 {
             .iter()
             .filter(|child| matches!(child.role, AlgorithmChildRoleV1::TakeProfit { .. }))
             .all(|child| child.terminal);
-        if entry > exited && stop_terminal && (profit_filled || profit_terminal) {
+        if self.known_right(entry, exited) > 0
+            && stop_terminal
+            && (profit_filled || profit_terminal)
+        {
             self.protection.winner = None;
             self.protection.revision = self
                 .protection
@@ -409,10 +451,15 @@ impl AlgorithmStateV1 {
         }
         let (_, entry, _) = self.entry_totals()?;
         let (exited, committed) = self.exit_totals()?;
-        let mut free = entry
-            .checked_sub(exited)
-            .and_then(|value| value.checked_sub(committed))
-            .ok_or(Error::InvalidInput("algorithm protection overcommitment"))?;
+        if exited
+            .checked_add(committed)
+            .is_none_or(|used| used > entry)
+        {
+            return Err(Error::InvalidInput("algorithm protection overcommitment"));
+        }
+        // A working exit can briefly exceed a right that shrank after it was
+        // sent. The exchange caps its fills; no new exit is sent meanwhile.
+        let mut free = (self.known_right(entry, exited) - committed).max(0);
         if free == 0 {
             return Ok(());
         }

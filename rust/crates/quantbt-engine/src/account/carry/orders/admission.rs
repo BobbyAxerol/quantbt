@@ -490,6 +490,11 @@ impl CarrySessionV1 {
         if order.place.reduce_only {
             let cap = self.reducible_order_lots(order)?;
             if cap == 0 {
+                // Its own lots are gone for good. A later position of another
+                // owner cannot make the same order acceptable.
+                if self.protection_right(order) == Some(0) {
+                    return Ok(Some("PROTECTED_LOTS_CLOSED"));
+                }
                 return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
             }
             if self.mode == FinancialAdmissionV1::ModelProposal

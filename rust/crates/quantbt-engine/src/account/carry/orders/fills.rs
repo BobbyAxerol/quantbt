@@ -443,6 +443,9 @@ impl CarrySessionV1 {
         let effects = self.commit_order_financial(prepared)?;
         self.consume_order_operations(operations.len())?;
         self.install_order(handle, next.clone())?;
+        // Another order may fill later in this same event. Compare the position
+        // with every protected right now, before new inventory can hide a close.
+        self.release_closed_protection()?;
         let state = self.order_execution.as_mut().expect("order owner");
         if let Some((key, volume)) = next_volume {
             state

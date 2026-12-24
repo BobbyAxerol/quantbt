@@ -356,7 +356,8 @@ class Bar1MCloseStreamV1:
                 or checkpoint.caller_schema != caller_schema):
             raise ValueError("BAR1M checkpoint seal, plan or caller codec mismatch")
         capability = prepared.request.handshake.required_capabilities
-        magic = b"QBTFC003" if HEDGE_BAR1M in capability else b"QBTFC002"
+        # The second name marks the same packet with released protection rights.
+        magic = (b"QBTFC003", b"QBTFR003") if HEDGE_BAR1M in capability else (b"QBTFC002", b"QBTFR002")
         if (type(checkpoint.packet) is not bytes or not checkpoint.packet.startswith(magic)
                 or sha256(checkpoint.packet).hexdigest() != checkpoint.packet_sha256):
             raise ValueError("BAR1M native packet SHA mismatch")

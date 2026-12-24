@@ -29,6 +29,18 @@ Float rounding is always forgiven: `2^-51` of the balances, gross exposure and m
 
 On the modeled futures order route with risk enabled, a placement or amendment that worsens the average entry under a working reduce-only close must also fund the close's larger debit. Both reservations commit together. If the cash is missing the addition is refused with `INSUFFICIENT_NATIVE_CURRENCY` and the close keeps its hold. Previously the addition was accepted and the close could be cancelled at its first fill. Cancelling the addition later does not lower the raised hold; the next fill or amendment of the close reprices it.
 
+## Protection after an outside close
+
+A bracket or trailing mandate on a futures instrument can close at most the lots its parent bought that the position still can contain. When another order, an expiry or a liquidation takes the net position below that right, the difference ends for good. Inventory opened later is not touched. A later correction that cancels the outside close does not bring the right back; protect that position with a new order. Runs in which an old exit closed a new position change.
+
+The account keeps one net position. If two mandates on one side share it, an outside close ends their rights only once the position is smaller than a right, because the account does not record whose lots left. Spot balances include inventory without an owner, so this rule does not apply to spot.
+
+The right is compared after every fill, so a close and a reopening in the same nanosecond count in the order they filled. A Client mandate cannot know that another order closed its lots. Its exits are refused with `PROTECTED_LOTS_CLOSED`, once for each target or stop of the same size, and the task ends with that reason when no other child is left. Previously this refusal was `REDUCE_ONLY_NO_INVENTORY`, or the exit closed the new position.
+
+A packet from an older wheel does not record ended rights. If it was taken after both the outside close and the reopening, the restored mandate gets its full right back and can close the new position. Repeat such runs from an earlier cut.
+
+Session packets with an ended right start with `QBTFR001`, `QBTFR002` or `QBTFR003` and carry one extra section. All other packets keep their layout. Older wheels refuse the new names.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

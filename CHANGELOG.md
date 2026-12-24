@@ -28,6 +28,10 @@ All notable changes to `quantbt-engine` are documented here.
 - Make a later addition fund the larger debit it causes for a reduce-only close
   that is already working. The addition is refused when the cash is missing.
   [Migration](docs/upgrades/q121-16/migration.md#additions-after-an-accepted-close)
+- End the right of a bracket or trailing exit to lots that another order,
+  an expiry or a liquidation already closed. It no longer sells inventory opened
+  later, even in the same nanosecond. A Client exit for such lots is refused
+  with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

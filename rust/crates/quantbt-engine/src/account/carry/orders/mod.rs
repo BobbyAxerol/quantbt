@@ -45,6 +45,7 @@ mod observed;
 mod okx_derivative_credit;
 mod packages;
 mod product_expiry;
+mod protection_rights;
 mod quantities;
 mod reports;
 mod resources;

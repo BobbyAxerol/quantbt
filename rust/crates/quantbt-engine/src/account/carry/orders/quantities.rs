@@ -262,7 +262,10 @@ impl CarrySessionV1 {
                     .position(order.place.account, instrument, side)?
                     .lots;
                 if lots.signum() == -i64::from(order.place.side) {
-                    lots.checked_abs().ok_or(FinancialErrorV1::Overflow)
+                    let lots = lots.checked_abs().ok_or(FinancialErrorV1::Overflow)?;
+                    Ok(self
+                        .protection_right(order)
+                        .map_or(lots, |right| lots.min(right)))
                 } else {
                     Ok(0)
                 }

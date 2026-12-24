@@ -290,6 +290,7 @@ const LABELS: &[&str] = &[
     "PRICE_DOMAIN",
     "PRICE_TICK_GRID",
     "PRODUCT_EXPIRY_RETIREMENT",
+    "PROTECTED_LOTS_CLOSED",
     "PriceDomain",
     "PricePurpose",
     "QBTSC001",

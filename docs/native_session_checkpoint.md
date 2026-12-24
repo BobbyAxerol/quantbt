@@ -304,7 +304,9 @@ zero new financial work. `financial_continuation_work_v1()` is available only
 after completion/failure and separates cumulative, inherited and physical suffix
 work. Every restore mints fresh preview and liquidity authority while preserving
 logical history/print budgets. Financial packets use QBTFC001, the same32MiB body
-limit and explicit1MiB caller bound. Corrupt, incompatible, unknown-label, oversized
+limit and explicit1MiB caller bound. A packet named `QBTFR001` has the same layout
+plus the lots a protective mandate can no longer close; see
+[Protection after an outside close](upgrades/q121-16/migration.md#protection-after-an-outside-close). Corrupt, incompatible, unknown-label, oversized
 or poisoned state refuses before target installation.
 
 This requires the same predeclared full horizon; arbitrary append/new data,
