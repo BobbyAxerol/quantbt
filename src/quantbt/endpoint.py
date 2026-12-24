@@ -3898,7 +3898,7 @@ class QuantBTEndpoint:
             slot_size=config.slot_size,
             min_qty=config.min_qty,
             min_notional=config.min_notional,
-            equity_fraction=config.alloc_per_trade,
+            equity_fraction=_pct_equity_fractions(config.alloc_per_trade),
         )
         accepted_positions = result.positions.copy(deep=True)
         requested_positions = pd.DataFrame(
@@ -6872,6 +6872,14 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
         raise ValueError("single-symbol endpoint requires signal or signal_col")
     sig = _align_series(sig, frame.index).fillna(0.0)
     return frame, frame.index, sig
+
+
+def _pct_equity_fractions(allocation):
+    from .sizing.fractions import pct_equity_fraction
+
+    if isinstance(allocation, dict):
+        return {symbol: pct_equity_fraction(value) for symbol, value in allocation.items()}
+    return pct_equity_fraction(allocation)
 
 
 def _bind_legacy_single_inputs(config: EndpointConfig, instrument: str) -> EndpointConfig:

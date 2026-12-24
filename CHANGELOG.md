@@ -13,6 +13,10 @@ All notable changes to `quantbt-engine` are documented here.
   [Session checkpoints](docs/native_session_checkpoint.md)
 - Reconcile V6 recorded reports whose source event number differs from the
   operation ID, including later corrections of the same fill.
+- Size `alloc_per_trade` above one as a percent on the Rust `%_equity` route
+  and its walk-forward deployment, as the Numba route does. Rust runs that
+  passed 50 for 50% used 50 times equity and must be repeated.
+  [Contract](docs/contracts/pct_equity_transition_v1.md)
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

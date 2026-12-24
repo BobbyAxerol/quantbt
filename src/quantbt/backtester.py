@@ -65,6 +65,7 @@ from .core.preprocessor import (
 )
 from .core.constraints import build_quantity_constraints, quantize_target_units_matrix
 from .core.schema import InstrumentSpec
+from .sizing.fractions import pct_equity_fraction
 from .sizing.modes     import compute_target_units
 from .metrics.performance import full_report
 
@@ -328,10 +329,8 @@ class BacktestEngine:
             result_positions = pos_arr
         elif self._hedge_type_norm in ("%_equity", "pct_equity"):
             alloc_pct = np.array(
-                [self._alloc[s] for s in self.symbols], dtype=np.float64
+                [pct_equity_fraction(self._alloc[s]) for s in self.symbols], dtype=np.float64
             )
-            # normalise: if value > 1 assume percentage was passed (e.g. 10 → 0.10)
-            alloc_pct = np.where(alloc_pct > 1.0, alloc_pct / 100.0, alloc_pct)
 
             equity_arr, liq_flag, liq_idx = _engine_pct_equity(
                 n_bars         = self.n_bars,
