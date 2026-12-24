@@ -51,6 +51,8 @@ All notable changes to `quantbt-engine` are documented here.
 - Cancel an arriving taker that crosses the same account's resting order when
   no outside quote is available, as with an outside quote.
   [Migration](docs/upgrades/q121-16/migration.md#self-trade-prevention-without-an-outside-quote)
+- Read closed trades of accounts above about 8 million units whose average entry
+  is not exact in binary. The run and its equity were already correct.
 - Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
   across linear instruments using delivered NAV and a single native account.
   Reconcile virtual trades, fees and funding against retained physical fills.

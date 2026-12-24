@@ -8,6 +8,20 @@ from .outcome_source import OutcomeInvalid
 from .position_episodes import PositionEpisodesV1, near
 
 
+def _near_cash(change, expected, label, *carriers):
+    """Compare a change read back from cumulative account columns.
+
+    The engine recomputes cash as opening + realized - fees - funding, so each
+    side of the subtraction carries up to three roundings at the size of the
+    account, not of the change. Allow four spacings of the largest column; the
+    absolute and relative limits of `near` still apply when they are wider.
+    """
+    if math.isfinite(change) and math.isfinite(expected) and all(map(math.isfinite, carriers)):
+        if abs(change-expected) <= 4*math.ulp(max(map(abs, carriers))):
+            return
+    near(change, expected, label)
+
+
 def _record_linear_cashflow(flows, episodes, row, size):
     """Reconcile a closed symbol against its own signed executions.
 
@@ -68,7 +82,9 @@ def collect_position_episodes(source, trace, *, timestamps_ns):
         cash_change = row.cash_after-row.cash_before
         if row.event_kind in {Kind.FILL_COMMITTED, Kind.LIQUIDATION_FILL}:
             col = row.symbol_id
-            near(cash_change, delta_realized-row.fee, "fill realized/fee/cash identity")
+            _near_cash(cash_change, delta_realized-row.fee, "fill realized/fee/cash identity",
+                source.initial_cash, row.cash_before, row.cash_after,
+                row.realized_pnl_before, row.realized_pnl_after)
             # Preserve the low bits lost on subtraction. In particular,
             # two opposite partial exits can have a tiny net delta even
             # when both cumulative realized amounts are authoritative.
@@ -90,7 +106,14 @@ def collect_position_episodes(source, trace, *, timestamps_ns):
             near(row.position_after, positions[col], "funding does not alter quantity", quantity=True)
             near(delta_realized, 0., "funding is not trade gross PnL")
             charge = -cash_change
-            near(abs(charge), row.fee, "recorded funding absolute amount")
+            _near_cash(abs(charge), row.fee, "recorded funding absolute amount",
+                source.initial_cash, row.cash_before, row.cash_after)
+            if not math.isclose(abs(charge), row.fee, rel_tol=1e-12, abs_tol=1e-9):
+                # Cash is too large to show this payment exactly; the recorded
+                # amount is the authority and cash only gives its direction.
+                if cash_change == 0.:
+                    raise OutcomeInvalid("recorded funding is below the cash resolution")
+                charge = math.copysign(row.fee, charge)
             episodes.funding(symbol=col, position=row.position_before, cost=charge)
             funding += charge
             funding_events += 1
