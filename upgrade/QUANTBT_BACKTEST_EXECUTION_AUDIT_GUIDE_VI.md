@@ -13561,3 +13561,45 @@ C05 chốt publication và trình duyệt CI riêng. Không chờ Goal Codex.
 Nền 5f807be, runtime 32a98bc. Q121 95d4679, RI 3000958, OMA 26aaa56,
 NEXT-07 d05872d không đổi. Lượt chuyển quyền chỉ cập nhật tài liệu.
 Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và receipt.
+
+<a id="claude-c04-integration"></a>
+### C02–C04 · Lỗi đã sửa, cách kiểm và giả định cần tránh
+
+[Bảng chạy lại cho người dùng](../docs/upgrades/q121-16/EXECUTION_REVIEW_FIXES.md)
+liệt kê lượt nào cần chạy lại và giới hạn còn lại. Mục này dành cho người
+viết kiểm định tiếp theo.
+
+| Mã | Lỗi | Phân biệt bằng |
+|---|---|---|
+| F10 | rebate maker chưa post được dùng làm sức mua | ngưỡng có và không rebate, thiếu đúng một đơn vị tiền |
+| F19 | ID đã tiêu ở phần nhập được dùng lại | ba chủ phiên, cả ID mới hợp lệ |
+| F20 | liên kết đọc theo nguồn thay vì operation | operation 32, nguồn 33 |
+| F21 | `alloc_per_trade` trên 1 ở tuyến Rust | 0,5, 2 và 50 trên cả Rust và Numba |
+| F22 | gói cùng giờ xếp theo thứ tự tuple | hoán vị `plans` |
+| F1, F2, F4 | thiếu hụt ký quỹ quyết định bởi làm tròn | đúng một đơn vị tiền ở hai phía |
+| F3 | lệnh thêm làm lệnh đóng đang chờ thiếu vốn | mọi cách tách fill của lệnh đóng |
+| F5, F17 | lệnh thoát gửi lại lệnh chắc chắn bị từ chối | ngân sách 4, 8, 22, 23, 32, 256 |
+| F6 | tài khoản lớn không đọc được giao dịch đã đóng | vốn quanh 8 triệu đơn vị |
+| F7 | lệnh bảo vệ bán lot của chủ khác | đóng ngoài rồi mở lại, cắt mọi mốc |
+| F8 | bảo vệ cùng STP tổng hợp luôn bị từ chối | từ chối trước sự kiện đầu |
+| F11, F12, F23 | đường giả định, tự khớp, giá trước `starts_at` | thứ tự đến trong cùng nano giây |
+| WR | lệnh hòa vốn V4/V5 bị đếm thắng hoặc thua | tiền chính xác bằng phân số |
+
+Quy tắc rút ra khi viết ca mới:
+
+- **Từ chối do luật hợp đồng.** So phiên bản luật mà actor biết với phiên
+  bản đã xét lệnh. Không so giờ. Trong cùng một nano giây, giờ không phân
+  biệt được trước và sau. Client có thể nhận biên nhận từ chối sau khi đã
+  biết luật mới.
+- **Định nghĩa mới chưa chắc là luật mới.** Bản lặp lại mọi trường không
+  cho gửi lại. Bản đổi một trường khác vẫn tốn một lượt.
+- **Lệnh đóng ngoài.** Lệnh thị trường khớp vào chính lệnh vào đang chờ
+  của cùng tài khoản và bị STP chặn. Dùng lệnh giới hạn ở phía kia.
+- **Tổng lời lỗ.** Khoản từng phần của V4/V5 đã bù phần mất của phép cộng
+  dồn. Cộng chính xác lại các khoản đó sẽ đếm phần bù hai lần.
+- **Ngưỡng một đơn vị.** Kiểm độ phân giải của double trước. Ở 1e8 với
+  đơn vị 1e-8, hai số cạnh nhau có thể là một.
+- **Chạy nhiều tệp chung process.** Vài test đặt gói `quantbt` giả ngay
+  khi nạp. Mỗi tệp dùng một process, nếu không tệp sau báo lỗi giả.
+- **Ca đỏ từ trước.** Chạy cùng tệp trên commit nền rồi so từng ID. Số
+  lượng bằng nhau chưa đủ.

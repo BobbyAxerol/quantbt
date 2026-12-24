@@ -98303,3 +98303,73 @@ C05 chốt publication và trình duyệt CI riêng. Không chờ Goal Codex.
 Nền 5f807be, runtime 32a98bc. Q121 95d4679, RI 3000958, OMA 26aaa56,
 NEXT-07 d05872d không đổi. Lượt chuyển quyền chỉ cập nhật tài liệu.
 Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và receipt.
+
+#### Lượt tích hợp C02–C04 tại W
+
+Phạm vi sửa: F10 rebate chưa post, F19 định danh đã tiêu, F20 liên kết
+theo operation, F21 phân bổ phần trăm, F22 thứ tự package, F1/F2/F4 ký
+quỹ ở đúng một đơn vị tiền, F3 lệnh thêm dưới lệnh đóng đang chờ, F5
+thoát vị thế khi thị trường dừng, F6 đọc giao dịch của tài khoản lớn, F7
+quyền của lệnh bảo vệ, F8 bảo vệ cùng STP tổng hợp, F11 đường đi giả
+định của lệnh khác, F12 tự khớp khi không có giá bên ngoài, F17 lệnh
+thoát bị từ chối vì chính giá hoặc cỡ của nó, F23 giá đến trước
+`starts_at`. F9 là giới
+hạn đã công bố ở [hồ sơ OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md).
+Mỗi lỗi có test đỏ trên 32a98bc, xanh trên ứng viên và guard âm.
+
+Ngân sách: tối đa 12 GiB quay vòng trong `.maturin/claude-convergence`,
+chừa 5 GiB và 100.000 inode, hai job nặng cùng lúc qua Primus. Kiểm kê
+trước chạy: giữ `artifacts`, `receipts`, `logs`, `replay`, `split` và hai
+consumer cuối. Scratch tái tạo được gồm `scratch/target`, `scratch/snap`,
+`scratch/tmp`, `replay/t` và consumer trung gian. Chỉ xóa sau khi hồi
+quy và ca đỏ của lượt đó đã có biên nhận.
+
+Cổng thoát: test mới và Rust xanh, hồi quy chịu ảnh hưởng không đỏ thêm,
+mọi ô đỏ cũ xanh hoặc có giải thích theo hợp đồng, hai consumer cùng ELF.
+
+Kết quả trên ứng viên `089dcfb` (tree `52ca7000`, chưa push):
+
+| Phần | Kết quả |
+|---|---|
+| Wheel native | `80798fa2589d…`, ELF `c7f61cc79524…` |
+| Wheel core trực tiếp và từ sdist | cùng byte `c42275bed7d2…`, sdist `6fdc78297427…` |
+| Test mới và SDK trên hai consumer | 1.483 xanh, 0 đỏ ở mỗi consumer |
+| Rust toàn workspace | 1.968 xanh, 0 đỏ; fmt và clippy `-D warnings` đạt |
+| Chạy lại 446 lượt kiểm cũ | 13.834 ô, trùng màu từng ô với bản c03k |
+| So với kết quả gốc của các lượt đó | 2.568 ô đỏ thành xanh, 548 ô xanh thành đỏ, có sổ giải thích |
+| Thứ tự thời gian (owner và public) | 166 xanh, 0 đỏ |
+| Gói cũ và mới sau rollback | gói thường khôi phục hai chiều; wheel cũ từ chối gói QBTFR002 |
+| Phần CI còn lại, 972 tệp | 839 tệp không đỏ, 133 tệp đỏ; đối chiếu ở dưới |
+| 13 commit có mã Rust | từng commit biên dịch riêng được, kể cả test |
+| Hiệu năng quyền bảo vệ, 60 và 200 fill, 1 đến 32 mandate | chênh −3,0% đến +2,2% so với nền, trong mức nhiễu |
+| Dọn scratch | trả khoảng 5,5 GB, 8.690 tệp giữ lại đúng hash, còn 422 MB |
+
+Trong 548 ô, 62 ô kém hơn bản cũ: ở 1e8 với đơn vị 1e-8, double không
+giữ được đúng một đơn vị nên lệnh thiếu một đơn vị vẫn được nhận.
+
+Đối chiếu 133 tệp đỏ với nền 7965ccd, so từng ID và lý do đỏ:
+
+| Lý do | Tệp | Trên nền |
+|---|---|---|
+| cổng ghim nguồn đã duyệt | 41 | đỏ sẵn vì `pending_basis.rs` và tệp khác; lượt này thêm tệp mới vào danh sách |
+| thiếu biên nhận cũ trong `.maturin` | 28 | đỏ như nhau |
+| gọi route V3 đã ngừng | 17 | đỏ như nhau |
+| máy không có `cmaes` | 13 | đỏ như nhau |
+| 11 liên kết trong tệp này trỏ ra ngoài repo | 6 | đỏ như nhau |
+| kỳ vọng cũ, thiếu biến môi trường hoặc bản dựng riêng | 25 | đỏ như nhau |
+| trình chạy nạp sẵn native | 2 | xanh khi chạy đúng môi trường |
+| test đọc tên hàm đã đổi | 1 | đỏ mới do dda5f71, đã sửa ở 81a9b6d |
+
+Thứ tự SHA: runtime và gói cài là `089dcfb`; `81a9b6d` chỉ sửa test;
+commit tài liệu sau đó không đổi mã. Wheel không chứa test hay tài liệu.
+
+Cổng chưa đủ chứng nhận:
+
+- **CI từ xa sẽ đỏ** cho đến khi xử lý các nhóm đỏ có sẵn ở trên và 35 tệp
+  nhóm xa (cũng đỏ như nhau trên nền; ba tệp đã được sửa).
+- **Ghim nguồn đã duyệt.** `tests/metrics/test_boundaries.py` ghim ở
+  4e817a9 và các cổng nguồn khác cần được duyệt lại một lần trước phát hành.
+  Lượt này không tự ghim lại và không tắt cổng.
+- **CMA-ES** chưa chạy vì máy không có gói `cmaes`.
+- **Chưa kiểm:** điều chỉnh và hủy fill trong khi bảo vệ đang chạy, hợp đồng
+  nghịch đảo, đường giả định của nến làm lệnh đóng ngoài.
