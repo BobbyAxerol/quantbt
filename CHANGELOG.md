@@ -41,6 +41,9 @@ All notable changes to `quantbt-engine` are documented here.
 - Evaluate protection against the latest selected price even when it arrived
   before the mandate's `starts_at`. Such a price was dropped, so a stop that was
   already crossed at the entry fill waited for the next print.
+- Count a V4/V5 chronological trade with several exits as a breakeven when its
+  exact result is zero. The report added the partial results in a way that left
+  about 1e-17, so the win rate could gain a win or a loss. Cash was right.
 - Stop repeating an exit that the instrument rules refuse (price band, size
   limits, a market exit without an upper band) until its price, its size or a
   newer definition known to its actor makes it acceptable. With

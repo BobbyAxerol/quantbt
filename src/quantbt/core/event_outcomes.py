@@ -140,7 +140,7 @@ def produce_event_outcomes(result, source):
                 near(gross, 0., "native event opening/scale-in cannot realize PnL")
             episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity, realized=gross,
                 fee=fee, sequence=sequence, bar=bar, timestamp=calendar[bar], reason="fill",
-                exact_opening_clock=False)
+                exact_opening_clock=False, running_total=type(source) is not EventOutcomeSourceV1)
             positions[symbol] = after
             realized += gross
             fees += fee

@@ -20,6 +20,8 @@ An independent review compared the execution routes with hand-computed fills, ca
 | a buy and two sells that arrive in one nanosecond | a funded sell could be cancelled | kept | [test](../../../tests/q12116/test_transient_close_reservation.py) |
 | a bracket or trailing mandate with the synthetic depth STP bundle | every exit refused | refused before the first event | [rule](../q121-10/oco_bracket_profiles.md#when-the-market-is-halted) |
 
+Win rate on the V4 and V5 chronological routes could count a breakeven trade with several exits as a win or a loss. Cash was right. [Rule and example](../../metrics/PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
+
 Two report readers were too strict; the runs themselves were right. V6 now links a recorded fill by its operation. Closed trades can be read for accounts above about 8 million units.
 
 ## Example: who owns the lots
@@ -39,6 +41,7 @@ Do not read an open position as a protected one. Check the task's `actor_known_s
 - **A resting reduce-only order for the whole position.** An ordinary sell of the same position is then refused with `pending reduce-only completion requires path-dependent sizing`, even to close it. Cancel or shrink the resting order first.
 - **Refusals that can clear, at zero latency.** A budget above 22 can end the run with `generated order causal batch`. Raise `CarryBundle.max_microstep` or lower `maximum_actions`.
 - **Tick grid after a definition change.** A Client rounds its orders to the new grid from the time the venue applies it, not from the time it hears of it. Its choice of whether to send again does use the receipt time.
+- **Frequent definition changes.** Each definition that changes any rule lets a refused exit be sent once more, even if the changed rule is another one. Leave room in `maximum_actions` so the stop still has an action. A definition that repeats the rules costs nothing.
 - **Shared net positions.** Two mandates on one side share one position. An outside close is not assigned to one of them.
 - **Spot.** Balances have no owner, so an outside sale does not end a spot mandate's right.
 

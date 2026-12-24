@@ -43,6 +43,13 @@ Use the recorded realized amounts and keep the original trace when
 reproducing an older result. A report alone cannot repair an earlier
 native posting. Replay the same fills with a compatible native build.
 
+The V4 and V5 chronological routes round each partial exit so that a running
+total ends at the right cash. Closed trades now add them in the same way.
+Buying four lots at 100 and one at 101, then selling one at 101 and four at
+100, is one breakeven. Earlier builds could show `-2.8e-17`
+and count a loss, or a win for a Short. Account cash was always right. Build
+the report again from the saved result; a replay is not needed.
+
 Use `closed_trade.win_rate` for closed episodes, `closed_action.win_rate` for
 completed actions with an authoritative roster and `period.win_rate` for
 positive return periods. The ratios are fractions, so a value of 0.25

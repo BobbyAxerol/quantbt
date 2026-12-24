@@ -48,7 +48,7 @@ class PositionEpisodesV1:
         self.records = []
 
     def fill(self, *, symbol, before, after, quantity, realized, fee, sequence, bar, timestamp, reason,
-             exact_opening_clock=True, realized_residual=0.):
+             exact_opening_clock=True, realized_residual=0., running_total=False):
         if not 0 <= symbol < len(self.positions) or not math.isfinite(quantity) or quantity == 0 or not math.isfinite(fee):
             raise OutcomeInvalid("actual signed fill/symbol/fee facts required")
         near(before, self.positions[symbol], "per-symbol position continuity", quantity=True)
@@ -66,7 +66,11 @@ class PositionEpisodesV1:
             episode = self.active.get(symbol)
             if episode is None:
                 raise OutcomeInvalid("missing actual episode opening history")
-            if realized:
+            if running_total:
+                # The producer rounded each amount to be added to a running total and
+                # already repaid what that addition lost. An exact sum counts it twice.
+                episode.realized[:] = [sum(episode.realized) + realized]
+            elif realized:
                 episode.realized.append(realized)
             if realized_residual:
                 episode.realized.append(realized_residual)

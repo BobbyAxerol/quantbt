@@ -160,7 +160,8 @@ def produce_bar_outcomes(result, source):
                            recorded_money_precision=precision if native_cash else None)
                 episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity,
                     realized=gross, fee=fee, sequence=cursor, bar=bar, timestamp=source.calendar_ns[bar],
-                    reason=reason, exact_opening_clock=False)
+                    reason=reason, exact_opening_clock=False,
+                    running_total=basis.carry_cost and not native_cash)
                 near(after, basis.positions[symbol], "bar actual after inventory", quantity=True)
                 gross_total += gross
                 bar_fee += fee
