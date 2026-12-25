@@ -4,6 +4,12 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## Unreleased
 
+- Apply canonical `fee_rate`, `slippage_bps`, and `ExecutionConfig` uniformly
+  across all legacy `BacktestEngine` routes (`dca_ladder`,
+  `signal_notional(backend="legacy")`, `single_signal(..., backend="legacy")`,
+  `walk_forward` legacy targets, and direct `EndpointConfig`). Conflicting
+  legacy and canonical cost arguments now raise `ValueError`; omitted cost
+  defaults (`fee=0.0004`, `slippage=0.0001`) are unchanged.
 - Keep a maker rebate out of the cash that other orders can reserve until
   its fill posts. A pending rebate no longer admits an order the account
   cannot fund.

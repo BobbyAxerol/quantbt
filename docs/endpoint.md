@@ -144,6 +144,14 @@ Use `backend="auto"` when service code wants QuantBT to choose the safest route:
 - `nautilus_validation` routes to Nautilus;
 - other signal modes route to native vectorized.
 
+All routes that execute through the legacy `BacktestEngine` (`pct_equity`,
+`dca_ladder`, `backend="legacy"`, and `walk_forward` targeting those routes)
+honor canonical one-way `fee_rate` and `slippage_bps` / `ExecutionConfig`
+uniformly. When omitted, legacy defaults (`fee=0.0004` round-trip / `0.0002`
+one-way, `slippage=0.0001` = 1 bps) remain unchanged. Passing conflicting
+legacy and canonical cost arguments (`fee` vs `2 * fee_rate`, or `slippage`
+vs `slippage_bps` / `ExecutionConfig.slippage_bps`) raises `ValueError`.
+
 ## Stable Event-Driven Facade
 
 `QuantBTEndpoint.event_driven()` is the recommended public entry point for new

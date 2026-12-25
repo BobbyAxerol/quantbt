@@ -435,35 +435,65 @@ class EndpointConfig:
         return self.v2_fee_rate
 
 
+def _uses_legacy_backtest_costs(
+    mode: str, sizing: str, backend: str, walkforward_target_mode: str = ""
+) -> bool:
+    backend_norm = str(backend).lower().strip()
+    if backend_norm == "legacy":
+        return True
+    if backend_norm != "auto":
+        return False
+    mode_norm = str(mode).lower().strip()
+    sizing_norm = str(sizing).lower().strip()
+    wf_target = str(walkforward_target_mode or "").lower().strip()
+    if mode_norm in {"pct_equity", "%_equity", "dca_ladder"} or sizing_norm in {
+        "pct_equity",
+        "%_equity",
+        "dca_ladder",
+        "dca",
+    }:
+        return True
+    return mode_norm == "walk_forward" and wf_target in {
+        "pct_equity",
+        "%_equity",
+        "dca_ladder",
+        "dca",
+    }
+
+
 def _uses_pct_equity_costs(mode: str, sizing: str, backend: str) -> bool:
-    mode = mode.lower().strip()
-    return backend.lower().strip() in {"auto", "legacy"} and (
-        mode == "pct_equity" or (
-            mode in {"single_signal", "signal_notional", "%_equity", "walk_forward"}
-            and sizing.lower().strip() in {"pct_equity", "%_equity"}
-        )
-    )
+    return _uses_legacy_backtest_costs(mode, sizing, backend)
+
+
+def _require_legacy_fee_agreement(round_trip_fee: float, one_way_fee: float) -> None:
+    if not isclose(float(round_trip_fee) / 2.0, float(one_way_fee), rel_tol=0.0, abs_tol=1e-15):
+        raise ValueError("legacy BacktestEngine routes require fee_rate to equal legacy fee / 2 when both are supplied")
 
 
 def _require_pct_equity_fee_agreement(round_trip_fee: float, one_way_fee: float) -> None:
-    if not isclose(float(round_trip_fee) / 2.0, float(one_way_fee), rel_tol=0.0, abs_tol=1e-15):
-        raise ValueError("pct_equity requires fee_rate to equal legacy fee / 2 when both are supplied")
+    _require_legacy_fee_agreement(round_trip_fee, one_way_fee)
 
 
-def _resolve_pct_equity_execution(config: EndpointConfig) -> ExecutionConfig:
+def _resolve_legacy_backtest_execution(config: EndpointConfig) -> ExecutionConfig:
     fee_rate = float(config.v2_fee_rate)
     if not isfinite(fee_rate) or fee_rate < 0.0:
-        raise ValueError("pct_equity fee must be finite and >= 0")
-    _require_pct_equity_fee_agreement(config.fee, fee_rate)
+        raise ValueError("legacy BacktestEngine fee must be finite and >= 0")
+    _require_legacy_fee_agreement(config.fee, fee_rate)
     slippage = float(config.slippage)
     if not isfinite(slippage) or not 0.0 <= slippage < 1.0:
-        raise ValueError("pct_equity slippage must be finite and in [0, 1)")
+        raise ValueError("legacy BacktestEngine slippage must be finite and in [0, 1)")
     execution = config.execution
     if execution.slippage_bps == 0.0:
         return replace(execution, slippage_bps=slippage * 10_000.0) if slippage else execution
     if not isclose(execution.slippage_rate, slippage, rel_tol=0.0, abs_tol=1e-15):
-        raise ValueError("pct_equity requires ExecutionConfig.slippage_bps to equal legacy slippage when both are supplied")
+        raise ValueError(
+            "legacy BacktestEngine routes require ExecutionConfig.slippage_bps to equal legacy slippage when both are supplied"
+        )
     return execution
+
+
+def _resolve_pct_equity_execution(config: EndpointConfig) -> ExecutionConfig:
+    return _resolve_legacy_backtest_execution(config)
 
 
 @dataclass(frozen=True)
@@ -932,8 +962,13 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
-        if _uses_pct_equity_costs(self.config.mode, self.config.sizing, self.config.backend):
-            execution = _resolve_pct_equity_execution(self.config)
+        if _uses_legacy_backtest_costs(
+            self.config.mode,
+            self.config.sizing,
+            self.config.backend,
+            self.config.walkforward_target_mode,
+        ):
+            execution = _resolve_legacy_backtest_execution(self.config)
             if execution is not self.config.execution:
                 self.config = replace(self.config, execution=execution)
         reject_retired_event_contract(self.config.execution_contract)
@@ -5595,12 +5630,16 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
         else:
             execution = ExecutionConfig(slippage_bps=0.0)
 
-    if _uses_pct_equity_costs(mode_name or "single_signal", kwargs.get("sizing", "signal_notional"),
-                             kwargs.get("backend", "auto")):
+    if _uses_legacy_backtest_costs(
+        mode_name or "single_signal",
+        kwargs.get("sizing", "signal_notional"),
+        kwargs.get("backend", "auto"),
+        kwargs.get("walkforward_target_mode", ""),
+    ):
         fee_rate = kwargs.get("fee_rate")
         if fee_rate is not None:
             if "fee" in kwargs:
-                _require_pct_equity_fee_agreement(kwargs["fee"], fee_rate)
+                _require_legacy_fee_agreement(kwargs["fee"], fee_rate)
             kwargs["fee"] = float(fee_rate) * 2.0
         if not legacy_slippage_supplied and (slippage_bps is not None or execution_supplied):
             kwargs["slippage"] = execution.slippage_rate
