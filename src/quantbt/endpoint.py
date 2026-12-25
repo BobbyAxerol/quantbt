@@ -4547,6 +4547,7 @@ class QuantBTEndpoint:
                 and original_index.freq is not None
                 and isinstance(datetime_index, pd.DatetimeIndex)
                 and datetime_index.freq is None
+                and original_index.tz == datetime_index.tz
                 and original_index.equals(datetime_index)
             ):
                 datetime_index = original_index

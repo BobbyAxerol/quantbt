@@ -9,6 +9,7 @@ Verifies:
 from __future__ import annotations
 
 import pandas as pd
+import pytest
 
 from quantbt import QuantBTEndpoint
 from tests.test_phase49a_walkforward_schedules import _bars, _constant_strategy
@@ -66,4 +67,62 @@ def test_wfo_gapped_clock_negative_control_keeps_freq_none():
     gapped = data.drop(data.index[len(data) // 2])
     assert gapped.index.freq is None
     result = _run_wfo(gapped)
+    assert result.equity.index.freq is None
+
+
+def test_wfo_same_length_shifted_clock_does_not_inherit_freq(monkeypatch):
+    from quantbt.walkforward import WalkForwardEngine
+
+    data = _bars()
+    assert data.index.freq is not None
+    orig_run = WalkForwardEngine.run
+
+    def _shifted_run(self, *args, **kwargs):
+        wf_res = orig_run(self, *args, **kwargs)
+        stitched = wf_res.oos_output
+        values = stitched.index.to_numpy().copy()
+        mid = len(values) // 2
+        values[mid] = values[mid] + pd.Timedelta(hours=1).to_timedelta64()
+        shifted = pd.DatetimeIndex(values, tz=stitched.index.tz)
+        assert len(shifted) == len(data.index)
+        assert shifted.freq is None
+        assert not data.index.equals(shifted)
+        wf_res.oos_output = stitched.set_axis(shifted)
+        return wf_res
+
+    monkeypatch.setattr(WalkForwardEngine, "run", _shifted_run)
+    with pytest.raises(ValueError, match="Exact mismatch"):
+        _run_wfo(data)
+
+
+def test_wfo_different_timezone_same_instants_does_not_overwrite_tz_or_freq(monkeypatch):
+    import quantbt.walkforward as wf_mod
+    from quantbt.walkforward import WalkForwardEngine
+
+    data = _bars()
+    assert data.index.freq is not None
+    other_tz = "America/New_York" if str(data.index.tz) == "UTC" else "UTC"
+    orig_run = WalkForwardEngine.run
+    orig_align = wf_mod._align_data_to_datetime_index
+    seen = []
+
+    def _tz_run(self, *args, **kwargs):
+        wf_res = orig_run(self, *args, **kwargs)
+        stitched = wf_res.oos_output
+        reindexed = pd.DatetimeIndex(stitched.index.tz_convert(other_tz).to_numpy(), tz=other_tz)
+        assert reindexed.freq is None
+        assert stitched.index.tz != reindexed.tz
+        wf_res.oos_output = stitched.set_axis(reindexed)
+        return wf_res
+
+    def _spy_align(d, dt_idx, *args, **kwargs):
+        seen.append(dt_idx)
+        return orig_align(d, dt_idx, *args, **kwargs)
+
+    monkeypatch.setattr(WalkForwardEngine, "run", _tz_run)
+    monkeypatch.setattr(wf_mod, "_align_data_to_datetime_index", _spy_align)
+    result = _run_wfo(data)
+    assert len(seen) >= 1
+    assert str(seen[-1].tz) == other_tz
+    assert seen[-1].freq is None
     assert result.equity.index.freq is None
