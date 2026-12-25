@@ -4538,7 +4538,18 @@ class QuantBTEndpoint:
         if wf_config.calendar_contract != "legacy_v1":
             indexed = next(iter(stitched.values())) if isinstance(stitched, dict) else stitched
             positional_clock = indexed.index if datetime_index is not None else None
+            original_index = datetime_index if datetime_index is not None else (
+                data.index if isinstance(data, (pd.DataFrame, pd.Series)) else None
+            )
             datetime_index = indexed.index
+            if (
+                isinstance(original_index, pd.DatetimeIndex)
+                and original_index.freq is not None
+                and isinstance(datetime_index, pd.DatetimeIndex)
+                and datetime_index.freq is None
+                and original_index.equals(datetime_index)
+            ):
+                datetime_index = original_index
             data = _align_data_to_datetime_index(
                 data, datetime_index, calendar_contract=wf_config.calendar_contract,
                 positional_clock=positional_clock,
