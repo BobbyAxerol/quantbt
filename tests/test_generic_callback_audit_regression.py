@@ -72,7 +72,13 @@ def assert_terminal_accounting_projection(result, contract_sizes, late_fill_coun
     )
     audit = build_native_accounting_audit(result, contract_sizes=contract_sizes)
     equity_fields = ["equity_expected", "equity_residual"]
-    pd.testing.assert_frame_equal(audit.ledger.drop(columns=equity_fields),
+    expected_deficit = pd.Series(
+        np.maximum(0.0, -ledger["liquidation_cost"].to_numpy()),
+        index=ledger.index,
+        name="bankruptcy_deficit",
+    )
+    pd.testing.assert_series_equal(audit.ledger["bankruptcy_deficit"], expected_deficit, check_exact=True)
+    pd.testing.assert_frame_equal(audit.ledger.drop(columns=["bankruptcy_deficit", *equity_fields]),
                                   ledger.drop(columns=equity_fields), check_exact=True)
     pd.testing.assert_frame_equal(audit.ledger.loc[~post, equity_fields],
                                   ledger.loc[~post, equity_fields], check_exact=True)
