@@ -83,7 +83,11 @@ profiles requiring that risk need qualified joint scenarios/floors.
 
 Each unit includes positions, native net currency exposures, NAV, eligible
 collateral, gross exposure, IM/MM and both shortfalls. Initial-only shortfall is
-distinct from maintenance shortfall. Currency ladders retain horizon, available,
+distinct from maintenance shortfall. At exact equality (`eligible == MM`),
+maintenance policies differ intentionally by profile: native `gross` and
+`cross_gross` hold at equality (breach requires `shortfall > tolerance(eligible, MM)`),
+OKX breaches on `maintenance > 0 and eligible <= MM` (even when `flags.margin_breach`
+is false), and Binance breaches on `maintenance > 0 and eligible <= 1.05 * MM`. Currency ladders retain horizon, available,
 reserved, locked, due, liquidity and shortfall counts. Outstanding debt, claims
 and repayment obligations are retained at dataset end. Missing/stale/future
 valuation/profile input is unavailable, never zero risk.

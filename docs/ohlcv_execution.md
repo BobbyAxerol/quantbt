@@ -44,6 +44,8 @@ and a funding rate of 0.006 owes 6. With 5.1 starting equity, zero fees,
 * Rust FillReplay V2 closes the exposure at its marks and keeps signed
   equity of −0.9. Check `liquidated`, `liquidation_bar`, the position path
   and `diagnostics.liquidation_state` (5 liquidated, 6 bankrupt).
+  At the maintenance boundary, FillReplay V2 breaches on `equity <= MM + 1e-12`,
+  while V4 requires strict `>` at admission and breaches maintenance on `<=`.
   An explicit zero maintenance ratio disables this check. In that case
   `metadata["ending_deficit"]` can be positive while exposure remains open.
 * Legacy zero-equity allocation after funding reports NAV 0. Read
