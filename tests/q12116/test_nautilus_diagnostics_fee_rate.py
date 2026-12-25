@@ -53,3 +53,16 @@ def test_explicit_metadata_fee_rate_takes_precedence():
         res, data=data, signal=sig, native_fee_one_way=0.0004, native_slippage=0.0, native_use_funding=False,
     )
     assert out["checks"]["fee_convention_matches_native"] is True
+
+
+def test_explicit_zero_fee_rate_stays_zero_without_fallback():
+    res, data, sig = _make_result(fee_rate=0.0, requested_one_way=0.0009)
+    zero_ok = build_nautilus_pct_equity_diagnostic(
+        res, data=data, signal=sig, native_fee_one_way=0.0, native_slippage=0.0, native_use_funding=False,
+    )
+    assert zero_ok["checks"]["fee_convention_matches_native"] is True
+
+    fallback_would_match = build_nautilus_pct_equity_diagnostic(
+        res, data=data, signal=sig, native_fee_one_way=0.0009, native_slippage=0.0, native_use_funding=False,
+    )
+    assert fallback_would_match["checks"]["fee_convention_matches_native"] is False
