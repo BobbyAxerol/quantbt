@@ -95,7 +95,8 @@ Use the report kind to interpret the IDs.
 
 For fee reservations on `post_only` orders, standard routes conservatively
 reserve `max(maker, taker)` fee (see [compatibility_notes.md](compatibility_notes.md#fees-constraints-and-reporting));
-only OKX working-credit and pooled depth GTC routes reserve maker-only.
+the verified OKX working-credit GTC route reserves maker-only (pooled-depth GTC
+is not yet separately tested in this suite).
 
 In recorded replay a late fee or a fill at an earlier price can leave an
 underfunded reservation. Inspect `account.discrepancies` for
