@@ -157,7 +157,8 @@ def test_ag_r012_arbitrage_stat_arb_win_and_loss(a_end, b_end, exit_fee, expecte
 # 4. native_event_dca_grid (cancel_pending_on_exit_v1, ChronologicalOHLCV1)
 #    Base market buy 1.0 @ 100; safety limit buy 1.0 @ 99; TP 103; SL 95; fee 0.001.
 # ---------------------------------------------------------------------------
-def test_ag_r012_native_event_dca_grid_win():
+@pytest.mark.parametrize("native_backend", ("python", "rust"))
+def test_ag_r012_native_event_dca_grid_win(native_backend):
     # WIN: bar 1 base buy 1.0 @ 100 (fee 0.100).
     #      bar 2 OHLC (100, 104, 100, 103) -> TP fills 1.0 @ 103 (fee 0.103), safety canceled.
     #      Gross PnL = +3.0, fees = 0.203, terminal equity = 10,002.797.
@@ -186,7 +187,7 @@ def test_ag_r012_native_event_dca_grid_win():
     ep = QuantBTEndpoint.native_event_dca_grid(
         spec=spec,
         execution_contract=clock,
-        native_backend="python",
+        native_backend=native_backend,
         account=AccountConfig(initial_capital=10_000.0, leverage=2.0),
         fee_rate=0.001,
         slippage_bps=0.0,
@@ -198,7 +199,8 @@ def test_ag_r012_native_event_dca_grid_win():
     assert float(res.equity.iloc[-1]) == pytest.approx(10_002.797, abs=1e-6)
 
 
-def test_ag_r012_native_event_dca_grid_loss():
+@pytest.mark.parametrize("native_backend", ("python", "rust"))
+def test_ag_r012_native_event_dca_grid_loss(native_backend):
     # LOSS: bar 1 base buy 1.0 @ 100 (fee 0.100).
     #       bar 2 OHLC (100, 100, 98.5, 99) -> safety fills 1.0 @ 99 (fee 0.099).
     #       bar 3 OHLC (99, 99, 94, 95) -> SL fills 2.0 @ 95 (fee 0.190).
@@ -228,7 +230,7 @@ def test_ag_r012_native_event_dca_grid_loss():
     ep = QuantBTEndpoint.native_event_dca_grid(
         spec=spec,
         execution_contract=clock,
-        native_backend="python",
+        native_backend=native_backend,
         account=AccountConfig(initial_capital=10_000.0, leverage=2.0),
         fee_rate=0.001,
         slippage_bps=0.0,
@@ -244,13 +246,16 @@ def test_ag_r012_native_event_dca_grid_loss():
 # 5. native_event_bracket_orders (ChronologicalOHLCV1, MARKET buy 1.0 @ 100)
 #    TP=110, SL=95, fee_rate=0.001.
 # ---------------------------------------------------------------------------
+@pytest.mark.parametrize("native_backend", ("python", "rust"))
 @pytest.mark.parametrize("bar2,exit_price,expected_fees,expected_equity", [
     # WIN: entry 100 (fee 0.100), TP 110 (fee 0.110), gross +10.0, net +9.790 -> 10,009.790.
     ((100.0, 112.0, 100.0, 110.0), 110.0, 0.210, 10_009.790),
     # LOSS: entry 100 (fee 0.100), SL 95 (fee 0.095), gross -5.0, net -5.195 -> 9,994.805.
     ((100.0, 100.0, 94.0, 95.0), 95.0, 0.195, 9_994.805),
 ])
-def test_ag_r012_native_event_bracket_orders_win_and_loss(bar2, exit_price, expected_fees, expected_equity):
+def test_ag_r012_native_event_bracket_orders_win_and_loss(
+    native_backend, bar2, exit_price, expected_fees, expected_equity
+):
     rows = [
         (100.0, 100.0, 100.0, 100.0),
         (100.0, 100.0, 100.0, 100.0),
@@ -275,7 +280,7 @@ def test_ag_r012_native_event_bracket_orders_win_and_loss(bar2, exit_price, expe
     ep = QuantBTEndpoint.native_event_bracket_orders(
         spec=spec,
         execution_contract=clock,
-        native_backend="python",
+        native_backend=native_backend,
         account=AccountConfig(initial_capital=10_000.0, leverage=2.0),
         fee_rate=0.001,
         slippage_bps=0.0,
