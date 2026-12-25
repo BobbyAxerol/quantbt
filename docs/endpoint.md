@@ -660,10 +660,8 @@ bt = QuantBTEndpoint.signal_notional(
     leverage=5,                    # buying power = equity * leverage
     maintenance_ratio=0.005,
     alloc_per_trade=10_000,        # notional for notional modes
-    fee_rate=0.0002,               # V2 one-way fee
-    fee=0.0004,                    # legacy round-trip fee
-    slippage_bps=1.0,              # V2 bps
-    slippage=0.0001,               # legacy fraction
+    fee_rate=0.0002,               # canonical one-way fee (preferred over legacy fee=0.0004)
+    slippage_bps=1.0,              # canonical bps (do not combine with legacy slippage=)
     use_funding=False,
     funding_rate=0.0001,
     contract_size=1.0,             # PnL/notional multiplier, not lot size
@@ -686,7 +684,12 @@ Important conventions:
 - `fee_rate` is canonical one-way everywhere. If both are present,
   explicit `fee_rate` is the source of truth for native endpoints;
 - legacy `slippage` is a decimal fraction, e.g. `0.0001` for 1 bp;
-- V2 `slippage_bps` is basis points, e.g. `1.0` for 1 bp.
+- V2 `slippage_bps` is basis points, e.g. `1.0` for 1 bp;
+- native endpoints that do not convert legacy `slippage` (`signal_notional`,
+  `orders`, `basket`, `arbitrage`, `options`, and native `walk_forward`)
+  emit a `UserWarning` when a nonzero legacy `slippage` is supplied and do
+  not apply it — pass `slippage_bps` or `ExecutionConfig(slippage_bps=...)`
+  instead. Passing both `slippage` and `slippage_bps` raises `ValueError`.
 - exchange quantity constraints are shared across native legacy, native
   vectorized, native event/order, native portfolio, and Nautilus validation
   routes. Use `qty_step` or `lot_size` for the venue step, `slot_size` as a

@@ -246,3 +246,57 @@ def test_walk_forward_legacy_targets_honor_canonical_costs(target_mode, backend)
             fee_rate=0.001,
             **BASE,
         )
+
+
+@pytest.mark.parametrize("backend", ("auto", "legacy", "legacy_portfolio", "native_portfolio"))
+@pytest.mark.parametrize(
+    "costs,expected_eq",
+    [
+        ({}, [10_000.0, 9_999.0, 10_999.0, 10_997.8]),
+        (dict(fee_rate=0.001), [10_000.0, 9_995.0, 10_995.0, 10_989.0]),
+        (dict(fee_rate=0.001, slippage_bps=10.0), [10_000.0, 9_989.995, 10_989.995, 10_978.001]),
+        (dict(fee_rate=0.001, slippage=0.001), [10_000.0, 9_989.995, 10_989.995, 10_978.001]),
+    ],
+)
+def test_portfolio_backends_keep_a130f4a_cost_semantics(backend, costs, expected_eq):
+    df = _market(120.0)
+    pos = pd.DataFrame({"A": _sig(df)}, index=df.index)
+    ep = QuantBTEndpoint.portfolio(alloc_per_trade=5_000.0, backend=backend, **BASE, **costs)
+    res = ep.backtest(data={"A": df}, positions=pos, symbols=["A"])
+    assert res.equity.tolist() == pytest.approx(expected_eq, abs=1e-6)
+
+
+@pytest.mark.parametrize("backend", ("auto", "native_vectorized", "native_event"))
+def test_native_signal_notional_warns_on_ignored_nonzero_legacy_slippage(backend):
+    import warnings
+
+    df = _market(120.0)
+    sig = _sig(df)
+    # Nonzero legacy slippage warns UserWarning and leaves execution numbers unchanged.
+    with pytest.warns(UserWarning, match=r"ignore legacy `slippage`.*slippage_bps"):
+        res = QuantBTEndpoint.signal_notional(
+            alloc_per_trade=5_000.0, backend=backend, fee_rate=0.001, slippage=0.001, **BASE
+        ).backtest(data=df, signal=sig)
+    assert res.equity.tolist() == pytest.approx([10_000.0, 9_995.0, 10_995.0, 10_989.0], abs=1e-6)
+    # Omitted slippage and explicit slippage=0.0 emit NO ignored-slippage UserWarning.
+    for kw in ({}, dict(slippage=0.0)):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            QuantBTEndpoint.signal_notional(
+                alloc_per_trade=5_000.0, backend=backend, fee_rate=0.001, **BASE, **kw
+            )
+        assert not [w for w in caught if issubclass(w.category, UserWarning) and "ignore legacy" in str(w.message)]
+
+
+def test_converted_and_legacy_routes_do_not_emit_ignored_slippage_warning():
+    import warnings
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        QuantBTEndpoint.portfolio(alloc_per_trade=5_000.0, fee_rate=0.001, slippage=0.001, **BASE)
+        QuantBTEndpoint.dca_ladder(alloc_per_trade=5_000.0, fee_rate=0.001, slippage=0.001, **BASE)
+        QuantBTEndpoint.signal_notional(
+            alloc_per_trade=5_000.0, backend="legacy", fee_rate=0.001, slippage=0.001, **BASE
+        )
+    assert not [w for w in caught if issubclass(w.category, UserWarning) and "ignore legacy" in str(w.message)]
+    assert any(issubclass(w.category, DeprecationWarning) and "converted to slippage_bps" in str(w.message) for w in caught)

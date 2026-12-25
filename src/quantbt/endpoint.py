@@ -435,30 +435,47 @@ class EndpointConfig:
         return self.v2_fee_rate
 
 
+_LEGACY_SINGLE_MODES = frozenset({
+    "single_signal",
+    "pct_equity",
+    "%_equity",
+    "signal_notional",
+    "dca_ladder",
+})
+_LEGACY_AUTO_MODES = frozenset({"pct_equity", "%_equity", "dca_ladder"})
+_LEGACY_AUTO_SIZINGS = frozenset({"pct_equity", "%_equity", "dca_ladder", "dca"})
+_WF_SCALAR_TARGETS = frozenset({
+    "",
+    "single_signal",
+    "pct_equity",
+    "%_equity",
+    "signal_notional",
+    "dca_ladder",
+    "dca",
+    "notional",
+    "unit",
+})
+
+
 def _uses_legacy_backtest_costs(
     mode: str, sizing: str, backend: str, walkforward_target_mode: str = ""
 ) -> bool:
     backend_norm = str(backend).lower().strip()
-    if backend_norm == "legacy":
-        return True
-    if backend_norm != "auto":
+    if backend_norm not in {"auto", "legacy"}:
         return False
     mode_norm = str(mode).lower().strip()
     sizing_norm = str(sizing).lower().strip()
-    wf_target = str(walkforward_target_mode or "").lower().strip()
-    if mode_norm in {"pct_equity", "%_equity", "dca_ladder"} or sizing_norm in {
-        "pct_equity",
-        "%_equity",
-        "dca_ladder",
-        "dca",
-    }:
-        return True
-    return mode_norm == "walk_forward" and wf_target in {
-        "pct_equity",
-        "%_equity",
-        "dca_ladder",
-        "dca",
-    }
+    if mode_norm in _LEGACY_SINGLE_MODES:
+        if backend_norm == "legacy":
+            return True
+        return mode_norm in _LEGACY_AUTO_MODES or sizing_norm in _LEGACY_AUTO_SIZINGS
+    if mode_norm == "walk_forward":
+        wf_target = str(walkforward_target_mode or "").lower().strip()
+        if wf_target in _WF_SCALAR_TARGETS:
+            if backend_norm == "legacy":
+                return True
+            return wf_target in _LEGACY_AUTO_SIZINGS or sizing_norm in _LEGACY_AUTO_SIZINGS
+    return False
 
 
 def _uses_pct_equity_costs(mode: str, sizing: str, backend: str) -> bool:
@@ -5611,6 +5628,7 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
     if slippage_bps is not None and legacy_slippage_supplied:
         raise ValueError("pass either slippage_bps or legacy slippage, not both")
     execution_supplied = execution is not None
+    converted_legacy_slippage = False
     if execution is None:
         if slippage_bps is not None:
             execution = ExecutionConfig(slippage_bps=float(slippage_bps))
@@ -5627,15 +5645,17 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
                 stacklevel=3,
             )
             execution = ExecutionConfig(slippage_bps=float(legacy_slippage_value) * 10_000.0)
+            converted_legacy_slippage = True
         else:
             execution = ExecutionConfig(slippage_bps=0.0)
 
-    if _uses_legacy_backtest_costs(
+    uses_legacy_costs = _uses_legacy_backtest_costs(
         mode_name or "single_signal",
         kwargs.get("sizing", "signal_notional"),
         kwargs.get("backend", "auto"),
         kwargs.get("walkforward_target_mode", ""),
-    ):
+    )
+    if uses_legacy_costs:
         fee_rate = kwargs.get("fee_rate")
         if fee_rate is not None:
             if "fee" in kwargs:
@@ -5643,6 +5663,19 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
             kwargs["fee"] = float(fee_rate) * 2.0
         if not legacy_slippage_supplied and (slippage_bps is not None or execution_supplied):
             kwargs["slippage"] = execution.slippage_rate
+    elif legacy_slippage_supplied and not converted_legacy_slippage and legacy_slippage_value is not None:
+        try:
+            _legacy_slip_nonzero = float(legacy_slippage_value) != 0.0
+        except (TypeError, ValueError):
+            _legacy_slip_nonzero = True
+        if _legacy_slip_nonzero:
+            warnings.warn(
+                "QuantBT native endpoints ignore legacy `slippage`; pass `slippage_bps` "
+                "(or `execution=ExecutionConfig(slippage_bps=...)`) instead. "
+                "The supplied `slippage` value is not applied to execution.",
+                UserWarning,
+                stacklevel=3,
+            )
 
     dca_kwargs = kwargs.pop("dca_kwargs", {})
     for key in (
