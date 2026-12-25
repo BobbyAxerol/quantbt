@@ -284,29 +284,188 @@ mod tests {
     }
 
     #[test]
-    fn state_after_retains_before_averaged_entry_rounding() {
-        // Simulates reversing +3 lots (avg 302/3 or 301/3) into -4 lots @ 100.0:
-        // `after` has a traded price (rounding == 0.0), while `before` lost ~1e-7 USD.
-        let quantum = 1e-8;
-        let before_rounding = 1e-6;
-        // 302/3 case: gap = +1 minor unit MUST be Unresolved, NOT Short.
-        assert_eq!(
-            margin_state(quantum, 800e6, 800e6 - quantum, quantum, before_rounding),
-            MarginV1::Unresolved
-        );
-        // 301/3 case: gap = -1 minor unit MUST be Unresolved, NOT Funded.
-        assert_eq!(
-            margin_state(-quantum, 800e6, 800e6 + quantum, quantum, before_rounding),
-            MarginV1::Unresolved
-        );
-        // Controls outside the rounding band still decide strictly.
-        assert_eq!(
-            margin_state(1e-4, 800e6, 800e6 - 1e-4, quantum, before_rounding),
-            MarginV1::Short
-        );
-        assert_eq!(
-            margin_state(-1e-4, 800e6, 800e6 + 1e-4, quantum, before_rounding),
-            MarginV1::Funded
-        );
+    fn state_after_and_transitions_retain_before_averaged_entry_rounding() {
+        use super::super::policy::{UNRESOLVED_MARGIN, check_transition};
+        use super::super::pool_admission::check_pool_transition;
+        use quantbt_domain::{
+            ids::{AccountId, CurrencyId, InstrumentId},
+            quantity_contract::{DecimalQuantumV1, PriceDomain, RoundingMode},
+        };
+        use std::{collections::BTreeMap, sync::Arc};
+
+        const PER_UNIT: i64 = 100_000_000;
+        let a = AccountId(0);
+        let b = AccountId(1);
+        let usd = CurrencyId(0);
+        let q = DecimalQuantumV1::new("0.00000001".parse().unwrap()).unwrap();
+        let plan = Arc::new(FinancialPlanV1 {
+            accounts: vec![a, b],
+            currencies: vec![NativeCurrencySpecV1 {
+                quantum: q,
+                rounding: RoundingMode::HalfEven,
+                principal_limit: 0,
+            }],
+            instruments: vec![FinancialInstrumentV1 {
+                settlement: usd,
+                quantity_quantum: q,
+                multiplier: "1".parse().unwrap(),
+                product: FinancialProductV1::Linear,
+                price_domain: PriceDomain::Positive,
+            }],
+            maximum_operations: 64,
+        });
+        let price = |value: f64| {
+            Some(FinancialPriceV1 {
+                value,
+                economic_at: 100,
+                available_at: 100,
+                revision: 1,
+                maximum_age_ns: 1000,
+            })
+        };
+        let make_req = |method: RiskMethodV1| RiskRequestV1 {
+            version: 1,
+            frame: FinancialValuationFrameV1 {
+                as_of: 100,
+                reporting_currency: usd,
+                fx_to_reporting: vec![price(1.0)],
+                instrument_marks: vec![price(100.0)],
+                collateral_haircuts: vec![1.0],
+                locked_collateral_eligible: vec![false],
+                profile_revision: 1,
+            },
+            profiles: [a, b]
+                .into_iter()
+                .map(|account| RiskProfileV1 {
+                    account,
+                    profile_id: 10 + u64::from(account.0),
+                    revision: 1,
+                    effective_at: 100,
+                    available_at: 100,
+                    maximum_age_ns: 1000,
+                    method: method.clone(),
+                    collateral: vec![RiskCollateralScheduleV1 {
+                        currency: usd,
+                        mode: RiskTierModeV1::Marginal,
+                        tiers: vec![RiskCollateralTierV1 {
+                            upper_bound: None,
+                            factor: 1.0,
+                        }],
+                        locked_eligible: false,
+                    }],
+                    margin: RiskMarginParametersV1 {
+                        initial_rate: 0.2,
+                        maintenance_rate: 0.05,
+                        initial_floor: 0.0,
+                        maintenance_floor: 0.0,
+                        initial_addon: 0.0,
+                        maintenance_addon: 0.0,
+                    },
+                })
+                .collect(),
+            scenarios: vec![],
+            obligations: vec![],
+            horizons: vec![100],
+            commitments: vec![],
+            planner: None,
+            factor_bands: vec![],
+        };
+        let make_acct = |lots: i64, entry: f64, cash_a: i64| {
+            let mut balances = BTreeMap::new();
+            balances.insert(
+                (a, usd),
+                NativeBalanceV1 {
+                    available: cash_a,
+                    ..NativeBalanceV1::default()
+                },
+            );
+            balances.insert((b, usd), NativeBalanceV1::default());
+            let positions = BTreeMap::from([(
+                (a, InstrumentId(0)),
+                FinancialPositionV1 {
+                    lots,
+                    average_entry: entry,
+                    realized_native_count: 0,
+                },
+            )]);
+            FinancialAccountV1::new(
+                plan.clone(),
+                FinancialStateV1 {
+                    balances,
+                    positions,
+                    reservations: BTreeMap::new(),
+                    transfer_claims: BTreeMap::new(),
+                },
+                FinancialRetentionV1::Audit,
+            )
+            .unwrap()
+        };
+
+        // Long 3e7 @ 302/3 (excess cash -> Funded, yet carries exact_margin.rounding() > 1e-8)
+        // reversing to Short 4e7 @ 100.0 (mark 100.0 -> IM = 800M, rounding == 0.0).
+        let base_lots = 3 * 10_000_000_i64 * PER_UNIT;
+        let rev_lots = -4 * 10_000_000_i64 * PER_UNIT;
+        let need_cash = 800_000_000_i64 * PER_UNIT;
+
+        for method in [RiskMethodV1::Gross, RiskMethodV1::CrossGross(7)] {
+            let req = make_req(method.clone());
+            let money = MoneyUnitsV1::new(&plan, &req.frame).unwrap();
+            let before = assess_risk_v1(
+                &make_acct(base_lots, 302.0 / 3.0, 2_000_000_000 * PER_UNIT),
+                &req,
+                &[],
+            )
+            .unwrap()
+            .actual;
+            assert!(
+                before.units[0].exact_margin.as_ref().unwrap().rounding() > 1e-8,
+                "before snapshot must carry averaged-entry rounding"
+            );
+
+            for (gap, want_state, want_ok) in [
+                (-1_i64, MarginV1::Unresolved, false),
+                (0_i64, MarginV1::Unresolved, false),
+                (1_i64, MarginV1::Unresolved, false),
+                (10_000_i64, MarginV1::Short, false),
+                (-10_000_i64, MarginV1::Funded, true),
+            ] {
+                // gap = margin - collateral, so cash = need_cash - gap
+                let after = assess_risk_v1(&make_acct(rev_lots, 100.0, need_cash - gap), &req, &[])
+                    .unwrap()
+                    .actual;
+                if gap.abs() <= 1 {
+                    assert_eq!(
+                        after.units[0].exact_margin.as_ref().unwrap().rounding(),
+                        0.0
+                    );
+                } else if let Some(exact) = after.units[0].exact_margin.as_ref() {
+                    assert_eq!(exact.rounding(), 0.0);
+                }
+                let [after_im, _] = unit_gaps(&after.units[0]).unwrap();
+                assert_eq!(
+                    money.state_after(
+                        std::iter::once(&before.units[0]),
+                        std::iter::once(&after.units[0]),
+                        after_im,
+                    ),
+                    want_state,
+                    "{method:?} gap={gap}"
+                );
+                let res = match method {
+                    RiskMethodV1::Gross => check_transition(&before, &after, Some(a), &money),
+                    RiskMethodV1::CrossGross(id) => {
+                        check_pool_transition(&before, &after, id, &money)
+                    }
+                    _ => unreachable!(),
+                };
+                if want_ok {
+                    assert!(res.is_ok(), "{method:?} gap={gap}: {res:?}");
+                } else if want_state == MarginV1::Unresolved {
+                    assert_eq!(res, Err(FinancialErrorV1::InvalidInput(UNRESOLVED_MARGIN)));
+                } else {
+                    assert!(res.is_err(), "{method:?} gap={gap} must reject as Short");
+                }
+            }
+        }
     }
 }
