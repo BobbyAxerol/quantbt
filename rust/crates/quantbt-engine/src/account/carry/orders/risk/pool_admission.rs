@@ -1,7 +1,9 @@
 //! Compare pooled margin from native books while preserving each owner's liquidity.
 use super::invalid;
-use super::money_units::MoneyUnitsV1;
-use super::policy::{check_native_liquidity_transition, position_transition, tolerance};
+use super::money_units::{MarginGapV1, MarginV1, MoneyUnitsV1, gaps};
+use super::policy::{
+    UNRESOLVED_MARGIN, check_native_liquidity_transition, position_transition, tolerance,
+};
 use crate::account::{native_currency::FinancialResult, risk::*};
 use quantbt_domain::ids::AccountId;
 
@@ -37,15 +39,28 @@ pub(super) fn nonworsening_close(
     money: &MoneyUnitsV1,
 ) -> FinancialResult<bool> {
     let (old, new) = (find_pool(before, id)?, find_pool(after, id)?);
-    let not_above = |a: Option<f64>, b: Option<f64>| {
+    let exact = old.exact_margin.as_ref().zip(new.exact_margin.as_ref());
+    let drop = exact.map(|(old, new)| old.collateral_drop(new));
+    let growth = exact.map(|(old, new)| old.margin_growth(new));
+    let not_above = |a: Option<f64>, b: Option<f64>, exact: Option<f64>| {
         a.zip(b).is_some_and(|(a, b)| {
             let accounts = members(before, old).chain(members(after, new));
-            !money.above(accounts, a, b)
+            !money.above(accounts, a, b, exact)
         })
     };
-    Ok(not_above(old.eligible_collateral, new.eligible_collateral)
-        && not_above(new.initial_margin, old.initial_margin)
-        && not_above(new.maintenance_margin, old.maintenance_margin))
+    Ok(
+        not_above(old.eligible_collateral, new.eligible_collateral, drop)
+            && not_above(
+                new.initial_margin,
+                old.initial_margin,
+                growth.map(|row| row.0),
+            )
+            && not_above(
+                new.maintenance_margin,
+                old.maintenance_margin,
+                growth.map(|row| row.1),
+            ),
+    )
 }
 
 fn members<'a>(
@@ -58,25 +73,36 @@ fn members<'a>(
         .filter(|unit| pool.accounts.contains(&unit.account))
 }
 
-/// A missing margin or collateral value is never treated as funded.
+fn pool_gaps(pool: &RiskMarginPoolV1) -> Option<[MarginGapV1; 2]> {
+    gaps(
+        pool.exact_margin.as_ref(),
+        pool.eligible_collateral,
+        (pool.initial_margin, pool.maintenance_margin),
+    )
+}
+
+/// Whether a margin of the pool is in `state`. A missing value always is.
+pub(super) fn pool_is(
+    snapshot: &RiskSnapshotV1,
+    id: u64,
+    money: &MoneyUnitsV1,
+    state: MarginV1,
+) -> FinancialResult<bool> {
+    let pool = find_pool(snapshot, id)?;
+    Ok(pool_gaps(pool).is_none_or(|rows| {
+        rows.into_iter()
+            .any(|row| money.state(members(snapshot, pool), row) == state)
+    }))
+}
+
+/// A missing or unresolved margin is never treated as funded.
 pub(super) fn has_deficit(
     snapshot: &RiskSnapshotV1,
     id: u64,
     money: &MoneyUnitsV1,
 ) -> FinancialResult<bool> {
-    let pool = find_pool(snapshot, id)?;
-    let short = |shortfall: Option<f64>, margin: Option<f64>| {
-        shortfall.zip(margin).is_none_or(|(shortfall, margin)| {
-            money.short(
-                members(snapshot, pool),
-                shortfall,
-                margin,
-                pool.eligible_collateral,
-            )
-        })
-    };
-    Ok(short(pool.initial_shortfall, pool.initial_margin)
-        || short(pool.maintenance_shortfall, pool.maintenance_margin))
+    Ok(pool_is(snapshot, id, money, MarginV1::Short)?
+        || pool_is(snapshot, id, money, MarginV1::Unresolved)?)
 }
 
 pub(super) fn check_pool_transition(
@@ -90,31 +116,29 @@ pub(super) fn check_pool_transition(
     if old.accounts != new.accounts || before.units.len() != after.units.len() {
         return invalid("shared collateral pool membership changed");
     }
-    let (Some(old_mm), Some(new_mm), Some(old_im), Some(new_im), Some(old_req), Some(new_req)) = (
+    let (
+        Some(old_mm),
+        Some(new_mm),
+        Some(old_req),
+        Some(new_req),
+        Some([old_im, _]),
+        Some([new_im, _]),
+    ) = (
         old.maintenance_shortfall,
         new.maintenance_shortfall,
-        old.initial_shortfall,
-        new.initial_shortfall,
         old.initial_margin,
         new.initial_margin,
-    ) else {
+        pool_gaps(old),
+        pool_gaps(new),
+    )
+    else {
         return invalid("shared collateral pool valuation unavailable");
     };
     if new_mm > old_mm + tolerance(old_mm, new_mm) {
         return invalid("order risk worsens pooled maintenance deficit");
     }
-    let old_deficit = money.short(
-        members(before, old),
-        old_im,
-        old_req,
-        old.eligible_collateral,
-    );
-    let new_deficit = money.short(
-        members(after, new),
-        new_im,
-        new_req,
-        new.eligible_collateral,
-    );
+    let old_state = money.state(members(before, old), old_im);
+    let new_state = money.state(members(after, new), new_im);
     let mut closes = false;
     let mut reverses = false;
     let mut states_changed = false;
@@ -130,7 +154,7 @@ pub(super) fn check_pool_transition(
         }
         check_native_liquidity_transition(a, b)?;
         states_changed |= a != b;
-        if !new_deficit {
+        if new_state == MarginV1::Funded {
             continue;
         }
         let (_, member_closes, member_reverses) = position_transition(a, b);
@@ -140,8 +164,14 @@ pub(super) fn check_pool_transition(
     let requirement_improves = new_req < old_req - tolerance(old_req, new_req);
     let requirement_not_worse = new_req <= old_req + tolerance(old_req, new_req);
     let reducing = !reverses && (requirement_improves || (closes && requirement_not_worse));
-    if new_deficit && states_changed && (!old_deficit || !reducing) {
-        return invalid("pooled initial deficit requires a nonreversing risk reduction");
+    if states_changed {
+        match new_state {
+            MarginV1::Short if old_state == MarginV1::Funded || !reducing => {
+                return invalid("pooled initial deficit requires a nonreversing risk reduction");
+            }
+            MarginV1::Unresolved if !reducing => return invalid(UNRESOLVED_MARGIN),
+            _ => {}
+        }
     }
     Ok(())
 }

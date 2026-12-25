@@ -11,6 +11,7 @@ An independent review compared the execution routes with hand-computed fills, ca
 | `%_equity` sizing with `alloc_per_trade` above 1 on the Rust route | 50 meant 50 times equity | 50 means 50%, and 2 means 2%, not twice equity | [contract](../../contracts/pct_equity_transition_v1.md) |
 | packages with one start clock, not sorted by ID | tuple order | `package_id` order | [rule](migration.md#package-priority-at-one-start-clock) |
 | an order, package or package recovery within one unit of a margin limit | decided by float rounding | decided at one currency unit | [rule](migration.md#margin-decisions-at-one-currency-unit) |
+| an account above about 10^7 units of money at 8 decimals (10^9 at 6) and an order at the margin limit | one missing unit was accepted | exact; refused by name if an averaged price or a venue profile cannot show the unit | [rule](migration.md#margin-decisions-at-one-currency-unit) |
 | an addition while a reduce-only close is working | the close could be cancelled at its first fill | the addition funds the difference or is refused | [rule](migration.md#additions-after-an-accepted-close) |
 | a bracket or trailing exit after another order closed its lots | could sell a newer position | closes only its own remaining lots | [rule](migration.md#protection-after-an-outside-close) |
 | a stop that triggers in a market halt | could spend all actions and stay open | goes out at the first reopened book its actor sees and fills as far as that book allows | [rule](../q121-10/oco_bracket_profiles.md#when-the-market-is-halted) |
@@ -47,4 +48,4 @@ Do not read an open position as a protected one. Check the task's `actor_known_s
 
 ## Capability
 
-Pair core and native wheels that both advertise `financial_imported_spent_identities_v1`. Packets with an ended protection right use the names `QBTFR001` to `QBTFR003`; older wheels refuse them. Other packets keep their layout. An older wheel also refuses a packet that contains a new reason, such as `REFUSED_CHILD_REMAINDER` or `PROTECTED_LOTS_CLOSED`. Packets from older wheels restore, with the limit described under [protection after an outside close](migration.md#protection-after-an-outside-close).
+Pair core and native wheels that both advertise `financial_imported_spent_identities_v1`. Packets with an ended protection right use the names `QBTFR001` to `QBTFR003`; older wheels refuse them. Other packets keep their layout. An older wheel also refuses a packet that contains a new reason, such as `REFUSED_CHILD_REMAINDER`, `PROTECTED_LOTS_CLOSED` or the margin resolution reason. Packets from older wheels restore, with the limit described under [protection after an outside close](migration.md#protection-after-an-outside-close).

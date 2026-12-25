@@ -2,15 +2,64 @@
 //!
 //! A shortage is real when it is at least one native unit of a currency the
 //! account holds. Anything smaller is rounding, and rounding grows with the
-//! amounts the values were computed from, not with their difference.
-use super::{invalid, policy::tolerance, pool_admission::has_deficit as has_pool_deficit};
+//! amounts the values were computed from, not with their difference. A large
+//! account brings an exact margin instead, and then only an averaged entry
+//! price can still hide a unit.
+use super::{invalid, policy::tolerance, pool_admission::pool_is};
 use crate::account::{native_currency::*, risk::*};
 
-/// The largest difference of two account values that is not money.
-fn value_noise(a: f64, b: f64, quantum: f64, gross: f64) -> f64 {
-    tolerance(a, b)
-        .min(quantum * 0.5)
-        .max(2.0 * f64::EPSILON * (gross + a.abs().max(b.abs())))
+/// What the numbers of an account say about its margin.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) enum MarginV1 {
+    Funded,
+    Short,
+    /// The gap is smaller than what the inputs have already lost.
+    Unresolved,
+}
+
+fn margin_state(gap: f64, margin: f64, collateral: f64, quantum: f64, rounding: f64) -> MarginV1 {
+    let money = tolerance(margin, collateral).min(quantum * 0.5);
+    if gap > money.max(rounding) {
+        MarginV1::Short
+    } else if rounding > money && gap >= -rounding {
+        MarginV1::Unresolved
+    } else {
+        MarginV1::Funded
+    }
+}
+
+/// A margin, the collateral behind it and their difference.
+#[derive(Clone, Copy)]
+pub(super) struct MarginGapV1 {
+    margin: f64,
+    collateral: f64,
+    gap: f64,
+}
+
+/// Initial and maintenance gaps. None when a value is missing.
+pub(super) fn gaps(
+    exact: Option<&RiskExactMarginV1>,
+    collateral: Option<f64>,
+    margins: (Option<f64>, Option<f64>),
+) -> Option<[MarginGapV1; 2]> {
+    let (collateral, initial, maintenance) = (collateral?, margins.0?, margins.1?);
+    let row = |margin: f64, exact: Option<f64>| MarginGapV1 {
+        margin,
+        collateral,
+        gap: exact.unwrap_or(margin - collateral),
+    };
+    Some([
+        row(initial, exact.map(RiskExactMarginV1::initial_gap)),
+        row(maintenance, exact.map(RiskExactMarginV1::maintenance_gap)),
+    ])
+}
+
+pub(super) fn unit_gaps(unit: &RiskUnitReportV1) -> Option<[MarginGapV1; 2]> {
+    gaps(
+        unit.exact_margin.as_ref(),
+        unit.eligible_collateral,
+        (unit.initial_margin, unit.maintenance_margin),
+    )
 }
 
 /// One native unit of every priced currency, in the reporting currency.
@@ -46,11 +95,19 @@ impl MoneyUnitsV1 {
         Ok(Self(values))
     }
 
-    /// The least unit the accounts hold and the amounts behind their values.
+    /// The least unit the accounts hold, what their exact margins have lost
+    /// (None unless all have one) and the amounts behind their doubles.
     /// A currency without a balance cannot decide: it moved no money.
-    fn scale<'a>(&self, accounts: impl Iterator<Item = &'a RiskUnitReportV1>) -> (f64, f64) {
+    fn scale<'a>(
+        &self,
+        accounts: impl Iterator<Item = &'a RiskUnitReportV1>,
+    ) -> (f64, Option<f64>, f64) {
         let (mut quantum, mut gross) = (f64::INFINITY, 0.0);
+        let mut lost = Some(0.0);
         for unit in accounts {
+            lost = lost
+                .zip(unit.exact_margin.as_ref())
+                .map(|(sum, row)| sum + row.rounding());
             gross += unit.gross_exposure.unwrap_or(0.0).abs();
             let horizon = unit.liquidity.first().map(|row| row.horizon);
             for row in &unit.liquidity {
@@ -70,34 +127,37 @@ impl MoneyUnitsV1 {
         if quantum.is_infinite() {
             quantum = self.0.iter().flatten().copied().fold(quantum, f64::min);
         }
-        (quantum, gross)
+        (quantum, lost, gross)
     }
 
-    /// Whether `shortfall` is a real lack of collateral for `margin`.
-    pub(super) fn short<'a>(
+    pub(super) fn state<'a>(
         &self,
         accounts: impl Iterator<Item = &'a RiskUnitReportV1>,
-        shortfall: f64,
-        margin: f64,
-        collateral: Option<f64>,
-    ) -> bool {
-        if shortfall <= 0.0 {
-            return false;
-        }
-        let (quantum, gross) = self.scale(accounts);
-        shortfall > value_noise(margin, collateral.unwrap_or(0.0), quantum, gross)
+        row: MarginGapV1,
+    ) -> MarginV1 {
+        let (quantum, lost, gross) = self.scale(accounts);
+        let largest = row.margin.abs().max(row.collateral.abs());
+        let rounding = lost.unwrap_or(2.0 * f64::EPSILON * (gross + largest));
+        margin_state(row.gap, row.margin, row.collateral, quantum, rounding)
     }
 
-    /// Whether `a` exceeds `b` by more than rounding.
+    /// Whether `a` exceeds `b` by more than rounding. `exact` is their
+    /// difference when both come from exact margins.
     pub(super) fn above<'a>(
         &self,
         accounts: impl Iterator<Item = &'a RiskUnitReportV1>,
         a: f64,
         b: f64,
+        exact: Option<f64>,
     ) -> bool {
-        a > b && {
-            let (quantum, gross) = self.scale(accounts);
-            a > b + value_noise(a, b, quantum, gross)
+        let (quantum, lost, gross) = self.scale(accounts);
+        let money = tolerance(a, b).min(quantum * 0.5);
+        match exact.zip(lost) {
+            Some((growth, lost)) => growth > money.max(lost),
+            None => {
+                let largest = a.abs().max(b.abs());
+                a > b + money.max(2.0 * f64::EPSILON * (gross + largest))
+            }
         }
     }
 
@@ -108,27 +168,20 @@ impl MoneyUnitsV1 {
         before: &RiskUnitReportV1,
         after: &RiskUnitReportV1,
     ) -> Option<bool> {
-        let mut worse = false;
-        for (old, new, margin) in [
-            (
-                before.initial_shortfall?,
-                after.initial_shortfall?,
-                after.initial_margin?,
-            ),
-            (
-                before.maintenance_shortfall?,
-                after.maintenance_shortfall?,
-                after.maintenance_margin?,
-            ),
-        ] {
-            worse |= self.short(
-                std::iter::once(after),
-                new,
-                margin,
-                after.eligible_collateral,
-            ) && self.above([before, after].into_iter(), new, old);
-        }
-        Some(worse)
+        let (old, new) = (unit_gaps(before)?, unit_gaps(after)?);
+        Some(old.into_iter().zip(new).any(|(old, new)| {
+            let was = self.state(std::iter::once(before), old);
+            match self.state(std::iter::once(after), new) {
+                MarginV1::Funded => false,
+                MarginV1::Unresolved => was == MarginV1::Funded,
+                MarginV1::Short => {
+                    let (new, old) = (new.gap, old.gap.max(0.0));
+                    let units = [before, after];
+                    let exact = units.iter().all(|unit| unit.exact_margin.is_some());
+                    self.above(units.into_iter(), new, old, exact.then_some(new - old))
+                }
+            }
+        }))
     }
 
     /// Whether any account, or the pool it belongs to, really lacks margin.
@@ -137,7 +190,7 @@ impl MoneyUnitsV1 {
         snapshot: &RiskSnapshotV1,
     ) -> FinancialResult<bool> {
         for pool in &snapshot.pools {
-            if has_pool_deficit(snapshot, pool.pool_id, self)? {
+            if pool_is(snapshot, pool.pool_id, self, MarginV1::Short)? {
                 return Ok(true);
             }
         }
@@ -148,26 +201,19 @@ impl MoneyUnitsV1 {
                 let pooled = |pool: &RiskMarginPoolV1| pool.accounts.contains(&unit.account);
                 !snapshot.pools.iter().any(pooled)
             })
-            .any(|unit| self.has_deficit(unit)))
+            .any(|unit| self.unit_is(unit, MarginV1::Short)))
     }
 
-    /// A missing margin or collateral value is never treated as funded.
-    pub(super) fn has_deficit(&self, unit: &RiskUnitReportV1) -> bool {
-        [
-            (unit.initial_shortfall, unit.initial_margin),
-            (unit.maintenance_shortfall, unit.maintenance_margin),
-        ]
-        .into_iter()
-        .any(|(shortfall, margin)| {
-            shortfall.zip(margin).is_none_or(|(short, margin)| {
-                self.short(
-                    std::iter::once(unit),
-                    short,
-                    margin,
-                    unit.eligible_collateral,
-                )
-            })
+    fn unit_is(&self, unit: &RiskUnitReportV1, state: MarginV1) -> bool {
+        unit_gaps(unit).is_none_or(|rows| {
+            rows.into_iter()
+                .any(|row| self.state(std::iter::once(unit), row) == state)
         })
+    }
+
+    /// A missing or unresolved margin is never treated as funded.
+    pub(super) fn has_deficit(&self, unit: &RiskUnitReportV1) -> bool {
+        self.unit_is(unit, MarginV1::Short) || self.unit_is(unit, MarginV1::Unresolved)
     }
 }
 
@@ -176,7 +222,8 @@ mod tests {
     use super::*;
 
     fn short(margin: f64, collateral: f64, quantum: f64, gross: f64) -> bool {
-        (margin - collateral).max(0.0) > value_noise(margin, collateral, quantum, gross)
+        let rounding = 2.0 * f64::EPSILON * (gross + margin.max(collateral));
+        margin_state(margin - collateral, margin, collateral, quantum, rounding) == MarginV1::Short
     }
 
     #[test]

@@ -1199,6 +1199,7 @@ const LABELS: &[&str] = &[
     "order risk introduces native currency shortfall",
     "order risk liquidity horizons differ",
     "order risk liquidity identity mismatch",
+    "order risk margin gap is below the resolution of the account values",
     "order risk margin unavailable",
     "order risk packet crosses physical accounts",
     "order risk packet must be available at its preflight frontier",

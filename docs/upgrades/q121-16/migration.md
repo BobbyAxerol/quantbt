@@ -25,7 +25,16 @@ Margin is compared in the reporting currency. A shortage counts when it exceeds 
 
 Equality passes; one missing unit fails. A priced currency without a balance has no effect. Atomic packages, package borrows and package risk recovery use the same rule; previously rounding alone could refuse a funded package or unwind a funded position. The previous tolerance grew with the account (one part in 10^12), so it could accept a real shortage, and a separate exact check could cancel a close over the last bit of a float. Runs that sit within one unit of a margin limit can change in either direction. Repeat them.
 
-Float rounding is always forgiven: `2^-51` of the balances, gross exposure and margin behind the comparison, added together. A smaller shortage cannot be seen. For one unit of 0.01 that starts when the sum is near 2·10^13, for 0.000001 near 2·10^9, and for 0.00000001 near 2·10^7.
+Large accounts follow the same rule. When one unit could vanish in the doubles of an account, margin and collateral are computed again from the integer balances and the decimal prices, with about 32 digits. This covers the gross, tiered and scenario profiles, standalone and pooled. A number of up to 15 digits is read as the decimal you wrote; a longer one is used as stored.
+
+Two cases still lose the unit before margin is judged:
+
+- **An averaged entry price** such as 302/3 has no finite decimal. Its float is wrong by about `9e-16` of the position value.
+- **The Binance, OKX and linear venue profiles** compute on doubles. Their rounding is `2^-51` of the balances, gross exposure and margin, added together. For one unit of 0.01 that starts to matter near 2·10^13, for 0.000001 near 2·10^9, and for 0.00000001 near 2·10^7.
+
+If the margin gap is inside that rounding and the rounding exceeds half a unit, the order is refused with `order risk margin gap is below the resolution of the account values`. Orders that only reduce risk are still accepted. Add or remove a little cash, or use a larger currency unit. Previously such an order was accepted, even with one unit missing.
+
+Counts have their own ceiling: one booked PnL above 2^53 units, or a contract worth more than an int64 of units at the top price, ends the run with `Overflow`.
 
 ## Additions after an accepted close
 

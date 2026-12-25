@@ -24,6 +24,9 @@ All notable changes to `quantbt-engine` are documented here.
   Float noise no longer cancels a working close, and a shortage of one unit is
   no longer accepted. A currency without a balance does not affect the decision.
   Atomic packages, package borrows and package recovery follow the same rule.
+  Accounts of billions keep the rule: margin is computed again from integer
+  balances and decimal prices, and an order is refused by name when an averaged
+  price or a venue profile cannot show one unit.
   [Limits](docs/upgrades/q121-16/migration.md#margin-decisions-at-one-currency-unit)
 - Make a later addition fund the larger debit it causes for a reduce-only close
   that is already working. The addition is refused when the cash is missing.

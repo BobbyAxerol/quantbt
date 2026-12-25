@@ -1,5 +1,5 @@
 //! Shared collateral across separately held native position and cash books.
-use super::{types::*, validation::finite};
+use super::{exact_margin, types::*, validation::finite};
 use crate::account::finite_sum::FiniteSum;
 use crate::account::native_currency::FinancialResult;
 use quantbt_domain::ids::AccountId;
@@ -71,6 +71,16 @@ pub(super) fn margin_pools(
                     .map(|(needed, eligible)| finite((needed - eligible).max(0.0)))
                     .transpose()
             };
+            let joint = policy.method.is_pooled_scenario().then(|| {
+                let owns = |id| members.iter().any(|unit| unit.account == id);
+                let charges = exact_margin::charges(request, completed, owns);
+                (&policy.margin, charges)
+            });
+            let exact = exact_margin::pooled(&members, joint);
+            let shortfall = |margin, gap: Option<f64>| match gap {
+                Some(gap) => Ok(Some(gap.max(0.0))),
+                None => shortfall(margin),
+            };
             Ok(RiskMarginPoolV1 {
                 pool_id,
                 accounts: members.iter().map(|unit| unit.account).collect(),
@@ -79,8 +89,12 @@ pub(super) fn margin_pools(
                 gross_exposure: gross,
                 initial_margin: initial,
                 maintenance_margin: maintenance,
-                initial_shortfall: shortfall(initial)?,
-                maintenance_shortfall: shortfall(maintenance)?,
+                initial_shortfall: shortfall(initial, exact.as_ref().map(|row| row.initial_gap()))?,
+                maintenance_shortfall: shortfall(
+                    maintenance,
+                    exact.as_ref().map(|row| row.maintenance_gap()),
+                )?,
+                exact_margin: exact,
                 scenarios,
             })
         })

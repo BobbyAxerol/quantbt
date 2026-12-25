@@ -4,6 +4,9 @@ mod binance_account;
 pub use binance_account::declared_binance_inverse_hedge;
 mod cache;
 mod envelope;
+mod exact;
+mod exact_margin;
+pub use exact_margin::RiskExactMarginV1;
 mod liquidity;
 mod okx_account;
 mod okx_options;
@@ -23,6 +26,8 @@ pub use cache::RiskCacheV1;
 pub use types::*;
 pub use validation::validate_risk_request_v1;
 
+#[cfg(test)]
+mod exact_margin_tests;
 #[cfg(test)]
 mod test_boundaries;
 #[cfg(test)]
