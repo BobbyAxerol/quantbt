@@ -98327,27 +98327,34 @@ quy và ca đỏ của lượt đó đã có biên nhận.
 Cổng thoát: test mới và Rust xanh, hồi quy chịu ảnh hưởng không đỏ thêm,
 mọi ô đỏ cũ xanh hoặc có giải thích theo hợp đồng, hai consumer cùng ELF.
 
-Kết quả trên ứng viên `089dcfb` (tree `52ca7000`, chưa push):
+Kết quả trên ứng viên `041d9855b30ec2c21d53e746c35def8671ce9b3b` (tree `ba3cb43d4c7003e4e955bf4fd93564751a753bea`, chưa push), thay ứng viên `089dcfb`:
 
 | Phần | Kết quả |
 |---|---|
-| Wheel native | `80798fa2589d…`, ELF `c7f61cc79524…` |
-| Wheel core trực tiếp và từ sdist | cùng byte `c42275bed7d2…`, sdist `6fdc78297427…` |
-| Test mới và SDK trên hai consumer | 1.483 xanh, 0 đỏ ở mỗi consumer |
-| Rust toàn workspace | 1.968 xanh, 0 đỏ; fmt và clippy `-D warnings` đạt |
-| Chạy lại 446 lượt kiểm cũ | 13.834 ô, trùng màu từng ô với bản c03k |
-| So với kết quả gốc của các lượt đó | 2.568 ô đỏ thành xanh, 548 ô xanh thành đỏ, có sổ giải thích |
-| Thứ tự thời gian (owner và public) | 166 xanh, 0 đỏ |
-| Gói cũ và mới sau rollback | gói thường khôi phục hai chiều; wheel cũ từ chối gói QBTFR002 |
-| Phần CI còn lại, 972 tệp | 839 tệp không đỏ, 133 tệp đỏ; đối chiếu ở dưới |
-| 13 commit có mã Rust | từng commit biên dịch riêng được, kể cả test |
-| Hiệu năng quyền bảo vệ, 60 và 200 fill, 1 đến 32 mandate | chênh −3,0% đến +2,2% so với nền, trong mức nhiễu |
-| Dọn scratch | trả khoảng 5,5 GB, 8.690 tệp giữ lại đúng hash, còn 422 MB |
+| Wheel native | `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17`, ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`, hai consumer cùng ELF |
+| Wheel core trực tiếp và từ sdist | cùng byte `3dc25c0b093acbe89cada8a2e0fac4f59af6fffbc2087fa25cb1af523cce4e41`, sdist `0b0ffda18b1c9b6cfaad8576d808b12e1c006a3d0e3e884ee9ae65d4642b8519` |
+| Rust toàn workspace | 1.983 xanh, 0 đỏ, 12 bỏ qua; clippy đạt. Chạy trên `2308a3f`, cùng cây `rust/` `2568c3b6832a71aae167456eb52cd8a85bbb22a3` với ứng viên. Lượt đầu 13 đỏ vì bản xuất thiếu `src/` (`ws-2308a3f.log`, exit 101), chạy lại đủ tệp thì xanh (`ws-2308a3f-full.log`, exit 0) |
+| Margin trên hai consumer | 412 xanh, 0 đỏ ở mỗi consumer |
+| 23 tệp test thêm hoặc sửa từ `a130f4a` | 561 xanh, 0 đỏ ở mỗi consumer |
+| Sáu lượt kiểm margin cũ, 1.091 ô | 1.019 xanh, 72 đỏ đã biết, trùng từng ô với `a130f4a` trên hai consumer |
+| Hồi quy 380 tệp, consumer trực tiếp | 16.948 xanh, 271 đỏ đã biết. So JUnit với `a130f4a`: 0 xanh thành đỏ, 0 đổi lý do, 35 đỏ thành xanh |
+| Thứ tự thời gian (owner và public), consumer trực tiếp | 166 xanh, 0 đỏ |
+| Rollback với `089dcfb` | gói thường và gói QBTFR002 khôi phục hai chiều; `089dcfb` từ chối gói mang lý do margin mới |
+| Kiểm ngược năm bản sửa | cả năm đột biến bị test bắt (lượt B3 đầu chạy nhầm ca, lượt cả nhóm `algorithms_v1` bắt đúng ca) |
+| Tám cổng nguồn, registry, API, tài liệu của `ci.yml` | đạt |
 
-Trong 548 ô, 62 ô kém hơn bản cũ: ở 1e8 với đơn vị 1e-8, double không
-giữ được đúng một đơn vị nên lệnh thiếu một đơn vị vẫn được nhận.
+62 ô kém hơn ở 1e8 với đơn vị 1e-8 đã được sửa ở `a130f4a` và `240f27d`: lệnh thiếu
+một đơn vị tiền bị từ chối. Trong sáu lượt cũ còn 72 ô đỏ: các ô `Overflow` của CL11
+(sổ vượt miền số được hỗ trợ) và bốn ô CL246 lệch khoảng 1e-14.
 
-Đối chiếu 133 tệp đỏ với nền 7965ccd, so từng ID và lý do đỏ:
+Thay đổi hành vi về phí (`041d985`): `dca_ladder` và `signal_notional(backend="legacy")`
+trước đây bỏ qua `fee_rate` và `slippage_bps`, nay áp dụng; `fee` và `fee_rate` mâu thuẫn
+thì báo `ValueError`. Kết quả cũ của hai tuyến này chạy bằng tham số mới cần tính lại.
+Các tuyến native không quy đổi `slippage` cũ (`signal_notional`, `orders`, `basket`,
+`arbitrage`, `options`, `walk_forward` native) giữ nguyên số và phát `UserWarning`
+khi truyền `slippage` khác 0.
+
+Đối chiếu lịch sử 133 tệp đỏ của ứng viên `089dcfb` (lượt CI còn lại 972 tệp: 839 xanh, 133 đỏ) với nền `7965ccd`, so từng ID và lý do đỏ:
 
 | Lý do | Tệp | Trên nền |
 |---|---|---|
@@ -98360,16 +98367,11 @@ giữ được đúng một đơn vị nên lệnh thiếu một đơn vị vẫ
 | trình chạy nạp sẵn native | 2 | xanh khi chạy đúng môi trường |
 | test đọc tên hàm đã đổi | 1 | đỏ mới do dda5f71, đã sửa ở 81a9b6d |
 
-Thứ tự SHA: runtime và gói cài là `089dcfb`; `81a9b6d` chỉ sửa test;
-commit tài liệu sau đó không đổi mã. Wheel không chứa test hay tài liệu.
+Thứ tự SHA: runtime và gói cài là `041d985`; các commit tài liệu sau đó không đổi `src/`, `rust/`, `pyproject.toml`, `MANIFEST.in` hay `CHANGELOG.md`. Wheel không chứa test hay tài liệu.
 
 Cổng chưa đủ chứng nhận:
 
-- **CI từ xa sẽ đỏ** cho đến khi xử lý các nhóm đỏ có sẵn ở trên và 35 tệp
-  nhóm xa (cũng đỏ như nhau trên nền; ba tệp đã được sửa).
-- **Ghim nguồn đã duyệt.** `tests/metrics/test_boundaries.py` ghim ở
-  4e817a9 và các cổng nguồn khác cần được duyệt lại một lần trước phát hành.
-  Lượt này không tự ghim lại và không tắt cổng.
-- **CMA-ES** chưa chạy vì máy không có gói `cmaes`.
-- **Chưa kiểm:** điều chỉnh và hủy fill trong khi bảo vệ đang chạy, hợp đồng
-  nghịch đảo, đường giả định của nến làm lệnh đóng ngoài.
+- Bộ `ci-core` đầy đủ, 265 nhóm, chưa chạy đầy đủ đúng môi trường file khóa: thiếu `cmaes==0.12.0` (chờ Bobby đồng ý).
+- Các cổng ghim nguồn đã duyệt (`tests/metrics/test_boundaries.py` ghim ở `4e817a9` và các cổng nguồn khác) cần một người duyệt lại trước phát hành; không tự ghim lại và không tắt cổng.
+- `signal_notional` native và walk-forward native chỉ cảnh báo, chưa áp dụng `slippage` cũ; chờ quyết định.
+- Ma trận endpoint: 51 tuyến, đa số chỉ có JUnit, chưa có sổ tính tay độc lập.
