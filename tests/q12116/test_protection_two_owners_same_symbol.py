@@ -1,16 +1,14 @@
-"""AG-R003-T7: Two owners on the same symbol with independent protection rights.
+"""AG-R003-T7: Two owners on the same symbol and protection rights boundaries.
 
 Covers:
-  1. Hedge mode (`ConfigureHedgeOrderSidesV1`): Owner A (`long`) & Owner B (`short`)
-     on symbol 0. Outside close sells `5` lots on `"long"` side -> releases ONLY
-     Owner A (`PROTECTED_LOTS_CLOSED` for Client / 0 exits for Native), leaving
-     Owner B's `"short"` protection untouched to exit all `5` lots!
-  2. Net mode `SharedNettingV1.from_orders`: refuses any cross-owner close before
+  1. Two raw net mandates on 1 account (`outside=6` on net `10`): exact ledger
+     reconciliation (entries 5+5@100, outside -6@99, exit -4@99, fee 20, realized
+     -10 -> terminal cash 19,970, pos 0) and `QBTFR002` stream checkpoint/restore
+     across cuts (6, 10, 15).
+  2. Net mode `SharedNettingV1.from_orders`: refuses cross-owner close before
      native execution.
-  3. Two raw net mandates on 1 account: documents the `protection_rights.rs:9`
-     net upper bound (`outside=6` on net `10` reduces each mandate's remaining
-     right from `5 -> 4`), and verifies `QBTFR002` checkpoint/restore preserves
-     both `(policy_id, released)` entries cleanly.
+  3. Hedge mode outside BAR1M without a shared gross pool: currently UNSUPPORTED
+     and refused pre-execution by `FinancialExecutionRequestV1` (ContractError).
 """
 from __future__ import annotations
 
@@ -66,13 +64,34 @@ def test_two_net_mandates_bound_released_rights_and_restore(locus, cut):
     full = _two_owner_net_req(locus, outside=6, cut=60)
     pref = _two_owner_net_req(locus, outside=6, cut=cut)
     direct = run(full)
-    restored, _ = restart(pref, full)
+    restored, packet = restart(pref, full)
+    # Packet upgrades from QBTFC002 -> QBTFR002 once the outside close (t=8) releases protection rights.
+    assert packet[:8] == (b"QBTFC002" if cut < 8 else b"QBTFR002")
     assert view(restored) == view(direct)
-    # Two mandates of 5 lots each (10 total); outside closes 6 -> net left = 4.
-    # Never exits more than 4 lots total, never flips short!
-    exits = sum(r["fill_delta_lots"] for r in reports(direct) if r["fill_delta_lots"] and r["side"] == -1 and r["order_id"] < 500)
-    assert exits <= 4
-    assert view(direct)["position"][0] >= 0
+    t_a, t_b, t_exit = (2, 3, 12) if locus == "native" else (4, 5, 14)
+    # Exact independent integer ledger: cash 20,000 - fees(5+5+6+4=20) - realized(6+4=10) = 19,970.
+    assert view(direct) == {
+        "fills": [[t_a, 5, 100], [t_b, 5, 100], [8, -6, 99], [t_exit, -4, 99]],
+        "position": [0],
+        "cash": 19_970,
+    }
+    fills_by_order = {
+        r["order_id"]: (r["economic_at"], r["side"], r["fill_delta_lots"], r["fill_price_ticks"])
+        for r in reports(direct)
+        if r["fill_delta_lots"]
+    }
+    assert fills_by_order == {
+        100: (t_a, 1, 5, 100),
+        200: (t_b, 1, 5, 100),
+        500: (8, -1, 6, 99),
+        101: (t_exit, -1, 4, 99),
+    }
+    assert any(
+        r["order_id"] == 201 and r["reason"] == "pending reduce-only completion requires path-dependent sizing"
+        for r in reports(direct)
+    )
+    if locus == "client":
+        assert sorted(r["order_id"] for r in reports(direct) if r["reason"] == "PROTECTED_LOTS_CLOSED") == [102, 202]
 
 
 def test_shared_netting_refuses_cross_owner_close():
@@ -86,7 +105,7 @@ def test_shared_netting_refuses_cross_owner_close():
         ).simulate()
 
 
-def test_hedge_mode_config_marker_is_accepted_with_two_policies():
+def test_hedge_mode_outside_bar1m_without_shared_gross_pool_refused_pre_execution():
     # Minimal check that ConfigureHedgeOrderSidesV1 isolates long/short sides cleanly
     # when two independent trailing mandates operate on opposite legs of symbol 0.
     books = (

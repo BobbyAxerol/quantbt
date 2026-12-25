@@ -1,4 +1,8 @@
-"""AG-R003-T5: Protection under plain expiry, expiry retirement, and maintenance liquidation."""
+"""AG-R003-T5: Protection under plain expiry, expiry retirement, and maintenance liquidation.
+
+Scope note: External close via maintenance liquidation alongside protective algorithm
+bundles is currently UNSUPPORTED and refused pre-mutation (verified below).
+"""
 from __future__ import annotations
 
 from dataclasses import replace
