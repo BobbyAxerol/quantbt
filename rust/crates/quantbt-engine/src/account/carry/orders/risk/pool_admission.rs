@@ -138,7 +138,7 @@ pub(super) fn check_pool_transition(
         return invalid("order risk worsens pooled maintenance deficit");
     }
     let old_state = money.state(members(before, old), old_im);
-    let new_state = money.state(members(after, new), new_im);
+    let new_state = money.state_after(members(before, old), members(after, new), new_im);
     let mut closes = false;
     let mut reverses = false;
     let mut states_changed = false;

@@ -121,8 +121,13 @@ pub(super) fn is_needed(
     let gap = (margin.0 - collateral)
         .abs()
         .min((margin.1 - collateral).abs());
+    let averaged =
+        account.state.positions.iter().any(|(key, pos)| {
+            counts(key.0) && pos.lots != 0 && !is_traded_price(pos.average_entry)
+        });
     // A pool decides on the sum, so no member is far from its limit.
-    Ok(noise > 0.5 * least && (pool.is_some() || gap <= noise + least))
+    // An averaged entry price may lose more than one unit when booked by a close or reversal.
+    Ok(noise > 0.5 * least && (pool.is_some() || averaged || gap <= noise + least))
 }
 
 struct Values {

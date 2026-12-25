@@ -68,7 +68,7 @@ pub(super) fn check_transition(
             }
         }
         check_native_liquidity_transition(before, after)?;
-        let state = money.state(std::iter::once(after), after_im);
+        let state = money.state_after(std::iter::once(before), std::iter::once(after), after_im);
         if state == MarginV1::Funded {
             continue;
         }

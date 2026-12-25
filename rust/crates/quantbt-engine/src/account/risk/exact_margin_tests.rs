@@ -244,6 +244,20 @@ fn a_thin_margin_on_a_large_position_is_exact() {
 }
 
 #[test]
+fn an_averaged_entry_reports_what_it_lost_even_far_from_its_limit() {
+    // Same 302/3 averaged position, but with huge excess cash so before-gap >> noise.
+    // Reversing/closing can still inherit the averaged entry's rounding error.
+    let mut account = large(&[A], 0, PER_UNIT, 302.0 / 3.0, 0);
+    account
+        .state
+        .balances
+        .insert((A, USD), cash(5_000_000_000 * PER_UNIT));
+    let report = assess_risk_v1(&account, &terms(RiskMethodV1::Gross, 0, 99.1), &[]).unwrap();
+    let exact = report.actual.units[0].exact_margin.as_ref().unwrap();
+    assert!(exact.rounding() > UNIT && exact.rounding() < 1e-4);
+}
+
+#[test]
 fn an_ordinary_account_keeps_the_plain_report() {
     let account = account(
         vec![((A, USD), cash(1000))],

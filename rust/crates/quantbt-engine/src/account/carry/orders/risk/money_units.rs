@@ -141,6 +141,25 @@ impl MoneyUnitsV1 {
         margin_state(row.gap, row.margin, row.collateral, quantum, rounding)
     }
 
+    /// Evaluate `after` while preserving any rounding uncertainty already
+    /// carried by `before` (for example, closing or reversing an averaged entry
+    /// into a traded price books the rounded PnL into cash).
+    pub(super) fn state_after<'a>(
+        &self,
+        before: impl Iterator<Item = &'a RiskUnitReportV1>,
+        after: impl Iterator<Item = &'a RiskUnitReportV1>,
+        row: MarginGapV1,
+    ) -> MarginV1 {
+        let (_, before_lost, _) = self.scale(before);
+        let (quantum, after_lost, gross) = self.scale(after);
+        let largest = row.margin.abs().max(row.collateral.abs());
+        let rounding = match after_lost {
+            Some(after_r) => after_r.max(before_lost.unwrap_or(0.0)),
+            None => 2.0 * f64::EPSILON * (gross + largest),
+        };
+        margin_state(row.gap, row.margin, row.collateral, quantum, rounding)
+    }
+
     /// Whether `a` exceeds `b` by more than rounding. `exact` is their
     /// difference when both come from exact margins.
     pub(super) fn above<'a>(
@@ -171,7 +190,7 @@ impl MoneyUnitsV1 {
         let (old, new) = (unit_gaps(before)?, unit_gaps(after)?);
         Some(old.into_iter().zip(new).any(|(old, new)| {
             let was = self.state(std::iter::once(before), old);
-            match self.state(std::iter::once(after), new) {
+            match self.state_after(std::iter::once(before), std::iter::once(after), new) {
                 MarginV1::Funded => false,
                 MarginV1::Unresolved => was == MarginV1::Funded,
                 MarginV1::Short => {
@@ -262,5 +281,32 @@ mod tests {
             29_495.48
         ));
         assert!(short(217.59, 217.58, 1e-13, 29_495.48));
+    }
+
+    #[test]
+    fn state_after_retains_before_averaged_entry_rounding() {
+        // Simulates reversing +3 lots (avg 302/3 or 301/3) into -4 lots @ 100.0:
+        // `after` has a traded price (rounding == 0.0), while `before` lost ~1e-7 USD.
+        let quantum = 1e-8;
+        let before_rounding = 1e-6;
+        // 302/3 case: gap = +1 minor unit MUST be Unresolved, NOT Short.
+        assert_eq!(
+            margin_state(quantum, 800e6, 800e6 - quantum, quantum, before_rounding),
+            MarginV1::Unresolved
+        );
+        // 301/3 case: gap = -1 minor unit MUST be Unresolved, NOT Funded.
+        assert_eq!(
+            margin_state(-quantum, 800e6, 800e6 + quantum, quantum, before_rounding),
+            MarginV1::Unresolved
+        );
+        // Controls outside the rounding band still decide strictly.
+        assert_eq!(
+            margin_state(1e-4, 800e6, 800e6 - 1e-4, quantum, before_rounding),
+            MarginV1::Short
+        );
+        assert_eq!(
+            margin_state(-1e-4, 800e6, 800e6 + 1e-4, quantum, before_rounding),
+            MarginV1::Funded
+        );
     }
 }
