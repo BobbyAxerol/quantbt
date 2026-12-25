@@ -34,7 +34,11 @@ the venue before it hears about the halt, from the market feed or from the
 refusal of its own exit. After such a refusal it waits for a book that is newer
 than the refusal. Bracket and trailing mandates cannot be
 combined with the synthetic depth STP bundle, which admits ordinary lot orders
-only; the engine refuses that configuration before the first event.
+only; the engine refuses that configuration before the first event. Inverse
+instruments likewise do not support protective algorithm orders: protective
+policies stamp child orders with `OrderTimeInForceV1::Gtd`, which inverse
+admission rejects, so `algorithm_guards.rs` refuses inverse protective mandates
+before any entry mutation.
 
 ### When a stop has no free lots
 
