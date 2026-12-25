@@ -53,7 +53,15 @@ def build_nautilus_pct_equity_diagnostic(
     orders_count = int(metadata.get("orders_count", len(_frame(metadata.get("orders_report", metadata.get("order_report"))))))
     fills_count = int(metadata.get("fills_count", len(_frame(metadata.get("fills_report")))))
     sizing_mode = str(metadata.get("sizing_mode", _nested(metadata, "run_config", "sizing", "hedge_type", default=""))).lower()
+    # On Nautilus runs, _sync_applied_nautilus_config moves generic fees into
+    # run_config.requested_generic_fees and clears metadata["fee_rate"] to None.
+    # Public contract: requested_generic_fees.one_way_fee_rate carries the user's
+    # requested generic fee rate when native instrument fees superseded fee_rate.
     requested_fee = _safe_float(metadata.get("fee_rate"))
+    if requested_fee is None:
+        requested_fee = _safe_float(_nested(
+            metadata, "run_config", "requested_generic_fees", "one_way_fee_rate",
+        ))
     requested_slippage = _safe_float(_nested(
         metadata, "run_config", "requested_execution", "legacy_slippage_rate", default=metadata.get("slippage"),
     ))
