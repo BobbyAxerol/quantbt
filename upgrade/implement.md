@@ -91559,7 +91559,7 @@ việc tái lập kết quả BB đủ kỳ. G5 áp dụng cho claim đối chi�
 Demo hay live theo profile. Dùng fixture độc lập hoặc tape đủ dữ kiện
 để chấm hành vi engine. Dùng H01/H02 cho việc nghiên cứu đúng kỳ và
 SHA gốc khi tái lập một báo cáo cụ thể.
-[Yêu cầu gốc về phạm vi nghiệm thu](../../../QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md#11-validation--acceptance-gates).
+Yêu cầu gốc về phạm vi nghiệm thu (`QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md`, tệp cục bộ ngoài repo).
 
 | Gói | Phạm vi, phép đối chiếu và exit |
 |---|---|
@@ -94779,7 +94779,7 @@ tại 62752f7, mỗi vai trò đạt 62 ca mới và 2.148 hồi quy, RECORD,
 AG độc lập trên 04e38c7. Codex tái lập trên cùng cây runtime.
 Q121/OMA xử lý funding, transfer, collateral và maintenance.
 MAC xử lý quyền gross và phí capital. RI kiểm cutoff, APF, packed audit.
-Giao AG rà 51 method và 18 workload theo [10 vòng](../../ag-coordination-79-85/GOAL_AG94_103_VI.md).
+Giao AG rà 51 method và 18 workload theo 10 vòng (`GOAL_AG94_103_VI.md`, tệp cục bộ ngoài repo).
 Tách lỗi runtime, fixture, giới hạn và phát hiện lặp. Exit giữ oracle
 trước/sau, Rust và hồi quy theo route trên hai bản cài, rollback,
 cleanup và nợ còn lại. Không đổi version, không push hay CI.
@@ -94810,7 +94810,7 @@ Clippy và rollback. Còn installed và cleanup. [AG104–111](QUANTBT_BACKTEST_
 Giữ đầy đủ sáu ngoại lệ và giới hạn về delay, mandate và codec.
 [Cleanup](../.maturin/backtest-execution-audit-ag79-85/cleanup.json)
 +1.241.321.472 byte, giữ 894 tệp. AG đã nhận
-[RETEST riêng](../../ag-coordination-79-85/CANDIDATE_AG104_111.md).
+RETEST riêng (`CANDIDATE_AG104_111.md`, tệp cục bộ ngoài repo).
 Chưa cấp chứng nhận toàn miền, CI và phát hành tiếp tục tạm dừng.
 
 **AG107-CAND-F01 · SOURCE_PASS_SCOPED.**
@@ -94819,7 +94819,7 @@ AG104–111 RETEST được kiểm tám seal, 44/44 gốc và 28/29 bổ sung
 ở f55364c. Sửa phần IOC tự trả được và thứ tự GTC đóng Short.
 Đối chứng Codex từ 7 lên 22 rồi 26/26. [Cùng bốn ca AG107](../.maturin/ag107-pool-depth/receipts/focus-fix2.xml)
 đạt 30/30, Rust 1.313 và Clippy đạt. Giữ ứng viên để AG kiểm độc lập
-song song [AG112–121](../../ag-coordination-79-85/GOAL_AG112_121_VI.md).
+song song AG112–121 (`GOAL_AG112_121_VI.md`, tệp cục bộ ngoài repo).
 Còn gate hồi quy 28 tệp, hai vai trò installed, rollback và cleanup.
 CI và phát hành tiếp tục tạm dừng.
 
@@ -94832,9 +94832,9 @@ phạm vi trace và chạy lại AG114 với lịch phút thật. [Cleanup](../.
 giữ 746 tệp. Không mở CI hay phát hành.
 
 **RETEST-17 và AG122–133 · ASSIGNED.** Bobby yêu cầu kiểm thêm
-và chạy lại phần chưa đạt. [17 ID gốc](../../ag-coordination-79-85/RETEST_17_IDS.json)
-gồm 6 kỳ vọng đỏ và 11 ca đã sửa. [Gói chính](../../ag-coordination-79-85/GOAL_AG122_129_VI.md)
-và [phần bổ sung](../../ag-coordination-79-85/RETEST_AG81_107_AND_AG130_133_VI.md)
+và chạy lại phần chưa đạt. 17 ID gốc (`RETEST_17_IDS.json`, tệp cục bộ ngoài repo)
+gồm 6 kỳ vọng đỏ và 11 ca đã sửa. Gói chính (`GOAL_AG122_129_VI.md`, tệp cục bộ ngoài repo)
+và phần bổ sung (`RETEST_AG81_107_AND_AG130_133_VI.md`, tệp cục bộ ngoài repo)
 giữ pin 374ab03, kiểm ownership Q121/OMA/MAC/RI, receipt, số dư,
 đường giá và rollback. Giữ lỗi gốc, phân loại từng ID và kiểm
 hai vai trò trước khi đóng. AG chỉ thêm test độc lập. Codex nhận
@@ -94860,8 +94860,8 @@ Nautilus từ tên test, đã đối chiếu riêng sáu ca gap có quote.
 Đợi lượt AG kiểm độc lập trên a535935. Giữ CI và phát hành tạm dừng.
 
 **AG134–141 · ASSIGNED.** [Phân công, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag134141--đối-chứng-sau-ag81-b).
-[RETEST AG81-B](../../ag-coordination-79-85/CANDIDATE_AG81B_a535935.md)
-trước [tám vòng](../../ag-coordination-79-85/GOAL_AG134_141_VI.md).
+RETEST AG81-B (`CANDIDATE_AG81B_a535935.md`, tệp cục bộ ngoài repo)
+trước tám vòng (`GOAL_AG134_141_VI.md`, tệp cục bộ ngoài repo).
 Codex kiểm riêng hai kỳ funding trên cùng pin. Chưa tính các vòng
 được giao là đã chạy. CI và phát hành vẫn tạm dừng.
 
@@ -94943,7 +94943,7 @@ chỉ nhận việc theo sổ sau khi đủ biên nhận gói trước.
 **PASS_LOCAL_SCOPED · AG142–147 ACCEPTED.** [Ma trận V5, AG145 và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-v5-và-giao-việc).
 319/319 trên source và từng wheel. Sáu ID AG145 kiểm bổ sung giữ
 nguyên số ca. Chênh lệch 100 và 111 do khác lịch. Không sửa runtime.
-Đã giao AG148–153 trên [sổ chung](../../ag-coordination-79-85/CHANNEL.md).
+Đã giao AG148–153 trên sổ chung (`CHANNEL.md`, tệp cục bộ ngoài repo).
 Chưa nhận kết quả gói mới. Tiếp tục tạm dừng CI và phát hành.
 
 **Q121/OMA · FOK thay stop-limit sau gap.**
@@ -94976,7 +94976,7 @@ hai wheel. Kiểm AG148–153 trên hai wheel, giữ nguyên runtime a535935.
 
 **PASS_LOCAL_SCOPED** trên a535935. 147 ca mới, 572 hồi quy và 9 đối
 chứng âm từng vai trò. [Kết quả AG148–153](../.maturin/codex-maker-recall-153/ag-review.json)
-đạt 30/30 trên mỗi wheel. [AG154–159](../../ag-coordination-79-85/GOAL_AG154_159_VI.md)
+đạt 30/30 trên mỗi wheel. AG154–159 (`GOAL_AG154_159_VI.md`, tệp cục bộ ngoài repo)
 đã giao qua sổ chung sau khi nghiệm thu. Q121 giữ giới hạn
 [SELL dùng phí động khi cần định giá lại](../docs/order_fill_policies.md#spot-maker-proceeds-and-capital-cutoffs).
 MAC cần frontier hợp lệ từ phía gọi. Chưa có bằng chứng cho parity sàn.
