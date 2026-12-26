@@ -174,3 +174,11 @@ Ca U02 kiểm payment thực và correction trên fixed lots đã đạt một l
 C5 có ba thứ tự giá đầu 92, 93, 94. Với 1 lot đầu và 5 lot tiếp theo ở 93, hai lần bán tại 97 mỗi lần đóng 3 lot. Lần bán thứ hai còn mở short 2. Phần lãi chính xác mỗi lần là 12,5 hoặc 12 hoặc 11,5. Làm tròn ties-to-even cho 12 ở cả ba trường hợp. Khi cả hai lần đóng đều do ứng viên mới xử lý, kỳ vọng cash 1.016 sau bốn phí 2, NAV 1.010 tại mark 100, IM 40 và MM 10. Với checkpoint đã ghi lãi lần đầu, giữ nguyên khoản đó và chỉ dùng luật runtime đích cho phần sau.
 
 Trên ELF cũ, kiểm lại 24 packet qua hai vai trò, bốn mốc 2, 12, 22, 32. Cash lần lượt theo giá đầu là 1.018, 1.016, 1.014, NAV là 1.012, 1.010, 1.008. Các tổng này khớp posting cũ và xác nhận độ lệch ở hai biên. Không coi đọc lại đúng sai số cũ là đạt oracle mới.
+
+### W-M2 và kiểm chéo sau ghép 8a3a218
+
+Đã kiểm cùng 65 ID trên hai XML của AG gồm 32 biên giá đóng, 14 biên thu hồi vốn, 11 shared và 8 atomic. Đây là kiểm ghép, không cộng vào số ca trước. Codex chạy lại 13 ca W-M2 và 24 ca đổi debit thành credit hoặc chiều ngược lại và hiệu chỉnh về debit 40, tại receipt 14/16/20 và quyết định chuyển 15/17. Cả 37 đạt trên mỗi bản cài. Principal chuyển 30, hai claim còn 80 và 30. Tổng phí 6, chỉ còn một bill revision 1, residual bằng 0. Return dùng vốn kinh tế đã điều chỉnh và không hợp lệ khi vượt biên vốn. Không suy từ P11 rằng một alpha âm vốn được cô lập khỏi phần còn lại của tài khoản.
+
+Trên ELF 1c6702be, Codex tái hiện 8/32 ca AG-BAR đỏ đúng hai hướng, hai nhánh và hai feedback tại giá ngoài tốt hơn. Đã ghim SHA256 f1245fb78f06 của expected v2 trong bản kiểm local. Giữ 24 ca đối chứng và chưa nghiệm thu sửa.
+
+Trong 28 ca bổ sung Claude báo, đã khôi phục parity dossier CLI khi tiến trình con dùng cùng core, cùng hai ca sampler có cmaes R021, 3/3 mỗi vai trò. Ca weekly score đọc được review và packet gốc tại bản sao độc lập với tools W, nhưng dừng trước khi nạp kết quả vì request 117 lưu 8709cef4, dựng lại 8d0d43fd. Không thay đổi hash để vượt guard. Các mục này độc lập với nhóm 62 đã đối chiếu trước.
