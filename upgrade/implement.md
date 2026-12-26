@@ -98556,3 +98556,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-03 · Kế thừa A8 cho quyền giảm vị thế
 
 [Phạm vi A8](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). Giữ 16 ca trong tests/q12116/test_p0_expiry_cancel_race.py. Cố định receipt native và chèn amend vào bước kiểm quyền, không suy ra kết quả khớp amend. Kiểm cả hai chiều và hai chế độ báo fill. Khi giảm yêu cầu từ 5 xuống 3, trước và ngay lúc nhận terminal không được tái dùng dù một lot. Sau đó được dùng đúng 3 lot còn lại. Hai terminal thống nhất nhưng tổng fill thực lệch vẫn phải bị từ chối. Hai bản cài cca6a38 đạt cùng 51/51 ID gồm các ca received release. Budget 32 MiB, không có scratch, đĩa chung giảm 614.400 byte. Giữ .maturin/p0/a8keep/final.sha256 140924953249a6470e999af96fff718ca881c1b2f70eb5bdbc564cc8445b352e và cleanup. Cần chạy lại trên bản ghép khi đổi ELF.
+
+#### P0-06 · Kiểm phân số C5 trước ghép native
+
+[Oracle và phạm vi](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Probe độc lập khớp 15.888/15.888 đầu vào trên năm cách làm tròn. Giữ .maturin/p0/c5-math/verified.sha256 d26472243f18e07e99ab02c4a78cd9d48a05097f47705301b1cb05e44a2b24b6. Budget 64 MiB, chỉ dọn executable tạm tăng 4.628.480 byte. Claude kiểm thêm correction khác instrument. Codex giữ kiểm ghép C5 và khôi phục, AG ghi W. Chưa đổi Rust trên nhánh.
