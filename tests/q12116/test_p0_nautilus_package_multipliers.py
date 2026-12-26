@@ -1,6 +1,8 @@
 """C3 probe: per Nautilus route, contract_size and InstrumentSpec multiplier (raised / ignored / applied), then IM and MM.
 50 lots @100 -> 60, multiplier 1 loses 2000 gross. cs=10 must lose 20000 or be refused before fills."""
 
+from importlib.util import find_spec
+
 import pandas as pd
 import pytest
 from quantbt import (
@@ -118,21 +120,20 @@ def _run(route, cap, lev, **kw):
         ).simulate(data={E: D}, signal=s)
 
 
-@pytest.mark.parametrize(
-    "route",
-    [
-        "orders_candle",
-        "bracket_candle",
-        "dca",
-        "bracket",
-        "basket",
-        "portfolio",
-        "arbitrage",
-    ],
+ROUTES = (
+    "orders_candle",
+    "bracket_candle",
+    "dca",
+    "bracket",
+    "basket",
+    "portfolio",
+    "arbitrage",
 )
+
+
+@pytest.mark.parametrize("route", ROUTES)
 @pytest.mark.parametrize("size", [0.1, 10.0])
 def test_packages_preserve_unit_or_refuse_conflicting_multiplier(route, size):
-    assert _run(route, 100000.0, 10.0).fills
     for kwargs in (
         dict(contract_size=size),
         dict(contract_size={E: size}),
@@ -142,3 +143,11 @@ def test_packages_preserve_unit_or_refuse_conflicting_multiplier(route, size):
             (ValueError, NotImplementedError), match="contract|multiplier"
         ):
             _run(route, 100000.0, 10.0, **kwargs)
+
+
+@pytest.mark.parametrize("route", ROUTES)
+def test_package_unit_multiplier_fills_with_nautilus(route):
+    # The valid control is independent of the two invalid multiplier sizes.
+    if find_spec("nautilus_trader") is None:
+        pytest.skip("unit fill control requires NautilusTrader")
+    assert _run(route, 100000.0, 10.0).fills
