@@ -49,7 +49,10 @@ def test_stopping_actor_requires_an_actual_native_cancel_event_not_only_closed_s
 def test_manual_limit_reprice_uses_cancel_ack_before_replacement():
     from decimal import Decimal
     from quantbt.core.orders import OrderAction
-    controller=NautilusOwnedCycles(NS(),NS(),{'A':NS(make_price=lambda x:x)}, {},NS())
+    class Tick(Decimal):  # the native price surface used by the price grid
+        raw=property(lambda self:int(self*10))
+        def as_decimal(self): return Decimal(self)
+    controller=NautilusOwnedCycles(NS(),NS(),{'A':NS(make_price=Tick,price_increment=Tick('0.5'))}, {},NS())
     original=OrderCommand(timestamp=0,symbol='A',side=OrderSide.SELL,order_type=OrderType.LIMIT,qty=2.,price=103.,order_id='tp')
     state=_State(original,('tp',),ParentOutcomeFacts('tp'),order=NS(is_closed=False,price=Decimal('103'),leaves_qty=Decimal('2')))
     controller.aliases={'tp':state};seen=[]
