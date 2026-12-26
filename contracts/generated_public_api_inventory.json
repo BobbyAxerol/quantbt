@@ -496,6 +496,7 @@
     "HedgePolicy",
     "HedgePolicyKind",
     "IndexBasketArbSpec",
+    "LinearPackageArbSpec",
     "InstrumentSpec",
     "IntrabarEventFlag",
     "IntrabarFill",
@@ -680,5 +681,5 @@
   ],
   "schema": "quantbt-public-api-inventory-v1",
   "source": "src/quantbt/__init__.py",
-  "source_sha256": "5df98eb60cd565a115f35ac7ff329dc474b7ad952195e4b49cb01b89408cef5a"
+  "source_sha256": "402504d99e6d2023aa9c98a4de1d32705a91494b78a3b674d7e0d0907377c5d6"
 }
