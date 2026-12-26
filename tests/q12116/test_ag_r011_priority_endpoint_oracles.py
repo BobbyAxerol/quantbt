@@ -18,6 +18,7 @@ from quantbt import (
     QuantBTEndpoint,
     TimeInForce,
 )
+from tests.options.conftest import option_phase3_chain, option_phase3_registry  # noqa: F401
 from tests.test_mac_p11_joint import (
     A_ENTRY,
     A_OPEN,
