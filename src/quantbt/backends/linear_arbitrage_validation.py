@@ -1,4 +1,5 @@
 """Fail-closed boundaries for the legacy linear package account."""
+from dataclasses import replace
 from math import isfinite
 
 from ..contracts._shared import ContractError
@@ -50,6 +51,35 @@ def reconcile_linear_package(result, plan, closes, sizes):
         stop = int(result.liquidation_bar)
         if not 0 <= stop < len(target) or not (actual.iloc[stop:] == 0).all().all():
             raise RuntimeError("unreconciled liquidation inventory")
+        # The plan is compiled before the account can see liquidation.
+        # Keep its original schedule as input evidence only. An actual fill on
+        # the terminal bar must never be discarded from an execution report.
+        terminal = target.index[stop]
+        if any(row.timestamp > terminal for row in result.fills):
+            raise RuntimeError("atomic fill after terminal liquidation")
+        end = stop + int(any(row.timestamp == terminal for row in result.fills))
+        allowed = target.index[:end]
+        orders = tuple(o for o in result.orders if o.timestamp in allowed)
+        if "order_report" in result.metadata:
+            report = result.metadata["order_report"]
+            result.metadata["order_report"] = report[report.original_index < len(orders)].copy()
+        result.orders = orders
+        units = target.copy()
+        units.iloc[stop:] = 0.0
+        ratios = plan.entry_ratios.copy()
+        ratios.iloc[stop:] = np.nan
+        executed = replace(
+            plan, target_units=units, entry_ratios=ratios,
+            orders=tuple(o for o in plan.orders if o.timestamp in allowed),
+            rejections=tuple(r for r in plan.rejections if r.timestamp in allowed),
+            metadata={**plan.metadata, "ioc_submissions": tuple(
+                i for i in plan.metadata["ioc_submissions"] if i < end
+            )},
+        )
+        result.metadata.update(
+            scheduled_arbitrage_plan=plan, arbitrage_plan=executed,
+            package_target_units=units, package_rejection_report=executed.rejection_report,
+        )
     for leg in plan.spec.legs:
         s = leg.symbol
         expected = target[s].to_numpy()[:stop]

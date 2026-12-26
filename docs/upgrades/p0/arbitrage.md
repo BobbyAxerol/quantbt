@@ -94,3 +94,18 @@ flat target. Check `atomic_leg_constraint` and actual inventory before assuming
 the book closed. A later valid quote alone cannot revive a rejected IOC.
 Correct invalid data and replay, or send a new decision. The reconciliation
 check deliberately refuses nonzero inventory against a flat book.
+
+### Admission and liquidation reporting
+
+For this close model, compute initial and maintenance margin on the final
+absolute units at the observed mark, including units carried from earlier
+bars. Slippage applies to the change in units and fees use the fill price.
+Track price changes, funding and costs with rational arithmetic during
+package preflight. Equality suffices for initial margin. Equality fails for
+maintenance on growth. The execution kernels and account reports still use
+binary64. [Boundary and terminal checks](../../../tests/q12116/test_p0_package_account.py).
+
+After liquidation, inspect the executed order report and the filtered
+`arbitrage_plan`. The original `scheduled_arbitrage_plan` retains future
+requests for input audit only. No post-liquidation target, rejection or
+deferral in that schedule represents account activity.

@@ -39,11 +39,14 @@ def apply_package_margin_policy(
 
     symbols = [leg.symbol for leg in spec.legs]
     current_units = {symbol: 0.0 for symbol in symbols}
-    equity = initial_capital
     target_rows = []
     orders = []
     rejections = list(plan.rejections)
     custom = isinstance(spec, LinearPackageArbSpec)
+    # Binary drift must not admit a package at its exact maintenance limit:
+    # the kernel would liquidate it on the same bar.
+    number = _decimal if custom else float
+    equity = number(initial_capital)
     submissions = set(plan.metadata["ioc_submissions"]) if custom else None
     accepted = []
     settlement = funding_mask(idx) if funding_rates is not None else None
@@ -57,16 +60,16 @@ def apply_package_margin_policy(
             for symbol in symbols:
                 units = current_units[symbol]
                 if units != 0.0:
-                    equity += units * (
-                        float(closes[symbol].loc[ts]) - float(closes[symbol].loc[prev_ts])
-                    ) * float(contract_sizes[symbol])
+                    equity += number(units) * (
+                        number(float(closes[symbol].loc[ts])) - number(float(closes[symbol].loc[prev_ts]))
+                    ) * number(contract_sizes[symbol])
 
         if settlement is not None and settlement[i]:
             for symbol in symbols:
                 units = current_units[symbol]
                 if units != 0.0:
-                    equity -= (units * float(closes[symbol].loc[ts]) * contract_sizes[symbol]
-                               * float(funding_rates[symbol].iloc[i]))
+                    equity -= (number(units) * number(float(closes[symbol].loc[ts])) * number(contract_sizes[symbol])
+                               * number(float(funding_rates[symbol].iloc[i])))
 
         original_desired = {symbol: float(plan.target_units.loc[ts, symbol]) for symbol in symbols}
         changed_symbols = [
@@ -88,7 +91,7 @@ def apply_package_margin_policy(
                         ))
                         target_rows.append(dict(current_units))
                         continue
-                    allowed, details = _linear_package_budget(
+                    allowed, exact_cost, details = _linear_package_budget(
                         ts, symbols, current_units, original_desired, closes, contract_sizes,
                         fee_rates, leverages, equity, slippage, maintenance_ratio,
                     )
@@ -111,7 +114,7 @@ def apply_package_margin_policy(
                     )
                 else:
                     _append_package_orders(orders, ts, spec, symbols, current_units, original_desired)
-                    equity -= float(details.get("cost", 0.0))
+                    equity -= exact_cost if custom else float(details.get("cost", 0.0))
                     current_units = original_desired
                     if custom:
                         accepted.append(i)
@@ -153,6 +156,7 @@ def apply_package_margin_policy(
 
     ratios = plan.entry_ratios
     if custom:
+        rejections.sort(key=lambda row: row.timestamp)
         ratios = ratios.copy()
         ratios.iloc[~np.isin(np.arange(len(idx)), accepted)] = np.nan
         ratios = ratios.ffill()
@@ -257,6 +261,11 @@ def _atomic_package_has_margin(
     }
 
 
+def _decimal(value):
+    """The declared decimal input, not its binary expansion."""
+    return Fraction(str(value))
+
+
 def _leg_constraints(spec, ts, closes, sizes, current, desired):
     """Apply minimums to submitted deltas, even after a prior refusal."""
     failed = {}
@@ -279,9 +288,7 @@ def _leg_constraints(spec, ts, closes, sizes, current, desired):
 def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
                            fees, leverage, equity, slippage, maintenance):
     """Compare gross post-fill IM and MM without per-leg rounding or cash credits."""
-    def exact(value):
-        return Fraction(str(value))
-
+    exact = _decimal
     im = mm = cost = Fraction(0)
     reducing = True
     for s in symbols:
@@ -290,14 +297,14 @@ def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
         mark = exact(float(closes[s].loc[ts]))
         multiplier = exact(sizes[s])
         price = mark * (1 + (exact(slippage) if delta > 0 else -exact(slippage))) if delta else mark
-        im += abs(q) * price * multiplier / exact(leverage[s])
+        im += abs(q) * mark * multiplier / exact(leverage[s])
         mm += abs(q) * mark * multiplier * exact(maintenance)
         cost += abs(delta) * multiplier * (price * exact(fees[s]) + abs(price - mark))
         reducing &= q * prev >= 0 and abs(q) <= abs(prev)
-    after = exact(equity) - cost
+    after = equity - cost
     if reducing:
         allowed = after >= 0 or (maintenance == 0 and equity <= 0)
     else:
         allowed = after >= im and after > mm
-    return allowed, dict(cost=float(cost), required=float(cost + im), available=float(equity),
+    return allowed, cost, dict(cost=float(cost), required=float(cost + im), available=float(equity),
                          projected_maintenance_margin=float(mm))
