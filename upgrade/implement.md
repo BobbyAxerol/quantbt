@@ -98781,3 +98781,12 @@ Budget 32 MiB, giữ bản gốc và XML, không xóa, đĩa chung giảm 111861
 .maturin/p0/ack18/files.sha 082943d265eb5e56bb4613919be72a16cd8064051d910948f02ccf092b676df9.
 Còn kiểm độc lập của Claude và rerun V2 trên cả hai bản cài của W.
 Bản dựng 49941c4 đang chờ main chỉ bao gồm thay đổi đến 1a82c6f.
+
+#### P0 · Oracle V2 và guard
+
+[Đối chiếu riêng từng nhóm](../docs/upgrades/p0/cross-review.md#đối-chiếu-oracle-shared-v2-và-guard-nguồn).
+Giữ nguyên 191 ID đỏ. Oracle 57/57 trên fa6e251, thuộc bộ 99/99 đã tích hợp.
+Budget 16+4 MiB. Giữ hai lượt nhập, SHA và XML, không xóa. Đĩa chung giảm
+292274176 và 4014080 byte. .maturin/p0/ack19/linked.sha
+bfcb13a09dbad8081f5d1c5098c1b08e317c9c41c92ef9ed7b31e38b7d96ed9a.
+Codex tiếp tục kiểm hai terminal cùng revision khi cancel đến sau fill.

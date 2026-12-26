@@ -1,0 +1,118 @@
+"""received_release_v2, hand table sealed before the policy existed. a owns 5, b owns 3 lots, entry/mark/price 100.
+
+Order 10 of a reduces. Submit takes 2, feedback 3. Quotes: 2 lots at t6, then `second` at t20, then 9 lots at t30.
+v2 must return (highest requested total - filled) once the order is finished by its own fill or amend receipt (working 0),
+strictly after the client received it. Rows: place lots, amend (sent, total, latency), second quotes, receipt t, lots returned.
+"""
+from dataclasses import replace
+
+import pytest
+
+from quantbt.alpha_portfolio import SharedNettingV1
+from quantbt.core.financial_transport import FinancialExecutionRequestV1
+from quantbt.core.outcome_source import OutcomeInvalid
+from tests.q12116.test_modeled_immediate_match_frontier import _command, _quote
+from tests.q12116.test_oma_ordinary_margin import gross
+
+ROWS = {
+    # 5 -> 4 accepted at 4, fills 2 + 2, last receipt 23
+    "amended_then_filled": (5, (4, 4, 0), (5,), 23, 1),
+    # same end, but the amend was still pending during the first fill (effective 10)
+    "amend_pending_during_first_fill": (5, (4, 4, 6), (5,), 23, 1),
+    # 5 -> 2 when exactly 2 are filled: the Amended receipt (7, received 10) ends the order
+    "amended_to_filled_total": (5, (7, 2, 0), (5,), 10, 3),
+    # 3 -> 5 sent at 15, effective 25; the order completes 3 at 20 and the amend is refused. 5 were requested, 3 used.
+    "increase_overtaken_by_completion": (3, (15, 5, 10), (5,), 23, 2),
+}
+NOTHING = {
+    "amend_below_filled_refused": (5, (7, 1, 0), (5,), 23),   # order goes on to 5
+    "decrease_overtaken_by_completion": (5, (14, 4, 10), (5,), 23),   # order fills 5 before the amend
+}
+
+
+def build(side, place, amend, second, at, size, *, policy="received_release_v2", mode="incremental", owner="a"):
+    first = _command(10, 1, 0, -side, place, 100, reduce_only=True)
+    sent, total, latency = amend
+    change = replace(first, command=type(first.command)(
+        command_id=15, action="amend", order_id=10, revision_id=2, demand_unit="lots", demand_count=total),
+        event_id=10_015, source_id=20_015, economic_at=sent, available_at=sent, received_at=sent)
+    rows = tuple(sorted((first, change, _command(30, at, 0, -side, size, 100, reduce_only=True)), key=lambda r: r.available_at))
+    quotes = (_quote(1, 6, -side, 2, 100), *(_quote(2 + i, 20, -side, q, 100) for i, q in enumerate(second)), _quote(9, 30, -side, 9, 100))
+    f = gross(rows, quotes, opening_lots=8 * side).financial
+    book = replace(f.order_bundle, profile=replace(f.order_bundle.profile, amend_latency_ns=latency, report_mode=mode))
+    return SharedNettingV1.from_orders(
+        financial_request=FinancialExecutionRequestV1(financial=replace(f, order_bundle=book)),
+        command_owners=((10, "a"), (15, "a"), (30, owner)), opening_splits=((0, 0, "a", 5 * side), (0, 0, "b", 3 * side)),
+        reduction_policy=policy)
+
+
+@pytest.mark.parametrize("side", (1, -1))
+@pytest.mark.parametrize("mode", ("incremental", "cumulative"))
+@pytest.mark.parametrize("name", ROWS)
+def test_finished_order_returns_unused_lots_once(name, side, mode):
+    place, amend, second, received, free = ROWS[name]
+    plan = build(side, place, amend, second, received + 1, free, mode=mode)
+    out = plan.simulate()
+    assert sum(r.signed_lots for r in out.receipts if r.order_id == 10) == -side * (5 - free)
+    assert sum(r.signed_lots for r in out.receipts if r.order_id == 30) == -side * free
+    assert out.received_lots(60) == {(0, 0, "net", "a"): 0, (0, 0, "net", "b"): 3 * side}
+    assert plan.reconcile(out.physical, expected_plan_identity=plan.identity).receipts == out.receipts
+
+
+@pytest.mark.parametrize("side", (1, -1))
+@pytest.mark.parametrize("change", ("same_tick", "one_more", "v1", "older"))
+@pytest.mark.parametrize("name", ROWS)
+def test_no_early_excess_or_old_policy_release(name, side, change):
+    place, amend, second, received, free = ROWS[name]
+    policy = {"v1": "received_release_v1", "older": "received_fills_v1"}.get(change, "received_release_v2")
+    plan = build(side, place, amend, second, received + (change != "same_tick"), free + (change == "one_more"), policy=policy)
+    with pytest.raises(OutcomeInvalid, match="insufficient received"):
+        plan.simulate()
+
+
+@pytest.mark.parametrize("side", (1, -1))
+@pytest.mark.parametrize("name", NOTHING)
+def test_fully_used_request_returns_nothing(name, side):
+    place, amend, second, received = NOTHING[name]
+    with pytest.raises(OutcomeInvalid, match="insufficient received"):
+        build(side, place, amend, second, received + 1, 1).simulate()
+
+
+@pytest.mark.parametrize("side", (1, -1))
+def test_returned_lots_stay_with_their_owner(side):
+    with pytest.raises(OutcomeInvalid, match="insufficient received"):
+        build(side, *ROWS["amended_then_filled"][:3], 24, 4, owner="b").simulate()
+
+
+def test_policy_changes_the_plan_identity():
+    row = ROWS["amended_then_filled"]
+    assert len({build(1, *row[:3], 24, 1, policy=p).identity for p in ("received_fills_v1", "received_release_v1", "received_release_v2")}) == 3
+
+
+def sweep(side, size, *, at=21, policy="received_release_v2"):
+    """Two lots sweep two levels at t3 (two fills, one clock, received t6). An increase to 4 sent at t2 lands at t12, too late.
+    a asked for 4 in total and used 2: one lot was never requested, two come back. So 3 are free from t7."""
+    from quantbt.core.liquidity_execution import LiquidityExecutionBundle, LiquidityExecutionProfile
+    from tests.q12116.test_p0_ioc_depth_refund import snapshot
+
+    plan = build(side, 2, (2, 4, 10), (5,), at, size, policy=policy)
+    f = plan.financial_request.financial
+    book = f.order_bundle
+    rows = tuple(replace(r, command=replace(r.command, price_ticks=95 if side > 0 else 105, tif="ioc" if r.command.order_id == 30 else "gtc"))
+                 if r.command.action == "place" else r for r in book.scheduled_commands)
+    book = replace(book, scheduled_commands=rows, opportunities=(), liquidity_bundle=LiquidityExecutionBundle(
+        events=(snapshot(1, 1, side, [(100, 1), (100 - side, 1)]), snapshot(2, 20, side, [(100, 9)])),
+        profile=LiquidityExecutionProfile(revision=1, model_id=1, fidelity="synthetic", maximum_age_ns=100, maximum_levels=10)))
+    return replace(plan, financial_request=FinancialExecutionRequestV1(financial=replace(f, order_bundle=book)))
+
+
+@pytest.mark.parametrize("side", (1, -1))
+def test_two_fills_with_one_clock_release_only_once(side):
+    out = sweep(side, 3).simulate()
+    first = [r for r in out.receipts if r.order_id == 10 and r.signed_lots]
+    assert [(r.signed_lots, r.report.received_at, r.report.working) for r in first] == [(-side, 6, 1), (-side, 6, 0)]
+    assert out.received_lots(60) == {(0, 0, "net", "a"): 0, (0, 0, "net", "b"): 3 * side}
+    for change in ({"size": 4}, {"size": 3, "at": 6}, {"size": 3, "policy": "received_release_v1"}):
+        with pytest.raises(OutcomeInvalid, match="insufficient received"):
+            sweep(side, **change).simulate()
+    sweep(side, 1, policy="received_release_v1").simulate()

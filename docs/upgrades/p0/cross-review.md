@@ -306,3 +306,22 @@ Lưu bộ chọn, SHA của XML, route và ID tại `.maturin/p0/r035/review.jso
 SHA256 `30d222e726e0f502362deb67e4d673cf24cd034aa29f30acbe984b9b9d22e495`.
 Tái kiểm bằng `python3 -B .maturin/p0/r035/check.py` khi vẫn còn v10 và mergedFull.
 Nếu nguồn mất hoặc phụ thuộc thay đổi, RERUN phần chịu ảnh hưởng trên W.
+
+### Đối chiếu oracle shared V2 và guard nguồn
+
+Trên fa6e251 + join5, Codex và Claude chạy riêng cùng oracle
+`3ba95d8eb4400c49a0be591215918602a508434ac49b7b2ea178361076bcda8c`,
+cùng đạt 57/57. [Bản trong repo](../../../tests/q12116/test_p0_release_v2.py)
+chỉ thay import helper. Khi ưu tiên cây thử cũ, hai ca thiếu module.
+Sau khi ưu tiên đúng thư mục test, 99/99 đạt gồm 57 ca trên và 42 ca IOC
+nhiều mức. Không cộng lượt hoặc suy rộng kết quả sang mọi lịch.
+
+Với 76 tệp guard, Codex đối chiếu log của Claude cho 623d6d9 và fa435ae.
+28 tệp đạt ở ứng viên, 2 timeout chờ kết quả riêng, 46 tệp có cùng
+131 FAILED và 60 ERROR. Sau khi chuẩn hóa tên clone, 10 tệp cùng thông báo.
+36 tệp còn lại cùng thông báo sau khi loại đúng hai tên Rust thêm trong
+danh sách lệch nguồn, exact_basis.rs và exact_basis_tests.rs.
+Chưa có quyền đổi pin và chưa công nhận 191 ID này. Không chuyển kết quả
+sang fa6e251 khi chưa kiểm tác động thay đổi shared account.
+Bản ghi `.maturin/p0/ack19/guard.json` có SHA256
+`ffa4487b1bf9a20b41fee2b7bebe639c2add935b322b8f9070d7da759d5dc813`.
