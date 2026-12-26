@@ -42,8 +42,8 @@ from . import test_shared_reduction_authority as mandate
         (
             allocation,
             "validate_received_rights",
-            "row.economic_at, 0, cmd.order_id",
-            "row.economic_at + 1, 0, cmd.order_id",
+            "row.economic_at, demand, cmd.order_id",
+            "row.economic_at + 1, demand, cmd.order_id",
             owners.test_dynamic_rights_at_receipt_and_amended_total,
             (1, 9, 3),
         ),
