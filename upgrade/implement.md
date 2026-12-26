@@ -98840,3 +98840,70 @@ So đúng ID, 8 + 2 ca lỗi cũ trên ELF trước chuyển xanh. Chưa dùng
 Budget 16 MiB giữ script, JUnit và log, không xóa, đĩa chung giảm
 20598784 byte. .maturin/p0/ack20/hashes
 2406854db643a03e6c62ed9cbc1adb4a8f2403bab94b475b469fd55dce171064.
+
+### P0 Codex ACK17 và ACK21 · đối soát AG-V4 ngày 26/12
+
+[Shared](../docs/upgrades/p0/shared.md) · AG giữ W. Cây ghép thử
+49941c4e0baadd60b0c6e98fd5dae4d079f70b88 với ELF 50676411 đạt 161/161
+mỗi vai trò, 901 tệp khớp mỗi bản cài, hai wheel cùng SHA256
+8cf83c7770ef173fb0bf1cac694c8704fe3fed272cefbf443d41e9bf3f8f99d6.
+Chưa bao gồm shared V2 mới. AG V4 r2 trên a4be5a8 đạt 8 mỗi vai trò.
+Kiểm bổ sung trên source 30d4d88 và join5 đạt 8/8 gồm so ID thật khi
+restore cùng chế độ. Khác số Decision giữa hai chế độ, kiểm theo liên kết.
+Chạy lại trên W sau ghép trước khi công bố.
+
+Budget 256 và 16 MiB, chỉ bỏ hai build trung gian ACK17, đĩa chung tăng
+24858624 byte lúc dọn. Giữ log, artifact và đối chứng. Đã kiểm lại hash.
+.maturin/p0/ack17/retained.sha 093f53a810670ab755bdbc3b1b4ef9071167d290f3a4efc1af0873b84f7147ee
+.maturin/p0/ack21/hashes 356bf0f916e0cdb48bb6d99dc4978a0ac40b2d6a9cad7b134d1253bb650b82ec
+
+### P0 ACK23 · AG-V6, vốn spot tại từng chân của firm quote
+
+[Quy tắc và đối chứng](../docs/upgrades/p0/arbitrage.md#firm-quotes-and-the-cash-needed-before-each-leg).
+Codex kiểm W b8c1be6 với join5, 32/32 mỗi bản cài ACK22. Hai policy,
+hai thứ tự, một và hai đơn vị FOK, bốn biên tiền và inventory. Giữ ID
+7 và 2 khi đảo node. Thứ tự cấp vốn theo node đã khai báo giải thích
+ca 19/20. Không suy rộng sang thanh toán ròng venue hoặc multi-currency.
+Giữ log, XML và hash, budget 32 MiB, không xóa, đĩa chung giảm 2498560 byte.
+.maturin/p0/ack23/proof 2427744c157662bbab9e95ad0d2a96b9d1930569d7b16b6e67c0061980cbbbd0.
+Job join2 lịch sử đã kết thúc sau chờ 9776 s, Rust 1172 đạt, bỏ qua 12.
+Giữ ELF 95611e34 tách khỏi join5 đang dùng.
+
+### P0 ACK22 · W b8c1be6 và rollback
+
+[Artifact và giới hạn](../docs/upgrades/p0/cross-review.md#w-b8c1be6--kiểm-độc-lập-bản-cài-và-quay-lui).
+Kiểm 1.128/1.128 mỗi bản cài với join5, 24 checkpoint mới, 12 rollback
+lịch sử trên đúng cặp. Giữ lượt thiếu helper và bằng chứng sau sửa fixture.
+Budget 384 MiB, chỉ dọn hai thư mục build trung gian sau đối chiếu, đĩa
+chung tăng 24858624 byte. Đã đọc lại hash và kiểm lại các gói sau dọn.
+.maturin/p0/ack22/retained.sha 047f9cd9d7bcbdc587604fea2921a16375dc080ef9536be3c1cf113ee2360ab7.
+Chờ đối chiếu W-M2, AG và Claude cùng các tier trước R036.
+
+### P0 ACK24a · V6 năm chân và W-M2
+
+[Miền tiền đầu kỳ](../docs/upgrades/p0/arbitrage.md#signed-opening-balances-in-a-replay).
+Ca AG r4 âm một giữ nguyên kết quả đỏ. Oracle gốc lấy cận dưới
+trong miền không âm rồi trừ một. Kiểm riêng cận signed −102 và −103,
+14 ca mới cùng 24 cũ đạt trên từng bản cài ACK22. Đối chứng cùng fixture
+AG 7/7 mỗi vai trò. Test W-M2 của 31b3249 đạt 13/13 mỗi bản, trần
+thu hồi vốn gốc không tăng theo funding. Không đổi luật runtime.
+Budget chung ACK24 64 MiB, giữ toàn bộ, đĩa chung tăng 25866240 byte
+tại mốc này. Đã kiểm lại .maturin/p0/ack24/subset.sha
+a8313fa0af4a55cba796f281a8c2e4ba111cd77f4f7cbf31c084c0d4eee5f1d5.
+
+### P0 · Đối chiếu Claude đến b.012
+
+[Guard và tier](../docs/upgrades/p0/cross-review.md#claude--đối-chiếu-riêng-guard-và-các-lô-b000012).
+Giữ 194 ID guard lịch sử riêng. Kiểm 11.535 ID qua 13 lô, 69 chưa đạt
+đều thuộc 98 ID cũ. Chờ các lô sau và chạy lại b.011 trên bản cố định.
+Budget 16 MiB, giữ log, XML, script, không xóa. Đĩa chung giảm 1176096768 byte.
+Đã đọc lại .maturin/p0/tier-audit/b012.sha
+270455db6fc5753630adb51d8dead98888444050757cb0b03fcc6bfff6418e66.
+
+### P0 ACK24b · Nghiệm thu chéo AG và Claude
+
+[Chi tiết](../docs/upgrades/p0/cross-review.md#ack24b--đối-chứng-chéo-ag-và-claude-trên-hai-bản-cài-w).
+1.581/1.582 mỗi vai trò, cùng ca V6 ngoài miền oracle gốc đã kiểm riêng.
+Giữ kết quả gốc. Budget ACK24 64 MiB, giữ tất cả, không xóa, đĩa chung
+tăng 17027072 byte kể từ đầu ACK24. Đã kiểm lại .maturin/p0/ack24/all.sha
+0d561c4bf3b1d9c49f9ab025e1a54344cc4f699c3a8ac0f97e9765de6d05e0ec.

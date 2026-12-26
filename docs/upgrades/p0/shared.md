@@ -137,3 +137,15 @@ xuống 4, gửi hủy t19, khớp đủ 4 ở t20, xác nhận hủy t21. Clien
 fill ở t23 và ACK ở t24. Có thể dùng 1 lot ở t24. Tại t25 vẫn chỉ có 1 lot.
 Nếu trên cùng revision hai báo cáo khác lượng khớp lũy kế, thiếu yêu cầu
 hủy đang chờ hoặc trùng ID yêu cầu, lịch bị từ chối.
+
+### Kiểm khôi phục khi funding, fill và hủy cùng nhịp
+
+So streaming với streaming giữ nguyên cả clock và ID của từng bút toán.
+Với fixture hai chủ, fixing t6 tính trên 10 lot trước partial cùng tick,
+phân bổ funding theo 6 và 4 lot. Chưa tái dùng quyền ngay trong tick nhận
+ACK t12. Kiểm checkpoint tại t11, t12, t13 theo cả hai chiều.
+
+Replay một lượt có 20 sự kiện, streaming có thêm 6 quyết định sau feedback.
+Khi so chéo, tra ID phát sinh theo clock của chính phiên để so nguyên nhân,
+thời điểm và chủ thể. Giữ ID lệnh gốc. Xem
+[kiểm tra streaming](../../../tests/q12116/test_p0_shared_stream_clock.py).

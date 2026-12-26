@@ -325,3 +325,59 @@ Chưa có quyền đổi pin và chưa công nhận 191 ID này. Không chuyển
 sang fa6e251 khi chưa kiểm tác động thay đổi shared account.
 Bản ghi `.maturin/p0/ack19/guard.json` có SHA256
 `ffa4487b1bf9a20b41fee2b7bebe639c2add935b322b8f9070d7da759d5dc813`.
+
+### W b8c1be6 · Kiểm độc lập bản cài và quay lui
+
+Codex kiểm ghép f4832cf và 30d4d88 theo từng blob và thứ tự hai phần
+nhật ký. Tree 045a8cd1b54142c1b218d90fe50e5e6ea01cda70. Rust trùng
+019fdfc. Gói kiểm có 45 tệp test, gồm đối chứng streaming từ 5bf35e0.
+Lượt đầu thiếu helper upgrade/causal_bb_session.py ngoài package, 12 ca
+không nạp được. Giữ XML này. Bổ sung helper từ đúng W, giữ nguyên danh
+sách test và chạy lại toàn bộ. Hai bản cài đạt cùng 1.128 ID, không bỏ
+qua. Có 29 cảnh báo mỗi bản. Đã kiểm nguồn import, 901 tệp mỗi wheel và
+cùng ELF. Phạm vi riêng của 32 ca firm quote ở [ACK23](arbitrage.md#firm-quotes-and-the-cash-needed-before-each-leg).
+
+| Artifact | SHA-256 |
+|---|---|
+| Wheel trực tiếp và dựng từ sdist | e1159a92ce1a5518af442351f00ccb2e0a0dab605cea955422c8044143929e8b |
+| sdist | 4b8b7ad40dd390057b05909c22778f54489109ab654ea4e892888e0e3316e53c |
+| ELF join5 | 506764110b48aef10c0b3a4b9b3cd0c31104a1a040c0acb9416cddab5271cbf2 |
+| Mô tả ABI | c7e873e3463c3f6ab7833218a02a403eb51f186e051c6e6a7827feecf54b2d5e |
+
+[AccountSession](other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5)
+khôi phục 24 checkpoint mới. Quay lại core và ELF 1c6702be ban đầu đọc
+12 checkpoint cũ và tái tạo cả sai lệch trước sửa. Cùng ABI không cho
+phép thay thế runtime giữa phiên. Các tier và guard lịch sử vẫn ghi riêng.
+
+### Claude · Đối chiếu riêng guard và các lô b.000–012
+
+Hai tệp guard chạy lại sau timeout cho cùng hai lỗi setup E04 và một
+thất bại E05 trên fa435ae và 623d6d9. Codex so ID và nội dung sai khác
+liên quan hai đường dẫn Rust exact_basis. Tổng 194 ID đỏ trong 48/76
+tệp, 28 tệp xanh. Đây là đối chiếu lịch sử, chưa tái ghim guard.
+
+Trên join5, 13/27 lô đã có JUnit với 11.535 ID khác nhau, 11.466 đạt,
+52 thất bại và 17 lỗi. Đối chiếu từng ID với 98 ca cũ của Claude cho
+thấy 43 thiếu cấu hình FX, 14 thiếu chứng cứ nguồn native, 4 thiếu
+metadata cmaes, 5 thuộc nhóm lệch nguồn đã niêm và 3 thiếu tệp.
+Phân nhóm theo bảng lịch sử, không suy ra mọi nguyên nhân hiện tại giống
+trước. Không thay kết quả bằng các lần chạy riêng. Lô b.011 (2.156 ID)
+trùng thời gian đổi W qua b8c1be6 và 31b3249 nên cần chạy lại cố định.
+Đây là số liệu theo lô, không chứng nhận một commit chung.
+
+### ACK24b · Đối chứng chéo AG và Claude trên hai bản cài W
+
+Codex chạy lại cùng 1.582 ID trên hai bản ACK22. Mỗi bản đạt 1.581,
+cùng một ca đỏ của fixture V6. Không cộng hai vai trò hoặc gộp với ACK22.
+
+| Hồ sơ | Kết quả mỗi vai trò | Phạm vi |
+|---|---:|---|
+| AG V3 | 800/800 | 400 lịch hai phía, mỗi lịch hai policy. Codex kiểm quyền tại tick nhận, tính riêng phí, cash và funding Decimal cho lịch nhận. V1 nhận 162, V2 nhận 196. |
+| AG V5 | 7/7 | V2 kết hợp maintenance, bracket, FOK và STP trên từng fixture. |
+| Claude amend | 16/16 | Giữ quy tắc từ chối replay V2 nếu gửi amend sau khi biết lệnh kết thúc. Native từ chối amend, không phát sinh fill. |
+| Claude BAR1M | 728/728 | 588 ca gap và OCO, 140 ca đổi phần sau điểm rẽ. Long spot hai phút, biết volume theo phút, không phí. |
+| AG V6 r4 | 30/31 | Cùng ca minus1-5leg_sells_first. Giữ kết quả gốc và [đối chứng signed](arbitrage.md#signed-opening-balances-in-a-replay) riêng. |
+
+Đã đọc lại 91 hash trong manifest AG bad4e5c1. V3 r1 và r2 có 402
+và 157 ca đỏ. R3 đã sửa cả oracle và giá của tranche thứ hai để thực
+sự chạm limit. Không xem đó là 402 lỗi runtime đã sửa.
