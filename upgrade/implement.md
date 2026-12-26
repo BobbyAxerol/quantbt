@@ -98488,3 +98488,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-02 và P0-09 · A4/A5
 
 [Điều khiển sau khớp đủ](../docs/upgrades/p0/bar1m.md#a4--hủy-sau-khớp-đủ). Đã tái hiện 6/8 sai kỳ vọng của test gốc AG. Tách dispatch đã muộn và command từng được xếp hàng theo orders/lifecycle_v1/commands.rs. Không đổi runtime. Đạt 8 A4 qua warm/cold restore và 7 A5 cho multiplier khác universe, alias và InstrumentSpec trên từng bản cài 90b58ad. Không cộng lại 12 ca APF đã kiểm. Biên nhận .maturin/p0/a45, chạy final.sh qua Primus, manifest 0b599458afad6abfebb69b735ca93fb54ac1ab15fee6e3a36d53691589aad1bd. Giữ nguyên lượt đỏ, budget 12 MiB, không có scratch cần xóa. Q121 kiểm consumer riêng qua C7.
+
+#### P0-06 · C5 RED trước hội tụ
+
+[Ca tối thiểu và quyết định IM](../docs/upgrades/p0/other.md#p0-06--c5-chặn-nghiệm-thu-sổ-tiền-native). Claude phát hiện seed 1092. Codex xác nhận 4/4 lỗi trên mỗi vai trò bằng .maturin/p0/c5/red.sh, JUnit red-dist và red-rebuilt, manifest 4ab394b18fcf905cd34cb1285ddb5139d4a3e5457f67bed1368dc4572092d00b. Budget 15 MiB, chỉ giữ evidence. Q121 native giữ phép tính. Claude chuẩn bị patch tách biệt, AG kiểm chiều ngược và checkpoint, Codex kiểm ghép trên P0 trước R029. Không nới tolerance. Exit yêu cầu đúng posting, quyết định IM, restore, hồi quy các sản phẩm liên quan, ABI và rollback. R024 tiếp tục trên W đóng băng.
