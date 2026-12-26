@@ -234,3 +234,33 @@ SHA256 b279724e của danh mục. Kiểm tại W 8a3a218 với source và tools
 từ Git archive, giữ nguyên bản niêm. Còn 22 source khác bản niêm và
 một ca gắn đường dẫn. Đây là phân loại của C5. Chờ so toàn bộ B–D
 trên join5 và kiểm lại hợp đồng tích hợp ở W.
+
+### Phân loại 23 ID còn lại của C5
+
+Hai bản cài dùng ELF 50676411. Giữ nguyên các lỗi của lượt gốc và
+đối chiếu đúng tên từng node. 22 ca kiểm ràng buộc nguồn chỉ có ý
+nghĩa với đúng phiên bản ghi trong hồ sơ. Khi chạy trên nguồn W mới,
+phải giữ kết quả từ chối nếu nguồn thay đổi.
+
+| Nhóm | Ca mỗi vai trò | Đầu vào đã xác minh |
+|---|---:|---|
+| Controller | 20 | 9e53080 khớp 812 tệp native và Python, 11 tệp hỗ trợ, wheel lưu 65163304 và manifest điều khiển |
+| Archive | 1 | 5ef9dc4 khớp ba tệp codec, năm identity và hồ sơ 128 node |
+| P-EXEC | 1 | d6ed2fb khớp 899 pin từ entry, kèm helpers 9fdc13c |
+| Visual | 1 | Chạy lại trực tiếp với ba manifest và 21 thành viên giữ nguyên byte |
+
+Để tái kiểm 22 ca, dùng bản sao tách biệt từ cây ghép, giữ nguyên tệp
+test hiện hành và chép đúng từng tệp từ commit nguồn vào vị trí tương
+ứng trong bản sao. Kiểm SHA trước và sau. Không thay pin. Không dùng
+kết quả kiểm nguồn để chứng nhận replay tài chính. Lần đầu dùng 812
+tệp mà thiếu bộ hỗ trợ chỉ đạt 19/20. Lần dùng 899 pin P-EXEC với
+codec mới bị chặn ở packets.py. Hai lỗi vẫn có log.
+
+Với visual, cả hai vai trò ban đầu có 58 đạt, một lỗi thư mục cha.
+[Reader lưu trữ](../../../tools/q121_runtime/apf166_visual_inputs.py)
+chỉ đổi tiền tố workspace khi digest manifest thuộc ba bản ghi sẵn và
+đường dẫn vẫn thuộc đúng thư mục packet. Chỉ mở tệp cùng thư mục
+hiện tại rồi kiểm SHA của thành viên. Không truy cập vị trí cũ.
+[Bộ visual](../../../tests/q12116/test_joint_visual_inputs.py) đạt 62/62
+mỗi vai trò gồm ba ca mới với đối chứng sai digest, sai packet và
+đường dẫn thoát thư mục. Không suy ra mọi manifest tùy ý đều di chuyển được.

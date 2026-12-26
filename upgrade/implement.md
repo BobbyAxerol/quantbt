@@ -98706,3 +98706,14 @@ Kiểm lại hash ELF, wheel, log, XML và cargo fmt cho quantbt-engine.
 Không suy ra kết quả ghép W từ việc khớp riêng Rust. AG giữ quyền ghi
 W. Budget 32 MiB, giữ hồ sơ .maturin/p0/freeze5, không xóa.
 Đĩa chung đổi -598016 byte khả dụng.
+
+#### P0 C5 · Hồ sơ theo lineage và visual sau di chuyển
+
+[Đối chiếu 23 ID](../docs/upgrades/p0/cross-review.md#phân-loại-23-id-còn-lại-của-c5).
+Codex giữ nguyên guard, đối chiếu 22 ca nguồn gốc theo phiên bản và sửa
+đọc visual ở worktree mới. Hai bản cài đạt 62/62 visual. Tách 22 bằng
+chứng lịch sử khỏi chứng nhận W. Không sửa baseline, hash hoặc gọi lại
+tài khoản lịch sử. Budget seal23 512 MiB và visual5 64 MiB. Giữ bản sao
+tách biệt để kiểm ghép, không xóa. Đĩa dùng chung giảm 605.290.496
+byte khả dụng từ đầu seal23. Đã đọc lại .maturin/p0/seal23.sha256
+094b88308d304dcf21bab120e1ba47aed3e6582813c2653fca93642e4e2da12b.
