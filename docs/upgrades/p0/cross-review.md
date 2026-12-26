@@ -129,3 +129,18 @@ Vị trí đầu phù hợp với trường owner cuối [FinancialAccountV1](..
 Mua 3 lot ở 101,6 và 7 lot ở 99,6 cho giá vốn đúng 100,2. Khi cần bán 4 lot ở 100,2, ví có 105 cent. Phí 0,5% làm tròn half-even một lần trên mỗi fill cho 2 lot là 100 cent, cho 3 lot là 150 cent. Kỳ vọng bán 2 lot, ví còn 5 cent, tồn 8 lot, realized bằng 0. Thực tế từ chối toàn bộ vì số thực 100,19999999999999 làm nhánh chọn cắt khối lượng bỏ qua giao dịch. Lỗi xuất hiện ở cả long và short, khi đủ phí 1, 2 hoặc 3 lot. Các đối chứng đủ phí 0 hoặc 4 lot và các giá vốn biểu diễn đúng đều đạt.
 
 Không dùng khả năng đóng một phần ở ngưỡng này làm bảo đảm trước khi đổi ELF. Cần kiểm trực tiếp chiều lãi, lỗ và hòa vốn trên giá vốn chính xác, giữ nhánh sản phẩm khác và rebate, xác nhận lại 20 ID, wallet, vị thế, restore và các ca chịu ảnh hưởng trên cả hai vai trò.
+
+### W · Kiểm chéo shared và package trên ELF 1c6702be
+
+Trước khi thay native, cùng hai vai trò core c39ecf5c, CPython 3.12 và JIT tắt. Codex đối chiếu ID bằng tên module và tên test có tham số. 814 ID trước đó, 1.991 ID shared từ 19 tệp và 298 ID package từ sáu tệp rời nhau. Trong nhóm package, 297 đạt ngay. Một ca PEP517 lỗi ở cả hai vai trò vì checkout thưa thiếu tools/q121_runtime/package16.py. Chạy lại đúng ID bằng tệp test và tools từ W c8d8c4b đạt trên cả hai. Giữ cả hai XML lỗi. Đây là tổng 3.103 ID đã có kết quả đạt từng vai trò qua nhiều lượt. Ca PEP517 chỉ kiểm tách lệnh build bằng mock.
+
+Codex khóa trước lịch inventory và oracle phân số theo input W-A 220ee5d2bf33. Chạy 28 ID trên từng bản cài, gồm hai backend, hai hoán vị và bảy lịch. So từng bar về NAV, vị thế từng chân, gross, phí, funding và residual. Kết quả cuối của bốn fixture như sau.
+
+| Tình huống | NAV cuối | Đối chứng |
+|---|---:|---|
+| 3 chân, thiếu giá chân cuối | 1014.271 | Bỏ quyết định không thể khớp |
+| 5 chân, delta E dưới minimum | 1500.188 | Giữ book cũ đến khi target tăng hợp lệ |
+| 8 chân, thiếu H khi xoay B và E | 996.9 | Chỉ đổi tỷ lệ lúc đủ giá |
+| Funding trước khi tăng B | 457.2 | Từ chối ở mức free 7.55 rồi giảm và đóng |
+
+W-S r3 của AG có 11 ID. Codex chạy lại cả hai vai trò và kiểm log riêng cho ca chia tồn đầu kỳ cùng bracket. Bắt buộc nhánh thành công, mỗi owner còn 2 và 3 lot, wallet 20020, fills +2 và −2. Đã yêu cầu AG bỏ nhánh cũng cho phép lỗi bất kỳ thuộc ValueError hoặc OutcomeInvalid. Không cộng 39 ID này vào tổng trên. Chưa suy ra quyền giảm động trên mọi bracket hay parity sàn.

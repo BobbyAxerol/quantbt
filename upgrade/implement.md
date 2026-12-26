@@ -98616,3 +98616,7 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### P0 · F9 đóng IOC bắt buộc tại giá vốn
 
 [Đối chứng Claude và Codex](../docs/upgrades/p0/cross-review.md#f9--đóng-bắt-buộc-tại-giá-hòa-vốn). W c8d8c4b kế thừa core a4be5a8. Codex kiểm lại đúng 6 lỗi trên 20 ID mỗi vai trò, không skip. Giữ .maturin/p0/c5-f9/red.sha256 d341ef0391bccb2e11478c4c858088cb26746a368cb7ebf7428acd826785d135 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung giảm 28.119.040 byte. Join3 là draft C5 thêm F9, test Rust dấu lãi và fixture mới, 4 GiB tăng thêm, giữ 5 GiB trống. Chưa nhận kết quả build. AG giữ W.
+
+#### P0 · Nhận W-A, W-S và kiểm lại shared, package
+
+[Biên nhận trước đổi ELF](../docs/upgrades/p0/cross-review.md#w--kiểm-chéo-shared-và-package-trên-elf-1c6702be). Codex đối chiếu hai vai trò, 3.103 ID kể cả một ID chạy lại trên W. Giữ .maturin/p0/w-domain/partial.sha256 798d45b9b466fc1bc2772998fc50e8fa609b845a87debed56827520da7bd6968, budget 128 MiB, đĩa chung giảm 604.819.456 byte tới mốc này. BAR1M còn chạy. 28 ID W-A và 11 W-S khớp từng vai trò, giữ .maturin/p0/wa/ws-wa.sha256 a4d2d84ca830257e9f42cf64d513964b886671cc7dd4c2f4e8002c823383a719 đã kiểm. Budget W-A 32 MiB, không scratch, đĩa chung giảm 536.514.560 byte. Claude đã khóa C-B. Đọc lại hash c5-accept và cb-sealed cùng log 14/48/6/125/100 trên ELF riêng của Claude, chưa kế thừa cho join3. AG cần siết fixture W-S.
