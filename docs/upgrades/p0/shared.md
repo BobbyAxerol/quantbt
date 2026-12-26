@@ -68,3 +68,24 @@ Both core wheels have SHA256
 The native ELF was `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`.
 This evidence covers receipt reconciliation for that pair. Recheck affected
 claims after integrating the changed native ledger.
+
+### A reduce-only stop can be rejected before it trades
+
+Reduce-only caps the exposure a fill can create. The gross linear profile also checks
+whether the account can fund completion at an eligible adverse price. A market
+sell can reach the lower instrument bound and a market buy the upper bound.
+An attractive quote at the next match does not waive this check.
+
+[Boundary test](../../../tests/q12116/test_p0_reduce_price_band.py).
+With cash 20,000, 800 lots at 100 and no fees, a 25-tick adverse move exhausts
+cash exactly. At 26 ticks the market close fails with
+`INSUFFICIENT_NATIVE_CURRENCY` and all 800 lots remain. Changing only the
+favorable bound has no effect. A limit at the executable quote one tick away
+fills in this fixture and leaves 19,200. A limit can remain unfilled across a gap.
+
+Use bounds valid for the instrument at the decision time. Avoid placeholder
+ceilings and do not narrow real bounds to force acceptance. Check rejection
+receipts, remaining protection and inventory after every trigger. In the shared
+short fixture a buy stop for three lots at a quoted 115 succeeded with a ceiling
+of 6,700 and failed at 6,800. A triggered child alone proves neither protection
+nor closure. This is a simulation admission policy, not a venue guarantee.
