@@ -98572,3 +98572,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Đối chiếu đầy đủ phạm vi source của R024
 
 [Đường dẫn và phạm vi](../docs/upgrades/p0/cross-review.md#r024--so-nguồn-sau-ghép-với-mac). W a4be5a8 khớp 1.543 tệp Git. Bản rà 257 thay đổi mang trạng thái REVIEW_REQUIRED, chưa đổi pin. Giữ .maturin/p0/pins-w/review.json 01ae8dc85a14dc697c34bcbb7b9cc3cac6a6f6710568340113e682feed449790 và manifest.sha256 9306eaeb. Budget 16 MiB, không phát sinh scratch, đĩa chung giảm 132.517.888 byte trong khoảng kiểm. AG đối chiếu lại sau C5, Codex kiểm chéo trước CI.
+
+#### P0-06 · C5 khi sửa giao dịch trên mã thứ hai
+
+[Phạm vi C5](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Claude bàn giao test Rust chưa chạy. Codex tính lại độc lập từng mã bằng phân số. Khi sửa giá bán mã 1 từ 110 lên 112, chênh lệch riêng mã 1 là +2. Nếu lần đính chính tính lại toàn bộ lịch sử, khoản đã chốt cũ 11 hoặc 13 của mã 0 được đối chiếu về 12. Tổng thay đổi khi đó lần lượt +3 hoặc +1, so với +2 trên phiên mới. Cả ba cùng kết thúc tại 1.048. Đây là oracle dự kiến cho restatement toàn sổ. Fixture sửa trực tiếp số dư để mô phỏng lệch cũ, chưa chứng minh tương thích checkpoint bằng artifact. Giữ .maturin/p0/c5-lineage/manifest.sha256 1317a998453a8fda01918bd71f49db0ad7f1779525bc2661d7c513f089ff5526. Budget 2 MiB, đĩa chung giảm 49.152 byte, không có scratch. Cần chạy test này với C5 ghép, kiểm riêng checkpoint gốc và không sửa lịch sử đã quan sát.
