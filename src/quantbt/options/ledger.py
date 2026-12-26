@@ -5,6 +5,7 @@ Multi-currency option ledger.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from decimal import Context, Decimal, localcontext
 from typing import Dict, Optional
 
 import pandas as pd
@@ -240,24 +241,27 @@ class OptionLedger:
         reporting_currency: str = "USD",
     ) -> float:
         """Return marked equity in reporting currency."""
-        total = 0.0
-        for currency, amount in self.cash.items():
-            total = finite_number(total + finite_number(amount, f"cash[{currency}]") * _conversion_rate(currency, conversion_rates, reporting_currency), "cash equity")
-        for symbol, position in self.positions.items():
-            finite_number(position.qty, f"position[{symbol}]")
-            if position.is_flat:
-                continue
-            if not marks or symbol not in marks:
-                raise ValueError(f"missing mark for {symbol}")
-            if not instruments or symbol not in instruments:
-                raise ValueError(f"missing instrument for {symbol}")
-            instrument = instruments[symbol]
-            total += (
-                float(position.qty)
-                * finite_number(marks[symbol], f"mark[{symbol}]", minimum=0.0)
-                * finite_number(instrument.multiplier, f"multiplier[{symbol}]", positive=True)
-                * _conversion_rate(instrument.premium_currency, conversion_rates, reporting_currency)
-            )
+        # Premium cash nearly cancels the short mark. Round only after
+        # conversion and netting, so equality at IM survives the FX products.
+        with localcontext(Context(prec=80)):
+            total = Decimal(0)
+            for currency, amount in self.cash.items():
+                balance = finite_number(amount, f"cash[{currency}]")
+                rate = _conversion_rate(currency, conversion_rates, reporting_currency)
+                total += Decimal(str(balance)) * Decimal(str(rate))
+            for symbol, position in self.positions.items():
+                qty = finite_number(position.qty, f"position[{symbol}]")
+                if position.is_flat:
+                    continue
+                if not marks or symbol not in marks:
+                    raise ValueError(f"missing mark for {symbol}")
+                if not instruments or symbol not in instruments:
+                    raise ValueError(f"missing instrument for {symbol}")
+                instrument = instruments[symbol]
+                mark = finite_number(marks[symbol], f"mark[{symbol}]", minimum=0.0)
+                multiplier = finite_number(instrument.multiplier, f"multiplier[{symbol}]", positive=True)
+                rate = _conversion_rate(instrument.premium_currency, conversion_rates, reporting_currency)
+                total += Decimal(str(qty)) * Decimal(str(mark)) * Decimal(str(multiplier)) * Decimal(str(rate))
         return finite_number(total, "equity")
 
     def equity_identity_report(
