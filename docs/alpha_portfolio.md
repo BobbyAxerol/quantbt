@@ -81,6 +81,31 @@ The joint acceptance example waits for the cancel receipt before
 transferring the released claim.
 [Receipt and restore example](../tests/test_mac_p11_joint.py)
 
+### Principal and owner equity at a transfer
+
+A recall or reallocation moves granted principal. The controller limits the
+transfer by the source claim less its margin charge and working holds, the
+remaining account resource budget and any destination mandate. Fees and
+funding change economic equity through native postings. They do not rewrite
+the principal balance. This shared account permits risk sharing. Do not use
+this profile to enforce a separate loss floor for each alpha.
+
+For example, a claim of 110 with a margin charge of 80 can release 30 once
+the working hold is gone and the account has enough headroom. With an entry
+fee of 2 and funding debit of 78, the owner's equity immediately before the
+transfer is 30. After the transfer its principal is 80 and equity is zero.
+The transfer itself adds no PnL to the physical account. A decision sees
+only delivered facts. Retrospective attribution uses the postings at the
+flow boundary, including payments whose receipt arrived later.
+
+Check `result.alpha_returns[alpha_id].status` before using a full-period
+return. Zero equity after redemption gives `FULL_REDEMPTION_SCOPE_END_REQUIRED`.
+A transfer from positive to negative equity gives `INVALID_REDEMPTION_CAPITAL`.
+If equity was already zero or negative before the flow, the status is
+`NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT`. A zero attribution
+residual alone cannot establish a usable owner return.
+[Funding boundary regressions](../tests/q12116/test_p0_funding_redemption_boundary.py)
+
 ## Read retained results
 
 - `result.nav` is native account NAV. `result.account(account_id)` returns the

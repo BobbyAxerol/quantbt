@@ -115,3 +115,54 @@ Claude giao 395 đường dẫn, tổng khai báo 3.226 hàm. Codex đối chi�
 | test_okx_working_credit.py | 50 | c5-extra |
 
 Hai tập ID và trạng thái giống nhau, không bỏ qua ca nào. Chỉ 68 ID mới ngoài c5-pair. Phải đối chiếu lại cả 100 ID khi thay ELF, cùng các ca đỏ về làm tròn trước khi ghép. Không dùng kết quả này để xác nhận C5 hoặc parity sàn.
+
+### C5 · Checkpoint trước thay đổi native
+
+Trên ELF `1c6702be`, Codex so 12 cặp checkpoint đã restore qua hai vai trò, ba giá mở 92/93/94 và hai cutoff 22/32. Cả 24 tệp khớp SHA256 lưu kèm và checksum nội bộ. Mỗi cặp có cùng run SHA, khác đúng ba byte trong payload và đổi checksum. Ở ba offset đó, các số u64 little-endian đều đổi cùng giá trị. Chênh lệch lần lượt là 26, 52 và 78 theo thứ tự chạy. Trong từng lượt, hai vai trò cho byte giống nhau ở cùng giá và cutoff.
+
+Vị trí đầu phù hợp với trường owner cuối [FinancialAccountV1](../../../rust/crates/quantbt-engine/src/account/native_currency/transaction.rs). Giải đọc đoạn cuối cho generation 4/5, lần ghi gần nhất t17/t27, posting 10/12 và fill 2/3 ở hai cutoff. Owner được cấp từ bộ đếm trong tiến trình. Hai offset còn lại chỉ xác nhận trùng giá trị. Không sửa byte, bỏ kiểm SHA hay ghép định danh giữa tài khoản. Đây là chẩn đoán trên bản cũ. Để nhận bản mới cần đọc lại checkpoint gốc, kiểm kết quả warm/cold và kiểm chiều quay lui riêng.
+
+### F9 · Đóng bắt buộc tại giá hòa vốn
+
+**OPEN trên ELF 1c6702be.** Codex chạy lại fixture Claude trên core trực tiếp và core dựng từ sdist. Cùng 6/20 ID đỏ, 14/20 đạt mỗi vai trò. Trong pool có tài khoản cấp collateral riêng, số dư của bên đó không được dùng để trả phí thay chủ vị thế. Phạm vi là IOC reduce-only một quote, không có depth book, độ trễ gửi bằng 0 và phí không âm.
+
+Mua 3 lot ở 101,6 và 7 lot ở 99,6 cho giá vốn đúng 100,2. Khi cần bán 4 lot ở 100,2, ví có 105 cent. Phí 0,5% làm tròn half-even một lần trên mỗi fill cho 2 lot là 100 cent, cho 3 lot là 150 cent. Kỳ vọng bán 2 lot, ví còn 5 cent, tồn 8 lot, realized bằng 0. Thực tế từ chối toàn bộ vì số thực 100,19999999999999 làm nhánh chọn cắt khối lượng bỏ qua giao dịch. Lỗi xuất hiện ở cả long và short, khi đủ phí 1, 2 hoặc 3 lot. Các đối chứng đủ phí 0 hoặc 4 lot và các giá vốn biểu diễn đúng đều đạt.
+
+Không dùng khả năng đóng một phần ở ngưỡng này làm bảo đảm trước khi đổi ELF. Cần kiểm trực tiếp chiều lãi, lỗ và hòa vốn trên giá vốn chính xác, giữ nhánh sản phẩm khác và rebate, xác nhận lại 20 ID, wallet, vị thế, restore và các ca chịu ảnh hưởng trên cả hai vai trò.
+
+### W · Kiểm chéo shared và package trên ELF 1c6702be
+
+Trước khi thay native, cùng hai vai trò core c39ecf5c, CPython 3.12 và JIT tắt. Codex đối chiếu ID bằng tên module và tên test có tham số. 814 ID trước đó, 1.991 ID shared từ 19 tệp và 298 ID package từ sáu tệp rời nhau. Trong nhóm package, 297 đạt ngay. Một ca PEP517 lỗi ở cả hai vai trò vì checkout thưa thiếu tools/q121_runtime/package16.py. Chạy lại đúng ID bằng tệp test và tools từ W c8d8c4b đạt trên cả hai. Giữ cả hai XML lỗi. Đây là tổng 3.103 ID đã có kết quả đạt từng vai trò qua nhiều lượt. Ca PEP517 chỉ kiểm tách lệnh build bằng mock.
+
+Codex khóa trước lịch inventory và oracle phân số theo input W-A 220ee5d2bf33. Chạy 28 ID trên từng bản cài, gồm hai backend, hai hoán vị và bảy lịch. So từng bar về NAV, vị thế từng chân, gross, phí, funding và residual. Kết quả cuối của bốn fixture như sau.
+
+| Tình huống | NAV cuối | Đối chứng |
+|---|---:|---|
+| 3 chân, thiếu giá chân cuối | 1014.271 | Bỏ quyết định không thể khớp |
+| 5 chân, delta E dưới minimum | 1500.188 | Giữ book cũ đến khi target tăng hợp lệ |
+| 8 chân, thiếu H khi xoay B và E | 996.9 | Chỉ đổi tỷ lệ lúc đủ giá |
+| Funding trước khi tăng B | 457.2 | Từ chối ở mức free 7.55 rồi giảm và đóng |
+
+W-S r3 của AG có 11 ID. Codex chạy lại cả hai vai trò và kiểm log riêng cho ca chia tồn đầu kỳ cùng bracket. Bắt buộc nhánh thành công, mỗi owner còn 2 và 3 lot, wallet 20020, fills +2 và −2. Đã yêu cầu AG bỏ nhánh cũng cho phép lỗi bất kỳ thuộc ValueError hoặc OutcomeInvalid. Không cộng 39 ID này vào tổng trên. Chưa suy ra quyền giảm động trên mọi bracket hay parity sàn.
+
+### W-S r4 và W-M r6 · Phân bổ sau funding
+
+AG đã bỏ nhánh chấp nhận lỗi ở ca mixed opening. Codex chạy lại trên cả hai bản cài trước C5, đối chiếu đúng 11 ID W-S r4 và 8 ID W-M r6 với XML của AG. 11 ID W-S thay thế cùng ID ở r3. W-M kiểm hành vi hiện tại, gồm hai điều kiện từ chối trước khi thực thi. Không tính các điều kiện đó là thanh lý thành công. Cùng mã hai owner bị chặn ở alpha_portfolio. Yêu cầu hai lần giảm bắt buộc bị chặn ở điều kiện maintenance IOC trước khi mở tài khoản.
+
+**W-M2 mở.** Với claim A 110, phí 4, funding ghi nhận −80 hoặc −140 tại t16, policy yêu cầu chuyển 50 ở t17. Cả hai lần chuyển 30 claim sang B, còn A 80. Số dư phân bổ residual bằng 0. Trường hợp đầu có INVALID_REDEMPTION_CAPITAL, trường hợp sau có NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT. Không dùng hai kết quả này làm lợi suất hợp lệ. Đây là chuyển quyền nội bộ, không có bằng chứng tạo tiền hoặc rút tiền khỏi ví. Giới hạn hiện dùng principal trừ margin và hold với headroom toàn tài khoản. MAC cần kiểm biên trước và sau receipt, realized, UPL, phí, funding và correction theo owner, quyền dùng vốn ở B và restore. Giữ đối chứng P11 tại t15 trước funding.
+
+### W-A và C-A · Kiểm chéo ba bên
+
+Codex kiểm lại 76 ID của Claude trên từng bản cài trước C5 với JIT tắt. 28 ID bao phủ các lịch W-A ở trên, 48 ID kiểm 12 ca mới của Claude qua hai backend và hai thứ tự chân. Các ca mới kiểm buffer, gross, IM và MM tại ngưỡng cùng hai phía ±0,01. Ngoài NAV và vị thế, kiểm đúng danh sách timestamp và lý do từ chối, gross và free_after_im khi có oracle, tổng phí, funding và residual. Không cộng lại 28 ID.
+
+Hai JSONL thực thi của AG trùng SHA256 d7610bc27523. Cả 16 hàng trên từng vai trò khớp lịch vị thế, gross và NAV qua bảy bar. Oracle phân số Claude c19bd1078bcb và lịch tồn kho độc lập của Codex khớp cả tổng phí và funding. Từ chối đúng chân C/E/H/B tương ứng. Không suy ra quyền khóa vốn trên lệnh đang chờ hoặc atomic thực tại sàn.
+
+### W trước C5 · Đối chiếu theo ID
+
+Hai vai trò có cùng 4.255 ID phân biệt theo module và tên test gồm cả tham số. Ngoài 814 ca ban đầu có 1.991 shared, 298 package và 1.152 BAR1M. Trong đó 4.254 đạt trên ELF 1c6702be. Lượt package đầu thiếu tools/q121_runtime/package16.py trong sparse checkout. Đã chạy riêng đúng ID PEP517 từ cây đầy đủ trên hai bản cài. Ca BAR1M đòi native trước nâng cấp đã skip trên native hiện hành, chạy riêng cùng ID với ELF 0.4.5 (99a644fb) và xác nhận từ chối trước khi tạo owner. Log lỗi và skip được giữ. Chỉ kế thừa trong phạm vi artifact và JIT tắt, chưa bao gồm sửa STP và C5.
+
+### C5 · Rà lại 61 lỗi môi trường trên ELF trước sửa
+
+Codex lấy chính 61 ID từ tiers-env-old-elf.log của Claude. Hai bản core c39ecf5c dùng ELF 1c6702be và tắt JIT. Mỗi bản đạt 43/43 FX với fixture capture tổng hợp của tests/liquidity_q121165/conftest.py và 4/4 sampler continuation với cmaes 0.12.0 từ R021. So 121 tệp capture theo tên và nội dung, không có sai khác. Không suy ra môi trường trùng uv.lock.
+
+14/14 ca ownership U09 đạt trên source W c8d8c4b, chạy tuần tự và ghim package, extension, SHA256 trước import, gồm kiểm tiến trình con có SIGINT. Test cưỡng chế origin src/quantbt nên không cộng 14 vào số ca installed. Các log lỗi ban đầu vẫn được giữ. Lặp lại với native sau sửa trước khi kết luận hồi quy C5. U02 dùng hồ sơ pilot riêng.

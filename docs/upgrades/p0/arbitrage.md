@@ -169,3 +169,13 @@ Inspect `package_rejection_report` for `atomic_risk_limit` and the fields
 required change is too small for the account kernel (at most 1e-12 contracts),
 the whole update is refused. A rejected proposal cannot become the reference
 position for subsequent deltas. [Eight-leg example and boundary tests](../../../tests/q12116/test_p0_atomic_limits.py).
+
+### Partial reduction below the free equity floor
+
+[Funding and reentry regression](../../../tests/q12116/test_p0_atomic_reduction_buffer.py)
+starts at 410 with a floor of 9. Entry costs 0.4. Funding debits 2 before
+the reduction from gross 400 to 399.6. The reduction costs 0.0004 and leaves
+7.9996 free. The account may reduce again or exit. Restoring gross to 400
+would leave 7.5992 free. Reversing would leave 6.8. Both requests are
+rejected with no change to inventory or cash. Closing costs 0.3996 and leaves
+407.2. This example uses one quote wallet, no slippage and a close clock.

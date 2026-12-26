@@ -1,6 +1,6 @@
 # P0 · Điều kiện nghiệm thu theo hợp đồng
 
-**Trước CI, ngày 26/12** · [Bản ghép W](cross-review.md) có 814 ID đạt trên mỗi bản cài khi tắt JIT. Core `a4be5a8` (`c39ecf5c`), ELF `1c6702be`, kiểm thêm 16 ca từ `4471e0b` đã ghép ở `2b0e235`. Đối chiếu theo [unified plan](../../../upgrade/implement.md). Chưa đủ điều kiện chứng nhận phiên bản. Các bảng source và [bản cài 92f39d2](installed-review.md) bên dưới là lịch sử.
+**Trước CI, ngày 26/12** · [Bản ghép W](cross-review.md) có 814 ID ban đầu, mở rộng đến 4.254 ID trên ELF hiện hành và một đối chứng ELF cũ mỗi vai trò khi tắt JIT. Core `a4be5a8` (`c39ecf5c`), ELF `1c6702be`, kiểm thêm 16 ca từ `4471e0b` đã ghép ở `2b0e235`. Đối chiếu theo [unified plan](../../../upgrade/implement.md). Chưa đủ điều kiện chứng nhận phiên bản. Các bảng source và [bản cài 92f39d2](installed-review.md) bên dưới là lịch sử.
 
 ## Phạm vi có bằng chứng trên W
 

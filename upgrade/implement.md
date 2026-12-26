@@ -98632,3 +98632,55 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Nhận AG-P0, AG-PINS và AG-LOCK
 
 Codex kiểm biên nhận d453f2cf385c, 30a5114efb78 và 6c6f2edff162. [Bảng công bố](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w) tách chế độ JIT, từ chối Rust target cho gói tùy chỉnh, các nhóm Nautilus và giới hạn WFO. Các mốc 70/71/75 đúng theo phạm vi. R019 có bước đóng gói lại bằng ZIP_STORED. Giữ giới hạn offline, không đổi lock. Chỉ đọc bằng chứng, không tạo scratch. AG xác nhận bốn gói lúc 13:39:19 UTC.
+
+#### P0 · Kiểm tra W-I và checkpoint trước C5
+
+Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đúng hai parent 2b0e235 và 8f31f69, thay đúng bốn tệp tài liệu. [Đối chiếu 12 cặp checkpoint](../docs/upgrades/p0/cross-review.md#c5--checkpoint-trước-thay-đổi-native) giữ .maturin/p0/c5-wire/manifest.sha256 e9f6e74e4d0fdefd927617e84976401b7d2c3362ed7634220c19ac4e9fd5a1f8 đã đọc lại, budget 4 MiB, không scratch, đĩa chung giảm 15.261.696 byte. Chưa chốt rollback C5.
+
+#### P0-01 · Giảm dưới ngưỡng vốn sau funding
+
+[Oracle và test cố định](../docs/upgrades/p0/arbitrage.md#partial-reduction-below-the-free-equity-floor). Codex kiểm c8d8c4b dùng lại hai core c39ecf5c và ELF 1c6702be, JIT tắt. Cả 8 ID đạt từng vai trò, hai backend, hai thứ tự chân, tăng lại hoặc đảo chiều. Bỏ min_free_equity trong bộ nhớ làm sai inventory cả 8 ID trên direct. Lượt âm đầu lỗi đọc cột khi báo cáo rỗng, đã chuyển kiểm inventory lên trước và giữ cả hai log. Không sửa runtime. Budget chung W-A 32 MiB, không scratch, đĩa chung giảm 86.310.912 byte trong lần kiểm cuối. Đã đọc lại .maturin/p0/wa/buffer.sha256 86956b9ff72e925a512ae20a79b3f8d05d6c4fd7013cecf47c0b5b61f82432df. W-A 4 fixture đang chờ riêng.
+
+#### P0 · F9 đóng IOC bắt buộc tại giá vốn
+
+[Đối chứng Claude và Codex](../docs/upgrades/p0/cross-review.md#f9--đóng-bắt-buộc-tại-giá-hòa-vốn). W c8d8c4b kế thừa core a4be5a8. Codex kiểm lại đúng 6 lỗi trên 20 ID mỗi vai trò, không skip. Giữ .maturin/p0/c5-f9/red.sha256 d341ef0391bccb2e11478c4c858088cb26746a368cb7ebf7428acd826785d135 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung giảm 28.119.040 byte. Join3 là draft C5 thêm F9, test Rust dấu lãi và fixture mới, 4 GiB tăng thêm, giữ 5 GiB trống. Chưa nhận kết quả build. AG giữ W.
+
+#### P0 · Nhận W-A, W-S và kiểm lại shared, package
+
+[Biên nhận trước đổi ELF](../docs/upgrades/p0/cross-review.md#w--kiểm-chéo-shared-và-package-trên-elf-1c6702be). Codex đối chiếu hai vai trò, 3.103 ID kể cả một ID chạy lại trên W. Giữ .maturin/p0/w-domain/partial.sha256 798d45b9b466fc1bc2772998fc50e8fa609b845a87debed56827520da7bd6968, budget 128 MiB, đĩa chung giảm 604.819.456 byte tới mốc này. BAR1M còn chạy. 28 ID W-A và 11 W-S khớp từng vai trò, giữ .maturin/p0/wa/ws-wa.sha256 a4d2d84ca830257e9f42cf64d513964b886671cc7dd4c2f4e8002c823383a719 đã kiểm. Budget W-A 32 MiB, không scratch, đĩa chung giảm 536.514.560 byte. Claude đã khóa C-B. Đọc lại hash c5-accept và cb-sealed cùng log 14/48/6/125/100 trên ELF riêng của Claude, chưa kế thừa cho join3. AG cần siết fixture W-S.
+
+#### P0-03/04 · Nhận W-S r4 và W-M r6
+
+[Đối chiếu Codex trên hai vai trò](../docs/upgrades/p0/cross-review.md#w-s-r4-và-w-m-r6--phân-bổ-sau-funding). 19 ID khớp, gồm 11 ID thay thế. Chuyển vốn sau funding gây hai trạng thái lợi suất không hợp lệ, chưa nhận thanh lý. AG W-M2 và Claude C-S kiểm riêng quyền chuyển claim. Giữ .maturin/p0/ws-m/manifest.sha256 e6f9c743f767b9a7b28855601ec1de81fda9abd63c75ed361e0d97481b82de1c đã đọc lại. Budget 64 MiB, không scratch, đĩa chung giảm 221.184 byte.
+
+#### P0-01 · Nghiệm thu W-A và C-A
+
+[Đối chiếu ba bên](../docs/upgrades/p0/cross-review.md#w-a-và-c-a--kiểm-chéo-ba-bên). Codex chạy thêm kiểm tra chi phí và lý do từ chối, 76/76 từng vai trò trước C5, 48 ID ngoài lịch cũ. Giữ .maturin/p0/ca/manifest.sha256 5278bda0bdd97536d90768aef600e6d3af19f8bdc94b955df0e669eaed2c7db7 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung tăng 7.536.640 byte.
+
+#### P0-04 · Đối chiếu C-S và biên vốn kinh tế
+
+[Phân biệt principal và equity](../docs/alpha_portfolio.md#principal-and-owner-equity-at-a-transfer). Cùng hai vai trò c39ecf5c, ELF 1c6702be, JIT tắt. Codex kiểm 14 ID C-S từ posting và 14 ID mới tại debit 76/77/78/79/107/108/109, giờ quyết định t15 hoặc t17 quanh receipt t16. 28/28 mỗi vai trò. Chuyển 30 là đúng hạn mức principal P11. Trừ phí khỏi hạn mức này sẽ đổi cả oracle P10 từ 20 xuống 18 và P11 từ 30 xuống 28. NAV tài khoản và residual khớp, không ép lợi suất hợp lệ sau redemption. Không cấp claim cô lập lỗ từng alpha hay thanh lý tự động. Giữ W-M2 về correction và quyền dùng vốn sau chuyển. Đã kiểm .maturin/p0/cs/manifest.sha256 e230c67c2a8c577a090e08da3f7d17604d5528153560b37d30e8349340d63da6. Budget 32 MiB, không scratch, đĩa chung giảm 765.952 byte.
+
+#### W trước C5 và C-B · kiểm ghép 26/12
+
+[Ma trận](../docs/upgrades/p0/cross-review.md#w-trước-c5--đối-chiếu-theo-id) đã kiểm cùng ID hai vai trò, 4.254 đạt trên ELF 1c6702be và một đối chứng từ chối trên 99a644fb. Giữ cả lỗi harness và skip, đã có replay đúng điều kiện. .maturin/p0/w-domain/final.sha256 61351a5b80379b141ec23be6aba7d3b242af745a98771df1793cc698788c3bd1. Budget 128 MiB, giữ 1.184.881 byte khi đo, không scratch, đĩa chung giảm 695.250.944 byte khả dụng.
+
+[C-B](../docs/upgrades/p0/bar1m.md#c-b--giá-khớp-ngoài-và-lệnh-đối-ứng-cùng-tài-khoản) 528 ID mỗi vai trò gồm 4 ID mô tả hành vi STP cũ cần thay bằng oracle độc lập. C-S 30 đạt, Claude 6 đỏ và 6 đối chứng đúng mỗi vai trò. Fixture Codex ban đầu thiếu handshake, sửa harness rồi tái hiện 14 đỏ và 6 đối chứng đúng mỗi vai trò. Manifest .maturin/p0/cb/baseline.sha256 af4e5d1db3bdac19e77e86a3859e9fe5916c07b73485947acd23cc0368649a78, stp/baseline.sha256 065b60d2b23004d69c130fff0dd3e2a9271f1c3e79b3d18fda5b262305f84d57, stp/touch.sha256 3566aae2672c90cacdaae9ac92c25096bc0f32f7a9e4826fbe720de3b89ac8eb. Budget 48 và 64 MiB, giữ log và XML, không scratch, đĩa chung giảm lần lượt 17.883.136 và 85.139.456 byte khả dụng. Codex xử lý tại hai nhánh modeled path, kiểm lại hai vai trò và ABI. AG kiểm ghép W, Claude đối chứng độc lập. Join3 thoát 143 khi đợi slot, chưa có kết quả build. Giữ join4 chờ main.
+
+#### P0 shared · C-S bracket và biên vốn khi đóng
+
+[Contract và test](../docs/upgrades/p0/shared.md#a-reduce-only-stop-can-be-rejected-before-it-trades). Codex đối chiếu Claude C-S hai owner, hai hướng, hai kỳ funding, phí và quyền theo receipt, 16/16 từng bản. Trong 47 ID của Claude có 40 đạt và 7 phản ví dụ cho giả định mọi reduce-only đều được đóng. Bốn lệnh market vượt khả năng tài trợ tại biên và ba stop short trần từ 6.800. Giữ nguyên kết quả đỏ. Kiểm riêng 32/32 ID mỗi bản đảo biên thuận và nghịch, limit và market, long và short, so lý do từ chối, cash và vị thế. Không đổi admission hay suy ra parity sàn. Cùng core c39ecf5c và ELF 1c6702be trước C5, JIT tắt. AG kiểm lại khi ghép native. Budget 24 + 16 MiB, không scratch, giữ log và XML, dung lượng khả dụng chung giảm 851.968 byte từ đầu lượt. Đã đọc lại .maturin/p0/bands.sha256 dc9645518ea999a8deb675531274093e5dcbccd650ee2cd92144ec35ea2d33c1.
+
+#### C-B · Giá chạm, lượng được phép khớp và lỗi terminal
+
+[Oracle BAR1M](../docs/upgrades/p0/bar1m.md#c-b--khi-nào-lệnh-cũ-còn-có-thể-khớp). Core c39ecf5c, ELF 1c6702be trước sửa, hai vai trò JIT tắt, khớp ID và trạng thái XML. Codex kiểm riêng từng tập sau, có đầu vào trùng nên không cộng số ca.
+
+- cbv3 có 424 đỏ trên 1.240. Trong 680 lượt v3 có 400 đỏ đúng các đường hai luật khác nhau. Riêng seeded_052 có 4 lỗi terminal. Trong 528 ca v2 thay 4 kỳ vọng cũ bằng đường giá gốc thì chính 4 ca đó đỏ. Còn 6/12 ca stop và 14/20 ca ưu tiên sai.
+- cbv3b có 90 đỏ trên 288 lượt partial. Riêng 32 ca cold restore tại 9 mốc đều lặp lại đúng kết quả, không chứng minh fill đúng. Dust có 2 đỏ trên 4. Codex kiểm thêm 48 gồm 20 ca ưu tiên và 28 ca lưới tiền. 14/28 sai khi quantum bằng 2, gồm cả volume 3 chỉ sai trạng thái hủy.
+- seed052 đổi limit bán 91 sang 96, giữ giá 100 hoặc 97 nếu được khớp. Với volume phút hai 2, 4, 5 thì 12/12 đối chứng 96 khớp đúng, cả khi giá vốn lẻ. Tại 91 có 4 sai fill và 8 terminal. Không hạ yêu cầu oracle.
+- Giữ .maturin/p0/stp-red.sha256 10425ffb6f8a1b3a77e55f62a3a2e56c1695d1ec6bc769d4ebd59a5f3221dc23 gồm liên kết partial-old.sha256, seed052.sha256 43dbd2b7fe1d6750047663629df854d3e139476d6301a9dc768a5ff6449269e9. Kiểm hash sau chạy, giữ XML, log và input, không scratch. Budget 96/48/12/24/16 MiB. Dung lượng chung từ đầu cbv3 tới khi chốt stp-red giảm 3.661.824 byte khả dụng, lượt seed052 giảm 167.936 byte.
+- Claude phát hiện thiếu xử lý Result ở F9, Codex kiểm chữ ký position_key_v1 và sửa trong join5. Trước khi main nhận việc, thay bản nháp join4 bằng join5 với manifest riêng b22fd559dc9278d051bbd34e5c8c755d9223adabe02b5f6cf88857ec97661081, giữ nguyên slot và bản gốc. Kiểm demand_lots của cả hai phía tại giá chạm với volume còn lại trên hai nhánh modeled. Chờ build, hồi quy nghiệp vụ trên hai vai trò, ABI và rollback. AG giữ quyền ghép W.
+
+#### C5 · Kiểm lại môi trường của Claude trên W
+
+[Đối chiếu theo ID](../docs/upgrades/p0/cross-review.md#c5--rà-lại-61-lỗi-môi-trường-trên-elf-trước-sửa). Codex đạt 14 U09 source và 47 FX/WFO trên từng bản cài với ELF trước sửa. Tổng 61 ID phân biệt theo đúng vai trò, không tính cmaes R021 là lock. Giữ 121 tệp capture FX giống từng byte mỗi vai trò, XML và bằng chứng child. Kiểm lại .maturin/p0/env61-old.sha256 098c7d45dc577fc4a54ab07f03e5c3957d5146704921f0e82c8a717a0392a020. Budget 96 MiB, giữ 4.701.550 byte, không scratch, đĩa chung giảm 7.622.656 byte khả dụng. Cần đối chiếu lại trên ELF tích hợp, kiểm riêng U02 và giữ giới hạn source pin.
