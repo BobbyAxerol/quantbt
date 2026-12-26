@@ -1,0 +1,36 @@
+# P0 · Quyền giảm vị thế trong tài khoản chung
+
+Owner MAC và Q121. Dùng [SharedNettingV1.from_orders](../../../src/quantbt/alpha_portfolio/shared_netting.py) cho replay đã lên lịch trên một sổ native, có đầy đủ audit. Chính sách này cấp quyền theo lot cho từng alpha, tài khoản, instrument và phía vị thế. Tiền mặt, phí, reserve tiền, giá khớp và quyết định thanh lý vẫn do engine native ghi nhận.
+
+| Chính sách | Nguồn quyền giảm | Quyền dư sau khi hủy |
+|---|---|---|
+| `opening_only` (mặc định) | Theo [hợp đồng hiện hành](../../alpha_portfolio.md), chia số dư đầu phiên khi có nhiều chủ | Giữ nguyên |
+| `received_fills_v1` | Thêm fill mở lệnh thường đã nhận trước lệnh mới | Giữ nguyên |
+| `received_release_v1` (opt-in) | Cùng quy tắc nhận fill | Trả lại phần chưa dùng sau xác nhận hủy hoặc hết hạn |
+
+## Cách dùng
+
+```python
+from quantbt.alpha_portfolio import SharedNettingV1
+
+plan = SharedNettingV1.from_orders(
+    financial_request=request,
+    command_owners=((10, "a"), (20, "a"), (30, "a")),
+    opening_splits=((0, 0, "a", 5), (0, 0, "b", 3)),
+    reduction_policy="received_release_v1",
+)
+out = plan.simulate()
+positions = out.received_lots(23)
+```
+
+Xem [fixture tạo request và các đối chứng](../../../tests/q12116/test_p0_received_release.py). Alpha a giữ 5 lot, alpha b giữ 3. Lệnh giảm 10 đặt 5 lot, khớp 2. Lệnh 20 hủy phần dư ở t9, client nhận lúc t12. Lệnh 30 tại t12 chưa có quyền dùng số dư đó. Tại t13 có thể dùng 3 lot. Sau khi nhận fill cuối ở t23, a còn 0 và b vẫn còn 3. Áp dụng đối xứng cho vị thế short.
+
+Mỗi lệnh giữ mức tổng cao nhất đã yêu cầu qua các revision. Chỉ hoàn một lần khi nhận `Canceled` hoặc `Expired` với lượng working bằng 0 và có số khớp lũy kế. Không lấy yêu cầu cancel, lệnh bị từ chối hoặc amend giảm lượng làm bằng chứng trả quyền. Đối chiếu khớp lũy kế với các fill gốc trước khi xuất kết quả. Không tái dùng quyền của cây bracket hoặc của chủ khác.
+
+## Thanh lý và giới hạn
+
+Khi `pooled_maintenance=(50,)`, quyền của mỗi chủ có lệnh giảm vẫn phải chừa tổng cap các mandate trên đúng book. Ví dụ stress chung có a giữ 6, b giữ 4, mandate bán 4. Các phần thực phân bổ là −2 và −2. Sau khi nhận xác nhận hủy lệnh giảm chưa khớp, a có thể dùng lại 2 lot. Lệnh 3 lot bị từ chối khi đối soát. Cơ chế bảo thủ này không giải phóng cap theo suy đoán thanh lý đã xong. Quy tắc đóng bảo vệ trước thanh lý trên BAR1M giữ nguyên. Các tổ hợp không được native cho phép vẫn bị chặn.
+
+Đây là kiểm tra khi đối soát replay. Một lịch không hợp lệ gây `OutcomeInvalid` trước khi trả phân bổ. Không dùng API này như bộ chặn lệnh trực tuyến. Kết quả ghim chính sách vào plan identity. Khi quay lại chính sách cũ, tạo plan mới và kiểm lại quyền, không gắn lại biên nhận khác identity.
+
+Đã đối chiếu riêng trên source Python với native ELF `1c6702bedf19`. Còn xác minh trên hai bản cài của ứng viên mới. Chưa chứng nhận mọi tổ hợp hedge, tài khoản nhiều tiền tệ, mandate hoặc thanh lý ở endpoint `alpha_portfolio` khác.

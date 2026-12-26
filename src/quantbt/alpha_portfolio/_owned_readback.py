@@ -269,8 +269,11 @@ def allocate(plan, result, roots, owners, initial, limits, reductions, budgets):
     _wallets(component, pages)
     dispatch = FundingDispatch(clock)
     reports = _reports(result.native.order_execution, roots, component)
-    if plan.reduction_policy == "received_fills_v1":
-        validate_received_rights(component.order_bundle.scheduled_commands, roots, initial, reports, reductions, budgets)
+    if plan.reduction_policy != "opening_only":
+        validate_received_rights(
+            component.order_bundle.scheduled_commands, roots, initial, reports, reductions, budgets,
+            release_terminal=plan.reduction_policy == "received_release_v1",
+        )
     opening = {key: dict.fromkeys(sorted(roster), 0) for key, roster in owners.items()}
     for key, book in initial.items():
         opening[key].update(book)

@@ -76,10 +76,14 @@ def portions(lots, assigned, realized, fees):
     return tuple(OwnerPortion(alpha, size, values[alpha], tuple(charges[alpha])) for alpha, size in assigned)
 
 
-def validate_received_rights(commands, roots, initial, reports, reductions, budgets):
+def validate_received_rights(
+    commands, roots, initial, reports, reductions, budgets, *, release_terminal=False,
+):
     """Validate a sealed replay before exposing its result to any consumer.
 
-    Reserve each order's highest requested total, even if later canceled.
+    Reserve each order's highest requested total. Only received_release_v1
+    refunds unused lots upon a confirmed cancellation or expiry. A terminal
+    ACK includes cumulative filled lots, even if a fill report arrives late.
     An amend can acquire extra rights only from fills already received
     strictly before that command. New receipts cannot repair past deficits.
     """
@@ -87,24 +91,41 @@ def validate_received_rights(commands, roots, initial, reports, reductions, budg
     for key, book in initial.items():
         for alpha, lots in book.items():
             inventory[key, alpha] = abs(lots)
+    # Commands sort before receipts at equal timestamps. Thus an ACK at t
+    # cannot fund a new request at t, regardless of tape or report ordering.
+    demand, credit, refund = range(3)
     events = []
+    actual = defaultdict(int)
     for receipt in reports.values():
         root = roots[receipt.root_order_id]
+        if release_terminal and receipt.order_id in reductions:
+            actual[receipt.order_id] += abs(receipt.signed_lots)
+            report = receipt.report
+            if report.kind in ("Canceled", "Expired") and report.terminal:
+                events.append((report.received_at, refund, receipt.order_id, report.filled))
         # Protected parents and their exits stay in their own tree. Neither
         # a mandatory close nor a manual close grants new ordinary rights.
         if (receipt.signed_lots and root.first == root.last
                 and not root.forced and receipt.order_id not in reductions):
-            events.append((receipt.report.received_at, 1, receipt.order_id, abs(receipt.signed_lots)))
+            events.append((receipt.report.received_at, credit, receipt.order_id, abs(receipt.signed_lots)))
     for row in commands:
         cmd = row.command
         if cmd.order_id in reductions and cmd.action in ("place", "amend"):
-            events.append((row.economic_at, 0, cmd.order_id, cmd.demand_count))
+            events.append((row.economic_at, demand, cmd.order_id, cmd.demand_count))
     maximum = defaultdict(int)
-    for at, entry, order, amount in sorted(events):
+    closed = {}
+    for at, event, order, amount in sorted(events):
         root = roots[order]
         key = root.key, root.owner
-        if entry:
+        if event == credit:
             inventory[key] += amount
+        elif order in closed:
+            raise OutcomeInvalid(f"duplicate terminal receipt or amendment after terminal for order {order}")
+        elif event == refund:
+            if order not in maximum or not 0 <= amount <= maximum[order]:
+                raise OutcomeInvalid(f"invalid terminal reduction count for order {order}")
+            inventory[key] += maximum[order] - amount
+            closed[order] = amount
         elif amount > maximum[order]:
             inventory[key] -= amount - maximum[order]
             maximum[order] = amount
@@ -112,3 +133,8 @@ def validate_received_rights(commands, roots, initial, reports, reductions, budg
             # side, even when their future depth or final allocation is zero.
             if inventory[key] < budgets.get(root.key, 0):
                 raise OutcomeInvalid(f"insufficient received owner lots for order {order} at {at}")
+    # Audit conservation only after the chronological sweep. Later reports
+    # can invalidate a history, never supply rights to an earlier decision.
+    for order, filled in closed.items():
+        if actual[order] != filled:
+            raise OutcomeInvalid(f"terminal reduction and actual fills disagree for order {order}")
