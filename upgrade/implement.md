@@ -98682,3 +98682,15 @@ AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42c
 #### P0 atomic spot · Thứ tự cấp vốn và rollback sổ nhiều mức
 
 [Quy tắc và sáu thứ tự](../docs/upgrades/p0/arbitrage.md#spot-packages-on-the-native-order-route). Codex kiểm trên hai core join5. Mỗi bản đạt 504/504 split depth v2 của Claude (v1 đã thấy kết quả, v2 điều chỉnh giả định), 26/26 bảng sáu thứ tự mở rộng và 24/24 hồi quy cố định trong repo với cảnh báo thành lỗi. Giữ lượt trước có cảnh báo. Các lượt chồng phạm vi, không cộng tổng. Phân biệt thực thi tất cả hoặc không chân nào với cấp tiền tuần tự, chỉ spot cùng quote. Budget 64/32/16/16 MiB, giữ fixture, hash, XML và log. Đĩa chung đổi -29900800 byte, không xóa. Đã kiểm .maturin/p0/atomic7.sha256 3875a01a103033f57af71d0b511ffbe7e69b665a75a540fd1b738ca304180d64. AG kiểm độc lập. Chưa suy rộng sang multi-currency hay thanh khoản thực.
+
+#### P0 join5 · BAR1M, hồi quy C5 và đối chứng nguồn
+
+[Biên nhận từng nhóm và 98 ID](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Mỗi core 1.945/1.945 trên chín nhóm và v4c 984/984. Giữ nguyên bốn
+lỗi đọc chéo accept5 và lỗi follow5, kiểm âm và rollback tách riêng.
+Codex xác minh chín ca thiếu tệp trên cả hai bản, 22 lệch source và
+một đường dẫn còn mở. Claude kiểm B–D. AG giữ W và R036. Budget
+accept5 và extra5 mỗi lượt 256 MiB, missing9 512 MiB. Xóa duy nhất
+bản sao missing9/case sau khi khớp 15.710 tên. Đĩa chung tăng
+312.287.232 byte lúc dọn. Kiểm lại 2.792 tệp gốc, log, XML và hash
+.maturin/p0/combined5.sha256 efe74750bf03d1369e89fd7f2bd2d65480c235d4705ddf8ae8dadd4a8fe6510d.

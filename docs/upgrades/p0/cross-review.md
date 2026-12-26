@@ -194,3 +194,43 @@ AG-BAR-DUST r2 trên cùng ELF có đúng 6 xanh và 2 đỏ mỗi vai trò, kh�
 Codex chạy lại v4c của Claude trên ELF 1c6702be, cả hai bản cài có 782 xanh và đúng 202 đỏ theo từng ID rules_differ trong 984 lượt. V4c đã điều chỉnh sau khi quan sát kết quả. Không tính là oracle mù. Bộ riêng one-touch có đáp án viết tay khóa trước, 54/54 mỗi bản gồm 18 đối chiếu mô hình và 36 lượt thực thi. Một revision chỉ thử ở điểm chạm hợp lệ đầu tiên có thanh khoản trong phút. Lot lẻ không thanh toán được ở điểm đó phải chờ phút kế hoặc revision mới. Không suy ra quy tắc của sàn. Giữ lỗi thu thập touch4 thiếu module oracle, đã chạy lại đủ phụ thuộc ở touch5.
 
 Codex đọc lại SHA và log C5 của Claude. Lô 011 dùng hai phần a/b sau khi tách xung đột import, giữ hai lượt lỗi thu thập riêng. Kết quả 18.575 đạt, 81 thất bại, 17 lỗi, 25 bỏ qua. Khớp đủ 98 ID và lô trong bảng 06cce07e. Trong đó 66 ID nằm trong đối chứng env61, U02, CLI3 và continuation trên nền cũ, gồm cả ca cần source. Chín ca Claude báo xanh khi bổ sung tệp cần kiểm lại độc lập. Còn 22 lệch nguồn niêm và một ca đường dẫn. Hai manifest account và calendar đúng hash nhưng 17 và 3 tham chiếu tuyệt đối có thư mục cha khác vị trí hiện tại. Giữ guard đọc tệp cùng thư mục. Chưa cộng bất kỳ lượt chạy bổ sung nào vào kết quả gốc.
+
+### join5 · So theo ID trên hai bản cài
+
+Native wheel bbf684f1c5e7f88006f5034cdeac88ab56f0a01582d7f8d934d52ba4974f6a80,
+ELF 506764110b48aef10c0b3a4b9b3cd0c31104a1a040c0acb9416cddab5271cbf2.
+Codex kiểm nguồn import, ID, trạng thái và vai trò core. Mỗi cột là số
+ca trên một bản cài. Các bộ bổ sung có giao nhau, không cộng thành số
+lỗi độc lập.
+
+| Nhóm | Đỏ trên ELF cũ | Đạt trên join5 |
+|---|---:|---:|
+| bands2 | 0 | 32 |
+| c5-extra | 0 | 68 |
+| c5-f9 | 6 | 20 |
+| c5-pair | 61 | 189 |
+| cbv3 | 424 | 1.240 |
+| cbv3b | 90 | 320 |
+| dust | 2 | 4 |
+| priority | 28 | 48 |
+| seed052 | 12 | 24 |
+| Tổng chín nhóm | 623 | 1.945 |
+
+Ngoài bảng, v4c đạt 984/984 gồm 202 từng đỏ. One-touch 54, AG-BAR
+32, AG dust 8, W-M2 37, CLI và sampler 3, score 7 đều đạt trên mỗi
+bản. V4c là hậu kiểm. [Giả định BAR1M](bar1m.md#c-b--quy-tắc-đã-kiểm-trên-native-50676411).
+
+Đợt accept5 ban đầu có 11/15 lệnh thành công và bốn lỗi khi kỳ vọng
+đọc chéo ELF. Follow5 cũng dừng ở cùng guard sau khi kiểm U02 và env61.
+Không đổi trạng thái các lượt bị chặn. [Nghiệm thu riêng điều kiện
+restore](other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5) kiểm lại
+từng chiều. Với checkpoint BAR1M, log Claude 5ad81362 ghi 192 lượt
+mỗi chiều. 168 lượt khớp hành vi thư viện đích, 24 lượt giữ hành vi
+nguồn từ C4. Phép so này kiểm chuỗi fill, không chứng nhận toàn ledger.
+
+Trong 98 ID C5, 66 có đối chứng bổ sung gồm 14 ca bắt buộc source.
+Thêm chín ca trên cả hai core khi cung cấp bản sao đúng 2.792 tệp
+SHA256 b279724e của danh mục. Kiểm tại W 8a3a218 với source và tools
+từ Git archive, giữ nguyên bản niêm. Còn 22 source khác bản niêm và
+một ca gắn đường dẫn. Đây là phân loại của C5. Chờ so toàn bộ B–D
+trên join5 và kiểm lại hợp đồng tích hợp ở W.
