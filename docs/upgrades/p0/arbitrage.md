@@ -246,3 +246,14 @@ Opening at −102 leaves exactly enough for the reservation. Opening at
 −103 rolls back all five legs. Opening at −1 ends at 321. This checks
 signed inputs on native and client simulation with a 2% fee. It gives
 no borrowing authority and makes no claim about venue credit.
+
+### ACK33 · Tín hiệu khác 0 nhưng ngân sách dưới bước chung
+
+Với TARGET_NOTIONAL_TO_BASE_QTY, engine chọn bội số lớn nhất của
+bước khối lượng chung trong ngân sách. Beta hồi quy nhiều chữ số có
+thể làm bội số dương đầu tiên vượt ngân sách. Xem plan.rejections,
+precision_or_min_notional và below_package_quantum trên các chân.
+Cả atomic và best effort giữ nguyên inventory khi toàn gói bị chiếu
+về 0. Tín hiệu flat thực vẫn phát lệnh đóng. Nếu chiến lược giới hạn
+độ chính xác của beta, hãy khai báo trước quy tắc làm tròn, kiểm lại
+exposure và sai số hedge. Engine không tự đổi tỷ lệ để ép khớp.

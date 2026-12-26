@@ -98935,3 +98935,44 @@ Budget 32 MiB, không xóa, đĩa chung giảm 946176 byte. Đã kiểm lại
 Phí per fill theo taker. Minimum lấy dấu của rate. Không đổi runtime.
 Budget 16 MiB, giữ toàn bộ, đĩa chung giảm 897024 byte. Đã kiểm
 .maturin/p0/ack30/retained.sha ca95fefb7dbb75bf8208b2772d41cc569a72036b245e08cb90868fcbb6ef0b3a.
+
+### P0 ACK31 · Q121/OMA · reserve theo vị thế vật lý
+
+[Oracle và phạm vi](../docs/upgrades/p0/shared.md#ack31--hai-mã-khớp-lệnh-cùng-tác-động-một-giá-vốn).
+W 977234f, ACK22 + join5 lỗi 18/30 mỗi vai trò. Chỉ đổi resources.rs,
+join6 ELF 5b0467c9, Rust 1179 đạt, 12 bỏ qua, ACK22 direct và rebuilt
+251/251 mỗi vai trò cùng ID. Quay lui bằng join5 cùng core, lỗi alias trở lại.
+.maturin/p0/ack31/retained.sha dbe0fc00228461844eb5049f79264d61ba166451b1f39916230e357db097c1f7.
+4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo, không xóa. Đĩa chung
+501067149312 → 499708440576 byte. Chờ kiểm lại trên ứng viên ghép.
+
+### P0 ACK33 · Arbitrage · không đóng gói do làm tròn
+
+[Chính sách và ca biên](../docs/upgrades/p0/arbitrage.md#ack33--tín-hiệu-khác-0-nhưng-ngân-sách-dưới-bước-chung).
+W 977234f với join6, oracle hai chiều và hai policy cùng fixture Claude.
+Trước sửa 12 lỗi/13. Sau sửa 76/76 gồm Phase 8 A–H. Kiểm nguồn,
+chờ wheel sau ghép. Quay lui core trả lại lỗi, giữ nguyên native.
+64 MiB, không xóa, đĩa chung 500478582784 → 498890272768 byte.
+.maturin/p0/ack33/retained.sha 092c8d38dbbf6782d1a7634ae85546114e063fa3e5ccd8ef144c3869aed9bedb.
+
+### P0 · Kiểm chéo AG và Claude trước ghép
+
+[Phạm vi và chặn còn lại](../docs/upgrades/p0/cross-review.md#ack27-ack28-và-ack34--tách-lỗi-đầu-vào-khỏi-kết-quả-hành-vi).
+Giữ log và manifest, không xóa. Dưới .maturin/p0 theo từng ACK,
+retained.sha đã kiểm, dung lượng trống trên đĩa dùng chung tính bằng byte.
+
+| ACK | Budget | Trước → sau | SHA256 |
+|---|---|---|---|
+| 27 |32 MiB|501381771264 → 498890280960|d8761be22db4f51ba3bcdb37873003a4ae0262760908dfb3a1cf0239343d9b2f|
+| 28 |48 MiB|501370941440 → 500405882880|742c0f8ad6cefefb4a9ec6639b433f33ad431fe0336756f55bd1201bc8915ca8|
+| 34 |48 MiB|499708522496 → 498890403840|c081765d1acb0654542e9fe70e1ec6c0a88383c05ac65b6fb2938ba0db6c02f4|
+
+### P0 ACK32 · D1 · checkpoint sau khi đầy nhật ký
+
+[Oracle, tương thích và giới hạn](../docs/upgrades/p0/shared.md#ack32--khôi-phục-sau-khi-nhật-ký-kết-quả-đầy).
+ACK22 với join5 lỗi 4/16 mỗi bản cài. join7 gồm ACK31 và D1,
+ELF 84a7e4d0, Rust 1179 đạt và 12 bỏ qua. Direct và rebuilt đều đạt
+331/331 cùng ID. Quay lui join5 tái hiện lỗi. Chờ cặp core mới kèm ACK33.
+4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo. Đĩa chung 500756873216 →
+498881490944 byte. Đã kiểm .maturin/p0/ack32/retained.sha
+bbfca868316bb08d7c09ac3285fa043324a9ca8d0a077b54cd3eadc7e21480ea.

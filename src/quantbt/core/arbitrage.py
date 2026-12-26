@@ -667,6 +667,15 @@ def build_arbitrage_order_plan(
         if changed:
             target_units = _compute_target_units(spec, raw_signal, sizes, ts, close_dict, ratio_dict)
             failed = _validate_target_units(spec, target_units, ts, close_dict, sizes)
+            if (
+                not custom
+                and raw_signal
+                and spec.sizing_policy.kind is SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY
+                and not any(target_units.values())
+            ):
+                # The common lot exceeds the budget. No leg can be sized,
+                # even under best effort. Only a flat signal requests exits.
+                failed = {symbol: {"below_package_quantum": 0.0} for symbol in symbols}
             if custom and raw_signal:
                 if len({ratio_dict[s].loc[ts] > 0 for s in symbols}) != 2:
                     raise ValueError("ratio update must retain both long and short legs")

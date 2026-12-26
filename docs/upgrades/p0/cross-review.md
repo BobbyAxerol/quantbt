@@ -422,3 +422,16 @@ khớp tập tương ứng. Đường dẫn còn lại là
 `__init__.py`. Trình tạo chạy với `--check` khớp cả JSON và Markdown.
 Đã so từng tệp src thay đổi với bản cài trực tiếp ACK22. Kiểm kê byte
 không thay thế việc duyệt logic từng thay đổi. Giữ nguyên pin hiện hữu.
+
+### ACK27, ACK28 và ACK34 · Tách lỗi đầu vào khỏi kết quả hành vi
+
+- ACK27 chạy lại b.011 trên nguồn W b8c1be6 + join5, khôi phục tệp
+  đầu vào thiếu theo manifest. Hai ca census trở lại xanh. 2151 đạt,
+  2 thất bại và 3 lỗi ở controller. Giữ nguyên năm chặn, không cập nhật
+  pin để làm xanh. Không suy rộng sang các lô chạy sau.
+- ACK28 trên ACK22 + join5 có 1586 ID đạt trên mỗi bản cài. Gồm 980
+  ca phí, 2 từ chối coin, 12 ca lệnh chờ, 588 futures long và 4 từ
+  chối bracket short. Từ chối đúng không chứng nhận hỗ trợ short.
+- ACK34 xác minh 51 hash bàn giao queue1226_next của AG. Chạy lại trên
+  ACK22 + join7 cả 100 ID mỗi bản cài, gồm 37 V6 signed, 31 atomic
+  thiếu thanh khoản và rollback, 32 reserve V2. Không nhân đôi số ca.

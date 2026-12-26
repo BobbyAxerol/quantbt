@@ -537,6 +537,14 @@ impl CarrySessionV1 {
         {
             return Ok(raised);
         }
+        // Matching is symbol-local, but two symbols may move the same
+        // position basis. Use the same scope as cover_pending_basis.
+        let position = match self.order_binding(addition)?.kind {
+            OrderInstrumentKindV1::Position { instrument } => {
+                Some((instrument, self.hedge_order_side(addition.place.order_id)?))
+            }
+            OrderInstrumentKindV1::Spot { .. } => None,
+        };
         for handle in state.indexes.active_priority_iter() {
             let close = state
                 .orders
@@ -546,13 +554,24 @@ impl CarrySessionV1 {
             // unreserved maintenance slice is checked when it executes.
             if !close.place.reduce_only
                 || close.place.account != addition.place.account
-                || close.place.symbol != addition.place.symbol
                 || close.place.side != -addition.place.side
                 || !close.lifecycle.lifecycle().is_working()
                 || self.unreserved_mandate_slice(close)
-                // Venue credit can carry this debit instead of a full hold.
-                || self.okx_derivative_credit_order(close)?.is_some()
             {
+                continue;
+            }
+            if let Some((instrument, side)) = position {
+                if self.order_binding(close)?.kind
+                    != (OrderInstrumentKindV1::Position { instrument })
+                    || self.hedge_order_side(close.place.order_id)? != side
+                {
+                    continue;
+                }
+            } else if close.place.symbol != addition.place.symbol {
+                continue;
+            }
+            // Venue credit can carry this debit instead of a full hold.
+            if self.okx_derivative_credit_order(close)?.is_some() {
                 continue;
             }
             let held = close

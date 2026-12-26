@@ -149,3 +149,22 @@ Replay một lượt có 20 sự kiện, streaming có thêm 6 quyết định s
 Khi so chéo, tra ID phát sinh theo clock của chính phiên để so nguyên nhân,
 thời điểm và chủ thể. Giữ ID lệnh gốc. Xem
 [kiểm tra streaming](../../../tests/q12116/test_p0_shared_stream_clock.py).
+
+### ACK31 · Hai mã khớp lệnh cùng tác động một giá vốn
+
+Q2 tính lại tiền giữ cho lệnh đóng đang chờ theo tài khoản, instrument và
+phía vị thế. Sổ khớp từng mã vẫn độc lập. Với sáu lot tăng vị thế tốn 18
+và bốn lot đóng có thể khớp riêng lẻ, mỗi lot lãi 2 nhưng phí 3, phải có
+22 trước khi tăng. Thiếu tiền thì giữ đường thoát. Không áp quy tắc gộp
+này cho spot, instrument khác hay hai phía hedge khác nhau. Giữ ngoại lệ
+credit và mandate đã khai báo. Kiểm cả AMEND và ba cách chia thanh khoản.
+
+### ACK32 · Khôi phục sau khi nhật ký kết quả đầy
+
+Nhật ký giữ phần đầu có thể thiếu dòng đóng hoặc đảo chiều. Khi đã mất
+dòng, restore dùng số tích lũy trong checkpoint hiện hành, kể cả quy ước
+bỏ tag khi toàn bộ bằng 0. Chỉ dựng lại số tích lũy của packet cũ không
+tag từ nhật ký đầy đủ. Không suy ra lịch sử đã mất của packet đời cũ.
+Kiểm hai chiều, hai clock, giới hạn 1, 2, 3 và 16384. Trường hợp 16384
+là đối chứng đủ chỗ. Ca lỗi hạ giới hạn xuống 2, chốt lãi 10 hai lần,
+lần cuối bị loại khỏi nhật ký. Khôi phục không được giữ nhầm lãi 10.

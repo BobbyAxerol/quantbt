@@ -96,9 +96,11 @@ impl EventOutcomeJournalV1 {
         if !values.is_empty() {
             self.state.remainders.copy_from_slice(&values[..count]);
             self.state.open_realized.copy_from_slice(&values[count..]);
-        } else {
-            // Untagged packets can predate the accumulator. Recover the
-            // running gross from the available committed fill deltas.
+        } else if self.state.dropped == 0 {
+            // Legacy packets predate the accumulator. Only a complete
+            // journal can reconstruct it. A retained prefix may end mid-
+            // position, before a close or reversal reset the running gross.
+            // Current writers explicitly tag every nonzero accumulator.
             for row in &self.rows {
                 if row.kind == 0 || row.kind == 2 {
                     let total = self
