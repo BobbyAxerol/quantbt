@@ -71,3 +71,84 @@ def test_close_package_does_not_retire_the_unrelated_ohlc_route():
         assert result.positions.Position_A.tolist() == [0, 1, 1, 0, 0]
     with pytest.warns(RetiredSequenceWarning, match="Unordered OHLCV"):
         NativeEventConfig(account=AccountConfig(initial_capital=1000, leverage=1, maintenance_ratio=0.05))
+
+
+def _direct_book():
+    return dict(
+        datetime_index=IDX, spec=package(),
+        closes={s: pd.Series(float(v), index=IDX) for s, v in PRICES.items()},
+        signal=pd.Series([0, 1, 1, 0, 0], index=IDX),
+    )
+
+
+def _direct_engine(backend, **overrides):
+    from quantbt import NativeEventBackend, NativeEventConfig
+
+    config = dict(
+        account=AccountConfig(initial_capital=1000., leverage=1., maintenance_ratio=0.05),
+        execution=ExecutionConfig(slippage_bps=0.), fee_rate=0.001, use_funding=True,
+    )
+    config.update(overrides)
+    if backend == "native_event":
+        return NativeEventBackend(NativeEventConfig(**config))
+    return NativeVectorizedBackend(NativeVectorizedConfig(**config))
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("field,value", [
+    ("contract_size", {"A": True}), ("contract_size", "2"),
+    ("leverage", {"A": True}), ("leverage", "1"),
+    ("fee_rate", {"A": True}), ("fee_rate", "0.001"),
+    ("funding_rate", True), ("funding_rate", {"A": pd.Series(True, index=IDX)}),
+    ("use_funding", "False"),
+])
+def test_package_direct_controls_before_coercion(backend, field, value):
+    args = _direct_book()
+    config = {}
+    if field in ("fee_rate", "use_funding"):
+        config[field] = value
+    else:
+        args[field] = value
+    with pytest.raises(ValueError, match=field):
+        _direct_engine(backend, **config).run_package_arbitrage(**args)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("prepared", [False, True])
+def test_package_direct_numeric_controls_and_cache(backend, prepared):
+    args = _direct_book()
+    engine = _direct_engine(backend, fee_rate={s: 0.001 for s in PRICES})
+    if prepared:
+        if backend == "native_event":
+            args["market_arrays"] = engine.prepare_market_arrays(
+                IDX, args["closes"], funding_rate={s: 0.01 if s == "A" else 0. for s in PRICES},
+            )
+        else:
+            args["hedge_ratios"] = {"A": pd.Series(1., index=IDX)}
+    result = engine.run_package_arbitrage(
+        **args, contract_size={"A": 2}, leverage={"A": 1.}, funding_rate={"A": 0.01},
+    )
+    assert result.equity.tolist() == pytest.approx([1000., 999.6, 997.6, 997.2, 997.2])
+
+
+@pytest.mark.parametrize("bad", [True, "1", False])
+def test_public_package_planner_validates_raw_multiplier(bad):
+    from quantbt import build_arbitrage_order_plan
+
+    with pytest.raises(ValueError, match="contract_size"):
+        build_arbitrage_order_plan(**_direct_book(), contract_sizes={"A": bad})
+
+
+@pytest.mark.parametrize("route", [*BACKENDS, "planner"])
+def test_package_direct_rechecks_restored_leg_flag(route):
+    from quantbt import build_arbitrage_order_plan
+
+    args = _direct_book()
+    bad = replace(args["spec"].legs[0])
+    args["spec"] = replace(args["spec"], legs=(bad, *LEGS[1:]))
+    object.__setattr__(bad, "funding_enabled", "False")
+    with pytest.raises(ValueError, match="funding_enabled"):
+        if route == "planner":
+            build_arbitrage_order_plan(**args)
+        else:
+            _direct_engine(route).run_package_arbitrage(**args, funding_rate=0.01)

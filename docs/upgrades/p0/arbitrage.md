@@ -20,6 +20,13 @@ pass a signed numeric weight of `-2` for a two-contract short. A boolean
 condition cannot specify its direction or size. Convert a mask into explicit
 weights before submission. Keep the signal separate from those weights.
 
+The same checks apply when calling `run_package_arbitrage` directly
+on either native backend. Pass numeric fee and leverage overrides by
+symbol. The public `build_arbitrage_order_plan` helper accepts a mapping
+such as `contract_sizes={"A": 2.0}`. A string or boolean is invalid
+even when it would convert to a positive number. Reconstruct a saved
+spec with valid leg fields before replaying it.
+
 ```python
 import pandas as pd
 from quantbt import (ArbitrageLeg, HedgePolicy, LinearPackageArbSpec,

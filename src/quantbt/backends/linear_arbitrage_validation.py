@@ -108,7 +108,7 @@ def reconcile_linear_package(result, plan, closes, sizes):
     }
 
 
-def validate_package_controls(values):
+def validate_package_controls(values, *, backend_maps=False):
     """Check the raw package controls before numeric aliases discard their types."""
     from ..core.arbitrage import _check_package_values, _package_number
     from ..core.funding_clock import FundingEventRates
@@ -122,7 +122,10 @@ def validate_package_controls(values):
     ):
         for name in fields:
             amount = values.get(name) if owner is values else getattr(owner, name, None)
-            if amount is not None and not _package_number(amount):
+            if backend_maps and owner is values and name in ("fee_rate", "leverage") and isinstance(amount, dict):
+                if not all(_package_number(item) for item in amount.values()):
+                    raise ValueError(f"{name} requires numeric amounts by symbol")
+            elif amount is not None and not _package_number(amount):
                 raise ValueError(f"{name} requires a numeric amount")
     sizes = values.get("contract_size")
     if sizes is not None:
@@ -133,3 +136,16 @@ def validate_package_controls(values):
     if rate is not None:
         for value in rate.values() if isinstance(rate, dict) else (rate,):
             _check_package_values("funding_rate", value.rates if isinstance(value, FundingEventRates) else value)
+
+
+def validate_direct_package(spec, config, closes, contract_size, leverage, funding_rate):
+    """Bind direct backend inputs before per-symbol float conversion or funding selection."""
+    spec = replace(spec)
+    validate_package_controls(
+        dict(account=config.account, execution=config.execution, use_funding=config.use_funding,
+             fee_rate=config.fee_rate, contract_size=contract_size, leverage=leverage,
+             funding_rate=funding_rate),
+        backend_maps=True,
+    )
+    spec._validate_closes(closes)
+    return spec

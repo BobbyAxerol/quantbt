@@ -10,7 +10,7 @@ needed by golden tests before engine implementation begins.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from decimal import Decimal
 from fractions import Fraction
@@ -631,6 +631,15 @@ def build_arbitrage_order_plan(
 
     idx = validate_datetime(datetime_index)
     symbols = [leg.symbol for leg in spec.legs]
+    if isinstance(spec, LinearPackageArbSpec):
+        # A direct planner call can receive a restored spec without ever
+        # passing through endpoint or backend construction.
+        spec = replace(spec)
+        if contract_sizes is not None and (
+            not isinstance(contract_sizes, Mapping)
+            or any(not _package_number(value) for value in contract_sizes.values())
+        ):
+            raise ValueError("contract_sizes requires numeric multipliers by symbol")
     overrides = contract_sizes or {}
     sizes = {leg.symbol: float(overrides.get(leg.symbol, leg.contract_size)) for leg in spec.legs}
     if any(not isfinite(size) or size <= 0.0 for size in sizes.values()):

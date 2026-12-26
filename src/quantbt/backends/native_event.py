@@ -8103,7 +8103,9 @@ class NativeEventBackend:
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
         if isinstance(spec, LinearPackageArbSpec):
-            spec._validate_closes(closes)
+            from .linear_arbitrage_validation import validate_direct_package
+
+            spec = validate_direct_package(spec, self.config, closes, contract_size, leverage, funding_rate)
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
