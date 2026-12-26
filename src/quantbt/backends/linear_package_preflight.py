@@ -308,7 +308,9 @@ def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
         reducing &= q * prev >= 0 and abs(q) <= abs(prev)
     after = equity - cost
     if reducing:
-        allowed = after >= 0 or (maintenance == 0 and equity <= 0)
+        # A full exit with MM disabled can realize a deficit even when
+        # equity is positive but smaller than the remaining exit costs.
+        allowed = after >= 0 or (maintenance == 0 and (equity <= 0 or gross == 0))
     else:
         allowed = after >= im and after > mm
     # Limits govern admission only. They cannot trap an owner in a book

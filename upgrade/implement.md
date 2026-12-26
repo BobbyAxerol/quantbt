@@ -98510,3 +98510,7 @@ Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép đ
 #### P0 · R026 đối chiếu cuối
 
 [Đã đối chiếu 85/85 node đỏ](../docs/upgrades/p0/cross-review.md#r024-và-r026--đối-chiếu-độc-lập-sau-khi-runner-kết-thúc). W 54b269e đã kết thúc R024 với exit 1. AG tiếp nhận R028–036. Giữ log, verifier và final.json SHA256 edbf396026d64c33f62ad5f8a00a7586b3591468cf2d1f1098f680b035ddd21e trong .maturin/p0/r026. Budget 12 MiB, kiểm hash trong final.cleanup, không có scratch cần xóa.
+
+#### P0-01 · atomic exit với phí vượt equity
+
+[Phạm vi linear_package_v1](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Trên hai bản cài 4f2a014, 2/10 ca đỏ mỗi vai trò. Vốn ban đầu 20,25, lỗ 20 sau phí mở 0,20. Equity 0,05 không đủ phí đóng 0,18. Khi MMR bằng 0, owner arbitrage cho đóng toàn bộ và cả hai kernel ghi đủ phí, không cho vay để tăng rủi ro. Đổi giá sau thoát sang 60 hoặc 110 phải giữ nguyên NAV −0,13. Kiểm 28 biến thể mới trong 114 ca source đạt khi tắt JIT. Giữ .maturin/p0/atomic-close/source.sha256 và source.cleanup. Budget 16 MiB probe, 192 MiB hai bản cài và 64 MiB JIT. Còn kiểm installed và JIT trước khi ghép.

@@ -262,3 +262,20 @@ def test_slippage_and_fee_override(backend):
     # Round trip on constant marks. Slippage 0.8 + fee 1.2.
     assert r.equity.iloc[-1] == pytest.approx(998)
     assert r.metadata["package_pnl_report"]["pnl_residual"].abs().max() < 1e-8
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("extra", [-0.05, 0.0, 0.05, 0.09, 0.15, 0.18, 0.20])
+@pytest.mark.parametrize("future", [60, 110])
+def test_flat_package_pays_exit_cost_even_when_it_crosses_zero(backend, extra, future):
+    # Entry pays .20, then the spread loses 20. The two exit fees are .08
+    # and .10. Neither the first nor the second leg can be stranded.
+    spec = package((ArbitrageLeg("A", 1), ArbitrageLeg("B", -1)))
+    result = run(
+        spec, backend, prices={"A": [100, 100, 80, 80, future], "B": 100},
+        capital=20.2 + extra, leverage=20, maintenance_ratio=0,
+    )
+    assert result.positions.Position_A.tolist() == [0, 1, 1, 0, 0]
+    assert result.positions.Position_B.tolist() == [0, -1, -1, 0, 0]
+    assert result.equity.iloc[2:].tolist() == pytest.approx([extra, extra - .18, extra - .18])
+    assert result.metadata["package_rejection_report"].empty

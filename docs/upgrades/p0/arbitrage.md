@@ -105,6 +105,13 @@ package preflight. Equality suffices for initial margin. Equality fails for
 maintenance on growth. The execution kernels and account reports still use
 binary64. [Boundary and terminal checks](../../../tests/q12116/test_p0_package_account.py).
 
+For `linear_package_v1` with maintenance disabled, an admitted exit to
+zero on every leg pays the full exit cost, even when the remaining positive
+equity cannot cover that cost. With 0.05 left and 0.18 of exit fees, both
+positions close and final equity is −0.13. A later price change cannot
+recover the deficit. This rule grants no buying power for a reversal or
+a new position. It does not model an exchange insurance fund.
+
 After liquidation, inspect the executed order report and the filtered
 `arbitrage_plan`. The original `scheduled_arbitrage_plan` retains future
 requests for input audit only. No post-liquidation target, rejection or

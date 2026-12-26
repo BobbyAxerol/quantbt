@@ -346,7 +346,7 @@ def _engine_event_v1(
                 rejected_bar[i] += 1
                 continue
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
-            deficit_close = (maint_ratio == 0.0 and equity <= 0.0 and reduction
+            deficit_close = (maint_ratio == 0.0 and reduction and (equity <= 0.0 or (package_prechecked and target == 0.0))
                              and order_reduce_only is not None and order_reduce_only[oid])
             # The atomic package admits the complete post-trade book, including
             # collateral released by later legs. No intermediate book exists.
