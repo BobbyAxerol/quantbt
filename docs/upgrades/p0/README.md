@@ -1,5 +1,6 @@
 # P0 · Điều kiện nghiệm thu theo hợp đồng
 
+**Cập nhật 26/12** · [Biên nhận hai bản cài 92f39d2](installed-review.md) ghi 695 ID mỗi vai trò và oracle riêng. Các bảng source dưới đây là lịch sử. Chờ kiểm lại trên bản ghép W.
 [Unified plan](../../../upgrade/implement.md). Chín hàng dưới đây là phạm vi cần kiểm. Kết quả thử trên source không tự cấp chứng nhận phát hành.
 
 | ID | Owner và route | Phép thử quyết định | Nợ và ảnh hưởng khi chưa qua |
