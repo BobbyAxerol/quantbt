@@ -2744,6 +2744,9 @@ Package execution policy:
 - `PackageExecutionKind.BEST_EFFORT`: legs are preflighted sequentially. Legs
   with enough margin can open, rejected legs are recorded as
   `insufficient_margin_best_effort`, and only actual open legs are later closed.
+  A refused leg leaves the filled legs unhedged. `arbitrage` tries the missing
+  leg again on later bars while the signal holds and margin allows it. `basket`
+  does not try again until the signal changes. Check the positions of each leg.
 
 Stat-arb reporting:
 

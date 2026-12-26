@@ -489,3 +489,25 @@ def test_r022_single_leg_admission_counts_the_fee(route, capital, units, final):
                                                 **account(capital, 1.0)).simulate(data=data)
     assert float(result.positions.iloc[-1, 0]) == units
     assert float(result.equity.iloc[-1]) == pytest.approx(final, abs=1e-6)
+
+
+@pytest.mark.parametrize("route,leg_b,final", [
+    # A +2 @ 100 (0.2) fills; B needs 100.1 and only 49.8 is free. Then A 20 and B 10: equity 89.8.
+    # The basket keeps the naked leg until the exit: 40 * 0.1% = 0.04 -> 89.76.
+    ("basket", 0.0, 89.76),
+    # Arbitrage tries B again: 40 + 20 <= 89.78, fee 0.02. Exit 60 * 0.1% = 0.06 -> 89.72.
+    ("native_event", -2.0, 89.72), ("native_vectorized", -2.0, 89.72),
+])
+def test_r022_best_effort_refused_leg_on_later_bars(route, leg_b, final):
+    data = {"A": bars(*[flat(p) for p in (100, 100, 20, 20, 20)]),
+            "B": bars(*[flat(p) for p in (50, 50, 10, 10, 10)])}
+    if route == "basket":
+        ep = QuantBTEndpoint.basket(
+            basket=BasketSpec("r022", (BasketLegSpec("A", 1.0), BasketLegSpec("B", -1.0)), 300.0),
+            **account(250.0, 1.0))
+    else:
+        ep = _arbitrage("basis", route, 0.0, capital=250.0, leverage=1.0)
+    result = ep.simulate(data=data, signal=pd.Series([0.0, 1.0, 1.0, 1.0, 0.0], index=IDX))
+    assert result.positions["Position_A"].tolist() == pytest.approx([0.0, 2.0, 2.0, 2.0, 0.0])
+    assert result.positions["Position_B"].tolist() == pytest.approx([0.0, 0.0, leg_b, leg_b, 0.0])
+    assert float(result.equity.iloc[-1]) == pytest.approx(final, abs=1e-6)
