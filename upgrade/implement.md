@@ -98917,3 +98917,12 @@ join6 ELF 5b0467c9, Rust 1179 đạt, 12 bỏ qua, ACK22 direct và rebuilt
 .maturin/p0/ack31/retained.sha dbe0fc00228461844eb5049f79264d61ba166451b1f39916230e357db097c1f7.
 4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo, không xóa. Đĩa chung
 501067149312 → 499708440576 byte. Chờ kiểm lại trên ứng viên ghép.
+
+### P0 ACK33 · Arbitrage · không đóng gói do làm tròn
+
+[Chính sách và ca biên](../docs/upgrades/p0/arbitrage.md#ack33--tín-hiệu-khác-0-nhưng-ngân-sách-dưới-bước-chung).
+W 977234f với join6, oracle hai chiều và hai policy cùng fixture Claude.
+Trước sửa 12 lỗi/13. Sau sửa 76/76 gồm Phase 8 A–H. Kiểm nguồn,
+chờ wheel sau ghép. Quay lui core trả lại lỗi, giữ nguyên native.
+64 MiB, không xóa, đĩa chung 500478582784 → 498890272768 byte.
+.maturin/p0/ack33/retained.sha 092c8d38dbbf6782d1a7634ae85546114e063fa3e5ccd8ef144c3869aed9bedb.
