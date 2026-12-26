@@ -98666,3 +98666,7 @@ AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42c
 #### P0 shared, BAR và WFO · W-M2
 
 [Biên nhận theo nhóm](../docs/upgrades/p0/cross-review.md#w-m2-và-kiểm-chéo-sau-ghép-8a3a218). Codex kiểm hai XML 65 ID của W, 37 W-M2 đạt mỗi vai trò, đối chiếu 8 đỏ trong 32 AG-BAR, 3 ca CLI và sampler đạt, score còn lệch request. Giữ .maturin/p0/review-wm.sha256 ebfc46fd10eeaaa26d64074cd7dbc2e12856905e85c9194b2a2f7010af2cd378 đã xác minh. Budget 48/32/24/96 MiB. Giữ fixture score sao từ hồ sơ gốc để kiểm lại, log, XML và hash. Đĩa chung giảm 4.624.384 byte khả dụng. AG giữ writer W. Codex kiểm score và nghiệm thu lại sau khi đổi ELF.
+
+#### P0 score 117–118 và AG-BAR-DUST
+
+[Chi tiết kiểm chéo](../docs/upgrades/p0/cross-review.md#score-117118-và-ag-bar-dust-trước-join5). Codex giữ nguyên hash gốc, 7/7 weekly score mỗi bản, tái hiện 2/8 đỏ dust trên từng bản. Chờ join5 để xét STP và chạy lại. Budget lineage 96 MiB, score2–4 mỗi lượt 32 MiB, dust 16 MiB. Giữ bản lịch sử, packet, log và XML phục vụ rollback, không xóa. Đĩa chung đổi 5492736 byte khả dụng từ score4. Đã đọc lại .maturin/p0/score-review.sha256 103ed1fb91cb9e677a074c5dce84be965f2b9e103475c324b2a0cdfa307a5641.

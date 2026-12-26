@@ -182,3 +182,9 @@ Trên ELF cũ, kiểm lại 24 packet qua hai vai trò, bốn mốc 2, 12, 22, 3
 Trên ELF 1c6702be, Codex tái hiện 8/32 ca AG-BAR đỏ đúng hai hướng, hai nhánh và hai feedback tại giá ngoài tốt hơn. Đã ghim SHA256 f1245fb78f06 của expected v2 trong bản kiểm local. Giữ 24 ca đối chứng và chưa nghiệm thu sửa.
 
 Trong 28 ca bổ sung Claude báo, đã khôi phục parity dossier CLI khi tiến trình con dùng cùng core, cùng hai ca sampler có cmaes R021, 3/3 mỗi vai trò. Ca weekly score đọc được review và packet gốc tại bản sao độc lập với tools W, nhưng dừng trước khi nạp kết quả vì request 117 lưu 8709cef4, dựng lại 8d0d43fd. Không thay đổi hash để vượt guard. Các mục này độc lập với nhóm 62 đã đối chiếu trước.
+
+### Score 117–118 và AG-BAR-DUST trước join5
+
+Codex dựng lại từng request với cả tools và source 9811096. Cả hai đúng SHA256 8709cef4… của intent. Trên hai core cài đặt, byte duy nhất thêm vào là trường business_response_plan null cùng dấu phẩy (30 byte). Giữ nguyên intent, packet và hash lưu trữ. Chỉ test continuation của weekly score chiếu về định dạng cũ. So toàn bộ trường native và order cũ cùng observation giữa hai bản family lưu và generic chạy thật. Kiểm riêng phần mở rộng, từ chối kế hoạch phản hồi kể cả rỗng, thiếu trường hoặc thêm trường lạ, giữ clock trong digest. Không chứng nhận context tạm, work counters hay audit mới từ score cũ. Lưu lỗi trung gian mismatch surface và hai XML cuối 7/7 mỗi vai trò trên ELF 1c6702be. Cần kiểm lại trên join5.
+
+AG-BAR-DUST r2 trên cùng ELF có đúng 6 xanh và 2 đỏ mỗi vai trò, khớp ID và trạng thái XML độc lập. Hai ca đỏ là bán gặp mua của chính chủ với bước quote 2, cả hai feedback. Chiều ngược có guard định giá lại của SELL, không dùng làm bằng chứng đối xứng.
