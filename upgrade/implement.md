@@ -98367,11 +98367,56 @@ khi truyền `slippage` khác 0.
 | trình chạy nạp sẵn native | 2 | xanh khi chạy đúng môi trường |
 | test đọc tên hàm đã đổi | 1 | đỏ mới do dda5f71, đã sửa ở 81a9b6d |
 
-Thứ tự SHA: runtime và gói cài là `041d985`; các commit tài liệu sau đó không đổi `src/`, `rust/`, `pyproject.toml`, `MANIFEST.in` hay `CHANGELOG.md`. Wheel không chứa test hay tài liệu.
+#### AG-R015–R024 · Trước khi trình duyệt CI
+
+Phạm vi: phiếu `AG_R015_R024_PRE_CI_VI.md`. Gói cài hiện tại là `8fec6e1`, thay `041d985`.
+So với `041d985`, `src/` chỉ đổi `endpoint.py` (cảnh báo slippage và siêu dữ liệu
+`fill_replay`); NAV, phí và lệnh khớp không đổi. Cây `rust/` vẫn là `2568c3b6`.
+
+| Gói `8fec6e1` | SHA-256 |
+|---|---|
+| ELF, hai consumer | `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72` |
+| Wheel native | `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17` |
+| Wheel core, trực tiếp và từ sdist | `5ae67d386bbbf24edc656df65ae9216f979e31fc9ad0bca6a4dd2a7684c8dfe9` |
+| sdist | `5d964d5177b2c65b25d5c25670f07c65459b55c292d01437ebe47b1da58b2b3b` |
+
+| ID | Kết quả | Commit |
+|---|---|---|
+| R015 | cấy lại lỗi thứ tự dừng lỗ/rủi ro và funding, đối chứng một tick | `9bad0ec` |
+| R016 | lịch sử đóng lệnh trên owner native thật, phí dời nến bị từ chối | `94a4fbc` |
+| R017 | giá thật của Nautilus 1.230.0; chưa có ACK hủy thì không đặt lệnh mới | `718ef02` |
+| R018 | fixture options nạp hợp lệ | `96b58f0` |
+| R019 | bốn bản QMS build xong; 53 node thiếu bản QMS xanh | không đổi mã |
+| R020 | lỗi nguồn FX giữ đúng phần tiền đã ghi | `026711d` |
+| R021 | 331 node đỏ có nguyên nhân từng ID; 85 node thuộc cổng ghim nguồn | không đổi mã |
+| R022 | 444 ca tính tay; 30 tuyến đủ, 12 tuyến một phần, 9 tuyến phụ trợ | `2d385ba`, `7c5ba87` |
+| R023 | cảnh báo đúng tuyến và đúng dòng gọi, số liệu giữ nguyên | `0e60ccb`, `8fec6e1` |
+| R024 | 736/736 test mới và liên quan trên từng consumer; `ci-core` đầy đủ chưa có kết quả | |
+
+Hai loại môi trường, không gộp kết quả:
+
+- **Offline (đang dùng):** 74/87 gói đúng phiên bản khóa, 13 gói lệch phiên bản lân cận.
+  `cmaes` 0.12.0 đóng gói lại từ bản cài có sẵn, chưa đối chiếu được mã băm của file khóa.
+- **Đúng file khóa:** chưa chạy. Cần tải 13 wheel, khoảng 52 MB, khi Bobby cho phép.
+
+Chỉ chạy Python 3.12; `ci.yml` còn chạy 3.11 và 3.13.
+
+Nợ đã biết:
+
+- 12 tuyến một phần thiếu ca thanh lý, ký quỹ hoặc chỉ số báo cáo (Nautilus, WFO,
+  options, arbitrage, danh mục alpha; Sharpe, Sortino, Calmar, Omega, CAGR).
+- Nautilus: phần còn lại của lệnh được tính trước khi hủy đồng bộ. Nếu có khớp ngay trong
+  lúc hủy, số này sẽ cũ. Chưa tìm thấy đường chạy nào tới đó.
+- Tuyến native ghi `metadata["slippage"]` theo giá trị được truyền, không phải giá trị áp dụng.
+  Đọc `slippage_bps` để biết mức thật.
+
+Rollback: cài lại cặp gói `041d985`; cùng ELF nên điểm lưu dùng được hai chiều.
+
+Thứ tự SHA: runtime và gói cài là `8fec6e1`; các commit tài liệu sau đó không đổi `src/`, `rust/`, `pyproject.toml`, `MANIFEST.in` hay `CHANGELOG.md`. Wheel không chứa test hay tài liệu.
 
 Cổng chưa đủ chứng nhận:
 
-- Bộ `ci-core` đầy đủ, 265 nhóm, chưa chạy đầy đủ đúng môi trường file khóa: thiếu `cmaes==0.12.0` (chờ Bobby đồng ý).
+- Bộ `ci-core` đầy đủ, 265 nhóm, chưa chạy đầy đủ đúng môi trường file khóa: còn 13 gói lệch phiên bản khóa (chờ Bobby đồng ý tải).
 - Các cổng ghim nguồn đã duyệt (`tests/metrics/test_boundaries.py` ghim ở `4e817a9` và các cổng nguồn khác) cần một người duyệt lại trước phát hành; không tự ghim lại và không tắt cổng.
 - `signal_notional` native và walk-forward native chỉ cảnh báo, chưa áp dụng `slippage` cũ; chờ quyết định.
-- Ma trận endpoint: 51 tuyến, đa số chỉ có JUnit, chưa có sổ tính tay độc lập.
+- Ma trận endpoint: 12 trong 51 tuyến mới có sổ tính tay một phần.
