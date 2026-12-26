@@ -264,3 +264,22 @@ hiện tại rồi kiểm SHA của thành viên. Không truy cập vị trí c�
 [Bộ visual](../../../tests/q12116/test_joint_visual_inputs.py) đạt 62/62
 mỗi vai trò gồm ba ca mới với đối chứng sai digest, sai packet và
 đường dẫn thoát thư mục. Không suy ra mọi manifest tùy ý đều di chuyển được.
+
+### Ghép thử W 8a3a218 và P0 019fdfc
+
+Cây 3ac368b02c8a922988f218d4daa18a120153e3b9 được tạo bằng index
+riêng từ nền c332b52. Không di chuyển nhánh W. Đối chiếu toàn bộ
+blob và mode với hai nhánh. Chỉ implement.md cùng thay đổi, kiểm
+từng dòng của hai bản theo thứ tự sau ghép. Rust eac37a18 khớp đủ
+622 tệp dùng dựng join5. Source Python 5eeb9694 và đầu vào đóng gói
+khớp a4be5a8. Dùng lại hai core cùng SHA wheel c39ecf5c từ bản
+trực tiếp và sdist 523ee1d2 cùng ELF 50676411.
+
+Codex so SHA của 37 tệp test với cây ghép, đối chiếu 861 ID riêng
+biệt giữa hai JUnit. Mỗi bản 861 đạt, 29 cảnh báo, không skip.
+Bao gồm test_p0_*, R017, R022 partial, R025, R027, margin observation
+và bảy tệp bổ sung. Lượt đầu thiếu reference khi thu thập, lượt kế
+thiếu profile Binance ở hai ca maintenance, 859 đạt. Lượt cuối lấy
+cả reference và policy từ cùng cây Git. Giữ log của cả ba lượt.
+Không dùng kết quả này làm chứng nhận toàn bộ R025–R036 hoặc làm kết
+quả chạy trên W sau ghép. Sửa visual 4ca6ce9 có hồ sơ riêng.

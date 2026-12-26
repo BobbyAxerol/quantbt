@@ -98717,3 +98717,12 @@ tài khoản lịch sử. Budget seal23 512 MiB và visual5 64 MiB. Giữ bản 
 tách biệt để kiểm ghép, không xóa. Đĩa dùng chung giảm 605.290.496
 byte khả dụng từ đầu seal23. Đã đọc lại .maturin/p0/seal23.sha256
 094b88308d304dcf21bab120e1ba47aed3e6582813c2653fca93642e4e2da12b.
+
+#### P0 · Cây ghép thử 3ac368b
+
+[Kiểm blob, journal và hai vai trò](../docs/upgrades/p0/cross-review.md#ghép-thử-w-8a3a218-và-p0-019fdfc).
+Codex kiểm đủ 861/861 mỗi core trên join5. Giữ các lần thiếu đầu vào.
+Budget 128 + 32 + 128 MiB. Giữ index tạm, bản sao test và XML để so
+khi AG ghép W, không xóa. Đĩa chung thay đổi -970911744 byte khả dụng.
+Đã kiểm .maturin/p0/mergedFull/receipt.sha256 433c2471c60968a4d7d8e7b93e5d18e6648f81b3ab7167ff15433bd56db5af4c.
+Còn ghép W, đối chiếu guards, các tier và R036.
