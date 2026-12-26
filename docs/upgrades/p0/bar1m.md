@@ -52,3 +52,9 @@ Trong fixture này, callback tuần tự có thể đặt lệnh trước bướ
 Trước sửa, với 10 lot mua ở 95 và stop đã kích hoạt 92, giới hạn 91, một bid 92 cùng chủ có thể làm mất lượt bán tại Open 100. Đến Close 71 còn 13 lot và NAV 19.697. Đổi riêng bid về 90 thì bán được 10 lot. Không dùng bản này để chứng nhận bảo vệ trong tình huống trên.
 
 Oracle cho đường giá mô phỏng yêu cầu bán 10 ở 100 trước khi xét mua lại 3 ở 92 nếu còn volume. Khi đó cash 19.774 và NAV 19.987. Tại giá bằng nhau, giữ kiểm tra chống tự khớp theo ưu tiên hiện có vì OHLCV thiếu hàng đợi. Kiểm riêng cả chiều mua, hai chế độ feedback và volume thiếu. Đây là giả định mô phỏng, không suy ra thứ tự khớp thực tế của sàn.
+
+### C-B · Khi nào lệnh cũ còn có thể khớp?
+
+Trên nến phẳng 91, bước hạch toán quote 2 và làm tròn exact, chỉ số lot chẵn mới cho phép ghi sổ. Lệnh mua 3 ở giới hạn 92 khớp được 2 tại 91. Lot còn lại có thể dùng ở một giá khác. Nó không thể là đối ứng của stop bán 10 ở 91 tại lượt này. Nếu phút có 12 lot thanh khoản, kỳ vọng mua 2 rồi bán 10. Nếu chỉ có 3 lot, kỳ vọng mua 2 và không hủy stop vì tự khớp. Đây là oracle cần kiểm lại trên ứng viên sửa.
+
+Ở cùng giá, chỉ xét đối ứng cũ vẫn hoạt động tại lượt xử lý. Khi lệnh cũ đã khớp hết với thị trường, không dùng nó để hủy lệnh mới. Một checkpoint khôi phục đúng cả chuỗi sai vẫn có thể đạt phép kiểm tính lặp lại. Kiểm cả thứ tự fill, khối lượng, receipt, cash và inventory độc lập với restore.
