@@ -25,3 +25,7 @@ Nến sau 95/110/90/100 có dung lượng 13 lot chung. Bracket `full_fill` ch�
 | +1 ns | OLHC | 10 | 0 / 3 | 19.323 | 7 |
 
 Tiền cuối chưa bao gồm giá trị lot còn giữ. Hai policy feedback kiểm riêng số dư client theo từng report hoặc theo cả batch. Nếu lệnh tới giây 19 thì trước khi nhận kết quả phút hai, client ở cả hai path chỉ biết 4 lot và 19.620 tiền. Không đổi path khi restore dù client thấy cùng lịch sử. Checkpoint phải giữ cả các posting chưa công bố. Kiểm này chỉ áp dụng cho cash spot synthetic và bracket đã nêu, chưa bao phủ trailing hoặc latency sàn.
+
+### Trailing
+
+Đường BAR1M với giá mô phỏng chỉ nhận cấu trúc bảo vệ `ActualFillBracket` được khai báo. Nếu truyền `AlgorithmTrailing`, engine từ chối trước phiên bằng `UNSUPPORTED_MODELED_BAR_PATH_PROTECTION`. [Bốn ca kiểm](../../../tests/q12116/test_p0_bar1m_trailing.py) bao phủ OHLC, OLHC và hai chế độ feedback. Không dùng kết quả bracket cố định làm bằng chứng cho trailing. Với chiến lược cần trailing, kiểm riêng route có nguồn trigger theo thứ tự và đồng hồ cập nhật phù hợp.
