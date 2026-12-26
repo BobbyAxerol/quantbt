@@ -121,3 +121,11 @@ Hai tập ID và trạng thái giống nhau, không bỏ qua ca nào. Chỉ 68 I
 Trên ELF `1c6702be`, Codex so 12 cặp checkpoint đã restore qua hai vai trò, ba giá mở 92/93/94 và hai cutoff 22/32. Cả 24 tệp khớp SHA256 lưu kèm và checksum nội bộ. Mỗi cặp có cùng run SHA, khác đúng ba byte trong payload và đổi checksum. Ở ba offset đó, các số u64 little-endian đều đổi cùng giá trị. Chênh lệch lần lượt là 26, 52 và 78 theo thứ tự chạy. Trong từng lượt, hai vai trò cho byte giống nhau ở cùng giá và cutoff.
 
 Vị trí đầu phù hợp với trường owner cuối [FinancialAccountV1](../../../rust/crates/quantbt-engine/src/account/native_currency/transaction.rs). Giải đọc đoạn cuối cho generation 4/5, lần ghi gần nhất t17/t27, posting 10/12 và fill 2/3 ở hai cutoff. Owner được cấp từ bộ đếm trong tiến trình. Hai offset còn lại chỉ xác nhận trùng giá trị. Không sửa byte, bỏ kiểm SHA hay ghép định danh giữa tài khoản. Đây là chẩn đoán trên bản cũ. Để nhận bản mới cần đọc lại checkpoint gốc, kiểm kết quả warm/cold và kiểm chiều quay lui riêng.
+
+### F9 · Đóng bắt buộc tại giá hòa vốn
+
+**OPEN trên ELF 1c6702be.** Codex chạy lại fixture Claude trên core trực tiếp và core dựng từ sdist. Cùng 6/20 ID đỏ, 14/20 đạt mỗi vai trò. Trong pool có tài khoản cấp collateral riêng, số dư của bên đó không được dùng để trả phí thay chủ vị thế. Phạm vi là IOC reduce-only một quote, không có depth book, độ trễ gửi bằng 0 và phí không âm.
+
+Mua 3 lot ở 101,6 và 7 lot ở 99,6 cho giá vốn đúng 100,2. Khi cần bán 4 lot ở 100,2, ví có 105 cent. Phí 0,5% làm tròn half-even một lần trên mỗi fill cho 2 lot là 100 cent, cho 3 lot là 150 cent. Kỳ vọng bán 2 lot, ví còn 5 cent, tồn 8 lot, realized bằng 0. Thực tế từ chối toàn bộ vì số thực 100,19999999999999 làm nhánh chọn cắt khối lượng bỏ qua giao dịch. Lỗi xuất hiện ở cả long và short, khi đủ phí 1, 2 hoặc 3 lot. Các đối chứng đủ phí 0 hoặc 4 lot và các giá vốn biểu diễn đúng đều đạt.
+
+Không dùng khả năng đóng một phần ở ngưỡng này làm bảo đảm trước khi đổi ELF. Cần kiểm trực tiếp chiều lãi, lỗ và hòa vốn trên giá vốn chính xác, giữ nhánh sản phẩm khác và rebate, xác nhận lại 20 ID, wallet, vị thế, restore và các ca chịu ảnh hưởng trên cả hai vai trò.

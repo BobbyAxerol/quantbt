@@ -98612,3 +98612,7 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### P0-01 · Giảm dưới ngưỡng vốn sau funding
 
 [Oracle và test cố định](../docs/upgrades/p0/arbitrage.md#partial-reduction-below-the-free-equity-floor). Codex kiểm c8d8c4b dùng lại hai core c39ecf5c và ELF 1c6702be, JIT tắt. Cả 8 ID đạt từng vai trò, hai backend, hai thứ tự chân, tăng lại hoặc đảo chiều. Bỏ min_free_equity trong bộ nhớ làm sai inventory cả 8 ID trên direct. Lượt âm đầu lỗi đọc cột khi báo cáo rỗng, đã chuyển kiểm inventory lên trước và giữ cả hai log. Không sửa runtime. Budget chung W-A 32 MiB, không scratch, đĩa chung giảm 86.310.912 byte trong lần kiểm cuối. Đã đọc lại .maturin/p0/wa/buffer.sha256 86956b9ff72e925a512ae20a79b3f8d05d6c4fd7013cecf47c0b5b61f82432df. W-A 4 fixture đang chờ riêng.
+
+#### P0 · F9 đóng IOC bắt buộc tại giá vốn
+
+[Đối chứng Claude và Codex](../docs/upgrades/p0/cross-review.md#f9--đóng-bắt-buộc-tại-giá-hòa-vốn). W c8d8c4b kế thừa core a4be5a8. Codex kiểm lại đúng 6 lỗi trên 20 ID mỗi vai trò, không skip. Giữ .maturin/p0/c5-f9/red.sha256 d341ef0391bccb2e11478c4c858088cb26746a368cb7ebf7428acd826785d135 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung giảm 28.119.040 byte. Join3 là draft C5 thêm F9, test Rust dấu lãi và fixture mới, 4 GiB tăng thêm, giữ 5 GiB trống. Chưa nhận kết quả build. AG giữ W.
