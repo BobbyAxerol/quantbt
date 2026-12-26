@@ -59,3 +59,7 @@ Trên bản sao source ghép thử với patch `34d4c70b`, 650 ID riêng biệt 
 Codex dựng từ Git archive W, cài riêng wheel trực tiếp và wheel dựng từ sdist. Cả hai có SHA256 `c39ecf5ccb19ffdf282629856eebff18637d1d9495fffce2065eda341bc2bd43`. Sdist có SHA256 `523ee1d2cf9226aa5da6fd1f8b8e0f861f3a9405b28ad29325bba44eec24b14f`. Đối chiếu 901 tệp package mỗi bản với wheel và nguồn. Kiểm đường dẫn các module đã nạp, ghim native ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`.
 
 Khi tắt JIT, hai bản cài cùng đạt 666/666 ID, gồm đúng 650 ca ghép thử và 16 ca A8 thêm từ `4471e0b`. Guard multiplier R025 đạt trong phạm vi này. Claude báo 1.806 ca đạt trên source. Log tổng hợp xác nhận số lượng và đường dẫn source, thiếu ID để kế thừa riêng từng ca. Không cộng vào kết quả installed. Còn sáu ca cleanup Nautilus và 142 ca kiểm lại R034 trên W sau ghép. Kết quả với ELF cũ không đóng C5.
+
+#### Đối chiếu R034 và quyền cleanup Nautilus
+
+Hai bản cài W cùng đạt 148/148 ca bổ sung. Đã so danh sách ID của 142 ca R034 với kết quả trước ghép và kiểm sáu ca cleanup. Không có ID trùng với 666 ca đầu khi định danh theo tên module và tên ca có tham số. Hợp 814 ID bao phủ đủ 612 ID JUnit AG bàn giao trên source. Kết quả này chỉ áp dụng khi tắt JIT với ELF cũ. Khi ghép C5 phải xác minh lại phần chịu ảnh hưởng.

@@ -98564,3 +98564,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Cặp cài W trước đổi native
 
 [Digest và giới hạn](../docs/upgrades/p0/cross-review.md#w-a4be5a8--hai-bản-cài-python). Từ W a4be5a8, 666/666 mỗi bản trên ELF cũ, JIT tắt. Budget 256 MiB, giữ log, JUnit, package, hai consumer và .maturin/p0/join-core/first.sha256 b4a2cc207ec4bd2a1ee0620aed9b79d308333e144e7d893e5cde534b0c259762. Dọn bản sao test và staging riêng tăng 74.805.248 byte. Giữ bản sao thứ hai cho lượt 148 ca. AG vẫn ghi W. C5, ABI, rollback và source guard còn mở trước CI.
+
+#### P0 · Bổ sung R034 và cleanup trên W a4be5a8
+
+[Kiểm giao ID](../docs/upgrades/p0/cross-review.md#đối-chiếu-r034-và-quyền-cleanup-nautilus). Trên mỗi bản cài đạt thêm 148 ca, tổng 814 ID. Tiến trình chờ cũ mất trên host trước khi chạy, giữ log và chạy lại dưới micro. Trong budget 256 MiB của join-core, đã dọn bản sao companion, đĩa chung tăng 37.117.952 byte. Giữ .maturin/p0/join-core/second.sha256 7630591c44eb332b34cda3f4891877c5af68ea332dbfa806d2aa2870dd31c7a3, hai bản cài và toàn bộ JUnit. C5 và kiểm quay lui còn mở.
