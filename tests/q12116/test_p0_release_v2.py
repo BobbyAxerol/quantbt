@@ -116,3 +116,49 @@ def test_two_fills_with_one_clock_release_only_once(side):
         with pytest.raises(OutcomeInvalid, match="insufficient received"):
             sweep(side, **change).simulate()
     sweep(side, 1, policy="received_release_v1").simulate()
+
+
+@pytest.mark.parametrize("side", [1, -1])
+@pytest.mark.parametrize("mode", ["incremental", "cumulative"])
+@pytest.mark.parametrize("at,size", [(13, 3), (14, 3), (15, 3), (15, 4)])
+@pytest.mark.parametrize("latency", [5, 6, 7])
+def test_two_owners_after_cancel(side, mode, at, size, latency):
+    from quantbt import QuantBTEndpoint
+    from tests.algorithms_q12110.test_q12110_public import reports
+    from tests.q12116.test_oma_risk_recovery import cancel
+    from tests.q12116.test_shared_owned_orders import wallets
+
+    # A places five, fills two at t6. Amend to four arrives t9/10/11.
+    # Cancel arrives t11. B requests its three lots independently.
+    req = build(side, 5, (4, 4, latency), (6,), at, size, mode=mode).financial_request
+    book = req.financial.order_bundle
+    extra = (cancel(20, 10, 9), _command(25, 12, 0, -side, 3, 100, reduce_only=True))
+    rows = sorted((*book.scheduled_commands, *extra), key=lambda r: r.available_at)
+    req = replace(req, financial=replace(req.financial, order_bundle=replace(book, scheduled_commands=tuple(rows))))
+    plan = SharedNettingV1.from_orders(
+        financial_request=req,
+        command_owners=((10, "a"), (15, "a"), (20, "a"), (25, "b"), (30, "a")),
+        opening_splits=((0, 0, "a", 5 * side), (0, 0, "b", 3 * side)),
+        reduction_policy="received_release_v2",
+    )
+    # The native profile permits one pending action. A cancel submitted at t9
+    # fails if amend is still in flight, even if it would arrive after amend.
+    physical = QuantBTEndpoint.event_driven(
+        input_mode="orders", backend="rust", profile="audit", accounting_backend="native_currency_v1",
+    ).simulate(financial_request=req)
+    cancel_report, = [r for r in reports(physical) if r["command_id"] == 20]
+    assert (cancel_report["economic_at"], cancel_report["received_at"]) == (11, 14)
+    assert cancel_report["report_kind"] == (2 if latency > 5 else 7)
+    if latency > 5:
+        assert cancel_report["reason"] == "ORDER_ACTION_ALREADY_PENDING"
+    if latency > 5 or at <= 14 or size > 3:
+        with pytest.raises(OutcomeInvalid, match="insufficient received"):
+            plan.reconcile(physical, expected_plan_identity=plan.identity)
+        return
+    result = plan.simulate()
+    ack, = [x.report for x in result.receipts if x.report.kind == "Canceled"]
+    assert (ack.economic_at, ack.received_at, ack.filled) == (11, 14, 2)
+    assert result.received_lots(22) == {(0, 0, "net", owner): 3 * side for owner in "ab"}
+    assert result.received_lots(23) == {(0, 0, "net", owner): 0 for owner in "ab"}
+    assert wallets(result) == {(0, 1): (20000, 0)}
+    assert plan.reconcile(physical, expected_plan_identity=plan.identity).receipts == result.receipts
