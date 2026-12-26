@@ -160,3 +160,9 @@ Hai JSONL thực thi của AG trùng SHA256 d7610bc27523. Cả 16 hàng trên t�
 ### W trước C5 · Đối chiếu theo ID
 
 Hai vai trò có cùng 4.255 ID phân biệt theo module và tên test gồm cả tham số. Ngoài 814 ca ban đầu có 1.991 shared, 298 package và 1.152 BAR1M. Trong đó 4.254 đạt trên ELF 1c6702be. Lượt package đầu thiếu tools/q121_runtime/package16.py trong sparse checkout. Đã chạy riêng đúng ID PEP517 từ cây đầy đủ trên hai bản cài. Ca BAR1M đòi native trước nâng cấp đã skip trên native hiện hành, chạy riêng cùng ID với ELF 0.4.5 (99a644fb) và xác nhận từ chối trước khi tạo owner. Log lỗi và skip được giữ. Chỉ kế thừa trong phạm vi artifact và JIT tắt, chưa bao gồm sửa STP và C5.
+
+### C5 · Rà lại 61 lỗi môi trường trên ELF trước sửa
+
+Codex lấy chính 61 ID từ tiers-env-old-elf.log của Claude. Hai bản core c39ecf5c dùng ELF 1c6702be và tắt JIT. Mỗi bản đạt 43/43 FX với fixture capture tổng hợp của tests/liquidity_q121165/conftest.py và 4/4 sampler continuation với cmaes 0.12.0 từ R021. So 121 tệp capture theo tên và nội dung, không có sai khác. Không suy ra môi trường trùng uv.lock.
+
+14/14 ca ownership U09 đạt trên source W c8d8c4b, chạy tuần tự và ghim package, extension, SHA256 trước import, gồm kiểm tiến trình con có SIGINT. Test cưỡng chế origin src/quantbt nên không cộng 14 vào số ca installed. Các log lỗi ban đầu vẫn được giữ. Lặp lại với native sau sửa trước khi kết luận hồi quy C5. U02 dùng hồ sơ pilot riêng.
