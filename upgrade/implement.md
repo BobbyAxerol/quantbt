@@ -98767,3 +98767,17 @@ Budget 256 MiB gồm bước dựng tiếp theo. Giữ logs, XML, source và scr
 Đĩa chung giảm 1171456 byte. .maturin/p0/ack17/source.sha
 26782751bba605e4386567ef56395c35e4209f18e2260caef8696a02869b9bb6.
 Đang chờ chạy hai bản cài sau ghép và đối chiếu trên W.
+
+#### P0-03 · Hoàn quyền sau revision đã khớp hết
+
+[Hợp đồng V2 và giới hạn](../docs/upgrades/p0/shared.md#p0-03--kết-thúc-revision-sau-amend).
+Codex nhận hai bộ Claude ba7ac946 và 42b3e411, tái hiện 64/66 trên
+1a82c6f + join5. Hai ca còn lại là giới hạn của received_release_v1.
+MAC giữ V1 và mặc định, bổ sung received_release_v2 opt-in, identity riêng.
+Sau sửa test nhập thiếu cancel (10 NameError được giữ), source qua 278/278
+gồm số lượng còn lại, hai phía, đối chứng sớm 1 nhịp, dư 1 lot, mandate,
+bracket, STP, IOC 1–3 mức và phí. Kiểm theo tên riêng, không cộng dồn.
+Budget 32 MiB, giữ bản gốc và XML, không xóa, đĩa chung giảm 11186176 byte.
+.maturin/p0/ack18/files.sha 082943d265eb5e56bb4613919be72a16cd8064051d910948f02ccf092b676df9.
+Còn kiểm độc lập của Claude và rerun V2 trên cả hai bản cài của W.
+Bản dựng 49941c4 đang chờ main chỉ bao gồm thay đổi đến 1a82c6f.

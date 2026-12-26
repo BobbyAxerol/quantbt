@@ -7,6 +7,7 @@ Owner MAC và Q121. Dùng [SharedNettingV1.from_orders](../../../src/quantbt/alp
 | `opening_only` (mặc định) | Theo [hợp đồng hiện hành](../../alpha_portfolio.md), chia số dư đầu phiên khi có nhiều chủ | Giữ nguyên |
 | `received_fills_v1` | Thêm fill mở lệnh thường đã nhận trước lệnh mới | Giữ nguyên |
 | `received_release_v1` (opt-in) | Cùng quy tắc nhận fill | Trả lại phần chưa dùng sau xác nhận hủy hoặc hết hạn |
+| `received_release_v2` (opt-in) | Như v1 | Thêm phần dư sau khi revision đã khớp hết |
 
 ## Cách dùng
 
@@ -25,7 +26,7 @@ positions = out.received_lots(23)
 
 Xem [fixture tạo request và các đối chứng](../../../tests/q12116/test_p0_received_release.py). Alpha a giữ 5 lot, alpha b giữ 3. Lệnh giảm 10 đặt 5 lot, khớp 2. Lệnh 20 hủy phần dư ở t9, client nhận lúc t12. Lệnh 30 tại t12 chưa có quyền dùng số dư đó. Tại t13 có thể dùng 3 lot. Sau khi nhận fill cuối ở t23, a còn 0 và b vẫn còn 3. Áp dụng đối xứng cho vị thế short.
 
-Mỗi lệnh giữ mức tổng cao nhất đã yêu cầu qua các revision. Chỉ hoàn một lần khi nhận `Canceled` hoặc `Expired` với lượng working bằng 0 và có số khớp lũy kế. Không lấy yêu cầu cancel, lệnh bị từ chối hoặc amend giảm lượng làm bằng chứng trả quyền. Đối chiếu khớp lũy kế với các fill gốc trước khi xuất kết quả. Không tái dùng quyền của cây bracket hoặc của chủ khác.
+Mỗi lệnh giữ mức tổng cao nhất đã yêu cầu qua các revision. Với `received_release_v1`, hoàn một lần khi nhận xác nhận hủy (riêng hoặc gộp với fill) hoặc `Expired` với lượng working bằng 0 và có số khớp lũy kế. Không lấy yêu cầu cancel, lệnh bị từ chối hoặc amend giảm lượng làm bằng chứng trả quyền. Đối chiếu khớp lũy kế với các fill gốc trước khi xuất kết quả. Không tái dùng quyền của cây bracket hoặc của chủ khác.
 
 ## Thanh lý và giới hạn
 
@@ -109,3 +110,20 @@ Từ chối biên nhận thiếu ID hoặc gắn sang lệnh khác cùng chủ.
 [Ca sai nguồn](../../../tests/q12116/test_p0_terminal_authority.py).
 Phạm vi đã kiểm là quyền giảm của lệnh thường theo lịch. Chưa chứng nhận
 mọi tổ hợp STP, bracket hoặc thanh lý cùng thời điểm.
+
+## P0-03 · Kết thúc revision sau amend
+
+Chọn `reduction_policy="received_release_v2"` khi cần trả lại phần dư
+sau khi khớp hết tổng mới. Ví dụ đã giữ 5, amend xuống 4 và khớp hai
+lần mỗi lần 2. Fill cuối nhận lúc t23. Tại t23 chưa dùng được lot còn
+lại, t24 có thể dùng 1. Nếu đã khớp 2 rồi amend tổng xuống đúng 2,
+báo cáo `Amended` với working 0 xác nhận kết thúc. Quyền dư là 3,
+chỉ dùng được sau khi nhận. Yêu cầu hủy trong lúc amend còn chờ có
+thể bị từ chối với `ORDER_ACTION_ALREADY_PENDING`. Không hoàn quyền
+dựa trên yêu cầu đó.
+
+V1 tiếp tục giữ mức cao nhất nếu khớp hết tổng sửa đổi mà không có hủy
+hoặc hết hạn. V2 là opt-in, đổi identity và cần đối soát lại lịch.
+[Quy tắc revision và clock](../../../tests/q12116/test_p0_terminal_revision.py)
+và [IOC nhiều mức giá](../../../tests/q12116/test_p0_ioc_depth_refund.py)
+dùng oracle độc lập của Claude và kiểm biên bổ sung của Codex.

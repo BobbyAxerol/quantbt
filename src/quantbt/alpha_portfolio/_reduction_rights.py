@@ -134,12 +134,13 @@ def _validate_terminal_authority(order, history, commands):
 
 
 def validate_received_rights(
-    commands, roots, initial, reports, reductions, budgets, *, release_terminal=False,
+    commands, roots, initial, reports, reductions, budgets, *, release_terminal=False, release_completed=False,
 ):
     """Validate a sealed replay before exposing its result to any consumer.
 
-    Reserve each order's highest requested total. Only received_release_v1
-    refunds unused lots upon a confirmed cancellation or expiry. A terminal
+    Reserve each order's highest requested total. Both release policies
+    refund confirmed cancellations and expiries. V2 also releases the unused
+    high-water reservation when the accepted total has fully executed. A terminal
     ACK includes cumulative filled lots, even if a fill report arrives late.
     An amend can acquire extra rights only from fills already received
     strictly before that command. New receipts cannot repair past deficits.
@@ -162,9 +163,11 @@ def validate_received_rights(
         if release_terminal and receipt.order_id in reductions:
             actual[receipt.order_id] += abs(receipt.signed_lots)
             report = receipt.report
-            if report.kind == "Filled" and receipt.reason in COMBINED_CANCELLATIONS:
-                if not report.terminal or report.fill_delta <= 0:
-                    raise OutcomeInvalid("invalid combined terminal fill")
+            combined = report.kind == "Filled" and receipt.reason in COMBINED_CANCELLATIONS
+            completed = release_completed and report.terminal and report.kind in ("Filled", "Amended")
+            if combined and (not report.terminal or report.fill_delta <= 0):
+                raise OutcomeInvalid("invalid combined terminal fill")
+            if combined or completed:
                 history[receipt.order_id].append(receipt)
                 terminals[receipt.order_id].append(report)
             elif report.kind in ("Accepted", "Amended", "Canceled", "Expired"):
@@ -190,6 +193,14 @@ def validate_received_rights(
     for order, rows in terminals.items():
         report = _release_receipt(order, rows, cancels)
         _validate_terminal_authority(order, history[order], by_command)
+        if report.kind in ("Filled", "Amended"):
+            terms = by_command[order, report.command_id].command
+            if report.filled > terms.demand_count:
+                raise OutcomeInvalid("terminal quantity exceeds accepted total")
+            if report.filled < terms.demand_count and not any(
+                row.report is report and row.reason in COMBINED_CANCELLATIONS for row in history[order]
+            ):
+                raise OutcomeInvalid("terminal completion differs from accepted total")
         events.append((report.received_at, refund, order, report.filled))
     maximum = defaultdict(int)
     closed = {}
