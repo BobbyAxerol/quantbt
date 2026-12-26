@@ -166,3 +166,11 @@ Hai vai trò có cùng 4.255 ID phân biệt theo module và tên test gồm c�
 Codex lấy chính 61 ID từ tiers-env-old-elf.log của Claude. Hai bản core c39ecf5c dùng ELF 1c6702be và tắt JIT. Mỗi bản đạt 43/43 FX với fixture capture tổng hợp của tests/liquidity_q121165/conftest.py và 4/4 sampler continuation với cmaes 0.12.0 từ R021. So 121 tệp capture theo tên và nội dung, không có sai khác. Không suy ra môi trường trùng uv.lock.
 
 14/14 ca ownership U09 đạt trên source W c8d8c4b, chạy tuần tự và ghim package, extension, SHA256 trước import, gồm kiểm tiến trình con có SIGINT. Test cưỡng chế origin src/quantbt nên không cộng 14 vào số ca installed. Các log lỗi ban đầu vẫn được giữ. Lặp lại với native sau sửa trước khi kết luận hồi quy C5. U02 dùng hồ sơ pilot riêng.
+
+### U02 và rollback theo tài khoản
+
+Ca U02 kiểm payment thực và correction trên fixed lots đã đạt một lần mỗi vai trò trên core c39ecf5c, ELF 1c6702be. Bản test trong cây gốc và W có cùng SHA256 91c1c216cfac15224d4f824e8aeb10d522f679ededd0dc9e55a340cef3c185b2. Đọc tại chỗ hồ sơ pilot lưu sẵn, gồm review v3 d3e23e4f và ba ZIP tháng 01/2022 của spot, perpetual và funding. Test tự đối chiếu archive, checksum, CSV và thông tin review. Đây là ID còn lại sau 61 ID môi trường, không thay thế nghiệm thu nguồn HMD hoặc chạy lại toàn bộ pilot.
+
+C5 có ba thứ tự giá đầu 92, 93, 94. Với 1 lot đầu và 5 lot tiếp theo ở 93, hai lần bán tại 97 mỗi lần đóng 3 lot. Lần bán thứ hai còn mở short 2. Phần lãi chính xác mỗi lần là 12,5 hoặc 12 hoặc 11,5. Làm tròn ties-to-even cho 12 ở cả ba trường hợp. Khi cả hai lần đóng đều do ứng viên mới xử lý, kỳ vọng cash 1.016 sau bốn phí 2, NAV 1.010 tại mark 100, IM 40 và MM 10. Với checkpoint đã ghi lãi lần đầu, giữ nguyên khoản đó và chỉ dùng luật runtime đích cho phần sau.
+
+Trên ELF cũ, kiểm lại 24 packet qua hai vai trò, bốn mốc 2, 12, 22, 32. Cash lần lượt theo giá đầu là 1.018, 1.016, 1.014, NAV là 1.012, 1.010, 1.008. Các tổng này khớp posting cũ và xác nhận độ lệch ở hai biên. Không coi đọc lại đúng sai số cũ là đạt oracle mới.

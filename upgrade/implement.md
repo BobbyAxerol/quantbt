@@ -98656,3 +98656,9 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### C5 · Kiểm lại môi trường của Claude trên W
 
 [Đối chiếu theo ID](../docs/upgrades/p0/cross-review.md#c5--rà-lại-61-lỗi-môi-trường-trên-elf-trước-sửa). Codex đạt 14 U09 source và 47 FX/WFO trên từng bản cài với ELF trước sửa. Tổng 61 ID phân biệt theo đúng vai trò, không tính cmaes R021 là lock. Giữ 121 tệp capture FX giống từng byte mỗi vai trò, XML và bằng chứng child. Kiểm lại .maturin/p0/env61-old.sha256 098c7d45dc577fc4a54ab07f03e5c3957d5146704921f0e82c8a717a0392a020. Budget 96 MiB, giữ 4.701.550 byte, không scratch, đĩa chung giảm 7.622.656 byte khả dụng. Cần đối chiếu lại trên ELF tích hợp, kiểm riêng U02 và giữ giới hạn source pin.
+
+#### P0 · W 8a3a218, U02 và C5 trước đổi ELF
+
+AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42cdf0d20585fa7eda9364c1471dde430e2ac607e2b6. Codex kiểm 8a3a218 tree 35a7269b46d8571acb3a4eb7e7d73e05c4ba0227 giữ nguyên src và rust của W. W-S trùng byte với fixture r4, đối chiếu lại XML 11 ID mỗi vai trò. W-A khớp lại đủ 16 hàng hai vai trò và hai oracle, receipt 370ce6be376d2aec5411b959818b5ab8a3bd9a59da70de7a895930f862b28342. Không cộng các lần đọc lại.
+
+[U02 và đối chiếu ledger](../docs/upgrades/p0/cross-review.md#u02-và-rollback-theo-tài-khoản). Đã kiểm 62/62 ID môi trường trên baseline theo đúng vai trò, gồm 14 source và 48 installed mỗi bản. Kiểm 24 packet gốc về clock, số lot, lãi, phí, cash, reserve, NAV và margin. Giữ sai lệch đã tái hiện. Cần chạy cả chiều đọc cũ, mới và rollback. Giữ .maturin/p0/ledger-old.sha256 068ec5720d2e9882c4c00b7a5f3cce82be68799c46bbfa98c136f76092d31398 đã đọc lại. Budget 16 + 24 MiB, không scratch, đĩa chung giảm 61.050.880 byte khả dụng.
