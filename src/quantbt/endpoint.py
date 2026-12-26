@@ -17,6 +17,7 @@ from math import isclose, isfinite
 from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING, Dict, Mapping, Optional, Sequence, Union
+import sys
 import warnings
 
 import numpy as np
@@ -5334,6 +5335,10 @@ def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
         metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)
     _sync_applied_nautilus_config(payload, metadata)
+    if config.mode == "fill_replay" and payload["execution"]["slippage_bps"]:
+        # The supplied fills already carry their prices; report what was applied.
+        payload["requested_execution"] = dict(payload["execution"])
+        payload["execution"].update(slippage_bps=0.0, slippage_policy="supplied_fill_prices")
     if config.mode == "options":
         payload["requested_funding"] = payload["funding"]
         payload["funding"] = {"use_funding": False, "funding_rate": None, "policy": "option_settlement_events"}
@@ -5587,6 +5592,26 @@ def _require_matching_metadata(metadata: Dict, key: str, value: object) -> None:
     metadata[key] = value
 
 
+_ROUTES_WITHOUT_SLIPPAGE = {
+    "options": "option chain and `option_execution`",
+    "fill_replay": "supplied fills",
+}
+
+
+def _price_owner_without_slippage(mode: str, backend: object) -> Optional[str]:
+    if str(backend).lower().strip() == "nautilus":
+        return "Nautilus matcher"
+    return _ROUTES_WITHOUT_SLIPPAGE.get(mode)
+
+
+def _caller_stacklevel() -> int:
+    """Stack level of the first frame outside this module, seen from its caller."""
+    frame, level = sys._getframe(1), 1
+    while frame.f_back is not None and frame.f_globals.get("__name__") == __name__:
+        frame, level = frame.f_back, level + 1
+    return level
+
+
 def _config_from_kwargs(**kwargs) -> EndpointConfig:
     mode_name = str(kwargs.get("mode", "")).lower().strip()
     if mode_name == "portfolio" and "funding_rate" in kwargs and kwargs["funding_rate"] is None:
@@ -5629,6 +5654,7 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
         raise ValueError("pass either slippage_bps or legacy slippage, not both")
     execution_supplied = execution is not None
     converted_legacy_slippage = False
+    price_owner = _price_owner_without_slippage(mode_name, kwargs.get("backend", "auto"))
     if execution is None:
         if slippage_bps is not None:
             execution = ExecutionConfig(slippage_bps=float(slippage_bps))
@@ -5642,7 +5668,7 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
                 "QuantBT native endpoints use slippage_bps as the source of truth; "
                 "legacy slippage was converted to slippage_bps for compatibility.",
                 DeprecationWarning,
-                stacklevel=3,
+                stacklevel=_caller_stacklevel(),
             )
             execution = ExecutionConfig(slippage_bps=float(legacy_slippage_value) * 10_000.0)
             converted_legacy_slippage = True
@@ -5669,13 +5695,24 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
         except (TypeError, ValueError):
             _legacy_slip_nonzero = True
         if _legacy_slip_nonzero:
-            warnings.warn(
-                "QuantBT native endpoints ignore legacy `slippage`; pass `slippage_bps` "
-                "(or `execution=ExecutionConfig(slippage_bps=...)`) instead. "
-                "The supplied `slippage` value is not applied to execution.",
-                UserWarning,
-                stacklevel=3,
+            advice = (
+                f"This route has no `slippage_bps` either; its fill prices come from the {price_owner}."
+                if price_owner is not None
+                else "Pass `slippage_bps` (or `execution=ExecutionConfig(slippage_bps=...)`) instead."
             )
+            warnings.warn(
+                "QuantBT native endpoints ignore legacy `slippage`: the supplied value is "
+                "not applied to execution. " + advice,
+                UserWarning,
+                stacklevel=_caller_stacklevel(),
+            )
+    if price_owner is not None and mode_name != "options" and execution.slippage_bps:
+        # Options already refuse this setting by name.
+        warnings.warn(
+            f"`slippage_bps` is not applied on this route; its fill prices come from the {price_owner}.",
+            UserWarning,
+            stacklevel=_caller_stacklevel(),
+        )
 
     dca_kwargs = kwargs.pop("dca_kwargs", {})
     for key in (

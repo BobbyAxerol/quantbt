@@ -14,6 +14,10 @@ All notable changes to `quantbt-engine` are documented here.
   `slippage` (`signal_notional`, `orders`, `basket`, `arbitrage`, `options`,
   and native `walk_forward`) leave execution numbers unchanged and now emit a
   `UserWarning` when a nonzero legacy `slippage` is supplied.
+- Warn when `slippage_bps` is given to `fill_replay` or a Nautilus route, which
+  use their own fill prices and ignore it. Slippage warnings now point at the
+  calling line and no longer recommend `slippage_bps` where it has no effect.
+  `fill_replay` metadata reports the applied value, 0. No account value changes.
 - Keep a maker rebate out of the cash that other orders can reserve until
   its fill posts. A pending rebate no longer admits an order the account
   cannot fund.

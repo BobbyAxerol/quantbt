@@ -690,6 +690,10 @@ Important conventions:
   emit a `UserWarning` when a nonzero legacy `slippage` is supplied and do
   not apply it — pass `slippage_bps` or `ExecutionConfig(slippage_bps=...)`
   instead. Passing both `slippage` and `slippage_bps` raises `ValueError`.
+- `options`, `fill_replay` and Nautilus routes take their prices from the option
+  chain, the supplied fills or the Nautilus matcher. They apply neither
+  spelling: `options` refuses `slippage_bps`, the other two emit a `UserWarning`
+  and report an applied `slippage_bps` of 0 in `metadata["run_config"]`.
 - exchange quantity constraints are shared across native legacy, native
   vectorized, native event/order, native portfolio, and Nautilus validation
   routes. Use `qty_step` or `lot_size` for the venue step, `slot_size` as a
