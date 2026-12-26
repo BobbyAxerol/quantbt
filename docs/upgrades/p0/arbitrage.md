@@ -39,7 +39,10 @@ matcher has a separate retirement warning. Neither route certifies intrabar orde
 
 - Supply signals available **before** execution at the indexed close. Lag signals
   derived from that close until the next executable observation. Never use
-  future data to compute leg weights. A zero signal requests closure of the package. Check the actual fills.
+  future data to compute leg weights. A zero decision requests closure of the package. Check the actual fills.
+- Inspect `plan.metadata["signal_policy"]` and the [signal rules](#ack77--nhiễu-tín-hiệu).
+  The raw aligned signal remains in `plan.signals`. A tiny nonzero residual
+  can mean flat, and noise around a held signal need not change the frozen size.
 - `signed_contracts` weights are contract counts per unit. `base_qty_equal`
   divides each signed base weight by the contract multiplier. Signal sign
   reverses the book and absolute magnitude scales the budget. Supply
@@ -257,3 +260,69 @@ Cả atomic và best effort giữ nguyên inventory khi toàn gói bị chiếu
 về 0. Tín hiệu flat thực vẫn phát lệnh đóng. Nếu chiến lược giới hạn
 độ chính xác của beta, hãy khai báo trước quy tắc làm tròn, kiểm lại
 exposure và sai số hedge. Engine không tự đổi tỷ lệ để ép khớp.
+
+### ACK75 · Ngưỡng hợp đồng ở từng chân
+
+`build_arbitrage_order_plan` dùng `min_abs_delta` hữu hạn, không âm
+(mặc định 1e−12) theo số hợp đồng mỗi chân. Quyết định 0 sau lọc nhiễu yêu cầu flat.
+Nếu cần vùng chết cho tín hiệu, áp dụng rõ ràng trong chiến lược trước
+khi gọi planner. Tín hiệu 0,125 có thể tương ứng 12,5 hợp đồng.
+
+Kiểm cả gói trước khi phát lệnh. Chân có lượng thay đổi bằng 0 không
+cần lệnh. Với mục tiêu khác 0 hoặc độ thay đổi khác 0 nằm ngay tại
+hoặc dưới ngưỡng, xem plan.rejections và metadata.details. Atomic giữ
+vị thế hiện có. Best effort giữ chân bị từ chối và có thể phát các chân
+hợp lệ, nên có rủi ro lệch hedge. Ví dụ mục tiêu −100/+0,5 với ngưỡng
+0,5 không được mở riêng −100 trong atomic. Tính chênh lệch trên cùng
+lưới thập phân với sizing. Khi account quyết định lượng thay đổi dựa
+trên fill, vẫn để account tính bước đó. Đây là kiểm tra của planner.
+Thanh khoản thực và quyền khớp từng chân cần bằng chứng execution riêng.
+
+[Xem ca mở, đổi cỡ, ngưỡng và thoát](../../../tests/test_p0_arb_delta_atomic.py).
+
+### ACK77 · Nhiễu tín hiệu
+
+Trước khi khóa tỷ lệ hedge, planner so tín hiệu từng mốc với quyết định
+gần nhất đã giữ. Ưu tiên chuẩn hóa về 0 rồi mới xét thay đổi. Khi thiếu giá,
+tỷ lệ frozen vẫn gắn với quyết định ban đầu. Với dynamic, thay đổi tỷ lệ
+thực vẫn được xét kể cả khi tín hiệu không đổi. Một quyết định chưa phải
+là fill. Kiểm order, rejection và vị thế thực tế.
+
+- Các gói dựng sẵn dùng `legacy_signal_floor_v1`. Trị tuyệt đối không
+  quá 1e−12 trở thành 0. Thay đổi không quá 1e−12 giữ quyết định cũ.
+  Ngưỡng này độc lập với min_abs_delta tính bằng hợp đồng.
+- `linear_package_v1` dùng `linear_local_relative_v4` (ACK91). Gọi S là
+  base_qty hoặc notional khai báo. ULP là bước biểu diễn binary64.
+  Khi bắt đầu và sau số 0 chính xác, vùng nhiễu quanh 0 có bán kính
+  `min(ulp(1), 1e-12 / S)`. Sau quyết định khác 0, bán kính bằng
+  `min(abs(quyết định) * 1e-12, 1e-6 / S)`. Giữ bán kính này qua
+  phần dư liên tiếp. Giới hạn thứ hai tránh để một đề xuất rất lớn
+  bị từ chối làm mất các quyết định thông thường về sau.
+  Ngoài vùng đó, khi đang giữ quyết định khác 0, chỉ thay đổi nếu
+  chênh lệch tuyệt đối với quyết định gần nhất vượt
+  `min(8 * ulp(1) * abs(quyết định), 1e-6 / S)`. Điều này giữ tỷ lệ
+  hedge đã khóa qua nhiễu làm tròn nhỏ. Ví dụ tín hiệu 1 tăng 4 lần
+  epsilon với S bằng 1 không khóa lại tỷ lệ, còn cùng thay đổi với S
+  bằng 10¹⁵ vượt ngưỡng theo lượng nên được xét lại. Chính sách này
+  vẫn xét tỷ lệ mới nếu tắt `freeze_on_entry`. Không dùng cực đại
+  toàn chuỗi. Tín hiệu 1e−18 với base_qty 1e18 vẫn đặt được một hợp
+  đồng. Phần dư của 1 − 0,9 − 0,1 sau tín hiệu 1 với base_qty 1e6
+  được xử lý như tín hiệu đóng.
+
+Ở bước kiểm tài khoản, thay đổi khác 0 phải vượt 1e−12 hợp đồng cả
+trên lưới thập phân và khi trừ bằng binary64 trong kernel. Nếu A tăng
+từ 1 lên 1,000000000001 còn B đổi từ −2 xuống −3, cả hai phải giữ
+nguyên. Kiểm lượng thực có sau các lần từ chối trước đó.
+
+Các ngưỡng này là quy ước mô phỏng. Gửi 0 chính xác khi muốn thoát.
+Nếu chiến lược chủ ý dùng tín hiệu dưới ngưỡng, kiểm lại thang đo và
+[ca đổi thang, trôi chậm và thiếu giá](../../../tests/test_p0_arb_signal_noise.py).
+
+### ACK88 · Giảm một phần trên package linear
+
+Với IOC đã qua kiểm tra toàn gói và khớp đủ, vị thế sau khớp dùng
+đích đã lượng tử hóa. Ví dụ giảm 50,1 xuống 0,3 giữ đúng 0,3.
+Lệnh reduce-only chỉ áp dụng đích cùng phía có độ lớn giảm hoặc về 0.
+Phí và turnover vẫn dùng lượng thực thi binary64. Khi cần đối chiếu,
+dùng đích và vị thế từng chân, kiểm cả delta và bước lot. Vùng nhiễu
+quanh 0 nêu trên có thể gom tín hiệu rất nhỏ có chủ ý vào lệnh đóng.

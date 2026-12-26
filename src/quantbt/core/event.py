@@ -330,13 +330,22 @@ def _engine_event_v1(
                 n_syms, current_pos, closes, contract_sizes, leverages, maint_ratio, i
             )
             old_im = abs(current_pos[sym]) * c * cs / leverages[sym]
-            new_im = abs(current_pos[sym] + delta) * exec_price * cs / leverages[sym]
+            target = current_pos[sym] + delta
+            # A complete, prechecked IOC owns an absolute target. Re-adding
+            # the rounded delta can destroy the residual after a large sale.
+            if package_prechecked and market_target_units is not None and (
+                order_reduce_only is None or not order_reduce_only[oid]
+                or (abs(market_target_units[oid]) <= abs(current_pos[sym])
+                    and ((current_pos[sym] > 0.0 and market_target_units[oid] >= 0.0)
+                         or (current_pos[sym] < 0.0 and market_target_units[oid] <= 0.0)))
+            ):
+                target = market_target_units[oid]
+            new_im = abs(target) * exec_price * cs / leverages[sym]
             margin_delta = new_im - old_im
             required = fee_cost
             if margin_delta > 0.0:
                 required += margin_delta
 
-            target = current_pos[sym] + delta
             reduction = target * current_pos[sym] >= 0.0 and abs(target) <= abs(current_pos[sym])
             if market_target_units is not None and not reduction and (
                 qty + 1e-12 < target_min_qty[sym] or trade_notional + 1e-12 < target_min_notional[sym]
@@ -362,7 +371,7 @@ def _engine_event_v1(
 
             # Equity is marked at close; fill price creates same-bar PnL.
             equity += delta * (c - exec_price) * cs - fee_cost
-            current_pos[sym] += delta
+            current_pos[sym] = target
 
             order_status[oid] = ORDER_STATUS_FILLED
             fill_bar[oid] = i

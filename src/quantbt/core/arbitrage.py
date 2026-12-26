@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
-from math import gcd, isfinite, lcm
+from math import gcd, isfinite, lcm, ulp
 from typing import Dict, Mapping, Optional, Tuple
 
 import numpy as np
@@ -585,8 +585,8 @@ def build_arbitrage_order_plan(
     * best-effort policy keeps valid legs and records rejected legs.
     * execution routes may defer transitions until all legs have an observation.
     """
-    if min_abs_delta < 0.0:
-        raise ValueError("min_abs_delta must be >= 0")
+    if not isfinite(min_abs_delta) or min_abs_delta < 0.0:
+        raise ValueError("min_abs_delta must be finite and >= 0")
 
     idx = validate_datetime(datetime_index)
     symbols = [leg.symbol for leg in spec.legs]
@@ -626,6 +626,10 @@ def build_arbitrage_order_plan(
             values = np.asarray(value, dtype=float)
             if not np.isfinite(values).all() or (values == 0).any():
                 raise ValueError("hedge ratios must be finite and nonzero")
+    # Freeze ratios and size orders from the same causal decision stream.
+    # Retain the aligned input separately for reporting.
+    aligned_signal = sig
+    sig = _decision_signals(sig, spec)
     ratio_dict = _build_ratio_series(spec, hedge_ratios, symbols, idx)
     dynamic = custom and not spec.hedge_policy.freeze_on_entry
     previous_weights = None
@@ -645,13 +649,9 @@ def build_arbitrage_order_plan(
 
     for bar, ts in enumerate(idx):
         raw_signal = float(sig.loc[ts])
-        if not custom and abs(raw_signal) < min_abs_delta:
-            raw_signal = 0.0
-
-        # min_abs_delta is denominated in contracts, not in signal units.
-        changed = bar >= first_executable_bar and (
-            raw_signal != current_signal if custom else abs(raw_signal - current_signal) > min_abs_delta
-        )
+        # The threshold is in contracts. Even a small signal can resize
+        # a large position, and only a zero signal requests a flat target.
+        changed = bar >= first_executable_bar and raw_signal != current_signal
         if dynamic:
             weights = tuple(ratio_dict[s].iat[bar] for s in symbols)
             if bar >= first_executable_bar and raw_signal and weights != previous_weights:
@@ -676,15 +676,23 @@ def build_arbitrage_order_plan(
                 # The common lot exceeds the budget. No leg can be sized,
                 # even under best effort. Only a flat signal requests exits.
                 failed = {symbol: {"below_package_quantum": 0.0} for symbol in symbols}
-            if custom and raw_signal:
-                if len({ratio_dict[s].loc[ts] > 0 for s in symbols}) != 2:
-                    raise ValueError("ratio update must retain both long and short legs")
-                for symbol, amount in target_units.items():
-                    if abs(amount) <= min_abs_delta:
-                        failed[symbol] = {"below_package_quantum": abs(amount)}
-                    delta = abs(amount - current_units[symbol])
-                    if not _defer_account_delta and 0 < delta <= min_abs_delta:
-                        failed[symbol] = {"delta_below_package_quantum": delta}
+            if custom and raw_signal and len({ratio_dict[s].loc[ts] > 0 for s in symbols}) != 2:
+                raise ValueError("ratio update must retain both long and short legs")
+            # Validate all legs before emitting any. A zero delta needs no
+            # order. A small nonzero delta changes the hedge, and a tiny
+            # residual could prevent the next flat from closing the package.
+            deltas = {}
+            for symbol, amount in target_units.items():
+                current = current_units[symbol]
+                # Subtract on the same decimal grid as package sizing.
+                delta = float(Fraction(str(amount)) - Fraction(str(current)))
+                deltas[symbol] = delta
+                if symbol in failed:
+                    continue
+                if raw_signal and (custom or amount) and abs(amount) <= min_abs_delta:
+                    failed[symbol] = {"below_package_quantum": abs(amount)}
+                elif not (custom and _defer_account_delta) and 0 < abs(delta) <= min_abs_delta:
+                    failed[symbol] = {"delta_below_package_quantum": abs(delta)}
             if failed:
                 rejections.append(
                     PackageRejection(
@@ -704,7 +712,9 @@ def build_arbitrage_order_plan(
             if custom and not failed:
                 submissions.append(bar)
             for symbol in symbols:
-                delta = target_units[symbol] - current_units[symbol]
+                if target_units[symbol] == current_units[symbol]:
+                    continue
+                delta = deltas[symbol]
                 if custom and _defer_account_delta:
                     # This stage only proposes targets. A rejected IOC never
                     # becomes the baseline for the next executable delta.
@@ -746,7 +756,7 @@ def build_arbitrage_order_plan(
         spec=spec,
         orders=tuple(orders),
         target_units=pd.DataFrame(target_rows, index=idx),
-        signals=sig,
+        signals=aligned_signal,
         entry_ratios=pd.DataFrame(ratio_rows, index=idx),
         rejections=tuple(rejections),
         metadata={
@@ -756,6 +766,7 @@ def build_arbitrage_order_plan(
             "hedge_policy": spec.hedge_policy.kind.value,
             "sizing_policy": spec.sizing_policy.kind.value,
             "contract_sizes": sizes,
+            "signal_policy": "linear_local_relative_v4" if custom else "legacy_signal_floor_v1",
             **({"ioc_submissions": tuple(submissions)} if custom else {}),
         },
     )
@@ -770,6 +781,45 @@ def round_down_to_step(value: float, step: float) -> float:
         return value
     quantum = Fraction(str(step))
     return float((Fraction(str(value)) // quantum) * quantum)
+
+
+def _decision_signals(signal: pd.Series, spec: ArbitrageSpec) -> pd.Series:
+    """Suppress floating residue before locking weights, without looking ahead."""
+    linear = isinstance(spec, LinearPackageArbSpec)
+    held = 0.0
+    zero_band = 0.0
+    if linear:
+        sizing = spec.sizing_policy
+        scale = sizing.base_qty if sizing.kind is SizingPolicyKind.TARGET_BASE_QTY else sizing.notional
+        # Limit cancellation noise in declared sizing units. A rejected
+        # oversized signal must not suppress the next ordinary entry.
+        initial_band = min(ulp(1.0), 1e-12 / float(scale))
+        zero_band = initial_band
+        zero_cap = 1e-6 / float(scale)
+    values = signal.to_numpy(dtype=float, copy=True)
+    for i, value in enumerate(values):
+        if linear:
+            # Compare to the last decision, not a running maximum or the
+            # previous sample. Retain the cancellation band over noisy flats.
+            if value == 0.0:
+                zero_band = initial_band
+            elif held:
+                zero_band = min(abs(held) * 1e-12, zero_cap)
+            if abs(value) <= zero_band:
+                held = 0.0
+            elif not held or abs(value - held) > min(
+                8 * ulp(1.0) * abs(held), zero_cap
+            ):
+                # A few rounding steps in an unchanged flow must not re-lock
+                # a frozen hedge. Compare against the decision, never the
+                # preceding sample, so a sustained change can cross the band.
+                held = float(value)
+        elif abs(value) <= 1e-12:
+            held = 0.0
+        elif abs(value - held) > 1e-12:
+            held = float(value)
+        values[i] = held
+    return pd.Series(values, index=signal.index, name=signal.name)
 
 
 def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:

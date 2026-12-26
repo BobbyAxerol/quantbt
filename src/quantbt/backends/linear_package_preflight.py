@@ -277,7 +277,9 @@ def _leg_constraints(spec, ts, closes, sizes, current, desired):
         mark = Fraction(str(float(closes[s].loc[ts])))
         # A previously rejected plan can differ from the actual account.
         # Recheck the smallest executable change against the latter.
-        if abs(desired[s] - current[s]) <= 1e-12:
+        # A decimal delta exactly at the floor can round up on binary
+        # subtraction. The execution kernel must also see a tradable change.
+        if qty <= Fraction(1, 10**12) or abs(desired[s] - current[s]) <= 1e-12:
             failed[s] = {"delta_below_package_quantum": float(qty)}
         elif leg.tick_size and mark % Fraction(str(leg.tick_size)):
             failed[s] = {"tick_size": leg.tick_size}
