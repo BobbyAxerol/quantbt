@@ -98592,3 +98592,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Bảng chín capability trên W
 
 [Phạm vi công bố trước CI](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w). Đối chiếu lại 666 + 148 ID riêng trên mỗi bản từ JUnit, kiểm chín hàng và các đích liên kết, giữ .maturin/p0/w-domain/matrix-814.json 839058ca4b54273457fbadd7f98db183b20d13d14bdc3f08f2617cbe240a153d. Đây là đọc lại biên nhận join-core đã dọn, không tạo scratch. Tách các ca từ chối khỏi khả năng thực thi và giữ điều kiện chặn C5, guard. Codex đang kiểm thêm 65 tệp trên hai vai trò, budget 128 MiB, giữ XML, log và hash đầu vào. Chưa dùng lượt đang chạy để mở rộng claim.
+
+#### P0 · R019 kiểm chéo offline
+
+[Phạm vi lock và RECORD](../docs/upgrades/p0/cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài). Codex kiểm W 2b0e235, 18/32 SHA trong kho wheel khớp, 74/87 phiên bản khớp trong phạm vi metadata. Không đổi pin. AG kiểm đầu vào thực dùng. Budget 8 MiB, không tạo scratch, giữ .maturin/p0/lock-check/manifest.sha256 d48ab756f548e1c85e9e1926793fd6f422960d1c56dd19f545bb849468ca183a đã đọc lại, đĩa chung giảm 2.056.192 byte.

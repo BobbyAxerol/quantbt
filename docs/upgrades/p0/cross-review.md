@@ -95,3 +95,9 @@ R029 B1 loại riêng lỗi thiếu wheel lịch sử. So JUnit trực tiếp v�
 Đã chạy 89 ID riêng biệt gồm 85 ID đỏ của R024 và bốn ID chỉ đỏ sau ghép. Dùng hai bản cài a4be5a8 do AG dựng, cùng source runtime với 2b0e235. Mỗi vai trò ghi 84 failure và 5 lỗi setup. Ca QMS02 ban đầu thiếu metadata cmaes. Chạy riêng với đường dẫn R021 có cmaes 0.12.0 thì gặp guard đường dẫn. Sau đối chiếu bổ sung, hai vai trò trùng ID, loại lỗi và thông báo, cùng nêu 75 đường dẫn. Không cộng 89 với 40 hay 85. Chưa xác minh được các assertion nằm sau guard.
 
 Wheel cmaes 0.12.0 trong kho offline có SHA256 bắt đầu 0e3828ec, khác d0e3e50c trong uv.lock. Lượt bổ sung dùng thư mục cài R021, không chứng nhận môi trường trùng bản khóa. Giữ metadata và log lỗi đầu.
+
+### R019 · Nguồn wheel và phiên bản cài
+
+Codex đọc độc lập W 2b0e235, blob uv.lock b99964458a9e5072678ce8291fe67ff4eaffb7bf như a4be5a8. Trong 32 wheel tại lock-wheels, 18 khớp tên và SHA256, 9 tên không có trong lock, 5 cùng tên nhưng khác SHA256 (cmaes, joblib, patsy, scikit_learn, threadpoolctl). Đây là kho dự phòng. Không suy ra cả 32 được nạp.
+
+Trong 91 bản phân phối đọc qua metadata, loại hai sản phẩm QuantBT, maturin và frozendict ngoài lock, 74/87 khớp phiên bản có mặt trong lock, 13 khác phiên bản trong lock-drift. Đã kiểm 15.857 tệp theo SHA256 của RECORD cục bộ, không lệch, bỏ qua 127 mục ngoài cây hoặc thiếu SHA256. Kiểm này không chứng minh provenance từ PyPI hoặc lựa chọn marker. Giữ R019 ở mức chẩn đoán offline. AG xác định tệp đã dùng. Chỉ nhận claim locked khi kiểm đúng artifact và dependency được chọn theo profile trên môi trường sạch.
