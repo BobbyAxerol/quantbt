@@ -1306,6 +1306,14 @@ class NativeVectorizedBackend:
         if not isinstance(spec, supported):
             raise TypeError("run_package_arbitrage requires a Phase G package-style arbitrage spec")
 
+        if isinstance(spec, LinearPackageArbSpec) and self.config.target_runtime == "rust":
+            # The direct Rust target ABI admits individual legs in sequence.
+            # Never silently substitute sequential admission for a joint book.
+            raise NotImplementedError(
+                "linear_package_v1 requires atomic admission unavailable in the direct "
+                "Rust target ABI. Select target_runtime='numba' for this profile."
+            )
+
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
