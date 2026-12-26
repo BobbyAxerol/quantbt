@@ -9,6 +9,15 @@
 
 ## Parallel Upgrades And Phase Review
 
+- Before scheduling tests and again after integration, apply the
+  [acceptance evidence rules](docs/acceptance_evidence.md). Preserve the
+  original PASS and link its verified receipt. Inherit unchanged claims
+  without repeating work. Record the dependency and contract comparison,
+  candidate identity, roster, reviewer, exclusions and rerun scope in the
+  unified plan or linked report. Keep inherited and newly executed counts
+  separate. Reopen a claim on contrary evidence. Rerun affected callers if
+  inputs change or equivalence is uncertain. Respect mandatory fresh gates.
+
 - When upgrades run in parallel, check Git and the handoff of each relevant
   branch before editing a shared area, syncing the base, or committing. Check
   overlapping files, symbols, and contracts even when the changes live in

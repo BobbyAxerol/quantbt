@@ -1,5 +1,9 @@
 # Build And Test Cleanup
 
+Apply the [acceptance evidence rules](acceptance_evidence.md) before
+building or cleaning. Keep the original run and its verified inputs
+available to subsequent reviews.
+
 ## Reusing local Q121 artifacts
 
 `tools.q121_runtime.artifact_regression.reusable_core_artifacts()` checks a

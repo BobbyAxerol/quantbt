@@ -98306,6 +98306,17 @@ Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và re
 
 #### Lượt tích hợp C02–C04 tại W
 
+**Quy tắc kế thừa từ R025–R032 và các đợt sau.** Theo
+[quy tắc nghiệm thu](../docs/acceptance_evidence.md), AG ghi từng claim
+trong ma trận R030, Claude kiểm chéo và Codex rà phần giao. R032 dẫn
+biên nhận gốc, SHA/tree, hash, phạm vi phụ thuộc, ca chạy mới, ca kế thừa
+và nợ. Không chạy lại chỉ vì đổi SHA. Bằng chứng mới trái kết quả cũ
+mở lại claim liên quan. Kế thừa quan sát tại Close không xác nhận admission
+hay thanh lý. Giữ riêng kết quả offline, locked, hosted và release.
+Lượt tài liệu riêng dựa trên 54b269e, chỉ chạm rules, hướng dẫn và plan.
+Kiểm link, diff, đối chiếu helper và review tác động khi tích hợp. Không
+đổi runtime, pin hay roster. Chưa cấp quyền hosted CI hoặc phát hành.
+
 Phạm vi sửa: F10 rebate chưa post, F19 định danh đã tiêu, F20 liên kết
 theo operation, F21 phân bổ phần trăm, F22 thứ tự package, F1/F2/F4 ký
 quỹ ở đúng một đơn vị tiền, F3 lệnh thêm dưới lệnh đóng đang chờ, F5

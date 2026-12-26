@@ -1,5 +1,8 @@
 # Validate execution assumptions before using a backtest
 
+For a new version, [check which results still apply](acceptance_evidence.md)
+to the resolved route, account profile and execution clocks.
+
 **RETIRED for new work** — unordered candle matching, legacy DCA including
 `static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
 Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
