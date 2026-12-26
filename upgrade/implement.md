@@ -98500,3 +98500,9 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-03 · C7 giao nhau giữa GTD và cancel
 
 [Hợp đồng và oracle](../docs/upgrades/p0/shared.md#c7--hủy-đang-trên-đường-tới-sàn-khi-lệnh-gtd-hết-hạn). Claude phát hiện, Codex tái hiện 24/238 sai khác mỗi chiều trên d9877e6. MAC sửa validate_received_rights, giữ nguyên native Q121. Kiểm chéo trên W 54b269e không có sửa đồng thời. Dùng bản sửa giới hạn ở cặp expiry và cancel có chứng cứ cùng revision. Một tape thật qua 24 hoán vị và 192 đối chứng âm trên source. Đã bắt và sửa thêm ca working dương lọt qua phép lọc terminal. Budget 192 MiB, giữ log, JUnit và artifact. Smoke .maturin/p0/c7, manifest 9b6ea938efb8e8b940d9730c0ad6f3b89f3751cfa7b86be1806f49516081eda0, không có scratch cần xóa ở bước này. Còn hồi quy và kiểm hai bản cài trước khi chuyển claim cho AG.
+
+#### P0-03, P0-05, P0-06 · C5c và C5d RED
+
+[Quyết định IM, restore, UPL và ADL](../docs/upgrades/p0/other.md#c5c-và-c5d--quyết-định-ở-biên-tiền-hạch-toán). Trên mỗi vai trò 90b58ad, C5c sai 6/6 và C5d sai 6/26 với cùng ID. Giữ JUnit, probe và red.sh trong .maturin/p0/c5c và c5d. Manifest lần lượt de02a56a44d2ca9db3281a7311b2b5d36917ca8c24ffb847434fd351482db19a và 9553850fe1bc13775404642b24460ab86c91c7fdd870148d6563f57d39a7aea7. Budget 16 MiB mỗi phần, không có scratch cần xóa.
+
+Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép điều kiện dùng UPL trong borrowing.rs và binance_takeover.rs. AG kiểm ABI và handoff phiên. Thử ghép độc lập từ 4f2a014, W 54b269e tiếp tục chỉ đọc trong R024. Budget .maturin/p0/c5join 6 GiB, giữ dư 5 GiB. Kiểm đầy đủ C5–C5d và hồi quy liên quan với cùng ELF mới trên hai bản cài, ABI, checkpoint cũ và rollback. Không dùng kết quả ELF cũ chứng nhận thay đổi Rust.

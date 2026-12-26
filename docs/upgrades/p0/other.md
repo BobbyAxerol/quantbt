@@ -100,3 +100,14 @@ Lỗi cũng xảy ra khi không chạy WFO. Trên route `fill_replay(accounting_
 | 97.000000000000001 | 14 |
 
 Ma trận kết hợp hai hướng, giá vào 92 hoặc 94, hai bộ (lot, multiplier, cash quantum) là (1, 1, 1) và (0.001, 10, 0.01), sau partial thì tăng lại vị thế hoặc đảo chiều. Trong 34 ca lệch, 20 ca thuộc nhánh đảo chiều, 14 ca thuộc nhánh tăng lại. Cả ba mức thoát khác nhau trên tape thập phân có cùng biểu diễn binary64. Không được lấy giá đã chiếu sang binary64 làm đầu vào duy nhất của phép quyết định làm tròn.
+
+#### C5c và C5d · Quyết định ở biên tiền hạch toán
+
+C5c tái hiện hai quyết định IM sai qua chiến lược `event_driven` và bốn sai lệch đảo chiều qua AccountSession. Ngắt riêng tại t22 trước đóng một phần và t32 trước đảo chiều. Cold restore và chạy liền cho cùng chuỗi posting, cả hai cùng lệch oracle. Đây là lỗi tính tiền trước khi xét khôi phục.
+
+C5d kiểm hai quyết định độc lập trên số dư chưa kết chuyển, khi dữ liệu mark đã đủ điều kiện ở thời điểm hành động.
+
+- Với OKX, vị thế long 25 lot giá vốn 90,4 hoặc short 25 lot giá vốn 89,6 và mark 90 đều lỗ 10. Sau trừ 3 tiền sẵn có và hạn mức miễn 2, số cần bù là 5. Quote đổi 6 phải bị chặn. Cả hai hướng đều đã chuyển 6 trên ELF 1c6702bedf19.
+- Với Binance ADL, đối tác 22 short 5 lot tại 120,3 và mark 100 có lãi 101,5. Làm tròn half_even cho 102, cộng 200 cash cho equity 302. Engine nhận cặp 101/301 và từ chối 102/302. Ở giá 120,9 sai theo chiều ngược lại. Phải kiểm cả chấp nhận đúng và từ chối sai trước khi chia lot.
+
+Các ca trên dùng quy tắc hạch toán của profile mô phỏng. Không suy rộng thành thứ tự ADL thực của sàn. Khi bắt đầu bằng giá vốn hoặc mark chỉ có binary64, cần công bố cách diễn giải giá đầu vào. Không thể khôi phục chữ số thập phân đã mất ở thượng nguồn.
