@@ -34,3 +34,9 @@ Khi `pooled_maintenance=(50,)`, quyền của mỗi chủ có lệnh giảm vẫ
 Đây là kiểm tra khi đối soát replay. Một lịch không hợp lệ gây `OutcomeInvalid` trước khi trả phân bổ. Không dùng API này như bộ chặn lệnh trực tuyến. Kết quả ghim chính sách vào plan identity. Khi quay lại chính sách cũ, tạo plan mới và kiểm lại quyền, không gắn lại biên nhận khác identity.
 
 Đã đối chiếu riêng trên source Python với native ELF `1c6702bedf19`. Còn xác minh trên hai bản cài của ứng viên mới. Chưa chứng nhận mọi tổ hợp hedge, tài khoản nhiều tiền tệ, mandate hoặc thanh lý ở endpoint `alpha_portfolio` khác.
+
+## P0-04 · Thanh lý chung và đối soát
+
+[Ca kiểm trên ledger native](../../../tests/q12116/test_p0_shared_liquidation.py) chia long 10 theo a/b = 6/4 và giữ short 6 trên tài khoản còn lại của pool. Mandate IOC tối đa 4 tại 100 có phí 1, stress tại 80. Với depth 1/2/3/4, tồn a/b lần lượt 6/3, 5/3, 5/2, 4/2. NAV thực 59, MM 60/40/20/0. Mức thiếu maintenance 1 khi chỉ bán được 1 lot là thiếu hụt sau khớp, không phải bankruptcy. Fill tại t5, client thấy từ t8. Cold restore tại t4 cho cùng kết quả.
+
+Bộ đối soát từ chối vị thế cuối hoặc posting vị thế trùng, kiểm nguồn sự kiện và hai clock giữa operation, posting vị thế và dòng tiền của fill. Năm phép tiêm lỗi sau giải mã kiểm riêng ranh giới đó. Phạm vi không bao gồm clock của reserve ngoài fill, thanh lý lặp tự động hoặc chính sách phân chia khác. Chín ca đạt khi gọi trực tiếp bằng Python với native đã ghim.
