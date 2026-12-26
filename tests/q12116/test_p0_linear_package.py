@@ -303,3 +303,42 @@ def test_atomic_preflight_is_final_at_fee_boundary(backend, price, remaining, sh
     assert result.positions.Position_B.tolist() == [0, -1, -1, -expected, -expected]
     assert len(result.metadata["package_rejection_report"]) == int(short)
     assert result.equity.iloc[-1] == pytest.approx(exit_fee / 1000 if short else 0, abs=1e-9)
+
+
+@pytest.mark.parametrize("value", ["False", "0", 0, 1, None])
+def test_package_funding_requires_explicit_boolean(value):
+    with pytest.raises(ValueError, match="funding_enabled"):
+        package((replace(LEGS[0], funding_enabled=value), *LEGS[1:]))
+
+
+@pytest.mark.parametrize("field", [
+    "ratio", "contract_size", "qty_step", "tick_size", "min_qty", "min_notional", "fee_rate",
+])
+def test_package_boolean_is_not_a_leg_amount(field):
+    import numpy as np
+
+    for value in (True, np.bool_(True)):
+        with pytest.raises(ValueError, match=field):
+            package((replace(LEGS[0], **{field: value}), *LEGS[1:]))
+
+
+@pytest.mark.parametrize("sizing", [
+    SizingPolicy("target_base_qty", base_qty=True),
+    SizingPolicy("target_gross_notional", notional=True),
+    SizingPolicy("target_notional_to_base_qty", notional=True, reference_symbol="A"),
+])
+def test_package_boolean_is_not_a_budget(sizing):
+    with pytest.raises(ValueError, match="quantity or notional"):
+        package(sizing=sizing)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("enabled", [True, False])
+def test_package_zero_fee_independent_of_funding_flag(backend, enabled):
+    legs = (replace(LEGS[0], funding_enabled=enabled, fee_rate=0.0), *LEGS[1:])
+    result = run(package(legs), backend, rate=0.01)
+    # A pays no fee. Other legs cost (100 + 60 + 40) * 0.001 each way.
+    after_fixing = 999.8 - (2 if enabled else 0)
+    assert result.equity.tolist() == pytest.approx(
+        [1000, 999.8, after_fixing, after_fixing - 0.2, after_fixing - 0.2], abs=1e-10
+    )

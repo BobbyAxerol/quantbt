@@ -393,7 +393,8 @@ class LinearPackageArbSpec(ArbitrageSpec):
             raise ValueError("use external signals, leg fees/funding and endpoint gross margin")
         sizing = self.sizing_policy
         budget = sizing.base_qty if sizing.kind is SizingPolicyKind.TARGET_BASE_QTY else sizing.notional
-        if sizing.kind is SizingPolicyKind.EQUITY_FRACTION or budget is None or not isfinite(budget):
+        if (sizing.kind is SizingPolicyKind.EQUITY_FRACTION or budget is None
+                or isinstance(budget, (bool, np.bool_)) or not isfinite(budget)):
             raise ValueError("a finite base quantity or notional is required")
         if sizing.kind is SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY and not sizing.reference_symbol:
             raise ValueError("reference_symbol is required for reference notional")
@@ -403,9 +404,15 @@ class LinearPackageArbSpec(ArbitrageSpec):
             if (leg.contract_type is not ContractType.LINEAR or not leg.quote_currency
                     or leg.expiry is not None or leg.settlement_policy is not None):
                 raise ValueError("linear_package_v1 requires open-ended linear contracts")
-            if not all(isfinite(v) for v in (leg.contract_size, leg.qty_step, leg.tick_size,
-                                              leg.min_qty, leg.min_notional, leg.fee_rate or 0)):
-                raise ValueError("linear package leg parameters must be finite")
+            if type(leg.funding_enabled) is not bool:
+                raise ValueError("funding_enabled must be a boolean")
+            for field_name in ("ratio", "contract_size", "qty_step", "tick_size",
+                               "min_qty", "min_notional", "fee_rate"):
+                amount = getattr(leg, field_name)
+                if field_name == "fee_rate" and amount is None:
+                    continue
+                if isinstance(amount, (bool, np.bool_)) or not isfinite(amount):
+                    raise ValueError(f"linear package {field_name} must be a finite number")
         if len({leg.ratio > 0 for leg in self.legs}) != 2:
             raise ValueError("linear_package_v1 requires both long and short legs")
 
