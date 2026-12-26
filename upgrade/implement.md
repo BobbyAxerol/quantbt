@@ -98420,3 +98420,11 @@ Cổng chưa đủ chứng nhận:
 - Các cổng ghim nguồn đã duyệt (`tests/metrics/test_boundaries.py` ghim ở `4e817a9` và các cổng nguồn khác) cần một người duyệt lại trước phát hành; không tự ghim lại và không tắt cổng.
 - `signal_notional` native và walk-forward native chỉ cảnh báo, chưa áp dụng `slippage` cũ; chờ quyết định.
 - Ma trận endpoint: 12 trong 51 tuyến mới có sổ tính tay một phần.
+
+### P0 · Nghiệm thu chín capability trước khi chọn phạm vi 1.4.0 · 26/12/2026
+
+Bobby duyệt ưu tiên cả chín nhóm. Goal local là bảo toàn vị thế, tiền, quyền dùng vốn và clock qua endpoint công khai. Ba nhóm đầu làm song song. [Guide, điều kiện nghiệm thu và sổ nợ](../docs/upgrades/p0/README.md). Đối chiếu [thiết kế arbitrage](arbitrage_engine_design.md), [oracle](arbitrage_validation_plan.md), [Shared và BAR1M](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md) và [hedge pool](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+Base 54b269ebb46abf5f0238e4297d504f7473918762, tree 11f7ad72c2c27dcda3cbb57cb38d32e0c3ff537b, nhánh feat/p0-execution-profiles. AG giữ quyền ghi cây R024. Claude đối chiếu R026 và R035. Codex giữ P0 riêng. Khi đồng bộ, ghép R017–036 trước rồi P0, so ba chiều endpoint.py, hợp đồng admission, margin, clock và implement.md. Không gộp số liệu giữa hai SHA. Không push, CI hosted hoặc release trong lượt này.
+
+Mọi hàng bắt đầu OPEN. Review phải ghi owner, route, oracle, negative, bằng chứng, giới hạn, tác động, cách đóng và rollback. Dùng test tổng hợp, Primus cho tải nặng, giới hạn đĩa tăng 256 MiB, dự phòng 17 GiB và 100k inode. Lưu log và hash ở .maturin/p0. Không xóa môi trường hay chứng cứ nhánh khác. Chỉ đóng sau khi kiểm lại các route ảnh hưởng trên direct và rebuilt cùng ELF của ứng viên tích hợp. Nếu lỗi, quay về cặp đã ghim trước P0 và bỏ chọn profile mới.
