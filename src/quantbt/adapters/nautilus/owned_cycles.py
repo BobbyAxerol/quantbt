@@ -243,13 +243,13 @@ class NautilusOwnedCycles:
                     return False
                 if remaining != Fraction(str(command.qty)):
                     command = replace(command, qty=float(remaining))
-            self._place(command,aliases=aliases)
+            placed = self._place(command, aliases=aliases)
             release = True
         finally:
             self.replacing.difference_update(target.aliases)
             if release:
                 self.release_waiters()
-        return True
+        return bool(placed is not None and getattr(placed, 'status', None) not in ('REJECTED', 'EXPIRED_BEFORE_SUBMIT'))
 
     def _waiting_parent_cycle(self, command, aliases):
         # Replacement rebinds all of the target's aliases. Follow the pending
