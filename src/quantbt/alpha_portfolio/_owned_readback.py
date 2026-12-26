@@ -119,6 +119,8 @@ def _reports(output, roots, component):
             or not economic <= available <= received
         ):
             raise OutcomeInvalid("report differs from owner, instrument or clock")
+        if not id_mask[3] or not id_mask[4]:
+            raise OutcomeInvalid("missing command or revision authority in order report")
         kind = kinds[int(codes[0])]
         if (
             kind == "Corrected"

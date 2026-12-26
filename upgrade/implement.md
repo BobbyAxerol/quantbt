@@ -98746,3 +98746,14 @@ so 12 route partial trên tree 3ac368b. Giữ riêng giới hạn margin và liq
 Budget 8 MiB. Giữ toàn bộ bằng chứng, không xóa. Kiểm SHA plan, script và
 kết quả tại .maturin/p0/r035/cleanup, đĩa chung giảm 520192 byte khả dụng.
 R036 chờ W, hồi quy, phân loại guard và rollback trên ứng viên ghép.
+
+#### P0-03 · Thẩm quyền của biên nhận giảm vị thế
+
+Codex kiểm [quyền hoàn lot](../docs/upgrades/p0/shared.md) bằng 12 phép thay
+ID lệnh, revision và cờ hợp lệ trên bản sao báo cáo native. Hai core a4be5a8
+với join5 cùng bỏ lọt 11/12. Sau sửa, source đạt 141/141 gồm 12 đối chứng.
+Giữ nguyên lịch sử thứ tự ACK theo report ID khi đối chiếu revision đã nhận.
+Budget 32 MiB, giữ log, test, XML, không xóa. Đĩa chung giảm 11509760 byte.
+.maturin/p0/ack16/first.sha256 587aea550a72c600ef23aa6942eb051509b5ef6186078f33ab838fa96fcfc6a9.
+Probe more2.log còn lỗi IOC khớp 2/5, quyền dư 3 bị giữ. Kiểm và sửa tiếp
+trước khi nghiệm thu chung hai core.

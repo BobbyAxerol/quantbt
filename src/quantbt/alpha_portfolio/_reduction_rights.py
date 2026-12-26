@@ -102,6 +102,29 @@ def _release_receipt(order, terminals, cancels):
     return min(terminals, key=lambda r: r.received_at)
 
 
+def _validate_terminal_authority(order, history, commands):
+    """Native report IDs sequence acceptance, even if receipt delivery is delayed."""
+    active = None
+    for receipt in sorted(history, key=lambda row: row.report.report_id):
+        report = receipt.report
+        command = commands.get((order, report.command_id))
+        if command is None or command.economic_at > report.economic_at:
+            raise OutcomeInvalid(f"unrelated terminal authority for order {order}")
+        cmd = command.command
+        if report.kind in ("Accepted", "Amended"):
+            action = "place" if report.kind == "Accepted" else "amend"
+            if cmd.action != action or cmd.revision_id != report.revision_id:
+                raise OutcomeInvalid(f"invalid accepted revision authority for order {order}")
+            active = cmd
+            continue
+        # Explicit cancel ACKs cite the cancel request. Expiry and automatic
+        # cancellation cite the command that established the effective terms.
+        explicit = report.kind == "Canceled" and receipt.reason is None
+        if (active is None or report.revision_id != active.revision_id
+                or (cmd.action != "cancel" if explicit else cmd.command_id != active.command_id)):
+            raise OutcomeInvalid(f"invalid terminal authority for order {order}")
+
+
 def validate_received_rights(
     commands, roots, initial, reports, reductions, budgets, *, release_terminal=False,
 ):
@@ -124,11 +147,15 @@ def validate_received_rights(
     actual = defaultdict(int)
     terminals = defaultdict(list)
     cancels = {}
+    history = defaultdict(list)
+    by_command = {}
     for receipt in reports.values():
         root = roots[receipt.root_order_id]
         if release_terminal and receipt.order_id in reductions:
             actual[receipt.order_id] += abs(receipt.signed_lots)
             report = receipt.report
+            if report.kind in ("Accepted", "Amended", "Canceled", "Expired"):
+                history[receipt.order_id].append(receipt)
             if report.kind in ("Canceled", "Expired"):
                 if report.working or report.fill_delta:
                     raise OutcomeInvalid(f"inconsistent terminal quantities for order {receipt.order_id}")
@@ -141,12 +168,15 @@ def validate_received_rights(
             events.append((receipt.report.received_at, credit, receipt.order_id, abs(receipt.signed_lots)))
     for row in commands:
         cmd = row.command
+        if release_terminal and cmd.order_id in reductions:
+            by_command[cmd.order_id, cmd.command_id] = row
         if cmd.action == "cancel":
             cancels[cmd.order_id, cmd.command_id] = row.economic_at
         if cmd.order_id in reductions and cmd.action in ("place", "amend"):
             events.append((row.economic_at, demand, cmd.order_id, cmd.demand_count))
     for order, rows in terminals.items():
         report = _release_receipt(order, rows, cancels)
+        _validate_terminal_authority(order, history[order], by_command)
         events.append((report.received_at, refund, order, report.filled))
     maximum = defaultdict(int)
     closed = {}
