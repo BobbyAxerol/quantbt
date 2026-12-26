@@ -98620,3 +98620,7 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### P0 · Nhận W-A, W-S và kiểm lại shared, package
 
 [Biên nhận trước đổi ELF](../docs/upgrades/p0/cross-review.md#w--kiểm-chéo-shared-và-package-trên-elf-1c6702be). Codex đối chiếu hai vai trò, 3.103 ID kể cả một ID chạy lại trên W. Giữ .maturin/p0/w-domain/partial.sha256 798d45b9b466fc1bc2772998fc50e8fa609b845a87debed56827520da7bd6968, budget 128 MiB, đĩa chung giảm 604.819.456 byte tới mốc này. BAR1M còn chạy. 28 ID W-A và 11 W-S khớp từng vai trò, giữ .maturin/p0/wa/ws-wa.sha256 a4d2d84ca830257e9f42cf64d513964b886671cc7dd4c2f4e8002c823383a719 đã kiểm. Budget W-A 32 MiB, không scratch, đĩa chung giảm 536.514.560 byte. Claude đã khóa C-B. Đọc lại hash c5-accept và cb-sealed cùng log 14/48/6/125/100 trên ELF riêng của Claude, chưa kế thừa cho join3. AG cần siết fixture W-S.
+
+#### P0-03/04 · Nhận W-S r4 và W-M r6
+
+[Đối chiếu Codex trên hai vai trò](../docs/upgrades/p0/cross-review.md#w-s-r4-và-w-m-r6--phân-bổ-sau-funding). 19 ID khớp, gồm 11 ID thay thế. Chuyển vốn sau funding gây hai trạng thái lợi suất không hợp lệ, chưa nhận thanh lý. AG W-M2 và Claude C-S kiểm riêng quyền chuyển claim. Giữ .maturin/p0/ws-m/manifest.sha256 e6f9c743f767b9a7b28855601ec1de81fda9abd63c75ed361e0d97481b82de1c đã đọc lại. Budget 64 MiB, không scratch, đĩa chung giảm 221.184 byte.

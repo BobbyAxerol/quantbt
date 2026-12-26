@@ -144,3 +144,9 @@ Codex khóa trước lịch inventory và oracle phân số theo input W-A 220ee
 | Funding trước khi tăng B | 457.2 | Từ chối ở mức free 7.55 rồi giảm và đóng |
 
 W-S r3 của AG có 11 ID. Codex chạy lại cả hai vai trò và kiểm log riêng cho ca chia tồn đầu kỳ cùng bracket. Bắt buộc nhánh thành công, mỗi owner còn 2 và 3 lot, wallet 20020, fills +2 và −2. Đã yêu cầu AG bỏ nhánh cũng cho phép lỗi bất kỳ thuộc ValueError hoặc OutcomeInvalid. Không cộng 39 ID này vào tổng trên. Chưa suy ra quyền giảm động trên mọi bracket hay parity sàn.
+
+### W-S r4 và W-M r6 · Phân bổ sau funding
+
+AG đã bỏ nhánh chấp nhận lỗi ở ca mixed opening. Codex chạy lại trên cả hai bản cài trước C5, đối chiếu đúng 11 ID W-S r4 và 8 ID W-M r6 với XML của AG. 11 ID W-S thay thế cùng ID ở r3. W-M kiểm hành vi hiện tại, gồm hai điều kiện từ chối trước khi thực thi. Không tính các điều kiện đó là thanh lý thành công. Cùng mã hai owner bị chặn ở alpha_portfolio. Yêu cầu hai lần giảm bắt buộc bị chặn ở điều kiện maintenance IOC trước khi mở tài khoản.
+
+**W-M2 mở.** Với claim A 110, phí 4, funding ghi nhận −80 hoặc −140 tại t16, policy yêu cầu chuyển 50 ở t17. Cả hai lần chuyển 30 claim sang B, còn A 80. Số dư phân bổ residual bằng 0. Trường hợp đầu có INVALID_REDEMPTION_CAPITAL, trường hợp sau có NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT. Không dùng hai kết quả này làm lợi suất hợp lệ. Đây là chuyển quyền nội bộ, không có bằng chứng tạo tiền hoặc rút tiền khỏi ví. Giới hạn hiện dùng principal trừ margin và hold với headroom toàn tài khoản. MAC cần kiểm biên trước và sau receipt, realized, UPL, phí, funding và correction theo owner, quyền dùng vốn ở B và restore. Giữ đối chứng P11 tại t15 trước funding.
