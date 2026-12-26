@@ -98584,3 +98584,51 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-03 · Kế thừa A8 cho quyền giảm vị thế
 
 [Phạm vi A8](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). Giữ 16 ca trong tests/q12116/test_p0_expiry_cancel_race.py. Cố định receipt native và chèn amend vào bước kiểm quyền, không suy ra kết quả khớp amend. Kiểm cả hai chiều và hai chế độ báo fill. Khi giảm yêu cầu từ 5 xuống 3, trước và ngay lúc nhận terminal không được tái dùng dù một lot. Sau đó được dùng đúng 3 lot còn lại. Hai terminal thống nhất nhưng tổng fill thực lệch vẫn phải bị từ chối. Hai bản cài cca6a38 đạt cùng 51/51 ID gồm các ca received release. Budget 32 MiB, không có scratch, đĩa chung giảm 614.400 byte. Giữ .maturin/p0/a8keep/final.sha256 140924953249a6470e999af96fff718ca881c1b2f70eb5bdbc564cc8445b352e và cleanup. Cần chạy lại trên bản ghép khi đổi ELF.
+
+#### P0-06 · Kiểm phân số C5 trước ghép native
+
+[Oracle và phạm vi](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Probe độc lập khớp 15.888/15.888 đầu vào trên năm cách làm tròn. Giữ .maturin/p0/c5-math/verified.sha256 d26472243f18e07e99ab02c4a78cd9d48a05097f47705301b1cb05e44a2b24b6. Budget 64 MiB, chỉ dọn executable tạm tăng 4.628.480 byte. Claude kiểm thêm correction khác instrument. Codex giữ kiểm ghép C5 và khôi phục, AG ghi W. Chưa đổi Rust trên nhánh.
+
+#### P0 · Cặp cài W trước đổi native
+
+[Digest và giới hạn](../docs/upgrades/p0/cross-review.md#w-a4be5a8--hai-bản-cài-python). Từ W a4be5a8, 666/666 mỗi bản trên ELF cũ, JIT tắt. Budget 256 MiB, giữ log, JUnit, package, hai consumer và .maturin/p0/join-core/first.sha256 b4a2cc207ec4bd2a1ee0620aed9b79d308333e144e7d893e5cde534b0c259762. Dọn bản sao test và staging riêng tăng 74.805.248 byte. Giữ bản sao thứ hai cho lượt 148 ca. AG vẫn ghi W. C5, ABI, rollback và source guard còn mở trước CI.
+
+#### P0 · Bổ sung R034 và cleanup trên W a4be5a8
+
+[Kiểm giao ID](../docs/upgrades/p0/cross-review.md#đối-chiếu-r034-và-quyền-cleanup-nautilus). Trên mỗi bản cài đạt thêm 148 ca, tổng 814 ID. Tiến trình chờ cũ mất trên host trước khi chạy, giữ log và chạy lại dưới micro. Trong budget 256 MiB của join-core, đã dọn bản sao companion, đĩa chung tăng 37.117.952 byte. Giữ .maturin/p0/join-core/second.sha256 7630591c44eb332b34cda3f4891877c5af68ea332dbfa806d2aa2870dd31c7a3, hai bản cài và toàn bộ JUnit. C5 và kiểm quay lui còn mở.
+
+#### P0 · Đối chiếu đầy đủ phạm vi source của R024
+
+[Đường dẫn và phạm vi](../docs/upgrades/p0/cross-review.md#r024--so-nguồn-sau-ghép-với-mac). W a4be5a8 khớp 1.543 tệp Git. Bản rà 257 thay đổi mang trạng thái REVIEW_REQUIRED, chưa đổi pin. Giữ .maturin/p0/pins-w/review.json 01ae8dc85a14dc697c34bcbb7b9cc3cac6a6f6710568340113e682feed449790 và manifest.sha256 9306eaeb. Budget 16 MiB, không phát sinh scratch, đĩa chung giảm 132.517.888 byte trong khoảng kiểm. AG đối chiếu lại sau C5, Codex kiểm chéo trước CI.
+
+#### P0-06 · C5 khi sửa giao dịch trên mã thứ hai
+
+[Phạm vi C5](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Claude bàn giao test Rust chưa chạy. Codex tính lại độc lập từng mã bằng phân số. Khi sửa giá bán mã 1 từ 110 lên 112, chênh lệch riêng mã 1 là +2. Nếu lần đính chính tính lại toàn bộ lịch sử, khoản đã chốt cũ 11 hoặc 13 của mã 0 được đối chiếu về 12. Tổng thay đổi khi đó lần lượt +3 hoặc +1, so với +2 trên phiên mới. Cả ba cùng kết thúc tại 1.048. Đây là oracle dự kiến cho restatement toàn sổ. Fixture sửa trực tiếp số dư để mô phỏng lệch cũ, chưa chứng minh tương thích checkpoint bằng artifact. Giữ .maturin/p0/c5-lineage/manifest.sha256 1317a998453a8fda01918bd71f49db0ad7f1779525bc2661d7c513f089ff5526. Budget 2 MiB, đĩa chung giảm 49.152 byte, không có scratch. Cần chạy test này với C5 ghép, kiểm riêng checkpoint gốc và không sửa lịch sử đã quan sát.
+
+#### P0 · Bản đối chứng trước C5 trên W
+
+[Kiểm chéo AG và phiên khôi phục](../docs/upgrades/p0/cross-review.md#w-trước-c5--kiểm-chéo-artifact-và-phiên-khôi-phục). Hai vai trò cùng 61 ca đỏ trên 189, không đóng C5. Giữ .maturin/p0/c5-pair/red.sha256 31e6a11f7648e639fa539d08b41b5bda86f514bc39e02438352760b04265e555, budget 96 MiB, đĩa chung giảm 16.400.384 byte. Kiểm 24 checkpoint mới và 12 cũ trên cùng ELF, giữ c5-cross/old.sha256 6f939a3fab68b413321980d3059d3c0cc723302933bc925d593cdce94ec7ca90, budget 32 MiB, đĩa chung tăng 9.187.328 byte. Không có scratch. Codex giữ kiểm ELF hai chiều, AG rà pin trước CI.
+
+#### P0 · Chốt số đường dẫn theo từng roster
+
+[Đối chiếu ba mốc](../docs/upgrades/p0/cross-review.md#phân-biệt-ba-lượt-kiểm-source). R024 có 70, R029 B1 có 71, W pin-delta có 75 đường dẫn trong thông báo. Đã gửi AG và Claude cặp kết quả theo ID. Chưa thay pin. Giữ .maturin/p0/pins-compare/manifest.sha256 3fc1e970c1e76339ffbff9771d9e6c2727b05caf729f64c33e81cc1f4a83b1f5. Budget 16 MiB, không scratch, đĩa chung giảm 122.880 byte.
+
+#### P0 · Kiểm lại các ID lỗi trên W 2b0e235
+
+[Đối chiếu 89 ID sau ghép](../docs/upgrades/p0/cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235). Hai bản cài cùng 84 failure và 5 lỗi setup. Một ca cần bổ sung cmaes để đi tới guard. Chưa thay pin hay chấp nhận lock. Giữ .maturin/p0/pins-union/manifest.sha256 353c97da0466e66a8e267c3e264da1f5473a8ec5eb90639b5391884cfbdfce2d. Budget 64 MiB, không có scratch, đĩa chung tăng 3.674.112 byte. AG đối chiếu phạm vi nguồn khi tích hợp C5.
+
+#### P0 · Bảng chín capability trên W
+
+[Phạm vi công bố trước CI](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w). Đối chiếu lại 666 + 148 ID riêng trên mỗi bản từ JUnit, kiểm chín hàng và các đích liên kết, giữ .maturin/p0/w-domain/matrix-814.json 839058ca4b54273457fbadd7f98db183b20d13d14bdc3f08f2617cbe240a153d. Đây là đọc lại biên nhận join-core đã dọn, không tạo scratch. Tách các ca từ chối khỏi khả năng thực thi và giữ điều kiện chặn C5, guard. Codex đang kiểm thêm 65 tệp trên hai vai trò, budget 128 MiB, giữ XML, log và hash đầu vào. Chưa dùng lượt đang chạy để mở rộng claim.
+
+#### P0 · R019 kiểm chéo offline
+
+[Phạm vi lock và RECORD](../docs/upgrades/p0/cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài). Codex kiểm W 2b0e235, 18/32 SHA trong kho wheel khớp, 74/87 phiên bản khớp trong phạm vi metadata. Không đổi pin. AG kiểm đầu vào thực dùng. Budget 8 MiB, không tạo scratch, giữ .maturin/p0/lock-check/manifest.sha256 d48ab756f548e1c85e9e1926793fd6f422960d1c56dd19f545bb849468ca183a đã đọc lại, đĩa chung giảm 2.056.192 byte.
+
+#### P0 · Đối chiếu nhóm A của Claude
+
+[100 ID trên mỗi bản cài trước C5](../docs/upgrades/p0/cross-review.md#c5--tín-dụng-và-thanh-lý-trước-khi-ghép-native). Codex kiểm hai bộ JUnit, giữ .maturin/p0/c5-extra/manifest.sha256 e41a1d98fd06f28a3a60bd95ca639b083f1353252d70723f27d975027f724eb8 đã đọc lại. Budget 16 MiB, không scratch, đĩa chung tăng 2.007.040 byte. Chờ ELF mới. Giao qua CHANNEL cho AG bốn gói W-A/S/M/I và Claude ba gói C-A/B/S, phiếu P0/Codex/w-2b0e235-next.md SHA256 a47304855b58e9be30f51fa8df62329536dc785b4b3fef8f7db0d461c88d8509. Yêu cầu fixture, oracle độc lập, đối chứng âm và bằng chứng từng gói, AG duy nhất ghi W.
+
+#### P0 · Nhận AG-P0, AG-PINS và AG-LOCK
+
+Codex kiểm biên nhận d453f2cf385c, 30a5114efb78 và 6c6f2edff162. [Bảng công bố](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w) tách chế độ JIT, từ chối Rust target cho gói tùy chỉnh, các nhóm Nautilus và giới hạn WFO. Các mốc 70/71/75 đúng theo phạm vi. R019 có bước đóng gói lại bằng ZIP_STORED. Giữ giới hạn offline, không đổi lock. Chỉ đọc bằng chứng, không tạo scratch. AG xác nhận bốn gói lúc 13:39:19 UTC.

@@ -53,3 +53,65 @@ Trên bản sao source ghép thử với patch `34d4c70b`, 650 ID riêng biệt 
 - A8 có file mã thoát ghi 1 trong khi JUnit AG ghi 10 đạt. Giữ mâu thuẫn ở biên nhận ban đầu. Chạy độc lập mỗi bản đạt 10/10, mã thoát 0. A9 có 11/14 thất bại trên mỗi bản, cùng ID và thông báo. Ca short một lot tại 94, thêm năm tại 93 rồi mua lại ba tại 89 có lãi chính xác 12,5. Làm tròn về số chẵn cần ghi 12, native cũ ghi 13. Cần kiểm lại trên ELF C5, gồm cả số âm, đảo chiều, hedge và giá sát nửa đơn vị.
 - W `209b746` đã phục hồi đúng wheel lịch sử, node lưu trữ đạt 1/1 mỗi bản khi chạy riêng. Giữ nguyên B1 gốc. Kiểm R034 chạy mới 122 + 20 ca trên cả hai bản, đúng 142 ID mỗi bản. Lưu cả các lượt thiếu thư mục, thay đổi checkout và lệch tiền tố JUnit. Lượt chốt dùng archive Git ghim, gồm cả profile JSON và helper BB, đặt rootdir tại gốc archive. Kiểm 15 nhóm theo từng run với digest của tệp kiểm, runner và các cây phụ thuộc. Thay runner hoặc hash endpoint đều buộc kiểm lại. Kết quả chỉ áp dụng cho node ghi trong manifest, gồm cả probe tái hiện lỗi.
 - W `a4be5a8`, tree `7ab74e3d96b4b7f57bea72d46d8847ac38fc7ef5` đã ghép P0, nhận patch ở `c0632cb` và cập nhật API inventory. Kiểm 908 hash ghép thử và JUnit `451217b0` có 612 ID riêng đều đạt. Không cộng với 650 ca ghép thử. Chờ bản cài ghép, ELF mới, ABI và rollback.
+
+### W a4be5a8 · Hai bản cài Python
+
+Codex dựng từ Git archive W, cài riêng wheel trực tiếp và wheel dựng từ sdist. Cả hai có SHA256 `c39ecf5ccb19ffdf282629856eebff18637d1d9495fffce2065eda341bc2bd43`. Sdist có SHA256 `523ee1d2cf9226aa5da6fd1f8b8e0f861f3a9405b28ad29325bba44eec24b14f`. Đối chiếu 901 tệp package mỗi bản với wheel và nguồn. Kiểm đường dẫn các module đã nạp, ghim native ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`.
+
+Khi tắt JIT, hai bản cài cùng đạt 666/666 ID, gồm đúng 650 ca ghép thử và 16 ca A8 thêm từ `4471e0b`. Guard multiplier R025 đạt trong phạm vi này. Claude báo 1.806 ca đạt trên source. Log tổng hợp xác nhận số lượng và đường dẫn source, thiếu ID để kế thừa riêng từng ca. Không cộng vào kết quả installed. Còn sáu ca cleanup Nautilus và 142 ca kiểm lại R034 trên W sau ghép. Kết quả với ELF cũ không đóng C5.
+
+#### Đối chiếu R034 và quyền cleanup Nautilus
+
+Hai bản cài W cùng đạt 148/148 ca bổ sung. Đã so danh sách ID của 142 ca R034 với kết quả trước ghép và kiểm sáu ca cleanup. Không có ID trùng với 666 ca đầu khi định danh theo tên module và tên ca có tham số. Hợp 814 ID bao phủ đủ 612 ID JUnit AG bàn giao trên source. Kết quả này chỉ áp dụng khi tắt JIT với ELF cũ. Khi ghép C5 phải xác minh lại phần chịu ảnh hưởng.
+
+### R024 · So nguồn sau ghép với MAC
+
+Dùng sáu phạm vi của `tools/q121_runtime/current_source.py` và tính SHA256 từ blob Git bằng `_committed_source_hashes`. Đối chiếu cả tập đường dẫn từ Git, tệp đang có trên W và danh sách thay đổi không gộp rename. Mốc `4e817a94` có 1.507 tệp. W `a4be5a8` có 1.543 tệp, thêm 36, sửa 221, không xóa. Trong 257 đường dẫn thay đổi có 140 dưới rust, 116 dưới src và một danh mục API sinh tự động.
+
+85 node lỗi R024 trên mốc trước ghép chỉ dẫn ra 70 đường dẫn phân biệt, đều thuộc tập 257. Còn 187 đường dẫn ngoài các thông báo đó, gồm 109 trong quantbt-engine và tệp mới margin_observation.py. Lý do gồm guard dừng ngay tại sai lệch đầu và source tiếp tục thay đổi sau R024. Danh sách này dùng để rà phạm vi, không đếm lỗi mới hay cấp quyền thay pin. Khi có C5, AG cần tính lại toàn bộ delta trên commit tích hợp, kiểm guard và đối chứng thay đổi ngoài danh sách. Giữ nguyên xác nhận lịch sử.
+
+### W trước C5 · Kiểm chéo artifact và phiên khôi phục
+
+AG dựng được cùng hai wheel c39ecf5c. Sdist dfd470f8 khác digest bản Codex 523ee1d2, nhưng so 956 mục theo đường dẫn, mode và nội dung tệp hoặc đích liên kết cho kết quả bằng nhau. Đã kiểm origin trong 10 log AG, hai vai trò khớp về ID và trạng thái. Các tập 612 và 142 nằm trong 814 ca đã chạy. Ca wheel lịch sử đạt riêng. Trong 335 ca kiểm pin có 40 thất bại mỗi bản, không cộng vào số node R024. Merge 2b0e235 giữ nguyên sáu phạm vi source của a4be5a8.
+
+Bộ kiểm C5 riêng chạy với core c39ecf5c và ELF 1c6702be. Mỗi bản có 128/189 đạt và 61 ca đỏ, gồm 34 giá vốn, 11 A9, 6 phiên IM và đảo chiều, 6 chuyển đổi và ADL, 4 WFO. Hai vai trò cùng danh sách lỗi. Đối chiếu A9 của AG theo tên ca sau khi xác minh cùng SHA256 tệp vì JUnit ngoài repo thiếu classname. Kiểm bắt tay ABI và đối chứng từ chối descriptor sai đều đạt. Không lấy số ca đỏ làm số lỗi độc lập.
+
+Mỗi bản W tạo và đọc lại 12 checkpoint từ ba mức giá và bốn mốc t2, t12, t22, t32. Checkpoint hai vai trò trùng byte tại từng mốc. Cả 12 checkpoint lưu trước đây ở t22 và t32 đều khác byte khi tạo lại trên W, nhưng đọc lại được trên W với cùng run hash và kết quả hạch toán của ELF cũ. Chưa xác định nguyên nhân khác byte. Điều này không chứng nhận tương thích với ELF mới. Khi kiểm hai chiều, tại t32 phải giữ nguyên số đã chốt và áp dụng quy tắc của runtime nhận phiên cho lần đóng tiếp theo.
+
+### Phân biệt ba lượt kiểm source
+
+So các đường dẫn xuất hiện trong thông báo lỗi với cùng danh sách 257 tệp của W. Mỗi hàng là một tập kiểm riêng. Không so số ca lỗi giữa các hàng như một xu hướng chất lượng.
+
+| Mốc | Phạm vi | Node lỗi pin | Tệp thêm | Tệp đổi nội dung | Tổng đường dẫn | Còn ngoài thông báo |
+|---|---|---:|---:|---:|---:|---:|
+| 54b269e | R024 toàn lượt | 85 | 35 | 35 | 70 | 187 |
+| 209b746 | R029 B1 | 39 | 36 | 35 | 71 | 186 |
+| a4be5a8 | 335 ca pin-delta | 40 | 36 | 39 | 75 | 182 |
+
+R029 B1 loại riêng lỗi thiếu wheel lịch sử. So JUnit trực tiếp và dựng lại cho hai hàng cuối. Cả ba hàng đều có `tests/metrics/test_boundaries.py::test_t01_t08_new_schema_has_no_production_consumer_or_heavy_import` nêu `src/quantbt/core/event_outcomes.py`. Từ hàng thứ hai có thêm `adapters/nautilus/margin_observation.py`. Hàng cuối thêm `core/__init__.py`, `core/vectorized.py`, `options/ledger.py` và `options/margin.py`. Phạm vi cần review vẫn là toàn bộ delta, kể cả tệp guard chưa gọi tên.
+
+#### Kiểm lại hợp các ca đỏ trên W 2b0e235
+
+Đã chạy 89 ID riêng biệt gồm 85 ID đỏ của R024 và bốn ID chỉ đỏ sau ghép. Dùng hai bản cài a4be5a8 do AG dựng, cùng source runtime với 2b0e235. Mỗi vai trò ghi 84 failure và 5 lỗi setup. Ca QMS02 ban đầu thiếu metadata cmaes. Chạy riêng với đường dẫn R021 có cmaes 0.12.0 thì gặp guard đường dẫn. Sau đối chiếu bổ sung, hai vai trò trùng ID, loại lỗi và thông báo, cùng nêu 75 đường dẫn. Không cộng 89 với 40 hay 85. Chưa xác minh được các assertion nằm sau guard.
+
+Wheel cmaes 0.12.0 trong kho offline có SHA256 bắt đầu 0e3828ec, khác d0e3e50c trong uv.lock. Lượt bổ sung dùng thư mục cài R021, không chứng nhận môi trường trùng bản khóa. Giữ metadata và log lỗi đầu.
+
+### R019 · Nguồn wheel và phiên bản cài
+
+Codex đọc độc lập W 2b0e235, blob uv.lock b99964458a9e5072678ce8291fe67ff4eaffb7bf như a4be5a8. Trong 32 wheel tại lock-wheels, 18 khớp tên và SHA256, 9 tên không có trong lock, 5 cùng tên nhưng khác SHA256 (cmaes, joblib, patsy, scikit_learn, threadpoolctl). Đây là kho dự phòng. Không suy ra cả 32 được nạp.
+
+Trong 91 bản phân phối đọc qua metadata, loại hai sản phẩm QuantBT, maturin và frozendict ngoài lock, 74/87 khớp phiên bản có mặt trong lock, 13 khác phiên bản trong lock-drift. Đã kiểm 15.857 tệp theo SHA256 của RECORD cục bộ, không lệch, bỏ qua 127 mục ngoài cây hoặc thiếu SHA256. Kiểm này không chứng minh provenance từ PyPI hoặc lựa chọn marker. Giữ R019 ở mức chẩn đoán offline. AG xác định tệp đã dùng. Chỉ nhận claim locked khi kiểm đúng artifact và dependency được chọn theo profile trên môi trường sạch.
+
+### C5 · Tín dụng và thanh lý trước khi ghép native
+
+Claude giao 395 đường dẫn, tổng khai báo 3.226 hàm. Codex đối chiếu đủ đường dẫn với W 2b0e235, không trùng 65 tệp shared/package/BAR1M. Khi tái lập lấy test_r022_partial_route_oracles.py từ W. Chỉ nhóm A dưới đây đã kiểm lại trong lượt này. Năm tệp trùng byte với W. 49 hàm sinh 100 ID khác nhau trên mỗi bản cài core a4be5a8, cùng ELF 1c6702bedf19 trước C5.
+
+| Tệp trong tests/risk_q12107 | ID đạt trên mỗi vai trò | Bằng chứng |
+|---|---:|---|
+| test_binance_closeout.py | 12 | c5-extra |
+| test_binance_live_takeover.py | 21 | c5-pair |
+| test_okx_derivative_mr8.py | 6 | c5-extra |
+| test_okx_settlement_credit.py | 11 | c5-pair |
+| test_okx_working_credit.py | 50 | c5-extra |
+
+Hai tập ID và trạng thái giống nhau, không bỏ qua ca nào. Chỉ 68 ID mới ngoài c5-pair. Phải đối chiếu lại cả 100 ID khi thay ELF, cùng các ca đỏ về làm tròn trước khi ghép. Không dùng kết quả này để xác nhận C5 hoặc parity sàn.

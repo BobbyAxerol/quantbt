@@ -115,3 +115,11 @@ Các ca trên dùng quy tắc hạch toán của profile mô phỏng. Không suy
 ### F8 · Tên mã trong cấu hình Nautilus
 
 Khi giao dịch `ETHUSDT-PERP.BINANCE`, cấu hình `{"ETHUSDT": 10}` cũng áp dụng cho mã đó. Adapter chỉ hỗ trợ hệ số 1 nên từ chối trước khớp, kể cả khi tên đầy đủ được khai báo thêm với hệ số 1. Kiểm cả chiều ngược lại, tên dạng `ETH/USDT`, cấu hình qua InstrumentSpec và trường hợp mã thật lấy từ NautilusBackendConfig. Một mã không liên quan trong bảng cấu hình không làm thay đổi hệ số của mã đang chạy.
+
+### C5 · Đối chứng số học tách riêng
+
+Kiểm đoạn Rust từ `MAX_COUNT` đến hết `CostBasisV1::after_fill` của bản dự thảo với SHA256 tệp `7e6e1468a4abad1a53ae11416ecc6a0265134d4c44641049c95b9e2913ed0181`. Python Fraction giữ tổng giá trị còn lại theo lot, dùng nghịch đảo giá cho hợp đồng inverse. Mỗi lần giảm trừ giá vốn theo tỷ lệ, khi đảo chiều mở phần dư theo giá mới. So với Rust sau từng giao dịch, kể cả khi số tiền bằng 0.
+
+- Seed 873523, 96 chuỗi mỗi loại linear và inverse, mỗi chuỗi 80 giao dịch. Tính cả 528 ca chia với số dư sát nửa đơn vị và số đếm ở biên 2^53 − 1.
+- Cả 15.888 dòng khớp từng byte trên năm chế độ Exact, TowardZero, Floor, Ceiling, HalfEven, kể cả kết quả từ chối. Probe dùng kiểu bao cho đầu vào và lỗi. Chín cảnh báo về phạm vi hiển thị đều thuộc các kiểu bao này.
+- Phép thử chỉ kiểm trị số với lượng và thang giá đã cấp. Chưa kiểm lỗi chuyển đổi qua FFI, hạch toán tài khoản hoặc khôi phục sau correction. Kết quả này không đóng A9.
