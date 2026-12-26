@@ -230,3 +230,19 @@ package fails in either order, with no residual hold.
 [Paired wallet tests](../../../tests/q12116/test_p0_firm_package_wallet.py)
 cover the fee-free simulation. A venue offering net settlement or requiring
 all legs to be funded up front needs separate admission rules.
+
+### Signed opening balances in a replay
+
+The minimum in the table above assumes nonnegative opening cash. When
+that minimum is zero, subtracting one steps outside the table's domain.
+A signed replay can start in deficit. Preserve that deficit when checking
+the next purchase. A cash-only strategy requiring a nonnegative starting
+wallet should validate its input before constructing the replay.
+
+In the [five-leg example](../../../tests/q12116/test_p0_atomic_spot_order.py)
+two inventory sales credit 2,401 and 2,205 after fees. Purchases debit
+2,040 and 1,224. The final purchase reserves 1,240 and spends 1,020.
+Opening at −102 leaves exactly enough for the reservation. Opening at
+−103 rolls back all five legs. Opening at −1 ends at 321. This checks
+signed inputs on native and client simulation with a 2% fee. It gives
+no borrowing authority and makes no claim about venue credit.

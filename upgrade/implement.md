@@ -98850,3 +98850,15 @@ Budget 384 MiB, chỉ dọn hai thư mục build trung gian sau đối chiếu, 
 chung tăng 24858624 byte. Đã đọc lại hash và kiểm lại các gói sau dọn.
 .maturin/p0/ack22/retained.sha 047f9cd9d7bcbdc587604fea2921a16375dc080ef9536be3c1cf113ee2360ab7.
 Chờ đối chiếu W-M2, AG và Claude cùng các tier trước R036.
+
+### P0 ACK24a · V6 năm chân và W-M2
+
+[Miền tiền đầu kỳ](../docs/upgrades/p0/arbitrage.md#signed-opening-balances-in-a-replay).
+Ca AG r4 âm một giữ nguyên kết quả đỏ. Oracle gốc lấy cận dưới
+trong miền không âm rồi trừ một. Kiểm riêng cận signed −102 và −103,
+14 ca mới cùng 24 cũ đạt trên từng bản cài ACK22. Đối chứng cùng fixture
+AG 7/7 mỗi vai trò. Test W-M2 của 31b3249 đạt 13/13 mỗi bản, trần
+thu hồi vốn gốc không tăng theo funding. Không đổi luật runtime.
+Budget chung ACK24 64 MiB, giữ toàn bộ, đĩa chung tăng 25866240 byte
+tại mốc này. Đã kiểm lại .maturin/p0/ack24/subset.sha
+a8313fa0af4a55cba796f281a8c2e4ba111cd77f4f7cbf31c084c0d4eee5f1d5.

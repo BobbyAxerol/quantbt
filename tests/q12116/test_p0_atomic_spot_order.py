@@ -91,3 +91,43 @@ def test_atomic_spot_funds_legs_in_declared_order(order, charge, locus):
         money = balances(result)
         for currency, value in enumerate((cash + profit, 400 * matched, 500 * (1 - matched), 600 * matched)):
             assert money.get((0, currency), (0,) * 7) == (value, 0, 0, 0, 0, 0, 0), (cash, currency)
+
+
+@pytest.mark.parametrize("locus", ("native", "client"))
+@pytest.mark.parametrize("opening", (-2402, -103, -102, -101, -1, 0, 1))
+def test_sale_proceeds_cover_signed_opening_before_funding_five_leg_package(locus, opening):
+
+    from tests.packages_q12111.test_public_packages import command, instrument, opportunity, request
+
+    # Each sale is backed by existing base inventory. No explicit debt or credit line.
+    legs = ((-1, 70, 30, 35), (-1, 50, 40, 45), (1, 50, 50, 40),
+            (1, 60, 25, 20), (1, 40, 30, 25))
+    nodes = tuple(
+        PackageTrade(node_id=i + 1, not_before=5,
+                     command=command(i, i, side, lots, price=limit, tif="fok"))
+        for i, (side, lots, limit, _) in enumerate(legs)
+    )
+    plan = PackagePlan(package_id=1, profile_revision=1, account=0, starts_at=2,
+                       deadline_at=20, policy="sim_account_atomic", locus=locus, nodes=nodes)
+    fee = OrderExecutionFee(currency=0, basis="quote_notional", rate="0.02", minimum_count=0)
+    instruments = tuple(instrument(i, i + 1, 0, (fee,)) for i in range(5))
+    offers = tuple(opportunity(i, i, side, 4, price, lots)
+                   for i, (side, lots, _, price) in enumerate(legs))
+    initial = (opening, 140, 100, 0, 0, 0)
+    req = request(
+        (plan,), instruments, offers, as_of=20,
+        balances=tuple((0, i, (v, 0, 0, 0, 0, 0, 0)) for i, v in enumerate(initial[:3])),
+        currencies=(FinancialCurrency("0.0001"),) * 6,
+        fx=(FinancialPrice(1, 0, 0, maximum_age_ns=1000),) * 6,
+    )
+    # 2401 + 2205 - 2040 - 1224 = 1342 before reserving 40 * (30 + 1).
+    # The last buy actually costs 1020, so the net cash increase is 322.
+    expected = opening + 1342 >= 1240
+    result = run(req)
+    parent, = rows(result.native.order_execution.packages, "package_values")
+    assert parent["actual_matched_units"] == parent["known_matched_units"] == int(expected)
+    assert result.native.order_execution.order_count == 5 * int(expected)
+    final = (opening + 322, 70, 50, 50, 60, 40) if expected else initial
+    money = balances(result)
+    for i, amount in enumerate(final):
+        assert money.get((0, i), (0,) * 7) == (amount, 0, 0, 0, 0, 0, 0)
