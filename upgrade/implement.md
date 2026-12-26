@@ -98514,3 +98514,9 @@ Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép đ
 #### P0-01 · atomic exit với phí vượt equity
 
 [Phạm vi linear_package_v1](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Trên hai bản cài 4f2a014, 2/10 ca đỏ mỗi vai trò. Vốn ban đầu 20,25, lỗ 20 sau phí mở 0,20. Equity 0,05 không đủ phí đóng 0,18. Khi MMR bằng 0, owner arbitrage cho đóng toàn bộ và cả hai kernel ghi đủ phí, không cho vay để tăng rủi ro. Đổi giá sau thoát sang 60 hoặc 110 phải giữ nguyên NAV −0,13. Kiểm 28 biến thể mới trong 114 ca source đạt khi tắt JIT. Giữ .maturin/p0/atomic-close/source.sha256 và source.cleanup. Budget 16 MiB probe, 192 MiB hai bản cài và 64 MiB JIT. Còn kiểm installed và JIT trước khi ghép.
+
+#### P0 · C7 hai bản cài và R028
+
+[C7](../docs/upgrades/p0/shared.md#c7--gtd-expiry-and-an-outstanding-cancellation) đạt 1.544/1.544 ID mỗi vai trò. Giữ .maturin/p0/c7/release.sha256 (99c854e84f65ae4ff8bcc6746ae93cda143f16f6988b114bc2077bb10a6534fe), review.json, release.cleanup. Đã xóa riêng staging src và sd, đĩa trống tăng 50.188.288 byte trong khoảng cleanup.build trên máy dùng chung. Lượt rebuild bị ngắt đã chạy lại đầy đủ.
+
+Kiểm tĩnh R028 tại W 8193a38, tree 58e95099716db835a47c784dbd2b922dd9234689. Bốn commit đúng tác giả và committer, Rust tree 2568c3b6 giữ nguyên, đủ tám log P3 đạt. Manifest .maturin/p0/r026/r028.sha256 có digest ad24933628e2f0b335e200ccc7432ef821f55426472ba2be0e1bc6b1df24b25a. AG kiểm tiếp R017 trước R029. Quan sát breach tại close trên Nautilus không chứng nhận cưỡng chế margin.

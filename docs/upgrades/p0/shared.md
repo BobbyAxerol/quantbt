@@ -48,3 +48,23 @@ Với `received_release_v1`, hai báo cáo `Expired` và `Canceled` có thể c�
 Ví dụ alpha A có 5 lot, đã giảm 2. GTD hết hạn ở t9 và client nhận tin lúc t12. Yêu cầu hủy gửi t8, đến t10, nhận kết quả t13. Alpha A có thể giảm thêm 3 lot ở t13. Không thể giảm 4 lot ngay cả sau khi nhận cả hai phản hồi. Ba lot của B vẫn thuộc B.
 
 [Ca kiểm hai chiều và biên nhận sai](../../../tests/q12116/test_p0_expiry_cancel_race.py). Ngoại lệ chỉ dành cho lệnh hủy đúng order đã gửi chậm nhất lúc hết hạn, đến từ lúc hết hạn trở đi, có ID riêng, cùng revision và cùng lượng khớp lũy kế. Lặp lại cùng phản hồi hoặc ghi lượng working dương trên báo cáo hủy là lỗi.
+
+## C7 · GTD expiry and an outstanding cancellation
+
+At core `4f2a01465d3df5fbfc66bbb03b67cbeb341d3a6a`, a matching cancellation
+in flight at expiry can produce both terminal facts. Release the reduction
+right once. Matching requires the same owner, order, revision and quantity
+with evidence of the pending cancellation. A working balance on a terminal
+receipt is invalid.
+
+Direct wheel and wheel rebuilt from sdist each passed the same 1,544
+distinct test IDs, including the 1,526 source regression IDs. No skips or
+errors. The interrupted rebuilt run contributes no results. Its replacement
+ran from the start. The 18 additional checks include the two schedule
+tests. These are not extra samples to add to the installed count.
+
+Both core wheels have SHA256
+`4551e694c6e8db0a921d861d6d770249c180bce245d37b84c050b920855e4d97`.
+The native ELF was `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`.
+This evidence covers receipt reconciliation for that pair. Recheck affected
+claims after integrating the changed native ledger.
