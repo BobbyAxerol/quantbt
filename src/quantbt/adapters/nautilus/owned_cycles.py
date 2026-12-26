@@ -141,12 +141,16 @@ class NautilusOwnedCycles:
         if target.role:self._reject(c,'PROTECTION_MUTATION_REQUIRES_TYPED_POLICY');return
         if c.action is OrderAction.CANCEL:self.cancel(target,c);return
         if c.action is OrderAction.REPLACE:
+            if target.native_id is not None and self.cancel_requests.get(target.native_id) == 'REQUESTED':
+                self._reject(c, 'CANCEL_PENDING'); return
             bound = self._bind_supplied_prices(c, c.symbol)
             if bound is not None:
                 aliases=tuple(dict.fromkeys((*target.aliases,bound.order_id)))
                 self.replace_native(target,bound,aliases)
             return
         if c.action is OrderAction.AMEND:
+            if target.native_id is not None and self.cancel_requests.get(target.native_id) == 'REQUESTED':
+                self._reject(c, 'CANCEL_PENDING'); return
             if target.stop_latched and c.trigger_price is not None:
                 self._reject(c,'TRIGGER_ALREADY_COMMITTED_USE_REPLACE_TO_REARM');return
             c = self._bind_supplied_prices(c, target.command.symbol)
@@ -188,6 +192,9 @@ class NautilusOwnedCycles:
 
     def replace_native(self, target, command, aliases, *, adjust_for_cancel_fills: bool = False):
         """Check the replacement's known constraints before canceling the target."""
+        if target.native_id is not None and self.cancel_requests.get(target.native_id) == 'REQUESTED':
+            self._reject(command, 'CANCEL_PENDING')
+            return False
         parent, refusal = self._parent_link(command, aliases=aliases)
         if refusal is not None:
             self._reject(command, refusal)
@@ -425,10 +432,17 @@ class NautilusOwnedCycles:
         self.event(state.command,'native_accept','ACK_ACCEPTED')
 
     def canceled(self,event,*,authority='native_callback'):
-        state=self.native_states[str(event.client_order_id)];state.status='CANCELED';state.facts.terminal=True
+        state=self.native_states[str(event.client_order_id)]
+        ts=int(event.ts_event)
+        if self.cancel_requests.get(state.native_id)=='ACK_CANCELED':
+            prior=next((row for row in self.cancel_acks if row['native_client_order_id']==state.native_id),None)
+            if prior is not None and prior['timestamp_ns']!=ts:
+                raise RuntimeError('conflicting duplicate native cancel acknowledgment timestamp')
+            return
+        state.status='CANCELED';state.facts.terminal=True
         self.cancel_requests[state.native_id]='ACK_CANCELED'
-        row=dict(native_client_order_id=state.native_id,timestamp_ns=int(event.ts_event),status='ACK_CANCELED',authority=authority)
-        self.cancel_acks.append(row);self.event(state.command,'native_cancel','ACK_CANCELED',**{'actual_timestamp_ns':int(event.ts_event)})
+        row=dict(native_client_order_id=state.native_id,timestamp_ns=ts,status='ACK_CANCELED',authority=authority)
+        self.cancel_acks.append(row);self.event(state.command,'native_cancel','ACK_CANCELED',**{'actual_timestamp_ns':ts})
         self.release_waiters();self.synchronize(identity(state.command))
 
     def rejected(self,event):

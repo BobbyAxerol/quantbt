@@ -536,3 +536,96 @@ def test_r017_real_replace_partial_fill_with_synchronous_reject_not_accepted():
     assert rep_state.facts.terminal is True
     assert any(e["kind"] == "native_reject" and e["status"] == "ACK_REJECTED" for e in controller.events)
     assert not any(e["kind"] == "reprice_cancel_replace" and e["status"] == "ACCEPTED" for e in controller.events)
+
+
+def test_r017_duplicate_canceled_ack_is_idempotent():
+    controller, _, _, _ = _setup_real_place_reprice()
+    amend = OrderCommand(
+        timestamp=1, action=OrderAction.AMEND, symbol="A",
+        target_order_id="tp", price=102.5, strategy_id="s1",
+    )
+    controller.apply(amend)
+    prior_event = controller.native_states["native-1"].order.last_event
+    cancel_events_before = sum(1 for e in controller.events if e["kind"] == "native_cancel")
+    controller.canceled(prior_event)
+    assert len(controller.cancel_acks) == 1
+    assert sum(1 for e in controller.events if e["kind"] == "native_cancel") == cancel_events_before
+
+
+def test_r017_duplicate_canceled_ack_conflicting_timestamp_raises():
+    controller, _, _, _ = _setup_real_place_reprice()
+    amend = OrderCommand(
+        timestamp=1, action=OrderAction.AMEND, symbol="A",
+        target_order_id="tp", price=102.5, strategy_id="s1",
+    )
+    controller.apply(amend)
+    prior_event = controller.native_states["native-1"].order.last_event
+    conflicting = NS(client_order_id=prior_event.client_order_id, ts_event=prior_event.ts_event + 99)
+    with pytest.raises(RuntimeError, match="conflicting duplicate native cancel acknowledgment"):
+        controller.canceled(conflicting)
+    assert len(controller.cancel_acks) == 1
+
+
+def test_r017_reentered_amend_during_cancel_rejected_without_early_submit():
+    seen = []
+
+    def reenter(ctrl, order, nt):
+        ctrl.apply(OrderCommand(
+            timestamp=1, action=OrderAction.AMEND, symbol="A",
+            target_order_id="tp", price=102.0, strategy_id="s1",
+        ))
+        seen.append(len(submitted))
+
+    controller, _, submitted, cancel_calls = _setup_real_place_reprice(on_cancel_before_ack=reenter)
+    controller.apply(OrderCommand(
+        timestamp=1, action=OrderAction.AMEND, symbol="A",
+        target_order_id="tp", price=102.5, strategy_id="s1",
+    ))
+    assert seen == [0]
+    assert len(submitted) == 1
+    assert cancel_calls == ["native-1"]
+    assert Decimal(str(submitted[0].price)) == Decimal("102.5")
+    assert any(e["kind"] == "command" and e["status"] == "REJECTED" and e.get("reason") == "CANCEL_PENDING" for e in controller.events)
+
+
+def test_r017_reentered_replace_during_cancel_rejected_without_early_submit():
+    seen = []
+
+    def reenter(ctrl, order, nt):
+        ctrl.apply(OrderCommand(
+            timestamp=1, action=OrderAction.REPLACE, symbol="A",
+            side=OrderSide.SELL, order_type=OrderType.LIMIT, qty=1.0,
+            price=102.0, order_id="tp-alt", target_order_id="tp", strategy_id="s1",
+        ))
+        seen.append(len(submitted))
+
+    controller, _, submitted, cancel_calls = _setup_real_place_reprice(on_cancel_before_ack=reenter)
+    controller.apply(OrderCommand(
+        timestamp=1, action=OrderAction.AMEND, symbol="A",
+        target_order_id="tp", price=102.5, strategy_id="s1",
+    ))
+    assert seen == [0]
+    assert len(submitted) == 1
+    assert cancel_calls == ["native-1"]
+    assert str(submitted[0].client_order_id) == "tp-r1"
+    assert any(e["kind"] == "command" and e["status"] == "REJECTED" and e.get("reason") == "CANCEL_PENDING" for e in controller.events)
+
+
+def test_r017_reentered_qty_only_amend_during_cancel_rejected_without_modify():
+    seen = []
+
+    def reenter(ctrl, order, nt):
+        ctrl.apply(OrderCommand(
+            timestamp=1, action=OrderAction.AMEND, symbol="A",
+            target_order_id="tp", qty=1.0, strategy_id="s1",
+        ))
+        seen.append(len(submitted))
+
+    controller, _, submitted, _ = _setup_real_place_reprice(on_cancel_before_ack=reenter)
+    controller.apply(OrderCommand(
+        timestamp=1, action=OrderAction.AMEND, symbol="A",
+        target_order_id="tp", price=102.5, strategy_id="s1",
+    ))
+    assert seen == [0]
+    assert len(submitted) == 1
+    assert any(e["kind"] == "command" and e["status"] == "REJECTED" and e.get("reason") == "CANCEL_PENDING" for e in controller.events)
