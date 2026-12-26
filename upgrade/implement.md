@@ -98480,3 +98480,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-02 · A1 thứ tự xử lý tại Close
 
 [Ca hủy sau partial tại Close](../docs/upgrades/p0/bar1m.md#a1--hủy-một-phần-còn-lại-tại-close). OMA và Q121 giữ thứ tự dispatch trong carry/orders/control.rs. Đối chiếu §10.7.4 của guide OMA, phân biệt callback tuần tự và callback cuối batch. Đã giữ lần đỏ của AG, sửa phép tính số dư khả dụng trong test và kiểm riêng lệnh gửi trước với độ trễ 1 hoặc 2 ns. Không đổi runtime. 12 ID mới và 13 hồi quy đạt trên từng bản cài 90b58ad, gồm cold restore trước receipt. JUnit và cleanup ở .maturin/p0/a1. A4 theo dõi riêng phản hồi lệnh hủy tới sau khi đã fill đủ.
+
+#### P0-08 · Nghiệm thu nhận giá và chuyển vốn
+
+[Phạm vi và oracle](../docs/upgrades/p0/other.md#p0-08--giá-hết-hạn-tại-mốc-nạp-vốn). MAC/APF giữ observation và normalization. Trên source 575351d và hai vai trò 90b58ad cùng ELF 1c6702bedf19, đạt 6 ca mới và 6 hồi quy test_mac_p13_evidence. Hai bản cài cùng đạt 360 seed Claude và 300 seed mới. Không cộng lại guard dân số hay lượt dở mã 143. Tái lập trong .maturin/p0/apf bằng repeat.sh, redist.sh, retry.sh, original.sh 1000 và 2000, edge.sh qua Primus. verify.py kiểm JUnit. Manifest eaa50113c418cd37913df3b3c112bb845100caa2b07ad08162dc6ecacd3a96af. Budget 20 MiB, giữ log và receipt, không có scratch cần xóa. Chưa chuyển kết quả sang ứng viên W.
