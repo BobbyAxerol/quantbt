@@ -40,3 +40,9 @@ Trên W `209b746`, hai wheel core `dda46ac4` giống nhau từng byte. Đã ki�
 B1 mỗi vai trò có 567 đạt, 38 thất bại và hai lỗi thiết lập. Đối chiếu với B1 cũ, ba thông báo thay đổi đều có thêm đường dẫn `src/quantbt/adapters/nautilus/margin_observation.py`. Cần duyệt thay đổi này khi kiểm guard. Trong 40 node đỏ có 39 guard và một node lưu trữ wheel cũ. Đã tìm lại wheel native 0.4.3 khớp SHA256 `a52a0a9d55edcb0d6f87c32f4f71a0716134fcc6a20569f19fb99930bccbd024` trong kho cục bộ và giao AG kiểm lại.
 
 R034 phát hiện trường hợp kế thừa sai khi log node thiếu dòng kết thúc, có hai mã thoát hoặc bị ngắt. Khi chỉ có một bản cài, đường dẫn phải thuộc đúng commit. Cùng SHA và run ID vẫn cần khớp wheel để ghi nhận lượt mới. Sau hai patch, bộ kiểm tổng hợp đạt 37 ca và đối chứng của Claude đạt 20 ca. Đây là kiểm thử công cụ. Cần kiểm digest và dữ liệu phụ thuộc thực khi xét từng claim.
+
+### W 209b746 và ghép thử P0 cca6a38
+
+Đối chiếu theo ID và trạng thái JUnit trên hai bản cài W, cùng ELF `1c6702be`. B5 đạt 168, bỏ qua một ca L2 cần provider. B6 đạt 120. B7 không thu thập ca nào và thoát 5 trên cả hai bản, không tính đạt. Cộng theo lượt thực thi core, probe-cs và B1–6 có 2.336 đạt mỗi bản, gồm sáu ca tái hiện thiếu guard trước ghép. Giữ nguyên 38 failure và hai error B1. Đây không phải số ca duy nhất hay kết quả xanh toàn bộ. Đã xác minh 18 hash giữ lại của R031, công cụ R034 đúng `5f9575a0`. R032 còn các điều kiện về pin, QMS08, lock và tổ hợp Python. R035 là đề xuất, quan sát margin tại close chưa cưỡng chế thanh lý Nautilus.
+
+Trên bản sao source ghép thử với patch `34d4c70b`, 650 ID riêng biệt trong 27 module đạt, gồm callback R017, multiplier của mã ngoài danh mục và các bài kiểm P0. Kiểm này tắt JIT. Cần kiểm lại hai bản cài trên commit ghép thật, kể cả khi không thay đổi ABI.

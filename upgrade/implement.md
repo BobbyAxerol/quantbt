@@ -98544,3 +98544,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · R029 B1–4 và R034
 
 [Kiểm cặp W và công cụ kế thừa](../docs/upgrades/p0/cross-review.md#r029-và-r034--kiểm-chéo-trước-khi-ghép-p0). B1 còn đỏ. R029 chờ các nhóm tiếp và biên nhận khôi phục artifact từ AG. R034 kết hợp hai patch có SHA256 5f9575a0096d0e33efeaec939407db1979cd76208457c31a48b0a133496f6335, chờ xác nhận áp dụng. Budget 12 và 8 MiB. Giữ .maturin/p0/r029/partial.sha256 a1f63040 và r034/review.sha256 5612bc47, hash đã kiểm, fixture tạm đã thu hồi, không xóa artifact.
+
+#### P0 · Kiểm bàn giao R029–R036 và lần ghép thử thứ ba
+
+[Phạm vi từng kết quả](../docs/upgrades/p0/cross-review.md#w-209b746-và-ghép-thử-p0-cca6a38). W f0a4740 chỉ cập nhật kế hoạch sau 209b746. Hai bản cùng trạng thái B1–6, B1 đỏ, B7 rỗng. Budget R029 12 MiB chỉ lưu chứng cứ, đĩa chung tăng 1.463.959.552 byte từ lúc bắt đầu. Giữ .maturin/p0/r029/final.sha256 af4a627f. Ghép thử 650/650 đạt, budget 96 MiB, dọn bản sao Git tăng 12.591.104 byte, wjoin3/manifest.sha256 e4d89be5. Chờ kiểm ghép thật và Rust C5. C5 đã qua cargo check --tests với tệp kiểm thêm của Claude, chưa tính là đã chạy Rust. Bỏ source và target tái tạo riêng tăng 49.639.424 byte, giữ c5-compile/final.sha256 2d10a317.
