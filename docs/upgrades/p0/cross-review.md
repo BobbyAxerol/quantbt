@@ -18,3 +18,11 @@ Giữ W bất động tới runner exit. AG duy nhất ghi W theo bàn giao. M�
 - Kiểm lại ca mới, lỗi cũ chịu ảnh hưởng và đối chứng trên wheel trực tiếp và wheel dựng từ sdist cùng ELF của ứng viên ghép. Lưu JUnit, identity, hash, rollback và cleanup. Chỉ kế thừa ca có cùng điều kiện theo R033–036. Không cộng các lần chạy trùng.
 - Giữ lại hoặc sửa trước phát hành mọi sai lệch fill, cutoff, quyền, tiền, margin, PnL hay restore trên route công bố. Nếu chưa đóng, phải tắt hoặc loại route có kiểm chứng, sửa capability và kiểm lại phụ thuộc. Lỗi ở engine dùng chung chặn mọi route bị ảnh hưởng.
 - Để sau phát hành các tổ hợp tách biệt đã khóa ngoài phạm vi, parity nội bộ venue, dữ liệu thật còn thiếu và mở rộng profile. Mỗi mục phải có owner, điều kiện mở lại, ca kiểm và cảnh báo. Codex tổng hợp quyết định theo claim sau khi có kiểm chéo và trình duyệt CI riêng.
+
+## R024 và R026 · đối chiếu độc lập sau khi runner kết thúc
+
+W `54b269ebb46abf5f0238e4297d5ab82a6c1d046e4`, log SHA256 `f55ee277dd73f2c698278f436dc42a58d5c8b6faef70b697015c61e41971cb4f`. Runner trả 1. Đủ 265 nhóm, 31 nhóm lỗi. Tổng theo tiến trình là 80.030 đạt, 497 bỏ qua, 807 loại khỏi lựa chọn, 80 thất bại và 5 lỗi thiết lập. Tách 287 subtest, không cộng thêm.
+
+Codex đọc lại theo nhóm và so từng ID, trạng thái, nhóm và nguyên nhân với AG `f429f3e1`. Khớp 85/85. Có 42 thất bại và 5 lỗi thiết lập do tập đường dẫn, 38 thất bại do nội dung. Claude xác nhận cùng tổng. Cả 70 đường dẫn được nhắc đều có trong Git của W, 11 khác P0 `c8c6fec`. Đây là tập được báo lỗi, chưa bao phủ các kiểm tra có thể dừng ngay lần sai đầu tiên.
+
+R026 đạt phân loại. R024 vẫn đỏ. AG giữ quyền ghi W. Khi ghép, kiểm diff theo owner, giữ các guard lịch sử, chạy lại từng nhóm bị ảnh hưởng và kiểm cả thay đổi mới trên đúng ứng viên. Không dùng riêng việc thay hash để xác nhận hành vi.

@@ -98506,3 +98506,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 [Quyết định IM, restore, UPL và ADL](../docs/upgrades/p0/other.md#c5c-và-c5d--quyết-định-ở-biên-tiền-hạch-toán). Trên mỗi vai trò 90b58ad, C5c sai 6/6 và C5d sai 6/26 với cùng ID. Giữ JUnit, probe và red.sh trong .maturin/p0/c5c và c5d. Manifest lần lượt de02a56a44d2ca9db3281a7311b2b5d36917ca8c24ffb847434fd351482db19a và 9553850fe1bc13775404642b24460ab86c91c7fdd870148d6563f57d39a7aea7. Budget 16 MiB mỗi phần, không có scratch cần xóa.
 
 Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép điều kiện dùng UPL trong borrowing.rs và binance_takeover.rs. AG kiểm ABI và handoff phiên. Thử ghép độc lập từ 4f2a014, W 54b269e tiếp tục chỉ đọc trong R024. Budget .maturin/p0/c5join 6 GiB, giữ dư 5 GiB. Kiểm đầy đủ C5–C5d và hồi quy liên quan với cùng ELF mới trên hai bản cài, ABI, checkpoint cũ và rollback. Không dùng kết quả ELF cũ chứng nhận thay đổi Rust.
+
+#### P0 · R026 đối chiếu cuối
+
+[Đã đối chiếu 85/85 node đỏ](../docs/upgrades/p0/cross-review.md#r024-và-r026--đối-chiếu-độc-lập-sau-khi-runner-kết-thúc). W 54b269e đã kết thúc R024 với exit 1. AG tiếp nhận R028–036. Giữ log, verifier và final.json SHA256 edbf396026d64c33f62ad5f8a00a7586b3591468cf2d1f1098f680b035ddd21e trong .maturin/p0/r026. Budget 12 MiB, kiểm hash trong final.cleanup, không có scratch cần xóa.
