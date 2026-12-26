@@ -98828,3 +98828,15 @@ Budget 256 và 16 MiB, chỉ bỏ hai build trung gian ACK17, đĩa chung tăng
 24858624 byte lúc dọn. Giữ log, artifact và đối chứng. Đã kiểm lại hash.
 .maturin/p0/ack17/retained.sha 093f53a810670ab755bdbc3b1b4ef9071167d290f3a4efc1af0873b84f7147ee
 .maturin/p0/ack21/hashes 356bf0f916e0cdb48bb6d99dc4978a0ac40b2d6a9cad7b134d1253bb650b82ec
+
+### P0 ACK23 · AG-V6, vốn spot tại từng chân của firm quote
+
+[Quy tắc và đối chứng](../docs/upgrades/p0/arbitrage.md#firm-quotes-and-the-cash-needed-before-each-leg).
+Codex kiểm W b8c1be6 với join5, 32/32 mỗi bản cài ACK22. Hai policy,
+hai thứ tự, một và hai đơn vị FOK, bốn biên tiền và inventory. Giữ ID
+7 và 2 khi đảo node. Thứ tự cấp vốn theo node đã khai báo giải thích
+ca 19/20. Không suy rộng sang thanh toán ròng venue hoặc multi-currency.
+Giữ log, XML và hash, budget 32 MiB, không xóa, đĩa chung giảm 2498560 byte.
+.maturin/p0/ack23/proof 2427744c157662bbab9e95ad0d2a96b9d1930569d7b16b6e67c0061980cbbbd0.
+Job join2 lịch sử đã kết thúc sau chờ 9776 s, Rust 1172 đạt, bỏ qua 12.
+Giữ ELF 95611e34 tách khỏi join5 đang dùng.

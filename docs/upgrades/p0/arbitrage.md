@@ -212,3 +212,21 @@ At 13,266 it executes and adds 5,934 quote counts after fees. At 15,000
 all six orders give identical balances in this fixture. The fixture uses
 distinct instruments and fixed snapshots. Recheck these boundaries if
 the fee basis, lot grid, available depth or settlement policy changes.
+
+### Firm quotes and the cash needed before each leg
+
+The spot profiles `modeled_native_spread` and `modeled_rfq` use the same
+declared funding order when the plan specifies a single net currency.
+A firm quote fixes prices and eligible quantity. Its net price does not
+grant credit. Preserve node order and the matching quote ratios and prices
+when preparing a plan. Sorting by node ID can change admission.
+
+For example, buying two at 10 and selling three at 8 yields four quote
+counts per unit before fees. With 19 available and three in inventory,
+buy first fails and leaves both wallets unchanged. Sell first succeeds
+and leaves 23 available. For a firm two-unit FOK, buying first requires
+40 up front. With only five of the six required sale lots the entire
+package fails in either order, with no residual hold.
+[Paired wallet tests](../../../tests/q12116/test_p0_firm_package_wallet.py)
+cover the fee-free simulation. A venue offering net settlement or requiring
+all legs to be funded up front needs separate admission rules.
