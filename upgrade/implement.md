@@ -98484,3 +98484,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-08 · Nghiệm thu nhận giá và chuyển vốn
 
 [Phạm vi và oracle](../docs/upgrades/p0/other.md#p0-08--giá-hết-hạn-tại-mốc-nạp-vốn). MAC/APF giữ observation và normalization. Trên source 575351d và hai vai trò 90b58ad cùng ELF 1c6702bedf19, đạt 6 ca mới và 6 hồi quy test_mac_p13_evidence. Hai bản cài cùng đạt 360 seed Claude và 300 seed mới. Không cộng lại guard dân số hay lượt dở mã 143. Tái lập trong .maturin/p0/apf bằng repeat.sh, redist.sh, retry.sh, original.sh 1000 và 2000, edge.sh qua Primus. verify.py kiểm JUnit. Manifest eaa50113c418cd37913df3b3c112bb845100caa2b07ad08162dc6ecacd3a96af. Budget 20 MiB, giữ log và receipt, không có scratch cần xóa. Chưa chuyển kết quả sang ứng viên W.
+
+#### P0-02 và P0-09 · A4/A5
+
+[Điều khiển sau khớp đủ](../docs/upgrades/p0/bar1m.md#a4--hủy-sau-khớp-đủ). Đã tái hiện 6/8 sai kỳ vọng của test gốc AG. Tách dispatch đã muộn và command từng được xếp hàng theo orders/lifecycle_v1/commands.rs. Không đổi runtime. Đạt 8 A4 qua warm/cold restore và 7 A5 cho multiplier khác universe, alias và InstrumentSpec trên từng bản cài 90b58ad. Không cộng lại 12 ca APF đã kiểm. Biên nhận .maturin/p0/a45, chạy final.sh qua Primus, manifest 0b599458afad6abfebb69b735ca93fb54ac1ab15fee6e3a36d53691589aad1bd. Giữ nguyên lượt đỏ, budget 12 MiB, không có scratch cần xóa. Q121 kiểm consumer riêng qua C7.
