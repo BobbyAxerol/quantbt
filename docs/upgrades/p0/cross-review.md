@@ -101,3 +101,17 @@ Wheel cmaes 0.12.0 trong kho offline có SHA256 bắt đầu 0e3828ec, khác d0e
 Codex đọc độc lập W 2b0e235, blob uv.lock b99964458a9e5072678ce8291fe67ff4eaffb7bf như a4be5a8. Trong 32 wheel tại lock-wheels, 18 khớp tên và SHA256, 9 tên không có trong lock, 5 cùng tên nhưng khác SHA256 (cmaes, joblib, patsy, scikit_learn, threadpoolctl). Đây là kho dự phòng. Không suy ra cả 32 được nạp.
 
 Trong 91 bản phân phối đọc qua metadata, loại hai sản phẩm QuantBT, maturin và frozendict ngoài lock, 74/87 khớp phiên bản có mặt trong lock, 13 khác phiên bản trong lock-drift. Đã kiểm 15.857 tệp theo SHA256 của RECORD cục bộ, không lệch, bỏ qua 127 mục ngoài cây hoặc thiếu SHA256. Kiểm này không chứng minh provenance từ PyPI hoặc lựa chọn marker. Giữ R019 ở mức chẩn đoán offline. AG xác định tệp đã dùng. Chỉ nhận claim locked khi kiểm đúng artifact và dependency được chọn theo profile trên môi trường sạch.
+
+### C5 · Tín dụng và thanh lý trước khi ghép native
+
+Claude giao 395 đường dẫn, tổng khai báo 3.226 hàm. Codex đối chiếu đủ đường dẫn với W 2b0e235, không trùng 65 tệp shared/package/BAR1M. Khi tái lập lấy test_r022_partial_route_oracles.py từ W. Chỉ nhóm A dưới đây đã kiểm lại trong lượt này. Năm tệp trùng byte với W. 49 hàm sinh 100 ID khác nhau trên mỗi bản cài core a4be5a8, cùng ELF 1c6702bedf19 trước C5.
+
+| Tệp trong tests/risk_q12107 | ID đạt trên mỗi vai trò | Bằng chứng |
+|---|---:|---|
+| test_binance_closeout.py | 12 | c5-extra |
+| test_binance_live_takeover.py | 21 | c5-pair |
+| test_okx_derivative_mr8.py | 6 | c5-extra |
+| test_okx_settlement_credit.py | 11 | c5-pair |
+| test_okx_working_credit.py | 50 | c5-extra |
+
+Hai tập ID và trạng thái giống nhau, không bỏ qua ca nào. Chỉ 68 ID mới ngoài c5-pair. Phải đối chiếu lại cả 100 ID khi thay ELF, cùng các ca đỏ về làm tròn trước khi ghép. Không dùng kết quả này để xác nhận C5 hoặc parity sàn.

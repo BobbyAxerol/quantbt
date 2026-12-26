@@ -98596,3 +98596,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · R019 kiểm chéo offline
 
 [Phạm vi lock và RECORD](../docs/upgrades/p0/cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài). Codex kiểm W 2b0e235, 18/32 SHA trong kho wheel khớp, 74/87 phiên bản khớp trong phạm vi metadata. Không đổi pin. AG kiểm đầu vào thực dùng. Budget 8 MiB, không tạo scratch, giữ .maturin/p0/lock-check/manifest.sha256 d48ab756f548e1c85e9e1926793fd6f422960d1c56dd19f545bb849468ca183a đã đọc lại, đĩa chung giảm 2.056.192 byte.
+
+#### P0 · Đối chiếu nhóm A của Claude
+
+[100 ID trên mỗi bản cài trước C5](../docs/upgrades/p0/cross-review.md#c5--tín-dụng-và-thanh-lý-trước-khi-ghép-native). Codex kiểm hai bộ JUnit, giữ .maturin/p0/c5-extra/manifest.sha256 e41a1d98fd06f28a3a60bd95ca639b083f1353252d70723f27d975027f724eb8 đã đọc lại. Budget 16 MiB, không scratch, đĩa chung tăng 2.007.040 byte. Chờ ELF mới. Giao qua CHANNEL cho AG bốn gói W-A/S/M/I và Claude ba gói C-A/B/S, phiếu P0/Codex/w-2b0e235-next.md SHA256 a47304855b58e9be30f51fa8df62329536dc785b4b3fef8f7db0d461c88d8509. Yêu cầu fixture, oracle độc lập, đối chứng âm và bằng chứng từng gói, AG duy nhất ghi W.
