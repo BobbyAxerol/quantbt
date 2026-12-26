@@ -553,22 +553,9 @@ class BacktestEngineV2:
             min_notional=self.min_notional,
         )
 
-    def _require_nautilus_unit_contracts(self, symbols: Sequence[str]) -> None:
-        # Generic Nautilus validation posts unit economics. Check both declarations
-        # because the default scalar 1.0 otherwise masks a non-unit instrument spec.
-        from .core.constraints import resolve_contract_multipliers
-
-        for size, specs in ((self.contract_size, None), (None, self.instruments)):
-            multipliers = resolve_contract_multipliers(symbols, size, specs, default=1.0)
-            for symbol, multiplier in multipliers.items():
-                if multiplier != 1.0:
-                    raise ValueError(
-                        f"Nautilus signal and order validation requires contract_size=1 "
-                        f"for {symbol}, got {multiplier!r}"
-                    )
-
     def _run_nautilus(self) -> BacktestResultV2:
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
+        from .adapters.nautilus.instruments import require_unit_contracts
         from .adapters.nautilus.package_admission import require_no_close_funding
 
         symbol_override = self.symbols[0] if self.symbols else None
@@ -583,7 +570,7 @@ class BacktestEngineV2:
 
             idx, closes, highs, lows, symbols = self._market_data()
             require_no_close_funding(self.data, use_funding=self.use_funding, rate=self.funding_rate, route="orders")
-            self._require_nautilus_unit_contracts(symbols)
+            require_unit_contracts(symbols, self.contract_size, self.instruments)
             options = dict(qty_step=self.qty_step, lot_size=self.lot_size, slot_size=self.slot_size,
                            min_qty=self.min_qty, min_notional=self.min_notional, instruments=self.instruments)
             rules = build_quantity_constraints(symbols, **options)
@@ -677,7 +664,9 @@ class BacktestEngineV2:
             if symbol_override and config.instrument_id == "BTCUSDT-PERP.BINANCE":
                 updates["instrument_id"] = symbol_override
             config = replace(config, **updates)
-        self._require_nautilus_unit_contracts([symbol_override or config.instrument_id, config.instrument_id])
+        require_unit_contracts(
+            [symbol_override or config.instrument_id, config.instrument_id], self.contract_size, self.instruments
+        )
         result = NautilusBacktestEngine(config).run_signal_series(data=data, signal=signal)
         result.metadata["nautilus_funding_policy"] = "no_funding_postings"
         return result

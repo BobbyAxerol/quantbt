@@ -5161,11 +5161,12 @@ class QuantBTEndpoint:
         resolve_market_targets=False, target_constraints=None,
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
-        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
+        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals, require_unit_contracts
         from .adapters.nautilus.package_admission import require_legacy_bracket_clock
         from .core.nautilus_liquidity import is_native_candle_profile
 
         require_distinct_binance_perpetuals(symbols)
+        require_unit_contracts(symbols, self.config.contract_size, self.config.instruments)
         if is_native_candle_profile(self.config.execution_contract):
             if resolve_market_targets:
                 raise NotImplementedError("native candle packages require explicit order quantities")

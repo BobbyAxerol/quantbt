@@ -10,8 +10,23 @@ from typing import Sequence
 
 import pandas as pd
 
+from ...core.constraints import NumberOrMap, resolve_contract_multipliers
+from ...core.schema import InstrumentSpec
 from ...core.market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
 from ...core.ohlcv_observations import require_executable_candles
+
+
+def require_unit_contracts(
+    symbols: Sequence[str],
+    contract_size: NumberOrMap,
+    instruments: dict[str, InstrumentSpec] | Sequence[InstrumentSpec] | None,
+) -> None:
+    """Reject non-unit economics before dispatch to a unit-only matching route."""
+    # An explicit or default scalar 1.0 must not hide a conflicting instrument.
+    for size, specs in ((contract_size, None), (None, instruments)):
+        for symbol, multiplier in resolve_contract_multipliers(symbols, size, specs, default=1.0).items():
+            if multiplier != 1.0:
+                raise ValueError(f"Nautilus requires contract_size=1 for {symbol}, got {multiplier!r}")
 
 
 @dataclass(frozen=True)
