@@ -32,8 +32,8 @@ assert abs(result.equity.iloc[-1] - 997.2) < 1e-9
 ```
 
 Gross entry is 400. Entry and exit each cost 0.40. A pays 2 at 08:00 UTC.
-Use `native_vectorized` for the same close-clock contract. The legacy event
-kernel can emit a sequence warning. Neither route certifies intrabar ordering.
+Use `native_vectorized` for the same close-clock contract. The linear package uses observed closes. An unordered OHLC
+matcher has a separate retirement warning. Neither route certifies intrabar ordering.
 
 ## Sizing and clocks
 

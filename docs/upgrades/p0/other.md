@@ -65,3 +65,9 @@ không cưỡng chế thanh lý. Đây chỉ là đối chứng ledger. Khi tíc
 lỗi trước khớp cho hệ số sai. Observer chỉ diễn giải các phiên đã qua kiểm tra
 và phải loại các mã ngoài phiên khỏi cảnh báo hệ số. Chạy lại cả hai route với
 hệ số mặc định, 1, 0,1 và 10 trước khi kế thừa.
+
+### P0-05 · Bán quyền chọn và sát ngưỡng IM
+
+Dùng [ma trận bán một lần và bán tiếp](../../../tests/q12116/test_p0_option_short.py) cho standard_venue_approx. Với call inverse của fixture, IM mỗi lot lấy giá trị lớn hơn giữa 15% index 99.900 USD và 0,0205 BTC quy đổi. Chi phí mỗi lot là 0,000502 BTC gồm spread và phí. Đủ đúng IM sau chi phí thì nhận, thiếu một cent thì từ chối. Khi min_credit không đạt, bid vẫn dành cho gói sau. Tỷ giá là đầu vào cố định theo từng phiên.
+
+Trên c15cdef ở FX 123456, cộng cash trước khi trừ mark làm từ chối sai 1 và 10 lot. 4114dfe quy đổi và cộng bằng Decimal trước khi trả equity. Claude phát hiện 6 ca bán tiếp vẫn bị từ chối sai. b41dfdb tính premium và phí cùng ví trong một lần ghi, giữ riêng ví khác, chỉ làm tròn tích mark hoặc floor ở cuối. Không nới ngưỡng IM. Ledger vẫn lưu số binary64 giữa các lần ghi. Kết quả chỉ áp dụng cho mô hình đã kiểm, chưa xác nhận portfolio margin nội bộ của sàn.
