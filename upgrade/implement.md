@@ -98568,3 +98568,19 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-01 · F7 admission chính xác trên toàn gói
 
 [Điều kiện tại biên phí](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Kiểm lại F7 của Claude và thêm oracle hai chân khi giá lớn. Trước sửa 36/71 ca đỏ, gồm 16 ca tự dựng. Khi gói linear đã qua preflight chính xác, cả hai kernel giữ nguyên quyết định, không xét lại tiền khả dụng riêng theo từng chân. Giữ kiểm tra của route khác. Bổ sung đối chứng thiếu một bước biểu diễn vốn trên cùng fixture. 217/217 ca source đạt gồm kiểm lại 71 ca và hồi quy. Budget 256 MiB cho .maturin/p0/f7, giữ source.sha256 và source.cleanup. Còn kiểm hai bản cài bật JIT cùng F8.
+
+#### P0 · R029 B1–4 và R034
+
+[Kiểm cặp W và công cụ kế thừa](../docs/upgrades/p0/cross-review.md#r029-và-r034--kiểm-chéo-trước-khi-ghép-p0). B1 còn đỏ. R029 chờ các nhóm tiếp và biên nhận khôi phục artifact từ AG. R034 kết hợp hai patch có SHA256 5f9575a0096d0e33efeaec939407db1979cd76208457c31a48b0a133496f6335, chờ xác nhận áp dụng. Budget 12 và 8 MiB. Giữ .maturin/p0/r029/partial.sha256 a1f63040 và r034/review.sha256 5612bc47, hash đã kiểm, fixture tạm đã thu hồi, không xóa artifact.
+
+#### P0 · Kiểm bàn giao R029–R036 và lần ghép thử thứ ba
+
+[Phạm vi từng kết quả](../docs/upgrades/p0/cross-review.md#w-209b746-và-ghép-thử-p0-cca6a38). W f0a4740 chỉ cập nhật kế hoạch sau 209b746. Hai bản cùng trạng thái B1–6, B1 đỏ, B7 rỗng. Budget R029 12 MiB chỉ lưu chứng cứ, đĩa chung tăng 1.463.959.552 byte từ lúc bắt đầu. Giữ .maturin/p0/r029/final.sha256 af4a627f. Ghép thử 650/650 đạt, budget 96 MiB, dọn bản sao Git tăng 12.591.104 byte, wjoin3/manifest.sha256 e4d89be5. Chờ kiểm ghép thật và Rust C5. C5 đã qua cargo check --tests với tệp kiểm thêm của Claude, chưa tính là đã chạy Rust. Bỏ source và target tái tạo riêng tăng 49.639.424 byte, giữ c5-compile/final.sha256 2d10a317.
+
+#### P0 · Nghiệm thu hai bản cài F7–F8 và nhận W a4be5a8
+
+[Biên nhận và điều kiện công bố](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). 293/293 mỗi bản P0 khi bật JIT. AG tiếp tục kiểm hai bản W, Claude kiểm chéo. R034 trên W trước ghép đạt đúng 142/142 mỗi bản. A8 đạt 10/10 trên hai bản P0, A9 tái hiện 11 ca đỏ mỗi bản. C5 vẫn mở. Giữ .maturin/p0/f7/paired.sha256 28988087 (256 MiB, dọn hai bản sao source và cache riêng tăng 53.231.616 byte), r034w/final.sha256 126271ec (96 MiB, dọn archive giải nén tăng 37.007.360 byte), a89/red.sha256 7cd01292 (32 MiB, không scratch, đĩa chung tăng 36.610.048 byte trong lúc dọn R034). Không cộng các chênh lệch đồng thời.
+
+#### P0-03 · Kế thừa A8 cho quyền giảm vị thế
+
+[Phạm vi A8](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). Giữ 16 ca trong tests/q12116/test_p0_expiry_cancel_race.py. Cố định receipt native và chèn amend vào bước kiểm quyền, không suy ra kết quả khớp amend. Kiểm cả hai chiều và hai chế độ báo fill. Khi giảm yêu cầu từ 5 xuống 3, trước và ngay lúc nhận terminal không được tái dùng dù một lot. Sau đó được dùng đúng 3 lot còn lại. Hai terminal thống nhất nhưng tổng fill thực lệch vẫn phải bị từ chối. Hai bản cài cca6a38 đạt cùng 51/51 ID gồm các ca received release. Budget 32 MiB, không có scratch, đĩa chung giảm 614.400 byte. Giữ .maturin/p0/a8keep/final.sha256 140924953249a6470e999af96fff718ca881c1b2f70eb5bdbc564cc8445b352e và cleanup. Cần chạy lại trên bản ghép khi đổi ELF.
