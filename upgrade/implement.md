@@ -98926,3 +98926,15 @@ Trước sửa 12 lỗi/13. Sau sửa 76/76 gồm Phase 8 A–H. Kiểm nguồn,
 chờ wheel sau ghép. Quay lui core trả lại lỗi, giữ nguyên native.
 64 MiB, không xóa, đĩa chung 500478582784 → 498890272768 byte.
 .maturin/p0/ack33/retained.sha 092c8d38dbbf6782d1a7634ae85546114e063fa3e5ccd8ef144c3869aed9bedb.
+
+### P0 · Kiểm chéo AG và Claude trước ghép
+
+[Phạm vi và chặn còn lại](../docs/upgrades/p0/cross-review.md#ack27-ack28-và-ack34--tách-lỗi-đầu-vào-khỏi-kết-quả-hành-vi).
+Giữ log và manifest, không xóa. Dưới .maturin/p0 theo từng ACK,
+retained.sha đã kiểm, dung lượng trống trên đĩa dùng chung tính bằng byte.
+
+| ACK | Budget | Trước → sau | SHA256 |
+|---|---|---|---|
+| 27 |32 MiB|501381771264 → 498890280960|d8761be22db4f51ba3bcdb37873003a4ae0262760908dfb3a1cf0239343d9b2f|
+| 28 |48 MiB|501370941440 → 500405882880|742c0f8ad6cefefb4a9ec6639b433f33ad431fe0336756f55bd1201bc8915ca8|
+| 34 |48 MiB|499708522496 → 498890403840|c081765d1acb0654542e9fe70e1ec6c0a88383c05ac65b6fb2938ba0db6c02f4|
