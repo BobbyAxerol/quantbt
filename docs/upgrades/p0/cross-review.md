@@ -77,3 +77,15 @@ AG dựng được cùng hai wheel c39ecf5c. Sdist dfd470f8 khác digest bản C
 Bộ kiểm C5 riêng chạy với core c39ecf5c và ELF 1c6702be. Mỗi bản có 128/189 đạt và 61 ca đỏ, gồm 34 giá vốn, 11 A9, 6 phiên IM và đảo chiều, 6 chuyển đổi và ADL, 4 WFO. Hai vai trò cùng danh sách lỗi. Đối chiếu A9 của AG theo tên ca sau khi xác minh cùng SHA256 tệp vì JUnit ngoài repo thiếu classname. Kiểm bắt tay ABI và đối chứng từ chối descriptor sai đều đạt. Không lấy số ca đỏ làm số lỗi độc lập.
 
 Mỗi bản W tạo và đọc lại 12 checkpoint từ ba mức giá và bốn mốc t2, t12, t22, t32. Checkpoint hai vai trò trùng byte tại từng mốc. Cả 12 checkpoint lưu trước đây ở t22 và t32 đều khác byte khi tạo lại trên W, nhưng đọc lại được trên W với cùng run hash và kết quả hạch toán của ELF cũ. Chưa xác định nguyên nhân khác byte. Điều này không chứng nhận tương thích với ELF mới. Khi kiểm hai chiều, tại t32 phải giữ nguyên số đã chốt và áp dụng quy tắc của runtime nhận phiên cho lần đóng tiếp theo.
+
+### Phân biệt ba lượt kiểm source
+
+So các đường dẫn xuất hiện trong thông báo lỗi với cùng danh sách 257 tệp của W. Mỗi hàng là một tập kiểm riêng. Không so số ca lỗi giữa các hàng như một xu hướng chất lượng.
+
+| Mốc | Phạm vi | Node lỗi pin | Tệp thêm | Tệp đổi nội dung | Tổng đường dẫn | Còn ngoài thông báo |
+|---|---|---:|---:|---:|---:|---:|
+| 54b269e | R024 toàn lượt | 85 | 35 | 35 | 70 | 187 |
+| 209b746 | R029 B1 | 39 | 36 | 35 | 71 | 186 |
+| a4be5a8 | 335 ca pin-delta | 40 | 36 | 39 | 75 | 182 |
+
+R029 B1 loại riêng lỗi thiếu wheel lịch sử. So JUnit trực tiếp và dựng lại cho hai hàng cuối. Cả ba hàng đều có `tests/metrics/test_boundaries.py::test_t01_t08_new_schema_has_no_production_consumer_or_heavy_import` nêu `src/quantbt/core/event_outcomes.py`. Từ hàng thứ hai có thêm `adapters/nautilus/margin_observation.py`. Hàng cuối thêm `core/__init__.py`, `core/vectorized.py`, `options/ledger.py` và `options/margin.py`. Phạm vi cần review vẫn là toàn bộ delta, kể cả tệp guard chưa gọi tên.

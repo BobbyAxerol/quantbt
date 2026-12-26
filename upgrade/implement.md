@@ -98580,3 +98580,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Bản đối chứng trước C5 trên W
 
 [Kiểm chéo AG và phiên khôi phục](../docs/upgrades/p0/cross-review.md#w-trước-c5--kiểm-chéo-artifact-và-phiên-khôi-phục). Hai vai trò cùng 61 ca đỏ trên 189, không đóng C5. Giữ .maturin/p0/c5-pair/red.sha256 31e6a11f7648e639fa539d08b41b5bda86f514bc39e02438352760b04265e555, budget 96 MiB, đĩa chung giảm 16.400.384 byte. Kiểm 24 checkpoint mới và 12 cũ trên cùng ELF, giữ c5-cross/old.sha256 6f939a3fab68b413321980d3059d3c0cc723302933bc925d593cdce94ec7ca90, budget 32 MiB, đĩa chung tăng 9.187.328 byte. Không có scratch. Codex giữ kiểm ELF hai chiều, AG rà pin trước CI.
+
+#### P0 · Chốt số đường dẫn theo từng roster
+
+[Đối chiếu ba mốc](../docs/upgrades/p0/cross-review.md#phân-biệt-ba-lượt-kiểm-source). R024 có 70, R029 B1 có 71, W pin-delta có 75 đường dẫn trong thông báo. Đã gửi AG và Claude cặp kết quả theo ID. Chưa thay pin. Giữ .maturin/p0/pins-compare/manifest.sha256 3fc1e970c1e76339ffbff9771d9e6c2727b05caf729f64c33e81cc1f4a83b1f5. Budget 16 MiB, không scratch, đĩa chung giảm 122.880 byte.
