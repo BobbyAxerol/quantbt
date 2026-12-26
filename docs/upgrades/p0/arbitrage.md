@@ -179,3 +179,36 @@ the reduction from gross 400 to 399.6. The reduction costs 0.0004 and leaves
 would leave 7.5992 free. Reversing would leave 6.8. Both requests are
 rejected with no change to inventory or cash. Closing costs 0.3996 and leaves
 407.2. This example uses one quote wallet, no slippage and a close clock.
+
+## Spot packages on the native order route
+
+For spot FOK legs sharing one quote wallet, use a `PackagePlan` with
+`policy="sim_account_atomic"` on the event-driven orders route. The package
+commits all legs together, but the simulator checks funding in declared
+node order. An earlier sale from inventory can pay for a later purchase.
+A future sale cannot fund the first buy. If the strategy requires all
+purchases to be funded at submission, check the wallet against their
+combined reservations before submitting. Keep this assumption separate
+from the close-based linear strategy above and from live venue guarantees.
+
+[Runnable six-order test](../../../tests/q12116/test_p0_atomic_spot_order.py).
+A buys 400 lots at limit 20, B sells 500 at limit 30, C buys 600 at limit
+10. The book yields A cost 6,600, B proceeds 16,400 and C cost 3,600
+before fees. Values are integer quote counts, one count per lot per tick.
+The 1% configuration reserves one extra count per lot at each buy limit.
+The actual fee uses the filled notional. B inventory is present at entry.
+
+| Node order | Minimum opening quote, free | Minimum opening quote, 1% |
+|---|---:|---:|
+| B A C or B C A | 0 | 0 |
+| C B A | 6,000 | 6,600 |
+| A B C | 8,000 | 8,400 |
+| C A B | 11,600 | 12,036 |
+| A C B | 12,600 | 13,266 |
+
+For A C B with fees, A spends 6,666 and C must reserve 6,600.
+At 13,265 the package leaves all four balances and reserves unchanged.
+At 13,266 it executes and adds 5,934 quote counts after fees. At 15,000
+all six orders give identical balances in this fixture. The fixture uses
+distinct instruments and fixed snapshots. Recheck these boundaries if
+the fee basis, lot grid, available depth or settlement policy changes.
