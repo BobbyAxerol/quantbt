@@ -98520,3 +98520,9 @@ Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép đ
 [C7](../docs/upgrades/p0/shared.md#c7--gtd-expiry-and-an-outstanding-cancellation) đạt 1.544/1.544 ID mỗi vai trò. Giữ .maturin/p0/c7/release.sha256 (99c854e84f65ae4ff8bcc6746ae93cda143f16f6988b114bc2077bb10a6534fe), review.json, release.cleanup. Đã xóa riêng staging src và sd, đĩa trống tăng 50.188.288 byte trong khoảng cleanup.build trên máy dùng chung. Lượt rebuild bị ngắt đã chạy lại đầy đủ.
 
 Kiểm tĩnh R028 tại W 8193a38, tree 58e95099716db835a47c784dbd2b922dd9234689. Bốn commit đúng tác giả và committer, Rust tree 2568c3b6 giữ nguyên, đủ tám log P3 đạt. Manifest .maturin/p0/r026/r028.sha256 có digest ad24933628e2f0b335e200ccc7432ef821f55426472ba2be0e1bc6b1df24b25a. AG kiểm tiếp R017 trước R029. Quan sát breach tại close trên Nautilus không chứng nhận cưỡng chế margin.
+
+#### P0-01 · nghiệm thu installed atomic close
+
+Ứng viên dcaa02d206afac11033ad6ad77ff4fa54a84f87b, tree b189c8c56f15bdb4d2fdca8032b8355e70f4ac16. Hai core wheel SHA256 fd121b2619f76c702d75ff964b09d18765cdeff21e390b25949dea99bbdd8fbe từ source và sdist 45be3f7cbd75a9dd380cb12c845707bc014f261c89574826dec4ec106036669e. Cùng ELF 1c6702be. Hai bản cùng 114/114 ID với source. Bật Numba JIT kiểm lại 28/28 ca mới trên mỗi vai trò. Trường hợp equity 0,05 đóng hai chân về 0, NAV −0,13 trên cả hai đường giá tương lai. Chỉ áp dụng cho exit flat linear_package_v1 khi MMR bằng 0.
+
+Giữ .maturin/p0/atomic-close/final.sha256 (b33cabd360e1e84c5867670bc90c0e5b65b2ac6f67f967000dff4428e613c7be). Đã kiểm hash sau khi bỏ staging src, sd và cache JIT riêng. Đĩa trống tăng 50.188.288 và 1.351.680 byte trong hai khoảng đo. Chưa chứng nhận ứng viên W với ELF C5.
