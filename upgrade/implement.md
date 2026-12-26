@@ -98560,3 +98560,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-06 · Kiểm phân số C5 trước ghép native
 
 [Oracle và phạm vi](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Probe độc lập khớp 15.888/15.888 đầu vào trên năm cách làm tròn. Giữ .maturin/p0/c5-math/verified.sha256 d26472243f18e07e99ab02c4a78cd9d48a05097f47705301b1cb05e44a2b24b6. Budget 64 MiB, chỉ dọn executable tạm tăng 4.628.480 byte. Claude kiểm thêm correction khác instrument. Codex giữ kiểm ghép C5 và khôi phục, AG ghi W. Chưa đổi Rust trên nhánh.
+
+#### P0 · Cặp cài W trước đổi native
+
+[Digest và giới hạn](../docs/upgrades/p0/cross-review.md#w-a4be5a8--hai-bản-cài-python). Từ W a4be5a8, 666/666 mỗi bản trên ELF cũ, JIT tắt. Budget 256 MiB, giữ log, JUnit, package, hai consumer và .maturin/p0/join-core/first.sha256 b4a2cc207ec4bd2a1ee0620aed9b79d308333e144e7d893e5cde534b0c259762. Dọn bản sao test và staging riêng tăng 74.805.248 byte. Giữ bản sao thứ hai cho lượt 148 ca. AG vẫn ghi W. C5, ABI, rollback và source guard còn mở trước CI.
