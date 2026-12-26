@@ -98628,3 +98628,7 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### P0-01 · Nghiệm thu W-A và C-A
 
 [Đối chiếu ba bên](../docs/upgrades/p0/cross-review.md#w-a-và-c-a--kiểm-chéo-ba-bên). Codex chạy thêm kiểm tra chi phí và lý do từ chối, 76/76 từng vai trò trước C5, 48 ID ngoài lịch cũ. Giữ .maturin/p0/ca/manifest.sha256 5278bda0bdd97536d90768aef600e6d3af19f8bdc94b955df0e669eaed2c7db7 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung tăng 7.536.640 byte.
+
+#### P0-04 · Đối chiếu C-S và biên vốn kinh tế
+
+[Phân biệt principal và equity](../docs/alpha_portfolio.md#principal-and-owner-equity-at-a-transfer). Cùng hai vai trò c39ecf5c, ELF 1c6702be, JIT tắt. Codex kiểm 14 ID C-S từ posting và 14 ID mới tại debit 76/77/78/79/107/108/109, giờ quyết định t15 hoặc t17 quanh receipt t16. 28/28 mỗi vai trò. Chuyển 30 là đúng hạn mức principal P11. Trừ phí khỏi hạn mức này sẽ đổi cả oracle P10 từ 20 xuống 18 và P11 từ 30 xuống 28. NAV tài khoản và residual khớp, không ép lợi suất hợp lệ sau redemption. Không cấp claim cô lập lỗ từng alpha hay thanh lý tự động. Giữ W-M2 về correction và quyền dùng vốn sau chuyển. Đã kiểm .maturin/p0/cs/manifest.sha256 e230c67c2a8c577a090e08da3f7d17604d5528153560b37d30e8349340d63da6. Budget 32 MiB, không scratch, đĩa chung giảm 765.952 byte.
