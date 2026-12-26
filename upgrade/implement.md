@@ -98492,3 +98492,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-06 · C5 RED trước hội tụ
 
 [Ca tối thiểu và quyết định IM](../docs/upgrades/p0/other.md#p0-06--c5-chặn-nghiệm-thu-sổ-tiền-native). Claude phát hiện seed 1092. Codex xác nhận 4/4 lỗi trên mỗi vai trò bằng .maturin/p0/c5/red.sh, JUnit red-dist và red-rebuilt, manifest 4ab394b18fcf905cd34cb1285ddb5139d4a3e5457f67bed1368dc4572092d00b. Budget 15 MiB, chỉ giữ evidence. Q121 native giữ phép tính. Claude chuẩn bị patch tách biệt, AG kiểm chiều ngược và checkpoint, Codex kiểm ghép trên P0 trước R029. Không nới tolerance. Exit yêu cầu đúng posting, quyết định IM, restore, hồi quy các sản phẩm liên quan, ABI và rollback. R024 tiếp tục trên W đóng băng.
+
+#### P0-06 · C5b mở rộng phạm vi RED
+
+[Đối chứng fill_replay](../docs/upgrades/p0/other.md#c5b--đối-chứng-độc-lập-bằng-fill_replay). 34/48 trường hợp lệch cùng ID giữa hai vai trò 90b58ad. Giữ nguyên các ca âm và dương trong .maturin/p0/c5b, gồm red.sh qua Primus, JUnit hai vai trò, oracle phân số và biên nhận cleanup. Manifest 912dd2e34730b7347c04573620be15f148eedb525bd871c1a642ec9e54724871. Budget 20 MiB, không có scratch cần xóa. Cùng owner Q121 và exit C5. Mở rộng kiểm đúng giá thập phân trước chuyển đổi, không chấp nhận tolerance làm mất các giá hai bên điểm giữa.

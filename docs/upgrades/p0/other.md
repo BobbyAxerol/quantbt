@@ -88,3 +88,15 @@ Hai bản cài runtime `90b58ad` đạt cùng 660 seed độc lập trong các k
 Đã tái hiện trên cả hai bản cài 90b58ad với ELF 1c6702bedf19. Khi đơn vị tiền là 1 và half_even, mua 1 tại 94 hoặc 92, mua thêm 5 tại 93 rồi bán 3 tại 97. Giá vốn là 559/6 hoặc 557/6. Lãi 23/2 và 25/2 cùng phải ghi 12. Thực tế ghi 11 và 13. Nếu bán tiếp 5 tại 97, lãi lũy kế 22 và 26 thay vì 24. Nếu mua thêm 48 tại 100, phí 2 mỗi fill, mark 100, IM 20% cho 51 lot là 1.020. Với vốn 996 và giá đầu 94, NAV dự tính 1.020,5 phải nhận nhưng bị từ chối. Với vốn 994 và giá đầu 92, NAV dự tính 1.019,5 phải từ chối nhưng lại nhận.
 
 Không dựa vào kết quả sizing hoặc tối ưu ở biên này. Cần kiểm ngay tại posting, trước khi so IM. Phải phân biệt chính xác điểm giữa với hai giá lân cận và bảo toàn giá vốn qua partial, đảo chiều và restore. Lỗi ở tài khoản dùng chung của route đã kiểm. Phạm vi các sản phẩm khác đang xác minh.
+
+#### C5b · Đối chứng độc lập bằng fill_replay
+
+Lỗi cũng xảy ra khi không chạy WFO. Trên route `fill_replay(accounting_backend="native_currency_v1", report_level="audit")`, sai 34/48 ca ở cả hai vai trò. Oracle giữ tổng giá vốn bằng phân số, lấy phần ứng với lot đóng và làm tròn half_even một lần cho mỗi posting. Đối chiếu toàn bộ chuỗi after_realized_native_count, kể cả sau khi về flat.
+
+| Giá thoát lần đầu | Số ca lệch trong 16 ca |
+|---|---:|
+| 96.999999999999999 | 8 |
+| 97 | 12 |
+| 97.000000000000001 | 14 |
+
+Ma trận kết hợp hai hướng, giá vào 92 hoặc 94, hai bộ (lot, multiplier, cash quantum) là (1, 1, 1) và (0.001, 10, 0.01), sau partial thì tăng lại vị thế hoặc đảo chiều. Trong 34 ca lệch, 20 ca thuộc nhánh đảo chiều, 14 ca thuộc nhánh tăng lại. Cả ba mức thoát khác nhau trên tape thập phân có cùng biểu diễn binary64. Không được lấy giá đã chiếu sang binary64 làm đầu vào duy nhất của phép quyết định làm tròn.
