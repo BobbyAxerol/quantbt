@@ -98536,3 +98536,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-09 · F8 kiểm hệ số theo tên chuẩn
 
 [Hợp đồng tên mã Nautilus](../docs/upgrades/p0/other.md#f8--tên-mã-trong-cấu-hình-nautilus). Tái hiện 12/39 lỗi do khác tên trên signal, orders, portfolio. Lượt đầu sau sửa còn ba lỗi DEFAULT. Giữ đối chứng cấu hình instrument và chặn cả alias xung đột. 76/76 ca source đạt sau sửa. Giữ .maturin/p0/f8/source.sha256 và source.cleanup, budget 32 MiB, không có scratch. Kiểm installed cùng F7 trước khi ghép W.
+
+#### P0-01 · F7 admission chính xác trên toàn gói
+
+[Điều kiện tại biên phí](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Kiểm lại F7 của Claude và thêm oracle hai chân khi giá lớn. Trước sửa 36/71 ca đỏ, gồm 16 ca tự dựng. Khi gói linear đã qua preflight chính xác, cả hai kernel giữ nguyên quyết định, không xét lại tiền khả dụng riêng theo từng chân. Giữ kiểm tra của route khác. Bổ sung đối chứng thiếu một bước biểu diễn vốn trên cùng fixture. 217/217 ca source đạt gồm kiểm lại 71 ca và hồi quy. Budget 256 MiB cho .maturin/p0/f7, giữ source.sha256 và source.cleanup. Còn kiểm hai bản cài bật JIT cùng F8.

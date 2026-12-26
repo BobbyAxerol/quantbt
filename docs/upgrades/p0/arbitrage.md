@@ -103,7 +103,11 @@ bars. Slippage applies to the change in units and fees use the fill price.
 Track price changes, funding and costs with rational arithmetic during
 package preflight. Equality suffices for initial margin. Equality fails for
 maintenance on growth. The execution kernels and account reports still use
-binary64. [Boundary and terminal checks](../../../tests/q12116/test_p0_package_account.py).
+binary64 for posted amounts. A kernel must not repeat the preflight cash
+check in binary64 for individual legs of an admitted atomic target. A
+reduction exactly covered by equity can otherwise fail on the last leg.
+Unrelated order paths still perform their own admission checks. See
+[Boundary and terminal checks](../../../tests/q12116/test_p0_package_account.py).
 
 For `linear_package_v1` with maintenance disabled, an admitted exit to
 zero on every leg pays the full exit cost, even when the remaining positive

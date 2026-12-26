@@ -279,3 +279,27 @@ def test_flat_package_pays_exit_cost_even_when_it_crosses_zero(backend, extra, f
     assert result.positions.Position_B.tolist() == [0, -1, -1, 0, 0]
     assert result.equity.iloc[2:].tolist() == pytest.approx([extra, extra - .18, extra - .18])
     assert result.metadata["package_rejection_report"].empty
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("price", [100003, 100004, 100005, 100007])
+@pytest.mark.parametrize("remaining", [0.0, 0.5])
+@pytest.mark.parametrize("short", [False, True])
+def test_atomic_preflight_is_final_at_fee_boundary(backend, price, remaining, short):
+    spec = package((ArbitrageLeg("A", 1), ArbitrageLeg("B", -1)))
+    # Price falls on the exit bar. In thousandths of a cash unit, entry costs
+    # 2 * price and the final fees equal the remaining equity before the cut.
+    exit_fee = int((2 * price - 20000) * (1 - remaining))
+    capital = (20000000 + 2 * price + exit_fee) / 1000
+    if short:
+        capital = nextafter(capital, 0.0)
+    result = run(
+        spec, backend, signal=[0, 1, 1, remaining, remaining],
+        prices={"A": [price] * 3 + [price - 20000] * 2, "B": price},
+        capital=capital, leverage=20, maintenance_ratio=0 if remaining else 0.0001,
+    )
+    expected = 1.0 if short else remaining
+    assert result.positions.Position_A.tolist() == [0, 1, 1, expected, expected]
+    assert result.positions.Position_B.tolist() == [0, -1, -1, -expected, -expected]
+    assert len(result.metadata["package_rejection_report"]) == int(short)
+    assert result.equity.iloc[-1] == pytest.approx(exit_fee / 1000 if short else 0, abs=1e-9)

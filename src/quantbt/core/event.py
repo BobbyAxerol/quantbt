@@ -346,14 +346,15 @@ def _engine_event_v1(
                 rejected_bar[i] += 1
                 continue
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
-            deficit_close = (maint_ratio == 0.0 and reduction and (equity <= 0.0 or (package_prechecked and target == 0.0))
+            deficit_close = (maint_ratio == 0.0 and reduction and equity <= 0.0
                              and order_reduce_only is not None and order_reduce_only[oid])
             # The atomic package admits the complete post-trade book, including
             # collateral released by later legs. No intermediate book exists.
-            if (not package_prechecked and not reduction and (
+            # Keep the exact admission decision at floating-point boundaries.
+            if not package_prechecked and ((not reduction and (
                     required > equity - cur_im or not _event_survives_maintenance(
                         current_pos[sym], delta, equity - net_fill_cost, cur_mm, c * cs, maint_ratio)
-                )) or (not deficit_close and net_fill_cost > equity + 1e-12):
+                )) or (not deficit_close and net_fill_cost > equity + 1e-12)):
                 order_status[oid] = ORDER_STATUS_REJECTED
                 reject_code[oid] = REJECT_INSUFFICIENT_MARGIN
                 rejected_bar[i] += 1
