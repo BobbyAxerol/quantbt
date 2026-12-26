@@ -4,6 +4,7 @@ No price matching, cash, margin or equity ledger lives in this controller.
 """
 from dataclasses import dataclass,field,replace
 from decimal import Decimal
+from fractions import Fraction
 import math
 from ...core.orders import OrderCommand,OrderAction,OrderActivationPolicy
 from ...core.schema import OrderSide,OrderType,TimeInForce
@@ -179,13 +180,13 @@ class NautilusOwnedCycles:
                     changes.update(order_type=OrderType.LIMIT,trigger_price=None,
                         metadata={**target.command.metadata,'native_preserved_trigger_order':target.native_id})
                 updated=replace(target.command,qty=leaves,**changes)
-                if self.replace_native(target, updated, target.aliases):
+                if self.replace_native(target, updated, target.aliases, adjust_for_cancel_fills=True):
                     self.event(c, 'reprice_cancel_replace', 'ACCEPTED')
                 return
             self.strategy.modify_order(target.order,**kw);self.event(c,'modify_request','REQUESTED');return
         raise NotImplementedError('unsupported native lifecycle action')
 
-    def replace_native(self, target, command, aliases):
+    def replace_native(self, target, command, aliases, *, adjust_for_cancel_fills: bool = False):
         """Check the replacement's known constraints before canceling the target."""
         parent, refusal = self._parent_link(command, aliases=aliases)
         if refusal is not None:
@@ -217,12 +218,37 @@ class NautilusOwnedCycles:
             self._reject(command, refusal)
             return False
         self.replacing.update(target.aliases)
+        filled_before = (
+            Fraction(str(number(getattr(target.order, 'filled_qty', 0))))
+            if adjust_for_cancel_fills and target.order is not None
+            else None
+        )
+        release = False
         try:
             self.cancel(target,command)
+            if filled_before is not None:
+                # Both price-only and explicit-qty AMEND reprices specify remaining qty.
+                # Subtract any fill that arrived between cancel request and ACK.
+                filled_after = Fraction(str(number(getattr(target.order, 'filled_qty', 0))))
+                remaining = Fraction(str(command.qty)) - (filled_after - filled_before)
+                if command.reduce_only:
+                    owned = self.inventory.quantity(command.strategy_id, self.columns[command.symbol])
+                    if owned * command.side.sign >= 0.:
+                        remaining = Fraction(0)
+                    else:
+                        remaining = min(remaining, Fraction(str(abs(owned))))
+                if remaining <= 0:
+                    self.event(command, 'reprice_cancel_replace', 'NO_REMAINING_QTY')
+                    release = True
+                    return False
+                if remaining != Fraction(str(command.qty)):
+                    command = replace(command, qty=float(remaining))
             self._place(command,aliases=aliases)
+            release = True
         finally:
             self.replacing.difference_update(target.aliases)
-        self.release_waiters()
+            if release:
+                self.release_waiters()
         return True
 
     def _waiting_parent_cycle(self, command, aliases):
@@ -383,6 +409,7 @@ class NautilusOwnedCycles:
             state.status='RETIRED_BEFORE_SUBMIT';state.facts.terminal=True
             self.event(command,'deferred_retirement','NO_NATIVE_ORDER_SUBMITTED');return
         if state.order.is_closed:return
+        if self.cancel_requests.get(state.native_id) == 'REQUESTED':return
         self.cancel_requests[state.native_id]='REQUESTED'
         self.event(command,'cancel','REQUESTED',native_client_order_id=state.native_id)
         self.strategy.cancel_order(state.order)
@@ -461,6 +488,8 @@ class NautilusOwnedCycles:
         for state in tuple(self.states):
             c=state.command
             if state.role or not c.reduce_only or state.order is None or not self.live(state):continue
+            # A fill while awaiting cancellation must not modify or cancel the same revision again.
+            if self.cancel_requests.get(state.native_id) == "REQUESTED":continue
             owned=self.inventory.quantity(c.strategy_id,self.columns[c.symbol])
             if owned*c.side.sign>=0.:
                 self.cancel(state);continue
