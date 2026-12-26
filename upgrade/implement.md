@@ -98588,3 +98588,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Kiểm lại các ID lỗi trên W 2b0e235
 
 [Đối chiếu 89 ID sau ghép](../docs/upgrades/p0/cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235). Hai bản cài cùng 84 failure và 5 lỗi setup. Một ca cần bổ sung cmaes để đi tới guard. Chưa thay pin hay chấp nhận lock. Giữ .maturin/p0/pins-union/manifest.sha256 353c97da0466e66a8e267c3e264da1f5473a8ec5eb90639b5391884cfbdfce2d. Budget 64 MiB, không có scratch, đĩa chung tăng 3.674.112 byte. AG đối chiếu phạm vi nguồn khi tích hợp C5.
+
+#### P0 · Bảng chín capability trên W
+
+[Phạm vi công bố trước CI](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w). Đối chiếu lại 666 + 148 ID riêng trên mỗi bản từ JUnit, kiểm chín hàng và các đích liên kết, giữ .maturin/p0/w-domain/matrix-814.json 839058ca4b54273457fbadd7f98db183b20d13d14bdc3f08f2617cbe240a153d. Đây là đọc lại biên nhận join-core đã dọn, không tạo scratch. Tách các ca từ chối khỏi khả năng thực thi và giữ điều kiện chặn C5, guard. Codex đang kiểm thêm 65 tệp trên hai vai trò, budget 128 MiB, giữ XML, log và hash đầu vào. Chưa dùng lượt đang chạy để mở rộng claim.
