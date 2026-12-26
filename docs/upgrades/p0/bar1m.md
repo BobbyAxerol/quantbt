@@ -29,3 +29,16 @@ Tiền cuối chưa bao gồm giá trị lot còn giữ. Hai policy feedback ki�
 ### Trailing
 
 Đường BAR1M với giá mô phỏng chỉ nhận cấu trúc bảo vệ `ActualFillBracket` được khai báo. Nếu truyền `AlgorithmTrailing`, engine từ chối trước phiên bằng `UNSUPPORTED_MODELED_BAR_PATH_PROTECTION`. [Bốn ca kiểm](../../../tests/q12116/test_p0_bar1m_trailing.py) bao phủ OHLC, OLHC và hai chế độ feedback. Không dùng kết quả bracket cố định làm bằng chứng cho trailing. Với chiến lược cần trailing, kiểm riêng route có nguồn trigger theo thứ tự và đồng hồ cập nhật phù hợp.
+
+### A1 · Hủy một phần còn lại tại Close
+
+Trong [fixture TRADE_CLOSE_ONLY](../../../tests/q12116/test_p0_bar1m_cancel_frontier.py), hai lệnh mua 30 và 31 mỗi lệnh cần 4 lot giá 101. Phút thứ nhất khớp 3 lot của lệnh 30. Phút sau chỉ có 4 lot. Phải phân biệt lúc gửi lệnh hủy, lúc lệnh tới engine và vị trí callback trong thứ tự xử lý. Cùng timestamp chưa xác định đủ thứ tự.
+
+| Lệnh hủy 30 | Khớp 30 / 31 trong phút sau | Tiền khả dụng / bị giữ |
+|---|---:|---:|
+| Gửi trước và đến trước hoặc đúng Close, cả hai policy | 0 / 4 | 19.293 / 0 |
+| Callback đúng Close, độ trễ 0, SEQUENTIAL_FEEDBACK | 0 / 4 | 19.293 / 0 |
+| Callback đúng Close, độ trễ 0, SEALED_BATCH_FEEDBACK | 1 / 3 | 19.192 / 101 |
+| Gửi sau Close 1 ns, độ trễ 0, cả hai policy | 1 / 3 | 19.192 / 101 |
+
+Trong fixture này, callback tuần tự có thể đặt lệnh trước bước khớp cùng mốc. Callback sau khi chốt batch không thể thay đổi bước đã xử lý. Cả hai giữ 7 lot và NAV 19.993. Đối chiếu từng lệnh, tiền khả dụng và phần giữ cho lệnh 31. Phải ghim policy khi so kết quả và khi restore. Bảng chỉ mô tả các mốc đã kiểm, không suy ra độ trễ hay thứ tự của sàn.
