@@ -52,3 +52,28 @@ def test_default_unit_size_cannot_mask_non_unit_instrument(route):
 
     with pytest.raises(ValueError, match="contract_size"):
         _simulate(route, instruments=[InstrumentSpec(symbol=SYMBOL, contract_size=10.)])
+
+
+@pytest.mark.parametrize("route", ["orders", "signal"])
+@pytest.mark.parametrize("alias", ["ETHUSDT", "eth/usdt", "ETHUSDT-PERP"])
+def test_unit_contract_validation_covers_alternate_spelling(route, alias):
+    from quantbt.core.schema import InstrumentSpec
+
+    with pytest.raises(ValueError, match="contract_size=1"):
+        _simulate(route, contract_size={SYMBOL: 1.0, alias: 10.0})
+    with pytest.raises(ValueError, match="contract_size=1"):
+        _simulate(route, instruments=[InstrumentSpec(symbol=alias, contract_size=10.0)])
+
+
+def test_signal_default_uses_nautilus_instrument_for_multiplier_validation():
+    from quantbt.adapters.nautilus import NautilusBackendConfig
+
+    times = pd.date_range("2026-01-01", periods=3, freq="h", tz="UTC")
+    bars = pd.DataFrame(100., index=times, columns=["open", "high", "low", "close"]).assign(volume=1e6)
+    endpoint = QuantBTEndpoint.nautilus_validation(
+        alloc_per_trade=500., initial_capital=1000., use_funding=False,
+        nautilus_config=NautilusBackendConfig(instrument_id=SYMBOL),
+        contract_size={"ETHUSDT": 10.},
+    )
+    with pytest.raises(ValueError, match="contract_size=1 for ETHUSDT"):
+        endpoint.simulate(data=bars, signal=pd.Series([0., 1., 1.], index=times))

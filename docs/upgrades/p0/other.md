@@ -111,3 +111,7 @@ C5d kiểm hai quyết định độc lập trên số dư chưa kết chuyển,
 - Với Binance ADL, đối tác 22 short 5 lot tại 120,3 và mark 100 có lãi 101,5. Làm tròn half_even cho 102, cộng 200 cash cho equity 302. Engine nhận cặp 101/301 và từ chối 102/302. Ở giá 120,9 sai theo chiều ngược lại. Phải kiểm cả chấp nhận đúng và từ chối sai trước khi chia lot.
 
 Các ca trên dùng quy tắc hạch toán của profile mô phỏng. Không suy rộng thành thứ tự ADL thực của sàn. Khi bắt đầu bằng giá vốn hoặc mark chỉ có binary64, cần công bố cách diễn giải giá đầu vào. Không thể khôi phục chữ số thập phân đã mất ở thượng nguồn.
+
+### F8 · Tên mã trong cấu hình Nautilus
+
+Khi giao dịch `ETHUSDT-PERP.BINANCE`, cấu hình `{"ETHUSDT": 10}` cũng áp dụng cho mã đó. Adapter chỉ hỗ trợ hệ số 1 nên từ chối trước khớp, kể cả khi tên đầy đủ được khai báo thêm với hệ số 1. Kiểm cả chiều ngược lại, tên dạng `ETH/USDT`, cấu hình qua InstrumentSpec và trường hợp mã thật lấy từ NautilusBackendConfig. Một mã không liên quan trong bảng cấu hình không làm thay đổi hệ số của mã đang chạy.

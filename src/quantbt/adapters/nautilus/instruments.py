@@ -23,8 +23,26 @@ def require_unit_contracts(
 ) -> None:
     """Reject non-unit economics before dispatch to a unit-only matching route."""
     # An explicit or default scalar 1.0 must not hide a conflicting instrument.
+    # Resolve all configured spellings of a traded instrument. Looking up
+    # only the tape's spelling would silently default the other alias to 1.
+    def canonical(name: str) -> str:
+        try:
+            return normalize_binance_perp_symbol(name)
+        except ValueError:
+            return name  # Preserve exact matching for placeholders such as DEFAULT.
+
+    traded = {canonical(symbol) for symbol in symbols}
+    names = dict.fromkeys(symbols)
+    configured = list(contract_size) if isinstance(contract_size, dict) else []
+    if isinstance(instruments, dict):
+        configured.extend(instruments)
+    elif instruments is not None:
+        configured.extend(spec.symbol for spec in instruments)
+    for name in configured:
+        if canonical(name) in traded:
+            names[name] = None
     for size, specs in ((contract_size, None), (None, instruments)):
-        for symbol, multiplier in resolve_contract_multipliers(symbols, size, specs, default=1.0).items():
+        for symbol, multiplier in resolve_contract_multipliers(tuple(names), size, specs, default=1.0).items():
             if multiplier != 1.0:
                 raise ValueError(f"Nautilus requires contract_size=1 for {symbol}, got {multiplier!r}")
 
