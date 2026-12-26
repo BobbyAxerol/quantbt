@@ -18,6 +18,17 @@ All notable changes to `quantbt-engine` are documented here.
   use their own fill prices and ignore it. Slippage warnings now point at the
   calling line and no longer recommend `slippage_bps` where it has no effect.
   `fill_replay` metadata reports the applied value, 0. No account value changes.
+- Report that Nautilus signal, order, bracket and DCA routes enforce neither
+  initial margin nor liquidation (and ignore non-unit `contract_size`, using
+  native multiplier `1.0`), and that portfolio, basket and market-IOC
+  arbitrage routes run `portfolio_close_admission` for initial margin without
+  maintenance liquidation. A run that breaks the requested limits at a bar close,
+  holds a position without a finite mark/equity, or requests a non-unit
+  `contract_size` now warns (noting intrabar breaches are not observed and
+  bar-close observation does not prove admission rejection) and records those
+  closes in `metadata["nautilus_margin_observation_v1"]`; `run_config` no longer
+  claims `reject_on_insufficient_margin` on routes that do not enforce it.
+  Fills and equity do not change.
 - Keep a maker rebate out of the cash that other orders can reserve until
   its fill posts. A pending rebate no longer admits an order the account
   cannot fund.

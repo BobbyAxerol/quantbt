@@ -498,6 +498,20 @@ Important interpretation:
 
 Not yet in the Nautilus adapter:
 
+- initial margin and maintenance liquidation on the signal, explicit order,
+  bracket and DCA routes. Nautilus 1.230 skips these checks for margin accounts,
+  so an oversized order fills and equity can go below zero. Those routes also
+  use the native Binance perpetual multiplier (`1.0`) and ignore a non-unit
+  `contract_size` (reported in `ignored_contract_size` with a `UserWarning`).
+  Portfolio, basket and market-IOC arbitrage targets reject non-unit
+  `contract_size` and run `portfolio_close_admission` for initial margin at
+  observed closes, but have no maintenance liquidation.
+  `metadata["nautilus_margin_observation_v1"]` lists the bar closes at which the
+  requested leverage or maintenance ratio was broken (with
+  `intrabar_breaches_observed: False`), plus `unobserved_mark_at` /
+  `unobserved_equity_at` whenever a held position lacks a finite mark or equity;
+  a `UserWarning` names the first close and notes that bar-close observation
+  does not prove admission rejection and cannot see intrabar breaches;
 - full dynamic DCA ladder state management inside Nautilus is still future
   work; current package routes are preflight-mediated;
 - exchange-native contingent order-list semantics are still represented by
