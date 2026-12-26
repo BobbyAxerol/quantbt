@@ -98871,3 +98871,11 @@ Giữ 194 ID guard lịch sử riêng. Kiểm 11.535 ID qua 13 lô, 69 chưa đ�
 Budget 16 MiB, giữ log, XML, script, không xóa. Đĩa chung giảm 1176096768 byte.
 Đã đọc lại .maturin/p0/tier-audit/b012.sha
 270455db6fc5753630adb51d8dead98888444050757cb0b03fcc6bfff6418e66.
+
+### P0 ACK24b · Nghiệm thu chéo AG và Claude
+
+[Chi tiết](../docs/upgrades/p0/cross-review.md#ack24b--đối-chứng-chéo-ag-và-claude-trên-hai-bản-cài-w).
+1.581/1.582 mỗi vai trò, cùng ca V6 ngoài miền oracle gốc đã kiểm riêng.
+Giữ kết quả gốc. Budget ACK24 64 MiB, giữ tất cả, không xóa, đĩa chung
+tăng 17027072 byte kể từ đầu ACK24. Đã kiểm lại .maturin/p0/ack24/all.sha
+0d561c4bf3b1d9c49f9ab025e1a54344cc4f699c3a8ac0f97e9765de6d05e0ec.

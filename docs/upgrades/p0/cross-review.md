@@ -364,3 +364,20 @@ Phân nhóm theo bảng lịch sử, không suy ra mọi nguyên nhân hiện t�
 trước. Không thay kết quả bằng các lần chạy riêng. Lô b.011 (2.156 ID)
 trùng thời gian đổi W qua b8c1be6 và 31b3249 nên cần chạy lại cố định.
 Đây là số liệu theo lô, không chứng nhận một commit chung.
+
+### ACK24b · Đối chứng chéo AG và Claude trên hai bản cài W
+
+Codex chạy lại cùng 1.582 ID trên hai bản ACK22. Mỗi bản đạt 1.581,
+cùng một ca đỏ của fixture V6. Không cộng hai vai trò hoặc gộp với ACK22.
+
+| Hồ sơ | Kết quả mỗi vai trò | Phạm vi |
+|---|---:|---|
+| AG V3 | 800/800 | 400 lịch hai phía, mỗi lịch hai policy. Codex kiểm quyền tại tick nhận, tính riêng phí, cash và funding Decimal cho lịch nhận. V1 nhận 162, V2 nhận 196. |
+| AG V5 | 7/7 | V2 kết hợp maintenance, bracket, FOK và STP trên từng fixture. |
+| Claude amend | 16/16 | Giữ quy tắc từ chối replay V2 nếu gửi amend sau khi biết lệnh kết thúc. Native từ chối amend, không phát sinh fill. |
+| Claude BAR1M | 728/728 | 588 ca gap và OCO, 140 ca đổi phần sau điểm rẽ. Long spot hai phút, biết volume theo phút, không phí. |
+| AG V6 r4 | 30/31 | Cùng ca minus1-5leg_sells_first. Giữ kết quả gốc và [đối chứng signed](arbitrage.md#signed-opening-balances-in-a-replay) riêng. |
+
+Đã đọc lại 91 hash trong manifest AG bad4e5c1. V3 r1 và r2 có 402
+và 157 ca đỏ. R3 đã sửa cả oracle và giá của tranche thứ hai để thực
+sự chạm limit. Không xem đó là 402 lỗi runtime đã sửa.
