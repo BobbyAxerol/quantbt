@@ -14,6 +14,12 @@ truthy. Use numeric quantities, multipliers, fees and rates. A leg with
 `fee_rate=None` inherits the endpoint rate. Recreate older saved specs
 with typed values if the simulation rejects their controls.
 
+The same numeric rule covers contract multiplier overrides, dynamic
+hedge weights, and both observed and settled funding rates. For example,
+pass a signed numeric weight of `-2` for a two-contract short. A boolean
+condition cannot specify its direction or size. Convert a mask into explicit
+weights before submission. Keep the signal separate from those weights.
+
 ```python
 import pandas as pd
 from quantbt import (ArbitrageLeg, HedgePolicy, LinearPackageArbSpec,

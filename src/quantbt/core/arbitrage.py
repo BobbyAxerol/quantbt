@@ -12,7 +12,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from decimal import Decimal
 from fractions import Fraction
+from numbers import Real
 from math import gcd, isfinite, lcm, ulp
 from typing import Dict, Mapping, Optional, Tuple
 
@@ -360,6 +362,23 @@ class ArbitrageSpec:
                 raise ValueError("expiry lifecycle requires at least one leg expiry")
 
 
+def _package_number(value: object) -> bool:
+    # bool is an int subclass. A zero-dimensional array also converts to float.
+    return isinstance(value, (Real, Decimal)) and not isinstance(value, (bool, np.bool_))
+
+
+def _check_package_values(name: str, value: object) -> None:
+    """Accept numeric scalars or a numeric tape without coercing boolean rows."""
+    if isinstance(value, pd.Series):
+        if pd.api.types.is_integer_dtype(value.dtype) or pd.api.types.is_float_dtype(value.dtype):
+            return
+        if not pd.api.types.is_bool_dtype(value.dtype) and all(_package_number(v) for v in value):
+            return
+    elif _package_number(value):
+        return
+    raise ValueError(f"{name} requires numeric values")
+
+
 @dataclass(frozen=True)
 class LinearPackageArbSpec(ArbitrageSpec):
     """Signed linear legs with optional ratio rebalancing and gross account limits."""
@@ -394,7 +413,7 @@ class LinearPackageArbSpec(ArbitrageSpec):
         sizing = self.sizing_policy
         budget = sizing.base_qty if sizing.kind is SizingPolicyKind.TARGET_BASE_QTY else sizing.notional
         if (sizing.kind is SizingPolicyKind.EQUITY_FRACTION or budget is None
-                or isinstance(budget, (bool, np.bool_)) or not isfinite(budget)):
+                or not _package_number(budget) or not isfinite(budget)):
             raise ValueError("a finite base quantity or notional is required")
         if sizing.kind is SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY and not sizing.reference_symbol:
             raise ValueError("reference_symbol is required for reference notional")
@@ -411,7 +430,7 @@ class LinearPackageArbSpec(ArbitrageSpec):
                 amount = getattr(leg, field_name)
                 if field_name == "fee_rate" and amount is None:
                     continue
-                if isinstance(amount, (bool, np.bool_)) or not isfinite(amount):
+                if not _package_number(amount) or not isfinite(amount):
                     raise ValueError(f"linear package {field_name} must be a finite number")
         if len({leg.ratio > 0 for leg in self.legs}) != 2:
             raise ValueError("linear_package_v1 requires both long and short legs")
@@ -627,6 +646,7 @@ def build_arbitrage_order_plan(
         if not np.isfinite(sig).all() or set(hedge_ratios or {}) - set(symbols):
             raise ValueError("invalid signal or unknown hedge ratio symbol")
         for value in (hedge_ratios or {}).values():
+            _check_package_values("hedge_ratios", value)
             if isinstance(value, pd.Series) and (not isinstance(value.index, pd.DatetimeIndex)
                     or not value.index.is_unique or not value.index.is_monotonic_increasing):
                 raise ValueError("hedge ratios require a unique increasing time index")

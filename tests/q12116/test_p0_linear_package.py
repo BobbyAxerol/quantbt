@@ -366,3 +366,61 @@ def test_package_restored_flags_checked_before_matching(backend):
                        (replace(LEGS[0], funding_enabled="False"), *LEGS[1:]))
     with pytest.raises(ValueError, match="funding_enabled"):
         run(pickle.loads(pickle.dumps(previous)), backend, rate=0.01)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("kind", ["scalar", "series", "mixed", "nullable"])
+def test_dynamic_weight_cannot_turn_short_into_long(backend, kind):
+    value = {
+        "scalar": True,
+        "series": pd.Series(True, index=IDX),
+        "mixed": pd.Series([-2, True, -2, -2, -2], index=IDX, dtype=object),
+        "nullable": pd.Series(True, index=IDX, dtype="boolean"),
+    }[kind]
+    with pytest.raises(ValueError, match="hedge_ratios"):
+        run(package(), backend, hedge_ratios={"B": value})
+
+
+@pytest.mark.parametrize("kind", [
+    "settled", "settled_dict", "categorical", "fee", "scalar", "by_symbol", "leg", "sizing",
+])
+def test_package_nested_boolean_controls(kind):
+    import numpy as np
+    from quantbt.core.funding_clock import FundingEventRates
+
+    rates = FundingEventRates(pd.Series([True], index=IDX[2:3], dtype=object))
+    controls = {
+        "settled": {"funding_rate": rates},
+        "settled_dict": {"funding_rate": {"A": rates}},
+        "categorical": {"funding_rate": pd.Series(pd.Categorical([0., True, True, 0., 0.]), index=IDX)},
+        "fee": {"fee_rate": np.array(True)},
+        "scalar": {"contract_size": True},
+        "by_symbol": {"contract_size": {"A": np.bool_(True)}},
+    }
+    with pytest.raises(ValueError, match="funding_rate|fee_rate|contract_size|quantity"):
+        if kind == "leg":
+            package((replace(LEGS[0], fee_rate=np.array(True)), *LEGS[1:]))
+        elif kind == "sizing":
+            package(sizing=SizingPolicy("target_base_qty", base_qty=np.array(True)))
+        else:
+            QuantBTEndpoint.arbitrage(arb_type="linear_package_v1", spec=package(), **controls[kind])
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_package_numeric_overrides_settle_once(backend):
+    import numpy as np
+    from quantbt.core.funding_clock import FundingEventRates
+
+    ep = QuantBTEndpoint.arbitrage(
+        arb_type="linear_package_v1", spec=package(), backend=backend,
+        initial_capital=1000, fee_rate=np.float64(0.001), contract_size={"A": np.int64(3)},
+        use_funding=True, funding_rate={"A": FundingEventRates(pd.Series([0.01], index=IDX[2:3]))},
+    )
+    result = ep.simulate(
+        datetime_index=IDX, closes={s: pd.Series(v, index=IDX, dtype=float) for s, v in PRICES.items()},
+        signal=pd.Series([0, 1, 1, 0, 0], index=IDX),
+        hedge_ratios={"B": pd.Series(-2, index=IDX, dtype="Int64")},
+    )
+    assert result.positions["Position_B"].tolist() == [0, -2, -2, 0, 0]
+    # Gross 500 with multiplier 3. Funding 3 at 08Z and a fee of 0.5 each way.
+    assert result.equity.tolist() == pytest.approx([1000, 999.5, 996.5, 996, 996], abs=1e-10)

@@ -110,8 +110,8 @@ def reconcile_linear_package(result, plan, closes, sizes):
 
 def validate_package_controls(values):
     """Check the raw package controls before numeric aliases discard their types."""
-    import numpy as np
-    import pandas as pd
+    from ..core.arbitrage import _check_package_values, _package_number
+    from ..core.funding_clock import FundingEventRates
 
     if type(values.get("use_funding", True)) is not bool:
         raise ValueError("use_funding must be a boolean")
@@ -122,11 +122,14 @@ def validate_package_controls(values):
     ):
         for name in fields:
             amount = values.get(name) if owner is values else getattr(owner, name, None)
-            if isinstance(amount, (bool, np.bool_)):
-                raise ValueError(f"{name} cannot be a boolean")
+            if amount is not None and not _package_number(amount):
+                raise ValueError(f"{name} requires a numeric amount")
+    sizes = values.get("contract_size")
+    if sizes is not None:
+        for size in sizes.values() if isinstance(sizes, dict) else (sizes,):
+            if not _package_number(size):
+                raise ValueError("contract_size requires numeric multipliers")
     rate = values.get("funding_rate")
-    for value in rate.values() if isinstance(rate, dict) else (rate,):
-        if (isinstance(value, (bool, np.bool_)) or pd.api.types.is_bool_dtype(value)
-                or (isinstance(value, pd.Series) and value.dtype == object
-                    and any(isinstance(v, (bool, np.bool_)) for v in value))):
-            raise ValueError("funding_rate cannot be boolean")
+    if rate is not None:
+        for value in rate.values() if isinstance(rate, dict) else (rate,):
+            _check_package_values("funding_rate", value.rates if isinstance(value, FundingEventRates) else value)
