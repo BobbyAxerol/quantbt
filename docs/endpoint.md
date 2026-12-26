@@ -615,6 +615,12 @@ For the full contract taxonomy and certification workflow, read
 
 ## Nautilus Support Matrix
 
+The generic signal and explicit-order routes require unit contract sizes.
+A non-unit multiplier in either the request or instrument declaration raises
+an error before execution. These routes do not enforce forced liquidation.
+Do not use their returns to certify a leveraged account. See the
+[profile checks](upgrades/p0/other.md) and verify the native account separately.
+
 Services can inspect current Nautilus adapter coverage before constructing a
 run:
 
@@ -2549,6 +2555,9 @@ Routing:
 ## Arbitrage
 
 Use [custom atomic linear packages](upgrades/p0/arbitrage.md) for signed multi-leg spreads with explicit sizing, timing and admission rules.
+Choose `freeze_on_entry=False` for ratio-driven decisions. Use `min_free_equity`
+to keep a quote buffer and `max_gross_notional` to cap the final gross book.
+Only close-based MARKET IOC packages are supported by this profile.
 
 Use this for package-style arbitrage where one scalar signal expands into
 multiple legs that should be sized together.
