@@ -424,3 +424,44 @@ def test_package_numeric_overrides_settle_once(backend):
     assert result.positions["Position_B"].tolist() == [0, -2, -2, 0, 0]
     # Gross 500 with multiplier 3. Funding 3 at 08Z and a fee of 0.5 each way.
     assert result.equity.tolist() == pytest.approx([1000, 999.5, 996.5, 996, 996], abs=1e-10)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("route", ["series", "frame", "column"])
+@pytest.mark.parametrize("case", ["first", "last", "mask", "imaginary", "sparse"])
+def test_package_close_authority_before_alignment(backend, route, case):
+    prices = {s: pd.Series(float(v), index=IDX) for s, v in PRICES.items()}
+    if case in ("first", "last"):
+        other = pd.Series(1.0, index=IDX[1:2])
+        pair = [other, prices["A"]]
+        prices["A"] = pd.concat(pair if case == "first" else pair[::-1]).sort_index(kind="stable")
+    elif case == "mask":
+        prices["A"] = pd.Series(True, index=IDX)
+    elif case == "imaginary":
+        prices["A"] = prices["A"] + 2j
+    else:
+        prices["A"] = prices["A"].drop(IDX[1])
+    inputs = {"closes": prices}
+    if route != "series":
+        frames = {s: v.to_frame("Close") for s, v in prices.items()}
+        if route == "column":
+            frames = {s: v.rename_axis("Timestamp").reset_index() for s, v in frames.items()}
+        inputs = {"data": frames}
+    ep = QuantBTEndpoint.arbitrage(
+        arb_type="linear_package_v1", spec=package(), backend=backend,
+        initial_capital=1000, leverage=1, fee_rate=0.001, slippage_bps=0, use_funding=False,
+    )
+    signal = pd.Series([0, 1, 1, 0, 0], index=IDX)
+    if case == "sparse":
+        result = ep.simulate(datetime_index=IDX, signal=signal, **inputs)
+        assert result.positions.Position_A.tolist() == [0, 0, 1, 0, 0]
+        assert result.equity.tolist() == pytest.approx([1000, 1000, 999.6, 999.2, 999.2])
+    else:
+        with pytest.raises(ValueError, match="unique|real numeric"):
+            ep.simulate(datetime_index=IDX, signal=signal, **inputs)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_package_complex_direction_cannot_trade_its_real_component(backend):
+    with pytest.raises(ValueError, match="real numeric"):
+        run(package(), backend, signal=[0, 1+2j, 1+2j, 0, 0])

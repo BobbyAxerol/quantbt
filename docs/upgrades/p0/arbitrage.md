@@ -68,6 +68,17 @@ matcher has a separate retirement warning. Neither route certifies intrabar orde
 - Use finite, time-ordered inputs. A missing execution close defers the
   entire update. Carry marks can value inventory. They cannot authorize a fill.
 
+### One executable close per instrument and instant
+
+For `linear_package_v1`, supply real integer or floating close series.
+Never pass a condition mask as a price. Use real signals. Resolve duplicate
+timestamps at the source using the revision available at the decision
+cutoff, including when timestamps use different offsets for the same instant.
+The package rejects duplicate clocks before alignment on Series and frame
+inputs. Missing bars still defer the entire trade. A duplicate is ambiguous
+even when one of the rows is missing a price. This guard does not determine
+which vendor revision was available.
+
 ## Atomicity and limits
 
 The model assumes simultaneous MARKET IOC fills at observed closes with the

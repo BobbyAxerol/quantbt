@@ -4405,6 +4405,7 @@ class QuantBTEndpoint:
             datetime_index=datetime_index,
             symbols=symbols or spec_symbols,
             preserve_observations=True,
+            require_unique_clock=isinstance(spec, LinearPackageArbSpec),
         )
         if backend == "nautilus":
             if not isinstance(spec, (BasisArbitrageSpec, StatArbPairSpec)):
@@ -7145,11 +7146,14 @@ def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
 
 
 def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *,
-                           preserve_observations=False, portfolio_union=False):
+                           preserve_observations=False, portfolio_union=False, require_unique_clock=False):
     if closes is None:
         if not isinstance(data, dict):
             raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
-        frames = {s: _standardize_frame(data[s], datetime_index=None) for s in (symbols or data)}
+        frames = {
+            s: _standardize_frame(data[s], datetime_index=None, require_unique_clock=require_unique_clock)
+            for s in (symbols or data)
+        }
         closes = {s: frame["close"] for s, frame in frames.items()}
         highs = {s: frame.get("high", frame["close"]) for s, frame in frames.items()}
         lows = {s: frame.get("low", frame["close"]) for s, frame in frames.items()}

@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderIntent
-from .preprocessor import align_series, reindex_series_asof, validate_datetime
+from .preprocessor import align_series, normalize_series_clock, reindex_series_asof, validate_datetime
 from .schema import OrderSide, OrderType, TimeInForce
 
 
@@ -387,6 +387,21 @@ class LinearPackageArbSpec(ArbitrageSpec):
     min_free_equity: float = 0.0
     max_gross_notional: Optional[float] = None
 
+    def _validate_closes(self, closes) -> None:
+        # Generic alignment keeps the first duplicate. Atomic legs must
+        # have one price authority per instant before that information is lost.
+        for leg in self.legs:
+            source = closes[leg.symbol]
+            if isinstance(source, pd.Series):
+                clock = normalize_series_clock(source).index
+                if not clock.is_unique or clock.hasnans:
+                    raise ValueError(f"{leg.symbol} requires unique valid close timestamps")
+            dtype = getattr(source, "dtype", None)
+            if dtype is None:
+                dtype = np.asarray(source).dtype
+            if not (pd.api.types.is_integer_dtype(dtype) or pd.api.types.is_float_dtype(dtype)):
+                raise ValueError(f"{leg.symbol} requires real numeric closes")
+
     def __post_init__(self) -> None:
         object.__setattr__(self, "legs", tuple(self.legs))
         super().__post_init__()
@@ -624,6 +639,10 @@ def build_arbitrage_order_plan(
         missing = sorted(set(symbols) - set(closes.keys()))
         raise ValueError(f"missing closes for arbitrage legs: {missing}")
 
+    if isinstance(spec, LinearPackageArbSpec):
+        spec._validate_closes(closes)
+        if np.iscomplexobj(signal):
+            raise ValueError("linear package signal requires real numeric values")
     close_dict = align_series(closes, symbols, idx, forward_fill=False)
     if defer_missing_closes:
         close_frame = pd.DataFrame(close_dict, index=idx)

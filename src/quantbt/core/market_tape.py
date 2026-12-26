@@ -337,7 +337,7 @@ def _frames_from_inputs(
     return frames, symbol_list
 
 
-def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
+def standardize_compatibility_frame(data, datetime_index=None, *, require_unique_clock=False) -> pd.DataFrame:
     """Normalize labeled bar rows, including compatibility close-only inputs."""
     if not isinstance(data, pd.DataFrame):
         raise ValueError("data must be a pandas DataFrame")
@@ -366,13 +366,15 @@ def standardize_compatibility_frame(data, datetime_index=None) -> pd.DataFrame:
             require_same_market_clock(index_clock, explicit)
         frame.index = explicit
     elif clock_column is not None:
-        column_clock = market_utc_index(frame[clock_column], allow_missing=index_clock is None)
+        column_clock = market_utc_index(frame[clock_column], allow_missing=index_clock is None and not require_unique_clock)
         if index_clock is not None:
             require_same_market_clock(index_clock, column_clock)
         frame[clock_column] = column_clock
         frame = frame.dropna(subset=[clock_column]).set_index(clock_column).rename_axis("timestamp")
     else:
         frame.index = market_utc_index(frame.index)
+    if require_unique_clock and not frame.index.is_unique:
+        raise ValueError("execution frame requires unique timestamps")
     frame = frame[~frame.index.duplicated(keep="first")].sort_index()
     if "close" not in frame.columns:
         raise ValueError("data must contain close/Close")

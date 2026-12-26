@@ -1316,6 +1316,8 @@ class NativeVectorizedBackend:
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
+        if isinstance(spec, LinearPackageArbSpec):
+            spec._validate_closes(closes)
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         plan = build_arbitrage_order_plan(
