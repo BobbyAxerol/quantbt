@@ -428,3 +428,23 @@ def test_missing_actual_roles_keep_roster_without_allocating_fake_figures(tmp_pa
     assert plan.within_figure_limit and not plan.all_inputs_available
     assert plan.rows[1].status == "INPUT_MISSING" and plan.rows[1].pages == ()
     assert "arrays missing" in plan.rows[1].reason
+
+
+@pytest.mark.parametrize("role", tuple(cold.ACTUAL_SOURCES))
+def test_relocated_archive_only_rebinds_a_sealed_sibling(role, tmp_path):
+    relative, digest = cold.ACTUAL_SOURCES[role]
+    manifest = tmp_path / "new" / relative
+    member = (tmp_path / "former" / relative).with_name("field.json")
+    pin = cold.InputPin(str(manifest), 1, digest)
+    assert cold._retained_member(pin, str(member)) == manifest.parent / member.name
+    wrong_digest = cold.InputPin(str(manifest), 1, "0" * 64)
+    wrong_packet = cold.InputPin(str(tmp_path / manifest.name), 1, digest)
+    for changed, ref in (
+        (wrong_digest, str(member)),
+        (wrong_packet, str(member)),
+        (pin, str(member.parent.parent / member.name)),
+        (pin, str(member.parent / ".." / member.parent.name / member.name)),
+        (pin, str(member.parent / "nested" / member.name)),
+    ):
+        with pytest.raises(ValueError):
+            cold._retained_member(changed, ref)

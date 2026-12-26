@@ -172,6 +172,7 @@ impl FinancialAccountV1 {
                         .get(&(account, instrument))
                         .copied()
                         .unwrap_or_default(),
+                    restated.cost_basis((account, instrument))?,
                 ));
             }
             let fact_key = match fact.kind {
@@ -246,6 +247,7 @@ impl FinancialAccountV1 {
                 .get(&key)
                 .copied()
                 .unwrap_or_default();
+            journal.bases.insert(key, restated.cost_basis(key)?);
             if before != after {
                 journal.positions.insert(key, after);
                 if journal.retention == FinancialRetentionV1::Audit {

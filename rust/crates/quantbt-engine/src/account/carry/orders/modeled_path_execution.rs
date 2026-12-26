@@ -909,7 +909,7 @@ impl CarrySessionV1 {
             let Some(order) = state.orders.get(handle).cloned() else {
                 continue;
             };
-            if self.would_self_trade(&order)? {
+            if self.would_self_trade_at(&order, Some((touch.price_ticks, remaining)))? {
                 self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
                 continue;
             }

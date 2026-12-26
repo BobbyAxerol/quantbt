@@ -98684,3 +98684,73 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### C5 · Kiểm lại môi trường của Claude trên W
 
 [Đối chiếu theo ID](../docs/upgrades/p0/cross-review.md#c5--rà-lại-61-lỗi-môi-trường-trên-elf-trước-sửa). Codex đạt 14 U09 source và 47 FX/WFO trên từng bản cài với ELF trước sửa. Tổng 61 ID phân biệt theo đúng vai trò, không tính cmaes R021 là lock. Giữ 121 tệp capture FX giống từng byte mỗi vai trò, XML và bằng chứng child. Kiểm lại .maturin/p0/env61-old.sha256 098c7d45dc577fc4a54ab07f03e5c3957d5146704921f0e82c8a717a0392a020. Budget 96 MiB, giữ 4.701.550 byte, không scratch, đĩa chung giảm 7.622.656 byte khả dụng. Cần đối chiếu lại trên ELF tích hợp, kiểm riêng U02 và giữ giới hạn source pin.
+
+#### P0 · W 8a3a218, U02 và C5 trước đổi ELF
+
+AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42cdf0d20585fa7eda9364c1471dde430e2ac607e2b6. Codex kiểm 8a3a218 tree 35a7269b46d8571acb3a4eb7e7d73e05c4ba0227 giữ nguyên src và rust của W. W-S trùng byte với fixture r4, đối chiếu lại XML 11 ID mỗi vai trò. W-A khớp lại đủ 16 hàng hai vai trò và hai oracle, receipt 370ce6be376d2aec5411b959818b5ab8a3bd9a59da70de7a895930f862b28342. Không cộng các lần đọc lại.
+
+[U02 và đối chiếu ledger](../docs/upgrades/p0/cross-review.md#u02-và-rollback-theo-tài-khoản). Đã kiểm 62/62 ID môi trường trên baseline theo đúng vai trò, gồm 14 source và 48 installed mỗi bản. Kiểm 24 packet gốc về clock, số lot, lãi, phí, cash, reserve, NAV và margin. Giữ sai lệch đã tái hiện. Cần chạy cả chiều đọc cũ, mới và rollback. Giữ .maturin/p0/ledger-old.sha256 068ec5720d2e9882c4c00b7a5f3cce82be68799c46bbfa98c136f76092d31398 đã đọc lại. Budget 16 + 24 MiB, không scratch, đĩa chung giảm 61.050.880 byte khả dụng.
+
+#### P0 shared, BAR và WFO · W-M2
+
+[Biên nhận theo nhóm](../docs/upgrades/p0/cross-review.md#w-m2-và-kiểm-chéo-sau-ghép-8a3a218). Codex kiểm hai XML 65 ID của W, 37 W-M2 đạt mỗi vai trò, đối chiếu 8 đỏ trong 32 AG-BAR, 3 ca CLI và sampler đạt, score còn lệch request. Giữ .maturin/p0/review-wm.sha256 ebfc46fd10eeaaa26d64074cd7dbc2e12856905e85c9194b2a2f7010af2cd378 đã xác minh. Budget 48/32/24/96 MiB. Giữ fixture score sao từ hồ sơ gốc để kiểm lại, log, XML và hash. Đĩa chung giảm 4.624.384 byte khả dụng. AG giữ writer W. Codex kiểm score và nghiệm thu lại sau khi đổi ELF.
+
+#### P0 score 117–118 và AG-BAR-DUST
+
+[Chi tiết kiểm chéo](../docs/upgrades/p0/cross-review.md#score-117118-và-ag-bar-dust-trước-join5). Codex giữ nguyên hash gốc, 7/7 weekly score mỗi bản, tái hiện 2/8 đỏ dust trên từng bản. Chờ join5 để xét STP và chạy lại. Budget lineage 96 MiB, score2–4 mỗi lượt 32 MiB, dust 16 MiB. Giữ bản lịch sử, packet, log và XML phục vụ rollback, không xóa. Đĩa chung đổi 5492736 byte khả dụng từ score4. Đã đọc lại .maturin/p0/score-review.sha256 103ed1fb91cb9e677a074c5dce84be965f2b9e103475c324b2a0cdfa307a5641.
+
+#### P0 kiểm kê 98 ID và BAR1M trước join5
+
+[Đối chiếu từng ID](../docs/upgrades/p0/cross-review.md#bar1m-quote-exact-và-kiểm-kê-98-id-trước-join5). Codex đã tái hiện 202/984 đỏ mỗi bản, kiểm 54/54 one-touch và đối chiếu 26 lô C5. Claude giữ oracle, AG kiểm độc lập, Codex yêu cầu join5 xanh cùng ID. Budget 96 + 16 + 16 MiB, giữ log, XML, fixture và biên nhận lỗi. Không xóa scratch. Đĩa chung tăng 288.583.680 byte khả dụng. Đã kiểm .maturin/p0/bar4.sha256 4b5aefa7b4c9096686b40046202aa0287ffb319da53315292bfc731608d56b64.
+
+#### P0 C5 · Identity và rollback của AccountSession
+
+[Oracle và giới hạn](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5). Codex kiểm join5 native 50676411, Rust engine 1.179 đạt, 12 ignored. Giữ bốn lỗi đọc chéo, xác nhận 72 lần từ chối đúng hợp đồng. Restore cùng phiên 24 mới, 24 cũ, 12 lưu trước. Ghi lại nợ tương thích, chưa có migration qua ELF. Kiểm 3/3 mỗi core gồm hai ca đổi nhãn mới. Budget build 4 GiB, binding/refuse/ledger/owner lần lượt 32/16/24/16 MiB. Giữ target đang dùng, wheel, ELF, log và checkpoint. Đĩa chung thay đổi 5181440 byte từ ledger5. Đã kiểm .maturin/p0/owner5.sha256 59becb7d4b9ae4553a678b7570d2602527a33a74276a1d2f3ba4ced3c986292e. Còn hồi quy ghép và AG kiểm W.
+
+#### P0 atomic spot · Thứ tự cấp vốn và rollback sổ nhiều mức
+
+[Quy tắc và sáu thứ tự](../docs/upgrades/p0/arbitrage.md#spot-packages-on-the-native-order-route). Codex kiểm trên hai core join5. Mỗi bản đạt 504/504 split depth v2 của Claude (v1 đã thấy kết quả, v2 điều chỉnh giả định), 26/26 bảng sáu thứ tự mở rộng và 24/24 hồi quy cố định trong repo với cảnh báo thành lỗi. Giữ lượt trước có cảnh báo. Các lượt chồng phạm vi, không cộng tổng. Phân biệt thực thi tất cả hoặc không chân nào với cấp tiền tuần tự, chỉ spot cùng quote. Budget 64/32/16/16 MiB, giữ fixture, hash, XML và log. Đĩa chung đổi -29900800 byte, không xóa. Đã kiểm .maturin/p0/atomic7.sha256 3875a01a103033f57af71d0b511ffbe7e69b665a75a540fd1b738ca304180d64. AG kiểm độc lập. Chưa suy rộng sang multi-currency hay thanh khoản thực.
+
+#### P0 join5 · BAR1M, hồi quy C5 và đối chứng nguồn
+
+[Biên nhận từng nhóm và 98 ID](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Mỗi core 1.945/1.945 trên chín nhóm và v4c 984/984. Giữ nguyên bốn
+lỗi đọc chéo accept5 và lỗi follow5, kiểm âm và rollback tách riêng.
+Codex xác minh chín ca thiếu tệp trên cả hai bản, 22 lệch source và
+một đường dẫn còn mở. Claude kiểm B–D. AG giữ W và R036. Budget
+accept5 và extra5 mỗi lượt 256 MiB, missing9 512 MiB. Xóa duy nhất
+bản sao missing9/case sau khi khớp 15.710 tên. Đĩa chung tăng
+312.287.232 byte lúc dọn. Kiểm lại 2.792 tệp gốc, log, XML và hash
+.maturin/p0/combined5.sha256 efe74750bf03d1369e89fd7f2bd2d65480c235d4705ddf8ae8dadd4a8fe6510d.
+
+#### P0 native · Chốt đúng source join5 trên p0-preci
+
+Codex nhập cùng một đơn vị nghiệm thu gồm 23 tệp Rust đã sửa và hai tệp
+exact_basis mới. So toàn bộ 622 tệp với manifest trước build
+b22fd559dc9278d051bbd34e5c8c755d9223adabe02b5f6cf88857ec97661081.
+Bản gốc Rust trùng W 8a3a218. Giữ [C5 và rollback](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5),
+[STP và số ca đã kiểm](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Kiểm lại hash ELF, wheel, log, XML và cargo fmt cho quantbt-engine.
+Không suy ra kết quả ghép W từ việc khớp riêng Rust. AG giữ quyền ghi
+W. Budget 32 MiB, giữ hồ sơ .maturin/p0/freeze5, không xóa.
+Đĩa chung đổi -598016 byte khả dụng.
+
+#### P0 C5 · Hồ sơ theo lineage và visual sau di chuyển
+
+[Đối chiếu 23 ID](../docs/upgrades/p0/cross-review.md#phân-loại-23-id-còn-lại-của-c5).
+Codex giữ nguyên guard, đối chiếu 22 ca nguồn gốc theo phiên bản và sửa
+đọc visual ở worktree mới. Hai bản cài đạt 62/62 visual. Tách 22 bằng
+chứng lịch sử khỏi chứng nhận W. Không sửa baseline, hash hoặc gọi lại
+tài khoản lịch sử. Budget seal23 512 MiB và visual5 64 MiB. Giữ bản sao
+tách biệt để kiểm ghép, không xóa. Đĩa dùng chung giảm 605.290.496
+byte khả dụng từ đầu seal23. Đã đọc lại .maturin/p0/seal23.sha256
+094b88308d304dcf21bab120e1ba47aed3e6582813c2653fca93642e4e2da12b.
+
+#### P0 · Cây ghép thử 3ac368b
+
+[Kiểm blob, journal và hai vai trò](../docs/upgrades/p0/cross-review.md#ghép-thử-w-8a3a218-và-p0-019fdfc).
+Codex kiểm đủ 861/861 mỗi core trên join5. Giữ các lần thiếu đầu vào.
+Budget 128 + 32 + 128 MiB. Giữ index tạm, bản sao test và XML để so
+khi AG ghép W, không xóa. Đĩa chung thay đổi -970911744 byte khả dụng.
+Đã kiểm .maturin/p0/mergedFull/receipt.sha256 433c2471c60968a4d7d8e7b93e5d18e6648f81b3ab7167ff15433bd56db5af4c.
+Còn ghép W, đối chiếu guards, các tier và R036.

@@ -58,3 +58,24 @@ Oracle cho đường giá mô phỏng yêu cầu bán 10 ở 100 trước khi x�
 Trên nến phẳng 91, bước hạch toán quote 2 và làm tròn exact, chỉ số lot chẵn mới cho phép ghi sổ. Lệnh mua 3 ở giới hạn 92 khớp được 2 tại 91. Lot còn lại có thể dùng ở một giá khác. Nó không thể là đối ứng của stop bán 10 ở 91 tại lượt này. Nếu phút có 12 lot thanh khoản, kỳ vọng mua 2 rồi bán 10. Nếu chỉ có 3 lot, kỳ vọng mua 2 và không hủy stop vì tự khớp. Đây là oracle cần kiểm lại trên ứng viên sửa.
 
 Ở cùng giá, chỉ xét đối ứng cũ vẫn hoạt động tại lượt xử lý. Khi lệnh cũ đã khớp hết với thị trường, không dùng nó để hủy lệnh mới. Một checkpoint khôi phục đúng cả chuỗi sai vẫn có thể đạt phép kiểm tính lặp lại. Kiểm cả thứ tự fill, khối lượng, receipt, cash và inventory độc lập với restore.
+
+### C-B · Quy tắc đã kiểm trên native 50676411
+
+Khi xét chống tự khớp, dùng giá đang chạm, lượng còn giao dịch được và
+thứ tự lệnh. Hai giới hạn giao nhau chưa đủ để hủy lệnh mới. Trong ví dụ
+stop bán giới hạn 91 và bid 92 ở trên, tại Open 100 lệnh bán có thể khớp
+với thị trường trước khi bid được chạm. Tại cùng giá, phải xét lại phần
+còn hoạt động sau khi lệnh cũ đã dùng thanh khoản.
+
+Trong profile này, mỗi revision chỉ thử một lần trong phút, tại giá đầu
+tiên đủ điều kiện khi còn volume. Với bước quote 2, làm tròn exact, mỗi
+lot tại giá 89 có giá trị 89 đơn vị. Mua 3 lot ở 89 chỉ trả được 2 lot.
+Dù giá đi tiếp về 88 và còn volume, revision đó không thử lại trong
+cùng phút. Nếu giá đủ điều kiện đầu tiên là 88, cả 3 lot đều trả được.
+Lệnh GTC còn hiệu lực có thể thử lại ở phút sau. Amend được chấp nhận
+tạo revision mới chỉ được xét từ lúc sửa có hiệu lực.
+
+Đây là giả định mô phỏng. Không dùng hai đường OHLC và OLHC làm cận lãi
+lỗ hay suy ra queue của sàn. Khi thay runtime để so quy tắc khớp, phát
+lại từ trước quyết định cần kiểm. Một checkpoint có thể giữ quyết định
+cũ ngay cả khi thư viện mới đọc được packet.

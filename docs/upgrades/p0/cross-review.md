@@ -166,3 +166,120 @@ Hai vai trò có cùng 4.255 ID phân biệt theo module và tên test gồm c�
 Codex lấy chính 61 ID từ tiers-env-old-elf.log của Claude. Hai bản core c39ecf5c dùng ELF 1c6702be và tắt JIT. Mỗi bản đạt 43/43 FX với fixture capture tổng hợp của tests/liquidity_q121165/conftest.py và 4/4 sampler continuation với cmaes 0.12.0 từ R021. So 121 tệp capture theo tên và nội dung, không có sai khác. Không suy ra môi trường trùng uv.lock.
 
 14/14 ca ownership U09 đạt trên source W c8d8c4b, chạy tuần tự và ghim package, extension, SHA256 trước import, gồm kiểm tiến trình con có SIGINT. Test cưỡng chế origin src/quantbt nên không cộng 14 vào số ca installed. Các log lỗi ban đầu vẫn được giữ. Lặp lại với native sau sửa trước khi kết luận hồi quy C5. U02 dùng hồ sơ pilot riêng.
+
+### U02 và rollback theo tài khoản
+
+Ca U02 kiểm payment thực và correction trên fixed lots đã đạt một lần mỗi vai trò trên core c39ecf5c, ELF 1c6702be. Bản test trong cây gốc và W có cùng SHA256 91c1c216cfac15224d4f824e8aeb10d522f679ededd0dc9e55a340cef3c185b2. Đọc tại chỗ hồ sơ pilot lưu sẵn, gồm review v3 d3e23e4f và ba ZIP tháng 01/2022 của spot, perpetual và funding. Test tự đối chiếu archive, checksum, CSV và thông tin review. Đây là ID còn lại sau 61 ID môi trường, không thay thế nghiệm thu nguồn HMD hoặc chạy lại toàn bộ pilot.
+
+C5 có ba thứ tự giá đầu 92, 93, 94. Với 1 lot đầu và 5 lot tiếp theo ở 93, hai lần bán tại 97 mỗi lần đóng 3 lot. Lần bán thứ hai còn mở short 2. Phần lãi chính xác mỗi lần là 12,5 hoặc 12 hoặc 11,5. Làm tròn ties-to-even cho 12 ở cả ba trường hợp. Khi cả hai lần đóng đều do ứng viên mới xử lý, kỳ vọng cash 1.016 sau bốn phí 2, NAV 1.010 tại mark 100, IM 40 và MM 10. Với checkpoint đã ghi lãi lần đầu, giữ nguyên khoản đó và chỉ dùng luật runtime đích cho phần sau.
+
+Trên ELF cũ, kiểm lại 24 packet qua hai vai trò, bốn mốc 2, 12, 22, 32. Cash lần lượt theo giá đầu là 1.018, 1.016, 1.014, NAV là 1.012, 1.010, 1.008. Các tổng này khớp posting cũ và xác nhận độ lệch ở hai biên. Không coi đọc lại đúng sai số cũ là đạt oracle mới.
+
+### W-M2 và kiểm chéo sau ghép 8a3a218
+
+Đã kiểm cùng 65 ID trên hai XML của AG gồm 32 biên giá đóng, 14 biên thu hồi vốn, 11 shared và 8 atomic. Đây là kiểm ghép, không cộng vào số ca trước. Codex chạy lại 13 ca W-M2 và 24 ca đổi debit thành credit hoặc chiều ngược lại và hiệu chỉnh về debit 40, tại receipt 14/16/20 và quyết định chuyển 15/17. Cả 37 đạt trên mỗi bản cài. Principal chuyển 30, hai claim còn 80 và 30. Tổng phí 6, chỉ còn một bill revision 1, residual bằng 0. Return dùng vốn kinh tế đã điều chỉnh và không hợp lệ khi vượt biên vốn. Không suy từ P11 rằng một alpha âm vốn được cô lập khỏi phần còn lại của tài khoản.
+
+Trên ELF 1c6702be, Codex tái hiện 8/32 ca AG-BAR đỏ đúng hai hướng, hai nhánh và hai feedback tại giá ngoài tốt hơn. Đã ghim SHA256 f1245fb78f06 của expected v2 trong bản kiểm local. Giữ 24 ca đối chứng và chưa nghiệm thu sửa.
+
+Trong 28 ca bổ sung Claude báo, đã khôi phục parity dossier CLI khi tiến trình con dùng cùng core, cùng hai ca sampler có cmaes R021, 3/3 mỗi vai trò. Ca weekly score đọc được review và packet gốc tại bản sao độc lập với tools W, nhưng dừng trước khi nạp kết quả vì request 117 lưu 8709cef4, dựng lại 8d0d43fd. Không thay đổi hash để vượt guard. Các mục này độc lập với nhóm 62 đã đối chiếu trước.
+
+### Score 117–118 và AG-BAR-DUST trước join5
+
+Codex dựng lại từng request với cả tools và source 9811096. Cả hai đúng SHA256 8709cef4… của intent. Trên hai core cài đặt, byte duy nhất thêm vào là trường business_response_plan null cùng dấu phẩy (30 byte). Giữ nguyên intent, packet và hash lưu trữ. Chỉ test continuation của weekly score chiếu về định dạng cũ. So toàn bộ trường native và order cũ cùng observation giữa hai bản family lưu và generic chạy thật. Kiểm riêng phần mở rộng, từ chối kế hoạch phản hồi kể cả rỗng, thiếu trường hoặc thêm trường lạ, giữ clock trong digest. Không chứng nhận context tạm, work counters hay audit mới từ score cũ. Lưu lỗi trung gian mismatch surface và hai XML cuối 7/7 mỗi vai trò trên ELF 1c6702be. Cần kiểm lại trên join5.
+
+AG-BAR-DUST r2 trên cùng ELF có đúng 6 xanh và 2 đỏ mỗi vai trò, khớp ID và trạng thái XML độc lập. Hai ca đỏ là bán gặp mua của chính chủ với bước quote 2, cả hai feedback. Chiều ngược có guard định giá lại của SELL, không dùng làm bằng chứng đối xứng.
+
+### BAR1M quote exact và kiểm kê 98 ID trước join5
+
+Codex chạy lại v4c của Claude trên ELF 1c6702be, cả hai bản cài có 782 xanh và đúng 202 đỏ theo từng ID rules_differ trong 984 lượt. V4c đã điều chỉnh sau khi quan sát kết quả. Không tính là oracle mù. Bộ riêng one-touch có đáp án viết tay khóa trước, 54/54 mỗi bản gồm 18 đối chiếu mô hình và 36 lượt thực thi. Một revision chỉ thử ở điểm chạm hợp lệ đầu tiên có thanh khoản trong phút. Lot lẻ không thanh toán được ở điểm đó phải chờ phút kế hoặc revision mới. Không suy ra quy tắc của sàn. Giữ lỗi thu thập touch4 thiếu module oracle, đã chạy lại đủ phụ thuộc ở touch5.
+
+Codex đọc lại SHA và log C5 của Claude. Lô 011 dùng hai phần a/b sau khi tách xung đột import, giữ hai lượt lỗi thu thập riêng. Kết quả 18.575 đạt, 81 thất bại, 17 lỗi, 25 bỏ qua. Khớp đủ 98 ID và lô trong bảng 06cce07e. Trong đó 66 ID nằm trong đối chứng env61, U02, CLI3 và continuation trên nền cũ, gồm cả ca cần source. Chín ca Claude báo xanh khi bổ sung tệp cần kiểm lại độc lập. Còn 22 lệch nguồn niêm và một ca đường dẫn. Hai manifest account và calendar đúng hash nhưng 17 và 3 tham chiếu tuyệt đối có thư mục cha khác vị trí hiện tại. Giữ guard đọc tệp cùng thư mục. Chưa cộng bất kỳ lượt chạy bổ sung nào vào kết quả gốc.
+
+### join5 · So theo ID trên hai bản cài
+
+Native wheel bbf684f1c5e7f88006f5034cdeac88ab56f0a01582d7f8d934d52ba4974f6a80,
+ELF 506764110b48aef10c0b3a4b9b3cd0c31104a1a040c0acb9416cddab5271cbf2.
+Codex kiểm nguồn import, ID, trạng thái và vai trò core. Mỗi cột là số
+ca trên một bản cài. Các bộ bổ sung có giao nhau, không cộng thành số
+lỗi độc lập.
+
+| Nhóm | Đỏ trên ELF cũ | Đạt trên join5 |
+|---|---:|---:|
+| bands2 | 0 | 32 |
+| c5-extra | 0 | 68 |
+| c5-f9 | 6 | 20 |
+| c5-pair | 61 | 189 |
+| cbv3 | 424 | 1.240 |
+| cbv3b | 90 | 320 |
+| dust | 2 | 4 |
+| priority | 28 | 48 |
+| seed052 | 12 | 24 |
+| Tổng chín nhóm | 623 | 1.945 |
+
+Ngoài bảng, v4c đạt 984/984 gồm 202 từng đỏ. One-touch 54, AG-BAR
+32, AG dust 8, W-M2 37, CLI và sampler 3, score 7 đều đạt trên mỗi
+bản. V4c là hậu kiểm. [Giả định BAR1M](bar1m.md#c-b--quy-tắc-đã-kiểm-trên-native-50676411).
+
+Đợt accept5 ban đầu có 11/15 lệnh thành công và bốn lỗi khi kỳ vọng
+đọc chéo ELF. Follow5 cũng dừng ở cùng guard sau khi kiểm U02 và env61.
+Không đổi trạng thái các lượt bị chặn. [Nghiệm thu riêng điều kiện
+restore](other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5) kiểm lại
+từng chiều. Với checkpoint BAR1M, log Claude 5ad81362 ghi 192 lượt
+mỗi chiều. 168 lượt khớp hành vi thư viện đích, 24 lượt giữ hành vi
+nguồn từ C4. Phép so này kiểm chuỗi fill, không chứng nhận toàn ledger.
+
+Trong 98 ID C5, 66 có đối chứng bổ sung gồm 14 ca bắt buộc source.
+Thêm chín ca trên cả hai core khi cung cấp bản sao đúng 2.792 tệp
+SHA256 b279724e của danh mục. Kiểm tại W 8a3a218 với source và tools
+từ Git archive, giữ nguyên bản niêm. Còn 22 source khác bản niêm và
+một ca gắn đường dẫn. Đây là phân loại của C5. Chờ so toàn bộ B–D
+trên join5 và kiểm lại hợp đồng tích hợp ở W.
+
+### Phân loại 23 ID còn lại của C5
+
+Hai bản cài dùng ELF 50676411. Giữ nguyên các lỗi của lượt gốc và
+đối chiếu đúng tên từng node. 22 ca kiểm ràng buộc nguồn chỉ có ý
+nghĩa với đúng phiên bản ghi trong hồ sơ. Khi chạy trên nguồn W mới,
+phải giữ kết quả từ chối nếu nguồn thay đổi.
+
+| Nhóm | Ca mỗi vai trò | Đầu vào đã xác minh |
+|---|---:|---|
+| Controller | 20 | 9e53080 khớp 812 tệp native và Python, 11 tệp hỗ trợ, wheel lưu 65163304 và manifest điều khiển |
+| Archive | 1 | 5ef9dc4 khớp ba tệp codec, năm identity và hồ sơ 128 node |
+| P-EXEC | 1 | d6ed2fb khớp 899 pin từ entry, kèm helpers 9fdc13c |
+| Visual | 1 | Chạy lại trực tiếp với ba manifest và 21 thành viên giữ nguyên byte |
+
+Để tái kiểm 22 ca, dùng bản sao tách biệt từ cây ghép, giữ nguyên tệp
+test hiện hành và chép đúng từng tệp từ commit nguồn vào vị trí tương
+ứng trong bản sao. Kiểm SHA trước và sau. Không thay pin. Không dùng
+kết quả kiểm nguồn để chứng nhận replay tài chính. Lần đầu dùng 812
+tệp mà thiếu bộ hỗ trợ chỉ đạt 19/20. Lần dùng 899 pin P-EXEC với
+codec mới bị chặn ở packets.py. Hai lỗi vẫn có log.
+
+Với visual, cả hai vai trò ban đầu có 58 đạt, một lỗi thư mục cha.
+[Reader lưu trữ](../../../tools/q121_runtime/apf166_visual_inputs.py)
+chỉ đổi tiền tố workspace khi digest manifest thuộc ba bản ghi sẵn và
+đường dẫn vẫn thuộc đúng thư mục packet. Chỉ mở tệp cùng thư mục
+hiện tại rồi kiểm SHA của thành viên. Không truy cập vị trí cũ.
+[Bộ visual](../../../tests/q12116/test_joint_visual_inputs.py) đạt 62/62
+mỗi vai trò gồm ba ca mới với đối chứng sai digest, sai packet và
+đường dẫn thoát thư mục. Không suy ra mọi manifest tùy ý đều di chuyển được.
+
+### Ghép thử W 8a3a218 và P0 019fdfc
+
+Cây 3ac368b02c8a922988f218d4daa18a120153e3b9 được tạo bằng index
+riêng từ nền c332b52. Không di chuyển nhánh W. Đối chiếu toàn bộ
+blob và mode với hai nhánh. Chỉ implement.md cùng thay đổi, kiểm
+từng dòng của hai bản theo thứ tự sau ghép. Rust eac37a18 khớp đủ
+622 tệp dùng dựng join5. Source Python 5eeb9694 và đầu vào đóng gói
+khớp a4be5a8. Dùng lại hai core cùng SHA wheel c39ecf5c từ bản
+trực tiếp và sdist 523ee1d2 cùng ELF 50676411.
+
+Codex so SHA của 37 tệp test với cây ghép, đối chiếu 861 ID riêng
+biệt giữa hai JUnit. Mỗi bản 861 đạt, 29 cảnh báo, không skip.
+Bao gồm test_p0_*, R017, R022 partial, R025, R027, margin observation
+và bảy tệp bổ sung. Lượt đầu thiếu reference khi thu thập, lượt kế
+thiếu profile Binance ở hai ca maintenance, 859 đạt. Lượt cuối lấy
+cả reference và policy từ cùng cây Git. Giữ log của cả ba lượt.
+Không dùng kết quả này làm chứng nhận toàn bộ R025–R036 hoặc làm kết
+quả chạy trên W sau ghép. Sửa visual 4ca6ce9 có hồ sơ riêng.

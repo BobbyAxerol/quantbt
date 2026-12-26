@@ -4,6 +4,7 @@ mod audit_snapshot;
 mod claim_revision;
 mod corrections;
 mod effects;
+mod exact_basis;
 mod fees;
 mod history;
 mod modeled_restatement;
@@ -24,6 +25,7 @@ pub(crate) use operations::spot_reduction_capacity;
 
 pub use audit_snapshot::*;
 pub use effects::*;
+pub(crate) use exact_basis::{CostBasisV1, Fraction, cash_count};
 pub(crate) use history::FundingPositionHistoryV1;
 pub(crate) use product_operations::product_position_delta;
 pub use replay::*;

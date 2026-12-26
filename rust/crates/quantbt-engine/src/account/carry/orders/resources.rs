@@ -206,12 +206,12 @@ impl CarrySessionV1 {
                     .map(|row| row.after)
                     .or_else(|| self.account.state().positions.get(&key).copied())
                     .unwrap_or_default();
-                Some((instrument, position))
+                Some((instrument, key, position))
             }
             OrderInstrumentKindV1::Spot { .. } => None,
         };
         let futures_close = match projected_position {
-            Some((instrument, position))
+            Some((instrument, key, position))
                 if self.mode == FinancialAdmissionV1::ModelProposal
                     && position.lots.signum() == -i64::from(order.place.side)
                     && matches!(
@@ -225,10 +225,13 @@ impl CarrySessionV1 {
                     ticks
                 };
                 let definition = &self.account.plan.instruments[instrument.0 as usize];
-                Some(linear::FuturesCloseCashBound {
+                let price = binding.price_quantum.amount(cash_ticks)?;
+                let basis = preview.projected_basis(&self.account, key)?;
+                basis.map(|basis| linear::FuturesCloseCashBound {
                     definition,
-                    position,
-                    price: binding.price_quantum.amount(cash_ticks)?,
+                    inventory: position.lots,
+                    basis,
+                    price,
                     currency: &self.account.plan.currencies[definition.settlement.0 as usize],
                 })
             }
@@ -236,7 +239,9 @@ impl CarrySessionV1 {
         };
         let cap = if order.place.reduce_only {
             match projected_position {
-                Some((_, position)) if position.lots.signum() == -i64::from(order.place.side) => {
+                Some((_, _, position))
+                    if position.lots.signum() == -i64::from(order.place.side) =>
+                {
                     position
                         .lots
                         .checked_abs()
