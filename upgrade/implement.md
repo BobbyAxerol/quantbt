@@ -98899,3 +98899,11 @@ log và capture, không xóa. Đĩa chung giảm 235683840 byte kể từ ACK25.
 đóng gói. Tiếp tục duyệt logic theo tệp trước khi trình thay đổi pin.
 Budget 32 MiB, không xóa, đĩa chung giảm 946176 byte. Đã kiểm lại
 .maturin/p0/ack29/final.sha 457903ea43d6550c2c34721506484acbc70ef3d45c5ddab8562af1701d782cda.
+
+### P0 ACK30 · Minimum phí và rebate khi raw làm tròn về 0
+
+[BAR1M qua hai phút](../docs/upgrades/p0/bar1m.md#phí-của-lệnh-gtc-qua-hai-phút).
+12/12 mỗi wheel ACK22, cùng ID, gồm phần còn lại của GTC và bracket.
+Phí per fill theo taker. Minimum lấy dấu của rate. Không đổi runtime.
+Budget 16 MiB, giữ toàn bộ, đĩa chung giảm 897024 byte. Đã kiểm
+.maturin/p0/ack30/retained.sha ca95fefb7dbb75bf8208b2772d41cc569a72036b245e08cb90868fcbb6ef0b3a.
