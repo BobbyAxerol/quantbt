@@ -10,3 +10,18 @@ BAR1M là lựa chọn tường minh cho chiến lược ra quyết định ở 
 ## Trạng thái
 
 Owner OMA. [Ca hồi quy](../../../tests/q12116/test_p0_bar1m_effective_clock.py) kiểm hai cơ chế feedback, mốc +1 và +21 ns quanh receipt +20 ns, phút thứ hai, nhận tín hiệu sớm và biên đúng bằng. Đã kiểm riêng trên source. Còn kiểm native trên cả hai bản cài, bao gồm [restore nhiều phút](../../../tests/q12116/test_oma_bar1m_multi_close.py) và [đường giá](../../../tests/q12116/test_oma_bar1m_modeled_path.py). Giữ nguyên semantics của input hợp lệ, checkpoint và mặc định. Nếu quay lui, giữ nguồn hợp lệ tại từng mốc và ngừng dùng dữ liệu vi phạm, kể cả khi bản trước chấp nhận.
+
+## Khớp từng phần qua hai phút và kích hoạt bracket
+
+[Ca kiểm hai phút](../../../tests/q12116/test_p0_bar1m_split_activation.py) giữ một lệnh mua GTC 10 lot giá 95. Với `equal_thirds_v1`, nến đầu 100/110/95/100 chỉ chạm 95 tại giây 40 trên OHLC hoặc giây 20 trên OLHC. Lệnh tới đúng điểm chạm hoặc trước 1 ns nhận 4 lot. Chậm 1 ns thì phải đợi phút sau. Mốc giây này do mô hình gán.
+
+Nến sau 95/110/90/100 có dung lượng 13 lot chung. Bracket `full_fill` chỉ kích hoạt sau khi mua đủ 10. TP kích hoạt tại 105 và có thể bán từ bước giá kế tiếp, SL kích hoạt tại 92. Trong fixture không phí, vốn 20.000, người dùng sẽ thấy các kết quả sau khi nhận đủ báo cáo.
+
+| Đến so với lần chạm 95 đầu | Path | Mua phút hai | Bán TP / SL | Tiền cuối | Lot còn giữ cho lệnh thoát |
+|---|---|---:|---:|---:|---:|
+| −1 ns hoặc 0 | OHLC | 6 | 4 / 3 | 19.747 | 3 |
+| −1 ns hoặc 0 | OLHC | 6 | 0 / 7 | 19.687 | 3 |
+| +1 ns | OHLC | 10 | 3 / 0 | 19.368 | 7 |
+| +1 ns | OLHC | 10 | 0 / 3 | 19.323 | 7 |
+
+Tiền cuối chưa bao gồm giá trị lot còn giữ. Hai policy feedback kiểm riêng số dư client theo từng report hoặc theo cả batch. Nếu lệnh tới giây 19 thì trước khi nhận kết quả phút hai, client ở cả hai path chỉ biết 4 lot và 19.620 tiền. Không đổi path khi restore dù client thấy cùng lịch sử. Checkpoint phải giữ cả các posting chưa công bố. Kiểm này chỉ áp dụng cho cash spot synthetic và bracket đã nêu, chưa bao phủ trailing hoặc latency sàn.
