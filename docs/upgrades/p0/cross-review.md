@@ -348,3 +348,19 @@ cùng ELF. Phạm vi riêng của 32 ca firm quote ở [ACK23](arbitrage.md#firm
 khôi phục 24 checkpoint mới. Quay lại core và ELF 1c6702be ban đầu đọc
 12 checkpoint cũ và tái tạo cả sai lệch trước sửa. Cùng ABI không cho
 phép thay thế runtime giữa phiên. Các tier và guard lịch sử vẫn ghi riêng.
+
+### Claude · Đối chiếu riêng guard và các lô b.000–012
+
+Hai tệp guard chạy lại sau timeout cho cùng hai lỗi setup E04 và một
+thất bại E05 trên fa435ae và 623d6d9. Codex so ID và nội dung sai khác
+liên quan hai đường dẫn Rust exact_basis. Tổng 194 ID đỏ trong 48/76
+tệp, 28 tệp xanh. Đây là đối chiếu lịch sử, chưa tái ghim guard.
+
+Trên join5, 13/27 lô đã có JUnit với 11.535 ID khác nhau, 11.466 đạt,
+52 thất bại và 17 lỗi. Đối chiếu từng ID với 98 ca cũ của Claude cho
+thấy 43 thiếu cấu hình FX, 14 thiếu chứng cứ nguồn native, 4 thiếu
+metadata cmaes, 5 thuộc nhóm lệch nguồn đã niêm và 3 thiếu tệp.
+Phân nhóm theo bảng lịch sử, không suy ra mọi nguyên nhân hiện tại giống
+trước. Không thay kết quả bằng các lần chạy riêng. Lô b.011 (2.156 ID)
+trùng thời gian đổi W qua b8c1be6 và 31b3249 nên cần chạy lại cố định.
+Đây là số liệu theo lô, không chứng nhận một commit chung.

@@ -98862,3 +98862,12 @@ thu hồi vốn gốc không tăng theo funding. Không đổi luật runtime.
 Budget chung ACK24 64 MiB, giữ toàn bộ, đĩa chung tăng 25866240 byte
 tại mốc này. Đã kiểm lại .maturin/p0/ack24/subset.sha
 a8313fa0af4a55cba796f281a8c2e4ba111cd77f4f7cbf31c084c0d4eee5f1d5.
+
+### P0 · Đối chiếu Claude đến b.012
+
+[Guard và tier](../docs/upgrades/p0/cross-review.md#claude--đối-chiếu-riêng-guard-và-các-lô-b000012).
+Giữ 194 ID guard lịch sử riêng. Kiểm 11.535 ID qua 13 lô, 69 chưa đạt
+đều thuộc 98 ID cũ. Chờ các lô sau và chạy lại b.011 trên bản cố định.
+Budget 16 MiB, giữ log, XML, script, không xóa. Đĩa chung giảm 1176096768 byte.
+Đã đọc lại .maturin/p0/tier-audit/b012.sha
+270455db6fc5753630adb51d8dead98888444050757cb0b03fcc6bfff6418e66.
