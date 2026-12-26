@@ -123,3 +123,46 @@ def test_v2_rejected_pending_or_still_working_cannot_return_lots(side, amend, fo
     plan = plan_for(side, "gtc", amend, None, at_follow=follow)
     with pytest.raises(OutcomeInvalid, match="insufficient received"):
         replace(plan, reduction_policy="received_release_v2").simulate()
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("at,size", [(23, 1), (24, 1), (24, 2), (25, 1), (25, 2)])
+def test_final_fill_beats_in_flight_cancel_and_releases_once(side, at, size):
+    # Last fill at 20 (received 23) overtakes a cancel sent at 19
+    # (effective 21, received 24). Only one of the five lots remains.
+    plan = plan_for(side, "gtc", (4, 4, 0), 19, size=size, at_follow=at)
+    plan = replace(plan, reduction_policy="received_release_v2")
+    if at <= 23 or size > 1:
+        with pytest.raises(OutcomeInvalid, match="insufficient received"):
+            plan.simulate()
+        return
+    out = plan.simulate()
+    assert [(r.report.kind, r.report.filled, r.report.received_at) for r in out.receipts
+            if r.order_id == 10 and r.report.terminal] == [("Filled", 4, 23), ("Canceled", 4, 24)]
+    assert out.received_lots(39)[0, 0, "net", "a"] == side
+
+
+@pytest.mark.parametrize("policy", ["received_release_v1", "received_release_v2"])
+@pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("at", [6, 7, 9])
+@pytest.mark.parametrize("depth", [0, 1])
+def test_fok_fails_before_pending_cancel_ack(side, policy, at, depth):
+    from tests.q12116.test_modeled_immediate_match_frontier import _quote
+
+    plan = plan_for(side, "fok", None, 3, size=5, at_follow=at)
+    financial = plan.financial_request.financial
+    book = financial.order_bundle
+    if depth:
+        book = replace(book, opportunities=(_quote(9, 3, -side, depth, 100), *book.opportunities))
+    plan = replace(plan, reduction_policy=policy,
+                   financial_request=FinancialExecutionRequestV1(financial=replace(financial, order_bundle=book)))
+    if at == 6:
+        with pytest.raises(OutcomeInvalid, match="insufficient received"):
+            plan.simulate()
+        return
+    out = plan.simulate()
+    assert [(r.report.command_id, r.report.received_at, r.report.kind) for r in out.receipts
+            if r.order_id == 10 and r.report.kind != "Accepted"] == [
+        (10, 6, "Canceled"), (20, 8, "Canceled" if depth else "Rejected"),
+    ]
+    assert out.received_lots(39) == {(0, 0, "net", "a"): 0, (0, 0, "net", "b"): side * 3}

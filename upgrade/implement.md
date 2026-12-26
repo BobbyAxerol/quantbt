@@ -98790,3 +98790,25 @@ Budget 16+4 MiB. Giữ hai lượt nhập, SHA và XML, không xóa. Đĩa chung
 292274176 và 4014080 byte. .maturin/p0/ack19/linked.sha
 bfcb13a09dbad8081f5d1c5098c1b08e317c9c41c92ef9ed7b31e38b7d96ed9a.
 Codex tiếp tục kiểm hai terminal cùng revision khi cancel đến sau fill.
+
+#### P0-03 · Cancel đến sau completion và kiểm ghép của AG
+
+[Biên nhận kép](../docs/upgrades/p0/shared.md#hủy-đến-sau-khi-lệnh-đã-kết-thúc).
+Codex tái hiện duplicate terminal sau fill và FOK tự hủy. Tách lệnh gốc
+khỏi yêu cầu hủy đúng revision, giữ nghiêm clock và lượng lũy kế.
+Giữ lần đầu giả định sai khi FOK không có depth, trường hợp đó cancel
+bị từ chối. Sau sửa 369/369 source với join5 và 53/53 kiểm bổ sung
+(23 seed đỏ Claude, 30 ca đối chứng). Không tính chốt độ phủ generator
+đã thất bại là PASS. Cần kiểm bộ sinh mới với nhiều lịch hợp lệ hơn.
+
+AG V1 commit đúng f4832cf6e981cb510b997018d632267182a40b9f, tree
+d096890effb1dd021718c2b544dfb2ed6a9b2827. Xác minh cả hai parent,
+journal, Rust cùng 019fdfc và JUnit 566/566. Đã báo AG đính chính
+SHA trong markdown. V2 của hàng đợi AG dùng core a4be5a8 và join5.
+Kiểm XML hai vai trò, BAR 32, dust 8, phút sau 4 đạt mỗi vai trò.
+So đúng ID, 8 + 2 ca lỗi cũ trên ELF trước chuyển xanh. Chưa dùng
+để chứng nhận shared mới. Giữ build-deps, 8fec6e1 và R021 cho kiểm ghép.
+
+Budget 16 MiB giữ script, JUnit và log, không xóa, đĩa chung giảm
+20598784 byte. .maturin/p0/ack20/hashes
+2406854db643a03e6c62ed9cbc1adb4a8f2403bab94b475b469fd55dce171064.

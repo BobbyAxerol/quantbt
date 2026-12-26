@@ -127,3 +127,13 @@ hoặc hết hạn. V2 là opt-in, đổi identity và cần đối soát lại 
 [Quy tắc revision và clock](../../../tests/q12116/test_p0_terminal_revision.py)
 và [IOC nhiều mức giá](../../../tests/q12116/test_p0_ioc_depth_refund.py)
 dùng oracle độc lập của Claude và kiểm biên bổ sung của Codex.
+
+### Hủy đến sau khi lệnh đã kết thúc
+
+Một yêu cầu hủy đang trên đường có thể được xác nhận sau fill cuối
+hoặc sau khi FOK tự hủy. Giữ cả hai báo cáo và chỉ hoàn quyền một lần
+sau báo cáo kết thúc đầu tiên đủ điều kiện theo policy. Ví dụ V2 giảm 5
+xuống 4, gửi hủy t19, khớp đủ 4 ở t20, xác nhận hủy t21. Client nhận
+fill ở t23 và ACK ở t24. Có thể dùng 1 lot ở t24. Tại t25 vẫn chỉ có 1 lot.
+Nếu trên cùng revision hai báo cáo khác lượng khớp lũy kế, thiếu yêu cầu
+hủy đang chờ hoặc trùng ID yêu cầu, lịch bị từ chối.

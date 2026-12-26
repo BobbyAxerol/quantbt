@@ -85,25 +85,28 @@ def portions(lots, assigned, realized, fees):
 
 
 def _release_receipt(order, terminals, cancels):
-    """An in-flight cancel can acknowledge an already expired GTD revision."""
+    """A pending cancellation may acknowledge the same completion or final fill."""
     if len(terminals) == 1:
         return terminals[0]
-    expiries = [r for r in terminals if r.kind == "Expired"]
-    if len(expiries) != 1:
+    # The matching engine may cancel an unfilled FOK at the same
+    # instant as a client cancel is sent. Only the latter names a cancel
+    # command. Both reports must independently pass the authority check.
+    completions = [r for r in terminals if (order, r.command_id) not in cancels]
+    if len(completions) != 1:
         raise OutcomeInvalid(f"duplicate terminal receipt for order {order}")
-    expiry, = expiries
-    seen = {expiry.command_id}
+    completion, = completions
+    seen = {completion.command_id}
     for ack in terminals:
-        if ack is expiry:
+        if ack is completion:
             continue
         sent = cancels.get((order, ack.command_id))
         if (
             ack.kind != "Canceled"
             or ack.command_id in seen
             or sent is None
-            or not sent <= expiry.economic_at <= ack.economic_at
-            or ack.revision_id != expiry.revision_id
-            or ack.filled != expiry.filled
+            or not sent <= completion.economic_at <= ack.economic_at
+            or ack.revision_id != completion.revision_id
+            or ack.filled != completion.filled
         ):
             raise OutcomeInvalid(f"duplicate terminal receipt for order {order}")
         seen.add(ack.command_id)
