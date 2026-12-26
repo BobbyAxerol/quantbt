@@ -49,3 +49,19 @@ với môi trường đủ Nautilus, core và native tương thích. Giữ origi
 Khi so direct và rebuilt, kiểm module thực nạp ở cả hai phiên, gồm cả source của fixture.
 Nếu có chênh lệch, mở lại đúng hàng P0, bảo toàn log, dùng ứng viên trước theo
 [quy tắc rollback](README.md). Bộ đối chứng này chỉ thêm test và tài liệu.
+
+## P0-09 · Hệ số hợp đồng của Nautilus
+
+`QuantBTEndpoint.nautilus_validation()` và `QuantBTEndpoint.orders(backend="nautilus")`
+qua `BacktestEngineV2._run_nautilus` chỉ hỗ trợ `contract_size=1`. Giá trị khác 1 ở
+mã dùng trong phiên gây `ValueError` trước mô phỏng, kể cả khi đặt qua
+`InstrumentSpec`. Muốn mô phỏng hợp đồng có hệ số khác 1, chọn route native đã
+kiểm cho đúng sản phẩm. Guard này không mở thêm khả năng thanh lý và không đổi
+hợp đồng Candle hoặc arbitrage.
+
+[Ca đối chứng](../../../tests/q12116/test_p0_nautilus_multiplier.py) mở 50 đơn vị
+giá 100, giảm về 60, phí 2. Vốn 1.000 thành −1.002 ở hệ số 1 vì hai route này
+không cưỡng chế thanh lý. Đây chỉ là đối chứng ledger. Khi tích hợp R025, giữ
+lỗi trước khớp cho hệ số sai. Observer chỉ diễn giải các phiên đã qua kiểm tra
+và phải loại các mã ngoài phiên khỏi cảnh báo hệ số. Chạy lại cả hai route với
+hệ số mặc định, 1, 0,1 và 10 trước khi kế thừa.
