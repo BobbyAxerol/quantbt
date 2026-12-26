@@ -33,7 +33,7 @@ from ..core.bankruptcy import disclose_funding_floor
 from ..core.capital_returns import (
     POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
 )
-from .linear_package_preflight import apply_package_margin_policy
+from .linear_package_preflight import _ATOMIC_ADMISSION, apply_package_margin_policy
 from ..core.results import BacktestResultV2, BacktestScalarScoreResult
 from ..core.schema import (
     AccountConfig,
@@ -54,6 +54,7 @@ from ..core.arbitrage import (
     CrossExchangeArbSpec,
     FundingArbitrageSpec,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     OptionsVolArbSpec,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
@@ -435,6 +436,7 @@ class NativeVectorizedBackend:
         _target_kind: str = "units",
         _equity_fraction: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
+        _package_prechecked: object = None,
     ) -> BacktestResultV2:
         idx = validate_datetime(datetime_index)
         symbol_list = symbols or list(target_units.keys())
@@ -498,6 +500,7 @@ class NativeVectorizedBackend:
             _target_kind=_target_kind,
             _equity_fraction=_equity_fraction,
             _retain_account_attribution=_retain_account_attribution,
+            _package_prechecked=_package_prechecked,
             tradable_mask=build_tradable_matrix(observed, idx, symbol_list, closes_m),
         )
 
@@ -664,6 +667,7 @@ class NativeVectorizedBackend:
         _equity_fraction: Optional[Union[float, Dict[str, float]]] = None,
         tradable_mask: Optional[np.ndarray] = None,
         _retain_account_attribution: bool = False,
+        _package_prechecked: object = None,
     ) -> Union[BacktestResultV2, BacktestScalarScoreResult]:
         target_kind = str(_target_kind).strip().lower()
         if target_kind not in {"units", "notional", "weight", "equity_fraction", "pct_equity_transition"}:
@@ -802,6 +806,7 @@ class NativeVectorizedBackend:
                 min_notionals=constraints.min_notional,
                 tradable=tradable_mask,
                 attribution=attribution,
+                **({"package_prechecked": True} if _package_prechecked is _ATOMIC_ADMISSION else {}),
             )
 
         if _scalar_score_trading_days is not None:
@@ -1297,7 +1302,7 @@ class NativeVectorizedBackend:
                 "do not route it through generic package execution. "
                 "Use QuantBTEndpoint.arbitrage_support_matrix() to inspect supported routes."
             )
-        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec)
+        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec, LinearPackageArbSpec)
         if not isinstance(spec, supported):
             raise TypeError("run_package_arbitrage requires a Phase G package-style arbitrage spec")
 
@@ -1335,6 +1340,7 @@ class NativeVectorizedBackend:
             leverage=leverage,
             fee_rate=fee_rates,
             symbols=symbols,
+            _package_prechecked=_ATOMIC_ADMISSION if isinstance(spec, LinearPackageArbSpec) else None,
             _retain_account_attribution=True,
         )
         leg_pnl_report = self._leg_pnl_report(
@@ -1365,6 +1371,9 @@ class NativeVectorizedBackend:
                 "contract_size": contract_sizes,
             }
         )
+        if isinstance(spec, LinearPackageArbSpec):
+            from .linear_arbitrage_validation import reconcile_linear_package
+            reconcile_linear_package(result, plan, close_dict, contract_sizes)
         return result
 
     @staticmethod

@@ -4,13 +4,19 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
+from fractions import Fraction
+
 import numpy as np
 import pandas as pd
 
-from ..core.arbitrage import ArbitragePlan, ArbitrageSpec, PackageExecutionKind, PackageRejection
+from ..core.arbitrage import ArbitragePlan, ArbitrageSpec, LinearPackageArbSpec, PackageExecutionKind, PackageRejection
 from ..core.funding_clock import funding_mask
 from ..core.orders import OrderIntent
 from ..core.schema import OrderSide
+
+
+# Only the package route may select aggregate admission in the account kernels.
+_ATOMIC_ADMISSION = object()
 
 
 def apply_package_margin_policy(
@@ -37,6 +43,9 @@ def apply_package_margin_policy(
     target_rows = []
     orders = []
     rejections = list(plan.rejections)
+    custom = isinstance(spec, LinearPackageArbSpec)
+    submissions = set(plan.metadata["ioc_submissions"]) if custom else None
+    accepted = []
     settlement = funding_mask(idx) if funding_rates is not None else None
     observed = (None if observed_closes is None else pd.DataFrame(observed_closes, index=idx))
     if observed is not None:
@@ -64,21 +73,32 @@ def apply_package_margin_policy(
             symbol for symbol in symbols
             if abs(original_desired[symbol] - current_units[symbol]) > 1e-12
         ]
+        # Missing closes defer submission. A submitted IOC never retries on
+        # a cheaper mark unless a new signal explicitly requests another trade.
+        if submissions is not None and i not in submissions:
+            changed_symbols = []
         if changed_symbols and (observed is None or observed[i]):
             if spec.execution_policy.kind is PackageExecutionKind.ATOMIC_ALL_OR_NONE:
-                allowed, details = _atomic_package_has_margin(
-                    ts=ts,
-                    symbols=symbols,
-                    current_units=current_units,
-                    desired_units=original_desired,
-                    closes=closes,
-                    contract_sizes=contract_sizes,
-                    fee_rates=fee_rates,
-                    leverages=leverages,
-                    equity=equity,
-                    slippage=slippage,
-                    maintenance_ratio=maintenance_ratio,
-                )
+                if isinstance(spec, LinearPackageArbSpec):
+                    failed = _leg_constraints(spec, ts, closes, contract_sizes, current_units, original_desired)
+                    if failed:
+                        rejections.append(PackageRejection(
+                            timestamp=ts, arb_id=spec.arb_id, reason="atomic_leg_constraint",
+                            failed_legs=tuple(failed), metadata={"details": failed},
+                        ))
+                        target_rows.append(dict(current_units))
+                        continue
+                    allowed, details = _linear_package_budget(
+                        ts, symbols, current_units, original_desired, closes, contract_sizes,
+                        fee_rates, leverages, equity, slippage, maintenance_ratio,
+                    )
+                else:
+                    allowed, details = _atomic_package_has_margin(
+                        ts=ts, symbols=symbols, current_units=current_units,
+                        desired_units=original_desired, closes=closes, contract_sizes=contract_sizes,
+                        fee_rates=fee_rates, leverages=leverages, equity=equity,
+                        slippage=slippage, maintenance_ratio=maintenance_ratio,
+                    )
                 if not allowed:
                     rejections.append(
                         PackageRejection(
@@ -93,6 +113,8 @@ def apply_package_margin_policy(
                     _append_package_orders(orders, ts, spec, symbols, current_units, original_desired)
                     equity -= float(details.get("cost", 0.0))
                     current_units = original_desired
+                    if custom:
+                        accepted.append(i)
             else:
                 for symbol in symbols:
                     if abs(original_desired[symbol] - current_units[symbol]) <= 1e-12:
@@ -129,12 +151,19 @@ def apply_package_margin_policy(
 
         target_rows.append({symbol: current_units[symbol] for symbol in symbols})
 
+    ratios = plan.entry_ratios
+    if custom:
+        ratios = ratios.copy()
+        ratios.iloc[~np.isin(np.arange(len(idx)), accepted)] = np.nan
+        ratios = ratios.ffill()
+        ratios.loc[[not any(row.values()) for row in target_rows]] = np.nan
+
     return ArbitragePlan(
         spec=spec,
         orders=tuple(orders),
         target_units=pd.DataFrame(target_rows, index=idx),
         signals=plan.signals,
-        entry_ratios=plan.entry_ratios,
+        entry_ratios=ratios,
         rejections=tuple(rejections),
         metadata={**plan.metadata, "execution_margin_policy": "package_preflight"},
     )
@@ -226,3 +255,49 @@ def _atomic_package_has_margin(
         "projected_maintenance_margin": target_mm,
         "cost": cost_sum,
     }
+
+
+def _leg_constraints(spec, ts, closes, sizes, current, desired):
+    """Apply minimums to submitted deltas, even after a prior refusal."""
+    failed = {}
+    for leg in spec.legs:
+        s = leg.symbol
+        if current[s] == desired[s]:
+            continue
+        qty = abs(Fraction(str(desired[s])) - Fraction(str(current[s])))
+        mark = Fraction(str(float(closes[s].loc[ts])))
+        if leg.tick_size and mark % Fraction(str(leg.tick_size)):
+            failed[s] = {"tick_size": leg.tick_size}
+        elif desired[s] and (
+            qty < Fraction(str(leg.min_qty)) or
+            qty * mark * Fraction(str(sizes[s])) < Fraction(str(leg.min_notional))
+        ):
+            failed[s] = {"delta_below_minimum": float(qty)}
+    return failed
+
+
+def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
+                           fees, leverage, equity, slippage, maintenance):
+    """Compare gross post-fill IM and MM without per-leg rounding or cash credits."""
+    def exact(value):
+        return Fraction(str(value))
+
+    im = mm = cost = Fraction(0)
+    reducing = True
+    for s in symbols:
+        q, prev = exact(desired[s]), exact(current[s])
+        delta = q - prev
+        mark = exact(float(closes[s].loc[ts]))
+        multiplier = exact(sizes[s])
+        price = mark * (1 + (exact(slippage) if delta > 0 else -exact(slippage))) if delta else mark
+        im += abs(q) * price * multiplier / exact(leverage[s])
+        mm += abs(q) * mark * multiplier * exact(maintenance)
+        cost += abs(delta) * multiplier * (price * exact(fees[s]) + abs(price - mark))
+        reducing &= q * prev >= 0 and abs(q) <= abs(prev)
+    after = exact(equity) - cost
+    if reducing:
+        allowed = after >= 0 or (maintenance == 0 and equity <= 0)
+    else:
+        allowed = after >= im and after > mm
+    return allowed, dict(cost=float(cost), required=float(cost + im), available=float(equity),
+                         projected_maintenance_margin=float(mm))

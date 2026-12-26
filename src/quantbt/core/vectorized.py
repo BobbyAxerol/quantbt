@@ -84,6 +84,7 @@ def _engine_units_v2(
     tradable=None,
     attribution=None,
     work=None,
+    package_prechecked=False,
 ):
     if work is not None:
         _numba_units_work_bump(work, WORK_ENTERED)
@@ -271,7 +272,10 @@ def _engine_units_v2(
             projected_mm = max(0.0, close_mm + (abs(target) - abs(current_pos[s])) * c * cs * maint_ratio)
             deficit_close = maint_ratio == 0.0 and equity <= 0.0 and reduction
             maintenance_breach = projected_mm > 0.0 and equity - fee_cost - slip_cost <= projected_mm
-            increase_unfunded = not reduction and (equity <= 0.0 or required > avail or maintenance_breach)
+            # Atomic admission covers the final book, independent of column order.
+            increase_unfunded = not package_prechecked and not reduction and (
+                equity <= 0.0 or required > avail or maintenance_breach
+            )
             costs_unfunded = fee_cost + slip_cost > equity + 1e-12
             if increase_unfunded or (costs_unfunded and not deficit_close):
                 rejected[i] += 1

@@ -1,0 +1,264 @@
+"""Public linear packages. Independent signed contract, cash and rollback oracles."""
+
+from math import nextafter
+from dataclasses import replace
+
+import pandas as pd
+import pytest
+
+from quantbt import (
+    ArbExecutionPolicy,
+    ArbitrageLeg,
+    HedgePolicy,
+    LinearPackageArbSpec,
+    QuantBTEndpoint,
+    SizingPolicy,
+)
+
+IDX = pd.date_range("2026-01-01 06:00", periods=5, freq="h", tz="UTC")
+LEGS = (
+    ArbitrageLeg("A", 1, contract_size=2, funding_enabled=True),
+    ArbitrageLeg("B", -2),
+    ArbitrageLeg("C", 3),
+    ArbitrageLeg("D", -1),
+)
+PRICES = {"A": 100, "B": 50, "C": 20, "D": 40}
+BACKENDS = ("native_event", "native_vectorized")
+
+
+def package(legs=LEGS, **kwargs):
+    return LinearPackageArbSpec(
+        "custom",
+        legs,
+        HedgePolicy("signed_contracts"),
+        kwargs.pop("sizing", SizingPolicy("target_base_qty", base_qty=1)),
+        **kwargs,
+    )
+
+
+def run(
+    spec,
+    backend,
+    signal=(0, 1, 1, 0, 0),
+    prices=None,
+    capital=1000.0,
+    rate=0.0,
+    slip=0.0,
+    leverage=1.0,
+    maintenance_ratio=0.05,
+    **kwargs,
+):
+    prices = prices or {leg.symbol: PRICES[leg.symbol] for leg in spec.legs}
+    closes = {s: pd.Series(v, index=IDX, dtype=float) for s, v in prices.items()}
+    ep = QuantBTEndpoint.arbitrage(
+        arb_type="linear_package_v1",
+        backend=backend,
+        spec=spec,
+        initial_capital=capital,
+        leverage=leverage,
+        maintenance_ratio=maintenance_ratio,
+        fee_rate=0.001,
+        use_funding=bool(rate),
+        funding_rate=rate,
+        slippage_bps=slip,
+    )
+    return ep.simulate(
+        datetime_index=IDX, closes=closes, signal=pd.Series(signal, index=IDX), **kwargs
+    )
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("side", (1, -1))
+@pytest.mark.parametrize("reverse", (True, False))
+def test_four_legs(backend, side, reverse):
+    legs = LEGS[::-1] if reverse else LEGS
+    p = dict(PRICES, A=[100, 100, 110, 110, 110], D=[40, 40, 30, 30, 30])
+    r = run(package(legs), backend, signal=[0, side, side, 0, 0], prices=p, rate=0.01)
+    # Gross 400 at entry, 410 at exit. Only A pays funding at 08Z on 220.
+    assert r.equity.tolist() == pytest.approx(
+        [1000, 999.6, 999.6 + side * 27.8, 999.19 + side * 27.8, 999.19 + side * 27.8]
+    )
+    for leg in legs:
+        q = leg.ratio * side
+        assert r.positions["Position_" + leg.symbol].tolist() == [0, q, q, 0, 0]
+    assert r.metadata["spread_report"]["gross_notional"].tolist() == [0, 400, 410, 0, 0]
+    assert r.metadata["package_pnl_report"]["pnl_residual"].abs().max() < 1e-8
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_atomic_boundaries(backend):
+    for capital in (400.39, nextafter(400.4, 0), 400.40):
+        r = run(package(), backend, capital=capital)
+        if capital < 400.40:
+            assert not r.positions.to_numpy().any()
+            assert r.equity.tolist() == [capital] * 5
+        else:
+            assert r.positions.Position_D.iloc[1] == -1
+    for leg in (replace(LEGS[-1], min_qty=2), replace(LEGS[-1], tick_size=3)):
+        r = run(package((*LEGS[:-1], leg)), backend)
+        assert not r.positions.to_numpy().any()
+        assert not r.metadata["package_rejection_report"].empty
+        assert r.equity.tolist() == [1000.0] * 5
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_delta_minimum_and_flat(backend):
+    r = run(
+        package((*LEGS[:-1], replace(LEGS[-1], min_qty=0.5))),
+        backend,
+        [0, 1, 1.25, 1.25, 0],
+    )
+    assert r.positions.Position_A.tolist() == [0, 1, 1, 1, 0]
+    assert r.equity.iloc[-1] == pytest.approx(999.2)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_joint_grid_and_gap(backend):
+    legs = tuple(replace(x, qty_step=0.25) for x in LEGS)
+    spec = package(legs, sizing=SizingPolicy("target_gross_notional", notional=499))
+    r = run(spec, backend, prices=dict(PRICES, D=[40, None, 40, 40, 40]))
+    assert r.positions.Position_A.tolist() == [0, 0, 1, 0, 0]
+    assert r.positions.Position_B.tolist() == [0, 0, -2, 0, 0]
+
+
+def test_reject_unsupported():
+    for extra in (
+        dict(venue="other"),
+        dict(quote_currency="USD"),
+        dict(contract_type="spot"),
+    ):
+        with pytest.raises(ValueError):
+            package((*LEGS[:-1], replace(LEGS[-1], **extra)))
+    with pytest.raises(ValueError):
+        package(execution_policy=ArbExecutionPolicy("sequential"))
+    assert (
+        QuantBTEndpoint.arbitrage_support_matrix()["LinearPackageArbSpec"][
+            "account_profile"
+        ]
+        == "linear_package_v1"
+    )
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_reference_multiplier_and_frozen_ratio(backend):
+    spec = package(
+        LEGS[:2],
+        sizing=SizingPolicy(
+            "target_notional_to_base_qty", notional=200, reference_symbol="A"
+        ),
+    )
+    ratio = pd.Series([-1.0, -3.0], index=IDX[[1, 2]])
+    r = run(spec, backend, [0, 1, 1, -1, 0], hedge_ratios={"B": ratio})
+    assert r.positions.Position_A.tolist() == [0, 1, 1, -1, 0]
+    assert r.positions.Position_B.tolist() == [0, -1, -1, 3, 0]
+    assert r.equity.iloc[-1] == pytest.approx(998.8)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_six_leg_trade_and_last_leg_failure(backend):
+    legs = (*LEGS, ArbitrageLeg("E", 4), ArbitrageLeg("F", -5))
+    prices = dict(PRICES, E=5, F=4)
+    for minimum in (20, 20.01):
+        spec = package((*legs[:-1], replace(legs[-1], min_notional=minimum)))
+        r = run(spec, backend, prices=prices)
+        if minimum > 20:
+            assert not r.positions.to_numpy().any()
+            assert r.equity.tolist() == [1000.0] * 5
+        else:
+            assert r.positions.iloc[1].tolist() == [1, -2, 3, -1, 4, -5]
+            assert r.equity.iloc[-1] == pytest.approx(999.12)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_exact_maintenance_is_not_enough(backend):
+    r = run(package(), backend, capital=20.4, leverage=100, maintenance_ratio=0.05)
+    assert not r.positions.to_numpy().any()
+    assert r.equity.tolist() == [20.4] * 5
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_failed_then_smaller_target_reuses_full_cash(backend):
+    r = run(package(), backend, signal=[0, 2, 1, 0, 0], capital=500)
+    assert r.positions.Position_D.tolist() == [0, 0, -1, 0, 0]
+    assert r.equity.tolist() == pytest.approx([500, 500, 499.6, 499.2, 499.2])
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_package_liquidation_does_not_revive_target(backend):
+    r = run(
+        package(),
+        backend,
+        capital=50,
+        leverage=10,
+        maintenance_ratio=0.05,
+        prices=dict(PRICES, A=[100, 100, 70, 100, 100]),
+    )
+    assert r.liquidated and r.liquidation_bar == 2
+    assert not r.positions.iloc[2:].to_numpy().any()
+    assert r.equity.iloc[-1] == 0
+
+
+def test_invalid_hedge_tape():
+    for ratios in (
+        {"unknown": -1},
+        {"B": 0},
+        {"B": float("nan")},
+        {"B": 1},
+        {"B": pd.Series([1, 2], index=IDX[[1, 1]])},
+    ):
+        with pytest.raises(ValueError):
+            run(package(LEGS[:2]), "native_event", hedge_ratios=ratios)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_atomic_reallocation_uses_released_margin(backend):
+    for legs in (LEGS[:2], LEGS[:2][::-1]):
+        r = run(
+            package(legs),
+            backend,
+            signal=[0, 1, 2, 2, 0],
+            capital=301,
+            hedge_ratios={
+                "A": pd.Series([0.625], index=IDX[2:3]),
+                "B": pd.Series([-0.5], index=IDX[2:3]),
+            },
+        )
+        assert r.positions.Position_A.tolist() == [0, 1, 1.25, 1.25, 0]
+        assert r.positions.Position_B.tolist() == [0, -2, -1, -1, 0]
+        assert r.equity.iloc[-1] == pytest.approx(300.3)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_bad_signal_never_flattens_book(backend):
+    with pytest.raises(ValueError, match="signal"):
+        run(package(), backend, signal=[0, 1, float("nan"), 1, 0])
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_base_weight_converts_contracts(backend):
+    r = run(replace(package(), hedge_policy=HedgePolicy("base_qty_equal")), backend)
+    assert r.positions.Position_A.iloc[1] == 0.5
+    assert r.equity.iloc[-1] == pytest.approx(999.4)
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_rejected_ioc_cannot_revive_at_cheaper_mark(backend):
+    r = run(
+        package(), backend, capital=350, prices=dict(PRICES, A=[100, 100, 50, 50, 50])
+    )
+    assert not r.positions.to_numpy().any()
+    assert r.equity.tolist() == [350] * 5
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_ratio_report_tracks_filled_book(backend):
+    r = run(package(), backend, hedge_ratios={"B": pd.Series([-3.0], index=IDX[2:3])})
+    assert r.metadata["arbitrage_plan"].entry_ratios.B.iloc[2] == -2
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_slippage_and_fee_override(backend):
+    r = run(package((replace(LEGS[0], fee_rate=0.002), *LEGS[1:])), backend, slip=10)
+    # Round trip on constant marks. Slippage 0.8 + fee 1.2.
+    assert r.equity.iloc[-1] == pytest.approx(998)
+    assert r.metadata["package_pnl_report"]["pnl_residual"].abs().max() < 1e-8

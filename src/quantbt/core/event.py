@@ -164,6 +164,7 @@ def _engine_event_v1(
     target_min_qty=None,
     target_min_notional=None,
     tradable=None,
+    package_prechecked=False,
 ):
     equity_curve = np.zeros(n_bars, dtype=np.float64)
     pos_out      = np.zeros((n_bars, n_syms), dtype=np.float64)
@@ -347,7 +348,9 @@ def _engine_event_v1(
             net_fill_cost = fee_cost - delta * (c - exec_price) * cs
             deficit_close = (maint_ratio == 0.0 and equity <= 0.0 and reduction
                              and order_reduce_only is not None and order_reduce_only[oid])
-            if (not reduction and (
+            # The atomic package admits the complete post-trade book, including
+            # collateral released by later legs. No intermediate book exists.
+            if (not package_prechecked and not reduction and (
                     required > equity - cur_im or not _event_survives_maintenance(
                         current_pos[sym], delta, equity - net_fill_cost, cur_mm, c * cs, maint_ratio)
                 )) or (not deficit_close and net_fill_cost > equity + 1e-12):

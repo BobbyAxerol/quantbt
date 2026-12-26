@@ -32,3 +32,43 @@ def linear_arbitrage_funding(spec, funding_rate):
         return {leg.symbol: funding_rate[leg.symbol] if leg.symbol in enabled else 0.0
                 for leg in spec.legs}
     return {leg.symbol: funding_rate if leg.symbol in enabled else 0.0 for leg in spec.legs}
+
+
+def reconcile_linear_package(result, plan, closes, sizes):
+    """Never expose a partial close-bar package as a completed atomic simulation."""
+    import numpy as np
+    import pandas as pd
+
+    target = plan.target_units
+    symbols = list(target.columns)
+    if not result.positions.index.equals(target.index):
+        raise RuntimeError("linear package account clock mismatch")
+    actual = result.positions[[f"Position_{s}" for s in symbols]].copy()
+    actual.columns = symbols
+    stop = len(target)
+    if result.liquidated:
+        stop = int(result.liquidation_bar)
+        if not 0 <= stop < len(target) or not (actual.iloc[stop:] == 0).all().all():
+            raise RuntimeError("unreconciled liquidation inventory")
+    for leg in plan.spec.legs:
+        s = leg.symbol
+        expected = target[s].to_numpy()[:stop]
+        held = actual[s].to_numpy()[:stop]
+        tol = np.spacing(np.abs(expected)) * 8
+        if leg.qty_step:
+            tol = np.minimum(tol, leg.qty_step / 4)
+        mismatch = ~np.isfinite(held) | (np.abs(expected - held) > tol)
+        if mismatch.any():
+            ts = target.index[np.flatnonzero(mismatch)[0]]
+            raise RuntimeError(f"unreconciled atomic package at {ts}, leg {s}")
+    prices = pd.DataFrame(closes, index=target.index)[symbols]
+    notionals = actual * prices * pd.Series(sizes).reindex(symbols)
+    result.metadata["spread_report"] = pd.DataFrame({
+        "gross_notional": notionals.abs().sum(axis=1, skipna=False),
+        "signed_notional": notionals.sum(axis=1, skipna=False),
+    }, index=target.index)
+    result.metadata["linear_package_v1"] = {
+        "clock": "observed_close", "atomicity": "modeled_market_ioc",
+        "ratio_policy": "freeze_on_signal_transition", "symbols": symbols,
+        "inventory_rows_checked": stop, "liquidation_bar": stop if result.liquidated else None,
+    }

@@ -2548,6 +2548,8 @@ Routing:
 
 ## Arbitrage
 
+Use [custom atomic linear packages](upgrades/p0/arbitrage.md) for signed multi-leg spreads with explicit sizing, timing and admission rules.
+
 Use this for package-style arbitrage where one scalar signal expands into
 multiple legs that should be sized together.
 
@@ -2610,6 +2612,7 @@ validation is controlled backtest validation, not live venue execution.
 
 | Spec | Native event | Native vectorized | Nautilus | Notes |
 |---|---:|---:|---:|---|
+| `LinearPackageArbSpec` | yes | yes | no | atomic MARKET IOC, one quote, observed closes |
 | `BasisArbitrageSpec` | yes | yes | package validation | linear USDM-style legs only today |
 | `StatArbPairSpec` | yes | yes | package validation | frozen or rebalance-threshold hedge-ratio pair; dynamic `hedge_ratios` supported |
 | `CalendarSpreadSpec` | yes | yes | no | package-style futures spread |

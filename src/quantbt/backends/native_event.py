@@ -83,7 +83,7 @@ from ..core.event_contracts import (
     decide_bar_fill,
 )
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
-from .linear_package_preflight import apply_package_margin_policy
+from .linear_package_preflight import _ATOMIC_ADMISSION, apply_package_margin_policy
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
@@ -108,6 +108,7 @@ from ..core.arbitrage import (
     CrossExchangeArbSpec,
     FundingArbitrageSpec,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     OptionsVolArbSpec,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
@@ -5676,6 +5677,7 @@ class NativeEventBackend:
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
         _market_target_units: Optional[Sequence[float]] = None,
+        _package_prechecked: object = None,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
         if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
@@ -5822,6 +5824,7 @@ class NativeEventBackend:
             attribution=attribution,
             order_reduce_only=np.asarray([item[1].reduce_only for item in compiled_orders.sorted_orders], dtype=np.bool_),
             market_target_units=market_targets,
+            package_prechecked=_package_prechecked is _ATOMIC_ADMISSION,
             resolved_order_delta=resolved_delta,
             target_min_qty=constraints.min_qty,
             target_min_notional=constraints.min_notional,
@@ -8088,7 +8091,7 @@ class NativeEventBackend:
                 "do not route it through generic package execution. "
                 "Use QuantBTEndpoint.arbitrage_support_matrix() to inspect supported routes."
             )
-        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec)
+        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec, LinearPackageArbSpec)
         if not isinstance(spec, supported):
             raise TypeError("run_package_arbitrage requires a Phase G package-style arbitrage spec")
 
@@ -8155,6 +8158,9 @@ class NativeEventBackend:
                 "contract_size": contract_sizes,
             }
         )
+        if isinstance(spec, LinearPackageArbSpec):
+            from .linear_arbitrage_validation import reconcile_linear_package
+            reconcile_linear_package(result, plan, close_dict, contract_sizes)
         return result
 
     @staticmethod
@@ -8191,6 +8197,7 @@ class NativeEventBackend:
             market_arrays=market_arrays,
             _retain_account_attribution=True,
             _market_target_units=targets,
+            _package_prechecked=_ATOMIC_ADMISSION if isinstance(plan.spec, LinearPackageArbSpec) else None,
         )
 
     def _apply_atomic_package_margin_policy(
