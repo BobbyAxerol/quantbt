@@ -98584,3 +98584,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Chốt số đường dẫn theo từng roster
 
 [Đối chiếu ba mốc](../docs/upgrades/p0/cross-review.md#phân-biệt-ba-lượt-kiểm-source). R024 có 70, R029 B1 có 71, W pin-delta có 75 đường dẫn trong thông báo. Đã gửi AG và Claude cặp kết quả theo ID. Chưa thay pin. Giữ .maturin/p0/pins-compare/manifest.sha256 3fc1e970c1e76339ffbff9771d9e6c2727b05caf729f64c33e81cc1f4a83b1f5. Budget 16 MiB, không scratch, đĩa chung giảm 122.880 byte.
+
+#### P0 · Kiểm lại các ID lỗi trên W 2b0e235
+
+[Đối chiếu 89 ID sau ghép](../docs/upgrades/p0/cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235). Hai bản cài cùng 84 failure và 5 lỗi setup. Một ca cần bổ sung cmaes để đi tới guard. Chưa thay pin hay chấp nhận lock. Giữ .maturin/p0/pins-union/manifest.sha256 353c97da0466e66a8e267c3e264da1f5473a8ec5eb90639b5391884cfbdfce2d. Budget 64 MiB, không có scratch, đĩa chung tăng 3.674.112 byte. AG đối chiếu phạm vi nguồn khi tích hợp C5.

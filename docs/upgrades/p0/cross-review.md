@@ -89,3 +89,9 @@ So các đường dẫn xuất hiện trong thông báo lỗi với cùng danh s
 | a4be5a8 | 335 ca pin-delta | 40 | 36 | 39 | 75 | 182 |
 
 R029 B1 loại riêng lỗi thiếu wheel lịch sử. So JUnit trực tiếp và dựng lại cho hai hàng cuối. Cả ba hàng đều có `tests/metrics/test_boundaries.py::test_t01_t08_new_schema_has_no_production_consumer_or_heavy_import` nêu `src/quantbt/core/event_outcomes.py`. Từ hàng thứ hai có thêm `adapters/nautilus/margin_observation.py`. Hàng cuối thêm `core/__init__.py`, `core/vectorized.py`, `options/ledger.py` và `options/margin.py`. Phạm vi cần review vẫn là toàn bộ delta, kể cả tệp guard chưa gọi tên.
+
+#### Kiểm lại hợp các ca đỏ trên W 2b0e235
+
+Đã chạy 89 ID riêng biệt gồm 85 ID đỏ của R024 và bốn ID chỉ đỏ sau ghép. Dùng hai bản cài a4be5a8 do AG dựng, cùng source runtime với 2b0e235. Mỗi vai trò ghi 84 failure và 5 lỗi setup. Ca QMS02 ban đầu thiếu metadata cmaes. Chạy riêng với đường dẫn R021 có cmaes 0.12.0 thì gặp guard đường dẫn. Sau đối chiếu bổ sung, hai vai trò trùng ID, loại lỗi và thông báo, cùng nêu 75 đường dẫn. Không cộng 89 với 40 hay 85. Chưa xác minh được các assertion nằm sau guard.
+
+Wheel cmaes 0.12.0 trong kho offline có SHA256 bắt đầu 0e3828ec, khác d0e3e50c trong uv.lock. Lượt bổ sung dùng thư mục cài R021, không chứng nhận môi trường trùng bản khóa. Giữ metadata và log lỗi đầu.
