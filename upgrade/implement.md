@@ -98757,3 +98757,13 @@ Budget 32 MiB, giữ log, test, XML, không xóa. Đĩa chung giảm 11509760 by
 .maturin/p0/ack16/first.sha256 587aea550a72c600ef23aa6942eb051509b5ef6186078f33ab838fa96fcfc6a9.
 Probe more2.log còn lỗi IOC khớp 2/5, quyền dư 3 bị giữ. Kiểm và sửa tiếp
 trước khi nghiệm thu chung hai core.
+
+#### P0-03 · IOC khớp một phần rồi hủy dư
+
+[Shared account và oracle](../docs/upgrades/p0/shared.md#p0-03--hoàn-quyền-sau-ioc-khớp-một-phần).
+Hai bản cài cũ cùng đỏ 12/20 ca mới. Source sửa đạt 161/161 trên join5.
+Chỉ cấp lại quyền theo phần hủy đã nhận, giữ nguyên ledger native.
+Budget 256 MiB gồm bước dựng tiếp theo. Giữ logs, XML, source và script.
+Đĩa chung giảm 1171456 byte. .maturin/p0/ack17/source.sha
+26782751bba605e4386567ef56395c35e4209f18e2260caef8696a02869b9bb6.
+Đang chờ chạy hai bản cài sau ghép và đối chiếu trên W.

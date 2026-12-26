@@ -7,6 +7,14 @@ from ..core.outcome_source import OutcomeInvalid
 from .netted_risk_attribution import split_counts
 
 
+# fills.rs and depth_fills.rs encode a canceled remainder in the last fill.
+# Credit cancellation instead emits its own terminal report.
+COMBINED_CANCELLATIONS = frozenset({
+    "IMMEDIATE_REMAINDER_CANCELED", "REDUCE_ONLY_REMAINDER_CANCELED",
+    "NO_TRADABLE_REMAINDER", "STP_CANCEL_TAKER", "STP_CANCEL_BOTH",
+})
+
+
 def opening_books(rows):
     books = defaultdict(dict)
     if type(rows) is not tuple:
@@ -154,7 +162,12 @@ def validate_received_rights(
         if release_terminal and receipt.order_id in reductions:
             actual[receipt.order_id] += abs(receipt.signed_lots)
             report = receipt.report
-            if report.kind in ("Accepted", "Amended", "Canceled", "Expired"):
+            if report.kind == "Filled" and receipt.reason in COMBINED_CANCELLATIONS:
+                if not report.terminal or report.fill_delta <= 0:
+                    raise OutcomeInvalid("invalid combined terminal fill")
+                history[receipt.order_id].append(receipt)
+                terminals[receipt.order_id].append(report)
+            elif report.kind in ("Accepted", "Amended", "Canceled", "Expired"):
                 history[receipt.order_id].append(receipt)
             if report.kind in ("Canceled", "Expired"):
                 if report.working or report.fill_delta:

@@ -89,3 +89,23 @@ receipts, remaining protection and inventory after every trigger. In the shared
 short fixture a buy stop for three lots at a quoted 115 succeeded with a ceiling
 of 6,700 and failed at 6,800. A triggered child alone proves neither protection
 nor closure. This is a simulation admission policy, not a venue guarantee.
+
+## P0-03 · Hoàn quyền sau IOC khớp một phần
+
+Với `received_release_v1`, native có thể gộp phần khớp và phần hủy trong
+một báo cáo `Filled` có lý do `IMMEDIATE_REMAINDER_CANCELED`.
+Ví dụ A có 5 lot và B có 3 lot. IOC giảm 5 của A khớp 2 tại t3.
+Khi nhận báo cáo tại t6, A còn 3 lot. Lệnh gửi tại t6 chưa được dùng lại
+quyền này. Từ t7, A có thể giảm 3 lot, còn 3 lot của B vẫn thuộc B.
+Không ghi thêm fill hoặc hoàn tiền lần hai. Chính sách `received_fills_v1`
+giữ nguyên cách cấp quyền cũ.
+
+Kiểm tổng đã nhận bằng phần khớp cộng phần hủy, lượng working bằng 0,
+ID lệnh và revision theo thứ tự báo cáo native. Hủy do khách gửi dẫn
+ID yêu cầu hủy. Hết hạn và tự hủy dẫn lệnh thiết lập revision hiệu lực.
+Từ chối biên nhận thiếu ID hoặc gắn sang lệnh khác cùng chủ.
+
+[Ca IOC và FOK](../../../tests/q12116/test_p0_immediate_refund.py) ·
+[Ca sai nguồn](../../../tests/q12116/test_p0_terminal_authority.py).
+Phạm vi đã kiểm là quyền giảm của lệnh thường theo lịch. Chưa chứng nhận
+mọi tổ hợp STP, bracket hoặc thanh lý cùng thời điểm.
