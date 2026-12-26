@@ -98812,3 +98812,19 @@ So đúng ID, 8 + 2 ca lỗi cũ trên ELF trước chuyển xanh. Chưa dùng
 Budget 16 MiB giữ script, JUnit và log, không xóa, đĩa chung giảm
 20598784 byte. .maturin/p0/ack20/hashes
 2406854db643a03e6c62ed9cbc1adb4a8f2403bab94b475b469fd55dce171064.
+
+### P0 Codex ACK17 và ACK21 · đối soát AG-V4 ngày 26/12
+
+[Shared](../docs/upgrades/p0/shared.md) · AG giữ W. Cây ghép thử
+49941c4e0baadd60b0c6e98fd5dae4d079f70b88 với ELF 50676411 đạt 161/161
+mỗi vai trò, 901 tệp khớp mỗi bản cài, hai wheel cùng SHA256
+8cf83c7770ef173fb0bf1cac694c8704fe3fed272cefbf443d41e9bf3f8f99d6.
+Chưa bao gồm shared V2 mới. AG V4 r2 trên a4be5a8 đạt 8 mỗi vai trò.
+Kiểm bổ sung trên source 30d4d88 và join5 đạt 8/8 gồm so ID thật khi
+restore cùng chế độ. Khác số Decision giữa hai chế độ, kiểm theo liên kết.
+Chạy lại trên W sau ghép trước khi công bố.
+
+Budget 256 và 16 MiB, chỉ bỏ hai build trung gian ACK17, đĩa chung tăng
+24858624 byte lúc dọn. Giữ log, artifact và đối chứng. Đã kiểm lại hash.
+.maturin/p0/ack17/retained.sha 093f53a810670ab755bdbc3b1b4ef9071167d290f3a4efc1af0873b84f7147ee
+.maturin/p0/ack21/hashes 356bf0f916e0cdb48bb6d99dc4978a0ac40b2d6a9cad7b134d1253bb650b82ec
