@@ -98420,3 +98420,31 @@ Cổng chưa đủ chứng nhận:
 - Các cổng ghim nguồn đã duyệt (`tests/metrics/test_boundaries.py` ghim ở `4e817a9` và các cổng nguồn khác) cần một người duyệt lại trước phát hành; không tự ghim lại và không tắt cổng.
 - `signal_notional` native và walk-forward native chỉ cảnh báo, chưa áp dụng `slippage` cũ; chờ quyết định.
 - Ma trận endpoint: 12 trong 51 tuyến mới có sổ tính tay một phần.
+
+### Đóng gói core-only `AG-R025–R036` (runtime `209b746`, `rust/` không đổi `2568c3b6`)
+
+Các commit trên nhánh `fix/causal-portfolio-clock-438` sau `54b269e`:
+
+| Commit | Nội dung |
+|---|---|
+| `01a8a54` | `test(r022)`: bổ sung 50 ca oracle cho tuyến một phần (`test_r022_partial_route_oracles.py`). |
+| `0372918` | `feat(nautilus)` (`R025`): quan sát cảnh báo vượt ký quỹ (`margin_observation.py`, `endpoint.py`), ghi rõ hợp đồng chưa cưỡng chế thanh lý trong docs/`CHANGELOG.md` và test pre-join. |
+| `094f108` | `test(r027)`: bổ sung 31 ca oracle arbitrage, stat-arb native và Nautilus. |
+| `8193a38` | `fix(nautilus)` (`R017`): chặn trùng `cancel`/`modify` trong khi chờ hủy. |
+| `7d7956a` | `fix(nautilus)` (`R028b`): `replace_native()` kiểm tra kết quả `_place()`, không phát `ACCEPTED` khi từ chối hoặc bị `REJECTED`/`EXPIRED_BEFORE_SUBMIT`; thêm 5 ca `_place()` thật. |
+| `209b746` | `fix(nautilus)` (`R028c`): chặn tái nhập `AMEND`/`REPLACE`/qty-only `AMEND` khi đang hủy (`CANCEL_PENDING`), deduplicate `canceled()` cùng `timestamp_ns` và ném lỗi khi lệch `timestamp_ns`; Codex (`REVIEW_OK_CALLBACK`) và Claude (`REVIEW_OK`). |
+
+Kết quả kiểm chứng độc lập:
+
+- **`AG-R026` (`r024-ci-core`, 265/265 nhóm, `runner exit 1`)**: `80.030 passed, 80 failed, 5 error, 497 skipped, 807 deselected, 0 xfailed, 0 xpassed` (`287` subtests tách riêng trên 12 nhóm). Toàn bộ `85` node đỏ duy nhất = `47 source_pin_path_set + 38 source_pin_bytes`, `0 unexpected`, `0` lỗi nghiệp vụ/tài chính. Codex khớp `85/85` node ID/trạng thái/nguyên nhân (`REVIEW_OK`).
+- **`AG-R029` (core-only trên `209b746`, không chạy `rustc`)**: cặp wheel lõi giống nhau từng byte `dda46ac43ab26e64f506e2565a05ac80f19f701d3def97108f1db5b86db3e8eb`, sdist `f290e52213685e0213485f3263888378dc86bc505d4518be642b5b6eb945a684`, giữ nguyên native wheel `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17` và ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`. Trên mỗi consumer cài đặt (`209b746-direct` và `209b746-rebuilt`): core `150/150 PASS`, `probe-cs` `6/6 PASS`, 60 tệp Nautilus `b1..b6` = `2.180 passed, 38 failure, 2 error, 1 skipped` (`b7` `tests/test_real_endpoints.py` `exit=5`, 0 test). `0` khác biệt `direct` vs `rebuilt`; `0` regression/chuyển trạng thái so với `8fec6e1` (chỉ 3 `REASON_CHANGED` trên `source_pin_path_set` do thêm `margin_observation.py`).
+- **`AG-R030` / `AG-R034`**: sao lưu matrix `v9`, phát hành matrix `v10` (`e71da7b0e6f3...`) và manifest kế thừa `r034-manifest-209b746.json` (`ae9faf5eaa03...`) kiểm bằng `verify_manifest_reuse.py` (`5f9575a0096d...`, `37/37` kiểm chứng tổng hợp `PASS`, `13 PASS / 1 INHERITED / 1 RERUN`). Neo kế thừa `8fec6e1` dùng `CODEX_R034_8fec6e1_REVIEW.json` (`736` node duy nhất mỗi role đã bao gồm `444` node R022 — không cộng dồn); giữ `r015*` riêng là `source_python_installed_elf`.
+
+Kết luận phát hành: **CHƯA SẴN SÀNG PHÁT HÀNH / HOSTED CI**. Các mục còn mở:
+
+1. **Nautilus IM/MM enforcement (`RED`)**: mới chỉ quan sát cảnh báo vượt ký quỹ, chưa cưỡng chế thanh lý thật.
+2. **`AG-R025-CONTRACT-SIZE` pre-join (`RED`)**: trên `W`, `probe-cs` `6/6` xác nhận `orders`/`signal` linear còn bỏ qua `contract_size`; đã vá bên `p0-preci` (`ab690b0` + `90b58ad` + `F8/cca6a38`), chờ `P0-JOIN` và `p0-after-209b746.patch` (`34d4c70b`).
+3. **`P0-06-C5` làm tròn half-even trong Rust (`BLOCKER_RED`)**: trên ELF `1c6702bedf19`, `fill_replay` native còn lệch half-unit (`34/48` ca bên `p0-preci`); chờ ELF Rust C5 mới và cổng native đầy đủ trong `P0-JOIN`.
+4. **Source pins `ci-core` (`RED`)**: `85` node (`47 path_set + 38 bytes`) chờ Bobby rà duyệt pin.
+5. **QMS08 (`OPEN`)**: giữ nguyên `qualified-8fec6e1/cp312/proof.json` (`bc68dc5da1f7...`), chưa dựng lại trên `209b746` vì `/tmp/quantbt-uv-cache` đang được PID `1126193`/`1128798` ánh xạ trực tiếp và `tools/qms08_package.py` chạy build Rust `476s` (không đổi `rust/` hay mã QMS giữa `8fec6e1..209b746`).
+6. **`R033` (`OPEN`)**: các commit tài liệu `3ec4fc5`/`cc40141`/`8112796` chưa cherry-pick vào `W`, chờ Bobby xác nhận với Claude.
