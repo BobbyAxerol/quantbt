@@ -98,8 +98,7 @@ def test_realized_revision_does_not_reweight_the_original_lots_on_restore(feedba
     assert wallets(split)[0, 1] == (119, 0)
 
 
-@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
-def test_two_wallets_share_publication_barrier_and_not_funding_or_depth(feedback):
+def _two_wallet_case():
     r, m = pool_case(third_traded=False, funding=True)
     b = r.financial.order_bundle
     orders = (*b.scheduled_commands, _command(82, C2 - 6, 0, 1, 2, 100))
@@ -108,7 +107,6 @@ def test_two_wallets_share_publication_barrier_and_not_funding_or_depth(feedback
             r.financial, order_bundle=replace(b, scheduled_commands=orders)
         )
     )
-    p = prepare_bar1m_close(r, m, feedback_policy=feedback)
     (task,) = b.algorithm_bundle.tasks
     owners = (
         (task.command_id_base, "a"),
@@ -117,6 +115,50 @@ def test_two_wallets_share_publication_barrier_and_not_funding_or_depth(feedback
             for s in orders
         ),
     )
+    return r, m, owners
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_future_ioc_quote_changes_only_post_cutoff_wallets(feedback):
+    from quantbt.backends.bar1m_stream_adapter import Bar1MCloseStreamV1
+
+    r, m, owners = _two_wallet_case()
+    active = m.active_maintenance
+    (quote,) = active.executable_quotes
+    cutoff = quote.event.economic_at - 1
+    prefixes = []
+    for price in (94, 95, 96):
+        future = replace(quote, event=replace(quote.event, price_ticks=price))
+        inputs = replace(m, active_maintenance=replace(active, executable_quotes=(future,)))
+        prepared = prepare_bar1m_close(r, inputs, feedback_policy=feedback)
+        reader = PoolReader()
+        with Bar1MCloseStreamV1(prepared, horizon=cutoff) as stream:
+            stream.drain(reader)
+        assert reader.views and reader.views[-1][1:] == [12, 4, -10, 0]
+        assert all(view[0] <= cutoff for view in reader.views)
+        plan = owned(prepared, owners)
+        out = cold_result(prepared, PoolReader, cutoff, END)
+        split = plan.reconcile(out, expected_plan_identity=plan.identity)
+        prefixes.append((reader.views, split.received_lots(cutoff)))
+        assert [bill.payment.amount_counts for bill in split.funding] == [
+            (("a", -9), ("b", -2)), (("c", 11),)
+        ]
+        # Each account sells two lots if the 95 limit clears, paying one per lot.
+        lots = 2 if price >= 95 else 0
+        assert [f.signed_lots for f in fills(split) if f.forced] == ([-lots, -lots] if lots else [])
+        delta = lots * (price - 100 - 1)
+        assert wallets(split) == {
+            (0, 1): (155 + delta, 0),
+            (1, 1): (38 + delta, 0),
+            (1, 2): (34, 0),
+        }
+    assert prefixes[0] == prefixes[1] == prefixes[2]
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+def test_two_wallets_share_publication_barrier_and_not_funding_or_depth(feedback):
+    r, m, owners = _two_wallet_case()
+    p = prepare_bar1m_close(r, m, feedback_policy=feedback)
     plan = owned(p, owners)
     out = cold_result(p, PoolReader, C5 + 25, END)
     split = plan.reconcile(out, expected_plan_identity=plan.identity)
