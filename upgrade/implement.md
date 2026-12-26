@@ -98604,3 +98604,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Nhận AG-P0, AG-PINS và AG-LOCK
 
 Codex kiểm biên nhận d453f2cf385c, 30a5114efb78 và 6c6f2edff162. [Bảng công bố](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w) tách chế độ JIT, từ chối Rust target cho gói tùy chỉnh, các nhóm Nautilus và giới hạn WFO. Các mốc 70/71/75 đúng theo phạm vi. R019 có bước đóng gói lại bằng ZIP_STORED. Giữ giới hạn offline, không đổi lock. Chỉ đọc bằng chứng, không tạo scratch. AG xác nhận bốn gói lúc 13:39:19 UTC.
+
+#### P0 · Kiểm tra W-I và checkpoint trước C5
+
+Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đúng hai parent 2b0e235 và 8f31f69, thay đúng bốn tệp tài liệu. [Đối chiếu 12 cặp checkpoint](../docs/upgrades/p0/cross-review.md#c5--checkpoint-trước-thay-đổi-native) giữ .maturin/p0/c5-wire/manifest.sha256 e9f6e74e4d0fdefd927617e84976401b7d2c3362ed7634220c19ac4e9fd5a1f8 đã đọc lại, budget 4 MiB, không scratch, đĩa chung giảm 15.261.696 byte. Chưa chốt rollback C5.

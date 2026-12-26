@@ -115,3 +115,9 @@ Claude giao 395 đường dẫn, tổng khai báo 3.226 hàm. Codex đối chi�
 | test_okx_working_credit.py | 50 | c5-extra |
 
 Hai tập ID và trạng thái giống nhau, không bỏ qua ca nào. Chỉ 68 ID mới ngoài c5-pair. Phải đối chiếu lại cả 100 ID khi thay ELF, cùng các ca đỏ về làm tròn trước khi ghép. Không dùng kết quả này để xác nhận C5 hoặc parity sàn.
+
+### C5 · Checkpoint trước thay đổi native
+
+Trên ELF `1c6702be`, Codex so 12 cặp checkpoint đã restore qua hai vai trò, ba giá mở 92/93/94 và hai cutoff 22/32. Cả 24 tệp khớp SHA256 lưu kèm và checksum nội bộ. Mỗi cặp có cùng run SHA, khác đúng ba byte trong payload và đổi checksum. Ở ba offset đó, các số u64 little-endian đều đổi cùng giá trị. Chênh lệch lần lượt là 26, 52 và 78 theo thứ tự chạy. Trong từng lượt, hai vai trò cho byte giống nhau ở cùng giá và cutoff.
+
+Vị trí đầu phù hợp với trường owner cuối [FinancialAccountV1](../../../rust/crates/quantbt-engine/src/account/native_currency/transaction.rs). Giải đọc đoạn cuối cho generation 4/5, lần ghi gần nhất t17/t27, posting 10/12 và fill 2/3 ở hai cutoff. Owner được cấp từ bộ đếm trong tiến trình. Hai offset còn lại chỉ xác nhận trùng giá trị. Không sửa byte, bỏ kiểm SHA hay ghép định danh giữa tài khoản. Đây là chẩn đoán trên bản cũ. Để nhận bản mới cần đọc lại checkpoint gốc, kiểm kết quả warm/cold và kiểm chiều quay lui riêng.
