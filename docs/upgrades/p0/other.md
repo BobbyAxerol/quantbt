@@ -123,3 +123,11 @@ Kiểm đoạn Rust từ `MAX_COUNT` đến hết `CostBasisV1::after_fill` củ
 - Seed 873523, 96 chuỗi mỗi loại linear và inverse, mỗi chuỗi 80 giao dịch. Tính cả 528 ca chia với số dư sát nửa đơn vị và số đếm ở biên 2^53 − 1.
 - Cả 15.888 dòng khớp từng byte trên năm chế độ Exact, TowardZero, Floor, Ceiling, HalfEven, kể cả kết quả từ chối. Probe dùng kiểu bao cho đầu vào và lỗi. Chín cảnh báo về phạm vi hiển thị đều thuộc các kiểu bao này.
 - Phép thử chỉ kiểm trị số với lượng và thang giá đã cấp. Chưa kiểm lỗi chuyển đổi qua FFI, hạch toán tài khoản hoặc khôi phục sau correction. Kết quả này không đóng A9.
+
+### C5 · Khôi phục tài khoản danh mục trên join5
+
+Với `AccountSession`, giữ checkpoint cùng manifest của phiên, bản cài core, đúng tệp native và dữ liệu đầu vào tương ứng. Hai bản native có cùng mô tả ABI vẫn có thể tính lãi khác nhau. Nếu cần quay lui, khôi phục bộ cũ cùng checkpoint cũ. Muốn đánh giá lịch sử bằng quy tắc làm tròn mới, phát lại từ đầu với bản mới. Không thay nhãn của checkpoint để tiếp tục một phiên qua hai cách tính.
+
+Trên hai bản core, 24 checkpoint của ELF 50676411 khôi phục đúng ở t2/12/22/32. Mua 1 ở 92, 93 hoặc 94 rồi mua 5 ở 93. Sau hai lần bán 3 và 5 ở 97, lãi từng lần làm tròn half-even là 12 và 12. Tổng phí 8, cash 1.016, NAV 1.010, vị thế −2, IM 40 và MM 10. Trên ELF 1c6702be, hai lần ghi sổ là 13/13, 12/12 hoặc 11/11. Khôi phục 24 checkpoint bằng bản cũ tái tạo cả sai lệch cũ. Thêm 12 checkpoint lưu trước đó đọc được với bộ rollback ban đầu.
+
+Bốn lượt đọc chéo trong kế hoạch ban đầu dừng ở CHECKPOINT_BINDING. Giữ nguyên lỗi. [RunManifest](../../../src/quantbt/alpha_portfolio/_binding.py) định danh cả ELF. Kiểm âm sau đó xác nhận 48 lần từ chối qua hai chiều và 24 lần từ chối khi đọc 12 checkpoint lưu bằng hai bộ core với ELF mới. Đây là giới hạn tương thích. [Hai ca đổi nhãn](../../../tests/q12116/test_p0_portfolio_checkpoint_owner.py) kiểm cả trạng thái bên trong trước và sau khi đã gửi lệnh. Cùng ca hồi quy P09, đạt 3/3 trên mỗi bản cài.

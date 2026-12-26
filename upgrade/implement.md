@@ -98674,3 +98674,7 @@ AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42c
 #### P0 kiểm kê 98 ID và BAR1M trước join5
 
 [Đối chiếu từng ID](../docs/upgrades/p0/cross-review.md#bar1m-quote-exact-và-kiểm-kê-98-id-trước-join5). Codex đã tái hiện 202/984 đỏ mỗi bản, kiểm 54/54 one-touch và đối chiếu 26 lô C5. Claude giữ oracle, AG kiểm độc lập, Codex yêu cầu join5 xanh cùng ID. Budget 96 + 16 + 16 MiB, giữ log, XML, fixture và biên nhận lỗi. Không xóa scratch. Đĩa chung tăng 288.583.680 byte khả dụng. Đã kiểm .maturin/p0/bar4.sha256 4b5aefa7b4c9096686b40046202aa0287ffb319da53315292bfc731608d56b64.
+
+#### P0 C5 · Identity và rollback của AccountSession
+
+[Oracle và giới hạn](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5). Codex kiểm join5 native 50676411, Rust engine 1.179 đạt, 12 ignored. Giữ bốn lỗi đọc chéo, xác nhận 72 lần từ chối đúng hợp đồng. Restore cùng phiên 24 mới, 24 cũ, 12 lưu trước. Ghi lại nợ tương thích, chưa có migration qua ELF. Kiểm 3/3 mỗi core gồm hai ca đổi nhãn mới. Budget build 4 GiB, binding/refuse/ledger/owner lần lượt 32/16/24/16 MiB. Giữ target đang dùng, wheel, ELF, log và checkpoint. Đĩa chung thay đổi 5181440 byte từ ledger5. Đã kiểm .maturin/p0/owner5.sha256 59becb7d4b9ae4553a678b7570d2602527a33a74276a1d2f3ba4ced3c986292e. Còn hồi quy ghép và AG kiểm W.
