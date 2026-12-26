@@ -5377,7 +5377,7 @@ def _ignored_nautilus_contract_size(symbols, contract_size):
     if contract_size is None:
         return None
     if isinstance(contract_size, dict):
-        ignored = {s: float(v) for s, v in contract_size.items() if v is not None and float(v) != 1.0}
+        ignored = {s: float(v) for s, v in contract_size.items() if s in symbols and v is not None and float(v) != 1.0}
         return ignored or None
     val = float(contract_size)
     return val if val != 1.0 else None
@@ -5396,7 +5396,7 @@ def _observe_nautilus_margin(result, config: EndpointConfig, payload: Dict) -> N
 
         raw_step = result.metadata.get("qty_step") or result.metadata.get("lot_size")
         # Generic Nautilus routes instantiate make_binance_perpetual (native multiplier 1.0)
-        # and do not apply config.contract_size; never mask a real breach by multiplying by it.
+        # and reject non-unit sizes on traded symbols before dispatch.
         observation = observe_margin(
             result,
             leverage=config.account.leverage,

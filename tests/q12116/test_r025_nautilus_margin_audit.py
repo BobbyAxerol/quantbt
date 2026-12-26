@@ -262,29 +262,30 @@ def test_r025_observer_exact_im_and_mm_equality_boundaries():
             assert obs_step["initial_margin_shortfall_at"] == [str(res_step.equity.index[2])], (i, j, obs_step)
 
 
-def test_r025_ignored_non_unit_contract_size_warns_without_masking_breach():
-    # Generic Nautilus routes run native multiplier 1.0 and ignore config.contract_size.
-    # contract_size=0.1 MUST NOT mask the -1002 breach on the 50-unit ETH position!
-    data = _bars([(100, 100, 100, 100), (100, 100, 100, 100), (100, 100, 60, 60), (60,) * 4, (60,) * 4])
-    for cs in (0.1, 1.0, 10.0):
-        r, w = _warn_capture(lambda: QuantBTEndpoint.orders(
-            backend="nautilus", contract_size=cs, **ACCOUNT
-        ).simulate(
+@pytest.mark.parametrize("cs", [0.1, 1.0, 10.0, {ETH: 1.0, "OTHER": 10.0}])
+def test_r025_active_multiplier_and_close_breach(cs):
+    data = _bars([(100,) * 4, (100,) * 4, (100, 100, 60, 60), (60,) * 4, (60,) * 4])
+
+    def run():
+        return QuantBTEndpoint.orders(backend="nautilus", contract_size=cs, **ACCOUNT).simulate(
             data=data,
             symbols=[ETH],
             orders=[OrderIntent(timestamp=HOURS[1], symbol=ETH, side=OrderSide.BUY,
                                 order_type=OrderType.MARKET, qty=50.0, tif=TimeInForce.IOC, tag="cs")],
-        ))
-        assert float(r.equity.iloc[-1]) == pytest.approx(-1_002.0, abs=1e-6)
-        obs = r.metadata["nautilus_margin_observation_v1"]
-        assert obs["multipliers"] == {ETH: 1.0}
-        assert obs["maintenance_breach_at"] == [str(t) for t in HOURS[2:]]
-        assert len(w) == 1
-        if cs != 1.0:
-            assert obs["ignored_contract_size"] == cs
-            assert "contract_size" in str(w[0].message)
-        else:
-            assert "ignored_contract_size" not in obs
+        )
+
+    if cs in (0.1, 10.0):
+        with pytest.raises(ValueError, match="contract_size=1"):
+            run()
+        return
+    r, w = _warn_capture(run)
+    assert float(r.equity.iloc[-1]) == pytest.approx(-1_002.0, abs=1e-6)
+    obs = r.metadata["nautilus_margin_observation_v1"]
+    assert obs["multipliers"] == {ETH: 1.0}
+    assert obs["maintenance_breach_at"] == [str(t) for t in HOURS[2:]]
+    assert len(w) == 1
+    assert "contract_size" not in str(w[0].message)
+    assert "ignored_contract_size" not in obs
 
 
 def test_r025_observer_exception_cannot_break_completed_result(monkeypatch):
