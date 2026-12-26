@@ -58,13 +58,12 @@ impl CarrySessionV1 {
         account: AccountId,
         currency: CurrencyId,
     ) -> FinancialResult<Option<i64>> {
-        use crate::account::finite_sum::FiniteSum;
         use quantbt_domain::quantity_contract::RoundingMode;
 
         let mut frame = self.frame.clone();
         frame.as_of = at;
         let value = self.account.full_valuation(&frame)?;
-        let mut upl = FiniteSum::default();
+        let mut offset = Fraction::whole(0);
         for row in value
             .positions
             .iter()
@@ -76,14 +75,18 @@ impl CarrySessionV1 {
             {
                 continue;
             }
-            let Some(amount) = row.economic_value_native else {
+            if row.economic_value_native.is_none() {
                 return Ok(None);
-            };
-            upl.add(amount)?;
+            }
+            if row.quantity != 0.0 {
+                let Some(mark) = frame.instrument_marks[instrument.0 as usize] else {
+                    return Ok(None);
+                };
+                offset = offset.minus(&self.account.marked_pnl_counts(row.key, mark.value)?);
+            }
         }
-        let mut spec = self.spec(currency)?.clone();
-        spec.rounding = RoundingMode::Ceiling;
-        book_float(&spec, -upl.value()?).map(Some)
+        // Offset winners and losers before the single ceiling on the liability.
+        offset.count(RoundingMode::Ceiling).map(Some)
     }
 
     pub(crate) fn borrowing(

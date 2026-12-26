@@ -300,16 +300,15 @@ pub(super) fn spot_base_rebate(fill: &FinancialOperationV1, base: CurrencyId) ->
 pub(super) fn price_eligible(order: &NativeOrderV1, opportunity: &OrderOpportunityV1) -> bool {
     opportunity.symbol == order.place.symbol
         && opportunity.side == order.place.side
-        && match order.place.style {
-            OrderStyleV1::Market => true,
-            OrderStyleV1::Limit { price_ticks } => {
-                if order.place.side == 1 {
-                    opportunity.price_ticks <= price_ticks
-                } else {
-                    opportunity.price_ticks >= price_ticks
-                }
-            }
-        }
+        && eligible_at_price(order.place.style, order.place.side, opportunity.price_ticks)
+}
+
+pub(super) fn eligible_at_price(style: OrderStyleV1, side: i8, ticks: i64) -> bool {
+    match style {
+        OrderStyleV1::Market => true,
+        OrderStyleV1::Limit { price_ticks } if side == 1 => price_ticks >= ticks,
+        OrderStyleV1::Limit { price_ticks } => price_ticks <= ticks,
+    }
 }
 
 pub(super) fn business_error(error: &FinancialErrorV1) -> Option<&'static str> {

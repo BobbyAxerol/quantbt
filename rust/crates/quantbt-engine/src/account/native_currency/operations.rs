@@ -1,5 +1,6 @@
 //! Proposals and recorded facts use the same delta-producing operation kernels.
 use super::{
+    exact_basis::{CostBasisV1, Fraction},
     transaction::{FinancialAccountV1, FinancialJournalV1},
     types::*,
 };
@@ -421,7 +422,17 @@ impl FinancialAccountV1 {
                 }
                 let currency = definition.settlement;
                 let spec = &self.plan.currencies[currency.0 as usize];
-                let realized = book_float(spec, delta.realized_pnl)?;
+                let basis = self.staged_basis(journal, key)?;
+                let realized = match &basis {
+                    Some(basis) if old.lots.signum() != lots.signum() => basis.realized_count(
+                        definition,
+                        spec,
+                        spec.rounding,
+                        lots.saturating_abs().min(old.lots.saturating_abs()) * old.lots.signum(),
+                        &Fraction::decimal(price),
+                    )?,
+                    _ => 0,
+                };
                 let cash = if definition.product != FinancialProductV1::Premium {
                     realized
                 } else {
@@ -460,6 +471,14 @@ impl FinancialAccountV1 {
                     realized_native_count: add(old.realized_native_count, realized)?,
                 };
                 journal.positions.insert(key, after);
+                let basis = CostBasisV1::after_fill(
+                    basis.as_ref(),
+                    definition.product,
+                    old.lots,
+                    lots,
+                    price,
+                )?;
+                journal.bases.insert(key, basis);
                 if journal.retention == FinancialRetentionV1::Audit {
                     journal.position_postings.push(PositionPostingV1 {
                         operation_id: op.operation_id,

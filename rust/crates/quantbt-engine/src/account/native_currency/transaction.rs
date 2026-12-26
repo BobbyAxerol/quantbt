@@ -6,7 +6,7 @@ use std::sync::{
 
 use quantbt_domain::ids::{AccountId, InstrumentId};
 
-use super::types::*;
+use super::{exact_basis::CostBasisV1, types::*};
 
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
 
@@ -59,17 +59,21 @@ pub struct FinancialAccountV1 {
     // Rebuilt from the sealed predecessor; never part of a checkpoint.
     #[serde(skip)]
     spent: Arc<SpentIdentitiesV1>,
+    // Exact averages of open positions, derived from opening and history.
+    #[serde(skip)]
+    pub(super) bases: BTreeMap<PositionKeyV1, CostBasisV1>,
 }
 
 pub(crate) struct FinancialJournalV1 {
     // Transient, private V3 composition context. No checkpoint layout change.
     pub settlement_reprice_keys: BTreeSet<PositionKeyV1>,
-    pub settlement_positions: Vec<(u64, FinancialPositionV1)>,
+    pub settlement_positions: Vec<(u64, FinancialPositionV1, Option<CostBasisV1>)>,
     pub restated_fill_positions: Vec<(FinancialOperationV1, FinancialPositionV1)>,
     pub restated_unfunded_spot_fills: Vec<u64>,
     pub revised_audit: Option<super::revised_audit::RevisedAuditStageV1>,
     pub balances: BTreeMap<BalanceKeyV1, NativeBalanceV1>,
     pub positions: BTreeMap<PositionKeyV1, FinancialPositionV1>,
+    pub bases: BTreeMap<PositionKeyV1, Option<CostBasisV1>>,
     pub reservations: BTreeMap<u64, Option<FinancialReservationV1>>,
     pub transfer_claims: BTreeMap<u64, Option<FinancialTransferClaimV1>>,
     pub operations: Vec<FinancialOperationV1>,
@@ -128,7 +132,7 @@ impl FinancialAccountV1 {
         let owner = NEXT_OWNER
             .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
             .map_err(|_| FinancialErrorV1::Overflow)?;
-        let account = Self {
+        let mut account = Self {
             revised_audit: None,
             plan,
             state: opening.clone(),
@@ -150,6 +154,7 @@ impl FinancialAccountV1 {
             original_nonzero_fill_count: Some(0),
             owner,
             spent: Arc::default(),
+            bases: BTreeMap::new(),
         };
         for (&key, balance) in &account.state.balances {
             account.validate_key(key)?;
@@ -176,6 +181,7 @@ impl FinancialAccountV1 {
         account.validate_position_book(&account.state)?;
         account.assert_reservations()?;
         account.assert_claims()?;
+        account.bases = account.derived_bases()?;
         Ok(account)
     }
 
@@ -528,6 +534,13 @@ impl FinancialAccountV1 {
         for (key, value) in journal.positions {
             self.state.positions.insert(key, value);
         }
+        for (key, basis) in journal.bases {
+            if let Some(basis) = basis {
+                self.bases.insert(key, basis);
+            } else {
+                self.bases.remove(&key);
+            }
+        }
         for (key, value) in journal.reservations {
             if let Some(value) = value {
                 self.state.reservations.insert(key, value);
@@ -655,6 +668,16 @@ impl FinancialAccountV1 {
         copy.last_available_at = self.last_available_at;
         copy.posting_count = self.posting_count;
         copy.original_nonzero_fill_count = self.original_nonzero_fill_count;
+        copy.bases = if self
+            .state
+            .positions
+            .iter()
+            .all(|(key, row)| row.lots == 0 || self.bases.contains_key(key))
+        {
+            self.bases.clone()
+        } else {
+            copy.derived_bases()? // restored from a packet, which has none
+        };
         copy.revised_audit = self
             .revised_audit
             .as_ref()
@@ -893,6 +916,7 @@ impl FinancialJournalV1 {
             revised_audit: None,
             balances: BTreeMap::new(),
             positions: BTreeMap::new(),
+            bases: BTreeMap::new(),
             reservations: BTreeMap::new(),
             transfer_claims: BTreeMap::new(),
             operations: Vec::new(),

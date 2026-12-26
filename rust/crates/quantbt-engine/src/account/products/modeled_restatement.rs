@@ -139,7 +139,7 @@ impl CarrySessionV1 {
         let mut ordinal = account.next_modeled_claim_ordinal_v3()?;
         let mut tail = Vec::with_capacity(positions.len());
         let mut revised_owners = BTreeSet::new();
-        for (root_id, before) in positions {
+        for (root_id, before, basis) in positions {
             let root = account
                 .applied
                 .get(root_id)
@@ -199,7 +199,8 @@ impl CarrySessionV1 {
                 payoff::settlement_count(
                     &self.account.plan.instruments[instrument.0 as usize],
                     p,
-                    *before,
+                    before.lots,
+                    basis.as_ref(),
                     price,
                     close,
                     self.spec(payout.currency)?,

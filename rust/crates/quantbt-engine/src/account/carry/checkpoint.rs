@@ -334,6 +334,9 @@ impl CarrySessionV1 {
         if let Some(history) = &mut restored.observations {
             history.rebind_checkpoint_cache(restored.account.owner);
         }
+        if let Some(handoff) = restored.imported_correction().cloned() {
+            handoff.journal.carry_bases(&mut restored.account)?;
+        }
         restored.inherited_work = Some(lineage);
         Ok(restored)
     }

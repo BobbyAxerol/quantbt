@@ -112,6 +112,14 @@ impl FinancialCorrectionLineageV1 {
         vintage == (claim.amount, claim.revision)
     }
 
+    /// The opening book states its averages in binary64. The predecessor's own
+    /// operations still give them exactly, together with the successor's fills.
+    pub(crate) fn carry_bases(&self, successor: &mut FinancialAccountV1) -> FinancialResult<()> {
+        let exact = self.correction_account(successor)?.derived_bases()?;
+        successor.bases.extend(exact);
+        Ok(())
+    }
+
     pub(crate) fn correction_account(
         &self,
         successor: &FinancialAccountV1,

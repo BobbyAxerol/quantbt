@@ -118,12 +118,14 @@ impl FinancialAccountV1 {
             )?;
         }
         let premium_cost = if close && definition.product == FinancialProductV1::Premium {
-            book_float(
-                &self.plan.currencies[definition.settlement.0 as usize],
-                decimal_float(definition.quantity_quantum.amount(old.lots)?)?
-                    * decimal_float(definition.multiplier)?
-                    * old.average_entry,
-            )?
+            match self.staged_basis(journal, key)? {
+                Some(basis) => basis.cost_count(
+                    definition,
+                    &self.plan.currencies[definition.settlement.0 as usize],
+                    old.lots,
+                )?,
+                None => 0,
+            }
         } else {
             0
         };
@@ -141,6 +143,8 @@ impl FinancialAccountV1 {
             realized_native_count: add(old.realized_native_count, realized)?,
         };
         journal.positions.insert(key, after);
+        let basis = CostBasisV1::after_fill(None, definition.product, 0, after.lots, price)?;
+        journal.bases.insert(key, basis);
         if journal.retention == FinancialRetentionV1::Audit {
             journal.position_postings.push(PositionPostingV1 {
                 operation_id: op.operation_id,

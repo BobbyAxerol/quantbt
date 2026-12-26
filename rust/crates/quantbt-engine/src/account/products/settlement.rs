@@ -96,8 +96,15 @@ impl CarrySessionV1 {
                     .get(&(*account, *instrument))
                     .copied()
                     .unwrap_or_default();
-                let count =
-                    payoff::settlement_count(d, &p, pos, f.value, close, self.spec(p.settlement)?)?;
+                let count = payoff::settlement_count(
+                    d,
+                    &p,
+                    pos.lots,
+                    self.account.cost_basis((*account, *instrument))?.as_ref(),
+                    f.value,
+                    close,
+                    self.spec(p.settlement)?,
+                )?;
                 let price = decimal_float(f.value)?;
                 ops.push(Self::operation(
                     event,

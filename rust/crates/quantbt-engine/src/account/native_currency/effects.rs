@@ -2,8 +2,9 @@
 //! audit retention. This view never executes or stores another financial book.
 
 use super::{
-    BalanceKeyV1, FinancialAccountV1, FinancialCommitV1, FinancialErrorV1, FinancialFaultV1,
-    FinancialPositionV1, FinancialPreviewV1, FinancialResult, NativeBalanceV1, PositionKeyV1,
+    BalanceKeyV1, CostBasisV1, FinancialAccountV1, FinancialCommitV1, FinancialErrorV1,
+    FinancialFaultV1, FinancialPositionV1, FinancialPreviewV1, FinancialResult, NativeBalanceV1,
+    PositionKeyV1,
 };
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -43,6 +44,18 @@ impl FinancialPreviewV1 {
             .get(&id)
             .cloned()
             .unwrap_or_else(|| owner.state.reservations.get(&id).cloned()))
+    }
+
+    /// Exact basis of a projected position, under the same owner check.
+    pub(crate) fn projected_basis(
+        &self,
+        owner: &FinancialAccountV1,
+        key: PositionKeyV1,
+    ) -> FinancialResult<Option<CostBasisV1>> {
+        if self.owner != owner.owner || self.generation != owner.generation || owner.poisoned {
+            return Err(FinancialErrorV1::StalePreview);
+        }
+        owner.staged_basis(&self.journal, key)
     }
 
     /// Capture only the journal's touched values, after preview and before

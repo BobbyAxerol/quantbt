@@ -98694,3 +98694,15 @@ accept5 và extra5 mỗi lượt 256 MiB, missing9 512 MiB. Xóa duy nhất
 bản sao missing9/case sau khi khớp 15.710 tên. Đĩa chung tăng
 312.287.232 byte lúc dọn. Kiểm lại 2.792 tệp gốc, log, XML và hash
 .maturin/p0/combined5.sha256 efe74750bf03d1369e89fd7f2bd2d65480c235d4705ddf8ae8dadd4a8fe6510d.
+
+#### P0 native · Chốt đúng source join5 trên p0-preci
+
+Codex nhập cùng một đơn vị nghiệm thu gồm 23 tệp Rust đã sửa và hai tệp
+exact_basis mới. So toàn bộ 622 tệp với manifest trước build
+b22fd559dc9278d051bbd34e5c8c755d9223adabe02b5f6cf88857ec97661081.
+Bản gốc Rust trùng W 8a3a218. Giữ [C5 và rollback](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5),
+[STP và số ca đã kiểm](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Kiểm lại hash ELF, wheel, log, XML và cargo fmt cho quantbt-engine.
+Không suy ra kết quả ghép W từ việc khớp riêng Rust. AG giữ quyền ghi
+W. Budget 32 MiB, giữ hồ sơ .maturin/p0/freeze5, không xóa.
+Đĩa chung đổi -598016 byte khả dụng.

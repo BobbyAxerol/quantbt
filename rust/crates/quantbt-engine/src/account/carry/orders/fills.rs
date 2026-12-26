@@ -69,16 +69,20 @@ impl CarrySessionV1 {
         };
         let price = binding.price_quantum.amount(quote.price_ticks)?;
         let side = self.hedge_order_side(order.place.order_id)?;
-        let position = self
-            .account
-            .position(order.place.account, instrument, side)?;
         // Only an adverse linear close with nonnegative fees has the
         // nondecreasing debit needed for a binary search at this quote.
+        // The published average can miss a break-even price by one binary step.
         if self.account.plan.instruments[instrument.0 as usize].product
             != FinancialProductV1::Linear
             || math.fees.iter().any(|fee| fee.rate.coefficient() < 0)
-            || (decimal_float(price)? - position.average_entry) * f64::from(order.place.side) < 0.0
         {
+            return Ok(desired);
+        }
+        let key = position_key_v1(order.place.account, instrument, side)?;
+        let Some(basis) = self.account.cost_basis(key)? else {
+            return Ok(desired);
+        };
+        if basis.improves_at(price, order.place.side) {
             return Ok(desired);
         }
         let step = math.exact_lot_multiple(price)?;

@@ -22,6 +22,7 @@ impl FinancialAccountV1 {
         discrepancies: &[FinancialDiscrepancyV1],
     ) {
         self.state = state.clone();
+        self.bases.clear(); // facts are copied here, not applied
         for operation in operations {
             self.applied
                 .insert(operation.operation_id, operation.clone());
