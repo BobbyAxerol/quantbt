@@ -98434,3 +98434,7 @@ Mọi hàng bắt đầu OPEN. Review phải ghi owner, route, oracle, negative,
 [Biên nhận theo từng capability](../docs/upgrades/p0/README.md) và [phiếu TS, Claude, AG](../docs/upgrades/p0/cross-review.md). Bốn commit sau kế hoạch 2f078ab gồm BAR1M 86fcbeb, shared 05d76f0, oracle db8b6f2 và arbitrage b2bbaa5. Kiểm nguồn 192/192, trong đó chạy lại 43/43 bật JIT. Ví dụ bốn chân còn 997,20 sau phí và funding. Đã sửa lỗi tại ngưỡng IM, giải phóng vốn cùng gói, tín hiệu NaN, tái khớp IOC và đọc tỷ lệ. Giữ cảnh báo đường legacy và giới hạn Close.
 
 TS-P0, CLAUDE-P0, AG-P0 được giao qua CHANNEL.md. Chờ xác nhận riêng và kiểm chéo. Chưa chứng nhận installed hoặc phát hành. Không chuyển lỗi tiền, khớp hay cutoff còn tái hiện trên phạm vi công bố thành nợ sau release. P0-04 cần kiểm thực thi thanh lý riêng. Giữ rollback của từng profile và điều kiện ghép R033–036.
+
+#### P0-01 · Kiểm chéo lưới và tỷ lệ
+
+Cây fix/p0-cross-review từ 5ec8bea giữ nguyên cây độc lập cho AG và Claude. Codex kiểm F1 của Claude cùng đổi thang và tỷ lệ lúc thiếu close. Sáu tái hiện đỏ trước và xanh sau trên hai backend. 131/131 pytest với JIT qua Primus. [Hợp đồng và hồi quy](../docs/upgrades/p0/arbitrage.md). Đối chứng 340 fixture Claude trên từng backend đã hết năm lệch qty ban đầu. Còn phân loại 123 ca khác số hàng báo cáo và rand-8-40, oracle lấy tỷ lệ t9 trong khi quyết định t8. Không ký nghiệm thu bộ này trước review. Giữ bản trước khi rollback và tạo lại plan. Còn kiểm installed.

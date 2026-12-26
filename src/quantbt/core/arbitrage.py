@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
-from math import floor, gcd, isfinite, lcm
+from math import gcd, isfinite, lcm
 from typing import Dict, Mapping, Optional, Tuple
 
 import numpy as np
@@ -617,6 +617,11 @@ def build_arbitrage_order_plan(
             if not np.isfinite(values).all() or (values == 0).any():
                 raise ValueError("hedge ratios must be finite and nonzero")
     ratio_dict = _build_ratio_series(spec, hedge_ratios, symbols, idx)
+    if custom:
+        # Missing quotes may delay sizing at executable prices. Later hedge
+        # updates cannot retroactively change the weights of a pending signal.
+        transition = sig.ne(sig.shift())
+        ratio_dict = {s: series.where(transition).ffill() for s, series in ratio_dict.items()}
 
     orders = []
     rejections = []
@@ -628,10 +633,13 @@ def build_arbitrage_order_plan(
 
     for bar, ts in enumerate(idx):
         raw_signal = float(sig.loc[ts])
-        if abs(raw_signal) < min_abs_delta:
+        if not custom and abs(raw_signal) < min_abs_delta:
             raw_signal = 0.0
 
-        changed = bar >= first_executable_bar and abs(raw_signal - current_signal) > min_abs_delta
+        # min_abs_delta is denominated in contracts, not in signal units.
+        changed = bar >= first_executable_bar and (
+            raw_signal != current_signal if custom else abs(raw_signal - current_signal) > min_abs_delta
+        )
         if changed and not tradable[bar].all():
             rejections.append(PackageRejection(
                 timestamp=ts,
@@ -725,7 +733,8 @@ def round_down_to_step(value: float, step: float) -> float:
         raise ValueError("step must be >= 0")
     if step == 0.0:
         return value
-    return floor((value + 1e-15) / step) * step
+    quantum = Fraction(str(step))
+    return float((Fraction(str(value)) // quantum) * quantum)
 
 
 def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
@@ -872,8 +881,12 @@ def _validate_target_units(
         if leg.min_notional > 0.0 and notional < Fraction(str(leg.min_notional)):
             reasons["min_notional"] = leg.min_notional
         if leg.qty_step > 0.0:
-            rounded = round_down_to_step(qty, leg.qty_step)
-            if abs(qty - rounded) > 1e-12:
+            # Decimal quantities such as 33.73 are exactly 3373 lots of 0.01.
+            # A binary floor can incorrectly remove the final lot.
+            step = Fraction(str(leg.qty_step))
+            nearest = float(round(Fraction(str(qty)) / step) * step)
+            tolerance = 0.0 if isinstance(spec, LinearPackageArbSpec) else min(1e-12, leg.qty_step / 4)
+            if abs(qty - nearest) > tolerance:
                 reasons["qty_step"] = leg.qty_step
         if reasons:
             reasons["qty"] = qty
