@@ -150,3 +150,9 @@ W-S r3 của AG có 11 ID. Codex chạy lại cả hai vai trò và kiểm log r
 AG đã bỏ nhánh chấp nhận lỗi ở ca mixed opening. Codex chạy lại trên cả hai bản cài trước C5, đối chiếu đúng 11 ID W-S r4 và 8 ID W-M r6 với XML của AG. 11 ID W-S thay thế cùng ID ở r3. W-M kiểm hành vi hiện tại, gồm hai điều kiện từ chối trước khi thực thi. Không tính các điều kiện đó là thanh lý thành công. Cùng mã hai owner bị chặn ở alpha_portfolio. Yêu cầu hai lần giảm bắt buộc bị chặn ở điều kiện maintenance IOC trước khi mở tài khoản.
 
 **W-M2 mở.** Với claim A 110, phí 4, funding ghi nhận −80 hoặc −140 tại t16, policy yêu cầu chuyển 50 ở t17. Cả hai lần chuyển 30 claim sang B, còn A 80. Số dư phân bổ residual bằng 0. Trường hợp đầu có INVALID_REDEMPTION_CAPITAL, trường hợp sau có NONPOSITIVE_FLOW_BOUNDARY_REQUIRES_NEW_SEGMENT. Không dùng hai kết quả này làm lợi suất hợp lệ. Đây là chuyển quyền nội bộ, không có bằng chứng tạo tiền hoặc rút tiền khỏi ví. Giới hạn hiện dùng principal trừ margin và hold với headroom toàn tài khoản. MAC cần kiểm biên trước và sau receipt, realized, UPL, phí, funding và correction theo owner, quyền dùng vốn ở B và restore. Giữ đối chứng P11 tại t15 trước funding.
+
+### W-A và C-A · Kiểm chéo ba bên
+
+Codex kiểm lại 76 ID của Claude trên từng bản cài trước C5 với JIT tắt. 28 ID bao phủ các lịch W-A ở trên, 48 ID kiểm 12 ca mới của Claude qua hai backend và hai thứ tự chân. Các ca mới kiểm buffer, gross, IM và MM tại ngưỡng cùng hai phía ±0,01. Ngoài NAV và vị thế, kiểm đúng danh sách timestamp và lý do từ chối, gross và free_after_im khi có oracle, tổng phí, funding và residual. Không cộng lại 28 ID.
+
+Hai JSONL thực thi của AG trùng SHA256 d7610bc27523. Cả 16 hàng trên từng vai trò khớp lịch vị thế, gross và NAV qua bảy bar. Oracle phân số Claude c19bd1078bcb và lịch tồn kho độc lập của Codex khớp cả tổng phí và funding. Từ chối đúng chân C/E/H/B tương ứng. Không suy ra quyền khóa vốn trên lệnh đang chờ hoặc atomic thực tại sàn.

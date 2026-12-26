@@ -98624,3 +98624,7 @@ Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đú
 #### P0-03/04 · Nhận W-S r4 và W-M r6
 
 [Đối chiếu Codex trên hai vai trò](../docs/upgrades/p0/cross-review.md#w-s-r4-và-w-m-r6--phân-bổ-sau-funding). 19 ID khớp, gồm 11 ID thay thế. Chuyển vốn sau funding gây hai trạng thái lợi suất không hợp lệ, chưa nhận thanh lý. AG W-M2 và Claude C-S kiểm riêng quyền chuyển claim. Giữ .maturin/p0/ws-m/manifest.sha256 e6f9c743f767b9a7b28855601ec1de81fda9abd63c75ed361e0d97481b82de1c đã đọc lại. Budget 64 MiB, không scratch, đĩa chung giảm 221.184 byte.
+
+#### P0-01 · Nghiệm thu W-A và C-A
+
+[Đối chiếu ba bên](../docs/upgrades/p0/cross-review.md#w-a-và-c-a--kiểm-chéo-ba-bên). Codex chạy thêm kiểm tra chi phí và lý do từ chối, 76/76 từng vai trò trước C5, 48 ID ngoài lịch cũ. Giữ .maturin/p0/ca/manifest.sha256 5278bda0bdd97536d90768aef600e6d3af19f8bdc94b955df0e669eaed2c7db7 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung tăng 7.536.640 byte.
