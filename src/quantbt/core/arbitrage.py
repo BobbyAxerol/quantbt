@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
-from math import floor, gcd, isfinite, lcm
+from math import gcd, isfinite, lcm
 from typing import Dict, Mapping, Optional, Tuple
 
 import numpy as np
@@ -35,6 +35,7 @@ class ArbitrageType(str, Enum):
     CALENDAR_SPREAD = "calendar_spread"
     FUNDING = "funding"
     STAT_ARB_PAIR = "stat_arb_pair"
+    LINEAR_PACKAGE = "linear_package_v1"
     INDEX_BASKET = "index_basket"
     TRIANGULAR = "triangular"
     CROSS_EXCHANGE = "cross_exchange"
@@ -51,6 +52,7 @@ class ContractType(str, Enum):
 
 
 class HedgePolicyKind(str, Enum):
+    SIGNED_CONTRACTS = "signed_contracts"
     BASE_QTY_EQUAL = "base_qty_equal"
     DELTA_NEUTRAL = "delta_neutral"
     NOTIONAL_NEUTRAL = "notional_neutral"
@@ -359,6 +361,56 @@ class ArbitrageSpec:
 
 
 @dataclass(frozen=True)
+class LinearPackageArbSpec(ArbitrageSpec):
+    """Signed linear legs with optional ratio rebalancing and gross account limits."""
+
+    arb_type: ArbitrageType = field(default=ArbitrageType.LINEAR_PACKAGE, init=False)
+    min_free_equity: float = 0.0
+    max_gross_notional: Optional[float] = None
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "legs", tuple(self.legs))
+        super().__post_init__()
+        for name, value in (("min_free_equity", self.min_free_equity),
+                            ("max_gross_notional", self.max_gross_notional)):
+            if name == "max_gross_notional" and value is None:
+                continue
+            if (isinstance(value, bool) or not isinstance(value, (float, int))
+                    or not isfinite(value) or value < 0):
+                raise ValueError(f"{name} must be a finite non-negative amount")
+        policy = self.execution_policy
+        if (policy.kind is not PackageExecutionKind.ATOMIC_ALL_OR_NONE
+                or policy.order_type is not OrderType.MARKET or policy.tif is not TimeInForce.IOC):
+            raise ValueError("linear_package_v1 requires atomic MARKET IOC")
+        hedge = self.hedge_policy
+        if (hedge.kind not in (HedgePolicyKind.SIGNED_CONTRACTS, HedgePolicyKind.BASE_QTY_EQUAL)
+                or type(hedge.freeze_on_entry) is not bool or hedge.rebalance_threshold is not None
+                or hedge.rebalance_interval is not None):
+            raise ValueError("use signed_contracts or base_qty_equal without threshold or interval")
+        if (self.margin_model != MarginModel() or self.cost_model != CostModel()
+                or self.lifecycle_model != LifecycleModel() or self.carry_model != CarryModel()
+                or self.signal_model != SignalModel() or self.spread_formula != SpreadFormula()):
+            raise ValueError("use external signals, leg fees/funding and endpoint gross margin")
+        sizing = self.sizing_policy
+        budget = sizing.base_qty if sizing.kind is SizingPolicyKind.TARGET_BASE_QTY else sizing.notional
+        if sizing.kind is SizingPolicyKind.EQUITY_FRACTION or budget is None or not isfinite(budget):
+            raise ValueError("a finite base quantity or notional is required")
+        if sizing.kind is SizingPolicyKind.TARGET_NOTIONAL_TO_BASE_QTY and not sizing.reference_symbol:
+            raise ValueError("reference_symbol is required for reference notional")
+        if len({leg.venue for leg in self.legs}) != 1 or len({leg.quote_currency for leg in self.legs}) != 1:
+            raise ValueError("linear_package_v1 requires a single venue and quote currency")
+        for leg in self.legs:
+            if (leg.contract_type is not ContractType.LINEAR or not leg.quote_currency
+                    or leg.expiry is not None or leg.settlement_policy is not None):
+                raise ValueError("linear_package_v1 requires open-ended linear contracts")
+            if not all(isfinite(v) for v in (leg.contract_size, leg.qty_step, leg.tick_size,
+                                              leg.min_qty, leg.min_notional, leg.fee_rate or 0)):
+                raise ValueError("linear package leg parameters must be finite")
+        if len({leg.ratio > 0 for leg in self.legs}) != 2:
+            raise ValueError("linear_package_v1 requires both long and short legs")
+
+
+@dataclass(frozen=True)
 class BasisArbitrageSpec(ArbitrageSpec):
     arb_type: ArbitrageType = ArbitrageType.BASIS
 
@@ -517,6 +569,7 @@ def build_arbitrage_order_plan(
     min_abs_delta: float = 1e-12,
     *,
     defer_missing_closes: bool = False,
+    _defer_account_delta: bool = False,
     first_executable_bar: int = 0,
     contract_sizes: Optional[Mapping[str, float]] = None,
 ) -> ArbitragePlan:
@@ -553,8 +606,34 @@ def build_arbitrage_order_plan(
         _validate_plan_market_data(close_dict, symbols, idx)
         tradable = np.ones((len(idx), len(symbols)), dtype=bool)
     _reject_unsupported_contract_sizing(spec)
+    custom = isinstance(spec, LinearPackageArbSpec)
+    if custom:
+        if isinstance(signal, pd.Series) and (
+            not isinstance(signal.index, pd.DatetimeIndex)
+            or not signal.index.is_unique or not signal.index.is_monotonic_increasing
+        ):
+            raise ValueError("linear package signal requires a unique increasing time index")
+        if not np.isfinite(np.asarray(signal, dtype=float)).all():
+            raise ValueError("linear package signal must be finite")
     sig = _align_signal(signal, idx)
+    if custom:
+        if not np.isfinite(sig).all() or set(hedge_ratios or {}) - set(symbols):
+            raise ValueError("invalid signal or unknown hedge ratio symbol")
+        for value in (hedge_ratios or {}).values():
+            if isinstance(value, pd.Series) and (not isinstance(value.index, pd.DatetimeIndex)
+                    or not value.index.is_unique or not value.index.is_monotonic_increasing):
+                raise ValueError("hedge ratios require a unique increasing time index")
+            values = np.asarray(value, dtype=float)
+            if not np.isfinite(values).all() or (values == 0).any():
+                raise ValueError("hedge ratios must be finite and nonzero")
     ratio_dict = _build_ratio_series(spec, hedge_ratios, symbols, idx)
+    dynamic = custom and not spec.hedge_policy.freeze_on_entry
+    previous_weights = None
+    if custom and not dynamic:
+        # Missing quotes may delay sizing at executable prices. Later hedge
+        # updates cannot retroactively change the weights of a pending signal.
+        transition = sig.ne(sig.shift())
+        ratio_dict = {s: series.where(transition).ffill() for s, series in ratio_dict.items()}
 
     orders = []
     rejections = []
@@ -562,13 +641,21 @@ def build_arbitrage_order_plan(
     current_signal = 0.0
     target_rows = []
     ratio_rows = []
+    submissions = []
 
     for bar, ts in enumerate(idx):
         raw_signal = float(sig.loc[ts])
-        if abs(raw_signal) < min_abs_delta:
+        if not custom and abs(raw_signal) < min_abs_delta:
             raw_signal = 0.0
 
-        changed = bar >= first_executable_bar and abs(raw_signal - current_signal) > min_abs_delta
+        # min_abs_delta is denominated in contracts, not in signal units.
+        changed = bar >= first_executable_bar and (
+            raw_signal != current_signal if custom else abs(raw_signal - current_signal) > min_abs_delta
+        )
+        if dynamic:
+            weights = tuple(ratio_dict[s].iat[bar] for s in symbols)
+            if bar >= first_executable_bar and raw_signal and weights != previous_weights:
+                changed = True
         if changed and not tradable[bar].all():
             rejections.append(PackageRejection(
                 timestamp=ts,
@@ -580,6 +667,15 @@ def build_arbitrage_order_plan(
         if changed:
             target_units = _compute_target_units(spec, raw_signal, sizes, ts, close_dict, ratio_dict)
             failed = _validate_target_units(spec, target_units, ts, close_dict, sizes)
+            if custom and raw_signal:
+                if len({ratio_dict[s].loc[ts] > 0 for s in symbols}) != 2:
+                    raise ValueError("ratio update must retain both long and short legs")
+                for symbol, amount in target_units.items():
+                    if abs(amount) <= min_abs_delta:
+                        failed[symbol] = {"below_package_quantum": abs(amount)}
+                    delta = abs(amount - current_units[symbol])
+                    if not _defer_account_delta and 0 < delta <= min_abs_delta:
+                        failed[symbol] = {"delta_below_package_quantum": delta}
             if failed:
                 rejections.append(
                     PackageRejection(
@@ -596,8 +692,15 @@ def build_arbitrage_order_plan(
                     for failed_symbol in failed:
                         target_units[failed_symbol] = current_units[failed_symbol]
 
+            if custom and not failed:
+                submissions.append(bar)
             for symbol in symbols:
                 delta = target_units[symbol] - current_units[symbol]
+                if custom and _defer_account_delta:
+                    # This stage only proposes targets. A rejected IOC never
+                    # becomes the baseline for the next executable delta.
+                    current_units[symbol] = target_units[symbol]
+                    continue
                 if abs(delta) <= min_abs_delta:
                     continue
                 side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
@@ -624,6 +727,8 @@ def build_arbitrage_order_plan(
                 current_units[symbol] = target_units[symbol]
 
             current_signal = raw_signal
+            if dynamic:
+                previous_weights = weights
 
         target_rows.append({symbol: current_units[symbol] for symbol in symbols})
         ratio_rows.append({symbol: float(ratio_dict[symbol].loc[ts]) for symbol in symbols})
@@ -642,6 +747,7 @@ def build_arbitrage_order_plan(
             "hedge_policy": spec.hedge_policy.kind.value,
             "sizing_policy": spec.sizing_policy.kind.value,
             "contract_sizes": sizes,
+            **({"ioc_submissions": tuple(submissions)} if custom else {}),
         },
     )
 
@@ -653,7 +759,8 @@ def round_down_to_step(value: float, step: float) -> float:
         raise ValueError("step must be >= 0")
     if step == 0.0:
         return value
-    return floor((value + 1e-15) / step) * step
+    quantum = Fraction(str(step))
+    return float((Fraction(str(value)) // quantum) * quantum)
 
 
 def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
@@ -727,6 +834,8 @@ def _compute_target_units(
     else:
         raise NotImplementedError("equity_fraction sizing is reserved for engine phase")
 
+    if isinstance(spec, LinearPackageArbSpec):
+        base_qty = _round_to_common_step(base_qty, spec.legs, contracts_per_unit)
     return {
         symbol: float(base_qty * contracts_per_unit[symbol] * side)
         for symbol in sizes
@@ -798,8 +907,12 @@ def _validate_target_units(
         if leg.min_notional > 0.0 and notional < Fraction(str(leg.min_notional)):
             reasons["min_notional"] = leg.min_notional
         if leg.qty_step > 0.0:
-            rounded = round_down_to_step(qty, leg.qty_step)
-            if abs(qty - rounded) > 1e-12:
+            # Decimal quantities such as 33.73 are exactly 3373 lots of 0.01.
+            # A binary floor can incorrectly remove the final lot.
+            step = Fraction(str(leg.qty_step))
+            nearest = float(round(Fraction(str(qty)) / step) * step)
+            tolerance = 0.0 if isinstance(spec, LinearPackageArbSpec) else min(1e-12, leg.qty_step / 4)
+            if abs(qty - nearest) > tolerance:
                 reasons["qty_step"] = leg.qty_step
         if reasons:
             reasons["qty"] = qty

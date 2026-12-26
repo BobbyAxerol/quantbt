@@ -40,6 +40,7 @@ from .core.arbitrage import (
     CrossExchangeArbSpec,
     FundingArbitrageSpec,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     OptionsVolArbSpec,
     SpotPerpCashCarrySpec,
     StatArbPairSpec,
@@ -1984,6 +1985,8 @@ class QuantBTEndpoint:
 
         Supported today:
 
+        - `LinearPackageArbSpec`: custom signed legs on one linear account,
+          atomic market IOC simulation at observed closes.
         - `BasisArbitrageSpec` and `StatArbPairSpec`: native event, native
           vectorized, and Nautilus best-effort leg validation.
         - `CalendarSpreadSpec`, `FundingArbitrageSpec`, and
@@ -2009,6 +2012,8 @@ class QuantBTEndpoint:
             return cls(_config_from_kwargs(**family_config_values(spec, facade="arbitrage",
                 arb_type=arb_type, backend=backend, default_backend="native_event", kwargs=kwargs)))
         metadata = dict(kwargs.pop("metadata", {}))
+        if isinstance(spec, LinearPackageArbSpec) and arb_type != spec.arb_type.value:
+            raise ValueError("LinearPackageArbSpec requires arb_type='linear_package_v1'")
         metadata["arb_type"] = arb_type
         kwargs.setdefault("contract_size", None)
         return cls(
@@ -2085,6 +2090,16 @@ class QuantBTEndpoint:
                 "sizing": "native lots/currency counts require a separate family request",
                 "requires": "FamilyExecutionSpec with accounting_backend='native_currency_v1'",
                 "limits": "ARBITRAGE_NATIVE_CURRENCY_REQUIRED for legacy spot/debt/yield; no implicit legacy-spec translation",
+            },
+            "LinearPackageArbSpec": {
+                "status": "supported",
+                "backends": "native_event,native_vectorized",
+                "route": "run_package_arbitrage",
+                "account_profile": "linear_package_v1",
+                "admission_limits": "min_free_equity,max_gross_notional",
+                "rebalance": "signal change by default, also ratio change if freeze_on_entry=False",
+                "sizing": "target_base_qty,target_gross_notional,target_notional_to_base_qty",
+                "limits": "one venue and quote, signed linear legs, close MARKET IOC atomic simulation only; vectorized uses Numba units, no direct Rust target ABI",
             },
             "IndexBasketArbSpec": {
                 "status": "supported",
@@ -4351,7 +4366,7 @@ class QuantBTEndpoint:
         spec = self.config.arbitrage_spec
         if spec is None:
             raise ValueError("arbitrage endpoint requires an arbitrage spec")
-        phase_g_package_specs = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec)
+        phase_g_package_specs = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec, LinearPackageArbSpec)
         schema_only_specs = (CrossExchangeArbSpec, TriangularArbSpec, OptionsVolArbSpec)
         if isinstance(spec, schema_only_specs):
             if isinstance(spec, OptionsVolArbSpec):
@@ -4406,6 +4421,7 @@ class QuantBTEndpoint:
         if backend == "native_event":
             self.engine = NativeEventBackend(
                 NativeEventConfig(
+                    _close_package=spec if isinstance(spec, LinearPackageArbSpec) else None,
                     account=self.config.account,
                     execution=self.config.execution,
                     fee_rate=self.config.v2_fee_rate,
@@ -5145,11 +5161,12 @@ class QuantBTEndpoint:
         resolve_market_targets=False, target_constraints=None,
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
-        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
+        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals, require_unit_contracts
         from .adapters.nautilus.package_admission import require_legacy_bracket_clock
         from .core.nautilus_liquidity import is_native_candle_profile
 
         require_distinct_binance_perpetuals(symbols)
+        require_unit_contracts(symbols, self.config.contract_size, self.config.instruments)
         if is_native_candle_profile(self.config.execution_contract):
             if resolve_market_targets:
                 raise NotImplementedError("native candle packages require explicit order quantities")

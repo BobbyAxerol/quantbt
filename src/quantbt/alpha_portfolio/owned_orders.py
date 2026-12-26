@@ -53,7 +53,7 @@ def _bind(component, commands, openings, splits, mandates, reduction_policy):
         or len(set(mandates)) != len(mandates)
     ):
         raise ValueError("bind each pooled mandate command exactly once")
-    if type(reduction_policy) is not str or reduction_policy not in ("opening_only", "received_fills_v1"):
+    if type(reduction_policy) is not str or reduction_policy not in ("opening_only", "received_fills_v1", "received_release_v1"):
         raise ValueError("unsupported reduction policy")
     pending = set(mandates)
     budgets = defaultdict(int)
@@ -189,7 +189,7 @@ def _bind(component, commands, openings, splits, mandates, reduction_policy):
         versions = [cmd, *maxima.get(order, ())]
         if all(item.demand_unit == "lots" for item in versions):
             ceilings[order] = max(item.demand_count for item in versions)
-    dynamic = reduction_policy == "received_fills_v1"
+    dynamic = reduction_policy != "opening_only"
     if dynamic:
         for order, cmd in reductions.items():
             key = roots[order].key

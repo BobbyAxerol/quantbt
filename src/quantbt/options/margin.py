@@ -16,7 +16,7 @@ from ..core.schema import LiquiditySide, OrderSide
 from .fees import OptionFeeResult
 from .ledger import OptionLedger
 from .schema import OptionInstrumentSpec
-from .validation import conversion_rate as _conversion_rate, finite_number
+from .validation import conversion_rate as _conversion_rate, finite_number, monetary_product
 
 
 class OptionMarginModel(str, Enum):
@@ -137,8 +137,9 @@ def calculate_option_margin(
         mark = _positive_map_value(marks, symbol, "mark")
         conversion = _conversion_rate(instrument.premium_currency, rates, reporting_currency)
         qty = finite_number(position.qty, f"position qty for {symbol}")
-        long_value = max(qty, 0.0) * mark * instrument.multiplier * conversion
-        short_abs_value = max(-qty, 0.0) * mark * instrument.multiplier * conversion
+        value = monetary_product(qty, mark, instrument.multiplier, conversion)
+        long_value = max(value, 0.0)
+        short_abs_value = max(-value, 0.0)
         underlying = _underlying_price(instrument, underlying_prices)
         short_floor = 0.0
         if qty < 0.0 and cfg.model in (
@@ -147,7 +148,9 @@ def calculate_option_margin(
             # Underlying prices are in quote currency. Scenario PnL and
             # premium values below use the separate premium currency.
             quote_conversion = _conversion_rate(instrument.quote_currency, rates, reporting_currency)
-            short_floor = -qty * underlying * instrument.multiplier * quote_conversion * cfg.short_option_margin_rate
+            short_floor = monetary_product(
+                -qty, underlying, instrument.multiplier, quote_conversion, cfg.short_option_margin_rate
+            )
         if cfg.model is OptionMarginModel.NO_MARGIN_RESEARCH:
             requirement = 0.0
             reason = "research_no_margin"

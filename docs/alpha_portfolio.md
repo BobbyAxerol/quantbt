@@ -1,5 +1,7 @@
 # Shared-capital alpha portfolios
 
+For scheduled same-instrument orders, see [shared reduction rights after confirmed cancellation](upgrades/p0/shared.md). This policy is opt-in.
+
 `QuantBTEndpoint.alpha_portfolio()` runs order-driven alphas against one
 native account. Each alpha owns a disjoint instrument set and has a capital
 claim, mandate and receipt history. The native account owns admission, fills,

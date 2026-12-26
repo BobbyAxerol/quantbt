@@ -5,6 +5,7 @@ Multi-currency option ledger.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from decimal import Context, Decimal, localcontext
 from typing import Dict, Optional
 
 import pandas as pd
@@ -13,7 +14,7 @@ from ..core.orders import Fill
 from ..core.schema import OrderSide
 from .fees import OptionFeeResult
 from .schema import OptionInstrumentSpec
-from .validation import conversion_rate as _conversion_rate, currency_amounts, finite_number
+from .validation import conversion_rate as _conversion_rate, currency_amounts, finite_number, monetary_product
 
 
 @dataclass
@@ -105,14 +106,24 @@ class OptionLedger:
         premium_currency = instrument.premium_currency
         fee_amount = finite_number(fee.fee if fee is not None else fill.fee, "applied fee", minimum=0.0)
         fee_currency = fee.currency if fee is not None else premium_currency
-        premium = finite_number(float(fill.qty) * float(fill.price) * float(instrument.multiplier), "premium")
+        premium = finite_number(monetary_product(fill.qty, fill.price, instrument.multiplier), "premium")
         premium_cash_delta = premium if fill.side is OrderSide.SELL else -premium
         cash = dict(self.cash)
-        cash[premium_currency] = finite_number(cash.get(premium_currency, 0.0) + premium_cash_delta, "cash after premium")
         fees = dict(self.fees)
-        if fee_amount:
-            cash[fee_currency] = finite_number(cash.get(fee_currency, 0.0) - fee_amount, "cash after fee")
-            fees[fee_currency] = finite_number(fees.get(fee_currency, 0.0) + fee_amount, "total fees")
+        # Premium and fee on the same wallet form one posting. Do not round
+        # an intermediate balance before the fee or mix different currencies.
+        with localcontext(Context(prec=80)):
+            net = Decimal(str(cash.get(premium_currency, 0.0))) + Decimal(str(premium_cash_delta))
+            charge = Decimal(str(fee_amount))
+            if fee_currency == premium_currency:
+                net -= charge
+            elif fee_amount:
+                balance = Decimal(str(cash.get(fee_currency, 0.0))) - charge
+                cash[fee_currency] = finite_number(balance, "cash after fee")
+            cash[premium_currency] = finite_number(net, "cash after premium")
+            if fee_amount:
+                total = Decimal(str(fees.get(fee_currency, 0.0))) + charge
+                fees[fee_currency] = finite_number(total, "total fees")
         previous = self.positions.get(fill.symbol)
         position = replace(previous, realized_pnl_by_currency=dict(previous.realized_pnl_by_currency)) if previous is not None else OptionPosition(
             symbol=fill.symbol,
@@ -240,24 +251,27 @@ class OptionLedger:
         reporting_currency: str = "USD",
     ) -> float:
         """Return marked equity in reporting currency."""
-        total = 0.0
-        for currency, amount in self.cash.items():
-            total = finite_number(total + finite_number(amount, f"cash[{currency}]") * _conversion_rate(currency, conversion_rates, reporting_currency), "cash equity")
-        for symbol, position in self.positions.items():
-            finite_number(position.qty, f"position[{symbol}]")
-            if position.is_flat:
-                continue
-            if not marks or symbol not in marks:
-                raise ValueError(f"missing mark for {symbol}")
-            if not instruments or symbol not in instruments:
-                raise ValueError(f"missing instrument for {symbol}")
-            instrument = instruments[symbol]
-            total += (
-                float(position.qty)
-                * finite_number(marks[symbol], f"mark[{symbol}]", minimum=0.0)
-                * finite_number(instrument.multiplier, f"multiplier[{symbol}]", positive=True)
-                * _conversion_rate(instrument.premium_currency, conversion_rates, reporting_currency)
-            )
+        # Premium cash nearly cancels the short mark. Round only after
+        # conversion and netting, so equality at IM survives the FX products.
+        with localcontext(Context(prec=80)):
+            total = Decimal(0)
+            for currency, amount in self.cash.items():
+                balance = finite_number(amount, f"cash[{currency}]")
+                rate = _conversion_rate(currency, conversion_rates, reporting_currency)
+                total += Decimal(str(balance)) * Decimal(str(rate))
+            for symbol, position in self.positions.items():
+                qty = finite_number(position.qty, f"position[{symbol}]")
+                if position.is_flat:
+                    continue
+                if not marks or symbol not in marks:
+                    raise ValueError(f"missing mark for {symbol}")
+                if not instruments or symbol not in instruments:
+                    raise ValueError(f"missing instrument for {symbol}")
+                instrument = instruments[symbol]
+                mark = finite_number(marks[symbol], f"mark[{symbol}]", minimum=0.0)
+                multiplier = finite_number(instrument.multiplier, f"multiplier[{symbol}]", positive=True)
+                rate = _conversion_rate(instrument.premium_currency, conversion_rates, reporting_currency)
+                total += Decimal(str(qty)) * Decimal(str(mark)) * Decimal(str(multiplier)) * Decimal(str(rate))
         return finite_number(total, "equity")
 
     def equity_identity_report(

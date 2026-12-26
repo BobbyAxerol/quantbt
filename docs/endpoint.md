@@ -615,6 +615,15 @@ For the full contract taxonomy and certification workflow, read
 
 ## Nautilus Support Matrix
 
+Use unit contracts on the Nautilus signal, orders, DCA, bracket, portfolio,
+basket and basis/stat-arb adapters, including supported Candle routes.
+A non-unit multiplier for a traded symbol in either the request or the
+instrument declaration raises an error before matching. Fractional quantities
+use the lot step. A multiplier changes PnL and cannot substitute for a lot step.
+These routes do not guarantee forced liquidation.
+Do not use their returns to certify a leveraged account. See the
+[profile checks](upgrades/p0/other.md) and verify the native account separately.
+
 Services can inspect current Nautilus adapter coverage before constructing a
 run:
 
@@ -2548,6 +2557,11 @@ Routing:
 
 ## Arbitrage
 
+Use [custom atomic linear packages](upgrades/p0/arbitrage.md) for signed multi-leg spreads with explicit sizing, timing and admission rules.
+Choose `freeze_on_entry=False` for ratio-driven decisions. Use `min_free_equity`
+to keep a quote buffer and `max_gross_notional` to cap the final gross book.
+Only close-based MARKET IOC packages are supported by this profile.
+
 Use this for package-style arbitrage where one scalar signal expands into
 multiple legs that should be sized together.
 
@@ -2610,6 +2624,7 @@ validation is controlled backtest validation, not live venue execution.
 
 | Spec | Native event | Native vectorized | Nautilus | Notes |
 |---|---:|---:|---:|---|
+| `LinearPackageArbSpec` | yes | yes | no | atomic MARKET IOC, one quote, observed closes |
 | `BasisArbitrageSpec` | yes | yes | package validation | linear USDM-style legs only today |
 | `StatArbPairSpec` | yes | yes | package validation | frozen or rebalance-threshold hedge-ratio pair; dynamic `hedge_ratios` supported |
 | `CalendarSpreadSpec` | yes | yes | no | package-style futures spread |

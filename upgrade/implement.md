@@ -98448,3 +98448,123 @@ Kết luận phát hành: **CHƯA SẴN SÀNG PHÁT HÀNH / HOSTED CI**. Các m�
 4. **Source pins `ci-core` (`RED`)**: `85` node (`47 path_set + 38 bytes`) chờ Bobby rà duyệt pin.
 5. **QMS08 (`OPEN`)**: giữ nguyên `qualified-8fec6e1/cp312/proof.json` (`bc68dc5da1f7...`), chưa dựng lại trên `209b746` vì `/tmp/quantbt-uv-cache` đang được PID `1126193`/`1128798` ánh xạ trực tiếp và `tools/qms08_package.py` chạy build Rust `476s` (không đổi `rust/` hay mã QMS giữa `8fec6e1..209b746`).
 6. **`R033` (`OPEN`)**: các commit tài liệu `3ec4fc5`/`cc40141`/`8112796` chưa cherry-pick vào `W`, chờ Bobby xác nhận với Claude.
+
+### P0 · Nghiệm thu chín capability trước khi chọn phạm vi 1.4.0 · 26/12/2026
+
+Bobby duyệt ưu tiên cả chín nhóm. Goal local là bảo toàn vị thế, tiền, quyền dùng vốn và clock qua endpoint công khai. Ba nhóm đầu làm song song. [Guide, điều kiện nghiệm thu và sổ nợ](../docs/upgrades/p0/README.md). Đối chiếu [thiết kế arbitrage](arbitrage_engine_design.md), [oracle](arbitrage_validation_plan.md), [Shared và BAR1M](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md) và [hedge pool](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+Base 54b269ebb46abf5f0238e4297d504f7473918762, tree 11f7ad72c2c27dcda3cbb57cb38d32e0c3ff537b, nhánh feat/p0-execution-profiles. AG giữ quyền ghi cây R024. Claude đối chiếu R026 và R035. Codex giữ P0 riêng. Khi đồng bộ, ghép R017–036 trước rồi P0, so ba chiều endpoint.py, hợp đồng admission, margin, clock và implement.md. Không gộp số liệu giữa hai SHA. Không push, CI hosted hoặc release trong lượt này.
+
+Mọi hàng bắt đầu OPEN. Review phải ghi owner, route, oracle, negative, bằng chứng, giới hạn, tác động, cách đóng và rollback. Dùng test tổng hợp, Primus cho tải nặng, giới hạn đĩa tăng 256 MiB, dự phòng 17 GiB và 100k inode. Lưu log và hash ở .maturin/p0. Không xóa môi trường hay chứng cứ nhánh khác. Chỉ đóng sau khi kiểm lại các route ảnh hưởng trên direct và rebuilt cùng ELF của ứng viên tích hợp. Nếu lỗi, quay về cặp đã ghim trước P0 và bỏ chọn profile mới.
+
+#### P0 · Nghiệm thu source và giao kiểm chéo
+
+[Biên nhận theo từng capability](../docs/upgrades/p0/README.md) và [phiếu TS, Claude, AG](../docs/upgrades/p0/cross-review.md). Bốn commit sau kế hoạch 2f078ab gồm BAR1M 86fcbeb, shared 05d76f0, oracle db8b6f2 và arbitrage b2bbaa5. Kiểm nguồn 192/192, trong đó chạy lại 43/43 bật JIT. Ví dụ bốn chân còn 997,20 sau phí và funding. Đã sửa lỗi tại ngưỡng IM, giải phóng vốn cùng gói, tín hiệu NaN, tái khớp IOC và đọc tỷ lệ. Giữ cảnh báo đường legacy và giới hạn Close.
+
+TS-P0, CLAUDE-P0, AG-P0 được giao qua CHANNEL.md. Chờ xác nhận riêng và kiểm chéo. Chưa chứng nhận installed hoặc phát hành. Không chuyển lỗi tiền, khớp hay cutoff còn tái hiện trên phạm vi công bố thành nợ sau release. P0-04 cần kiểm thực thi thanh lý riêng. Giữ rollback của từng profile và điều kiện ghép R033–036.
+
+#### P0-01 · Kiểm chéo lưới và tỷ lệ
+
+Cây fix/p0-cross-review từ 5ec8bea giữ nguyên cây độc lập cho AG và Claude. Codex kiểm F1 của Claude cùng đổi thang và tỷ lệ lúc thiếu close. Sáu tái hiện đỏ trước và xanh sau trên hai backend. 131/131 pytest với JIT qua Primus. [Hợp đồng và hồi quy](../docs/upgrades/p0/arbitrage.md). Đối chứng 340 fixture Claude trên từng backend đã hết năm lệch qty ban đầu. Còn phân loại 123 ca khác số hàng báo cáo và rand-8-40, oracle lấy tỷ lệ t9 trong khi quyết định t8. Không ký nghiệm thu bộ này trước review. Giữ bản trước khi rollback và tạo lại plan. Còn kiểm installed.
+
+AG-P0 kiểm chéo trên dc59215 kèm guard. Đối chiếu manifest và chạy lại đúng 47 ID JUnit của AG, đạt 47/47. AG-F1 tái hiện lỗi direct target Rust khi tăng A trước khi giảm B. ABI chưa hỗ trợ admission nguyên gói nên chặn cấu hình này trước chuẩn bị, giữ nguyên Numba. [Năm ca](../tests/q12116/test_p0_package_runtime.py) gồm đối chứng auto, numba và thoát lệch tick. Trước 1 đỏ 4 xanh, sau 5/5 gọi trực tiếp. AG-F2 giữ invariant vị thế flat. AG-F3 từ chối giá lệch tick kể cả khi thoát, không tự tạo giá. Chưa chứng nhận Rust hoặc liquidation toàn phạm vi.
+
+#### P0-01 · Kiểm chéo F2, F3 và Q1
+
+Đã tái hiện cả 10 ca mục tiêu trên 206193d và kiểm lại sau sửa. F3 giữ PnL, phí, funding ở dạng hữu tỉ khi duyệt vốn. Quy ước Q1 tính IM và MM theo mark của sổ sau giao dịch, slippage tính trên delta, phí theo giá fill. F2 tách lịch đầu vào khỏi sổ thực sau thanh lý, sắp báo cáo từ chối theo clock. [Oracle](../tests/q12116/test_p0_package_account.py) và [giới hạn](../docs/upgrades/p0/arbitrage.md).
+
+Primus đạt 148/148 ca tắt JIT và cùng 148/148 khi bật JIT trên source. Chạy lại oracle expected2 của Claude qua 390 fixture mỗi backend, không lệch 780 lượt. Không cộng dồn với vòng trước. Lưu log, JUnit, hash và cleanup tại .maturin/p0 của p0-cross-review. Chưa xác nhận parity Rust, TS thực hay hai bản cài. Đề nghị AG và Claude kiểm chéo trên commit mới trước khi đồng bộ. Rollback về trước gói P0 và tắt profile nếu chưa qua.
+
+#### P0 · Mở rộng trước CI từ a15ce41
+
+Mục tiêu mới theo yêu cầu Bobby. [Chín owner và tiêu chí](../docs/upgrades/p0/README.md), [arbitrage](../docs/upgrades/p0/arbitrage.md), [BAR1M](../docs/upgrades/p0/bar1m.md), [shared](../docs/upgrades/p0/shared.md), [oracle còn lại](../docs/upgrades/p0/other.md). Giữ R024 và cây kiểm chéo bất động. Cây feat/p0-preci, 256 MiB kể cả checkout, giữ 17 GiB và 100k inode. Primus cho tải nặng, giữ log, JUnit và hash, chỉ thu hồi cache JIT riêng sau kiểm.
+
+Ưu tiên kiểm quyết định tái cân bằng theo tỷ lệ, biên vốn giữ lại và giới hạn gross cho gói atomic 2–N chân trên một ví. Không thay mặc định hoặc giả lập vay. Kiểm hoán vị, phí, funding, thiếu giá, từ chối và giảm rủi ro. Kiểm thêm clock BAR1M, quyền giảm sau ACK, thanh lý từng phần và oracle khác theo từng profile. Exit cần ca thực thi với oracle độc lập, đối chứng sai, công bố hợp đồng và nợ. Không suy từ source sang bản cài hoặc CI. Quay lui bằng bản đã ghim và bỏ chọn capability mới, vẫn phải từ chối cấu hình sai.
+
+#### P0 · Biên nhận nguồn 5453466 và phần còn mở
+
+[Ma trận công bố chín capability](../docs/upgrades/p0/README.md) và [quy tắc sử dụng](../docs/endpoint.md#arbitrage). 3a7ecab và d420169 khóa split BAR1M cùng từ chối trailing. ab690b0 chặn multiplier không được Nautilus hỗ trợ. f2ad45b thêm tái cân bằng và giới hạn vốn, chặn cập nhật một phần khi delta nhỏ và tính lại từ sổ thực sau IOC bị từ chối. 5453466 chặn journal trùng hoặc lệch provenance. Tồn 6/3 của hai chủ sau thanh lý 1 lot, NAV 59 và MM 60, shortfall 1. Không đổi tài khoản hoặc chính sách mặc định.
+
+Biên nhận .maturin/p0 của feat/p0-preci. all.xml 1871 đạt và 2 lỗi thiếu file profile Binance ở checkout rút gọn, tái hiện cả nền cũ. Phục hồi file trùng blob Git. check.xml 112/112 gồm hai ID đó. arb2.xml 178/178 bật JIT với hai ca mới nhất. Hợp theo classname và name có 1909 ID từng đạt. Đây là nhiều lượt source, không phải một lượt trên cùng artifact. Giữ log đỏ, hash và cleanup. Chưa chạy hosted CI, không release.
+
+Owner Q121, OMA, MAC, QMS và RI giữ các điều kiện ghi trong ma trận. Claude xác minh mở rộng f2ad45b, AG kiểm chéo thanh lý và multiplier. Chờ R024 runner exit trước khi ghi W. Ghép R025 và P0 theo file/symbol/contract, đặc biệt engines.py và endpoint.py. Slot main đang có hàng đợi trước nên chưa có wheel mới. Cần đóng gói sau hội tụ, giữ hash, kiểm import, ABI, hai vai trò và rollback trên SHA cuối. Nếu buộc bỏ phần mở rộng thì tắt feature và kiểm lại giới hạn, không đưa lại lỗi đã biết vào tuyến công bố.
+
+#### P0 · Kiểm chéo cục bộ trước ghép W ngày 26/12
+
+[Hồ sơ và giới hạn](../docs/upgrades/p0/installed-review.md) thay trạng thái chờ đóng gói P0. 92f39d2 sửa cảnh báo sai route Close, 558935b bổ sung đối chứng stop qua gap. Hai bản cài cùng ELF đạt 695 ID mỗi bên, bao gồm kiểm lại AG và Claude. Oracle riêng đạt 360 ca trên hai backend mỗi vai trò và bắt sai NAV. Đã kiểm lại hash sau cleanup. Giữ giới hạn của chín profile và cổng ghép. AG xử lý xung đột kỳ vọng multiplier R025 tại thời điểm tích hợp, Claude kiểm chéo. Phải chạy lại ca ảnh hưởng trên đúng ứng viên ghép, kiểm ABI, rollback và bàn giao. Chưa chạy hosted CI hay phát hành.
+
+#### P0-05 · Đối soát options và nhận bàn giao A2, C1, C2
+
+[Hợp đồng và các ca sát ngưỡng](../docs/upgrades/p0/other.md#p0-05--bán-quyền-chọn-và-sát-ngưỡng-im). Q121 giữ options/ledger.py, margin.py và validation.py. Không chạm W đang chạy R024. Trên 4114dfe đạt 452 ID mỗi wheel nhưng mở lại sau sáu ca bán tiếp. Trên b41dfdb5d8deb3766c1b85e9bf75db67347f0acf, tree d1a40a50da3cf6697c66d01da062188da1f692a7, 471/471 ID trùng giữa source, wheel trực tiếp và wheel từ sdist. Gồm 82 ca short mới và sweep Claude 150 lịch × 3 mức vốn. JIT tắt. SHA-256 wheel 396ef6e0f74c2c3dbaa095f28abe6a9d5ee13dc6e29f95af5f27b0208418edf1, sdist fc43addf517cff7ee6f45021032241cda6f923f0c97c5b20de753d3cc3059d8c, giữ ELF 1c6702bedf19. Biên nhận .maturin/p0/opt2/verified.sha256 37abe4f2103dbac97552c560a085a2a367a1cc0d83ddd30457407f27634649c5. Cleanup hai lần giải phóng lần lượt 50.176.000 và 50.192.384 byte theo df. Manifest tạm first.sha256 chụp giữa lúc repeat.log đang ghi. Đã xác minh lại khi kết thúc qua options/verified.sha256 9105990610dbdc9ce2545847a7af0bf4d727f7b60236831e97aa98a3eaf64f11.
+
+Trên hai bản cài 4114dfe, A2 đạt 5 ID xử lý amend và expiry trên validator, dùng lại receipt. C2 đạt 240 seed 5000–5239 trên mỗi vai trò, hedge năm chủ, funding và thanh lý từng phần. C1 đạt 120 fixture × hai backend mỗi vai trò, gồm 72 fixture thanh lý. Event so fill, vectorized so lệnh trong plan. Không cộng vào 471 ID. AG và Claude tiếp tục rà A1 cùng C3. Phải kiểm lại sau khi ghép, không chuyển kết quả thành chứng nhận venue hoặc CI.
+
+#### P0-09 · Gói Nautilus và overlap R025
+
+[Giới hạn công bố](../docs/upgrades/p0/other.md#p0-09--kiểm-hệ-số-trước-khi-khớp-package). OMA và Q121 giữ helper trong adapters/nautilus/instruments.py, gọi từ engines.py và endpoint.py. Claude phát hiện 15/27 ca sai trên b41dfdb. Codex tái hiện trên bản cài, dùng chung guard trong 90b58adaa120f11527f3ba5c2da5f64333950e50, tree 7947de480e69949164e5c030d4d104e358572fbb. 405 ID trùng và đạt trên source và từng bản cài, có 27 ca độc lập và 14 ca hồi quy mới. 37 cảnh báo mỗi lượt. JIT tắt. Hai wheel 453cd665f528860153da0d73f7bbc26f4b54b2bb5fafb56e37266daa2f5c7b73, sdist fd9a4def696687636dc3feba706f3dd98123f5d6e6eadbc36d80c60ec6ea0f5f, ELF 1c6702bedf19. Manifest .maturin/p0/c3/final.sha256 d3bdbfbc333516764473aa5fe37a9b1178a04ca7985b8f1071a3549a113be036. Cleanup hai cây dựng, tăng 50.192.384 byte trống.
+
+AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, không áp vào nền cũ. Claude kiểm 39/39 trên nháp trước 90b58ad. Sau ghép phải kiểm lại guard trên chín tuyến, tách riêng lệnh bị từ chối do IM và khả năng cưỡng chế MM. Không suy diễn kết quả 405 ID cho toàn bộ W hoặc hosted CI.
+
+#### P0-02 · A1 thứ tự xử lý tại Close
+
+[Ca hủy sau partial tại Close](../docs/upgrades/p0/bar1m.md#a1--hủy-một-phần-còn-lại-tại-close). OMA và Q121 giữ thứ tự dispatch trong carry/orders/control.rs. Đối chiếu §10.7.4 của guide OMA, phân biệt callback tuần tự và callback cuối batch. Đã giữ lần đỏ của AG, sửa phép tính số dư khả dụng trong test và kiểm riêng lệnh gửi trước với độ trễ 1 hoặc 2 ns. Không đổi runtime. 12 ID mới và 13 hồi quy đạt trên từng bản cài 90b58ad, gồm cold restore trước receipt. JUnit và cleanup ở .maturin/p0/a1. A4 theo dõi riêng phản hồi lệnh hủy tới sau khi đã fill đủ.
+
+#### P0-08 · Nghiệm thu nhận giá và chuyển vốn
+
+[Phạm vi và oracle](../docs/upgrades/p0/other.md#p0-08--giá-hết-hạn-tại-mốc-nạp-vốn). MAC/APF giữ observation và normalization. Trên source 575351d và hai vai trò 90b58ad cùng ELF 1c6702bedf19, đạt 6 ca mới và 6 hồi quy test_mac_p13_evidence. Hai bản cài cùng đạt 360 seed Claude và 300 seed mới. Không cộng lại guard dân số hay lượt dở mã 143. Tái lập trong .maturin/p0/apf bằng repeat.sh, redist.sh, retry.sh, original.sh 1000 và 2000, edge.sh qua Primus. verify.py kiểm JUnit. Manifest eaa50113c418cd37913df3b3c112bb845100caa2b07ad08162dc6ecacd3a96af. Budget 20 MiB, giữ log và receipt, không có scratch cần xóa. Chưa chuyển kết quả sang ứng viên W.
+
+#### P0-02 và P0-09 · A4/A5
+
+[Điều khiển sau khớp đủ](../docs/upgrades/p0/bar1m.md#a4--hủy-sau-khớp-đủ). Đã tái hiện 6/8 sai kỳ vọng của test gốc AG. Tách dispatch đã muộn và command từng được xếp hàng theo orders/lifecycle_v1/commands.rs. Không đổi runtime. Đạt 8 A4 qua warm/cold restore và 7 A5 cho multiplier khác universe, alias và InstrumentSpec trên từng bản cài 90b58ad. Không cộng lại 12 ca APF đã kiểm. Biên nhận .maturin/p0/a45, chạy final.sh qua Primus, manifest 0b599458afad6abfebb69b735ca93fb54ac1ab15fee6e3a36d53691589aad1bd. Giữ nguyên lượt đỏ, budget 12 MiB, không có scratch cần xóa. Q121 kiểm consumer riêng qua C7.
+
+#### P0-06 · C5 RED trước hội tụ
+
+[Ca tối thiểu và quyết định IM](../docs/upgrades/p0/other.md#p0-06--c5-chặn-nghiệm-thu-sổ-tiền-native). Claude phát hiện seed 1092. Codex xác nhận 4/4 lỗi trên mỗi vai trò bằng .maturin/p0/c5/red.sh, JUnit red-dist và red-rebuilt, manifest 4ab394b18fcf905cd34cb1285ddb5139d4a3e5457f67bed1368dc4572092d00b. Budget 15 MiB, chỉ giữ evidence. Q121 native giữ phép tính. Claude chuẩn bị patch tách biệt, AG kiểm chiều ngược và checkpoint, Codex kiểm ghép trên P0 trước R029. Không nới tolerance. Exit yêu cầu đúng posting, quyết định IM, restore, hồi quy các sản phẩm liên quan, ABI và rollback. R024 tiếp tục trên W đóng băng.
+
+#### P0-06 · C5b mở rộng phạm vi RED
+
+[Đối chứng fill_replay](../docs/upgrades/p0/other.md#c5b--đối-chứng-độc-lập-bằng-fill_replay). 34/48 trường hợp lệch cùng ID giữa hai vai trò 90b58ad. Giữ nguyên các ca âm và dương trong .maturin/p0/c5b, gồm red.sh qua Primus, JUnit hai vai trò, oracle phân số và biên nhận cleanup. Manifest 912dd2e34730b7347c04573620be15f148eedb525bd871c1a642ec9e54724871. Budget 20 MiB, không có scratch cần xóa. Cùng owner Q121 và exit C5. Mở rộng kiểm đúng giá thập phân trước chuyển đổi, không chấp nhận tolerance làm mất các giá hai bên điểm giữa.
+
+#### P0-03 · C7 giao nhau giữa GTD và cancel
+
+[Hợp đồng và oracle](../docs/upgrades/p0/shared.md#c7--hủy-đang-trên-đường-tới-sàn-khi-lệnh-gtd-hết-hạn). Claude phát hiện, Codex tái hiện 24/238 sai khác mỗi chiều trên d9877e6. MAC sửa validate_received_rights, giữ nguyên native Q121. Kiểm chéo trên W 54b269e không có sửa đồng thời. Dùng bản sửa giới hạn ở cặp expiry và cancel có chứng cứ cùng revision. Một tape thật qua 24 hoán vị và 192 đối chứng âm trên source. Đã bắt và sửa thêm ca working dương lọt qua phép lọc terminal. Budget 192 MiB, giữ log, JUnit và artifact. Smoke .maturin/p0/c7, manifest 9b6ea938efb8e8b940d9730c0ad6f3b89f3751cfa7b86be1806f49516081eda0, không có scratch cần xóa ở bước này. Còn hồi quy và kiểm hai bản cài trước khi chuyển claim cho AG.
+
+#### P0-03, P0-05, P0-06 · C5c và C5d RED
+
+[Quyết định IM, restore, UPL và ADL](../docs/upgrades/p0/other.md#c5c-và-c5d--quyết-định-ở-biên-tiền-hạch-toán). Trên mỗi vai trò 90b58ad, C5c sai 6/6 và C5d sai 6/26 với cùng ID. Giữ JUnit, probe và red.sh trong .maturin/p0/c5c và c5d. Manifest lần lượt de02a56a44d2ca9db3281a7311b2b5d36917ca8c24ffb847434fd351482db19a và 9553850fe1bc13775404642b24460ab86c91c7fdd870148d6563f57d39a7aea7. Budget 16 MiB mỗi phần, không có scratch cần xóa.
+
+Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép điều kiện dùng UPL trong borrowing.rs và binance_takeover.rs. AG kiểm ABI và handoff phiên. Thử ghép độc lập từ 4f2a014, W 54b269e tiếp tục chỉ đọc trong R024. Budget .maturin/p0/c5join 6 GiB, giữ dư 5 GiB. Kiểm đầy đủ C5–C5d và hồi quy liên quan với cùng ELF mới trên hai bản cài, ABI, checkpoint cũ và rollback. Không dùng kết quả ELF cũ chứng nhận thay đổi Rust.
+
+#### P0 · R026 đối chiếu cuối
+
+[Đã đối chiếu 85/85 node đỏ](../docs/upgrades/p0/cross-review.md#r024-và-r026--đối-chiếu-độc-lập-sau-khi-runner-kết-thúc). W 54b269e đã kết thúc R024 với exit 1. AG tiếp nhận R028–036. Giữ log, verifier và final.json SHA256 edbf396026d64c33f62ad5f8a00a7586b3591468cf2d1f1098f680b035ddd21e trong .maturin/p0/r026. Budget 12 MiB, kiểm hash trong final.cleanup, không có scratch cần xóa.
+
+#### P0-01 · atomic exit với phí vượt equity
+
+[Phạm vi linear_package_v1](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Trên hai bản cài 4f2a014, 2/10 ca đỏ mỗi vai trò. Vốn ban đầu 20,25, lỗ 20 sau phí mở 0,20. Equity 0,05 không đủ phí đóng 0,18. Khi MMR bằng 0, owner arbitrage cho đóng toàn bộ và cả hai kernel ghi đủ phí, không cho vay để tăng rủi ro. Đổi giá sau thoát sang 60 hoặc 110 phải giữ nguyên NAV −0,13. Kiểm 28 biến thể mới trong 114 ca source đạt khi tắt JIT. Giữ .maturin/p0/atomic-close/source.sha256 và source.cleanup. Budget 16 MiB probe, 192 MiB hai bản cài và 64 MiB JIT. Còn kiểm installed và JIT trước khi ghép.
+
+#### P0 · C7 hai bản cài và R028
+
+[C7](../docs/upgrades/p0/shared.md#c7--gtd-expiry-and-an-outstanding-cancellation) đạt 1.544/1.544 ID mỗi vai trò. Giữ .maturin/p0/c7/release.sha256 (99c854e84f65ae4ff8bcc6746ae93cda143f16f6988b114bc2077bb10a6534fe), review.json, release.cleanup. Đã xóa riêng staging src và sd, đĩa trống tăng 50.188.288 byte trong khoảng cleanup.build trên máy dùng chung. Lượt rebuild bị ngắt đã chạy lại đầy đủ.
+
+Kiểm tĩnh R028 tại W 8193a38, tree 58e95099716db835a47c784dbd2b922dd9234689. Bốn commit đúng tác giả và committer, Rust tree 2568c3b6 giữ nguyên, đủ tám log P3 đạt. Manifest .maturin/p0/r026/r028.sha256 có digest ad24933628e2f0b335e200ccc7432ef821f55426472ba2be0e1bc6b1df24b25a. AG kiểm tiếp R017 trước R029. Quan sát breach tại close trên Nautilus không chứng nhận cưỡng chế margin.
+
+#### P0-01 · nghiệm thu installed atomic close
+
+Ứng viên dcaa02d206afac11033ad6ad77ff4fa54a84f87b, tree b189c8c56f15bdb4d2fdca8032b8355e70f4ac16. Hai core wheel SHA256 fd121b2619f76c702d75ff964b09d18765cdeff21e390b25949dea99bbdd8fbe từ source và sdist 45be3f7cbd75a9dd380cb12c845707bc014f261c89574826dec4ec106036669e. Cùng ELF 1c6702be. Hai bản cùng 114/114 ID với source. Bật Numba JIT kiểm lại 28/28 ca mới trên mỗi vai trò. Trường hợp equity 0,05 đóng hai chân về 0, NAV −0,13 trên cả hai đường giá tương lai. Chỉ áp dụng cho exit flat linear_package_v1 khi MMR bằng 0.
+
+Giữ .maturin/p0/atomic-close/final.sha256 (b33cabd360e1e84c5867670bc90c0e5b65b2ac6f67f967000dff4428e613c7be). Đã kiểm hash sau khi bỏ staging src, sd và cache JIT riêng. Đĩa trống tăng 50.188.288 và 1.351.680 byte trong hai khoảng đo. Chưa chứng nhận ứng viên W với ELF C5.
+
+#### P0-09 · R028c và ghép thử R025
+
+[Kiểm chéo callback và multiplier](../docs/upgrades/p0/cross-review.md#p0-09--r017-và-r025-khi-ghép-hai-nhánh). 248/248 ca ghép thử đạt trên source. Chuyển patch cho AG, chờ cặp installed sau ghép. Budget 64 MiB R028b, 96 MiB mỗi lần ghép. Đã bỏ các bản sao Git và thư mục thử patch sau kiểm. Đĩa chung giảm 166.952.960 byte trong khoảng đo R028b và tăng 25.538.560 byte khi dọn hai lần ghép. Giữ log và hash trong .maturin/p0, r028b/red.sha256 357a24cc, wjoin1/manifest.sha256 c162a496, wjoin2/manifest.sha256 c1bc71a2, wjoin.cleanup.
+
+C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi vai trò tại t22 và t32 với giá đầu 92, 93 và 94. Cả hai bản qua handshake cũ, cold bằng warm kể cả khi kết quả tiền cũ lệch oracle. Đây là baseline để nhận diện thay đổi, không chứng nhận công thức cũ. Lượt đầu thiếu hypothesis, đã thêm đường dẫn dự phòng dependency sau hai package ghim. Giữ cả log lỗi và base2.log. Budget 32 MiB không có scratch, rollback-c5/base.sha256 ee97ab4b8dd171bf85857e06cfecada59bef27c858f6665bfb48dd9f1caaa9db. Còn lượt ELF mới và quay về ELF cũ.
+
+#### P0-09 · F8 kiểm hệ số theo tên chuẩn
+
+[Hợp đồng tên mã Nautilus](../docs/upgrades/p0/other.md#f8--tên-mã-trong-cấu-hình-nautilus). Tái hiện 12/39 lỗi do khác tên trên signal, orders, portfolio. Lượt đầu sau sửa còn ba lỗi DEFAULT. Giữ đối chứng cấu hình instrument và chặn cả alias xung đột. 76/76 ca source đạt sau sửa. Giữ .maturin/p0/f8/source.sha256 và source.cleanup, budget 32 MiB, không có scratch. Kiểm installed cùng F7 trước khi ghép W.
+
+#### P0-01 · F7 admission chính xác trên toàn gói
+
+[Điều kiện tại biên phí](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Kiểm lại F7 của Claude và thêm oracle hai chân khi giá lớn. Trước sửa 36/71 ca đỏ, gồm 16 ca tự dựng. Khi gói linear đã qua preflight chính xác, cả hai kernel giữ nguyên quyết định, không xét lại tiền khả dụng riêng theo từng chân. Giữ kiểm tra của route khác. Bổ sung đối chứng thiếu một bước biểu diễn vốn trên cùng fixture. 217/217 ca source đạt gồm kiểm lại 71 ca và hồi quy. Budget 256 MiB cho .maturin/p0/f7, giữ source.sha256 và source.cleanup. Còn kiểm hai bản cài bật JIT cùng F8.

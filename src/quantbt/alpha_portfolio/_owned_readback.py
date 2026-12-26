@@ -170,12 +170,22 @@ def _wallets(component, pages):
         if key[2] not in buckets or row["before_count"] != counts.get(key, 0):
             raise OutcomeInvalid("native wallet posting does not extend the previous balance")
         counts[key] = row["after_count"]
+    seen = set()
     for row in pages.rows("account.terminal_balances"):
+        wallet = row["account"], row["currency"]
+        if wallet in seen:
+            raise OutcomeInvalid("duplicate terminal wallet")
+        seen.add(wallet)
         for name in buckets:
             if row[name] != counts.pop((row["account"], row["currency"], name), 0):
                 raise OutcomeInvalid("native closing wallet differs from its cash postings")
     if any(counts.values()):
         raise OutcomeInvalid("nonzero wallet missing from terminal balances")
+
+
+def _check_fill_origin(row, post):
+    if any(row[field] != post[field] for field in ("source_event_id", "economic_at", "available_at")):
+        raise OutcomeInvalid("fill posting provenance differs across physical journal rows")
 
 
 def _match_posts(component, pages, dispatch, reports, held, limits, reductions):
@@ -190,10 +200,16 @@ def _match_posts(component, pages, dispatch, reports, held, limits, reductions):
             if op in links:
                 raise OutcomeInvalid("duplicate execution link")
             links[op] = row["order_id"], row["report_id"]
-    postings = {row["operation_id"]: row for row in pages.rows("account.position_postings")}
+    postings = {}
+    for row in pages.rows("account.position_postings"):
+        op = row["operation_id"]
+        if op in postings:
+            raise OutcomeInvalid("duplicate position posting for owned fill")
+        postings[op] = row
     cash = defaultdict(lambda: defaultdict(int))
     for row in pages.rows("account.cash_postings"):
         if row["operation_id"] in postings:
+            _check_fill_origin(row, postings[row["operation_id"]])
             if row["bucket"] != "Available" or row["account"] != postings[row["operation_id"]]["account"]:
                 raise OutcomeUnavailable("owned fill requires available wallet settlement")
             cash[row["operation_id"]][row["currency"]] += row["after_count"] - row["before_count"]
@@ -209,6 +225,7 @@ def _match_posts(component, pages, dispatch, reports, held, limits, reductions):
         post = postings.pop(op, None)
         if not receipt or rid in used or post is None or row["parent_row"] is not None:
             raise OutcomeInvalid("expected one linked posting per owned fill")
+        _check_fill_origin(row, post)
         report = receipt.report
         key = (report.account, receipt.instrument, receipt.position_side)
         lots = receipt.signed_lots
@@ -269,17 +286,22 @@ def allocate(plan, result, roots, owners, initial, limits, reductions, budgets):
     _wallets(component, pages)
     dispatch = FundingDispatch(clock)
     reports = _reports(result.native.order_execution, roots, component)
-    if plan.reduction_policy == "received_fills_v1":
-        validate_received_rights(component.order_bundle.scheduled_commands, roots, initial, reports, reductions, budgets)
+    if plan.reduction_policy != "opening_only":
+        validate_received_rights(
+            component.order_bundle.scheduled_commands, roots, initial, reports, reductions, budgets,
+            release_terminal=plan.reduction_policy == "received_release_v1",
+        )
     opening = {key: dict.fromkeys(sorted(roster), 0) for key, roster in owners.items()}
     for key, book in initial.items():
         opening[key].update(book)
     held = {key: book.copy() for key, book in opening.items()}
     moves, fees = _match_posts(component, pages, dispatch, reports, held, limits, reductions)
-    terminal = {
-        (row["account"], row["instrument"], row.get("position_side", "net")): row["lots"]
-        for row in pages.rows("account.terminal_positions")
-    }
+    terminal = {}
+    for row in pages.rows("account.terminal_positions"):
+        key = row["account"], row["instrument"], row.get("position_side", "net")
+        if key in terminal:
+            raise OutcomeInvalid("duplicate terminal position")
+        terminal[key] = row["lots"]
     if any(sum(held.get(key, {}).values()) != terminal.get(key, 0) for key in held.keys() | terminal.keys()):
         raise OutcomeInvalid("owner positions do not reconcile to the native terminal book")
     source = () if component.carry_bundle is None else component.carry_bundle.events

@@ -70,6 +70,10 @@ def _grid_count(value, scale, quantum, name, *, minimum):
 def _event(row, layer, instrument, inputs, sequence, *, path=None, corroboration_only=False, market_index=0):
     _check(row.clock_role == "execution_observation" and row.event_ns == row.known_ns == row.available_ns,
            "UNSUPPORTED_BAR_CLOSE_AVAILABILITY", "execution_minutes", "native matching requires an on-time trade close")
+    # Contiguous bundle coverage can be supplied by the preceding row until
+    # after this close. Only this minute's own validity permits its trade.
+    _check(row.effective_from_ns <= row.event_ns < row.effective_to_ns,
+           "BAR1M_CLOSE_NOT_EFFECTIVE", "execution_minutes", "the execution bar must be effective at its own close")
     received = row.event_ns + inputs.market_receipt_delay_ns
     _check(row.received_ns is None or row.received_ns == received,
            "BAR1M_RECEIPT_MISMATCH", "market_receipt_delay_ns", "declared delay differs from the source receipt")
@@ -317,7 +321,7 @@ def prepare_bar1m_close(request, inputs, *, feedback_policy):
         events = tuple(event for cohort in zip(*cohorts, strict=True) for event in cohort)
 
     received = parent.received_ns if inputs.parent_receipt_ns is None else inputs.parent_receipt_ns
-    _check(received is not None and parent.available_ns <= received < parent.effective_to_ns
+    _check(received is not None and max(parent.available_ns, parent.effective_from_ns) <= received < parent.effective_to_ns
            and (parent.received_ns is None or received == parent.received_ns),
            "BAR1M_PARENT_RECEIPT", "parent_receipt_ns", "declare a receipt matching the source and still effective at receipt")
     origin = inputs.clock_origin_ns

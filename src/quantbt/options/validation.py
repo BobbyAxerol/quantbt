@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from decimal import Context, Decimal, localcontext
 from math import isfinite
 from typing import Mapping
 
@@ -15,6 +16,15 @@ def finite_number(value: float, field: str, *, minimum: float | None = None, pos
     if minimum is not None and number < minimum:
         raise ValueError(f"{field} must be >= {minimum}")
     return number
+
+
+def monetary_product(*factors: float) -> float:
+    """Round once after multiplying the validated quote, size and FX terms."""
+    with localcontext(Context(prec=96)):
+        amount = Decimal(1)
+        for factor in factors:
+            amount *= Decimal(str(float(factor)))
+    return float(amount)
 
 
 def currency_amounts(values: Mapping[str, float], field: str, *, positive: bool = False) -> dict[str, float]:
