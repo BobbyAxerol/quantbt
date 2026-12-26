@@ -1,24 +1,50 @@
 # P0 · Điều kiện nghiệm thu theo hợp đồng
 
-**Trước CI, ngày 26/12** · [Bản ghép W](cross-review.md) có 814 ID ban đầu, mở rộng đến 4.254 ID trên ELF hiện hành và một đối chứng ELF cũ mỗi vai trò khi tắt JIT. Core `a4be5a8` (`c39ecf5c`), ELF `1c6702be`, kiểm thêm 16 ca từ `4471e0b` đã ghép ở `2b0e235`. Đối chiếu theo [unified plan](../../../upgrade/implement.md). Chưa đủ điều kiện chứng nhận phiên bản. Các bảng source và [bản cài 92f39d2](installed-review.md) bên dưới là lịch sử.
+**Trước CI, ngày 26/12** · Bản cài đã kiểm gần nhất dùng [nguồn W
+b8c1be6](cross-review.md#w-b8c1be6--kiểm-độc-lập-bản-cài-và-quay-lui),
+wheel core `e1159a92`, ELF join5 `50676411`. Cả hai cách cài đạt cùng
+1.128 ID. Đối chiếu [unified plan](../../../upgrade/implement.md) trước
+khi kế thừa. Đây là ứng viên local, chưa chứng nhận phiên bản.
+
+## Cách dùng kết quả
+
+- [Arbitrage spot](arbitrage.md#firm-quotes-and-the-cash-needed-before-each-leg)
+  dùng thứ tự cấp vốn theo node cho firm quote cùng đồng quyết toán.
+  Đã kiểm riêng 32 ca spread và RFQ trên mỗi cách cài. Ca âm một trong
+  [bộ kiểm AG](cross-review.md#ack24b--đối-chứng-chéo-ag-và-claude-trên-hai-bản-cài-w)
+  vẫn đỏ theo oracle giới hạn tiền đầu kỳ không âm. Đối chứng signed
+  xác nhận ngưỡng −102 trên đúng fixture năm chân.
+- BAR1M đạt 728 ca long spot về gap, OCO và cutoff. Dữ liệu phút
+  vẫn không cho biết đường giá thực. Với shared account, 800 ca kiểm
+  bằng hai policy cho kết quả nhận hoặc từ chối đúng theo từng policy.
+  V2 là opt-in. 13 ca vốn multi-alpha kiểm trần thu hồi theo vốn gốc.
+- [C5 trên join5](cross-review.md#join5--so-theo-id-trên-hai-bản-cài)
+  đạt 189/189 ở bộ c5-pair, gồm 61 ca đỏ của ELF cũ. Khi quay lui,
+  giữ [checkpoint cùng runtime](other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5).
+  Kết quả 4.254 ID và đối chứng rollback trên core a4be5a8, ELF 1c6702be
+  thuộc lịch sử. Không chuyển toàn bộ kết quả sang W mới.
+- [Hồi quy và guard](cross-review.md#ack2526--chạy-lại-trên-đầu-vào-cố-định)
+  chưa hoàn tất. Nguồn W khác bản niêm controller. Phải giữ riêng các ca
+  chỉ đạt khi kiểm đúng nguồn lịch sử và các ca yêu cầu môi trường riêng.
 
 ## Phạm vi có bằng chứng trên W
 
-Các số trong bảng là các nhóm kiểm tiêu biểu trên từng bản cài. Một ca có thể kiểm nhiều hợp đồng. Đọc giới hạn trước khi chọn profile. AG kiểm riêng 612 ID khi bật JIT. Không cộng với 814 ID khi tắt JIT hoặc suy ra cả 814 đều đã chạy với JIT. R022 (50 ID) và R027 (31 ID) kiểm nhiều route.
+Các số dưới đây là nhóm kiểm tiêu biểu theo từng mốc trong sổ, có thể
+giao nhau. Không cộng các vai trò cài đặt hoặc trộn kết quả bật và tắt
+JIT. AG đã kiểm 612 ID khi bật JIT trên mốc cũ. R022 (50 ID) và R027
+(31 ID) kiểm nhiều route.
 
 | Capability | Hành vi đã đối chiếu | Điều kiện sử dụng |
 |---|---|---|
 | [P0-01 Arbitrage](arbitrage.md) | 98 ca gói linear, 30 ca giới hạn, 30 ca chính xác số, 12 ca tài khoản và 6 ca runtime. Kiểm xoay tám chân, từ chối cả gói khi một chân không đủ lot, thoát sau funding và biên margin | Dùng `linear_package_v1` cho các mã linear khác nhau, cùng venue và ví quote. Atomic là quy tắc mô phỏng ở Close. Chọn trực tiếp Rust target ABI cho gói này sẽ gặp `NotImplementedError` trước bước chuẩn bị vì ABI xét tuần tự từng chân. Không hứa hẹn khớp đồng thời trên sàn |
 | [P0-02 BAR1M](bar1m.md) | 22 ca clock, 14 ca kích hoạt và restore, 12 ca cancel, 8 ca control đến muộn. Riêng 32 ca V4/V5 kiểm stop ở Open qua gap | Opt-in. OHLC và OLHC là hai kịch bản. Bốn ca trailing xác nhận từ chối `AlgorithmTrailing` trên modeled path |
-| [P0-03 Shared account](shared.md) | 35 ca expiry và cancel, 16 ca quyền sau receipt. Lệnh cùng timestamp với ACK chưa được dùng lại lot vừa hoàn | Kiểm quyền trên replay với `received_release_v1`. Không dùng fill tương lai làm nguồn cấp vốn |
+| [P0-03 Shared account](shared.md) | 35 ca expiry và cancel, 16 ca quyền sau receipt. Lệnh cùng timestamp với ACK chưa được dùng lại lot vừa hoàn | Chọn `received_release_v2` khi cần trả phần dư sau khi nhận báo cáo revision đã khớp hết. Không dùng fill tương lai làm nguồn cấp vốn |
 | [P0-04 Multi-alpha](shared.md) | Bốn mức depth IOC và năm ca phá dữ liệu đối soát trên `SharedNettingV1` | Không suy ra `alpha_portfolio` tự thanh lý khi báo breach |
-| [P0-05 Options](other.md) | 82 ca bán option, 3 ca phí sát ngưỡng và 4 ca atomic. Kiểm hoàn depth sau khi từ chối | Chỉ theo profile IM mô phỏng. C5 còn ảnh hưởng số tiền khi đóng vị thế |
-| [P0-06 WFO](other.md) | Hai ca báo cáo episode và các đối chứng R022 về funding, margin và liquidation giữa fold | QMS08 dùng bản 8fec6e1. [Môi trường offline](cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài) còn lệch lock. Chưa kiểm Python 3.11 và 3.13 trên W, chưa chốt quy đổi lãi lỗ C5 |
+| [P0-05 Options](other.md) | 82 ca bán option, 3 ca phí sát ngưỡng và 4 ca atomic. Kiểm hoàn depth sau khi từ chối | Chỉ theo profile IM mô phỏng. Không suy từ phép thử C5 sang công thức ký quỹ riêng của sàn |
+| [P0-06 WFO](other.md) | Hai ca báo cáo episode và các đối chứng R022 về funding, margin và liquidation giữa fold | QMS08 dùng bản 8fec6e1. [Môi trường offline](cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài) còn lệch lock. Chưa kiểm Python 3.11 và 3.13 trên W |
 | [P0-07 RI](other.md) | Ba ca chỉ đọc payment khi đủ clock khả dụng và receipt | Chỉ phân tích mô tả, chưa cấp RI-10 production hay mở holdout |
 | [P0-08 APF](other.md) | Hai ca lợi nhuận ngày và sáu ca tuổi mark tại mốc thay đổi vốn và NAV | Không suy ra mọi dòng tiền và khoảng định giá thiếu đều có chỉ số hợp lệ |
 | [P0-09 Nautilus](other.md) | 24 ca R017, 26 ca R025 và 16 ca quan sát margin. Kiểm thêm 23 ca hệ số, 14 ca hệ số gói, 6 ca cleanup và 8 ca admission sau phí | Quan sát breach ở Close không bảo đảm cưỡng chế IM, MM hay thanh lý nội phút |
-
-**Điều kiện chặn** · [C5 và ABI](cross-review.md#w-trước-c5--kiểm-chéo-artifact-và-phiên-khôi-phục) có 61 ca đỏ trên 189 ca riêng. [Kiểm source](cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235) còn 89 ID đỏ. Phải gắn bằng chứng mới với ELF sau sửa và kiểm lại các route chịu ảnh hưởng.
 
 ## Phạm vi mục tiêu và owner
 

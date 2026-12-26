@@ -79,3 +79,12 @@ tạo revision mới chỉ được xét từ lúc sửa có hiệu lực.
 lỗ hay suy ra queue của sàn. Khi thay runtime để so quy tắc khớp, phát
 lại từ trước quyết định cần kiểm. Một checkpoint có thể giữ quyết định
 cũ ngay cả khi thư viện mới đọc được packet.
+
+### Phí của lệnh GTC qua hai phút
+
+[Quy tắc taker và ví dụ số](../../ohlcv_execution.md#which-fee-applies-to-a-resting-limit).
+[Đối chứng hai chiều phí](../../../tests/q12116/test_p0_bar1m_fee_side.py)
+đặt minimum maker 17, taker 3. Kiểm 12 tổ hợp của hai path, hai feedback
+và ba tỷ lệ sát 0 trên mỗi wheel ACK22. Đối chiếu từng bút toán phí, ví
+cuối và số dư tại receipt đầu và cuối. Giả định áp dụng cho đường giá
+mô phỏng. Không suy ra maker/taker của một fill thực từ OHLC.

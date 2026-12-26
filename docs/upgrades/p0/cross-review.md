@@ -381,3 +381,44 @@ cùng một ca đỏ của fixture V6. Không cộng hai vai trò hoặc gộp v
 Đã đọc lại 91 hash trong manifest AG bad4e5c1. V3 r1 và r2 có 402
 và 157 ca đỏ. R3 đã sửa cả oracle và giá của tranche thứ hai để thực
 sự chạm limit. Không xem đó là 402 lỗi runtime đã sửa.
+
+### ACK25–26 · Chạy lại trên đầu vào cố định
+
+Đến b.014, 15/27 lô của Claude có 12.525 ID, gồm 12.456 đạt, 52 thất
+bại và 17 lỗi. Codex so từng ID và kiểm lại riêng 69 ca chưa đạt. Lượt
+này dùng nguồn W b8c1be6 và cặp ACK22, không sửa kết quả ban đầu.
+
+| Nhóm | ID trong 69 ca | Bằng chứng mới |
+|---|---:|---|
+| U09 | 14 | Đạt 14 trên source, kiểm trước import và xác nhận đúng đường dẫn extension và SHA. Hợp đồng bắt buộc source. |
+| FX, sampler và U02 | 48 | Đạt 48 mỗi wheel. 43 ca capture FX có 121 tệp mỗi vai trò, 4 sampler với cmaes và một U02 với đầu vào lưu trữ đã so hash. |
+| Hồ sơ thiếu tệp | 2 | Đạt trong 9/9 mỗi wheel khi cấp bản sao khớp 2.792 SHA. Bảy ca khác thuộc roster rộng hơn. |
+| Ràng buộc nguồn controller | 5 | Nằm trong 20 ID từ chối trên nguồn W. Cùng 20 ID đạt trên nguồn lịch sử đã niêm. |
+
+Giữ hai lần thử thiếu đường dẫn fixture FX và thiếu examples cho U02.
+Bổ sung đúng fixture và examples từ Git, giữ nguyên mã kiểm. U02 dùng
+giá và rate đã lưu với clock mô hình. Không suy ra clock nhận của sàn.
+
+Đối chiếu controller dùng cùng hai bản cài, cùng test W, cùng hồ sơ.
+Nguồn dùng cho guard từ 9e53080 khớp 823/823 pin. Nguồn W khác 421
+pin. Kiểm riêng lý do từ chối của từng ID, gồm thay đổi hình dạng nguồn
+và sai định danh bản dựng. Kết quả chỉ xác nhận guard hoạt động. Không
+dùng hồ sơ cũ để chứng nhận controller W, không sửa pin hay bỏ guard.
+
+### ACK29 · Phạm vi rà soát nguồn W sau ghép
+
+W 977234f670c8b9dd67f07fbd4e6e245670e45e13 có tree
+da723a549d7ec3bbb6e34d22036ef3abc527dded. Đã so từng blob từ hai
+cha 31b3249 và 76afea6 với nền 30d4d88, kiểm thứ tự cả hai nhật ký.
+So với b8c1be6, chỉ đổi test, tài liệu và plan. Sáu phạm vi src, rust,
+contracts, pyproject.toml, uv.lock và MANIFEST.in trùng nhau.
+
+So SHA256 từng tệp từ 4e817a94 (1.507 tệp) tới a4be5a8 (1.543) và W
+(1.545). Đợt đầu 257 đường dẫn, đợt sau 25 Rust và ba Python shared,
+15 đường dẫn giao nhau, tổng 270. Danh sách 269 src/rust của Claude
+khớp tập tương ứng. Đường dẫn còn lại là
+`contracts/generated_public_api_inventory.json`. Danh mục thêm
+`LinearPackageArbSpec` như export công khai và cập nhật digest của
+`__init__.py`. Trình tạo chạy với `--check` khớp cả JSON và Markdown.
+Đã so từng tệp src thay đổi với bản cài trực tiếp ACK22. Kiểm kê byte
+không thay thế việc duyệt logic từng thay đổi. Giữ nguyên pin hiện hữu.

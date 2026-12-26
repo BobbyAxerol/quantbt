@@ -871,6 +871,25 @@ path. Any new stop child needs a later eligible price visit and unused
 minute capacity. A single touch cannot fill both the original stop and
 its new child. [Worked gap example](upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
 
+### Which fee applies to a resting limit?
+
+Modeled BAR1M path fills use the **taker** schedule, including a GTC limit
+that rested through the previous minute. A minute candle cannot establish
+queue priority or whether the order provided liquidity. Use this convention
+when estimating costs. Do not assign a maker rebate based on time at rest.
+
+For static quote fees, each partial fill is rounded separately in the fee
+currency. The minimum applies to the magnitude, with the sign taken from
+the configured rate. A negative rate can therefore credit the minimum
+even when the unbounded fee rounds to zero. A zero rate with a positive
+minimum still charges that minimum. Set both to zero for a fee-free run.
+
+In the [two-minute cash-spot example](../tests/q12116/test_p0_bar1m_fee_side.py),
+the OHLC scenario buys 4 and 6 at 95, then sells 4 at 106 and 3 at 91.
+Starting with 20,000 leaves 19,747 before fees. With a maker minimum
+of 17, a taker minimum of 3 and a taker rate of 0.00001, the four fills
+leave 19,735. Changing the taker rate to −0.00001 gives 19,759.
+
 ### BAR1M when the next Open crosses both resting exits
 
 In the cash-spot fill-OCO profile, a TP can already own lots when the
@@ -1013,9 +1032,10 @@ identifies the mandate and the independent quote for each maintenance fill.
 Maintenance reduces the current one-way position. An open long needs a
 sell IOC backed by bid depth. An open short needs a buy IOC backed by
 ask depth. A quote on the opposite side supplies zero executable depth.
-The `ActualFillBracket` used by this profile still has a long entry
-template. Ordinary GTC orders may establish a net short while that
-template is unfilled.
+The one-way `ActualFillBracket` requires a **buy** entry template.
+A sell entry for that bracket raises `UNSUPPORTED_MODELED_BAR_PATH_PROTECTION`
+before execution. Ordinary GTC orders may establish a net short while the
+buy template is unfilled. Physical hedge brackets have a separate contract.
 
 To re-check maintenance at later cursors, pass `additional_checks`
 with distinct order, task and command IDs. The first and additional
