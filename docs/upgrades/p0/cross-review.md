@@ -63,3 +63,9 @@ Khi tắt JIT, hai bản cài cùng đạt 666/666 ID, gồm đúng 650 ca ghép
 #### Đối chiếu R034 và quyền cleanup Nautilus
 
 Hai bản cài W cùng đạt 148/148 ca bổ sung. Đã so danh sách ID của 142 ca R034 với kết quả trước ghép và kiểm sáu ca cleanup. Không có ID trùng với 666 ca đầu khi định danh theo tên module và tên ca có tham số. Hợp 814 ID bao phủ đủ 612 ID JUnit AG bàn giao trên source. Kết quả này chỉ áp dụng khi tắt JIT với ELF cũ. Khi ghép C5 phải xác minh lại phần chịu ảnh hưởng.
+
+### R024 · So nguồn sau ghép với MAC
+
+Dùng sáu phạm vi của `tools/q121_runtime/current_source.py` và tính SHA256 từ blob Git bằng `_committed_source_hashes`. Đối chiếu cả tập đường dẫn từ Git, tệp đang có trên W và danh sách thay đổi không gộp rename. Mốc `4e817a94` có 1.507 tệp. W `a4be5a8` có 1.543 tệp, thêm 36, sửa 221, không xóa. Trong 257 đường dẫn thay đổi có 140 dưới rust, 116 dưới src và một danh mục API sinh tự động.
+
+85 node lỗi R024 trên mốc trước ghép chỉ dẫn ra 70 đường dẫn phân biệt, đều thuộc tập 257. Còn 187 đường dẫn ngoài các thông báo đó, gồm 109 trong quantbt-engine và tệp mới margin_observation.py. Lý do gồm guard dừng ngay tại sai lệch đầu và source tiếp tục thay đổi sau R024. Danh sách này dùng để rà phạm vi, không đếm lỗi mới hay cấp quyền thay pin. Khi có C5, AG cần tính lại toàn bộ delta trên commit tích hợp, kiểm guard và đối chứng thay đổi ngoài danh sách. Giữ nguyên xác nhận lịch sử.

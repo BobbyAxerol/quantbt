@@ -98568,3 +98568,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Bổ sung R034 và cleanup trên W a4be5a8
 
 [Kiểm giao ID](../docs/upgrades/p0/cross-review.md#đối-chiếu-r034-và-quyền-cleanup-nautilus). Trên mỗi bản cài đạt thêm 148 ca, tổng 814 ID. Tiến trình chờ cũ mất trên host trước khi chạy, giữ log và chạy lại dưới micro. Trong budget 256 MiB của join-core, đã dọn bản sao companion, đĩa chung tăng 37.117.952 byte. Giữ .maturin/p0/join-core/second.sha256 7630591c44eb332b34cda3f4891877c5af68ea332dbfa806d2aa2870dd31c7a3, hai bản cài và toàn bộ JUnit. C5 và kiểm quay lui còn mở.
+
+#### P0 · Đối chiếu đầy đủ phạm vi source của R024
+
+[Đường dẫn và phạm vi](../docs/upgrades/p0/cross-review.md#r024--so-nguồn-sau-ghép-với-mac). W a4be5a8 khớp 1.543 tệp Git. Bản rà 257 thay đổi mang trạng thái REVIEW_REQUIRED, chưa đổi pin. Giữ .maturin/p0/pins-w/review.json 01ae8dc85a14dc697c34bcbb7b9cc3cac6a6f6710568340113e682feed449790 và manifest.sha256 9306eaeb. Budget 16 MiB, không phát sinh scratch, đĩa chung giảm 132.517.888 byte trong khoảng kiểm. AG đối chiếu lại sau C5, Codex kiểm chéo trước CI.
