@@ -404,3 +404,21 @@ Nguồn dùng cho guard từ 9e53080 khớp 823/823 pin. Nguồn W khác 421
 pin. Kiểm riêng lý do từ chối của từng ID, gồm thay đổi hình dạng nguồn
 và sai định danh bản dựng. Kết quả chỉ xác nhận guard hoạt động. Không
 dùng hồ sơ cũ để chứng nhận controller W, không sửa pin hay bỏ guard.
+
+### ACK29 · Phạm vi rà soát nguồn W sau ghép
+
+W 977234f670c8b9dd67f07fbd4e6e245670e45e13 có tree
+da723a549d7ec3bbb6e34d22036ef3abc527dded. Đã so từng blob từ hai
+cha 31b3249 và 76afea6 với nền 30d4d88, kiểm thứ tự cả hai nhật ký.
+So với b8c1be6, chỉ đổi test, tài liệu và plan. Sáu phạm vi src, rust,
+contracts, pyproject.toml, uv.lock và MANIFEST.in trùng nhau.
+
+So SHA256 từng tệp từ 4e817a94 (1.507 tệp) tới a4be5a8 (1.543) và W
+(1.545). Đợt đầu 257 đường dẫn, đợt sau 25 Rust và ba Python shared,
+15 đường dẫn giao nhau, tổng 270. Danh sách 269 src/rust của Claude
+khớp tập tương ứng. Đường dẫn còn lại là
+`contracts/generated_public_api_inventory.json`. Danh mục thêm
+`LinearPackageArbSpec` như export công khai và cập nhật digest của
+`__init__.py`. Trình tạo chạy với `--check` khớp cả JSON và Markdown.
+Đã so từng tệp src thay đổi với bản cài trực tiếp ACK22. Kiểm kê byte
+không thay thế việc duyệt logic từng thay đổi. Giữ nguyên pin hiện hữu.
