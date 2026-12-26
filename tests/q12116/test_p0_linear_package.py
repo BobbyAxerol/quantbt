@@ -342,3 +342,27 @@ def test_package_zero_fee_independent_of_funding_flag(backend, enabled):
     assert result.equity.tolist() == pytest.approx(
         [1000, 999.8, after_fixing, after_fixing - 0.2, after_fixing - 0.2], abs=1e-10
     )
+
+
+@pytest.mark.parametrize("field,value", [
+    ("use_funding", "False"), ("fee_rate", True), ("fee", False),
+    ("slippage_bps", True), ("initial_capital", True), ("maintenance_ratio", True),
+    ("leverage", True), ("funding_rate", True), ("funding_rate", {"A": True}),
+    ("funding_rate", pd.Series(False, index=IDX)),
+    ("funding_rate", {"A": pd.Series([0, 0, True, 0, 0], index=IDX, dtype=object)}),
+])
+def test_package_controls_checked_before_coercion(field, value):
+    with pytest.raises(ValueError, match=field):
+        QuantBTEndpoint.arbitrage(arb_type="linear_package_v1", spec=package(), **{field: value})
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_package_restored_flags_checked_before_matching(backend):
+    import pickle
+
+    previous = package()
+    # Emulate trusted local state written before strict leg validation.
+    object.__setattr__(previous, "legs",
+                       (replace(LEGS[0], funding_enabled="False"), *LEGS[1:]))
+    with pytest.raises(ValueError, match="funding_enabled"):
+        run(pickle.loads(pickle.dumps(previous)), backend, rate=0.01)

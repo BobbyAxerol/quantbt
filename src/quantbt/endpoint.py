@@ -4384,6 +4384,11 @@ class QuantBTEndpoint:
                 f"got {type(spec).__name__}"
             )
         from .backends.linear_arbitrage_validation import validate_linear_arbitrage_spec
+        if isinstance(spec, LinearPackageArbSpec):
+            from .backends.linear_arbitrage_validation import validate_package_controls
+            # Previously serialized specs may bypass dataclass construction.
+            spec = replace(spec)
+            validate_package_controls(vars(self.config))
         validate_linear_arbitrage_spec(spec)
         backend = _resolve_backend(self.config)
         if backend not in ("native_event", "native_vectorized", "nautilus"):
@@ -5685,6 +5690,9 @@ def _caller_stacklevel() -> int:
 
 
 def _config_from_kwargs(**kwargs) -> EndpointConfig:
+    if isinstance(kwargs.get("arbitrage_spec"), LinearPackageArbSpec):
+        from .backends.linear_arbitrage_validation import validate_package_controls
+        validate_package_controls(kwargs)
     mode_name = str(kwargs.get("mode", "")).lower().strip()
     if mode_name == "portfolio" and "funding_rate" in kwargs and kwargs["funding_rate"] is None:
         # An explicit None requests the portfolio model's default rate.

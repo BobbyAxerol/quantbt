@@ -6,6 +6,14 @@ contracts, both positive and negative weights, one venue and one quote wallet.
 Choose the named basis, calendar, funding or stat-arb spec if its defaults
 describe the strategy. This profile requires an externally supplied signal.
 
+For this profile, set `use_funding` and each leg's `funding_enabled` to
+Python `True` or `False`. Parse configuration strings explicitly before
+constructing the package. Python treats the nonempty string `"False"` as
+truthy. Use numeric quantities, multipliers, fees and rates. A leg with
+`fee_rate=0.0` pays zero fees even when the endpoint charges a fee.
+`fee_rate=None` inherits the endpoint rate. Recreate older saved specs
+with typed values if the simulation rejects their controls.
+
 ```python
 import pandas as pd
 from quantbt import (ArbitrageLeg, HedgePolicy, LinearPackageArbSpec,

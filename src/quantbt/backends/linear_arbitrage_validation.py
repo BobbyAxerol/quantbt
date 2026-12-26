@@ -106,3 +106,27 @@ def reconcile_linear_package(result, plan, closes, sizes):
         "max_gross_notional": plan.spec.max_gross_notional,
         "inventory_rows_checked": stop, "liquidation_bar": stop if result.liquidated else None,
     }
+
+
+def validate_package_controls(values):
+    """Check the raw package controls before numeric aliases discard their types."""
+    import numpy as np
+    import pandas as pd
+
+    if type(values.get("use_funding", True)) is not bool:
+        raise ValueError("use_funding must be a boolean")
+    for owner, fields in (
+        (values, ("fee", "fee_rate", "slippage_bps", "slippage", "initial_capital", "leverage", "maintenance_ratio")),
+        (values.get("execution"), ("slippage_bps",)),
+        (values.get("account"), ("initial_capital", "leverage", "maintenance_ratio")),
+    ):
+        for name in fields:
+            amount = values.get(name) if owner is values else getattr(owner, name, None)
+            if isinstance(amount, (bool, np.bool_)):
+                raise ValueError(f"{name} cannot be a boolean")
+    rate = values.get("funding_rate")
+    for value in rate.values() if isinstance(rate, dict) else (rate,):
+        if (isinstance(value, (bool, np.bool_)) or pd.api.types.is_bool_dtype(value)
+                or (isinstance(value, pd.Series) and value.dtype == object
+                    and any(isinstance(v, (bool, np.bool_)) for v in value))):
+            raise ValueError("funding_rate cannot be boolean")
