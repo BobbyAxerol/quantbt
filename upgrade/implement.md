@@ -98670,3 +98670,7 @@ AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42c
 #### P0 score 117–118 và AG-BAR-DUST
 
 [Chi tiết kiểm chéo](../docs/upgrades/p0/cross-review.md#score-117118-và-ag-bar-dust-trước-join5). Codex giữ nguyên hash gốc, 7/7 weekly score mỗi bản, tái hiện 2/8 đỏ dust trên từng bản. Chờ join5 để xét STP và chạy lại. Budget lineage 96 MiB, score2–4 mỗi lượt 32 MiB, dust 16 MiB. Giữ bản lịch sử, packet, log và XML phục vụ rollback, không xóa. Đĩa chung đổi 5492736 byte khả dụng từ score4. Đã đọc lại .maturin/p0/score-review.sha256 103ed1fb91cb9e677a074c5dce84be965f2b9e103475c324b2a0cdfa307a5641.
+
+#### P0 kiểm kê 98 ID và BAR1M trước join5
+
+[Đối chiếu từng ID](../docs/upgrades/p0/cross-review.md#bar1m-quote-exact-và-kiểm-kê-98-id-trước-join5). Codex đã tái hiện 202/984 đỏ mỗi bản, kiểm 54/54 one-touch và đối chiếu 26 lô C5. Claude giữ oracle, AG kiểm độc lập, Codex yêu cầu join5 xanh cùng ID. Budget 96 + 16 + 16 MiB, giữ log, XML, fixture và biên nhận lỗi. Không xóa scratch. Đĩa chung tăng 288.583.680 byte khả dụng. Đã kiểm .maturin/p0/bar4.sha256 4b5aefa7b4c9096686b40046202aa0287ffb319da53315292bfc731608d56b64.
