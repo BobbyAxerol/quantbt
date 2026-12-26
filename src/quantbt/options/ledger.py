@@ -14,7 +14,7 @@ from ..core.orders import Fill
 from ..core.schema import OrderSide
 from .fees import OptionFeeResult
 from .schema import OptionInstrumentSpec
-from .validation import conversion_rate as _conversion_rate, currency_amounts, finite_number
+from .validation import conversion_rate as _conversion_rate, currency_amounts, finite_number, monetary_product
 
 
 @dataclass
@@ -106,14 +106,24 @@ class OptionLedger:
         premium_currency = instrument.premium_currency
         fee_amount = finite_number(fee.fee if fee is not None else fill.fee, "applied fee", minimum=0.0)
         fee_currency = fee.currency if fee is not None else premium_currency
-        premium = finite_number(float(fill.qty) * float(fill.price) * float(instrument.multiplier), "premium")
+        premium = finite_number(monetary_product(fill.qty, fill.price, instrument.multiplier), "premium")
         premium_cash_delta = premium if fill.side is OrderSide.SELL else -premium
         cash = dict(self.cash)
-        cash[premium_currency] = finite_number(cash.get(premium_currency, 0.0) + premium_cash_delta, "cash after premium")
         fees = dict(self.fees)
-        if fee_amount:
-            cash[fee_currency] = finite_number(cash.get(fee_currency, 0.0) - fee_amount, "cash after fee")
-            fees[fee_currency] = finite_number(fees.get(fee_currency, 0.0) + fee_amount, "total fees")
+        # Premium and fee on the same wallet form one posting. Do not round
+        # an intermediate balance before the fee or mix different currencies.
+        with localcontext(Context(prec=80)):
+            net = Decimal(str(cash.get(premium_currency, 0.0))) + Decimal(str(premium_cash_delta))
+            charge = Decimal(str(fee_amount))
+            if fee_currency == premium_currency:
+                net -= charge
+            elif fee_amount:
+                balance = Decimal(str(cash.get(fee_currency, 0.0))) - charge
+                cash[fee_currency] = finite_number(balance, "cash after fee")
+            cash[premium_currency] = finite_number(net, "cash after premium")
+            if fee_amount:
+                total = Decimal(str(fees.get(fee_currency, 0.0))) + charge
+                fees[fee_currency] = finite_number(total, "total fees")
         previous = self.positions.get(fill.symbol)
         position = replace(previous, realized_pnl_by_currency=dict(previous.realized_pnl_by_currency)) if previous is not None else OptionPosition(
             symbol=fill.symbol,

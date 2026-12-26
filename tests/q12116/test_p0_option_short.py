@@ -75,3 +75,39 @@ def test_rejected_credit_guard_returns_bid_depth(
     assert r.packages_report.iloc[0].reject_reason == "MIN_CREDIT_NOT_MET"
     assert len(r.fills_report) == 1
     assert r.equity.tolist() == pytest.approx([499498.0] * 2, rel=0, abs=1e-9)
+
+
+@pytest.mark.parametrize(
+    "fx,lots",
+    [
+        ("856044.50", (3, 3)),
+        ("817199.91", (3, 3)),
+        ("375486.98", (3, 3)),
+        ("888975.15", (3, 3)),
+        ("779420.02", (5, 5)),
+        ("864841.93", (5, 4)),
+    ],
+)
+@pytest.mark.parametrize("cents", [-1, 0, 1])
+def test_short_split_sale_preserves_im_boundary(
+    option_phase3_chain, option_phase3_registry, fx, lots, cents
+):
+    chain = option_phase3_chain
+    rate = Decimal(fx)
+    cost = Decimal("0.000502") * rate
+    unit = max(Decimal(14985), Decimal("0.0205") * rate)
+    capital = (unit + cost) * sum(lots) + Decimal(cents) / 100
+    packages = [_intent(chain, str(i), quantity=n) for i, n in enumerate(lots)]
+    r = _trade(chain, option_phase3_registry, float(capital), float(rate), packages)
+    accepted = cents >= 0
+    assert r.packages_report.status.tolist() == [
+        "filled",
+        "filled" if accepted else "rejected",
+    ]
+    if not accepted:
+        assert r.packages_report.iloc[-1].reject_reason == "POST_COST_MARGIN"
+    assert len(r.fills_report) == 1 + int(accepted)
+    filled = sum(lots) if accepted else lots[0]
+    assert r.equity.tolist() == pytest.approx(
+        [float(capital - filled * cost)] * 2, rel=0, abs=1e-9
+    )
