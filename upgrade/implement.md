@@ -98737,3 +98737,12 @@ Budget 128 + 32 + 128 MiB. Giữ index tạm, bản sao test và XML để so
 khi AG ghép W, không xóa. Đĩa chung thay đổi -970911744 byte khả dụng.
 Đã kiểm .maturin/p0/mergedFull/receipt.sha256 433c2471c60968a4d7d8e7b93e5d18e6648f81b3ab7167ff15433bd56db5af4c.
 Còn ghép W, đối chiếu guards, các tier và R036.
+
+#### P0 · R035 sau ghép thử
+
+[Đối chiếu route và phạm vi claim](../docs/upgrades/p0/cross-review.md#r035--đối-chiếu-51-route-trên-cây-thử).
+Codex xác nhận danh sách 51 route, chọn 89 ID trong 861 ID mỗi vai trò để
+so 12 route partial trên tree 3ac368b. Giữ riêng giới hạn margin và liquidation.
+Budget 8 MiB. Giữ toàn bộ bằng chứng, không xóa. Kiểm SHA plan, script và
+kết quả tại .maturin/p0/r035/cleanup, đĩa chung giảm 520192 byte khả dụng.
+R036 chờ W, hồi quy, phân loại guard và rollback trên ứng viên ghép.
