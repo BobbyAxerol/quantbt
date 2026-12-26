@@ -98600,3 +98600,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Đối chiếu nhóm A của Claude
 
 [100 ID trên mỗi bản cài trước C5](../docs/upgrades/p0/cross-review.md#c5--tín-dụng-và-thanh-lý-trước-khi-ghép-native). Codex kiểm hai bộ JUnit, giữ .maturin/p0/c5-extra/manifest.sha256 e41a1d98fd06f28a3a60bd95ca639b083f1353252d70723f27d975027f724eb8 đã đọc lại. Budget 16 MiB, không scratch, đĩa chung tăng 2.007.040 byte. Chờ ELF mới. Giao qua CHANNEL cho AG bốn gói W-A/S/M/I và Claude ba gói C-A/B/S, phiếu P0/Codex/w-2b0e235-next.md SHA256 a47304855b58e9be30f51fa8df62329536dc785b4b3fef8f7db0d461c88d8509. Yêu cầu fixture, oracle độc lập, đối chứng âm và bằng chứng từng gói, AG duy nhất ghi W.
+
+#### P0 · Nhận AG-P0, AG-PINS và AG-LOCK
+
+Codex kiểm biên nhận d453f2cf385c, 30a5114efb78 và 6c6f2edff162. [Bảng công bố](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w) tách chế độ JIT, từ chối Rust target cho gói tùy chỉnh, các nhóm Nautilus và giới hạn WFO. Các mốc 70/71/75 đúng theo phạm vi. R019 có bước đóng gói lại bằng ZIP_STORED. Giữ giới hạn offline, không đổi lock. Chỉ đọc bằng chứng, không tạo scratch. AG xác nhận bốn gói lúc 13:39:19 UTC.

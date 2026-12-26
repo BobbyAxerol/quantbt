@@ -4,19 +4,19 @@
 
 ## Phạm vi có bằng chứng trên W
 
-Các số trong bảng là các nhóm kiểm tiêu biểu trên từng bản cài. Một ca có thể kiểm nhiều hợp đồng. Đọc giới hạn trước khi chọn profile.
+Các số trong bảng là các nhóm kiểm tiêu biểu trên từng bản cài. Một ca có thể kiểm nhiều hợp đồng. Đọc giới hạn trước khi chọn profile. AG kiểm riêng 612 ID khi bật JIT. Không cộng với 814 ID khi tắt JIT hoặc suy ra cả 814 đều đã chạy với JIT. R022 (50 ID) và R027 (31 ID) kiểm nhiều route.
 
 | Capability | Hành vi đã đối chiếu | Điều kiện sử dụng |
 |---|---|---|
-| [P0-01 Arbitrage](arbitrage.md) | 98 ca gói linear, 30 ca giới hạn, 30 ca chính xác số, 12 ca tài khoản và 6 ca runtime. Kiểm xoay tám chân, từ chối cả gói khi một chân không đủ lot, thoát sau funding và biên margin | Dùng `linear_package_v1` cho các mã linear khác nhau, cùng venue và ví quote. Atomic là quy tắc mô phỏng ở Close. Không hứa hẹn khớp đồng thời trên sàn |
+| [P0-01 Arbitrage](arbitrage.md) | 98 ca gói linear, 30 ca giới hạn, 30 ca chính xác số, 12 ca tài khoản và 6 ca runtime. Kiểm xoay tám chân, từ chối cả gói khi một chân không đủ lot, thoát sau funding và biên margin | Dùng `linear_package_v1` cho các mã linear khác nhau, cùng venue và ví quote. Atomic là quy tắc mô phỏng ở Close. Chọn trực tiếp Rust target ABI cho gói này sẽ gặp `NotImplementedError` trước bước chuẩn bị vì ABI xét tuần tự từng chân. Không hứa hẹn khớp đồng thời trên sàn |
 | [P0-02 BAR1M](bar1m.md) | 22 ca clock, 14 ca kích hoạt và restore, 12 ca cancel, 8 ca control đến muộn. Riêng 32 ca V4/V5 kiểm stop ở Open qua gap | Opt-in. OHLC và OLHC là hai kịch bản. Bốn ca trailing xác nhận từ chối `AlgorithmTrailing` trên modeled path |
 | [P0-03 Shared account](shared.md) | 35 ca expiry và cancel, 16 ca quyền sau receipt. Lệnh cùng timestamp với ACK chưa được dùng lại lot vừa hoàn | Kiểm quyền trên replay với `received_release_v1`. Không dùng fill tương lai làm nguồn cấp vốn |
 | [P0-04 Multi-alpha](shared.md) | Bốn mức depth IOC và năm ca phá dữ liệu đối soát trên `SharedNettingV1` | Không suy ra `alpha_portfolio` tự thanh lý khi báo breach |
 | [P0-05 Options](other.md) | 82 ca bán option, 3 ca phí sát ngưỡng và 4 ca atomic. Kiểm hoàn depth sau khi từ chối | Chỉ theo profile IM mô phỏng. C5 còn ảnh hưởng số tiền khi đóng vị thế |
-| [P0-06 WFO](other.md) | Hai ca báo cáo episode và các đối chứng R022 về funding, margin và liquidation giữa fold | Chưa chốt quy đổi lãi lỗ C5 hay môi trường trùng lock |
+| [P0-06 WFO](other.md) | Hai ca báo cáo episode và các đối chứng R022 về funding, margin và liquidation giữa fold | QMS08 dùng bản 8fec6e1. [Môi trường offline](cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài) còn lệch lock. Chưa kiểm Python 3.11 và 3.13 trên W, chưa chốt quy đổi lãi lỗ C5 |
 | [P0-07 RI](other.md) | Ba ca chỉ đọc payment khi đủ clock khả dụng và receipt | Chỉ phân tích mô tả, chưa cấp RI-10 production hay mở holdout |
 | [P0-08 APF](other.md) | Hai ca lợi nhuận ngày và sáu ca tuổi mark tại mốc thay đổi vốn và NAV | Không suy ra mọi dòng tiền và khoảng định giá thiếu đều có chỉ số hợp lệ |
-| [P0-09 Nautilus](other.md) | 24 ca R017, 26 ca R025 và 16 ca quan sát margin. Đã kiểm từ chối hệ số khác 1 trên mã giao dịch | Quan sát breach ở Close không bảo đảm cưỡng chế IM, MM hay thanh lý nội phút |
+| [P0-09 Nautilus](other.md) | 24 ca R017, 26 ca R025 và 16 ca quan sát margin. Kiểm thêm 23 ca hệ số, 14 ca hệ số gói, 6 ca cleanup và 8 ca admission sau phí | Quan sát breach ở Close không bảo đảm cưỡng chế IM, MM hay thanh lý nội phút |
 
 **Điều kiện chặn** · [C5 và ABI](cross-review.md#w-trước-c5--kiểm-chéo-artifact-và-phiên-khôi-phục) có 61 ca đỏ trên 189 ca riêng. [Kiểm source](cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235) còn 89 ID đỏ. Phải gắn bằng chứng mới với ELF sau sửa và kiểm lại các route chịu ảnh hưởng.
 
