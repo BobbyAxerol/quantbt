@@ -76,6 +76,32 @@ def portions(lots, assigned, realized, fees):
     return tuple(OwnerPortion(alpha, size, values[alpha], tuple(charges[alpha])) for alpha, size in assigned)
 
 
+def _release_receipt(order, terminals, cancels):
+    """An in-flight cancel can acknowledge an already expired GTD revision."""
+    if len(terminals) == 1:
+        return terminals[0]
+    expiries = [r for r in terminals if r.kind == "Expired"]
+    if len(expiries) != 1:
+        raise OutcomeInvalid(f"duplicate terminal receipt for order {order}")
+    expiry, = expiries
+    seen = {expiry.command_id}
+    for ack in terminals:
+        if ack is expiry:
+            continue
+        sent = cancels.get((order, ack.command_id))
+        if (
+            ack.kind != "Canceled"
+            or ack.command_id in seen
+            or sent is None
+            or not sent <= expiry.economic_at <= ack.economic_at
+            or ack.revision_id != expiry.revision_id
+            or ack.filled != expiry.filled
+        ):
+            raise OutcomeInvalid(f"duplicate terminal receipt for order {order}")
+        seen.add(ack.command_id)
+    return min(terminals, key=lambda r: r.received_at)
+
+
 def validate_received_rights(
     commands, roots, initial, reports, reductions, budgets, *, release_terminal=False,
 ):
@@ -96,13 +122,18 @@ def validate_received_rights(
     demand, credit, refund = range(3)
     events = []
     actual = defaultdict(int)
+    terminals = defaultdict(list)
+    cancels = {}
     for receipt in reports.values():
         root = roots[receipt.root_order_id]
         if release_terminal and receipt.order_id in reductions:
             actual[receipt.order_id] += abs(receipt.signed_lots)
             report = receipt.report
-            if report.kind in ("Canceled", "Expired") and report.terminal:
-                events.append((report.received_at, refund, receipt.order_id, report.filled))
+            if report.kind in ("Canceled", "Expired"):
+                if report.working or report.fill_delta:
+                    raise OutcomeInvalid(f"inconsistent terminal quantities for order {receipt.order_id}")
+                if report.terminal:
+                    terminals[receipt.order_id].append(report)
         # Protected parents and their exits stay in their own tree. Neither
         # a mandatory close nor a manual close grants new ordinary rights.
         if (receipt.signed_lots and root.first == root.last
@@ -110,8 +141,13 @@ def validate_received_rights(
             events.append((receipt.report.received_at, credit, receipt.order_id, abs(receipt.signed_lots)))
     for row in commands:
         cmd = row.command
+        if cmd.action == "cancel":
+            cancels[cmd.order_id, cmd.command_id] = row.economic_at
         if cmd.order_id in reductions and cmd.action in ("place", "amend"):
             events.append((row.economic_at, demand, cmd.order_id, cmd.demand_count))
+    for order, rows in terminals.items():
+        report = _release_receipt(order, rows, cancels)
+        events.append((report.received_at, refund, order, report.filled))
     maximum = defaultdict(int)
     closed = {}
     for at, event, order, amount in sorted(events):

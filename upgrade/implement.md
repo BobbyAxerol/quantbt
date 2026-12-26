@@ -98496,3 +98496,7 @@ AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, 
 #### P0-06 · C5b mở rộng phạm vi RED
 
 [Đối chứng fill_replay](../docs/upgrades/p0/other.md#c5b--đối-chứng-độc-lập-bằng-fill_replay). 34/48 trường hợp lệch cùng ID giữa hai vai trò 90b58ad. Giữ nguyên các ca âm và dương trong .maturin/p0/c5b, gồm red.sh qua Primus, JUnit hai vai trò, oracle phân số và biên nhận cleanup. Manifest 912dd2e34730b7347c04573620be15f148eedb525bd871c1a642ec9e54724871. Budget 20 MiB, không có scratch cần xóa. Cùng owner Q121 và exit C5. Mở rộng kiểm đúng giá thập phân trước chuyển đổi, không chấp nhận tolerance làm mất các giá hai bên điểm giữa.
+
+#### P0-03 · C7 giao nhau giữa GTD và cancel
+
+[Hợp đồng và oracle](../docs/upgrades/p0/shared.md#c7--hủy-đang-trên-đường-tới-sàn-khi-lệnh-gtd-hết-hạn). Claude phát hiện, Codex tái hiện 24/238 sai khác mỗi chiều trên d9877e6. MAC sửa validate_received_rights, giữ nguyên native Q121. Kiểm chéo trên W 54b269e không có sửa đồng thời. Dùng bản sửa giới hạn ở cặp expiry và cancel có chứng cứ cùng revision. Một tape thật qua 24 hoán vị và 192 đối chứng âm trên source. Đã bắt và sửa thêm ca working dương lọt qua phép lọc terminal. Budget 192 MiB, giữ log, JUnit và artifact. Smoke .maturin/p0/c7, manifest 9b6ea938efb8e8b940d9730c0ad6f3b89f3751cfa7b86be1806f49516081eda0, không có scratch cần xóa ở bước này. Còn hồi quy và kiểm hai bản cài trước khi chuyển claim cho AG.
