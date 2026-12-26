@@ -98548,3 +98548,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0 · Kiểm bàn giao R029–R036 và lần ghép thử thứ ba
 
 [Phạm vi từng kết quả](../docs/upgrades/p0/cross-review.md#w-209b746-và-ghép-thử-p0-cca6a38). W f0a4740 chỉ cập nhật kế hoạch sau 209b746. Hai bản cùng trạng thái B1–6, B1 đỏ, B7 rỗng. Budget R029 12 MiB chỉ lưu chứng cứ, đĩa chung tăng 1.463.959.552 byte từ lúc bắt đầu. Giữ .maturin/p0/r029/final.sha256 af4a627f. Ghép thử 650/650 đạt, budget 96 MiB, dọn bản sao Git tăng 12.591.104 byte, wjoin3/manifest.sha256 e4d89be5. Chờ kiểm ghép thật và Rust C5. C5 đã qua cargo check --tests với tệp kiểm thêm của Claude, chưa tính là đã chạy Rust. Bỏ source và target tái tạo riêng tăng 49.639.424 byte, giữ c5-compile/final.sha256 2d10a317.
+
+#### P0 · Nghiệm thu hai bản cài F7–F8 và nhận W a4be5a8
+
+[Biên nhận và điều kiện công bố](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). 293/293 mỗi bản P0 khi bật JIT. AG tiếp tục kiểm hai bản W, Claude kiểm chéo. R034 trên W trước ghép đạt đúng 142/142 mỗi bản. A8 đạt 10/10 trên hai bản P0, A9 tái hiện 11 ca đỏ mỗi bản. C5 vẫn mở. Giữ .maturin/p0/f7/paired.sha256 28988087 (256 MiB, dọn hai bản sao source và cache riêng tăng 53.231.616 byte), r034w/final.sha256 126271ec (96 MiB, dọn archive giải nén tăng 37.007.360 byte), a89/red.sha256 7cd01292 (32 MiB, không scratch, đĩa chung tăng 36.610.048 byte trong lúc dọn R034). Không cộng các chênh lệch đồng thời.
