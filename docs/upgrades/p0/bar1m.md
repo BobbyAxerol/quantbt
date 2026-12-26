@@ -46,3 +46,9 @@ Trong fixture này, callback tuần tự có thể đặt lệnh trước bướ
 ### A4 · Hủy sau khớp đủ
 
 [Kiểm tra hai chế độ feedback và khôi phục](../../../tests/q12116/test_p0_late_control.py). Với lệnh gửi trước khi khớp đủ và đến sau 1 ns, cancel đã ở trong hàng đợi có thể trả Canceled với delta 0 theo AlreadyTerminal. Amend cùng lúc bị từ chối ORDER_ALREADY_TERMINAL. Khi gửi tại Close trong SEALED_BATCH_FEEDBACK, mục tiêu đã rời tập working nên cả hai bị từ chối ORDER_NOT_WORKING. Không suy ra lượng đã hủy từ riêng mã phản hồi. Đọc fill và số dư. Cả ba fill được giữ, 7 lot trên tài khoản, tiền khả dụng 19.192 và 101 dành cho lệnh khác. C7 kiểm riêng việc sử dụng phản hồi này trong shared account.
+
+### C-B · Giá khớp ngoài và lệnh đối ứng cùng tài khoản
+
+Trước sửa, với 10 lot mua ở 95 và stop đã kích hoạt 92, giới hạn 91, một bid 92 cùng chủ có thể làm mất lượt bán tại Open 100. Đến Close 71 còn 13 lot và NAV 19.697. Đổi riêng bid về 90 thì bán được 10 lot. Không dùng bản này để chứng nhận bảo vệ trong tình huống trên.
+
+Oracle cho đường giá mô phỏng yêu cầu bán 10 ở 100 trước khi xét mua lại 3 ở 92 nếu còn volume. Khi đó cash 19.774 và NAV 19.987. Tại giá bằng nhau, giữ kiểm tra chống tự khớp theo ưu tiên hiện có vì OHLCV thiếu hàng đợi. Kiểm riêng cả chiều mua, hai chế độ feedback và volume thiếu. Đây là giả định mô phỏng, không suy ra thứ tự khớp thực tế của sàn.

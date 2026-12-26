@@ -156,3 +156,7 @@ AG đã bỏ nhánh chấp nhận lỗi ở ca mixed opening. Codex chạy lại
 Codex kiểm lại 76 ID của Claude trên từng bản cài trước C5 với JIT tắt. 28 ID bao phủ các lịch W-A ở trên, 48 ID kiểm 12 ca mới của Claude qua hai backend và hai thứ tự chân. Các ca mới kiểm buffer, gross, IM và MM tại ngưỡng cùng hai phía ±0,01. Ngoài NAV và vị thế, kiểm đúng danh sách timestamp và lý do từ chối, gross và free_after_im khi có oracle, tổng phí, funding và residual. Không cộng lại 28 ID.
 
 Hai JSONL thực thi của AG trùng SHA256 d7610bc27523. Cả 16 hàng trên từng vai trò khớp lịch vị thế, gross và NAV qua bảy bar. Oracle phân số Claude c19bd1078bcb và lịch tồn kho độc lập của Codex khớp cả tổng phí và funding. Từ chối đúng chân C/E/H/B tương ứng. Không suy ra quyền khóa vốn trên lệnh đang chờ hoặc atomic thực tại sàn.
+
+### W trước C5 · Đối chiếu theo ID
+
+Hai vai trò có cùng 4.255 ID phân biệt theo module và tên test gồm cả tham số. Ngoài 814 ca ban đầu có 1.991 shared, 298 package và 1.152 BAR1M. Trong đó 4.254 đạt trên ELF 1c6702be. Lượt package đầu thiếu tools/q121_runtime/package16.py trong sparse checkout. Đã chạy riêng đúng ID PEP517 từ cây đầy đủ trên hai bản cài. Ca BAR1M đòi native trước nâng cấp đã skip trên native hiện hành, chạy riêng cùng ID với ELF 0.4.5 (99a644fb) và xác nhận từ chối trước khi tạo owner. Log lỗi và skip được giữ. Chỉ kế thừa trong phạm vi artifact và JIT tắt, chưa bao gồm sửa STP và C5.
