@@ -1,20 +1,13 @@
-"""
-quantbt.core.arbitrage
-----------------------
-Phase A/B arbitrage domain schema and executable order-plan helpers.
+"""Public arbitrage contracts and deterministic order planning.
 
-This module intentionally stops short of a full ArbitrageBacktestEngine.  It
-defines the public domain objects and deterministic package order planning
-needed by golden tests before engine implementation begins.
+Backends own execution, account posting and result assembly.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 from enum import Enum
-from decimal import Decimal
 from fractions import Fraction
-from numbers import Real
 from math import gcd, isfinite, lcm, ulp
 from typing import Dict, Mapping, Optional, Tuple
 
@@ -22,7 +15,10 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderIntent
-from .preprocessor import align_series, normalize_series_clock, reindex_series_asof, validate_datetime
+from .preprocessor import (
+    _check_package_closes, _check_package_sizes, _check_package_values, _package_number,
+    align_series, reindex_series_asof, validate_datetime,
+)
 from .schema import OrderSide, OrderType, TimeInForce
 
 
@@ -362,23 +358,6 @@ class ArbitrageSpec:
                 raise ValueError("expiry lifecycle requires at least one leg expiry")
 
 
-def _package_number(value: object) -> bool:
-    # bool is an int subclass. A zero-dimensional array also converts to float.
-    return isinstance(value, (Real, Decimal)) and not isinstance(value, (bool, np.bool_))
-
-
-def _check_package_values(name: str, value: object) -> None:
-    """Accept numeric scalars or a numeric tape without coercing boolean rows."""
-    if isinstance(value, pd.Series):
-        if pd.api.types.is_integer_dtype(value.dtype) or pd.api.types.is_float_dtype(value.dtype):
-            return
-        if not pd.api.types.is_bool_dtype(value.dtype) and all(_package_number(v) for v in value):
-            return
-    elif _package_number(value):
-        return
-    raise ValueError(f"{name} requires numeric values")
-
-
 @dataclass(frozen=True)
 class LinearPackageArbSpec(ArbitrageSpec):
     """Signed linear legs with optional ratio rebalancing and gross account limits."""
@@ -388,19 +367,7 @@ class LinearPackageArbSpec(ArbitrageSpec):
     max_gross_notional: Optional[float] = None
 
     def _validate_closes(self, closes) -> None:
-        # Generic alignment keeps the first duplicate. Atomic legs must
-        # have one price authority per instant before that information is lost.
-        for leg in self.legs:
-            source = closes[leg.symbol]
-            if isinstance(source, pd.Series):
-                clock = normalize_series_clock(source).index
-                if not clock.is_unique or clock.hasnans:
-                    raise ValueError(f"{leg.symbol} requires unique valid close timestamps")
-            dtype = getattr(source, "dtype", None)
-            if dtype is None:
-                dtype = np.asarray(source).dtype
-            if not (pd.api.types.is_integer_dtype(dtype) or pd.api.types.is_float_dtype(dtype)):
-                raise ValueError(f"{leg.symbol} requires real numeric closes")
+        _check_package_closes((leg.symbol for leg in self.legs), closes)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "legs", tuple(self.legs))
@@ -635,11 +602,7 @@ def build_arbitrage_order_plan(
         # A direct planner call can receive a restored spec without ever
         # passing through endpoint or backend construction.
         spec = replace(spec)
-        if contract_sizes is not None and (
-            not isinstance(contract_sizes, Mapping)
-            or any(not _package_number(value) for value in contract_sizes.values())
-        ):
-            raise ValueError("contract_sizes requires numeric multipliers by symbol")
+        _check_package_sizes(contract_sizes)
     overrides = contract_sizes or {}
     sizes = {leg.symbol: float(overrides.get(leg.symbol, leg.contract_size)) for leg in spec.legs}
     if any(not isfinite(size) or size <= 0.0 for size in sizes.values()):

@@ -7,8 +7,11 @@ Keeps BacktestEngine clean; all pandas wrangling lives here.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from decimal import Decimal
 from hashlib import sha256
+from numbers import Real
 from typing import Dict, Optional, Union
 
 import numpy as np
@@ -608,3 +611,44 @@ def market_data_signature(idx: pd.DatetimeIndex, symbols: list) -> MarketDataSig
         shape=(int(len(idx)), int(len(symbols))),
         calendar_sha256=sha256(values).hexdigest(),
     )
+
+
+def _package_number(value: object) -> bool:
+    # bool is an int subclass. A zero-dimensional array also converts to float.
+    return isinstance(value, (Real, Decimal)) and not isinstance(value, (bool, np.bool_))
+
+
+def _check_package_values(name: str, value: object) -> None:
+    """Accept numeric scalars or a numeric tape without coercing boolean rows."""
+    if isinstance(value, pd.Series):
+        if pd.api.types.is_integer_dtype(value.dtype) or pd.api.types.is_float_dtype(value.dtype):
+            return
+        if not pd.api.types.is_bool_dtype(value.dtype) and all(_package_number(v) for v in value):
+            return
+    elif _package_number(value):
+        return
+    raise ValueError(f"{name} requires numeric values")
+
+
+def _check_package_closes(symbols, closes) -> None:
+    # Generic alignment keeps the first duplicate. Atomic legs must
+    # have one price authority per instant before that information is lost.
+    for symbol in symbols:
+        source = closes[symbol]
+        if isinstance(source, pd.Series):
+            clock = normalize_series_clock(source).index
+            if not clock.is_unique or clock.hasnans:
+                raise ValueError(f"{symbol} requires unique valid close timestamps")
+        dtype = getattr(source, "dtype", None)
+        if dtype is None:
+            dtype = np.asarray(source).dtype
+        if not (pd.api.types.is_integer_dtype(dtype) or pd.api.types.is_float_dtype(dtype)):
+            raise ValueError(f"{symbol} requires real numeric closes")
+
+
+def _check_package_sizes(contract_sizes: object) -> None:
+    if contract_sizes is not None and (
+        not isinstance(contract_sizes, Mapping)
+        or any(not _package_number(value) for value in contract_sizes.values())
+    ):
+        raise ValueError("contract_sizes requires numeric multipliers by symbol")

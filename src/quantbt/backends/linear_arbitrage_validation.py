@@ -110,7 +110,7 @@ def reconcile_linear_package(result, plan, closes, sizes):
 
 def validate_package_controls(values, *, backend_maps=False):
     """Check the raw package controls before numeric aliases discard their types."""
-    from ..core.arbitrage import _check_package_values, _package_number
+    from ..core.preprocessor import _check_package_values, _package_number
     from ..core.funding_clock import FundingEventRates
 
     if type(values.get("use_funding", True)) is not bool:
