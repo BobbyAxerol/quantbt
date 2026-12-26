@@ -615,9 +615,12 @@ For the full contract taxonomy and certification workflow, read
 
 ## Nautilus Support Matrix
 
-The generic signal and explicit-order routes require unit contract sizes.
-A non-unit multiplier in either the request or instrument declaration raises
-an error before execution. These routes do not enforce forced liquidation.
+Use unit contracts on the Nautilus signal, orders, DCA, bracket, portfolio,
+basket and basis/stat-arb adapters, including supported Candle routes.
+A non-unit multiplier for a traded symbol in either the request or the
+instrument declaration raises an error before matching. Fractional quantities
+use the lot step. A multiplier changes PnL and cannot substitute for a lot step.
+These routes do not guarantee forced liquidation.
 Do not use their returns to certify a leveraged account. See the
 [profile checks](upgrades/p0/other.md) and verify the native account separately.
 

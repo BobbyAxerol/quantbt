@@ -56,8 +56,7 @@ Nếu có chênh lệch, mở lại đúng hàng P0, bảo toàn log, dùng ứn
 qua `BacktestEngineV2._run_nautilus` chỉ hỗ trợ `contract_size=1`. Giá trị khác 1 ở
 mã dùng trong phiên gây `ValueError` trước mô phỏng, kể cả khi đặt qua
 `InstrumentSpec`. Muốn mô phỏng hợp đồng có hệ số khác 1, chọn route native đã
-kiểm cho đúng sản phẩm. Guard này không mở thêm khả năng thanh lý và không đổi
-hợp đồng Candle hoặc arbitrage.
+kiểm cho đúng sản phẩm. Guard ab690b0 chỉ bao phủ hai tuyến trên. Phần mở rộng 90b58ad được ghi bên dưới.
 
 [Ca đối chứng](../../../tests/q12116/test_p0_nautilus_multiplier.py) mở 50 đơn vị
 giá 100, giảm về 60, phí 2. Vốn 1.000 thành −1.002 ở hệ số 1 vì hai route này
@@ -71,3 +70,9 @@ hệ số mặc định, 1, 0,1 và 10 trước khi kế thừa.
 Dùng [ma trận bán một lần và bán tiếp](../../../tests/q12116/test_p0_option_short.py) cho standard_venue_approx. Với call inverse của fixture, IM mỗi lot lấy giá trị lớn hơn giữa 15% index 99.900 USD và 0,0205 BTC quy đổi. Chi phí mỗi lot là 0,000502 BTC gồm spread và phí. Đủ đúng IM sau chi phí thì nhận, thiếu một cent thì từ chối. Khi min_credit không đạt, bid vẫn dành cho gói sau. Tỷ giá là đầu vào cố định theo từng phiên.
 
 Trên c15cdef ở FX 123456, cộng cash trước khi trừ mark làm từ chối sai 1 và 10 lot. 4114dfe quy đổi và cộng bằng Decimal trước khi trả equity. Claude phát hiện 6 ca bán tiếp vẫn bị từ chối sai. b41dfdb tính premium và phí cùng ví trong một lần ghi, giữ riêng ví khác, chỉ làm tròn tích mark hoặc floor ở cuối. Không nới ngưỡng IM. Ledger vẫn lưu số binary64 giữa các lần ghi. Kết quả chỉ áp dụng cho mô hình đã kiểm, chưa xác nhận portfolio margin nội bộ của sàn.
+
+### P0-09 · Kiểm hệ số trước khi khớp package
+
+Trên b41dfdb, 15/27 ca của Claude cho thấy hệ số khác 1 bị bỏ qua. Với giá 100 giảm còn 60, long 50 hợp đồng hệ số 10 lỗ 20.000 trước phí. Đường tính theo đơn vị chỉ báo lỗ 2.000. Từ 90b58ad, [các tuyến package](../../../tests/q12116/test_p0_nautilus_package_multipliers.py) và [signal/orders](../../../tests/q12116/test_p0_nautilus_multiplier.py) kiểm cả contract_size và InstrumentSpec của mã sử dụng. Cấu hình hệ số khác 1 bị từ chối. Người dùng cần mô phỏng hệ số khác 1 phải chọn tuyến hỗ trợ đúng hợp đồng.
+
+Điều kiện này áp dụng cho orders trên Candle, DCA, bracket thông thường và Candle, portfolio, basket và basis đã kiểm. Phép thử không xác nhận tự thanh lý. Giữ riêng quyết định admission và kiểm maintenance. AG phải cập nhật kỳ vọng của R025 khi ghép, giữ ca hệ số 1 và ngưỡng vốn. Không dùng lệnh được nhận trong Nautilus làm bằng chứng còn đủ ký quỹ.
