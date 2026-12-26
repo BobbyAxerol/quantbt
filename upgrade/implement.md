@@ -98306,6 +98306,17 @@ Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và re
 
 #### Lượt tích hợp C02–C04 tại W
 
+**Quy tắc kế thừa từ R025–R032 và các đợt sau.** Theo
+[quy tắc nghiệm thu](../docs/acceptance_evidence.md), AG ghi từng claim
+trong ma trận R030, Claude kiểm chéo và Codex rà phần giao. R032 dẫn
+biên nhận gốc, SHA/tree, hash, phạm vi phụ thuộc, ca chạy mới, ca kế thừa
+và nợ. Không chạy lại chỉ vì đổi SHA. Bằng chứng mới trái kết quả cũ
+mở lại claim liên quan. Kế thừa quan sát tại Close không xác nhận admission
+hay thanh lý. Giữ riêng kết quả offline, locked, hosted và release.
+Lượt tài liệu riêng dựa trên 54b269e, chỉ chạm rules, hướng dẫn và plan.
+Kiểm link, diff, đối chiếu helper và review tác động khi tích hợp. Không
+đổi runtime, pin hay roster. Chưa cấp quyền hosted CI hoặc phát hành.
+
 Phạm vi sửa: F10 rebate chưa post, F19 định danh đã tiêu, F20 liên kết
 theo operation, F21 phân bổ phần trăm, F22 thứ tự package, F1/F2/F4 ký
 quỹ ở đúng một đơn vị tiền, F3 lệnh thêm dưới lệnh đóng đang chờ, F5
@@ -98754,3 +98765,78 @@ Budget 128 + 32 + 128 MiB. Giữ index tạm, bản sao test và XML để so
 khi AG ghép W, không xóa. Đĩa chung thay đổi -970911744 byte khả dụng.
 Đã kiểm .maturin/p0/mergedFull/receipt.sha256 433c2471c60968a4d7d8e7b93e5d18e6648f81b3ab7167ff15433bd56db5af4c.
 Còn ghép W, đối chiếu guards, các tier và R036.
+
+#### P0 · R035 sau ghép thử
+
+[Đối chiếu route và phạm vi claim](../docs/upgrades/p0/cross-review.md#r035--đối-chiếu-51-route-trên-cây-thử).
+Codex xác nhận danh sách 51 route, chọn 89 ID trong 861 ID mỗi vai trò để
+so 12 route partial trên tree 3ac368b. Giữ riêng giới hạn margin và liquidation.
+Budget 8 MiB. Giữ toàn bộ bằng chứng, không xóa. Kiểm SHA plan, script và
+kết quả tại .maturin/p0/r035/cleanup, đĩa chung giảm 520192 byte khả dụng.
+R036 chờ W, hồi quy, phân loại guard và rollback trên ứng viên ghép.
+
+#### P0-03 · Thẩm quyền của biên nhận giảm vị thế
+
+Codex kiểm [quyền hoàn lot](../docs/upgrades/p0/shared.md) bằng 12 phép thay
+ID lệnh, revision và cờ hợp lệ trên bản sao báo cáo native. Hai core a4be5a8
+với join5 cùng bỏ lọt 11/12. Sau sửa, source đạt 141/141 gồm 12 đối chứng.
+Giữ nguyên lịch sử thứ tự ACK theo report ID khi đối chiếu revision đã nhận.
+Budget 32 MiB, giữ log, test, XML, không xóa. Đĩa chung giảm 11509760 byte.
+.maturin/p0/ack16/first.sha256 587aea550a72c600ef23aa6942eb051509b5ef6186078f33ab838fa96fcfc6a9.
+Probe more2.log còn lỗi IOC khớp 2/5, quyền dư 3 bị giữ. Kiểm và sửa tiếp
+trước khi nghiệm thu chung hai core.
+
+#### P0-03 · IOC khớp một phần rồi hủy dư
+
+[Shared account và oracle](../docs/upgrades/p0/shared.md#p0-03--hoàn-quyền-sau-ioc-khớp-một-phần).
+Hai bản cài cũ cùng đỏ 12/20 ca mới. Source sửa đạt 161/161 trên join5.
+Chỉ cấp lại quyền theo phần hủy đã nhận, giữ nguyên ledger native.
+Budget 256 MiB gồm bước dựng tiếp theo. Giữ logs, XML, source và script.
+Đĩa chung giảm 1171456 byte. .maturin/p0/ack17/source.sha
+26782751bba605e4386567ef56395c35e4209f18e2260caef8696a02869b9bb6.
+Đang chờ chạy hai bản cài sau ghép và đối chiếu trên W.
+
+#### P0-03 · Hoàn quyền sau revision đã khớp hết
+
+[Hợp đồng V2 và giới hạn](../docs/upgrades/p0/shared.md#p0-03--kết-thúc-revision-sau-amend).
+Codex nhận hai bộ Claude ba7ac946 và 42b3e411, tái hiện 64/66 trên
+1a82c6f + join5. Hai ca còn lại là giới hạn của received_release_v1.
+MAC giữ V1 và mặc định, bổ sung received_release_v2 opt-in, identity riêng.
+Sau sửa test nhập thiếu cancel (10 NameError được giữ), source qua 278/278
+gồm số lượng còn lại, hai phía, đối chứng sớm 1 nhịp, dư 1 lot, mandate,
+bracket, STP, IOC 1–3 mức và phí. Kiểm theo tên riêng, không cộng dồn.
+Budget 32 MiB, giữ bản gốc và XML, không xóa, đĩa chung giảm 11186176 byte.
+.maturin/p0/ack18/files.sha 082943d265eb5e56bb4613919be72a16cd8064051d910948f02ccf092b676df9.
+Còn kiểm độc lập của Claude và rerun V2 trên cả hai bản cài của W.
+Bản dựng 49941c4 đang chờ main chỉ bao gồm thay đổi đến 1a82c6f.
+
+#### P0 · Oracle V2 và guard
+
+[Đối chiếu riêng từng nhóm](../docs/upgrades/p0/cross-review.md#đối-chiếu-oracle-shared-v2-và-guard-nguồn).
+Giữ nguyên 191 ID đỏ. Oracle 57/57 trên fa6e251, thuộc bộ 99/99 đã tích hợp.
+Budget 16+4 MiB. Giữ hai lượt nhập, SHA và XML, không xóa. Đĩa chung giảm
+292274176 và 4014080 byte. .maturin/p0/ack19/linked.sha
+bfcb13a09dbad8081f5d1c5098c1b08e317c9c41c92ef9ed7b31e38b7d96ed9a.
+Codex tiếp tục kiểm hai terminal cùng revision khi cancel đến sau fill.
+
+#### P0-03 · Cancel đến sau completion và kiểm ghép của AG
+
+[Biên nhận kép](../docs/upgrades/p0/shared.md#hủy-đến-sau-khi-lệnh-đã-kết-thúc).
+Codex tái hiện duplicate terminal sau fill và FOK tự hủy. Tách lệnh gốc
+khỏi yêu cầu hủy đúng revision, giữ nghiêm clock và lượng lũy kế.
+Giữ lần đầu giả định sai khi FOK không có depth, trường hợp đó cancel
+bị từ chối. Sau sửa 369/369 source với join5 và 53/53 kiểm bổ sung
+(23 seed đỏ Claude, 30 ca đối chứng). Không tính chốt độ phủ generator
+đã thất bại là PASS. Cần kiểm bộ sinh mới với nhiều lịch hợp lệ hơn.
+
+AG V1 commit đúng f4832cf6e981cb510b997018d632267182a40b9f, tree
+d096890effb1dd021718c2b544dfb2ed6a9b2827. Xác minh cả hai parent,
+journal, Rust cùng 019fdfc và JUnit 566/566. Đã báo AG đính chính
+SHA trong markdown. V2 của hàng đợi AG dùng core a4be5a8 và join5.
+Kiểm XML hai vai trò, BAR 32, dust 8, phút sau 4 đạt mỗi vai trò.
+So đúng ID, 8 + 2 ca lỗi cũ trên ELF trước chuyển xanh. Chưa dùng
+để chứng nhận shared mới. Giữ build-deps, 8fec6e1 và R021 cho kiểm ghép.
+
+Budget 16 MiB giữ script, JUnit và log, không xóa, đĩa chung giảm
+20598784 byte. .maturin/p0/ack20/hashes
+2406854db643a03e6c62ed9cbc1adb4a8f2403bab94b475b469fd55dce171064.

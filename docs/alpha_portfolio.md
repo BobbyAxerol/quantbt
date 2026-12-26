@@ -413,6 +413,17 @@ strategy used only information available at its decision.
   Invalid histories raise `OutcomeInvalid` before an allocation
   is returned. Live order admission still belongs to the execution system.
   See the [receipt and STP tests](../tests/q12116/test_owner_receipt_rights.py).
+* To reuse canceled or expired lots, select `received_release_v1`.
+  An IOC can carry the cancellation in the final fill itself. Select
+  `received_release_v2` to also release the unused reservation after a
+  smaller amendment fills completely. For example, after reserving five
+  lots and reducing the total to four, the fifth lot becomes reusable
+  strictly after receipt of the final fill. An accepted amendment down to
+  the already filled quantity also ends the order. A pending request or
+  rejected cancel never releases rights. Recreate the plan when changing
+  policy, since the policy is part of its identity.
+  See [receipt boundaries](../tests/q12116/test_p0_terminal_revision.py)
+  and [IOC depth](../tests/q12116/test_p0_ioc_depth_refund.py).
 * For collective mandatory reductions, place the mandate command ID in
   `pooled_maintenance=(50,)` instead of `command_owners`. Reserve the
   sum of mandate caps alongside each manual owner's limit. The joint

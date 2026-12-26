@@ -283,3 +283,45 @@ thiếu profile Binance ở hai ca maintenance, 859 đạt. Lượt cuối lấy
 cả reference và policy từ cùng cây Git. Giữ log của cả ba lượt.
 Không dùng kết quả này làm chứng nhận toàn bộ R025–R036 hoặc làm kết
 quả chạy trên W sau ghép. Sửa visual 4ca6ce9 có hồ sơ riêng.
+
+### R035 · Đối chiếu 51 route trên cây thử
+
+Codex so AST của `QuantBTEndpoint` tại tree `3ac368b02c8a922988f218d4daa18a120153e3b9`
+với danh sách v10 (SHA256 `e71da7b0e6f36cdfd8bf3193470d3ce5167ce021edd455a437bffc0e0c50ff9d`).
+Cả 51 tên và thứ tự khớp. Giữ 30 GREEN và 9 SUPPORT_NO_LEDGER làm chỉ mục lịch sử.
+Không tự động kế thừa kết quả từ ELF cũ. Với 12 GREEN_PARTIAL, bảng dưới chọn
+89 ID phân biệt trong 861 ID đã kiểm của từng bản cài join5. Không cộng thêm lượt.
+Hai bản cài khớp tập ID, không bỏ qua ca nào trong nhóm này.
+
+| Route và số ID được chọn | PASS trên cây thử | OPEN hoặc loại khỏi công bố |
+|---|---|---|
+| prepare_reactive_walk_forward 5, walk_forward 6, train_test_split 8 | Funding, biên vốn và liquidation theo từng lịch R022 | Không suy rộng reserve đang chờ, optimizer hoặc chứng nhận môi trường locked |
+| options 7 | Admission theo IM, gồm thay đổi phí ở biên vốn | Công thức riêng của venue |
+| arbitrage 49 | R022 và R027 kiểm biên vốn, wick và từng họ package, gồm cả từ chối cấu hình không tương thích | Best effort có thể hở chân. Nautilus có thể âm equity sau admission mà không thanh lý |
+| alpha_portfolio 3 | Đo breach và từ chối mandate không hỗ trợ | Không xác nhận cưỡng chế liquidation |
+| full_report 7, metrics 3, show_metrics 2 | Tỷ số theo kỳ và ngày, closed outcomes trên full_report. Hai ID daily dùng chung cả ba route | Không suy rộng closed outcomes sang mọi view hoặc khoảng thiếu mark |
+| nautilus_validation, nautilus_bracket_orders, nautilus_dca_grid mỗi route 1 | Short 50 tại 100, close 114 và 115 cho equity 298 và 248. Chỉ 115 phát cảnh báo MM | Không cưỡng chế IM hoặc liquidation. Dùng để đối chứng hành vi, loại khỏi claim margin |
+
+Lưu bộ chọn, SHA của XML, route và ID tại `.maturin/p0/r035/review.json`,
+SHA256 `30d222e726e0f502362deb67e4d673cf24cd034aa29f30acbe984b9b9d22e495`.
+Tái kiểm bằng `python3 -B .maturin/p0/r035/check.py` khi vẫn còn v10 và mergedFull.
+Nếu nguồn mất hoặc phụ thuộc thay đổi, RERUN phần chịu ảnh hưởng trên W.
+
+### Đối chiếu oracle shared V2 và guard nguồn
+
+Trên fa6e251 + join5, Codex và Claude chạy riêng cùng oracle
+`3ba95d8eb4400c49a0be591215918602a508434ac49b7b2ea178361076bcda8c`,
+cùng đạt 57/57. [Bản trong repo](../../../tests/q12116/test_p0_release_v2.py)
+chỉ thay import helper. Khi ưu tiên cây thử cũ, hai ca thiếu module.
+Sau khi ưu tiên đúng thư mục test, 99/99 đạt gồm 57 ca trên và 42 ca IOC
+nhiều mức. Không cộng lượt hoặc suy rộng kết quả sang mọi lịch.
+
+Với 76 tệp guard, Codex đối chiếu log của Claude cho 623d6d9 và fa435ae.
+28 tệp đạt ở ứng viên, 2 timeout chờ kết quả riêng, 46 tệp có cùng
+131 FAILED và 60 ERROR. Sau khi chuẩn hóa tên clone, 10 tệp cùng thông báo.
+36 tệp còn lại cùng thông báo sau khi loại đúng hai tên Rust thêm trong
+danh sách lệch nguồn, exact_basis.rs và exact_basis_tests.rs.
+Chưa có quyền đổi pin và chưa công nhận 191 ID này. Không chuyển kết quả
+sang fa6e251 khi chưa kiểm tác động thay đổi shared account.
+Bản ghi `.maturin/p0/ack19/guard.json` có SHA256
+`ffa4487b1bf9a20b41fee2b7bebe639c2add935b322b8f9070d7da759d5dc813`.

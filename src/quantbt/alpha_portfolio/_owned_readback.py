@@ -9,7 +9,7 @@ from ..core.financial_funding_dispatch import FundingDispatch
 from ..core.outcome_source import OutcomeInvalid, OutcomeUnavailable
 from .netted_risk_attribution import NettedFundingAllocationV1, _audit, _payments
 from ._owned_funding_visits import funding_visits
-from ._reduction_rights import OwnerPortion, forced_lots, portions, validate_received_rights
+from ._reduction_rights import COMBINED_CANCELLATIONS, OwnerPortion, forced_lots, portions, validate_received_rights
 from .order_feedback import ReceivedOrderReport
 
 
@@ -119,6 +119,8 @@ def _reports(output, roots, component):
             or not economic <= available <= received
         ):
             raise OutcomeInvalid("report differs from owner, instrument or clock")
+        if not id_mask[3] or not id_mask[4]:
+            raise OutcomeInvalid("missing command or revision authority in order report")
         kind = kinds[int(codes[0])]
         if (
             kind == "Corrected"
@@ -127,6 +129,11 @@ def _reports(output, roots, component):
             and (delta < 0 or not price_valid or not side_valid or side not in (-1, 1))
         ):
             raise OutcomeUnavailable("original, priced native order fills required")
+        if kind == "Filled" and reason in COMBINED_CANCELLATIONS and (
+            not all(mask[:4]) or quantities[2] != 0 or quantities[3] <= 0
+            or int(quantities[0]) != int(quantities[1]) + int(quantities[3])
+        ):
+            raise OutcomeInvalid("inconsistent terminal fill remainder")
         report = ReceivedOrderReport(
             rid,
             command,
@@ -289,7 +296,8 @@ def allocate(plan, result, roots, owners, initial, limits, reductions, budgets):
     if plan.reduction_policy != "opening_only":
         validate_received_rights(
             component.order_bundle.scheduled_commands, roots, initial, reports, reductions, budgets,
-            release_terminal=plan.reduction_policy == "received_release_v1",
+            release_terminal=plan.reduction_policy in ("received_release_v1", "received_release_v2"),
+            release_completed=plan.reduction_policy == "received_release_v2",
         )
     opening = {key: dict.fromkeys(sorted(roster), 0) for key, roster in owners.items()}
     for key, book in initial.items():
