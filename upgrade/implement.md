@@ -98540,3 +98540,7 @@ C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi
 #### P0-01 · F7 admission chính xác trên toàn gói
 
 [Điều kiện tại biên phí](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Kiểm lại F7 của Claude và thêm oracle hai chân khi giá lớn. Trước sửa 36/71 ca đỏ, gồm 16 ca tự dựng. Khi gói linear đã qua preflight chính xác, cả hai kernel giữ nguyên quyết định, không xét lại tiền khả dụng riêng theo từng chân. Giữ kiểm tra của route khác. Bổ sung đối chứng thiếu một bước biểu diễn vốn trên cùng fixture. 217/217 ca source đạt gồm kiểm lại 71 ca và hồi quy. Budget 256 MiB cho .maturin/p0/f7, giữ source.sha256 và source.cleanup. Còn kiểm hai bản cài bật JIT cùng F8.
+
+#### P0 · R029 B1–4 và R034
+
+[Kiểm cặp W và công cụ kế thừa](../docs/upgrades/p0/cross-review.md#r029-và-r034--kiểm-chéo-trước-khi-ghép-p0). B1 còn đỏ. R029 chờ các nhóm tiếp và biên nhận khôi phục artifact từ AG. R034 kết hợp hai patch có SHA256 5f9575a0096d0e33efeaec939407db1979cd76208457c31a48b0a133496f6335, chờ xác nhận áp dụng. Budget 12 và 8 MiB. Giữ .maturin/p0/r029/partial.sha256 a1f63040 và r034/review.sha256 5612bc47, hash đã kiểm, fixture tạm đã thu hồi, không xóa artifact.
