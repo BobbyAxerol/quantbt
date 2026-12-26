@@ -99,6 +99,10 @@ def reconcile_linear_package(result, plan, closes, sizes):
     }, index=target.index)
     result.metadata["linear_package_v1"] = {
         "clock": "observed_close", "atomicity": "modeled_market_ioc",
-        "ratio_policy": "freeze_on_signal_transition", "symbols": symbols,
+        "ratio_policy": ("freeze_on_signal_transition" if plan.spec.hedge_policy.freeze_on_entry
+                         else "signal_or_ratio_transition"),
+        "symbols": symbols,
+        "min_free_equity": plan.spec.min_free_equity,
+        "max_gross_notional": plan.spec.max_gross_notional,
         "inventory_rows_checked": stop, "liquidation_bar": stop if result.liquidated else None,
     }

@@ -74,7 +74,7 @@ def apply_package_margin_policy(
         original_desired = {symbol: float(plan.target_units.loc[ts, symbol]) for symbol in symbols}
         changed_symbols = [
             symbol for symbol in symbols
-            if abs(original_desired[symbol] - current_units[symbol]) > 1e-12
+            if abs(original_desired[symbol] - current_units[symbol]) > (0.0 if custom else 1e-12)
         ]
         # Missing closes defer submission. A submitted IOC never retries on
         # a cheaper mark unless a new signal explicitly requests another trade.
@@ -93,7 +93,7 @@ def apply_package_margin_policy(
                         continue
                     allowed, exact_cost, details = _linear_package_budget(
                         ts, symbols, current_units, original_desired, closes, contract_sizes,
-                        fee_rates, leverages, equity, slippage, maintenance_ratio,
+                        fee_rates, leverages, equity, slippage, maintenance_ratio, spec,
                     )
                 else:
                     allowed, details = _atomic_package_has_margin(
@@ -107,7 +107,7 @@ def apply_package_margin_policy(
                         PackageRejection(
                             timestamp=ts,
                             arb_id=spec.arb_id,
-                            reason="insufficient_margin_atomic",
+                            reason="atomic_risk_limit" if details.get("violations") else "insufficient_margin_atomic",
                             failed_legs=tuple(changed_symbols),
                             metadata={"details": details, "policy": spec.execution_policy.kind.value},
                         )
@@ -275,7 +275,11 @@ def _leg_constraints(spec, ts, closes, sizes, current, desired):
             continue
         qty = abs(Fraction(str(desired[s])) - Fraction(str(current[s])))
         mark = Fraction(str(float(closes[s].loc[ts])))
-        if leg.tick_size and mark % Fraction(str(leg.tick_size)):
+        # A previously rejected plan can differ from the actual account.
+        # Recheck the smallest executable change against the latter.
+        if abs(desired[s] - current[s]) <= 1e-12:
+            failed[s] = {"delta_below_package_quantum": float(qty)}
+        elif leg.tick_size and mark % Fraction(str(leg.tick_size)):
             failed[s] = {"tick_size": leg.tick_size}
         elif desired[s] and (
             qty < Fraction(str(leg.min_qty)) or
@@ -286,10 +290,10 @@ def _leg_constraints(spec, ts, closes, sizes, current, desired):
 
 
 def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
-                           fees, leverage, equity, slippage, maintenance):
+                           fees, leverage, equity, slippage, maintenance, spec):
     """Compare gross post-fill IM and MM without per-leg rounding or cash credits."""
     exact = _decimal
-    im = mm = cost = Fraction(0)
+    gross = im = mm = cost = Fraction(0)
     reducing = True
     for s in symbols:
         q, prev = exact(desired[s]), exact(current[s])
@@ -297,6 +301,7 @@ def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
         mark = exact(float(closes[s].loc[ts]))
         multiplier = exact(sizes[s])
         price = mark * (1 + (exact(slippage) if delta > 0 else -exact(slippage))) if delta else mark
+        gross += abs(q) * mark * multiplier
         im += abs(q) * mark * multiplier / exact(leverage[s])
         mm += abs(q) * mark * multiplier * exact(maintenance)
         cost += abs(delta) * multiplier * (price * exact(fees[s]) + abs(price - mark))
@@ -306,5 +311,16 @@ def _linear_package_budget(ts, symbols, current, desired, closes, sizes,
         allowed = after >= 0 or (maintenance == 0 and equity <= 0)
     else:
         allowed = after >= im and after > mm
-    return allowed, cost, dict(cost=float(cost), required=float(cost + im), available=float(equity),
-                         projected_maintenance_margin=float(mm))
+    # Limits govern admission only. They cannot trap an owner in a book
+    # whose legs are all unchanged or reduced without crossing zero.
+    violations = []
+    if not reducing:
+        if spec.max_gross_notional is not None and gross > exact(spec.max_gross_notional):
+            violations.append("max_gross_notional")
+        if spec.min_free_equity and after - im < exact(spec.min_free_equity):
+            violations.append("min_free_equity")
+    return allowed and not violations, cost, dict(
+        cost=float(cost), required=float(cost + im), available=float(equity),
+        projected_maintenance_margin=float(mm), gross_notional=float(gross),
+        free_after_im=float(after - im), violations=tuple(violations),
+    )

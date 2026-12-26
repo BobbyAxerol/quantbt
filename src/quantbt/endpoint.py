@@ -2096,6 +2096,8 @@ class QuantBTEndpoint:
                 "backends": "native_event,native_vectorized",
                 "route": "run_package_arbitrage",
                 "account_profile": "linear_package_v1",
+                "admission_limits": "min_free_equity,max_gross_notional",
+                "rebalance": "signal change by default, also ratio change if freeze_on_entry=False",
                 "sizing": "target_base_qty,target_gross_notional,target_notional_to_base_qty",
                 "limits": "one venue and quote, signed linear legs, close MARKET IOC atomic simulation only; vectorized uses Numba units, no direct Rust target ABI",
             },

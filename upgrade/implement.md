@@ -98446,3 +98446,9 @@ AG-P0 kiểm chéo trên dc59215 kèm guard. Đối chiếu manifest và chạy 
 Đã tái hiện cả 10 ca mục tiêu trên 206193d và kiểm lại sau sửa. F3 giữ PnL, phí, funding ở dạng hữu tỉ khi duyệt vốn. Quy ước Q1 tính IM và MM theo mark của sổ sau giao dịch, slippage tính trên delta, phí theo giá fill. F2 tách lịch đầu vào khỏi sổ thực sau thanh lý, sắp báo cáo từ chối theo clock. [Oracle](../tests/q12116/test_p0_package_account.py) và [giới hạn](../docs/upgrades/p0/arbitrage.md).
 
 Primus đạt 148/148 ca tắt JIT và cùng 148/148 khi bật JIT trên source. Chạy lại oracle expected2 của Claude qua 390 fixture mỗi backend, không lệch 780 lượt. Không cộng dồn với vòng trước. Lưu log, JUnit, hash và cleanup tại .maturin/p0 của p0-cross-review. Chưa xác nhận parity Rust, TS thực hay hai bản cài. Đề nghị AG và Claude kiểm chéo trên commit mới trước khi đồng bộ. Rollback về trước gói P0 và tắt profile nếu chưa qua.
+
+#### P0 · Mở rộng trước CI từ a15ce41
+
+Mục tiêu mới theo yêu cầu Bobby. [Chín owner và tiêu chí](../docs/upgrades/p0/README.md), [arbitrage](../docs/upgrades/p0/arbitrage.md), [BAR1M](../docs/upgrades/p0/bar1m.md), [shared](../docs/upgrades/p0/shared.md), [oracle còn lại](../docs/upgrades/p0/other.md). Giữ R024 và cây kiểm chéo bất động. Cây feat/p0-preci, 256 MiB kể cả checkout, giữ 17 GiB và 100k inode. Primus cho tải nặng, giữ log, JUnit và hash, chỉ thu hồi cache JIT riêng sau kiểm.
+
+Ưu tiên kiểm quyết định tái cân bằng theo tỷ lệ, biên vốn giữ lại và giới hạn gross cho gói atomic 2–N chân trên một ví. Không thay mặc định hoặc giả lập vay. Kiểm hoán vị, phí, funding, thiếu giá, từ chối và giảm rủi ro. Kiểm thêm clock BAR1M, quyền giảm sau ACK, thanh lý từng phần và oracle khác theo từng profile. Exit cần ca thực thi với oracle độc lập, đối chứng sai, công bố hợp đồng và nợ. Không suy từ source sang bản cài hoặc CI. Quay lui bằng bản đã ghim và bỏ chọn capability mới, vẫn phải từ chối cấu hình sai.

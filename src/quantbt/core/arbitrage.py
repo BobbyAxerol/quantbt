@@ -362,22 +362,31 @@ class ArbitrageSpec:
 
 @dataclass(frozen=True)
 class LinearPackageArbSpec(ArbitrageSpec):
-    """Custom signed linear legs. Ratios are sampled on signal transitions."""
+    """Signed linear legs with optional ratio rebalancing and gross account limits."""
 
     arb_type: ArbitrageType = field(default=ArbitrageType.LINEAR_PACKAGE, init=False)
+    min_free_equity: float = 0.0
+    max_gross_notional: Optional[float] = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "legs", tuple(self.legs))
         super().__post_init__()
+        for name, value in (("min_free_equity", self.min_free_equity),
+                            ("max_gross_notional", self.max_gross_notional)):
+            if name == "max_gross_notional" and value is None:
+                continue
+            if (isinstance(value, bool) or not isinstance(value, (float, int))
+                    or not isfinite(value) or value < 0):
+                raise ValueError(f"{name} must be a finite non-negative amount")
         policy = self.execution_policy
         if (policy.kind is not PackageExecutionKind.ATOMIC_ALL_OR_NONE
                 or policy.order_type is not OrderType.MARKET or policy.tif is not TimeInForce.IOC):
             raise ValueError("linear_package_v1 requires atomic MARKET IOC")
         hedge = self.hedge_policy
         if (hedge.kind not in (HedgePolicyKind.SIGNED_CONTRACTS, HedgePolicyKind.BASE_QTY_EQUAL)
-                or not hedge.freeze_on_entry or hedge.rebalance_threshold is not None
+                or type(hedge.freeze_on_entry) is not bool or hedge.rebalance_threshold is not None
                 or hedge.rebalance_interval is not None):
-            raise ValueError("use signed_contracts or base_qty_equal frozen on entry")
+            raise ValueError("use signed_contracts or base_qty_equal without threshold or interval")
         if (self.margin_model != MarginModel() or self.cost_model != CostModel()
                 or self.lifecycle_model != LifecycleModel() or self.carry_model != CarryModel()
                 or self.signal_model != SignalModel() or self.spread_formula != SpreadFormula()):
@@ -560,6 +569,7 @@ def build_arbitrage_order_plan(
     min_abs_delta: float = 1e-12,
     *,
     defer_missing_closes: bool = False,
+    _defer_account_delta: bool = False,
     first_executable_bar: int = 0,
     contract_sizes: Optional[Mapping[str, float]] = None,
 ) -> ArbitragePlan:
@@ -617,7 +627,9 @@ def build_arbitrage_order_plan(
             if not np.isfinite(values).all() or (values == 0).any():
                 raise ValueError("hedge ratios must be finite and nonzero")
     ratio_dict = _build_ratio_series(spec, hedge_ratios, symbols, idx)
-    if custom:
+    dynamic = custom and not spec.hedge_policy.freeze_on_entry
+    previous_weights = None
+    if custom and not dynamic:
         # Missing quotes may delay sizing at executable prices. Later hedge
         # updates cannot retroactively change the weights of a pending signal.
         transition = sig.ne(sig.shift())
@@ -640,6 +652,10 @@ def build_arbitrage_order_plan(
         changed = bar >= first_executable_bar and (
             raw_signal != current_signal if custom else abs(raw_signal - current_signal) > min_abs_delta
         )
+        if dynamic:
+            weights = tuple(ratio_dict[s].iat[bar] for s in symbols)
+            if bar >= first_executable_bar and raw_signal and weights != previous_weights:
+                changed = True
         if changed and not tradable[bar].all():
             rejections.append(PackageRejection(
                 timestamp=ts,
@@ -657,6 +673,9 @@ def build_arbitrage_order_plan(
                 for symbol, amount in target_units.items():
                     if abs(amount) <= min_abs_delta:
                         failed[symbol] = {"below_package_quantum": abs(amount)}
+                    delta = abs(amount - current_units[symbol])
+                    if not _defer_account_delta and 0 < delta <= min_abs_delta:
+                        failed[symbol] = {"delta_below_package_quantum": delta}
             if failed:
                 rejections.append(
                     PackageRejection(
@@ -677,6 +696,11 @@ def build_arbitrage_order_plan(
                 submissions.append(bar)
             for symbol in symbols:
                 delta = target_units[symbol] - current_units[symbol]
+                if custom and _defer_account_delta:
+                    # This stage only proposes targets. A rejected IOC never
+                    # becomes the baseline for the next executable delta.
+                    current_units[symbol] = target_units[symbol]
+                    continue
                 if abs(delta) <= min_abs_delta:
                     continue
                 side = OrderSide.BUY if delta > 0.0 else OrderSide.SELL
@@ -703,6 +727,8 @@ def build_arbitrage_order_plan(
                 current_units[symbol] = target_units[symbol]
 
             current_signal = raw_signal
+            if dynamic:
+                previous_weights = weights
 
         target_rows.append({symbol: current_units[symbol] for symbol in symbols})
         ratio_rows.append({symbol: float(ratio_dict[symbol].loc[ts]) for symbol in symbols})

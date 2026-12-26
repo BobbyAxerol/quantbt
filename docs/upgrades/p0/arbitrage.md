@@ -39,12 +39,12 @@ kernel can emit a sequence warning. Neither route certifies intrabar ordering.
 
 - Supply signals available **before** execution at the indexed close. Lag signals
   derived from that close until the next executable observation. Never use
-  future data to compute leg weights. A zero signal closes the package.
+  future data to compute leg weights. A zero signal requests closure of the package. Check the actual fills.
 - `signed_contracts` weights are contract counts per unit. `base_qty_equal`
   divides each signed base weight by the contract multiplier. Signal sign
   reverses the book and absolute magnitude scales the budget. Supply
   `hedge_ratios={"A": series}` to override weights as of a signal transition.
-  Earlier rows use the declared weight. Ratio changes alone do not rebalance.
+  Earlier rows use the declared weight. By default, ratio changes alone do not rebalance.
 - `SizingPolicy("target_gross_notional", notional=400)` budgets all legs.
   `SizingPolicy("target_notional_to_base_qty", notional=200, reference_symbol="A")`
   budgets only A. The common scale rounds down to the joint lot grid.
@@ -63,7 +63,7 @@ An increase needs post-cost equity at least equal to gross initial margin
 and strictly above maintenance. Compute this once for the final book,
 including capital released in the same update. Quantity and notional minima
 apply to nonzero targets and changed deltas. A failed leg blocks the entire
-update. After rejection a new signal transition is required to submit another IOC.
+update. After rejection the model requires a fresh decision to submit another IOC.
 A rejection does not reverse prior funding or price changes.
 
 Inspect `metadata["package_rejection_report"]`, `leg_pnl_report`,
@@ -76,7 +76,7 @@ pinned build with a supported named spec only where its economics match.
 
 ### Review on top of b2bbaa5
 
-Weights are fixed at the signal transition even if a missing close delays
+By default, weights are fixed at the signal transition even if a missing close delays
 submission. Size the order with the executable prices when all legs have a
 close. A new transition supersedes a deferred decision. Signal changes are
 compared before scaling with no contract-unit tolerance. Lot projection uses
@@ -109,3 +109,52 @@ After liquidation, inspect the executed order report and the filtered
 `arbitrage_plan`. The original `scheduled_arbitrage_plan` retains future
 requests for input audit only. No post-liquidation target, rejection or
 deferral in that schedule represents account activity.
+
+## Optional rebalancing and capital limits
+
+Use this continuation of the four-leg example to change the hedge without
+changing the entry signal. The new B target is three short contracts at 08:00,
+even though the signal remains +1. The example assumes the weight was already
+available at the decision cutoff.
+
+```python
+from dataclasses import replace
+
+active = replace(
+    spec,
+    hedge_policy=HedgePolicy("signed_contracts", freeze_on_entry=False),
+    min_free_equity=50,
+    max_gross_notional=450,
+)
+rotation = QuantBTEndpoint.arbitrage(
+    arb_type="linear_package_v1", spec=active, backend="native_vectorized",
+    initial_capital=1000, leverage=1, maintenance_ratio=0.05,
+    fee_rate=0.001, slippage_bps=0, use_funding=False,
+).simulate(
+    datetime_index=idx, closes=closes,
+    signal=pd.Series([0, 1, 1, 0, 0], index=idx),
+    hedge_ratios={"B": pd.Series([-3.0], index=idx[2:3])},
+)
+assert rotation.positions.Position_B.tolist() == [0, -2, -3, 0, 0]
+assert abs(rotation.equity.iloc[-1] - 999.1) < 1e-9
+```
+
+With dynamic weights, any changed as-of weight while the signal is nonzero
+constitutes a new decision. If a required close is missing, the latest decision
+supersedes the pending one. A price move by itself does not trigger a rotation.
+Supply a prefiltered weight series to encode a strategy-specific threshold or
+schedule. Preserve its actual availability times.
+
+Both limits are in quote currency. On exposure growth or reversal, the final
+gross notional must be at most `max_gross_notional` (default unlimited).
+Equity after funding, slippage and fees less final IM must be at least
+`min_free_equity` (default zero). This is a strategy cash buffer. It creates
+no working-order reserve posting or locked wallet balance. Even when limits
+are exceeded, simultaneous reductions of all or some legs without adding
+exposure or reversing any leg remain eligible for normal exit checks.
+
+Inspect `package_rejection_report` for `atomic_risk_limit` and the fields
+`violations`, `gross_notional` and `free_after_im` in its details. When one
+required change is too small for the account kernel (at most 1e-12 contracts),
+the whole update is refused. A rejected proposal cannot become the reference
+position for subsequent deltas. [Eight-leg example and boundary tests](../../../tests/q12116/test_p0_atomic_limits.py).

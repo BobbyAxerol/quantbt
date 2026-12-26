@@ -1324,6 +1324,7 @@ class NativeVectorizedBackend:
             signal=signal,
             closes=observed,
             hedge_ratios=hedge_ratios,
+            _defer_account_delta=isinstance(spec, LinearPackageArbSpec),
             defer_missing_closes=True,
             first_executable_bar=1,
             contract_sizes=contract_sizes,
