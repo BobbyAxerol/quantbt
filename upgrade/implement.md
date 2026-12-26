@@ -98907,3 +98907,13 @@ Budget 32 MiB, không xóa, đĩa chung giảm 946176 byte. Đã kiểm lại
 Phí per fill theo taker. Minimum lấy dấu của rate. Không đổi runtime.
 Budget 16 MiB, giữ toàn bộ, đĩa chung giảm 897024 byte. Đã kiểm
 .maturin/p0/ack30/retained.sha ca95fefb7dbb75bf8208b2772d41cc569a72036b245e08cb90868fcbb6ef0b3a.
+
+### P0 ACK31 · Q121/OMA · reserve theo vị thế vật lý
+
+[Oracle và phạm vi](../docs/upgrades/p0/shared.md#ack31--hai-mã-khớp-lệnh-cùng-tác-động-một-giá-vốn).
+W 977234f, ACK22 + join5 lỗi 18/30 mỗi vai trò. Chỉ đổi resources.rs,
+join6 ELF 5b0467c9, Rust 1179 đạt, 12 bỏ qua, ACK22 direct và rebuilt
+251/251 mỗi vai trò cùng ID. Quay lui bằng join5 cùng core, lỗi alias trở lại.
+.maturin/p0/ack31/retained.sha dbe0fc00228461844eb5049f79264d61ba166451b1f39916230e357db097c1f7.
+4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo, không xóa. Đĩa chung
+501067149312 → 499708440576 byte. Chờ kiểm lại trên ứng viên ghép.

@@ -149,3 +149,12 @@ Replay một lượt có 20 sự kiện, streaming có thêm 6 quyết định s
 Khi so chéo, tra ID phát sinh theo clock của chính phiên để so nguyên nhân,
 thời điểm và chủ thể. Giữ ID lệnh gốc. Xem
 [kiểm tra streaming](../../../tests/q12116/test_p0_shared_stream_clock.py).
+
+### ACK31 · Hai mã khớp lệnh cùng tác động một giá vốn
+
+Q2 tính lại tiền giữ cho lệnh đóng đang chờ theo tài khoản, instrument và
+phía vị thế. Sổ khớp từng mã vẫn độc lập. Với sáu lot tăng vị thế tốn 18
+và bốn lot đóng có thể khớp riêng lẻ, mỗi lot lãi 2 nhưng phí 3, phải có
+22 trước khi tăng. Thiếu tiền thì giữ đường thoát. Không áp quy tắc gộp
+này cho spot, instrument khác hay hai phía hedge khác nhau. Giữ ngoại lệ
+credit và mandate đã khai báo. Kiểm cả AMEND và ba cách chia thanh khoản.
