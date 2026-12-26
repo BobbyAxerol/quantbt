@@ -1,0 +1,51 @@
+# P0-05–09 · Đối chứng bổ sung theo từng hợp đồng
+
+[Phạm vi P0](README.md) · [22 ca và phép tính](../../../tests/q12116/test_p0_report_and_option_oracles.py) · [Unified plan](../../../upgrade/implement.md)
+
+## Kết quả đối chứng cục bộ
+
+Các hàm kiểm dùng dữ liệu tổng hợp, Python 3.12, core từ source và ELF có SHA-256
+`1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`.
+Lượt gọi trực tiếp đạt 22/22 trên cây đang phát triển từ `54b269e`.
+Giữ riêng biên nhận pytest và hai bản cài của ứng viên sau tích hợp.
+Khi đồng bộ, so lại các thay đổi ở endpoint, backend, điều kiện admission và reporting.
+Không chuyển kết quả source thành chứng nhận installed.
+
+| ID và owner | Phạm vi đã đối chiếu | Giới hạn và cách đóng tiếp |
+|---|---|---|
+| P0-05 Q121 | 7 ca `QuantBTEndpoint.options`, hợp đồng inverse BTC, cash USD và FX cố định. IM được xét sau phí, ngay tại biên và dưới biên. | Mới kiểm mô hình long premium và lệnh mua. Đối chiếu tiếp short, netting, thay đổi FX và settlement theo từng mô hình. Chưa có chứng cứ công thức nội bộ sàn. |
+| P0-06 QMS | 2 ca `walk_forward` đọc kết quả đã có witness. Toàn bộ lịch cho đúng một episode. Khi OOS cắt mất đầu kỳ, kết quả episode phải là `unavailable`. | Chưa chạy optimizer hoặc mô phỏng tài khoản mới. Cần chạy fold có funding, reserve, liquidation, kiểm luồng vốn, hồ sơ môi trường và cả `train_test_split`. |
+| P0-07 RI | 3 ca `review_regime_funding_vintage` với clock công bố trước, sau và trùng clock nhận. Trước thời điểm cả hai cùng sẵn sàng, rate phải vắng. Đúng mốc đó mới thấy −0,006. | Mục đích `DESCRIPTIVE_ONLY`. Không dùng kết quả này cho selection. RI-10 cần replay đối chứng cùng vốn. FX, membership, archive và các signoff vẫn theo từng claim. Không xem holdout. |
+| P0-08 APF | 2 ca NAV long/short trong 6 ngày, kiểm `metrics`, `full_report()`, `show_metrics()`, cộng 2 ca witness dùng chung với P0-06. | Kiểm báo cáo legacy theo ngày có NAV đầy đủ. Không suy rộng sang APF có mark thiếu, dòng tiền ngoài, hoặc khoảng intraday. Cần đối chiếu các trạng thái valuation riêng. |
+| P0-09 OMA | 8 ca `portfolio(backend="nautilus", sizing="target_units")` kiểm long và short. Từ chối đúng clock, lệnh bị từ chối không gây phí hoặc thay đổi NAV. | Chỉ kiểm admission tại close. Cần kiểm độc lập thanh lý sau entry, funding, ACK, bảo vệ và quyền giảm khi partial. Không dùng kết quả để xác nhận cưỡng chế margin trên các route khác. |
+
+## Các phép tính phân biệt được lỗi
+
+- **Options**. Một call có ask 0,021 BTC, mark 0,0205 BTC và tỷ giá 100.000 USD/BTC.
+  Phí 0,21 USD và spread 50 USD làm IM 2.050 USD cần vốn ban đầu 2.100,21 USD.
+  Thêm một put ask 0,032 BTC và mark 0,031 BTC đưa tổng IM lên 5.150 USD.
+  Với `atomic_all_or_none`, vốn 5.300,52 USD đủ cho từng chân riêng nhưng thiếu 0,01 USD
+  cho cả gói. Không được khớp một chân hoặc thu phí. Vốn 5.300,53 USD khớp cả hai và
+  NAV còn 5.150 USD. Đảo thứ tự hai chân cho cùng kết quả. Đây là tính nguyên tử
+  của mô phỏng package tại snapshot. Không suy ra khả năng thực thi nguyên tử trên sàn.
+- **Nautilus**. Một đơn vị giá 100 trả 0,04 mỗi chiều. Tại 1×, vốn 100,03 bị từ chối,
+  100,04 được nhận. Tại 25× với maintenance 5%, vốn 5,04 sau phí chạm MM nên bị
+  từ chối, 5,05 được nhận. Phân biệt IM cho phép bằng và MM đòi dư địa dương lúc mở.
+- **Báo cáo**. Mười đơn vị mở giá 100, đóng giá 105, phí 1 và 1,05. Giá qua 110 và 90,
+  NAV cuối lần lượt 10.047,95 và 9.947,95. Oracle Decimal 50 chữ số dựng return từ
+  NAV từng ngày. Sharpe dùng độ lệch chuẩn mẫu. Sortino dùng RMS các return âm.
+  Omega dùng tổng lãi chia tổng lỗ tuyệt đối. CAGR dùng thời gian thực với năm 365,25 ngày.
+  Calmar dùng CAGR chia drawdown sâu nhất. Đổi calendar 365 thành 252 chỉ đổi
+  annualization của Sharpe và Sortino trong năm chỉ số này. Fixture chỉ dùng giá
+  một điểm trên mỗi nến, không chứng minh chronology của râu nến.
+- **Episode**. Từ dữ kiện đã ghi, lãi 20 ở lần đóng đầu và lỗ 80 ở lần đóng cuối,
+  phí 0,4 + 0,088 + 0,288, nên chỉ có một episode lỗ 60,776 và win rate bằng 0.
+  Khi không có witness, không suy win rate giao dịch từ số ngày lãi hay số fill.
+
+## Tái kiểm
+
+Dùng `primus-build --lane quick -- python -m pytest -q tests/q12116/test_p0_report_and_option_oracles.py`
+với môi trường đủ Nautilus, core và native tương thích. Giữ origin, log, JUnit và số skip.
+Khi so direct và rebuilt, kiểm module thực nạp ở cả hai phiên, gồm cả source của fixture.
+Nếu có chênh lệch, mở lại đúng hàng P0, bảo toàn log, dùng ứng viên trước theo
+[quy tắc rollback](README.md). Bộ đối chứng này chỉ thêm test và tài liệu.
