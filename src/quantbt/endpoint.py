@@ -4421,6 +4421,7 @@ class QuantBTEndpoint:
         if backend == "native_event":
             self.engine = NativeEventBackend(
                 NativeEventConfig(
+                    _close_package=spec if isinstance(spec, LinearPackageArbSpec) else None,
                     account=self.config.account,
                     execution=self.config.execution,
                     fee_rate=self.config.v2_fee_rate,

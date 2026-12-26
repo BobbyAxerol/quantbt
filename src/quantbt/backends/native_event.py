@@ -6,7 +6,7 @@ Native event-driven backend using a Numba matching kernel.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import InitVar, asdict, dataclass, field, replace
 import hashlib
 import math
 import os
@@ -260,7 +260,11 @@ class NativeEventConfig:
     shadow_evidence_dir: Optional[str] = None
     _require_explicit_linked_oco: bool = field(default=False, repr=False)
 
-    def __post_init__(self) -> None:
+    # Package targets use observed closes, never the unordered wick matcher.
+    # Constructor-only context must not enter serialized config or cache keys.
+    _close_package: InitVar[Optional[LinearPackageArbSpec]] = None
+
+    def __post_init__(self, _close_package=None) -> None:
         clock = require_active_event_clock_contract(self.execution_contract)
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
@@ -329,7 +333,8 @@ class NativeEventConfig:
         if self.prepared_cache_max_bytes < 0 or self.prepared_cache_max_entries < 0:
             raise ValueError("prepared cache budgets must be >= 0")
         from ..core.ohlcv_sequence_notice import warn_legacy_sequence
-        warn_legacy_sequence(clock.contract_id)
+        if not isinstance(_close_package, LinearPackageArbSpec):
+            warn_legacy_sequence(clock.contract_id)
 
     @property
     def chronology(self) -> Optional[ChronologicalOHLCV1]:

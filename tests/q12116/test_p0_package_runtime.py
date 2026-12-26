@@ -57,3 +57,17 @@ def test_off_tick_exit_rejects_package_and_new_decision_can_close(backend):
     assert rep["reason"].tolist() == ["atomic_leg_constraint"]
     assert rep["timestamp"].tolist() == [IDX[2]]
     assert r.equity.iloc[-1] == pytest.approx(999.4)
+
+
+def test_close_package_does_not_retire_the_unrelated_ohlc_route():
+    import warnings
+
+    from quantbt.backends.native_event import NativeEventConfig
+    from quantbt.core.ohlcv_sequence_notice import RetiredSequenceWarning
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", RetiredSequenceWarning)
+        result = run(package(), "native_event")
+        assert result.positions.Position_A.tolist() == [0, 1, 1, 0, 0]
+    with pytest.warns(RetiredSequenceWarning, match="Unordered OHLCV"):
+        NativeEventConfig(account=AccountConfig(initial_capital=1000, leverage=1, maintenance_ratio=0.05))
