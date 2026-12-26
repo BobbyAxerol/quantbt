@@ -628,6 +628,8 @@ See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 
 ## When to use BAR1M
 
+Check [minute validity and parent receipt boundaries](upgrades/p0/bar1m.md) before preparing inputs.
+
 **Opt in to BAR1M when a higher-timeframe strategy depends on execution within
 that interval.** Typical cases include resting GTC limits, amend/cancel timing,
 partial fills and a supported actual-fill TP/SL bracket. One-minute data narrows

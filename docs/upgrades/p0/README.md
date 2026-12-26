@@ -15,3 +15,17 @@
 | P0-09 | OMA, Nautilus | So đủ và thiếu IM, MM, funding, callback cancel, bracket, giá thực, xác minh có thực thi hay chỉ quan sát | Không tự bật cưỡng chế hoặc đổi kết quả mặc định |
 
 R024 giữ bằng chứng cũ theo đúng input và SHA. R029 kiểm bản cài mới. Kiểm lại thay đổi phụ thuộc gián tiếp, giữ lỗi đỏ cũ trong sổ và tách rõ các giới hạn dữ liệu thực.
+
+## Bàn giao source ngày 26/12/2026
+
+[Kiểm chéo và điều kiện đưa vào bản gần nhất](cross-review.md). Runtime `b2bbaa5` trên cây P0. Mục tiêu hiện tại là xác minh lại trên ứng viên ghép.
+
+| Phần | Bằng chứng source | Trạng thái còn lại |
+|---|---|---|
+| [P0-01](arbitrage.md) | 38 ca mới. Gói 2–6 chân, bù IM trong cùng gói, không tái khớp IOC đã bị từ chối, tỷ lệ theo lần nhận gói, xác minh vị thế sau thanh lý | Claude kiểm độc lập tới 8 chân. Chỉ mô hình close một ví |
+| [P0-02](bar1m.md) | 22 ca mới ở biên hiệu lực của nến và receipt cha. Chạy lại multi-close và modeled path | TS và AG so timeline. Không suy ra đường giá thực |
+| [P0-03](shared.md) | 16 ca mới. Quyền giảm sau ACK và bảo toàn ngân sách mandate | AG và Claude so nhiều chủ. Quyền kiểm khi replay |
+| P0-04 | Có đối chứng phân bổ qua shared stress | OPEN trên alpha_portfolio. Cần thanh lý thực thi, deficit và restore |
+| [P0-05–09](other.md) | 22 ca mới theo từng profile | Chỉ nhận từng claim sau kiểm chéo và kiểm bản cài |
+
+Primus chạy 192 ca đạt khi tắt JIT, bao gồm 98 ca P0 và 94 ca hồi quy. Bật JIT chạy lại 38 ca gói mới và 5 ca Phase G đều đạt. Đây là hai lượt trên source, không cộng dồn. Còn cảnh báo legacy trên đường event. Biên nhận local trong `.maturin/p0` gồm quick3.log, jit3.log, reg.log, ca lỗi trước sửa và cleanup.txt. Giữ riêng lượt bị từ chối cấp slot và lỗi cú pháp gọi Primus. Không tính các lượt đó là đã chạy test.

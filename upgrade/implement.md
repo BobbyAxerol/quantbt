@@ -98428,3 +98428,9 @@ Bobby duyệt ưu tiên cả chín nhóm. Goal local là bảo toàn vị thế,
 Base 54b269ebb46abf5f0238e4297d504f7473918762, tree 11f7ad72c2c27dcda3cbb57cb38d32e0c3ff537b, nhánh feat/p0-execution-profiles. AG giữ quyền ghi cây R024. Claude đối chiếu R026 và R035. Codex giữ P0 riêng. Khi đồng bộ, ghép R017–036 trước rồi P0, so ba chiều endpoint.py, hợp đồng admission, margin, clock và implement.md. Không gộp số liệu giữa hai SHA. Không push, CI hosted hoặc release trong lượt này.
 
 Mọi hàng bắt đầu OPEN. Review phải ghi owner, route, oracle, negative, bằng chứng, giới hạn, tác động, cách đóng và rollback. Dùng test tổng hợp, Primus cho tải nặng, giới hạn đĩa tăng 256 MiB, dự phòng 17 GiB và 100k inode. Lưu log và hash ở .maturin/p0. Không xóa môi trường hay chứng cứ nhánh khác. Chỉ đóng sau khi kiểm lại các route ảnh hưởng trên direct và rebuilt cùng ELF của ứng viên tích hợp. Nếu lỗi, quay về cặp đã ghim trước P0 và bỏ chọn profile mới.
+
+#### P0 · Nghiệm thu source và giao kiểm chéo
+
+[Biên nhận theo từng capability](../docs/upgrades/p0/README.md) và [phiếu TS, Claude, AG](../docs/upgrades/p0/cross-review.md). Bốn commit sau kế hoạch 2f078ab gồm BAR1M 86fcbeb, shared 05d76f0, oracle db8b6f2 và arbitrage b2bbaa5. Kiểm nguồn 192/192, trong đó chạy lại 43/43 bật JIT. Ví dụ bốn chân còn 997,20 sau phí và funding. Đã sửa lỗi tại ngưỡng IM, giải phóng vốn cùng gói, tín hiệu NaN, tái khớp IOC và đọc tỷ lệ. Giữ cảnh báo đường legacy và giới hạn Close.
+
+TS-P0, CLAUDE-P0, AG-P0 được giao qua CHANNEL.md. Chờ xác nhận riêng và kiểm chéo. Chưa chứng nhận installed hoặc phát hành. Không chuyển lỗi tiền, khớp hay cutoff còn tái hiện trên phạm vi công bố thành nợ sau release. P0-04 cần kiểm thực thi thanh lý riêng. Giữ rollback của từng profile và điều kiện ghép R033–036.
