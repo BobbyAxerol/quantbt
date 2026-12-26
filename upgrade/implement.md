@@ -98840,3 +98840,13 @@ Giữ log, XML và hash, budget 32 MiB, không xóa, đĩa chung giảm 2498560 
 .maturin/p0/ack23/proof 2427744c157662bbab9e95ad0d2a96b9d1930569d7b16b6e67c0061980cbbbd0.
 Job join2 lịch sử đã kết thúc sau chờ 9776 s, Rust 1172 đạt, bỏ qua 12.
 Giữ ELF 95611e34 tách khỏi join5 đang dùng.
+
+### P0 ACK22 · W b8c1be6 và rollback
+
+[Artifact và giới hạn](../docs/upgrades/p0/cross-review.md#w-b8c1be6--kiểm-độc-lập-bản-cài-và-quay-lui).
+Kiểm 1.128/1.128 mỗi bản cài với join5, 24 checkpoint mới, 12 rollback
+lịch sử trên đúng cặp. Giữ lượt thiếu helper và bằng chứng sau sửa fixture.
+Budget 384 MiB, chỉ dọn hai thư mục build trung gian sau đối chiếu, đĩa
+chung tăng 24858624 byte. Đã đọc lại hash và kiểm lại các gói sau dọn.
+.maturin/p0/ack22/retained.sha 047f9cd9d7bcbdc587604fea2921a16375dc080ef9536be3c1cf113ee2360ab7.
+Chờ đối chiếu W-M2, AG và Claude cùng các tier trước R036.
