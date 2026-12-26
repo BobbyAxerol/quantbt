@@ -10,17 +10,18 @@ from types import ModuleType, SimpleNamespace as NS
 import pandas as pd
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports
 
 ROOT = Path(__file__).resolve().parents[2]
-isolated_packages(ROOT)
 
-from examples._q121_carry_inputs import CarryFacts, make_request
-from quantbt.contracts._shared import canonical_json, content_digest
-from quantbt.core.financial_wfo import FinancialWfoPeriodV1
-from tools.q121_runtime import campaign164_store as store
-from tools.q121_runtime import carry167_full_preparation as prep
-from tools.q121_runtime.carry167_study_archive import Limits, Objects, PART
+
+with carry_imports():
+    from examples._q121_carry_inputs import CarryFacts, make_request
+    from quantbt.contracts._shared import canonical_json, content_digest
+    from quantbt.core.financial_wfo import FinancialWfoPeriodV1
+    from tools.q121_runtime import campaign164_store as store
+    from tools.q121_runtime import carry167_full_preparation as prep
+    from tools.q121_runtime.carry167_study_archive import Limits, Objects, PART
 
 DAY, HOUR = 86_400_000_000_000, 3_600_000_000_000
 LIMITS = Limits(max_bytes=48 * prep.MIB, max_object_bytes=16 * prep.MIB,
@@ -101,7 +102,8 @@ def h(tmp_path, monkeypatch):
         options.update(kwargs)
         return prep.prepare(value.load, value.output, **options)
     value.run = run
-    return value
+    with carry_imports():
+        yield value
 
 
 def document(root, name):

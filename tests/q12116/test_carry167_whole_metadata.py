@@ -1,17 +1,15 @@
 """Small authored metadata/source gates, not an optimizer or financial study."""
 from dataclasses import replace
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
-isolated_packages(Path(__file__).resolve().parents[2])
-
-from tools.q121_runtime.carry167_study_archive import StudyArchive, Limits, iter_records
-from tools.q121_runtime.carry167_study_provenance import StudySink
-from tools.q121_runtime.wfo163_study_archive import restore_chunk
-from .carry167_whole_metadata_fixture import capture_view, work_shape, SCOPE
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
+with carry_imports():
+    from tools.q121_runtime.carry167_study_archive import StudyArchive, Limits, iter_records
+    from tools.q121_runtime.carry167_study_provenance import StudySink
+    from tools.q121_runtime.wfo163_study_archive import restore_chunk
+    from .carry167_whole_metadata_fixture import capture_view, work_shape, SCOPE
 
 
 @pytest.mark.parametrize("proposals,observers,selected,external", [(0, 0, 1, 0), (2, 1, 1, 4), (4, 2, 3, 2)])
