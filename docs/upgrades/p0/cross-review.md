@@ -69,3 +69,11 @@ Hai bản cài W cùng đạt 148/148 ca bổ sung. Đã so danh sách ID của 
 Dùng sáu phạm vi của `tools/q121_runtime/current_source.py` và tính SHA256 từ blob Git bằng `_committed_source_hashes`. Đối chiếu cả tập đường dẫn từ Git, tệp đang có trên W và danh sách thay đổi không gộp rename. Mốc `4e817a94` có 1.507 tệp. W `a4be5a8` có 1.543 tệp, thêm 36, sửa 221, không xóa. Trong 257 đường dẫn thay đổi có 140 dưới rust, 116 dưới src và một danh mục API sinh tự động.
 
 85 node lỗi R024 trên mốc trước ghép chỉ dẫn ra 70 đường dẫn phân biệt, đều thuộc tập 257. Còn 187 đường dẫn ngoài các thông báo đó, gồm 109 trong quantbt-engine và tệp mới margin_observation.py. Lý do gồm guard dừng ngay tại sai lệch đầu và source tiếp tục thay đổi sau R024. Danh sách này dùng để rà phạm vi, không đếm lỗi mới hay cấp quyền thay pin. Khi có C5, AG cần tính lại toàn bộ delta trên commit tích hợp, kiểm guard và đối chứng thay đổi ngoài danh sách. Giữ nguyên xác nhận lịch sử.
+
+### W trước C5 · Kiểm chéo artifact và phiên khôi phục
+
+AG dựng được cùng hai wheel c39ecf5c. Sdist dfd470f8 khác digest bản Codex 523ee1d2, nhưng so 956 mục theo đường dẫn, mode và nội dung tệp hoặc đích liên kết cho kết quả bằng nhau. Đã kiểm origin trong 10 log AG, hai vai trò khớp về ID và trạng thái. Các tập 612 và 142 nằm trong 814 ca đã chạy. Ca wheel lịch sử đạt riêng. Trong 335 ca kiểm pin có 40 thất bại mỗi bản, không cộng vào số node R024. Merge 2b0e235 giữ nguyên sáu phạm vi source của a4be5a8.
+
+Bộ kiểm C5 riêng chạy với core c39ecf5c và ELF 1c6702be. Mỗi bản có 128/189 đạt và 61 ca đỏ, gồm 34 giá vốn, 11 A9, 6 phiên IM và đảo chiều, 6 chuyển đổi và ADL, 4 WFO. Hai vai trò cùng danh sách lỗi. Đối chiếu A9 của AG theo tên ca sau khi xác minh cùng SHA256 tệp vì JUnit ngoài repo thiếu classname. Kiểm bắt tay ABI và đối chứng từ chối descriptor sai đều đạt. Không lấy số ca đỏ làm số lỗi độc lập.
+
+Mỗi bản W tạo và đọc lại 12 checkpoint từ ba mức giá và bốn mốc t2, t12, t22, t32. Checkpoint hai vai trò trùng byte tại từng mốc. Cả 12 checkpoint lưu trước đây ở t22 và t32 đều khác byte khi tạo lại trên W, nhưng đọc lại được trên W với cùng run hash và kết quả hạch toán của ELF cũ. Chưa xác định nguyên nhân khác byte. Điều này không chứng nhận tương thích với ELF mới. Khi kiểm hai chiều, tại t32 phải giữ nguyên số đã chốt và áp dụng quy tắc của runtime nhận phiên cho lần đóng tiếp theo.
