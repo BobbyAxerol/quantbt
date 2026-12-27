@@ -76,10 +76,13 @@ NEXT_RELEASE_SOURCE_CHANGES = frozenset({
 RELEASE_SOURCE_COMMIT = "08d2aa943cfbeef4061eb7d3acd60a8d5482f600"
 NEXT07_SOURCE_COMMIT = "ca2624644a473c69193d156249f298c28abaa164"
 MAC_SOURCE_COMMIT = "4e817a94e4c3ab74454d2f8d361d7e8239e6e5a0"
-CURRENT_SOURCE_COMMIT = "55a5f04710658da9ee06e4526f059e526d30940a"
+P0_SOURCE_COMMIT = "55a5f04710658da9ee06e4526f059e526d30940a"
+CURRENT_SOURCE_COMMIT = "b2cfd628b95eef48a06f8ae184b5b393a43812e9"
+RELEASE_150_DELTA = "docs/upgrades/p0/release-150-source-delta.json"
+RELEASE_150_DELTA_SHA256 = "417af7b7419de4afc1147e89652f97d39918b43850fe4eea1322adccaf5c1a1f"
 P0_SOURCE_DELTA = "docs/upgrades/p0/current-source-delta.json"
 P0_SOURCE_DELTA_SHA256 = "0595ce704bc463644b95364da09db058ad461a9874d792aea8ec5a1d01eccbcc"
-CURRENT_PAIR = ("1.4.0", "0.4.6")
+CURRENT_PAIR = ("1.5.0", "0.4.7")
 NEXT07_SOURCE_DELTA = "docs/upgrades/q121-16-2/next07_source_delta.json"
 NEXT07_SOURCE_DELTA_SHA256 = "a143b7e0284ce86236f1d94a398c7f00679c66098edf085b198149c9cc8509ef"
 MAC_SOURCE_DELTA = "docs/upgrades/mac-v0.5/current-source-delta.json"
@@ -251,7 +254,8 @@ def convergence_profile() -> SourceProfile:
         (NEXT_02_03_SOURCE_COMMIT, RELEASE_SOURCE_COMMIT),
         (RELEASE_SOURCE_COMMIT, NEXT07_SOURCE_COMMIT),
         (NEXT07_SOURCE_COMMIT, MAC_SOURCE_COMMIT),
-        (MAC_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
+        (MAC_SOURCE_COMMIT, P0_SOURCE_COMMIT),
+        (P0_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT),
         (CURRENT_SOURCE_COMMIT, "HEAD"),
     ):
         subprocess.run(["git", "merge-base", "--is-ancestor", ancestor, descendant], cwd=ROOT, check=True)
@@ -276,11 +280,17 @@ def convergence_profile() -> SourceProfile:
         MAC_SOURCE_DELTA, MAC_SOURCE_DELTA_SHA256,
         NEXT07_SOURCE_COMMIT, MAC_SOURCE_COMMIT, next07, mac,
     )
-    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
+    p0 = _committed_source_hashes(P0_SOURCE_COMMIT, SCOPES)
     _verify_successor_delta(
         "P0", "quantbt.p0.convergence_source_delta.v1",
         P0_SOURCE_DELTA, P0_SOURCE_DELTA_SHA256,
-        MAC_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT, mac, current,
+        MAC_SOURCE_COMMIT, P0_SOURCE_COMMIT, mac, p0,
+    )
+    current = _committed_source_hashes(CURRENT_SOURCE_COMMIT, SCOPES)
+    _verify_successor_delta(
+        "Release 1.5.0", "quantbt.release150.convergence_source_delta.v1",
+        RELEASE_150_DELTA, RELEASE_150_DELTA_SHA256,
+        P0_SOURCE_COMMIT, CURRENT_SOURCE_COMMIT, p0, current,
     )
     return replace(historical, source_commit=CURRENT_SOURCE_COMMIT, members=MappingProxyType(current), pair=CURRENT_PAIR)
 

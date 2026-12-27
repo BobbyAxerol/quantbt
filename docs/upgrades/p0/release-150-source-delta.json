@@ -1,0 +1,63 @@
+{
+  "approved_delta": {
+    "contracts/generated_product_manifest.json": [
+      "37cf075cc303242ecabc60c86b2b04ae0334414a361c7c3b47b004c6820d72ed",
+      "1a240bdbcea288bc949ab1a4139767ac29638cc4323099fac83c3ef8cca2a3f7"
+    ],
+    "contracts/generated_public_api_inventory.json": [
+      "6e11b7a07f977bcb4118c598f9ffdef0884997c3d649027dcdb9a89216c5196b",
+      "6abc98afe3127a9ced09df8a028b671516c996272a26dac45cb41539c2320d33"
+    ],
+    "contracts/native_event_product_registry.json": [
+      "bcc430e775c7b07e9ab859d0bb9daa4bffd9913a96ce51da2e106fa9f90ec0d3",
+      "1219693ddc25a2c6030e52bf3d9bc396052c939f0d1d22f2408fde49ac74a351"
+    ],
+    "pyproject.toml": [
+      "1bd55d9d1a670ecb019da2cf3e21f54c63d82be5e3aa2f91d0e289c8646a09fb",
+      "c6bf7d3f2aef2673e3ea5ede63c7f159c75c4ae8e575251fcfbfc2e292ae697e"
+    ],
+    "rust/Cargo.lock": [
+      "d2af25bf6a7227ece0ddb192eb86cfc509dd0ad9b44ebcc264ea55d48be8065c",
+      "992a8b7a99f4617a2ee6eb2411dc2f2a9c8c35f654efb7bfda5a2577dcb6c187"
+    ],
+    "rust/crates/quantbt-domain/src/generated_product_contracts.rs": [
+      "6bf217edf838555b6dd791c30788a39335f1827624c2638187198eb0bbcdce98",
+      "60bfa2b10a27c03ff6fd59756b819366e10573952a0625bc8a2f836787b97e3f"
+    ],
+    "rust/native_event/Cargo.toml": [
+      "a01fda4b417dc0a0adc3da294346b2d05d621607f9321d7abafb57a20c0e6526",
+      "9bc3f1def10ab12439907dd3f9afb92c4fde2d5bc3ba07b35d03d4b463bd0ea7"
+    ],
+    "rust/native_event/README.md": [
+      "b9647a719c26d94eb4948cb891356c7faddad365b7a7c6556bcd87fbca3dc44e",
+      "013488fcf0a51455e5788ff9b3832feb2d770b5d2659053cbd6c4f655835307d"
+    ],
+    "rust/native_event/pyproject.toml": [
+      "82fbd0de6d16e660dad56f1cae2376ee010fd96b182b4dece3e2b622a8fc37e3",
+      "527fd7173ac37e04341167c88b13c71928063c8b685282b4c934157a8a3f7f13"
+    ],
+    "src/quantbt/__init__.py": [
+      "402504d99e6d2023aa9c98a4de1d32705a91494b78a3b674d7e0d0907377c5d6",
+      "fadb575fe9cd8bc36ce57180f380481a4123f4bada57da367272f4aab5a68a99"
+    ],
+    "src/quantbt/core/generated_product_contracts.py": [
+      "3a62614eb53631359714d8a69898a5eeac8f2a241042b5252844ec5173fbf035",
+      "0de3c06a5095408429eed144caf2d8a9a3b0642ce0ad4609b950d72146599805"
+    ],
+    "uv.lock": [
+      "d1b8b7f7f18a512a29eb93d2041b39af8e10201795874a443daf642f33e67536",
+      "4e15b7420fe856db0f049b2549bce54806f2f5a0f2d3adf6f00f009f02c9a69d"
+    ]
+  },
+  "base_commit": "55a5f04710658da9ee06e4526f059e526d30940a",
+  "schema": "quantbt.release150.convergence_source_delta.v1",
+  "scopes": [
+    "src",
+    "rust",
+    "contracts",
+    "pyproject.toml",
+    "uv.lock",
+    "MANIFEST.in"
+  ],
+  "source_commit": "b2cfd628b95eef48a06f8ae184b5b393a43812e9"
+}
