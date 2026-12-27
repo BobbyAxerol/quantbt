@@ -98976,3 +98976,12 @@ ELF 84a7e4d0, Rust 1179 đạt và 12 bỏ qua. Direct và rebuilt đều đạt
 4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo. Đĩa chung 500756873216 →
 498881490944 byte. Đã kiểm .maturin/p0/ack32/retained.sha
 bbfca868316bb08d7c09ac3285fa043324a9ca8d0a077b54cd3eadc7e21480ea.
+
+#### P0 · R094 · Bàn giao ứng viên trước CI
+
+[Đọc kết quả, chỉ mục, SHA và giới hạn](../docs/upgrades/p0/R094_PRE_CI_VI.md).
+Codex kiểm 55a5f04 → 5c7b22a. Không đổi runtime, chỉ bổ sung tài liệu
+sau R094. AG giữ quyền ghi W và đối chiếu khi đồng bộ. ACK279 128 MiB,
+giữ script, log và hash, không xóa. Byte trống 454624858112 → 454640246784.
+retained.sha a6dd6a113938d930efcbfb1fdea20a773484df111d62f0901ddf9122e48dcd2b.
+Không push, hosted CI hoặc phát hành.

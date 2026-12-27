@@ -1,10 +1,6 @@
 # P0 · Điều kiện nghiệm thu theo hợp đồng
 
-**Trước CI, ngày 26/12** · Bản cài đã kiểm gần nhất dùng [nguồn W
-b8c1be6](cross-review.md#w-b8c1be6--kiểm-độc-lập-bản-cài-và-quay-lui),
-wheel core `e1159a92`, ELF join5 `50676411`. Cả hai cách cài đạt cùng
-1.128 ID. Đối chiếu [unified plan](../../../upgrade/implement.md) trước
-khi kế thừa. Đây là ứng viên local, chưa chứng nhận phiên bản.
+**[Ứng viên local R094 · 5c7b22a](R094_PRE_CI_VI.md)** · Xem chỉ mục 1.861 ID, hai bản cài, rollback và giới hạn của chín nhóm trước khi kế thừa. Các biên nhận bên dưới giữ nguyên phạm vi lịch sử.
 
 ## Cách dùng kết quả
 
