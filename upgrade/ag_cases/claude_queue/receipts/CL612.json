@@ -1,0 +1,89 @@
+{
+  "attempt": "CL612-01",
+  "profile": "Synthetic offline. test_amend_then_mandate, test_before_mandate",
+  "receipt": ".maturin/claude-review-01/receipts/CL612-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "3b65d7eca01cd643bb33492416e306ef3cc07c974eec891e45745b5700e90ec5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_amend_then_mandate": 20,
+    "test_before_mandate": 4,
+    "test_control_no_amend": 2,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "end": 20,
+    "control": 2,
+    "mid": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "624e032734ca2547f36462c75041f040fde1f5917f848a7f0b273680e8684857",
+    "plan_copy.md": "0da7e57d799207cf1d44e5e1ba99ca42267982d8ab5221cd936284fb4f1823ce",
+    "direct.xml": "71ccb97506570adf984e566fa894c92c71d2d8f7d8fe0e6665008a7d206b550a",
+    "rebuilt.xml": "396474bb62a6684d3a034742042bf8ed024f74df0f154e6e352c8cbd473035ac",
+    "direct.trace.jsonl": "5a417305aea2b9799e9ee67fa734401680d6504944cbba5848a2fe06c53d1328",
+    "rebuilt.trace.jsonl": "5a417305aea2b9799e9ee67fa734401680d6504944cbba5848a2fe06c53d1328",
+    "report.md": "d9bb01e2fad50fb7b0d80a1e87f1e923ccb8dccd06035c29ceec35566e4b5c5a",
+    "cleanup.json": "f66432c88f74c5462ef774b1e6f9a9dba2121733fe9b3b37370ed7e63360aa56"
+  },
+  "failed_ids": [
+    "test_amend_then_mandate[6-7-12-0]",
+    "test_amend_then_mandate[6-7-12-10]",
+    "test_amend_then_mandate[6-7-13-0]",
+    "test_amend_then_mandate[6-7-13-10]",
+    "test_amend_then_mandate[6-7-14-0]",
+    "test_amend_then_mandate[6-7-14-10]",
+    "test_amend_then_mandate[7-6-15-0]",
+    "test_amend_then_mandate[7-6-15-10]",
+    "test_amend_then_mandate[7-6-17-0]",
+    "test_amend_then_mandate[7-6-17-10]",
+    "test_control_no_amend[7]",
+    "test_restore[15]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Amend từ dư về đúng cỡ khi mandate tới. So thời điểm hiệu lực và lúc nhận report.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_amend_then_mandate[7-6-15-0]",
+    "request_hash": "9ff6a0336a380562c265a63cdb22af2fc19f0515d6ba9937c2a57633cd373ab1",
+    "observed": {
+      "amend": [
+        [
+          15,
+          15,
+          ""
+        ]
+      ],
+      "cash": 10800,
+      "liquidated": 0,
+      "lots": {
+        "0": 10,
+        "1": -6
+      },
+      "tp_working": 6
+    },
+    "expected": {
+      "amend": [
+        [
+          15,
+          15,
+          ""
+        ]
+      ],
+      "cash": 3700,
+      "liquidated": 2,
+      "lots": {
+        "0": 8,
+        "1": -6
+      },
+      "tp_working": 6
+    }
+  }
+}

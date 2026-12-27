@@ -67,7 +67,8 @@ impl FinancialAccountV1 {
                         .checked_add(1)
                         .ok_or(FinancialErrorV1::Overflow)?
                 || replacement.available_at != correction.available_at
-                || !same_fill_scope(&original.kind, &replacement.kind)
+                || !(same_fill_scope(&original.kind, &replacement.kind)
+                    || same_direct_payable(original, replacement, correction))
             {
                 return Err(FinancialErrorV1::UnsupportedCorrection);
             }
@@ -80,6 +81,7 @@ impl FinancialAccountV1 {
                     restated_positions.insert((account, instrument));
                 }
                 FinancialOperationKindV1::SpotFill { account, .. }
+                | FinancialOperationKindV1::AccruePayable { account, .. }
                 | FinancialOperationKindV1::Fee { account } => {
                     restated_spot_accounts.insert(account);
                 }
@@ -170,6 +172,7 @@ impl FinancialAccountV1 {
                         .get(&(account, instrument))
                         .copied()
                         .unwrap_or_default(),
+                    restated.cost_basis((account, instrument))?,
                 ));
             }
             let fact_key = match fact.kind {
@@ -244,6 +247,7 @@ impl FinancialAccountV1 {
                 .get(&key)
                 .copied()
                 .unwrap_or_default();
+            journal.bases.insert(key, restated.cost_basis(key)?);
             if before != after {
                 journal.positions.insert(key, after);
                 if journal.retention == FinancialRetentionV1::Audit {
@@ -330,4 +334,28 @@ fn same_fill_scope(old: &FinancialOperationKindV1, new: &FinancialOperationKindV
         (K::Fee { account: a }, K::Fee { account: b }) => a == b,
         _ => false,
     }
+}
+
+// A direct payable can be resized, never moved to a different wallet.
+// Generated settlements and payments retain their product-specific owners.
+fn same_direct_payable(
+    original: &FinancialOperationV1,
+    replacement: &FinancialOperationV1,
+    correction: &FinancialOperationV1,
+) -> bool {
+    use FinancialOperationKindV1::AccruePayable;
+    matches!((&original.kind,&replacement.kind),
+        (AccruePayable{account:a,amount:x}, AccruePayable{account:b,amount:y})
+        if a==b && x.currency==y.currency)
+        && original.operation_id < crate::account::carry::CARRY_OPERATION_BASE / 16
+        && original.causation_id.is_none()
+        && replacement.causation_id.is_none()
+        && original.reservation.is_none()
+        && replacement.reservation.is_none()
+        && original.fees.is_empty()
+        && replacement.fees.is_empty()
+        && original.correlation_id == replacement.correlation_id
+        && original.source_event_id == correction.source_event_id
+        && correction.revision == replacement.revision
+        && correction.economic_at >= original.economic_at
 }

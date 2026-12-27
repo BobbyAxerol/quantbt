@@ -1,0 +1,861 @@
+{
+  "cases": {
+    "AG621": {
+      "baseline_calls": {
+        "backtest": 1,
+        "event_driven": 1,
+        "simulate": 1
+      },
+      "count": 6,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "ad3f1e4bc5dc336598fb9d43f6fdc4c28586591c20d0f03bbee3eb7b64600e54",
+        "workload": "4835f67f259aa9bfb9b24882e65e0eade75ce86d5650022c07cc4aed8bff5c1c",
+        "xml": "17d1c8fca5f8f23a644ce5bcd8ab98ef271ce8de5e5d8d2a6e26b2c6e7a6fcaa"
+      },
+      "kinds": {
+        "new": 5,
+        "regression": 1
+      },
+      "manifest": "19d22c8d0c02cb03524562990485533628e8aad312821ee3c779220826e8f5dc",
+      "pin": "fc38211bf78facec365267356cbc349d8b44f2a373c5ce46c7f516e55a8dff5f",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "f7a7e802933ce6b7ef9c68e66d41e360373278c51c7e67e95887bbec4266c967",
+        "workload": "4835f67f259aa9bfb9b24882e65e0eade75ce86d5650022c07cc4aed8bff5c1c",
+        "xml": "68936c34cecd9738b7679081c25da140f9c79417cb42b3a87c1f71e391709391"
+      },
+      "sha256": "c3b25385a697e0cb6e978a6483bc032f2c242b05bfa207bf62541d0853b8fe72",
+      "source": "test_ag_r621_physical_imported_foreign_debt_restore.py",
+      "stems": [
+        "ag621-a535-direct-v2",
+        "ag621-a535-rebuilt-v1"
+      ]
+    },
+    "AG622": {
+      "baseline_calls": {},
+      "count": 8,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "d97c4198d128701b7eb219cc6f89acab2c619791f4b96f6e5f8b4105f7f15364",
+        "workload": "065c9c9135722ae6eca3b84fdf6c8b1e577ffeeffc41ef45163ee490670e1029",
+        "xml": "cf59f18a0bef536240feab290878edca11c651172cdf45e4fa656c91d6bb852d"
+      },
+      "kinds": {
+        "new": 7,
+        "regression": 1
+      },
+      "manifest": "5911a8cdbd4ee1a43b83d8e35600e5b6b412e14c3aec13bf528380e6d6a1e2e9",
+      "pin": "075e3b12caf4b52f138892af8ba921a5324686d23e18c03182dc84ca3f95b05b",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "daf139cf28342f4422695a979f16cd59b60b6172378522cd581176a2c93360f0",
+        "workload": "065c9c9135722ae6eca3b84fdf6c8b1e577ffeeffc41ef45163ee490670e1029",
+        "xml": "97c67f1a0b5270c423e33a8ed74368cf8d5da23f24748cf863334988ad91dd39"
+      },
+      "sha256": "940387a4f15562bc049835265f3074d35c47a78b6cbe9dae9e2d10609f53bc91",
+      "source": "test_ag_r622_imported_position_receipts.py",
+      "stems": [
+        "ag622-a535-direct-v1",
+        "ag622-a535-rebuilt-v1"
+      ]
+    },
+    "AG623": {
+      "baseline_calls": {},
+      "count": 6,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "ce01d0bba58046ae5c1f9f5b36712185ed01254c30bc5c6c234a210be8429061",
+        "workload": "ff5cf8375489602eb85a39d8d65b34c4fdfe1813e6e7e6d78555f26454640b07",
+        "xml": "a1e819c1d02fc91001453eae9611c46a2324fa63525c0bb035488b659a932c4f"
+      },
+      "kinds": {
+        "new": 5,
+        "regression": 1
+      },
+      "manifest": "4874193411a154287b7199d782b470958dee19a5dc4d1605a051be9030f73b6f",
+      "pin": "f9109ee74ab48ddf08ac86c9ce0a5954fc4acd661a0cb991b66331f19bc435c6",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "11b1bd883a17bc2263f69f81ea0834a6492dc47ae13419c8b468a8845fe650a0",
+        "workload": "ff5cf8375489602eb85a39d8d65b34c4fdfe1813e6e7e6d78555f26454640b07",
+        "xml": "f8f209f27e0187b5e20a69766db092ecf9501c83ae7314d34a0a997eeca4a57e"
+      },
+      "sha256": "e8e811fe2e761188bef8e9a5f700e85a60f25ba2d31eb2196bb185a7f454b938",
+      "source": "test_ag_r623_imported_cash_receipt_fx.py",
+      "stems": [
+        "ag623-a535-direct-v2",
+        "ag623-a535-rebuilt-v1"
+      ]
+    },
+    "AG624": {
+      "baseline_calls": {},
+      "count": 12,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "353cc65118eb3153df5d01dcdb9bfb8af8b486ea27153e2b8ec37b02bd33dd63",
+        "workload": "aef7f7922b1ddf7dcadb9c6a0d618f65cb76b35f1b49b1fc746611845369c023",
+        "xml": "6efbce549e70282c26166586f0f92b4ecb2cc561a2f3f610315f023370ed5886"
+      },
+      "kinds": {
+        "new": 10,
+        "regression": 2
+      },
+      "manifest": "1c7b3b649cd6b8f4c63feabef836d0b3969be3ade4a603e4c4268cd53bef4311",
+      "pin": "9acc57435addfd3eae2255e4cb123bc45b7f49e1e4f8a84efe620434194dc3b3",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "6ed8a81fb6fe52de43d2e5a504a19880e319791151693f62f3225d9a03ff2218",
+        "workload": "aef7f7922b1ddf7dcadb9c6a0d618f65cb76b35f1b49b1fc746611845369c023",
+        "xml": "4387e4096b7abb1f245c4e05c4b8639355fe708739d2e88bffc4533799df6793"
+      },
+      "sha256": "de04d8b673d4068ec20611d2fc4e61580cb715f003cefe0d2cca63149735e868",
+      "source": "test_ag_r624_financial_revision_zero_inventory.py",
+      "stems": [
+        "ag624-a535-direct-v1",
+        "ag624-a535-rebuilt-v1"
+      ]
+    },
+    "AG625": {
+      "baseline_calls": {},
+      "count": 12,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "1d3a60503691cdf27642a0ab2c91e80ee234e07983ed5939305776dce7228ee0",
+        "workload": "d04d3abb84b5fff4cf6a8c6f4569980dce921b8b1fb7a866dbb64341ae7405ef",
+        "xml": "b83243d3f815605010528c662c006b85226b4be87d0f80ffe167112e50c6c5bd"
+      },
+      "kinds": {
+        "new": 11,
+        "regression": 1
+      },
+      "manifest": "e5664d10d0c6bbe93da41d96cab3831838bc38d600f4fc86494b36c722dd1903",
+      "pin": "f97d401d7f87fbaa716654881300387e79a900e3163618999d5b4a2d0997ec87",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "298742889cfe0dada8f51f93fae0d85c81a313e1aae0c49e2c50e3227ad1e3e7",
+        "workload": "d04d3abb84b5fff4cf6a8c6f4569980dce921b8b1fb7a866dbb64341ae7405ef",
+        "xml": "6f801f86e85014a595f15bf3a77a0a487f6ad9c03ccfb8d32dca03f44adbc88d"
+      },
+      "sha256": "9c87dc75af4fc0fa5d93b3f9ee2aaaee632905742949ce83e8e06be4dfda1965",
+      "source": "test_ag_r625_financial_funded_revision_clock.py",
+      "stems": [
+        "ag625-a535-direct-v1",
+        "ag625-a535-rebuilt-v1"
+      ]
+    },
+    "AG626": {
+      "baseline_calls": {
+        "backtest": 22,
+        "simulate": 22
+      },
+      "count": 14,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "9322913774eb96ac319c553b7284649dc50a615342e907bd3c3c82589d72a184",
+        "workload": "fc45f746c026c4d52bcdae50446d2d54c92feb7bebcef5d7252a29f854328df8",
+        "xml": "e6108a4af09a4a1cba444ca49a0aea28957c2baf21bde213c1d2a047c6282661"
+      },
+      "kinds": {
+        "new": 12,
+        "regression": 2
+      },
+      "manifest": "bc812fdd4c94cbcd0a3cb9d0ee0f8eb45e266412ea88d481427b42971259b51a",
+      "pin": "91cf1b7de3b8a6057f8e6c2bb901b8a426ffdaf2cde2b0f8de76e36e364c29c7",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "c5c4ebaf092049c10e20bd1e10178a12ffc37a343c9ec534a4dda4d2cd7e8014",
+        "workload": "fc45f746c026c4d52bcdae50446d2d54c92feb7bebcef5d7252a29f854328df8",
+        "xml": "d6762a84776233765652e8900e5daf4cd651e297fbeca7d1666e22812109ae51"
+      },
+      "sha256": "2741b223ae6db50c8f19ca76f699e97e8f6c51ab6ade35c9fff98429b26e5899",
+      "source": "test_ag_r626_intrabar_path_reachability.py",
+      "stems": [
+        "ag626-a535-direct-v1",
+        "ag626-a535-rebuilt-v1"
+      ]
+    },
+    "AG627": {
+      "baseline_calls": {
+        "backtest": 14
+      },
+      "count": 20,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "7c9aada44b6003bdf955d853bdaa53597cecdca41dd53f26f30a5ebd44d87042",
+        "workload": "78b2ccdc3d4377107f449da5938f399e1047ba1688ff7ba683fb8e77d325a37c",
+        "xml": "6ba729313562eb3b2c9b5912117429860311520423a6fcd0fad3b60f474903e2"
+      },
+      "kinds": {
+        "new": 20
+      },
+      "manifest": "49b662f24d266047fb2e95c82482998e62929a48dbc30e9897552c86a3b49949",
+      "pin": "edc8a86021c2637c0b9a5cb2766a2884b18691ba31cd4c0ded16c8f42b44a710",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "f06361d7866850ede6b6187b2383459bb150831dbc6a18fb16318e325e1f7520",
+        "workload": "78b2ccdc3d4377107f449da5938f399e1047ba1688ff7ba683fb8e77d325a37c",
+        "xml": "c1e3d405860653f26857af8b8519e057a3eb83e7ac43727fa92b66eedc1ca577"
+      },
+      "sha256": "f77f6bfb02f2332295d629547f85c43c82aefb6df8497f13d07773d9ec33269c",
+      "source": "test_ag_r627_intrabar_chronological_tp_rounding.py",
+      "stems": [
+        "ag627-a535-direct-v1",
+        "ag627-a535-rebuilt-v1"
+      ]
+    },
+    "AG628": {
+      "baseline_calls": {
+        "backtest": 30,
+        "intrabar_bracket_chronological": 30,
+        "simulate": 30
+      },
+      "count": 28,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "0a40ce2cc02778387f51c6b02bc745ca9b5b4bc52f861e3c70d282211fcc4df3",
+        "workload": "55780d08cdb4192c8c45bb3b1cc18eae8823869195c7a402dddc9a0c5bca517a",
+        "xml": "35bfeeee19aa1a10e78f0e334f2ff3942d98a18be61683c4ce2825005194bb65"
+      },
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "8fdcee85cf5821536aa5e03429d3dda77840f8e7caee4e3b699877bb48a28dbd",
+      "pin": "1ab4c0ff06c12ed16cac048bdffa56ac21c4ce35b45b7bbbe1bd63467171c75f",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "db36567e2d0306cf3280ae8ea1cf4c087553e49c1f2bbc3ae1ee65258d79f34b",
+        "workload": "55780d08cdb4192c8c45bb3b1cc18eae8823869195c7a402dddc9a0c5bca517a",
+        "xml": "cd22d11b01822505a9fa4ea54906e488da79b0a62601564dec7331a9f2acd4f2"
+      },
+      "sha256": "ddf94a6988f4e053922dd4797b652c116c73c4f331250f13a623531dbdae473f",
+      "source": "test_ag_r628_intrabar_residual_maintenance.py",
+      "stems": [
+        "ag628-a535-direct-v1",
+        "ag628-a535-rebuilt-v1"
+      ]
+    },
+    "AG629": {
+      "baseline_calls": {},
+      "count": 16,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "9588e7e7958c9f83273ac9cd73d43ee040cb2c5ea5244b81b0ba5527b144b49e",
+        "workload": "a690ccb37084a23943f10f24724c7cd843820ac5f59834e6a6700af6a1a28922",
+        "xml": "37558347cd133dd7caa5a55af71cdba5256cc58c174f22c2518ae908aac39077"
+      },
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "74af2490208774ec0bb487fefe0a477078fcc362f04be049f421b4f56689446f",
+      "pin": "6d78b327f14f107ea51ca2fc858ccf9687c99a94e110e39991acbf64f0b29f3d",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "6a9fd0bee8f5c00ab5a23d165626fadbf44bdac94d119e849d340076a5dd04ff",
+        "workload": "a690ccb37084a23943f10f24724c7cd843820ac5f59834e6a6700af6a1a28922",
+        "xml": "87c131f9a4c22c38cea92ea1ffa640b2933755039fdfbf889f44daa7cbf4c37b"
+      },
+      "sha256": "89138c779c031325f4ba96e996db0b616ef1931fa284d5b352204c9ef1484c71",
+      "source": "test_ag_r629_intrabar_ordered_risk.py",
+      "stems": [
+        "ag629-a535-direct-v1",
+        "ag629-a535-rebuilt-v1"
+      ]
+    },
+    "AG630": {
+      "baseline_calls": {
+        "backtest": 34,
+        "intrabar_bracket_chronological": 34,
+        "simulate": 34
+      },
+      "count": 34,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "771e7adb1e82e6710dfd4e8823c86021b1c6d56bd67337b158f1cbb13e72eff4",
+        "workload": "e81b6ad3278e69f56da512057e0d2c436c5bd52579fc4a12b5530e8bfa13a796",
+        "xml": "48bbde80eed56a5ae1cfbbc8cd818fd7083146bdfb1987385091730587b2b140"
+      },
+      "kinds": {
+        "new": 32,
+        "regression": 2
+      },
+      "manifest": "f5244905d8793146a5b9828268c81a2fb45bd4324ec97c434a2be1758bce7ecf",
+      "pin": "e4f8d9ec3fe8f6c74caa1eadf75a99cfea156deefda6dea073f368efd1471889",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "d13497e91cb868336afba26fa54cb527b890ee8ac451a3ea4a81257f243c5989",
+        "workload": "e81b6ad3278e69f56da512057e0d2c436c5bd52579fc4a12b5530e8bfa13a796",
+        "xml": "e37a7707cab95635f9c8a2550dac79757cf77fc948e00ed1f895bbf4c0586c29"
+      },
+      "sha256": "7ab85bf0f956338559734f41251117f31c70419d1de14aaf26e2436f684c054f",
+      "source": "test_ag_r630_trailing_gap_reversal.py",
+      "stems": [
+        "ag630-a535-direct-v1",
+        "ag630-a535-rebuilt-v1"
+      ]
+    },
+    "AG631": {
+      "baseline_calls": {
+        "backtest": 30,
+        "event_driven": 30,
+        "simulate": 30
+      },
+      "count": 28,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "88263cb14ed487a338d44a35ccd85ceead997ac19b53dcfb5499667d2881730b",
+        "workload": "4e7fcf55bc2336510210269a46314aa790e7929b057918ab3445d8465314223d",
+        "xml": "bc57a1891f6eed0803262c35bf64b0a309b2f91a4a933a9474c2ba3f1d4070e9"
+      },
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "6df0cb7175556298e7835de500cb3c7e2e1f91e94eded46abea4db50e51fe3f6",
+      "pin": "45c86d95763ad941defe89cf7925441cc9d927063eefffdf8509c1a6db5e619b",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "b8e7d98137f6d18ae9612e2cd31b14c7426fcf736331f0aa3271232dd60bc5eb",
+        "workload": "4e7fcf55bc2336510210269a46314aa790e7929b057918ab3445d8465314223d",
+        "xml": "58f49d68205ad619d2280c91b761c1da3b6043527797d7cfe147884b25a38762"
+      },
+      "sha256": "1093fe5b48ede7ceca8898735e3eb008763c8689b93288bb87904a226ebd5c58",
+      "source": "test_ag_r631_bar1m_later_placement.py",
+      "stems": [
+        "ag631-a535-direct-v1",
+        "ag631-a535-rebuilt-v1"
+      ]
+    },
+    "AG632": {
+      "baseline_calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 16,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "148d405eeb4b2045b610bfa74ef173e0dae86f1b004797e873cb6b998eeb3dd3",
+        "workload": "dfdc8e1ce290c0e63209973126340284daf0f8bbea78aad10bce02ab4056cf62",
+        "xml": "d84556b2edc65de856f61b409f818f0652f13011c86a798c47c7a92282cd2326"
+      },
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "3fab72dcd150581c9fa3dfd810a8ef33f59a2dbcd316cbc4c32c8e32c5bdced5",
+      "pin": "a05cf127d30a6d7dac368384cc52acd4c556e608c9e93a2334e013c322b8c9ed",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "dfecdb95d4725fa19ef10055cd426770cf7ab68aa7ed84689be46b1305856f52",
+        "workload": "dfdc8e1ce290c0e63209973126340284daf0f8bbea78aad10bce02ab4056cf62",
+        "xml": "2b05ea479eb9b317b193e8ed8f6f6cec3511fae5fcac234009a0cebf29d56eef"
+      },
+      "sha256": "2c35f9f40df256776eef0a4df47f3b2c5a0f93dcfebe3777480f86ca897f586a",
+      "source": "test_ag_r632_oma_bar1m_suffix_protection.py",
+      "stems": [
+        "ag632-a535-direct-v1",
+        "ag632-a535-rebuilt-v1"
+      ]
+    },
+    "AG633": {
+      "baseline_calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 16,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "d78690e97768d97af820e0ea7e559f3edb6aba7cc768b78a3da70e3ba2f15cb3",
+        "workload": "7aedab1195c9bfb86748d00f62892f4b4ed3c96239bcf5a23a93352032f6a1f0",
+        "xml": "602b0446534ffe5e1b8f051e4747feca7452a0991ab4b41409ef7ee69407ebd6"
+      },
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "6b20119bc01fa97063c324073e76a9a92c7a566517259085fc127df383d43a69",
+      "pin": "29fc215004f6cb7591cf0a5172ebb4f2c76206d8e5418e5c2dcc326ee25fcf78",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "3a334ed17c3c364e37b855217b9c4196a27a0aee1064a80fb682590bc620329e",
+        "workload": "7aedab1195c9bfb86748d00f62892f4b4ed3c96239bcf5a23a93352032f6a1f0",
+        "xml": "64faf471e2fbbb2551ae8a86de8958f466778e84ad7b1733c52b9f6a8dae1ede"
+      },
+      "sha256": "2d19bb77d16854daf4dfbc096f05e5a134498ffada4104427eff9fa00439c734",
+      "source": "test_ag_r633_oma_bar1m_intraminute_funding.py",
+      "stems": [
+        "ag633-a535-direct-v1",
+        "ag633-a535-rebuilt-v1"
+      ]
+    },
+    "AG634": {
+      "baseline_calls": {
+        "backtest": 16,
+        "event_driven": 16,
+        "simulate": 16
+      },
+      "count": 18,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "aedca1722e7fc2cbc3fa576e2b564b7712710e504ffdfc173aab3083c64e8f41",
+        "workload": "db4a15618486e2b029c397b5640ee8dc3ce220d6f00aaf9a6212a7471abc65ad",
+        "xml": "0f9589446307d2a3305b3ef8ac3cc5e707bdefb6650403fc2788145387a1f470"
+      },
+      "kinds": {
+        "new": 16,
+        "regression": 2
+      },
+      "manifest": "053e72037919581215e92bdd18c4a4ae695c16b52122252412a9b59a83914953",
+      "pin": "3346791115e0ba8706aca23df547802ca22240165cf8730db051f9efec170141",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "79c7fff215fe0b7eb79a0a3f90a4dcce349dbdd0dbabdb0522054e82900a9d26",
+        "workload": "db4a15618486e2b029c397b5640ee8dc3ce220d6f00aaf9a6212a7471abc65ad",
+        "xml": "c4a03f4147dd5c6c7024c5cbd555f1f82104e0f0f7153ff60210073120466260"
+      },
+      "sha256": "08edbdda1bfaed5d58a7714bbfac06083044ddc7ff471d2d74db3c3c8596b1de",
+      "source": "test_ag_r634_oma_bar1m_cross_minute_maintenance.py",
+      "stems": [
+        "ag634-a535-direct-v1",
+        "ag634-a535-rebuilt-v1"
+      ]
+    },
+    "AG635": {
+      "baseline_calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 20,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "48d2a5984bba714b73259b62043183405d84d48a4baa55d064453864c2c3c4a0",
+        "workload": "d8f2c339d808bc28b2ed94f6093cd3e58003e5435eca2ab1eee7adebabd57f39",
+        "xml": "d79064cc36b41c2f62b67e3c23c44c6c3e4539fd58eebc49eabc6831daf75a41"
+      },
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "d5239e47215cadabdcde1bde36969525a7b862be84eda95fd76b48cbefb82941",
+      "pin": "344834c2a5293b574e85ef4574db6ca4a7b5fc1ada8efba8de3d3b126ec32ba3",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "4f87eecc66b99a3feb586da5c3b890354c646029068569afaf25f81c03c4592f",
+        "workload": "d8f2c339d808bc28b2ed94f6093cd3e58003e5435eca2ab1eee7adebabd57f39",
+        "xml": "7bf5082c30eb07a27f9cc09d031587322f55080caa640ffdbdc8526652a01b10"
+      },
+      "sha256": "56178ae46a208ed6c4b290a27992b1f05da6e38abc6a7f9871c30de26bc27cca",
+      "source": "test_ag_r635_oma_bar1m_coherent_cross_market.py",
+      "stems": [
+        "ag635-a535-direct-v1",
+        "ag635-a535-rebuilt-v1"
+      ]
+    },
+    "AG636": {
+      "baseline_calls": {
+        "backtest": 8,
+        "event_driven": 8,
+        "simulate": 8
+      },
+      "count": 8,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "7f122689d428e1fac8878dea4b4e53327bec9ef45ee536b537292eadefcaef1a",
+        "workload": "923b1a8991209b2196b2d39b2f5b11e25fa608173f65f983543e6469303ad1a7",
+        "xml": "e5f45595ab406aa81612febdc307dd5b8e213aa8cad8557038b61c999052832f"
+      },
+      "kinds": {
+        "new": 7,
+        "regression": 1
+      },
+      "manifest": "d03482fdc15d19ef7e28d1db0bd70cd194a8caccfb2bc99edda9fb479bc4f67f",
+      "pin": "6dba81c3cc508c9c5cf3471e839d34008a0f645370a663d348ef1439c35881c6",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "2e04859db813fb65eea5fe81b822cfc4afb3e541797469610c7f6a7ef7154a00",
+        "workload": "923b1a8991209b2196b2d39b2f5b11e25fa608173f65f983543e6469303ad1a7",
+        "xml": "92f131fb1dfe268710f13889acff7d71d09463741b5a377e4df405bd4400251e"
+      },
+      "sha256": "8a1860f38455797d0dcd5576341501b03182d2ce36352ca1bd5dcf2f95bcc964",
+      "source": "test_ag_r636_literal_fok_chase.py",
+      "stems": [
+        "ag636-a535-direct-v2",
+        "ag636-a535-rebuilt-v1"
+      ]
+    },
+    "AG637": {
+      "baseline_calls": {
+        "backtest": 24,
+        "event_driven": 24,
+        "simulate": 24
+      },
+      "count": 24,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "aca5f91e2a3ea52250082c32f2e2f6b41d44374160acde399bef5325b00d6b52",
+        "workload": "4ecef68090de111d8e3f2c5dbaa2c95176e59f22ccbb7f7abd9f38dd4b6a4bcd",
+        "xml": "5721eaa23496d8d393f1fd890b8e09be6a8e0d9d6d9fdda627c26321820ecf8f"
+      },
+      "kinds": {
+        "new": 22,
+        "regression": 2
+      },
+      "manifest": "bcd60eb603047f2f91d147b520034d48ed994b1c52ea776d44b8322823a7d728",
+      "pin": "28c69e42a8e4441a9ab6e3a9780c32c8dbacb8e640e42076d052e9c11ad2ce3f",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "e8364ca1b3dfc02de9bce66398582bf8ff25c451d6bd45c4119b3a17939a3f2c",
+        "workload": "4ecef68090de111d8e3f2c5dbaa2c95176e59f22ccbb7f7abd9f38dd4b6a4bcd",
+        "xml": "df7834df2193b7071aa2da48f37eb07bad432f09f9c149cb81e4b737fe66ddf1"
+      },
+      "sha256": "c1b43f0819f78d9271e7c34778a5253a60c9358af9bb8c9a2b3a367961b41e61",
+      "source": "test_ag_r637_trailing_split_parent_recovery.py",
+      "stems": [
+        "ag637-a535-direct-v1",
+        "ag637-a535-rebuilt-v1"
+      ]
+    },
+    "AG638": {
+      "baseline_calls": {
+        "backtest": 7,
+        "event_driven": 7,
+        "simulate": 7
+      },
+      "count": 7,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "35d2e24d10f42eaa455bb0026406c9c5f1976d4f47e441577e10d170de93a778",
+        "workload": "010d128c02bde58485d2cbf533f8e383088df69c588a6566d5be934871584735",
+        "xml": "f559440565d4b03158734d40c34e8606f9e5d1a44364f6e4672b29a1f35e09d8"
+      },
+      "kinds": {
+        "new": 6,
+        "regression": 1
+      },
+      "manifest": "14ac9cd9f8a4ad229c8fa47cc157a0c3fb86c8365714e81031d808996e73e99b",
+      "pin": "76d0a0d171a2959ec19306c575bf26ab977d83c54b51d124b897df8aad941ce6",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "3ddd6b59fcffdf54f394f81639a70fd36d62261f1e25b62992333bf4509d7c21",
+        "workload": "010d128c02bde58485d2cbf533f8e383088df69c588a6566d5be934871584735",
+        "xml": "c068f6f296bb9d1a851b349dc810b9444a9ac08f1cc553f926f258b4955132f7"
+      },
+      "sha256": "b3af677ec32c35b8d83e1d96cb5ea41f744e87d0ddfc296c31eab4f349e41c1e",
+      "source": "test_ag_r638_depth_replenishment_acceptance.py",
+      "stems": [
+        "ag638-a535-direct-v1",
+        "ag638-a535-rebuilt-v1"
+      ]
+    },
+    "AG639": {
+      "baseline_calls": {
+        "backtest": 28,
+        "event_driven": 28,
+        "simulate": 28
+      },
+      "count": 28,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "f3a3f53e8c69b59dc77379bd827781705549bd5ce951b231edb3895781e015dd",
+        "workload": "acfaad5b1156f35ad08fc04053bda20f15612de8f352a0b039c96b317be21efa",
+        "xml": "b050fb1731636d915598f2e719455ff0cadf9efc9d948584ad1b2c859bab0662"
+      },
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "1ae7467de1cf0246105a1982b8413bb7a29b854809a25a6b37cefce854afe92b",
+      "pin": "f3018fa26dbea82300404d00e831c44f8608047b82bcc7f9f6317243de5bf535",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "ad974c2bd98c9d81b58560d4f09238738e54811e8be41cd60d9ac017c8e8be64",
+        "workload": "acfaad5b1156f35ad08fc04053bda20f15612de8f352a0b039c96b317be21efa",
+        "xml": "724c4c2962ecd69eea41fd705cd365446cb78bb905bb7c03f4012e2ebe91cd37"
+      },
+      "sha256": "8cedb363ff8b1148d1f9ce65dd1df7236156082a929dd2cbffe70e389ed56cf6",
+      "source": "test_ag_r639_reconnect_receipt_depth.py",
+      "stems": [
+        "ag639-a535-direct-v2",
+        "ag639-a535-rebuilt-v1"
+      ]
+    },
+    "AG640": {
+      "baseline_calls": {
+        "backtest": 36,
+        "simulate": 36
+      },
+      "count": 48,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "258451ed916cda5e89e1787d3aba73bf57e1ce9469d8128b00d9daeb23797c83",
+        "workload": "9afab72e51d8158ea48a4a1704639ea3cd4b9b2decad2759d68321f8b86a4657",
+        "xml": "1b998be471421c2a1ec065693ce2226be5492324c412846c8dfa83df86eb8349"
+      },
+      "kinds": {
+        "new": 46,
+        "regression": 2
+      },
+      "manifest": "bbe1e85733c4d86132e353e8d4da016fef35c90e81d1847c57910ecf9db00e6d",
+      "pin": "aa0451f6dfbc11593e7c400c371f7f635e557edb924a0cbdda601eea05ae065f",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "ddea59d7d8115e6071c3334dbd40b8a63a2e639e88577621b50a7fcba750abf1",
+        "workload": "9afab72e51d8158ea48a4a1704639ea3cd4b9b2decad2759d68321f8b86a4657",
+        "xml": "c5d189c9c10c9ad8c47c860f9c3ae9895dd08d95491b306db54b4907e242d028"
+      },
+      "sha256": "9898e84d8109b8862e0ad4229b5e6f1c433fc53250760d2f60c0a2985f1689ec",
+      "source": "test_ag_r640_venue_revision_grid.py",
+      "stems": [
+        "ag640-a535-direct-v1",
+        "ag640-a535-rebuilt-v1"
+      ]
+    },
+    "AG641": {
+      "baseline_calls": {
+        "backtest": 7,
+        "event_driven": 7,
+        "simulate": 7
+      },
+      "count": 9,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "3be97be5140eccb7a4dda2555a391547af027cd7fdf474ff5a11b5a3372b43be",
+        "workload": "8d3de16e19c1685d8f693fc755a05a92cf1dfa6d813f7266c927f018ad3d0e31",
+        "xml": "3ccbdb38a543073a6b2426d94240f7de19ce30f5ba1235318d63d30dae183e6e"
+      },
+      "kinds": {
+        "new": 8,
+        "regression": 1
+      },
+      "manifest": "787602cfc55218dc60da4193bd7e44c7162e5d51eea360e45d2479676fc9726d",
+      "pin": "e8c71ee2f5f71dcfc8745fd69daf878eb146d0a6090f4b53a8ee447567782681",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "1e8fa9e5472ba1639f063b69254b6d29ad9cf753e7adb0076de12b8c18df0f1f",
+        "workload": "8d3de16e19c1685d8f693fc755a05a92cf1dfa6d813f7266c927f018ad3d0e31",
+        "xml": "75cc468da74a38b87b313dcdbfbab1a023492b0b5f958d4ec971193a4862fbc4"
+      },
+      "sha256": "3a593159b5235cc31397f8ea6805216991b67fcf749de8e73a2cb3c1b2295ef5",
+      "source": "test_ag_r641_hedge_order_lifecycle.py",
+      "stems": [
+        "ag641-a535-direct-v1",
+        "ag641-a535-rebuilt-v1"
+      ]
+    },
+    "AG642": {
+      "baseline_calls": {
+        "backtest": 9,
+        "event_driven": 9,
+        "simulate": 9
+      },
+      "count": 11,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "465233ab78feef4080addc0127901f8aefdab6eb572fad5081188d308cc8f57c",
+        "workload": "72060c5605452244c1999d505595cbd86b0f00af81c51234370f234e7ebabf89",
+        "xml": "1fe5ee90e7896e2dc96a7482dd8da8b13b82cb81a2c3f5b21b517a53e55d02dc"
+      },
+      "kinds": {
+        "new": 9,
+        "regression": 2
+      },
+      "manifest": "b31672fd56358e7390317486ff8834e85bf891ea4c51d8898fbd8f6ae53f2a46",
+      "pin": "34d95c016862c61ddad26cf51d75af0c1dde0d8d91573ebc7b2595a6ccdcb98e",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "8bb3733660bc8af876623e2a1b7bc2b8a3d9c589d9ae93346a199cfb61996690",
+        "workload": "72060c5605452244c1999d505595cbd86b0f00af81c51234370f234e7ebabf89",
+        "xml": "83b13c0636b35081afaf580ffb6a8a9a6f3915924d31ff2100f949e7e819b2cb"
+      },
+      "sha256": "b79192a8883bad4157d5057db5b4eebf4a17674d8e5b9c122d24aa3527c9e2f2",
+      "source": "test_ag_r642_hedge_funding_liquidation.py",
+      "stems": [
+        "ag642-a535-direct-v1",
+        "ag642-a535-rebuilt-v1"
+      ]
+    },
+    "AG643": {
+      "baseline_calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 20,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "189a51b6666d3bcf0e8e9f8c53213e061c6043235d5608720de70faa0a7eff23",
+        "workload": "69cb1c4f6cbfda1c04923eb691c417e3769bfb9236ad08a665aba768ff3d3e19",
+        "xml": "8bea122ec2a843f080030ac830f58c9b89e978da76e5f4ebcb1b490fc3176fe2"
+      },
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "cf772577b7a60a07c943107691b5b19ebe824f35b120f57cfeb562951044a49d",
+      "pin": "3c3384269ebbc142f05ce7731c3b9028e2298e19cf688ba21fa722b80b1f7f6d",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "da7e111f19879edf30d81d18ca1f02a79fa20d2d2a589f59b6251528d86700a4",
+        "workload": "69cb1c4f6cbfda1c04923eb691c417e3769bfb9236ad08a665aba768ff3d3e19",
+        "xml": "610744706714aa36e22c6dbf03307c09371072c8b7dca23691d269ce85fe406b"
+      },
+      "sha256": "258cd58e77a817446e407b4d74d1d81182351dd5c3de89d3178c021fb680bfd3",
+      "source": "test_ag_r643_hedge_pool_depth_cost.py",
+      "stems": [
+        "ag643-a535-direct-v1",
+        "ag643-a535-rebuilt-v1"
+      ]
+    },
+    "AG644": {
+      "baseline_calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "event_driven_chronological": 38,
+        "simulate": 38
+      },
+      "count": 20,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "f64d12b973039e19840cad6cbee801ad3581304326603438d63bde7a0fc33467",
+        "workload": "6d243818b9ad3226288d7f0151b112cb7ff242da2d7cf747fdfe59f9fd366ead",
+        "xml": "103cf339816ff115f9d694d9c13745d0eac9b5dcaa6456d5abd7941e797795f9"
+      },
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "5f155700dce97cef0ab35ae3249a1961ce3f7b1e1e5d7786ef2225c2556ea3d1",
+      "pin": "aba207456dca923cf8be9ef225751eba561ed6617f52bddfb0b97614fc2d00d1",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "03bd7d517e9e4997df492e5f7f363b82ae8b27c42b7ccd292fff265a9773e3cc",
+        "workload": "6d243818b9ad3226288d7f0151b112cb7ff242da2d7cf747fdfe59f9fd366ead",
+        "xml": "cf3f6612b43736ebd77f0ae52cbdf021a933089c8320d0102b623666db06281e"
+      },
+      "sha256": "4cd67adbbd101de968aa7d441f30f15645b1a45f21fc43fd785167f568c56230",
+      "source": "test_ag_r644_cross_margin_residual.py",
+      "stems": [
+        "ag644-a535-direct-v1",
+        "ag644-a535-rebuilt-v1"
+      ]
+    },
+    "AG645": {
+      "baseline_calls": {},
+      "count": 10,
+      "direct": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "de81625d7ef00f1955e7f9fd26d320c05bc06f75c5ae58847c9d2c7665a6369e",
+        "workload": "cbffa49cce7591943a6cf3166c55574fbd7b58c06764e6c13d213ac511264398",
+        "xml": "7a5246d96dc7e44599d368e68ddb1a872ac7c8e796cef74a1eaa1531acfd04da"
+      },
+      "kinds": {
+        "new": 9,
+        "regression": 1
+      },
+      "manifest": "ebdf03d72d9702d381daa488096f8e0f634a8ac7fde0de6f353de5e1fa90cdf4",
+      "pin": "60eefda125f02b8dbf6fe90df124f91b06194f9a72b4d44da02f7d33b133ad9c",
+      "rebuilt": {
+        "drift": [],
+        "elf": "d2b2adb0e4c443a7da4b8d3dc61592d75ea4e7747a7979f3fd21012d47b96280",
+        "trace": "5425aa92dab25825a003074cdc0428326746326ada905034577a2c5000b7084f",
+        "workload": "cbffa49cce7591943a6cf3166c55574fbd7b58c06764e6c13d213ac511264398",
+        "xml": "b94906d2926803c946cb8da108ba23a452c3948766fb02eec27ca642f7e5c8da"
+      },
+      "sha256": "fa48f749f01fc06d07d824571ca4a55183c5d2d36961ad43a0e6ba1624f82163",
+      "source": "test_ag_r645_liquidation_closeout_audit.py",
+      "stems": [
+        "ag645-a535-direct-v1",
+        "ag645-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "counts_per_role": {
+    "new": 399,
+    "regression": 40
+  },
+  "evidence": {
+    "codex-ag621-645": {
+      "cleanup": {
+        "after": [
+          524394844160,
+          80825343
+        ],
+        "allocated_upper_bound": 7798784,
+        "before": [
+          524389638144,
+          80825212
+        ],
+        "free_bytes_delta": 5206016,
+        "free_inodes_delta": 131,
+        "manifest": "8dada43145ed346c02dc93195f04a7cc40eebe26e5eda0dd718c1a8ca64716c7",
+        "removed": [
+          ".maturin/codex-ag621-645/scratch/numba",
+          ".maturin/codex-ag621-645/scratch/tmp",
+          ".maturin/codex-ag621-645/scratch/matplotlib",
+          ".maturin/codex-ag621-645/scratch/hypothesis"
+        ],
+        "retained": 286,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "2e8d1a72ff82f9ba9f8898025eaba99c684c4e4283558fd32006a52c69a5f139",
+      "review": "ac569340dbfbe3fdc102fa96dff6ae8d14a0a92a857687198ac7b24b6955d8d1"
+    }
+  },
+  "limits": "Includes helper cases. AG624-B, AG625-B, AG629-B requested for public execution. No claim of exchange parity.",
+  "source": "AG 04e38c7 fixtures, direct and rebuilt on core 94e49ef0 ELF d2b2adb0",
+  "status": "PASS_SCOPED"
+}

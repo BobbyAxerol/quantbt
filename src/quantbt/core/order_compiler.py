@@ -138,6 +138,11 @@ def command_tape_fingerprint(compiled: CompiledOrderCommandArrays) -> str:
     """
 
     digest = hashlib.blake2b(digest_size=16)
+    for i, (_, command) in enumerate(compiled.sorted_commands):
+        if command.venue_digest is not None:
+            from .venue_command import check_identity
+            check_identity(command)
+            digest.update(f"venue-v1:{i}:{command.venue_digest}".encode("ascii"))
     target_rows=tuple((i,command.portfolio_target.to_metadata())
         for i,(_,command) in enumerate(compiled.sorted_commands) if command.portfolio_target is not None)
     if target_rows:
@@ -199,6 +204,9 @@ def compile_order_intents(
     ts_ns = np.zeros(n_orders, dtype=np.int64)
     for k, order in enumerate(orders):
         order._validate_numeric_fields()
+        if order.metadata and ("venue_execution_mapping_v1" in order.metadata
+                               or "venue_modeled_execution_binding_v2" in order.metadata):
+            raise ValueError("venue order requires the original V4 lifecycle command")
         if order.symbol not in symbol_to_col:
             raise ValueError(f"order symbol {order.symbol!r} is not in symbols")
         ts = pd.Timestamp(order.timestamp)
@@ -288,6 +296,9 @@ def compile_order_commands(
     ts_ns = np.zeros(n_commands, dtype=np.int64)
     for k, command in enumerate(commands):
         command._validate_numeric_fields()
+        if command.venue_digest is not None or command.metadata:
+            from .venue_command import check_identity
+            check_identity(command)
         ts_ns[k] = _timestamp_ns(command.timestamp)
         action_unsorted[k] = _action_code(command.action)
         if command.symbol is not None:

@@ -1,0 +1,66 @@
+{
+  "attempt": "CL668-01",
+  "profile": "Synthetic offline. test_limit_one_ns_shorter, test_mid_before_quote",
+  "receipt": ".maturin/claude-review-01/receipts/CL668-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "cc750d4b73a5bde736c42ac707bc23fd26615651ff513172ff4e64e2a564281e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 21,
+  "trace_rows_per_role": 21,
+  "distinct_trace_request_hashes": 21,
+  "test_groups": {
+    "test_limit_one_ns_shorter": 3,
+    "test_mid_before_quote": 2,
+    "test_order_clock_around_the_age_limit": 12,
+    "test_pinned_today_not_approved_only_closed_mark_stale": 2,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "end": 12,
+    "control": 3,
+    "mid": 2,
+    "not-approved": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "e6aa68d93310145db88f65bde6ee74810315629205e1dd6c276506a39db569bc",
+    "plan_copy.md": "df12fd07ed5ead301cf2b3cf50c3cfe6122906429d9d086255ca2e88192946eb",
+    "direct.xml": "08916a1942a597135dfa2261a7118f30b7273437ca2639e27479e47d02a89bda",
+    "rebuilt.xml": "68e6c0daf5f16679f63228997196cd688fee517339e6b34665afca23f259e125",
+    "direct.trace.jsonl": "5647f7f00e06cbee833f56818c33b9c744ad45ee3dc8e770c8b538e3a0897faa",
+    "rebuilt.trace.jsonl": "5647f7f00e06cbee833f56818c33b9c744ad45ee3dc8e770c8b538e3a0897faa",
+    "report.md": "bb99f3dd0c41d2a27e5be3b770a862ae25f7cb36c6259dcf9209900ff84bbf1e",
+    "cleanup.json": "5b7f0f3a303554ab972e435ab2ff12dfa871b26c62f2013c2a2e557e75ebe895"
+  },
+  "failed_ids": [
+    "test_order_clock_around_the_age_limit[capped-tp-17-18]",
+    "test_order_clock_around_the_age_limit[capped-tp-20-21]",
+    "test_restore[capped-tp]"
+  ],
+  "reported_distinct_hashes": 21,
+  "assignment": "Dời mark qua hạn đúng một ns trong khi reduce-only bị cắt zero. Giữ guard với lệnh mở khác.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_order_clock_around_the_age_limit[capped-tp-17-18]",
+    "request_hash": "d86af515ac257821fd76fb5f9649a3685d48b21f6f6687c255fe07b8ee0c9548",
+    "observed": {
+      "b_filled": 0,
+      "cash": 104800,
+      "lots": {
+        "0": 0,
+        "1": 6
+      }
+    },
+    "expected": {
+      "b_filled": 3,
+      "cash": 104700,
+      "lots": {
+        "0": 0,
+        "1": 9
+      }
+    }
+  }
+}

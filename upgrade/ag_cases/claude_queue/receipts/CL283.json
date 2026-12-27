@@ -1,0 +1,33 @@
+{
+  "attempt": "CL283-01",
+  "profile": "Offline synthetic. Equivalent history segmentation",
+  "receipt": ".maturin/claude-review-01/receipts/CL283-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c1636e4fe591ee8384132dc36bf57894d38fccb7a1dbf16f003eb75ac283eaf5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_every_equivalent_segmentation_is_accepted_with_the_same_money": 84
+  },
+  "trace_kinds": {
+    "new": 84
+  },
+  "sha256": {
+    "test_copy.py": "cb7d2dc522b009feef1a9db6d3ba75cbe2b7ff84d68c9bf4f5051ca7e6ed9183",
+    "plan_copy.md": "57314c3d7c2508c262409978539cf352ce9e48be1931e77f6f58af113fcc68b5",
+    "direct.xml": "da586a25f2cd973f21aebd7e6e914252500a36d43f0592af7c6f9f7c615970b6",
+    "rebuilt.xml": "97ab474a5e2dc114828c89c478b937003b76ac4c42eb70b1ddf36231ba0c9bf3",
+    "direct.trace.jsonl": "b0ea4f163ccd470b574579f5cfb765ad7e0e541be1027b454fc8cd195afcab3b",
+    "rebuilt.trace.jsonl": "b0ea4f163ccd470b574579f5cfb765ad7e0e541be1027b454fc8cd195afcab3b",
+    "report.md": "cd89545605c04a39c35e947dd9a4dda88b971fa3185782cac5725f35abbb3cfb",
+    "cleanup.json": "61bc15bb276d86eecc4ccaaf28e3b5202e31861bc7b707ff844e505d9fef59c6"
+  },
+  "reviewer_reported": {
+    "requests": "84",
+    "comparisons": "76"
+  }
+}

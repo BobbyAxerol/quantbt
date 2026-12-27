@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1070-01",
+  "profile": "Synthetic offline. test_asked_for_twelve_closes_eight, test_control_exact_size",
+  "receipt": ".maturin/claude-review-01/receipts/CL1070-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1b389a96b7899738c0ec766a6d0fa8baa5d28a6c0e0044a869ebed1d6a6ef55c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 57,
+  "trace_rows_per_role": 57,
+  "distinct_trace_request_hashes": 57,
+  "test_groups": {
+    "test_asked_for_twelve_closes_eight": 24,
+    "test_control_exact_size": 6,
+    "test_control_rich_reversal": 6,
+    "test_levels_without_a_sentence": 12,
+    "test_reversal_in_deficit_is_blocked": 6,
+    "test_reversal_near_the_fee": 3
+  },
+  "trace_kinds": {
+    "clip": 24,
+    "control": 12,
+    "not-approved": 15,
+    "blocked": 6
+  },
+  "sha256": {
+    "test_copy.py": "302f310e784359729dbb12309a11e791fa358be9ecc27b8141afd707ef44dcb0",
+    "plan_copy.md": "b094ec1a5baf67f8ca7a8ea986c9c03fd3616c9a2f678440fadcea6e3b3bffd7",
+    "direct.xml": "b1ca64d49578f14b265cd96e15c22d346dee47dea1c498ef5ed6fb486c0c2b4f",
+    "rebuilt.xml": "a14640d5d7938bd01df8f9791492464bfc4ee0586640ca119bcabaa84d025932",
+    "direct.trace.jsonl": "4b4c07fcbe84be939472ae3c495577d6ad715931d35c7817c1e006069219965f",
+    "rebuilt.trace.jsonl": "4b4c07fcbe84be939472ae3c495577d6ad715931d35c7817c1e006069219965f",
+    "report.md": "6099bca1784c2d6f13addc852e8f857e2696c20e2835239b37f18f401ef58b31",
+    "cleanup.json": "e90317d19f54ab519e4acd0b562cbbc8b2e98de90ea68aa43dc7d0e9c0117da1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 57,
+  "assignment": "NAV quá sát phí đóng. Kiểm đảo chiều bị clip đúng zero.",
+  "pass_count_by_junit_per_role": 57,
+  "parent": "F18"
+}

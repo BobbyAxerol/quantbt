@@ -1,0 +1,158 @@
+{
+  "runtime": "32a98bc Python with F14 ELF 7f25113e. No installed claim.",
+  "groups": {
+    "CL656": {
+      "swapped_ids_refused": 52,
+      "tests": 24
+    },
+    "CL679": {
+      "controls": 4,
+      "with_missing_neutral_segment": 4,
+      "observed": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 15.0,
+        "gross_cents": 200.0,
+        "net_cents": 185.0,
+        "win_rate": 1.0
+      },
+      "complete": {
+        "counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fee_cents": 15.0,
+        "gross_cents": 200.0,
+        "net_cents": 185.0,
+        "win_rate": 0.5
+      }
+    }
+  },
+  "artifacts": {
+    "wave13": {
+      "trace": "ed52e7ef9efc6ce96c995f3001f694d647af245d0a760e5b1cdd33fbd2f024d1",
+      "junit": "6959795a714cbaf73f907710dc5911a7dab770a8c3fa406c40417b42460340e5"
+    },
+    "wave15": {
+      "trace": "e548257f3f9129af9060eb5f1144f4ce731cd677c46247a2ef031dba447aba3a",
+      "junit": "a3675c622372fe9b2cfc2d536a03d60a907e0911b467fd204d0f5992406069aa"
+    }
+  },
+  "ids": {
+    "CL656": {
+      "count": 36,
+      "old_red_now_pass": 0,
+      "changed_pin": 6,
+      "receipt": "3a54131310ef83833fe7c86efd1975eb0d4d1978bc37caef279f4ac0ff2646d1"
+    },
+    "CL657": {
+      "count": 96,
+      "old_red_now_pass": 8,
+      "changed_pin": 0,
+      "receipt": "374d885957671f3bb4a0061c438b7dd449a96231fa4ef583f62282bef724a706"
+    },
+    "CL658": {
+      "count": 96,
+      "old_red_now_pass": 12,
+      "changed_pin": 0,
+      "receipt": "19b5ae856ed6a4a15da956043715499438a2db91eb0e43407833c1dc534d0828"
+    },
+    "CL659": {
+      "count": 96,
+      "old_red_now_pass": 4,
+      "changed_pin": 0,
+      "receipt": "09a95b745209e6b602dedea07ba2cc03525c4d7554eef0ee89975f70652bca2f"
+    },
+    "CL660": {
+      "count": 48,
+      "old_red_now_pass": 0,
+      "changed_pin": 0,
+      "receipt": "2205f0e4a0115e046adb7be4822ee5e5df0c42c7dcfb0225763c203906b60ede"
+    },
+    "CL661": {
+      "count": 64,
+      "old_red_now_pass": 8,
+      "changed_pin": 0,
+      "receipt": "8f5732b0fdadfd0fb13e393a0876e175b48f329cc274eb2ee266d8055c6743d9"
+    },
+    "CL662": {
+      "count": 80,
+      "old_red_now_pass": 16,
+      "changed_pin": 0,
+      "receipt": "46fc88dfea88921b73ab4f68c6f6a98d702459200c8a61279ae8f80cfdac940b"
+    },
+    "CL663": {
+      "count": 68,
+      "old_red_now_pass": 0,
+      "changed_pin": 0,
+      "receipt": "801177db43d17d308424474498693ea719b794c0037bae31bb86bb60a70bbf6a"
+    },
+    "CL674": {
+      "count": 54,
+      "old_red_now_pass": 16,
+      "changed_pin": 0,
+      "receipt": "87f6c2bc60b008a253db6e3e0d0d10c840c993f3f66f528d14955e4cdcf816bd"
+    },
+    "CL675": {
+      "count": 48,
+      "old_red_now_pass": 6,
+      "changed_pin": 0,
+      "receipt": "ce28d255bf9082aeb5527aa1425647c393f9ee039e99946b0af39a9bbce126fa"
+    },
+    "CL676": {
+      "count": 80,
+      "old_red_now_pass": 0,
+      "changed_pin": 0,
+      "receipt": "2d9116ab91b28beae98297bfcc5a872cfafa7f5dba72198225fc95400b7b5e2c"
+    },
+    "CL677": {
+      "count": 58,
+      "old_red_now_pass": 4,
+      "changed_pin": 0,
+      "receipt": "78b32aad80c6fc13741dfd7a1d26cff133ced8225fdfcbc38d5258d882e1c46a"
+    },
+    "CL678": {
+      "count": 30,
+      "old_red_now_pass": 0,
+      "changed_pin": 0,
+      "receipt": "36b5fca8babe571a2fd70d8df79feedbfbc060e862768144a4a09e9564f53d7c"
+    },
+    "CL679": {
+      "count": 50,
+      "old_red_now_pass": 6,
+      "changed_pin": 0,
+      "receipt": "6867a195a640df0ac9be863992de84d88118706ea0a576269955406d04e99abf"
+    },
+    "CL680": {
+      "count": 52,
+      "old_red_now_pass": 0,
+      "changed_pin": 0,
+      "receipt": "16f9c648b6779acc5ab2c7d140f4c84416fc96c3ecd4fb9b4f4caca2271de976"
+    },
+    "CL681": {
+      "count": 54,
+      "old_red_now_pass": 12,
+      "changed_pin": 0,
+      "receipt": "29b19625d1e37aa08998cec37f23516934a23a4572acbd30757853d8f36f37a5"
+    }
+  },
+  "counts": {
+    "count": 1010,
+    "changed_pin": 6,
+    "old_red_now_pass": 92
+  },
+  "attempts": "wave15/py.xml lacked a relative import fixture. One launcher failed before retry script creation. Only second.xml counted.",
+  "cleanup": {
+    "free_before": 518840549376,
+    "free_after": 518613393408,
+    "inodes_after": 80737801,
+    "removed": 0,
+    "kept": "Evidence, .maturin/tests/q12116 pinned imports and active installed workspace in .maturin/codex-cl643"
+  }
+}

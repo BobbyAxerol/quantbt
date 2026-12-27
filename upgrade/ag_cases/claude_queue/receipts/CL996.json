@@ -1,0 +1,36 @@
+{
+  "attempt": "CL996-01",
+  "profile": "Synthetic offline. test_restore_between_the_extreme_and_the_touch, test_two_trailing_tasks",
+  "receipt": ".maturin/claude-review-01/receipts/CL996-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2588a4da4fa81b042ef09bc4d3612cfb10025270bfb47d6b6bd8383568e177f2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restore_between_the_extreme_and_the_touch": 16,
+    "test_two_trailing_tasks": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "0d44ea59789a6cb43f708915f93d21feb7dd91620af77e6297f5a2d5fbe1bcd8",
+    "plan_copy.md": "3a3c5e07a4e161a5dcd4cb7630572d354611d9311bc8239ac0309f3e7a900c8e",
+    "direct.xml": "e6060e11993a026d4a8f21a6aec5c0f24cb50ec026aebf3d362e36bbfbe02335",
+    "rebuilt.xml": "6920e0af3d4390866e6588624b4a56d951a70da099439d7685ff8bb2e6b1e3a2",
+    "direct.trace.jsonl": "b1ba16ddf0ef16697c068f7f0ab46899c461d3b9c40ca5c87f9076ff4454a86e",
+    "rebuilt.trace.jsonl": "b1ba16ddf0ef16697c068f7f0ab46899c461d3b9c40ca5c87f9076ff4454a86e",
+    "report.md": "d5779541462c310f8d0fbaa58ccd624c44ec38bb1201c552c5370e0b670b1f4f",
+    "cleanup.json": "7b3a402d68ab4665000ce63216e74e2b2f406a96a537a99474a8f29d119b88f8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Hai trailing trên một instrument. Kiểm hai activation khác nhau dùng chung print.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

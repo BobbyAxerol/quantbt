@@ -1,0 +1,40 @@
+{
+  "attempt": "CL719-01",
+  "profile": "Synthetic offline. test_one_snapshot_field_off_is_refused, test_pinned_today_not_approved_report_over_a_mix",
+  "receipt": ".maturin/claude-review-01/receipts/CL719-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6a59bef5acb254e1afc6632dd8ea71a2fa399ccb64e111d53222cf6b9ad64086",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_one_snapshot_field_off_is_refused": 12,
+    "test_pinned_today_not_approved_report_over_a_mix": 16,
+    "test_swapped_segment_is_named_by_the_lineage": 16,
+    "test_true_run_against_the_manifest": 8
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16,
+    "not-approved": 16,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "0704d611048a94bfdefef6b179947a27d705e02d2a02161e39d6b61dc2c9b708",
+    "plan_copy.md": "e0bb3de8f18b9811a03e464e602459eb47797f558c18468d9050a13dafb7ae52",
+    "direct.xml": "49282a39ee3e8f1cb0dd51d974f49634267c22251a230e1ffc5c592aa1e4421f",
+    "rebuilt.xml": "8dcbe9a5f2d96c85e2b7f85c7cb3f80baf161ee1401cc8c818e6806153c6cae0",
+    "direct.trace.jsonl": "2b96638232ffbedbdb14d4d3b9dadf7c2a7310060bd5f40fe66fb3e862588dd1",
+    "rebuilt.trace.jsonl": "2b96638232ffbedbdb14d4d3b9dadf7c2a7310060bd5f40fe66fb3e862588dd1",
+    "report.md": "43d42da2725625a37ee311c6b69507686aeb5ff50d3c24d4ad1781cb5d7bbc39",
+    "cleanup.json": "f9cc85ce769ca2d489bf66b4d2e7cda6e67ede0f2a5745229a08e97276d1fc28"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Hai đoạn có cùng boundary snapshot nhưng lịch sử win/loss khác nhau. Đổi chéo đoạn giữa hai run và kiểm lineage, giữ nguyên vị thế.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F13"
+}

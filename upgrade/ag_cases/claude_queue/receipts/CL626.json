@@ -1,0 +1,98 @@
+{
+  "attempt": "CL626-02",
+  "profile": "Synthetic offline. test_post_only_at_the_minimum, test_restore_between_the_post_only_and_the_next_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL626-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "eb6671fd5db55a3bceb8222f6cfd047e2c5c752a0461ce12de643b5519948b7d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_post_only_at_the_minimum": 24,
+    "test_restore_between_the_post_only_and_the_next_order": 8
+  },
+  "trace_kinds": {
+    "control": 22,
+    "new": 2,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "52ac12004747f5e28a1d30cb7cb68f8d4386e88f5a41a04fb83d70f1b1ba1615",
+    "plan_copy.md": "0bc3c31309cbba834cddaeb34034fa4c8aa34e45b500e8f790ff6e89209b979f",
+    "direct.xml": "fd48bd49609df727c75cf8dacb1f5709b5bd948aeaec668e5f5330a3e8342677",
+    "rebuilt.xml": "d972e8169c7cbbd1e406fdeea66fd59c87025a08a117bc2ab33ef19776e35f83",
+    "direct.trace.jsonl": "b9aaf3e0c18186f659893c28196f63fcc4f57f4e0bc3309466139ac437e4dfb1",
+    "rebuilt.trace.jsonl": "b9aaf3e0c18186f659893c28196f63fcc4f57f4e0bc3309466139ac437e4dfb1",
+    "report.md": "c86631cad114ed5cab9de9b1044b60e1c23ef9b67034b8f26cc53f8e6cb2cd26",
+    "cleanup.json": "15640fbcb2dc7d38c76b5e6a10661317353d08e30a09fc7994be7201cbedd0d1"
+  },
+  "failed_ids": [
+    "test_post_only_at_the_minimum[-1-position-False-value+1]",
+    "test_post_only_at_the_minimum[-1-spot-False-value+1]",
+    "test_restore_between_the_post_only_and_the_next_order[-1-position-value+1]",
+    "test_restore_between_the_post_only_and_the_next_order[-1-spot-value+1]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Post-only SELL dưới minimum một quantum kèm cạnh đối ứng. Kiểm thứ tự bác và release.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_post_only_at_the_minimum[-1-spot-False-value+1]",
+    "request_hash": "ee02081bbe54e8b762a875a975f9ab7965bbd0bbc362b271cbb569539768df2c",
+    "observed": {
+      "10": {
+        "base_hold": 5,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "quote_hold": 0,
+        "refused10": false
+      },
+      "100": {
+        "base_hold": 5,
+        "cash_cents": 2030015,
+        "fills": {
+          "10": [],
+          "11": [
+            3
+          ]
+        },
+        "inventory": 47,
+        "quote_hold": 0,
+        "refused10": false
+      }
+    },
+    "expected": {
+      "10": {
+        "base_hold": 0,
+        "cash_cents": 2000000,
+        "fills": {
+          "10": [],
+          "11": []
+        },
+        "inventory": 50,
+        "quote_hold": 0,
+        "refused10": true
+      },
+      "100": {
+        "base_hold": 0,
+        "cash_cents": 2030015,
+        "fills": {
+          "10": [],
+          "11": [
+            3
+          ]
+        },
+        "inventory": 47,
+        "quote_hold": 0,
+        "refused10": true
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": "CL563-02",
+  "profile": "Synthetic offline. test_join_refuses_the_spent_source_event, test_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL563-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "286356572f0ac745155da5ad91e14715a4a00d8f8644c55828e2f97ae5013c51",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_join_refuses_the_spent_source_event": 48,
+    "test_one_run": 12,
+    "test_original_state_after_a_refused_run": 12
+  },
+  "trace_kinds": {
+    "control": 2,
+    "guard": 58,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "80c972540958ac916dc03ad5aec1376939ea0a6aedb845f1664d183ffe48fdf0",
+    "plan_copy.md": "809af7c1b36fce97aa5b5fef9c20659a08cc775711ce62a0fdbbf2c865c4eb87",
+    "direct.xml": "2025449aa3f3860835c0fb77ca56daa9aaf228c00cb37db33fd7438dc04d6bb3",
+    "rebuilt.xml": "8ae47e82f3fe8c7e746bc8d76f2adc91f5dac39d67eb3504c31246725892200b",
+    "direct.trace.jsonl": "358a9eea76c417549038a66089dc9c99dc90ca336a709a7bdd9038943d10a692",
+    "rebuilt.trace.jsonl": "358a9eea76c417549038a66089dc9c99dc90ca336a709a7bdd9038943d10a692",
+    "report.md": "afca96daabf17b8fdd77fee3eea2d04d4facf98db8514bfd9584d8c4548be072",
+    "cleanup.json": "06d81746eab1599492773c9ebfbd5b211e55b1b823a975387f3a5b9f273f6763"
+  },
+  "failed_ids": [
+    "test_join_refuses_the_spent_source_event[clock-v1-list--1]",
+    "test_join_refuses_the_spent_source_event[clock-v1-list-1]",
+    "test_join_refuses_the_spent_source_event[clock-v1-nested--1]",
+    "test_join_refuses_the_spent_source_event[clock-v1-nested-1]",
+    "test_join_refuses_the_spent_source_event[fee-v1-list--1]",
+    "test_join_refuses_the_spent_source_event[fee-v1-list-1]",
+    "test_join_refuses_the_spent_source_event[fee-v1-nested--1]",
+    "test_join_refuses_the_spent_source_event[fee-v1-nested-1]",
+    "test_join_refuses_the_spent_source_event[lots-v1-list--1]",
+    "test_join_refuses_the_spent_source_event[lots-v1-list-1]",
+    "test_join_refuses_the_spent_source_event[lots-v1-nested--1]",
+    "test_join_refuses_the_spent_source_event[lots-v1-nested-1]",
+    "test_join_refuses_the_spent_source_event[new-id-only-v1-list--1]",
+    "test_join_refuses_the_spent_source_event[new-id-only-v1-list-1]",
+    "test_join_refuses_the_spent_source_event[new-id-only-v1-nested--1]",
+    "test_join_refuses_the_spent_source_event[new-id-only-v1-nested-1]",
+    "test_join_refuses_the_spent_source_event[price-v1-list--1]",
+    "test_join_refuses_the_spent_source_event[price-v1-list-1]",
+    "test_join_refuses_the_spent_source_event[price-v1-nested--1]",
+    "test_join_refuses_the_spent_source_event[price-v1-nested-1]"
+  ],
+  "reported_distinct_hashes": 72,
+  "assignment": "Đổi payload giữ nguyên source event và operation mới. Đối chiếu duplicate với conflict và trạng thái gốc.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_join_refuses_the_spent_source_event[new-id-only-v1-list-1]",
+    "request_hash": "7a0d27c293cd72451772dab5d50dc807e9c0667cad451c4c1d2fc92e4da9813f",
+    "observed": {
+      "answer": "JOINED",
+      "message_ok": true,
+      "prefix_unchanged": true
+    },
+    "expected": {
+      "answer": "REFUSED",
+      "message_ok": true,
+      "prefix_unchanged": true
+    }
+  }
+}

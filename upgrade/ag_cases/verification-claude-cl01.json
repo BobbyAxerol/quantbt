@@ -1,0 +1,53 @@
+{
+  "attempt": "CL01-01",
+  "evidence": {
+    "codex-cl01": {
+      "cleanup": {
+        "after": [
+          522603012096,
+          80813425
+        ],
+        "allocated_upper_bound": 184320,
+        "before": [
+          522602967040,
+          80813414
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "b0cf8655a443fbe653703acd5b1350375797ded5306dca479140fa0485c0d310",
+        "removed": [
+          ".maturin/codex-cl01/scratch"
+        ],
+        "retained": 15,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "cb13d80f7e486293732789012095eaf71a89739cef66e38bb885f41cba7675e4",
+      "review": "0896fd218d9be3c0f1870adbddc5e8caf9c6381708be82198e9d847db8425b9b"
+    }
+  },
+  "manifest": "99c4b74606e0a18faf9a348fe26f0c4800ce56caa6423e89dec84afaf53d1e61",
+  "roles": {
+    "direct": {
+      "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+      "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "kinds": {
+        "guard": 11,
+        "new": 24
+      },
+      "xml": "4e2a900781f10bd5fec71db8acd06e1d97f0ae520f842102fb5db6f125843e99"
+    },
+    "rebuilt": {
+      "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+      "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "kinds": {
+        "guard": 11,
+        "new": 24
+      },
+      "xml": "ac83d89618473904af98ba49002d06d3e4246d393652307849957506f613aaea"
+    }
+  },
+  "scope": "Opening splits only, no dynamic rights inferred. Original refusal is a guard.",
+  "source": "92c19f6c891c9e942f9d1314a851dcb9a3f0c3f3df1f07b8551971181287216b",
+  "status": "PASS_INSTALLED_SCOPED",
+  "trace": "5c3ea4014b447f4375d0a759cff96957f84014fc28d8428f903c71d2220cd928"
+}

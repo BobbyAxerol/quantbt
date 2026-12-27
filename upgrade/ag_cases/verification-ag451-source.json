@@ -1,0 +1,48 @@
+{
+  "review": {
+    "scope": "source only",
+    "endpoint": "a5dab8d6fe632618f1110904f95e7e499af6f4b08a376e196944105c12d3dd92",
+    "passed": 230,
+    "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+    "junit": "fed7e171cfaa16ceba5f425078430416a2bca6802f258b986a75ddbf4bc45637",
+    "new_test": "94d4ef931df45bae98721e350163d70f7ba07ee82b870f2aa4a137dc845c1de8",
+    "counts": {
+      "test_mac_p07_portfolio_market_authority": 86,
+      "test_portfolio_sparse_daily_exits": 48,
+      "test_portfolio_missing_clock": 72,
+      "test_portfolio_sparse_union": 24
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 10,
+    "removed": [
+      ".maturin/codex-ag451-source/scratch"
+    ],
+    "before": [
+      528269856768,
+      80866172
+    ],
+    "after": [
+      528271462400,
+      80866206
+    ],
+    "free_bytes_delta": 1605632,
+    "free_inodes_delta": 34,
+    "allocated_upper_bound": 1695744,
+    "manifest": "34aa3ed3dadc636506840af13d0306bcd0e9cef70fa8d5e7947c4323692ac74e"
+  },
+  "known_failure_artifact": "e2d27fc",
+  "source_commit": "45d90c596b8e905219dfbf26db9e35a1e779ee2d",
+  "known_failure_reference": "verification-451-455.json",
+  "target_nav": 1000,
+  "expected_days": 5,
+  "turnover": [
+    0,
+    300,
+    100,
+    100,
+    100
+  ],
+  "installed_status": "NOT_RUN_ON_FIXED_CORE"
+}

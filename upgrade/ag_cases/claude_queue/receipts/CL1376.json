@@ -1,0 +1,47 @@
+{
+  "attempt": "CL1376-01",
+  "profile": "Synthetic offline. test_client_reduces_the_other_symbol, test_control_rate_in_time",
+  "receipt": ".maturin/claude-review-01/receipts/CL1376-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4366367f3d4ad007b47663909407c80f84325ad40a9ad8c4d3476188d0ab0c75",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 62,
+  "trace_rows_per_role": 62,
+  "distinct_trace_request_hashes": 62,
+  "test_groups": {
+    "test_client_reduces_the_other_symbol": 6,
+    "test_control_rate_in_time": 2,
+    "test_mid_state": 3,
+    "test_new_rate_while_the_cancel_waits": 8,
+    "test_own_order_is_a_sale": 1,
+    "test_restore": 8,
+    "test_taken_out_too_early": 2,
+    "test_wallet_with_only_a_hold": 32
+  },
+  "trace_kinds": {
+    "hold": 28,
+    "control": 6,
+    "new-rate": 8,
+    "client": 6,
+    "mid": 3,
+    "not-approved": 3,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "28176a9bd7d0dec9e2633dd6d6617b609a7c263b162d4a7d1aa1a76830335c46",
+    "plan_copy.md": "44f6b14289da8dd05bc6a46a0ff9fc1aef32dc5fb67d4eabad7d4ea45c33e8ab",
+    "direct.xml": "6ae3d5f5484f4e4a93b0fc481b5c4ba8f6e2f4914712f5c0b432ed95bb2f1d40",
+    "rebuilt.xml": "df20d4533cf657b5faf56e0b977e2097699651712eb33bb1aec71abbdde5a172",
+    "direct.trace.jsonl": "bb4d83258f032958266a0e8d18fd6ded4fc17b674915f10997043199b8e4eca4",
+    "rebuilt.trace.jsonl": "bb4d83258f032958266a0e8d18fd6ded4fc17b674915f10997043199b8e4eca4",
+    "report.md": "a949c8a865e7fbdd5ecbdc10d93e13e97add300c2fd4b8e94453455214c6f4f3",
+    "cleanup.json": "5001b1a24107b471bd645c924505aa7f4ee6c8a96ca1b04a633db030cfe6bad2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 62,
+  "assignment": "CL1229, ví stale không liên quan. Kiểm ví chỉ giữ reserve đã yêu cầu hủy chưa ACK.",
+  "pass_count_by_junit_per_role": 62,
+  "parent": "F18"
+}

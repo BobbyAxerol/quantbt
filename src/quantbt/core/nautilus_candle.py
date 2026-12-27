@@ -1,5 +1,5 @@
 """Declared candle-vertex quote model for the existing optional engine."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 from .event_chronology_contract import ChronologicalOHLCV1
 
@@ -10,8 +10,12 @@ class NautilusCandleExecutionV1:
     max_vertices: int = 16384
     price_ceiling: float | None = None
     settlement_pulses: int = 8
+    price_grid_policy: str = field(default="strict", kw_only=True)
+
     def __post_init__(self):
         if type(self.chronology) is not ChronologicalOHLCV1:raise TypeError('typed opening clocks/path required')
+        if type(self.price_grid_policy) is not str or self.price_grid_policy not in ("strict", "round_to_tick"):
+            raise ValueError("price_grid_policy must be 'strict' or 'round_to_tick'")
         if self.chronology.fill_capacity is not None:
             raise NotImplementedError('Nautilus vertex profile has full eligible quotes; CandleFillCapacityV1 is not transported')
         if isinstance(self.quote_size,bool) or not math.isfinite(self.quote_size) or self.quote_size<=0.:
@@ -25,7 +29,8 @@ class NautilusCandleExecutionV1:
             raise ValueError('predeclared positive scenario price ceiling required')
     def to_metadata(self):return dict(schema='nautilus-candle-vertices-v1',
         path=self.chronology.path,opening_ns=self.chronology.opening_ns,
-        price_model='four_discrete_vertex_quotes_with_gaps',observed_ticks=False,spread=0.,
+        price_model='four_discrete_vertex_quotes_with_gaps',price_grid_policy=self.price_grid_policy,
+        observed_ticks=False,spread=0.,
         quote_size=self.quote_size,max_vertices=self.max_vertices,settlement_pulses=self.settlement_pulses,
         settlement_model='predeclared_identical_quote_pulses_no_interpolation',
         native_reduce_only_autoresize=False,reduce_authority='actual_shared_owner_inventory_before_submit_and_after_every_fill',
@@ -39,7 +44,8 @@ class NautilusCandleExecutionV1:
         resting_limit_fills='native_maker_limit_price',within_quote_order='native_bid_before_ask_snapshot_price_order',
         protection_reprice='native_cancel_ack_then_replace_loses_priority',
         risk='fully_collateralized_predeclared_price_envelope',price_ceiling=self.price_ceiling,
-        protection='actual_owned_fill_vwap',cancel_authority='actual_native_terminal_ack')
+        protection='actual_owned_fill_vwap',generated_protection_price_model='native_tick_from_actual_owned_vwap',
+        cancel_authority='actual_native_terminal_ack')
 
 def plan_vertex_quotes(data,symbols,profile):
     """Finite immutable feed plan; no optional engine import or account state."""
@@ -60,7 +66,8 @@ def plan_vertex_quotes(data,symbols,profile):
         if int(index.asi8[b])-opening[b]<12*len(symbols)*profile.settlement_pulses:raise ValueError('bar too short for ordered model frontiers')
     for symbol in symbols:
         frame=data[symbol]
-        if not frame.index.equals(index) or not {'open','high','low','close'}.issubset(frame.columns):
+        if (not isinstance(frame.index, pd.DatetimeIndex) or not frame.index.as_unit('ns').equals(index)
+                or not {'open','high','low','close'}.issubset(frame.columns)):
             raise ValueError('exact aligned full OHLCV required for each instrument')
         values=frame[['open','high','low','close']].to_numpy(dtype=float)
         if not np.isfinite(values).all() or np.any(values<=0.):raise ValueError('positive finite candle prices required')

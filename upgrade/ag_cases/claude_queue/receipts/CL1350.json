@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1350-01",
+  "profile": "Synthetic offline. test_both_corrections_before_c, test_second_correction_after_c",
+  "receipt": ".maturin/claude-review-01/receipts/CL1350-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "4f4e3d5d080811219fb12d57bd8329077656c423f337d9e8cd5a88598d1804a0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 7,
+  "trace_rows_per_role": 7,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_both_corrections_before_c": 4,
+    "test_second_correction_after_c": 3
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 3
+  },
+  "sha256": {
+    "test_copy.py": "72e031db322e4e8ba334fd0fed9791ec207b705c79e703aa0ef848f4e6149e1b",
+    "plan_copy.md": "2db1313bf772e5dd40e6885c4e5cf9d1be065b4d1a27efc8b8c2219dd77cff6b",
+    "direct.xml": "a027c71022bd585fc27049c78dde3e0fbd9a1b207bfded0af34f925136845cd5",
+    "rebuilt.xml": "f38ffe2dc0bf6f0fc8f45403dd58472ef4910380ac90ce5510ccc3a57fecc517",
+    "direct.trace.jsonl": "d50632979397f80569ce41b4ae62d3bb670c17c83e626f85a7ce6e969cbd3f04",
+    "rebuilt.trace.jsonl": "d50632979397f80569ce41b4ae62d3bb670c17c83e626f85a7ce6e969cbd3f04",
+    "report.md": "dcd5503a59871a9adcca5d9a3aaec3157ef5e2cf08a47bf1fcb5fe63cf8f5db5",
+    "cleanup.json": "585ba0e2cce2fd158f102776d106d9b7d4c29352ce903a232a96f473ac9ac9f9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 7,
+  "assignment": "Khả dụng tiền của ba lệnh nối tiếp. Kiểm A và C hai khoản hoàn khác dấu do correction chen giữa.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F10"
+}

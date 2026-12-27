@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1331-02",
+  "profile": "Synthetic offline. test_one_free_lot_for_two_rounded_wishes, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1331-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bd1fefd5fd63e006246a01dfdb546a8c5b7d4a063b9655345bdeb8dc702f9f96",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_one_free_lot_for_two_rounded_wishes": 12,
+    "test_restore_after_every_callback": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "0dcb1746430b3a69354807c57735dc31e6f4ae9617d50e8139de825f6701d809",
+    "plan_copy.md": "30c1c207f9b86a5f3492717c5430462ba2b673d0532d227296c1e16b0caa209e",
+    "direct.xml": "a82c28ad92ac208850f11a50c596771964b19e020bc53cc95bdcf7599fedbfe3",
+    "rebuilt.xml": "528f73d0b0adbd7f06b81cf7ed464fae6fc9710f5511bde4e05cda347759bb99",
+    "direct.trace.jsonl": "243e1490035126f3a3f6c2563bb3640f57c9844bb7ec10d2eed3787c72b610b4",
+    "rebuilt.trace.jsonl": "243e1490035126f3a3f6c2563bb3640f57c9844bb7ec10d2eed3787c72b610b4",
+    "report.md": "29d792379a53187111c71374bf1999d46a478cc5a79ee3cb343a29038e127fb5",
+    "cleanup.json": "68a15198e01115d77129f8b73e57bd6424074efc2b2c577b075564b2420b3958"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Resource trước và sau bù trừ. Kiểm hai transfer cạnh tranh cùng một count còn lại sau rounding.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}

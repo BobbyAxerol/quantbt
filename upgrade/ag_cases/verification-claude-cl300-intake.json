@@ -1,0 +1,816 @@
+{
+  "scope": "CL220–299. Sealed attempts per installed role. Evidence review only. No general economic or venue certification.",
+  "artifacts": ".maturin/codex-cl300-intake",
+  "rollups": {
+    "FINAL_CL220_CL259_VI.md": "17d557957f12ea5d7ea91c905cefd632c0524df0cd0ebbfeef651b9946824eed",
+    "FINAL_CL260_CL299_VI.md": "9824fe83857522ead1754681d8e30f400a6f9bc9b05bcf67c888fe8c7abe535d"
+  },
+  "corrections": "21cdebb229b7b830e93e5a06d9d58417f486e76c4e7f845a17029b277d512674",
+  "intake": {
+    "CL220-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 82
+      },
+      "manifest": "311d11a1b7a511e5971bc679fc144ea79bcfd2adb36f6e93b768537005cca5d2"
+    },
+    "CL221-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 67
+      },
+      "manifest": "0b4eec5884511632cf7846f2acb85bc1d3090ba87de6dd526e6c859fd5359aa0"
+    },
+    "CL222-02": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 14
+      },
+      "manifest": "0e33df97f8cd5b887df76852b1605ac95b41da0fc64344479fa5d360967f4e2c"
+    },
+    "CL223-02": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 40
+      },
+      "manifest": "89ea7ef9db7dacece585d90da82b33d77963c92df051fa779dee97884b96499a"
+    },
+    "CL224-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 56
+      },
+      "manifest": "547ac50a86fd7c04bb0222fc880a4f7ccdedf3e465239398042a5bea9551dcda"
+    },
+    "CL225-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "b40bba16c4584421a5ae360c2d21048697013c7f9afc119104eb7081fbc57d09"
+    },
+    "CL226-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 44
+      },
+      "manifest": "3fc73db43434238d433a78f394a0a580ed4f2a058866019d0e68a8150ee874cc"
+    },
+    "CL227-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 80
+      },
+      "manifest": "c81b2413bbd0f3617a5796e02fd8b7bf9d3474f174aada084df832bcb14e2e10"
+    },
+    "CL228-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 79
+      },
+      "manifest": "e9b72adb3eae2505b86b59ed50609547ac1460dab9a70c43fa4aa2749d64fc02"
+    },
+    "CL229-05": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "e2ac5ec34ce6416c5b8e7ee18ab9aec699f0e396a84f79f13b37251b81ad5334"
+    },
+    "CL230-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "855c6d95aec86b4770ab7b44fc7b2cd64fab42ea91b9c0a13d86b96de3034981"
+    },
+    "CL231-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 88
+      },
+      "manifest": "12a5e0327f3063e7392c43dbc8085ab247af88b672af0b998282c962e1a3c23d"
+    },
+    "CL232-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 88
+      },
+      "manifest": "9a76bff1e71efe7288ffda864639a7d958879e4babbaa3f331fff2b3bb796d00"
+    },
+    "CL233-05": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "42215bd9b2d9f79806ad5f372fadd447960f95d1f071748ec80edb638343959d"
+    },
+    "CL234-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 68
+      },
+      "manifest": "9af4bb0e00b8bd1d9711449510caa595e4c90719c94eb89a344b3718e5027f9d"
+    },
+    "CL235-06": {
+      "status": "READY",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "5bd84969676a29c5fa9c886bee426a9cabe73b8adba3ce348474148480970210"
+    },
+    "CL236-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "3acc556ead39314e4353d6ccf57212667686b5a8640bfdc793cc864b33ca5d5b"
+    },
+    "CL237-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 92
+      },
+      "manifest": "4181a000c57a59a23f22b57bd743318f33f608349cdda1de0968871956e216c6"
+    },
+    "CL238-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 56
+      },
+      "manifest": "b8adbecdf184e41b7ad46fec4be5dd8ed84e7d907dc8d0bbba0d69f88f035c3e"
+    },
+    "CL239-05": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 26
+      },
+      "manifest": "8a3a4fa6319ee6757b5c850a7029f40d2e7301e56418c858fdd7f3d5ab07dc09"
+    },
+    "CL240-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 96
+      },
+      "manifest": "d60decfd18b06c932742b0d0633a118514e09cbeb4e7388a94ea10a5e7434053"
+    },
+    "CL241-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 81
+      },
+      "manifest": "f73d0f9434bb0196a828ab01cfc0bc3e6f263e7ec7729f786d8b280cad5f3833"
+    },
+    "CL242-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 81
+      },
+      "manifest": "9821b53599bdfc01274f56ee91d14560df521bacfb8e2a0d1e359ca28f92e5dd"
+    },
+    "CL243-07": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "3a4ec3f97dd269e2c04f5f76ce0bf1fc2f54b8fba4a6cb85aa18d0da28a9971f"
+    },
+    "CL244-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "eb4812cf50479cebeb9b93c9769bc76969c13e1c43816161bc199563644c5093"
+    },
+    "CL245-05": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 56
+      },
+      "manifest": "4eaae1c02f41177899312e867634d0b6e77dda6a13f41762bd1a338a058d3dbe"
+    },
+    "CL246-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 62
+      },
+      "manifest": "cfb7113780c7e420f10e0204279389d89cf48eab2d5e83522ddb956e8dabc964"
+    },
+    "CL247-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "e3320b69701bcb9f9463b20980965619913dfd4d25320127bec1ce98872cab26"
+    },
+    "CL248-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 48
+      },
+      "manifest": "4b436e0d84bd3598043d2c47a758272e1857c562a991e870569ee0aaebdd46e1"
+    },
+    "CL249-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 64
+      },
+      "manifest": "207eba8348749df4c14dd25953087f5e5babf388e71d94c09c2c401eee401419"
+    },
+    "CL250-05": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 64
+      },
+      "manifest": "2916d2abebad268120c41b9501a306be48a5c0be8abd73c8ff0c11984fe59c58"
+    },
+    "CL251-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "4109aaa51d80119e7507043a496f811d60e4b77c852ff277ed2788d9b318d821"
+    },
+    "CL252-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "cc2d461ceaf0b9344244dc6fc376094af5e2000c8fb7e5fa182ac7121bb32ffe"
+    },
+    "CL253-03": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 46
+      },
+      "manifest": "852d51bdfea55dd6dfd89ba70da7a36cc212ff0252ddd683cb77e1192e4ef76f"
+    },
+    "CL254-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 70
+      },
+      "manifest": "6dc0a16e44dea6ded6ab04f5d2385426778be018869fcce6c28d2b748b5d2553"
+    },
+    "CL255-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 42
+      },
+      "manifest": "da07dc42b3ab21ff43fc21e0f0905bedb3846020920fe61cf999107705d0bc2a"
+    },
+    "CL256-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 40
+      },
+      "manifest": "7b5d5db5ecf357b90aa272a8f385ec4d045aa5c262d98b931c4248c54999d936"
+    },
+    "CL257-08": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "b0b5cbc29ab8673b50edcdc312f15c6e4696355b4bb4cb677d7de494e6dfc15f"
+    },
+    "CL258-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "4c1662977216102ad1082212f85759c1983839fa9e71fb6a6112f68aac64b4c6"
+    },
+    "CL259-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 100
+      },
+      "manifest": "14d4e6d0b5117e392a8234feafa22e9aa4ca006179e4f96c9aeeeb87e9583e0c"
+    },
+    "CL260-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 48
+      },
+      "manifest": "040941c41bc4c474dc5e737caae9823e8ffedded6d165d2533eece174f35b663"
+    },
+    "CL261-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 56
+      },
+      "manifest": "00269cd2ef544f9a9372d0813e2c7fa4b294f5a196a457e831502932493b369e"
+    },
+    "CL262-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 44
+      },
+      "manifest": "8b30b31abb88b11e048dd7c15487796e370fac427b4e11ee82ab04361f11e15c"
+    },
+    "CL263-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 26
+      },
+      "manifest": "a39047f513bc668c5c045499a9418d46492a3fca18315413c75d1417d666fd4c"
+    },
+    "CL264-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 48
+      },
+      "manifest": "2cea245400918080ac7acbf80b1d7faed66866ab0c550da7cec30222e690bf1c"
+    },
+    "CL265-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "c876be427e2ee6438bc98c19801e0cac9b3c2512fab1f64dbd6cdb10750abf63"
+    },
+    "CL266-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 24
+      },
+      "manifest": "922581838311b84b1abfd2a83669b94b489743c030a5199e5a5b552aa352e612"
+    },
+    "CL267-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 68
+      },
+      "manifest": "bb7c1b44a76c7458cc8f88f56e29057f6eeaed462617d3185838adc9425ca316"
+    },
+    "CL268-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "2bd91010d4feed6952af73a6132c393f4425274e35b23564176190482575cf04"
+    },
+    "CL269-06": {
+      "status": "READY",
+      "counts": {
+        "passed": 48
+      },
+      "manifest": "206e5f085eee8cd7a9c8a6a3162eb83dad1e944599f7f11f46be065ce3434c0c"
+    },
+    "CL270-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 86
+      },
+      "manifest": "a580a5a7271cdd380f551f5f7dbbf15f41d7c4f6165ea88a67869d397eff0d07"
+    },
+    "CL271-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 66
+      },
+      "manifest": "da9670d3427160b283ad7067009379468699d44655d1c1a9c0ab3f3eeb026932"
+    },
+    "CL272-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 64
+      },
+      "manifest": "8f12d56199f65a691b980194adc1c10c9d1e39f9617ef232bb63d0e7ad0ced4c"
+    },
+    "CL273-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 42
+      },
+      "manifest": "c83ce8a21c101fd4cdfbcca84ecf17a8769802c80a0a48d72baef3d93e1dbc13"
+    },
+    "CL274-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 94
+      },
+      "manifest": "40b76d2525a08f62f9def51a1669799ec568a0899a202a31c8e0d56788c973ac"
+    },
+    "CL275-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 68
+      },
+      "manifest": "25ec116df71032da16c58f466c13642b03bdb533be1fa7fac26b32ee2a012819"
+    },
+    "CL276-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 44
+      },
+      "manifest": "ceecf0614ae3f0019badfd38c9514449c3351191dc0256ec28e32bbd0318e11d"
+    },
+    "CL277-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 76
+      },
+      "manifest": "dff01edf6ca95f4a081dc9e26ae37d011cc821c19022d2613b095be00649d7b7"
+    },
+    "CL278-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 100
+      },
+      "manifest": "6eb4a0b2ddf260a56a73b6b73bf048cd7085cab5a33251dc8978d0d73c9fbdea"
+    },
+    "CL279-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 80
+      },
+      "manifest": "e699fe3919c1f1abe40109417d945c721c22ef121bb6fac8d3a81eab2563d319"
+    },
+    "CL280-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "620bdd4ae23e8617b6b39c5ed5c60bfff04b9db0cc6314c8fcb30568cd1f4116"
+    },
+    "CL281-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 90
+      },
+      "manifest": "cdb36a275eef045b5aac5f04c7f95bed88d26739fcfd92f55439836fd83b6047"
+    },
+    "CL282-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 54
+      },
+      "manifest": "1a24578762950bb1e128f9fb2329f8aac20bbc92ca02046e376cfe036e1f9052"
+    },
+    "CL283-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 84
+      },
+      "manifest": "c1636e4fe591ee8384132dc36bf57894d38fccb7a1dbf16f003eb75ac283eaf5"
+    },
+    "CL284-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 54
+      },
+      "manifest": "144618e12149decdb71148b37b2d3c5a994626d2b432b2f87fd45ffe0485d87a"
+    },
+    "CL285-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 30
+      },
+      "manifest": "51fe5ff2d54de5523f8975651ec632eb2b9c32447c318e136df4cc9a8784ed3e"
+    },
+    "CL286-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "3eff58b239ac89baf987aceeaee74c89a559a92f999d5e8bba44a5a3180e44c2"
+    },
+    "CL287-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 84
+      },
+      "manifest": "be4925a8e7eef21f1b237f9de30efff7136e59804ad478dc4ae51565e4c6cb74"
+    },
+    "CL288-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "7ac35405956702a8b72356f8e0d23ee5ea6a5c53b63b183aee3dbf745f39c790"
+    },
+    "CL289-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 90
+      },
+      "manifest": "a01aa16b523f9e61d3db1a3642d0ae8269544f101c7c54827c73927d1aa11aeb"
+    },
+    "CL290-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 30
+      },
+      "manifest": "1369f1e1ac092c6b764f472e40fc48b7261c958ba767606b7745a1e56353415d"
+    },
+    "CL291-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "2f93ffa450225978478aca565f04410c0ef1c704f5e0c66861baa66424f4e6b5"
+    },
+    "CL292-03": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 85
+      },
+      "manifest": "eeb837a785ecee71864fc96432833a1c23b35d05470d1d43f662eb6cd662a206"
+    },
+    "CL293-05": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 84
+      },
+      "manifest": "b224772f721081e139d884e8853f517c957bbd748da549f63353f348fd8438fe"
+    },
+    "CL294-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 98
+      },
+      "manifest": "5798b331342d8c6f6ddf4b24f61406de82a0e3d65251dda37184dc9d4a7cd5a4"
+    },
+    "CL295-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 56
+      },
+      "manifest": "62d330e1aa8effa9c3c24a69a71c11f9477c60f6c25b7ce184ff68560f2a8f2a"
+    },
+    "CL296-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 46
+      },
+      "manifest": "99d7575af8372826d8a9cfa86ffd665cd2638de774400b0688316f7703f57c73"
+    },
+    "CL297-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 34
+      },
+      "manifest": "c7bf5011b392f34f264696ad97e50e554a58efec65b2fdd17b33da44947569ea"
+    },
+    "CL298-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 40
+      },
+      "manifest": "f79688ea91590810617ee0acb41b9ccab1695dbbed13af8895e19a4d89910941"
+    },
+    "CL299-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 86
+      },
+      "manifest": "b0f46c26aac1c2929925a9b0e94d1e2ccc57272b3959edc987b53c95bca6ff19"
+    }
+  },
+  "replayed": {
+    "CL268-02": {
+      "cases": 36,
+      "trace": "4a5174d3554b26686e46367315dfc1c93a60c7e1816b5aafc86815f2351cb886"
+    },
+    "CL278-01": {
+      "cases": 100,
+      "trace": "79c593efb523324b5b1073436e3794787df671f11519202bd894a9134734e05e"
+    },
+    "CL289-01": {
+      "cases": 90,
+      "trace": "4566129a63448427b3003dca6808f6f8f61dd4dc5c118ac900cbb96d5a568ebc"
+    },
+    "CL293-05": {
+      "cases": 84,
+      "trace": "9da7ac6b89c16d32f7a0a5ba58bb68c85caf20059f4b01bf87d48abfa624b930"
+    },
+    "CL341-01": {
+      "cases": 80,
+      "trace": "53dc9882320f0db890b8fa1fe47eba978614eb56f7a79be71f16eef94720e177"
+    }
+  },
+  "supplement_not_counted": {
+    "CL224-05": {
+      "status": "READY",
+      "counts": {
+        "passed": 24
+      },
+      "manifest": "35ff268fcb33878ba9bdf5478b03c99cf10ecf1063eb48ee90fd43433cb3a751"
+    }
+  },
+  "counts": {
+    "READY": 70,
+    "PARTIAL": 7,
+    "FINDING": 3
+  },
+  "tests_per_role": 5117,
+  "rolling_cut_utc": "2026-12-22T18:42:35Z",
+  "rolling": {
+    "CL340-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "b1b7ede15743cf73775cde384b999f90810835911555afc7ec9aeca21ec4f47d"
+    },
+    "CL300-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 90
+      },
+      "manifest": "60420d7eee48cad2b24f858cfbb9e0add73dc0c9c03bd5c9085c09474269f478"
+    },
+    "CL360-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 28
+      },
+      "manifest": "c0c7d93e3297ede9c31b364e9a6ad73159d24714ef1dd5bcce3df53850d2fc1c"
+    },
+    "CL361-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 28
+      },
+      "manifest": "1598a62a110006699618694c1bb6edf5050c72dceaff61485fec7f37ce4d48f0"
+    },
+    "CL341-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 80
+      },
+      "manifest": "b3d29e2d61141acddd91b6ceed294796797894ffc94b33ec6cd4222266af3758"
+    },
+    "CL342-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 84
+      },
+      "manifest": "143846654ecc8e7b0aa2fcbe1b830b212421bbb0c8316b22293e8c098b242ab5"
+    },
+    "CL320-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "2bda44c1b19354b853851ef1776b4b2fafa6e6f36f4ceeedf18fd5b538839c38"
+    },
+    "CL362-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 46
+      },
+      "manifest": "ce80ed5ab85a4ad9e6c3b2b6424ac6b5fc3e421ac507782637744ce012357903"
+    },
+    "CL321-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 36
+      },
+      "manifest": "8fa5e4c67d3123b41b055356267570ee6f84c69e8226de8a85d922c992e196c6"
+    },
+    "CL363-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 32
+      },
+      "manifest": "836a9d2c2faf48678fb774ad249c98936d3e673e9007b288036d8f80d9b98362"
+    },
+    "CL322-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "c9f00b069464ae02fcc0511461242812f86736d5b9a02e0517acb6350f258381"
+    },
+    "CL301-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 68
+      },
+      "manifest": "99f75c7cf9e96e86f3f4c26cb2188cf7891954a0d139c1efefa53b47ccb57744"
+    },
+    "CL344-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 64
+      },
+      "manifest": "56332d9b2be55fb12a7ef98b6a7bf38ba50b678dcbca47ca9fa8f62462095364"
+    },
+    "CL323-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 72
+      },
+      "manifest": "8c267500eade28c3842144c26115219bbf38fb8c09494e870e49f2eb426d49ae"
+    },
+    "CL343-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 64
+      },
+      "manifest": "2dd44392f3e37f1afb7ea92cce2a26703d37cba2aea2c7f69dcebae1a819eb37"
+    },
+    "CL364-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 55
+      },
+      "manifest": "b851a9e8bb62fec25964061d2bef1ff013417ee9401721a0537ab4b34caad987"
+    }
+  },
+  "rolling_tests_per_role": 951,
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 194,
+    "removed": [
+      ".maturin/codex-cl300-intake/receipts/CL293-05/scratch",
+      ".maturin/codex-cl300-intake/receipts/CL268-02/scratch",
+      ".maturin/codex-cl300-intake/receipts/CL278-01/scratch",
+      ".maturin/codex-cl300-intake/receipts/CL289-01/scratch",
+      ".maturin/codex-cl300-intake/receipts/CL341-01/scratch"
+    ],
+    "before": [
+      520705228800,
+      80775419
+    ],
+    "after": [
+      520705392640,
+      80775459
+    ],
+    "free_bytes_delta": 163840,
+    "free_inodes_delta": 40,
+    "allocated_upper_bound": 2822144,
+    "manifest": "0b8b2a15c375ef7d1e2c15a2295adec7cb07bc70e5951ae4a13c6bceb4c7f9f1"
+  },
+  "additional_verification": {
+    "retained": ".maturin/codex-cl300-addendum",
+    "sha256": "1333cff188d6e55ab44f291382bb74bcf26bcfa14f069b1ecf8768fe0db4b322",
+    "scratch_created": false
+  },
+  "note": "Main CL224-03 replaces supplemental CL224-05 for the rollup only. CL233-05 is the main attempt. Replays and supplements excluded from totals.",
+  "evidence_commits": {
+    "CL224-03": "afd88f6cb8dcc83e1ac531e50503cc66992db04b",
+    "CL229-05": "61251ed5934ed9d584337568758874cd7038a541",
+    "CL239-05": "0c8e59be3c739f2cf626dcad6f5a4a0d46cb34f1",
+    "CL258-04": "46c54b49ac48d6082d75bbf8cb874e7e5aec5c5a",
+    "CL259-02": "c7a3dbebe067c70ee32db240ef7d7963191e893f",
+    "CL260-03": "9b9968afcf73a604a082edbf89ffc8b48587cbc1",
+    "CL261-01": "28d27e826c812c31af1efe9b241da02041f34678",
+    "CL262-04": "29a50eef586bb6fda030ae064c7fc2b53fda2ac5",
+    "CL263-03": "b14ca7ac522e5e445ad3e89f67ed4343fe265d10",
+    "CL264-04": "d98b4f25763a2f99dd455b10a43fb75dc06f5cbe",
+    "CL265-01": "f8c8d00702e2086d4afe1f114c31f6e5f39f36ac",
+    "CL266-03": "8d7f784d87755f00c179d5e1561ee08b153a5fc8",
+    "CL267-02": "086b6ea65b141c0fe872fc4425a521d927e493b9",
+    "CL268-02": "2b75c5c71133ca30c438390e68fd8c2855618b6c",
+    "CL269-06": "3453649d1018818a89be18df9a219af543273eaa",
+    "CL270-03": "b51f70edf67ad56e365be23a66362066d17fc9f9",
+    "CL271-02": "c128144711f96001ddbb7b5d7fafd3bfc2e692da",
+    "CL272-01": "15a404c6eebf9ce15960c6348765ad63423db787",
+    "CL273-02": "193229f626c2aa4c8848c2422e32d54b7b28b9f8",
+    "CL274-01": "dd897a342d3f52232217f355c6a37a1d10a761d9",
+    "CL275-02": "fc8350a574bd45651870dc0ffa3e9db0e0e81ac5",
+    "CL276-01": "5cf1c9e7c38985a9d4b75f3a96298f9829819824",
+    "CL277-02": "f81f2783c9b04577ba0d08603ad3f17251926860",
+    "CL278-01": "16e3d6e7fb3acac6deb02794397cec012589f9dd",
+    "CL279-02": "567429bb20b8058a5f6317b999995656ff99b6e7",
+    "CL280-01": "ed2a5ca8051737378a57939b994e14656123ff6b",
+    "CL281-03": "7a768d010ad5edee1fe708f4567795b28ffc1aab",
+    "CL282-03": "713f417930d85b8159028887a9ef8eb0f1a5368c",
+    "CL283-01": "60b0b99acabfa4ff975122d67affe3d301a7ce1b",
+    "CL284-02": "7f3a0d66ba3d2ce4593422a161d4d4734b883827",
+    "CL285-01": "bf6635050a1b164ece93f9e5ae2db81d2d5e3cda",
+    "CL286-01": "7e7d518c80b6502a241880d6a612e0259a9fcef0",
+    "CL287-02": "54fe665b619ecd1cd941da8b7c3e3ef25df8d567",
+    "CL288-03": "e1c995e25dd8a8f7fe7961358a8ccd46bac589d4",
+    "CL289-01": "b07b580acd164532a10071a8426446a54b30f6a7",
+    "CL290-02": "d92fe2e8827218ceaaae6f13aadcd12363bb45a0",
+    "CL291-01": "14d9cb4d7ab047d05ce2e4ffa90c530fd935de0e",
+    "CL292-03": "fb43945dee6cc914cbcd912b8899932db3537b68",
+    "CL293-05": "fcc5a74bd1fb5aeb2c4e25c279b02d7c979a14c3",
+    "CL294-02": "6d4488caa0d5ee17464728c089f7c0c585e8462d",
+    "CL295-02": "ca82d78dce610ee10f338150297e79b23c0a631f",
+    "CL296-03": "350c2a0de9e81dc6cfc8dc5b9caf9adf7b5c7aaa",
+    "CL297-01": "c86fa21e66600c62444bf0172d5d25fcb7203102",
+    "CL298-01": "6ae07acc9ea5ccc62aa96205d1eca4f5e60588cf",
+    "CL299-02": "68534448fcd86ad85cee460c79be2a66609c4090",
+    "CL300-01": "3b0cd1195b879fa09ad4d7bec0b50185bf9ae1fc",
+    "CL301-03": "a9d038dd421e2a2af056126219723783e84a8397",
+    "CL320-04": "45b6e1d42df4300fde35635ad62ff00d776930ff",
+    "CL321-01": "c145266d9c799b6abd828c7059d3cc3ee8705688",
+    "CL322-02": "7e3f89362dc8f1e1164e251f710e57d2dbc9c2f3",
+    "CL323-03": "9028d0c1a062d6500ac480183622230d80f8aa75",
+    "CL340-01": "9413156335db8a5f61826550eb1040d9f92b4c9a",
+    "CL341-01": "808dc5473581e1e4e49610b5b615bc2f4fd8dbd1",
+    "CL342-01": "880ab47bc48c41654c02d886ca99c4bcd2688072",
+    "CL343-01": "89d7925ed00d345f1307ea95f84e04eaafdb04ca",
+    "CL344-01": "57949dc654ad8c959e3a49fea2cf4efc63450998",
+    "CL360-03": "3ce22c4e568251033ceec9418b133a8c174d48dc",
+    "CL361-01": "3f584551713b0e4b9b196e64dc8f190c930d884f",
+    "CL362-01": "2c033a7929ef7430985098043ee6575074936683",
+    "CL363-01": "c2d9c8a1cbffa9f6cd0b7cf7a7ee34fdaf1c418d",
+    "CL364-04": "c9d96885a0ffc5b4c9a178e24a2ca17e323488c0"
+  }
+}

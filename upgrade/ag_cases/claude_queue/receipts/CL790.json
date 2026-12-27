@@ -1,0 +1,39 @@
+{
+  "attempt": "CL790-02",
+  "profile": "Synthetic offline. test_exit_between_two_checks, test_restore_after_the_exit",
+  "receipt": ".maturin/claude-review-01/receipts/CL790-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7c98b28294e658b284c481e42e3466f9406bd16bea18717818a42c0b2b510d75",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_exit_between_two_checks": 10,
+    "test_restore_after_the_exit": 2,
+    "test_state_after_the_exit": 2
+  },
+  "trace_kinds": {
+    "control": 2,
+    "end": 8,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "963adef6e9f69b4923e8aae9498ecff642993adc8ddd9158ebdc0b07f74f3d83",
+    "plan_copy.md": "c1ce3074b9294c9001f8e1256cdd29450e1d3adb8a5e04c7748a2c38ad49b975",
+    "direct.xml": "2e8080e7c3e97328937e81b4f4d45dad77e5a60b78c5b18e8bd1cec53b75b246",
+    "rebuilt.xml": "a36b76a63104ddbc26e0dc83ff446ff4e2c6b393251cefd0f4d18e75b30db739",
+    "direct.trace.jsonl": "b02eedbda9e7150d0ac5eab4b7ff4db858c8b5e9de656d4ef34a415cab63cc3a",
+    "rebuilt.trace.jsonl": "b02eedbda9e7150d0ac5eab4b7ff4db858c8b5e9de656d4ef34a415cab63cc3a",
+    "report.md": "fd703735b1a9a07ed83dd2a4ad02fc9a454f45b9bbd5ec9c23cad6ac8374d075",
+    "cleanup.json": "8ff425b646e5d3fc653ffc43feb7c581bcd74b33eaa32aa38a6246d51f383625"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Không có depth ở lần cưỡng bức đầu, lệnh thoát tự nguyện khớp trước lần kế. Tránh đóng dư rồi đảo chiều.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F18"
+}

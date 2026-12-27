@@ -1,0 +1,42 @@
+{
+  "attempt": "CL721-02",
+  "profile": "Synthetic offline. test_allocation_of_one_aggregated_exit, test_closed_trade_of_one_book",
+  "receipt": ".maturin/claude-review-01/receipts/CL721-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "227cbb74687357fa5032cb7b8ba4ec0eb431912d68224adda54f4649c770a636",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 43,
+  "trace_rows_per_role": 43,
+  "distinct_trace_request_hashes": 39,
+  "test_groups": {
+    "test_allocation_of_one_aggregated_exit": 4,
+    "test_closed_trade_of_one_book": 16,
+    "test_closed_trade_of_two_instruments": 8,
+    "test_one_action_per_alpha_account": 8,
+    "test_pinned_today_not_approved_trade_report_over_two_accounts": 2,
+    "test_two_alphas_cannot_claim_one_physical_account": 1,
+    "test_whole_request_action": 4
+  },
+  "trace_kinds": {
+    "new": 40,
+    "not-approved": 2,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "96dd4f095c271eecce9ad0ecccb4f4ba2b8a74df612115469859daf96a092712",
+    "plan_copy.md": "bc8896bb39a76f111ac722c3d720aaa7aff20ded92a245c62d187fbbbedeb79e",
+    "direct.xml": "a1015519ca9185acf01fc2cbf23bb4907cbc37151b1b35f1e3bb8f810cb92523",
+    "rebuilt.xml": "5156c5c6a2b19d2176c4693b94bcd89438a2c5667d236d34d23ff6eb0398ebba",
+    "direct.trace.jsonl": "73efa9b2ea6e5a8536ceff03e7e0a144b6fbc6180bf584f3e97e30f6d3235b52",
+    "rebuilt.trace.jsonl": "73efa9b2ea6e5a8536ceff03e7e0a144b6fbc6180bf584f3e97e30f6d3235b52",
+    "report.md": "182d29692c1a70eb759a0bbc2917aa7ecbc67b0b24ffff637227461780ef80c7",
+    "cleanup.json": "5e98c237eacb0bcd9969d23f5d09fde721424bc967d29742fa7ca313817b1ee3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 39,
+  "assignment": "Hai alpha cùng lệnh tổng, một alpha hòa, một alpha thắng. Kiểm denominator theo closed trade, fill và allocation trong mỗi báo cáo có hỗ trợ.",
+  "pass_count_by_junit_per_role": 43,
+  "parent": "F13"
+}

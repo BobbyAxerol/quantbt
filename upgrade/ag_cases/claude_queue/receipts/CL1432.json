@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1432-01",
+  "profile": "Synthetic offline. test_one_action_per_account_not_per_round",
+  "receipt": ".maturin/claude-review-01/receipts/CL1432-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "46fca724f7861a33600db0892e99d9e0e1e007662dcc4718faf383fb2e7c2783",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_one_action_per_account_not_per_round": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "64f8d84b55f948717ef2689845ec9d3052ca72e75f269d4d6ce9bb95f4157bac",
+    "plan_copy.md": "13be98012036d6e8e39113f107b4060bce9a826c5545fd5516eca906308436eb",
+    "direct.xml": "3c011976301ec2bd8a5a4c9539a6901e1a049874bd44905beddc236a2d86e2bc",
+    "rebuilt.xml": "1302f4b952061aa82dbd4766ec226ce1c7b64bad8cd84e8aadca2b6ad25268b0",
+    "direct.trace.jsonl": "48cb554c2b65104aa9545de4477624eca7d65d7eacc2a14f910f866b566139a4",
+    "rebuilt.trace.jsonl": "48cb554c2b65104aa9545de4477624eca7d65d7eacc2a14f910f866b566139a4",
+    "report.md": "7b5e21e799e769017277f20c495020e7525b734d8c6b7aa00865824f5904ef01",
+    "cleanup.json": "439fc56efe34ef94a01b4bae2ec3efccc552f7bb8f4f81824bdc875e3a33dda3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "Phân loại thắng giữa hai account. Kiểm gộp lãi một count và lỗ một count khác số round trip.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13"
+}

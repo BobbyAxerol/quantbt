@@ -368,8 +368,8 @@ def test_u07_successor_second_actual_fill_uses_only_available_fee_and_risk(name,
     reservation(native, [])
     assert output.command_count == 3 and output.order_count == 2
     reports(output, U07_PREFIX + [U07_REJECT_AMEND,
-        (10000, 10001, 1, 3, (5, 5, 5), (2, 1, 1, 0, 1), None),
-        (10000, 10001, 1, 3, (7, 7, 7), (2, 2, 0, 0, 2), None)], [100, second_fee])
+        (10000, 10000, 1, 3, (5, 5, 5), (2, 1, 1, 0, 1), None),
+        (10000, 10000, 1, 3, (7, 7, 7), (2, 2, 0, 0, 2), None)], [100, second_fee])
     order(output, 10000, revision=1, total=2, quantities=(2, 2, 2, 0, 0, 0, 0, 2), lifecycle=4, terminal=0)
     order(output, 200000, revision=1, total=1, quantities=(1, 0, 0, 0, 0, 0, 1, 0), lifecycle=4, terminal=1)
     journal(native, U07_OPEN, wallet, fills=((5, 0, 1, 100, 100), (7, 1, 2, second_fee, 100)))

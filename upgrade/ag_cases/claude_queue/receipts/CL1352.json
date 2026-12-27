@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1352-01",
+  "profile": "Synthetic offline. test_restore_after_the_first_fill, test_tier_after_one_tick",
+  "receipt": ".maturin/claude-review-01/receipts/CL1352-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "22487ae081a1bda10794f0afc29d88700d0a903a864e44ef2fc91f49bca2c300",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 7,
+  "trace_rows_per_role": 7,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_restore_after_the_first_fill": 2,
+    "test_tier_after_one_tick": 5
+  },
+  "trace_kinds": {
+    "new": 5,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "a725424767db56fe4ac825a0b3e7063a6448a698b2387ee4ec9718204ce28298",
+    "plan_copy.md": "6ddb30bbaa84abeb0f66697721d04e9df76994c460ea653ff2aa92b00eb1b71d",
+    "direct.xml": "ffb018945f3c7cb96a812c4b7fc5d18388a7a227a12f65cec0345ed0d442cc0e",
+    "rebuilt.xml": "8e4bb18be952945576238cb80c9d2cfcc0d780135fbcf68da6aad780e4d382a0",
+    "direct.trace.jsonl": "15a47f02daa2e21030777f739117e92844ed975e4ca1e83634f0d7abbd7387f8",
+    "rebuilt.trace.jsonl": "15a47f02daa2e21030777f739117e92844ed975e4ca1e83634f0d7abbd7387f8",
+    "report.md": "d8576887fa72a44fd4737109d69c974382e5ae0c7b28eec8d8fbb72bd296aee1",
+    "cleanup.json": "fad7bea8dfb2dcd56222ddd130000c23f85803a11685ea8c66028f332fb04224"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 7,
+  "assignment": "Phí trong margin theo giá biên. Kiểm giá dự toán và giá thực lệch một tick quanh bậc phí.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F10"
+}

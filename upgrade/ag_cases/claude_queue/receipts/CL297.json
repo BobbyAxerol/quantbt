@@ -1,0 +1,37 @@
+{
+  "attempt": "CL297-01",
+  "profile": "Offline synthetic. STP group changes under competing depth",
+  "receipt": ".maturin/claude-review-01/receipts/CL297-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c7bf5011b392f34f264696ad97e50e554a58efec65b2fdd17b33da44947569ea",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_control_without_the_maker": 6,
+    "test_only_the_group_changes": 24,
+    "test_restore_before_the_stop": 4
+  },
+  "trace_kinds": {
+    "main": 24,
+    "control": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "32fdaadd6f89f56d3abb07f93d8ab1c8c5a5ef913afc053cd8044d0d82f545a9",
+    "plan_copy.md": "eccd7196bf3a6f8b654066dc70323b55139bf447abc27346a9aeaebc780c06bb",
+    "direct.xml": "110f62e60690ee244fd711b881dfe556a359eed1c8037c42ec2e5291e879639c",
+    "rebuilt.xml": "a86d36b6284b9bfeb02bf619ad2ac843dc3e2afbe242c5133ecfec3c1cd1ee2a",
+    "direct.trace.jsonl": "d3a8c9fed00e8644fccdcab300b65575286501ae564c6b898a4960b074f86b91",
+    "rebuilt.trace.jsonl": "d3a8c9fed00e8644fccdcab300b65575286501ae564c6b898a4960b074f86b91",
+    "report.md": "b5d1aaaf516b8c1c07b75e2f5b3406f7f5f734320293a7eed4ddaf2c8cf1d2a4",
+    "cleanup.json": "ec510dda2f31042be937e7438157b51e9f63da83f9be7b64f5e80263aff01d90"
+  },
+  "reviewer_reported": {
+    "requests": "30",
+    "comparisons": "24"
+  }
+}

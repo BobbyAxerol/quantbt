@@ -521,6 +521,8 @@ pub struct RiskUnitReportV1 {
     pub initial_shortfall: Option<f64>,
     pub maintenance_shortfall: Option<f64>,
     pub currency_shortfall_risk_value: Option<f64>,
+    /// Present when the account is too large for one double to show a unit.
+    pub(crate) exact_margin: Option<super::RiskExactMarginV1>,
     pub status: RiskStatusV1,
     pub flags: RiskFlagsV1,
     pub liquidity: Vec<RiskCurrencyLiquidityV1>,
@@ -547,6 +549,7 @@ pub struct RiskMarginPoolV1 {
     pub maintenance_margin: Option<f64>,
     pub initial_shortfall: Option<f64>,
     pub maintenance_shortfall: Option<f64>,
+    pub(crate) exact_margin: Option<super::RiskExactMarginV1>,
     pub scenarios: Vec<RiskScenarioResultV1>,
 }
 

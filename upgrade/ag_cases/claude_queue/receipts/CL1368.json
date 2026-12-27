@@ -1,0 +1,43 @@
+{
+  "attempt": "CL1368-01",
+  "profile": "Synthetic offline. test_after_the_order_that_was_not_paid, test_control_two_lots_of_depth",
+  "receipt": ".maturin/claude-review-01/receipts/CL1368-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7a07a67062ed21f8d58f9b139af47ed220d295159e3341f6c06754554cce7b90",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 47,
+  "trace_rows_per_role": 47,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_after_the_order_that_was_not_paid": 12,
+    "test_control_two_lots_of_depth": 2,
+    "test_enough_for_the_whole_order": 14,
+    "test_restore": 12,
+    "test_two_then_four": 2,
+    "test_what_the_unpaid_order_does": 5
+  },
+  "trace_kinds": {
+    "funded": 16,
+    "control": 2,
+    "after-blocked": 12,
+    "not-approved": 5,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "65d0028b7ff920c4552509caee3fa65f736f59ce2ea70579e7d3d5ce1826348c",
+    "plan_copy.md": "dc291388dc6525838f5f3136161baa856c942653a24f8fd1e880c0bebfa291bc",
+    "direct.xml": "2de16c8879a2cf71f653b81725e0f12798ee0c70ea2932a0fc0516e24779b682",
+    "rebuilt.xml": "4344c319e81bdb44126660dcf8f4e4071117034891b3bc6bdd23c6b22aa21d05",
+    "direct.trace.jsonl": "65b006efc2ea7e359ae54068e02097fe8634c29dd87be7fd7911cf2f2d8dd086",
+    "rebuilt.trace.jsonl": "65b006efc2ea7e359ae54068e02097fe8634c29dd87be7fd7911cf2f2d8dd086",
+    "report.md": "b227a86059dfeb7fda80b5e1d3d559e169194b28f6a10bd37aaf9e4535631137",
+    "cleanup.json": "7277aca874ad80f95479917a296bd980f2e7191d5a6fbbe5fd826f4614063db8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Sự kiện liquidation bị chặn. Kiểm thanh lý hai lot có cash nhưng lệnh bốn lot không đủ.",
+  "pass_count_by_junit_per_role": 47,
+  "parent": "F18"
+}

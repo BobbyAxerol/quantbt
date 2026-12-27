@@ -101,6 +101,7 @@ impl CarrySessionV1 {
                 FinancialOperationKindV1::Release { id },
             )?);
         }
+        let lot_capacity = old.remaining_lot_capacity(self.order_binding(&old)?);
         for level in levels {
             if matches!(old.place.style, OrderStyleV1::Limit { price_ticks } if
                 (old.place.side == 1 && level.price_ticks > price_ticks) || (old.place.side == -1 && level.price_ticks < price_ticks))
@@ -141,10 +142,7 @@ impl CarrySessionV1 {
             )?;
             let price = binding.price_quantum.amount(level.price_ticks)?;
             let used = next.actual_fill_lots - old.actual_fill_lots;
-            let bound = level
-                .lots
-                .min(reducible - used)
-                .min(binding.maximum_lots - used);
+            let bound = level.lots.min(reducible - used).min(lot_capacity - used);
             let mut lots = if let Some(budget) = next.quote_budget {
                 math.affordable_lots(budget, bound.max(0), price)?
             } else {
@@ -243,13 +241,7 @@ impl CarrySessionV1 {
             if let Some((_, capacity)) = &mut spot_reduction
                 && let Some(((_, base), debit)) = fill.spot_reduction_debit()
             {
-                let rebates = fill
-                    .fees
-                    .iter()
-                    .filter(|fee| fee.currency == base && fee.count < 0)
-                    .map(|fee| i128::from(fee.count))
-                    .sum::<i128>();
-                *capacity -= debit + rebates;
+                *capacity += super::quantities::spot_base_rebate(&fill, base) - debit;
             }
             let opportunity = OrderOpportunityV1 {
                 liquidity_id: event.event_id,
@@ -326,9 +318,25 @@ impl CarrySessionV1 {
             }
             return Ok(false);
         }
-        let reduce_done = next.actual_fill_lots - old.actual_fill_lots == reducible
-            || spot_reduction.is_some_and(|(_, capacity)| capacity == 0);
-        let terminal = incomplete && (immediate || reduce_done);
+        let exhausted = match spot_reduction {
+            Some(capacity) if incomplete && !immediate => self.spot_maker_exhausted(
+                &next,
+                capacity,
+                staged_volume.as_ref().map(|(_, volume)| volume),
+            )?,
+            Some((_, capacity)) => capacity == 0,
+            None => next.actual_fill_lots - old.actual_fill_lots == reducible,
+        };
+        // A print cannot spend inventory held by a pending IOC/FOK, but
+        // only a settled reduction can retire the standing maker's leaves.
+        let reduce_done = exhausted
+            && !(matches!(
+                &event.action,
+                CarryActionV1::Order(OrderActionV1::LiquidityPrint { .. })
+            ) && self.temporarily_limited_maker(&old)?);
+        let cap_reached = next.quote_budget.is_some()
+            && next.actual_fill_lots - old.actual_fill_lots == lot_capacity;
+        let terminal = incomplete && (immediate || reduce_done || cap_reached);
         if terminal {
             next.lifecycle
                 .cancel_effective_with_ordinal(
@@ -349,8 +357,10 @@ impl CarrySessionV1 {
                 i64::try_from(q.terminal_remainder).map_err(|_| FinancialErrorV1::Overflow)?;
             last.report.reason = Some(cancel_remainder.unwrap_or(if reduce_done {
                 "REDUCE_ONLY_REMAINDER_CANCELED"
-            } else {
+            } else if immediate {
                 "IMMEDIATE_REMAINDER_CANCELED"
+            } else {
+                "NO_TRADABLE_REMAINDER"
             }));
         }
         let before_credit = operations.len();
@@ -369,7 +379,13 @@ impl CarrySessionV1 {
         next.reservation_id = None;
         let mut working_credit = None;
         if next.lifecycle.lifecycle().is_working() {
-            let mut resources = self.order_required_resources_after(&next, event, &operations)?;
+            let mut resources = self.order_required_resources_after_fill(
+                &next,
+                event,
+                &operations,
+                staged_volume.as_ref().map(|(_, volume)| volume),
+                None,
+            )?;
             working_credit =
                 match self.derivative_credit_remainder(&next, &operations, &mut resources) {
                     Ok(value) => value,
@@ -503,6 +519,9 @@ impl CarrySessionV1 {
         }
         self.consume_order_operations(operations.len())?;
         self.install_order(handle, next)?;
+        // Another order may fill later in this same event. Compare the position
+        // with every protected right now, before new inventory can hide a close.
+        self.release_closed_protection()?;
         let state = self.order_execution.as_mut().expect("orders");
         if let Some((key, volume)) = staged_volume {
             state.fee_rules.get_mut(&key).expect("fee scope").1 = volume;
@@ -524,28 +543,38 @@ impl CarrySessionV1 {
         Ok(true)
     }
 
-    pub(in crate::account::carry) fn validate_modeled_quote_fok_checkpoint(
+    pub(in crate::account::carry) fn validate_modeled_quote_checkpoint(
         &self,
     ) -> FinancialResult<()> {
         let Some(state) = &self.order_execution else {
             return Ok(());
         };
-        // Retained execution prices are sufficient to disprove dust only
-        // when their original fee and definition tables are still in force.
-        if !state.fee_rules.is_empty() || state.definition_history.len() != state.bindings.len() {
-            return Ok(());
-        }
+        // Cancel-all definition changes never migrate working orders. A
+        // historical terminal order, however, can have a different lot cap.
+        let original_definitions = state.definition_history.len() == state.bindings.len();
         for (_, order) in state.orders.iter() {
-            if order.place.tif != OrderTimeInForceV1::Fok || order.actual_fill_lots == 0 {
-                continue;
-            }
             let Some(budget) = order.quote_budget else {
                 continue;
             };
-            if budget.remaining()? == 0 {
+            let binding = self.order_binding(order)?;
+            if self.mode == FinancialAdmissionV1::ModelProposal
+                && ((order.lifecycle.lifecycle().is_working()
+                    && order.actual_fill_lots >= binding.maximum_lots)
+                    || (original_definitions && order.actual_fill_lots > binding.maximum_lots))
+            {
+                return Err(FinancialErrorV1::InvalidInput(
+                    "modeled quote order checkpoint violates lot cap",
+                ));
+            }
+            // Only the original fee and definition tables can disprove FOK dust.
+            if order.place.tif != OrderTimeInForceV1::Fok
+                || order.actual_fill_lots == 0
+                || !state.fee_rules.is_empty()
+                || !original_definitions
+                || budget.remaining()? == 0
+            {
                 continue;
             }
-            let binding = self.order_binding(order)?;
             for id in state
                 .report_ids_by_order
                 .get(&order.place.order_id)

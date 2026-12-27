@@ -45,7 +45,8 @@ impl SessionCheckpointV1 {
     /// A bounded private-state format for the same declared financial ABI.
     /// Caller bytes have their own explicit schema; no code is serialized.
     pub fn durable_bytes(&self) -> Result<Vec<u8>, RuntimeFailureV1> {
-        let body = codec::encode(&self.data).map_err(|e| failure(e, self.data.committed_bar))?;
+        let body = equity_body::encode(&self.data, &self.data)
+            .map_err(|e| failure(e, self.data.committed_bar))?;
         let mut bytes = Vec::with_capacity(HEADER + body.len() + 32);
         bytes.extend_from_slice(MAGIC);
         bytes.extend_from_slice(&(body.len() as u64).to_le_bytes());
@@ -72,8 +73,11 @@ impl SessionCheckpointV1 {
         if bytes[16..48] != market_identity(&market) {
             return Err(failure("immutable market identity mismatch", None));
         }
-        let data: CommittedSessionStateV1 =
-            codec::decode(&bytes[HEADER..bytes.len() - 32]).map_err(|e| failure(e, None))?;
+        let (mut data, residual, costs) =
+            equity_body::decode::<CommittedSessionStateV1>(&bytes[HEADER..bytes.len() - 32])
+                .map_err(|e| failure(e, None))?;
+        data.state.equity_residual = residual;
+        equity_body::apply(&mut data, costs).map_err(|e| failure(e, None))?;
         CallerStateV1::new(data.caller.schema.clone(), data.caller.bytes.to_vec())
             .map_err(|e| failure(e, None))?;
         data.state

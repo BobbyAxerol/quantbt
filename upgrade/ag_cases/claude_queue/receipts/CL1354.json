@@ -1,0 +1,60 @@
+{
+  "attempt": "CL1354-03",
+  "profile": "Synthetic offline. test_foreign_rebate_without_fx_does_not_fund, test_observe",
+  "receipt": ".maturin/claude-review-01/receipts/CL1354-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6a0ba24c8fb3ef0978b29b63e74f1e7da33170b91fc055d169832c0208b64db1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_foreign_rebate_without_fx_does_not_fund": 2,
+    "test_observe": 4,
+    "test_same_currency_control": 2
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 2,
+    "observe": 4
+  },
+  "sha256": {
+    "test_copy.py": "896c19291142e3dc4f48b161bcc65ecd6acabd15dca623122f2d9ad14d878bbd",
+    "plan_copy.md": "44d671b25afefa7afa861388d9f9eb1c06eddf9e115da37701879692fc4c0c9a",
+    "direct.xml": "5c4c7a59573c0c2d9c05c66a8499e6fee589188fed1c9a7f77b97c9d44f39482",
+    "rebuilt.xml": "74ec61dcd0ccf4a74d27c50744cc59f496f81e802ed6d1f9c0f991b93f616379",
+    "direct.trace.jsonl": "9bcbd4526daad48d4047c379fa8a5caa78256c89c1fff90f28add96480fd49e3",
+    "rebuilt.trace.jsonl": "9bcbd4526daad48d4047c379fa8a5caa78256c89c1fff90f28add96480fd49e3",
+    "report.md": "9dc2106bd12d85e3dff65fc226466f9e328b94fc8758f2677c3c7ebdb0290613",
+    "cleanup.json": "b54a9eee06c1fdb0252b30598f5785facfa67681e8c645971bccf6d17d1c69e2"
+  },
+  "failed_ids": [
+    "test_same_currency_control[289]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "Phí trong margin theo giá biên. Kiểm rebate đồng thứ ba thiếu FX, thử tài trợ lệnh đồng quote.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_same_currency_control[289]",
+    "request_hash": "7bc469ba222a73253ca2b97c92ab4ef0cbbe9d74caee5ad144085b40b69ea5e0",
+    "observed": {
+      "second_accepted": true,
+      "wallet": {
+        "0": 0,
+        "1": 299,
+        "2": 0
+      }
+    },
+    "expected": {
+      "second_accepted": false,
+      "wallet": {
+        "0": 0,
+        "1": 299,
+        "2": 0
+      }
+    }
+  }
+}

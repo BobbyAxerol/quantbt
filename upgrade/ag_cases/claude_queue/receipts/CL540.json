@@ -1,0 +1,85 @@
+{
+  "attempt": "CL540-02",
+  "profile": "Synthetic offline. test_one_lot, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL540-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "51c996cf1e7ba9c05b6aefa6582ef61d83ade3b0969ef25636faae6560a43f25",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_one_lot": 8,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "mid": 4,
+    "end": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "92a91f7a01f89218fecdac968e7127cf3e507ddb19198c29b9e96030c0da4709",
+    "plan_copy.md": "65443170b13a0f4444783205e645a2c075385bdca2e36a824c53553d262b35f2",
+    "direct.xml": "2ebfde299eddfa327ce707b18e1e0162d058492ebefe537e72361475cd001228",
+    "rebuilt.xml": "835d5be7836e7de4c448d9a13a1b5b4d15b125b3827e9d4fe687d60eb56e6637",
+    "direct.trace.jsonl": "ba7d21bd14422e660228363f41bd20f4c8f2cfe71a0fe3843748e107a75c313f",
+    "rebuilt.trace.jsonl": "ba7d21bd14422e660228363f41bd20f4c8f2cfe71a0fe3843748e107a75c313f",
+    "report.md": "8ecc2eda23548dc4ff5f47ef36e9e50685d1ab069eeb1170fbc569dce67bdd09",
+    "cleanup.json": "cd29f484dd33d83bd53c8a88cb342bf31ccd333213c0901c64b20caac4c67081"
+  },
+  "failed_ids": [
+    "test_one_lot[11-close_first-40]",
+    "test_one_lot[11-reduce_first-17]",
+    "test_one_lot[11-reduce_first-40]",
+    "test_restore[close_first]",
+    "test_restore[reduce_first]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "Lệnh giảm Long dư đúng 1 lot, Short chỉ còn 1 lot. Đảo riêng thứ tự nhận trước và sau giảm.",
+  "pass_count_by_junit_per_role": 5,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_one_lot[11-reduce_first-17]",
+    "request_hash": "f20ce50b756a3de899049ed23445382a63222142bc4881ce1dd35fcf5302a422",
+    "observed": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -1,
+          110.0,
+          1000
+        ]
+      },
+      "cash": 100700,
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    },
+    "expected": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -1,
+          110.0,
+          1000
+        ]
+      },
+      "cash": 100700,
+      "working": {
+        "103": 11,
+        "104": 1
+      }
+    }
+  }
+}

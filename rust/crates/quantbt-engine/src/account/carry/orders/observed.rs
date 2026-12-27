@@ -10,6 +10,53 @@ use crate::{
 };
 
 impl CarrySessionV1 {
+    fn validate_recorded_replacement(
+        &self,
+        operation: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        let FinancialOperationKindV1::Correction {
+            target,
+            replacement,
+        } = &operation.kind
+        else {
+            return Ok(());
+        };
+        // Replaying a correction keeps the original reservation and journals
+        // any new working hold separately.
+        if replacement.reservation.is_some() {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded replacement cannot supply a reservation",
+            ));
+        }
+        // The source frontier advances on the outer operation, while the
+        // restatement advances on the nested fill. They must name the same
+        // vintage. Correlation is a label, not a financial root identifier.
+        if operation.source_event_id != replacement.source_event_id
+            || operation.revision != replacement.revision
+            || operation.definition_revision != replacement.definition_revision
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded correction lineage differs from replacement",
+            ));
+        }
+        // A correction may have its own authorization. A cause supplied on
+        // the historical fill can only repeat that fill's original cause.
+        if let Some(cause) = replacement.causation_id
+            && self
+                .account
+                .applied
+                .get(target)
+                .or_else(|| self.imported_correction()?.journal.operation(*target))
+                .and_then(|root| root.causation_id)
+                != Some(cause)
+        {
+            return Err(FinancialErrorV1::InvalidInput(
+                "recorded replacement cause differs from original fill lineage",
+            ));
+        }
+        Ok(())
+    }
+
     pub(super) fn order_observed_report(
         &mut self,
         event: &CarryEventV1,
@@ -152,11 +199,10 @@ impl CarrySessionV1 {
             .checked_add(delta)
             .filter(|lots| *lots >= 0)
             .ok_or(FinancialErrorV1::Overflow)?;
-        let mut public = self.base_order_report(
+        let mut public = self.execution_report(
             event,
-            Some(&next),
-            next.place.order_id,
-            next.last_command_id,
+            &next,
+            report.order_revision.0,
             if correction {
                 OrderReportKindV1::Corrected
             } else if delta == 0 {
@@ -189,6 +235,7 @@ impl CarrySessionV1 {
                 self.bind_recorded_execution(&old, report, admission, delta, operation)?;
             let mut actual = operation.clone();
             if !correction {
+                self.validate_recorded_fill_cutoff(&actual)?;
                 self.attach_recorded_remainder(&old, &next, event, &mut actual)?;
             }
             public.fill_price_ticks = Some(price_ticks);
@@ -344,7 +391,10 @@ impl CarrySessionV1 {
         }
         self.preflight_order_install(1, generated as usize)?;
         self.preflight_order_report(event.event_id, &public)?;
-        let effects = self.commit_order_financial(packet)?;
+        let reduction = link
+            .filter(|_| old.place.reduce_only && !correction)
+            .map(|(_, root)| root);
+        let effects = self.commit_recorded_financial(packet, reduction)?;
         if generated != 0 {
             self.consume_order_operations(generated as usize)?;
         }
@@ -388,6 +438,7 @@ impl CarrySessionV1 {
         ) {
             (Some(None), None) => Ok(()),
             (Some(Some((id, _))), Some(operation)) => {
+                self.validate_recorded_replacement(operation)?;
                 if operation.reservation.is_some() {
                     return Err(FinancialErrorV1::DuplicateConflict);
                 }

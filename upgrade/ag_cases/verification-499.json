@@ -1,0 +1,69 @@
+{
+  "499": {
+    "packet": {
+      "attempt": 1,
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 20,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "e59c1d8c08beacf44e814ef879de9976405340f3ae6332a3e438921f7bdffe52",
+      "round": "AG499",
+      "source": "test_ag_r499_trailing_split_parent_three_clips_ack_reconnect.py",
+      "source_sha256": "aaa99d6aeaf9806a660f27ff64cdb4729033737185f6c19fda65a896b0896ced",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag499-a535-direct-v1",
+        "ag499-a535-rebuilt-v1"
+      ],
+      "workload": "6b750b80eedbf47fbf6018a3202248009c50c9ef0a8661e2c85bd2d563a324a4"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 20,
+        "junit": "e3c9cd849a621ed9e7175d24b49a4915d3d9dbb7c9354687b1d88defd0ee3717",
+        "log": "4e73a671bd08a039ff4bd471718b1de5447ec2881714a00241ecef109700b2e0",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "c04bc009f8f4da05587293802e6b1a0664ed284d121f96ac81e38ef584cd5f5d"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 20,
+        "junit": "d898b6f12756560c2089b819943124fb9525c2aa714b16f3ea00987260bde5be",
+        "log": "10c2775ecc53320223b656f2f95a2234d868483bd005093db6070e780409ead3",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "c04bc009f8f4da05587293802e6b1a0664ed284d121f96ac81e38ef584cd5f5d"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "aaa99d6aeaf9806a660f27ff64cdb4729033737185f6c19fda65a896b0896ced"
+  },
+  "codex-trail-retouch-499": {
+    "after": [
+      527923007488,
+      80860257
+    ],
+    "allocated_upper_bound": 323584,
+    "before": [
+      527922962432,
+      80860246
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "8847431dcc02440b0e45aac91e7eea652592782aff76bb90fe21a7579b9cd364",
+    "removed": [
+      ".maturin/codex-trail-retouch-499/scratch"
+    ],
+    "retained": 21,
+    "status": "PASS_CLEANUP"
+  }
+}

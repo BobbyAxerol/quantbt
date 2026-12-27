@@ -5,7 +5,10 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 import math
 
-from ..core.event_contracts import ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED, REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import (
+    ORDER_EVENT_REJECT, ORDER_STATUS_REJECTED,
+    REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY,
+)
 from ..core.generated_chronology_contracts import CHRONOLOGY_BUNDLE_FINGERPRINT
 from ..core.event_chronology_contract import EVENT_LIFECYCLE_V4_CHRONOLOGICAL
 
@@ -184,7 +187,9 @@ def decode_chronological_step_v1(payload, *, bar_index, path, opening_ns, closin
             _integer(row[4], -1, n_symbols - 1)
             reason = _integer(row[5])
             _need(reason <= max_reject or (kind == ORDER_EVENT_REJECT and status == ORDER_STATUS_REJECTED
-                  and reason == REJECT_FOK_INSUFFICIENT_QUANTITY), "valid event rejection code")
+                  and reason in (
+                      REJECT_FOK_INSUFFICIENT_QUANTITY, REJECT_EXPIRED_REPLACEMENT,
+                  )), "valid event rejection code")
         filled = [row for row in events if row[0] == 4]
         _need(len(filled) == base["fill_count"], "one native FILL event per actual fill")
         if fills is not None:

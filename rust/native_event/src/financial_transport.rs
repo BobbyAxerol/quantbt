@@ -39,6 +39,28 @@ fn has_hedge_rows(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(false)
 }
 
+fn has_delayed_side_check(request: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let orders = request.getattr("order_bundle")?;
+    if orders.is_none()
+        || orders
+            .getattr("profile")?
+            .getattr("submit_latency_ns")?
+            .extract::<u64>()?
+            == 0
+    {
+        return Ok(false);
+    }
+    let carry = request.getattr("carry_bundle")?;
+    if !carry.is_none() {
+        for event in carry.getattr("events")?.try_iter()? {
+            if event?.getattr("kind")?.extract::<&str>()? == "order_maintenance_ioc_by_side_v1" {
+                return Ok(true);
+            }
+        }
+    }
+    Ok(false)
+}
+
 fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     let orders = request.getattr("order_bundle")?;
     let mut risks = vec![request.getattr("risk_request")?];
@@ -55,10 +77,18 @@ fn has_joint_margin_profile(request: &Bound<'_, PyAny>) -> PyResult<bool> {
     Ok(false)
 }
 
+const BAR_JOINT: &str = "bar1m_joint_hedge_margin_v1";
+const JOINT_HEDGE: &str = "financial_joint_hedge_margin_v1";
+const HEDGE_LATENCY: &str = "financial_physical_hedge_maintenance_latency_v1";
+const POOL_LATENCY: &str = "financial_cross_pool_hedge_maintenance_latency_v1";
 const CAPABILITIES: &[&str] = &[
+    POOL_LATENCY,
+    HEDGE_LATENCY,
     "financial_physical_hedge_v1",
     "financial_physical_hedge_readback_v1",
     "financial_cross_pool_hedge_v1",
+    JOINT_HEDGE,
+    BAR_JOINT,
     "financial_cross_pool_hedge_roster_v1",
     "bar1m_physical_hedge_v1",
     "bar1m_physical_hedge_delayed_maintenance_v1",
@@ -119,6 +149,7 @@ const CAPABILITIES: &[&str] = &[
     "financial_imported_fx_source_boundary_v1",
     "financial_imported_fx_invalidation_boundary_v1",
     "financial_imported_opening_frontier_v1",
+    "financial_imported_spent_identities_v1",
     "order_recorded_gross_linear_product_risk_v1",
     "order_recorded_gross_linear_product_restatement_v1",
     "order_recorded_linear_product_expiry_retirement_v1",
@@ -211,6 +242,7 @@ const CAPABILITIES: &[&str] = &[
     "order_risk_observations_v2",
     "order_recorded_gross_risk_v1",
     COMMITTED_STREAM_RISK,
+    "financial_received_nav_at_pending_decision_v1",
     "financial_cross_margin_gross_v1",
     "bar1m_cross_margin_gross_v1",
     "bar1m_expanded_collateral_pool_v1",
@@ -386,6 +418,10 @@ pub(crate) fn component<'py>(
     if !caps.is_exact_instance_of::<PyTuple>() {
         return Err(error("capabilities must be a tuple"));
     }
+    let mut bar_joint = false;
+    let mut joint_hedge = false;
+    let mut hedge_latency = false;
+    let mut pool_latency = false;
     let mut committed_risk = false;
     let mut modeled_receipts = false;
     let mut modeled_handoff = false;
@@ -403,6 +439,10 @@ pub(crate) fn component<'py>(
         if !CAPABILITIES.contains(&cap.as_str()) {
             return Err(error(format!("unsupported capability {cap}")));
         }
+        bar_joint |= cap == BAR_JOINT;
+        joint_hedge |= cap == JOINT_HEDGE;
+        hedge_latency |= cap == HEDGE_LATENCY;
+        pool_latency |= cap == POOL_LATENCY;
         committed_risk |= cap == COMMITTED_STREAM_RISK;
         modeled_receipts |= cap == MODELED_ACTION_RECEIPTS;
         modeled_handoff |= cap == MODELED_TERMINAL_HANDOFF;
@@ -424,7 +464,33 @@ pub(crate) fn component<'py>(
         ));
     }
     let component = envelope.getattr("financial")?;
+    let hedge = has_hedge_rows(&component)?;
+    if hedge && (!hedge_latency || !pool_latency) && has_delayed_side_check(&component)? {
+        if !hedge_latency {
+            return Err(error(format!(
+                "MISSING_REQUIRED_CAPABILITY: {HEDGE_LATENCY}"
+            )));
+        }
+        if !pool_latency && component.getattr("accounts")?.len()? > 1 {
+            return Err(error(format!(
+                "MISSING_REQUIRED_CAPABILITY: {POOL_LATENCY}"
+            )));
+        }
+    }
+    if hedge && !joint_hedge && has_joint_margin_profile(&component)? {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: financial_joint_hedge_margin_v1",
+        ));
+    }
     let (lifecycle, protection, maintenance, cross_market) = modeled_bar_features(&component)?;
+    if maintenance
+        && has_joint_margin_profile(&component)?
+        && !(bar_joint && protection && !cross_market && hedge)
+    {
+        return Err(error(
+            "MISSING_REQUIRED_CAPABILITY: bar1m_joint_hedge_margin_v1",
+        ));
+    }
     if lifecycle && !maintenance && !modeled_lifecycle {
         return Err(error(
             "MISSING_REQUIRED_CAPABILITY: modeled_bar_path_lifecycle_v1",

@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1166-01",
+  "profile": "Synthetic offline. test_split_around_the_trigger",
+  "receipt": ".maturin/claude-review-01/receipts/CL1166-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "85c7385df2fde56550f180e76b86935031e5a4bef1aba505e4ab7c665d371f0b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_split_around_the_trigger": 24
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "675617643ee4cfd367b58d533717b8d173e5ef1734812c3f8e7eae7431212e53",
+    "plan_copy.md": "65dd986c6042fbd620b88a493d6828e705fa6199ab04a7297f0d0710ee4836bc",
+    "direct.xml": "4dd204c4dcb54a98e900c12e02d4a3a37957829348e866bf45dd03481c4ac668",
+    "rebuilt.xml": "1889b274133e84f5f16666e0d25a67105e7e963587fb19ff6fc7a59bcd09e59d",
+    "direct.trace.jsonl": "d270e2015abf7b05e411f62fc73c529cc8e010aee6196427a976190d34caa195",
+    "rebuilt.trace.jsonl": "d270e2015abf7b05e411f62fc73c529cc8e010aee6196427a976190d34caa195",
+    "report.md": "bf7c09ccca8402f87b01f5c7da33924296882fa14aa1a44b3d4346090ba2b001",
+    "cleanup.json": "47ef98b92da321d8e585cdf35b5d74e5b8d6111fff6aa2857756f03bcd3d43fc"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "CL856, phân đoạn giá qua hai nến. Kiểm đổi điểm chia một tick quanh trigger, giữ nguyên thứ tự print.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

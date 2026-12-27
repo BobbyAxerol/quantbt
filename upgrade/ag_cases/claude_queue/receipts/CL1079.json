@@ -1,0 +1,122 @@
+{
+  "attempt": "CL1079-01",
+  "profile": "Synthetic offline. test_both_on_one_clock, test_partial_fill_below_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL1079-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "9aca0ac304316bb036c55794bc013208466f9bdfd972bfa19f876de8353e53b2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_both_on_one_clock": 4,
+    "test_partial_fill_below_the_minimum": 2,
+    "test_restore": 10,
+    "test_second_mandate_after_a_minimum": 20
+  },
+  "trace_kinds": {
+    "minimum": 8,
+    "control": 12,
+    "not-approved": 6,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "48f5fd105199df3df814fbb6b5c2a6deb254480b65966e25061f6a0d48a1e1d7",
+    "plan_copy.md": "fcf055006e74d2f124991e3d4d264138f4d16846682870a7eb68dc4901a64e9e",
+    "direct.xml": "9420640a5749200d775fedbfa55a45ca6a6890e8a7a3f1f7dcf8896b4f970976",
+    "rebuilt.xml": "c5db94a3bda0a173b4d374dfa4902d2b66d0b77f0ed9a545fe1b08be7ceb66ca",
+    "direct.trace.jsonl": "d658726b6aacbefa8ae354f2d6343951cc5b8f8ac6bce80ea3352386ef5f9328",
+    "rebuilt.trace.jsonl": "d658726b6aacbefa8ae354f2d6343951cc5b8f8ac6bce80ea3352386ef5f9328",
+    "report.md": "cd3ff8bae06d5ff8c2a54ecd00d217e317dfaea8028d2410346822235e55c0a2",
+    "cleanup.json": "d6b829566734067ee67fcd473c5e3c237353e109c7ea5a0b87ffbe9f406a0888"
+  },
+  "failed_ids": [
+    "test_restore[one-lot-min-100-dollars-22]",
+    "test_restore[one-lot-min-100-dollars-23]",
+    "test_restore[one-lot-min-100-dollars-24]",
+    "test_restore[one-lot-min-100-dollars-25]",
+    "test_restore[one-lot-min-100-dollars-26]",
+    "test_second_mandate_after_a_minimum[one-lot-min-100-dollars-owner0-first-long]",
+    "test_second_mandate_after_a_minimum[one-lot-min-100-dollars-owner7-first-long]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Thanh lý hai mandate trong cùng pool. Kiểm lệnh đầu bị reject theo min rồi thứ hai vẫn hợp lệ.",
+  "pass_count_by_junit_per_role": 29,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_second_mandate_after_a_minimum[one-lot-min-100-dollars-owner0-first-long]",
+    "request_hash": "5868e8d354f6e94020c9cbdb811285af7f0ec3c4876be4b35c8607f51fbb06a3",
+    "observed": {
+      "cash": [
+        4800,
+        300
+      ],
+      "fees": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "fills": [
+        [
+          301,
+          24,
+          -1,
+          1,
+          61
+        ],
+        [
+          304,
+          27,
+          -1,
+          2,
+          61
+        ]
+      ],
+      "lots": [
+        9,
+        -6,
+        2,
+        -2
+      ],
+      "mm": 1140.0,
+      "nav": 1100.0,
+      "shortfall": 40.0
+    },
+    "expected": {
+      "cash": [
+        8800,
+        300
+      ],
+      "fees": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "fills": [
+        [
+          304,
+          27,
+          -1,
+          2,
+          61
+        ]
+      ],
+      "lots": [
+        10,
+        -6,
+        2,
+        -2
+      ],
+      "mm": 1200,
+      "nav": 1100,
+      "shortfall": 100
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1333-01",
+  "profile": "Synthetic offline. test_the_buyer_goes_away_after_the_commit, test_the_process_restarts_while_the_buyer_is_away",
+  "receipt": ".maturin/claude-review-01/receipts/CL1333-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c3d80e463c3e5b0983141a15feaf3573c61fecf504e3f268d928547c41997766",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_the_buyer_goes_away_after_the_commit": 12,
+    "test_the_process_restarts_while_the_buyer_is_away": 12
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 8,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "81054770c8bdeea210bca6a3e6314dcb3bfbb7bceb8d5a09f3c0b172bdab11fd",
+    "plan_copy.md": "680dbf332a25354c32b8f6116661b89d0abd7cb67afd366676491d3491135d6b",
+    "direct.xml": "65a974cb489c7452697a8c7ffa806b6a50b1f7fdd4d5ff7041541b0ce6cb85e2",
+    "rebuilt.xml": "fed92a6bdbc64a1c918d247ad076ea0a54874eb30069715b4fb048918e220864",
+    "direct.trace.jsonl": "38692c00448b5de06e84540848dfc16a2b3f8c4928f15450a056844f5375d74f",
+    "rebuilt.trace.jsonl": "38692c00448b5de06e84540848dfc16a2b3f8c4928f15450a056844f5375d74f",
+    "report.md": "994dd5eba2ed3a945aa8fa3c65e6d9b7015be0f0be2ae10ec9896d79fe5ff101",
+    "cleanup.json": "519fc95b17db06bc65e718b99cd0c322a888f7c26b33f2ea368852d61d2644f8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Quyền callback bị trễ. Kiểm ngắt riêng bên mua sau khi transfer đã commit.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}

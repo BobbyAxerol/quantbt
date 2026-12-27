@@ -1,0 +1,41 @@
+{
+  "attempt": "CL708-01",
+  "profile": "Synthetic offline. test_between_bills_and_check, test_both_bills_before_the_check",
+  "receipt": ".maturin/claude-review-01/receipts/CL708-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "939ee99e5d177836a4528199791324425a6dc136de94e037012db6357dd83232",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_between_bills_and_check": 2,
+    "test_both_bills_before_the_check": 6,
+    "test_control_one_side": 3,
+    "test_one_bill_after_the_check": 2,
+    "test_restore_between_bills_and_check": 2
+  },
+  "trace_kinds": {
+    "end": 8,
+    "control": 3,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "1d1c117bb26441b99deeca62c2c7aff87a5ded8331ac744239d761512abd020a",
+    "plan_copy.md": "1f3901c1f7e090cbd8580a1fd5bc9e20332b35ed0902a482dfa4e05e3b86fc7e",
+    "direct.xml": "80eb1bcaa2cf2487558a596adb29c62ff105b43ae89f7d38a05f6e1e5a20fdd3",
+    "rebuilt.xml": "990b4d9c19f08e9f9ca7ea1bd8ad56de911180d092d2854430da8e78bb02afc2",
+    "direct.trace.jsonl": "9e360487dfec188a9da9174cfa29f5d1fd484f0ec0bd3138cf416843866854f5",
+    "rebuilt.trace.jsonl": "9e360487dfec188a9da9174cfa29f5d1fd484f0ec0bd3138cf416843866854f5",
+    "report.md": "b17778e6e1e5b3f583cd0638569ed48763b7cb219e74b3dc2230464b396a3784",
+    "cleanup.json": "7823f46bddf3a44381acafda7a1db033380738cb68df85064a37743de178cda1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 15,
+  "assignment": "Hai khoản funding trái dấu khác instrument trong một pool. Chốt thứ tự bill theo profile trước khi đánh giá thanh lý.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F18"
+}

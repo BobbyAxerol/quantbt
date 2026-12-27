@@ -1,0 +1,44 @@
+{
+  "attempt": "CL915-02",
+  "profile": "Synthetic offline. test_mid_state, test_new_fact_without_its_clock_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL915-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e1f472b63e0e369c3689234f6e3f7d1f7592f01c6de393de9d5a7bfd7209d6f7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 61,
+  "trace_rows_per_role": 61,
+  "distinct_trace_request_hashes": 59,
+  "test_groups": {
+    "test_mid_state": 9,
+    "test_new_fact_without_its_clock_is_refused": 1,
+    "test_next_mandate": 10,
+    "test_no_latency": 3,
+    "test_one_cent_in_flight": 30,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "in-flight": 30,
+    "next": 10,
+    "latency-0": 3,
+    "mid": 9,
+    "restore": 8,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "93eb17013cbc41c09d5204af94460ce9fa121eeb79debf10bc59e6aba2273cf6",
+    "plan_copy.md": "7f995087709fbaf7becca0083b0a4c58b7d060910b75f04142ac0b8a8a74687c",
+    "direct.xml": "468f5043bfe174038bd6ff061e5927abddb45e8aa84ccafaf5b552acad30fef2",
+    "rebuilt.xml": "4b85011a4e5e7752d3079eff4e7d9a62f013b1cc9c67098174179616163dfccb",
+    "direct.trace.jsonl": "b77c9c6e367ea5784db0a1f13da79486f01946d781e2e307d34a2249b14f9693",
+    "rebuilt.trace.jsonl": "b77c9c6e367ea5784db0a1f13da79486f01946d781e2e307d34a2249b14f9693",
+    "report.md": "53dba25d20c8f293d4b08b82cb638aa8adf34e0e4c9a3b7cf68c0870e131c95f",
+    "cleanup.json": "9ffaa5b3afe591197fd87176774c1a8dbebcddfea8fbe77333daae57f83ae169"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 59,
+  "assignment": "Nợ tăng thêm một quantum giữa trigger và IOC, đối chiếu size và phí",
+  "pass_count_by_junit_per_role": 61,
+  "parent": "F18"
+}

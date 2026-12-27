@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1050-02",
+  "profile": "Synthetic offline. test_available_money_caps_the_repayment, test_repay_around_the_booked_interest",
+  "receipt": ".maturin/claude-review-01/receipts/CL1050-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f72e544405ea74a07e8dec2893cd4b9d8e966eea53f2048e669bee2da6fbcb97",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_available_money_caps_the_repayment": 3,
+    "test_repay_around_the_booked_interest": 12
+  },
+  "trace_kinds": {
+    "new": 15
+  },
+  "sha256": {
+    "test_copy.py": "7d6509e366bee2a61d62a8834f8683d8c199c94ae2190e76ea25136aa0f50aaf",
+    "plan_copy.md": "7a5dba3edc873e88984173b08e08d44c60839afe057db98e219b0507b69bb5f5",
+    "direct.xml": "ea18707780c68d9cbd2032c547445a9579537db388c75d6c71b49404631e6731",
+    "rebuilt.xml": "3e3709967de5bf3d18b32031ccd1fcf833e50d7bb0e8458edb14719174a0c819",
+    "direct.trace.jsonl": "ec49a62baeeedf411ac4dce498d3bc7881b11042bef29f7be1c3f6c20cc220d2",
+    "rebuilt.trace.jsonl": "ec49a62baeeedf411ac4dce498d3bc7881b11042bef29f7be1c3f6c20cc220d2",
+    "report.md": "abd7ec5ac7bfe54a2f8c76c475f421bc08d35a993a871c9a4a5ca1e4482e6e8b",
+    "cleanup.json": "40df4a65ea2256fd50cc7f17bb02584bacceabb5c1ef4a6f721acbd6b56656d4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 15,
+  "assignment": "Lãi vay qua biên thời gian. Kiểm giảm nợ khi còn phần dư lượng tử.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F15"
+}

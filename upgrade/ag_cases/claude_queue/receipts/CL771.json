@@ -1,0 +1,39 @@
+{
+  "attempt": "CL771-02",
+  "profile": "Synthetic offline. test_control_cancel_effective_before_the_fixing, test_restore_between_fixing_and_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL771-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "63d5885e3dd22fa539283848fa45432b120fb97683947e66f4af94946c4335b9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_control_cancel_effective_before_the_fixing": 4,
+    "test_restore_between_fixing_and_cancel": 12,
+    "test_state_clock_by_clock": 12,
+    "test_waiting_lots_are_not_billed_and_a_better_exit_pays_its_own_fee": 6
+  },
+  "trace_kinds": {
+    "new": 18,
+    "control": 4,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "ca35979f1b96d6c8b0fc5e11ed78b71db823af22c12bc5b42a06e4cf40461a57",
+    "plan_copy.md": "569989d050757c17565b8fab0a3a13b1767b8c8bcd046a88c8f0d521913461aa",
+    "direct.xml": "7fbe1b27475235f9d3bee26cca8b7abb86201f585a3d475e8c28aa95876bee68",
+    "rebuilt.xml": "41cbbe020d95964b4a33bd26f991f50145ec978fcbf763316aec7d3e752cd057",
+    "direct.trace.jsonl": "284902d3bfa2a5b7ad257bc354b047544dbb6405e9613e9095d0b169d7c1b1b4",
+    "rebuilt.trace.jsonl": "284902d3bfa2a5b7ad257bc354b047544dbb6405e9613e9095d0b169d7c1b1b4",
+    "report.md": "0d79766641addae70ee198e1c04b29d27285792249d44f6467f16fc6f58f0712",
+    "cleanup.json": "637510d6ee6baecaabd4f2320e73fb30ec5c1a0278e848586fdc113d81a1ec71"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Giảm một phần trước fixing và hủy phần dư sau fixing. Tính tiền từ actual lots, tách phần đang được reserve.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F15"
+}

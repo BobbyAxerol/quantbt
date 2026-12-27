@@ -1,0 +1,81 @@
+{
+  "attempt": "CL664-02",
+  "profile": "Synthetic offline. test_guard_own_wallet, test_hold_mid",
+  "receipt": ".maturin/claude-review-01/receipts/CL664-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "8ea6874a7424578972e0a905781c5fec9a7b18da7a148e0a4d1595db5379b74e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_guard_own_wallet": 2,
+    "test_hold_mid": 6,
+    "test_restore": 2,
+    "test_top_up_between_previews": 18
+  },
+  "trace_kinds": {
+    "end": 18,
+    "mid": 6,
+    "guard": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "3bc9d0ea919cbcd6fb6e9ffcaeab283a1e66453c942fa6ec105d0f731918f439",
+    "plan_copy.md": "4b26b08496aae77b9785877561c7c1f473e7220ef6d01c4bd9b53f20f5ba3b64",
+    "direct.xml": "194ef3ece0157c0f75b537b9d916546f244d38496704ff24b0c4c150046a3700",
+    "rebuilt.xml": "22affb1527d92bf622f6b6b440f69e5d0bb3a1bd673c093717b78aad7e080f9f",
+    "direct.trace.jsonl": "2b56eae9c085e67c6fca91c07888ffd7fbe11f450c498958312f85d490576524",
+    "rebuilt.trace.jsonl": "2b56eae9c085e67c6fca91c07888ffd7fbe11f450c498958312f85d490576524",
+    "report.md": "a415673a6ff87cbe52ef7fca8cd9a5b50c49e3871f7d048745fc69e4ba0753c6",
+    "cleanup.json": "bf62797bfccad2a1bddc501069e4f1749f51e432cae84698aa46c49d2f3d0d3e"
+  },
+  "failed_ids": [
+    "test_hold_mid[cross-11]",
+    "test_restore[cross]",
+    "test_top_up_between_previews[cross-11-exact-to-B]",
+    "test_top_up_between_previews[cross-11-to-A]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "TP đã thành dư, ví khác cùng tiền thanh toán nhận collateral giữa hai preview. Kiểm release trên từng ví.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_top_up_between_previews[cross-11-exact-to-B]",
+    "request_hash": "2b18dda629725c99c2247873e315bd04898dccaef2cd2f98a06fe519bccee348",
+    "observed": {
+      "b_working": 0,
+      "cash": {
+        "0": 5000,
+        "1": 4600
+      },
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "reserved": {
+        "0": 0,
+        "1": 0
+      },
+      "tp": 11
+    },
+    "expected": {
+      "b_working": 0,
+      "cash": {
+        "0": 5000,
+        "1": 4500
+      },
+      "lots": {
+        "0": 10,
+        "1": 9
+      },
+      "reserved": {
+        "0": 0,
+        "1": 0
+      },
+      "tp": 11
+    }
+  }
+}

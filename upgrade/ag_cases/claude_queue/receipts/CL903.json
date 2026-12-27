@@ -1,0 +1,42 @@
+{
+  "attempt": "CL903-02",
+  "profile": "Synthetic offline. test_bill_and_correction_arrive_in_order, test_control_only_the_receipt_moves",
+  "receipt": ".maturin/claude-review-01/receipts/CL903-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "dc7b8928133ee36f05337281c1335c9ef06c558fe341559f81be344540169875",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_bill_and_correction_arrive_in_order": 12,
+    "test_control_only_the_receipt_moves": 2,
+    "test_recorded_only_the_correction_arrives_before_the_bill": 2,
+    "test_restore_does_not_deliver_the_bill": 6,
+    "test_the_record_holds_a_bill_the_client_never_got": 2,
+    "test_two_snapshots_of_one_bill": 12
+  },
+  "trace_kinds": {
+    "contract": 26,
+    "restore": 6,
+    "control": 2,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "ff8c25adaa7a074d87c4eb528cd58c6fb6109ec022e0917c121423078e64ce17",
+    "plan_copy.md": "c9c1b51897ab40bb03b5c48197226f6432b9dbddcd3e7ba63d5708580933a079",
+    "direct.xml": "8b7209d72d82db1dad937147f120b73bc7ac4ef157f8349a67a3d9821180b4b1",
+    "rebuilt.xml": "4d79a07a1857bba9edbb82da4af7b0a2590f38083d295440c834683fb5a62fb5",
+    "direct.trace.jsonl": "6ffb4e8065cad682f02b89095e6e405f378fc703420fe552d883621b0648099f",
+    "rebuilt.trace.jsonl": "6ffb4e8065cad682f02b89095e6e405f378fc703420fe552d883621b0648099f",
+    "report.md": "9bba6643dd28897e323aa5a6c1671d77e3f1f663f78dc58c94db29162d6ea4ad",
+    "cleanup.json": "aaddeecb6c263d854d99cfae1490913a30855cc35a2ed9461d9c3f5b242e4621"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Bản ghi có funding chưa tới client khi account đã ghi, so hai snapshot",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}

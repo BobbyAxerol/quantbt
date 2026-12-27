@@ -1,0 +1,226 @@
+{
+  "evidence": {
+    "codex-ag606-610": {
+      "cleanup": {
+        "after": [
+          526518845440,
+          80845648
+        ],
+        "allocated_upper_bound": 1048576,
+        "before": [
+          526518800384,
+          80845637
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "11988b277083e58aa940e8a10b39866485629954f6c6b41ce583f97626b33129",
+        "removed": [
+          ".maturin/codex-ag606-610/scratch"
+        ],
+        "retained": 41,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "d3dc234328b9400a6839ab21af8b32c3decf009c83441465de71dfc1dcac27cd",
+      "review": "b697effcf962b7c5855547fc806d415059321ae4c2ae4902f4196bae9ba80046"
+    }
+  },
+  "group_label": "AG606-610",
+  "group_roles": {
+    "direct": {
+      "count": 128,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "56ff38d496de529ef1b8e67a40824f2b0ea90538985950cc21b960bc7c03b665",
+      "log": "5d3d2877ffdb3cc94cbba09ea16d8bffea17d4d010d95ab0581dd8a625574d80",
+      "trace": "504354d8aee0f927de21df6ec847c43185ccf40fed4b90962c9e5de36b912477",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+      "workload": "c2335a4975d7070e9dedb53b4f1aa69a07cf6637513493aa980bc4d8b382c99f"
+    },
+    "rebuilt": {
+      "count": 128,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "junit": "96df3ca4ffb0652c5d6b22c37d62dbecb0343d7c6b35b792e76f9bbb9935aa36",
+      "log": "b1573edc5ee3d43e25a347e49099c8ad01a61454acc0a4a4060b36d872b34b8f",
+      "trace": "c673432d7b9ceda87abe3f7a85d345da468f9719d13ba2a6c9d93387245caa73",
+      "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+      "workload": "c2335a4975d7070e9dedb53b4f1aa69a07cf6637513493aa980bc4d8b382c99f"
+    }
+  },
+  "limits": [
+    "Submitted labels include inherited fixtures. No venue or paper parity.",
+    "Tested on 24d798a, before win-rate attribution change."
+  ],
+  "model": "33fea32b9b6292b3d71346a5f768942ad537a94159e927a5d5e46da2f040d603",
+  "parent": "9fd32c95e6eaf3358d835f7a57deca4d2d73733727a5fad5205e8d8305bff509",
+  "rounds": {
+    "606": {
+      "checks": {
+        "changes_detected": 264,
+        "rows": 24
+      },
+      "id_sha256": "9ebbbf5f98d672556ecc1f0e3ab6ccb1ae39418f9b381a8a99bc7752083e9363",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 42,
+          "simulate": 42
+        },
+        "count": 30,
+        "entries": 34,
+        "kinds": {
+          "new": 28,
+          "regression": 2
+        },
+        "manifest": "e2855fc20814f58cfc98f77db296a595c0fa5c0c0fba9bfbe0e2a2b1b8821ff5",
+        "round": "AG606",
+        "source": "test_ag_r606_seeded_bracket_walks.py",
+        "source_sha256": "8d0cdb90f75a07d8e5f4efd1065c3c93b532ec5ba12b00c759f82bedc5baad93",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag606-a535-direct-v3",
+          "ag606-a535-rebuilt-v1"
+        ],
+        "workload": "afa7753c19e825e3cd9339c037b95f0b0cc4c594a526e4c47480ccbcf4aa2acd"
+      }
+    },
+    "607": {
+      "checks": {
+        "changes_detected": 272,
+        "rows": 16
+      },
+      "id_sha256": "e32b7c615bdf4a79ff825fdb717fd3a865140f6c181de02012a0a951f9d3a192",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 28,
+          "event_driven": 28,
+          "event_driven_chronological": 28,
+          "simulate": 28
+        },
+        "count": 24,
+        "entries": 26,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "c2c2ff718407fcde8859dcbbec00bb72c7d32e7d82c5f9d3e9087d59450a45e3",
+        "round": "AG607",
+        "source": "test_ag_r607_owner_exit_add_contention.py",
+        "source_sha256": "b6c5330e650aa505d5aa2f91f63b2e17ae21b8db48137328a6a3e7f54a44ef25",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag607-a535-direct-v2",
+          "ag607-a535-rebuilt-v1"
+        ],
+        "workload": "3dce7b27c501b09ed5a7f9d41c221584cd838eaf7fe6ee037041ed68ad354ec4"
+      }
+    },
+    "608": {
+      "checks": {
+        "changes_detected": 348,
+        "rows": 12
+      },
+      "id_sha256": "b8c275cae6e72a7ad7d87c521ecd2685fc47d04582eaf175c3b45a423d0f2c00",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 24,
+          "event_driven": 24,
+          "event_driven_chronological": 24,
+          "simulate": 24
+        },
+        "count": 20,
+        "entries": 18,
+        "kinds": {
+          "new": 18,
+          "regression": 2
+        },
+        "manifest": "6061324c499cde236377dbb36b2a59f58e18e9667f0c18a3d218bd90abf6273b",
+        "round": "AG608",
+        "source": "test_ag_r608_owned_partial_priority.py",
+        "source_sha256": "0a626d9804c14fa512173d35e1a4bc7c8b16dfd2ba3b34228f241ece2e955729",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag608-a535-direct-v1",
+          "ag608-a535-rebuilt-v1"
+        ],
+        "workload": "fe981d5bda9f1443a3f89f9ed7e53f44785660d0d555cc7c57d35d12ac9087ae"
+      }
+    },
+    "609": {
+      "checks": {
+        "changes_detected": 262,
+        "rows": 16
+      },
+      "id_sha256": "b0719135fb3a3e1618e32cc175a430e45f8e6fd67a23a4965aa23eb1decb301b",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 28,
+          "event_driven": 28,
+          "event_driven_chronological": 28,
+          "simulate": 28
+        },
+        "count": 24,
+        "entries": 18,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "664fdc6f972c034cd129b5ee5182ae57524a3618934eca23f2ebb41ef6bd9bcb",
+        "round": "AG609",
+        "source": "test_ag_r609_owned_stop_gap_recovery.py",
+        "source_sha256": "5ab0e36bdf899c0b65f63ada4b1566e1234351a89d33e2d898bc33ddf679a841",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag609-a535-direct-v1",
+          "ag609-a535-rebuilt-v1"
+        ],
+        "workload": "23eba5b905b93e46de972fd3e126790e47f8a82d8d2ae78ea9d8e3ed4dce345e"
+      }
+    },
+    "610": {
+      "checks": {
+        "changes_detected": 48,
+        "rows": 22
+      },
+      "id_sha256": "5ea72fc0259c09c8022ba0da09959a9518179e68108f8bd30bb8becab9b953d5",
+      "packet": {
+        "attempt": 1,
+        "calls": {},
+        "count": 30,
+        "entries": 28,
+        "kinds": {
+          "new": 28,
+          "regression": 2
+        },
+        "manifest": "85498fd3eec1f8894642bc42d2bb9560e0523bdff35af9da566d6f457e4fa265",
+        "round": "AG610",
+        "source": "test_ag_r610_contingent_bracket_contract.py",
+        "source_sha256": "1fcff2ee96c72170803102fa38d1f2918eb58aa3032be3752f62a8db35c825bb",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag610-a535-direct-v2",
+          "ag610-a535-rebuilt-v1"
+        ],
+        "workload": "96a3ad1cb3700e6b28dd9fe455821e629e1e0bceaef4ab34fc28597b0c39bd78"
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "status": "PASS_SCOPED",
+  "totals": {
+    "detected": 1194,
+    "ids": 128,
+    "kinds": {
+      "new": 118,
+      "regression": 10
+    },
+    "primary": 90
+  },
+  "union": {
+    "ag_distinct_per_role": 4051,
+    "ag_sha256": "76e26cd141564f5eb18e97f083ed378bb9270cc089046789abb0507e913110aa",
+    "codex_separate": 404,
+    "combined_sha256": "f639b52357412b8a44b1b41f075ebd775269054dc17de152baff70a45e463da7"
+  }
+}

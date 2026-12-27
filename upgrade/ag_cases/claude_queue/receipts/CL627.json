@@ -1,0 +1,99 @@
+{
+  "attempt": "CL627-01",
+  "profile": "Synthetic offline. test_fok_at_the_minimum_and_the_depth_left, test_pinned_today_not_approved_between_limit_and_fill_value",
+  "receipt": ".maturin/claude-review-01/receipts/CL627-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "3bf0a996ce7ce606486167edc47bb00fb46db6f65c600723d5f81c337f0da4cd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_fok_at_the_minimum_and_the_depth_left": 12,
+    "test_pinned_today_not_approved_between_limit_and_fill_value": 8,
+    "test_restore_between_the_fok_and_the_next_order": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 4,
+    "not-approved": 8,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5f5c3f0cd8f36fbd2c56b9d69b8faf0dace70195158d8a068b2a2fad21705a62",
+    "plan_copy.md": "30578e80ce89117b6dd4c0cd239b4259128f3bfdb1befee68cea81f9f0378c98",
+    "direct.xml": "53f1a09d31a075ae6f2e56c91bfed3123544326bdffdf413d2c3e289f6a24845",
+    "rebuilt.xml": "7c4ec5ceecc698e074290234c24f76fcf7ba70cd7f4f3941ee112ae24e670512",
+    "direct.trace.jsonl": "28f36b65503ac8d0f10120b0e812dd43a0093aee5fd7667b9e498186be46699f",
+    "rebuilt.trace.jsonl": "28f36b65503ac8d0f10120b0e812dd43a0093aee5fd7667b9e498186be46699f",
+    "report.md": "312ddb848107847a6dfb603d1a4058dc430291f82f60b81fba0e52461db33efb",
+    "cleanup.json": "5f97b106a67d98d47b11efcd1b9e0358dc84cfbb1ae2ac035ff9aa21ff06c1aa"
+  },
+  "failed_ids": [
+    "test_fok_at_the_minimum_and_the_depth_left[-1-31001-coarse-price]",
+    "test_fok_at_the_minimum_and_the_depth_left[-1-31001-coarse-size]",
+    "test_fok_at_the_minimum_and_the_depth_left[-1-60000-coarse-price]",
+    "test_fok_at_the_minimum_and_the_depth_left[-1-60000-coarse-size]",
+    "test_restore_between_the_fok_and_the_next_order[-1-31001-coarse-price]",
+    "test_restore_between_the_fok_and_the_next_order[-1-31001-coarse-size]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "SELL FOK giá tốt hơn limit, minimum thiếu tại limit, kiểm depth lệnh kế.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_fok_at_the_minimum_and_the_depth_left[-1-31001-coarse-price]",
+    "request_hash": "0d7001febaa3e3672d5ea8dbbe7ab943809b63859c18122bcba447a7b8927a57",
+    "observed": {
+      "base_hold": "0",
+      "base_units": "42",
+      "fills": {
+        "10": [
+          [
+            "110",
+            "1"
+          ],
+          [
+            "100",
+            "2"
+          ]
+        ],
+        "11": [
+          [
+            "90",
+            "5"
+          ]
+        ]
+      },
+      "quote_cents": 2075924,
+      "quote_hold": 0,
+      "refused10": false
+    },
+    "expected": {
+      "base_hold": "0",
+      "base_units": "42",
+      "fills": {
+        "10": [],
+        "11": [
+          [
+            "110",
+            "1"
+          ],
+          [
+            "100",
+            "2"
+          ],
+          [
+            "90",
+            "5"
+          ]
+        ]
+      },
+      "quote_cents": 2075924,
+      "quote_hold": 0,
+      "refused10": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "attempt": "CL328-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL328-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6eadfa76d291efc6a748be85c5e99d517c44835bfc2cff5f9c6c32e748c0b737",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_released_hold_is_claimed_again": 48
+  },
+  "trace_kinds": {
+    "money": 96
+  },
+  "sha256": {
+    "test_copy.py": "1d26d9224a3e28b985c0336d1996a5570a4338618854bafed2f24f3cc40291d4",
+    "plan_copy.md": "4656a8645efc93d63bbff7d9dbb4fdd97cfdc4471f12f46553c4b3030d0c2b34",
+    "direct.xml": "e9f1b74fd5c5eaea5ced193351bd0989eb8a2f7743697cc62eb6614908237328",
+    "rebuilt.xml": "a84eb95fec3f108ddd54dbc9d56a058215b2a67cbd402e3fd01ecdbab74fe7c3",
+    "direct.trace.jsonl": "b453cb9a27b67e564ba66e29744fae616aa5b878fab86fbb4820f5aa484a93db",
+    "rebuilt.trace.jsonl": "b453cb9a27b67e564ba66e29744fae616aa5b878fab86fbb4820f5aa484a93db",
+    "report.md": "7844a64a9daa5d2ee4f9d8832c79d16df84d36163861114a1a0e4f62ceb70f6c",
+    "cleanup.json": "a938c5a8a2393b82523ab446e45e6158a7a27fa24ffba4b0086fdde8e9dff7f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Khi lệnh đầu bị hủy, dùng lại đúng phần tiền giải phóng cùng tick. Đối chiếu hold với ledger.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}

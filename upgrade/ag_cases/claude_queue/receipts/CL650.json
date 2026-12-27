@@ -1,0 +1,224 @@
+{
+  "attempt": "CL650-02",
+  "profile": "Synthetic offline. test_restore, test_two_seals",
+  "receipt": ".maturin/claude-review-01/receipts/CL650-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "17e0a722fc9f88a4ace05d10ff157d5c8e6d3ea71b8011953ff7365261a43f0e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_restore": 4,
+    "test_two_seals": 40
+  },
+  "trace_kinds": {
+    "not-approved": 40,
+    "control": 16,
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b6b0b1351cbf66cc98497b58e7c9af57ad47ae060b7f0e1dea529b01a62e2087",
+    "plan_copy.md": "802cdb4cdcc4628fb6ad43093d81f1bb8b78ce7b258cbcb69f08fcc7e6909579",
+    "direct.xml": "0ac7d4b0e6d86c4a3776376b2a5d843e8f082ed6acf1bddfbf1cc3b45102afb7",
+    "rebuilt.xml": "027af3a46314f2d4de8355bc146eb4abafda3e38e2f67ee6e3689b5d4d3138de",
+    "direct.trace.jsonl": "d77e6fca0360668e6320f605fbb6fee315b81cc34a58f2cd48e2430008846db0",
+    "rebuilt.trace.jsonl": "d77e6fca0360668e6320f605fbb6fee315b81cc34a58f2cd48e2430008846db0",
+    "report.md": "cfad96109f80a1677e87eabe7aa4074de1d98eecb1cf30e4850032244c9ab74d",
+    "cleanup.json": "9bfdfe8707c2f20f863cda1334332fc279cba689a5292b27ce297403727fc4eb"
+  },
+  "failed_ids": [
+    "test_two_seals[421-quiet-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[421-quiet-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[421-quiet-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[421-quiet-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[421-touch-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[421-touch-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[421-touch-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[421-touch-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[500-quiet-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[500-quiet-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[500-quiet-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[500-quiet-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[500-touch-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[500-touch-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_two_seals[500-touch-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_two_seals[500-touch-OLHC-SEQUENTIAL_FEEDBACK]"
+  ],
+  "reported_distinct_hashes": 44,
+  "assignment": "Chỉ có target bị bác, stop chưa chạm qua hai lần seal. Kiểm virtual lot khi không còn entry treo.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_two_seals[421-quiet-OHLC-SEQUENTIAL_FEEDBACK]",
+    "request_hash": "bb2cf0c5ff56f74cd2773b900e88cf7884f98198c92b190ed49deec6e34fe0ea",
+    "observed": [
+      {
+        "commands": [
+          {
+            "command_kind": "0",
+            "demand_count": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "requested_at": "119999999998",
+            "style": "1"
+          },
+          {
+            "command_kind": "0",
+            "demand_count": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "requested_at": "180000000000",
+            "style": "1"
+          }
+        ],
+        "committed": 0,
+        "exit_orders": [
+          {
+            "order_id": 101,
+            "working": 0
+          }
+        ],
+        "orders": [
+          {
+            "demand_count": "10",
+            "filled": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "side": "1",
+            "style": "1",
+            "working": "0"
+          },
+          {
+            "demand_count": "4",
+            "filled": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "side": "-1",
+            "style": "1",
+            "working": "0"
+          }
+        ],
+        "refused": [],
+        "state": [
+          "Running",
+          null
+        ],
+        "virtual": 6,
+        "working_exit_lots": 0
+      },
+      {
+        "commands": [
+          {
+            "command_kind": "0",
+            "demand_count": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "requested_at": "119999999998",
+            "style": "1"
+          },
+          {
+            "command_kind": "0",
+            "demand_count": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "requested_at": "180000000000",
+            "style": "1"
+          }
+        ],
+        "committed": 0,
+        "exit_orders": [
+          {
+            "order_id": 101,
+            "working": 0
+          }
+        ],
+        "orders": [
+          {
+            "demand_count": "10",
+            "filled": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "side": "1",
+            "style": "1",
+            "working": "0"
+          },
+          {
+            "demand_count": "4",
+            "filled": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "side": "-1",
+            "style": "1",
+            "working": "0"
+          }
+        ],
+        "refused": [],
+        "state": [
+          "Running",
+          null
+        ],
+        "virtual": 6,
+        "working_exit_lots": 0
+      },
+      {
+        "commands": [
+          {
+            "command_kind": "0",
+            "demand_count": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "requested_at": "119999999998",
+            "style": "1"
+          },
+          {
+            "command_kind": "0",
+            "demand_count": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "requested_at": "180000000000",
+            "style": "1"
+          }
+        ],
+        "committed": 0,
+        "exit_orders": [
+          {
+            "order_id": 101,
+            "working": 0
+          }
+        ],
+        "orders": [
+          {
+            "demand_count": "10",
+            "filled": "10",
+            "order_id": "100",
+            "price_ticks": "95",
+            "side": "1",
+            "style": "1",
+            "working": "0"
+          },
+          {
+            "demand_count": "4",
+            "filled": "4",
+            "order_id": "101",
+            "price_ticks": "105",
+            "side": "-1",
+            "style": "1",
+            "working": "0"
+          }
+        ],
+        "refused": [],
+        "state": [
+          "Running",
+          null
+        ],
+        "virtual": 6,
+        "working_exit_lots": 0
+      }
+    ],
+    "expected": null
+  }
+}

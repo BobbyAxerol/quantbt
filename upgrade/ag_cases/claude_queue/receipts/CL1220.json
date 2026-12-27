@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1220-01",
+  "profile": "Synthetic offline. test_cash_for_one_two_three_of_four, test_only_k_lots_on_offer",
+  "receipt": ".maturin/claude-review-01/receipts/CL1220-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "11e88c7d25e60882619e84ead309ac0db985759515b777c53a6ec705e219f78c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 57,
+  "test_groups": {
+    "test_cash_for_one_two_three_of_four": 12,
+    "test_only_k_lots_on_offer": 3,
+    "test_pool_restore": 6,
+    "test_pool_slice_one_cent_short": 4,
+    "test_pool_slice_that_the_wallet_can_pay": 4,
+    "test_pool_with_four_on_offer": 3,
+    "test_restore": 6,
+    "test_the_client_asks_for_k": 6,
+    "test_whole_order_or_not_even_one_lot": 14
+  },
+  "trace_kinds": {
+    "cash": 14,
+    "not-approved": 24,
+    "restore": 12,
+    "pool": 8
+  },
+  "sha256": {
+    "test_copy.py": "f08c409f1fb6ab84ea26ccb6dadb2a27563ef4193311443b0c526b40ce618d47",
+    "plan_copy.md": "25b5b7e9d650694e8ce8313d06af74e2d9d914c9fcfdfef312148a225c573f5b",
+    "direct.xml": "fb99db4edb73f5452bbd32b622927c9faca73faa921c3ba5342a3a04497a72d7",
+    "rebuilt.xml": "cae5f888d26fb3841325a8bd769ba676f99d4a67ff97ccb8b2c82dbf533caae2",
+    "direct.trace.jsonl": "7fec0100b1c74e89b441dfc9a44a871d9691a6ced3bdb73eaffd0f47e87404ee",
+    "rebuilt.trace.jsonl": "7fec0100b1c74e89b441dfc9a44a871d9691a6ced3bdb73eaffd0f47e87404ee",
+    "report.md": "4444a26f81109be043ab1d8b3413dc5b2f94dc954645f9c0c925356763923e11",
+    "cleanup.json": "81190d479974ecf328b53dd13d203be7d223bda4cb191bb0b6f31e00f326b651"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 57,
+  "assignment": "CL788, thanh lý vượt tiền trả lỗ. Kiểm giữ depth bốn lot, thử cash chịu lỗ đúng một hai ba lot.",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F18"
+}

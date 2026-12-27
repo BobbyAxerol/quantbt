@@ -1,0 +1,36 @@
+{
+  "attempt": "CL950-01",
+  "profile": "Synthetic offline. test_minimum_fee_is_charged_per_fill, test_portfolio_route_is_the_case_without_a_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL950-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c0f85a56590875dc82e514674490301506a7c7ee532f6ae15bd5aff392c5d5c5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_minimum_fee_is_charged_per_fill": 48,
+    "test_portfolio_route_is_the_case_without_a_minimum": 6
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 42
+  },
+  "sha256": {
+    "test_copy.py": "683cb8f607d046e282addc549062f691a39e1a57e1b3164824f132ad7cd2d993",
+    "plan_copy.md": "6eb373536fbcdf06697936ec567fd936c7a98971dfc8cdf6b4bbc4e3732686a9",
+    "direct.xml": "0ec17b1403c44774bf2212b0eadb7bd25aa5454e97ddcca9515e7c8d65d85ef2",
+    "rebuilt.xml": "02a3a0f917b22a4f4e8f9b60f7c34d5a028e0391f2a8ae63752a4de828497c0e",
+    "direct.trace.jsonl": "23e3543a4400e5dc1e232afc00b9e2d68e493ce35ad1521c07b6be4dad1d1fc1",
+    "rebuilt.trace.jsonl": "23e3543a4400e5dc1e232afc00b9e2d68e493ce35ad1521c07b6be4dad1d1fc1",
+    "report.md": "df193ae7bff55884c09d85b97d66be8ee4a6e60088bcc4302e7761c6cbbdcbdb",
+    "cleanup.json": "f6981472239496f40b9ebc5cb891338401787c20b8841aa41ffffe6b918500f8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 54,
+  "assignment": "Event và portfolio một mã, đổi lot theo multiplier và phí tối thiểu",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F13"
+}

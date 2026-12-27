@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1191-01",
+  "profile": "Synthetic offline. test_a_discount_frees_only_its_owner, test_an_account_fee_schedule_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL1191-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ca1c7a97d2f8c7574a1f6eddefef2502ed72cb64c4fe07e4269341f52876c8a6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_a_discount_frees_only_its_owner": 24,
+    "test_an_account_fee_schedule_is_refused": 2,
+    "test_restore_between_reserve_and_fill": 16
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 12,
+    "restore": 16,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "c68ef76288ac848fede1826a72cf1e69e662e09acecfb1904da0a3f5889b2ad2",
+    "plan_copy.md": "1023a93fbd6793c4ce1f7bcde9ac4c112354ad0db1cfdff567ac0ae8a993187a",
+    "direct.xml": "918fabdbc36a14d1a542bfcbc891b885eae586f7c604f4f53e13d210de477565",
+    "rebuilt.xml": "59e66895f55170317fd933d41a30fc93802ec70eadc06fd498d2c8bc969847eb",
+    "direct.trace.jsonl": "8e5ec28f0fdca31cdb60f7e7e90ee5e4a6e288c2f5837cdf47180a9195ac8589",
+    "rebuilt.trace.jsonl": "8e5ec28f0fdca31cdb60f7e7e90ee5e4a6e288c2f5837cdf47180a9195ac8589",
+    "report.md": "91c1c1df8f15bb443571f5b04b80b9c1bdfaed1464d0da64f7389afde0cde3ec",
+    "cleanup.json": "850ca2178fef6d2f164db07bc50e364b4ef4db9fa99948d9360cd65f1cebd5dc"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "CL877, cận vốn của alpha. Kiểm chỉ một owner có fee discount, đo vốn giữ trước fill.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F15"
+}

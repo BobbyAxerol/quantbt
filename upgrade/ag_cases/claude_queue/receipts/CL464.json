@@ -1,0 +1,40 @@
+{
+  "attempt": "CL464-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL464-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "84eacaf1570c2e2f9117b47578a7dc3c8f1df17aec01b56647adaf5961233fd4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_fixing_against_the_reversal": 12,
+    "test_future_payment_rate_does_not_change_the_prefix": 2,
+    "test_restore_between_fixing_and_payment": 8,
+    "test_states_between_fill_and_payment": 16
+  },
+  "trace_kinds": {
+    "reversal": 12,
+    "states": 16,
+    "restore": 8,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "9c43cf8c6e653d525320a813bdaaa24c284a063abb9257a473d20845df5bad8c",
+    "plan_copy.md": "d02ae60391f13dbdea9a3338dba5bafb9dd88a6dc2794136bd94aefba626440d",
+    "direct.xml": "e5aebbc3f4c13ec2459c135e7348639d7c34210e3607e43305c51e41c5b9ff9e",
+    "rebuilt.xml": "993721eda50b5d37fd97c40ae1191ecb496da567be15a820f6be6dffdb1c9824",
+    "direct.trace.jsonl": "664d08770b6e40dbd8d3846361b2a6289bd19023b68dd3674c19aafb8f76d51d",
+    "rebuilt.trace.jsonl": "664d08770b6e40dbd8d3846361b2a6289bd19023b68dd3674c19aafb8f76d51d",
+    "report.md": "e6fa8831ef168b7bc104de460c81adb57550373702537db505b6422bdb1498c9",
+    "cleanup.json": "5914ec8a0e6b4c75c6bd5f5e4ffb8bd0e03ebc5a15500d8c091f8315608b2492"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Funding hợp đồng linear, fixing trước reversal cùng ns.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}

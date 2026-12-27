@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1100-03",
+  "profile": "Synthetic offline. test_each_clock, test_late_slot",
+  "receipt": ".maturin/claude-review-01/receipts/CL1100-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8e6200c2e09a742f185fb30cfd8d0bd039a979ac13ecaa7b42e0113ddb289e30",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_each_clock": 18,
+    "test_late_slot": 10,
+    "test_recorded_resting_child_unknown_at_its_slot": 2,
+    "test_restore": 6,
+    "test_restore_late_slot": 4
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 24,
+    "restore": 10,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "e92386a95a2d6fb5faf6495e337c1dfb064f4a94ce78cdbad05dc51103ab018c",
+    "plan_copy.md": "a824fecc472269ef5c4ce67ce34874e1ba79bdedac914035c14d71e70fd05300",
+    "direct.xml": "d440d5241a7b1f6bc8b8e46c7feb7c17acfdf3d7c621dbec5e3b9a3905df0a2c",
+    "rebuilt.xml": "47d697827c6d6001c0a77af7ad7313e28fade0b3bf180e4033f9016d1dba774c",
+    "direct.trace.jsonl": "0c946164c8fc8da0bbff2ebdc92da42d48a81829818e09facf4b1cce357429ec",
+    "rebuilt.trace.jsonl": "0c946164c8fc8da0bbff2ebdc92da42d48a81829818e09facf4b1cce357429ec",
+    "report.md": "678c8da9fcc1daeb030899e53ee6dc5a37ae697b2e5ba463deb4b103b40f255f",
+    "cleanup.json": "508113297bed817f93ba46a09c323fe10bcd800273943de1ca245b11b1668c9f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Iceberg và slice. Kiểm slice mới khi slice trước chưa nhận ACK.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F16"
+}

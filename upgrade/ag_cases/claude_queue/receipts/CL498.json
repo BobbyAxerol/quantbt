@@ -1,0 +1,40 @@
+{
+  "attempt": "CL498-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL498-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7c53d23b27b370f71ed38a748f2dafb8af51ed7007d3d976153e61c3ddb9c656",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 47,
+  "trace_rows_per_role": 47,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_control_no_pending_order": 2,
+    "test_pending_buy_gives_no_credit": 12,
+    "test_pending_sell_then_cancel": 24,
+    "test_restore_around_the_cancel": 9
+  },
+  "trace_kinds": {
+    "sell-a": 24,
+    "buy-a": 12,
+    "control": 2,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "6dba85f46c42fcc6ea0b500a4c96d8fee71ba78179fb5c647a849d6327308aba",
+    "plan_copy.md": "885706a924e2dcb9c9da445036ac758c803be99ca6706faf046942520951f551",
+    "direct.xml": "d5f0a62f13f44ead37650cb1402a1c7043f3fb1d6afcba5ccbafe7267168532b",
+    "rebuilt.xml": "727b1193c0888497cb350618a07641c1ce3e4b73b5a63103e28528e6611372e9",
+    "direct.trace.jsonl": "fd99a499431eb2d25814f07bcf59b1810976c902e79c3aac9d5116ba67e19509",
+    "rebuilt.trace.jsonl": "fd99a499431eb2d25814f07bcf59b1810976c902e79c3aac9d5116ba67e19509",
+    "report.md": "e10cf577f5eaa3051ec12b9cf2d557de80e72898b679288e0fd32c6756ed97e1",
+    "cleanup.json": "fd72d7830598d2219bef6b1c5c45d68df9ef80d01d2d337981e7c2e2cb27f04a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Stress portfolio theo dữ kiện khai báo, offset lệnh pending mất sau cancel.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 47
+}

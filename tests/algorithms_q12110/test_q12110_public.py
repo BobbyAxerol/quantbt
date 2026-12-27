@@ -580,3 +580,24 @@ def test_external_amend_is_rejected_but_cancel_is_admitted_for_reserved_children
     cancel = OrderExecutionCommand(command_id=9000, action="cancel", order_id=order_id)
     admitted = replace(value.order_bundle, scheduled_commands=(scheduled(cancel, 3),))
     assert admitted.scheduled_commands[0].command is cancel
+
+
+@pytest.mark.parametrize("cash,second,expected", [
+    (1999, 100, []), (2000, 100, [(3, 2, 100)]),
+    (2200, 100, [(3, 2, 100), (20, 2, 100), (40, 1, 100)]),
+    (2200, 750, [(3, 2, 100), (20, 2, 750)]),
+])
+def test_twap_spot_rechecks_child_reserve_before_later_opportunity(cash, second, expected):
+    # The market child reserves its size at the instrument upper bound (1000).
+    # At 2200 the second child can arrive. Its cost decides whether the last can.
+    from dataclasses import replace
+
+    spec = task(market_slicing(twap=True), place=template(style="market", price_ticks=None))
+    replay = request(spec, opportunities=(
+        opportunity(1, 3, 2), opportunity(2, 20, 2, price=second), opportunity(3, 40, 1)))
+    result = run(replace(replay, opening_balances=(
+        (0, 0, (cash, 0, 0, 0, 0, 0, 0)), replay.opening_balances[1])))
+    assert [(row["economic_at"], row["fill_delta_lots"], row["fill_price_ticks"])
+            for row in fills(result)] == expected
+    assert_finances(result, quote=cash - sum(q*p for _, q, p in expected),
+                     base=sum(q for _, q, _ in expected))

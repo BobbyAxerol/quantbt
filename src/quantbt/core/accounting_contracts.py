@@ -8,6 +8,7 @@ the reported equity path without reusing the matcher's accounting state.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from math import fsum, ulp
 from typing import Mapping, Sequence
 
 import numpy as np
@@ -83,6 +84,12 @@ def build_native_accounting_audit(
     if np.any(~np.isfinite(contract_size)) or np.any(contract_size <= 0.0):
         raise ValueError("contract_sizes must be finite and > 0")
 
+    # A completed liquidation must be exactly flat in lots. Keep historical
+    # packets without a declared grid on their original quantity contract.
+    grid = (getattr(result, "metadata", {}) or {}).get("liquidation_quantity_steps_v1")
+    steps = np.zeros(n_symbols) if grid is None else np.asarray(grid, dtype=float)
+    if steps.shape != (n_symbols,) or not np.all(np.isfinite(steps)) or np.any(steps < 0.):
+        raise ValueError("liquidation quantity steps must align with symbols and be finite and nonnegative")
     closes = _close_matrix(result.closes, index, symbols)
     actual_positions = _position_matrix(result.positions, index, symbols)
     fees = _series_values(result.fees, index)
@@ -121,7 +128,7 @@ def build_native_accounting_audit(
             delta = float(fill.signed_qty)
             fill_delta[bar, col] += delta
             qty[col], average_entry[col], realized = _apply_linear_fill(
-                qty[col], average_entry[col], delta, float(fill.price), contract_size[col]
+                qty[col], average_entry[col], delta, float(fill.price), contract_size[col], steps[col]
             )
             cumulative_realized[col] += realized
         start = bar
@@ -177,9 +184,9 @@ def build_native_accounting_audit(
         terminal_symbol_pnl = position_path[liquidation_bar] * (prices - average_entry_path[liquidation_bar]) * contract_size
         terminal_position_pnl = np.zeros(n_bars, dtype=np.float64)
         terminal_position_pnl[liquidation_bar] = terminal_symbol_pnl.sum()
-        liquidation_cost[liquidation_bar] = (float(result.initial_capital)
-            + realized_path[liquidation_bar].sum() + terminal_symbol_pnl.sum()
-            - cumulative_fees[liquidation_bar] - cumulative_funding[liquidation_bar])
+        liquidation_cost[liquidation_bar] = fsum((
+            float(result.initial_capital), *realized_path[liquidation_bar], *terminal_symbol_pnl,
+            -cumulative_fees[liquidation_bar], -cumulative_funding[liquidation_bar]))
         if point is not None and not np.isclose(liquidation_cost[liquidation_bar],
                                               point["pre_liquidation_equity"], rtol=0, atol=tolerance):
             raise ValueError("chronological pre-liquidation equity fails independent accounting")
@@ -202,19 +209,26 @@ def build_native_accounting_audit(
         )
 
     cumulative_liquidation = np.cumsum(liquidation_cost)
-    expected_equity = (
-        float(result.initial_capital)
-        + realized_path.sum(axis=1)
-        + unrealized_path.sum(axis=1)
-        - cumulative_fees
-        - cumulative_funding
-        - np.cumsum(borrow_carry)
-        - cumulative_liquidation
-    )
+    # Keep the audit independent of the runtime posting accumulator.
+    # A sequence of sub-ULP fees and funding can move a large cash balance
+    # even when subtracting the two components separately rounds both away.
+    capital = float(result.initial_capital)
+    adjustments = -np.cumsum(borrow_carry) - cumulative_liquidation
     if terminal_position_pnl is not None:
-        expected_equity += np.cumsum(terminal_position_pnl)
+        adjustments += np.cumsum(terminal_position_pnl)
     if executed_closeout:
-        expected_equity += np.cumsum(insolvency_writeoff)
+        adjustments += np.cumsum(insolvency_writeoff)
+    if ulp(capital) > tolerance:
+        expected_equity = np.fromiter(
+            (fsum((capital, *realized, *floating, -fee, -bill, adjustment))
+             for realized, floating, fee, bill, adjustment in zip(
+                 realized_path, unrealized_path, cumulative_fees, cumulative_funding,
+                 adjustments, strict=True)),
+            dtype=np.float64, count=n_bars,
+        )
+    else:
+        expected_equity = (capital + realized_path.sum(axis=1) + unrealized_path.sum(axis=1)
+                           - cumulative_fees - cumulative_funding + adjustments)
 
     signed_notional = position_path * closes * contract_size.reshape(1, -1)
     long_notional = np.where(signed_notional > 0.0, signed_notional, 0.0).sum(axis=1)
@@ -255,6 +269,8 @@ def build_native_accounting_audit(
         ledger['insolvency_writeoff'] = insolvency_writeoff
         ledger['cumulative_insolvency_writeoff'] = np.cumsum(insolvency_writeoff)
     if terminal_position_pnl is not None:
+        # Memo only. The signed allocation already reconciles the zero floor.
+        ledger["bankruptcy_deficit"] = np.maximum(0., -liquidation_cost)
         ledger["terminal_position_pnl"] = terminal_position_pnl
         ledger["cumulative_terminal_position_pnl"] = np.cumsum(terminal_position_pnl)
 
@@ -386,7 +402,18 @@ def _apply_linear_fill(
     delta: float,
     fill_price: float,
     contract_size: float,
+    step: float = 0.0,
 ) -> tuple[float, float, float]:
+    if step > 0.0:
+        # Reconstruct from the signed fills themselves. Never round away
+        # an unexecuted final lot or use the engine's reported position.
+        previous = round(position / step)
+        change = round(delta / step)
+        if ((delta != 0. and change == 0)
+                or abs(delta - change * step) > min(8 * np.spacing(abs(delta)), step * 1e-8)):
+            raise ValueError("liquidation fill outside declared quantity grid")
+        lots, basis, pnl = _apply_linear_fill(previous, average_entry, change, fill_price, contract_size * step)
+        return lots * step, basis, pnl
     if delta == 0.0:
         return position, average_entry, 0.0
     new_position = position + delta

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL435-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL435-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ddcc864c169971fceb9ad50a272a00e1ba2472173e06ec406e004ce737aebcd8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_future_observation_keeps_the_prefix": 2,
+    "test_gap_through_the_stop_before_the_new_peak": 16,
+    "test_restore_while_the_limit_rests": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 4,
+    "prefix": 2
+  },
+  "sha256": {
+    "test_copy.py": "87e6067e87e39d8aeda38183a793b97402a211c95c51a1866fb0a6b032e2b572",
+    "plan_copy.md": "66a863c44ef5aa29f08a2f3c0118e4b747f5f61e4979e36a5a385816216e228c",
+    "direct.xml": "19ca9755229f8de66baa960637c6a2c0566e709295ece004324ebe726096cf60",
+    "rebuilt.xml": "bcdd5e262f75eaa2cdf7ad09d07680747ed7e662e1125a7ab0051b1bfa9fe632",
+    "direct.trace.jsonl": "01ae4927a2bee4aee97ff1eaeb97ca7b55574e7c1b6ba8583722a7a12f854b45",
+    "rebuilt.trace.jsonl": "01ae4927a2bee4aee97ff1eaeb97ca7b55574e7c1b6ba8583722a7a12f854b45",
+    "report.md": "8baa25df17773c8350a0c63ae667bd5d45f6794c491ac6d421f743b06ac990dd",
+    "cleanup.json": "1bf1066fc1611475643239e0cec1a076939536f0f628b8daabb8130a3936f471"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Trailing theo bước giá lẻ, gap qua stop trước đỉnh mới.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 22
+}

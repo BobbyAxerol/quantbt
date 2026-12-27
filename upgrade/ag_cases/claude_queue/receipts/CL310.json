@@ -1,0 +1,172 @@
+{
+  "attempt": "CL310-05",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL310-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "989dc9f51aa88ae7e044ba7e378ae0db3c4bd592294e5a142128fb8942c29075",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_control_same_deadline_without_stp": 32,
+    "test_pinned_today_not_approved_child_refusals_around_the_deadline": 32,
+    "test_restore_between_child_request_and_refusal": 4
+  },
+  "trace_kinds": {
+    "main": 32,
+    "control": 32,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "3e998fd7237d6596c6cb48b4450650c02b69688437cfbb562c43bdd1e15344df",
+    "plan_copy.md": "517c0721f1a68765bf3e9fbb01df1fb9b33e26c8c67826e0fa303a4d7ff79244",
+    "direct.xml": "40d9d95f14610d5db828186641adde3a9257587289467df5748519aa666a6bcb",
+    "rebuilt.xml": "7b3b90e06e85af3080e3263347df2c3d8baa79db02fd17cbe89cae22c452adaa",
+    "direct.trace.jsonl": "f07cadbee06c38436612cafd93a4966edfb59936218ae0c1d458e6271e6d13ee",
+    "rebuilt.trace.jsonl": "f07cadbee06c38436612cafd93a4966edfb59936218ae0c1d458e6271e6d13ee",
+    "report.md": "3a559c7a722317e92b810f83364c744102f7d8e1dc8acf5c0f742d9a1e06d789",
+    "cleanup.json": "d85357005003ddc8f32dfe0f63ccb8e4a6d1011e99148402175ebb40ac5379af"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 68,
+  "assignment": "Entry nhận một phần rồi ngừng. Dời STP reject của child sang hai phía deadline parent.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_child_refusals_around_the_deadline[1-native-13]",
+    "request_hash": "568627fda1cc84113e1a85cc2c54b1d0fbc794e31d1465083139e8d507dd45f0",
+    "expected": {
+      "cash": 19998,
+      "entry_cancel_requests": [
+        12
+      ],
+      "exit_requests": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "expired_on_arrival": 0,
+      "fills": [
+        [
+          2,
+          2,
+          100
+        ]
+      ],
+      "lot_refusals": 29,
+      "position": [
+        2
+      ],
+      "stopped": [
+        "MAXIMUM_ACTIONS"
+      ]
+    },
+    "observed": {
+      "cash": 19998,
+      "entry_cancel_requests": [
+        12
+      ],
+      "exit_requests": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "expired_on_arrival": 0,
+      "fills": [
+        [
+          2,
+          2,
+          100
+        ]
+      ],
+      "lot_refusals": 29,
+      "position": [
+        2
+      ],
+      "stopped": [
+        "MAXIMUM_ACTIONS"
+      ]
+    },
+    "proposed": {
+      "cash": 19982,
+      "entry_cancel_requests": [
+        12
+      ],
+      "exit_requests": [
+        12
+      ],
+      "expired_on_arrival": 0,
+      "fills": [
+        [
+          2,
+          2,
+          100
+        ],
+        [
+          12,
+          -2,
+          93
+        ]
+      ],
+      "lot_refusals": 0,
+      "position": [
+        0
+      ]
+    }
+  },
+  "pinned_behavior_cases": 32,
+  "pass_count_by_junit_per_role": 68
+}

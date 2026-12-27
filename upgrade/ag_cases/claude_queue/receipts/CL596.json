@@ -1,0 +1,37 @@
+{
+  "attempt": "CL596-02",
+  "profile": "Synthetic offline. test_cash_journal_read_in_reverse_page_order, test_cut_before_and_after_the_reversal",
+  "receipt": ".maturin/claude-review-01/receipts/CL596-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "98b3108fd8ff3ade9bacf9a88e23b1af457b3538461591fbc7d9c6e9e3ee9d0b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_cash_journal_read_in_reverse_page_order": 10,
+    "test_cut_before_and_after_the_reversal": 40,
+    "test_one_run": 10
+  },
+  "trace_kinds": {
+    "new": 10,
+    "control": 50
+  },
+  "sha256": {
+    "test_copy.py": "f618e60d81a16aaf400adc35f2e01da648661c90e858fec8e390d4e45510df10",
+    "plan_copy.md": "4ec155db923b8b2af99b3f85edc46aabae7e5596b1526fb8057a06fc1d8e1265",
+    "direct.xml": "1bca7ec9795ee9df461426d75b764decde526931e1b8a538779cdc91bc384f08",
+    "rebuilt.xml": "22f07ee30a2c473c89181509d78c661272aec5c61f091bdd15a6e992508efc96",
+    "direct.trace.jsonl": "763b85b2ed455a93dda49b2552b65d801678d07912941f2470d105cd50a8e0fa",
+    "rebuilt.trace.jsonl": "763b85b2ed455a93dda49b2552b65d801678d07912941f2470d105cd50a8e0fa",
+    "report.md": "113cde605c330bc4da8345d407b637f3b121eb73458ba15394a8b6301767fcef",
+    "cleanup.json": "7ce106917983bd02568987785ebee9cb877ea509a5d3cc8a252410acbb3d0d4a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Reversal có maker rebate và phí đóng làm phần cũ hòa đúng một quantum. Đảo trang trước và sau reversal, đối chiếu episode và NAV.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F13"
+}

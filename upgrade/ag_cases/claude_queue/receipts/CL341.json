@@ -1,0 +1,37 @@
+{
+  "attempt": "CL341-01",
+  "profile": "Offline synthetic. F13 repeated delivery across NET history segments",
+  "receipt": ".maturin/claude-review-01/receipts/CL341-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b3d29e2d61141acddd91b6ceed294796797894ffc94b33ec6cd4222266af3758",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_pinned_today_not_approved_the_same_trade_delivered_again": 16,
+    "test_reused_source_event_on_the_same_or_another_symbol": 64
+  },
+  "trace_kinds": {
+    "guard": 32,
+    "control": 32,
+    "lineage": 16
+  },
+  "sha256": {
+    "test_copy.py": "c8a308f299466aebdfdd6cd99d31d7b943c8937f0b7e5bf32f0e71931ff3a8cf",
+    "plan_copy.md": "8d65f34826942a8bb029d81cc08ebcb4d8fd114c75a616e3c085a1ce0a6ccff5",
+    "direct.xml": "5c17e847bc5c392959076717fa28311c3e0be6e38b5f00eff6d6ddf565003e14",
+    "rebuilt.xml": "4bdfa072f47dd4eba6ac278e17105967b803e6333293ce9c391e9ee80fd414ca",
+    "direct.trace.jsonl": "53dc9882320f0db890b8fa1fe47eba978614eb56f7a79be71f16eef94720e177",
+    "rebuilt.trace.jsonl": "53dc9882320f0db890b8fa1fe47eba978614eb56f7a79be71f16eef94720e177",
+    "report.md": "7c1d1747c72e34f6e8e841d5cf75f10f74f6de474b5ced099e4f7b884ae6aa50",
+    "cleanup.json": "2042e065f39980b67940cce6012f596d69f541402260c7835590eec504540327"
+  },
+  "independent_replay": {
+    "cases": 80,
+    "trace": "53dc9882320f0db890b8fa1fe47eba978614eb56f7a79be71f16eef94720e177"
+  },
+  "witness": "Same fill under a new operation ID. At 104, one-run net 796 cents becomes 1593 on linked V1. V2 refuses the repeated source. Open."
+}

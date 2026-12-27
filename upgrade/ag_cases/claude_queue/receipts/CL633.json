@@ -1,0 +1,76 @@
+{
+  "attempt": "CL633-03",
+  "profile": "Synthetic offline. test_join, test_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL633-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "d62778b61f11b1c104b5c6b00a50ac49fe3b51954e4b103bb90fd107a9132d76",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_join": 32,
+    "test_one_run": 8
+  },
+  "trace_kinds": {
+    "control": 10,
+    "guard": 30
+  },
+  "sha256": {
+    "test_copy.py": "555e0b2fd100d938480b08cf161ac212ffa5d63eadf2af6211881656cf88f66e",
+    "plan_copy.md": "e580b61296346b62873e0d275ca7d89fc4352e2f5475dfad37420c3fce7f5007",
+    "direct.xml": "94db089c54cb251013ed7793a135bb23b907dc1c21322f00033996bcf64349f3",
+    "rebuilt.xml": "1c9bbdcae8eb7f0ec79b5a117eab0d002751540557a09c0dff152e9bee5abf59",
+    "direct.trace.jsonl": "e093be05487987e4dac87b6338caf2bcca5731d57a51de88b2847eb3931d72a3",
+    "rebuilt.trace.jsonl": "e093be05487987e4dac87b6338caf2bcca5731d57a51de88b2847eb3931d72a3",
+    "report.md": "c561371c3dfedb3840809067e0fc6934acb6d5f0730327446be37db498f13620",
+    "cleanup.json": "a3b79a544803920ff72a9497e03ba4af5f805b844f954ac24fcf96c8d7cca64c"
+  },
+  "failed_ids": [
+    "test_join[new--1-both]",
+    "test_join[new--1-s2]",
+    "test_join[new-1-both]",
+    "test_join[new-1-s2]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Lặp khi có funding giữa hai lần đóng, restore trước nối và kiểm tác động tiền.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_join[new-1-s2]",
+    "request_hash": "53e7f7e84674cf9bac8bf8157304442c6df5a5d5ffaf52a1cc4a3e1f3406507f",
+    "observed": {
+      "booked": [
+        40,
+        10,
+        3,
+        27,
+        0
+      ],
+      "join": "REFUSED"
+    },
+    "expected": {
+      "booked": [
+        40,
+        10,
+        3,
+        27,
+        0
+      ],
+      "join": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee": 10,
+        "funding": 3,
+        "net": 27,
+        "win_rate": 1.0
+      }
+    }
+  }
+}

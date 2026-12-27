@@ -1,0 +1,43 @@
+{
+  "attempt": "CL403-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL403-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "a64864f33693ab90f4d2f6822b8cdbffdd127d9955f56a7a4e6d1e1222300644",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 23,
+  "trace_rows_per_role": 23,
+  "distinct_trace_request_hashes": 23,
+  "test_groups": {
+    "test_nautilus": 6,
+    "test_restore": 2,
+    "test_substitute_known_evidence": 8,
+    "test_substitute_same_side_print_never_fills_the_resting_order": 4,
+    "test_unknown_aggressor_is_refused_at_the_contract": 3
+  },
+  "trace_kinds": {
+    "guard": 7,
+    "control": 4,
+    "new": 10,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "89da7eb7e72585fcdde469601dd4c93d5266660f784f1bfb9bec4dc47df9bab2",
+    "plan_copy.md": "606c7ed48cd98e7880e55320757171e0b41b9bd6ad442f1889eac3b6af26d170",
+    "direct.xml": "7eacf3b2e373e62ab0fa1913ad44a4fcf768572e3f3614a909a99bcb5dd7f74b",
+    "rebuilt.xml": "1f39023c579d02b21562be2729c7eb0679b14e1fa4325517d03cfb7aa1ac11ac",
+    "direct.trace.jsonl": "9b37c538b53a2ca0de21b99e389bc86aabce6e5101ccc8480f6b19d0aa88e676",
+    "rebuilt.trace.jsonl": "9b37c538b53a2ca0de21b99e389bc86aabce6e5101ccc8480f6b19d0aa88e676",
+    "report.md": "1212198d1a4cc43ce85e1bb4125b5ec3ed05ae98e069a0c49cf5187fbcb03854",
+    "cleanup.json": "13c193c404d7764ec67f51cd5e9a7ae26e5c7fbe4512852604acb2a292f4a1a0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 23,
+  "assignment": "Ưu tiên hàng đợi tại một mức, trade không rõ aggressor.",
+  "coverage_gap": "Không khai được bên chủ động không rõ (aggressor 0/None bị từ chối)",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 23
+}

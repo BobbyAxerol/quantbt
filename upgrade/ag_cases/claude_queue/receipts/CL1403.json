@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1403-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1403-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6510bcf92c0222227ed253a24f796e3756e4741c011493b4aa70cc2cda7a229e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_each_clock": 22,
+    "test_restore": 34
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 20,
+    "restore": 34
+  },
+  "sha256": {
+    "test_copy.py": "dcfab35d3addcd41db698ac5cf29c7de03860a1bcd9d07dcb532349c01b5b74c",
+    "plan_copy.md": "751a406c0132b52dd47f520a72660910d83a4419050c4f4df8f4885cb9acc4ea",
+    "direct.xml": "af0b025475c4d7cc70e6fa3e887b94f53b1c0257b2ab5c1aacd01aabcab580cd",
+    "rebuilt.xml": "3c5db9d2846d6a343e41791c1d3b9a5f59630d3f88446cb278479c4a766cfd46",
+    "direct.trace.jsonl": "3e81e56eb9c5d8f912451778c14c21ae226e2d424940acae1deaed5e3fd39fd9",
+    "rebuilt.trace.jsonl": "3e81e56eb9c5d8f912451778c14c21ae226e2d424940acae1deaed5e3fd39fd9",
+    "report.md": "e7290dd9e456cc6913261c0bab4ec7d647d045ae0526bd2d58fdaa4339ae6396",
+    "cleanup.json": "0d8a42454cd751ff6d1c54a2a0ae9e702c25f5a7ee3e96ad53ccb4b93cfa8824"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Phục hồi book. Kiểm restore giữa hai trade cùng giá có ID kề nhau trên 2^53.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F16"
+}

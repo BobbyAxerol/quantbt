@@ -265,3 +265,148 @@ fn qualified_execution_checks_source_and_current_frontiers_and_age() {
     let step = queue.preview_step(&book, &cursor).unwrap();
     assert_eq!(step.grant().unwrap().lots, 2);
 }
+
+#[test]
+fn cold_queue_between_same_clock_prints_preserves_fifo_and_consumed_lots() {
+    use crate::checkpoint_codec;
+    use std::collections::BTreeMap;
+    let mut book = seeded();
+    let mut queue = QueueStateV1::new();
+    queue.rest(rest(481, 2, 10)).unwrap();
+    queue.rest(rest(401, 3, 10)).unwrap();
+    let mut pending = BTreeMap::new();
+    for (seq, lots) in [(11, 11), (12, 3)] {
+        let event = print(seq, seq, lots);
+        book.apply(&event, 101).unwrap();
+        pending.insert(seq, queue.qualify_trade(&book, &event, 101).unwrap());
+    }
+    let first = queue
+        .begin_qualified_trade(&book, &pending.remove(&11).unwrap(), 101)
+        .unwrap();
+    let step = queue.preview_step(&book, &first).unwrap();
+    let grant = step.grant().unwrap();
+    assert_eq!((grant.order_id, grant.lots), (481, 1));
+    assert!(step.cursor().is_closed());
+    queue.commit_step(&book, step, || Ok(())).unwrap();
+
+    let bytes = checkpoint_codec::encode(&(&book, &queue, &pending)).unwrap();
+    let (mut cold_book, mut cold_queue, mut cold_pending): (
+        LiquidityStateV1,
+        QueueStateV1,
+        BTreeMap<u64, QualifiedQueueTradeV1>,
+    ) = checkpoint_codec::decode(&bytes).unwrap();
+    rebind_durable_liquidity_v1(&mut cold_book, &mut cold_queue, &mut cold_pending).unwrap();
+    assert_eq!(
+        cold_queue.begin_qualified_trade(&cold_book, &pending[&12], 101),
+        Err(FinancialErrorV1::StalePreview)
+    );
+    for (b, q, p) in [
+        (&book, &mut queue, &pending),
+        (&cold_book, &mut cold_queue, &cold_pending),
+    ] {
+        let mut cursor = q.begin_qualified_trade(b, &p[&12], 101).unwrap();
+        for expected in [(481, 1), (401, 2)] {
+            let step = q.preview_step(b, &cursor).unwrap();
+            let grant = step.grant().unwrap();
+            assert_eq!((grant.order_id, grant.lots), expected);
+            cursor = step.cursor().clone();
+            q.commit_step(b, step, || Ok(())).unwrap();
+        }
+        assert!(cursor.is_closed());
+        assert!(
+            q.begin_qualified_trade(b, &p[&12], 101)
+                .unwrap()
+                .is_closed()
+        );
+        assert_eq!(
+            (
+                q.counters().trades,
+                q.counters().external_lots_removed,
+                q.counters().lots_granted
+            ),
+            (2, 10, 4)
+        );
+        let remaining = q.orders().unwrap();
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(
+            (remaining[0].order_id, remaining[0].remaining_lots),
+            (401, 1)
+        );
+    }
+    assert_eq!(queue.orders().unwrap(), cold_queue.orders().unwrap());
+}
+
+#[test]
+fn delayed_trade_keeps_only_the_economically_eligible_fifo_prefix_after_restore() {
+    use crate::checkpoint_codec;
+    use std::collections::BTreeMap;
+    let mut book = seeded();
+    let mut queue = QueueStateV1::new();
+    queue.rest(rest(51, 2, 10)).unwrap();
+    let mut junior = rest(21, 3, 10);
+    junior.known_at = 102;
+    queue.rest(junior).unwrap();
+    let delayed = print(11, 77, 15);
+    book.apply(&delayed, 103).unwrap();
+    let token = queue.qualify_trade_at(&book, &delayed, 101, 103).unwrap();
+    assert_eq!(token.source_known_at(), 103);
+    let bytes =
+        checkpoint_codec::encode(&(&book, &queue, BTreeMap::from([(77u64, token)]))).unwrap();
+    let (mut book, mut queue, mut pending): (
+        LiquidityStateV1,
+        QueueStateV1,
+        BTreeMap<u64, QualifiedQueueTradeV1>,
+    ) = checkpoint_codec::decode(&bytes).unwrap();
+    rebind_durable_liquidity_v1(&mut book, &mut queue, &mut pending).unwrap();
+    let cursor = queue
+        .begin_qualified_trade(&book, &pending[&77], 103)
+        .unwrap();
+    let step = queue.preview_step(&book, &cursor).unwrap();
+    let grant = step.grant().unwrap();
+    assert_eq!((grant.order_id, grant.lots), (51, 2));
+    assert!(step.cursor().is_closed());
+    queue.commit_step(&book, step, || Ok(())).unwrap();
+    assert_eq!(queue.orders().unwrap()[0].remaining_lots, 3);
+    let next = print(12, 78, 1);
+    book.apply(&next, 104).unwrap();
+    let token = queue.qualify_trade_at(&book, &next, 102, 104).unwrap();
+    let cursor = queue.begin_qualified_trade(&book, &token, 104).unwrap();
+    let step = queue.preview_step(&book, &cursor).unwrap();
+    let grant = step.grant().unwrap();
+    assert_eq!((grant.order_id, grant.lots), (21, 1));
+}
+
+#[test]
+fn delayed_trade_before_reset_does_not_even_reduce_external_ahead() {
+    let mut book = seeded();
+    let mut queue = QueueStateV1::new();
+    queue.rest(rest(51, 2, 1)).unwrap();
+    queue.invalidate(7, 101).unwrap();
+    let mut snapshot = event(
+        11,
+        LiquidityEventKindV1::Snapshot { reset: true },
+        vec![level(-1, 101, 2)],
+    );
+    snapshot.epoch = 2;
+    book.apply(&snapshot, 102).unwrap();
+    queue.reset_symbol(7, 2, &snapshot.levels, 102).unwrap();
+    for (seq, economic, amount, expected) in [(12, 101, 1, None), (13, 102, 3, Some(1))] {
+        let mut e = print(seq, seq, amount);
+        e.epoch = 2;
+        book.apply(&e, 103).unwrap();
+        let token = queue.qualify_trade_at(&book, &e, economic, 103).unwrap();
+        let c = queue.begin_qualified_trade(&book, &token, 103).unwrap();
+        let step = queue.preview_step(&book, &c).unwrap();
+        assert_eq!(step.grant().map(|g| g.lots), expected);
+        assert!(step.cursor().is_closed());
+        queue.commit_step(&book, step, || Ok(())).unwrap();
+        assert!(
+            queue
+                .begin_qualified_trade(&book, &token, 103)
+                .unwrap()
+                .is_closed()
+        );
+    }
+    assert_eq!(queue.counters().external_lots_removed, 2);
+    assert_eq!(queue.counters().lots_granted, 1);
+}

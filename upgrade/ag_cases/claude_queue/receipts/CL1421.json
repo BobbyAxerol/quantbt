@@ -1,0 +1,70 @@
+{
+  "attempt": "CL1421-02",
+  "profile": "Synthetic offline. test_the_highest_source_of_a_report, test_the_last_free_id",
+  "receipt": ".maturin/claude-review-01/receipts/CL1421-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "52ca41bafef1e37094982f295ad75781283816957e37a960c031f31c0e75f7a2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 17,
+  "trace_rows_per_role": 17,
+  "distinct_trace_request_hashes": 17,
+  "test_groups": {
+    "test_the_highest_source_of_a_report": 2,
+    "test_the_last_free_id": 6,
+    "test_the_last_free_id_is_spent": 6,
+    "test_the_source_of_a_fill_at_the_event_limit": 2,
+    "test_the_source_of_a_report_above_the_limit": 1
+  },
+  "trace_kinds": {
+    "guard": 10,
+    "not-approved": 2,
+    "control": 3,
+    "new": 2
+  },
+  "sha256": {
+    "test_copy.py": "8e4a27baa918540432acb3ef704bf6b53ba00ac2005e3f2f967511cbd3442067",
+    "plan_copy.md": "3a2306c845ae543dd020570edbc5baa61869dab309dd7eca88ed4f9da0e845d2",
+    "direct.xml": "497679455564149eec3f657b4da9c738038ad6fe968599723d5bc94319fbbb1b",
+    "rebuilt.xml": "03624a4b4b0c55b3e047bbaafa97ff980c94b3c8b8fcafefaa450ef47aca50d2",
+    "direct.trace.jsonl": "5d92bb70baf12d6cbe4fc973bbde3b098d7c82c756522a617e01e233f9c1d1df",
+    "rebuilt.trace.jsonl": "5d92bb70baf12d6cbe4fc973bbde3b098d7c82c756522a617e01e233f9c1d1df",
+    "report.md": "10bee0b7c0a9d632dfdecf96017ab92b5eafb60efffb3372ff6a9f0c22133578",
+    "cleanup.json": "57f82f51b6e391c244679963a7f3d8aecd49f4dec3a627645b0a13fcc0fd4318"
+  },
+  "failed_ids": [
+    "test_the_last_free_id_is_spent[operation-cut 8]",
+    "test_the_last_free_id_is_spent[source-cut 8]"
+  ],
+  "reported_distinct_hashes": 17,
+  "assignment": "Tập ID cần bảo toàn sau restore. Kiểm ID sát trần namespace công bố, một hợp lệ một bị chặn.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_the_last_free_id_is_spent[operation-cut 8]",
+    "request_hash": "d5f42e7d6a82d35d8f9a0663b73184a1b5c926e846e582d52ab32fb8a5e8915b",
+    "observed": {
+      "cash": {
+        "0": 115,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          72057594037927935,
+          1040,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 1,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}

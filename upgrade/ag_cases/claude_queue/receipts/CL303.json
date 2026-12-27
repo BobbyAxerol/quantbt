@@ -1,0 +1,97 @@
+{
+  "attempt": "CL303-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL303-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "beebea317716f88af7dfb6d7ae0097c44cfa5683e0f91efc84f7ef4613a473e9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_pinned_today_not_approved_price_amend": 40,
+    "test_size_amend_of_a_crossed_pair": 16
+  },
+  "trace_kinds": {
+    "price": 20,
+    "price_control": 20,
+    "size": 8,
+    "size_control": 8
+  },
+  "sha256": {
+    "test_copy.py": "c1f69c6d44ec554f0b74f6c5518fc5fed46b4a6490a145402e8ecf9e53776c2b",
+    "plan_copy.md": "0c2ad6d3c8f091888082ac0c7c3ba72fe8a88000ab88f9cb957ba029ba325dd1",
+    "direct.xml": "03ad163ca1042bc2e03fca47adac48340cceeaafca2f37cfb329d8f69bd29e22",
+    "rebuilt.xml": "04f4c82f246d977f3225287caaf2f8ff418fc91e84f5fe2327fcb94b7175a163",
+    "direct.trace.jsonl": "c1b49cb533ce8844a8134625339ffb98a1824586567c1064b1351fdf0fb77e23",
+    "rebuilt.trace.jsonl": "c1b49cb533ce8844a8134625339ffb98a1824586567c1064b1351fdf0fb77e23",
+    "report.md": "aa7affcd77070dee4d0f32be817a6bfb73b2add46c444492ce073e40f2efcbd5",
+    "cleanup.json": "1a1db154b1dadabda9ea5e34855893c91420c3646dbf30940e18210d880fc24a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Maker chỉ chéo sau amend giá. So khi sửa bị bác, được nhận, hoặc mất ưu tiên.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_price_amend[A-buys-book-far-110-own]",
+    "request_hash": "c778fdd4618cfbb9a0419d5fd46b75838bb8815e9d2c8e8101a8fd1db3bd6eb4",
+    "expected": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 1100,
+      "hold_cash1": 0,
+      "hold_lots0": 5,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "rejected": [],
+      "stp": [],
+      "working": [
+        10,
+        11
+      ]
+    },
+    "observed": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 1100,
+      "hold_cash1": 0,
+      "hold_lots0": 5,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "rejected": [],
+      "stp": [],
+      "working": [
+        10,
+        11
+      ]
+    },
+    "proposed": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 0,
+      "hold_cash1": 0,
+      "hold_lots0": 5,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "rejected": [],
+      "stp": [
+        [
+          10,
+          "STP_CANCEL_TAKER"
+        ]
+      ],
+      "working": [
+        11
+      ]
+    }
+  },
+  "pinned_behavior_cases": 40,
+  "pass_count_by_junit_per_role": 56
+}

@@ -1,0 +1,82 @@
+{
+  "attempt": "CL562-03",
+  "profile": "Synthetic offline. test_nesting, test_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL562-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6edcc6f5d94438e188406545ff0bdc3acbbe0a4801a4a0c373d1bb1a7ad9e701",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 88,
+  "trace_rows_per_role": 88,
+  "distinct_trace_request_hashes": 88,
+  "test_groups": {
+    "test_nesting": 48,
+    "test_one_run": 4,
+    "test_page_size_and_row_position": 24,
+    "test_short_mirror": 12
+  },
+  "trace_kinds": {
+    "guard": 62,
+    "control": 18,
+    "pinned_q_backdate": 8
+  },
+  "sha256": {
+    "test_copy.py": "70c5e9e22c690011dcce974c02c08659995e2963e4d8da8b9bc47925a0500b6a",
+    "plan_copy.md": "e1ef1e6b8f9bedfc23eec994375b8a82c5b91274774b466b6427ef072c949c3c",
+    "direct.xml": "933cae2d2d1838e7b34e652ffc0014462a4dfeb933d79a1e2b4c55c69edcdff9",
+    "rebuilt.xml": "073dca50fb286b25baf93dc9e5255ea120f2b07cf0913f2462465e90567f9419",
+    "direct.trace.jsonl": "c6ea910eec759df097164aa6dd48ab6599273aaae41250733a7892803ff7962c",
+    "rebuilt.trace.jsonl": "c6ea910eec759df097164aa6dd48ab6599273aaae41250733a7892803ff7962c",
+    "report.md": "aebeeb41ede1c99e79f1f4f8a7956b0d6241a4994e0c400d95e96815537a073a",
+    "cleanup.json": "47a618b6fcb4b4c4b53febbf34bc1c7331380421fc28b0749b48a324fd4ccdeb"
+  },
+  "failed_ids": [
+    "test_nesting[same-5-v1-flat]",
+    "test_nesting[same-5-v1-left]",
+    "test_nesting[same-5-v1-pairs]",
+    "test_nesting[same-5-v1-trio]",
+    "test_nesting[same-9-v1-flat]",
+    "test_nesting[same-9-v1-left]",
+    "test_nesting[same-9-v1-pairs]",
+    "test_nesting[same-9-v1-trio]",
+    "test_page_size_and_row_position[5-v1-flat-pages0]",
+    "test_page_size_and_row_position[5-v1-flat-pages1]",
+    "test_page_size_and_row_position[5-v1-left-pages0]",
+    "test_page_size_and_row_position[5-v1-left-pages1]",
+    "test_page_size_and_row_position[9-v1-flat-pages0]",
+    "test_page_size_and_row_position[9-v1-flat-pages1]",
+    "test_page_size_and_row_position[9-v1-left-pages0]",
+    "test_page_size_and_row_position[9-v1-left-pages1]",
+    "test_short_mirror[v1-flat]",
+    "test_short_mirror[v1-left]",
+    "test_short_mirror[v1-pairs]",
+    "test_short_mirror[v1-trio]"
+  ],
+  "reported_distinct_hashes": 88,
+  "assignment": "Event trùng chỉ ở đoạn giữa của bốn đoạn. Đổi cách lồng và vị trí phân trang, kiểm từ chối sớm nhất.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_nesting[same-5-v1-flat]",
+    "request_hash": "d2100ac297909857986498f3c3742d13f4d840af92c819eb56e40a8488015579",
+    "observed": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 572
+      },
+      "report": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 28,
+        "net_cents": 572,
+        "win_rate": 1.0
+      }
+    },
+    "expected": "REFUSED"
+  }
+}

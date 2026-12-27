@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1063-02",
+  "profile": "Synthetic offline. test_amend_before_the_client_hears, test_restore_while_the_report_travels",
+  "receipt": ".maturin/claude-review-01/receipts/CL1063-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3f39ed817754a5cf6c4b6ec2a0b5ec53705afa20fa7ec167b3f5bf713d25ac7a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 35,
+  "test_groups": {
+    "test_amend_before_the_client_hears": 19,
+    "test_restore_while_the_report_travels": 9,
+    "test_the_report_is_really_late": 4,
+    "test_while_the_report_travels": 8
+  },
+  "trace_kinds": {
+    "end": 16,
+    "control": 3,
+    "guard": 4,
+    "mid": 8,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "77be2a08fe78e57a3ca834e5458551d6a7ceab76766a93bd2ae621a70bb158a7",
+    "plan_copy.md": "053912d23ec66d30ab17a659fbffce4949f100da89e69ce892a5e6472605090b",
+    "direct.xml": "d2d6327d1ae199f28aabe29a1340cde5337d2146b37c163b23363f7df21b44c4",
+    "rebuilt.xml": "159f6d1c1eca1207814ec64bb91f15db814756cab67f74d9f9f7a58e0b38a34d",
+    "direct.trace.jsonl": "0325b9d7160d217aae1e8730458b8d9ac8e90afb732671af4769f1c18ed491a8",
+    "rebuilt.trace.jsonl": "0325b9d7160d217aae1e8730458b8d9ac8e90afb732671af4769f1c18ed491a8",
+    "report.md": "188c208d836cf76ef2f907b793bbab431cec5b366e33f8d1822192673ad544ac",
+    "cleanup.json": "258835808da48cd926640311cde330e84ce4eeeb28e14f6500e012f74d3233d3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 35,
+  "assignment": "AMEND giảm nhu cầu vay khi B đang treo. Kiểm B đã match nhưng client chưa nhận.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F18"
+}

@@ -1,0 +1,58 @@
+{
+  "attempt": "CL1410-01",
+  "profile": "Synthetic offline. test_the_operation_came_from_a_report",
+  "receipt": ".maturin/claude-review-01/receipts/CL1410-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "dc7c737dd4876c5817d8b38882503d6142e1ac41d4e65005c765c610d3235001",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_the_operation_came_from_a_report": 22
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 10
+  },
+  "sha256": {
+    "test_copy.py": "93cd19be1bdb5daf972f664a2cf4f3e692cec38bf1e8125a25999f081a685c05",
+    "plan_copy.md": "5f425407708bac405c1c2aa50f827b241de0700e365bbda5f750bf02f9ae09f0",
+    "direct.xml": "a1a8aa8048f65ce07b875fff235ebe48ba51dddd4152c4692fe7c3e99fc65f1d",
+    "rebuilt.xml": "d004b3d0bb088741ae55c734a3837764d61d38b13540ca215ad904a491cd1ca6",
+    "direct.trace.jsonl": "a4d155c32c707b4bb16ae4be46961b1fad1b266d6277fc402a14e4b64fd9dffb",
+    "rebuilt.trace.jsonl": "a4d155c32c707b4bb16ae4be46961b1fad1b266d6277fc402a14e4b64fd9dffb",
+    "report.md": "38aeddbe2934dce42471bf84948dd6f3ee09b3f239c2fe82aa1cf0aa9046a42e",
+    "cleanup.json": "90d2114d0bd5e8f95df2200f575709c6c89ce3133d3520de112ea3874d245d11"
+  },
+  "failed_ids": [
+    "test_the_operation_came_from_a_report[cut 12, heard-operation of the report-order done]",
+    "test_the_operation_came_from_a_report[cut 12, heard-operation of the report-order half done]",
+    "test_the_operation_came_from_a_report[cut 12, heard-source of the report-order done]",
+    "test_the_operation_came_from_a_report[cut 12, heard-source of the report-order half done]",
+    "test_the_operation_came_from_a_report[cut 8, not heard-operation of the report-order done]",
+    "test_the_operation_came_from_a_report[cut 8, not heard-operation of the report-order half done]",
+    "test_the_operation_came_from_a_report[cut 8, not heard-source of the report-order done]",
+    "test_the_operation_came_from_a_report[cut 8, not heard-source of the report-order half done]",
+    "test_the_operation_came_from_a_report[cuts 8 12-operation of the report-order done]",
+    "test_the_operation_came_from_a_report[cuts 8 12-operation of the report-order half done]",
+    "test_the_operation_came_from_a_report[one run-operation of the report-order done]",
+    "test_the_operation_came_from_a_report[one run-operation of the report-order half done]"
+  ],
+  "reported_distinct_hashes": 22,
+  "assignment": "Operation đã dùng, nguồn mới. Kiểm operation cũ từng thuộc report, lần mới qua operations.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_the_operation_came_from_a_report[one run-operation of the report-order done]",
+    "request_hash": "2a8461189eea135ad7d5f4873e4c250266929e14cc257043396b5e66473eb362",
+    "observed": {
+      "refused": "source is spent"
+    },
+    "expected": {
+      "refused": "operation is spent"
+    }
+  }
+}

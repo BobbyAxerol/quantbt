@@ -6,6 +6,9 @@ use serde::{Deserialize, Serialize};
 pub const FINANCIAL_CHECKPOINT_SCHEMA_V2: &str = "quantbt.financial_owner_checkpoint.v2";
 const MAGIC: &[u8; 8] = b"QBTFC002";
 const HEDGE_MAGIC: &[u8; 8] = b"QBTFC003";
+/// The same packets followed by nonzero released protection rights.
+const RELEASED_MAGIC: &[u8; 8] = b"QBTFR002";
+const HEDGE_RELEASED_MAGIC: &[u8; 8] = b"QBTFR003";
 const HEADER: usize = 48;
 // Owner metadata has its own budget; it cannot consume the caller's 1MiB.
 const MAX_OWNER_METADATA: usize = 4 * 1024 * 1024;
@@ -104,6 +107,14 @@ impl FinancialStreamCheckpointV2 {
     ) -> FinancialResult<()> {
         boundary.validate_restored(root, &self.packet.session)
     }
+    /// Checked before the target changes: a packet that already booked a
+    /// predecessor fact again is refused.
+    pub fn validate_imported_spent_identities(
+        &self,
+        spent: &crate::account::native_currency::SpentIdentitiesV1,
+    ) -> FinancialResult<()> {
+        self.packet.session.account.validate_spent_identities(spent)
+    }
     pub fn validate_imported_opening_frontier(&self, opening_at: i64) -> FinancialResult<()> {
         let session = &self.packet.session;
         super::validate_imported_opening_frontier(
@@ -138,11 +149,12 @@ impl CarrySessionV1 {
         hedge_root(&self.economic)
     }
 
-    fn stream_checkpoint_magic(&self) -> &'static [u8; 8] {
-        if self.hedge_checkpoint_root() {
-            HEDGE_MAGIC
-        } else {
-            MAGIC
+    fn stream_checkpoint_magic(&self, released: bool) -> &'static [u8; 8] {
+        match (self.hedge_checkpoint_root(), released) {
+            (false, false) => MAGIC,
+            (true, false) => HEDGE_MAGIC,
+            (false, true) => RELEASED_MAGIC,
+            (true, true) => HEDGE_RELEASED_MAGIC,
         }
     }
 
@@ -223,7 +235,8 @@ impl CarrySessionV1 {
         validated_caller(&caller, caller.schema())?;
         self.validate_financial_input_stream_v2(stream)?;
         self.validate_durable_state()?;
-        let body = codec::encode(&BorrowedPacket {
+        let released = self.released_protection_rows();
+        let mut body = codec::encode(&BorrowedPacket {
             session: self,
             stream,
             owner_schema,
@@ -231,8 +244,11 @@ impl CarrySessionV1 {
             caller: &caller,
         })
         .map_err(|_| invalid())?;
+        if !released.is_empty() {
+            body.extend(codec::encode(&released).map_err(|_| invalid())?);
+        }
         let mut packet = Vec::with_capacity(HEADER + body.len() + 32);
-        packet.extend_from_slice(self.stream_checkpoint_magic());
+        packet.extend_from_slice(self.stream_checkpoint_magic(!released.is_empty()));
         packet.extend_from_slice(&(body.len() as u64).to_le_bytes());
         packet.extend_from_slice(&stream.root_identity());
         packet.extend_from_slice(&body);
@@ -254,7 +270,8 @@ impl CarrySessionV1 {
         self.validate_stream_checkpoint_root_v2(root)?;
         if bytes.len() < HEADER + 32
             || bytes.len() > codec::MAX_BYTES + HEADER + 32
-            || &bytes[..8] != self.stream_checkpoint_magic()
+            || (&bytes[..8] != self.stream_checkpoint_magic(false)
+                && &bytes[..8] != self.stream_checkpoint_magic(true))
             || bytes[16..48] != root.root_identity()
             || u64::from_le_bytes(bytes[8..16].try_into().unwrap())
                 != (bytes.len() - HEADER - 32) as u64
@@ -263,8 +280,15 @@ impl CarrySessionV1 {
         {
             return Err(invalid());
         }
-        let mut packet: Packet =
-            codec::decode(&bytes[HEADER..bytes.len() - 32]).map_err(|_| invalid())?;
+        let body = &bytes[HEADER..bytes.len() - 32];
+        let mut packet: Packet;
+        if &bytes[..8] == self.stream_checkpoint_magic(true) {
+            let released;
+            (packet, released) = codec::decode(body).map_err(|_| invalid())?;
+            packet.session.restore_released_protection(released)?;
+        } else {
+            packet = codec::decode(body).map_err(|_| invalid())?;
+        }
         if packet.owner_schema != owner_schema
             || !metadata_valid(&packet.owner_schema, &packet.owner_metadata)
         {

@@ -1,0 +1,54 @@
+{
+  "attempt": "CL775-01",
+  "profile": "Synthetic offline. test_known_f15_witness_on_a_feedback_clock, test_pinned_today_not_approved_who_carries_the_count",
+  "receipt": ".maturin/claude-review-01/receipts/CL775-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5c5d7ab40407485e736c165e688615a72476eaf54b11386169bd9e1da778e5eb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_known_f15_witness_on_a_feedback_clock": 2,
+    "test_pinned_today_not_approved_who_carries_the_count": 12,
+    "test_restore_after_every_callback_keeps_the_keys": 6,
+    "test_totals_refund_and_same_keys": 12
+  },
+  "trace_kinds": {
+    "contract": 14,
+    "not-approved": 12,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "0274b43a14a8f36786d120f074f6daab6fd1cacb4c3c7352f2b269d9fdacb27f",
+    "plan_copy.md": "1b923b0fd42d1e6abd97c7fba85d52c0fffa2e69a543e933dac2629cd0eb3ee3",
+    "direct.xml": "217ced0a503720e88206d351da853384c4e852bcdb4676a75b238c6b44d36378",
+    "rebuilt.xml": "fb8ac10782efa38e460297fdad9de0ec2693bd3a08cfe86e6bffae70f99fc08b",
+    "direct.trace.jsonl": "6d7d74ed25fde9b1d49c2e633364b8ce0fa38d824879a9f4c8d82f4e7a332db5",
+    "rebuilt.trace.jsonl": "6d7d74ed25fde9b1d49c2e633364b8ce0fa38d824879a9f4c8d82f4e7a332db5",
+    "report.md": "8b9d9a1ee80ee51b0df4bea75d94871adba5d85c05031d2cbe44afec65545901",
+    "cleanup.json": "d164b395ba277e5824ef4358d2568ea2fef1dc1535446f92174ae5e175a3b476"
+  },
+  "failed_ids": [
+    "test_known_f15_witness_on_a_feedback_clock[long]",
+    "test_known_f15_witness_on_a_feedback_clock[short]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Ba người nắm giữ, tổng bill âm một đơn vị rồi hoàn lại. Dựng prefix share theo cùng khóa owner qua hai revision.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_known_f15_witness_on_a_feedback_clock[long]",
+    "request_hash": "cd4b4db75d4e796a322418e4201e77d0f1afe162dab49d251073ad07c05aae5e",
+    "observed": [
+      19989,
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": [
+      19989,
+      "readable"
+    ]
+  }
+}

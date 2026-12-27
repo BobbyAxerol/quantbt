@@ -1,0 +1,37 @@
+{
+  "attempt": "CL758-01",
+  "profile": "Synthetic offline. test_restore_after_every_callback, test_tick_lots_and_native_counts",
+  "receipt": ".maturin/claude-review-01/receipts/CL758-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "05991962848bc07de92d74508792af454dba589da037e0704eec2958cfbe03d9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_restore_after_every_callback": 4,
+    "test_tick_lots_and_native_counts": 32
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "9f6e44bb3a534f66caf4a02869581a0741a4f424ffa502a3cc34ddd2947186f1",
+    "plan_copy.md": "89db1995b651eb5462f27efa8db943ac6ff643ecfe5b5a6c71e109d7b2d1692d",
+    "direct.xml": "ef2eee55828dbda2daca09d72e3a3f071937836921854fffa49d011dd0cdf6e2",
+    "rebuilt.xml": "4fb5fbbd87d08968cb44dd1334dc46ca45eaf3285ed6d9bf24256a03e4a37055",
+    "direct.trace.jsonl": "d2c8e0f00ea9b90f6a402c28d1414154c9712f88d5d1933d0fb71348d9f8ff82",
+    "rebuilt.trace.jsonl": "d2c8e0f00ea9b90f6a402c28d1414154c9712f88d5d1933d0fb71348d9f8ff82",
+    "report.md": "046f913ddd17319d8e3ffeb2f51694075fd382d02f31700454699968b71c95ba",
+    "cleanup.json": "05077a9fe8448685176685c16987a1b2155cf3c3c2e3cd47b166e1531bf360a3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Một lần chuyển diễn ra khi còn lô fractional theo multiplier. Kiểm tổng giá trị chuyển theo tick-lot, tránh đổi đơn vị sang base.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}

@@ -88,9 +88,13 @@ _BASE_CAPABILITIES = frozenset(("financial_envelope_v1", "financial_account_v1")
 _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     financial_hedge.CAPABILITY,
     financial_hedge.READBACK_CAPABILITY,
+    financial_hedge.MAINTENANCE_LATENCY_CAPABILITY,
+    financial_hedge.POOL_LATENCY_CAPABILITY,
     financial_hedge.COIN_M_HEDGE_CAPABILITY,
     financial_hedge.CROSS_POOL_CAPABILITY,
     financial_hedge.POOL_ROSTER_CAPABILITY,
+    financial_hedge.JOINT_HEDGE_CAPABILITY,
+    financial_hedge.BAR_JOINT_CAPABILITY,
     financial_hedge.BAR1M_CAPABILITY,
     financial_hedge.BAR1M_CROSS_MARKET_CAPABILITY,
     financial_hedge.BAR1M_DELAY_CAPABILITY,
@@ -156,6 +160,7 @@ _SUPPORTED_CAPABILITIES = _BASE_CAPABILITIES | frozenset((
     package_execution.PACKAGE_ATOMIC_MULTI_CURRENCY_CAPABILITY,
     package_execution.PACKAGE_ATOMIC_NET_OUTPUT_CAPABILITY,
     "financial_stream_committed_risk_report_v1",
+    "financial_received_nav_at_pending_decision_v1",
     "order_risk_observations_v1", "order_risk_observations_v2", "order_protective_handoff_v2", "financial_observation_budget_v2",
     order_risk_observations.RECORDED_RISK_CAPABILITY,
     risk.CROSS_MARGIN_CAPABILITY,
@@ -425,7 +430,8 @@ def _required_capabilities(financial: FinancialReplayRequest) -> tuple[str, ...]
             if not lifecycle and liquidity_execution.MODELED_BAR_PATH_SUFFIX_CAPABILITY not in modeled_path_caps:
                 raise ContractError("UNSUPPORTED_MODELED_BAR_PATH_PROTECTION", prefix + "algorithm_bundle",
                                     "native protection requires the explicit modeled path suffix")
-            accounts = financial.accounts[:1] if risk.uses_bar1m_cross_margin(orders) else financial.accounts
+            accounts = financial.accounts[:1] if (risk.uses_bar1m_cross_margin(orders)
+                       or financial_hedge.BAR_JOINT_CAPABILITY in required) else financial.accounts
             validate_modeled_bar_path_protection(
                 orders, accounts, physical_hedge=financial_hedge.bar1m_hedge_profile(financial),
                 execution_end_at=orders.liquidity_bundle.profile.execution_end_at,

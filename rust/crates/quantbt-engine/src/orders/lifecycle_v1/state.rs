@@ -39,6 +39,10 @@ impl SingleOrderV1 {
         {
             return Err("invalid durable order lifecycle");
         }
+        if self.mode == ReportModeV1::Incremental && self.revisions.len() > 1 {
+            self.incremental_frontier(None, true)
+                .map_err(|_| "invalid durable incremental revision totals")?;
+        }
         Ok(())
     }
     pub fn new(

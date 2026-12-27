@@ -10,17 +10,16 @@ from types import MappingProxyType, SimpleNamespace
 import numpy as np
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
 ROOT = Path(__file__).resolve().parents[2]
-isolated_packages(ROOT)
-
-from quantbt.core.research_audit import ColumnarResearchTableV1, _canonical_bytes
-from quantbt.metrics.report_contracts import ReportingCoverageV1, ReportingMetricV1
-from quantbt.metrics.reporting.results import ReportingResult
-from tools.q121_runtime import campaign164_store as store
-from tools.q121_runtime import carry167_score_supplement as supplement
-from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1, _canonical_bytes
+    from quantbt.metrics.report_contracts import ReportingCoverageV1, ReportingMetricV1
+    from quantbt.metrics.reporting.results import ReportingResult
+    from tools.q121_runtime import campaign164_store as store
+    from tools.q121_runtime import carry167_score_supplement as supplement
+    from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
 
 
 class Status(str, Enum):

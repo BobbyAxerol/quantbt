@@ -1,0 +1,40 @@
+{
+  "attempt": "CL500-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL500-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "68de74c00ba431eaf9824a3c1b75359d502b712a5a2406dfd26a2537d218d6f1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_checkpoint_between_the_partial_and_the_cancel": 8,
+    "test_future_quote_does_not_change_the_prefix": 8,
+    "test_guard_withdrawn_rights_do_not_move": 6,
+    "test_withdraw_while_partial": 16
+  },
+  "trace_kinds": {
+    "main": 16,
+    "guard": 6,
+    "prefix": 8,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "efae041a586632c63036601c3a904d9576e9044000cf5c0554f58092977403f7",
+    "plan_copy.md": "e8afd72a9b28eec383b1c99dd24c44fca7548ff8790e9d87ae82e3f18848a746",
+    "direct.xml": "c1bf2feab8929aaaf5e41953369d765f59f3c036d3bc36a0446f3954e78695e2",
+    "rebuilt.xml": "f5ef27d77ab34db225a0b2952784df8914c557147e9fb8fa75721267e1b266f1",
+    "direct.trace.jsonl": "87e784959f7cddcfa7d66dfe9a471ee92f74c96a1a689255c9737d58d8d42330",
+    "rebuilt.trace.jsonl": "87e784959f7cddcfa7d66dfe9a471ee92f74c96a1a689255c9737d58d8d42330",
+    "report.md": "4103978237b43c5b03929dadc4b081991fda092d7e4cb9a888d563ec7bc08d81",
+    "cleanup.json": "c6161eb7cef547289a2baf935f92fb54235348937df021b525bbc73d5449d121"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Chia inventory giữa alpha cùng mã, một alpha rút khi partial.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}

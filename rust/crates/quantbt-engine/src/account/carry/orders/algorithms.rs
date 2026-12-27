@@ -102,16 +102,19 @@ impl CarrySessionV1 {
         if next.spec().locus != locus {
             return Err(FinancialErrorV1::InvalidInput("algorithm actor mismatch"));
         }
-        let levels = match locus {
+        let book = match locus {
             AlgorithmLocusV1::Native => order.liquidity.as_ref(),
             AlgorithmLocusV1::Client => order.received_liquidity.as_ref(),
-        }
-        .map_or_else(Vec::new, |book| book.snapshots_at(at));
+        };
         let multiple = *order
             .price_tick_multiples
             .get(&next.spec().template.symbol)
             .ok_or(FinancialErrorV1::InvalidInput("algorithm price grid"))?;
-        let decision = next.decide(at, &levels, multiple)?;
+        let rules = next
+            .has_refused_exit()
+            .then(|| order.known_rules(next.spec().template.symbol, locus, at, &self.economic))
+            .flatten();
+        let decision = next.decide_on_book(at, book, multiple, rules)?;
         let mut extra = Vec::new();
         let wake = decision
             .next_wake_at
@@ -237,15 +240,20 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput("trigger symbol binding"));
         }
         let mut updates = Vec::new();
+        let mut early = Vec::new();
         for (&id, state) in &order.algorithms {
-            if state.spec().locus == locus
-                && state.spec().template.symbol == symbol
-                && at >= state.spec().starts_at
-            {
-                let mut next = state.clone();
-                next.on_observation(source, price, at)?;
-                updates.push((id, next));
+            if state.spec().locus != locus || state.spec().template.symbol != symbol {
+                continue;
             }
+            // A price known before the task starts can still be the latest one
+            // when its entry fills. Keep it, but do not wake a task early.
+            if at < state.spec().starts_at {
+                early.push(id);
+                continue;
+            }
+            let mut next = state.clone();
+            next.on_observation(source, price, at)?;
+            updates.push((id, next));
         }
         let actions = updates
             .iter()
@@ -268,12 +276,15 @@ impl CarrySessionV1 {
             event.event_id,
             actions,
         )?;
+        let algorithms = &mut self.order_execution.as_mut().expect("orders").algorithms;
+        for id in early {
+            algorithms
+                .get_mut(&id)
+                .expect("algorithm")
+                .remember_price(source, price, at);
+        }
         for (id, next) in updates {
-            self.order_execution
-                .as_mut()
-                .expect("orders")
-                .algorithms
-                .insert(id, next);
+            algorithms.insert(id, next);
         }
         Ok(())
     }

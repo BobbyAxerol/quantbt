@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1299-03",
+  "profile": "Synthetic offline. test_no_fill_at_the_midpoint",
+  "receipt": ".maturin/claude-review-01/receipts/CL1299-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "55a2339b454919c03bc5a67653af55752b751666c04ad898c133ee32978916e9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_no_fill_at_the_midpoint": 16
+  },
+  "trace_kinds": {
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "c7c816f03697ffb7cf3d04355620d993535bbb7758bfeff2944d357facd581c8",
+    "plan_copy.md": "65903f2ca2f01f01150e9a9562489b5cc8c989a0a8915ca5ecc01e13ea205de4",
+    "direct.xml": "310df5439e0c8f649f2859712676700c33aeb18d43faca11a3c728c35c93bb35",
+    "rebuilt.xml": "92d9a71d23302bc2ae030a81db2968c245ca477f1413fa61cff03f1019dbb20e",
+    "direct.trace.jsonl": "a5190c0420cffb5b3c807efe7b1a3432867ae9ffde17034ae30c6e9e608b3971",
+    "rebuilt.trace.jsonl": "a5190c0420cffb5b3c807efe7b1a3432867ae9ffde17034ae30c6e9e608b3971",
+    "report.md": "7a6128639726c79d2a31d68eb4d86eab98b943a0167582e980cf18597a796ead",
+    "cleanup.json": "2478a4f45d13cf6abb667ea1a6558431847ccdfafcca60e513ac3c3428a49fa6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Giá chạm qua lưới không đối xứng. Kiểm spread ba tick khi mark đúng midpoint, kiểm không lấy midpoint làm fill.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F17"
+}

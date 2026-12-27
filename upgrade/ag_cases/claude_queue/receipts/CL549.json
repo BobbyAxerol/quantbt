@@ -1,0 +1,87 @@
+{
+  "attempt": "CL549-01",
+  "profile": "Synthetic offline. test_buy_one_tick_short_is_refused_even_with_a_better_fill, test_control_capped_market_sell_that_reaches_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL549-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d38d8638cef3a46bed9a671b3f58241fe78e2e28c1f784016ba179d5c7df4018",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_buy_one_tick_short_is_refused_even_with_a_better_fill": 2,
+    "test_control_capped_market_sell_that_reaches_the_minimum": 1,
+    "test_control_market_buy_with_the_cap_below_the_minimum_is_refused": 1,
+    "test_control_restore_of_the_buy_refusal": 1,
+    "test_control_sell_one_tick_less_minimum_fills_at_the_limit": 1,
+    "test_pinned_today_not_approved_buy_limit_reaches_but_fill_does_not": 1,
+    "test_pinned_today_not_approved_market_buy_cap_reaches_but_fill_does_not": 1,
+    "test_pinned_today_not_approved_market_sell_below_the_minimum_at_the_fill_price": 1,
+    "test_pinned_today_not_approved_resting_sell_holds_base_below_the_minimum": 1,
+    "test_pinned_today_not_approved_restore_of_the_improved_sell": 1,
+    "test_pinned_today_not_approved_sell_improved_price_with_band": 1,
+    "test_pinned_today_not_approved_sell_improved_price_without_band": 1,
+    "test_sell_without_price_improvement_is_refused": 1
+  },
+  "trace_kinds": {
+    "new": 1,
+    "control": 4,
+    "guard": 1,
+    "pinned": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "e70b9fb4a68d63216b3cbd46db7010a3a20e5db6993a3b4059a475bd2a8824d7",
+    "plan_copy.md": "0204ed2693141e570eed923f9432f725a2bed0d1a0c0861424934eb901abac51",
+    "direct.xml": "26e61cb18c63fd6122c0aa9366d23aa2bd07e7e038ae7c3c9fe9e1af09b43920",
+    "rebuilt.xml": "67109f70f9873982459cc38a8a112f54e2294ea13e25e348b57afdc9b8c1fd4a",
+    "direct.trace.jsonl": "4b0983d0a2a79f1486c72c2101e4d35624e33a2fd8c7aa941e84e68f133c6136",
+    "rebuilt.trace.jsonl": "4b0983d0a2a79f1486c72c2101e4d35624e33a2fd8c7aa941e84e68f133c6136",
+    "report.md": "159cba5b1af8c8acd32899f6feaea760da378ff541ff17fa1275b3917e6ca168",
+    "cleanup.json": "124ce8f94995d863a776760e2ff096c00da7c6b0bedbdbb71793a7de5c7d5a5f"
+  },
+  "failed_ids": [
+    "test_sell_without_price_improvement_is_refused"
+  ],
+  "reported_distinct_hashes": 14,
+  "assignment": "Giá limit vừa thiếu một quantum, cải thiện giá đủ mức tối thiểu. So BUY, SELL và market có cap.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_sell_without_price_improvement_is_refused",
+    "request_hash": "8238e5303d2b1b7ef92033ca5c6eeae2299b3deb14f2371ef15e6ff17bbd508f",
+    "observed": {
+      "base": 47,
+      "cents": 2030015,
+      "fills": {
+        "10": [
+          [
+            2000,
+            3
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": []
+      }
+    },
+    "expected": {
+      "base": 50,
+      "cents": 2000000,
+      "fills": {
+        "10": []
+      },
+      "held_base": 0,
+      "held_cents": 0,
+      "reasons": {
+        "10": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    }
+  }
+}

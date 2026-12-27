@@ -1,0 +1,38 @@
+{
+  "attempt": "CL648-01",
+  "profile": "Synthetic offline. test_low_before_activation, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL648-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fb2afc4b79279fd7d5e2ccda1cdfe3ef2bea5882eb3cfe554a368fa1e64f35d9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_low_before_activation": 32,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "not-approved": 32,
+    "control": 8,
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "cf007240415fd5bf7f83243a105313a533cb4de2587d53d631f58cad9c8fb9c3",
+    "plan_copy.md": "75d62d763790810ca27ea6e04bec38cb30e42a9bcf5a21e0a8e8038591fe5c99",
+    "direct.xml": "77dcf5383f23f528c0d8bd05ccf1c493add4781f840840ce4e92263195af6b7c",
+    "rebuilt.xml": "34123db8018dfa43898b65e755f3b89970292e22a904f78400f3b62ef440f742",
+    "direct.trace.jsonl": "8e3d1019d3648ab5553728279c31a1af9d5aa2bf844b4aa66c35ae1347ee2adf",
+    "rebuilt.trace.jsonl": "8e3d1019d3648ab5553728279c31a1af9d5aa2bf844b4aa66c35ae1347ee2adf",
+    "report.md": "c8af36505ce1fd45fbd12f2995ae0b8e6d3349b17379dd5dd046003d69b02075",
+    "cleanup.json": "59b043c5f2277ee85530481cd7a1efc519c01ef389d540a3bfe87673c515defa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 68,
+  "assignment": "Trailing short chạm đáy trước khi kích hoạt. Thay đáy cũ, giữ nguyên đường sau khi kích hoạt.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F17"
+}

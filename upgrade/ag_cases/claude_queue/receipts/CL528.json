@@ -1,0 +1,47 @@
+{
+  "attempt": "CL528-06",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL528-06",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8aede5aea215cb68679a78988dda55f86ab7c58ae9a212c032505874aa68a131",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_child_clock_not_after_parent_refused": 3,
+    "test_child_first_refused_and_leaves_no_residue": 1,
+    "test_control_parent_then_child_as_of": 1,
+    "test_grandchild_before_child_refused": 1,
+    "test_hand_labels_of_parent_and_child": 1,
+    "test_reappend_does_not_double_or_roll_back": 1,
+    "test_restored_child_chunk_before_parent_chunk": 1,
+    "test_same_clock_later_publication_accepted": 1,
+    "test_wfo_child_published_after_a_cutoff": 2,
+    "test_wfo_orphan_refused_history_equals_clean_history": 1,
+    "test_wfo_parent_labels_keep_native_selection": 1
+  },
+  "trace_kinds": {
+    "control": 12,
+    "guard": 7,
+    "new": 23,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "015c1e9dfe418226e41929e2bf9c70ae4ad26aeb04f37c50746b7f4525f1592f",
+    "plan_copy.md": "233978d0afd4cd36565e09763a8ebf353d738c7a17c703e46357f617d8913e6e",
+    "direct.xml": "83d90fa297a9406a877f7ced1baca9e008463e30ec75148fd66c4ff3910a2326",
+    "rebuilt.xml": "7d8b76fb6a0bae700834b76a9119e52176f60c26b88a42c19301497719caf89e",
+    "direct.trace.jsonl": "cdc78d97c723f614a4afa95117ddf7a6ea1850c3b212af709ba7602ddf0872ee",
+    "rebuilt.trace.jsonl": "cdc78d97c723f614a4afa95117ddf7a6ea1850c3b212af709ba7602ddf0872ee",
+    "report.md": "52172ee29fa014a6537052612396d46b81503e72483a833229310a7ac2bfc32c",
+    "cleanup.json": "e6b9b7a413add6c4d401cd7e16eae9f53e4a729ee241a4ff1f4baad9fc239080"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "WFO và snapshot huấn luyện, revision con tới trước cha.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 14
+}

@@ -101,6 +101,8 @@ boundary-first policy resolves ties unless a registered source/cause edge wins.
 Post-only crossing is rejected, never silently charged as taker. Reduce-only
 cannot increase or reverse inventory. Self-trade prevention is cancel-taker for
 the same explicitly identified ownership scope; no self-cross fills or fees.
+An arriving taker is checked against its own older resting orders whether or not
+an outside level is available. With bar liquidity an eligible bar is still needed.
 Unsupported combinations, reference levels, trigger feeds and market-to-limit
 profiles fail explicitly. An unsupported venue-native OCO is not synthetic OCO.
 

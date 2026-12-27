@@ -1,0 +1,41 @@
+{
+  "attempt": "CL382-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL382-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cb22f9c63de242eb4880418ae25339051ea932512c2cbda9127aa3e067eb82f7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_checkpoint_around_the_taker": 6,
+    "test_fok_that_meets_the_maker": 12,
+    "test_ioc_control_for_six": 3,
+    "test_later_book_does_not_change_the_past": 3,
+    "test_other_group_fok_is_plain_fok": 4
+  },
+  "trace_kinds": {
+    "new": 6,
+    "guard": 9,
+    "control": 7,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "984b9b857395f1f7bef14ec4309f3260f06ac0a20d93596c12fe8f28b35f0824",
+    "plan_copy.md": "1f5a1da3fcd8a59c2e7e740c6afafd9df731ef9793514b36ff9bbd8925899400",
+    "direct.xml": "2346698f9c5217f905a79588abce86ee1e58c7a97f69aa8f89a1f83c960ece6c",
+    "rebuilt.xml": "3d94da7f3f70a808a5af8434a337c1e2e3863f147c3aed869fb8cd50b9f3312e",
+    "direct.trace.jsonl": "a7c6c5962d3f3e5403e1b18e728468fe6377422f2b20964e21264f66a402a521",
+    "rebuilt.trace.jsonl": "a7c6c5962d3f3e5403e1b18e728468fe6377422f2b20964e21264f66a402a521",
+    "report.md": "19fdd7f6c9f14d421542653733657361f75b85664c4cc8820d126e190be47429",
+    "cleanup.json": "f001a97b8e4ef48341962ea849b45f9774f64d8a1c0885bd78a30a243faf70f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Taker gặp maker cùng master sau mức ngoài tốt hơn, FOK gặp maker.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 28
+}

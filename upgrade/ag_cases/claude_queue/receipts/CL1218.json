@@ -1,0 +1,62 @@
+{
+  "attempt": "CL1218-01",
+  "profile": "Synthetic offline. test_delta_of_removing_the_rebate, test_ledger_delta_is_exactly_the_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1218-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "340e0111251e6c1a4d2165e77d3c94befb3203bf1902a7330d0d8208bdb47223",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_delta_of_removing_the_rebate": 8,
+    "test_ledger_delta_is_exactly_the_rebate": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "9fb32f0d39e7a04cacc0f2f4c4ddac578305e4bd6efc6319e6e29b01bfb246bd",
+    "plan_copy.md": "4b045a3c78d0195a8459ae85f46f6c658e76c7ab35ea000e9c426b28ba31b1a6",
+    "direct.xml": "5c16cf7917aecd937ea45227e14f6182da2f27777b5e373378a1db7ec8c54094",
+    "rebuilt.xml": "4ba95fe02dbdade750a393ebd5fc2414e9ed9c467799f3dd9f3a553b31f40303",
+    "direct.trace.jsonl": "2dc601cd73ae9a27dd676c63fb5a42bbb4c31d00d3fefafa945226504eeccecc",
+    "rebuilt.trace.jsonl": "2dc601cd73ae9a27dd676c63fb5a42bbb4c31d00d3fefafa945226504eeccecc",
+    "report.md": "1c421dfbc19da94383edb956b660e402065508323fb7bed05055744f167b496f",
+    "cleanup.json": "782142ed395209e4efc3e491c33d50e0fce94f7f8c359657b4ca93943910a1e1"
+  },
+  "failed_ids": [
+    "test_delta_of_removing_the_rebate[a-after-rebate-one-short]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "F10, sự kiện đến muộn. Kiểm đổi số âm rebate thành zero, giữ nguyên mọi mốc và đo delta.",
+  "pass_count_by_junit_per_role": 9,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_delta_of_removing_the_rebate[a-after-rebate-one-short]",
+    "request_hash": "661758befda9f26c0af3d8574040cf8c516caa47a4c53cdfcc38db039df4b5b3",
+    "observed": {
+      "cash": 7799,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7899,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}

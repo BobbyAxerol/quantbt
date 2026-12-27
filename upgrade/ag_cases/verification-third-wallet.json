@@ -1,0 +1,57 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "d3012f346b92c8f669496069bd4dedd29b06ce04500ed69e3c9a5dec0f040166",
+  "roles": {
+    "direct": {
+      "passed": 16,
+      "junit": "8ab35534f8906c28a22374b8c3cdc234e7abd51f5d2656e42ee13ae4af5558ef",
+      "log": "c32e87635e96e99d5a8352a939360815609b430737c2aa1e79ff822f1d77e4e5",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 16,
+      "junit": "df7f931c4e3d32597b574c420a4b0dffdb0e93deb210aeb8a8a4b1fa566f3b10",
+      "log": "a32462b8db1b920ab04777735d25121a7b3aa30e42d6c87b9d1adb8998a50640",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-False-False-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-False-False-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-False-True-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-False-True-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-True-False-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-True-False-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-True-True-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[133-True-True-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-False-False-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-False-False-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-False-True-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-False-True-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-True-False-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-True-False-SEQUENTIAL_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-True-True-SEALED_BATCH_FEEDBACK]",
+    "test_third_wallet_funding_recheck.py::test_wallet_three_funding_changes_second_mandate[134-True-True-SEQUENTIAL_FEEDBACK]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-third-wallet-404/scratch"
+    ],
+    "before": [
+      528680878080,
+      80881834
+    ],
+    "after": [
+      528680923136,
+      80881845
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 118784,
+    "manifest": "9db90c067677036361cc00cb382eea00837390ea32693dc0ca2138f2dd194715"
+  }
+}

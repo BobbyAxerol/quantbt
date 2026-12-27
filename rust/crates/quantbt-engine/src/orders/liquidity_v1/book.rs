@@ -10,6 +10,10 @@ pub(super) struct Level {
     pub displayed: i64,
     pub consumed: i64,
     pub known_at: i64,
+    // Rebound from retained source events on durable restore. The wire and
+    // public known_at field continue to carry availability, including delays.
+    #[serde(skip)]
+    pub observed_at: i64,
 }
 
 impl Level {
@@ -46,6 +50,9 @@ impl Bar {
 #[derive(Clone, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub(super) struct SymbolBook {
     pub epoch: u64,
+    // Client-only cursor derived from dispatched reset feedback on restore.
+    #[serde(skip)]
+    pub reset_dispatch: Option<usize>,
     pub sequence: u64,
     pub known_at: i64,
     pub valid: bool,
@@ -58,6 +65,7 @@ impl SymbolBook {
     pub fn empty(event: &LiquidityBookEventV1, known_at: i64) -> Self {
         Self {
             epoch: event.epoch,
+            reset_dispatch: None,
             sequence: event.sequence,
             known_at,
             valid: false,
@@ -98,6 +106,55 @@ pub struct LiquidityStateV1 {
 }
 
 impl LiquidityStateV1 {
+    /// Restore price clocks only from the source chain actually applied to this
+    /// book. The session also retains future inputs and unreceived updates.
+    pub(crate) fn rebind_level_clocks<'a>(
+        &mut self,
+        sources: impl Iterator<Item = (&'a LiquidityBookEventV1, i64, i64)>,
+    ) -> FinancialResult<()> {
+        if self.symbols.values().all(|book| book.levels.is_empty()) {
+            return Ok(());
+        }
+        // A later retry of a sequence cannot refresh it. At tied availability,
+        // the highest applied sequence touching that exact price wins.
+        let mut clocks = BTreeMap::new();
+        for (row, observed, available) in sources {
+            let key = (row.symbol, row.epoch, row.sequence);
+            if row.levels.is_empty() || self.identities.get(&key).map(AsRef::as_ref) != Some(row) {
+                continue;
+            }
+            clocks
+                .entry(key)
+                .and_modify(|old: &mut (i64, i64)| {
+                    *old = (*old).min((available, observed));
+                })
+                .or_insert((available, observed));
+        }
+        for (&symbol, book) in &mut self.symbols {
+            if book.levels.is_empty() {
+                continue;
+            }
+            for level in book.levels.values_mut() {
+                level.observed_at = level.known_at;
+            }
+            for (key, &(available, observed)) in
+                clocks.range((symbol, book.epoch, 0)..=(symbol, book.epoch, book.sequence))
+            {
+                if observed > available {
+                    return invalid("liquidity source clock");
+                }
+                for update in &self.identities[key].levels {
+                    if let Some(level) = book.levels.get_mut(&(update.side, update.price_ticks))
+                        && level.known_at == available
+                    {
+                        level.observed_at = observed;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
     /// A durable continuation starts a new live preview lifetime. Market facts,
     /// consumption and counters remain unchanged; only nonce/generation rotate.
     pub(crate) fn rotate_checkpoint_authority(&mut self) -> FinancialResult<(u64, u64)> {
@@ -214,6 +271,24 @@ impl LiquidityStateV1 {
         self.views(Some(known_at))
     }
 
+    /// Use only with a selected row from this immutable actor snapshot.
+    /// Bar capacities are known and observed together at close.
+    pub(crate) fn reference_observed_at(&self, row: &LiquidityLevelViewV1) -> FinancialResult<i64> {
+        let book = self
+            .symbols
+            .get(&row.symbol)
+            .filter(|book| (book.epoch, book.sequence) == (row.epoch, row.sequence))
+            .ok_or(FinancialErrorV1::StalePreview)?;
+        if let Some(bar) = &book.bar {
+            return Ok(bar.close_at);
+        }
+        book.levels
+            .get(&(row.side, row.price_ticks))
+            .filter(|level| level.known_at == row.known_at)
+            .map(|level| level.observed_at)
+            .ok_or(FinancialErrorV1::StalePreview)
+    }
+
     fn views(&self, cutoff: Option<i64>) -> Vec<LiquidityLevelViewV1> {
         let mut output = Vec::new();
         for (&symbol, book) in &self.symbols {
@@ -264,7 +339,8 @@ impl LiquidityStateV1 {
                     sequence: book.sequence,
                     valid: book.valid
                         && accessible
-                        && cutoff.is_none_or(|at| self.fresh(level.known_at, at).unwrap_or(false)),
+                        && cutoff
+                            .is_none_or(|at| self.fresh(level.observed_at, at).unwrap_or(false)),
                     known_at: level.known_at,
                 });
             }
@@ -286,6 +362,11 @@ impl LiquidityStateV1 {
 
     pub(crate) fn market_halted(&self, symbol: u32) -> bool {
         self.halted_symbols.contains(&symbol)
+    }
+
+    /// Exchange clock of the latest book fact this actor has for the symbol.
+    pub(crate) fn last_known_at(&self, symbol: u32) -> Option<i64> {
+        self.symbols.get(&symbol).map(|book| book.known_at)
     }
 
     pub fn levels_for(
@@ -346,7 +427,7 @@ impl LiquidityStateV1 {
         // Rank by displayed depth BEFORE overlay/freshness filtering. Consuming
         // a level must not reveal unqualified levels beyond the configured cap.
         for (price, level) in levels.iter().take(self.spec.maximum_levels) {
-            if !self.fresh(level.known_at, known_at)? {
+            if !self.fresh(level.observed_at, known_at)? {
                 continue;
             }
             any_fresh = true;
@@ -491,14 +572,11 @@ impl LiquidityStateV1 {
         Ok(())
     }
 
-    pub(super) fn fresh(&self, observed_at: i64, at: i64) -> FinancialResult<bool> {
+    pub(crate) fn fresh(&self, observed_at: i64, at: i64) -> FinancialResult<bool> {
         if at < observed_at {
             return Ok(false);
         }
-        let age = at
-            .checked_sub(observed_at)
-            .ok_or(FinancialErrorV1::Overflow)?;
-        Ok(age <= self.spec.maximum_age_ns)
+        Ok(at.abs_diff(observed_at) <= self.spec.maximum_age_ns as u64)
     }
 
     fn ranked<'a>(&self, book: &'a SymbolBook, side: i8) -> Vec<(i64, &'a Level)> {

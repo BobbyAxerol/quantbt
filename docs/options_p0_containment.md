@@ -187,7 +187,11 @@ time, not quote time. Expiry realized PnL retires remaining entry basis, while
 payoff cashflow and fees stay separate. The delta-hedge price overlay uses
 the option quote currency for the implicit chain index. An explicit
 underlying series can declare its unit with
-`OptionHedgeConfig(underlying_price_currency=...)`. The combined NAV uses
+`OptionHedgeConfig(underlying_price_currency=...)`. All supplied underlying
+row clocks must agree, including `timestamp_ns`, `time`, and timestamp
+labels. The overlay uses the latest eligible price at each option snapshot.
+Use integers or integer strings for epoch nanoseconds in chain and hedge data
+to preserve the full clock. The combined NAV uses
 hedge PnL converted once at the run's constant FX rate. The hedge report
 retains native and reporting PnL with the rate and both currency codes. The
 overlay models price PnL without hedge trading costs. Mixed currencies remain separate ledger

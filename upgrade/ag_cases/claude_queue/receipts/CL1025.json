@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1025-01",
+  "profile": "Synthetic offline. test_restore_after_every_callback, test_the_holder_at_the_fixing_pays",
+  "receipt": ".maturin/claude-review-01/receipts/CL1025-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "810c1fa92521c237a69b2eff34718cacdc5126f3d6cfbcf9c348495d6e77b775",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_restore_after_every_callback": 4,
+    "test_the_holder_at_the_fixing_pays": 20,
+    "test_the_same_with_sequential_feedback": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "75e229194c6e3cf9a6ee54b3af70fa18e55f37f04daa80aff6b54bb59225bec1",
+    "plan_copy.md": "d1dda9c43f08961bf91bf3a5a93e2ccd4fe39897901a483352ef6da065a753fc",
+    "direct.xml": "84b2a9851ee8e26d24574839263d27ea829caa34f95de150273783e3d1199bef",
+    "rebuilt.xml": "11036b273722a00cecf23fb7e909c3f16bbf2151081620c2b5e0a080354a5d06",
+    "direct.trace.jsonl": "b38523475b63c288fbb5882f4f33ee59bebb17e60c8636823a6bdfa8559c3fb0",
+    "rebuilt.trace.jsonl": "b38523475b63c288fbb5882f4f33ee59bebb17e60c8636823a6bdfa8559c3fb0",
+    "report.md": "e1b27822bd232052fd5e67657e712bb44154b71bac684a3553c35dd0beb63538",
+    "cleanup.json": "e6344d5e2f724ab1dfe21ba2507da2fae8b15f8cfd32168fdc6fb5d1b2921a8a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Chuyển lô cạnh tranh với funding. Kiểm chuyển lại sau fixing nhưng trước bill.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

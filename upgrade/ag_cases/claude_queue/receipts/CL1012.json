@@ -1,0 +1,171 @@
+{
+  "attempt": "CL1012-01",
+  "profile": "Synthetic offline. test_first_hand_over_on_the_report_ns, test_ring_restored_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1012-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "1a5015443f151252dce9d25beca3be4c193faf5d4d1bac0da3213086a44b57e2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_first_hand_over_on_the_report_ns": 4,
+    "test_ring_restored_after_every_callback": 4,
+    "test_ring_returns_the_lots_and_keeps_the_bills": 12,
+    "test_rotation_in_one_callback": 4
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 4,
+    "control": 4,
+    "report-ns": 4
+  },
+  "sha256": {
+    "test_copy.py": "2b46a8b44cd300b996b88c610c49e5dab9d6745c44f819df30e0f24b6b887b57",
+    "plan_copy.md": "1e175ec26878e5b84b92fc7c6a20f2fa12c7d4235996e47c615c6a283a20a14d",
+    "direct.xml": "ae09b30526b7b2d41caee380c6b548700d1d164d231748408dc2a2df590f807a",
+    "rebuilt.xml": "a60f505ba60099df3ec4f4f5b64c72e69e74bac9aa017fedc910aca90400ca2d",
+    "direct.trace.jsonl": "bdeaea20ac647ab998f51eed274933d061f486c476a9a0d0b8eb8a5420461749",
+    "rebuilt.trace.jsonl": "bdeaea20ac647ab998f51eed274933d061f486c476a9a0d0b8eb8a5420461749",
+    "report.md": "40cc2760ee35eccd024dbd46faa33192d1c92f8e25c983818d5689e7b2ff3082",
+    "cleanup.json": "19fec67c0f5928c46448f3f3218b537d0c9a24f2790bcb3cbcc12410d521a0d4"
+  },
+  "failed_ids": [
+    "test_first_hand_over_on_the_report_ns[long-sequential]",
+    "test_first_hand_over_on_the_report_ns[short-sequential]"
+  ],
+  "reported_distinct_hashes": 24,
+  "assignment": "Ba alpha cùng mã nhượng lô nội bộ. Kiểm vòng A sang B sang C rồi A giữ nguyên net.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_first_hand_over_on_the_report_ns[long-sequential]",
+    "request_hash": "4169d04f14c176f390afca6cb5aa92b969c3d4059c8f02b084ff6b91d19ac1c0",
+    "observed": {
+      "bills": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "cash": 19940,
+      "fees": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "fills": [
+        15
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          6,
+          8
+        ],
+        [
+          "b",
+          "c",
+          6,
+          14
+        ],
+        [
+          "c",
+          "a",
+          6,
+          19
+        ]
+      ],
+      "value": {
+        "a": -6820000,
+        "b": -4880000,
+        "c": -3300000
+      }
+    },
+    "expected": {
+      "bills": [
+        {
+          "amounts": {
+            "a": -1,
+            "b": -11,
+            "c": -3
+          },
+          "entitled": {
+            "a": 1,
+            "b": 11,
+            "c": 3
+          },
+          "received": 31
+        },
+        {
+          "amounts": {
+            "a": -1,
+            "b": -5,
+            "c": -9
+          },
+          "entitled": {
+            "a": 1,
+            "b": 5,
+            "c": 9
+          },
+          "received": 32
+        },
+        {
+          "amounts": {
+            "a": -7,
+            "b": -5,
+            "c": -3
+          },
+          "entitled": {
+            "a": 7,
+            "b": 5,
+            "c": 3
+          },
+          "received": 33
+        }
+      ],
+      "books": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "cash": 19940,
+      "fees": {
+        "a": 7,
+        "b": 5,
+        "c": 3
+      },
+      "fills": [
+        15
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          6,
+          8
+        ],
+        [
+          "b",
+          "c",
+          6,
+          14
+        ],
+        [
+          "c",
+          "a",
+          6,
+          19
+        ]
+      ],
+      "value": {
+        "a": -6820000,
+        "b": -4880000,
+        "c": -3300000
+      }
+    }
+  }
+}

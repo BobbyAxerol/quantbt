@@ -1,0 +1,42 @@
+{
+  "attempt": "CL480-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL480-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2470a524ac8b8dc7e1376aa85501f70e7ffa3fdf6b32abaecfa11f7e9a15330d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_closing_the_short_leaves_the_long_basis": 4,
+    "test_each_side_keeps_its_own_average": 16,
+    "test_future_short_close_price_does_not_change_the_long": 1,
+    "test_intermediate_states": 4,
+    "test_restore_between_the_closes": 3
+  },
+  "trace_kinds": {
+    "averages": 16,
+    "short": 4,
+    "states": 4,
+    "restore": 3,
+    "future": 1
+  },
+  "sha256": {
+    "test_copy.py": "0fef940cf9bdb27f187dfc11f5f6fad852761779fa628f16708a3f75dad32d31",
+    "plan_copy.md": "3e517dab6723bec7f0c678e33da685a942654dfd0990e78c32f1902524eef8f0",
+    "direct.xml": "e082cf0ec9fd9341853ec1ca5714be1aa3d64f8cad1b0ab85a650e46ba3fec34",
+    "rebuilt.xml": "9696a91e49e5ca384a619e90c01ba517135798ddf173efd02f6fe2355fd29d74",
+    "direct.trace.jsonl": "a5e8cd432fbed47d58c708fb8c62a5e6838a18beb8237606f6a6c1c5e3960c57",
+    "rebuilt.trace.jsonl": "a5e8cd432fbed47d58c708fb8c62a5e6838a18beb8237606f6a6c1c5e3960c57",
+    "report.md": "a905486f8368c2f30939d89b2f08f876b061531fb7daf6ff337be2a3ecb76440",
+    "cleanup.json": "49d865cc155de1032b60ef188dbd6f6cc8c40ac14762e1993eeb8df802110b19"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Hedge cùng instrument, long và short giá vốn khác nhau.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 28
+}

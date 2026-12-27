@@ -1,17 +1,15 @@
 """Tiny independent declarations and authenticated cold producer handoffs."""
 from copy import deepcopy
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
-isolated_packages(Path(__file__).resolve().parents[2])
-
-from tests.q12116 import carry167_field_metadata_runner as runner
-from tests.q12116.carry167_whole_metadata_cold import SCOPE, validate_public_declaration
-from tools.q121_runtime import qualify as q
+with carry_imports():
+    from tests.q12116 import carry167_field_metadata_runner as runner
+    from tests.q12116.carry167_whole_metadata_cold import SCOPE, validate_public_declaration
+    from tools.q121_runtime import qualify as q
 
 
 TABLES = (

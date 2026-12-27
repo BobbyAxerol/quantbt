@@ -1,0 +1,84 @@
+{
+  "attempt": "CL608-01",
+  "profile": "Synthetic offline. test_mid, test_packet",
+  "receipt": ".maturin/claude-review-01/receipts/CL608-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5ecbe04a3561dc1ba495053c301b29210cd651ed1ac77d73f9f95b4f7c76cfa2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 29,
+  "trace_rows_per_role": 29,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_mid": 6,
+    "test_packet": 18,
+    "test_restore": 2,
+    "test_without_a_tp": 3
+  },
+  "trace_kinds": {
+    "end": 21,
+    "mid": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "a7fd98d3326716a0c8b5d05637ac9635bc493e092e03dedeb2f17945ef4b95ed",
+    "plan_copy.md": "9094e70f4bdae79a88a730c08c778c2dca3adf2a0936f6e71bdbcbed16c21a13",
+    "direct.xml": "0afbc764555ce0967136a007817f34d699b7611cae6d215e9d7ecfaf142a4e84",
+    "rebuilt.xml": "9aecc6f57cb7bf239e51daf10579f51577a55bdfd8175deb55d67c5a79b96074",
+    "direct.trace.jsonl": "099d6f31a61d2c5912c458606c9e08850c0f7f62f801ce093ed04ebd4c312770",
+    "rebuilt.trace.jsonl": "099d6f31a61d2c5912c458606c9e08850c0f7f62f801ce093ed04ebd4c312770",
+    "report.md": "c80185a374ee8af4b01d72c8580ca8526da77a565fa28a513f68dfd59e62a0e6",
+    "cleanup.json": "6c7464b3049cb0c75afdd23ec6588fe033c646ae81a856064f4ae43965ab0d5a"
+  },
+  "failed_ids": [
+    "test_mid[a_first-open]",
+    "test_mid[a_first-reduce]",
+    "test_mid[b_first-open]",
+    "test_mid[b_first-reduce]",
+    "test_packet[a_first--10-open]",
+    "test_packet[a_first--10-print_b]",
+    "test_packet[a_first--10-reduce]",
+    "test_packet[a_first--3-open]",
+    "test_packet[a_first--3-print_b]",
+    "test_packet[a_first--3-reduce]",
+    "test_packet[b_first--10-open]",
+    "test_packet[b_first--10-print_b]",
+    "test_packet[b_first--10-reduce]",
+    "test_packet[b_first--3-open]",
+    "test_packet[b_first--3-print_b]",
+    "test_packet[b_first--3-reduce]",
+    "test_restore[open]",
+    "test_restore[print_b]"
+  ],
+  "reported_distinct_hashes": 29,
+  "assignment": "Reduce bị cắt về 0 trước lần định giá. Đảo vị trí trong mask của packet khác khóa.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_packet[a_first--3-open]",
+    "request_hash": "efb8d542744796a3eb49d9ab22972dd82081562def014e22c1152cdb536effde",
+    "observed": {
+      "cash": 101200,
+      "lots": {
+        "0": 7,
+        "1": 6,
+        "2": 4
+      },
+      "on_c": 0,
+      "tp_a": 10,
+      "tp_b": 6
+    },
+    "expected": {
+      "cash": 101100,
+      "lots": {
+        "0": 7,
+        "1": 6,
+        "2": 7
+      },
+      "on_c": 0,
+      "tp_a": 10,
+      "tp_b": 6
+    }
+  }
+}

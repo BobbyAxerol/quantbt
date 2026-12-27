@@ -1,0 +1,65 @@
+{
+  "attempt": "CL615-01",
+  "profile": "Synthetic offline. test_only_the_actor_of_the_stored_id_changed_is_refused, test_only_the_order_id_changed_to_the_other_wallet_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL615-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "a3db715c3d95596cf9c41cbeb26579c8e3e62e4cdaf8f6034ee76de5c281971b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_only_the_actor_of_the_stored_id_changed_is_refused": 6,
+    "test_only_the_order_id_changed_to_the_other_wallet_is_refused": 6,
+    "test_other_wallet_actor_cannot_read_this_result": 6,
+    "test_pinned_today_not_approved_local_ids_of_two_wallets": 8,
+    "test_wallet_bill_belongs_to_holder_at_fixing": 16,
+    "test_wallet_money_books_and_transfer": 16
+  },
+  "trace_kinds": {
+    "control": 16,
+    "contract": 16,
+    "guard": 18,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "f8c502e9267a5eae564fa0e62f412a59c5b0da43305017844d4f036fecff1edd",
+    "plan_copy.md": "f244e7664f68b30e52f98612a19d65fc31c97a653a3ba89b29cfebd89370cc4e",
+    "direct.xml": "5f59792904b8fda7b9682cb27dac0310263a5b9626f5fa00636ed117354bedac",
+    "rebuilt.xml": "83bc59d7ef4fdc942f3d1262f9797dff24cbfa7dbafebd52884a1773f59df6a6",
+    "direct.trace.jsonl": "22021b9b9c7dbdd343cabd987d9a9930a57bb85c9773dfc1ed49ec5b74ed3892",
+    "rebuilt.trace.jsonl": "22021b9b9c7dbdd343cabd987d9a9930a57bb85c9773dfc1ed49ec5b74ed3892",
+    "report.md": "14fe5a6132702d78264af9696d539752a0e107c35254f21c1f4c7e644f484f72",
+    "cleanup.json": "b671354dd2e1ca4f533e985b14bc280db0938acbcbdae287081edabc77b02241"
+  },
+  "failed_ids": [
+    "test_wallet_bill_belongs_to_holder_at_fixing[long-wallet-10-sequential-on-report-ns]",
+    "test_wallet_bill_belongs_to_holder_at_fixing[long-wallet-6-sequential-on-report-ns]",
+    "test_wallet_bill_belongs_to_holder_at_fixing[short-wallet-10-sequential-on-report-ns]",
+    "test_wallet_bill_belongs_to_holder_at_fixing[short-wallet-6-sequential-on-report-ns]"
+  ],
+  "reported_distinct_hashes": 58,
+  "assignment": "Cùng ordinal cục bộ ở hai ví, thay riêng actor hoặc order id trên bản sao.",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_wallet_bill_belongs_to_holder_at_fixing[long-wallet-10-sequential-on-report-ns]",
+    "request_hash": "cdd27094214b673f349593d392cf1d4bbdd5039a2d9fb4ec5c53d0d1ad19acd4",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}

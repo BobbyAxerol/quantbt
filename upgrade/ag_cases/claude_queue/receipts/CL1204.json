@@ -1,0 +1,61 @@
+{
+  "attempt": "CL1204-01",
+  "profile": "Synthetic offline. test_sell_b_around_the_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1204-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d1371e505429f55304a65a6edcef749d029af725a3eda65f19fb03a6d7c05834",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_sell_b_around_the_rebate": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "6c5aa87b52e56be6e04f445f74593e0cb118b84ce7e2491087a008aa9daa3ac3",
+    "plan_copy.md": "7e24ab4b10c375a169775649b5f63759f08dfd6b9a28cec601a21bc6d59e3b93",
+    "direct.xml": "19ba04325dfc110f79b0338387ff5d55418ef56dc7f51dc3806406145bc8d8cf",
+    "rebuilt.xml": "45b875b0de100884f1c3c5ae40e4dccd781829fc8a75f5b0e84b16f1d8c348ae",
+    "direct.trace.jsonl": "ba71aa5fd3fb64e6c48a5b6f615b415b497abc1b6caf6f506063b24011ea3838",
+    "rebuilt.trace.jsonl": "ba71aa5fd3fb64e6c48a5b6f615b415b497abc1b6caf6f506063b24011ea3838",
+    "report.md": "c89823ec2e938f1d50837d33ab55489fbbd63e1382a8cacd219b569c7031c721",
+    "cleanup.json": "8bdf72c1f8b63d70a415b15e054e99dc9397fe8ac37ee3d1b72f33d5a76e141a"
+  },
+  "failed_ids": [
+    "test_sell_b_around_the_rebate[adds-to-short-after-one-short]",
+    "test_sell_b_around_the_rebate[crosses-long-after-one-short]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL889, rebate của A chưa post khi nhận B. Kiểm đặt B chiều bán với IM đối xứng, đảo riêng clock A.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_sell_b_around_the_rebate[adds-to-short-after-one-short]",
+    "request_hash": "736841d44825c3b0553c57afdaf39fd01ab2953da34ba746689262bc7920dc60",
+    "observed": {
+      "cash": 7799,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        -9
+      ]
+    },
+    "expected": {
+      "cash": 7899,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        -1
+      ]
+    }
+  }
+}

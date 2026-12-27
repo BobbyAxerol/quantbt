@@ -1,0 +1,42 @@
+{
+  "attempt": "CL953-01",
+  "profile": "Synthetic offline. test_bar1m_input, test_high_right_below_the_take_profit",
+  "receipt": ".maturin/claude-review-01/receipts/CL953-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a81a79385815290484dee88a70576026b6798c2413c1e44342cd50380345851b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_bar1m_input": 8,
+    "test_high_right_below_the_take_profit": 32,
+    "test_nautilus_second_opinion": 4,
+    "test_recorded_not_graded": 6,
+    "test_the_missed_take_profit_is_still_working": 8
+  },
+  "trace_kinds": {
+    "control": 22,
+    "new": 24,
+    "not-approved": 6,
+    "guard": 2,
+    "peer": 4
+  },
+  "sha256": {
+    "test_copy.py": "c55d2945acf93e6c2af08040b26be4feff65d517144bb43869fbf9567924105b",
+    "plan_copy.md": "4586844ed25cb7521f1d4ccfe7ffd5f02c8a1e5c94352f3418f2576e2ca0b112",
+    "direct.xml": "428fb11058518d57fd24bc49163c2423befb077a5fffceef6386fce50b0c38ad",
+    "rebuilt.xml": "c8f1530738e68c3372adc45e110eb4f19311d41ab18040749bf887b3f89b6699",
+    "direct.trace.jsonl": "22f3502b646c8852fc2f74bcebb557e121418257529541f68e170dea3c814489",
+    "rebuilt.trace.jsonl": "22f3502b646c8852fc2f74bcebb557e121418257529541f68e170dea3c814489",
+    "report.md": "9a86ba954a9ba573c64f016a19ac7ac10c471dc325b8d08edbd9b425ebb724f9",
+    "cleanup.json": "825e1bf405df23fa841ce6c7a1d7a70eaa74933f0d2c7fa0a05295dc16e1be1e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 58,
+  "assignment": "Candle và Nautilus dùng giá lệch lưới ngay dưới TP, kiểm từ chối trước quote",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F13"
+}

@@ -1,0 +1,109 @@
+{
+  "attempt": "CL582-02",
+  "profile": "Synthetic offline. test_remainder_at_or_above_the_minimum_is_accepted, test_remainder_one_cent_short_total_above_not_approved",
+  "receipt": ".maturin/claude-review-01/receipts/CL582-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "dd24e9b328fe9c3c2d58353cd622a94536e2cb72ec7d8a89c099e79d7abbc113",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_remainder_at_or_above_the_minimum_is_accepted": 8,
+    "test_remainder_one_cent_short_total_above_not_approved": 4,
+    "test_restore_between_fill_and_amend": 4,
+    "test_sell_minimum_near_the_band_value_is_refused": 6,
+    "test_sell_without_a_band_total_below_minimum_is_refused": 2,
+    "test_total_at_the_order_price_below_the_minimum_is_refused": 4
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 8,
+    "not-approved": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "14067c32fa34d6314ccd4bbb76cc97f2133e4cd2d7278bf07df99a9ceebe7447",
+    "plan_copy.md": "86cc0fdef6b4c268b5d46253962342782c23839d374ff27aa4832c1877d9899a",
+    "direct.xml": "63684e2b8d3b60d8d8d1e5d29a1bfa0a91233b58eaa9483d10e61a42c1491d74",
+    "rebuilt.xml": "9d05c1b5b0ee8369d8e1b12573cd0f8b7f27ee11eccbe6715a002028b934e7f5",
+    "direct.trace.jsonl": "cb6bba19a51d5382c27b4c23ac65f098f8792b63d7b8fa52e60f8f30341b4320",
+    "rebuilt.trace.jsonl": "cb6bba19a51d5382c27b4c23ac65f098f8792b63d7b8fa52e60f8f30341b4320",
+    "report.md": "b3160caad1ea19e7abd430d66f533b967d319efbc4fade783392b99eca63406b",
+    "cleanup.json": "1c148cbb1e5a79bb7d281c33904c4972ec267b11d6087901a9bde62c6596548c"
+  },
+  "failed_ids": [
+    "test_sell_minimum_near_the_band_value_is_refused[U+0-new-price]",
+    "test_sell_minimum_near_the_band_value_is_refused[U+0-same-price]",
+    "test_sell_minimum_near_the_band_value_is_refused[U-1-new-price]",
+    "test_sell_minimum_near_the_band_value_is_refused[U-1-same-price]",
+    "test_total_at_the_order_price_below_the_minimum_is_refused[-1-new-price]",
+    "test_total_at_the_order_price_below_the_minimum_is_refused[-1-same-price]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Lệnh SELL giảm cỡ khi đã partial, notional của phần dư tại giá sửa bằng min ±1 quantum. So phí reserve trước và sau reject.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_total_at_the_order_price_below_the_minimum_is_refused[-1-same-price]",
+    "request_hash": "237e6a57bc6a281261b46d8240e0f6579b1cd6a1e7415d7bba45f044c43c8c28",
+    "observed": {
+      "after": {
+        "base": 48,
+        "cents": 2020110,
+        "fills": [
+          [
+            1990,
+            2
+          ]
+        ],
+        "held_base": 2,
+        "reasons": []
+      },
+      "before": {
+        "base": 48,
+        "cents": 2020110,
+        "fills": [
+          [
+            1990,
+            2
+          ]
+        ],
+        "held_base": 3,
+        "reasons": []
+      },
+      "quote_hold_unchanged": true
+    },
+    "expected": {
+      "after": {
+        "base": 48,
+        "cents": 2020110,
+        "fills": [
+          [
+            1990,
+            2
+          ]
+        ],
+        "held_base": 3,
+        "reasons": [
+          "NOTIONAL_MINIMUM"
+        ]
+      },
+      "before": {
+        "base": 48,
+        "cents": 2020110,
+        "fills": [
+          [
+            1990,
+            2
+          ]
+        ],
+        "held_base": 3,
+        "reasons": []
+      },
+      "quote_hold_unchanged": true
+    }
+  }
+}

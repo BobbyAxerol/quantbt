@@ -1,4 +1,6 @@
 """Targets reuse the actual account, lot book, margin and fill ledger."""
+from ..core.price_offset import offset_price
+from ..core.capacity_quantity import MAX_QUANTIZED_CAPACITY_COUNT
 from dataclasses import replace
 import math
 from ..core.schema import OrderSide,OrderType
@@ -45,20 +47,37 @@ def resolve(owner,bar,state):
             owner._cancel_state(bar,state,'closing_target_increase',ORDER_STATUS_CANCELED,c)
             return False
         state.target_reducing=True
-    delta=desired-current
+    # A signed owner target must clear opposing lots on the NET book
+    # before acquiring its own. Flat and same-side targets stay owner-local.
+    physical = float(owner.current_pos[col]) if hasattr(owner, "current_pos") else current
+    origin = physical if physical < 0 < desired or desired < 0 < physical else current
+    # Both amounts have already been quantized by the target and inventory
+    # owners. Subtract lot counts, without rounding arbitrary order requests.
+    step = float(owner.constraints.qty_step[col])
+    if step > 0.:
+        lots = round(desired / step) - round(origin / step)
+        if abs(lots) > MAX_QUANTIZED_CAPACITY_COUNT:
+            raise ValueError("target delta exceeds exact lot count")
+        delta = lots * step
+    else:
+        delta = desired - origin
+    if not math.isfinite(delta):
+        raise ValueError("target delta overflow")
     if delta==0.:
         owner._cancel_state(bar,state,'target_satisfied',ORDER_STATUS_CANCELED,c)
         return False
     side=OrderSide.BUY if delta>0 else OrderSide.SELL
+    # Account arithmetic can produce NumPy scalars. The public fill
+    # identity accepts built-in binary64 values, just like the native route.
     actual=replace(c,side=side,qty=abs(delta),metadata={**c.metadata,
-        'portfolio_target_resolution':dict(desired_units=desired,actual_owner_units=current,
-            valuation_price=price,account_equity=owner.equity,contract_size=mult)})
+        'portfolio_target_resolution':dict(desired_units=desired,actual_owner_units=float(current),
+            valuation_price=price,account_equity=float(owner.equity),contract_size=mult)})
     sources={id(a):b for a,b in owner._chronology_source_commands};root=c
     while id(root) in sources:root=sources[id(root)]
     owner._chronology_source_commands.append((actual,root));state.command=actual;state.working_qty=abs(delta)
     if first and actual.order_type is OrderType.LIMIT:
         offset=float(target.limit_offset_pct)
-        state.working_price=price*(1-offset if side.sign>0 else 1+offset)
+        state.working_price=offset_price(price, -side.sign * offset, True)
         if not math.isfinite(state.working_price) or state.working_price<=0.:
             raise ValueError('target limit price arithmetic overflow or underflow')
     owner._active_snapshot_dirty=True

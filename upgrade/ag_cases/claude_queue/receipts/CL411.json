@@ -1,0 +1,40 @@
+{
+  "attempt": "CL411-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL411-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a3ec4e8918088d1d9c74cb2dd0d82fd467e15db9b84179e68be7ea520fcccde2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 27,
+  "trace_rows_per_role": 27,
+  "distinct_trace_request_hashes": 27,
+  "test_groups": {
+    "test_fee_in_base_lots": 2,
+    "test_maker_three_prints": 4,
+    "test_per_fill_rounding_differs_from_rounding_the_total": 1,
+    "test_restore_between_maker_fills": 12,
+    "test_taker_three_levels": 8
+  },
+  "trace_kinds": {
+    "new": 11,
+    "control": 4,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "d31719c5422f9e8c1cfc6d9f2fdf004c00dd4a7ffcdee2959474be2f0e48ea46",
+    "plan_copy.md": "2a29f1d3436a57c3d03c32ef1c39acc3590f2317debb0402fd634be1f5ba8118",
+    "direct.xml": "4c71da69eb5b19e91149b61e84330efbc1c487d01c8eb500e67f6255bd76e3e1",
+    "rebuilt.xml": "37a5599ad38b69b03a067a224882e9e233c0273698bff89680878915783a5f67",
+    "direct.trace.jsonl": "1833606da6c889bfbefebae164332f71b5383413ed9a11fa1573fe514cb56790",
+    "rebuilt.trace.jsonl": "1833606da6c889bfbefebae164332f71b5383413ed9a11fa1573fe514cb56790",
+    "report.md": "9e14669ca95fad6c4e4f2c21983a637f58c0f3b8ff6ecbb0bdf4afcb6c002487",
+    "cleanup.json": "ab4f56cf138767b2b826fbaf818d35886fcfb43f9aff7fd9e414b3d6e15d954b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 27,
+  "assignment": "Giới hạn giá và phí trên nhiều mức, chia fee trên ba fill lẻ.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 27
+}

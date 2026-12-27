@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1010-01",
+  "profile": "Synthetic offline. test_guard_the_observation_has_no_volume, test_one_stop_child_for_two_prints",
+  "receipt": ".maturin/claude-review-01/receipts/CL1010-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2eacfec1197d2677d8852a95f67bc099ae57280ec56f02764039312898c10fb2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_guard_the_observation_has_no_volume": 2,
+    "test_one_stop_child_for_two_prints": 24
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "b2518881c6056631abd86434f543f8480749781c4994f7408696dd80600f1ca0",
+    "plan_copy.md": "e3c918b26a93fcbbed9e3279dcabd17e27a43ffc5b1f08fd000d88c3cf571a78",
+    "direct.xml": "dfacc9de99f2bdc52edfedb2046af05f269476c2cd286251c04d77320cfea63c",
+    "rebuilt.xml": "a4cde91e9a3918ec4f69c8bde25e35a1b19247fcfe3d20d2b63d341e3edace4e",
+    "direct.trace.jsonl": "b5bb2919fd10d176c065ababfe0d1620194b57ff46f2316e38dccae56038e2ee",
+    "rebuilt.trace.jsonl": "b5bb2919fd10d176c065ababfe0d1620194b57ff46f2316e38dccae56038e2ee",
+    "report.md": "b982cccc4c6fe79d0c806f9dad012937816e9dee2943892aee99a2e993e15f0c",
+    "cleanup.json": "dbfa2c38e199a51e1bbb420faab9dc68a57f0917a78212b420c2226f0ac20059"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Đối chiếu print và bid/ask BAR1M. Kiểm hai print bằng giá khác volume cùng minute.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F17"
+}

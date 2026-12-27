@@ -1,12 +1,18 @@
 use super::invalid;
+use super::money_units::{MarginV1, MoneyUnitsV1, unit_gaps};
 use crate::account::{native_currency::*, risk::*};
 use quantbt_domain::ids::AccountId;
 use std::collections::BTreeSet;
+
+/// The order may be funded, but the account's numbers cannot show it.
+pub(super) const UNRESOLVED_MARGIN: &str =
+    "order risk margin gap is below the resolution of the account values";
 
 pub(super) fn check_transition(
     before: &RiskSnapshotV1,
     after: &RiskSnapshotV1,
     account_scope: Option<AccountId>,
+    money: &MoneyUnitsV1,
 ) -> FinancialResult<()> {
     if before.units.len() != after.units.len()
         || (account_scope.is_none() && (before.flags.unavailable || after.flags.unavailable))
@@ -26,17 +32,17 @@ pub(super) fn check_transition(
         let (
             Some(before_mm),
             Some(after_mm),
-            Some(before_im),
-            Some(after_im),
             Some(before_requirement),
             Some(after_requirement),
+            Some([before_im, _]),
+            Some([after_im, _]),
         ) = (
             before.maintenance_shortfall,
             after.maintenance_shortfall,
-            before.initial_shortfall,
-            after.initial_shortfall,
             before.initial_margin,
             after.initial_margin,
+            unit_gaps(before),
+            unit_gaps(after),
         )
         else {
             return invalid("order risk margin unavailable");
@@ -62,7 +68,8 @@ pub(super) fn check_transition(
             }
         }
         check_native_liquidity_transition(before, after)?;
-        if after_im <= tolerance(after_im, 0.0) {
+        let state = money.state_after(std::iter::once(before), std::iter::once(after), after_im);
+        if state == MarginV1::Funded {
             continue;
         }
         let (changes, closes, reverses) = position_transition(before, after);
@@ -73,8 +80,18 @@ pub(super) fn check_transition(
         let reducing = !reverses && (requirement_improves || (closes && requirement_not_worse));
         // An unchanged other physical unit must not veto a close in this one.
         let unchanged = !changes && before == after;
-        if !unchanged && (before_im <= tolerance(before_im, 0.0) || !reducing) {
-            return invalid("order risk initial deficit requires a nonreversing risk reduction");
+        if unchanged {
+            continue;
+        }
+        let was = money.state(std::iter::once(before), before_im);
+        match state {
+            MarginV1::Short if was == MarginV1::Funded || !reducing => {
+                return invalid(
+                    "order risk initial deficit requires a nonreversing risk reduction",
+                );
+            }
+            MarginV1::Unresolved if !reducing => return invalid(UNRESOLVED_MARGIN),
+            _ => {}
         }
     }
     Ok(())

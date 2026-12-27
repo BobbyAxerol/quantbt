@@ -1,5 +1,61 @@
 # Q121 Candidate Migration And Capability Boundaries
 
+Start with the [execution review fixes](EXECUTION_REVIEW_FIXES.md) for a table of runs to repeat.
+
+## Spent identities across an imported prefix
+
+Pair core and native wheels that both advertise `financial_imported_spent_identities_v1`. Operation and source IDs posted by any earlier owner in the prefix chain are refused in the successor. Give each new report its own IDs; keep the original source only for a linked correction with a later revision. A producer that restarted its numbering at a handoff must continue it instead.
+[Rule](../../native_session_checkpoint.md#sealed-modeled-working-order-handoff).
+
+## Recorded report links
+
+V6 matches a recorded fill or correction to its order through the original fill operation. The report's own `source_event_id` may be any number. Reports that were refused only because that number differed from the operation ID now reconcile. A correction must keep the source event of the fill it corrects.
+
+## Package priority at one start clock
+
+Packages that start at the same clock are admitted in `package_id` order, whatever the order of the `plans` tuple. Runs whose tuple was already sorted by ID do not change. If the tuple order carried a priority, renumber the packages.
+[Package graph](../q121-11/package_graph_spec.md#policies-and-recovery).
+
+## Margin decisions at one currency unit
+
+Margin is compared in the reporting currency. A shortage counts when it exceeds the smaller of these two amounts:
+
+- half the smallest unit of the currencies the account holds, converted at the current rate;
+- `1e-8 + 1e-12·x`, where `x` is the larger of margin and collateral.
+
+Equality passes; one missing unit fails. A priced currency without a balance has no effect. Atomic packages, package borrows and package risk recovery use the same rule; previously rounding alone could refuse a funded package or unwind a funded position. The previous tolerance grew with the account (one part in 10^12), so it could accept a real shortage, and a separate exact check could cancel a close over the last bit of a float. Runs that sit within one unit of a margin limit can change in either direction. Repeat them.
+
+Large accounts follow the same rule. When one unit could vanish in the doubles of an account, margin and collateral are computed again from the integer balances and the decimal prices, with about 32 digits. This covers the gross, tiered and scenario profiles, standalone and pooled. A number of up to 15 digits is read as the decimal you wrote; a longer one is used as stored.
+
+Two cases still lose the unit before margin is judged:
+
+- **An averaged entry price** such as 302/3 has no finite decimal. Its float is wrong by about `9e-16` of the position value.
+- **The Binance, OKX and linear venue profiles** compute on doubles. Their rounding is `2^-51` of the balances, gross exposure and margin, added together. For one unit of 0.01 that starts to matter near 2·10^13, for 0.000001 near 2·10^9, and for 0.00000001 near 2·10^7.
+
+If the margin gap is inside that rounding and the rounding exceeds half a unit, the order is refused with `order risk margin gap is below the resolution of the account values`. Orders that only reduce risk are still accepted. Add or remove a little cash, or use a larger currency unit. Previously such an order was accepted, even with one unit missing.
+
+Counts have their own ceiling: one booked PnL above 2^53 units, or a contract worth more than an int64 of units at the top price, ends the run with `Overflow`.
+
+## Additions after an accepted close
+
+On the modeled futures order route with risk enabled, a placement or amendment that worsens the average entry under a working reduce-only close must also fund the close's larger debit. Both reservations commit together. If the cash is missing the addition is refused with `INSUFFICIENT_NATIVE_CURRENCY` and the close keeps its hold. Previously the addition was accepted and the close could be cancelled at its first fill. Cancelling the addition later does not lower the raised hold; the next fill or amendment of the close reprices it.
+
+## Protection after an outside close
+
+A bracket or trailing mandate on a futures instrument can close at most the lots its parent bought that the position still can contain. When another order, an expiry or a liquidation takes the net position below that right, the difference ends for good. Inventory opened later is not touched. A later correction that cancels the outside close does not bring the right back; protect that position with a new order. Runs in which an old exit closed a new position change.
+
+The account keeps one net position. If two mandates on one side share it, an outside close ends their rights only once the position is smaller than a right, because the account does not record whose lots left. Spot balances include inventory without an owner, so this rule does not apply to spot.
+
+The right is compared after every fill, so a close and a reopening in the same nanosecond count in the order they filled. A Client mandate cannot know that another order closed its lots. Its exits are refused with `PROTECTED_LOTS_CLOSED`, once for each target or stop of the same size, and the task ends with that reason when no other child is left. Previously this refusal was `REDUCE_ONLY_NO_INVENTORY`, or the exit closed the new position.
+
+A packet from an older wheel does not record ended rights. If it was taken after both the outside close and the reopening, the restored mandate gets its full right back and can close the new position. Repeat such runs from an earlier cut.
+
+Session packets with an ended right start with `QBTFR001`, `QBTFR002` or `QBTFR003` and carry one extra section. All other packets keep their layout. Older wheels refuse the new names.
+
+## Self-trade prevention without an outside quote
+
+An arriving limit or market order that crosses an older resting order of its account is cancelled with `STP_CANCEL_TAKER` even if the outside book is empty, stale or too far. Previously a GTC order rested across its own order, and an IOC order reported `NO_ELIGIBLE_IMMEDIATE_LIQUIDITY`. No self-trade was ever filled in either version. The separate synthetic STP bundle keeps its own rules, and with bar liquidity the check still needs an eligible bar. The route without a depth book checks when an opportunity arrives.
+
 ## Native paid futures expiry correction /148
 
 Use the paired /148 wheels for automatic paid expiry claim correction. Keep the original recorded cumulative order profile across a correction-capable handoff and supply each revision with its original authorization.

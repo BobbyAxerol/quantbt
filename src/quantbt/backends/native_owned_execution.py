@@ -134,7 +134,14 @@ class NativeOwnedProjection:
                     or type(row[1]) is not int or not 0<=row[1]<len(self.owner.symbols)
                     or any(type(x) is not float or not math.isfinite(x) for x in row[2:])):
                 raise ValueError('invalid actual native lot values')
-        if not math.isclose(value['account_pnl'],self.owner.equity-self.owner.initial_capital,rel_tol=1e-10,abs_tol=1e-9):
+        # A small owner PnL can be lost on subtraction of two rounded NAVs.
+        # Require an exact forward projection in that case.
+        pnl = value['account_pnl']
+        if not math.isfinite(pnl) or (
+            self.owner.initial_capital + pnl != self.owner.equity
+            and not math.isclose(pnl, self.owner.equity - self.owner.initial_capital,
+                                 rel_tol=1e-10, abs_tol=1e-9)
+        ):
             raise ValueError('native inventory/account frontier disagreement')
         if getattr(self.owner, "_bar_input_uses_native_window", False) and self.owner.window.start:
             offset = self.owner.window.start

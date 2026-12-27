@@ -1,0 +1,71 @@
+{
+  "attempt": "CL890-01",
+  "profile": "Synthetic offline. test_control_recorded_facts_are_both_posted, test_own_rebate_does_not_pay_for_the_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL890-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c55d57221e9271804d61f905105cdcb27a189c76892bb1cfd1d5adf760fb6532",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 31,
+  "test_groups": {
+    "test_control_recorded_facts_are_both_posted": 2,
+    "test_own_rebate_does_not_pay_for_the_order": 4,
+    "test_pinned_today_not_approved_bill_between_acceptance_and_match": 2,
+    "test_restore_around_the_admission": 6,
+    "test_the_charge_that_comes_second_is_the_one_refused": 4,
+    "test_the_order_is_measured_on_posted_cash_with_its_fee": 13
+  },
+  "trace_kinds": {
+    "contract": 21,
+    "not-approved": 2,
+    "restore": 6,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "bdd82dfeca7ebd95a0734babcf8a1b0a1131d7ccb186bd50abcf12fe5ba7c8cc",
+    "plan_copy.md": "67985dedaa26b88857ad066f0aa0d415c1895d60de8c53d796e46140907d2668",
+    "direct.xml": "dfab3af530f63f43e9651106c8f77dc42cb716a062bb46a4e5a75e5ea197368c",
+    "rebuilt.xml": "783709e3fdd060c157b8d1b7f61bf91820647247e891efe371a4159922626a24",
+    "direct.trace.jsonl": "44c5d13c8126e47bf39cdc018ca7d1b82bf8b94f3744099942460d227747a07b",
+    "rebuilt.trace.jsonl": "44c5d13c8126e47bf39cdc018ca7d1b82bf8b94f3744099942460d227747a07b",
+    "report.md": "d1fb4377f024b06a69b72b20b9460b7c41f64d792e20f24344d45e70037ad3fd",
+    "cleanup.json": "4aa9fd2d8754ca94ba3844a7f32148f14a836707fad43fa293587b063eba308a"
+  },
+  "failed_ids": [
+    "test_own_rebate_does_not_pay_for_the_order[long-199]",
+    "test_own_rebate_does_not_pay_for_the_order[short-199]"
+  ],
+  "reported_distinct_hashes": 31,
+  "assignment": "Cash đủ phí trước funding thiếu một quantum sau funding, so đảo nguồn",
+  "pass_count_by_junit_per_role": 29,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_own_rebate_does_not_pay_for_the_order[long-199]",
+    "request_hash": "e93485fa27d80324a5cfd66e9e81d5217bd71177bd5476b5196f6ea662198b4a",
+    "observed": [
+      204,
+      0,
+      [
+        10
+      ],
+      [
+        [
+          10,
+          12,
+          5
+        ]
+      ]
+    ],
+    "expected": [
+      199,
+      0,
+      [
+        5
+      ],
+      []
+    ]
+  }
+}

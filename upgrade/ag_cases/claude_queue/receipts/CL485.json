@@ -1,0 +1,47 @@
+{
+  "attempt": "CL485-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL485-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "6dfefd65d7c42cc5f4a8da8d105924cefa5631748c849f7e3c4eb02ae170fe0e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_flat_half_on_wallet_zero": 5,
+    "test_full_factor_control": 3,
+    "test_half_on_wallet_one_and_trader_seven_first": 4,
+    "test_half_on_wallet_zero_and_trader_seven_first": 2,
+    "test_restore": 3,
+    "test_tiered_wallet_zero": 5,
+    "test_two_haircut_declarations_for_one_account_are_refused": 2
+  },
+  "trace_kinds": {
+    "half": 5,
+    "tiered": 5,
+    "control": 3,
+    "wallet1": 4,
+    "half-seven": 2,
+    "restore": 3,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "e64e7bf163ad7ed7c393c9c7d055ea5746acacdf5d42be16f0657e3555c79091",
+    "plan_copy.md": "b75c39fa506fb8428b7994f2771e37f73867b953e5c4a81d16ae5477393bc7a4",
+    "direct.xml": "5c6eeb755b8a4f675775fb283ca4df8b186f057de24d1ef5b93fc9bd1d6b41bb",
+    "rebuilt.xml": "f608f3b970cf9c5c5adb6d3c11574988dcc2e09e2b398819bda0069171c6282f",
+    "direct.trace.jsonl": "fceab938200d74894f065456136cc2deda0f96fd4f8a5cb0de0cc9d61b116d47",
+    "rebuilt.trace.jsonl": "fceab938200d74894f065456136cc2deda0f96fd4f8a5cb0de0cc9d61b116d47",
+    "report.md": "887ef9710796922e0ccf727329ddf64f358eec57cc78ac427374e4794c743e14",
+    "cleanup.json": "1a6bd3b984b13d231579cfc045c0960899a434bce9cc64f0a6fc40fa2e0c2196"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Cross pool nhiều settlement, haircut đổi giữa hai IOC.",
+  "coverage_gap": "Không có sự kiện đổi haircut giữa hai IOC",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 24
+}

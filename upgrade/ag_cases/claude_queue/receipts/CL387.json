@@ -1,0 +1,40 @@
+{
+  "attempt": "CL387-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL387-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d2d54b409c77275524211350005bd2cb07f98b90c37fe5da7e55a15c71833564",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 19,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 19,
+  "test_groups": {
+    "test_ioc_control": 4,
+    "test_later_book_does_not_change_the_past": 2,
+    "test_refusal_then_another_subaccount_fills_all_nine": 1,
+    "test_refused_before_matching": 12
+  },
+  "trace_kinds": {
+    "guard": 12,
+    "control": 4,
+    "new": 2,
+    "restore": 1
+  },
+  "sha256": {
+    "test_copy.py": "7903feecf222276e121f1fededcbacfd9297190782b4242d995215fd51d1d958",
+    "plan_copy.md": "3ce32fe8612cb4932d97f687a596d352cfd84fbe4553dac56a727c0468dfdf01",
+    "direct.xml": "db4cf1f85294b4c9b21c0b795b3a5fd515d2250e920fc33186ab5468b227ef9f",
+    "rebuilt.xml": "879a029d57ccf4d7ee635012fc82a1ca18ef0d2189bc2cda456bd784c2375257",
+    "direct.trace.jsonl": "1a23108fcc7b255bc046129b3762aaab5541a673e8dc7a0efc734f12c2e63726",
+    "rebuilt.trace.jsonl": "1a23108fcc7b255bc046129b3762aaab5541a673e8dc7a0efc734f12c2e63726",
+    "report.md": "08cbe7360bef3db45a006fa6353a0a393f2eeb3356d67fb5bf0af97c5adaebf7",
+    "cleanup.json": "14deeef3a8a3715ba3ce33b8e7d58efc298a5657f3a263ba96ea6b12c5ce7b7d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 19,
+  "assignment": "Đổi chế độ STP khi còn hai maker nội, cancel_both với FOK.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 19
+}

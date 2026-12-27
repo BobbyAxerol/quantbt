@@ -1,0 +1,79 @@
+{
+  "attempt": "CL1510-01",
+  "profile": "Synthetic offline. test_credit_after_the_refusal, test_restore_after_the_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1510-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7c331092259254691faf9fcd91399e264b2388aa87b4c4c687a1d18332cd9f55",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 11,
+  "trace_rows_per_role": 11,
+  "distinct_trace_request_hashes": 11,
+  "test_groups": {
+    "test_credit_after_the_refusal": 8,
+    "test_restore_after_the_refusal": 3
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 4,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "d6c8d4a13f20d633847daf1f1c378dece8318cc515fc227758f18488e715c368",
+    "plan_copy.md": "99810454356884b3797c8b88f40144ce7b09ff4853c2a98e08e6df14d526f27b",
+    "direct.xml": "125a2b4ae14ed1ae9a430449eb172e91849ca7832bc9019e21046cc329958160",
+    "rebuilt.xml": "1587e8885818dd08770993055e7d7cbd2978c0509b5614aeb67b257fdceccf5f",
+    "direct.trace.jsonl": "5537cb1448d65aa89aebd2e028d1eaaf27faa17ef083b4240857b251c2e1efc9",
+    "rebuilt.trace.jsonl": "5537cb1448d65aa89aebd2e028d1eaaf27faa17ef083b4240857b251c2e1efc9",
+    "report.md": "4aa9b6cd74d891210af0ece9fa9b94a66cae18d3de7855494a53aac75e0194e6",
+    "cleanup.json": "f2e73d7b50ce3b29109b1329c81994a6152b711298f5fd7dc3dc53b624a05336"
+  },
+  "failed_ids": [
+    "test_credit_after_the_refusal[rebate-294]",
+    "test_credit_after_the_refusal[rebate-295]",
+    "test_credit_after_the_refusal[rebate-299]",
+    "test_restore_after_the_refusal[17]",
+    "test_restore_after_the_refusal[19]",
+    "test_restore_after_the_refusal[20]"
+  ],
+  "reported_distinct_hashes": 11,
+  "assignment": "Hai maker tranh cùng hạn mức. Kiểm credit đến sau khi từ chối lệnh kia.",
+  "pass_count_by_junit_per_role": 5,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_credit_after_the_refusal[rebate-294]",
+    "request_hash": "05fdc49f12690e3015ede8cc4001661a8d24b24f7d73850a41e68094c8121ba7",
+    "observed": {
+      "cash": 299,
+      "fills": [
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        10
+      ],
+      "rejected": [
+        12
+      ]
+    },
+    "expected": {
+      "cash": 299,
+      "fills": [
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        10
+      ],
+      "rejected": [
+        11,
+        12
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "attempt": "CL695-01",
+  "profile": "Synthetic offline. test_control_second_slot_one_ns_after_the_receipt, test_only_the_order_of_supply_changes",
+  "receipt": ".maturin/claude-review-01/receipts/CL695-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "28cd818029f2bf3b98c952c41954545a84a7aae71e5032efcfa60a5d742a3509",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_second_slot_one_ns_after_the_receipt": 2,
+    "test_only_the_order_of_supply_changes": 12,
+    "test_restore_after_every_callback": 4,
+    "test_two_slots_two_transfers_and_the_bill": 18
+  },
+  "trace_kinds": {
+    "new": 12,
+    "known-F15-shape": 18,
+    "control": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "67adb6a7a086888d74f6f694b1f5a001ab38c66b786b9d37d4b26725f7a39647",
+    "plan_copy.md": "a6572633c4afe5f9cd15b5cf8824fefa80bc4d9f3853fb6f8fe94264e215b2cc",
+    "direct.xml": "37fbe414cdc48f26a864fe59d716ac0fe0618936d7671c627a3c69568f07f8e9",
+    "rebuilt.xml": "6bf7c350c63d52dfa0978a73b9b8bd70c4ccf182c09aa8bcaf09612ee7782df9",
+    "direct.trace.jsonl": "5210a1f829f40d553648cb364430e3fbb706626a35b59a1de73f9117349b5508",
+    "rebuilt.trace.jsonl": "5210a1f829f40d553648cb364430e3fbb706626a35b59a1de73f9117349b5508",
+    "report.md": "698c9c1eaf10be4b0df583f39e3d964528792eaeb4e2fa935f6906ea70c296cf",
+    "cleanup.json": "62aca6c47f0b4944823ca014b7126ad004f9d6ceac16083b700f41007bbf77be"
+  },
+  "failed_ids": [
+    "test_only_the_order_of_supply_changes[long-sequential-batches-reversed]",
+    "test_only_the_order_of_supply_changes[long-sequential-carry-reversed]",
+    "test_only_the_order_of_supply_changes[long-sequential-slot-times-reversed]",
+    "test_only_the_order_of_supply_changes[short-sequential-batches-reversed]",
+    "test_only_the_order_of_supply_changes[short-sequential-carry-reversed]",
+    "test_only_the_order_of_supply_changes[short-sequential-slot-times-reversed]",
+    "test_two_slots_two_transfers_and_the_bill[long-sequential-after-fixing-29]",
+    "test_two_slots_two_transfers_and_the_bill[long-sequential-before-fixing-20]",
+    "test_two_slots_two_transfers_and_the_bill[long-sequential-before-fixing-9]",
+    "test_two_slots_two_transfers_and_the_bill[short-sequential-after-fixing-29]",
+    "test_two_slots_two_transfers_and_the_bill[short-sequential-before-fixing-20]",
+    "test_two_slots_two_transfers_and_the_bill[short-sequential-before-fixing-9]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Một slot trước receipt, một slot trùng receipt. Đổi thứ tự cung cấp nhưng giữ lịch hợp lệ, kiểm đúng số lượt transfer và bill.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_two_slots_two_transfers_and_the_bill[long-sequential-before-fixing-9]",
+    "request_hash": "9d31dedcc8e146ab124df1393497567e3c5bc2e9c73687eba2bff990b759522d",
+    "observed": {
+      "bill": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "a": 0,
+        "b": 10
+      },
+      "cash": 19980,
+      "moving_callbacks_at": [
+        9,
+        30
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          4,
+          9
+        ],
+        [
+          "a",
+          "b",
+          6,
+          30
+        ]
+      ]
+    },
+    "expected": {
+      "bill": [
+        {
+          "amounts": {
+            "a": -6,
+            "b": -4
+          },
+          "entitled": {
+            "a": 6,
+            "b": 4
+          },
+          "received": 30
+        }
+      ],
+      "books": {
+        "a": 0,
+        "b": 10
+      },
+      "cash": 19980,
+      "moving_callbacks_at": [
+        9,
+        30
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          4,
+          9
+        ],
+        [
+          "a",
+          "b",
+          6,
+          30
+        ]
+      ]
+    }
+  }
+}

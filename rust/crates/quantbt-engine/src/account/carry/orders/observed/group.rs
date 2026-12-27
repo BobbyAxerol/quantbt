@@ -286,11 +286,22 @@ impl CarrySessionV1 {
         }
         next.actual_fill_lots =
             i64::try_from(effect.after.filled).map_err(|_| FinancialErrorV1::Overflow)?;
-        let mut report = self.base_order_report(
+        // A homogeneous leg corrects one revision. A multi-revision leg
+        // publishes an aggregate snapshot of the current accepted terms.
+        let first_revision = first.report.order_revision;
+        let revision_id = if group
+            .members
+            .iter()
+            .all(|m| m.report.order_revision == first_revision)
+        {
+            first_revision.0
+        } else {
+            next.place.revision_id
+        };
+        let mut report = self.execution_report(
             event,
-            Some(&next),
-            old.place.order_id,
-            next.last_command_id,
+            &next,
+            revision_id,
             OrderReportKindV1::Corrected,
             Some(RECORDED_CORRECTION_GROUP_REASON),
         )?;

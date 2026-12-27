@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1034-02",
+  "profile": "Synthetic offline. test_cursor_survives_a_restore_after_every_callback, test_one_event_two_cursors",
+  "receipt": ".maturin/claude-review-01/receipts/CL1034-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "93346c596e2b73b0902299ea518ee505fadb19f0d239a8e91c1f1c9b850c033c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_cursor_survives_a_restore_after_every_callback": 4,
+    "test_one_event_two_cursors": 20
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "a54e2b031c2626ea19935b12196a1e7d883aa7a1c00864deb6b9ae2d564683a8",
+    "plan_copy.md": "e68c39734ad29ca85d4ae99a5c4502dbbfcab6958e1ddbbd4c071d5eee1faa72",
+    "direct.xml": "b55d3628f8aad9083df9ef01c20e47a70beed34752f86b62a51f11b4af7de23c",
+    "rebuilt.xml": "91e386041cd8796b852fe5574c35c4ae20f28cd2d9c5ec0b05572ee6f8dda860",
+    "direct.trace.jsonl": "7d49f9e0c0e46049f8203b3c702616c5368e1630b97d65cd075ddf56758a708d",
+    "rebuilt.trace.jsonl": "7d49f9e0c0e46049f8203b3c702616c5368e1630b97d65cd075ddf56758a708d",
+    "report.md": "39d0683c457db5f94cef947c581fe7d4453447df6abb809a2a1deffeb293d839",
+    "cleanup.json": "aa775c846e292d94b757540c7387d4f98d45eee41ee06872e19cf31324ed3ea6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Quyền quan sát khi client trễ. Kiểm hai chủ nhận cùng event ở cursor khác nhau.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}

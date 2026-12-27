@@ -1,0 +1,108 @@
+{
+  "counts": {
+    "cases": 74,
+    "mutations": 1210,
+    "new": 68,
+    "primary": 50
+  },
+  "model": "1f3aaa85ace7327a110043c9034050845c6be1ddda167517e0e4a4e50edeab5b",
+  "rounds": {
+    "543": {
+      "archive_sha256": "47e351b7712369c9197c734c1277feedcc02aeabe5a33778755a2911b7456a81",
+      "checks": {
+        "changes_detected": 320,
+        "excluded_exit_labels": 16,
+        "rows": 16
+      },
+      "observed_source": "adca7cb56db0fdd0e2d60f2244b276271a7eab67eff5a66b061fdf6c2fc0f270",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 44,
+          "event_driven": 44,
+          "simulate": 44
+        },
+        "count": 24,
+        "entries": 39,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "03581a390479553f18a29f7a6690857d8e833a41e42f62945917fa43d67f9a7a",
+        "round": "AG543",
+        "source": "test_ag_r543_two_gtc_fx_expiry_amend_total_im_reserve.py",
+        "source_sha256": "adca7cb56db0fdd0e2d60f2244b276271a7eab67eff5a66b061fdf6c2fc0f270",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag543-a535-direct-v4",
+          "ag543-a535-rebuilt-v1"
+        ],
+        "workload": "d4da3f0113fe1f734fc88003ee08afe4ff88482966d869d3c86dd27ded35b2fb"
+      }
+    },
+    "544": {
+      "archive_sha256": "389903bed6ac6f8d47fdeabec3bb55e4dc09d7b36ec944a2c8a0f0acfa7bfa5d",
+      "checks": {
+        "changes_detected": 282,
+        "excluded_exit_labels": 0,
+        "rows": 18
+      },
+      "observed_source": "6ade4da1cb4b4b09088c1fcb26c297deb871aa9c3927c25d952eeef7d198fdad",
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 42,
+          "event_driven": 42,
+          "simulate": 42
+        },
+        "count": 26,
+        "entries": 18,
+        "kinds": {
+          "new": 24,
+          "regression": 2
+        },
+        "manifest": "fb40d186875f886c2bd8bd2b4e0733198773877e253ceae667e40997b548b294",
+        "round": "AG544",
+        "source": "test_ag_r544_shared_fee_downward_bill_rebate_receipt_order_ioc.py",
+        "source_sha256": "6ade4da1cb4b4b09088c1fcb26c297deb871aa9c3927c25d952eeef7d198fdad",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag544-a535-direct-v1",
+          "ag544-a535-rebuilt-v1"
+        ],
+        "workload": "91280c9c75f8abdecff5081d39c2b150a4f601fe34a69a1aa0a2ba26e6adb8b4"
+      }
+    },
+    "545": {
+      "archive_sha256": "15a087b46e661e145600d4467fdda1a5721bd2fbb603846d9b0c213c69149474",
+      "checks": {
+        "changes_detected": 608,
+        "excluded_exit_labels": 0,
+        "rows": 16
+      },
+      "observed_source": "5d2bf9896d85b01676de483e24760b9cd7f34b905891b882641dc03a2d99633e",
+      "packet": {
+        "attempt": 1,
+        "calls": {},
+        "count": 24,
+        "entries": 27,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "8f79a5945aead12a66da65abf26d7cf6602ba6d93f80f4270d06c9692aab9230",
+        "round": "AG545",
+        "source": "test_ag_r545_imported_transfer_fee_receipt_shift_fx_cutoff_restore.py",
+        "source_sha256": "5d2bf9896d85b01676de483e24760b9cd7f34b905891b882641dc03a2d99633e",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag545-a535-direct-v2",
+          "ag545-a535-rebuilt-v1"
+        ],
+        "workload": "ecfaf4671d59bffebc2e5b7b5f7928d1cde2d5fdc0ad4a84126278fce2cc5579"
+      }
+    }
+  },
+  "runtime": "a535935",
+  "status": "SEALED_AG_READBACK"
+}

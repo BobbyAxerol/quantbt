@@ -1,0 +1,122 @@
+{
+  "scope": "STATIC_DRAFT_REVIEW_ONLY",
+  "raw_failed_runs": {
+    "1": {
+      "roles": [
+        "direct",
+        "rebuilt"
+      ],
+      "ids_per_role": 30,
+      "failure_messages": {
+        "ValueError: terminal effect cannot retain a working quantity": 14
+      },
+      "failed_per_role": 14
+    },
+    "2": {
+      "roles": [
+        "direct",
+        "rebuilt"
+      ],
+      "ids_per_role": 30,
+      "failure_messages": {
+        "AssertionError: Regex pattern did not match.\n  Expected regex: 'PROTECTION_TERMINAL_REGRESSION'\n  Actual message: 'PROTECTION_EFFECT_REGRESSION: effects: decreasing protection revision or cumulative fill; Correct the declared inputs or request a supported contract'": 4
+      },
+      "failed_per_role": 4
+    },
+    "unique_failed_ids": 14,
+    "failed_in_both": 4
+  },
+  "declared_matrix": {
+    "350": {
+      "h1": 24,
+      "h2": 4,
+      "h3": 2
+    },
+    "351": {
+      "h1": 48,
+      "h2": 4,
+      "h3": 2
+    },
+    "352": {
+      "h1": 32,
+      "h2": 4,
+      "h3": 2
+    },
+    "353": {
+      "h1": 16,
+      "h2": 2,
+      "h3": 2
+    },
+    "354": {
+      "h1": 24,
+      "h2": 4,
+      "h3": 2
+    },
+    "355": {
+      "h1a": 16,
+      "h1b": 8,
+      "h2": 4,
+      "h3": 2
+    }
+  },
+  "missing_local_test_names": [],
+  "maintenance_same_input_rows": 48,
+  "maintenance_retry_builder_used": false,
+  "missing_tp1_boundary": {
+    "2": [
+      7
+    ],
+    "4": [
+      7
+    ]
+  },
+  "max_combined_tp_liquidity": 13,
+  "expiry_restore_counts": {
+    "29": 4,
+    "35": 5
+  },
+  "clock_vs_event_id_rows": 24,
+  "sha256": {
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-direct-v1.exit": "afce2a63f16da45fdd6d69f5f87a07b07552577877cd6dfcc32d67c3fc5d0b06",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-direct-v1.xml": "a551e18f4259f3ca57495255e102922b6a6fab82d189d9481b40c680ee7737b5",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-direct-v2.exit": "c91003810829c7c58cfc383869ea5c94563855005cf05f97ab481345680f71f1",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-direct-v2.xml": "0e6dc3c39b5f8d42d128eda2e58d48ded2417ee5445346166b0818be084f6419",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-rebuilt-v1.exit": "cc6466c893ebeee0de8cc7d79d256b7a4fc8d7f1b1ec75652c44093b69e74495",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-rebuilt-v1.xml": "19823a8893c6120c6a22f499c15afba5539056835b65f912796ea0fd1f8598fc",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-rebuilt-v2.exit": "20cd2176291b78cbb9b9a91be96b63dec496101bee5fe0fe5487a171ad101dcf",
+    ".maturin/ag-audit/r350/attempt-001/ag350-a535-rebuilt-v2.xml": "dbb65afd9b39f24a0e8891e8a80343dbe2a727794ab2599d2673ddaa7bac1bfd",
+    ".maturin/ag-audit/r350/attempt-001/test_copy/ag350-a535-direct-v1__test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py": "ce8703c098a5b017694aea4d6ccd2becdca1709ec35afda36705f656c506f612",
+    ".maturin/ag-audit/r350/attempt-001/test_copy/ag350-a535-direct-v2__test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py": "df8cbd01a66569a300bd6bb154a7a6e91eae9fd0a1891666333e9aa77a8d1fef",
+    ".maturin/ag-audit/r350/attempt-001/test_copy/ag350-a535-rebuilt-v1__test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py": "ce8703c098a5b017694aea4d6ccd2becdca1709ec35afda36705f656c506f612",
+    ".maturin/ag-audit/r350/attempt-001/test_copy/ag350-a535-rebuilt-v2__test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py": "df8cbd01a66569a300bd6bb154a7a6e91eae9fd0a1891666333e9aa77a8d1fef",
+    "src/quantbt/core/order_execution.py": "5eddd69b1cf9261d0dad347a55022e674f201a0fd77f7b2957c7be2947b54903",
+    "test_ag_r350_protection_revision_cutoff_double_terminal_leaves_ack.py": "3bfc155b19db69ef8c9d870f7f411772e059f8bd5afbbe8af5860796ecbdf80c",
+    "test_ag_r351_protection_maintenance_race_zero_depth_retry_restore.py": "89d1a3d7a829fff4c755c1c3218ad17a4827ab81d7cad8fccd1bd5f28219910e",
+    "test_ag_r352_protection_cash_partition_three_exits_last_tp_boundary.py": "8e16f463970d892810ebe1387cf7fe47b722654ffe7625243761c57f0b20112d",
+    "test_ag_r353_physical_action_hedged_expiry_fx_post_vs_at_settlement.py": "67dd01ffca604d7a5d6cc35e3ee1b6850b9e267e3c079968eaa65566feab00c0",
+    "test_ag_r354_oma_bar1m_funding_episode_custody_fixing_seal_swap.py": "20bceeb0a2c3368f039a7a79e12b50ea0791f537074380b9ae83e0f0fa8aee29",
+    "test_ag_r355_working_venue_funding_index_tier_cancel_remainder.py": "2e82346baf5b2f21d041d203f33683e4ba3f31462011893965cbfb7d2c9b5a4a",
+    "tests/algorithms_q12110/test_q12110_public.py": "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e",
+    "tests/liquidity_q12109/test_public_depth.py": "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+    "tests/q12116/test_fee_tier_working_cash.py": "c11dfff9ed1f8f71bcbd60c0ef891553637c2ea39a66240acdf0a75cbb842014",
+    "tests/q12116/test_modeled_immediate_match_frontier.py": "9746832af26a818a83c5abdc97b39a6bff0acad174e5499876c9a964762430fb",
+    "tests/q12116/test_native_maintenance_price_grid.py": "e4aff34f5388dee436d60de6a0a34bbedaa84ee9dd88175a7baa739e94992cd4",
+    "tests/q12116/test_oma_actual_fill_bracket.py": "6d33a72544cdfca5287a44d46e544d4c6f1a3ae085441532742b4ed0bd30565b",
+    "tests/q12116/test_oma_bar1m_active_maintenance.py": "b00a4dc96bf3f2c6923e8a239ebb056efefdf8ad381587a89d73eae9cfb604ec",
+    "tests/q12116/test_oma_bar1m_funding_episode_custody.py": "7afe2744f97c92f8d83bb8cb88e66eaafe7f6f4110f3cd9c3e136e2c6d30fc91",
+    "tests/q12116/test_oma_bar1m_intraminute_funding.py": "bc66725e82c29078fe954ebe2bd59a5e57820ec458d0f7b5f2c7a1ba194cc7a3",
+    "tests/q12116/test_oma_bar1m_lifecycle_protection.py": "46bfd3ce442e992e919e0aa8c3c1ace5b35b42c044567c209a78afdbbf80c308",
+    "tests/q12116/test_oma_joint_funding_risk.py": "d99318bc59475415b6a80bcf74957389d0d193ee664250f76fbfba23f7c255d7",
+    "tests/q12116/test_oma_ordinary_margin.py": "b4f561c6f1c61356729289bf93b15f5782d0f0d95a373dbacd8826ef6a3aea78",
+    "tests/q12116/test_order_depth_cash_path.py": "138ffb6e159b81c5324491822318a2511df7dbe28e80ac0c7dd2afc3fb8f482a",
+    "tests/q12116/test_physical_action_durable_receipts.py": "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+    "tests/q12116/test_physical_action_hedged_expiry.py": "3ad47c328dcf8bf3f617225ee5139d1527c514d5fdc80f4f8b5887314bf73a7d",
+    "tests/q12116/test_physical_action_receipts.py": "6af877e9d0100627e0d9bfb0634ba89e60475cb8d814be65ad13bfafdc9c4c0d",
+    "tests/q12116/test_protection_cash_partition.py": "d05062cc6ce6c5832cb90a992702c2fbc5bee5350de1f84749f4936bc5603c56",
+    "tests/q12116/test_protection_maintenance_race.py": "f5beb67520e65150d70f218df41756bf9808189740a9804e40c393919ec4eb60",
+    "tests/q12116/test_protection_revision_cutoff.py": "3bd1d2d78a7a75dcf4d3e03e02914e5226ec39a191f6e73381b94c8cd6a33708",
+    "tests/q12116/test_venue_order_effects.py": "ecdabf74d942dcb7e0b3a5bf90e1b0219ea66f57ed191462d7158b9feee1bf87",
+    "tests/q12116/test_working_venue_funding.py": "4982de08b7560df483100ce5819d6643c97624e4d05ff05323d6e2897b0e7d24",
+    "tests/risk_q12107/test_venue_linear_admission.py": "4471921f7fd3faa628ce1e5ed8d3a3f630425ba2dd683adae5317b79f1c0dbe0"
+  }
+}

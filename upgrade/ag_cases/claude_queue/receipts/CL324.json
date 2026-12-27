@@ -1,0 +1,34 @@
+{
+  "attempt": "CL324-05",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL324-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "db14dea1f51dd334ee4f5378155c3b696e5e6a4562e93690bf1b12cb6d5f8c33",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 120,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_pinned_today_not_approved_amend_of_the_add": 60
+  },
+  "trace_kinds": {
+    "pinned_today": 120
+  },
+  "sha256": {
+    "test_copy.py": "3c84b816024c6e201e42e6744170ee7cf1dff654cf0f97cbd5299d0645276c0d",
+    "plan_copy.md": "a8425635018aa8e834c690a488af347190dd931e51ab369eaa373fb9a4ed12f8",
+    "direct.xml": "2eaf0f7925d2c04fbc43c0313d70b69364303b5ad8a58838f73284a31e419a60",
+    "rebuilt.xml": "4f0c2015f31a7c9f7b71730ea829247cbef6de2cb91859c18606f991b3dec812",
+    "direct.trace.jsonl": "e96f49630218065afe6833135e4a3ca00674d713e0d5e52eed0bcc6712c2ce03",
+    "rebuilt.trace.jsonl": "e96f49630218065afe6833135e4a3ca00674d713e0d5e52eed0bcc6712c2ce03",
+    "report.md": "8e82e701564a75dc1c940012b326f9f12ee375ca801490eb1a6ad07f0c209a14",
+    "cleanup.json": "bf622a71efae548d7bf4397189d8e19b20cae62daaf9b32ca816595f773694be"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 100,
+  "assignment": "Amend giảm lệnh tăng về sát mức cần đổi giá vốn, dời hiệu lực qua print đầu.",
+  "pinned_behavior_cases": 60,
+  "pass_count_by_junit_per_role": 60
+}

@@ -1,0 +1,39 @@
+{
+  "attempt": "CL436-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL436-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "212448659282bdca329d0bd4ed10fa75998fd52248ffc5132325f36d1127c8c0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_future_observation_keeps_the_prefix": 4,
+    "test_restore_between_touch_and_remainder": 4,
+    "test_touch_while_the_parent_is_working": 40,
+    "test_what_happens_to_the_parent_remainder": 4
+  },
+  "trace_kinds": {
+    "new": 44,
+    "restore": 4,
+    "prefix": 4
+  },
+  "sha256": {
+    "test_copy.py": "cf4b11dc499449a326a98b263ebfef857064f21eb3ea2609e2c3a64680bd52c1",
+    "plan_copy.md": "0bd499496d339361727927370400b72a914540432e35abd948fd6d70e5695269",
+    "direct.xml": "d55f5ce65ba0856e8ba31727cadb295ebca583e6c1d5e66a7cdda0970b984b4a",
+    "rebuilt.xml": "cfa89f072dc9bff38c4bd5d28abbb2d2f3940d6e933449df651e2fe02c819383",
+    "direct.trace.jsonl": "114a6ef871d59c1ae8a54c3f8c7c5b1e3c40c4ce2dfc2aa1afd67fa4d54c80d8",
+    "rebuilt.trace.jsonl": "114a6ef871d59c1ae8a54c3f8c7c5b1e3c40c4ce2dfc2aa1afd67fa4d54c80d8",
+    "report.md": "9e40ae1f5d0e6c8473bdb281f0355821b26186ebbc164cc66aa05aea928caa72",
+    "cleanup.json": "63ae696ff2e730ecb1b106ab3f4a1d7a00cfd5020dd33ef5f84181f50235a24f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Bảo vệ sau fill từng phần, parent còn dư khi TP chạm.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 52
+}

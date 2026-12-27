@@ -1,0 +1,47 @@
+{
+  "review": {
+    "test": "tests/q12116/test_fixing_after_pool_reduction.py",
+    "source": "b868862460131e4f4dc2abc3f53f14d2a9291203d5c5d6703f5ba112aa5daacf",
+    "roles": {
+      "direct": {
+        "passed": 24,
+        "junit": "569446cd6d14ce78f7bfefbc01cf20c5510319480ff1f621c88e2249d7d86d5b",
+        "log": "81b09517c2908dee230d06f05d744cfd4e16d7afa6cd1947b7aa1c79bf76d3b7",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      },
+      "rebuilt": {
+        "passed": 24,
+        "junit": "1b00e8a2719133f08dc48e529f64feb61675f2fd4cc962989aa17ea5a138eb65",
+        "log": "4f399edd36681657323900315095de17fb59991d910ddd9ffc5c8bd6a562d85b",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "nodes": "c551997fb3cd1a1090e1993df401e0845d3ceeaf87b51bb7c1c3d2e9d33b7569"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-fixing-after-pool-reduction/scratch"
+    ],
+    "before": [
+      527954874368,
+      80860464
+    ],
+    "after": [
+      527954919424,
+      80860475
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 221184,
+    "manifest": "982d8b29daa6ea7a9af6530555d455068cda5674789b9a8fe035004c171709c3"
+  },
+  "preflight": {
+    "failed_before_tests": "missing receipts directory",
+    "log": "51273ac5e755feae6077d36be93f578ef5430345270f42e311887931f080ac5d"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "attempt": "CL943-02",
+  "profile": "Synthetic offline. test_liquidated_round_stays_in_the_denominator, test_no_fill_means_no_closed_trade",
+  "receipt": ".maturin/claude-review-01/receipts/CL943-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "972382911d84ff490add7a43ef81bd61f4746e9c7ee8b3463a594b038e82d5fb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_liquidated_round_stays_in_the_denominator": 24,
+    "test_no_fill_means_no_closed_trade": 6
+  },
+  "trace_kinds": {
+    "new": 24,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "bf2e92649b6f1bdc029450af7ecdf0ba8e7006a6349937944179d62c94ed489f",
+    "plan_copy.md": "dfe1f142ae633bb6fc0a5bd5bb781ab14321e49ce0a0bdeaa4df47c8c22f2d81",
+    "direct.xml": "f815004ba5a3289bcd1a914fcf5afa160f609aa3799dd9eeebe4908cfa5f4bd7",
+    "rebuilt.xml": "437d9e22ee1b673a5b1fb5f6d09136d9efe43bdd99c666308bb6752141232a07",
+    "direct.trace.jsonl": "0aefe9636dd64dc5a49adb83e095d0dbc6a0c5c9fdad8293bd64d7eb0d3e22bd",
+    "rebuilt.trace.jsonl": "0aefe9636dd64dc5a49adb83e095d0dbc6a0c5c9fdad8293bd64d7eb0d3e22bd",
+    "report.md": "52a6eaf299a4c5890a4e85189d334e730c371c4b8c52b53d5d129890dbe53ed8",
+    "cleanup.json": "ba8089c7a38a1675e9e7818a67bac35a3f835bd6ffe693652dbd5a3e9cf575d8"
+  },
+  "failed_ids": [
+    "test_liquidated_round_stays_in_the_denominator[all-84-1--1]",
+    "test_liquidated_round_stays_in_the_denominator[all-84-1-1]",
+    "test_liquidated_round_stays_in_the_denominator[all-84-None--1]",
+    "test_liquidated_round_stays_in_the_denominator[all-84-None-1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-84-1--1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-84-1-1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-84-None--1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-84-None-1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-85-1--1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-85-1-1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-85-None--1]",
+    "test_liquidated_round_stays_in_the_denominator[prior-85-None-1]"
+  ],
+  "reported_distinct_hashes": 30,
+  "assignment": "Bankruptcy deficit và cash bằng zero, không mất lệnh thua khỏi mẫu số",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_liquidated_round_stays_in_the_denominator[all-84-None-1]",
+    "request_hash": "13debb271cc29c707fb03d74710db902fb672ea9cb819ac712e1830ff5eff0a0",
+    "observed": {
+      "action": {
+        "counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "fee": 0.0,
+        "net": 0.0,
+        "win_rate": null
+      },
+      "cash": 302,
+      "open_round": [
+        0,
+        2,
+        0
+      ],
+      "rounds": []
+    },
+    "expected": {
+      "action": {
+        "counts": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "fee": 4,
+        "net": -324,
+        "win_rate": 0.0
+      },
+      "cash": -20,
+      "open_round": null,
+      "rounds": [
+        [
+          -320,
+          4,
+          1
+        ]
+      ]
+    }
+  }
+}

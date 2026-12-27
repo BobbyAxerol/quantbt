@@ -129,6 +129,7 @@ def project_result(result, *, session, commands, report_level):
     from ..contracts.requested_quantity import QUANTITY_AMENDMENT_RULE_V1
     metadata['quantity_amendment_rule_v1']=QUANTITY_AMENDMENT_RULE_V1
     if getattr(session,'liquidation_execution',None) is not None:
+        metadata['liquidation_quantity_steps_v1'] = tuple(map(float, session.constraints.qty_step))
         metadata['liquidation_execution_v1']=session.liquidation_execution.to_metadata()
         from ..core.capacity_closeout import is_capacity_closeout
         if is_capacity_closeout(session.liquidation_execution):
@@ -144,8 +145,14 @@ def project_result(result, *, session, commands, report_level):
     metadata["chronological_liquidation_v1"] = session._chronology_liquidation
     inventory=getattr(session,'strategy_inventory',None)
     if inventory is not None and inventory.enabled:
-        metadata['strategy_inventory_v1']=inventory.snapshot(prices=session._chronology_prices,
-            account_positions=session.current_pos,account_pnl=session.equity-session.initial_capital)
+        if execution_backend == 'rust':
+            # The native inventory already reconciles against the unrounded account.
+            metadata['strategy_inventory_v1'] = inventory.snapshot()
+        else:
+            metadata['strategy_inventory_v1'] = inventory.snapshot(
+                prices=session._chronology_prices, account_positions=session.current_pos,
+                account_pnl=(session.equity - session.initial_capital) + session._equity_residual,
+            )
     if any(command.owned_protection is not None for command in commands):
         metadata['owned_protection_v2']=dict(schema='owned-protection-result-v2',
             inventory='strategy_symbol_netted',basis='actual_owner_entry_vwap',
@@ -194,7 +201,7 @@ def project_result(result, *, session, commands, report_level):
     metadata["lifecycle_event_report_v1"] = frame
     metadata["order_events"] = frame
     if session.retain_terminal_orders:
-        from ..core.event import REJECT_FOK_INSUFFICIENT_QUANTITY
+        from ..core.event import REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY
 
         source_ids = {id(actual): id(original) for actual, original in session._chronology_source_commands}
         dispositions, states = defaultdict(deque), defaultdict(deque)
@@ -254,6 +261,8 @@ def project_result(result, *, session, commands, report_level):
             for code,reason in [(11,'STRATEGY_INVENTORY_LIFECYCLE_OWNER_CONFLICT'),
                 (12,'OWNED_PROTECTION_POLICY_OR_LIFECYCLE_CONFLICT'),(13,'CAPACITY_FILL_BELOW_MINIMUM_QUANTITY')]:
                 if rows[-1]['reject_code']==code:rows[-1]['reject_reason']=reason
+            if rows[-1]["reject_code"] == REJECT_EXPIRED_REPLACEMENT:
+                rows[-1]["reject_reason"] = "REPLACEMENT_EXPIRED_AT_INGRESS"
             if rows[-1]["reject_code"] == REJECT_FOK_INSUFFICIENT_QUANTITY:
                 rows[-1]["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
         metadata["chronological_command_outcomes_v1"] = pd.DataFrame(rows)

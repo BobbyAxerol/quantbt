@@ -11,18 +11,18 @@ def _close_market(index, values):
     return pd.DataFrame({field: values for field in ("open", "high", "low", "close")}, index=index)
 
 
-def _close_portfolio(data, positions, route, **overrides):
+def _close_portfolio(data, positions, route, *, datetime_index=None, **overrides):
     config = dict(initial_capital=1000., alloc_per_trade=100., fee_rate=0., use_funding=False,
                   hedge_type="signal_notional")
     config.update(overrides)
     backend = {"legacy": "legacy_portfolio", "vectorized": "native_vectorized"}.get(route, "native_portfolio")
     endpoint = QuantBTEndpoint.portfolio(backend=backend, **config)
     if route == "prepared":
-        return endpoint.prepare_service_context(data=data).backtest(positions=positions)
+        return endpoint.prepare_service_context(data=data, datetime_index=datetime_index).backtest(positions=positions)
     if route == "vectorized":
         with pytest.warns(RuntimeWarning, match="sequential symbol-order admission"):
-            return endpoint.backtest(data=data, positions=positions)
-    return endpoint.backtest(data=data, positions=positions)
+            return endpoint.backtest(data=data, datetime_index=datetime_index, positions=positions)
+    return endpoint.backtest(data=data, datetime_index=datetime_index, positions=positions)
 
 
 def test_phase16_prepared_single_signal_context_matches_normal_endpoint_and_updates_latest_result():
@@ -250,7 +250,8 @@ def test_portfolio_can_value_off_grid_observation_without_executing_at_it():
     observed = index[:2].append(pd.DatetimeIndex([index[2] - pd.Timedelta(minutes=30), index[3]]))
     data = {"A": _close_market(index, 100.), "B": _close_market(observed, [100., 100., 104., 110.])}
     positions = pd.DataFrame({"A": 0., "B": [0., 1., 0., 0.]}, index=index)
-    result = _close_portfolio(data, positions, "prepared")
+    result = _close_portfolio(data, positions, "prepared", datetime_index=index)
+    assert result.equity.index.equals(index)
     np.testing.assert_allclose(result.positions["Position_B"], [0., 1., 1., 0.])
     np.testing.assert_allclose(result.equity, [1000., 1000., 1004., 1010.])
 
@@ -261,10 +262,52 @@ def test_portfolio_unit_anchors_at_first_eligible_mark(route):
     observed = pd.DatetimeIndex([index[0] - pd.Timedelta(minutes=30), *index[2:]])
     data = {"A": _close_market(index, 100.), "B": _close_market(observed, [80., 100., 110., 110.])}
     targets = pd.DataFrame({"A": 0., "B": [1., 1., 1., 1., 0.]}, index=index)
-    result = _close_portfolio(data, targets, route, hedge_type="unit", contract_size={"A": 1., "B": 2.})
+    result = _close_portfolio(
+        data, targets, route, datetime_index=index, hedge_type="unit", contract_size={"A": 1., "B": 2.}
+    )
+    assert result.equity.index.equals(index)
     np.testing.assert_allclose(result.positions["Position_B"], [0., 0., .5, .5, 0.])
     np.testing.assert_allclose(result.equity, [1000., 1000., 1000., 1010., 1010.])
     assert result.closes["Close_B"].iloc[0] == 80.
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared"))
+@pytest.mark.parametrize("reverse", (False, True))
+def test_portfolio_inferred_calendar_preserves_independent_mark(route, reverse):
+    index = pd.date_range("2026-01-01", periods=4, freq="h", tz="UTC")
+    extra = index[1] + pd.Timedelta(minutes=30)
+    observed = pd.DatetimeIndex([index[0], index[1], extra, index[3]])
+    data = {"A": _close_market(index, 100.), "B": _close_market(observed, [100., 100., 104., 110.])}
+    targets = pd.DataFrame({"A": 0., "B": [0., 1., 0., 0.]}, index=index)
+    if reverse:
+        data = {"B": data["B"], "A": data["A"]}
+        targets = targets[["B", "A"]]
+    result = _close_portfolio(data, targets, route)
+    assert result.equity.index.equals(index.insert(2, extra))
+    np.testing.assert_allclose(result.positions["Position_B"], [0., 1., 1., 1., 0.])
+    np.testing.assert_allclose(result.equity, [1000., 1000., 1004., 1004., 1010.])
+    np.testing.assert_allclose(result.metadata["turnover_series"], [0., 100., 0., 0., 110.])
+
+
+@pytest.mark.parametrize("route", ("direct", "prepared"))
+@pytest.mark.parametrize("reverse", (False, True))
+@pytest.mark.parametrize("first", (80., 125.))
+def test_portfolio_unit_uses_first_mark_on_inferred_calendar(route, reverse, first):
+    index = pd.date_range("2026-01-01", periods=5, freq="h", tz="UTC")
+    start = index[0] - pd.Timedelta(minutes=30)
+    observed = pd.DatetimeIndex([start, *index[2:]])
+    data = {"A": _close_market(index, 100.), "B": _close_market(observed, [first, 100., 110., 110.])}
+    targets = pd.DataFrame({"A": 0., "B": [1., 1., 1., 1., 0.]}, index=index)
+    if reverse:
+        data = {"B": data["B"], "A": data["A"]}
+        targets = targets[["B", "A"]]
+    result = _close_portfolio(data, targets, route, hedge_type="unit", contract_size={"A": 1., "B": 2.})
+    assert result.equity.index.equals(index.insert(0, start))
+    lots = 100 / (2 * first)
+    end = 1000 + lots * 2 * (110 - 100)
+    np.testing.assert_allclose(result.positions["Position_B"], [0., 0., 0., lots, lots, 0.])
+    np.testing.assert_allclose(result.equity, [1000., 1000., 1000., 1000., end, end])
+    np.testing.assert_allclose(result.metadata["turnover_series"], [0., 0., 0., lots * 200, 0., lots * 220])
 
 
 @pytest.mark.parametrize("representation", ("frame", "mapping"))

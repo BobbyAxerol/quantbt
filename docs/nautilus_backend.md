@@ -145,6 +145,23 @@ protection from actual parent fills. The legacy package adapter rejects this
 bracket before starting Nautilus, including requests with legacy depth
 preflight. The native fee, quote and fill clocks remain visible in the typed
 profile's reports.
+
+With the default `price_grid_policy="strict"`, the candle adapter checks
+executable vertices against each instrument's tick before opening the
+native account. A supplied limit or trigger off that grid is rejected at
+command processing. An invalid amend or replace leaves the working order
+in force.
+
+Choose `price_grid_policy="round_to_tick"` for an explicit modeled
+projection. On a 0.1 grid, High 104.99 becomes 105.0 and can fill a TP
+at 105.0. The quote, book and closing mark use the same encoded price.
+The price-grid receipt records projected vertices and their source and
+effective prices in audit and standard results. Lifecycle events show
+the requested and effective limit or trigger on projected commands.
+Score results keep projection counts. Generated protection uses the
+native tick on the actual owned VWAP and records both prices on submit.
+[Execution validation](execution_validation.md#check-the-clocks-and-path).
+
 Legacy MARKET brackets activate each exit after a committed fill of its
 declared parent, including legs admitted by depth preflight. At submission,
 an exit is bounded by its parent's remaining actual fill even when
@@ -481,6 +498,19 @@ Important interpretation:
 
 Not yet in the Nautilus adapter:
 
+- initial margin and maintenance liquidation on the signal, explicit order,
+  bracket and DCA routes. Nautilus 1.230 skips these checks for margin accounts,
+  so an oversized order fills and equity can go below zero. These routes reject non-unit
+  contract sizes for traded symbols before execution. A size configured for
+  an unrelated symbol does not affect the run. Portfolio, basket and market-IOC
+  arbitrage targets also require unit sizes and run initial margin admission at
+  observed closes, but have no maintenance liquidation.
+  `metadata["nautilus_margin_observation_v1"]` lists the bar closes at which the
+  requested leverage or maintenance ratio was broken (with
+  `intrabar_breaches_observed: False`), plus `unobserved_mark_at` /
+  `unobserved_equity_at` whenever a held position lacks a finite mark or equity;
+  a `UserWarning` names the first close and notes that bar-close observation
+  does not prove admission rejection and cannot see intrabar breaches;
 - full dynamic DCA ladder state management inside Nautilus is still future
   work; current package routes are preflight-mediated;
 - exchange-native contingent order-list semantics are still represented by

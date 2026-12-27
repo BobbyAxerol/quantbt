@@ -88,6 +88,18 @@ impl FullSession {
         })
     }
 
+    fn owned_stop_armed(&self, owner: i64, symbol: usize) -> bool {
+        self.lifecycle_indexes.live_priority_iter().any(|handle| {
+            self.orders.get(handle).is_some_and(|order| {
+                order.trigger_armed
+                    && self.owned_same(order, owner, symbol)
+                    && self
+                        .owned_meta(order.command_index)
+                        .is_some_and(|m| m.role == OwnedOrderRoleV1::StopLoss)
+            })
+        })
+    }
+
     pub(in crate::session) fn owned_command_reject(&self, code: &[i64]) -> i64 {
         if self.capacity_closeout_latched_v2() {
             return super::super::chronology::REJECT_LATCHED_LIQUIDATION_V2;
@@ -105,9 +117,17 @@ impl FullSession {
                     return 11;
                 }
                 if !state.cycles.is_empty() && self.owned_managed(target) {
-                    let policy_amend =
-                        action == ACTION_AMEND && meta.is_some_and(|m| m.protection.is_some());
-                    if !policy_amend {
+                    let Some(policy) = meta.and_then(|m| m.protection.as_ref()) else {
+                        return 12;
+                    };
+                    if action != ACTION_AMEND || code[1] != i64::from(target.symbol) {
+                        return 12;
+                    }
+                    // The policy covers both legs. An amendment addressed to
+                    // the TP cannot withdraw a stop already converted to market.
+                    if policy.stop_loss_pct.is_none()
+                        && self.owned_stop_armed(actor, target.symbol as usize)
+                    {
                         return 12;
                     }
                     if !state.cycles.iter().any(|c| {
@@ -478,9 +498,53 @@ impl FullSession {
         Ok(canceled)
     }
 
+    fn continuing_reversal(
+        &self,
+        lease: &OwnedCycleV1,
+        filled: Option<&OrderState>,
+    ) -> Option<OrderState> {
+        let fill = filled?;
+        if !lease.policy.allow_reversal
+            || lease.closing
+            || lease.groups.len() < 2
+            || !self.owned_same(fill, lease.owner, lease.symbol)
+            || fill.reduce_only()
+            || fill.side == lease.sign
+            || !matches!(i64::from(fill.tif), TIF_GTC | TIF_GTD)
+            || self.owned_meta(fill.command_index)?.protection.is_none()
+        {
+            return None;
+        }
+        let live = self.orders.get(self.find_pending(fill.order_id)?)?;
+        if live.qty <= 0.0 || live.command_index != fill.command_index {
+            return None;
+        }
+        let mut legs = 0;
+        for (_, child) in self.owned_live() {
+            if child.group_id == fill.group_id
+                && self.owned_same(&child, lease.owner, lease.symbol)
+                && self.owned_managed(&child)
+            {
+                if child.parent_id != fill.order_id {
+                    return None;
+                }
+                legs += 1;
+            }
+        }
+        (legs == 2).then_some(*live)
+    }
+
     pub(in crate::session) fn owned_synchronize(
         &mut self,
         sink: &mut DetailSink<'_>,
+    ) -> Result<i64, String> {
+        self.owned_sync_after(sink, None)
+    }
+
+    fn owned_sync_after(
+        &mut self,
+        sink: &mut DetailSink<'_>,
+        filled: Option<&OrderState>,
     ) -> Result<i64, String> {
         if self.owned_execution.is_none() {
             return Ok(0);
@@ -516,8 +580,24 @@ impl FullSession {
                 .quantity(lease.owner, lease.symbol);
             if quantity == 0.0 {
                 if lease.entered {
+                    // A partial reversal can close the old book exactly.
+                    // Preserve only that live parent and its own two legs.
+                    let next = self.continuing_reversal(&lease, filled);
                     for (handle, order) in self.owned_live() {
                         if self.owned_same(&order, lease.owner, lease.symbol) {
+                            if let Some(parent) = next {
+                                if order.order_id == parent.order_id {
+                                    continue;
+                                }
+                                if order.parent_id == parent.order_id && self.owned_managed(&order)
+                                {
+                                    let child = self.orders.get_mut(handle).unwrap();
+                                    child.active = false;
+                                    child.policy_disabled = true;
+                                    self.lifecycle_indexes.set_activation(handle, false, false);
+                                    continue;
+                                }
+                            }
                             if !lease.groups.contains(&order.group_id) {
                                 lease.groups.push(order.group_id);
                             }
@@ -526,21 +606,42 @@ impl FullSession {
                     }
                     let state = self.owned_execution.as_mut().unwrap();
                     for group in &lease.groups {
+                        if next.is_some_and(|parent| parent.group_id == *group) {
+                            continue;
+                        }
                         state.close_group(lease.symbol, lease.owner, *group)?;
                     }
                     state
                         .cycles
                         .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
-                } else if !self
-                    .owned_live()
-                    .iter()
-                    .any(|(_, o)| self.owned_same(o, lease.owner, lease.symbol) && !o.reduce_only())
-                {
-                    self.owned_execution
-                        .as_mut()
-                        .unwrap()
-                        .cycles
-                        .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
+                    if let Some(parent) = next {
+                        lease.groups = vec![parent.group_id];
+                        lease.entered = false;
+                        lease.sign = parent.side;
+                        state.cycles.push(lease);
+                    }
+                } else {
+                    let mut pending = false;
+                    for (handle, order) in self.owned_live() {
+                        if !self.owned_same(&order, lease.owner, lease.symbol) {
+                            continue;
+                        }
+                        if !order.reduce_only() {
+                            pending = true;
+                        } else if (order.policy_disabled || order.waiting_parent)
+                            && self.owned_managed(&order)
+                            && self.find_pending(order.parent_id).is_none()
+                        {
+                            canceled += self.owned_cancel_handle(handle, sink)?;
+                        }
+                    }
+                    if !pending {
+                        self.owned_execution
+                            .as_mut()
+                            .unwrap()
+                            .cycles
+                            .retain(|c| c.owner != lease.owner || c.symbol != lease.symbol);
+                    }
                 }
                 continue;
             }
@@ -575,6 +676,9 @@ impl FullSession {
                 .unwrap()
                 .book
                 .basis(lease.owner, lease.symbol);
+            // A triggered market stop owns the remaining lots through a
+            // rebound. Keep the TP handle for whole-policy amendments.
+            let stop_armed = self.owned_stop_armed(lease.owner, lease.symbol);
             for (handle, order) in self.owned_live() {
                 if !self.owned_same(&order, lease.owner, lease.symbol)
                     || !self.owned_managed(&order)
@@ -589,17 +693,13 @@ impl FullSession {
                 let tp = self.owned_meta(order.command_index).unwrap().role
                     == OwnedOrderRoleV1::TakeProfit;
                 let pct = if tp {
-                    lease.policy.take_profit_pct
+                    lease.policy.take_profit_pct.filter(|_| !stop_armed)
                 } else {
                     lease.policy.stop_loss_pct
                 };
                 let price = if let Some(pct) = pct {
-                    let price = basis
-                        * (if tp {
-                            1.0 + f64::from(sign) * pct
-                        } else {
-                            1.0 - f64::from(sign) * pct
-                        });
+                    let direction = if tp { sign } else { -sign };
+                    let price = offset_price(basis, f64::from(direction) * pct, true);
                     if !price.is_finite() || price <= 0.0 {
                         return Err("native owned protection price arithmetic overflow".to_owned());
                     }
@@ -702,7 +802,7 @@ impl FullSession {
                 )?;
             }
         }
-        canceled += self.owned_synchronize(sink)?;
+        canceled += self.owned_sync_after(sink, Some(order))?;
         Ok(canceled)
     }
 
@@ -731,6 +831,7 @@ impl FullSession {
         let price = self.valuation_price(bar, symbol);
         let state = self.owned_execution.as_ref().unwrap();
         let current = state.book.quantity(meta.owner, symbol);
+        let step = state.quantity_steps()[symbol];
         let closing = state
             .cycles
             .iter()
@@ -761,7 +862,28 @@ impl FullSession {
                 })?;
             self.orders.get_mut(handle).unwrap().target_units = Some(desired);
         }
-        let delta = desired - current;
+        // Opposite owner targets must first net all opposing lots. Zero
+        // targets and same-side reductions only address this owner's book.
+        let physical = self.positions[symbol];
+        let origin = if (physical > 0.0 && desired < 0.0) || (physical < 0.0 && desired > 0.0) {
+            physical
+        } else {
+            current
+        };
+        // Both endpoints are already on the lot grid. Subtracting raw
+        // floats can leave the journal request smaller than its own fill.
+        let delta = if step > 0.0 {
+            let lots = (desired / step).round_ties_even() - (origin / step).round_ties_even();
+            if lots.abs() > 9_007_199_254_740_991.0 {
+                return Err("target delta exceeds exact lot count".to_owned());
+            }
+            lots * step
+        } else {
+            desired - origin
+        };
+        if !delta.is_finite() {
+            return Err("native target delta overflow".to_owned());
+        }
         if delta == 0.0 {
             self.owned_cancel_handle(handle, sink)?;
             return Ok(false);

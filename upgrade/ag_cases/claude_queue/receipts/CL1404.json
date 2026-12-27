@@ -1,0 +1,72 @@
+{
+  "attempt": "CL1404-01",
+  "profile": "Synthetic offline. test_other_price_same_source, test_the_two_id_spaces",
+  "receipt": ".maturin/claude-review-01/receipts/CL1404-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "dc055a2732ba84f4db2e81a5ebab1cb981ebb1d64b51f66a7860dc55f8e4054a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_other_price_same_source": 12,
+    "test_the_two_id_spaces": 16
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 8,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "51d9fe4a7edede8db79357442c74aadeafaf120ce63f8089911f104b9d2d8f56",
+    "plan_copy.md": "c00e134be0b56f4bc92f90faf2b431349ad9daf2cef675c5273faa7f8b334d24",
+    "direct.xml": "40124a73eaf170a8d08ba4d46670fe4595ed3db42c48f88ee5ea66905d9158c6",
+    "rebuilt.xml": "6956772ee4de08b98f8849348d944c8783c3fe7ae4d87c45d25d1d818f981f71",
+    "direct.trace.jsonl": "3c4c65c71fffe866837835179476ed4a9ea11d67d262d4aa18c0b0e22e5ce3a2",
+    "rebuilt.trace.jsonl": "3c4c65c71fffe866837835179476ed4a9ea11d67d262d4aa18c0b0e22e5ce3a2",
+    "report.md": "cf83e9e6d498fd0fb80f5a76c272dffc127c5e707f45004e5af12a62cd011271",
+    "cleanup.json": "e576bbb6b8857dd7025978676b9be4bcf18d94b85de526a5f24a2eccfbfe52a3"
+  },
+  "failed_ids": [
+    "test_other_price_same_source[100-cut 8-no order]",
+    "test_other_price_same_source[100-cut 8-order history]",
+    "test_other_price_same_source[111-cut 8-no order]",
+    "test_other_price_same_source[111-cut 8-order history]",
+    "test_other_price_same_source[94-cut 8-no order]",
+    "test_other_price_same_source[94-cut 8-order history]",
+    "test_the_two_id_spaces[spent source-cut 8-long]",
+    "test_the_two_id_spaces[spent source-cut 8-short]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Nguồn đã dùng, operation mới. Kiểm sau một lần đổi owner, fill khác giá dùng lại nguồn cũ.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_other_price_same_source[94-cut 8-order history]",
+    "request_hash": "076492eadd2e3d14da8fd995bb3598dda2a51370631982f69c9403f1e49e4adf",
+    "observed": {
+      "cash": {
+        "0": 102,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1032,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 1,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "source is spent"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": "CL854-01",
+  "profile": "Synthetic offline. test_extreme_one_ulp_from_the_limit",
+  "receipt": ".maturin/claude-review-01/receipts/CL854-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "718db5302dd5ee63299fe47be02b402ea8d204c35a61a85efdf7db8dd488d19e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_extreme_one_ulp_from_the_limit": 48
+  },
+  "trace_kinds": {
+    "new": 32,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "845ef17ef92b5b5ace83e610e34aebff403c282fbc94e02caf4de6aa336f5ab8",
+    "plan_copy.md": "6c8b795ad323e685d7a47e097d7b651b4b42cab7cd85828cb602fe911bbbd440",
+    "direct.xml": "5e11b5d82bd8a02718609542f8e51c7e5cb278c3f68c38bb225bc480b33e8c64",
+    "rebuilt.xml": "605d2d09620012262a1a00b9ade7a1edfcfbe35323b86d4d36f783b70b4e939a",
+    "direct.trace.jsonl": "44247762a22c8ba70670d90b1076f4b35eea992e93fad31a71796224cf14f98a",
+    "rebuilt.trace.jsonl": "44247762a22c8ba70670d90b1076f4b35eea992e93fad31a71796224cf14f98a",
+    "report.md": "cc7276e21471b3a733df7c248c3beba9995a4c603ef99ba9075c29c909a3fd80",
+    "cleanup.json": "180a40068f8e12b96349ae77e220628ca9b95a2cde903e2d67f8c66c020ff4a4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Low cách BUY LIMIT một ULP trên tick 0,25, direct và prepared",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}

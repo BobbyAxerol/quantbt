@@ -125,6 +125,29 @@ quantity, and open residuals remain open. It does not infer strategy actions or
 reconstruct account economics from candles. Completed `full_report()` adds
 `closed_outcomes_v1` through these existing reducers. Other/unretained producers
 remain unavailable; an audit profile name alone is not a completeness witness.
+
+For `PositionEpisodesV1`, split the recorded reversal fee in proportion
+to actual closed and opened quantities. Convert each share independently
+to binary64, as for two separate postings. Sum the recorded postings
+within each component, then compute net from the reported gross, fee and
+signed funding amounts. Keeping an unrounded share until the final
+subtraction can yield a different result at a breakeven boundary.
+The FillReplay reader preserves the subtraction residual between
+consecutive cumulative realized fields within each fill. This does
+not infer missing digits in either native field. Native financial
+lot and currency-count accounting has its own allocation rules.
+
+New multi-symbol linear FillReplay V2 audits bind the contract sizes
+in symbol order to the outcome source identity. At exact quantity
+closure the reader reconciles the signed value of that symbol's fills
+to the recorded gross, splitting a reversal at zero. This prevents a
+peer realization between two partial exits from changing a breakeven
+into a win or a loss. The reconciliation tolerance never classifies a
+win. Preserve the recorded sizes through export and restore. Historical
+archives without them retain the original identity and delta-based
+readback. A fractional lot normalized to flat without exact quantity
+closure also retains the delta-based calculation.
+
 See [public reporting and text migration](PUBLIC_REPORTING.md#automatic-closed-position-outcomes).
 
 The additional cold native-currency financial reporting bridge is opt-in through

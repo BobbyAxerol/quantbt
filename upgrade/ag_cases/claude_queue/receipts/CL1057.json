@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1057-01",
+  "profile": "Synthetic offline. test_observe_a_fee_the_other_wallet_cannot_cover, test_only_the_named_wallet_pays_the_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL1057-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2ae58173a3357fcd335fd75c8faa533d397b399cd6fcbc27c944c6237e7ccee9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_observe_a_fee_the_other_wallet_cannot_cover": 2,
+    "test_only_the_named_wallet_pays_the_fee": 6,
+    "test_release_then_debit_in_another_wallet": 6
+  },
+  "trace_kinds": {
+    "new": 12,
+    "observe": 2
+  },
+  "sha256": {
+    "test_copy.py": "c6fe7bbb12f69f8eebcfd3b6bb931dda23a76e255725c5d02efca24139bc1209",
+    "plan_copy.md": "7c05dea613670a6849c88b5f37ac1b4903a0aed671591b3a87c52b1436e95077",
+    "direct.xml": "95a41e389c91dd948ed0ede91e2c8c77bb99deb1ca483f9be4392afa602e72a2",
+    "rebuilt.xml": "1c8ad483d4215640615270d2003adb4e1724c1b687d789481e2f5d2e8f958970",
+    "direct.trace.jsonl": "789ba8566330fc66d66e264b43102a940f0204ac6cafe72d6e509985b6f7de5f",
+    "rebuilt.trace.jsonl": "789ba8566330fc66d66e264b43102a940f0204ac6cafe72d6e509985b6f7de5f",
+    "report.md": "2956c5d89fd086db3456aef9eece70b81029687d9c55f625dec52686a015bbcd",
+    "cleanup.json": "12921aaa67825ff2880721342f6f40fd38119e2f04c15a56931e0c1f9846a4b6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Thanh toán và hủy cùng tick. Kiểm release tiền trước rồi mới debit ở ví khác.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F15"
+}

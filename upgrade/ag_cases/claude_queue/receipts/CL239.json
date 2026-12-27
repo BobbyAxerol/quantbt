@@ -1,0 +1,34 @@
+{
+  "attempt": "CL239-05",
+  "profile": "Offline synthetic. Maintenance IOC and trailing capability guards",
+  "receipt": ".maturin/claude-review-01/receipts/CL239-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "8a3a4fa6319ee6757b5c850a7029f40d2e7301e56418c858fdd7f3d5ab07dc09",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 9,
+  "test_groups": {
+    "test_control_maintenance_without_algorithm_charges_once": 4,
+    "test_guard_bar_active_maintenance_takes_no_trailing": 2,
+    "test_guard_trailing_with_maintenance_is_refused": 12,
+    "test_restore_around_the_maintenance_fill": 8
+  },
+  "trace_kinds": {
+    "guard": 14,
+    "new": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "670632323325573f75c2c7b8c46690f3e79c081db3c217ac2e64543847251046",
+    "plan_copy.md": "dd45ae5e06843013d74ef3b02ad724ca33c95384e9081880d67fcc276ea779da",
+    "direct.xml": "8bf050a5fd45d0d117ea65a814ec56b0333edfd7a592c8dc45e7f587ea6dd412",
+    "rebuilt.xml": "2d109bc893f332b9a296ff8c26eb43d620362c5709f1cc45fd5fb3fafb20a40e",
+    "direct.trace.jsonl": "7136c46934eec80a1fba006f3fcb9c40ca4429466d893a8da6197cd99a967ccc",
+    "rebuilt.trace.jsonl": "7136c46934eec80a1fba006f3fcb9c40ca4429466d893a8da6197cd99a967ccc",
+    "report.md": "3aaa707dc41d9ec43abe27a0d8c1b32a260f6eb35e58b369968ef8ea24103de4",
+    "cleanup.json": "db2c12c1c55e31637988b72eb3add6729640a5f312fd784c5de77c1ab026c61e"
+  }
+}

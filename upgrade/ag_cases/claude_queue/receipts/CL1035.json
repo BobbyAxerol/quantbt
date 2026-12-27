@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1035-02",
+  "profile": "Synthetic offline. test_a_and_the_past_do_not_move, test_identity_of_the_other_future_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL1035-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "024364c00754e58a05816ac0a07936e51e763b4e75ccf4112ad0aaca1b09f287",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_a_and_the_past_do_not_move": 10,
+    "test_identity_of_the_other_future_is_refused": 4,
+    "test_not_approved_bytes_of_two_packets": 2,
+    "test_one_packet_continues_with_any_private_future": 20
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 8,
+    "restore": 20,
+    "not-approved": 2,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "a63d1bb33ec66a52fd33f8af381832fe2bb5af454a82f5088b880d18608d232a",
+    "plan_copy.md": "4eb61bc4e630e703ac4b2eccd03642ef873eb09696f879ac87bc0e516984d555",
+    "direct.xml": "b596d60d778722c73b6c81eab4b550cdf6a52dca34e271c4198a19c5189cc691",
+    "rebuilt.xml": "a301cdeba77f440848bd1001a57f8395efd7df7141bf4ef1a939e284b87bd68e",
+    "direct.trace.jsonl": "b6992f9434d0c587e8cf0b57a1943e60c48cc9115702c86839e308b13e3c7f41",
+    "rebuilt.trace.jsonl": "b6992f9434d0c587e8cf0b57a1943e60c48cc9115702c86839e308b13e3c7f41",
+    "report.md": "d5cf56a72cfd8c99add28ec60395974849af5de51a592d86a490aee1addbd728",
+    "cleanup.json": "a946deedc666c2ad0e338cb8669a07d63de731680547196d0744912e880c0b64"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Quyền quan sát khi client trễ. Kiểm đổi dữ liệu riêng owner B sau cutoff A.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}

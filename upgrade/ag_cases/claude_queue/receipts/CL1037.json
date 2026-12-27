@@ -1,0 +1,64 @@
+{
+  "attempt": "CL1037-01",
+  "profile": "Synthetic offline. test_only_the_posted_part_counts",
+  "receipt": ".maturin/claude-review-01/receipts/CL1037-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e8dc3c4cdf768fc94c1a8b5648eba7d7ae91221bce63a5c3c19fd6c9165fa9c2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_only_the_posted_part_counts": 10
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "a100d93f0df93924a9b831f299963038a420ad6ea3255620d499bf33cb0dc874",
+    "plan_copy.md": "7156debdc3cd16d1ca495bc80a852353dd1a1bdf2a451432c81b1f76e533ee73",
+    "direct.xml": "4dc75969a098cd45ac02cd5f8bfeacb9740d4fa48e3b59073dcb410a4de13053",
+    "rebuilt.xml": "a5156b7429b1cb35a803ac1642bc1a56f903adb06b0faf34b037ecba150e5344",
+    "direct.trace.jsonl": "dc45a15d36bae5600436b3c0fa0897178c11242b00fa5379c41ae9703f682a25",
+    "rebuilt.trace.jsonl": "dc45a15d36bae5600436b3c0fa0897178c11242b00fa5379c41ae9703f682a25",
+    "report.md": "5e25ad58ace6b9d63326bd3ea17c52122f7ecbe4c10ce079e70b8ccd47ce54d0",
+    "cleanup.json": "f365660bfb38c46cf981e43e3ba45868abf09ea838afd311db48c6f349abb2cf"
+  },
+  "failed_ids": [
+    "test_only_the_posted_part_counts[1+3-one-short]",
+    "test_only_the_posted_part_counts[2+2-one-short]",
+    "test_only_the_posted_part_counts[3+1-one-short]",
+    "test_only_the_posted_part_counts[all-late-one-short]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "F10, rebate A trước admission B với cash thiếu một count. Kiểm chia rebate thành phần đã post và phần đến muộn.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_only_the_posted_part_counts[2+2-one-short]",
+    "request_hash": "1c57f6685031f29839190becd6aa8b9b9740549cd930e20159d00bdc66d8f174",
+    "observed": {
+      "cash": 7399,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7499,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ use std::sync::Arc;
 
 use quantbt_domain::execution_work::{ExecutionWorkProbeV1, ExecutionWorkRouteV1};
 use quantbt_engine::chronology::first_passage_fraction;
+use quantbt_engine::session::owned_execution::{below_grid_minimum, offset_price};
 use quantbt_engine::{
     ExecutionModelPlanV1, FullMarketData, MetricContractV2, MetricFinishInputV2,
     NativeMetricSnapshotV2, OnlineMetricReducerV2,
@@ -524,6 +525,7 @@ impl IntrabarRequestV1 {
         result.risk_order_policy_id = self.risk_order_policy.name();
         let ordered_risk = self.risk_order_policy == IntrabarRiskOrderPolicyV1::ChronologicalPathV1;
         let mut state = IntrabarStateV1::new(self.account.initial_capital);
+        state.compensated = ordered_risk || self.multi_tp.is_some();
         let mut campaign: Option<MultiTpCampaignV1> = None;
         if self.multi_tp.is_some() {
             result.multi_tp_policy_id = Some("intrabar_multi_tp_v1");
@@ -594,8 +596,10 @@ impl IntrabarRequestV1 {
             let mut sequence = 0_i64;
 
             if state.position != 0.0 {
-                state.equity +=
-                    state.position * (open_ref - self.close(t - 1)) * self.account.contract_size;
+                state.post(
+                    self.signed_exposure(state.position, open_ref - self.close(t - 1)),
+                    0.,
+                );
             }
 
             let mut reentry_block_from_previous_bar = false;
@@ -626,8 +630,7 @@ impl IntrabarRequestV1 {
                     .as_ref()
                     .map(|_| (state.equity, self.margin_at(state.position, open_ref).1));
                 let fee = self.fee(qty, price);
-                state.equity +=
-                    state.position * (price - open_ref) * self.account.contract_size - fee;
+                state.post(self.signed_exposure(state.position, price - open_ref), fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -667,6 +670,7 @@ impl IntrabarRequestV1 {
                     outcomes.record_zero_equity_adjustment(t, state.equity);
                 }
                 state.equity = 0.0;
+                state.residual = 0.0;
                 state.clear_position();
                 result.snapshot(
                     self.output,
@@ -717,8 +721,7 @@ impl IntrabarRequestV1 {
                 && state.position != 0.0
                 && self.market.funding_mask[t]
             {
-                let cost =
-                    state.position * open_ref * self.account.contract_size * self.market.funding[t];
+                let cost = self.signed_exposure(state.position, open_ref) * self.market.funding[t];
                 if ordered_risk
                     && (!cost.is_finite()
                         || !(state.equity - cost).is_finite()
@@ -727,7 +730,7 @@ impl IntrabarRequestV1 {
                 {
                     return Err("ordered intrabar opening funding is nonfinite".to_owned());
                 }
-                state.equity -= cost;
+                state.post(0., cost);
                 bar_funding += cost;
                 result.total_funding += cost;
                 if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -792,8 +795,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(open_ref, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity +=
-                        state.position * (price - open_ref) * self.account.contract_size - fee;
+                    state.post(self.signed_exposure(state.position, price - open_ref), fee);
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -868,8 +870,7 @@ impl IntrabarRequestV1 {
                 let price = self.market_price(open_ref, side);
                 let qty = state.position.abs();
                 let fee = self.fee(qty, price);
-                state.equity +=
-                    state.position * (price - open_ref) * self.account.contract_size - fee;
+                state.post(self.signed_exposure(state.position, price - open_ref), fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -978,9 +979,27 @@ impl IntrabarRequestV1 {
                 let proposed_entry_fee = (self.entry_margin_policy
                     == IntrabarEntryMarginPolicyV1::PostEntryFeeV1)
                     .then(|| self.fee(qty, price));
-                let fee_admitted = proposed_entry_fee
-                    .is_none_or(|fee| self.has_initial_margin(state.equity - fee, qty, price));
-                if qty <= 0.0 || !self.has_initial_margin(state.equity, qty, price) || !fee_admitted
+                let fee_admitted = proposed_entry_fee.is_none_or(|fee| {
+                    self.has_initial_margin(state.projected(0., fee).equity, qty, price)
+                });
+                // A new entry must survive its first mark before any fill or fee posts.
+                let fails_maintenance = (ordered_risk || self.multi_tp.is_some()) && qty > 0.0 && {
+                    let marked = state
+                        .projected(
+                            0.,
+                            proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price)),
+                        )
+                        .projected(
+                            self.signed_exposure(f64::from(side) * qty, open_ref - price),
+                            0.,
+                        )
+                        .equity;
+                    marked <= self.margin_at(qty, open_ref).1
+                };
+                if qty <= 0.0
+                    || !self.has_initial_margin(state.equity, qty, price)
+                    || !fee_admitted
+                    || fails_maintenance
                 {
                     flags |= INTRABAR_FLAG_REJECTED;
                     result.rejected_count += 1;
@@ -1013,7 +1032,7 @@ impl IntrabarRequestV1 {
                     None
                 };
                 let fee = proposed_entry_fee.unwrap_or_else(|| self.fee(qty, price));
-                state.equity -= fee;
+                state.post(0., fee);
                 bar_fee += fee;
                 result.total_fee += fee;
                 state.position = qty * f64::from(side);
@@ -1117,8 +1136,10 @@ impl IntrabarRequestV1 {
                 }
                 let qty = state.position.abs();
                 let fee = self.fee(qty, exit.price);
-                state.equity +=
-                    state.position * (exit.price - last_ref) * self.account.contract_size - fee;
+                state.post(
+                    self.signed_exposure(state.position, exit.price - last_ref),
+                    fee,
+                );
                 bar_fee += fee;
                 result.total_fee += fee;
                 result.record_fill(
@@ -1175,8 +1196,7 @@ impl IntrabarRequestV1 {
                     let price = self.market_price(worst, side);
                     let qty = state.position.abs();
                     let fee = self.fee(qty, price);
-                    state.equity +=
-                        state.position * (price - last_ref) * self.account.contract_size - fee;
+                    state.post(self.signed_exposure(state.position, price - last_ref), fee);
                     bar_fee += fee;
                     result.total_fee += fee;
                     result.record_fill(
@@ -1207,10 +1227,13 @@ impl IntrabarRequestV1 {
                         outcomes.record_zero_equity_adjustment(t, state.equity);
                     }
                     state.equity = 0.0;
+                    state.residual = 0.0;
                     state.clear_position();
                 } else {
-                    state.equity +=
-                        state.position * (close_ref - last_ref) * self.account.contract_size;
+                    state.post(
+                        self.signed_exposure(state.position, close_ref - last_ref),
+                        0.,
+                    );
                     state.active_stop =
                         self.update_trailing(t, state.position, close_ref, state.active_stop);
                 }
@@ -1243,7 +1266,7 @@ impl IntrabarRequestV1 {
                     * close_ref
                     * self.account.contract_size
                     * self.market.funding[t];
-                state.equity -= cost;
+                state.post(0., cost);
                 bar_funding += cost;
                 result.total_funding += cost;
                 if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -1285,8 +1308,10 @@ impl IntrabarRequestV1 {
             let price = self.market_price(self.close(t), side);
             let qty = state.position.abs();
             let fee = self.fee(qty, price);
-            state.equity +=
-                state.position * (price - self.close(t)) * self.account.contract_size - fee;
+            state.post(
+                self.signed_exposure(state.position, price - self.close(t)),
+                fee,
+            );
             result.total_fee += fee;
             result.add_final_fee(fee);
             result.record_fill(
@@ -1416,11 +1441,24 @@ impl IntrabarRequestV1 {
     }
 
     fn fee(&self, qty: f64, price: f64) -> f64 {
-        qty * price * self.account.contract_size * self.account.fee_rate
+        self.margin_notional(qty, price) * self.account.fee_rate
+    }
+
+    fn signed_exposure(&self, qty: f64, price: f64) -> f64 {
+        let step = if self.requested_quantity_rule_v2().is_some() {
+            self.account.qty_step
+        } else {
+            0.0
+        };
+        quantbt_engine::chronology::signed_grid_value(qty, price, self.account.contract_size, step)
+    }
+
+    fn margin_notional(&self, qty: f64, price: f64) -> f64 {
+        self.signed_exposure(qty.abs(), price)
     }
 
     fn has_initial_margin(&self, equity: f64, qty: f64, price: f64) -> bool {
-        let required = qty.abs() * price * self.account.contract_size / self.account.leverage;
+        let required = self.margin_notional(qty, price) / self.account.leverage;
         equity >= required * (1.0 + self.account.margin_buffer)
     }
 
@@ -1446,9 +1484,10 @@ impl IntrabarRequestV1 {
     }
 
     fn margin_at(&self, position: f64, price: f64) -> (f64, f64) {
+        let notional = self.margin_notional(position, price);
         (
-            position.abs() * price * self.account.contract_size / self.account.leverage,
-            position.abs() * price * self.account.contract_size * self.account.maintenance_ratio,
+            notional / self.account.leverage,
+            notional * self.account.maintenance_ratio,
         )
     }
 
@@ -1511,7 +1550,15 @@ impl IntrabarRequestV1 {
                 qty.abs(),
                 self.account.qty_step,
             )?;
-            if amount == 0.0 || amount < self.account.min_qty {
+            if amount == 0.0
+                || below_grid_minimum(
+                    amount,
+                    self.account.qty_step,
+                    1.0,
+                    1.0,
+                    self.account.min_qty,
+                )
+            {
                 return Ok(0.0);
             }
             if self.account.min_notional > 0.0 {
@@ -1519,7 +1566,13 @@ impl IntrabarRequestV1 {
                 if !notional.is_finite() {
                     return Err("requested notional arithmetic overflow".to_owned());
                 }
-                if notional < self.account.min_notional {
+                if below_grid_minimum(
+                    amount,
+                    self.account.qty_step,
+                    price,
+                    self.account.contract_size,
+                    self.account.min_notional,
+                ) {
                     return Ok(0.0);
                 }
             }
@@ -1678,7 +1731,7 @@ impl IntrabarRequestV1 {
         };
         Some(IntrabarExitV1 {
             side: exit_side,
-            price: quantize_price(raw, exit_side, self.account.tick_size),
+            price: legacy_tp_price(raw, exit_side, self.account.tick_size),
             reason: INTRABAR_FILL_TAKE_PROFIT,
             ambiguous,
         })
@@ -1696,6 +1749,8 @@ struct IntrabarExitV1 {
 #[derive(Clone, Copy, Debug)]
 struct IntrabarStateV1 {
     equity: f64,
+    residual: f64,
+    compensated: bool,
     position: f64,
     average_entry: f64,
     active_stop: f64,
@@ -1705,9 +1760,28 @@ struct IntrabarStateV1 {
 }
 
 impl IntrabarStateV1 {
+    fn post(&mut self, pnl: f64, fee: f64) {
+        if self.compensated {
+            self.equity =
+                quantbt_engine::chronology::post_equity(self.equity, &mut self.residual, pnl);
+            self.equity =
+                quantbt_engine::chronology::post_equity(self.equity, &mut self.residual, -fee);
+        } else {
+            self.equity += pnl - fee;
+        }
+    }
+
+    fn projected(&self, pnl: f64, fee: f64) -> Self {
+        let mut next = *self;
+        next.post(pnl, fee);
+        next
+    }
+
     fn new(equity: f64) -> Self {
         Self {
             equity,
+            residual: 0.0,
+            compensated: false,
             position: 0.0,
             average_entry: 0.0,
             active_stop: f64::NAN,
@@ -2103,6 +2177,42 @@ fn quantize_price(price: f64, side: i8, tick_size: f64) -> f64 {
     if tick_size <= 0.0 || !price.is_finite() {
         return price;
     }
+    let units = price / tick_size;
+    let nearest = tick_value(units.round_ties_even(), tick_size);
+    if snap_protective_touch(price, nearest, tick_size) == nearest {
+        return nearest;
+    }
+    let ticks = if side > 0 {
+        units.ceil()
+    } else {
+        units.floor()
+    };
+    tick_value(ticks, tick_size)
+}
+
+// A decimal tick can be smaller than the ULP cap in snap_protective_touch.
+// Reconstruct its value without widening the admissible touch distance.
+fn tick_value(units: f64, tick: f64) -> f64 {
+    let mut scale = 1.0;
+    while scale <= 1e22 {
+        let digits = (tick * scale).round_ties_even();
+        if digits / scale == tick {
+            let numerator = units * digits;
+            if numerator.abs() <= 9_007_199_254_740_991.0 {
+                return numerator / scale;
+            }
+            break;
+        }
+        scale *= 10.0;
+    }
+    units * tick
+}
+
+// The legacy TP exit contract explicitly retains the historical second rounding.
+fn legacy_tp_price(price: f64, side: i8, tick_size: f64) -> f64 {
+    if tick_size <= 0.0 || !price.is_finite() {
+        return price;
+    }
     if side > 0 {
         ((price / tick_size) - 1e-12).ceil() * tick_size
     } else {
@@ -2152,8 +2262,8 @@ fn level_price(
     };
     let raw = match level_mode {
         INTRABAR_LEVEL_ABSOLUTE_PRICE => value,
-        INTRABAR_LEVEL_PRICE_DISTANCE => price + direction * value,
-        _ => price * (1.0 + direction * value),
+        INTRABAR_LEVEL_PRICE_DISTANCE => offset_price(price, direction * value, false),
+        _ => offset_price(price, direction * value, true),
     };
     quantize_price(raw, -side, tick_size)
 }

@@ -6,7 +6,7 @@ This module performs no valuation, matching, borrowing or liquidation.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace, replace
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -640,10 +640,31 @@ def required_portfolio_margin_capabilities(financial):
             raise ValueError("joint portfolio margin scenario frontier differs from base")
     if live:
         from .order_risk_observations import OrderRiskObservationPlanV2
+        from .financial_hedge import bar1m_hedge_profile
 
+        bar = bar1m_hedge_profile(financial)
+        if bar and any(s.frame.fx != r.frame.fx or s.collateral_factors != (1.0,) * len(r.frame.fx)
+                       for r in (initial, terminal) if r is not None for s in r.scenarios):
+            raise ValueError("joint BAR1M uses mark stress only with committed FX and unit collateral")
+        if bar and any(
+            len(c.tiers) != 1 or c.tiers[0].upper_bound is not None or c.tiers[0].factor != 1.0
+            for profile in initial.profiles for c in profile.collateral
+        ):
+            raise ValueError("joint BAR1M needs linear unit collateral before admission")
+        if bar and (len(financial.accounts) != 2 or len(orders.instruments) != 1
+                    or not report or not initial.scenarios or financial.retention != "audit"
+                    or tuple(p.account for p in initial.profiles) != financial.accounts
+                    or any(type(p) is not PortfolioMarginRiskProfileV1 for p in initial.profiles)
+                    or len({p.pool_id for p in initial.profiles}) != 1):
+            raise ValueError("joint BAR1M requires two audited accounts in a single stress pool")
+        if bar and any(
+            sum(c.currency == instrument.settlement for c in profile.collateral) != 1
+            for profile in initial.profiles for instrument in financial.instruments
+        ):
+            raise ValueError("joint BAR1M requires one settlement collateral schedule per member")
         if (type(orders.risk_observation_plan) is not OrderRiskObservationPlanV2
                 or orders.recorded_reports or orders.package_bundle is not None
-                or orders.algorithm_bundle is not None or financial.product_bundle is not None
+                or (orders.algorithm_bundle is not None and not bar) or financial.product_bundle is not None
                 or any(type(p) is not PortfolioMarginRiskProfileV1 for p in initial.profiles)):
             raise ValueError("live joint portfolio margin requires ordinary modeled orders and native V2 prices")
         if terminal is not None and (not report or initial.profiles != terminal.profiles

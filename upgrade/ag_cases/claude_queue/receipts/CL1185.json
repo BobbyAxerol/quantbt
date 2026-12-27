@@ -1,0 +1,56 @@
+{
+  "attempt": "CL1185-01",
+  "profile": "Synthetic offline. test_cancel_is_not_a_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1185-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "172d7998e4230489717d65de6836fa44de0799e0083e38526041fadebdbdb3e1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_cancel_is_not_a_refusal": 24
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "611759a8b1ad0c5867eea408666187d55e1660486f72af092c8842b349cbd63e",
+    "plan_copy.md": "14fcfc76e81dd6da8881bee444ebbde6218153f1043645132c9af19bfbe8e9e0",
+    "direct.xml": "c1343674ed06d686d7babcfd27e2544aa124f5b8cec695b68c1ef7ae85dc931a",
+    "rebuilt.xml": "ca17ca629809518634afab330e399227b83000119e4ef3fe86f23c5c01fd9cb0",
+    "direct.trace.jsonl": "c298fd5bbaacdb95126793e66f74d6aa520cfe30144373da12542d5bfafbb93f",
+    "rebuilt.trace.jsonl": "c298fd5bbaacdb95126793e66f74d6aa520cfe30144373da12542d5bfafbb93f",
+    "report.md": "50a7f0593a1f4bbc7c1d58859b9f5d23ee33c52d0ff7ab5f00f720b6fd1c8883",
+    "cleanup.json": "1cfca0af2ab2a44cb9137b5b95faa60667f9e978d755cd9db97de8c96cdb3aec"
+  },
+  "failed_ids": [
+    "test_cancel_is_not_a_refusal[-1-client-fill-refused]",
+    "test_cancel_is_not_a_refusal[-1-client-trigger-refused]",
+    "test_cancel_is_not_a_refusal[-1-native-fill-refused]",
+    "test_cancel_is_not_a_refusal[-1-native-trigger-refused]",
+    "test_cancel_is_not_a_refusal[1-client-fill-refused]",
+    "test_cancel_is_not_a_refusal[1-client-trigger-refused]",
+    "test_cancel_is_not_a_refusal[1-native-fill-refused]",
+    "test_cancel_is_not_a_refusal[1-native-trigger-refused]"
+  ],
+  "reported_distinct_hashes": 24,
+  "assignment": "CL859, hủy child khi task còn sống. Kiểm client request hủy thay vì exchange reject sau khi TP triggered.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_cancel_is_not_a_refusal[1-native-trigger-refused]",
+    "request_hash": "0eaf586598777b754dee6510d5ebfc7f564d45a94629c19113b071092c44ee68",
+    "observed": {
+      "never_oversold": true,
+      "refused": 14
+    },
+    "expected": {
+      "never_oversold": true,
+      "refused": 1
+    }
+  }
+}

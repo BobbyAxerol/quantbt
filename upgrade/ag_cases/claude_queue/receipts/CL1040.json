@@ -1,0 +1,62 @@
+{
+  "attempt": "CL1040-01",
+  "profile": "Synthetic offline. test_c_spends_what_b_left",
+  "receipt": ".maturin/claude-review-01/receipts/CL1040-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "8a7102fd96328195e3217361d8725262b04a3107ef63d8bea97c4deaa261c097",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_c_spends_what_b_left": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "c13a310604cefc5fb67491139e0b164f8c94b8df9f3b29244b8b6bb718850ddb",
+    "plan_copy.md": "6d76925893a9e492ba80990fbb2278d3f5959466f376af95f8ce6d3de2d0fe3b",
+    "direct.xml": "8b0cca9c7a72fd682db3b22ef3e8da2b1d6f3062b4514325d88d8f7f698c90f8",
+    "rebuilt.xml": "015e4249f1b2f8a74e2ae8e5d84d7cde020e1f85baa9063ea30371961cd2e636",
+    "direct.trace.jsonl": "5d1792614f7edf3aef536866b025a7b2e9616e1026358ad98f5574256c7d790f",
+    "rebuilt.trace.jsonl": "5d1792614f7edf3aef536866b025a7b2e9616e1026358ad98f5574256c7d790f",
+    "report.md": "23cb386dc7e0ebf7ccccdc2d05446dd127ca0104fa7cdfdf4b6b737a4ccde0db",
+    "cleanup.json": "1a77580f8abf4ab64d08cf5e48a402ad749472d2cf79dd999e87296bf5c72f03"
+  },
+  "failed_ids": [
+    "test_c_spends_what_b_left[after-one-short]"
+  ],
+  "reported_distinct_hashes": 4,
+  "assignment": "F10, hai lệnh B và C cùng cần khoản hoàn A. Kiểm B IOC partial rồi C dùng phần còn lại.",
+  "pass_count_by_junit_per_role": 3,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_c_spends_what_b_left[after-one-short]",
+    "request_hash": "cca339b070588d22ea428ae28856ea8b9ba121e8cdae3c249894b4545affa676",
+    "observed": {
+      "cash": 7799,
+      "filled": {
+        "302": 4,
+        "403": 4
+      },
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7899,
+      "filled": {
+        "302": 4,
+        "403": 0
+      },
+      "lots": [
+        5,
+        5
+      ]
+    }
+  }
+}

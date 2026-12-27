@@ -3,6 +3,7 @@ from copy import deepcopy
 import math
 
 from ..core.capacity_closeout import is_capacity_closeout
+from ..core.quantity_lattice import signed_grid_value
 from ..core.event import ORDER_STATUS_CANCELED
 from ..core.orders import OrderCommand
 from ..core.schema import OrderSide, OrderType, TimeInForce
@@ -67,7 +68,7 @@ def advance(owner, bar, reason):
         side = OrderSide.SELL if inventory > 0. else OrderSide.BUY
         quote = float(owner._chronology_prices[column])
         price = quote * (1. + side.sign * owner.slippage)
-        turnover = quantity * price * float(owner.contract_sizes[column])
+        turnover = float(signed_grid_value(quantity, price, owner.contract_sizes[column], owner.constraints.qty_step[column]))
         ordinary = turnover * float(owner.fee_rates[column])
         additional = turnover * policy.additional_fee_rate
         if not all(math.isfinite(v) and v >= 0. for v in (quantity, price, turnover, ordinary, additional)) or price == 0.:
@@ -103,6 +104,7 @@ def advance(owner, bar, reason):
         if owner.strategy_inventory is not None:
             owner.strategy_inventory.terminate(owner._chronology_prices, raw)
         owner.equity += credit
+        owner._equity_residual = 0.0
     state.update(complete=True, completed_bar=int(bar), insolvency_writeoff=credit,
                  equity_after_final_fills=raw)
     owner.liquidated = True

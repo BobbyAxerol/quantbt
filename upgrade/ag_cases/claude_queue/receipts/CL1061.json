@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1061-01",
+  "profile": "Synthetic offline. test_between_the_steps, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1061-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5b30db4726c768cd51f2e3fb78c7551489ae979b245dbca960dc344b4190d108",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 39,
+  "trace_rows_per_role": 39,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_between_the_steps": 8,
+    "test_restore": 8,
+    "test_total_at_or_below_the_filled_lots": 2,
+    "test_total_of_sixteen": 21
+  },
+  "trace_kinds": {
+    "end": 15,
+    "control": 6,
+    "mid": 8,
+    "restore": 8,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "db54ba1ab0a0ad49337c15a469592ea46f1d1676a326d3034033d5c626e5b8d6",
+    "plan_copy.md": "c9ba34fc8d7ff15127618f02a4373608d536059b2a92604ad1f44d1facc662d4",
+    "direct.xml": "de0cff96b6d3c1b90f3593fa72e47a8e5914ca02f913566ccccfa433c71247d8",
+    "rebuilt.xml": "b714d4e043456625396da40da8ae330a15d663fa0d32ff115d74d5e4f6b7d7f3",
+    "direct.trace.jsonl": "34bad91311569193e5c999899d32dc35d8ba65055a35b868f5872259cfe68897",
+    "rebuilt.trace.jsonl": "34bad91311569193e5c999899d32dc35d8ba65055a35b868f5872259cfe68897",
+    "report.md": "1c4615d327463bc238175726f8a6dff7f8c616e900408a175d14a7625c92a795",
+    "cleanup.json": "84405300c55c4f48ac871efd57ee18d9d76788383de1af4cedba03067273c3b0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "AMEND giảm nhu cầu vay khi B đang treo. Kiểm size mới cần tổng 16 với cap 15/16/17.",
+  "pass_count_by_junit_per_role": 39,
+  "parent": "F18"
+}

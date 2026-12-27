@@ -1,0 +1,123 @@
+{
+  "attempt": "CL696-01",
+  "profile": "Synthetic offline. test_bills_books_and_the_recorded_callback, test_neighbour_no_bill_on_the_moving_symbol",
+  "receipt": ".maturin/claude-review-01/receipts/CL696-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6bed7b103952fad74bda6744f886d536b8743bc88e5ee237094f32b1725696c9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_bills_books_and_the_recorded_callback": 24,
+    "test_neighbour_no_bill_on_the_moving_symbol": 4,
+    "test_restore_after_every_callback": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "known-F15-shape": 12,
+    "control": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "e5f8fb0a06c907c38914fd6bbd3b9d2fb4da739e4f920146124dd0ba1e152107",
+    "plan_copy.md": "08f8a9ed7d81e93fce5560f616bd01c7f16635a81cfc8cddecc50c386f508a45",
+    "direct.xml": "a8ba4d2bae3e534a17fb10281e0e13af8511ed23996478426ac03e5b12ea899f",
+    "rebuilt.xml": "63498f9007056b48eca671814a1b5ccac60921fd25787290efa84879b21a0770",
+    "direct.trace.jsonl": "581751f66bea4270961123b4ec5d09444899cd2b1da6fac141d77fee8852a24f",
+    "rebuilt.trace.jsonl": "581751f66bea4270961123b4ec5d09444899cd2b1da6fac141d77fee8852a24f",
+    "report.md": "8e7d1f64b8ec66e0e735a8f3fcbaf22d7dbeddf96728369054587dbf5472702c",
+    "cleanup.json": "c053f6137875b8e3ce2639d5352346126bd69efb3f77dfa236c6ff54b663a5d8"
+  },
+  "failed_ids": [
+    "test_bills_books_and_the_recorded_callback[long-sequential-on-receipt-both-bills]",
+    "test_bills_books_and_the_recorded_callback[long-sequential-on-receipt-no-bill-on-other]",
+    "test_bills_books_and_the_recorded_callback[short-sequential-on-receipt-both-bills]",
+    "test_bills_books_and_the_recorded_callback[short-sequential-on-receipt-no-bill-on-other]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Hai mã thanh toán cùng lúc, mark khác nhau. Bỏ duy nhất receipt không có transfer để kiểm wake đúng nguồn.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bills_books_and_the_recorded_callback[long-sequential-on-receipt-both-bills]",
+    "request_hash": "d3db6723cfa3c691385f4dad0f8e4f473ec4b35b418d17b5e0c7f8c5916cbfc9",
+    "observed": {
+      "bill": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "0": {
+          "a": 0,
+          "b": 10
+        },
+        "1": {
+          "c": 10,
+          "d": 0
+        }
+      },
+      "cash": 19958,
+      "stored_at": 14,
+      "stored_is_the_moving_callback": true,
+      "transfers": [
+        [
+          "a",
+          "b",
+          10,
+          14
+        ]
+      ]
+    },
+    "expected": {
+      "bill": {
+        "0": [
+          {
+            "amounts": {
+              "a": -10,
+              "b": 0
+            },
+            "entitled": {
+              "a": 10,
+              "b": 0
+            },
+            "received": 14
+          }
+        ],
+        "1": [
+          {
+            "amounts": {
+              "c": -12,
+              "d": 0
+            },
+            "entitled": {
+              "c": 10,
+              "d": 0
+            },
+            "received": 14
+          }
+        ]
+      },
+      "books": {
+        "0": {
+          "a": 0,
+          "b": 10
+        },
+        "1": {
+          "c": 10,
+          "d": 0
+        }
+      },
+      "cash": 19958,
+      "stored_at": 14,
+      "stored_is_the_moving_callback": true,
+      "transfers": [
+        [
+          "a",
+          "b",
+          10,
+          14
+        ]
+      ]
+    }
+  }
+}

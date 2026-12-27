@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1342-01",
+  "profile": "Synthetic offline. test_a_report_can_not_borrow_from_the_other_account, test_restored_successor_keeps_the_rule",
+  "receipt": ".maturin/claude-review-01/receipts/CL1342-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d0b971030fb929bd7451f86297ad5719ae008812b6fb62bd7ceae1ce40f9d99b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_a_report_can_not_borrow_from_the_other_account": 24,
+    "test_restored_successor_keeps_the_rule": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "2a9fb692cac2543ed6449f9036cb0b01e514796faa6aa45e33f430a1dd700b08",
+    "plan_copy.md": "906333fd774bdad92c2468f85fa8fc930a5937523a7c5a0dca044348d3390d0c",
+    "direct.xml": "b81e4d660b828b65e0b9a302b80f9c102a5b4020d40d1b1ccb28ad774cedcd20",
+    "rebuilt.xml": "632342314c968c0eebbf36775e211cb7ba6b1c371411d2d4b5a3aea315f0ca53",
+    "direct.trace.jsonl": "f4f8227c6e2a17ae8d90d018a5bb62c388166d7456b147bc7189e7f8b7ae8055",
+    "rebuilt.trace.jsonl": "f4f8227c6e2a17ae8d90d018a5bb62c388166d7456b147bc7189e7f8b7ae8055",
+    "report.md": "e4ba62da50f23dc670e5e908bc2e6085c8ce6310b4b05d31b0129a4aa03bba6a",
+    "cleanup.json": "96cce4aa89c5ed48b78bb70311c7b378723540a540b96b972615a980b2510d16"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Tách tài khoản cùng instrument. Kiểm một report có source thuộc account khác trong cùng journal.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

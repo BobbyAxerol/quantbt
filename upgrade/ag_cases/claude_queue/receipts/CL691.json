@@ -1,0 +1,42 @@
+{
+  "attempt": "CL691-01",
+  "profile": "Synthetic offline. test_controls_nobody_won_and_full_win, test_native_locus_has_no_client_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL691-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4d67d43f10075961a13d9e35d1d327fca25954c9f7c9a2ca3f6314cf6ca069a1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_controls_nobody_won_and_full_win": 4,
+    "test_native_locus_has_no_client_gap": 4,
+    "test_next_fill_around_cancel_effective": 32,
+    "test_pinned_today_not_approved_same_ns": 8,
+    "test_restore_on_both_sides_of_the_cancel": 8,
+    "test_state_clock_by_clock": 8
+  },
+  "trace_kinds": {
+    "new": 40,
+    "not-approved": 8,
+    "control": 8,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "44c483026950c6348a0908bb5dff7dfdbc08d59222abf824d2458737418e6693",
+    "plan_copy.md": "9b9a91a7bc6c632accc35cabbbbdb992ef99b4223ffe3ff955f2c6f8132db4ba",
+    "direct.xml": "6b80cd3d9b54e527f585d1954996951b1654fef0ce9bb5a2a64d34c01c8a9e2f",
+    "rebuilt.xml": "30dce9e4af2cc4f2ba458a90f6261bc9f418d847aee854c4b3956f1e196c2bc2",
+    "direct.trace.jsonl": "b02c199591600c636da13ea228c7df308cc010b269b0462ebf2a9a43b91f4662",
+    "rebuilt.trace.jsonl": "b02c199591600c636da13ea228c7df308cc010b269b0462ebf2a9a43b91f4662",
+    "report.md": "a1eabaea35fbdc5019cc98de5983f983edc5dff282c5b4372f6c6c60ce955cd4",
+    "cleanup.json": "d386ba570f19f2a92681e3e9ef8e4f539ea868efef7fe6bde167ba4bf2c69630"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "OCO thắng bằng partial, sibling đang pending cancel. Dời phần khớp kế qua đúng ranh giới cancel effective, giữ nguyên clock client.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}

@@ -7,7 +7,7 @@ use super::{
 };
 use crate::{
     account::{carry::*, native_currency::*},
-    orders::{execution_v1::*, liquidity_v1::BookLevelV1},
+    orders::{execution_v1::*, lifecycle_v1::PendingActionV1, liquidity_v1::BookLevelV1},
     session::causal_clock::ActorV1,
 };
 
@@ -15,6 +15,15 @@ const RISK: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_ACTIVE_MAINTENANCE_SOURCE");
 const EXPOSURE: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("MODELED_BAR_MAINTENANCE_PENDING_EXPOSURE");
+
+pub(super) fn pending_gtc_edit(order: &NativeOrderV1) -> bool {
+    order.place.tif == OrderTimeInForceV1::Gtc
+        && matches!(order.place.style, OrderStyleV1::Limit { .. })
+        && matches!(
+            order.lifecycle.pending_action(),
+            Some(PendingActionV1::Amend(_) | PendingActionV1::Cancel(_))
+        )
+}
 
 impl CarrySessionV1 {
     pub(super) fn modeled_maintenance_enabled(&self) -> bool {
@@ -376,7 +385,9 @@ impl CarrySessionV1 {
                 && (order.lifecycle.lifecycle().is_working()
                     || order.lifecycle.pending_action().is_some())
             {
-                if self.hedge_order_side(order.place.order_id)? != side {
+                if self.hedge_order_side(order.place.order_id)? != side
+                    || self.unadmitted_placement(order)
+                {
                     continue;
                 }
                 let owned = policy_id
@@ -384,13 +395,17 @@ impl CarrySessionV1 {
                     .is_some_and(|owner| owner.owns_order(order.place.order_id));
                 let standing_limit = order.place.tif == OrderTimeInForceV1::Gtc
                     && matches!(order.place.style, OrderStyleV1::Limit { .. });
-                if !order.lifecycle.lifecycle().is_working()
-                    || order.lifecycle.pending_action().is_some()
-                    || (!owned && !standing_limit)
+                // A pending edit cannot add exposure after the venue retires
+                // its target. Keep its identity for the later command response.
+                // A placement still in transit was left for its own cursor above.
+                if (!owned && !standing_limit)
+                    || (order.lifecycle.pending_action().is_some() && !pending_gtc_edit(order))
                 {
                     return Err(EXPOSURE);
                 }
-                cancellations.push((order.sequence, order.place.order_id));
+                if order.lifecycle.lifecycle().is_working() {
+                    cancellations.push((order.sequence, order.place.order_id));
+                }
             }
         }
         // A canceled order keeps its retained slot. Check room for the IOC

@@ -123,7 +123,7 @@ impl IntrabarRequestV1 {
             // At close: price risk, settlement, risk, then endpoint protection.
             let close_boundary = segment == 3
                 && (event.is_none()
-                    || event.is_some_and(|(fraction, _)| fraction == 1.0)
+                    || event.is_some_and(|(fraction, _, _)| fraction == 1.0)
                     || *last_ref == end);
             if close_boundary {
                 self.multi_tp_mark(state, last_ref, end)?;
@@ -140,18 +140,11 @@ impl IntrabarRequestV1 {
                 }
                 event = self.ordered_risk_event(state, end, end)?;
             }
-            let Some((fraction, priority)) = event else {
+            let Some((_, priority, reference)) = event else {
                 if !close_boundary {
                     self.multi_tp_mark(state, last_ref, end)?;
                 }
                 continue;
-            };
-            let reference = if fraction == 0.0 {
-                *last_ref
-            } else if fraction == 1.0 {
-                end
-            } else {
-                *last_ref + (end - *last_ref) * fraction
             };
             if !close_boundary {
                 self.multi_tp_mark(state, last_ref, reference)?;
@@ -194,11 +187,9 @@ impl IntrabarRequestV1 {
         state: &IntrabarStateV1,
         start: f64,
         end: f64,
-    ) -> Result<Option<(f64, i16)>, String> {
+    ) -> Result<Option<(f64, i16, f64)>, String> {
         let side = sign(state.position);
-        let mut event = self
-            .multi_tp_risk_fraction(state, start, end)?
-            .map(|fraction| (fraction, -2));
+        let mut event = None;
         for (threshold, at_or_above, priority) in [
             (state.active_stop, side < 0, -1),
             (state.active_take_profit, side > 0, 0),
@@ -217,6 +208,12 @@ impl IntrabarRequestV1 {
                 );
             }
         }
-        Ok(event)
+        self.risk_before_protection(
+            state,
+            start,
+            end,
+            event,
+            std::slice::from_ref(&state.active_take_profit),
+        )
     }
 }

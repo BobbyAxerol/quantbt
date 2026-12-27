@@ -1,0 +1,47 @@
+{
+  "attempt": "CL1227-01",
+  "profile": "Synthetic offline. test_control_mark_not_back_yet, test_mark_and_resend_on_one_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL1227-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e288a3561bae3f4b4e4a79b6518bc87e6af17642a01f3cf1ecfa5c15ade5c2e2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 35,
+  "trace_rows_per_role": 35,
+  "distinct_trace_request_hashes": 35,
+  "test_groups": {
+    "test_control_mark_not_back_yet": 4,
+    "test_mark_and_resend_on_one_clock": 1,
+    "test_new_number_does_buy_again": 1,
+    "test_new_order_with_the_same_tag": 4,
+    "test_nothing_is_sent_by_itself": 2,
+    "test_reduction_refused_at_negative_nav": 2,
+    "test_restore": 12,
+    "test_same_number_never_buys_again": 6,
+    "test_state": 3
+  },
+  "trace_kinds": {
+    "resend": 5,
+    "control": 6,
+    "identity": 6,
+    "mid": 3,
+    "restore": 12,
+    "not-approved": 3
+  },
+  "sha256": {
+    "test_copy.py": "7d85e430877f9835ee0c6d91bac688517597d87620b6e2fe9c1b8afbcf809d16",
+    "plan_copy.md": "9cfb10bc642b5dc2ab316e8c74fe5595fb8e17859884bff0e45ec410097931d5",
+    "direct.xml": "396e3c83b9776df143180bf48be5a0d2669b5925a5307ead8a83a63664f78b0c",
+    "rebuilt.xml": "6f597ebdbf1bc8f103ad048e9421888fbe37ec785a0d2eca07f5cd8e7d513174",
+    "direct.trace.jsonl": "9605e91c2a504eaa8513ea3ba5bb0434e51123612de548bc415a03761f5e2248",
+    "rebuilt.trace.jsonl": "9605e91c2a504eaa8513ea3ba5bb0434e51123612de548bc415a03761f5e2248",
+    "report.md": "50dc1208b5b4528456d3faeb1aa8cb325def7d8920ae74ae8fe203329a93d759",
+    "cleanup.json": "9a51b5d338247a0a3b052442c2e505c6aa0c5034815a778e31b6e76d4429614b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 35,
+  "assignment": "CL794/904, NAV quanh zero. Kiểm mark về dương ngay sau reject và gửi lại cùng client tag.",
+  "pass_count_by_junit_per_role": 35,
+  "parent": "F18"
+}

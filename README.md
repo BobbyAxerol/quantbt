@@ -10,14 +10,35 @@ QuantBT is a transparent backtesting engine for systematic research,
 event-driven execution, multi-symbol portfolios, arbitrage, options, and
 walk-forward validation.
 
+## Choose an execution model
+
+| Decision | Recommended starting point |
+|---|---|
+| Signal or portfolio targets | `signal_notional()`, `pct_equity()` or `portfolio(backend="native_portfolio")` |
+| Orders, OCO, brackets or grid | Explicit V4 for next-open execution or V5 for supported close ingress |
+| Higher-timeframe signals with intrabar orders | Opt into BAR1M with complete minute bars. Compare OHLC and OLHC as scenarios. Neither bounds PnL. |
+| Spread or basket | Check `arbitrage_support_matrix()`. Custom linear packages model simultaneous IOC at observed closes in one quote wallet. |
+| Reconciliation | Replay supplied fills to check accounting. Verify matching separately. |
+
+**RETIRED for new strategies** — unordered V1/V2 candles, legacy static DCA
+and vectorized portfolio rebalancing. V3 blocks new execution. Omitting
+the clock can still select V2. See [migration and strict checks](docs/ohlcv_execution.md#retired-execution-profiles).
+
+Read the [capability guide](docs/execution_capabilities.md) for the exact
+profile limits. A margin warning does not establish that a liquidation
+trade occurred. Check actual fills and postings before comparing NAV.
+These simulations do not guarantee queue priority or paper/live parity.
+
 The public API stays Pythonic. NumPy and Numba power portable research paths,
 while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
-The supported Linux pairing for **QuantBT 1.4.0** uses native **0.4.6**.
-The [multi-alpha portfolio](docs/alpha_portfolio.md) uses one native account and
-one quote currency, with disjoint instruments assigned to each alpha.
+Install the core package and let its dependency marker select the native
+companion. The [multi-alpha portfolio](docs/alpha_portfolio.md) supports a
+single quote-settled linear account with disjoint instruments. For scheduled
+orders sharing inventory, see [owner rights and release clocks](docs/upgrades/p0/shared.md).
+
 V4/V5 support explicit causal execution, strategy-owned partial
 TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
 Python or qualified Rust account. Native capability descriptors and exact
@@ -49,6 +70,9 @@ Portfolio targets do not execute conditional orders, and default legacy static
 DCA exits do not automatically cancel pending safety orders. QuantBT exposes
 warnings, input refusals and report assumptions. Keep the selected execution
 model and declared price path with the result.
+Use the [execution validation checklist](docs/execution_validation.md) to
+design alpha inputs, test minute-level assumptions and compare observed
+order receipts before interpreting backtest results.
 
 ### APF Evidence And Returns
 
@@ -104,6 +128,9 @@ per declared model interval, not annualized. Status/reason remain explicit;
 unavailable is not zero. This is not current-NAV risk, realized PnL, VaR,
 collateral or guaranteed hedge safety. See the
 [capital-risk units and limits](docs/upgrades/q121-16/migration.md#apf-fixed-capital-model-risk).
+
+See the [execution review fixes](docs/upgrades/q121-16/EXECUTION_REVIEW_FIXES.md)
+for runs to repeat after the latest corrections.
 
 Read-only result reporting also provides `result.sample_coverage()` and
 `result.plot(view="coverage")`: pairwise valid/eligible support stays separate
@@ -202,12 +229,30 @@ contracts still require a matching native wheel. Alpine/musl is not covered:
 the dependency marker cannot distinguish musl from glibc, so installation may
 fail there rather than automatically fall back.
 
+### Check the installed pair
+
 Release pair declared by this source revision:
 
-| Distribution | Version | Purpose |
-|---|---:|---|
-| `quantbt-engine` | `1.4.0` candidate | Public API, multi-alpha portfolio, Python/Numba engines and APF |
-| `quantbt-native` | `0.4.6` candidate | Internal PyO3 extension, shared account capital resources and existing QMS capabilities |
+| Distribution | Version | Meaning |
+|---|---|---|
+| `quantbt-engine` | `1.5.0` candidate | Python API, simulation and reporting |
+| `quantbt-native` | `0.4.7` candidate | Matching native execution companion |
+
+See [upgrading from PyPI 1.3.0 or GitHub v1.4.0](docs/migration/quantbt_1_5_0.md).
+This pair is staged for qualification. Check your installed distributions with
+
+```bash
+python -m pip show quantbt-engine quantbt-native
+python -m pip check
+```
+
+The [GitHub v1.4.0 release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0)
+describes core 1.4.0 with native 0.4.6. On 2026-12-27 the latest
+[core on PyPI](https://pypi.org/project/quantbt-engine/) was 1.3.0.
+It selects native 0.4.5 on supported Linux. Installing
+[native 0.4.6](https://pypi.org/project/quantbt-native/0.4.6/) separately
+does not upgrade the core. Features in the development checkout require
+a matching build. See [release status](docs/release_packaging.md).
 
 The published rollback pair is `1.3.0 / 0.4.5`. QMS is opt-in. Enabling its
 compiled capability does not enable meta selection or change an existing
@@ -350,11 +395,11 @@ implementation language.
 | Causal SL/TP/trailing | `intrabar_bracket(...)` | intent tape or columns | native intrabar / Numba |
 | Explicit Rust intrabar bracket | `intrabar_bracket_rust(...)` | one-symbol `IntrabarIntentTape` | typed whole-tape Rust, explicit-only |
 | Explicit fill/funding accounting audit | `fill_replay(accounting_backend="rust_v2")` | typed fill + funding tapes | Rust linear account authority |
-| Stateful event strategy (default) | `event_driven(input_mode="strategy")` | strategy protocol | Python callback engine |
+| Chronological candle strategy | `event_driven_chronological(input_mode="strategy", chronology=clock)` | strategy protocol | Python callback engine |
 | Higher-timeframe signals with minute execution | `event_driven(input_mode="strategy", backend="rust", accounting_backend="native_currency_v1")` with `Bar1MCloseInputsV1` | qualified parent signal and separate trade minutes | explicit BAR1M for the supported account and order profiles |
 | Numeric every-bar reactive strategy (explicit) | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | numeric context + primitive command writer | Rust simulation/accounting; Python decision |
 | Stateful reactive WFO (explicit) | `endpoint.prepare_reactive_walk_forward(...)` | prepared R1/R2/R3 strategy factory | Rust account scoring with reset-flat fold accounts; Python decision |
-| Canonical command tape | `event_driven(input_mode="orders")` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
+| Chronological command tape | `event_driven_chronological(input_mode="orders", chronology=clock)` | `OrderCommand` tape | auto: Python; Rust remains explicit and capability-gated |
 | Legacy explicit orders | `orders(...)` | `OrderIntent` list | native event |
 | Structural DCA/grid levels | `dca_ladder(...)` | ladder signal + OHLC | compatibility engine |
 | Multi-symbol portfolio | `portfolio(...)` | target matrix | native portfolio / Numba |
@@ -479,38 +524,16 @@ registered alpha/window/objective/comparison scope.
 
 ## Event-Driven Facade
 
-New order-sensitive integrations should use `event_driven(...)`. Its three
-profiles change result retention, not fill or accounting semantics.
-V2 keeps the legacy next-bar-close market fill clock and close-risk ordering.
-The V3 ID, its aliases and code `3` raise `EVENT_V3_RETIRED` on execution
-and planning. Historical V3 results retain their original contract identity.
-For next-open execution on the supported chronological routes, explicitly
-provide the V4 input shown below.
-
-```python
-bt = QuantBTEndpoint.event_driven(
-    input_mode="strategy",          # strategy | orders
-    profile="research",             # research | optimize | audit
-    backend="auto",                 # auto | python | rust
-    execution_contract="event_lifecycle_v2_next_bar_close",
-    initial_capital=20_000,
-    leverage=5,
-    fee_rate=0.0005,
-    slippage_bps=2.0,
-)
-
-result = bt.simulate(
-    data=df,
-    strategy=strategy,
-    symbols=["BTCUSDT"],
-)
-```
+Use an explicit V4 or V5 clock for new candle strategies. The
+[RETIRED profiles and strict guard](docs/ohlcv_execution.md#retired-execution-profiles)
+cover unordered candles, static legacy DCA and compatibility portfolio
+routes. V3 raises `EVENT_V3_RETIRED`. Historical results retain their IDs.
 
 For the source candidate's explicit chronology, provide verified UTC
 `opening_times` in the same order/length as the close-labelled `df.index`:
 
 ```python
-from quantbt import ChronologicalOHLCV1
+from quantbt import ChronologicalOHLCV1, QuantBTEndpoint
 
 clock = ChronologicalOHLCV1(
     opening_ns=tuple(int(value) for value in opening_times.as_unit("ns").asi8),
@@ -592,7 +615,10 @@ instruments = QuantBTEndpoint.prepare_instruments(
     fee_rate=0.0005,
 )
 
-bt = QuantBTEndpoint.event_driven(input_mode="orders", backend="auto")
+# Bind verified opens in the exact order of this prepared calendar.
+from quantbt import ChronologicalOHLCV1
+clock = ChronologicalOHLCV1(tuple(map(int, opening_times.as_unit("ns").asi8)), "OLHC")
+bt = QuantBTEndpoint.event_driven_chronological(input_mode="orders", chronology=clock)
 result = bt.backtest(
     data=None,
     order_commands=commands,

@@ -1,0 +1,79 @@
+{
+  "attempt": "CL1508-01",
+  "profile": "Synthetic offline. test_rebate_equal_to_the_fee, test_restore_around_admission",
+  "receipt": ".maturin/claude-review-01/receipts/CL1508-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "11fcada4018fc188dbbd7a8359caaa82e2b6c9811eb81840235e0c0c2ee6104a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 19,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 19,
+  "test_groups": {
+    "test_rebate_equal_to_the_fee": 16,
+    "test_restore_around_admission": 3
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "1f19c570b0f8d8a55539cc8dd9c67862c7cf2ba3f8e5e291429d2c399d642eb2",
+    "plan_copy.md": "679321177dc03c6f48595562bb61dab8c9ba8e6ea4d2d5063d7bacac840622a6",
+    "direct.xml": "fcc75f4650c7f60a0379e724764e91852f5a08b1708d5b95440599e715b9778f",
+    "rebuilt.xml": "af36faa1275665ff600cea9e8945b490d40825655e74f2c332fcbd048dddb13d",
+    "direct.trace.jsonl": "f352d580e9216849d607476de3fe753f9f3bf0e2e6c6908f84ebc2f4c59335b1",
+    "rebuilt.trace.jsonl": "f352d580e9216849d607476de3fe753f9f3bf0e2e6c6908f84ebc2f4c59335b1",
+    "report.md": "a68f418dccd8886c0520b168a9bdd2663e06c64843fba9d6f5fccabf7f4e54fe",
+    "cleanup.json": "8c84f60e127436291174c553ff0f9379ce1ec9d4a1e71dc7a3007a0e95a1c6bd"
+  },
+  "failed_ids": [
+    "test_rebate_equal_to_the_fee[pending-rebate-300]",
+    "test_rebate_equal_to_the_fee[pending-rebate-304]",
+    "test_restore_around_admission[12]",
+    "test_restore_around_admission[16]",
+    "test_restore_around_admission[17]"
+  ],
+  "reported_distinct_hashes": 19,
+  "assignment": "Hai maker tranh cùng hạn mức. Kiểm một rebate bằng đúng phí taker.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_rebate_equal_to_the_fee[pending-rebate-300]",
+    "request_hash": "b7e64c55da23f0c394f760a650f17c333e68a3ecadea04f1175fdf0b4d7e2656",
+    "observed": {
+      "cash": 300,
+      "fills": [
+        [
+          11,
+          5
+        ],
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        15
+      ],
+      "rejected": []
+    },
+    "expected": {
+      "cash": 305,
+      "fills": [
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        10
+      ],
+      "rejected": [
+        11
+      ]
+    }
+  }
+}

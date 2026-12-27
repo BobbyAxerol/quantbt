@@ -1,0 +1,468 @@
+{
+  "cases": {
+    "673": {
+      "baseline_calls": {
+        "backtest": 28,
+        "event_driven": 28,
+        "simulate": 28
+      },
+      "count": 26,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "577463a3458562b77024da416e3dc12f8be0cacf3d2a9c63d4356f1600858793",
+        "workload": "c1359f9286cde84526821f2a78f15d4cf732f46c559d9522905d26fb94b391a4",
+        "xml": "febcff0120f97de44b2a5213ae1a150f58685f8943fab7c09ec062295bd009b3"
+      },
+      "helpers": {
+        "tests/q12116/test_modeled_immediate_match_frontier.py": [
+          "9746832af26a818a83c5abdc97b39a6bff0acad174e5499876c9a964762430fb",
+          "9746832af26a818a83c5abdc97b39a6bff0acad174e5499876c9a964762430fb"
+        ],
+        "tests/q12116/test_oma_ordinary_margin.py": [
+          "b4f561c6f1c61356729289bf93b15f5782d0f0d95a373dbacd8826ef6a3aea78",
+          "b4f561c6f1c61356729289bf93b15f5782d0f0d95a373dbacd8826ef6a3aea78"
+        ],
+        "tests/q12116/test_oma_risk_recovery.py": [
+          "43a883d69c5e1ee62799ba5c6ad072a36b317ad937c3416e9b5b806bd4d8e7de",
+          "43a883d69c5e1ee62799ba5c6ad072a36b317ad937c3416e9b5b806bd4d8e7de"
+        ],
+        "tests/q12116/test_shared_capital_pressure.py": [
+          "2d989a57208610df7a65b8cec22d77410e9b6622fff352e6d9af5266c6efc2fe",
+          "2d989a57208610df7a65b8cec22d77410e9b6622fff352e6d9af5266c6efc2fe"
+        ],
+        "tests/q12116/test_shared_owned_orders.py": [
+          "412cd461590c6c0aa5f5658fce8c09f73261ea05a654b8fd8ac5171682e22d24",
+          "412cd461590c6c0aa5f5658fce8c09f73261ea05a654b8fd8ac5171682e22d24"
+        ],
+        "tests/test_mac_p10_capital.py": [
+          "ee0d4f2aa1e05c79121de16c48556dd1d939e375f0da7b5812a3c2ab84897bc6",
+          "ee0d4f2aa1e05c79121de16c48556dd1d939e375f0da7b5812a3c2ab84897bc6"
+        ]
+      },
+      "kinds": {
+        "new": 24,
+        "regression": 2
+      },
+      "manifest": "76a21070c9515c1c788c49d454199b9f47d0062798728365433bed86cbedd215",
+      "pin": "a1f89d5684bad5f1957bb99ecab4355d542ea00bf2a6b8945506232ff08d44d2",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "577463a3458562b77024da416e3dc12f8be0cacf3d2a9c63d4356f1600858793",
+        "workload": "c1359f9286cde84526821f2a78f15d4cf732f46c559d9522905d26fb94b391a4",
+        "xml": "a91c503e37d42468a622edb501eda802df91c82199bc6063a7a7ba8c12710b2b"
+      },
+      "sha256": "d7473e69191e8a70e744857eac76609a3b51d793ce59307fd27004fd9666a842",
+      "source": "test_ag_r673_reserve_economic_frontiers.py",
+      "stems": [
+        "ag673-a535-direct-v3",
+        "ag673-a535-rebuilt-v3"
+      ]
+    },
+    "674": {
+      "baseline_calls": {
+        "backtest": 43,
+        "event_driven": 43,
+        "simulate": 43
+      },
+      "count": 26,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "ad5d440d21bc93b468618ee62533b011cc09d2fd2ec3506088477ac17396a099",
+        "workload": "4a6eb29e01763fb8e77e4510a594b5327e81605d757cebb16b29a639b90f31e4",
+        "xml": "03c2df6e60236ff1e47f9119f8d91279d2622ec4bf6fa9590f939c9626ecf7a5"
+      },
+      "helpers": {
+        "tests/algorithms_q12110/test_q12110_public.py": [
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e",
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e"
+        ],
+        "tests/q12116/test_delayed_hedge_pool_race.py": [
+          "1ab662455e0bf7cd71cd19bef126439d0b24e926fe6bec8a785ae618f8a4744f",
+          "1ab662455e0bf7cd71cd19bef126439d0b24e926fe6bec8a785ae618f8a4744f"
+        ],
+        "tests/q12116/test_hedge_cross_pool.py": [
+          "5ef538814364321ee1274725a860ed93477c76b40a2578487e302c6584c5063f",
+          "5ef538814364321ee1274725a860ed93477c76b40a2578487e302c6584c5063f"
+        ],
+        "tests/q12116/test_hedge_order_lifecycle.py": [
+          "4eab486edc0f7ec524c54173a8d5e893c0673cce9b2784a7cbddda817524d114",
+          "4eab486edc0f7ec524c54173a8d5e893c0673cce9b2784a7cbddda817524d114"
+        ],
+        "tests/q12116/test_hedge_pool_close_rights.py": [
+          "c0848aa545eeb5277d8d36cf0ff0ca6204a79022b65e063352594fd5e180cc85",
+          "c0848aa545eeb5277d8d36cf0ff0ca6204a79022b65e063352594fd5e180cc85"
+        ],
+        "tests/q12116/test_oma_joint_funding_risk.py": [
+          "d99318bc59475415b6a80bcf74957389d0d193ee664250f76fbfba23f7c255d7",
+          "d99318bc59475415b6a80bcf74957389d0d193ee664250f76fbfba23f7c255d7"
+        ]
+      },
+      "kinds": {
+        "new": 24,
+        "regression": 2
+      },
+      "manifest": "8b8a58fbfdd5eae3017b0038bd15de078f7a1c4dac708eb96a0cb91d285608ff",
+      "pin": "c869f291be9caa1a5cf571a54a6dd55c58a0d4aa5221159064167773c044b1f6",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "ad5d440d21bc93b468618ee62533b011cc09d2fd2ec3506088477ac17396a099",
+        "workload": "4a6eb29e01763fb8e77e4510a594b5327e81605d757cebb16b29a639b90f31e4",
+        "xml": "ccaa8ec8cd6e8cf8bca863e0b3a673664a67b7c91ca17f3b27cb924a99676493"
+      },
+      "sha256": "a564dbde7e97184948d16ec203cbe07778f4c0d5377a6922b7d1818ec803e058",
+      "source": "test_ag_r674_hedge_pool_close_rights.py",
+      "stems": [
+        "ag674-a535-direct-v2",
+        "ag674-a535-rebuilt-v2"
+      ]
+    },
+    "675": {
+      "baseline_calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "event_driven_chronological": 22,
+        "simulate": 22
+      },
+      "count": 21,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "89435ecee5bdd68332f72bdce651d550d1058e1214690b6af09753d02ad2f6db",
+        "workload": "512e381391b40d4ea1e0ec6dbc8306b8e4bdf435e705e10e47ecd127c6c8c55e",
+        "xml": "5c19976b322c3643da16a01f39e1d4b6eba40709227f5903776e6d67b488bcdb"
+      },
+      "helpers": {
+        "tests/q12116/test_r3_b_chronology.py": [
+          "edd4fb9c228661f7fbc54497b947e4ff03eb5a857cd16f918d218e7075c23dee",
+          "edd4fb9c228661f7fbc54497b947e4ff03eb5a857cd16f918d218e7075c23dee"
+        ]
+      },
+      "kinds": {
+        "new": 17,
+        "regression": 4
+      },
+      "manifest": "fac60d40b95bf9868d940a96a20990a673c006d370a0124b9d0a17bc73310c92",
+      "pin": "00dfd3cdaf566e30218a532ec602809dcaa97e3d48778d08d140c8aba759deb7",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "89435ecee5bdd68332f72bdce651d550d1058e1214690b6af09753d02ad2f6db",
+        "workload": "512e381391b40d4ea1e0ec6dbc8306b8e4bdf435e705e10e47ecd127c6c8c55e",
+        "xml": "b819e51a7e0e376f829c793a3b0acf5fff27be47933d20ffcc12c065741e111c"
+      },
+      "sha256": "49191dec8e6a55b0ee9038ca9e958df266c7746cbac03ec993eb3254542c0a09",
+      "source": "test_ag_r675_owned_partial_priority.py",
+      "stems": [
+        "ag675-a535-direct-v2",
+        "ag675-a535-rebuilt-v2"
+      ]
+    },
+    "676": {
+      "baseline_calls": {
+        "backtest": 42,
+        "event_driven": 42,
+        "simulate": 42
+      },
+      "count": 37,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "0ad357683497f697bc80483cb3576d6118da32f480010f626c55a4909fe085b4",
+        "workload": "a9815f7409688beabbb1dd01db65706bfa709fa567fa763d91f5081eaed4236d",
+        "xml": "cfe5f010d381b131822b054beebfb06c9ce70be34739cd7ca56b261bf764b52c"
+      },
+      "helpers": {
+        "tests/algorithms_q12110/test_q12110_public.py": [
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e",
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e"
+        ],
+        "tests/liquidity_q12109/test_public_depth.py": [
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc"
+        ],
+        "tests/q12116/test_fee_tier_working_cash.py": [
+          "c11dfff9ed1f8f71bcbd60c0ef891553637c2ea39a66240acdf0a75cbb842014",
+          "c11dfff9ed1f8f71bcbd60c0ef891553637c2ea39a66240acdf0a75cbb842014"
+        ],
+        "tests/q12116/test_modeled_opportunity_eligibility.py": [
+          "590eb50cafedb6a166038f46529e2414cb32fe727ff2e8701c04fdcc22ad4fed",
+          "590eb50cafedb6a166038f46529e2414cb32fe727ff2e8701c04fdcc22ad4fed"
+        ],
+        "tests/q12116/test_order_depth_cash_path.py": [
+          "138ffb6e159b81c5324491822318a2511df7dbe28e80ac0c7dd2afc3fb8f482a",
+          "138ffb6e159b81c5324491822318a2511df7dbe28e80ac0c7dd2afc3fb8f482a"
+        ]
+      },
+      "kinds": {
+        "new": 35,
+        "regression": 2
+      },
+      "manifest": "463a22386b021cdb3e579f5ebea821c2941c9245151577ba170f43e132bbb007",
+      "pin": "1ee423471632adca16fe6b19095718231a1cc6f3008faebf09e50e6b590ab33f",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "0ad357683497f697bc80483cb3576d6118da32f480010f626c55a4909fe085b4",
+        "workload": "a9815f7409688beabbb1dd01db65706bfa709fa567fa763d91f5081eaed4236d",
+        "xml": "95e80ac3bc87e1cdf335871d2d0d61bdb896866f7f4c5219ae02755cf0cf1ea2"
+      },
+      "sha256": "69fedef4535a148d0e7e35e483924d9272b1cb3183c488421ec5fad632f6a200",
+      "source": "test_ag_r676_fee_tier_working_cash.py",
+      "stems": [
+        "ag676-a535-direct-v1",
+        "ag676-a535-rebuilt-v1"
+      ]
+    },
+    "677": {
+      "baseline_calls": {
+        "backtest": 19,
+        "event_driven": 19,
+        "simulate": 19
+      },
+      "count": 20,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "20325bf4b9600693aa245e4437f32ca782a03055607eefb294c5f175c0596229",
+        "workload": "2d402bbc53b2ef1a77f5abef210c7a9d9c2fbae92fada299cef1a4cde037ef45",
+        "xml": "2b5f3b36ce5e14b5cebc6433a0477031a8ae6422cabcd719819ebe587efbdcc7"
+      },
+      "helpers": {
+        "tests/liquidity_q12109/test_public_depth.py": [
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc"
+        ],
+        "tests/q12116/test_hedge_order_lifecycle.py": [
+          "4eab486edc0f7ec524c54173a8d5e893c0673cce9b2784a7cbddda817524d114",
+          "4eab486edc0f7ec524c54173a8d5e893c0673cce9b2784a7cbddda817524d114"
+        ],
+        "tests/q12116/test_hedge_pool_maker_transition.py": [
+          "b0f86f20912c874433c67db220b9f527bac1ec3420ffb260796acc885847f49f",
+          "b0f86f20912c874433c67db220b9f527bac1ec3420ffb260796acc885847f49f"
+        ],
+        "tests/q12116/test_hedge_pool_queue_resync.py": [
+          "a4126674a082daca978955b3ff87a5e6ea19c492f907544f985cf89815b0e472",
+          "a4126674a082daca978955b3ff87a5e6ea19c492f907544f985cf89815b0e472"
+        ]
+      },
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "216298ace01cf1693395cdfcbd7106ea775ec4c3563b0d10fde67ebd4db9c4cb",
+      "pin": "4421d550cd3b6b8d9ae8165b988dce884169e9777725b0c8c51566869e701781",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "20325bf4b9600693aa245e4437f32ca782a03055607eefb294c5f175c0596229",
+        "workload": "2d402bbc53b2ef1a77f5abef210c7a9d9c2fbae92fada299cef1a4cde037ef45",
+        "xml": "569c4966cd2f45efb363299a66fed85ee1b41892e4d2abdd4b5ae4deed987ff7"
+      },
+      "sha256": "dbb017cc40ee73bf9d39ee406791b248ceef07c61358752c29a75c535a00eaa8",
+      "source": "test_ag_r677_hedge_pool_queue_resync.py",
+      "stems": [
+        "ag677-a535-direct-v2",
+        "ag677-a535-rebuilt-v2"
+      ]
+    },
+    "678": {
+      "baseline_calls": {
+        "backtest": 24,
+        "event_driven": 24,
+        "simulate": 24
+      },
+      "count": 25,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "da0d536f2e216235bf981c28bd0fda97d67e86571968bac36fef8ee2d822a685",
+        "workload": "0751c6e3276995e64681f672e3b16083c9fc1bc700ec64b945d9b745ca39404e",
+        "xml": "99adc70ade4b2ef9856d3c6d304b894d4667f5132b29d51917822b543fcdba1a"
+      },
+      "helpers": {
+        "tests/algorithms_q12110/test_q12110_public.py": [
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e",
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e"
+        ],
+        "tests/liquidity_q12109/test_public_depth.py": [
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc",
+          "34085f2ee8270efbcab5c4729f72333fdacd5447a280c0256aea73886ff3b2dc"
+        ],
+        "tests/q12116/test_algorithm_depth_age.py": [
+          "4ed446037ae82fa047691e00f59b3ef2012828e64d2090246f828341f14c45be",
+          "4ed446037ae82fa047691e00f59b3ef2012828e64d2090246f828341f14c45be"
+        ],
+        "tests/q12116/test_algorithm_feedback_budget.py": [
+          "588a45dcd89648553a5c1b9db91ceb23be7eed8df4cd4c346ae0370b27fbb617",
+          "588a45dcd89648553a5c1b9db91ceb23be7eed8df4cd4c346ae0370b27fbb617"
+        ],
+        "tests/q12116/test_chase_reopen_priority.py": [
+          "d592540d8c35c8187597e9d473cce7c84e8a48f5fbda7633979488c6bf09ddf0",
+          "d592540d8c35c8187597e9d473cce7c84e8a48f5fbda7633979488c6bf09ddf0"
+        ],
+        "tests/q12116/test_depth_definition_epoch.py": [
+          "8e7c6c64a3e81589fdb51243f1c9bf708c7f28952d6adb69f72be8714e4726e0",
+          "8e7c6c64a3e81589fdb51243f1c9bf708c7f28952d6adb69f72be8714e4726e0"
+        ],
+        "tests/q12116/test_physical_action_durable_receipts.py": [
+          "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0",
+          "5eb031705072e5e706d9b922d86672a0237ae313538c14f480c1ed25085b7fd0"
+        ]
+      },
+      "kinds": {
+        "new": 23,
+        "regression": 2
+      },
+      "manifest": "a94136e0d739a13eba4d6f0316d9dbd7dc686a877b7553a74b75ea3aeca23ed6",
+      "pin": "fb473a4478e3285abfeea31264ce284f3a53f98946858dc7603592b7706a20b2",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "da0d536f2e216235bf981c28bd0fda97d67e86571968bac36fef8ee2d822a685",
+        "workload": "0751c6e3276995e64681f672e3b16083c9fc1bc700ec64b945d9b745ca39404e",
+        "xml": "a973317efc2cfdb7f081147ca29828234665982f96e3c66dc6b93e398f2ee72b"
+      },
+      "sha256": "d1fb5a3e4891a76e221129eff7f5c15c7842120b247010e6b5a7126188a4eef1",
+      "source": "test_ag_r678_chase_reopen_priority.py",
+      "stems": [
+        "ag678-a535-direct-v1",
+        "ag678-a535-rebuilt-v1"
+      ]
+    },
+    "679": {
+      "baseline_calls": {
+        "backtest": 48,
+        "event_driven": 48,
+        "simulate": 48
+      },
+      "count": 49,
+      "direct": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "a58c30c3b715e311af75fd26ff31b327de76de66447d1274ff8f4c5dff46b55e",
+        "workload": "89294973aa4efabcd23d5fb729660b5600b62b48060345c91a433d8f92c38808",
+        "xml": "79e5da1edc1d920185a6e3c68e0193cab509fb56d22d32226428f970a66605ac"
+      },
+      "helpers": {
+        "tests/algorithms_q12110/test_q12110_public.py": [
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e",
+          "ddd037e810b421547bca83c960222d853d6f0af0fa01bdcd1bdcd2f4cdbfb68e"
+        ],
+        "tests/q12116/test_depth_definition_epoch.py": [
+          "8e7c6c64a3e81589fdb51243f1c9bf708c7f28952d6adb69f72be8714e4726e0",
+          "8e7c6c64a3e81589fdb51243f1c9bf708c7f28952d6adb69f72be8714e4726e0"
+        ],
+        "tests/q12116/test_late_print_reserve_frontier.py": [
+          "d1e9966dc2e10994d99f334601fe962801a29f3ac9e31039d40ad85e74228269",
+          "d1e9966dc2e10994d99f334601fe962801a29f3ac9e31039d40ad85e74228269"
+        ],
+        "tests/q12116/test_native_maintenance_price_grid.py": [
+          "e4aff34f5388dee436d60de6a0a34bbedaa84ee9dd88175a7baa739e94992cd4",
+          "e4aff34f5388dee436d60de6a0a34bbedaa84ee9dd88175a7baa739e94992cd4"
+        ],
+        "tests/q12116/test_reserve_release_priority.py": [
+          "a80eb26f05cee0279b430fcf6a96c5ff90e06776d0077298b4d528909079fc25",
+          "a80eb26f05cee0279b430fcf6a96c5ff90e06776d0077298b4d528909079fc25"
+        ],
+        "tests/q12116/test_same_tick_reserve_competition.py": [
+          "30b65087b39f1aaed1bc71dbcd914beb34700e49db104b401e93ebb8de3bd2be",
+          "30b65087b39f1aaed1bc71dbcd914beb34700e49db104b401e93ebb8de3bd2be"
+        ]
+      },
+      "kinds": {
+        "new": 47,
+        "regression": 2
+      },
+      "manifest": "03276022ad9e4739689243e1ede03e52986fbd230036117d241d26128081ae13",
+      "pin": "f66baa119500a2c31aa66591850ee98f18cc53a9ce18d1b1aec7fb77ad91a693",
+      "rebuilt": {
+        "drift": [],
+        "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+        "trace": "a58c30c3b715e311af75fd26ff31b327de76de66447d1274ff8f4c5dff46b55e",
+        "workload": "89294973aa4efabcd23d5fb729660b5600b62b48060345c91a433d8f92c38808",
+        "xml": "8dce82d15b48032de7c409bb5c951af480394ad60f96aa173142dd6216efaf8d"
+      },
+      "sha256": "d636a506ea9f0da2679c5c32835edae9a18da76e224491cc160a8831471b3a28",
+      "source": "test_ag_r679_late_print_reserve_frontier.py",
+      "stems": [
+        "ag679-a535-direct-v1",
+        "ag679-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+  "evidence": {
+    "codex-ag673-679": {
+      "cleanup": {
+        "after": [
+          522838282240,
+          80812888
+        ],
+        "allocated_upper_bound": 774144,
+        "before": [
+          522838241280,
+          80812878
+        ],
+        "free_bytes_delta": 40960,
+        "free_inodes_delta": 10,
+        "manifest": "9b73a68ab71d03fe017d99a32fc51faae33315b67b4538a03704e6510173c55e",
+        "removed": [
+          ".maturin/codex-ag673-679/scratch/numba",
+          ".maturin/codex-ag673-679/scratch/tmp",
+          ".maturin/codex-ag673-679/scratch/matplotlib",
+          ".maturin/codex-ag673-679/scratch/hypothesis"
+        ],
+        "retained": 103,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "a7602ebb1bb13bf3581e9249b0582a3fbe20a28f3af16a27dc597685992c65ea",
+      "review": "d47ee9d1dc5ce37b363b86475a165702f23893ac67ff4619615d14c28feec5e0"
+    }
+  },
+  "kinds_per_role": {
+    "new": 188,
+    "regression": 16
+  },
+  "reader": {
+    "pins": "04c6fa68ab8938bd8c4a1b997fd0d5c852f267ab690287f64790565dc905af9f",
+    "tests": 6,
+    "xml": "eadb133d9d73c3b35779765b04cb9652e86343c1410ba72d9429b029ee99999b"
+  },
+  "scope": "AG673-679 on the protective-stop candidate. Eight supplemental checks with UPL-neutral opening cash, no venue parity. Counts include controls. Nested calls are not new test cases.",
+  "sdist": "4ae084b8a6fa1e2e521e667fbc4b96b79182718dfcf539f18bb2081907cabf7d",
+  "status": "PASS_INSTALLED_SCOPED",
+  "supplemental": {
+    "direct": {
+      "cases": [
+        "test_compensated_short_basis_keeps_long_close_rights[21-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[21-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[22-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[22-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[23-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[23-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[24-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[24-75]"
+      ],
+      "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "xml": "783c65e56cc227f44fa0ecb4199ee564bf9f83162266316114e7702d210e3b15"
+    },
+    "rebuilt": {
+      "cases": [
+        "test_compensated_short_basis_keeps_long_close_rights[21-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[21-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[22-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[22-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[23-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[23-75]",
+        "test_compensated_short_basis_keeps_long_close_rights[24-65]",
+        "test_compensated_short_basis_keeps_long_close_rights[24-75]"
+      ],
+      "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "xml": "9aa30538b5ba2cb26e04d48ec592a3505cef08868bf012828130c019eaae77a8"
+    }
+  }
+}

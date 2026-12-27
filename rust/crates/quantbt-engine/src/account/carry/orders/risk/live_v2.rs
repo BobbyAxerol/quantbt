@@ -28,6 +28,7 @@ impl CarrySessionV1 {
         };
         request.frame =
             Self::project_live_risk_frame_v2(&request.frame, &self.frame, self.frame.as_of)?;
+        self.project_bar_scenario_fx(&mut request);
         if !self.state.products.managed.is_empty() {
             request.frame = self.product_order_risk_frame(&request, self.frame.as_of);
         }

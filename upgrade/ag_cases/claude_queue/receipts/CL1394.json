@@ -1,0 +1,43 @@
+{
+  "attempt": "CL1394-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1394-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "f00581fd576250eb2c87ffdb72a90188bc8401ad5af8f063281f75d76120b832",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 29,
+  "trace_rows_per_role": 29,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_each_clock": 14,
+    "test_restore": 15
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 10,
+    "restore": 15
+  },
+  "sha256": {
+    "test_copy.py": "754ea1d812d155d228e09aecb7199ba14d1616ca4e8723e308887c4238439430",
+    "plan_copy.md": "973d425a9361ff43a6f3a7342213dd98e2386e7709615e58c958ec50f0ef6244",
+    "direct.xml": "63991bdde71662580f2299aef707d500bf1eaa8d03492148c9753df31bffab07",
+    "rebuilt.xml": "28007fd964ee1789d34747d730586b4acb08c542ba739b293cb9895be4ad4a83",
+    "direct.trace.jsonl": "a6298a8f65c7619aed79950e2fa6d9307693f4a5e47cd752d59f0ecc733de052",
+    "rebuilt.trace.jsonl": "a6298a8f65c7619aed79950e2fa6d9307693f4a5e47cd752d59f0ecc733de052",
+    "report.md": "3c243b9063b0a2c29edc98a39ff06633d1f2d69b5a8107a6af6332bf11bab77b",
+    "cleanup.json": "648b016a6e89f72bcf7abbe83d16586ed341ce6fd465dd568c7fa00b9de9f9c1"
+  },
+  "failed_ids": [
+    "test_each_clock[-1-one-lot-against-two]",
+    "test_each_clock[-1-rest-one-over]",
+    "test_restore[-1-rest-one-over-11]",
+    "test_restore[-1-rest-one-over-13]",
+    "test_restore[-1-rest-one-over-9]"
+  ],
+  "reported_distinct_hashes": 29,
+  "assignment": "Chase sau một lần mất nguồn. Kiểm ngay lúc đổi giá đến cap thì phần còn lại dưới min.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16"
+}

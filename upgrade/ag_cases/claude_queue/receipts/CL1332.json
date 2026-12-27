@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1332-02",
+  "profile": "Synthetic offline. test_restore_after_every_callback, test_the_alpha_without_the_report_sizes_on_the_same_money",
+  "receipt": ".maturin/claude-review-01/receipts/CL1332-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8647e9370e55959ba134a0e43104f018283fa60849b0e09e75993276f2070f1a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_restore_after_every_callback": 6,
+    "test_the_alpha_without_the_report_sizes_on_the_same_money": 6
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 4,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "231754e6b146d7f5b8349b143a9e92a89d627dbed6177a82e643b736d32119b0",
+    "plan_copy.md": "ecda5262edbfa6a9a3fe95a4e8eab8c3c3d74be492294f2de44b1f4b80815ea9",
+    "direct.xml": "750749352a300a60bdc8f2051d14ea3a2a3c52f23bc2867f6cdabf5360be3f4a",
+    "rebuilt.xml": "3334b9a99a06166ec8f993854405ecdd5e8da020b1f1eb07daba38d3896934da",
+    "direct.trace.jsonl": "78444714009a8c1f3cd64fe014edd755c6af380513b81938eab68f96b32dea8b",
+    "rebuilt.trace.jsonl": "78444714009a8c1f3cd64fe014edd755c6af380513b81938eab68f96b32dea8b",
+    "report.md": "5064dddda729e93b31bd2639989bd60481f2ad8b4e200c1be40fc252c9b0ec46",
+    "cleanup.json": "b3c25243f3a4ff292847522018dfe692aef263cb6902f7efd9917541b09a38f5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Quyền callback bị trễ. Kiểm hai alpha cùng clock, một bên không nhận fee report.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15"
+}

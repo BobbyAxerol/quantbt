@@ -1,0 +1,42 @@
+{
+  "attempt": "CL472-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL472-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8397a65d34f7e5d7da8b5120fbc864284582f8f90a07f61b3f93c325a0e260e0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 31,
+  "trace_rows_per_role": 31,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_a_later_order_uses_exactly_the_released_hold": 2,
+    "test_future_second_order_does_not_change_the_first": 1,
+    "test_one_wallet_two_fok": 16,
+    "test_priority_follows_command_id_within_one_ns_and_time_otherwise": 8,
+    "test_restore_between_the_two_orders": 4
+  },
+  "trace_kinds": {
+    "fok": 16,
+    "priority": 8,
+    "release": 2,
+    "restore": 4,
+    "future": 1
+  },
+  "sha256": {
+    "test_copy.py": "46e4370edda15ded867f84e8eeae42cd0f3c5901e4d3154a4fd25622a623627f",
+    "plan_copy.md": "28305ca508c3ccbfc2f32f4ad45de162e29187bcdefce928f9395a74a1f4c272",
+    "direct.xml": "84cb1b6b60de7bdb652a49ee482521bedbc27fc490f936f2e6472dff12febb31",
+    "rebuilt.xml": "0b6786eea866db21c5bfe28c7cd7afdf837c6efec9f2bdff2bdfd41b863185fa",
+    "direct.trace.jsonl": "6521f41e464c06cd4411239bc00dcddc308117b87bb5c98973f8ade14ccd0765",
+    "rebuilt.trace.jsonl": "6521f41e464c06cd4411239bc00dcddc308117b87bb5c98973f8ade14ccd0765",
+    "report.md": "07f90a8b4f651d2e9d18d65dc3a6a701e94c1d3d0ddc70acf7046fd679d21687",
+    "cleanup.json": "2538f16ef2f4c61d514e20d1ae7b566f41efc35457592de9aaf21a1240e611b6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 29,
+  "assignment": "Reserve và quyền dùng tiền, hai FOK cùng ví chỉ đủ một.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 31
+}

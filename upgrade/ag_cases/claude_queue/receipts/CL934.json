@@ -1,0 +1,34 @@
+{
+  "attempt": "CL934-01",
+  "profile": "Synthetic offline. test_gross_against_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL934-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9f25752c394f7ee6c6210b9019711523020b072a38e1564c9567faed67a665c9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_gross_against_fee": 84
+  },
+  "trace_kinds": {
+    "new": 84
+  },
+  "sha256": {
+    "test_copy.py": "72d656f3eb0f2a42ea79c21d7af3576c4de9c794633cd6b1f26f2ac02a9a9512",
+    "plan_copy.md": "806aa1e62b3a284568def20f8d0ec7e2f786e1564bf075e5e31609c41de3fd38",
+    "direct.xml": "7aa4c800f7c738b01bac297a24b3b634471238aba63374eb055b17df6b3e0684",
+    "rebuilt.xml": "b52c062b82101612ebe31c7c668e102ca0f48264f7f1bf6f4afdb9a465d3a87f",
+    "direct.trace.jsonl": "923f88b43b1da66be6d195f29fdb7d2fb43d7ebf112ad9a4ea5b748e1c0b57dc",
+    "rebuilt.trace.jsonl": "923f88b43b1da66be6d195f29fdb7d2fb43d7ebf112ad9a4ea5b748e1c0b57dc",
+    "report.md": "25895a3195851f43bfb038b57fade01fa47643ea58c65b69535e6b906f840fd0",
+    "cleanup.json": "21c17a25b0f306e09a4f1db5ba619a7f7981f90078b12355fa96ed3c9f290f54"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Gross dương bằng phí đúng một quantum, ghi riêng hòa vốn và mẫu số",
+  "pass_count_by_junit_per_role": 84,
+  "parent": "F13"
+}

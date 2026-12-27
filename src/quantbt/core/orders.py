@@ -35,6 +35,18 @@ class OrderActivationPolicy(str, Enum):
     ON_PARENT_FULL_FILL = "on_parent_full_fill"
 
 
+def _validate_venue_requirements(metadata) -> None:
+    """Reject unsupported execution instructions even at recompile after metadata edits."""
+    if not metadata:
+        return
+    for key in ("post_only", "working_im", "placement_reference", "mark_px"):
+        if key in metadata and metadata[key] is not None and metadata[key] is not False:
+            raise NotImplementedError(
+                f"{key} cannot be enforced through candle order metadata. "
+                "Use the typed venue adapter, order book or native account contract."
+            )
+
+
 def _require_positive_order_value(value: Optional[float], message: str) -> None:
     try:
         if value is not None and isfinite(value) and float(value) > 0.0:
@@ -94,6 +106,7 @@ class OrderIntent:
         self._validate_numeric_fields()
 
     def _validate_numeric_fields(self) -> None:
+        _validate_venue_requirements(self.metadata)
         _require_positive_order_value(self.qty, "qty must be > 0")
         _validate_order_prices(self.order_type, self.price, self.trigger_price, record="orders")
 
@@ -137,6 +150,7 @@ class OrderCommand:
     strategy_id: Optional[str] = None
     owned_protection: Optional[OwnedProtectionV2] = None
     portfolio_target: object = None
+    venue_digest: Optional[str] = field(default=None, kw_only=True)
 
     def __post_init__(self) -> None:
         action = _normalize_order_action(self.action)
@@ -179,6 +193,7 @@ class OrderCommand:
         self._validate_numeric_fields()
 
     def _validate_numeric_fields(self) -> None:
+        _validate_venue_requirements(self.metadata)
         _validate_command_values(self.action, self.order_type, self.qty, self.price, self.trigger_price)
 
     @classmethod
@@ -200,6 +215,9 @@ class OrderCommand:
         )
 
     def to_intent(self) -> OrderIntent:
+        from .venue_command import bound
+        if bound(self):
+            raise ValueError("venue command requires the original V4 lifecycle and binding")
         if (self.close_group_on_flat_fill or self.actual_fill_group is not None
                 or self.strategy_id is not None or self.owned_protection is not None or self.portfolio_target is not None):
             raise ValueError('OrderIntent cannot represent close_group_on_flat_fill/actual_fill_group/strategy_id; retain OrderCommand')

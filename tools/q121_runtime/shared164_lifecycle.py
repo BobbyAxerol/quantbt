@@ -3,6 +3,8 @@ from collections import defaultdict
 
 from .family164_oracle import _array,_require
 from .stage3164_shared_actual import reports
+from .shared164_entry_reports import validate_entries
+from .shared164_exit_reports import validate_exits
 
 
 def source_order(pilot):
@@ -28,6 +30,9 @@ def audit(result,pilot):
     ids=_array(order,'report_ids',6,kind='iu');masks=_array(order,'report_ids_valid',6,kind='b')
     codes=_array(order,'report_codes',2,kind='iu');times=_array(order,'report_times',3,kind='i')
     code_masks=_array(order,'report_codes_valid',2,kind='b')
+    _, fills = reports(result.native, request)
+    report_ids, columns = validate_entries(order, request, fills)
+    validate_exits(order, request, fills, report_ids, columns)
     cancel=[]
     for symbol in (0,1):
         command=301+symbol
@@ -73,7 +78,7 @@ def audit(result,pilot):
                 key=(0,symbol+1);delta=wallet.get(key,0)-previous.get(key,0)
                 if delta:transitions[symbol,delta].append((i,sampled,economic,available,received))
         previous=wallet
-    _,fills=reports(result.native,request);joined=[];used=set()
+    joined=[];used=set()
     for fill in fills:
         symbol=fill.task%100-1;delta=fill.fill.lots*(10000 if symbol==0 else 100)*(1 if fill.task<400 else -1)
         rows=[row for row in transitions[symbol,delta] if row[1]==fill.available and row[2]<=fill.economic

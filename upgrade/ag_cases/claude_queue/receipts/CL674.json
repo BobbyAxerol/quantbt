@@ -1,0 +1,76 @@
+{
+  "attempt": "CL674-02",
+  "profile": "Synthetic offline. test_join_around_empty_segment, test_one_run_before_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL674-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7867bd38d76cc6bcad380bd71d3e07a030d64e3f29be5f7981a0de47fc3bd945",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_join_around_empty_segment": 48,
+    "test_one_run_before_posting": 6
+  },
+  "trace_kinds": {
+    "control": 18,
+    "guard": 36
+  },
+  "sha256": {
+    "test_copy.py": "86d8d5698c5ba7ac34802698ba13d6e22ffd09bd8851e254c51d0df39c4e4123",
+    "plan_copy.md": "b6fbb42bb4564d7f804ed0d4dd1d03f86133c20f0c6c8e26ba1b943f6c13bedb",
+    "direct.xml": "edcc9d6997fc29166acb9a831183e6a4ec458f50e92e9710b755d13f38ef2e3f",
+    "rebuilt.xml": "1d0d548ca3f4c4506f9ff1230e83fa49947268a2aca84aeb80fbd058cca2dd26",
+    "direct.trace.jsonl": "d8dd69d8671b01a8bbe972080f08c69280b2066311ac69508cd47293bb24426e",
+    "rebuilt.trace.jsonl": "d8dd69d8671b01a8bbe972080f08c69280b2066311ac69508cd47293bb24426e",
+    "report.md": "b6948239850b8bce951f790c4d023f1ac44c97c61622c41ccf587fc8bab18c4d",
+    "cleanup.json": "a133280f68445bf16251deb6a7e471eafbaea22513ec68f3152d842c238f1ffd"
+  },
+  "failed_ids": [
+    "test_join_around_empty_segment[close-adjacent--1-v1-list]",
+    "test_join_around_empty_segment[close-adjacent--1-v1-nested]",
+    "test_join_around_empty_segment[close-adjacent-1-v1-list]",
+    "test_join_around_empty_segment[close-adjacent-1-v1-nested]",
+    "test_join_around_empty_segment[close-empty--1-v1-list]",
+    "test_join_around_empty_segment[close-empty--1-v1-nested]",
+    "test_join_around_empty_segment[close-empty-1-v1-list]",
+    "test_join_around_empty_segment[close-empty-1-v1-nested]",
+    "test_join_around_empty_segment[open-adjacent--1-v1-list]",
+    "test_join_around_empty_segment[open-adjacent--1-v1-nested]",
+    "test_join_around_empty_segment[open-adjacent-1-v1-list]",
+    "test_join_around_empty_segment[open-adjacent-1-v1-nested]",
+    "test_join_around_empty_segment[open-empty--1-v1-list]",
+    "test_join_around_empty_segment[open-empty--1-v1-nested]",
+    "test_join_around_empty_segment[open-empty-1-v1-list]",
+    "test_join_around_empty_segment[open-empty-1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 54,
+  "assignment": "Hai đoạn khép sổ xen đoạn trống. Nguồn lặp nằm đúng ranh page có kích thước một.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_join_around_empty_segment[open-empty-1-v1-list]",
+    "request_hash": "bf3a6721f68ed77e2ed4b85198de4a3bc7b5ceabbf5909599df6096cf204fc20",
+    "observed": {
+      "unchanged": true,
+      "view": {
+        "counts": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fee_cents": 18.0,
+        "gross_cents": 400.0,
+        "net_cents": 382.0,
+        "win_rate": 1.0
+      }
+    },
+    "expected": {
+      "unchanged": true,
+      "view": "identity"
+    }
+  }
+}

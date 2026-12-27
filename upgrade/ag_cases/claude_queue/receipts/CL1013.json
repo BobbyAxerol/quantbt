@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1013-01",
+  "profile": "Synthetic offline. test_only_the_unsold_lots_are_handed_over, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1013-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3ee820b727b0a2f0b1e46c0e8ded3fcb19f92e5be4efd10b1d4b8fc74087340e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_only_the_unsold_lots_are_handed_over": 16,
+    "test_restore_after_every_callback": 4,
+    "test_slot_while_the_outside_order_is_open": 8
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "9522105aa7ee896f3eb9f4e29ce87990e2b7e4f5d4fa5c0faaadf46aaf9431df",
+    "plan_copy.md": "4982913676641dbbfa9a45d00f5140c468edd40c6185ed9b17f6dd9955fc18c7",
+    "direct.xml": "266f5a5ec7bd02fb6b9bbfd0165f357c29844a14471c1d5cef88a67d3443e577",
+    "rebuilt.xml": "5785d21709803ed8c706570298afa0215340e0332080b984a8188ad815252b7e",
+    "direct.trace.jsonl": "c257d261fbf611d7c034202cdcbcab9aeb445c9d76824635a7d9b47bf12f5308",
+    "rebuilt.trace.jsonl": "c257d261fbf611d7c034202cdcbcab9aeb445c9d76824635a7d9b47bf12f5308",
+    "report.md": "fda6a1818e4f711f30382b74d7757e013a35bd990ce071e00e868aa9a844064f",
+    "cleanup.json": "be7ee80a8da6db27985b69c01bdd12d51f179a90a635038eaf0f60e272c79a3f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Ba alpha cùng mã nhượng lô nội bộ. Kiểm B bị khóa một phần bởi lệnh ngoài.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": "CL815-01",
+  "profile": "Synthetic offline. test_funding_offsets_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL815-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4e7a3a9100fc91952ba880ff2a68062f995e298f9bdc2c0011fd2fac46126306",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_funding_offsets_fee": 24
+  },
+  "trace_kinds": {
+    "control": 16,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "c4bec8bd104f63417c18a7b1ccea81ea7e5bf3986dd63ef90bc1a4b049ae3b85",
+    "plan_copy.md": "e66e935daeee7ddddb80556218e5e446878d8c612b64364575b6d199e5ee3714",
+    "direct.xml": "f9e750d9c4c1499f75273279f47990a757916f772c736074753b9c983b171f78",
+    "rebuilt.xml": "15e374ad2f54224f3e9c34e992b8c25dece85e9a407e767f9d0446299d8d0d2b",
+    "direct.trace.jsonl": "d5d9aafb1d2d84084adcb9888146f01d44578982943ae47bf14e57e0d26aad13",
+    "rebuilt.trace.jsonl": "d5d9aafb1d2d84084adcb9888146f01d44578982943ae47bf14e57e0d26aad13",
+    "report.md": "981f98e807c8a0d0269c80d5580e2fedb1d19b001a1d7a0f9ac70cf854882499",
+    "cleanup.json": "a333e42978467e3ae7f12e8317f79b1e6b89b1d77ef5f5bc8081ee0c8c59ca10"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Bỏ đoạn không có fill nhưng có funding bù phí. So net bằng nhau với breakdown gross, cash và số dòng posting.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}

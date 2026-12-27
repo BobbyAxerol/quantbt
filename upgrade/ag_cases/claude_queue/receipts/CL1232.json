@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1232-02",
+  "profile": "Synthetic offline. test_control_rate_in_time, test_empty_wallet_keeps_its_figures",
+  "receipt": ".maturin/claude-review-01/receipts/CL1232-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6e04f42a2e29421196f46c69a33890cc79c9fde64642ad9697b09a75e56ad26f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 51,
+  "test_groups": {
+    "test_control_rate_in_time": 2,
+    "test_empty_wallet_keeps_its_figures": 6,
+    "test_reason_at_every_check": 24,
+    "test_restore": 5,
+    "test_the_cent_decides_after_the_new_rate": 12,
+    "test_what_one_full_run_keeps": 3
+  },
+  "trace_kinds": {
+    "reason": 24,
+    "empty": 6,
+    "threshold": 12,
+    "control": 2,
+    "not-approved": 3,
+    "restore": 5
+  },
+  "sha256": {
+    "test_copy.py": "9a7e3efc06f849e6acdb2d4ff2f9294efe56429dd266cfab5c58b4fcb78ae994",
+    "plan_copy.md": "2cd4718025e54fd4ad7bf36a0593ec6fe6f9675b10e008fc34d7860333ca0b7d",
+    "direct.xml": "524807edcf284d4300afd09ff4e0d1ad0cee7235ed3514f6e8999571855cf5ed",
+    "rebuilt.xml": "37d457c4f455e2ff5624fe9dd57e98ab74388994b75b4fb9265209d6ca98b4bd",
+    "direct.trace.jsonl": "47693de38b710168c510b923e060403e9837465fd258dd272618bda28a5dfbea",
+    "rebuilt.trace.jsonl": "47693de38b710168c510b923e060403e9837465fd258dd272618bda28a5dfbea",
+    "report.md": "5810820a00b5d5bac2437ab2d97b13ed7b650b176e8eaf3bf1f095d36bf11cc2",
+    "cleanup.json": "b10f909fde03d5cc1c139c84871297d483150e7e12b40dd176d53943618a0eec"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 51,
+  "assignment": "CL911, báo cáo khi không thể tính MM. Kiểm một ví collateral rất nhỏ có FX unavailable, ghi lý do mỗi lần đánh giá.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F18"
+}

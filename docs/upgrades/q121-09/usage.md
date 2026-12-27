@@ -46,6 +46,30 @@ eligible price using native lot and fee rules. If depth or the order lot
 limit prevents spending an affordable residual, the whole FOK cancels.
 [Depth quote FOK accounting and restore](../q121-16/DEPTH_QUOTE_FOK_RESIDUAL_REPORT.md).
 
+### Depth age
+
+For a depth snapshot, absolute update or delta, use the source
+observation time as `economic_at`. Matching can use a level from
+`available_at` through `economic_at + maximum_age_ns`, inclusive.
+A delayed update can already be expired when it arrives. A callback
+only sees the update after receipt. Its price row retains the original
+`available_at`. Check the validity flag at the decision time.
+
+Suppose two lots at 100 expire before a buy reaches the book and two
+lots at 101 remain fresh. For three lots limited to 101, IOC can buy
+two at 101. FOK cancels and leaves both lots available. A post-only
+bid at 100 passes this crossing check. Existing admission, depth rank,
+fee and reserve constraints still apply. A trade print can advance a
+qualified passive queue independently of quote age. It never renews
+a displayed price. An expired reset supplies no queue estimate.
+
+For runs using delayed depth with older engines, replay from before
+the first affected update. Restore preserves booked cash and fills.
+It cannot undo a stale execution. See the
+[depth and recovery tests](../../../tests/q12116/test_depth_age_frontier.py).
+
+### Instrument and bar inputs
+
 A native tick or price-band activation invalidates the executable book for the
 affected symbol. Use an explicit higher-epoch reset snapshot to resume
 matching. Existing alias-only definition changes preserve current depth.

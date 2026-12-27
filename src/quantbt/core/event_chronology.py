@@ -10,6 +10,9 @@ import math
 from numbers import Real
 from typing import Sequence
 
+from quantbt.core.equity_accumulation import post_equity
+from quantbt.core.quantity_lattice import signed_grid_value
+
 
 @dataclass(frozen=True, slots=True)
 class BoundaryAccountV1:
@@ -18,6 +21,7 @@ class BoundaryAccountV1:
     maintenance_margin: float
     gross_notional: float
     free_initial_margin: float
+    residual: float = 0.0
 
 
 def _finite(value: Real, name: str) -> float:
@@ -56,6 +60,17 @@ def _checked(value: float) -> float:
     return value
 
 
+def simultaneous_sum(values: Sequence[Real], label: str = "boundary") -> float:
+    """Round a finite set of simultaneous legs once at its account boundary."""
+    try:
+        total = math.fsum(values)
+    except (OverflowError, ValueError) as exc:
+        raise ValueError(f"{label} arithmetic overflow") from exc
+    if not math.isfinite(total):
+        raise ValueError(f"{label} arithmetic overflow")
+    return total
+
+
 def mark_boundary(
     equity: Real,
     positions: Sequence[Real],
@@ -65,6 +80,8 @@ def mark_boundary(
     multipliers: Sequence[Real],
     leverages: Sequence[Real],
     maintenance_ratios: Sequence[Real],
+    *, quantity_steps: Sequence[Real] | None = None,
+    residual: float = 0.0,
 ) -> BoundaryAccountV1:
     """Mark actual inventory and compute gross-cross margins at one boundary.
 
@@ -75,16 +92,21 @@ def mark_boundary(
     quantity, v = _aligned(positions, previous_valuation_prices=previous_valuation_prices,
         valuation_prices=valuation_prices, risk_prices=risk_prices, multipliers=multipliers,
         leverages=leverages, maintenance_ratios=maintenance_ratios)
-    initial = maintenance = gross = 0.0
+    if quantity_steps is not None and len(quantity_steps) != len(quantity):
+        raise ValueError("quantity_steps must align with positions")
+    im, mm, notionals = [], [], []
     for i, position in enumerate(quantity):
-        pnl = _checked(position * (v["valuation_prices"][i] - v["previous_valuation_prices"][i])
-                       * v["multipliers"][i])
-        equity = _checked(equity + pnl)
-        notional = _checked(abs(position) * v["risk_prices"][i] * v["multipliers"][i])
-        gross = _checked(gross + notional)
-        initial = _checked(initial + notional / v["leverages"][i])
-        maintenance = _checked(maintenance + notional * v["maintenance_ratios"][i])
-    return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial))
+        step = 0.0 if quantity_steps is None else quantity_steps[i]
+        change = v["valuation_prices"][i] - v["previous_valuation_prices"][i]
+        pnl = _checked(signed_grid_value(position, change, v["multipliers"][i], step))
+        equity, residual = post_equity(equity, residual, pnl)
+        _checked(equity)
+        notional = _checked(signed_grid_value(abs(position), v["risk_prices"][i], v["multipliers"][i], step))
+        notionals.append(notional)
+        im.append(notional / v["leverages"][i])
+        mm.append(notional * v["maintenance_ratios"][i])
+    initial, maintenance, gross = map(simultaneous_sum, (im, mm, notionals))
+    return BoundaryAccountV1(equity, initial, maintenance, gross, _checked(equity - initial), residual)
 
 
 def first_passage_fraction(start: Real, end: Real, threshold: Real, at_or_above: bool) -> float | None:
@@ -101,7 +123,11 @@ def first_passage_fraction(start: Real, end: Real, threshold: Real, at_or_above:
     reached = end >= threshold if at_or_above else end <= threshold
     if not reached:
         return None
-    return _checked((threshold - start) / (end - start))
+    if threshold == end:
+        return 1.0
+    # Keep strict interior touches separate from open and close processing.
+    fraction = _checked((threshold - start) / (end - start))
+    return min(math.nextafter(1.0, 0.0), max(math.nextafter(0.0, 1.0), fraction))
 
 
 def risk_crossing_fraction(
@@ -113,6 +139,8 @@ def risk_crossing_fraction(
     risk_end: Sequence[Real],
     multipliers: Sequence[Real],
     maintenance_ratios: Sequence[Real],
+    *, quantity_steps: Sequence[Real] | None = None,
+    residual: float = 0.0,
 ) -> float | None:
     """First E-MM crossing while inventory is constant and prices are linear.
 
@@ -125,14 +153,22 @@ def risk_crossing_fraction(
     quantity, v = _aligned(positions, valuation_start=valuation_start, valuation_end=valuation_end,
         risk_start=risk_start, risk_end=risk_end, multipliers=multipliers,
         maintenance_ratios=maintenance_ratios)
-    equity_end = equity_start
-    mm_start = mm_end = 0.0
+    if quantity_steps is not None and len(quantity_steps) != len(quantity):
+        raise ValueError("quantity_steps must align with positions")
+    # Only the hypothetical end mark consumes the unposted low part.
+    # The start is already the rounded account snapshot.
+    balances, before, after = [equity_start, _finite(residual, "residual")], [], []
     for i, position in enumerate(quantity):
         multiplier = v["multipliers"][i]
-        pnl = _checked(position * (v["valuation_end"][i] - v["valuation_start"][i]) * multiplier)
-        equity_end = _checked(equity_end + pnl)
-        mm_start = _checked(mm_start + abs(position) * v["risk_start"][i] * multiplier * v["maintenance_ratios"][i])
-        mm_end = _checked(mm_end + abs(position) * v["risk_end"][i] * multiplier * v["maintenance_ratios"][i])
+        step = 0.0 if quantity_steps is None else quantity_steps[i]
+        change = v["valuation_end"][i] - v["valuation_start"][i]
+        pnl = _checked(signed_grid_value(position, change, multiplier, step))
+        balances.append(pnl)
+        start = signed_grid_value(abs(position), v["risk_start"][i], multiplier, step)
+        end = signed_grid_value(abs(position), v["risk_end"][i], multiplier, step)
+        before.append(start * v["maintenance_ratios"][i])
+        after.append(end * v["maintenance_ratios"][i])
+    equity_end, mm_start, mm_end = map(simultaneous_sum, (balances, before, after))
     head_start = _checked(equity_start - mm_start)
     head_end = _checked(equity_end - mm_end)
     if head_start <= 0.0:

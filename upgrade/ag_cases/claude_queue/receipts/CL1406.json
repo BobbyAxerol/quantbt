@@ -1,0 +1,70 @@
+{
+  "attempt": "CL1406-01",
+  "profile": "Synthetic offline. test_ids_spent_by_the_other_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL1406-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d061ad3078c8419b06f32ad32f6ff6a6a1816a90f5b9c4d7e4406fe595ef0c6a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 19,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 19,
+  "test_groups": {
+    "test_ids_spent_by_the_other_account": 19
+  },
+  "trace_kinds": {
+    "control": 11,
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "b0dac4707f600495697533ea0e26f8356ff2883b511fd4e43b97f733294c586c",
+    "plan_copy.md": "54512fedd9f6285559dc510463bbb38d27924a040a097c2c32ead1c4e799eab3",
+    "direct.xml": "655eda030c4065a2d5490b23aa775a867a6f1cb8c88a96edfcf3e35c714ba662",
+    "rebuilt.xml": "f941c047413716580c7486872f455d38b55b822c696c99eded264b4efc7a214e",
+    "direct.trace.jsonl": "a69ad6df8a7908903c55f5dfa51e38f00f6c99258bbe8a73e35c65b565fb097d",
+    "rebuilt.trace.jsonl": "a69ad6df8a7908903c55f5dfa51e38f00f6c99258bbe8a73e35c65b565fb097d",
+    "report.md": "17f4680f9c0fcff8cb840aac82d5881af9efb7d749e6b135e9338eb61043a5ba",
+    "cleanup.json": "7eaeb9a8ee288cc1257453fc12e0f55d51bdddaa0499d666425213a05735f547"
+  },
+  "failed_ids": [
+    "test_ids_spent_by_the_other_account[-1-cut 8-0, operation of 1]",
+    "test_ids_spent_by_the_other_account[-1-cut 8-1, exit source of 0]",
+    "test_ids_spent_by_the_other_account[1-cut 8-0, both ids of 1]",
+    "test_ids_spent_by_the_other_account[1-cut 8-0, operation of 1]",
+    "test_ids_spent_by_the_other_account[1-cut 8-0, source of 1]",
+    "test_ids_spent_by_the_other_account[1-cut 8-1, exit source of 0]",
+    "test_ids_spent_by_the_other_account[1-cut 8-1, opening source of 0]",
+    "test_ids_spent_by_the_other_account[1-cut 8-1, operation of 0]"
+  ],
+  "reported_distinct_hashes": 19,
+  "assignment": "Nguồn đã dùng, operation mới. Kiểm đổi account của fill mới nhưng cùng journal nhập.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_ids_spent_by_the_other_account[1-cut 8-1, opening source of 0]",
+    "request_hash": "0f81b075cfecdf1212ec3e0bfb2f93007650bf45ebea67867af5821bad23497a",
+    "observed": {
+      "cash": {
+        "0": 109,
+        "1": 106
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1030,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 2
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}

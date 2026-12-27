@@ -1,0 +1,294 @@
+{
+  "378": {
+    "packet": {
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 22,
+      "entries": 74,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "d91c66ec080c4d625861616b23c0a1c2acaad6862095f2fa87b4671f1acad8fc",
+      "round": "AG378",
+      "source": "test_ag_r378_minute_partial_tp_gap_zero_then_one_volume.py",
+      "source_sha256": "6bebb894e18e16708ec25f106f35a58303dfe9e73df3e2bd093003d1bf732585",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag378-a535-direct-v6",
+        "ag378-a535-rebuilt-v4"
+      ],
+      "workload": "660cfc3f1a6c5a15503fb23d0bdcbaa1e8df683934d9f008c17a22f75f48b378"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "abaca2643c71ad1a19d300c9b9ee535a64a1581a12aeb9cb199b098750822583",
+        "log": "95d8cb247ec0af7fba8001896c341f92a98cf7ddd702b21f616d6d37dab7564e",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "31088fe661987a237e403d289ce8c0430f96dccf0be4d673741ae60e57026cff"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "4d8670893ef0bb87eb04348b2dce51794d81e47c8503aaf3d47f3712d2a5fe18",
+        "log": "8caa386d6765c7ee5f193f91a9386802c41a56d9ce54f87a55bfcfda96b265bc",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "31088fe661987a237e403d289ce8c0430f96dccf0be4d673741ae60e57026cff"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "6bebb894e18e16708ec25f106f35a58303dfe9e73df3e2bd093003d1bf732585"
+  },
+  "380": {
+    "packet": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "simulate": 38
+      },
+      "count": 38,
+      "entries": 30,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "dadf3e5396caf563ab5f69ac1fb9fbf2271a171b953b2c683ff03f0cf806b3f2",
+      "round": "AG380",
+      "source": "test_ag_r380_halt_trailing_rate_sign_funding_restore.py",
+      "source_sha256": "d6221ebe99bdcc1ee96e2730a01e040d0ead1d467bc4e1aacc968d3cefdd6a73",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag380-a535-direct-v2",
+        "ag380-a535-rebuilt-v2"
+      ],
+      "workload": "8215ca09710bab376c9fc1f2d76aa2dd4fa0ee292a4f351cb6cb16acf6386cbd"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 32,
+        "junit": "0728b4d5db45e1d569e7fc6544b9d0259591a8eba09bed941eeb7e1a05f2f0ab",
+        "log": "a332052413fa74b13c73a0777688c1e752348ce7a900b459ef4ba987e40e4237",
+        "passed": 38,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "d77c2c43d0b25c9dfe9565dcd4d67fd7c630cc41b455bdb5c56feb85a120ae50"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 32,
+        "junit": "f68421c94bbb29983f9d75e3768c434b21acd5dbee88353c67b70876a0951185",
+        "log": "944b273083d8c98376f96bdddd62464d5cc6b20d843e795e791fa54f7ac1d0d5",
+        "passed": 38,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "d77c2c43d0b25c9dfe9565dcd4d67fd7c630cc41b455bdb5c56feb85a120ae50"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "4c9c40d5cd743e7ff3835cb49df3a7ccccb3f4e51c2e82872debd503c63111c6"
+  },
+  "381": {
+    "packet": {
+      "calls": {
+        "backtest": 18,
+        "event_driven": 18,
+        "simulate": 18
+      },
+      "count": 30,
+      "entries": 16,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "63a6f3672ed84aedcc492df70c54340022cb49cf4e4e48de012c89c75156b76a",
+      "round": "AG381",
+      "source": "test_ag_r381_sibling_fee_fok_boundary_tier_priority.py",
+      "source_sha256": "ce5f2862c8032458fc14e93bc084b612691f50f3ac9f03f181915518b7fe71ae",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag381-a535-direct-v1",
+        "ag381-a535-rebuilt-v1"
+      ],
+      "workload": "5de13f315821fb778263199a3999655000fb550b285e03c64997268888b62dcd"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "74506f9af5651fd5005a4aa0ce84cbb1313c89fe0cc442504f0a7895ae6d2ee3",
+        "log": "f9f28d2331b7a8db52d0bcccdea80c8f85b950ced43949dc8ac7f0517662758d",
+        "passed": 30,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "d9456ccb426b5cef72caa867b1e942fa50447061095260a1fb2c7057ac85ff9e"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "b502e4381955cfc2d5d039a26c3a094ef75bec143e185f9e7c024fc76ad0507d",
+        "log": "88fea26b781f460544ea13576716dd2b94d443718b573942589bc20370d0b537",
+        "passed": 30,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "d9456ccb426b5cef72caa867b1e942fa50447061095260a1fb2c7057ac85ff9e"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "ce5f2862c8032458fc14e93bc084b612691f50f3ac9f03f181915518b7fe71ae"
+  },
+  "382": {
+    "packet": {
+      "calls": {
+        "backtest": 46,
+        "event_driven": 46,
+        "simulate": 46
+      },
+      "count": 34,
+      "entries": 16,
+      "kinds": {
+        "new": 22,
+        "regression": 12
+      },
+      "manifest": "b481ace49d2f29b84344d78a744f225a28bed391ea0f5efbcf8a833ab1193c0c",
+      "round": "AG382",
+      "source": "test_ag_r382_shared_fee_currency_rebate_ioc_order.py",
+      "source_sha256": "03d10ad1401cfdffaa6a15aba144f944904200ad0cc16d11588d87826986b730",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag382-a535-direct-v1",
+        "ag382-a535-rebuilt-v1"
+      ],
+      "workload": "15d4af2b4610d2d86fa4a1b49a8713b239e7cbe76286170ef69eab2dd24b5d36"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 20,
+        "junit": "29dcbb3a4b724c6576b653e3de33fe3adb0b03a99767fb55e7764ea14efd622c",
+        "log": "ec6fe5f66f122cb3b1cfadb44bcbb21db6fe86465bc62fb12016f3895063be20",
+        "passed": 34,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "735a3718cd7a6885384a5da09b3200d102f36a9f61948dc7731752ee13617a8f"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 20,
+        "junit": "d2550b2a80b6b223de4b570535a55779c198780565e29310a38032ba749ed025",
+        "log": "c475da55cfeb8d6af3a5a8e86d5209dd1390b2cbdad259e60152965497e6f225",
+        "passed": 34,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "735a3718cd7a6885384a5da09b3200d102f36a9f61948dc7731752ee13617a8f"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "03d10ad1401cfdffaa6a15aba144f944904200ad0cc16d11588d87826986b730"
+  },
+  "383": {
+    "packet": {
+      "calls": {
+        "backtest": 26,
+        "event_driven": 26,
+        "simulate": 26
+      },
+      "count": 30,
+      "entries": 30,
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "manifest": "1053e647d5f8df9b1ee3a94b557f664f7f1101bd7977904cedfc6b2c8e0be62a",
+      "round": "AG383",
+      "source": "test_ag_r383_reserve_release_shrink_vs_cancel_late_print.py",
+      "source_sha256": "69f96f61fd72fb55ddb8d56e947750381c799e05eb0258cbebdeec391f349ddb",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag383-a535-direct-v2",
+        "ag383-a535-rebuilt-v2"
+      ],
+      "workload": "caf1a840210b7f354ad9cffc3087df77c5b664a61104e0c85fc6bd404fb5913c"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "3f59d7be3c752d24c6261f4b7169b0420e4944330f55e1cde1c75721a4916559",
+        "log": "0f5d3d488c1ec4394ebeb803e206be913d1f87693869b0eb01361e6a36123647",
+        "passed": 30,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "259f83cb6605d1f80629cad4507f5b142bf2e1e160497f4c7874c6ed7c77c5cc"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "ef8ffad3e2cfd9a7d217fae767245d05bdcbfd90f5257339f2454f7b11d6bffb",
+        "log": "ac01886fd5a22656a20eea1df63d570ab5a652994bc89b6c54aeeafe7f168e6a",
+        "passed": 30,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "259f83cb6605d1f80629cad4507f5b142bf2e1e160497f4c7874c6ed7c77c5cc"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "69f96f61fd72fb55ddb8d56e947750381c799e05eb0258cbebdeec391f349ddb"
+  },
+  "codex-loaded-378-382": {
+    "after": [
+      528754176000,
+      80883520
+    ],
+    "allocated_upper_bound": 544768,
+    "before": [
+      528754130944,
+      80883509
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "9ddb4c815bfaf06797d74a5d65489427068f363aac6d9e4f3cd5f893f5e91c45",
+    "removed": [
+      ".maturin/codex-loaded-378-382/scratch"
+    ],
+    "retained": 41,
+    "status": "PASS_CLEANUP"
+  },
+  "codex-reserve-383": {
+    "after": [
+      528754212864,
+      80883529
+    ],
+    "allocated_upper_bound": 225280,
+    "before": [
+      528754167808,
+      80883518
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "d76b001a2ddaa8ed25846fcf658bdd6a54d71d823c87826f162087cfee085e05",
+    "removed": [
+      ".maturin/codex-reserve-383/scratch"
+    ],
+    "retained": 19,
+    "status": "PASS_CLEANUP"
+  },
+  "codex-spot-trailing": {
+    "after": [
+      528754143232,
+      80883511
+    ],
+    "allocated_upper_bound": 192512,
+    "before": [
+      528754098176,
+      80883500
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "91977f4926c689d6b585fcdf6d90b74931527ecd81c87861c39b179fc771f200",
+    "removed": [
+      ".maturin/codex-spot-trailing/scratch"
+    ],
+    "retained": 15,
+    "status": "PASS_CLEANUP"
+  }
+}

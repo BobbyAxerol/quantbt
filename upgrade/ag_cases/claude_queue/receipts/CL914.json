@@ -1,0 +1,45 @@
+{
+  "attempt": "CL914-02",
+  "profile": "Synthetic offline. test_control_only_the_mark_differs, test_control_without_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL914-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ea76a234168d08192c037423dfa361dc7a959f50930cbb4aa36070390fb6cec1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 81,
+  "trace_rows_per_role": 81,
+  "distinct_trace_request_hashes": 79,
+  "test_groups": {
+    "test_control_only_the_mark_differs": 4,
+    "test_control_without_cancel": 2,
+    "test_exact_locked_level": 10,
+    "test_mid_state": 4,
+    "test_reduce_only_rest": 4,
+    "test_reserve_before_and_after_the_cancel": 48,
+    "test_restore": 9
+  },
+  "trace_kinds": {
+    "reserve": 48,
+    "mark": 4,
+    "no-cancel": 2,
+    "mid": 4,
+    "restore": 9,
+    "not-approved": 14
+  },
+  "sha256": {
+    "test_copy.py": "2e98700e27bd86d9609bda46c3f2e0567584e626a740300cd5e76f199ee3a94a",
+    "plan_copy.md": "8956e323b0eb65ae9f872df5ad2501d4fe1d28ce33837fff6a4a37251751d8b4",
+    "direct.xml": "fb9e4ad443a7779cd5bbbb39494b940df86aad0e9a9a169bc52bf053ca31d459",
+    "rebuilt.xml": "51328e0bd5d7bee38e09e9bfac939c481a9122bfcd672d1b4d54979b962fcd93",
+    "direct.trace.jsonl": "3e0df52082c45e95787d40812a17be75081bc202104aae9445cd25d4ca7faad7",
+    "rebuilt.trace.jsonl": "3e0df52082c45e95787d40812a17be75081bc202104aae9445cd25d4ca7faad7",
+    "report.md": "c26d9c2fcf91010d69b075077477290ffaaf46cd22c48c5b3da952155729e002",
+    "cleanup.json": "f15484d14ea3e6f0d56e71374e90df16f0206e30663f9fe8a9c86ba35c3365b6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 79,
+  "assignment": "Lỗ short được bù bởi long cùng mã, so reserve đang khóa và đã hủy",
+  "pass_count_by_junit_per_role": 81,
+  "parent": "F18"
+}

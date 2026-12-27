@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1081-02",
+  "profile": "Synthetic offline. test_between_the_two, test_guard_two_bankrupt_traders",
+  "receipt": ".maturin/claude-review-01/receipts/CL1081-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "738311d203b8b6273af4d9d3186364750aca657ff8b62046583c8bcfec2b43d4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 41,
+  "trace_rows_per_role": 41,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_between_the_two": 4,
+    "test_guard_two_bankrupt_traders": 1,
+    "test_last_coins_go_to_the_earlier_mandate": 16,
+    "test_one_clock_for_both": 4,
+    "test_restore": 16
+  },
+  "trace_kinds": {
+    "last-coin": 16,
+    "mid": 4,
+    "not-approved": 5,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "aeca453672b236adb9a5abb33b297b9fca6ca0631280f165a15a6d8658cd9628",
+    "plan_copy.md": "8d7f8eae9ea3a39a419d5c462f054fdbd63ffce4f1d12dd3b6d3fb7a27b70777",
+    "direct.xml": "109bd372ce43ebc2b456aa21be08bc41253e4f1b779844d05249cb628544bf00",
+    "rebuilt.xml": "dcd3cc446ac109b767003849de305f8d9b6fa6a146d1b34157767ff3b8e75bb7",
+    "direct.trace.jsonl": "3118b267cbea3dc65eabc6b0ce4eba31eb6ff78c5459a481d7060a78e95d4c49",
+    "rebuilt.trace.jsonl": "3118b267cbea3dc65eabc6b0ce4eba31eb6ff78c5459a481d7060a78e95d4c49",
+    "report.md": "f461d45e988985e28814bb9b617ae4f1c76594f04a1cb93ba1478b090688c522",
+    "cleanup.json": "1e9b2981f9184e1b86e825b3652e8fee7d6c93be24c2ceef0f00f7bdbf272cf9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Đối soát rủi ro sau pool cạn. Kiểm hai trader tranh đồng cuối của quỹ.",
+  "pass_count_by_junit_per_role": 41,
+  "parent": "F18"
+}

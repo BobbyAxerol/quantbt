@@ -1,0 +1,70 @@
+{
+  "attempt": "CL319-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL319-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "763b8cdae4cba298d6e15a0545a1cea863fae71cf56731247be0bbccf6de768f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_band_edges_are_symmetric": 8,
+    "test_pinned_today_not_approved_mirrored_crossing": 48
+  },
+  "trace_kinds": {
+    "mirror": 48,
+    "band": 8
+  },
+  "sha256": {
+    "test_copy.py": "50c0823a34691bec49ebd52d604348931fbafd89eb9e6cc5ec0299b8e0056907",
+    "plan_copy.md": "003ae1aef24abd3e90ae64a1b79654a549de64c82680d5197ed1cc6b4120b7e8",
+    "direct.xml": "fc73b238baf419a043ee81a36df4dc94556441f7d96504e77edd2c98026dac4d",
+    "rebuilt.xml": "56975bf103d03fa523a4a617eef19ea292b6bd17ee31fa88623729b673f326e9",
+    "direct.trace.jsonl": "4beec440734862f788c7f79ceb57803b815c83559dfb1792c109aa2313b49f96",
+    "rebuilt.trace.jsonl": "4beec440734862f788c7f79ceb57803b815c83559dfb1792c109aa2313b49f96",
+    "report.md": "1837e729e9174115d4e6bc6db5f4c0277471fdae65a2ba7100584b3fce3633b9",
+    "cleanup.json": "f609fb2419ad109d532d493079ecec47310461d59a98fa0df23c05520dcc27d6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Phản chiếu long/short khi sổ ngoài chỉ có một phía, giữ spread, fee và band đối xứng.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_mirrored_crossing[long-maker-worse-gtc-own]",
+    "request_hash": "fda0f640c1861752e61560e805a9b6767a09a8bf2cba05eccfa5988fabe336a1",
+    "expected": {
+      "base_change": 0,
+      "fills": [],
+      "maker_working": true,
+      "other_base_change": 0,
+      "other_quote_change": 0,
+      "quote_change": 0,
+      "reason": "none",
+      "taker_working": true
+    },
+    "observed": {
+      "base_change": 0,
+      "fills": [],
+      "maker_working": true,
+      "other_base_change": 0,
+      "other_quote_change": 0,
+      "quote_change": 0,
+      "reason": "none",
+      "taker_working": true
+    },
+    "proposed": {
+      "base_change": 0,
+      "fills": [],
+      "maker_working": true,
+      "other_base_change": 0,
+      "other_quote_change": 0,
+      "quote_change": 0,
+      "reason": "STP_CANCEL_TAKER",
+      "taker_working": false
+    }
+  },
+  "pinned_behavior_cases": 48,
+  "pass_count_by_junit_per_role": 56
+}

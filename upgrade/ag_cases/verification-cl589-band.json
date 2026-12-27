@@ -1,0 +1,194 @@
+{
+  "scope": "CL589-05 short reduce-only stop. Diagnostic only. Not a guarantee of successful protection. Price available 110 at t33, zero fees. Both installed roles on F14.",
+  "columns": [
+    "locus",
+    "short_lots",
+    "upper_band",
+    "terminal_position",
+    "insufficient_currency_reports",
+    "cash"
+  ],
+  "observations": [
+    [
+      "native",
+      40,
+      150,
+      0,
+      0,
+      19600
+    ],
+    [
+      "client",
+      40,
+      150,
+      0,
+      0,
+      19600
+    ],
+    [
+      "native",
+      60,
+      150,
+      0,
+      0,
+      19400
+    ],
+    [
+      "client",
+      60,
+      150,
+      0,
+      0,
+      19400
+    ],
+    [
+      "native",
+      40,
+      599,
+      0,
+      0,
+      19600
+    ],
+    [
+      "client",
+      40,
+      599,
+      0,
+      0,
+      19600
+    ],
+    [
+      "native",
+      60,
+      432,
+      0,
+      0,
+      19400
+    ],
+    [
+      "client",
+      60,
+      432,
+      0,
+      0,
+      19400
+    ],
+    [
+      "native",
+      40,
+      600,
+      0,
+      0,
+      19600
+    ],
+    [
+      "client",
+      40,
+      600,
+      0,
+      0,
+      19600
+    ],
+    [
+      "native",
+      60,
+      433,
+      0,
+      0,
+      19400
+    ],
+    [
+      "client",
+      60,
+      433,
+      0,
+      0,
+      19400
+    ],
+    [
+      "native",
+      40,
+      601,
+      -40,
+      30,
+      20000
+    ],
+    [
+      "client",
+      40,
+      601,
+      -40,
+      20,
+      20000
+    ],
+    [
+      "native",
+      60,
+      434,
+      -60,
+      30,
+      20000
+    ],
+    [
+      "client",
+      60,
+      434,
+      -60,
+      20,
+      20000
+    ],
+    [
+      "native",
+      40,
+      1000,
+      -40,
+      30,
+      20000
+    ],
+    [
+      "client",
+      40,
+      1000,
+      -40,
+      20,
+      20000
+    ],
+    [
+      "native",
+      60,
+      1000,
+      -60,
+      30,
+      20000
+    ],
+    [
+      "client",
+      60,
+      1000,
+      -60,
+      20,
+      20000
+    ]
+  ],
+  "sha256": {
+    "rebuilt.workload.json": "19ddda3af906bf0cd83bbe41ba914c24f9ed30a715f18954c9c2abcb061dcbd9",
+    "direct.log": "5f9699e892ee8ad2239d3073eff6586fb1094dd381a0fd1e23d609adc032b10f",
+    "plan.md": "c2b86684d366f785978b6db3613dfb9b8ce675c36167e36359f2a4ac94cb93fe",
+    "direct.trace.jsonl": "0bba112eb0507b804ceefc59ffdff48a24c6bff8c77b597eb4de41680e363912",
+    "ids.json": "30da00e98d71de3db5c0d6020604dd530e7c0a0cd21056803572fe9af0d4f5d0",
+    "rebuilt.log": "2bbc62f164886e11dafb59b6474789c896df7815f95477f5ebcedebd858d5222",
+    "rebuilt-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+    "rebuilt.trace.jsonl": "0bba112eb0507b804ceefc59ffdff48a24c6bff8c77b597eb4de41680e363912",
+    "run.log": "9be5532f92d3cdae6e46b29390fab54b101bc1c1aec9b41cff02ec47ec0484ea",
+    "before": "a5be9e41e13402cfc35bfd99e9dc6ee60a06ad53ca04b641b6e3b0790afd3c3f",
+    "direct-installed.sha256": "b8e0b52a5cc89e65d5084085754ee644713a6ae7ea7182cdeab3e89978f66ab0",
+    "direct.workload.json": "19ddda3af906bf0cd83bbe41ba914c24f9ed30a715f18954c9c2abcb061dcbd9",
+    "run.sh": "6c3c5d9b7a28e2c1be8d07850a39a2c65d5f3b1ec1696966b62c411ab288cdf5",
+    "direct.xml": "73b51b08866241f09095bd80f606bb531f3e01b9663283e595b20aa022c46669",
+    "rebuilt.xml": "180ec25307d3ba12aac51006c8a18cf56be3f40c5834e0183e5c390d6558b0b5",
+    "test.sha256": "23b013563ceb62470ec6532879c5cf6875d09180c7279d81576f1149d643cef4",
+    "rebuilt.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "direct.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "test": "fba1d4cdf7371e90e83dc68aa689db9013022405064f040ca39b6713492677eb"
+}

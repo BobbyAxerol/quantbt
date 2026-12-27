@@ -1,0 +1,94 @@
+{
+  "attempt": "CL307-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL307-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "cc8fef0902a7ae4d5d3c0bc117f5a52133ae27adf9f9711555a2e4101c803430",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 74,
+  "trace_rows_per_role": 74,
+  "distinct_trace_request_hashes": 74,
+  "test_groups": {
+    "test_pinned_today_not_approved_no_outside_level": 8,
+    "test_pinned_today_not_approved_one_tick_table": 24,
+    "test_stp_bundle_rejects_post_only_and_keeps_the_maker": 24,
+    "test_tif_reason_comes_before_the_price": 18
+  },
+  "trace_kinds": {
+    "main": 12,
+    "plain_control": 12,
+    "absent": 8,
+    "unsupported": 18,
+    "stp_bundle": 24
+  },
+  "sha256": {
+    "test_copy.py": "3bfa00780a15e9f0313207c09ac28d9fd4f5154dd274d894ffddf2b427bb522e",
+    "plan_copy.md": "97947435728b0d8c8dd45dec26af19255991d7fe5feaf70ab9fe27188b6748ef",
+    "direct.xml": "a3de55b3cfec92c9ad26a91269e4a0b66a36d92ab0c4353efe5dbbc70f45df36",
+    "rebuilt.xml": "676a6691edad6808ba956a5e64bcc978cc6412cdf0300c9038950b3e973c149e",
+    "direct.trace.jsonl": "16692053676bd2e544cbff2e6bc96d0fd33551cb98a46466a21730e100fbf3ba",
+    "rebuilt.trace.jsonl": "16692053676bd2e544cbff2e6bc96d0fd33551cb98a46466a21730e100fbf3ba",
+    "report.md": "85f397e69fca9f74169e035f0e0e902dca8950613df603b9b1ddfde9d1e7b81d",
+    "cleanup.json": "767f6288e8368415f3618b93e9e745b7b36728d6870f36b9268b256127805efc"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 74,
+  "assignment": "Chồng post-only và self-cross. Kiểm thứ tự lý do bác khi thay đúng một tick giá ngoài.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_one_tick_table[B-sells-short-1-post-only-own]",
+    "request_hash": "9b3b08de76e39de968ac1d964b8f09bf886765bc3a1c567e6a57d67f7dafa56d",
+    "expected": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 1100,
+      "hold_cash1": 0,
+      "hold_lots0": 5,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "reasons": [],
+      "working": [
+        10,
+        11
+      ]
+    },
+    "observed": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 1100,
+      "hold_cash1": 0,
+      "hold_lots0": 5,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "reasons": [],
+      "working": [
+        10,
+        11
+      ]
+    },
+    "proposed": {
+      "cash0": 20000,
+      "cash1": 20000,
+      "fills": [],
+      "hold_cash0": 1100,
+      "hold_cash1": 0,
+      "hold_lots0": 0,
+      "hold_lots1": 0,
+      "lots0": 30,
+      "lots1": 30,
+      "reasons": [
+        "11:POST_ONLY_WOULD_TAKE"
+      ],
+      "working": [
+        10
+      ]
+    }
+  },
+  "pinned_behavior_cases": 32,
+  "pass_count_by_junit_per_role": 74
+}

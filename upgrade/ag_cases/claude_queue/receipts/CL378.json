@@ -1,0 +1,36 @@
+{
+  "attempt": "CL378-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL378-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3df24e861b7820f277913f52745f5eccb93d14012778ba0e1dcbfc00b1c5b581",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 17,
+  "test_groups": {
+    "test_reserve_follows_the_band_and_the_direction": 21,
+    "test_restore_with_the_two_stops_pending": 3
+  },
+  "trace_kinds": {
+    "new": 21,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "cc2c08255f9dfca074104af4f4f9f916a650c4800ba6e389b05751d36666bb16",
+    "plan_copy.md": "0ca98a8bf3cdea451c627f61e3cdc24f69af400bcfd09e766ccf6a99a2afc914",
+    "direct.xml": "79fef92f300eaf33b3f870ad60f94ba5022602e7b8730c0ffe8fdde676b03cf3",
+    "rebuilt.xml": "6fca60836aeb2650a907e2a7f8ea4384257fe19d98fa722b5c155d69dc002a51",
+    "direct.trace.jsonl": "fc75f1dd22b8280b7e26a11c037f05e9b581f242029151101ebf62de2cc7ec1e",
+    "rebuilt.trace.jsonl": "fc75f1dd22b8280b7e26a11c037f05e9b581f242029151101ebf62de2cc7ec1e",
+    "report.md": "acc7c11810f134c8a9f115b74dea5d72c01b45aab4486be6d41fd0497407efb7",
+    "cleanup.json": "fd75af43bfdb1860ef720b9a025cb21ba2499df3ec8856485b3bf3c12b51c6bf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 17,
+  "assignment": "Hai stop chạm cùng lúc, đảo hướng một mã để tạo lệch long/short. Đối chiếu reserve theo band.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 24
+}

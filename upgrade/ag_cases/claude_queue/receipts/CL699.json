@@ -1,0 +1,69 @@
+{
+  "attempt": "CL699-01",
+  "profile": "Synthetic offline. test_correction_of_a_one_count_bill, test_known_f15_witness_same_tape_on_a_feedback_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL699-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "62d0d64c8c38fde3e864037695d39d90b472a2b6e68b2ab187dcf08b6cb0d483",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_correction_of_a_one_count_bill": 8,
+    "test_known_f15_witness_same_tape_on_a_feedback_clock": 2,
+    "test_one_count_trade_fee_of_a_shared_fill": 6,
+    "test_pinned_today_not_approved_the_same_owner_pays_three_times": 4,
+    "test_pinned_today_not_approved_who_takes_the_count": 10,
+    "test_registration_order_changes_nothing": 10,
+    "test_renaming_keeps_the_total": 4,
+    "test_three_bills_keep_every_count": 4,
+    "test_total_entitlement_and_cash": 20
+  },
+  "trace_kinds": {
+    "contract": 44,
+    "control": 10,
+    "not-approved": 14
+  },
+  "sha256": {
+    "test_copy.py": "b7881d41cc01d0cce0d1a8b34209daadf052e4c678e56a19d4dcbaba7bf9452b",
+    "plan_copy.md": "008d1948418341b7e0401fd2ace756e672042240bfecc0d3ac4f3ecb9553ba60",
+    "direct.xml": "17940411eaa32df7eec9f64cae3bf6ade1228e38194dcc580107f2cec6deafa9",
+    "rebuilt.xml": "a49ea7f7bd572e91247d1eb8e8fefe0b276f9c0b521ed19845b470b192e613cd",
+    "direct.trace.jsonl": "a89575b29047775984d38ab0da0a207407bae6f35fafb53d1b8c1ae64e891ba7",
+    "rebuilt.trace.jsonl": "a89575b29047775984d38ab0da0a207407bae6f35fafb53d1b8c1ae64e891ba7",
+    "report.md": "14fb1d1e410c153b333472807ff74b1e43a4c3d69084bbc87a3b1938faafcf9f",
+    "cleanup.json": "27abdee375cbca48a0f2aeff4747903da129bcb0ad7310eedb673539d72167f2"
+  },
+  "failed_ids": [
+    "test_known_f15_witness_same_tape_on_a_feedback_clock[long]",
+    "test_known_f15_witness_same_tape_on_a_feedback_clock[short]"
+  ],
+  "reported_distinct_hashes": 68,
+  "assignment": "Bill nhỏ đúng một quantum giữa ba chủ, thay thứ tự đăng ký alpha. Tách quy tắc phân lẻ đã công bố khỏi sai tổng.",
+  "pass_count_by_junit_per_role": 66,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_known_f15_witness_same_tape_on_a_feedback_clock[long]",
+    "request_hash": "a569c7699080171270219e5a31d0072f74253208331fe0c2e048bb7efc8e2ce0",
+    "observed": [
+      19989,
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": [
+      19989,
+      {
+        "entitled": [
+          4,
+          3,
+          3
+        ],
+        "no_lots_no_money": true,
+        "received": 30,
+        "sum": -1,
+        "within_one_count": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "attempt": "CL545-01",
+  "profile": "Synthetic offline. test_book_at_arrival_decides",
+  "receipt": ".maturin/claude-review-01/receipts/CL545-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ca85eb668b26c3dcd4c4191dd05b1439b72e98da70ec6c16722c8676ee4e18fd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_book_at_arrival_decides": 12
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "690773aa9d7ff9678fedbc149eef99c15377182e74fb77259fb273f54bf50235",
+    "plan_copy.md": "106711527f8fde2729718b4014291c9222fac35ba030d7db97ec5fe69c172cc0",
+    "direct.xml": "15da99c33df2d1d06dc749aaffc7e235b2e3de102ddc9e54833dae0055101d27",
+    "rebuilt.xml": "aff3df67ee822d307c267494c4b72c358d57ac040c71db4f0a9b0432712d5045",
+    "direct.trace.jsonl": "3f8e91354edb556ce75fd89855aa2ed482a1a6239c3a354f6c6efb2e11f5207b",
+    "rebuilt.trace.jsonl": "3f8e91354edb556ce75fd89855aa2ed482a1a6239c3a354f6c6efb2e11f5207b",
+    "report.md": "c237cb0a7255fffdfff267a1dc0fc9541eefa6d54d47b5aab2c70604cb0dc980",
+    "cleanup.json": "c8b83f982ca0de8f3602087982306844255beee74a8d983ca29c64eddf95fed4"
+  },
+  "failed_ids": [
+    "test_book_at_arrival_decides[maker-accepted-after-send-1--1]",
+    "test_book_at_arrival_decides[maker-accepted-after-send-1-1]"
+  ],
+  "reported_distinct_hashes": 12,
+  "assignment": "Maker được nhận sau send rồi hủy ngay sát arrival post-only. Kiểm owner còn trên book tại arrival.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_book_at_arrival_decides[maker-accepted-after-send-1-1]",
+    "request_hash": "d792733121a6a82ccf8b4b66711f78ba4c3cf56bf9c13e18d6e680248d2aae43",
+    "observed": [
+      {
+        "maker": "Working",
+        "maker_hold": [
+          0,
+          5
+        ],
+        "taker": [
+          "Working",
+          []
+        ],
+        "taker_hold": [
+          505,
+          0
+        ]
+      },
+      {
+        "maker": "Terminal",
+        "maker_hold": [
+          0,
+          0
+        ],
+        "taker": [
+          "Working",
+          []
+        ],
+        "taker_hold": [
+          505,
+          0
+        ]
+      }
+    ],
+    "expected": [
+      {
+        "maker": "Working",
+        "maker_hold": [
+          0,
+          5
+        ],
+        "taker": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "taker_hold": [
+          0,
+          0
+        ]
+      },
+      {
+        "maker": "Terminal",
+        "maker_hold": [
+          0,
+          0
+        ],
+        "taker": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "taker_hold": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

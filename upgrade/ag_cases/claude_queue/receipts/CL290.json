@@ -1,0 +1,37 @@
+{
+  "attempt": "CL290-02",
+  "profile": "Offline synthetic. Depth consumed before take-profit execution",
+  "receipt": ".maturin/claude-review-01/receipts/CL290-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1369f1e1ac092c6b764f472e40fc48b7261c958ba767606b7745a1e56353415d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_control_without_the_other_order": 2,
+    "test_pinned_today_not_approved_depth_taken_before_the_take_profit": 20,
+    "test_restore_around_the_stop": 8
+  },
+  "trace_kinds": {
+    "main": 20,
+    "control": 2,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "331a3dc5ca3ee9ad0f7e00cb0c5c94e8dac3a107825a986384be326966571e00",
+    "plan_copy.md": "72a98088a4ab971fd9a620e3a095b6a4d7e0fd211a869dd7abe8bacebe6e3963",
+    "direct.xml": "f03708aa192cb35db5d4bc8692b239881648663733b58e3c96ac06e5dca1ff20",
+    "rebuilt.xml": "58c430ea05fa34c3c42df99041ee20293ed099b7bc4e0aa4155eb998285a4ca9",
+    "direct.trace.jsonl": "37239f3954751f63a4f8af3b5b0008362375a5c32923d331a3b81ff0d7968413",
+    "rebuilt.trace.jsonl": "37239f3954751f63a4f8af3b5b0008362375a5c32923d331a3b81ff0d7968413",
+    "report.md": "9136c3e822642eb89ce36c810f8838f9f98b66ee682e69c5d9a8c29b340f4930",
+    "cleanup.json": "24faa4571facfb94ceb14237babef4f7f36b03a6a1e5b61687f31832ae23cc93"
+  },
+  "reviewer_reported": {
+    "requests": "22",
+    "comparisons": "21"
+  }
+}

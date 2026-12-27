@@ -8,10 +8,15 @@ use std::collections::HashMap;
 
 #[cfg(test)]
 mod capacity_floor_tests;
+pub(super) mod cost;
 mod input_extension;
 #[cfg(test)]
 mod integration_tests;
 mod lifecycle;
+mod minimum;
+mod price;
+pub use minimum::{below_grid_minimum, grid_notional};
+pub use price::offset_price;
 mod observed_sources;
 mod runtime;
 mod state;
@@ -95,7 +100,7 @@ pub fn updated_entry_basis_v1(before: f64, basis: f64, added: f64, price: f64, a
 }
 
 pub fn target_limit_price_v1(price: f64, side: i8, offset: f64) -> Result<f64, String> {
-    let actual = price * (1.0 - f64::from(side) * offset);
+    let actual = offset_price(price, -f64::from(side) * offset, true);
     if !price.is_finite()
         || price <= 0.0
         || ![-1, 1].contains(&side)
@@ -224,6 +229,8 @@ pub struct OwnedLotV1 {
     pub symbol: usize,
     pub quantity: f64,
     pub basis: f64,
+    #[serde(skip)]
+    pub(super) cost_remainder: f64,
     pub realized: f64,
     pub fees: f64,
     pub funding: f64,
@@ -320,6 +327,7 @@ impl NativeOwnerBookV1 {
                     || [
                         l.quantity,
                         l.basis,
+                        l.cost_remainder,
                         l.realized,
                         l.fees,
                         l.funding,
@@ -529,13 +537,21 @@ impl NativeOwnerBookV1 {
             }
             let closed = remaining.abs().min(lot.quantity.abs());
             let signed = closed.copysign(remaining);
-            let gross =
-                closed * (price - lot.basis) * lot.quantity.signum() * self.multipliers[symbol];
+            let gross = cost::reduce(
+                lot.quantity,
+                lot.basis,
+                &mut lot.cost_remainder,
+                closed,
+                price,
+                self.multipliers[symbol],
+                lot.realized,
+            );
             lot.realized += gross;
             lot.quantity = normalize_quantity_v1(lot.quantity + signed, step)?;
             remaining = normalize_quantity_v1(remaining - signed, step)?;
             if lot.quantity == 0.0 {
                 lot.basis = 0.0;
+                lot.cost_remainder = 0.0;
             }
             allocations.push(OwnedAllocationV1 {
                 owner: lot.owner,
@@ -546,7 +562,16 @@ impl NativeOwnerBookV1 {
         if remaining != 0.0 {
             let lot = &mut self.lots[own];
             let after = normalize_quantity_v1(lot.quantity + remaining, step)?;
-            lot.basis = updated_entry_basis_v1(lot.quantity, lot.basis, remaining, price, after);
+            let basis = updated_entry_basis_v1(lot.quantity, lot.basis, remaining, price, after);
+            lot.cost_remainder = cost::add(
+                lot.quantity,
+                lot.basis,
+                lot.cost_remainder,
+                remaining,
+                price,
+                basis,
+            );
+            lot.basis = basis;
             lot.quantity = after;
             allocations.push(OwnedAllocationV1 {
                 owner,
@@ -639,8 +664,13 @@ impl NativeOwnerBookV1 {
         let mut assigned = 0.0;
         for (offset, (index, weight)) in active.iter().enumerate() {
             let lot = &mut self.lots[*index];
-            lot.terminated_mtm +=
-                lot.quantity * (prices[lot.symbol] - lot.basis) * self.multipliers[lot.symbol];
+            lot.terminated_mtm += cost::mark(
+                lot.quantity,
+                lot.basis,
+                lot.cost_remainder,
+                prices[lot.symbol],
+                self.multipliers[lot.symbol],
+            );
             let amount = if offset + 1 == active.len() {
                 -pre_equity - assigned
             } else {
@@ -650,6 +680,7 @@ impl NativeOwnerBookV1 {
             assigned += amount;
             lot.quantity = 0.0;
             lot.basis = 0.0;
+            lot.cost_remainder = 0.0;
         }
         Ok(())
     }
@@ -670,19 +701,27 @@ impl NativeOwnerBookV1 {
         }
         let mut quantities = vec![0.0; prices.len()];
         let mut rows = Vec::with_capacity(self.lots.len());
-        let mut pnl = 0.0;
+        let mut owner_total = crate::chronology::SimultaneousSum::default();
         for lot in &self.lots {
-            let unrealized =
-                lot.quantity * (prices[lot.symbol] - lot.basis) * self.multipliers[lot.symbol];
+            let unrealized = cost::mark(
+                lot.quantity,
+                lot.basis,
+                lot.cost_remainder,
+                prices[lot.symbol],
+                self.multipliers[lot.symbol],
+            );
             let net_pnl = lot.realized + unrealized + lot.terminated_mtm - lot.fees - lot.funding
                 + lot.adjustment;
             if !unrealized.is_finite() || !net_pnl.is_finite() {
                 return Err("native owner PnL arithmetic overflow".to_owned());
             }
             quantities[lot.symbol] += lot.quantity;
-            pnl += net_pnl;
+            owner_total.add(net_pnl);
             rows.push(OwnedLotMarkV1 {
-                lot: lot.clone(),
+                lot: OwnedLotV1 {
+                    cost_remainder: 0.,
+                    ..lot.clone()
+                },
                 unrealized,
                 net_pnl,
             });
@@ -698,7 +737,10 @@ impl NativeOwnerBookV1 {
                 return Err("native owner quantities do not reconcile to account".to_owned());
             }
         }
-        if (pnl - account_pnl).abs() > 1e-9 + 1e-10 * pnl.abs().max(account_pnl.abs()) {
+        let pnl = owner_total.total();
+        if !pnl.is_finite()
+            || (pnl - account_pnl).abs() > 1e-9 + 1e-10 * pnl.abs().max(account_pnl.abs())
+        {
             return Err("native owner PnL does not reconcile to account NAV".to_owned());
         }
         Ok(OwnedMarkV1 {

@@ -1,0 +1,41 @@
+{
+  "attempt": "CL962-04",
+  "profile": "Synthetic offline. test_a_mark_before_the_cutoff_does_change_the_prefix, test_each_arm_follows_its_table",
+  "receipt": ".maturin/claude-review-01/receipts/CL962-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "40ceb4db0582d71c598fbf5b8e06df045bd3b08fbddd0b082f103abce712b3c5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_a_mark_before_the_cutoff_does_change_the_prefix": 2,
+    "test_each_arm_follows_its_table": 10,
+    "test_prefix_is_equal_in_every_field": 10,
+    "test_recorded_append_of_a_future_to_a_nav_fed_session": 2,
+    "test_resume_the_same_tape_from_the_cutoff": 10
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 18,
+    "not-approved": 2,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "a5d0241e805ef867cdc7d64b31570ded78043b67755291a63eb680fb63d5d9cd",
+    "plan_copy.md": "4458be258537f50297ab44d71ae0e1b82f2e23ee70d8df5f212f54f93372315e",
+    "direct.xml": "2204fbe8d7cffa3af4a3048eb525d98062b45e7001f7577ee8664a9d01bcea3f",
+    "rebuilt.xml": "7cb1261b3f58a9d3718b5af83f164e738ff17faddb0163918e2c0a48273dec51",
+    "direct.trace.jsonl": "980affb7d4c6cb866fc6df4510f434488196d00ddce78733bebe76eb2cd9a86f",
+    "rebuilt.trace.jsonl": "980affb7d4c6cb866fc6df4510f434488196d00ddce78733bebe76eb2cd9a86f",
+    "report.md": "0f62fe6b8ab74d401333b81fdb555931be32887bb609fc838a94948c49beebca",
+    "cleanup.json": "9f5a3ff6f6df51db45654604b5269cd8ee520361b52d1f819a7f8c51456b115b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Replay cùng tape đổi riêng mark sau cutoff, so prefix của order và snapshot",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F13"
+}

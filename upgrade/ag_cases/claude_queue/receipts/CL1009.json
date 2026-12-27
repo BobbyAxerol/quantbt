@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1009-04",
+  "profile": "Synthetic offline. test_depth_route_standing_bid, test_record_the_opportunity_route",
+  "receipt": ".maturin/claude-review-01/receipts/CL1009-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "30122138cbed0a0b574a173a50f5661d7679a3d66801a4c1b6d0c49424967b1a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_depth_route_standing_bid": 18,
+    "test_record_the_opportunity_route": 24,
+    "test_restore_between_the_quote_and_the_arrival": 4
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 12,
+    "recorded": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "728e06042c61ca7026e932bdcc8c0f62bdc04748fefebcbea1a9a4f2c0befa63",
+    "plan_copy.md": "1a83cbc49a9ebaa67b5a0e0423d1939564771463f9d4b75c0e027f270e0a73de",
+    "direct.xml": "4ad565c48c3467a28b840d905edf9f6b1712d9541b66ed763f4858925b6204c9",
+    "rebuilt.xml": "eec4fc4ac00c090e8b744d93b967f0587ddf4b36d9434ecfb962df70842ffa36",
+    "direct.trace.jsonl": "ca2b75f8d678a08a08084a99d7867cfe3942aa470c29e9b6a37f8139d5093c39",
+    "rebuilt.trace.jsonl": "ca2b75f8d678a08a08084a99d7867cfe3942aa470c29e9b6a37f8139d5093c39",
+    "report.md": "07a99514fd693c52ceafa47d46e419b953ca6d781ba3db6d2c7af7b04aca5267",
+    "cleanup.json": "c889327c09a9f9376437aee4a77571d43db85be53956084631cdb00d417601ab"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Đối chiếu print và bid/ask BAR1M. Kiểm quote xuyên trước print rồi biến mất.",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F17"
+}

@@ -1,0 +1,237 @@
+{
+  "pin": "old",
+  "policy": "Remaining lots at order limit. Linear multiplier 7 and currency half-even in CL628.",
+  "cells": [
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[-1-spot-T+0]",
+      "side": -1,
+      "limit_counts": 20130,
+      "minimum": 40260,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[-1-spot-P+1]",
+      "side": -1,
+      "limit_counts": 20130,
+      "minimum": 20131,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[-1-position-T+0]",
+      "side": -1,
+      "limit_counts": 20130,
+      "minimum": 40260,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[-1-position-P+1]",
+      "side": -1,
+      "limit_counts": 20130,
+      "minimum": 20131,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[1-spot-T+0]",
+      "side": 1,
+      "limit_counts": 19900,
+      "minimum": 39800,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[1-spot-P+1]",
+      "side": 1,
+      "limit_counts": 19900,
+      "minimum": 19901,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[1-position-T+0]",
+      "side": 1,
+      "limit_counts": 19900,
+      "minimum": 39800,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL625",
+      "id": "test_pinned_today_not_approved_total_or_remainder[1-position-P+1]",
+      "side": 1,
+      "limit_counts": 19900,
+      "minimum": 19901,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[-1-30001-coarse-price]",
+      "side": -1,
+      "limit_counts": 30000,
+      "minimum": 30001,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[-1-30001-coarse-size]",
+      "side": -1,
+      "limit_counts": 30000,
+      "minimum": 30001,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[-1-31000-coarse-price]",
+      "side": -1,
+      "limit_counts": 30000,
+      "minimum": 31000,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[-1-31000-coarse-size]",
+      "side": -1,
+      "limit_counts": 30000,
+      "minimum": 31000,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[1-29001-coarse-price]",
+      "side": 1,
+      "limit_counts": 30000,
+      "minimum": 29001,
+      "should_refuse": false,
+      "refused": false,
+      "match": true
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[1-29001-coarse-size]",
+      "side": 1,
+      "limit_counts": 30000,
+      "minimum": 29001,
+      "should_refuse": false,
+      "refused": false,
+      "match": true
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[1-30000-coarse-price]",
+      "side": 1,
+      "limit_counts": 30000,
+      "minimum": 30000,
+      "should_refuse": false,
+      "refused": false,
+      "match": true
+    },
+    {
+      "case": "CL627",
+      "id": "test_pinned_today_not_approved_between_limit_and_fill_value[1-30000-coarse-size]",
+      "side": 1,
+      "limit_counts": 30000,
+      "minimum": 30000,
+      "should_refuse": false,
+      "refused": false,
+      "match": true
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[-1-resting-1-2102]",
+      "side": -1,
+      "limit_counts": 2101,
+      "minimum": 2102,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[1-resting-1-2102]",
+      "side": 1,
+      "limit_counts": 2101,
+      "minimum": 2102,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[-1-fok-1-2102]",
+      "side": -1,
+      "limit_counts": 2101,
+      "minimum": 2102,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[1-fok-1-2102]",
+      "side": 1,
+      "limit_counts": 2101,
+      "minimum": 2102,
+      "should_refuse": true,
+      "refused": true,
+      "match": true
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[-1-better-0.01-210106]",
+      "side": -1,
+      "limit_counts": 210105,
+      "minimum": 210106,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[-1-better-0.01-210315]",
+      "side": -1,
+      "limit_counts": 210105,
+      "minimum": 210315,
+      "should_refuse": true,
+      "refused": false,
+      "match": false
+    },
+    {
+      "case": "CL628",
+      "id": "test_pinned_today_not_approved_rounding_or_fill_price[1-better-0.01-210105]",
+      "side": 1,
+      "limit_counts": 210105,
+      "minimum": 210105,
+      "should_refuse": false,
+      "refused": false,
+      "match": true
+    }
+  ],
+  "disagreements": 12
+}

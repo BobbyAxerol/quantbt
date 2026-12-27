@@ -1,0 +1,65 @@
+{
+  "attempt": "CL1429-01",
+  "profile": "Synthetic offline. test_neither_revision_touches_the_ledger, test_recorded_the_rate_after_each_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL1429-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "a89ab94e4c07b7a7e7ca4e09786a85496d0c6b65f1074c08a8ae66331a85deeb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_neither_revision_touches_the_ledger": 2,
+    "test_recorded_the_rate_after_each_revision": 2,
+    "test_restore_between_the_revisions": 4,
+    "test_the_second_revision_is_not_seen_early": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "not-approved": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "60c8b70496269cab40974c121cd6cbcf5635cc98d515a0dd607ab4315de2a7ec",
+    "plan_copy.md": "2915818f107a72f03f8c497e596560aeeee355c47dc7590854b42935ef14d200",
+    "direct.xml": "f004e65fd3d97f5d5b6c2dfc85ac0315f378d3e8c823493358bad88c563a1d80",
+    "rebuilt.xml": "3eeb616633ad16ac35287d831c512b76dc1eb6fad27772be1a1f72f418d03ede",
+    "direct.trace.jsonl": "078111f5be8c391f6e027ac8a02e0ee0920ced767580cdfbd242df23985df9fb",
+    "rebuilt.trace.jsonl": "078111f5be8c391f6e027ac8a02e0ee0920ced767580cdfbd242df23985df9fb",
+    "report.md": "fdbe97f131ee6cf83201be9b266be7f2fffa984159661866892689394713801c",
+    "cleanup.json": "83b80cc6abfa73a0739020a0a5f171095598f5e6509f4a8725b8ed78729ca829"
+  },
+  "failed_ids": [
+    "test_recorded_the_rate_after_each_revision[buy]",
+    "test_recorded_the_rate_after_each_revision[sell]"
+  ],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL891, sửa FX cũ sau FX mới. Kiểm sửa hai lần mốc cũ, cutoff giữa hai lần.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_recorded_the_rate_after_each_revision[buy]",
+    "request_hash": "4283764f0f4f754dfedc1baca713d39ce73c8316d9e0ad68a48dc2a9bd67ccf6",
+    "observed": {
+      "15": [
+        108,
+        20759.0
+      ],
+      "17": [
+        108,
+        21407.0
+      ],
+      "21": [
+        108,
+        21515.0
+      ],
+      "30": [
+        108,
+        21515.0
+      ]
+    },
+    "expected": null
+  }
+}

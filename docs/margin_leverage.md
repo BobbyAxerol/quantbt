@@ -89,3 +89,12 @@ same venue quantity increment. QuantBT rounds target/order quantity down before
 execution and zeroes orders below `min_qty` or `min_notional`. The same shared
 constraint layer is used by legacy single-symbol, native vectorized, native
 event/orders, native portfolio, and Nautilus validation routes.
+
+These thresholds apply to the native routes. On Nautilus, portfolio, basket,
+and market-IOC arbitrage routes reject non-unit `contract_size` and run
+`portfolio_close_admission` for initial margin at observed closes, while signal,
+explicit order, bracket, and DCA routes require unit multipliers but enforce
+neither initial margin nor liquidation. None of the generic Nautilus routes
+enforce maintenance liquidation. Bar-close breaches are reported in
+`metadata["nautilus_margin_observation_v1"]` with a `UserWarning`. See
+[the Nautilus adapter limits](nautilus_backend.md).

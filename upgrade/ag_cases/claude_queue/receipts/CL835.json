@@ -1,0 +1,37 @@
+{
+  "attempt": "CL835-03",
+  "profile": "Synthetic offline. test_neutral_tail_once_twice_and_a_real_second_one, test_one_checkpoint_restored_twice",
+  "receipt": ".maturin/claude-review-01/receipts/CL835-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "49be448f128777a5b5e056fd92b6c43f04428a5b1a58040b147e7d22df757f8b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_neutral_tail_once_twice_and_a_real_second_one": 4,
+    "test_one_checkpoint_restored_twice": 2,
+    "test_prefix_reloaded_from_bytes": 4,
+    "test_retry_of_one_append_on_a_live_owner": 2
+  },
+  "trace_kinds": {
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "942dad577ac437adb61e5713aa9d7760a011c055964392f99c8803ae0ffe11ef",
+    "plan_copy.md": "0336196b233790f938119ea6117af2b0aa5913d394c97ebce1527a1ca75aa12c",
+    "direct.xml": "2f641c41d507d58461e017dfba46199b878a8de40cee4e3d427adbbc06c250fb",
+    "rebuilt.xml": "0d9706328d7241bcf67e56016e454e0bdf084a74424cf1994c8889992cf5c1ae",
+    "direct.trace.jsonl": "6c95a4bf15181704782e823238f2dfe607e0f6aae8bba6450deba239d7085c17",
+    "rebuilt.trace.jsonl": "6c95a4bf15181704782e823238f2dfe607e0f6aae8bba6450deba239d7085c17",
+    "report.md": "9677d73d28efb7a7f711e60030f21c19925c138deeab5323ad8eb77838e1ca96",
+    "cleanup.json": "d97ba25e96f755114bb3b0f3d2c6ea26afe61f84867708a0724ef0f1a66a0f5b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Thử nối tail giống hệt hai lần qua restore và reload archive. Phân biệt retry idempotent và history trùng nguồn bị bác.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F13"
+}

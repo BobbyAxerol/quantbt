@@ -1,0 +1,65 @@
+{
+  "attempt": "CL679-02",
+  "profile": "Synthetic offline. test_full_history_then_reload, test_funding_in_a_later_segment",
+  "receipt": ".maturin/claude-review-01/receipts/CL679-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "ce617de5881892ddb72e322f18a158053f4d0593ae9c6dd685e52521d2f93181",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 50,
+  "trace_rows_per_role": 50,
+  "distinct_trace_request_hashes": 50,
+  "test_groups": {
+    "test_full_history_then_reload": 12,
+    "test_funding_in_a_later_segment": 2,
+    "test_missing_middle_refused": 8,
+    "test_pinned_today_not_approved_missing_neutral_middle": 4,
+    "test_repeated_source_inside_one_history": 12,
+    "test_wrong_order_refused": 12
+  },
+  "trace_kinds": {
+    "control": 14,
+    "guard": 32,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "1dfd51aae40f02c820940e60904a07758a7632042cba7c9f08a1136ac39bcabe",
+    "plan_copy.md": "41929813fa013b7065569b910b5c904308f8fd6a2d0cde6a824d2d05af625f7a",
+    "direct.xml": "b021dccb9303901bac5601b3c04859422e71cdeb4fa42f2e0260d1a33c93a7b0",
+    "rebuilt.xml": "6514d87522a049f069d857c3f3ca74870659bb380e107ab3937dd07367c34776",
+    "direct.trace.jsonl": "da889846e4e02d1b8f4d1341664d54afe806285c159fecad0305fe3875d5f11f",
+    "rebuilt.trace.jsonl": "da889846e4e02d1b8f4d1341664d54afe806285c159fecad0305fe3875d5f11f",
+    "report.md": "91ddd16386404a65cbf896f46c95ecb72e69b7258a72e63d1f8cc2ae9edc6858",
+    "cleanup.json": "41b1a4ad93a640cfd18ea24b277fe43e6202550e4e0bfa162661c3ed37a61bf2"
+  },
+  "failed_ids": [
+    "test_repeated_source_inside_one_history[neutral--1-v1]",
+    "test_repeated_source_inside_one_history[neutral-1-v1]",
+    "test_repeated_source_inside_one_history[paid--1-v1]",
+    "test_repeated_source_inside_one_history[paid-1-v1]",
+    "test_repeated_source_inside_one_history[pnl--1-v1]",
+    "test_repeated_source_inside_one_history[pnl-1-v1]"
+  ],
+  "reported_distinct_hashes": 50,
+  "assignment": "Thiếu page giữa rồi nạp lại đúng thứ tự. Không suy luận flat từ phần đầu và phần cuối.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_repeated_source_inside_one_history[neutral-1-v1]",
+    "request_hash": "58144edbb130b5372eacef1f4bb6d07db69bbf47ca06b626ca9fcfe58a06a9cb",
+    "observed": {
+      "counts": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "fee_cents": 15.0,
+      "gross_cents": 200.0,
+      "net_cents": 185.0,
+      "win_rate": 0.5
+    },
+    "expected": "identity"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "attempt": "CL544-02",
+  "profile": "Synthetic offline. test_client_id_only, test_crossing_price_is_the_only_trigger",
+  "receipt": ".maturin/claude-review-01/receipts/CL544-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b12509e58f408258a44112ad758247f6b2683a16dba1e11b2b6b8bf09d9509bb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 50,
+  "trace_rows_per_role": 50,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_client_id_only": 8,
+    "test_crossing_price_is_the_only_trigger": 2,
+    "test_maker_is_resting_before_the_taker_arrives": 2,
+    "test_only_the_other_group_maker": 2,
+    "test_only_the_own_group_acceptance_time_matters": 8,
+    "test_restore_in_transit_changes_nothing": 4,
+    "test_send_order_only": 8,
+    "test_taker_send_against_maker_acceptance": 6,
+    "test_two_makers_of_different_groups": 10
+  },
+  "trace_kinds": {
+    "new": 38,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "e9d5eb299408c5e728add04af14f6b5784602c1501729997c666584a51cbdfcb",
+    "plan_copy.md": "40ac28f853a9e37cddf25f165d13b2f96e46e19beebbdb941f46fef5daec117f",
+    "direct.xml": "c3c210ba382e78411cdff54cd8b328c5abe13122c227b95d94b2f329aaca4c3b",
+    "rebuilt.xml": "ab9cfd97976dac074058b0947f4ebd6e51ebec18a743a586b070b5e3d577baef",
+    "direct.trace.jsonl": "b7730c603d732b7861bf7ab9b7294e5dba78764f3453e9eb159452e7a2ed5ab4",
+    "rebuilt.trace.jsonl": "b7730c603d732b7861bf7ab9b7294e5dba78764f3453e9eb159452e7a2ed5ab4",
+    "report.md": "d8cda3984d6b586018f59c358a1623c62174f21b6568e4d5ed111e8044901b75",
+    "cleanup.json": "d36d2a8c4ee33b50107f4efd83a35d2ebada9ec1aad2129d41d8be8b69b4f1b9"
+  },
+  "failed_ids": [
+    "test_client_id_only[15-10--1]",
+    "test_client_id_only[15-10-1]",
+    "test_client_id_only[5-1--1]",
+    "test_client_id_only[5-1-1]",
+    "test_client_id_only[5-10--1]",
+    "test_client_id_only[5-10-1]",
+    "test_client_id_only[9001-2--1]",
+    "test_client_id_only[9001-2-1]",
+    "test_only_the_own_group_acceptance_time_matters[3-1--1]",
+    "test_only_the_own_group_acceptance_time_matters[3-1-1]",
+    "test_only_the_own_group_acceptance_time_matters[3-6--1]",
+    "test_only_the_own_group_acceptance_time_matters[3-6-1]",
+    "test_send_order_only[buy-first-0--1]",
+    "test_send_order_only[buy-first-0-1]",
+    "test_send_order_only[buy-first-5--1]",
+    "test_send_order_only[buy-first-5-1]",
+    "test_send_order_only[sell-first-0--1]",
+    "test_send_order_only[sell-first-0-1]",
+    "test_send_order_only[sell-first-5--1]",
+    "test_send_order_only[sell-first-5-1]",
+    "test_taker_send_against_maker_acceptance[7--1]",
+    "test_taker_send_against_maker_acceptance[7-1]",
+    "test_two_makers_of_different_groups[1-3--1]",
+    "test_two_makers_of_different_groups[1-3-1]",
+    "test_two_makers_of_different_groups[1-6--1]",
+    "test_two_makers_of_different_groups[1-6-1]",
+    "test_two_makers_of_different_groups[3-3--1]",
+    "test_two_makers_of_different_groups[3-3-1]",
+    "test_two_makers_of_different_groups[3-6--1]",
+    "test_two_makers_of_different_groups[3-6-1]",
+    "test_two_makers_of_different_groups[6-3--1]",
+    "test_two_makers_of_different_groups[6-3-1]"
+  ],
+  "reported_distinct_hashes": 48,
+  "assignment": "Đổi client ID giữ sequence sàn, rồi đổi sequence giữ ID. Kiểm hold post-only khi có hai maker khác nhóm.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_client_id_only[5-10-1]",
+    "request_hash": "d123663356a098acb4f30477f0b112f2c910ea10b833527eba60edc5bf4f32c3",
+    "observed": {
+      "maker": [
+        [
+          "Working",
+          []
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "taker": [
+        [
+          "Working",
+          []
+        ],
+        [
+          505,
+          0
+        ]
+      ]
+    },
+    "expected": {
+      "maker": [
+        [
+          "Working",
+          []
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "taker": [
+        [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

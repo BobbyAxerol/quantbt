@@ -1,0 +1,228 @@
+{
+  "attempt": "CL579-01",
+  "profile": "Synthetic offline. test_restore_between_the_two_revisions, test_the_price_on_the_book_at_arrival_decides",
+  "receipt": ".maturin/claude-review-01/receipts/CL579-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "395af13cc44874bfd2ba15f33a43daddec94a1c79c7461d5bf2721e5724c00ab",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_restore_between_the_two_revisions": 16,
+    "test_the_price_on_the_book_at_arrival_decides": 14
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 10,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "ab90f382e67597a6bda4db522a151a092706905cebbd65f0dec5e7ff176129fb",
+    "plan_copy.md": "72162f5a315b45fdeb068f1e9d3dc27ce7728eb9ff9562ac30665417e1336762",
+    "direct.xml": "e2888f56854cae3090a0b2e19fa3b941b73f3634cc896e46b16c505c0af29098",
+    "rebuilt.xml": "2ff5b78ec8d4c995608aa1958796873ae450bdb2abd99cea6bfdf4a262c718eb",
+    "direct.trace.jsonl": "7121523b156ad7835c056c974f4e32efe51332a6db5f48c92838c9984164a4fa",
+    "rebuilt.trace.jsonl": "7121523b156ad7835c056c974f4e32efe51332a6db5f48c92838c9984164a4fa",
+    "report.md": "3f0074263d66d9dc3ac427cfb8cf3d872bd1c50d7060a5bfbf8f34541dfbf8ef",
+    "cleanup.json": "d474a5913ed1f41b32da5c0ce8328a8b1bbde34ae82668c66c987a682913b924"
+  },
+  "failed_ids": [
+    "test_the_price_on_the_book_at_arrival_decides[away--1]",
+    "test_the_price_on_the_book_at_arrival_decides[away-1]",
+    "test_the_price_on_the_book_at_arrival_decides[away-late--1]",
+    "test_the_price_on_the_book_at_arrival_decides[away-late-1]",
+    "test_the_price_on_the_book_at_arrival_decides[before-away-maker-accepted-after-send--1]",
+    "test_the_price_on_the_book_at_arrival_decides[before-away-maker-accepted-after-send-1]",
+    "test_the_price_on_the_book_at_arrival_decides[return-accepted-after-send--1]",
+    "test_the_price_on_the_book_at_arrival_decides[return-accepted-after-send-1]",
+    "test_the_price_on_the_book_at_arrival_decides[same-clock-as-return-admitted-first--1]",
+    "test_the_price_on_the_book_at_arrival_decides[same-clock-as-return-admitted-first-1]"
+  ],
+  "reported_distinct_hashes": 30,
+  "assignment": "Hai amend của maker đối ứng, đổi giá ra xa rồi quay lại cạnh post-only. Cắt checkpoint giữa hai revision, kiểm rejection không làm rò giá.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_the_price_on_the_book_at_arrival_decides[before-away-maker-accepted-after-send-1]",
+    "request_hash": "01b514e9b615bbde7e97d044da440be91fc4ef74165730ffe4f58a8cb50719bc",
+    "observed": {
+      "20": {
+        "M": {
+          "price": 103,
+          "revision": 2,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      },
+      "200": {
+        "M": {
+          "price": 103,
+          "revision": 2,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [
+          "POST_ONLY_WOULD_TAKE"
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      },
+      "27": {
+        "M": {
+          "price": 103,
+          "revision": 2,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [
+          "POST_ONLY_WOULD_TAKE"
+        ],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      },
+      "7": {
+        "M": {
+          "price": 101,
+          "revision": 1,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Working",
+          []
+        ],
+        "P_hold": [
+          505,
+          0
+        ]
+      }
+    },
+    "expected": {
+      "20": {
+        "M": {
+          "price": 103,
+          "revision": 2,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      },
+      "200": {
+        "M": {
+          "price": 101,
+          "revision": 3,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      },
+      "27": {
+        "M": {
+          "price": 101,
+          "revision": 3,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      },
+      "7": {
+        "M": {
+          "price": 101,
+          "revision": 1,
+          "working": 5
+        },
+        "M_hold": [
+          0,
+          5
+        ],
+        "M_reason": [],
+        "P": [
+          "Terminal",
+          [
+            "POST_ONLY_WOULD_TAKE"
+          ]
+        ],
+        "P_hold": [
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

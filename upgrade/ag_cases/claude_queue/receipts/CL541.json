@@ -1,0 +1,78 @@
+{
+  "attempt": "CL541-02",
+  "profile": "Synthetic offline. test_basis_invariance, test_both",
+  "receipt": ".maturin/claude-review-01/receipts/CL541-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "557740548dc51653cf550a4ed4b4ac7ec3395c31271e69c2805b615644d601c6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 33,
+  "trace_rows_per_role": 33,
+  "distinct_trace_request_hashes": 33,
+  "test_groups": {
+    "test_basis_invariance": 9,
+    "test_both": 24
+  },
+  "trace_kinds": {
+    "mid": 12,
+    "end": 12,
+    "invariance": 9
+  },
+  "sha256": {
+    "test_copy.py": "c2bd63bfb65cb15b12cc68d431cd89b622d165aa505ad035e5fe56905dd30a18",
+    "plan_copy.md": "25770050f6f09eb487d183a2fc937bc4e3871257a65258d41ed8d9b67db148df",
+    "direct.xml": "a14f262f771a11e69404daf2cb7d8a019319db17f53492ad5c607779bc8a0c86",
+    "rebuilt.xml": "a127901ccced03b852b2665472db58a64d4df6c94dd7615986935df9dd26765c",
+    "direct.trace.jsonl": "a6f0e73870fbf7946f4f5822f034801626c88b92a38649307230cc97cfe06640",
+    "rebuilt.trace.jsonl": "a6f0e73870fbf7946f4f5822f034801626c88b92a38649307230cc97cfe06640",
+    "report.md": "539da0496e5176b1963c6c48eb1ee957c5a894934e3efb6e0a33559fade3d358",
+    "cleanup.json": "7d44395629aa8f1761c22b5304385eb98a4f9202b4b1088bf0101ccdab855b00"
+  },
+  "failed_ids": [
+    "test_both[100-11-open-17]",
+    "test_both[100-11-open-40]",
+    "test_both[100-11-reduce-17]",
+    "test_both[100-11-reduce-40]",
+    "test_both[140-11-open-17]",
+    "test_both[140-11-open-40]",
+    "test_both[140-11-reduce-17]",
+    "test_both[140-11-reduce-40]",
+    "test_both[60-11-open-17]",
+    "test_both[60-11-open-40]",
+    "test_both[60-11-reduce-17]",
+    "test_both[60-11-reduce-40]"
+  ],
+  "reported_distinct_hashes": 33,
+  "assignment": "Hai mã cùng ví. Thay duy nhất giá vốn của mã có reduce treo. Đo hold cho mã kia khi đã đủ tiền cả hai.",
+  "pass_count_by_junit_per_role": 21,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_both[60-11-open-17]",
+    "request_hash": "907735cf5b923306f008c144f016479a54b8c78c209e45a1651930dd8531b484+becb4fafc8d1c8dca605755b14bfb837a6c48becfc093f7fa7e792a690af20e0+97880822877939abcc23f20fc23af29467eda8e17870e7cac4d198e1ef796e52",
+    "observed": {
+      "cash": 99800,
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "reserved": 0,
+      "working": {
+        "103": 11,
+        "104": 0
+      }
+    },
+    "expected": {
+      "cash": 99800,
+      "lots": {
+        "0": 10,
+        "1": 6
+      },
+      "reserved": 300,
+      "working": {
+        "103": 11,
+        "104": 3
+      }
+    }
+  }
+}

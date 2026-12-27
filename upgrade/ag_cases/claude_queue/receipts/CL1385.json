@@ -1,0 +1,582 @@
+{
+  "attempt": "CL1385-01",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_reduce_only_ioc_after_the_cut",
+  "receipt": ".maturin/claude-review-01/receipts/CL1385-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e36e4cadb9bae7dd1a2afb29cad7c11b0716fa42d496c02903ba52b6faa41ff5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 35,
+  "trace_rows_per_role": 35,
+  "distinct_trace_request_hashes": 35,
+  "test_groups": {
+    "test_each_clock": 21,
+    "test_recorded_reduce_only_ioc_after_the_cut": 2,
+    "test_restore": 12
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 15,
+    "restore": 12,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "3f3c311365bb940cebb49c3a9ccd1b9044ef06c50ad59c3b18539cb7310b82a7",
+    "plan_copy.md": "0e6eef3f9a15e31d6632e5c738cb5e7a1f86664cf5a83dc6354be50ad9d5cbc1",
+    "direct.xml": "ffa864184cfad56bdb35e9fa03445c22a67ccfbfdb85f40a7475533b353eeb9b",
+    "rebuilt.xml": "2f05b0e10c44bf03994d55a5385dfae7960217d623cfd0aed2445cd2b13b6820",
+    "direct.trace.jsonl": "829a31a99f64528b2c92c29955bce46411bf1135a6a74ad501de813d584a2150",
+    "rebuilt.trace.jsonl": "829a31a99f64528b2c92c29955bce46411bf1135a6a74ad501de813d584a2150",
+    "report.md": "bb7d1661e1f147e8f7a96b11ab9c80d99fccc54e7f0df5bf39505001e0b7e21c",
+    "cleanup.json": "a608dd060316c284c1b1995794d86a5c18525c78d84822fc642527e7a84472c6"
+  },
+  "failed_ids": [
+    "test_each_clock[-1-one-level-one-over]",
+    "test_each_clock[-1-one-over-first-ioc-larger]",
+    "test_each_clock[-1-one-over]",
+    "test_restore[-1-one-over-10]",
+    "test_restore[-1-one-over-11]",
+    "test_restore[-1-one-over-9]"
+  ],
+  "reported_distinct_hashes": 35,
+  "assignment": "FOK trước hai IOC liên tiếp. Kiểm đủ lot nhưng thiếu notional ở giá limit sau clip.",
+  "pass_count_by_junit_per_role": 29,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_each_clock[-1-one-over]",
+    "request_hash": "a3ff96700d808b5fd161f20a00a60345750f4b3e254e0280cfeb7a7ce8053fea",
+    "observed": {
+      "1": {
+        "fills": [],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "10": {
+        "fills": [
+          [
+            10,
+            20,
+            0,
+            2
+          ],
+          [
+            10,
+            20,
+            1,
+            2
+          ]
+        ],
+        "money": [
+          [
+            [
+              20396,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "11": {
+        "fills": [
+          [
+            10,
+            20,
+            0,
+            2
+          ],
+          [
+            10,
+            20,
+            1,
+            2
+          ],
+          [
+            11,
+            21,
+            1,
+            1
+          ],
+          [
+            11,
+            21,
+            2,
+            3
+          ]
+        ],
+        "money": [
+          [
+            [
+              20396,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20391,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "12": {
+        "fills": [
+          [
+            10,
+            20,
+            0,
+            2
+          ],
+          [
+            10,
+            20,
+            1,
+            2
+          ],
+          [
+            11,
+            21,
+            1,
+            1
+          ],
+          [
+            11,
+            21,
+            2,
+            3
+          ],
+          [
+            12,
+            22,
+            2,
+            1
+          ]
+        ],
+        "money": [
+          [
+            [
+              20396,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20391,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20097,
+              0
+            ],
+            [
+              299,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "20": {
+        "fills": [
+          [
+            10,
+            20,
+            0,
+            2
+          ],
+          [
+            10,
+            20,
+            1,
+            2
+          ],
+          [
+            11,
+            21,
+            1,
+            1
+          ],
+          [
+            11,
+            21,
+            2,
+            3
+          ],
+          [
+            12,
+            22,
+            2,
+            1
+          ]
+        ],
+        "money": [
+          [
+            [
+              20396,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20391,
+              0
+            ],
+            [
+              296,
+              0
+            ]
+          ],
+          [
+            [
+              20097,
+              0
+            ],
+            [
+              299,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      }
+    },
+    "expected": {
+      "1": {
+        "fills": [],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": []
+      },
+      "10": {
+        "fills": [],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            10,
+            20
+          ]
+        ]
+      },
+      "11": {
+        "fills": [],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            10,
+            20
+          ],
+          [
+            11,
+            21
+          ]
+        ]
+      },
+      "12": {
+        "fills": [
+          [
+            12,
+            22,
+            0,
+            2
+          ],
+          [
+            12,
+            22,
+            1,
+            3
+          ]
+        ],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20495,
+              0
+            ],
+            [
+              295,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            10,
+            20
+          ],
+          [
+            11,
+            21
+          ]
+        ]
+      },
+      "20": {
+        "fills": [
+          [
+            12,
+            22,
+            0,
+            2
+          ],
+          [
+            12,
+            22,
+            1,
+            3
+          ]
+        ],
+        "money": [
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20000,
+              0
+            ],
+            [
+              300,
+              0
+            ]
+          ],
+          [
+            [
+              20495,
+              0
+            ],
+            [
+              295,
+              0
+            ]
+          ]
+        ],
+        "open": {},
+        "refused": [
+          [
+            10,
+            20
+          ],
+          [
+            11,
+            21
+          ]
+        ]
+      }
+    }
+  }
+}

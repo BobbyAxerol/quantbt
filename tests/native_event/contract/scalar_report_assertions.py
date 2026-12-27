@@ -22,7 +22,7 @@ def assert_scalar_report_parity(metrics, audit, *, atol, modeled_event_v2=False)
         expected_keys |= MODELED_EVENT_V2_REPORT_KEYS
         assert MODELED_EVENT_V2_REPORT_KEYS.isdisjoint(metrics)
         assumptions = dict(report["ohlcv_execution_assumptions_v1"])
-        assert assumptions.pop("summary").startswith("Unordered OHLCV:")
+        assert assumptions.pop("summary").startswith("RETIRED for new strategies. Unordered OHLCV:")
         assert assumptions == {
             "schema": "quantbt.ohlcv.execution-assumptions.v1",
             "contract_id": "event_lifecycle_v2_next_bar_close",
@@ -32,6 +32,8 @@ def assert_scalar_report_parity(metrics, audit, *, atol, modeled_event_v2=False)
             "observed_intrabar_order": False,
             "joint_sequence_certified": False,
             "individual_fill_ambiguity_is_joint_sequence_proof": False,
+            "pnl_bounds_established": False,
+            "lifecycle_status": "RETIRED",
             "supports_limit_entry": True,
         }
         assert report["closed_outcomes_v1"] == {

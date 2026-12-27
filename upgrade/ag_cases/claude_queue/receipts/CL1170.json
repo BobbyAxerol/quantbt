@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1170-01",
+  "profile": "Synthetic offline. test_oco_clipped_sibling",
+  "receipt": ".maturin/claude-review-01/receipts/CL1170-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5082cd1f3d11299299cd4d6ad55d0b0d3b37bb1c53e4667eb67e57314d5c6dc1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_oco_clipped_sibling": 24
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "2b41b50a88bd23a888a35def3c83941db96cc22f7dea84c8973312cf355a6933",
+    "plan_copy.md": "a8843ea493db7b52a4415cbe7eab2d0e39edbbbfd29adb379af8f28939773547",
+    "direct.xml": "9da8d7f0e9dda6d8d2e867f268620c8822e446a86d4745b788e188e448e7699e",
+    "rebuilt.xml": "f4ac41617f9088735f5ddd71c83abd1c0f1b5f4681b6827a46b28699486d1228",
+    "direct.trace.jsonl": "c191c57c166e43d4cb1e5d4294543ce8405950f20b972af11f2048f0e50c91a5",
+    "rebuilt.trace.jsonl": "c191c57c166e43d4cb1e5d4294543ce8405950f20b972af11f2048f0e50c91a5",
+    "report.md": "a67f8a6f49ad06585eed79863bb4e8646b91970977350f1a22294159a5d8bdc1",
+    "cleanup.json": "7d32678ab207805ab06cfe84c992d7d6a34fd5e9b120e7ed4d88bab3bc04f556"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Q-WORKINGQTY, tách khối lượng yêu cầu và khả dụng. Kiểm OCO hủy sibling khi sibling đã bị clip.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

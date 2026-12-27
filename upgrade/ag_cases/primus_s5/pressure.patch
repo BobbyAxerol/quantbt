@@ -1,0 +1,23 @@
+--- a/attach.py
++++ b/attach.py
+@@ -248,0 +249,4 @@
++def pressure_reserve(lane):
++    return (4 if lane == "check" else 2) * GIB
++
++
+@@ -260,2 +264,2 @@
+-    if short >= 10:
+-        if lane not in FALLBACK or spare < 2 * GIB:
++    if short >= 10 or (lane == "check" and short >= 1):
++        if (lane not in FALLBACK and lane != "check") or spare < pressure_reserve(lane):
+@@ -270,0 +275,5 @@
++        if lane == "check":
++            # Require main alone to account for the observed high events.
++            high = {name for name, row in end[2].items() if row[0] > start[2][name][0]}
++            if high != {"main"} or "check" in end[2]:
++                raise Busy(why + " pressure not isolated to main")
+@@ -312,2 +321,2 @@
+-        if spare < 2 * GIB:
+-            raise Busy("memory pressure spare fell below 2 GiB")
++        if spare < pressure_reserve(requested):
++            raise Busy("memory pressure spare fell below required reserve")

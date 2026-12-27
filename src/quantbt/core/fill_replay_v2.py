@@ -16,6 +16,7 @@ import numpy as np
 import pandas as pd
 
 from ..verification.canonical_trace_v2 import CanonicalEventKindV2, CanonicalTraceRowV2, CanonicalTraceV2
+from .bankruptcy import terminal_record
 from .fill_replay_receipts import CAPABILITY as _RECEIPT_CAPABILITY, bind_event_receipts
 from .market_tape import PreparedMarketTape
 from .schema import AccountConfig, MarginMode, OmsMode
@@ -327,7 +328,8 @@ def run_fill_replay_v2_native(
     )
     try:
         return _adapt_payload(tape=tape, payload=payload, account=account, fills=fills,
-                              funding_tape=funding, expect_receipts=expect_receipts)
+                              funding_tape=funding, expect_receipts=expect_receipts,
+                              sizes=tuple(map(float, contract_sizes_array)))
     except BaseException as error:
         error.quantbt_native_fill_replay_output = payload
         error.quantbt_execution_complete = True
@@ -336,7 +338,7 @@ def run_fill_replay_v2_native(
 
 def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], account,
                    fills: FillReplayTapeV2, funding_tape: FundingReplayTapeV2,
-                   expect_receipts: bool) -> NativeFillReplayV2Result:
+                   expect_receipts: bool, sizes=()) -> NativeFillReplayV2Result:
     profile = str(payload["output_profile"])
     has_receipts = _RECEIPT_CAPABILITY in payload
     if has_receipts and not expect_receipts:
@@ -375,7 +377,10 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         "fee_accounting_certified": True,
         "funding_certified": True,
         "margin_certified": True,
-        "liquidation_certified": True,
+        "liquidation_certified": account.maintenance_ratio > 0.,
+        "maintenance_enabled": account.maintenance_ratio > 0.,
+        "ending_deficit": max(0., -float(score["final_equity"])),
+        "bankruptcy_deficit": max(0., -float(score["final_equity"])) if score["liquidated"] else 0.,
         "mark_maintenance_order": "before_funding_and_fills",
         "execution_generation_certified": False,
         "causality_certified": False,
@@ -427,6 +432,20 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         },
         index=index,
     )
+    # Native LiquidationStateV1 ends at Liquidated (5) or Bankrupt (6).
+    # Tail rows repeat the state, never the terminal allocation.
+    diagnostics["bankruptcy_deficit"] = 0.
+    metadata["liquidation_bar"] = -1
+    if score["liquidated"]:
+        terminal = diagnostics["liquidation_state"].isin((5, 6)).to_numpy()
+        if not terminal.any():
+            raise RuntimeError("terminal FillReplay score without a liquidation transition")
+        bar = int(terminal.argmax())
+        metadata["liquidation_bar"] = bar
+        path, record = terminal_record(index, bar, float(payload["equity"][bar]),
+                                       "signed_terminal_balance", "linear_gross_cross_v1")
+        diagnostics["bankruptcy_deficit"] = path
+        metadata.update(record)
     trace = _trace_from_payload(payload) if profile == "audit" else None
     if trace is not None and trace.fingerprint() != score["trace_fingerprint"]:
         raise RuntimeError("Rust FillReplay V2 canonical trace fingerprint mismatch at the Python boundary")
@@ -445,7 +464,8 @@ def _adapt_payload(*, tape: PreparedMarketTape, payload: Mapping[str, Any], acco
         metadata=metadata,
     )
     from .outcome_source import build_fill_replay_outcome_source
-    source = build_fill_replay_outcome_source(result=result, tape=tape, account=account)
+    source = build_fill_replay_outcome_source(result=result, tape=tape, account=account,
+                                              sizes=sizes if len(sizes) > 1 else ())
     if source is not None:
         metadata["executed_outcome_source_v1"] = source
     if has_receipts:

@@ -1,0 +1,41 @@
+{
+  "attempt": "CL692-01",
+  "profile": "Synthetic offline. test_depth_on_both_sides_of_the_boundary, test_exit_across_the_minute_with_equal_close_and_open",
+  "receipt": ".maturin/claude-review-01/receipts/CL692-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e8e49f71029847fd6891743af5a354088c9cff7a4c51ccde5a7c36c16bd11534",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_depth_on_both_sides_of_the_boundary": 16,
+    "test_exit_across_the_minute_with_equal_close_and_open": 20,
+    "test_frame_is_the_sealed_one": 1,
+    "test_restore_between_the_two_minutes": 3,
+    "test_restore_between_the_two_quotes": 12
+  },
+  "trace_kinds": {
+    "guard": 1,
+    "control": 6,
+    "new": 30,
+    "restore": 15
+  },
+  "sha256": {
+    "test_copy.py": "a7ee22d270bbb66105829a56676f52b8d3591d44f4885e4ba65dd6023401a017",
+    "plan_copy.md": "2e46d77efa22a68396f3199bee3b59ec90b461cb2a10f30803e94cc58299dd44",
+    "direct.xml": "37ca44559b7731e77afdfa28a516f02706d84d65a1646d54b7dfa895fed5d9b7",
+    "rebuilt.xml": "e4b358d7351da39656e35ebbeab1b4ac1b750287ef804b7e2d7cbf49daa12301",
+    "direct.trace.jsonl": "f66f8b637e2ac76a040c6cdeb748d0755e37c2cfc6c44c12ac1f155822e4b580",
+    "rebuilt.trace.jsonl": "f66f8b637e2ac76a040c6cdeb748d0755e37c2cfc6c44c12ac1f155822e4b580",
+    "report.md": "21e03c81b9162e8fffe49e861b691151f5a518d945a1de16ce7bcca5a221c6f6",
+    "cleanup.json": "20d950cff8a01cf5bebbcc27ecb6d0b1494bbb7d6608c3c9ad2b0f5129079fcd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 52,
+  "assignment": "Lệnh thoát sống qua ranh giới hai bar cùng giá đóng và mở. So quote được nhận lại và hai quote độc lập, kiểm double fill.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F17"
+}

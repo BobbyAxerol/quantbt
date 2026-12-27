@@ -1,0 +1,38 @@
+{
+  "attempt": "CL619-01",
+  "profile": "Synthetic offline. test_bill_stays_with_the_owner_who_left, test_cash_books_and_no_extra_lots",
+  "receipt": ".maturin/claude-review-01/receipts/CL619-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f84cf8450819744cc6f2d626bc639df55a4fe79ba3d65c95497dd3d869c99442",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_bill_stays_with_the_owner_who_left": 16,
+    "test_cash_books_and_no_extra_lots": 16,
+    "test_control_refusal_and_correction_share_one_ns": 16
+  },
+  "trace_kinds": {
+    "control": 16,
+    "contract": 16,
+    "not-approved": 16
+  },
+  "sha256": {
+    "test_copy.py": "0669437b44326d16b6594a15f8b199e0a9a5a72cfa4fd2e66b2aecb49a611a96",
+    "plan_copy.md": "ed92e49ed4b2d04fc7c516ea1f4c9cbb546057a0101877ed7a8f051ed47b6438",
+    "direct.xml": "f52ae979c18952737d89e1fde0f651360786e5f2b633b03f7c07d7f63a8d9d3e",
+    "rebuilt.xml": "adf3aaae359fd956d479d8162b696f33a3e492ecb2adb110709b77d3ce05ede6",
+    "direct.trace.jsonl": "df7a3dfd5e8d5dbf542a8dd1a179869fd9696bc06a2aef5b65dbda04b594ca9b",
+    "rebuilt.trace.jsonl": "df7a3dfd5e8d5dbf542a8dd1a179869fd9696bc06a2aef5b65dbda04b594ca9b",
+    "report.md": "40f2f47edf06d037eece374b645d86f5c7b64195c242b82ab3f62629319d0c94",
+    "cleanup.json": "6564da033af6a87c559ca123aa9822b9b66e0e0e1b2e16b3b2210eae608aa354"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Correction khi chủ đã thoát flat, cùng ns nhận lệnh bị bác. Đối chiếu bill từng người.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15"
+}

@@ -14,17 +14,16 @@ from types import ModuleType, SimpleNamespace as NS
 import numpy as np
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
 ROOT = Path(__file__).resolve().parents[2]
-isolated_packages(ROOT)
-
-from tools.q121_runtime import carry167_roles as roles
-from tools.q121_runtime import carry167_score_supplement as codec
-from tools.q121_runtime import carry167_study_archive as archive
-from .test_carry167_study_archive import account, read
-from .test_carry167_study_capture import capture as study_capture, h
-from quantbt.metrics.financial_wfo import FinancialWfoStatus as Status
+with carry_imports():
+    from tools.q121_runtime import carry167_roles as roles
+    from tools.q121_runtime import carry167_score_supplement as codec
+    from tools.q121_runtime import carry167_study_archive as archive
+    from .test_carry167_study_archive import account, read
+    from .test_carry167_study_capture import capture as study_capture, h
+    from quantbt.metrics.financial_wfo import FinancialWfoStatus as Status
 
 
 CASES = ("early-score", "late-score", "forward-score", "late-audit")

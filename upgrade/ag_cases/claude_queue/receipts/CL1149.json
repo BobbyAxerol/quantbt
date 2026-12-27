@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1149-01",
+  "profile": "Synthetic offline. test_readback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1149-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7a19d12a75f9ef49374da53b4015e93192c35ae0b5c78c574f03e53740612275",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_readback": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "d16f9190c69f39e24a91c5d054b56092fbbc65f463a673b3a60e01aefc4f0517",
+    "plan_copy.md": "57f65b260649e545f9ff434e8b094e8b382c9c9d69a156713896a22a2d4644e0",
+    "direct.xml": "bd6b8ef5169297a9195324bcf49cc9065d7c46715288d4c6ac8169c424c7bbc1",
+    "rebuilt.xml": "b0ea616c3033d8706e77f111e53ec71e32e6555f1bf03396f241c5ddd96529bb",
+    "direct.trace.jsonl": "8cc56c745be840d4ddf79e9820c923fadffbdf7db6072e9e31e50bd5a58dffa5",
+    "rebuilt.trace.jsonl": "8cc56c745be840d4ddf79e9820c923fadffbdf7db6072e9e31e50bd5a58dffa5",
+    "report.md": "461f577ce9eb0c0011717c4612934825ec95e177120dbffd20fd5e985404c826",
+    "cleanup.json": "e7bacb0d0fbcb136b15e61232bec811fba09ba4282e43b31b8a721b32d275052"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "WFO readback trên archive nhỏ đã có. Kiểm fold không trade nhưng vẫn có funding.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F13"
+}

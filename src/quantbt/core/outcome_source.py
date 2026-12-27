@@ -79,6 +79,9 @@ class ExecutedOutcomeSourceV1:
     profile: str = "audit"
     producer: str = "native_fill_replay_v2"
     version: str = "quantbt.executed-outcomes.source.v1"
+    # Optional for historical archives. Required to resolve interleaved
+    # account-level rounding on new multi-symbol FillReplay recordings.
+    linear_contract_sizes: tuple[float, ...] = ()
     result_identity: str = field(init=False)
 
     def __post_init__(self):
@@ -107,7 +110,13 @@ class ExecutedOutcomeSourceV1:
                 or any(isinstance(value, bool) or not isinstance(value, (int, float))
                     or not math.isfinite(value) for value in self.terminal_positions)):
             raise OutcomeInvalid("finite immutable terminal inventory required")
+        if not isinstance(self.linear_contract_sizes, tuple) or (self.linear_contract_sizes and (
+                len(self.linear_contract_sizes) != len(self.symbols) or
+                any(type(x) is not float or not math.isfinite(x) or x <= 0 for x in self.linear_contract_sizes))):
+            raise OutcomeInvalid("positive contract sizes for the complete symbol axis required")
         data = {name: getattr(self, name) for name in self.__dataclass_fields__ if name != "result_identity"}
+        if not self.linear_contract_sizes:
+            del data["linear_contract_sizes"]
         object.__setattr__(self, "result_identity", hashlib.sha256(
             json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest())
 
@@ -115,12 +124,16 @@ class ExecutedOutcomeSourceV1:
         metadata = asdict(self)
         metadata["symbols"] = list(self.symbols)
         metadata["terminal_positions"] = list(self.terminal_positions)
+        if self.linear_contract_sizes:
+            metadata["linear_contract_sizes"] = list(self.linear_contract_sizes)
+        else:
+            del metadata["linear_contract_sizes"]
         return metadata
 
     @classmethod
     def from_metadata(cls, metadata):
         expected = set(cls.__dataclass_fields__)
-        if not isinstance(metadata, dict) or set(metadata) != expected:
+        if not isinstance(metadata, dict) or set(metadata) not in (expected, expected - {"linear_contract_sizes"}):
             raise OutcomeInvalid("executed-outcome metadata must preserve every field and reject unknowns")
         values = dict(metadata)
         identity = values.pop("result_identity")
@@ -128,13 +141,18 @@ class ExecutedOutcomeSourceV1:
             if not isinstance(values[name], list):
                 raise OutcomeInvalid("executed-outcome JSON arrays required")
             values[name] = tuple(values[name])
+        if "linear_contract_sizes" in values:
+            sizes = values["linear_contract_sizes"]
+            if not isinstance(sizes, list) or not sizes:
+                raise OutcomeInvalid("contract sizes must be a nonempty JSON array")
+            values["linear_contract_sizes"] = tuple(sizes)
         source = cls(**values)
         if source.result_identity != identity:
             raise OutcomeInvalid("executed-outcome source identity mismatch")
         return source
 
 
-def build_fill_replay_outcome_source(*, result, tape, account):
+def build_fill_replay_outcome_source(*, result, tape, account, sizes=()):
     """Bind the actual native result; compact/score do not manufacture a ledger."""
     if result.profile != "audit" or result.canonical_trace is None:
         return None
@@ -143,6 +161,7 @@ def build_fill_replay_outcome_source(*, result, tape, account):
         if type(score[name]) is not int:
             raise OutcomeInvalid("native executed-outcome counter is not an exact integer: " + name)
     return ExecutedOutcomeSourceV1(currency=account.base_currency, symbols=tuple(tape.symbols),
+        linear_contract_sizes=sizes,
         opening_ns=int(tape.timestamps_ns[0]), closing_ns=int(tape.timestamps_ns[-1]), bar_count=tape.n_bars,
         initial_cash=float(account.initial_capital), terminal_cash=float(score["final_cash"]),
         terminal_equity=float(score["final_equity"]), terminal_realized_pnl=float(score["total_realized_pnl"]),

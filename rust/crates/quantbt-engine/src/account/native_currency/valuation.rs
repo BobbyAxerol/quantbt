@@ -236,18 +236,23 @@ impl FinancialAccountV1 {
                 cache.cache_hits += 1;
                 *values
             } else {
-                let eligible_owned = native_float(spec, add(balance.available, balance.reserved)?)?
-                    + if locked {
-                        native_float(spec, balance.locked)?
-                    } else {
-                        0.0
-                    };
+                // Haircuts apply to positive custody only. Never offset an
+                // overdraft against held assets before discounting them.
+                let positive = native_float(
+                    spec,
+                    add(balance.available.max(0), balance.reserved.max(0))?,
+                )? + if locked {
+                    native_float(spec, balance.locked.max(0))?
+                } else {
+                    0.0
+                };
+                let negative = native_float(spec, balance.available.min(0))?
+                    + native_float(spec, balance.reserved.min(0))?
+                    + native_float(spec, balance.locked.min(0))?;
                 let liabilities = native_float(spec, balance.principal)?
                     + native_float(spec, balance.interest)?
                     + native_float(spec, balance.payable)?;
-                let risk = (eligible_owned.max(0.0) * haircut + eligible_owned.min(0.0)
-                    - liabilities)
-                    * fx.value;
+                let risk = (positive * haircut + negative - liabilities) * fx.value;
                 let values = (net * fx.value, risk);
                 cache.balances.insert(key, (fingerprint, values));
                 cache.recomputations += 1;

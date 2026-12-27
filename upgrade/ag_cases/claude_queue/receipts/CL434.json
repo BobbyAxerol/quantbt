@@ -1,0 +1,39 @@
+{
+  "attempt": "CL434-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL434-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "6925c74bc995cefcd5120fcc7e10e05052ecafe0d491988d132fc0a526d36ac0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_control_same_distance_continues": 4,
+    "test_distance_chosen_before_the_run": 6,
+    "test_guard_changing_the_distance_after_the_peak_is_refused": 8
+  },
+  "trace_kinds": {
+    "new": 6,
+    "guard": 8,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "3180abca68869df6388b3ad505ef71b58612e16833d2ae6bd2431e8208351e2a",
+    "plan_copy.md": "8bd2e448e2f98d79b59103d20d5440216d4016e451f4190e6236cb4d81d8fe2d",
+    "direct.xml": "70af6028a1afa691381afae3963f9da954d8440a6a4984ac31580e1a02b4c9f0",
+    "rebuilt.xml": "452bdb5e99b7b930631fc453968cf559358a3939a780a4b9431227fe7fba3c13",
+    "direct.trace.jsonl": "c391d895b8c604c3f4cacf757a72f21c063954b39e1417db406945aabe44d62b",
+    "rebuilt.trace.jsonl": "c391d895b8c604c3f4cacf757a72f21c063954b39e1417db406945aabe44d62b",
+    "report.md": "b78877e64f28a5abce8028ff6557c26733f9d3a443e3e23bd6382c11af712dc2",
+    "cleanup.json": "fe0acfda2ba8ac3b121848997185bd9bb9a798260b6de4d493f53df344ba8d83"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "Trailing theo bước giá lẻ, thay callback ngay sau đỉnh.",
+  "coverage_gap": "Không đổi được khoảng trailing của task đang chạy",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 18
+}

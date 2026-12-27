@@ -8,6 +8,7 @@ mod execution;
 mod fill_bracket;
 mod protection;
 mod references;
+pub(crate) use references::KnownRules;
 mod reports;
 mod state;
 mod types;

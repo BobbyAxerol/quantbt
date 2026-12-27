@@ -413,6 +413,47 @@ def test_walkforward_endpoint_routes_supported_arbitrage_signal():
     assert "package_target_units" in result.metadata
 
 
+def test_package_wfo_scorer_uses_the_same_hedge_as_deployment():
+    index = _idx()
+    elapsed = np.arange(len(index))
+    market = {
+        "A": _bars(index).assign(close=100. + .7 * elapsed + np.sin(elapsed / 3.)),
+        "B": _bars(index).assign(close=100. + .45 * elapsed + np.sin(elapsed / 5.)),
+    }
+    for frame in market.values():
+        frame[["open", "high", "low"]] = np.repeat(frame["close"].to_numpy()[:, None], 3, axis=1)
+    spec = BasisArbitrageSpec(
+        "hedge-score",
+        (ArbitrageLeg("A", 1., contract_size=2.), ArbitrageLeg("B", -1., contract_size=.5)),
+        HedgePolicy(HedgePolicyKind.BASE_QTY_EQUAL),
+        SizingPolicy(SizingPolicyKind.TARGET_BASE_QTY, base_qty=2.),
+    )
+    hedge_ratios = {"B": pd.Series([-2., 50.], index=index[[0, -1]])}
+
+    def strategy(data, params, train_index, test_index, fold):
+        return pd.Series(1., index=test_index)
+
+    account = dict(backend="native_vectorized", initial_capital=1000., leverage=5.,
+                   use_funding=False, fee_rate=0.)
+    endpoint = QuantBTEndpoint.walk_forward(
+        strategy_class=strategy, split_mode=2022, split_frequency="quarterly",
+        target_mode="arbitrage", arbitrage_spec=spec,
+        optimization_config={"scoring_backend": "endpoint"}, **account,
+    )
+    result = endpoint.backtest(data=market, params={}, hedge_ratios=hedge_ratios)
+    study = result.metadata["walk_forward_result"]
+    first = study.folds[0]
+    details = study.best_trial["fold_metrics"][0]
+    direct = QuantBTEndpoint.arbitrage("basis", spec, **account).backtest(
+        data={symbol: frame.loc[first.train_index] for symbol, frame in market.items()},
+        signal=pd.Series(1., index=first.train_index),
+        hedge_ratios={"B": hedge_ratios["B"].iloc[:1]},
+    )
+    oracle = direct.full_report(trading_days=study.metadata["scoring_trading_days"], scope="full")
+    assert result.positions.loc[first.test_index[-1], ["Position_A", "Position_B"]].tolist() == [1., -8.]
+    assert details["is_sharpe_raw"] == pytest.approx(oracle["sharpe"])
+
+
 def test_walkforward_phase2_fixed_params_expose_fold_metrics_and_best_trial():
     idx = _idx()
     data = _bars(idx)

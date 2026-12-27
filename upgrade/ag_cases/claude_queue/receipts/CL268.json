@@ -1,0 +1,38 @@
+{
+  "attempt": "CL268-02",
+  "profile": "Offline synthetic. F11 close rejection despite an unfilled FOK",
+  "receipt": ".maturin/claude-review-01/receipts/CL268-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2bd91010d4feed6952af73a6132c393f4425274e35b23564176190482575cf04",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_pinned_today_not_approved_tif_of_the_add": 36
+  },
+  "trace_kinds": {
+    "pinned_today": 36
+  },
+  "sha256": {
+    "test_copy.py": "93b8b25ab57584eefe991e09a11a50c9a9a0627f3bcb329df163d207985b7ea5",
+    "plan_copy.md": "deee8cb36cad0bc6e88cc24242bb9fcc00e9036fd2693813171e80c1e02b7581",
+    "direct.xml": "636b7c8634bbae515daf0c57d06446fb604a242153207bee4d3614d6996aeb76",
+    "rebuilt.xml": "5eca50c63c26b3a8687eff1a714a03ec845c20a9368be7990bb00bae0ef8c0f4",
+    "direct.trace.jsonl": "4a5174d3554b26686e46367315dfc1c93a60c7e1816b5aafc86815f2351cb886",
+    "rebuilt.trace.jsonl": "4a5174d3554b26686e46367315dfc1c93a60c7e1816b5aafc86815f2351cb886",
+    "report.md": "0477c31ffde4774142b3fab57b2c05ba173795764ce470eb5110a16367c12c6a",
+    "cleanup.json": "04842bbb77f75167803a04082c9a5689d5a3ce2a17ef4f441b13e0bbdc395e65"
+  },
+  "reviewer_reported": {
+    "requests": "36",
+    "comparisons": "18; 24"
+  },
+  "independent_replay": {
+    "cases": 36,
+    "trace": "4a5174d3554b26686e46367315dfc1c93a60c7e1816b5aafc86815f2351cb886"
+  },
+  "witness": "A 3-lot FOK with depth 2 fills zero. Order 500 is refused with RESERVATION_BOUND_EXCEEDED. Open."
+}

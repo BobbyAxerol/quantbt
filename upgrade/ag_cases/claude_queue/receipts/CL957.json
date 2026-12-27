@@ -1,0 +1,43 @@
+{
+  "attempt": "CL957-01",
+  "profile": "Synthetic offline. test_a_wrong_second_correction_is_refused_after_the_restore, test_exact_copy_of_the_second_correction",
+  "receipt": ".maturin/claude-review-01/receipts/CL957-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6ebf6d53f69ee656c1e0298e6c6659e17c6ca525f6bd6c1a7e47980cf765a7ce",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_a_wrong_second_correction_is_refused_after_the_restore": 4,
+    "test_exact_copy_of_the_second_correction": 2,
+    "test_recorded_revision_three_after_one": 2,
+    "test_restore_around_the_second_correction": 30,
+    "test_second_correction_that_changes_nothing": 2,
+    "test_the_position_is_flat_before_the_second_correction": 4,
+    "test_two_hops": 4
+  },
+  "trace_kinds": {
+    "restore": 40,
+    "guard": 4,
+    "control": 2,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "2ac85d572600e4452974de6d2b8f818ff9d342c9c7203bba6c64d2591d3a1b9d",
+    "plan_copy.md": "4a798fbb7f8db5a874cd5f714921020238dd8ad4f4903f34b3f01f6228e6a8f3",
+    "direct.xml": "d9d092c842455cc44535a44d493c54521876da39555047acd0c462c84cb6154b",
+    "rebuilt.xml": "98c577c74c4f355101f684452dd81b6925015402b150b4bab0e47b5de1297ab9",
+    "direct.trace.jsonl": "564e0440d321a3db625873f83c2e39ffd1d91708ead368ed62baa129d530b351",
+    "rebuilt.trace.jsonl": "564e0440d321a3db625873f83c2e39ffd1d91708ead368ed62baa129d530b351",
+    "report.md": "8f1e5dfdda62eb8f825cd46438039737636dc84034daf4c00b79ee77325f16ce",
+    "cleanup.json": "a42b41115a0010c7bcd3d46e4088e14dce971ad2c0f6a324db30800c4f8a5b24"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Restore checkpoint ngay trước lần correction thứ hai có cùng bill ID",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F13"
+}

@@ -1,5 +1,6 @@
 //! Financial legs use the existing carry action and its canonical feedback.
 use super::*;
+use crate::account::carry::orders::risk::MoneyUnitsV1;
 use crate::account::risk::{RiskRequestV1, assess_risk_v1};
 
 impl CarrySessionV1 {
@@ -401,19 +402,15 @@ impl CarrySessionV1 {
         {
             return invalid("package borrow collateral/profile unavailable");
         }
+        let money = MoneyUnitsV1::new(&self.account.plan, &request.frame)?;
         for (a, b) in before.actual.units.iter().zip(&after.actual.units) {
-            let (Some(ai), Some(bi), Some(am), Some(bm)) = (
-                a.initial_shortfall,
-                b.initial_shortfall,
-                a.maintenance_shortfall,
-                b.maintenance_shortfall,
-            ) else {
+            let Some(worsened) = money.worsened(a, b) else {
                 return invalid("package borrow margin unavailable");
             };
             if a.account != b.account || a.liquidity.len() != b.liquidity.len() {
                 return invalid("package borrow risk identity mismatch");
             }
-            if bi > ai || bm > am {
+            if worsened {
                 return Ok(false);
             }
             for (x, y) in a.liquidity.iter().zip(&b.liquidity) {

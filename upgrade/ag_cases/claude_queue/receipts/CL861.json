@@ -1,0 +1,60 @@
+{
+  "attempt": "CL861-02",
+  "profile": "Synthetic offline. test_one_refused_one_working_then_stop",
+  "receipt": ".maturin/claude-review-01/receipts/CL861-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7e908afa7d38553c0dcf045f6c322f21bed61610d70f9c899e3112c775bc30fb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_one_refused_one_working_then_stop": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "0ac8144746b0c0e3a6f63e8d229375bbbe3381a75974d61841351e0a48de833e",
+    "plan_copy.md": "bcac30fc01740333c4d87f3f742f618dc9287d5f780e7ef186d0c1019314cbe9",
+    "direct.xml": "abec94d07f32f3858709cfac2395cf2b520c10b81598519be958686233f1b78b",
+    "rebuilt.xml": "c4e0738374b9135f0542deb93f41476cf177fbeb250afe25304f5bac0847b370",
+    "direct.trace.jsonl": "21c614a36c7fd9437776e1c7c8e2df4123347188cfa7f4dc4d5ba89a0684329c",
+    "rebuilt.trace.jsonl": "21c614a36c7fd9437776e1c7c8e2df4123347188cfa7f4dc4d5ba89a0684329c",
+    "report.md": "f60da76ed66a6e9e2791e6b4441970859d88f749234137d61f06475f08e51018",
+    "cleanup.json": "a2086370cac1740650789281129e2bcff9252bea77efce886483cfc385b1e5fa"
+  },
+  "failed_ids": [
+    "test_one_refused_one_working_then_stop[-1-client-fill-one-refused-both-touched]",
+    "test_one_refused_one_working_then_stop[-1-native-fill-one-refused-both-touched]",
+    "test_one_refused_one_working_then_stop[1-client-fill-one-refused-both-touched]",
+    "test_one_refused_one_working_then_stop[1-native-fill-one-refused-both-touched]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Hai TP cùng trigger, một rejected một working không fill, rồi stop xuyên",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_one_refused_one_working_then_stop[1-native-fill-one-refused-both-touched]",
+    "request_hash": "37aa87f1723f29d6ea2317f76d684fce8150cd1cd56fd060dc66f970de33a53a",
+    "observed": {
+      "at34": 0,
+      "cash": 20000,
+      "held": 8,
+      "prices": [],
+      "total": 0
+    },
+    "expected": {
+      "at34": 8,
+      "cash": 19952,
+      "held": 0,
+      "prices": [
+        94
+      ],
+      "total": 8
+    }
+  }
+}

@@ -10,13 +10,13 @@ use quantbt_domain::cancel_creator_scope::CancelCreatorScopeV1;
 use quantbt_domain::generated_chronology_contracts::{
     CHRONOLOGY_BUNDLE_FINGERPRINT, CONTRACT_CODE, CONTRACT_ID,
 };
-use quantbt_engine::session::REJECT_FOK_INSUFFICIENT_QUANTITY;
 use quantbt_engine::session::chronology::CapacityCloseoutProgressV2;
 use quantbt_engine::session::chronology::ForcedCloseoutWitnessV1;
 use quantbt_engine::session::chronology::{
     ChronologicalCommandDispositionV1, ChronologicalOHLCV1, ChronologicalOrderTransitionV1,
     ChronologyPhaseV1, ChronologyPointV1, ChronologyRecordV1, ModeledPathV1,
 };
+use quantbt_engine::session::{REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY};
 use std::collections::HashSet;
 
 mod batch;
@@ -862,7 +862,10 @@ fn emit_order_views_extended(
         for (index, command) in commands.iter().enumerate() {
             let valid_reject = (1..=max_reject).contains(&command.reject_code)
                 || (command.action == full::ACTION_REPLACE
-                    && command.reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY);
+                    && matches!(
+                        command.reject_code,
+                        REJECT_FOK_INSUFFICIENT_QUANTITY | REJECT_EXPIRED_REPLACEMENT
+                    ));
             if i64::try_from(index).ok() != Some(command.local_row)
                 || command.source_command_index < -1
                 || (!(0..=4).contains(&command.action)
@@ -1168,7 +1171,10 @@ pub(crate) fn validate_buffers_extended(
         let valid_reject = (0..=max_reject).contains(&events.reject_code[i])
             || (events.kind[i] == full::EVENT_REJECT
                 && events.status[i] == full::STATUS_REJECTED
-                && events.reject_code[i] == REJECT_FOK_INSUFFICIENT_QUANTITY);
+                && matches!(
+                    events.reject_code[i],
+                    REJECT_FOK_INSUFFICIENT_QUANTITY | REJECT_EXPIRED_REPLACEMENT
+                ));
         !(0..=7).contains(&events.kind[i])
             || !(0..=3).contains(&events.status[i])
             || events.order_id[i] < -1

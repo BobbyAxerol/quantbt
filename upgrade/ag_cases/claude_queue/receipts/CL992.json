@@ -1,0 +1,36 @@
+{
+  "attempt": "CL992-01",
+  "profile": "Synthetic offline. test_peak_in_the_minute_without_a_fill, test_restore_in_the_quiet_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL992-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bcf5930d832ea1faeeba635f12702d333aeb07a424285b53442d6290c17669ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_peak_in_the_minute_without_a_fill": 8,
+    "test_restore_in_the_quiet_minute": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "6499a568a0c988bb1180b31e4f941117b46b138e011abc8e4dcd4fa81932c4be",
+    "plan_copy.md": "09ed051902b9d6172c11c0ef5d15455e04813d935e4bde5b8409cffdb42750a9",
+    "direct.xml": "069fedc82daa7111f06ba482bad86ca406d06eaa080a8ed6a8a27acb9dad1cb2",
+    "rebuilt.xml": "734894b5fb67dae0a972fb174d9c84ffce2f2929e9912c6b63ddac5c01adfe57",
+    "direct.trace.jsonl": "5db9458895876020f2caeb0f66d2d46870875629cf69baade9588ec37df4c3e5",
+    "rebuilt.trace.jsonl": "5db9458895876020f2caeb0f66d2d46870875629cf69baade9588ec37df4c3e5",
+    "report.md": "fbf4cebd3cadfc5a523f19bb59d67eed9501620a37b1d984bf51e972aa041bf1",
+    "cleanup.json": "9943f8089526755a4ab1f4c97aae73d45c60405e627cf52c2f0500ac97f8520c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Bracket có entry chia ba phút. Kiểm phút giữa không có khớp nhưng trailing đổi đỉnh.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F17"
+}

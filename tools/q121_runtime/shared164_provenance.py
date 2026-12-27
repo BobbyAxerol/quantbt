@@ -2,9 +2,8 @@
 from .family164_oracle import _array, _require
 
 
-def pending_cancel(order, request, *, task, order_id, command_id, revision,
-                   account, symbol, side, economic, available, received):
-    """Validate submitted facts; a pending cancel does not itself cause a fill."""
+def submitted_pair(order, request, *, task, order_id, command_id, revision, account, symbol, side):
+    """Bind an entry and its explicit cancel even when neither generated a fill."""
     schema = (
         ('command_ids', 4, 'iu'), ('command_ids_valid', 4, 'b'),
         ('command_keys', 2, 'iu'), ('command_keys_valid', 2, 'b'),
@@ -51,6 +50,15 @@ def pending_cancel(order, request, *, task, order_id, command_id, revision,
              and int(columns['command_times'][place, 0]) == entry
              and int(columns['command_times'][cancel, 0]) == requested,
              'pending-cancel request clock differs')
+    return place, requested
+
+
+def pending_cancel(order, request, *, task, order_id, command_id, revision,
+                   account, symbol, side, economic, available, received):
+    """Validate submitted facts; a pending cancel does not itself cause a fill."""
+    _, requested = submitted_pair(order, request, task=task, order_id=order_id,
+        command_id=command_id, revision=revision, account=account, symbol=symbol, side=side)
+    profile = request.order_bundle.profile
     effective = requested + profile.cancel_latency_ns
     _require(requested < economic <= available < effective
              and received == available + profile.feedback_latency_ns,

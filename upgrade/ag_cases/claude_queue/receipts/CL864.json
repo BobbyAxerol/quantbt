@@ -1,0 +1,37 @@
+{
+  "attempt": "CL864-02",
+  "profile": "Synthetic offline. test_restore_between_the_clocks, test_stop_while_the_cancel_ack_is_late",
+  "receipt": ".maturin/claude-review-01/receipts/CL864-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2a7d872436b3b9c16441725df89e9e3e762bb211b13681a5d41156e2f59c2f45",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restore_between_the_clocks": 24,
+    "test_stop_while_the_cancel_ack_is_late": 16
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 24
+  },
+  "sha256": {
+    "test_copy.py": "738e51583944e49f67e85953e9ed77d75f77106754a0b0351b3d0bf2d47fabe3",
+    "plan_copy.md": "bcf3393b5633c7a517f6271ae7e2daf157169ad44b8caeb3fcebaa35ed6c6a08",
+    "direct.xml": "0e7d02a65965b4d7bada8fe379b56d47db9688e140bc40b8069488689610c5ab",
+    "rebuilt.xml": "3c610cef8655e221aac3b5c6820bb23a5366507626c070f9b9d53f740dd01b56",
+    "direct.trace.jsonl": "fdaf33fc0b9205c5b3694968d94320b25ad2d9960f6a2075ec209ab4a7bb8a76",
+    "rebuilt.trace.jsonl": "fdaf33fc0b9205c5b3694968d94320b25ad2d9960f6a2075ec209ab4a7bb8a76",
+    "report.md": "58c8db6307628c3f08de30bcab336e02b4e76e4feaa5f4c5ab68971e5505ab5e",
+    "cleanup.json": "7e51a5e5917e0c1008e3ad6aac79fb1fc632ef69f46c69860554adcffb601215"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Stop chạm trong lúc ACK hủy TP về muộn một phút, restore giữa hai clock",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F17"
+}

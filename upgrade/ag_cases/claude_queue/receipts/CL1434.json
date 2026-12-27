@@ -1,0 +1,75 @@
+{
+  "attempt": "CL1434-02",
+  "profile": "Synthetic offline. test_control_a_late_fee_that_keeps_the_sign, test_each_cutoff_uses_what_has_arrived",
+  "receipt": ".maturin/claude-review-01/receipts/CL1434-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "74bb702f54d3d7dd8d4e75ca7c67aa54ec344c6b46e4655c3251fdd143dac713",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_control_a_late_fee_that_keeps_the_sign": 2,
+    "test_each_cutoff_uses_what_has_arrived": 10
+  },
+  "trace_kinds": {
+    "new": 10,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "07ffe0e57c8da27b75a5a9c25b95a639530c71ca63c94c8b1d5916fa6e376c64",
+    "plan_copy.md": "0b4cb8efd1f1019f197036adeeb11a7ee9f1f79b08fd37fb4b8e2d9b14661f55",
+    "direct.xml": "83853348e5227ac2b60e945635b45b354051743cb2f1c705501b0d696564ca61",
+    "rebuilt.xml": "4be2803c69a3eddfb6e1deef8c5954ba51ba3a44099f58c37b326cda157bb6ef",
+    "direct.trace.jsonl": "d2d9a3741c839791daec13c413d2c460b6ae2227f2732befb29d8abaebf16e0e",
+    "rebuilt.trace.jsonl": "d2d9a3741c839791daec13c413d2c460b6ae2227f2732befb29d8abaebf16e0e",
+    "report.md": "04289d46dd858b3d3a029fc46f3edeb47c5106d79f42abf646fcfcbdfb8b25ff",
+    "cleanup.json": "314cc528c29c8ebad02905dc0027160cdd3b873de76f760ba39df8c184f3ec4a"
+  },
+  "failed_ids": [
+    "test_each_cutoff_uses_what_has_arrived[6--1]",
+    "test_each_cutoff_uses_what_has_arrived[6-1]"
+  ],
+  "reported_distinct_hashes": 12,
+  "assignment": "Phân loại thắng giữa hai account. Kiểm cùng mã hai side đóng khác clock, phí một side trễ.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_each_cutoff_uses_what_has_arrived[6-1]",
+    "request_hash": "13d4a681a0334af1e95dea5403378cf9663b6134004b6340b48ae04d69694001",
+    "observed": {
+      "action": {
+        "counts": [
+          2,
+          1,
+          0,
+          1
+        ],
+        "net_cents": 10.0,
+        "win_rate": 0.5
+      },
+      "wallets": [
+        10,
+        0
+      ]
+    },
+    "expected": {
+      "action": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "net_cents": 10.0,
+        "win_rate": 1.0
+      },
+      "wallets": [
+        10,
+        0
+      ]
+    }
+  }
+}

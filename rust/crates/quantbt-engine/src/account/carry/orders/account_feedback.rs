@@ -28,6 +28,29 @@ impl CarrySessionV1 {
         #[cfg(feature = "runtime-profiling")]
         let _profile =
             crate::runtime_profile::Span::new("orders.account_commit_inclusive", operations.len());
+        if let Some(plan) = self.spot_liability_plan(operations)? {
+            self.commit_prepared_account_effects_v3(
+                source_event_id,
+                economic_at,
+                available_at,
+                received_at,
+                &plan.operations,
+                plan.preview,
+            )?;
+            self.consume_order_operations(plan.operations.len() - operations.len())?;
+            let state = self.order_execution.as_mut().expect("staged orders");
+            for (handle, id) in plan.tokens {
+                state
+                    .orders
+                    .get_mut(handle)
+                    .expect("staged order")
+                    .reservation_id = id;
+            }
+            if let Some(queue) = plan.queue {
+                state.liquidity_queue = queue;
+            }
+            return Ok(());
+        }
         let preview = self
             .account
             .preview_batch(operations, self.mode, FinancialFaultV1::None)?;
@@ -57,7 +80,7 @@ impl CarrySessionV1 {
                 .commit(preview, FinancialFaultV1::None)
                 .map(|_| ());
         }
-        self.validate_revised_reduce_only(&preview)?;
+        self.validate_revised_reduce_only(&preview, None)?;
         let feedback = self.prepare_account_feedback(
             source_event_id,
             economic_at,

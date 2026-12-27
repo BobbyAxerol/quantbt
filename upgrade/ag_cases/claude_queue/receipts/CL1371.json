@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1371-01",
+  "profile": "Synthetic offline. test_mandate_gone_before_or_after_the_fill, test_mark_on_the_clock_of_the_fill",
+  "receipt": ".maturin/claude-review-01/receipts/CL1371-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b36b14fb2ea3d33c3e095f605b08c0ac863eddd8636097afa1b930e2bb12a7f1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 50,
+  "trace_rows_per_role": 50,
+  "distinct_trace_request_hashes": 50,
+  "test_groups": {
+    "test_mandate_gone_before_or_after_the_fill": 6,
+    "test_mark_on_the_clock_of_the_fill": 1,
+    "test_mid_state": 6,
+    "test_restore": 13,
+    "test_the_fee_counts_before_the_mandate_ends": 24
+  },
+  "trace_kinds": {
+    "fee-first": 24,
+    "mandate-gone": 6,
+    "not-approved": 1,
+    "mid": 6,
+    "restore": 13
+  },
+  "sha256": {
+    "test_copy.py": "1955e531ee72ff7e8542a64ef19006235392154e02ceaaa5e20d1eac989558fa",
+    "plan_copy.md": "123856b8fd624f02106102fe40bbe38464f4b881a8cb2ff9fd4067743b1417d2",
+    "direct.xml": "6b39191d711aa486c36d93dc3b901ceebce44307ea0c9ddf8cfedb75c4306f0b",
+    "rebuilt.xml": "c6c1b11840a97f26d3dc9c32754e7405695ffedcd62ec7f48460da10bb51c633",
+    "direct.trace.jsonl": "2ea7ff03e381a43a056d70561f463b5a900f0b5d5dc1a211e022fb5bda29cd8b",
+    "rebuilt.trace.jsonl": "2ea7ff03e381a43a056d70561f463b5a900f0b5d5dc1a211e022fb5bda29cd8b",
+    "report.md": "5e4ed2b0b77815a11ff601fcb708e05e3979dadef20d3e2476a9e8960b0ee237",
+    "cleanup.json": "1d53fbb8d51f49fa361dba7543c3cb57dd52ec4079993128fd28efb77a6c9120"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 50,
+  "assignment": "Sự kiện liquidation bị chặn. Kiểm mandate bị hủy sau khi nhận fill nhưng trước khi charge phí.",
+  "pass_count_by_junit_per_role": 50,
+  "parent": "F18"
+}

@@ -1,0 +1,73 @@
+{
+  "attempt": "CL557-02",
+  "profile": "Synthetic offline. test_attribution_is_readable_per_owner, test_both_reports_arrive_at_the_same_ns_in_the_given_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL557-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "fa51628a1acce3b6cebc47337b7636e3ac030e0f49ec1b10da85d982caa43cfa",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_attribution_is_readable_per_owner": 8,
+    "test_both_reports_arrive_at_the_same_ns_in_the_given_order": 8,
+    "test_cash_and_virtual_ledger": 8,
+    "test_restore_after_the_first_t8_wake_keeps_attribution": 8,
+    "test_restore_after_the_first_t8_wake_keeps_cash_and_ledger": 8,
+    "test_swapping_the_order_changes_nothing_observable": 4
+  },
+  "trace_kinds": {
+    "precondition": 8,
+    "report_wake": 8,
+    "control": 8,
+    "invariance": 4,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "37ba48a5e9f914659a9e966a6d2086927e0029eb6a44f86b244b65e455a20292",
+    "plan_copy.md": "4b073c983201c58de24eb01e5322939ab5c762af8795734b019a996571ec0646",
+    "direct.xml": "19ae7df51ae71da29cffe99b36b23d19f300807b619798eeeb28ca21cef7f009",
+    "rebuilt.xml": "80b171535f92a203825e3d1dbce1ce3ab9d7a2ba516841d35e0a13d88db3294e",
+    "direct.trace.jsonl": "110f8e428275ba734bd25bbdcbf140193ae27c8e9d83471923a5d10754cbea04",
+    "rebuilt.trace.jsonl": "110f8e428275ba734bd25bbdcbf140193ae27c8e9d83471923a5d10754cbea04",
+    "report.md": "28469e0966312f4b22121bc85c8c13716bb25e7e023779ff3c1e31eae0b6ccaf",
+    "cleanup.json": "10553ec9e32c0d3b54274edde59aefdcced390dc4bc7b3fc6951dd8838e032a6"
+  },
+  "failed_ids": [
+    "test_attribution_is_readable_per_owner[long-on-reports-seven-first]",
+    "test_attribution_is_readable_per_owner[long-on-reports-three-first]",
+    "test_attribution_is_readable_per_owner[short-on-reports-seven-first]",
+    "test_attribution_is_readable_per_owner[short-on-reports-three-first]",
+    "test_restore_after_the_first_t8_wake_keeps_attribution[long-on-reports-seven-first]",
+    "test_restore_after_the_first_t8_wake_keeps_attribution[long-on-reports-three-first]",
+    "test_restore_after_the_first_t8_wake_keeps_attribution[short-on-reports-seven-first]",
+    "test_restore_after_the_first_t8_wake_keeps_attribution[short-on-reports-three-first]"
+  ],
+  "reported_distinct_hashes": 44,
+  "assignment": "Hai report cùng ns nhưng khác sequence. Giữ nguyên Decision slot, đảo thứ tự receipt, không đổi funding.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_attribution_is_readable_per_owner[long-on-reports-seven-first]",
+    "request_hash": "433610ee8cb14f873083c455218c1cb216d4894db8fa7e6acda2cca8093ac69f",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -12,
+          "c": -8
+        },
+        "entitled": {
+          "a": 0,
+          "b": 6,
+          "c": 4
+        },
+        "received": 31,
+        "revision": 1
+      }
+    ]
+  }
+}

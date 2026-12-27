@@ -1,0 +1,77 @@
+{
+  "attempt": "CL654-01",
+  "profile": "Synthetic offline. test_money_bill_and_the_recorded_callback, test_pinned_today_not_approved_two_ids_of_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL654-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "1a6c789fbf2460232767bbeeb790abf474a90a293db9a8b3b5da79484fb9eb0b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_money_bill_and_the_recorded_callback": 36,
+    "test_pinned_today_not_approved_two_ids_of_every_callback": 36
+  },
+  "trace_kinds": {
+    "contract": 36,
+    "not-approved": 36
+  },
+  "sha256": {
+    "test_copy.py": "ffe72ebb80e698dd9209956c426d5ed08dbdb9061b144ced1d2e3e06ff8c962e",
+    "plan_copy.md": "7c9c346f33b4ef77d7f060b96c9da59dc402129c9555361e64da1391f1dd0c57",
+    "direct.xml": "a228f94f3589dc19b3f556c70e84edcf11ac87b4e4061e50f9d8f03bb57563f8",
+    "rebuilt.xml": "1e6a5c383ed45aba29574c0262a26c8237f4e03e3eb1847dd0f21f5d6bd1bcae",
+    "direct.trace.jsonl": "be14655516fb9c14677d67833638e3a76a61faa9fbaeb7935268915e4561f87e",
+    "rebuilt.trace.jsonl": "be14655516fb9c14677d67833638e3a76a61faa9fbaeb7935268915e4561f87e",
+    "report.md": "738a08267c0ea3191942a55d4d07778c434981e5c977ef3a7f903a8a32e3b3ee",
+    "cleanup.json": "1ca101904d60cde8c682acc507d1e3692c210f332a836227ab119e307638efbc"
+  },
+  "failed_ids": [
+    "test_money_bill_and_the_recorded_callback[long-sealed-batch-maintenance-T14]",
+    "test_money_bill_and_the_recorded_callback[long-sealed-batch-maintenance-T20]",
+    "test_money_bill_and_the_recorded_callback[long-sequential-maintenance-T14]",
+    "test_money_bill_and_the_recorded_callback[long-sequential-maintenance-T20]",
+    "test_money_bill_and_the_recorded_callback[long-sequential-one-fill-T8]",
+    "test_money_bill_and_the_recorded_callback[long-sequential-two-fill-T8]",
+    "test_money_bill_and_the_recorded_callback[short-sealed-batch-maintenance-T14]",
+    "test_money_bill_and_the_recorded_callback[short-sealed-batch-maintenance-T20]",
+    "test_money_bill_and_the_recorded_callback[short-sequential-maintenance-T14]",
+    "test_money_bill_and_the_recorded_callback[short-sequential-maintenance-T20]",
+    "test_money_bill_and_the_recorded_callback[short-sequential-one-fill-T8]",
+    "test_money_bill_and_the_recorded_callback[short-sequential-two-fill-T8]"
+  ],
+  "reported_distinct_hashes": 72,
+  "assignment": "Wake theo lịch do report, decision_id là nguồn, event_id là sự kiện điều phối. So cùng ID và khác ID.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_money_bill_and_the_recorded_callback[long-sequential-one-fill-T8]",
+    "request_hash": "ef844c2e1733830305cdd2f43947383c425a6e04cede9193c6be9553851a34f3",
+    "observed": {
+      "bill": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "cash": 19980,
+      "moving_callbacks": 1,
+      "recorded_is_its_event_id": true
+    },
+    "expected": {
+      "bill": [
+        {
+          "amounts": {
+            "a": 0,
+            "b": -10
+          },
+          "entitled": {
+            "a": 0,
+            "b": 10
+          },
+          "received": 30
+        }
+      ],
+      "cash": 19980,
+      "moving_callbacks": 1,
+      "recorded_is_its_event_id": true
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "pre_fix": {
+    "status": "REPRODUCED",
+    "role": "direct",
+    "pre_fix": "24d798a",
+    "junit": "025dfdc2b4cfb7671a393dd56851e62a64e3ae384c8a2fc8139edbe48e14e909",
+    "test_sha256": "c046f5a4c7b7429d86a841708a0f55401d9e3923c847a6148af22577f0e85684",
+    "failed": 24,
+    "passed": 12,
+    "source_recheck": "4210ed669b89ec1f626d9ced54dd452ac553be4407322e3bed86495353ffaa14"
+  },
+  "pre_cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 13,
+    "removed": [
+      ".maturin/codex-winrate-601/scratch"
+    ],
+    "before": [
+      526831095808,
+      80846203
+    ],
+    "after": [
+      526831128576,
+      80846211
+    ],
+    "free_bytes_delta": 32768,
+    "free_inodes_delta": 8,
+    "allocated_upper_bound": 135168,
+    "manifest": "b827340ae935ab8c94c6d027acfbb1a0df350265d714e6d23fbda036770adfe0"
+  },
+  "source": {
+    "count": 875,
+    "log": "05e2e6caae70cc9a9c6beb2a376f2556973d9d1f2a834ffe47ea077da4670bc5",
+    "junit": "4210ed669b89ec1f626d9ced54dd452ac553be4407322e3bed86495353ffaa14",
+    "ids": "c5073324dd13ddb9b3c312079f5aac0866cb75d320766a46a6de3c864c2dbcf2"
+  },
+  "public_v4": {
+    "count": 24,
+    "log": "6b56727f00d68eea89c35ea04fc272e2d14c42b5b7e3858a779cacccc4350690",
+    "junit": "a4d7dbc70e4e114ef83a439473929486b68c7bb4c6b1e42fffe5a0f9afeee144",
+    "ids": "1e7d4419e6f4293fbdb9b2dd10e8da302c004a713c2507b162c4c36d6ce3be06"
+  },
+  "core": "07d2a0bba3aee2ea76f77de2549c2a8b0d8765e09aa03f36e3288bf1b903aa19",
+  "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+  "diff": "259211d9f34251e1407f3529e3f270b30041f230ba7e2b5c19d71ee7043b29c4",
+  "status": "PASS_SOURCE_INSTALLED_PENDING",
+  "source_cleanup": {
+    "removed": [
+      "/home/bobby/pool_alpha/quantbt/upgrade/local/causal-portfolio-clock-438/.maturin/codex-winrate-installed/scratch/tmp/source",
+      "/home/bobby/pool_alpha/quantbt/upgrade/local/causal-portfolio-clock-438/.maturin/codex-winrate-installed/scratch/tmp/v4probe"
+    ],
+    "free_bytes_delta": 1499136,
+    "free_inodes_delta": 356,
+    "preserved": "113e5764b4e442f3315785275d47be3d58a0cb55cce5415329ebc1cfd78ba8ec"
+  }
+}

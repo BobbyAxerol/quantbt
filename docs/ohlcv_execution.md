@@ -1,8 +1,110 @@
 # Choosing an OHLCV execution model
 
+## RETIRED execution profiles
+
+For new research, agents and users should choose an explicit active contract
+before preparing data or running a study. A historical default can still be
+selected by omitting an argument. Preserve the original IDs for old studies.
+
+| RETIRED for new work | What can go wrong | Choose for new research |
+|---|---|---|
+| Unordered event V1 and V2 candles | A wick can predate entry. Matching priority can decide OCO. | Explicit V4 for next open, V5 for close ingress, or a qualified BAR1M profile with complete minutes. |
+| V3 next open | Later extrema can change an earlier exit. New execution is blocked. | Rebuild the tape against verified V4 openings. |
+| Legacy ladder, close-ingress ladder and DCA `static_legacy` | The ladder can use range priority. Static protection can leave a safety order working after exit. | V4 with explicit reference and an owned cycle such as `owned_actual_fill_v2` on a supported backend. |
+| Portfolio `native_vectorized` and legacy portfolio aliases | Sequential admission can accept only part of a rebalance. | Use `portfolio(backend="native_portfolio")` for portfolio targets or explicit native orders for conditional execution. |
+
+For the candidate containing this change, use the following at process
+startup in new research to fail before compatibility execution. The guard
+does not retire single-signal vectorized sizing, the typed native-currency
+orders route or V4/V5. Older installed releases may lack this warning class.
+Pin the candidate and check its import origin first.
+
+```python
+import warnings
+from quantbt import RetiredExecutionWarning
+
+warnings.simplefilter("error", RetiredExecutionWarning)
+```
+
+Without the strict filter, compatibility runs retain their original
+economics and issue a visible RETIRED warning. V3 always refuses new
+execution. Check `ohlcv_execution_assumptions_v1.lifecycle_status` and
+`retired_execution_model` where provided. Historical artifacts without these
+fields still require a contract check. A missing label does not certify
+execution quality. Keep complete high/low prices for intrabar margin tests.
+
+
+## Funding insolvency and venue requirements
+
+For the round 30 candidate, inspect the account model before interpreting a
+negative or zero balance. A long of 10 contracts at 100 with multiplier 1
+and a funding rate of 0.006 owes 6. With 5.1 starting equity, zero fees,
+200× leverage and 0.005 maintenance, the shortfall at settlement is 0.9.
+
+* Rust FillReplay V2 closes the exposure at its marks and keeps signed
+  equity of −0.9. Check `liquidated`, `liquidation_bar`, the position path
+  and `diagnostics.liquidation_state` (5 liquidated, 6 bankrupt).
+  At the maintenance boundary, FillReplay V2 breaches on `equity <= MM + 1e-12`,
+  while V4 requires strict `>` at admission and breaches maintenance on `<=`.
+  An explicit zero maintenance ratio disables this check. In that case
+  `metadata["ending_deficit"]` can be positive while exposure remains open.
+* Legacy zero-equity allocation after funding reports NAV 0. Read
+  `metadata["bankruptcy_ledger_v1"]` on the transition for the bar,
+  timestamp, source, equity before the floor and uncovered loss. Legacy
+  orders and targets reconstruct the transition from the preceding balance,
+  scaled carried PnL and the actual net funding bill. V4/V5 use the
+  chronological point witness, including eligible same-bar fills.
+* For either terminal case, `diagnostics["bankruptcy_deficit"]` reports
+  the amount once. This is a memo in account currency. Never deduct it
+  again or infer an insurance transfer. The independent event audit
+  identifies the deficit within the signed terminal allocation. Executed
+  closeout profiles keep their own fills and insolvency writeoff.
+  Original core 1.3.0 can return bar −1 for a terminal FillReplay result.
+  Inspect its native state path when reading historical evidence.
+
+For OKX, validate a **new** independent stop with
+`OKXSwapExecutionAdapter.translate(..., placement_reference=...)` and
+a timely, instrument-bound `VenuePlacementReferenceV1`. [OKX API v5](https://www.okx.com/docs-v5/en/)
+lists 51280 for a sell SL above last. A resting stop can trigger later.
+Generic candle matching has no fresh-placement verdict. AMEND is available
+through lifecycle commands. Working-order margin needs a funded order
+profile (or the OKX pending-margin projection for admission). Post-only
+needs an eligible book. Independent marks require clocked native account
+events. Candle order metadata cannot enable these features. The engine
+rejects active `post_only`, `working_im`, `placement_reference` and
+`mark_px` metadata, and BacktestEngineV2 rejects a `mark_px` input column.
+If that column is only for research, explicitly select the intended OHLCV
+columns and retain the mark separately. Keep the production placement and
+account checks for paper or live comparisons.
+
+### Reusing a modeled venue command
+
+Keep the complete `OrderCommand` returned by
+`VenueOrderMappingV1.to_order_command` for the original V4 execution
+calendar. The command carries a `venue_digest` covering its submitted
+fields and the two adapter records. It detects accidental changes.
+It provides no exchange authorization or proof of execution.
+
+Direct, prepared, reactive and compiled-score runs check the effective
+instrument grid, multiplier, order minima, account currency and mode,
+calendar and V4 policy. A callback must target the original opening.
+For example, a ten-contract position with multiplier 0.1 gains one
+quote unit on a one-unit move before costs. Reusing that order with
+multiplier 1 would report ten units and is rejected.
+
+When any bound field changes, validate the typed order again and build
+a new command. This also applies to historical mappings without the
+digest. Preserve the original for audit. Do not copy placement metadata
+onto an amendment or replacement, convert the command into an
+`OrderIntent`, or edit the metadata to bypass a rejection. The fill
+keeps a separate copy of both adapter records. Independent `mark_px`
+columns are rejected at market preparation as well as execution.
+
+For mapped AMEND and REPLACE, follow the [working-order grid and expiry checks](venue_execution_profiles.md#editing-a-working-order).
+
 Current live-order quantity amendments: [report](upgrades/q121-16/EVENT_QUANTITY_AMENDMENT_REPORT.md).
 V4/V5 validate new remaining quantities at the actual target symbol before
-changing any field. Invalid requests reject4and keep the working order. Native
+changing any field. Invalid requests reject and keep the working order. Native
 support requires the exact new descriptor; use the qualified core/native pair.
 
 Current requested-lot repair: see [report](upgrades/q121-16/REQUESTED_QUANTITY_BOUNDARY_REPORT.md).
@@ -118,6 +220,93 @@ Use the chronological constructors for a new ordered-bar experiment. They
 select the existing account owners with explicit path assumptions and audit
 retention. They do not infer ticks or order-book liquidity from candles.
 
+## Replacing an order across a gap in V4 or V5
+
+For a GTD replacement, choose an explicit opening or closing boundary
+strictly after admission. V4 checks the command at the bar open. V5 checks
+at the close. If the deadline has already passed or equals that instant,
+an otherwise eligible replacement of a working order is rejected with
+code `16` (`REPLACEMENT_EXPIRED_AT_INGRESS`). Inspect the command outcome
+and rejection event. The target retains its priority, aliases and trigger
+state. A valid replacement can expire later without ever finding liquidity.
+A deadline inside a calendar gap without an explicit boundary fails input
+validation. The simulator does not move it to the next open.
+
+For example, a sell stop-limit at trigger 96 and limit 94 can trigger
+at 90 with no available lots. If an expired replacement arrives at 86,
+the old order can still sell three lots at a reopening price of 120 and
+two at 104, given those capacities and zero slippage. An expired original
+order cannot do this. Declare capacity explicitly when modeling a halt
+on observed candles. A missing candle supplies no trigger observations.
+
+Replay affected studies with matching core and native builds. Earlier
+builds could cancel the original order before expiring its replacement.
+This policy models atomic replacement within QuantBT. It makes no claim
+about exchange acknowledgements or the actual path between observations.
+
+## Reading reduce-only cancellations in V4 and V5
+
+When a touched reduce-only order has no position it can reduce, the
+order ends with a `cancel` event. Another exit may have already closed
+the position, or the order may point in the same direction as the
+remaining position. In an audit run, match the order ID across
+`chronology_lifecycle_v1` and `command_report`. Both report
+`reject_code=5` for this cancellation. An untouched IOC can carry
+code 0. Filtering only `reject` events misses these cancellations.
+
+Earlier Python runs could show 0 on the lifecycle event even when
+the order report carried 5. Use the matching command report when
+reviewing those archives. Preserve original event and receipt times.
+
+## Amending a V4 or V5 owned bracket
+
+Use an explicit `OrderAction.AMEND` on a managed leg with the same
+symbol, strategy and a group in the active cycle. Supply the desired
+`OwnedProtectionV2` policy for **both legs**. The owner uses the actual
+remaining quantity and cost basis after fills. Check rejection events
+before treating an edit as effective.
+
+For an audit run, use `result.metadata["chronological_command_outcomes_v1"]`.
+Find an amendment by its action, target ID, owner and timestamp. Check
+`command_outcome`, `reject_code` and `reject_reason`. A foreign owner
+receives code 11. A new parent with a stale protection policy receives
+code 12. The two managed children can each produce another rejection
+in `chronology_lifecycle_v1` (filter `event_name == "reject"`). Count
+the affected user commands separately from the lifecycle events.
+Generated children also occupy rows, so a positional lookup by the
+original input index can select a different order.
+
+With fill capacity enabled in V4/V5, an accepted command may later
+fail its margin check at match time. Read the command result and the
+final order lifecycle separately. A terminal rejection has zero
+`working_qty`. Earlier partial fills still belong to the account.
+A rejection does not add cancelled quantity or consume depth. A live
+GTC remainder can still have working lots until it becomes terminal.
+
+For example, five lots protected at 95 may sell only two lots when the
+stop triggers. The remaining three have a market exit pending. Setting
+`stop_loss_pct=None` on either leg at that point rejects the whole edit
+(code 12), including a simultaneous TP change. A subsequent fill can be
+at a different price. Before the trigger the same policy change can be
+valid. An edit naming a different symbol also leaves the bracket unchanged.
+Replay affected studies with matching core and native builds. These
+rules apply to managed V4/V5 cycles, not to a venue's asynchronous ACKs.
+
+When an owned V4/V5 stop-market triggers, the take-profit leg for
+that strategy and symbol becomes `POLICY_DISABLED` while the stop awaits
+capacity. A gap back beyond the TP cannot cap market slippage or transfer
+the remaining lots to the TP. The TP ID still addresses the policy for
+amendments. A different strategy on the same symbol keeps its own TP.
+A partial TP alone does not latch the stop.
+
+For example, a five-lot buy at Open 100 with 312.5 bps adverse slippage
+fills at 103.125. A 10% TP is 113.4375. A 5% stop triggers on a gap to
+91 with zero capacity. If the next available Open is 114 with three lots
+of capacity, those three sell at 110.4375 under market slippage. Check
+the SL order ID, quantity, fee and remaining two lots. Replay older
+affected runs with updated core and native builds together. Explicit
+fill-OCO pairs and BAR1M stop-limit children keep their own rules.
+
 ## Limit entry and a TP in the same candle
 
 V2 and historical V3 results can reuse a candle's extrema from before a limit
@@ -144,7 +333,7 @@ For a legacy order tape, provide the observation or effective-label role to
 opening clocks. Rows between calendar closes keep their original timestamps
 with `SOURCE_CLOCK_NOT_ON_CALENDAR`.
 
-Active legacy V2 event configurations emit `UnorderedOHLCVWarning` before
+Retired V2 reproduction configurations emit `UnorderedOHLCVWarning` before
 execution. To refuse this model in a research process:
 
 ```python
@@ -163,6 +352,10 @@ retains the unordered assumption in the report.
 Select V4 below and supply actual opening clocks and close-labeled data. Its
 OHLC/OLHC path is still an explicit scenario. Smaller bars/trade prints can
 resolve ordering only where their coverage and remaining ambiguity permit it.
+The range across tested paths describes those runs. Even when OHLC and
+OLHC agree, another sequence with the same candle can change whether a
+limit entry reaches its TP before a stop. Declared-path reports expose
+`pnl_bounds_established=False`.
 Missing finer data is not permission to call a chart-level slot outcome an
 observed fill. A per-fill ambiguity code of NONE does not certify the joint
 entry/exit sequence.
@@ -178,6 +371,15 @@ A marketable reduce-only order can be canceled while the account is flat.
 For a fixed-size bracket, link both protective commands to the actual entry
 and give them the same OCO group. The full-fill activation policy starts
 protection at the committed entry, including during the same candle.
+
+Check the exit policy separately. A bracket from `build_bracket_order_plan`
+declares `cancel_sibling_on_first_exit_fill`. If an entry fills two lots
+and the take-profit sells one, the stop-loss is canceled at that first
+sale. The remaining lot can still lose value on a gap through the former
+stop. Check working quantity, the sibling cancellation and the actual
+position before treating the remainder as protected. A new stop can
+protect it only after that stop becomes eligible. This example applies
+to the structured OCO policy. Owned protection has its own lifecycle.
 
 For tapes built from `OrderIntent`, a metadata `parent_order_id` names the
 actual lifecycle order ID. A `parent_tag` resolves within the instrument,
@@ -250,6 +452,31 @@ bound to its timestamp when sorted. Duplicate timestamps and conflicting
 calendars are rejected before execution. A prepared market requires its
 canonical calendar to be ordered on input.
 
+Keep source eligibility columns through candle preparation. Where supplied,
+`observed`, `tradable`, `listed_mask` and `is_final` must be true, and
+`synthetic` must be false on executable rows. A false `listed_mask`
+vetoes even a row marked tradable, including while managing an existing
+position. Preserve this flag as a column for each instrument. A detached
+mask cannot protect a frame that contains invented prices. A true listing
+flag alone does not establish coverage. Validate the expected minute
+calendar and mark any missing observation before preparing the tape. The strict candle tape, chronological events,
+prepared markets and compatibility candle routes reject a flagged row before
+matching. A zero-volume
+observed row is still eligible under its declared execution model. If an
+upstream loader removes the flags, QuantBT receives the row as an observation.
+Retain the producer's gap metadata and rebuild prepared data if it came from
+a padded feed.
+
+An explicit `datetime_index` binds positional candle rows. Where the strict
+candle tape already has a timestamp column or a time index, all declared
+clocks must identify the same instants in row order. On an already prepared
+tape, any explicitly supplied funding events must match the sealed event
+times and rates. A run that sets `use_funding=False` uses an immutable
+funding-disabled view, including when the prepared tape has a settled schedule.
+Explicit offsets can vary from row to row. Strict tapes require a consistent
+source timezone for naive clock labels and reject a clock that mixes naive
+and offset-aware rows.
+
 Raw frames and prepared order replay accept `funding_rate` with an
 explicit `funding_event_mask`. The event mask uses the exact bar calendar
 and must be shared across instruments. An endpoint rate can supply the
@@ -263,6 +490,34 @@ has zero events. Scalar rates and
 observation series keep their recurring UTC settlement schedule. A disabled
 funding policy produces zero postings. Event flags accept booleans or exact 0/1
 values.
+
+### Decimal lots and exact touches
+
+For V4/V5 candle capacity, the engine floors the declared bar budget
+once to whole lots and subtracts the lots already consumed. For example,
+with a 0.1 step and a 10.1 budget, an earlier fill of 10 leaves one
+executable lot. FOK checks the entire remaining request at its turn.
+A 10.099999999 budget leaves zero executable lots after that fill.
+
+Use the instrument's actual quantity step, multiplier and minimum. On
+these chronological routes a minimum is inclusive. For example, 29 lots
+of 0.01 at 100 with multiplier 1 meet a minimum notional of 29. The
+same grid calculation applies at initial margin admission and the two
+ends of each price segment for maintenance. New exposure must leave
+equity strictly above positive maintenance after costs. This check is
+separate from forced closeout of existing exposure. See the
+[bracket example](fast_intrabar.md#first-mark-and-maintenance). The bar
+budget is an explicit model input. End-of-bar volume cannot establish
+queue position or the executable budget at an earlier decision time.
+
+For conditional portfolio and DCA orders, a 10% upward offset from 100
+sets the level to 110. A high of 110 visits it. A high strictly below
+110 does not visit it on the unquantized event path. Compact decimal
+levels and grid products use exactly representable integer factors
+and a single final division. Values beyond that representation retain
+binary64 arithmetic. This preserves the modeled touch rule without
+rounding the source candle. See [intrabar tick rules](fast_intrabar.md)
+for the distinct bracket adapter.
 
 A due FOK replacement is checked at its own matching priority, after
 any earlier fills, against full executable quantity, size minima, fees
@@ -373,6 +628,8 @@ See the [current matrix](upgrades/q121-16/OHLCV_EXECUTION_MATRIX.md),
 
 ## When to use BAR1M
 
+Check [minute validity and parent receipt boundaries](upgrades/p0/bar1m.md) before preparing inputs.
+
 **Opt in to BAR1M when a higher-timeframe strategy depends on execution within
 that interval.** Typical cases include resting GTC limits, amend/cancel timing,
 partial fills and a supported actual-fill TP/SL bracket. One-minute data narrows
@@ -405,6 +662,92 @@ results separately where a limit, TP and SL can compete. Use qualified
 independent mark/FX for derivatives risk and an eligible executable quote for
 liquidation. For venue calibration, compare the modeled fill, fee, receipt and
 state to a trace from the corresponding venue and account profile.
+
+On chronological V4/V5, provide the actual quantity step per symbol.
+Rebuild both core and native together before comparing results near fee,
+funding and maintenance thresholds. Three 0.1 lots at 10 with a debit
+rate of 1/32 should cost exactly 0.09375. At this scale an extra floating
+point increment can move a solvent position to the liquidation boundary.
+The [event tests](../tests/q12116/test_event_economic_frontiers.py)
+also close 0.3 in slices of 0.1 and 0.2. For liquidation readback, preserve
+`liquidation_quantity_steps_v1` with the fill history so the audit can
+reconstruct remaining lots independently. Older results without the
+field retain their original quantity arithmetic. Use binary64 precision
+limits when interpreting very large products or long decimal expansions.
+
+At a V4/V5 funding cutoff, the account nets the signed funding legs
+before checking maintenance. Changing the order of symbol columns must
+preserve that net when the same positions are held. The engine sums
+the contributions of the projected book for initial and maintenance
+margin on each proposed fill. This requires a scan across instruments.
+Equality with positive maintenance still blocks an increase in exposure.
+For example, three unit longs at 1 with rates 0.009, 7/1024 and -0.009
+owe exactly 7/1024. The [permutation tests](../tests/q12116/test_simultaneous_account.py)
+cover a solvent account one representable increment above maintenance.
+The [reporting example](../tests/q12116/test_simultaneous_funding_report.py)
+checks that two offsetting debits and credits still leave the smaller
+funding cost of 0.01 in closed PnL. Keep each symbol's entitlement and
+use the net posting per bar when reconstructing cash. Re-run on a matched
+core and native pair if a prior build rounded away a leg. Preserve the
+original archive for comparison.
+
+Keep actual order priority fixed in that comparison. Two commands
+competing for capital or liquidity can change each other's outcome.
+Use effective arrival times from the selected profile, and distinguish
+fixing, payment and client receipt. The [shared account examples](../tests/q12116/test_same_tick_feedback.py)
+rebuild cash and inventory across cold resumes. For example, a payment
+at a scheduled maintenance check can trigger a partial close even when
+the client receives the bill later. A payment after that check cannot
+retroactively trigger it. Resume at supported bar or callback boundaries.
+
+For long chronological V4/V5 studies, retain the entire checkpoint.
+A nonzero equity rounding remainder travels in a tagged `QBTEQ001`
+body extension on the native full-session and bar-stream routes.
+With zero equity remainder this extension is omitted. Earlier
+packets start with zero equity remainder. Re-run the prefix to recover charges
+lost in earlier builds. Use the same corrected build for restore and
+keep the old packet and matching artifact for rollback. Older readers
+cannot be assumed to accept the extension. A NAV scalar alone cannot
+resume an account. [Seeded cold cuts](../tests/q12116/test_residual_stream_restore.py)
+cover eight successive resumes per path. The engine retains binary64
+rates and charges. On capacity liquidation it rounds each fee component
+and posts their sum. Audit the actual posted amounts alongside the
+[ideal decimal tariff](../tests/q12116/test_long_ledger_decimal.py).
+
+When auditing a V4/V5 exit, compare signed fill cash flows over the
+whole position, including both sides of a reversal. For example, buy
+one at 100 and two at 101, then sell one at 102 and two at 100.
+The realized gross is exactly zero in this fixture. Rounding the
+displayed average entry before allocating the two exits can turn
+a break-even trade into a win or loss. The chronological observers
+carry the unallocated cost through partial closes. A reversal exhausts
+the preceding position's share and opens the residual at the fill price.
+The [cash-flow checks](../tests/q12116/test_closed_book_invariance.py)
+also cover liquidation fees. Prices and monetary outputs remain binary64.
+
+Keep the full native packet for a [cold resume](../tests/q12116/test_entry_cost_restore.py).
+An open entry cost remainder or partial episode gross can add a
+`QBTAC001` prefix before the equity extension. Use a compatible reader.
+Untagged legacy packets lack the lost entry cost. Historical reports
+preserve the amounts recorded by their original producer. To correct
+a past study, replay from before the first affected fill and retain the
+old artifact with its report. For shared accounts, reconcile internal
+transfers separately from external fills. Check each wallet in its own
+units before applying FX. A late correction posts the difference from
+the previous funding amount and has its own receipt clock.
+[Examples with two owners and signed fees](../tests/q12116/test_closure_history.py)
+use declared maker and taker roles and a fixed FX frame.
+
+When changing resolution, pin the strategy and trailing update clocks and
+preserve the opening discontinuities. Compare the first eligible trigger,
+then the executable price under the chosen order type. For example, a long
+entered at 100 with TP 105 and SL 98 can reach 105 in minute one, then trade
+97, 106 and 101 in minute two. Replacing those minutes with one OLHC bar
+loses the earlier 105 and selects the stop. A gap from 100 to 94 can also
+turn a stop-market fill at 94 into an interpolated touch at 98 on a merged
+bar. Keep both outcomes labeled by resolution and path in sensitive studies.
+The [minute tests](../tests/q12116/test_resolution_bar1m.py) also show why
+the actual-fill bracket's trigger and its next eligible fill are separate.
 
 The example below uses the existing strategy endpoint. BAR1M is selected by
 passing the typed `market_inputs`. Default strategy, WFO, and RI/APF calls keep
@@ -521,6 +864,91 @@ through a gap below its limit. It can execute on a later eligible touch with
 remaining minute capacity. Posting follows the modeled close and client
 feedback follows the receipt clock.
 
+With BAR1M fill-OCO, a partially filled TP retains its remaining lots
+until cancellation takes effect. Once a stop fill cancels that TP,
+the native bracket rechecks the released lots before advancing the
+path. Any new stop child needs a later eligible price visit and unused
+minute capacity. A single touch cannot fill both the original stop and
+its new child. [Worked gap example](upgrades/q121-10/oco_bracket_profiles.md#bar1m-after-a-partial-take-profit).
+
+### Which fee applies to a resting limit?
+
+Modeled BAR1M path fills use the **taker** schedule, including a GTC limit
+that rested through the previous minute. A minute candle cannot establish
+queue priority or whether the order provided liquidity. Use this convention
+when estimating costs. Do not assign a maker rebate based on time at rest.
+
+For static quote fees, each partial fill is rounded separately in the fee
+currency. The minimum applies to the magnitude, with the sign taken from
+the configured rate. A negative rate can therefore credit the minimum
+even when the unbounded fee rounds to zero. A zero rate with a positive
+minimum still charges that minimum. Set both to zero for a fee-free run.
+
+In the [two-minute cash-spot example](../tests/q12116/test_p0_bar1m_fee_side.py),
+the OHLC scenario buys 4 and 6 at 95, then sells 4 at 106 and 3 at 91.
+Starting with 20,000 leaves 19,747 before fees. With a maker minimum
+of 17, a taker minimum of 3 and a taker rate of 0.00001, the four fills
+leave 19,735. Changing the taker rate to −0.00001 gives 19,759.
+
+### BAR1M when the next Open crosses both resting exits
+
+In the cash-spot fill-OCO profile, a TP can already own lots when the
+stop-limit triggers. Take the [one-tick OHLC example](../tests/q12116/test_gap_rebound_child_priority.py).
+The first minute has prices 95/107/92/96 and capacity 11. The parent
+buys ten at 95. A four-lot TP sells one at 106. The dip to 92 arms
+the stop for six lots after the minute has used all its capacity.
+
+With ten lots of capacity at the next Open of 112, the earlier TP sells
+its remaining three. That fill cancels the six-lot stop child. The
+replacement must wait for another eligible price visit. At zero fees
+and a separate base valuation of 100, the two paths give these results.
+
+| Second minute O/H/L/C | Further execution | Cash | Base lots | NAV from 20,000 |
+|---|---|---:|---:|---:|
+| 112/112/112/112 | None | 19,492 | 6 | 20,092 |
+| 112/113/112/112 | Sell six at 113 | 20,170 | 0 | 20,170 |
+
+Keep order IDs when comparing paths. An existing stop can fill at the
+Open if the first minute already completed the TP quota. The
+[V4/V5 owned market stop](../tests/q12116/test_owned_tp_then_stop_rebound.py)
+has its own trigger and priority rules. Identify the protection profile
+before using either example as an oracle.
+
+### BAR1M after the parent fills again
+
+For the cash-spot `ActualFillBracket` with `anchor="activation_vwap"`,
+the activation policy determines **when the prices freeze**. The quota
+for a triggered TP can still grow with later parent fills. The account
+deducts actual exits and pending commitments before submitting another
+child. With `oco="fill"`, reaching the stop does not release lots
+already committed to a TP. **A stop can trigger with no free lots to sell.**
+
+Consider a buy limit for six lots at 95. The first minute fills two at
+92. The next minute has O/H/L/C of 100/103/88/96 and ten lots of
+capacity. Use one-tick visits, zero fees, a TP ten ticks above the
+anchor, a stop three ticks below and a sell limit four ticks below.
+
+| Activation | TP share | Path | Second-minute executions | Base left |
+|---|---:|---|---|---:|
+| First fill | 100% | OHLC | Sell 2 at 103, buy 4 at 95 | 4 committed to TP |
+| First fill | 50% | OHLC | Sell 1 at 103, buy 4 at 95, sell 3 at 88 and 2 at 89 | 0 |
+| First fill | 100% | OLHC | Buy 4 at 95, sell 6 at 88 | 0 |
+| Full fill | 100% | OHLC | Buy 4 at 95, sell 6 at 90 | 0 |
+
+First-fill activation uses 92. The visit to 102 triggers the TP and
+the next eligible tick at 103 fills it. With a half-size TP, the first
+stop fill frees the two lots still committed to the TP. The second
+stop needs another price visit and enough unused capacity. With nine
+lots of capacity, one lot stays reserved. Full-fill activation instead
+uses the weighted price of 94 and leaves the first two lots without
+this bracket until the other four fill.
+
+Run both paths and inspect the [fill and wallet checks](../tests/q12116/test_bar1m_activation_reversal.py).
+For a strategy that requires simultaneous exit rights over the same
+inventory, verify that its account model supports those rights before
+using this profile. Candle data alone cannot establish the observed
+order of these trades.
+
 ## Independently timed marks and FX for native orders
 
 `PointRiskMarketInputsV1` is an opt-in for the same static Rust
@@ -568,9 +996,33 @@ The native agenda applies already eligible touches before point updates
 at the same modeled cursor, then evaluates the declared maintenance
 mandate. For ordinary and bracket orders, it assesses margin using
 the mark and FX information already committed and still valid at the
-admission or touch cursor. On breach it cancels accepted protection before the IOC.
-Outstanding unrelated or pending exposure fails closed at the feedback
-frontier. The IOC can use only the declared quote depth. Any unfilled
+admission or touch cursor.
+
+In the [physical hedge example](../tests/q12116/test_bar1m_cover_increase_clock.py),
+a resting buy closes six shorts at 101 as the modeled price falls.
+An order to add 20 longs arrives one nanosecond earlier, at the touch,
+or one nanosecond later. Before the touch, gross initial margin covers
+36 lots. At the touch the existing order executes first, so the new
+order needs margin for 30 lots. With the fixture's mark, funding and
+fees the minimum starting balances are 130 and 108 respectively.
+The shared seal and client receipt times conceal this difference.
+Use the ordered reports to identify which balance was available at admission.
+
+On breach it cancels accepted protection before the IOC.
+For a standing GTC limit, a cancel or amend effective at the maintenance
+cursor is processed before the mandate. A later edit keeps its command ID
+while maintenance retires the working order. Its response may confirm
+an already canceled order or reject an amendment with
+`ORDER_ALREADY_TERMINAL`. Reconcile each command separately. The terminal
+remainder is cumulative. A second confirmation releases no additional
+funds and cannot suppress the maintenance fill.
+
+Active BAR1M requires zero PLACE latency. Orders from a later callback
+can already have an ID in the sealed minute's agenda. A PLACE awaiting its
+own cursor with no fills or reserve cannot block or be canceled by an
+earlier mandate. Admission still evaluates it at its own cursor using the
+book left by prior executions. An outstanding maintenance IOC retains its
+priority. The IOC can use only the declared quote depth. Any unfilled
 position and liabilities stay in the native account. The modeled
 ledger posts at bar close and delivers the ordered receipts at the
 configured publication frontier. Source observations retain their own
@@ -580,9 +1032,10 @@ identifies the mandate and the independent quote for each maintenance fill.
 Maintenance reduces the current one-way position. An open long needs a
 sell IOC backed by bid depth. An open short needs a buy IOC backed by
 ask depth. A quote on the opposite side supplies zero executable depth.
-The `ActualFillBracket` used by this profile still has a long entry
-template. Ordinary GTC orders may establish a net short while that
-template is unfilled.
+The one-way `ActualFillBracket` requires a **buy** entry template.
+A sell entry for that bracket raises `UNSUPPORTED_MODELED_BAR_PATH_PROTECTION`
+before execution. Ordinary GTC orders may establish a net short while the
+buy template is unfilled. Physical hedge brackets have a separate contract.
 
 To re-check maintenance at later cursors, pass `additional_checks`
 with distinct order, task and command IDs. The first and additional
@@ -857,3 +1310,72 @@ the latest required receipt. This input needs
 publication contract for those inputs requires a fresh run from its
 original source. Other funded plans retain their existing contract.
 Use episode rows alongside the existing financial outcome APIs.
+
+### BAR1M joint hedge stress
+
+Opt in with two audited accounts in a single declared
+`PortfolioMarginRiskProfileV1` pool, one linear instrument, explicit
+hedge sides and active maintenance. Keep pool membership and the mark
+scenario grid fixed. Each member must declare exactly one collateral
+schedule for the settlement currency. The engine checks this before
+admission. Use V2 point observations, linear unit collateral
+and identical base and scenario FX. The ledger applies the committed FX
+at each cursor to both valuations. An independent FX shock or haircut
+is outside this profile. A stressed mark is never an executable quote.
+At IOC arrival, recheck the pool and consume only eligible depth.
+Read the physical postings and the later client receipts separately.
+See the [executable example](../tests/q12116/test_bar1m_joint_margin.py)
+for price recovery, a two-lot partial close and checkpoint recovery.
+This grid models declared stresses. It cannot establish venue parity.
+
+When only OHLC is known, report the path and the cost model with each
+outcome. In the [bounded tick example](../tests/q12116/test_path_and_receipt_oracles.py),
+a resting buy at 99 with SL 98 and TP 101 can exit either way for
+O/H/L/C of 100/102/98/100. The 16 admissible ten-step unit walks include
+one profit exit and 15 stop exits. Those counts carry no probability
+interpretation and impose no bound on other paths or execution models.
+
+## Distinct limit prices at the same modeled path fraction
+
+On V4 and V5, an order on a continuous modeled segment reaches the
+nearest eligible price on its symbol first. The engine then checks the
+remaining orders again. Two different price levels can yield the same
+binary64 segment fraction. The fraction in a report cannot establish a
+price tie. At the same executable price the existing priority rules still
+apply. An open gap is a single observation.
+
+For example, use two resting buy limits in one OCO group. Submit three
+lots at 10 first, then one at the next representable price above 10.
+On a descent from 100 to 10, the one-lot order fills first. With a
+subsequent close of 100, no fees and starting equity of 1,000, the
+result is 1,090. Earlier builds could give 1,270. This fixture tests
+numeric ordering. Use the actual instrument tick when generating orders.
+
+At the final segment, a touch strictly before Close precedes funding.
+A touch exactly at Close follows funding. On V5 the resting order is
+matched before a new close cancellation. Check the fill phase and
+funding entitlement together. Replay affected studies with matching
+core and native builds. These rules do not infer a real tick sequence
+from OHLC.
+
+### Orders on different symbols sharing capital
+
+V4/V5 model a synchronous segment across symbols. An eligible limit or
+trigger reaches its level when the segment has covered the corresponding
+fraction of its own price range. Compare distances from the original
+segment start. Recomputing from intermediate rounded marks can break a
+later tie. If the other symbol's interpolated mark rounds onto a level
+that has not yet been reached, that book stays one representable step
+short of contact. Orders at a true tie keep existing queue priority.
+
+For example, start X and Y at 100. X descends to 98 and Y to 99.5.
+A buy at the first representable value above 99 on X touches before a
+buy at 99.75 on Y. With capital for only one order, submitting Y first
+must not give Y the earlier fill. Set X's limit to exactly 99 and both
+touch halfway through the segment. See the [shared capital tests](../tests/q12116/test_intermarket_price_priority.py)
+for both directions, multiple fills and exact ties.
+
+Re-run affected studies with matching Python and native artifacts.
+Reported fractions and the maintenance crossing still use binary64.
+The comparison resolves discrete order contacts on the modeled path.
+It cannot infer how different markets actually moved within a bar.

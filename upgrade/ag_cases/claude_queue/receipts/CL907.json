@@ -1,0 +1,38 @@
+{
+  "attempt": "CL907-01",
+  "profile": "Synthetic offline. test_fee_decides, test_mid_state",
+  "receipt": ".maturin/claude-review-01/receipts/CL907-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d319e53bf902bc7db73783ec8d1e0ab7823caf027206b362e8d5e45e71bc84ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_fee_decides": 16,
+    "test_mid_state": 2,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "fee": 16,
+    "mid": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "a888db7fd74e3f1552037cb48f70a5bf21066133c298913ba9f60a6d06ea117e",
+    "plan_copy.md": "c3625c38ba7b6636b47ff66c89d59c6ae37bfaa07bb695d723e985a08213b09a",
+    "direct.xml": "b3a87b716c41ea81bc0a37654476d099c799521ead17d842dbe10e37d849522d",
+    "rebuilt.xml": "d46022a5ed6179e9faf909f5f9485aa1aa50f46d3ffc64e86ba7e7fac8a2d0a9",
+    "direct.trace.jsonl": "3bd2d41b48e82cba9f2398921402fa94596776a0eb84be8351821f6c39ac5af3",
+    "rebuilt.trace.jsonl": "3bd2d41b48e82cba9f2398921402fa94596776a0eb84be8351821f6c39ac5af3",
+    "report.md": "4b3c6cc7a6792ef500cab8730197bb42de204f93938b6f18bf809e79d13d517f",
+    "cleanup.json": "f7d7aee7c0cf787ad4e67e9320c85d42dffa5bd0a265a4d45d2292eb9ef91b09"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Phí liquidation đẩy pool trở lại dưới MM, thiếu đúng một lot depth",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F18"
+}

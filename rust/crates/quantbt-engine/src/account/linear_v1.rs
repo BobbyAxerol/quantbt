@@ -5,6 +5,7 @@
 //! later event/target/portfolio/package migrations must call this state rather
 //! than reimplementing fill arithmetic beside it.
 
+use super::finite_sum::{PostingTail, accumulate, post};
 use std::collections::{BTreeMap, BTreeSet};
 
 use quantbt_domain::enums::Side;
@@ -300,6 +301,10 @@ pub struct LinearGrossCrossAccountV1 {
     pub equity: f64,
     pub available_equity: f64,
     pub liquidation_state: LiquidationStateV1,
+    realized_tail: PostingTail,
+    cash_tail: PostingTail,
+    fee_tail: f64,
+    funding_tail: f64,
     signed_fill_totals: Vec<f64>,
     funding_event_ids: BTreeSet<u64>,
     reservations: BTreeMap<u64, ReservationRecordV1>,
@@ -327,6 +332,10 @@ impl LinearGrossCrossAccountV1 {
             equity: initial_cash,
             available_equity: initial_cash,
             liquidation_state: LiquidationStateV1::Healthy,
+            realized_tail: [0.; 3],
+            cash_tail: [0.; 3],
+            fee_tail: 0.0,
+            funding_tail: 0.0,
             signed_fill_totals: vec![0.0; n_symbols],
             funding_event_ids: BTreeSet::new(),
             reservations: BTreeMap::new(),
@@ -521,6 +530,23 @@ impl LinearGrossCrossAccountV1 {
                 hash_bytes(&mut first, &mut second, &value.to_bits().to_le_bytes());
             }
         }
+        // The transaction guard must distinguish hidden precision even if
+        // the visible VWAP is unchanged. Keep zero-tail fingerprints stable.
+        for (slot, value) in self
+            .realized_tail
+            .iter()
+            .chain(&self.positions.basis_tail)
+            .chain(self.positions.realized_tail.iter().flatten())
+            .chain(&self.cash_tail)
+            .chain([&self.fee_tail, &self.funding_tail])
+            .enumerate()
+        {
+            if *value != 0.0 {
+                hash_bytes(&mut first, &mut second, b"linear-tail");
+                hash_bytes(&mut first, &mut second, &(slot as u64).to_le_bytes());
+                hash_bytes(&mut first, &mut second, &value.to_bits().to_le_bytes());
+            }
+        }
         for event_id in &self.funding_event_ids {
             hash_bytes(&mut first, &mut second, &event_id.to_le_bytes());
         }
@@ -596,8 +622,10 @@ impl LinearGrossCrossAccountV1 {
         }
         let charge =
             self.positions.qty[index] * mark * self.config.contract_sizes[index] * event.rate;
-        let cash = self.cash - charge;
-        let funding_paid = self.funding_paid + charge;
+        let (mut cash, mut cash_tail) = (self.cash, self.cash_tail);
+        let (mut funding_paid, mut funding_tail) = (self.funding_paid, self.funding_tail);
+        post(&mut cash, &mut cash_tail, -charge);
+        accumulate(&mut funding_paid, &mut funding_tail, charge);
         let unrealized: f64 = self.positions.unrealized.iter().sum();
         let equity = cash + unrealized;
         let available_equity = equity - self.initial_margin - self.reserved_margin;
@@ -623,6 +651,9 @@ impl LinearGrossCrossAccountV1 {
             self.available_equity = before.available_equity;
             return Err(error);
         }
+        // Keep the low parts private until validation succeeds, just like the event ID.
+        self.cash_tail = cash_tail;
+        self.funding_tail = funding_tail;
         self.funding_event_ids.insert(event.event_id);
         self.generation = generation;
         Ok(FundingDeltaV1 {
@@ -811,7 +842,7 @@ impl LinearGrossCrossAccountV1 {
             Side::Sell
         };
         let quantity = fill.signed_qty.abs();
-        let delta = self.positions.apply_fill(
+        let (delta, pnl_tail) = self.positions.apply_fill_with_tail(
             fill.symbol,
             side,
             quantity,
@@ -819,9 +850,14 @@ impl LinearGrossCrossAccountV1 {
             self.config.contract_sizes[index],
         );
         self.signed_fill_totals[index] += fill.signed_qty;
-        self.cash += delta.realized_pnl - fill.fee;
-        self.realized_pnl += delta.realized_pnl;
-        self.fees_paid += fill.fee;
+        // Post all parts to both accumulators. Subtracting the fee from
+        // the rounded fill first loses small amounts before they reach cash.
+        for amount in std::iter::once(delta.realized_pnl).chain(pnl_tail) {
+            post(&mut self.realized_pnl, &mut self.realized_tail, amount);
+            post(&mut self.cash, &mut self.cash_tail, amount);
+        }
+        post(&mut self.cash, &mut self.cash_tail, -fill.fee);
+        accumulate(&mut self.fees_paid, &mut self.fee_tail, fill.fee);
         self.positions.mark_symbol(
             fill.symbol,
             fill.mark_price,
@@ -1020,6 +1056,21 @@ mod tests {
         let mut account = LinearGrossCrossAccountV1::new(config);
         account.observe_marks(&[100.0, 50.0]).unwrap();
         account
+    }
+
+    #[test]
+    fn exact_transaction_fingerprint_includes_sub_tick_basis() {
+        let original = account();
+        let mut changed = original.clone();
+        changed.cash_tail[2] = f64::EPSILON;
+        assert_ne!(original.fingerprint(), changed.fingerprint());
+        changed.cash_tail[2] = 0.0;
+        changed.positions.basis_tail[0] = f64::EPSILON;
+        assert_ne!(original.fingerprint(), changed.fingerprint());
+        assert_eq!(
+            original.canonical_trace_state_hash(),
+            changed.canonical_trace_state_hash()
+        );
     }
 
     #[test]

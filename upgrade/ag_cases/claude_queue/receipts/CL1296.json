@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1296-01",
+  "profile": "Synthetic offline. test_eighth_tick",
+  "receipt": ".maturin/claude-review-01/receipts/CL1296-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "685e9aa5f3077c6b91c1ee5c68c9901c5ffd810bd0cc23247017f0f5c24af3d1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_eighth_tick": 40
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 8,
+    "not-approved": 16
+  },
+  "sha256": {
+    "test_copy.py": "db614dd034ada6a9eaa4689881574870eb07c86292f15fcbb389f3fedc2e1e5d",
+    "plan_copy.md": "6e67e9b87e04f654672c170f4f371fd5cb14be308dbcee3fb7fb3b7134ea8bb2",
+    "direct.xml": "924c515ce2bf0b6c34ca8b2a7f568a887748c286aef04b5b4bba31f8dede2e61",
+    "rebuilt.xml": "bb1441cd96e72a83d5f1275fd6eb11c34dacfd712156a1e0f15393a7f4fd53fb",
+    "direct.trace.jsonl": "980ce2d3279104452458ee565394c80c85cdbce699b0824acfef6e1ff9e0c50c",
+    "rebuilt.trace.jsonl": "980ce2d3279104452458ee565394c80c85cdbce699b0824acfef6e1ff9e0c50c",
+    "report.md": "e0b5b1f350d7ebb03f0c3eab51d9ef7de4f24026cb44594979145904211bc72d",
+    "cleanup.json": "e1fbac93073025ebd3aed8b4c2f04a3d7e184becd842ad8571c4fc906d483e4d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Giá chạm qua lưới không đối xứng. Kiểm tick 0,125 và giá sai nửa tick sát SL.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F17"
+}

@@ -1,0 +1,77 @@
+{
+  "attempt": "CL566-01",
+  "profile": "Synthetic offline. test_one_key_same_total, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL566-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "844e7fa042db548e479a26f8242cef720b00c30f6eb92d10e36d794578a428d4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_one_key_same_total": 4,
+    "test_restore": 2,
+    "test_two_keys": 16
+  },
+  "trace_kinds": {
+    "two_keys": 16,
+    "one_key": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "cfc57643e4bef957f27bf2a24e4a046d7bb9e5bab0e0fd7b4ee51e711f78723f",
+    "plan_copy.md": "685ab67dee7194752641a8f7c473551b34e5e23b74a1328fe1a8b71b081cf928",
+    "direct.xml": "310578e65f515adc1c2fc3753ecf8e391f3ae62c3185b882d711d467f7a3b83b",
+    "rebuilt.xml": "dd14c6c06ff519f6374ab741a86651b351bad643ad5b4a111a9d4489ebda0ec1",
+    "direct.trace.jsonl": "7cabfa8470964e54022d3d84d48f711bbc6e862ca15eb9bb3f7e1e4f156474af",
+    "rebuilt.trace.jsonl": "7cabfa8470964e54022d3d84d48f711bbc6e862ca15eb9bb3f7e1e4f156474af",
+    "report.md": "863df1e1c0091699d9e2f3909bede9844e3afbef12aee3997e42434ecaf310eb",
+    "cleanup.json": "892a75b3a433a0196c168434ad6c8a81b6a12664690070e04d15331a9ab4e386"
+  },
+  "failed_ids": [
+    "test_one_key_same_total[a_first-open]",
+    "test_one_key_same_total[a_first-reduce]",
+    "test_restore[open]",
+    "test_restore[reduce]",
+    "test_two_keys[10-7-a_first-open]",
+    "test_two_keys[10-7-a_first-reduce]",
+    "test_two_keys[10-7-b_first-open]",
+    "test_two_keys[10-7-b_first-reduce]",
+    "test_two_keys[11-6-a_first-open]",
+    "test_two_keys[11-6-a_first-reduce]",
+    "test_two_keys[11-6-b_first-open]",
+    "test_two_keys[11-6-b_first-reduce]",
+    "test_two_keys[11-7-a_first-open]",
+    "test_two_keys[11-7-a_first-reduce]",
+    "test_two_keys[11-7-b_first-open]",
+    "test_two_keys[11-7-b_first-reduce]"
+  ],
+  "reported_distinct_hashes": 22,
+  "assignment": "Hai reduce quá cỡ ở hai khóa rời và lệnh thứ ba hợp lệ. Đảo thứ tự hai khóa, so với một khóa có hai lệnh và cùng tổng.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_two_keys[11-6-a_first-open]",
+    "request_hash": "90279da118f1eedc7345f09a1af6afd50cd0ab2be7cadcd3f64391f2c4023d54",
+    "observed": {
+      "cash": 99700,
+      "lots": {
+        "0": 10,
+        "1": 6,
+        "2": 4
+      },
+      "third_working": 0
+    },
+    "expected": {
+      "cash": 99600,
+      "lots": {
+        "0": 10,
+        "1": 6,
+        "2": 7
+      },
+      "third_working": 0
+    }
+  }
+}

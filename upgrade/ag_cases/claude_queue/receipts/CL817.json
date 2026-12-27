@@ -1,0 +1,77 @@
+{
+  "attempt": "CL817-05",
+  "profile": "Synthetic offline. test_refused_orders_between_rounds, test_segment_join_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL817-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "6b18f56bc1627be1f8d3f47bc4aad4be4566e56ebbfcf54d9c793c52101f22db",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_refused_orders_between_rounds": 6,
+    "test_segment_join_is_refused": 4
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 4,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "0a5b20a8f0acf2d1654c518257db8450291652d512aecd9e79bd78723da61e3b",
+    "plan_copy.md": "6638b4befc9ca74c5c8fbeb30060013ed27784ebf1b2c8c2e13652861999c233",
+    "direct.xml": "7443e3658b7c6094f04f524fca47d1d0549cecdafd09689ae9d1010b4b647d18",
+    "rebuilt.xml": "f5fe250f4674e99a414b5ca2669d47c00978077c9b90e249c86272949c9b4951",
+    "direct.trace.jsonl": "1adbb32f4500a914f86669559186525122b174e978f143374f3867bbb8ced2f4",
+    "rebuilt.trace.jsonl": "1adbb32f4500a914f86669559186525122b174e978f143374f3867bbb8ced2f4",
+    "report.md": "7a39f48addd4124dcc1296a65770b5a1c9d45c31521d90a2feef3f68f532a20b",
+    "cleanup.json": "4a66a2de65b589f549b0fbdd50d43133ff1ac605079ed39c3c66c6503d0ce2ba"
+  },
+  "failed_ids": [
+    "test_refused_orders_between_rounds[0--1]",
+    "test_refused_orders_between_rounds[0-1]",
+    "test_refused_orders_between_rounds[1--1]",
+    "test_refused_orders_between_rounds[1-1]",
+    "test_refused_orders_between_rounds[3--1]",
+    "test_refused_orders_between_rounds[3-1]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "Bổ sung đoạn toàn lệnh bị từ chối giữa hai vòng lãi và lỗ. Win rate giữ nguyên, số reject và thời gian hiện diện phải đủ.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_refused_orders_between_rounds[0-1]",
+    "request_hash": "e348257ed6d00ef430391febb897b529694897eefec945a8e16f20bcee055a74",
+    "observed": {
+      "refused": "ValueError: InvalidInput(\"recorded execution refers to a rejected order\"); failed_operation=Some(301)"
+    },
+    "expected": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 0
+      },
+      "covered": [
+        0,
+        20
+      ],
+      "filled": 4,
+      "rejects": 0,
+      "report": {
+        "counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fee_cents": 0,
+        "held": null,
+        "net_cents": 0,
+        "segments": 1,
+        "status": "available",
+        "win_rate": 0.5
+      }
+    }
+  }
+}

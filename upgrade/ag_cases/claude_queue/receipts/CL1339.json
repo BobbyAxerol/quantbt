@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1339-01",
+  "profile": "Synthetic offline. test_an_old_bill_is_corrected_after_two_hand_overs, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1339-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a53957f4087890e530ffd288df00c82a85124e0e57b2cb23dd8b50eeecda852d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_an_old_bill_is_corrected_after_two_hand_overs": 16,
+    "test_restore_after_every_callback": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 12,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "d8dfd559f2d4aa05a23fe149af7d17157ce9a32ad7e550bf037561de7b0c4818",
+    "plan_copy.md": "f9f7caaa7b69e7e0c19fa0fb41a6ca6b5a50dc6e5b1e2048e8ba46585d032a57",
+    "direct.xml": "a6dbc23f92cbce6214cbbc9f2faad3b70ce2d8700b7ce450a7375db8448f6d5b",
+    "rebuilt.xml": "90ee83b8fc85b249ca8688bfd34387d79a79d80c5de7ee7db3d2fe0a84d4a618",
+    "direct.trace.jsonl": "becf47afb1d122cde4f59191e8cd1aa588666289a7b5e9645d1fea1a24233b8a",
+    "rebuilt.trace.jsonl": "becf47afb1d122cde4f59191e8cd1aa588666289a7b5e9645d1fea1a24233b8a",
+    "report.md": "7fb9cf0cfddb164bc322c7b61792b22bab443f9bb44b62cd165e2811f09834d0",
+    "cleanup.json": "716e625c2d09a1a1563840d89c4bc5b64dba1babbccec29c6ae1894c7ac54b44"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Funding và phần dư của nhiều chủ. Kiểm sửa bill cũ sau khi toàn bộ lot đã chuyển hai lần.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}

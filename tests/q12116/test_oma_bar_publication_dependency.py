@@ -201,7 +201,7 @@ def test_pending_private_bar_gates_dependent_outcomes_only(policy, cross_symbol)
 
 
 @pytest.mark.parametrize("policy", POLICIES)
-def test_duplicate_place_uses_the_actual_orders_publication_scope(policy):
+def test_a_refused_duplicate_place_does_not_wait_for_the_other_orders_bar(policy):
     class DuplicateActor(Actor):
         def on_order_event(self, context):
             submit_duplicate = int(context.received_at) == SUBMIT and not self.submitted
@@ -215,7 +215,8 @@ def test_duplicate_place_uses_the_actual_orders_publication_scope(policy):
         actor = DuplicateActor(True)
         facts = run_public(request_for(volume, cross_symbol=True), actor, policy)
         rejected = [row for row in facts["reports"] if row[:2] == [10, 2]]
-        expect(rejected, [[10, 2, SUBMIT, SUBMIT, PUBLICATION, "ORDER_ID_ALREADY_USED"]])
+        # The refusal is about the new request. It reveals nothing of the order that owns the ID.
+        expect(rejected, [[10, 2, SUBMIT, SUBMIT, SUBMIT + 1, "ORDER_ID_ALREADY_USED"]])
         prefixes.append(actor.trace)
     check_prefix(*prefixes)
 

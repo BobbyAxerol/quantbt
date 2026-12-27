@@ -7,8 +7,11 @@ Keeps BacktestEngine clean; all pandas wrangling lives here.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
+from decimal import Decimal
 from hashlib import sha256
+from numbers import Real
 from typing import Dict, Optional, Union
 
 import numpy as np
@@ -21,6 +24,7 @@ from .funding_clock import (
     funding_index,
     funding_mask,
 )
+from .market_tape import labeled_market_index, market_utc_index
 
 
 @dataclass(frozen=True)
@@ -79,17 +83,30 @@ def native_market_core_key(market: PreparedMarketArrays, opens: np.ndarray, volu
 
 
 def validate_datetime(dt_input) -> pd.DatetimeIndex:
-    """Return a sorted, unique, UTC DatetimeIndex from any sensible input."""
-    if isinstance(dt_input, pd.DatetimeIndex):
-        idx = dt_input
-    else:
-        idx = pd.to_datetime(pd.Series(dt_input), errors="coerce", utc=True)
-    idx = pd.DatetimeIndex(idx).drop_duplicates().sort_values()
-    if idx.tz is None:
-        idx = idx.tz_localize("UTC")
-    else:
-        idx = idx.tz_convert("UTC")
-    return idx.as_unit("ns")
+    """Return a sorted, unique market calendar using UTC nanoseconds."""
+    return market_utc_index(dt_input).drop_duplicates().sort_values()
+
+
+def normalize_series_clock(series: pd.Series) -> pd.Series:
+    """Normalize a labeled clock without assigning times to positional IDs."""
+    index = series.index
+    if isinstance(index, pd.DatetimeIndex) and str(index.tz) == "UTC" and index.unit == "ns":
+        return series
+    clock = labeled_market_index(index)
+    if clock is None:
+        return series
+    normalized = series.copy(deep=False)
+    normalized.index = clock
+    return normalized
+
+
+def reindex_series_asof(series: pd.Series, index: pd.DatetimeIndex) -> pd.Series:
+    """Carry a value from the latest observation at or before each instant."""
+    series = normalize_series_clock(series)
+    if not series.index.is_monotonic_increasing:
+        # Pandas forward-fills in index order, including on a descending index.
+        series = series.sort_index(kind="stable")
+    return series.reindex(index, method="ffill")
 
 
 def align_series(
@@ -126,15 +143,9 @@ def align_series(
         if not isinstance(s, pd.Series):
             s = pd.Series(s, index=idx)
         else:
-            # ensure UTC
-            s = s.copy(deep=False)
-            if isinstance(s.index, pd.DatetimeIndex):
-                if s.index.tz is None:
-                    s.index = s.index.tz_localize("UTC")
-                else:
-                    s.index = s.index.tz_convert("UTC")
+            s = normalize_series_clock(s)
             s = s[~s.index.duplicated(keep="first")]
-            s = s.reindex(idx, method="ffill" if forward_fill else None)
+            s = reindex_series_asof(s, idx) if forward_fill else s.reindex(idx)
 
         out[sym] = s
 
@@ -142,10 +153,14 @@ def align_series(
 
 
 def align_portfolio_targets(positions, symbols, idx):
-    for target in positions.values():
-        if isinstance(target, pd.Series) and not target.index.is_unique:
-            raise ValueError("portfolio target timestamps must be unique")
-    return align_series(positions, symbols, idx, fill_val=0.0)
+    normalized = {}
+    for symbol, target in positions.items():
+        if isinstance(target, pd.Series):
+            target = normalize_series_clock(target)
+            if not target.index.is_unique:
+                raise ValueError("portfolio target timestamps must be unique")
+        normalized[symbol] = target
+    return align_series(normalized, symbols, idx, fill_val=0.0)
 
 
 def align_portfolio_prices(closes, highs, lows, symbols, idx, *, sanitize_ranges=False):
@@ -160,6 +175,7 @@ def align_portfolio_prices(closes, highs, lows, symbols, idx, *, sanitize_ranges
             source = observed[symbol]
         if not isinstance(source, pd.Series):
             source = pd.Series(source, index=idx)
+        source = normalize_series_clock(source)
         source = source[~source.index.duplicated(keep="first")]
         valid_closes[symbol] = source.where(np.isfinite(source) & (source > 0.)).dropna().sort_index()
         observed_close = observed[symbol]
@@ -310,7 +326,7 @@ def _funding_rate_series(value) -> pd.Series:
         raise TypeError("funding rates must be scalar, Series or FundingEventRates")
     source = value.copy(deep=False)
     # Sorting observations is compatible; duplicate instants are not an event ID.
-    source.index = pd.DatetimeIndex(source.index)
+    source.index = market_utc_index(source.index)
     source = source.sort_index()
     source.index = funding_index(source.index, name="funding rate timestamps")
     values = source.to_numpy(dtype=float)
@@ -595,3 +611,44 @@ def market_data_signature(idx: pd.DatetimeIndex, symbols: list) -> MarketDataSig
         shape=(int(len(idx)), int(len(symbols))),
         calendar_sha256=sha256(values).hexdigest(),
     )
+
+
+def _package_number(value: object) -> bool:
+    # bool is an int subclass. A zero-dimensional array also converts to float.
+    return isinstance(value, (Real, Decimal)) and not isinstance(value, (bool, np.bool_))
+
+
+def _check_package_values(name: str, value: object) -> None:
+    """Accept numeric scalars or a numeric tape without coercing boolean rows."""
+    if isinstance(value, pd.Series):
+        if pd.api.types.is_integer_dtype(value.dtype) or pd.api.types.is_float_dtype(value.dtype):
+            return
+        if not pd.api.types.is_bool_dtype(value.dtype) and all(_package_number(v) for v in value):
+            return
+    elif _package_number(value):
+        return
+    raise ValueError(f"{name} requires numeric values")
+
+
+def _check_package_closes(symbols, closes) -> None:
+    # Generic alignment keeps the first duplicate. Atomic legs must
+    # have one price authority per instant before that information is lost.
+    for symbol in symbols:
+        source = closes[symbol]
+        if isinstance(source, pd.Series):
+            clock = normalize_series_clock(source).index
+            if not clock.is_unique or clock.hasnans:
+                raise ValueError(f"{symbol} requires unique valid close timestamps")
+        dtype = getattr(source, "dtype", None)
+        if dtype is None:
+            dtype = np.asarray(source).dtype
+        if not (pd.api.types.is_integer_dtype(dtype) or pd.api.types.is_float_dtype(dtype)):
+            raise ValueError(f"{symbol} requires real numeric closes")
+
+
+def _check_package_sizes(contract_sizes: object) -> None:
+    if contract_sizes is not None and (
+        not isinstance(contract_sizes, Mapping)
+        or any(not _package_number(value) for value in contract_sizes.values())
+    ):
+        raise ValueError("contract_sizes requires numeric multipliers by symbol")

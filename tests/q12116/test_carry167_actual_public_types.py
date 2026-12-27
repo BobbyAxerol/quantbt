@@ -6,25 +6,23 @@ dispatch, real provider closures and maximum-size nesting remain unproved.
 """
 from dataclasses import fields, replace
 from decimal import Decimal
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
-isolated_packages(Path(__file__).resolve().parents[2])
-
-from quantbt.core.research_audit import ColumnarResearchTableV1, ResearchAuditSchemaError
-from tools.q121_runtime.carry167_public_projection import input_tree, public_value
-from tools.q121_runtime.carry167_score_supplement import TAG
-from tools.q121_runtime.carry167_study_archive import Limits, StudyArchive, iter_records
-from tools.q121_runtime.carry167_study_provenance import StudySink
-from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
-from .carry167_actual_public_fixture import (
-    ECONOMICS, SCOPE, actual_public_fixture, forbidden_provider_build, public_meta_rows,
-)
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1, ResearchAuditSchemaError
+    from tools.q121_runtime.carry167_public_projection import input_tree, public_value
+    from tools.q121_runtime.carry167_score_supplement import TAG
+    from tools.q121_runtime.carry167_study_archive import Limits, StudyArchive, iter_records
+    from tools.q121_runtime.carry167_study_provenance import StudySink
+    from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
+    from .carry167_actual_public_fixture import (
+        ECONOMICS, SCOPE, actual_public_fixture, forbidden_provider_build, public_meta_rows,
+    )
 
 
 MIB = 1024**2

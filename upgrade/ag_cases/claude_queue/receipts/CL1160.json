@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1160-01",
+  "profile": "Synthetic offline. test_armed_stop_and_deadline",
+  "receipt": ".maturin/claude-review-01/receipts/CL1160-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "195e0b85c0e277e206c215d1a0318080c5e9baa62a47a9eade32036c292a0836",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_armed_stop_and_deadline": 32
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 24
+  },
+  "sha256": {
+    "test_copy.py": "0343d3c14e0f11c47ef37fd6584c06e1da55d02de9efb662c7b7a340a699658d",
+    "plan_copy.md": "eb48cfa9d38fadd44358b4a59c3bfb4370a66557a610ce5b6bf035e7ea7bceb7",
+    "direct.xml": "2b8f58e2157fed3a4409dd5c27bed5830dc43108e33afcaae3c5d46d41042fc1",
+    "rebuilt.xml": "830df7a9f2d49439a639245e88e418fdf1f1e61cb3de726f8dc6ad6885bac253",
+    "direct.trace.jsonl": "ef3776da8c1933464fdb2a150fa3def029a7d6f57324d0389eea3a140f5cf4ad",
+    "rebuilt.trace.jsonl": "ef3776da8c1933464fdb2a150fa3def029a7d6f57324d0389eea3a140f5cf4ad",
+    "report.md": "cb0f109b2ac693e9be78e0d95adbf77b6ed2634e0e206391940a1ba58a98a409",
+    "cleanup.json": "03a8a0804dbac17ad59ec18e7a91562b40a274b117373e83a2c24df3794b7159"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL844, entry vượt trigger ở gap. Kiểm stop đã armed trước gap đồng thời rơi đúng hạn lệnh.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

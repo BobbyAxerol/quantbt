@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from .orders import OrderIntent
-from .preprocessor import align_series, validate_datetime
+from .preprocessor import align_series, reindex_series_asof, validate_datetime
 from .schema import BasketExecutionPolicy, BasketSpec, OrderSide, OrderType, TimeInForce
 
 
@@ -189,7 +189,7 @@ def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
                 signal.index = signal.index.tz_localize("UTC")
             else:
                 signal.index = signal.index.tz_convert("UTC")
-    return signal.reindex(idx, method="ffill").fillna(0.0).astype(float)
+    return reindex_series_asof(signal, idx).fillna(0.0).astype(float)
 
 
 def _build_ratio_series(
@@ -212,7 +212,7 @@ def _build_ratio_series(
                     ser.index = ser.index.tz_localize("UTC")
                 else:
                     ser.index = ser.index.tz_convert("UTC")
-            out[s] = ser.reindex(idx, method="ffill").fillna(defaults[s]).astype(float)
+            out[s] = reindex_series_asof(ser, idx).fillna(defaults[s]).astype(float)
         else:
             out[s] = pd.Series(float(value), index=idx, dtype=float)
     return out

@@ -91406,3 +91406,7654 @@ Mốc này làm đầu vào P00 cho route map và việc chọn base. Nautilus w
 giữ scope reference target, còn venue/paper/live và quyết định phát hành
 theo evidence riêng. CI và exit P00 giữ trạng thái chờ.
 [Cleanup receipt](../.maturin/next-07/public-endpoint-companion-fixes-007/cleanup.json).
+
+## P0 · Causal Portfolio Execution và đối soát Dynamic Grid
+
+**Goal `qbt-p0-causal-execution-local`.** Đọc guide v1.0, source BB frozen
+và hai gói audit được giao. Chốt khác biệt giữa sửa lỗi engine, sửa binding
+phía alpha và parity venue. Nền so sánh là `v1.3.0`, nền phát triển
+`origin/dev` `0f84d585daf09ae5269f780279e32ace08ac2e38` cùng tree với tag
+1.4.0. Worktree riêng `feat/causal-execution-conformance`. Hosted CI và
+công bố ở trạng thái tạm dừng.
+[Guide chi tiết và exit G0–G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+| Phase | Exit và owner |
+|---|---|
+| P0-00 · Intake | Hai bản installed exact và hash source/data. Giữ kết quả 21 ca TS, 18 oracle V4 trên fast/audit và ba đối chứng BB. Q121/OMA/MAC ghim route, artifact và clock. |
+| P0-01 · Candle/clock/replay | Q121/OMA chặn nến điền ở đường đã khai báo eligibility, từ chối lịch mâu thuẫn và giữ funding khi dùng prepared. Bind Close tường minh cho FillReplay V2, giữ row/identity và kiểm cả đầu vào sai. |
+| P0-02 · Conditional và accounting | OMA kiểm opt-in OKX với LAST/MARK/INDEX tại placement, tách lệnh mới với stop working. Q121 đối chiếu V4/V5, BAR1M, TIF, ledger fact/rebate, shared account ở route tương ứng. |
+| P0-03 · Installed và debt | Ghim SHA/tree, hai vai trò core với cùng ELF, test/literal oracle, regressions theo scope và cleanup. G4/G5 theo phạm vi có dữ liệu và owner phụ trách, tôn trọng các exit riêng của guide. |
+
+Mỗi debt ghi ID audit, route, owner, tình trạng, nguyên nhân và ca đóng.
+G4 giữ source freeze và cần migration alpha qua clock/session. G5 giữ điều
+kiện về hồ sơ TS, funding và đối chứng đúng profile. Lượt local dùng một
+worker, tối đa 2 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode.
+[Hash đầu vào](../.maturin/causal-execution/intake/input-sha.json)
+· [Đối chứng BB](../.maturin/causal-execution/audits/bb-frozen-witness.json).
+
+### Biên nhận local trên ứng viên P0
+
+Source `e9add42005abd895f136ed9098b598ee559596c2`, tree
+`ade0c3b0c9a3fde34f342ce7e4106bb4f9be8251`. Hai wheel core 1.4.0
+trùng byte, SHA-256 `f811bca59a09b2ea6c232c830bd3fe700a8751e722e1b4a9c5da7d1900439de0`,
+chạy cùng ELF 0.4.6 `c7a9b4cb48ed78e244b2a30079d11f99017dcb81bba8131c80a337e365f27f43`.
+Đã kiểm nội dung nguồn trong wheel, RECORD của cả hai bản cài và allowlist
+gói. So lại import origin trong tiến trình mới cho từng vai trò.
+
+- **P0-00–03 đạt theo phạm vi local.** Wheel trực tiếp đạt 1.624 ca
+  regression, 100 ca V4 reference trong tiến trình riêng và tám ca
+  Nautilus 1.230.0. Wheel từ sdist đạt 82 ca nhắm đúng đường thay đổi.
+  Hai vai trò có cùng kết quả literal E01/E02/E04/F01 và A14.
+- **Biên nhận bên ngoài.** Tái hiện đủ 21 ca TS, giữ rõ các sai khác còn lại
+  của model. Tất cả 72 lượt oracle V4 đã binding đạt, gồm fast/audit
+  của Python/Rust. Lượt đầu chạy chung 100 ca reference bị chặn bởi
+  fixture setup. Lượt reference riêng mở đúng contract và xác nhận hết.
+- **Debt theo guide.** G1–G3 giữ phạm vi kiểm đã ghi. S01/E01/E04 phía alpha
+  cần migration từ tape được sinh sẵn sang intent/session. N01/N02 cần
+  phân bổ virtual cùng instrument và đối chiếu net ledger. A09/A10/A13 và
+  A06 attached cần fixture/lifecycle đúng profile, kể cả effect của amend
+  và ACK của sibling. G4/G5 giữ OPEN theo phạm vi lịch sử và venue.
+- **Cleanup.** Bỏ đúng scratch không có process dùng, quan sát tăng
+  507.236.352 byte và 22.424 inode trống. Đã kiểm lại hash 587 file của
+  lượt kiểm và 12 đầu vào ngoài lane sau khi thu hồi. Exact wheel/sdist,
+  JUnit, traces, log lỗi và source được giữ. Baseline và ứng viên có thể
+  phục vụ lượt kiểm sau bằng cài lại artifact đã ghim.
+
+[Qualification](../.maturin/causal-execution/qualification.json)
+· [Cleanup](../.maturin/causal-execution/cleanup.json)
+· [TS 21 ca](../.maturin/causal-execution/audits/installed-direct/ts.json)
+· [Oracle tại engine](../.maturin/causal-execution/audits/installed-direct/engine-witness.json).
+
+### P0 tiếp nối · BB causal session, netting và hiệu lực venue
+
+Goal local kế thừa G0–G5 và biên nhận `e9add42`. SHA mở lượt
+`c550f39`. Các sửa đổi đi qua owner native hiện hành. Dùng các phép đổi
+suffix sau cutoff, đối chứng giá/lot bằng số hữu tỉ, hoán vị order,
+phản chứng khi ACK đến muộn và cold resume. CI và công bố đang tạm dừng.
+[Guide và sổ nợ](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+| Phần | Owner và exit |
+|---|---|
+| S01/E01/E04 BB | Q121 owner công bố NAV của bản chiếu đã nhận. Adapter BB có version riêng dùng signal đóng, quote/trade và receipt native. Chốt cùng số lot khi đổi NAV/volume đến muộn, fallback chỉ từ phần dư đã xác nhận hủy, protection theo vị thế đã khớp. |
+| N01/N02 | MAC lập mục tiêu virtual, giao dịch delta vật lý trong một NETTING account. Chiều đảo giảm vị thế cũ trước, ghi internal cross và partial allocation đúng trạng thái đã nhận. Sổ native giữ quyền cash/margin. |
+| A06/A09/A13 | OMA/TS xác minh rule và fixture cùng clock cho reserve, total/leaves và ACK theo từng lệnh. Gắn trạng thái native hoặc receipt quan sát được trước khi kết luận effect. |
+| D01–D04 và G4/G5 | Chạy các ca causal/matching và ledger chịu ảnh hưởng trên candidate đã ghim, thêm đối chứng Nautilus ở semantics chung. Phạm vi lịch sử dài và paper/live cần chứng cứ rõ nguồn và cùng profile. Giữ SHA/tree, failed receipts, budget và cleanup. |
+
+#### Exit local · 2026-12-11
+
+**`PASS_LOCAL_SCOPED` cho G0–G3.** Source `57a6585cf66953148e4ce5e88de84bf4688c707b`,
+tree `004379a0863f43d70108c4986edffcbaa0817f46`. Lượt này bổ sung theo thứ tự
+`294cff6` guard market/policy funding, `9ae9653` preflight và venue effect,
+`57a6585` received NAV, BB intents và netting. Đối chiếu lineage Q121
+`95d4679`, RI `3000958`, OMA `26aaa56` và MAC `bcf5a33` trên nền
+`origin/dev` `0f84d58`. Diff riêng của MAC sau nền chung chỉ sửa unified
+plan để ghi release hold. Các điểm giao ở cấp hợp đồng là Q121 native
+cash/receipt, OMA order/risk và MAC allocation. RI tiếp tục đọc kết quả
+ledger hiện hành. Khi tích hợp, ghép phần P0 của plan vào mốc MAC và chạy
+lại roster BB, netting, funding, BAR1M và venue effect trên SHA ghép.
+
+- **BB.** Dùng đúng code tín hiệu frozen và params đã ghim. Một mark chưa
+  tới client làm NAV thực thành 22.000, còn NAV 20.000 đã nhận giữ sizing
+  A là 20 lot. Fill 10 làm fallback giảm 80 xuống 70 sau ACK hủy. Đổi râu
+  trước entry, depth đến sau IOC và volume phút chưa FINAL giữ kết quả
+  tại cutoff. Long, short, trailing, late touch và cold restore có oracle.
+- **Allocation và venue.** `+12k/−8k/+4k` phân bổ đủ qua một vị thế net,
+  giảm `8k` rồi mở `−4k` sau receipt. Partial giảm 40/80 giữ net +40.
+  Internal transfers bảo toàn lot và phí, thử cả signed rebate. Với
+  equity 100 ở 5×, từng BUY 4 @80 hoặc 4 @85 đạt, hai lệnh cùng chờ cần
+  IM 132. A13 phân biệt total và leaves khi partial, và công bố effect
+  theo receipt. A06 giữ trạng thái chờ cho tới khi có effect của sibling.
+- **Guard bổ sung.** Các đường compatibility từ chối candle có cờ
+  synthetic hoặc không đủ quyền thực thi và lịch mâu thuẫn. Trên cùng
+  prepared tape, funding tắt giữ NAV 1.000, bật ghi đúng một bill và NAV
+  999 trên reference, Numba và Rust. Giữ log đối chứng trước và sau sửa.
+
+**Artifact và roster.** Hai core wheel 1.4.0 trùng byte với SHA-256
+`0b86b29a6cefdd3c7ab76745fb56bb6520edabe89c7f4f5c37bc172fe9665347`.
+Cùng ELF native 0.4.6 CPython 3.12, Linux, dev profile, SHA-256
+`128a8dc4c27449aa5a17b99f9b55397ef26d9b2908809a3cf7bfe4812b29e93a`.
+Đã so nguồn với wheel, RECORD và import origin trên từng bản cài.
+Wheel trực tiếp đạt 1.888 ca, wheel dựng từ sdist đạt 97 ca trọng tâm.
+Thêm 100 ca V4 reference, 8 ca Nautilus 1.230.0 trong môi trường có dependency,
+72 lượt V4 fast/audit Python/Rust và 21 ca tổng hợp của TS. Rust đạt 1.075
+ca mặc định. Chạy riêng 12 ca Rust có checkpoint/guard, gồm entry/TP theo
+OHLC và OLHC, funding, restore qua tiến trình mới và admission retry.
+Cả 12 ca đều đạt. [Qualification](../.maturin/causal-execution-v2/qualification.json).
+
+**Debt và điều kiện đóng.** Alpha/MAC giữ G4 mở cho replay đủ kỳ
+2020-01-01 đến 2026-12-08 UTC theo H01/H02. Lượt này dùng signal thực
+trên 260 nến tổng hợp và fixture execution đã ghim. Sổ nguồn frozen có
+config và kết quả, cần bổ sung lineage thị trường/fee/funding để chốt
+full-run. MAC cần allocation funding/liquidation theo virtual sleeve và
+phạm vi actor độc lập nếu mở rộng same-symbol. TS/OMA giữ G5 mở cho parity
+venue, paper và live. Tóm tắt 2.265 cutoff có chung fills/funding đạt sai
+số NAV tối đa `3,09e−11 USDT`. g97 ghi DOGE 51280, TP hủy có ACK, reserve
+về 0, không có fill mới. Cần export theo clock, revision, account/profile
+và reconnect để so kết quả tự khớp cũng như các phạm vi tier, queue và fee
+ngoài fixture. Các commit P0 nằm trên nhánh kiểm định. CI và công bố đang
+tạm dừng.
+[Biên nhận Paper theo cùng facts](../.maturin/causal-execution-v2/receipts/paper-evidence-scope.json)
+· [Điều kiện G4/G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#phase-exit-và-theo-dõi-nợ).
+
+**Budget và cleanup.** Một worker trong `primus-build`, 3 CPU, giới hạn
+6–8 GiB RAM, trần tăng 4 GiB, dự phòng 5 GiB và 100.000 inode. Roster
+installed và Rust chính mất 6m28s, RSS lớn nhất quan sát khoảng 2,05 GiB.
+Lượt 12 đối chứng dùng lại executable trong budget, giữ checkpoint tạo ra
+cho từng tiến trình. Đã xác nhận scratch bất hoạt rồi thu hồi, tăng
+985.427.968 byte và 19.453 inode trống. Đọc lại SHA của 862 file được giữ
+và manifest lượt trước sau cleanup. [Cleanup](../.maturin/causal-execution-v2/cleanup.json).
+
+### P0 · Audit Execution Trust và đóng nợ G4/G5
+
+**Goal `qbt-p0-execution-trust-closeout-local`.** Khóa nền `440b4bf`, tree
+`a4c71ad5675bc22ee1b3eeef8a35d4a9f3a71aca`. Đọc báo cáo độc lập
+`upgrade/QUANTBT_P0_EXECUTION_TRUST_AUDIT_2026_12_11_VI.md` tại repo gốc,
+SHA-256 `4778e058b0216650f6697bdc199b67c02a53cdf0e128360550a3bf0bbdb05ede`.
+Giữ nguyên G0–G5 và các phase MAC hiện có. Đối chiếu Q121 `95d4679`, RI
+`3000958`, OMA `26aaa56`, MAC `bcf5a33` và `origin/dev` `0f84d58`.
+Q121 giữ sổ physical và calendar, OMA giữ lifecycle/risk, MAC giữ
+allocation, TS giữ biên nhận ngoài engine. [Guide và tiêu chí chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md).
+
+G0–G3 chấm nghiệp vụ engine trên route đã khai báo. G4 áp dụng cho
+việc tái lập kết quả BB đủ kỳ. G5 áp dụng cho claim đối chiếu Paper,
+Demo hay live theo profile. Dùng fixture độc lập hoặc tape đủ dữ kiện
+để chấm hành vi engine. Dùng H01/H02 cho việc nghiên cứu đúng kỳ và
+SHA gốc khi tái lập một báo cáo cụ thể.
+Yêu cầu gốc về phạm vi nghiệm thu (`QuantBT_P0_Causal_Portfolio_Execution_Upgrade_Request_v1.0.md`, tệp cục bộ ngoài repo).
+
+| Gói | Phạm vi, phép đối chiếu và exit |
+|---|---|
+| C0–C2 · X01–X03/X08 | So release 1.3.0 và ứng viên bằng core/native đã ghim. Sizing multiplier qua direct/prepared và WFO chung, ID nguyên qua typed/DataFrame và cutoff duy nhất cho label, funding rỗng, tắt và thiếu. Sửa mọi sai khác còn tái hiện được trong route công bố. |
+| C3–C5 · X04–X06/X09 | Phân biệt V4/V5 mô hình với account native có reserve. Đối chiếu exact lifecycle, cash, fees, trạng thái và capability. MAC dùng đúng native mandate và fill để phân bổ thanh lý; dùng eligibility/lots từ fixing, cash posting và revision cho funding. Có oracle signed counts, late receipt, pending, checkpoint và fee conservation. |
+| C6 · X07, G4 | Chấm hành vi causal bằng oracle, ca suffix, đổi label, dual path và nến đã kiểm. Dùng source BB frozen, HMD manifest, mark/funding và nguồn execution đúng kỳ khi tái lập kết quả đủ kỳ. Chạy phần nguồn đã đủ và ghi rõ coverage của kết quả nghiên cứu. |
+| C7 · X10, G5 | Chấm engine bằng fixture độc lập và Nautilus trên giao semantics. Chấm parity theo request/effect/fill, fee, funding và reconnect từ trace của môi trường đã ghi. Ordered tape tương đương hoặc capture mới có thể chứng minh hành vi trên profile đã chạy. CI và phát hành đang tạm dừng. |
+
+Một worker `primus-build` 3 CPU, giới hạn 6–8 GiB RAM. Trần tăng 3 GiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ thu hồi scratch đã đăng ký. Giữ
+source/manifest, exact artifacts, failed controls, JUnit và receipts.
+[Inventory](../.maturin/causal-execution-v3/inventory.json).
+
+#### Biên nhận Execution Trust · 2026-12-11
+
+**G0–G3 `PASS_LOCAL_SCOPED`.** Bộ hồi quy rộng trên
+`c0ab8ecc25e9a08c6669b077c8dc8025c6d65202`, tree
+`6ff0f7709dcab0d785ec00495bba69b5932f65e5`, đạt **1.987** ca wheel trực tiếp
+và **266** ca wheel dựng từ sdist. Ứng viên sau guard NET/HEDGE
+`83576c38522c4308358718617d85629abecdea18`, tree
+`7b6d29e388c2082b4e8fdf4eecd3524d76e27fee`, đạt **55 ca mỗi vai trò**.
+Core wheel cuối trùng byte, SHA-256
+`6c018edfa46ccd40e4258816b7048242d8a09e0b142c16cc951e94e70be2848e`.
+Cả hai lượt dùng ELF `128a8dc4c27449aa5a17b99f9b55397ef26d9b2908809a3cf7bfe4812b29e93a`
+đã được kiểm ở lượt trước. Đối chiếu bytes source/wheel, RECORD và import
+origin từng vai trò. Có **29 ca Nautilus 1.230.0** chạy riêng, gồm đủ 15
+ca bị bỏ qua theo dependency trong roster chính. Lượt chéo có **21 ca TS**
+tổng hợp và **72 lượt Dynamic Grid** Python/Rust fast/audit. Giữ log hai
+lỗi harness về tên member ZIP và trường mask. Probe đã sửa chạy lại trên
+cùng artifact. [Qualification](../.maturin/causal-execution-v3/qualification.json).
+
+- **X01–X03 và X08.** Baseline exact 1.3.0/0.4.5 tái hiện đủ năm
+  multiplier lệch sizing. Với multiplier 10, 1 lot và NAV 2.010 trở thành
+  0,1 lot và NAV 2.001 trên ứng viên. Hai ID lớn từng gộp nay tách đúng.
+  Lịch funding rỗng hợp lệ có 0 event. Ca tắt, thiếu, Open/Close, direct,
+  prepared, legacy và phần sizing WFO được kiểm theo roster tương ứng.
+  [Probe 1.3.0](../.maturin/causal-execution-v3/receipts/release130/probe.json)
+  · [Probe ứng viên](../.maturin/causal-execution-v3/receipts/cross-check-verified/direct-probe.json).
+- **X04–X06/X09 và N01/N02.** Ghim preflight reserve và effect theo profile;
+  kiểm lifecycle, partial, fee, signed cash, báo cáo và neutral quanh lot
+  rounding. Với cùng mã, bill `−8` chia `−12/+8/−4` theo fixing dù receipt
+  đến sau transfer. Native IOC bán `32 @82`, giảm `24/8` lot theo sleeve,
+  chia realized `−432/−144` và phí `1/1`. Cash native kết thúc `1.064`,
+  NAV `104`. Kiểm dấu đảo, no-depth, full close, bill correction,
+  net zero, target đến trước/sau receipt, cold resume và hoán vị owner.
+  Hai adapter NET từ chối binding physical HEDGE trước khi tạo native.
+  [Allocation và usage](../docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
+- **X07, G4 từng đoạn.** Dùng HMD `0.1.0rc13` với snapshot 1m `ee0b5e949b98`
+  và funding `af92d36ed613`. Giữ **108.000 nến 1m** và **225 dòng funding**
+  từ 2026-10-05 đến 2026-10-20 UTC, năm SWAP trong universe frozen. Tổng hợp
+  60 phút thật mỗi giờ và đổi nhãn Open/Close. Ba tín hiệu thật đi qua
+  native, passive timeout → cancel effect → IOC có giá Open HMD và cap
+  một lot mô phỏng. Kết quả qua cold restore, đổi volume chưa FINAL và
+  dời thanh khoản sau arrival. Lượt execution ngắn tắt funding. Lưu exact
+  mẫu nén, giá, phí, NAV và hash. [Signal](../.maturin/causal-execution-v3/receipts/hmd-signal-witness.json)
+  · [Native installed](../.maturin/causal-execution-v3/receipts/hmd-native-guard-direct.json).
+- **X10 và G5.** Có comparator read-only cho exact IDs, clocks, profile,
+  reconnect, orders và ledger. Thử kiểm case cùng NAV lệch fill, giá hoặc
+  phí, late receipt, source duplicate và thiếu reconnect. TS summary giữ
+  đối chiếu cùng fills/funding trên 2.265 cutoff và sai số NAV tối đa
+  `3,09e−11 USDT`. Khoảng này còn cần source order/effect để chứng nhận
+  tự khớp Paper/Demo/live. [Cấu trúc bàn giao](../.maturin/causal-execution-v3/receipts/intake.json)
+  · [Checklist công bố](../docs/execution_validation.md).
+
+| Debt còn mở | Owner và điều kiện đóng |
+|---|---|
+| G4 BB đủ kỳ và các preset | Alpha/data. HMD có nến từ các mốc bắt đầu khác nhau theo mã. Funding settlement đầu tiên từ 2022-01-16 cho bốn mã và 2022-12-23 cho BNB. SDK chưa có các khoảng mark 1m trong bộ core history cho năm mã, và từ chối book replay tại ba cửa sổ có tín hiệu. Ghim nguồn/fallback theo role, volume, instrument, lịch listing và clock cho cả cửa sổ nghiên cứu, rồi đối chiếu replay đủ kỳ. [Coverage](../.maturin/causal-execution-v3/receipts/hmd-coverage.json) · [Mark/trade](../.maturin/causal-execution-v3/receipts/hmd-market-authority.json) · [Book](../.maturin/causal-execution-v3/receipts/hmd-book-coverage.json) |
+| X07 Dynamic Grid producer | Alpha/MAC. Dùng observed position, warmup và receipt theo C6 cho partial exit, protection, stale mark và sizing cap. Tạo replay của đúng producer và các preset frozen để nghiệm thu hành vi chiến lược. |
+| G5 Paper/Demo/live và các hàng audit ngoài | TS/OMA và custodian. Dùng chuỗi order, ACK, fill, bill và snapshot reconnect phù hợp intent, tài khoản và profile của claim. Bản gốc đúng hash phục vụ việc tái lập hai cohort Demo, bảng 274 ca hoặc matrix 79 hàng trong báo cáo đã dẫn. Dùng trace mới phù hợp khi nghiệm thu kết quả mới. |
+
+**Cleanup và bàn giao.** Thu hồi đúng thư mục scratch sau xác minh
+bất hoạt. Tăng **1.013.194.752 byte** và **38.028 inode** trống. Giữ và
+kiểm lại **134 tệp**, hash của hai lượt trước và exact native artifacts.
+Lượt installed rộng mất 5m32s và lượt guard mất 1m16s trong cùng cấu hình
+`primus-build`. Checklist đã gắn ở `README.md`, `AGENTS.md` và mục
+Unreleased. CI và công bố tiếp tục tạm dừng.
+[Cleanup](../.maturin/causal-execution-v3/cleanup.json).
+
+#### C6/C7 · Tiếp nhận G97 v2 và kiểm contract native · 2026-12-11
+
+Goal G4/G5 tiếp tục từ `5d4e057`. Xác minh gói TS G97 v2 đi kèm SHA
+`b24954d37e9c770671578dbd0fe4d2180a39d40d6bef5afcb79e477793a4df56`
+đủ **16 tệp**. Nguồn BB frozen và Dynamic Grid có định danh riêng.
+Scope nối phần G4/G5 trong [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--đối-chiếu-g97-v2-và-hmd--2026-12-11).
+
+**C6/C7 kỹ thuật `PASS_LOCAL_SCOPED`** trên `9d8f9fa7dac7`, tree
+`396efa4065619246c2564ecfc54ea0def6270321`. V4 cung cấp OCO nguyên tử.
+Actor native `ClientCoordinatedOcoV1` điều phối hai lệnh độc lập.
+Matcher và ledger hiện có giữ fill trước cancel effect, đúng phí,
+position, reserve và checkpoint. Ca BNB hai preset kiểm tách request
+t12, effect t15 và ack t17, khi fill thứ hai đã xảy ra và khi lẽ ra sẽ
+xảy ra sau effect. Điều kiện maker trong native là post-only. Đối
+chứng nến đúng nguồn OKX HMD. Ca DOGE chạy handler frozen xác minh gap
+5,58 hợp đồng sau partial. Readback ứng viên giữ `15,88` tổng và
+TP còn `5,58`. Ca đặt STOP mới bị 51280 giữ nguyên ledger. Lịch sửa
+producer TS và chọn hành vi sau refusal theo scope G5 của guide.
+
+| Nợ | Owner và exit kế tiếp |
+|---|---|
+| G4 `OPEN_FULL_PERIOD` | Alpha/data ghim lịch niêm yết và instrument as-of, mark 1m, liquidity và funding cho đúng holdout và cửa sổ 2020-01-01 đến 2026-12-08. HMD có positive witness book ETH 95 trạng thái trên archive clock và kiểm IOC/FOK với native contracts. Core history thiếu mark 1m cho năm mã, 25 probe dated rules không có revision, thiếu settlement lịch sử trước 2022. Giữ dữ liệu quan sát và giả định mô hình theo guide H01/H02. |
+| G5 `OPEN_RAW_LIFECYCLE` | TS/alpha/OMA ghép exports gốc theo hash trong G97, với opening, reconnect và terminal của hai preset, lifecycle revision/seq và bill. Tóm tắt cùng facts bao phủ 2.265 giờ mỗi preset và sai số NAV tối đa `3,09e−11 USDT`. Paper dừng ở callback 2.266. Nghiệm thu tự khớp, venue/live và Paper đủ kỳ theo các điều kiện nguồn trong guide. |
+
+**Biên nhận.** Wheel trực tiếp và wheel dựng từ sdist cùng SHA-256
+`c48e3b7412812c3a90240e866ef6063290beafdbd55e080824e4d6ae17513142`.
+Native ELF kế thừa `128a8dc4c274` sau đối chiếu source Rust. Mỗi vai trò
+đạt **132 ca native/adapter**, **100 ca Python V4**, **21 ca TS**, **8 ca
+BNB** và **4 ca HMD depth**. Giữ log lượt Python V4 bị kích hoạt trong
+harness gộp và biên nhận lượt chạy riêng thành công. Một worker
+`primus-build`, trần tăng **1.792 MiB**, dự phòng **5 GiB** và
+**100.000 inode**. Thu hồi đúng scratch, tăng **583.532.544 byte** và
+**20.873 inode** trống. Giữ và kiểm **1.017 tệp** cùng manifest của
+ba lượt trước. CI và phát hành vẫn tạm dừng.
+[Inventory](../.maturin/causal-execution-v4/inventory.json)
+· [Qualification](../.maturin/causal-execution-v4/qualification.json)
+· [Cleanup](../.maturin/causal-execution-v4/cleanup.json).
+
+#### C6/C7 · Tín hiệu BB lịch sử và nghiệm thu IOC/FOK · 2026-12-11
+
+Goal G4/G5 tiếp tục theo [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--tín-hiệu-bb-lịch-sử-và-khớp-cùng-clock--2026-12-11).
+Q121 giữ owner risk, matcher và ledger native. Alpha/data giữ clock và
+manifest của BB. OMA/TS giữ hợp đồng venue và lịch sử order/effect.
+Đối chiếu overlap ở các ref Q121, RI, OMA, MAC và `origin/dev` ghi trong
+[biên nhận](../.maturin/causal-execution-v6/receipts/owner-overlap.txt).
+Lượt HMD lúc 14:25 UTC xác minh lại 3.905 nến và 10 rate settlement
+dùng trong replay BB. Điều kiện dữ liệu G4 vẫn mở theo kết quả coverage.
+[Readback manifest mới](../.maturin/causal-execution-v7/comparison.json)
+· [Niêm phong](../.maturin/causal-execution-v7/cleanup.json).
+
+| Phần việc | Trạng thái và biên nhận |
+|---|---|
+| C6 · Nguồn tín hiệu BB | `PASS_SCOPED`. Kiểm 5 chuỗi OKX 1m, **15.846.120 phút**, **264.102 giờ theo mã** và **1.429 tín hiệu** trên preset frozen, gồm đối chứng prefix và giờ mở/đóng. [Calendar](../.maturin/causal-execution-v5/receipts/historical-input/coverage-and-signals.json) · [Lưới frozen](../.maturin/causal-execution-v5/receipts/bb-full-grid.json) |
+| C6 · Native risk và ledger | `PASS_LOCAL_SCOPED`. Hai IOC tới cùng clock có role phí xác định từng mã. Ứng viên giữ hai fill DOGE/BNB và bốn bút toán funding khác 0. Mô phỏng dùng quote từ nến đã nhận, mark tham chiếu và depth khai báo. Kiểm phí, cash, NAV và cold restore bằng oracle riêng. [Funding và checkpoint](../.maturin/causal-execution-v6/receipts/direct/bb-funded.json) |
+| C7 · Đối chiếu G97 | `PASS_SCOPED`. Chặn trùng bill/revision, phát hiện lệch kiểu trường lệnh. Bốn ca Nautilus trùng economics và hai ca partial ghi rõ khác biệt chính sách price eligibility. [Receipt comparator](../.maturin/causal-execution-v6/receipts/g5-types.log) · [Nautilus](../.maturin/causal-execution-v5/receipts/g97-nautilus-differential.json) |
+| G4 · H01/H02 | `OPEN_FULL_PERIOD`. Alpha/data còn phải ghim mark 1m, lịch instrument và liquidity theo profile, coverage funding, các cấu hình/biên nhận frozen còn thiếu và lịch mẫu hợp lệ cho từng mode. [Coverage](../.maturin/causal-execution-v5/receipts/hmd-current-gates.json) |
+| G5 · Tự khớp Paper/venue | `OPEN_RAW_LIFECYCLE`. TS/alpha/OMA cần bản gốc nối đúng hash G97, lịch sử hiệu lực lệnh cùng fill/fee/bill và snapshot khi reconnect của hai preset. Ghi riêng kết quả cùng facts và kết quả tự khớp. [Hồ sơ G97](../.maturin/causal-execution-v4/receipts/installed/direct/bound-evidence-v2.json) |
+
+**Exit local và cleanup.** Runtime `2037350e37f97a501714f085f97044abf4ffdc97`,
+tree `f44249b58688282925786aa72fda356021be194d`. Wheel trực tiếp và
+wheel từ sdist đạt **476 ca mỗi vai trò**, Rust risk đạt **95 ca**.
+Trần đĩa lần lượt 640 MiB và 4 GiB, một worker `primus-build`, dự
+phòng 5 GiB và 100.000 inode. Thu hồi **651.026.432 byte** và **6.482
+inode**, kiểm hash 151 tệp giữ lại cùng bốn manifest trước. CI và
+phát hành tạm dừng.
+[Qualification](../.maturin/causal-execution-v6/qualification.json)
+· [Inventory nguồn](../.maturin/causal-execution-v5/inventory.json)
+· [Inventory native](../.maturin/causal-execution-v6/inventory.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v5/cleanup.json)
+· [Cleanup native](../.maturin/causal-execution-v6/cleanup.json).
+
+#### C6/C7 · Native L2 cho BB và truy nguồn receipt TS · 2026-12-11
+
+Tiếp tục G4/G5 theo [guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--sổ-lệnh-eth-và-nguồn-receipt-g97--2026-12-11).
+Q121 và MAC giữ owner phần công bố NAV, Q121/OMA giữ matcher và
+ledger, alpha/data bind depth và clock. Đã so phạm vi với Q121, RI,
+OMA, MAC local, MAC remote và `origin/dev`.
+[Biên nhận overlap](../.maturin/causal-execution-v9/receipts/owner-overlap.txt).
+
+| Phần việc | Trạng thái, bằng chứng và exit |
+|---|---|
+| C6 · Sizing native L2 | `PASS_LOCAL_SCOPED`. `909505d` tách phép đọc NAV đã nhận qua cùng owner, khóa ID decision/event và giữ cổng riêng cho buying power MAC. Biến đổi mark tới muộn giữ size trước receipt. [Kiểm clock](../.maturin/causal-execution-v9/receipts/direct/nav.log) |
+| C6 · BB và depth HMD | `PASS_SCOPED` cho hai lần IOC của ETH. Đọc 58.240 trạng thái, khớp một ca partial và một ca full, kiểm hết hạn depth và cold restore. Nautilus đồng ý giá, lượng và role, ghi hai điểm giữa làm tròn phí. [Replay](../.maturin/causal-execution-v9/receipts/direct/observed-depth.json) · [Nautilus](../.maturin/causal-execution-v9/receipts/nautilus-depth.json) |
+| C7 · Truy nguồn G97 | `PASS_SCOPED` cho inventory. Gói nghiên cứu chứa ba bảng metrics theo candidate có tên ledger. Chín hash phần gốc của TS vẫn cần hiện vật. [SHA và schema](../.maturin/causal-execution-v8/receipts/source-ownership.json) |
+| G4 / G5 | `OPEN`. Alpha/data cần mark, instrument, liquidity và funding đủ kỳ cùng hồ sơ H01/H02. TS/OMA cần chuỗi receipt có thẩm quyền và snapshot reconnect đối với từng preset. |
+
+**Exit local.** Commit `909505d0c6b39e8be5a6427bba849a5a647d47cb`,
+tree `8ed5e6acd79e776d529fb814a1bd3c3ebe51cd3e`. Hai vai trò wheel
+đạt 133 ca mỗi bên, 95 ca Rust, tương thích ELF cũ một ca. Replay có
+funding đã ghim trùng từng byte trên hai vai trò. Budget 768 MiB cho
+nguồn, 4 GiB cho build/test, một worker primus-build, dự phòng 5 GiB
+và 100.000 inode. Hai cleanup tăng **1.045.032.960 byte** và **21.642
+inode**, kiểm hash 111 tệp giữ lại. CI và phát hành tạm dừng.
+[Qualification](../.maturin/causal-execution-v9/qualification.json)
+· [Cleanup nguồn](../.maturin/causal-execution-v8/cleanup.json)
+· [Cleanup native](../.maturin/causal-execution-v9/cleanup.json).
+
+#### G5 · Funding bill và snapshot khi sibling chờ hủy · 2026-12-11
+
+Goal G4/G5, phạm vi G97 Standalone và Tier-2 theo [guide G5](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c7--g97-từ-receipt-native-qua-khôi-phục--2026-12-11).
+Owner Q121/OMA giữ lifecycle và ledger native. TS giữ authority
+của Paper/Demo/live. Exit local là đối chiếu hai chế độ feedback,
+hai preset, chạy liên tục và cold checkpoint. Chấm cùng event/receipt
+clock, revision, reserve, phí, cash và lots. Đối chứng thay riêng
+rebinding bill hoặc mất `pending=Cancel` phải báo sai lệch.
+
+- `f6823d2` đạt 16/16 ca comparator sau khi sửa liên kết funding
+  correction vào bill logic. [Regression](../.maturin/causal-execution-v11/receipts/qualified.log).
+- `PASS_NATIVE_QUANTBT_CAPTURE`. Bốn cặp có cùng 11 receipt, cùng
+  ledger và một snapshot reconnect mỗi cặp. Bốn ca thay trạng thái
+  chờ hủy báo lệch ở reconnect. Đây là BNB G97 trên book mô hình.
+  [Qualification](../.maturin/causal-execution-v12/receipts/verified/qualification.json).
+- Budget một worker, 45 giây, 288 MiB tăng thêm, dự phòng 5 GiB
+  và 100.000 inode. Giữ 44 tệp và thu hồi 94.404.608 byte, 1.929
+  inode. CI và phát hành tạm dừng.
+  [Cleanup](../.maturin/causal-execution-v12/cleanup.json).
+
+G5 `OPEN_RAW_LIFECYCLE`. TS/OMA cần đối chiếu raw order/effect,
+ACK/amend/cancel/fill/bill và snapshot reconnect của hai preset theo
+profile thật. Gói G97 bàn giao hash và tóm tắt. Cả chín file gốc
+được dẫn vẫn thiếu trong gói đã nhận.
+[Đối chiếu SHA nguồn](../.maturin/causal-execution-v8/receipts/source-ownership.json).
+
+#### G4 · Baseline BB 1h, funding tắt theo R2 · 2026-12-11
+
+Goal G4/G5. Owner alpha/data xác nhận phạm vi preset và manifest HMD.
+Q121 giữ engine taker Rust và readback ledger. Đối chiếu source frozen
+chạy riêng từng mã, tài khoản 20.000 USDT, cùng wheel 1.3.0/native
+0.4.5. Exit gồm đủ lịch 1m đã công bố, fill tape, NAV theo giờ, số
+giao dịch đóng và đối soát cash từ fill/fees. Chạy cả hai đường giá
+trên BTC và kiểm exact touch/one-tick miss tại nến BNB thật. Dùng
+cửa sổ DOGE để định vị E04 trong hybrid gốc. [Guide và số theo mã](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6--g4-baseline-bb-1h-trên-hmd--2026-12-11).
+
+- `PASS_AVAILABLE_STANDALONE_FIRST_COMPARISON`. 5 native taker và 5
+  hybrid trên 15.846.120 phút, 264.102 giờ theo mã. Đối soát 10/10
+  cash và terminal lots, sai số cash tối đa `4,98e−9 USDT`. BTC khớp
+  mốc R2 285 giao dịch đóng, NAV 39.459,66. Giữ cùng fills khi đổi
+  OHLC sang OLHC. [Readback](../.maturin/causal-execution-v10/receipts/verified-baseline.json).
+- DOGE có ca entry/stop cùng phút hợp lệ trên hai đường mô phỏng.
+  Hybrid frozen dùng thông tin volume của cả phút ở mốc stop. Test
+  lịch sử đổi riêng volume xác nhận sai lệch E04. BNB chạm high đúng
+  stop short trên cả hai đường. Hạ một tick dời stop sang phút kế
+  tiếp. [DOGE](../.maturin/causal-execution-v10/receipts/doge-same-minute.json)
+  · [BNB](../.maturin/causal-execution-v10/receipts/bnb-same-minute.json).
+- Budget một worker `primus-build`, 3 CPU, RAM cap 8 GiB, 3.300 giây,
+  1 GiB đĩa tăng thêm và dự phòng 5 GiB/100.000 inode. Chạy 32 phút 12
+  giây, RSS tối đa 2.445.356 KiB. Giữ 87 tệp, tăng 679.796.736 byte và
+  1.865 inode trống. [Cleanup và hash](../.maturin/causal-execution-v10/cleanup.json).
+
+G4 `OPEN_FULL_PERIOD`. Alpha/data còn 4h/6h TriCore, tám biến thể
+portfolio H01, hồ sơ H02 và nguồn mark/luật instrument/L2/funding
+point-in-time cho ứng viên causal đủ kỳ. Manifest 15:00 giữ cùng
+thiếu hụt. CI và phát hành tạm dừng. [Coverage đã kiểm](../.maturin/causal-execution-v10/receipts/hmd-current/coverage.json).
+
+#### G4/G5 · Ứng viên trên cùng nến DOGE/BNB và truy tìm receipt TS · 2026-12-11
+
+Goal G4/G5. Phase C6 giữ baseline vừa chốt và chạy native BB intents
+trên đúng nến lịch sử, đồ thị tín hiệu và clock nguồn đã ghim. Q121/OMA
+giữ native ledger và lifecycle. Alpha/data chịu trách nhiệm mark,
+instrument, liquidity và funding đủ kỳ. C7 đối chiếu SHA từ TS trong
+workspace. Mốc nhánh được ghi cùng receipt. [Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6c7--so-ứng-viên-trên-hai-nến-lịch-sử-và-rà-receipt-ts--2026-12-11)
+· [Checkpoint nhánh](../.maturin/causal-execution-v13/receipts/owner-checkpoints.txt).
+
+- **Exit C6 theo mô hình.** DOGE và BNB đạt OHLC/OLHC, cold checkpoint
+  sau receipt entry và giữ prefix khi đổi turnover ở seal. Kiểm DOGE
+  thiếu maker và BNB chạm đúng stop trên cả hai đường. Oracle Fraction
+  khớp phí, cash, vị thế và NAV. Tín hiệu tính lại khớp đúng preset.
+  [Qualification](../.maturin/causal-execution-v13/receipts/paired-2.json).
+- **Exit truy nguồn C7.** 0/9 SHA gốc trùng trong 3.985 tệp evidence
+  có tên phù hợp trong workspace. TS/OMA cần bàn giao raw order,
+  ACK/effect, fill, fee/bill và snapshot của đúng profile. H01/H02
+  và G5 giữ các điều kiện mở đã ghi ở trên.
+  [Receipt truy tìm](../.maturin/causal-execution-v13/receipts/g97-lookup.json).
+- Budget một worker, 3 CPU/8 GiB RAM, 120 giây, 256 MiB đĩa tăng thêm,
+  dự phòng 5 GiB và 100.000 inode. Giữ 29 tệp và thu hồi 94.408.704 byte,
+  1.929 inode. CI và phát hành tạm dừng. [Cleanup](../.maturin/causal-execution-v13/cleanup.json).
+
+#### G4 · Ghép settlement HMD với cutoff vị thế baseline · 2026-12-11
+
+Goal G4/G5, C6 theo [guide BB](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c6--funding-settlement-và-lượng-tại-fixing-của-bb-1h--2026-12-11).
+Alpha/data giữ rate, mark, instrument, liquidity và thông tin đủ kỳ.
+Q121/OMA giữ entitlement native. Exit local là xác minh rate đã công
+bố cùng 10 tape baseline, giữ dấu và clock gốc, ghi bằng chứng các
+cutoff cần nguồn chi tiết, kiểm native trước/sau fixing và cold restore.
+
+- **Rate readback đạt.** 25.766 dòng trong khoảng baseline 1h khớp
+  từng trường khi chuyển sang manifest HMD 15:55:32 UTC. Có 5.611
+  mốc lệch đầu giờ. Trong 51.532 cặp rate và tape có 311 cặp với
+  fill và rate khác 0 trong cùng phút fixing, tương ứng 177 sự kiện
+  riêng. Bản đối chiếu giữ trạng thái khả dĩ và vị trí dòng fill.
+  [Rate, cutoff và SHA](../.maturin/causal-execution-v14/receipts/settlement-2.json)
+  · [Manifest mới](../.maturin/causal-execution-v14/receipts/rebound-1555.json).
+- **Native đạt theo kịch bản BNB.** Cùng fill 53,655 BNB ở trước
+  fixing 1 ns nhận funding +3,43128751 USDT. Đặt fill sau fixing
+  1 ns cho bút toán 0. Dùng cùng trade close trước fixing làm proxy
+  trong oracle. Kết quả qua cold restore và lần gửi lại cùng ID.
+  [Native và nguồn oracle](../.maturin/causal-execution-v14/receipts/native-2.json).
+- Budget một worker, 3 CPU/8 GiB, 200 giây, 256 MiB, dự phòng 5 GiB
+  và 100.000 inode. Giữ 53 tệp, thu hồi 94.404.608 byte và 1.929 inode.
+  [Cleanup](../.maturin/causal-execution-v14/cleanup.json).
+
+G4 `OPEN_FULL_PERIOD` theo nguồn point-in-time và H01/H02. G5
+`OPEN_RAW_LIFECYCLE` theo export gốc TS cho hai preset. CI và phát
+hành đang tạm dừng. [Checkpoint nhánh](../.maturin/causal-execution-v14/receipts/owner-checkpoints.txt).
+
+#### G5 · Đối chiếu receipt theo tài khoản nhiều instrument · 2026-12-11
+
+Goal G4/G5, C7 theo [guide G97](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#c7--receipt-nhiều-instrument-trên-cùng-tài-khoản--2026-12-11).
+TS/OMA giữ nguồn order/effect và ledger gốc. QuantBT giữ công cụ
+đối chiếu offline. Kịch bản thử dùng cùng cash và snapshot cho hai
+mã với receipt đến xen kẽ quanh reconnect. Exit gồm ID cục bộ theo
+mã, thứ tự nhận toàn tài khoản, amendment, cancel, funding correction
+và readback tương thích bốn capture đã niêm phong.
+
+- **Exit local đạt.** Trước sửa 6 lỗi, 18 đạt. Sau sửa 24/24 đạt.
+  Ca amend nhầm mã, receipt thiếu instrument và mất ID của amend
+  bị phát hiện. Capture gộp phân định ID theo mã và giữ đúng thứ tự
+  hai fill cùng mốc nhận. [Hồi quy](../.maturin/causal-execution-v15/receipts/after.log)
+  · [Readback G97](../.maturin/causal-execution-v15/receipts/retained-g97-readback.json).
+- Budget một worker, 45 giây, 64 MiB, dự phòng 5 GiB và 100.000
+  inode. Giữ 15 tệp, thu hồi hai thư mục scratch rỗng, kiểm lại
+  manifest của G97 và funding. [Cleanup](../.maturin/causal-execution-v15/cleanup.json)
+  · [Checkpoint nhánh](../.maturin/causal-execution-v15/receipts/owner-overlap.txt).
+
+Đối chiếu G97 lịch sử giữ `OPEN_RAW_LIFECYCLE` cho phạm vi của báo cáo
+gốc. G4 `OPEN_FULL_PERIOD` theo điều kiện tái lập đủ kỳ và H01/H02.
+Nghiệm thu engine đi theo G0–G3. CI và phát hành đang tạm dừng.
+
+#### G0–G3 · Nghiệm thu nghiệp vụ theo phạm vi đã sửa · 2026-12-11
+
+Theo quyết định của Bobby, dùng oracle và dữ kiện đủ cho route kiểm
+để chấm engine. H01/H02, mark 1m đủ kỳ và SHA nguồn G97 phục vụ các
+kết luận nghiên cứu hoặc đối chiếu lịch sử ghi trong guide. Bằng
+chứng tương đương được dùng cho phép kiểm mới đúng profile.
+[Guide và kết quả](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#g0g3--xác-nhận-nghiệp-vụ-engine--2026-12-11).
+
+- **Exit local `PASS_LOCAL_SCOPED`.** 222 ca trên ứng viên `b7dd307`,
+  gồm 156 ca hồi quy và 66 ca chronology đạt khi bổ sung đường dẫn
+  lưu capture của harness. Q121/OMA giữ kết quả matching, risk và
+  ledger; MAC giữ phân bổ và reconciliation. Ghim core wheel, ELF,
+  source và test roster. [Biên nhận](../.maturin/causal-execution-v16/qualification.json)
+  · [Mốc các nhánh](../.maturin/causal-execution-v16/receipts/owner-checkpoints.txt).
+- Một worker, 3 CPU, 8 GiB RAM, 120 giây, 256 MiB tăng thêm, dự
+  phòng 5 GiB và 100.000 inode. Thu hồi bản cài thử và scratch
+  bất hoạt, đĩa trống tăng 94.339.072 byte. Giữ 218 tệp, gồm log
+  và JUnit cả hai lượt. Xác minh SHA của nguồn và artifact sau
+  cleanup. CI và phát hành tạm dừng.
+  [Inventory](../.maturin/causal-execution-v16/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v16/cleanup.json).
+
+#### P0 · Rà soát giả định backtest và đối chứng hành vi · 2026-12-11
+
+Đã rà guide, docs và route theo yêu cầu Bobby trên `1391caa`. Kế
+thừa bằng chứng BB/DOGE/BNB và hai vai trò wheel cùng ELF ở các lượt
+đã ghim. Phạm vi mới của phép rà gồm order/capacity/cash, danh mục,
+bar nhiều timeframe, dữ liệu revision vĩ mô và lịch train/OOS. Q121
+giữ execution và ledger. OMA giữ các giả định path, trigger và
+profile. MAC giữ sizing danh mục và RI giữ cutoff dữ liệu/feature.
+Mốc nhánh và hợp đồng giao nhau đã đối chiếu. MAC cập nhật mục
+release hold ở phần khác của `implement.md`. Các tài liệu và mã
+adapter chịu ảnh hưởng đã được kiểm với mốc bàn giao của từng owner.
+[Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#kiểm-định-giả-định-từ-intrabar-đến-dữ-liệu-vĩ-mô--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v17/receipts/owner-checkpoints.txt).
+
+- **Exit rà soát đạt.** 900 ca pytest trên exact wheel và ELF.
+  NautilusTrader 1.230.0 chạy tám tape quote độc lập, trong đó sáu
+  ca có chung hợp đồng với V4 Python/Rust. Đối chứng native t14/t18
+  kiểm cả phiên bản HTF, revision đến muộn và thay đổi giá trị suffix.
+  TradingView dùng làm tham chiếu hợp đồng mô phỏng theo tài liệu.
+  [Biên nhận](../.maturin/causal-execution-v17/review.json).
+- **Giả định hai đường giá đã sửa trong guide.** OHLC/OLHC có thể
+  cùng khớp SL khi một đường giá hợp lệ khác trong chính nến đó khớp
+  TP. Cách đọc kết quả và chọn dữ liệu đã cập nhật ở docs.
+  [Ca tái hiện](../.maturin/causal-execution-v17/receipts/path-oracle.json)
+  · [Hướng dẫn cho agent](../docs/execution_validation.md#check-the-clocks-and-path).
+- **Debt kỹ thuật còn mở ở adapter Nautilus V1/V2.** Chiếu râu nến
+  lên lưới tick làm đổi TP/SL, vị thế, phí và NAV. Q121/OMA chốt
+  policy của giá thực thi và phép đọc giá chiếu đã ghi trong guide.
+  Ca sửa phải giữ touch đúng giá, miss đúng một tick và gap, cùng
+  đối chiếu long/short, state và ledger ở cả hai profile.
+  [Probe](../.maturin/causal-execution-v17/receipts/edge-oracle.json).
+- Một worker, 3 CPU/8 GiB RAM, ngân sách 600 giây và 384 MiB,
+  dự phòng 5 GiB và 100.000 inode. Giữ 58 tệp evidence, thu hồi
+  scratch bất hoạt và tăng 52.273.152 byte trống. Artifact, nguồn và
+  log đã kiểm hash. CI và phát hành tạm dừng.
+  [Inventory](../.maturin/causal-execution-v17/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v17/cleanup.json).
+
+#### P0 · Ràng buộc giá theo tick và ghi đúng phạm vi kịch bản · 2026-12-11
+
+Tiếp tục hai phát hiện của lượt rà `21147a9`. Q121 giữ adapter giá
+và quyền khớp. OMA giữ nghĩa của receipt kịch bản BAR1M. Các mốc
+RI, Q121, OMA, MAC và NEXT-07 đã đối chiếu. Phần giao ở cấp file là
+mục khác trong unified plan của MAC.
+[Guide chi tiết](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#ràng-buộc-tick-và-kiểm-đường-giá-khả-dĩ--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v18/receipts/owner-checkpoints.txt).
+
+- **Đường giá.** Duyệt tập trạng thái của fixture limit/bracket trên
+  lưới hữu hạn, kể cả khi High đã biết xảy ra trước Low. Chạy V4/V5
+  Python/Rust, kiểm hai chế độ BAR1M và đối chứng quote trong
+  NautilusTrader. Report chỉ gắn kết quả với đường đã chạy. Receipt
+  BAR1M ghi khoảng NAV/PnL trong các kịch bản được thử.
+- **Giá thực thi.** Mặc định V1/V2 kiểm tick của từng symbol trước khi
+  tạo account. Giá của limit và trigger ngoài lưới bị từ chối ở đúng
+  command. Kiểm PLACE, AMEND, REPLACE, trạng thái lệnh đang chờ, cùng
+  ca miss/touch/through/gap long và short. Chế độ `round_to_tick`
+  được chọn tường minh và có giá nguồn/giá hiệu lực để đối chiếu
+  quote, book, fill, phí, mark và NAV. Giữ nguồn của 12 lượt tái hiện
+  trên bản cũ. [Tái hiện giá lệnh](../.maturin/causal-execution-v18/receipts/original-command-price.json).
+- **Exit `PASS_LOCAL_SCOPED`.** Đạt **1.071 ca mỗi vai trò** và
+  tám kịch bản quote NautilusTrader mỗi wheel. Wheel trực tiếp và
+  wheel dựng từ sdist trùng byte. Cùng dùng ELF `19792fc2926f`.
+  Q121/OMA đã có phép thử đóng hai vấn đề về tick và cách đọc
+  kết quả hai kịch bản trong phạm vi trên. Mỗi kết quả giữ path và
+  nguồn giá thực thi đã khai báo.
+  [Qualification](../.maturin/causal-execution-v18/qualification.json).
+- Một worker, 3 CPU/8 GiB RAM, 600 giây và 768 MiB. Dự phòng
+  5 GiB và 100.000 inode. Đã thu hồi scratch bất hoạt, tăng
+  **392.527.872 byte** trống. Giữ 67 tệp gồm JUnit, gói đã ghim,
+  bằng chứng trước sửa và oracle.
+  [Inventory](../.maturin/causal-execution-v18/inventory.json)
+  · [Cleanup](../.maturin/causal-execution-v18/cleanup.json).
+
+#### P0 · Đối chiếu event-driven và xác thực amend · 2026-12-11
+
+Tiếp nối nền `35025c443a5a` để kiểm hợp đồng event-driven của Q121
+và cách đọc hiệu lực lệnh của OMA. Q121 giữ matcher và ledger.
+OMA giữ ngữ nghĩa hiệu lực lệnh theo venue cùng clock ở adapter.
+Điểm giao file với năm nhánh đã đối chiếu là một mục khác trong
+unified plan của MAC.
+[Guide và oracle theo từng ca](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md#đối-chiếu-event-driven-với-okx-và-nautilustrader--2026-12-11)
+· [Mốc nhánh](../.maturin/causal-execution-v19/receipts/owner-checkpoints.txt)
+· [Đối chiếu file](../.maturin/causal-execution-v19/receipts/peer-path-overlap.txt).
+
+- **Clock và ledger.** Route public `event_driven()` với native
+  currency đi qua cùng tape L2 và trade như NautilusTrader 1.230.0.
+  Oracle kiểm fill, phí, cash, vị thế, quyền dùng depth, TIF và
+  biên cancel ở cả hai phía. **8/12 ca** khớp kinh tế. Bốn ca sai
+  biệt đã tái hiện gồm hai ca thứ tự khi trade trùng clock cancel,
+  một ca snapshot lặp và một ca FOK hụt làm mất depth trong
+  NautilusTrader. Dùng oracle OKX và bảo toàn lượng trên sổ cố định
+  cho FOK. Các hợp đồng làm mới depth và tie giữ theo từng mô hình.
+  [Replay và từng receipt](../.maturin/causal-execution-v19/receipts/event-final.json).
+- **Adapter amend.** `observed_amend_effect()` ràng buộc lượng
+  đã fill và còn làm việc với tổng gốc và tổng yêu cầu theo profile.
+  Kiểm terminal, revision và clock nhận. Tái hiện **12 effect sai
+  trong 26 ca mới** trên wheel nền. Hợp đồng shrink đã đối chiếu
+  với OKX và Binance USDⓈ-M. Các ca fill cũ đến trước hiệu lực
+  amend được giữ, đồng thời chặn báo hết khi mới chỉ fill một phần.
+  [Bảng nguồn chính sách](../.maturin/causal-execution-v19/receipts/policy-references.json)
+  · [Oracle amend](../tests/q12116/test_venue_order_effects.py).
+- **Exit `PASS_LOCAL_SCOPED`.** **238/238** trên source adapter
+  với ELF `19792fc2926f`. Replay matcher dùng artifact nền đã
+  ghim. Hồ sơ giữ hash, source import, đợt tái hiện, JUnit và
+  cleanup. Kết quả gắn với fixture L2 và hồ sơ chính sách được dùng.
+  Hosted CI và phát hành đang tạm dừng.
+  [Biên nhận adapter](../.maturin/causal-execution-v19/amend-authority/review.json).
+- Một worker, 3 CPU và 8 GiB RAM, ngân sách mỗi lượt 360 giây
+  và 256 MiB tăng thêm, dự phòng 5 GiB và 100.000 inode. Đã thu
+  hồi hai install scratch, tăng lần lượt **47.554.560** và
+  **47.202.304 byte** trống. Kiểm hash artifact và log sau cleanup.
+  [Inventory](../.maturin/causal-execution-v19/inventory.json)
+  · [Cleanup replay](../.maturin/causal-execution-v19/cleanup.json)
+  · [Cleanup amend](../.maturin/causal-execution-v19/amend-authority/cleanup.json).
+
+## Goal · Rà soát backtest và matching core · 2026-12-11
+
+Goal `quantbt-backtest-execution-audit` thực hiện AUD-00–AUD-06
+trên worktree `feat/causal-execution-conformance` từ `ce61ec9`.
+Nghiệm thu công khai theo census 51 phương thức cùng các entry
+point engine được export. Đối chiếu capability và mỗi biến thể
+backend/profile có kinh tế riêng. Sửa lỗi có oracle, kiểm caller
+chịu ảnh hưởng, lưu evidence, cleanup và commit local theo phase.
+[Guide chi tiết, ownership và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md).
+
+| Phase | Exit local còn phải ghi |
+|---|---|
+| AUD-00 | `PASS_LOCAL_SCOPED` cho census source và scope. **51 phương thức**, **7 engine tương thích** và **18 hàng product registry** đã ghi source, owner và phase kiểm. Từng hàng giữ trạng thái kiểm runtime theo phase tương ứng. [Census](../.maturin/backtest-execution-audit/intake/census.json) |
+| AUD-01 | Causal prefix và calendar. Dữ liệu thưa, thay thứ tự, dấu thời gian, direct/prepared và nguồn thực thi. |
+| AUD-02 | Matching/lifecycle, wick và protection. Quyền depth, partial, cancel/amend, TIF và clock. |
+| AUD-03 | Ledger, phí, funding, FX, margin, thanh lý và replay/restore. |
+| AUD-04 | Các endpoint chiến lược, package, portfolio, alpha chung account và options. |
+| AUD-05 | WFO, cutoff, report, APF/RI, archive và export. |
+| AUD-06 | Hồ sơ ứng viên local cuối, các lượt phản chứng khác nhau, disposition từng hàng và tài nguyên sau cleanup. |
+
+Mốc peer Q121 `95d4679`, RI `3000958`, OMA `26aaa56`, NEXT-07
+`d05872d` là ancestor của nền. MAC `bcf5a33` tách từ `c4e5169`
+và có mục riêng trong plan. AUD-01 bắt đầu bằng kiểm tra
+forward-fill khi tín hiệu, target hoặc hedge ratio thưa được đưa
+vào theo thứ tự ngược. Trạng thái tại intake là `ACTIVE`.
+Mỗi lượt ghi phạm vi test và hợp đồng sau sửa. Hosted CI và phát
+hành tiếp tục tạm dừng.
+
+### AUD-01 · Kết quả vòng đầu về data và clock
+
+Hai lỗi đã tái hiện và sửa trong lớp căn chỉnh chung. Trên wheel
+nền, forward-fill theo thứ tự dòng làm tín hiệu, target hoặc hedge
+ratio thưa đi trước timestamp. `BacktestEngineV2` trực tiếp còn
+gán Close, Open hoặc volume vào nhãn khác khi đảo hàng nến. Q121
+giữ chuẩn hóa và MAC dùng cùng logic target. Các branch Q121,
+RI, OMA và NEXT-07 là ancestor của nền. Phần riêng của MAC giao
+nhau ở file plan.
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-01--chuỗi-thưa-và-đồng-hồ-của-từng-hàng-nến).
+
+Trạng thái `PASS_LOCAL_SCOPED` cho **AUD-01.1–AUD-01.2**.
+**589/589** hồi quy và **21/21** phép hoán vị trên source với
+ELF `19792fc2926f`. Hai sai lệch cho NAV **1.024** và **980** nay
+cho **1.000** với cùng fixture. Kiểm cả direct, prepared, package
+và callback. Một worker, 3 CPU, 8 GiB RAM, 512 MiB tối đa cho
+scratch và 5 GiB cùng 100.000 inode dự phòng. Thu hồi **58.662.912
+byte** và kiểm hash các bằng chứng giữ lại.
+[Biên nhận](../.maturin/backtest-execution-audit/aud-01-clock/review.json)
+· [JUnit](../.maturin/backtest-execution-audit/aud-01-clock/receipts/source-qualified.xml)
+· [Inventory](../.maturin/backtest-execution-audit/aud-01-clock/inventory.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-clock/cleanup.json).
+
+Tiếp tục các hàng calendar và data theo scope AUD-01, rồi đối
+chiếu kế thừa V4/V5, BAR1M và native order lifecycle tại AUD-02.
+
+#### AUD-01.3 · Clock dạng chuỗi · Exit AUD-01
+
+Chặn bốn lần binding sai trên hai đường public khi calendar hay
+cột timestamp xung đột với index ISO dạng chuỗi. Oracle giữ
+NAV **980** cho nhãn thật. Input vị trí và row ID vẫn cho phép
+caller cấp đúng clock. Q121 sửa tại chuẩn hóa shared. Các ca
+calendar V2, chuẩn bị market và consumer HMD qua **215/215** trên
+source với ELF `19792fc2926f`. Golden capture HMD giữ phạm vi
+đã ghim. Một worker, 3 CPU, 8 GiB, trần 256 MiB và dự phòng
+5 GiB/100.000 inode. Thu hồi **55.586.816 byte** và **1.177 inode**.
+AUD-01 đạt `PASS_LOCAL_SCOPED` và có regression cho AUD-02,
+AUD-05 và cài mới ở AUD-06.
+[Guide và trace](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#lượt-phản-chứng-định-dạng-clock)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-01-market-axis/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-01-market-axis/cleanup.json).
+
+### AUD-02 · Oracle đường giá và hồi quy matching
+
+Trên `af15330`, Q121/OMA đối chiếu activation, limit, thời
+hạn khớp và bút toán theo cùng đường giá. **96/96** ca
+stop-limit long/short, OHLC/OLHC và GTC/IOC/FOK trên V4/V5
+Python/Rust đúng oracle. Chạy lại **12** ca L2 với NautilusTrader
+1.230.0 và giữ **8** kết quả chung, **4** khác biệt đã mô tả
+trong guide.
+[Guide và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-02--stop-limit-trên-các-đường-giá-và-replay-l2).
+
+Lượt đầu đạt `PASS_LOCAL_SCOPED`. **594/594** ca với ELF và
+**100/100** ca Python thuần, cùng thanh ghi V4/V5, BAR1M và kết
+quả từng effect. Thu hồi **48.828.416 byte** sau khi giữ đủ
+biên nhận. Một worker, 3 CPU, 8 GiB RAM, 384 MiB tăng thêm,
+dự phòng 5 GiB và 100.000 inode. Tiếp tục các tổ hợp trailing,
+algo và structured qua AUD-04. Mở lại hàng matching tương ứng
+khi oracle ledger ở AUD-03 hoặc kết quả cài mới thay đổi.
+[Biên nhận](../.maturin/backtest-execution-audit/aud-02-stop-path/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit/aud-02-stop-path/cleanup.json).
+
+### AUD-03 · Funding, risk và roster V4
+
+Q121 và OMA kiểm funding, phí, reserve, margin, hedge,
+closeout và restore trên nền `1b31807`. **36/36** ca
+funding ở ledger gốc và outcome giữ đúng entitlement
+và số tiền theo dấu. Lượt hồi quy có **497 ca đạt**,
+ba ca fee-affordability gọi V3 đã retire và một ca đòi
+native phát hành. Chuyển ba ca sang public V4, đạt
+**3/3** với fill **190 @90**, phí thoát **6,84**, NAV
+**21.885,56**. Ca phát hành đạt **1/1** trên
+ELF **0.4.5**, chặn delayed BAR1M trước native owner.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-03--funding-margin-và-sổ-tiền)
+· [Biên nhận đúng phiên bản](../.maturin/backtest-execution-audit/aud-03-funding-ledger/review.json).
+
+Lượt đầu đạt `PASS_LOCAL_SCOPED`. Một worker, 3 CPU,
+8 GiB RAM, trần 512 MiB cùng dự phòng 5 GiB/100.000 inode.
+Thu hồi **48.848.896 byte**, kiểm hash 33 tệp. Kinh tế
+của các sản phẩm và portfolio kết hợp tiếp tục ở AUD-04.
+[Cleanup](../.maturin/backtest-execution-audit/aud-03-funding-ledger/cleanup.json).
+
+### AUD-04 · Chiến lược, shared capital và sản phẩm
+
+Lượt đầu `PASS_LOCAL_SCOPED` trên `e558179`. **500/500**
+ca gồm options, basket/stat-arb, native/legacy portfolio,
+DCA/grid, BB native intent và hai alpha dùng một account.
+Theo dõi **25** phương thức facade và **7** engine tương
+thích đã gọi trong lượt này. Ghi riêng các hàng còn chờ
+roster WFO, readback và cài mới để cộng bằng chứng theo
+route. Q121 giữ routing và economics. OMA giữ lifecycle.
+MAC giữ quyền vốn và attribution theo alpha.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-04--chiến-lược-portfolio-và-sản-phẩm)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-04-products/review.json).
+
+Ngân sách một worker, 3 CPU/8 GiB RAM, 512 MiB tăng thêm
+và dự phòng 5 GiB/100.000 inode. Thu hồi **50.974.720 byte**
+sau khi giữ log và source binding. Tiếp tục AUD-05 cho WFO
+và readback, rồi đóng census trên ứng viên local cuối.
+[Cleanup](../.maturin/backtest-execution-audit/aud-04-products/cleanup.json).
+
+### AUD-05 · WFO, cutoff và đọc lại
+
+Q121/RI giữ oracle kinh tế và cutoff khi đổi retention trên
+nền `e1a686e`. **171** ca đạt theo JUnit, hai ca gọi V3
+chuyển sang V4 và một ca pin cả file được ràng lại đúng
+**6 accessor** đã review. Lượt kiểm tập trung **5/5** đạt.
+V4 audit giữ closed episodes. Standard giữ đúng account
+paths, metric chung và input scorer. Gói chứng cứ lưu cả
+lượt rộng chạm budget cùng các lượt đối chứng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-05--wfo-và-đọc-kết-quả)
+· [Biên nhận](../.maturin/backtest-execution-audit/aud-05-wfo/review.json).
+
+Trạng thái `PASS_LOCAL_SCOPED` cho các route đã kiểm.
+Một worker, 3 CPU/8 GiB RAM, 512 MiB tăng thêm, 5 GiB
+và 100.000 inode dự phòng. Thu hồi **55.275.520 byte**.
+**36/51** method đã có vết gọi ở AUD-04/AUD-05. AUD-06
+đóng các hàng còn lại trên ứng viên cài local.
+[Cleanup](../.maturin/backtest-execution-audit/aud-05-wfo/cleanup.json).
+
+### AUD-06 · Exit local của Goal
+
+Goal `quantbt-backtest-execution-audit` đạt `PASS_LOCAL_SCOPED`.
+Ứng viên core `d1b476946dc15efec46ce4c4950a2888a028ae10`,
+tree `f4ec0d35a2cce955c710893b62e24ef9152b6490`, với native
+ELF `19792fc2926f`. Wheel trực tiếp và wheel từ sdist có cùng
+SHA-256 và được cài độc lập. Trên mỗi vai trò, **496/496** hồi
+quy, **70/70** ca theo profile và **20/20** ca W3 một luồng đạt.
+Cả **51** phương thức public và **7** engine tương thích có vết
+trả kết quả qua cùng roster kinh tế. **18** hàng registry có
+disposition và nguồn bằng chứng theo từng hợp đồng, gồm hai
+hàng preflight chỉ hỗ trợ V3 đã retire ở fresh public ingress.
+[Guide AUD-06](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-06--nghiệm-thu-ứng-viên-cài-local)
+· [Biên nhận và artifact](../.maturin/backtest-execution-audit/aud-06-installed/review.json)
+· [Census theo phương thức](../.maturin/backtest-execution-audit/aud-06-installed/receipts/verified-census.json).
+
+Q121 chốt ba lỗi clock ở bộ căn chỉnh dùng chung, với rerun
+direct/prepared, Python/Rust, target/NAV và source data có nhãn
+xung đột. OMA giữ đường giá và thứ tự lệnh công bố. MAC giữ
+phân bổ trong ledger chung. RI giữ cutoff và retention qua
+readback. Ca phản chứng cuối đổi seed, clock và dữ liệu tương
+lai, giữ đúng ledger và prefix. W3 có một lượt lỗi fixture V3
+được lưu nguyên trạng. Fixture hiện dùng V2 next-close và chung
+import origin giữa cha/con. Có ca thực thi một luồng và ca
+engine từ chối fork khi thấy luồng nền.
+[Phản chứng, giới hạn và hồ sơ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#phản-chứng-cuối-và-phạm-vi-áp-dụng).
+
+Không còn lỗi đã xác nhận mở trong ma trận local của Goal.
+Các claim parity paper/live và tái lập nghiên cứu lịch sử dùng
+bằng chứng riêng theo đúng phạm vi đã duyệt. Hosted CI và phát
+hành đang tạm dừng. Ngân sách một worker, 3 CPU, 8 GiB RAM, trần
+1 GiB tăng thêm và 5 GiB/100.000 inode dự phòng. Thu hồi
+**428.523.520 byte** quan sát được và **16.574 inode**. Giữ
+artifact, log cả lượt không đạt, và sáu manifest phase trước.
+[Cleanup](../.maturin/backtest-execution-audit/aud-06-installed/cleanup.json)
+· [Các tệp giữ lại](../.maturin/backtest-execution-audit/aud-06-installed/retained.sha256).
+
+### Vòng hai · Goal `quantbt-backtest-execution-audit-round-2`
+
+Bắt đầu trên `feat/causal-execution-conformance` tại
+`9a77eb511367b4736c6892b4070a77b2ed17101f`. Audit độc lập
+chỗ đã sửa trước, rồi chạy các phản chứng mới theo thứ tự
+AUD-07 clock, AUD-08 matching, AUD-09 ledger và restore,
+AUD-10 sản phẩm và portfolio, AUD-11 WFO/readback, AUD-12
+cài mới và đóng census. Dùng lại evidence khi khớp source,
+hợp đồng và đầu vào. Mỗi phát hiện ghi owner, trace tối thiểu,
+oracle trước/sau, kiểm lại các route dùng chung và điều kiện
+đóng nợ nếu phát sinh.
+[Guide và exit từng phase](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-hai--2026-12-12).
+
+Q121, RI, OMA và NEXT-07 là ancestor của nền. MAC giao ở
+unified plan và hợp đồng target/account. Q121 sở hữu chuẩn
+hóa clock, OMA giữ timing theo profile, MAC giữ allocation,
+RI giữ cutoff và readback. Bắt đầu bằng kiểm biểu diễn thời
+gian trộn offset/độ chính xác cùng clock từ index và cột.
+Ngân sách AUD-07 dự kiến một worker trong `primus-build`,
+3 CPU, 8 GiB RAM, 384 MiB tăng thêm, 5 GiB/100.000 inode
+dự phòng. Hosted CI và phát hành đang tạm dừng.
+
+#### AUD-07 · Exit clock và chuẩn bị market
+
+Trạng thái `PASS_LOCAL_SCOPED`. Q121, OMA và MAC đã xử lý
+bốn lỗi đã tái hiện. Giữ nến bị mất do ISO trộn kiểu, phân biệt
+ID hàng số nguyên kiểu object với clock, từ chối cột clock
+đổi nhãn V4/V5 và Nautilus, rồi ghim đúng cột timestamp khi
+chuẩn bị market có index vị trí. Ca chính giữ NAV **1.010**.
+Ca đổi nhãn từng báo **1.030** trên V4/V5, nay từ chối trước
+thực thi. Các ca đã duyệt chạy **248 + 360** kiểm trên source
+với đúng ELF và **100** ca Python thuần. Giữ cả biên nhận lỗi
+tham chiếu helper đã sửa và lỗi môi trường test trước khi tách
+roster. Thu hồi **57.069.568 byte** và **1.188 inode**.
+[Guide và trace](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-07--so-clock-theo-từng-hàng)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-07-data-clock/cleanup.json).
+
+AUD-08 mở theo phạm vi Goal đã duyệt, tập trung ngưỡng
+maintenance so với stop, gap và hành vi working order qua
+phần đường giá còn lại của nến. Fixture market sau sửa vẫn
+đi qua cả Python và Rust. Phần cài lại từ artifact cuối
+theo AUD-12.
+
+#### AUD-08 · Exit matching
+
+Q121/OMA chốt `PASS_LOCAL_SCOPED` trên nền `8a4359f`.
+**128/128** oracle V4/V5 Python/Rust cho stop trước, đúng
+và sau maintenance, mở phiên qua gap, cùng stop-limit/GTD
+qua nến kế tiếp. **315/315** ca lifecycle và BAR1M đạt.
+Nautilus L2 đạt **11** ca kinh tế chung, gồm ba replay mới
+phía sell, và tái hiện **4** khác biệt chính sách đã ghi.
+Giữ lượt lỗi tên journal trong fixture trước khi kiểm lại.
+Không có lỗi runtime xác nhận mới tại AUD-08.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-08--ngưỡng-stop-gap-và-vòng-đời-qua-nến)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-08-matching/review.json).
+
+Ngân sách một worker, 3 CPU/8 GiB, 512 MiB tăng thêm và
+dự phòng 5 GiB/100.000 inode. Thu hồi **48.988.160 byte**
+và **1.012 inode**. AUD-09 kiểm tiếp sign và lượng tử tiền,
+fixing/receipt theo side, pending reserve và restore đúng
+owner.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-08-matching/cleanup.json).
+
+#### AUD-09 · Exit ledger và restore
+
+Q121/OMA đạt `PASS_LOCAL_SCOPED` trên `d13057d`. **19**
+ca mới theo side và cutoff, gồm ba lần từ chối đổi payment
+đã ghi mà checkpoint giữ nguyên. **352** hồi quy trên ELF
+ứng viên và **1** ca từ chối capability trên native phát
+hành 0.4.5. Ca cent có cash thực **992,49** từ t15 và client
+nhận ở t19. Cash/NAV cuối là **1.014,49/1.064,49**. Runtime
+khớp oracle cho các ngưỡng và luật đã ghi. Giữ lượt rộng hết
+budget, tách ba roster rồi chạy đạt. Thu hồi **48.865.280 byte**
+và **1.006 inode** với ngân sách một worker, 3 CPU/8 GiB,
+512 MiB tăng thêm và 5 GiB/100.000 inode dự phòng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-09--tiền-theo-từng-side-và-receipt-qua-restore)
+· [Review và trace](../.maturin/backtest-execution-audit-r2/aud-09-ledger/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-09-ledger/cleanup.json).
+
+AUD-10 tiếp tục strategy, sizing theo multiplier và lot,
+portfolio một ledger, package, arbitrage, DCA/grid và options.
+
+#### AUD-10 · Exit sizing và sản phẩm
+
+Q121/MAC đạt `PASS_LOCAL_SCOPED` trên `7bd52cd`. **20**
+oracle đối chiếu đổi multiplier/lot giữ giá trị kinh tế ở
+scalar, portfolio, legacy và prepared. Phí **1,0203125**,
+NAV **1.097,4171875**. **331** ca hồi quy gồm BB, DCA/grid,
+multi-alpha, chuyển vốn, package và options. Thu hồi
+**49.713.152 byte** và **1.006 inode** trong budget 512 MiB
+tăng thêm, 5 GiB/100.000 inode dự phòng, một worker với
+3 CPU và 8 GiB. Sổ AUD-10 không có phát hiện runtime mới.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-10--sizing-danh-mục-và-sản-phẩm)
+· [Review](../.maturin/backtest-execution-audit-r2/aud-10-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-10-products/cleanup.json).
+
+AUD-11 kiểm cùng clock theo độ chính xác khác nhau, lịch
+Intersection, dữ liệu đa mã tại cutoff và quyền đọc archive.
+
+#### AUD-11 · Exit WFO và readback
+
+Q121/RI/MAC đạt `PASS_LOCAL_SCOPED` trên nền `67ff8ad`.
+Đã sửa sáu nhóm lỗi về clock và calendar. Lịch UTC-us và
+UTC-ns cho cùng kết quả. Clock tường minh và timestamp theo
+hàng được xác thực trước callback. Intersection giữ đủ
+**87** quan sát và dùng lịch chung ở scorer, prepared và
+tài khoản cuối. Sửa look-ahead khi giá tháng 3 làm vị thế
+tháng 1 lệch **0,982318**. Wick ngoài lịch không làm phát
+sinh thanh lý. Giá tách `closes/highs/lows` dùng đúng
+clock tại các đường proxy, scorer prepared và scorer trực
+tiếp, NAV cuối của các ca đối chứng là **65** và **70**.
+Đạt **60 + 42 + 60 + 7** lượt kiểm calendar, native WFO,
+readback và oracle bổ sung. Có lưu lượt lỗi tên index của
+fixture và lượt kiểm lại. Thu hồi **54.321.152 byte** và
+**1.181 inode** trong budget 512 MiB, một worker 3 CPU,
+8 GiB và 5 GiB/100.000 inode dự phòng.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-11--clock-wfo-tính-nhân-quả-và-đọc-lại-kết-quả)
+· [Review và trace](../.maturin/backtest-execution-audit-r2/aud-11-wfo/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r2/aud-11-wfo/cleanup.json).
+
+AUD-12 tiếp tục trên commit AUD-11 với cặp core wheel
+trực tiếp và wheel từ sdist. Giữ ELF native đúng hash.
+Ghim census **51 phương thức**, **7 engine**, **18
+workload**, ca hồi quy và hai seed mới. Exit yêu cầu
+JUnit hai vai trò, origin cùng artifact, đối chiếu source
+và cleanup. Ngân sách một worker 3 CPU/8 GiB,
+tối đa 300 giây mỗi lượt, 1 GiB tăng thêm và dự phòng
+5 GiB/100.000 inode.
+
+#### AUD-12 · Exit cài đặt và kết sổ Goal
+
+Trạng thái `PASS_LOCAL_SCOPED`. Core runtime từ
+`e36ea043498bd04dd096e7d6a59e51344cd9f7f4`, tree
+`a2de81d4a12f72b2addb9fb3fec950056a59bffb`. Core
+`1.4.0` direct và sdist-rebuilt cùng hash. Hai bản cài
+ghim đúng companion `0.4.6` với ELF `19792fc2926f`.
+Đối chiếu **889** tệp core mỗi bản. Fixture readback APF
+tại `263084e` xác minh reader theo import origin và byte.
+Lượt APF cũ đã lưu riêng.
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-12--nghiệm-thu-hai-bản-cài)
+· [Biên nhận ứng viên](../.maturin/backtest-execution-audit-r2/aud-12-installed/review.json).
+
+Mỗi bản cài đạt **708 + 70 + 20** lượt kiểm. Census gắn
+**51** API, **7** engine và **18** workload tới phần tử
+source, owner, profile và ca kiểm. **16** workload đạt
+theo scope. Hai mục V3 fresh ingress đạt ca từ chối trước
+thực thi. W3 xác nhận cùng core/ELF và phép từ chối fork
+threaded, sau đó chạy đủ profile COW một luồng. Dùng hai
+seed hoán vị mới và thử lại sát biên, causal prefix và
+restore. **10 nhóm lỗi runtime đã sửa**, với **0 phát hiện
+đã xác nhận còn mở** trong ma trận local.
+[Census và disposition](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/verified-census.json)
+· [Manifest artifact](../.maturin/backtest-execution-audit-r2/aud-12-installed/receipts/artifacts.sha256).
+
+Cleanup chỉ thu hồi scratch đã kiểm, thêm **429.305.856
+byte** và **16.715 inode**, giữ **81** tệp cùng hash. Ghim
+điều kiện đối chứng riêng ở guide cho execution nội nến,
+parity venue và cutoff bên sinh intent. Hosted CI và phát
+hành tiếp tục tạm dừng.
+[Cleanup](../.maturin/backtest-execution-audit-r2/aud-12-installed/cleanup.json).
+
+### Vòng ba · Goal `quantbt-backtest-execution-audit-round-3`
+
+Goal đã duyệt từ `a91a51d060844530cbb421bbfa63c68bf0b77a8c`.
+Thực hiện AUD-13 clock/direct/prepared, AUD-14 matching,
+AUD-15 ledger và restore, AUD-16 các sản phẩm, AUD-17 WFO
+và đọc lại kết quả, AUD-18 nghiệm thu cài mới và đối chiếu
+census. Sau mỗi lỗi tái hiện, sửa đúng owner, kiểm lại route
+liên quan và bổ sung phản chứng độc lập. Phạm vi giữ đúng
+những contract và profile đã công bố.
+[Scope, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-ba--2026-12-12).
+
+AUD-13 bắt đầu với alias clock giữa các chủ thể chuẩn hóa,
+index vị trí, trường High/Low/Close truyền riêng và điều
+kiện nguồn trước chuẩn bị. Đối chiếu Q121, RI, OMA, MAC
+và NEXT-07 tại checkpoint đã ghi trong guide. Dùng một
+worker 3 CPU và 8 GiB trong `primus-build`, ngân sách 512
+MiB, dự phòng 5 GiB/100.000 inode. Thử trên source và đúng
+ELF đã ghim, giữ trước/sau cùng cleanup. Hosted CI và phát
+hành tiếp tục tạm dừng.
+
+#### AUD-13 · Exit clock và nến nguồn
+
+Q121/OMA/MAC đạt `PASS_LOCAL_SCOPED` cho sáu nhóm lỗi.
+Canonical market giữ cutoff đúng với `Date`/`Datetime`.
+Từ chối hai nguồn clock cột trước thực thi. Strict tape
+giữ instant qua đổi múi giờ. Nautilus trực tiếp từ chối
+nến synthetic hoặc chưa final. Split-field và lịch explicit
+qua scalar, portfolio và prepared giữ cùng time và NAV.
+**127 + 322** lượt kiểm đạt. Thu hồi **56.619.008 byte**
+giữ trace nền, oracle và các JUnit chưa đạt cùng lần sửa.
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-13--clock-nguồn-cutoff-và-nến-đủ-điều-kiện)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-13-input/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-13-input/cleanup.json).
+
+AUD-14 tiếp tục kiểm partial theo capacity, quyền ưu tiên
+và protection OCO trong V4/V5, BAR1M và book đối chứng.
+
+#### AUD-14 · Exit matching và lifecycle
+
+Q121/OMA đạt `PASS_LOCAL_SCOPED` trên `c3d5e9f`. Có **76**
+oracle V4/V5, BAR1M và L2, **268** hồi quy working order
+cùng **166** ca Python thuần. Partial OCO giữ đúng phần dư
+của winner. FOK hụt giữ depth cho IOC trong QuantBT.
+BAR1M exact touch ở phút sau giữ prefix phút trước. Nautilus
+cùng kinh tế ở sáu ca L2 và tái hiện hai ca khác biệt FOK
+theo mô hình depth. Các lượt harness chưa đạt được giữ.
+Thu hồi **47.206.400 byte**, còn **0** lỗi runtime xác nhận
+mới trong scope. AUD-15 nối settlement, funding theo side,
+thay đổi bill, receipt và restore.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-14--capacity-partial-oco-và-quyền-thực-thi)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-14-matching/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-14-matching/cleanup.json).
+
+#### AUD-15 · Exit settlement và receipt
+
+Q121/OMA/RI đạt `PASS_LOCAL_SCOPED`, **362 + 190** ca.
+Sửa clock UTC của chuỗi rate tại preprocessor chung, giữ
+exact và as-of theo từng contract. Bill đảo dấu qua cold
+restore giữ bút toán **−1/+3** và client nhận theo receipt.
+Scheduled Hedge correction tiếp tục từ chối theo profile.
+Thu hồi **51.277.824 byte** và **1.040 inode**. AUD-16
+chuyển sang sizing và đối soát product.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-15--funding-correction-và-cold-restore)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-15-ledger/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-15-ledger/cleanup.json).
+
+#### AUD-16 · Exit sizing và product
+
+Q121/MAC/OMA đạt `PASS_LOCAL_SCOPED` với **680** ca.
+Sửa multiplier và kích thước lô tại arbitrage planner,
+dùng cùng đơn vị từ sizing đến ledger. Sửa thêm hai ca
+tự kiểm qty/min-notional tại biên thập phân. Options dùng
+cùng clock cho hedge và chặn nanosecond/sequence bị làm
+tròn ở ingress. Thu hồi **52.088.832 byte** và **1.032
+inode**, giữ 20 ca lỗi nền cùng hai ca tự kiểm lỗi.
+AUD-17 chuyển sang cutoff theo fold, scorer và readback.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-16--multiplier-lot-và-clock-hedge-options)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-16-products/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-16-products/cleanup.json).
+
+#### AUD-17 · Exit cutoff và scorer
+
+Q121/RI đạt `PASS_LOCAL_SCOPED` với **50 + 91** ca.
+Mỗi market member có clock trước khi tạo view fold-local.
+Scorer package dùng universe, multiplier và as-of hedge
+ratio theo đúng route, có đối chứng IS từ ledger trực
+tiếp. Cả frame và split prices đạt. Archive và WFO
+prepared đã kiểm lại. Thu hồi **53.329.920 byte** và
+**1.113 inode**. AUD-18 cài hai vai trò core và kiểm
+census trên cùng ELF đã ghim.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-17--cutoff-wfo-và-cùng-economics-giữa-scorer-và-deployment)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-17-wfo/review.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-17-wfo/cleanup.json).
+
+#### AUD-18 · Exit cài mới và đối chiếu toàn census
+
+**Goal `quantbt-backtest-execution-audit-round-3` đạt
+`PASS_LOCAL_SCOPED`** trên `8647078b3bb2f49d8f9fde6bcee1d5ad9c94a3a2`
+và tree `f1b1ca209924b73db34c1aea805dd2445964243b`.
+Q121/OMA/RI/MAC đóng **12 nhóm lỗi** trong ma trận.
+Hai core wheel dựng từ cùng source có byte trùng nhau,
+dùng cùng native **0.4.6**. Mỗi vai trò đạt **985 + 70
++ 20** lượt. Census có **51 API**, **7 engine** và **18
+workload** với **16** disposition thực thi và **2**
+disposition V3 từ chối fresh ingress. Theo dõi phần
+queue/latency/venue, path BAR1M và producer cutoff theo
+đúng claim. Thu hồi **689.618.944 byte** qua sáu phase.
+Giữ chứng cứ, hosted CI và phát hành tạm dừng.
+[Guide và sổ phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-18--cài-hai-vai-trò-và-chốt-census)
+· [Review](../.maturin/backtest-execution-audit-r3/aud-18-installed/review.json)
+· [Census](../.maturin/backtest-execution-audit-r3/aud-18-installed/receipts/verified-census.json)
+· [Cleanup](../.maturin/backtest-execution-audit-r3/aud-18-installed/cleanup.json).
+
+### Goal quantbt-backtest-execution-audit-round-4
+
+Bobby duyệt trọn vòng local từ `1813bdb` tại
+`feat/causal-execution-conformance`. Giữ pause CI và public.
+[Guide, oracle, budget và exit AUD-19–21](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-phản-chứng-thứ-tư--2026-12-12).
+Đã kiểm Q121 95d4679, OMA 26aaa56, RI 3000958 và NEXT-07
+d05872d trong lịch sử. MAC bcf5a33 chỉ giao tại unified plan.
+Q121 chốt chronology và ledger trước, OMA kiểm BAR1M và TIF,
+MAC và RI kiểm portfolio, caller và readback sau cùng. Tái hiện
+trước sửa, kiểm lại biến thể khác, lưu debt theo owner và chỉ
+đóng sau cleanup cùng kiểm chứng hai vai trò cài đặt.
+
+#### AUD-19 · PASS local có phạm vi
+
+[Q121/OMA, năm sai lệch và phép phản chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-19--biên-khớp-và-ký-quỹ).
+Đã sửa capacity, minima, điểm chạm, tick và IM. Đạt 890 ca với
+native, 166 pure, 1.258 Rust và Clippy thư viện. Giữ giới hạn
+binary64 ngoài miền thập phân hỗ trợ và cảnh báo DCA legacy.
+[Cleanup](../.maturin/backtest-execution-audit-r4/aud-19/cleanup.json)
+tăng trống 850.804.736 byte. Chuyển AUD-20, chưa chứng nhận installed.
+
+#### AUD-20 · PARTIAL
+
+[Oracle BAR1M và depth đạt, mở lại maintenance](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-20--điểm-chạm-bar1m-và-sổ-lệnh-l2).
+Q121/OMA xử lý 13/28 ca MM sai ở AUD-20b. Giữ log timeout và
+chạy lại BAR1M, native, hồi quy hai vai trò. Cleanup tăng
+50.421.760 byte trống. Giữ CI và public tạm dừng.
+
+#### AUD-20 và AUD-20b · PASS local có phạm vi
+
+[Q121/OMA sửa MM, đối chứng sau sửa và thay đổi oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-20b--maintenance-tại-open-và-trên-đoạn-giá).
+Đạt 1.563 ca margin, 942 BAR1M/L2/portfolio và ca từ chối 0.4.5
+riêng, 166 pure, 1.258 Rust và Clippy. Giữ khác biệt FOK khi
+Nautilus bật consumption và giới hạn mô hình giá. Cleanup
+tăng trống 650.752.000 byte. Chuyển AUD-21, hai bản cài
+dùng cùng ELF 0d4eeb40, một worker, 650 giây mỗi roster chính.
+
+#### AUD-21 · PASS local trên a58e8fa, mở AUD-22–23
+
+[Hai bản cài và phép phản chứng mới từ alpha](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-21--hai-bản-cài-trên-a58e8fa).
+2.268 tên test mỗi vai trò, 51 method, 7 engine, 18 workload.
+Cleanup tăng trống 433.745.920 byte. Bobby bổ sung kiểm risk,
+missing, TWAP từ alpha hiện có. Q121/Data và OMA/MAC chốt
+[điều kiện và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-22-và-aud-23--kiểm-các-giả-thuyết-từ-alpha).
+
+#### AUD-22 · PASS local có phạm vi, sửa cờ nguồn
+
+[Giả thuyết từ alpha và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-22--kết-quả-kiểm-định-từ-alpha).
+Q121/Data chặn 14 ca nến đệm khi đang giữ lệnh, 189 ca sau
+sửa đạt. MAC/OMA đối soát năm mã gap, BB native và TWAP spot.
+RI giữ drawdown theo mẫu. BB frozen giữ bằng chứng lỗi, loại
+khỏi claim rủi ro, participation và pilot. Cleanup tăng trống
+39.120.896 byte. Chuyển AUD-23, kiểm lại hai vai trò đầy đủ.
+
+#### AUD-23 · PASS_LOCAL_SCOPED, kết thúc vòng 4
+
+[Chốt ứng viên, JUnit, census, cleanup và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-23--nghiệm-thu-hai-bản-cài-sau-sửa-listed_mask).
+Source/test `459574f1ac12bc3daabb52d62e804429be30fe75`,
+tree `384b09ee4fb4bdcd62de1e25a3f8b2105f358145`.
+Trên mỗi wheel 2.263 + 70 + 20 lượt đạt, 2.350 tên riêng,
+0 skip, 51 method, 7 engine và 18 workload gồm hai refusal V3.
+Bảy nhóm sai lệch engine đã sửa trong ma trận. Alpha BB frozen
+giữ nguyên để đối chứng, không đủ cho claim pilot, cap hoặc
+intrabar MDD. Q121/Data giữ cờ quan sát, OMA/MAC giữ phạm vi
+lifecycle và tài khoản, RI giữ clock báo cáo. Cleanup AUD-23
+tăng trống 433.770.496 byte, xác minh lại các manifest. Commit
+bàn giao chỉ thay guide và unified plan. CI/public vẫn tạm dừng.
+
+#### AUD-24–25 · Goal quantbt-backtest-execution-audit-round-5
+
+Từ fe68cdf, [phạm vi, owner, guide P0 và điều kiện nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-5--shared-account-và-dynamic-grid).
+Bobby duyệt kiểm sâu toàn bộ endpoint, sửa lỗi tái hiện được và dùng
+chung account cho alpha. MAC mở rộng actor, Q121/OMA kiểm native và
+lifecycle, RI kiểm bằng chứng. Ghi phản chứng, kiểm lại hai bản cài,
+debt theo claim và cleanup. CI/public vẫn tạm dừng.
+
+#### AUD-24 · PASS_LOCAL_SCOPED
+
+[Ma trận P0 và A01–A19, lỗi tái hiện, owner và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-24--tài-khoản-chung-và-các-ca-phản-chứng).
+Đạt 867 ca riêng sau sửa ba lỗi về phí, vốn khi restore và actor
+tái dùng. SharedNettingV1 giữ một ledger native cho nhiều mã NET.
+Cleanup tăng trống 49.008.640 byte. Chuyển AUD-25 theo cùng Goal.
+
+#### AUD-25 · PASS_LOCAL_SCOPED, đóng vòng 5
+
+[Biên nhận cài đặt, census, G0–G5 và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-25--hai-bản-cài-và-kết-luận-vòng-5).
+Ứng viên e30156b, tree c1d1b18, đạt 3.152 ca riêng trên mỗi wheel,
+0 skip. MAC giữ phân bổ IOC NET một đồng quote và giới hạn trên
+GTC bảo vệ nhiều chủ. OMA/Q121 giữ clock và order effect. RI đọc
+sổ native. Alpha/TS giữ G4 đủ kỳ và G5 theo bằng chứng quan sát.
+Cleanup tăng trống 433.987.584 byte. Commit cuối chỉ sửa tài liệu.
+Bobby giữ lệnh tạm dừng CI và public.
+
+#### AUD-26–27 · Goal quantbt-backtest-execution-audit-round-6
+
+Bobby duyệt [quyền theo lệnh và kiểm toàn census](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-6--quyền-trên-lệnh-native-dùng-chung-tài-khoản).
+Dùng ledger native hiện có, mở phân bổ theo parent, side và đồng
+tiền, kiểm lại P0 và các lỗi mới. Ghi chủ sở hữu, bằng chứng, độ
+phủ và cleanup. CI/public tiếp tục tạm dừng.
+
+#### AUD-26 · PASS_LOCAL_SCOPED
+
+[Hợp đồng, ma trận và debt theo owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-26--phân-bổ-theo-lệnh-và-sổ-native).
+MAC mở SharedNettingV1.from_orders cho GTC và cây bracket riêng,
+hedge, settlement theo ví và margin native. Ghim caller digest khi
+restore. OMA/Q121 giữ khớp lệnh và tài khoản. 416 ca đạt, giữ 6 sai
+khác Nautilus FOK phục vụ đối chứng. Alpha/TS giữ G4 đủ kỳ và G5
+quan sát thực. Thu hồi scratch 47.312.896 byte theo chênh lệch đĩa.
+AUD-27 kiểm hai vai trò trên commit này. Không CI hoặc public.
+
+#### AUD-27 · PASS_LOCAL_SCOPED, đóng vòng 6
+
+[SHA, tree, hash và sổ giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-27--hai-bản-cài-và-kết-luận-vòng-6).
+Ứng viên da6e69c, tree 0e264ff. Mỗi vai trò 3.468 ca riêng đạt,
+0 skip, gồm 16 restore với hai bracket. 51 method, 7 engine,
+18 workload gồm 2 xác nhận từ chối V3. Q121/OMA giữ matcher
+và ledger, MAC giữ quyền cấp lệnh và phân bổ, RI dùng clock receipt.
+Đối chiếu G4/G5 đủ cho mô phỏng đã nêu. Replay BB đủ kỳ và tự
+khớp paper/live giữ giới hạn dữ liệu. Cleanup AUD-27 tăng trống
+434.196.480 byte. Chỉ cập nhật tài liệu sau SHA ứng viên.
+CI và phát hành tiếp tục tạm dừng.
+
+#### AUD-28–29 · Tiếp phần còn mở sau vòng 6
+
+[Phạm vi, owner, exit và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-7--quyền-giảm-vị-thế-và-stress-chung).
+Bobby duyệt mở quyền giảm và maintenance nhiều chủ, kết hợp hedge,
+nhiều settlement và PM, công bố retired và tìm sai lệch bằng test
+đối chứng. Giữ giới hạn quan sát thật của G4/G5. Local only.
+
+AUD-28 · PASS_SOURCE_SCOPED. [Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-28--pass_source_scoped).
+MAC kiểm quyền giảm cùng book, lệnh tương lai và 6.240 cấu hình
+phân bổ. Q121/OMA kiểm joint hedge, hai ví và stress, RI kiểm
+readback. 578 Python, 1.258 Rust, cleanup +646.012.928 byte.
+Công bố RETIRED trên tài liệu, cảnh báo và metadata. BB/TS vẫn thiếu
+nguồn riêng. Tiếp AUD-29 hai bản cài trên cùng ELF. Không CI hoặc public.
+
+AUD-29 · PASS_LOCAL_SCOPED trên 3ff0d30, tree 9fa128b.
+[Biên nhận và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-29--pass_local_scoped).
+Hai wheel đồng nhất, chung ELF, 3.968 ca phân biệt mỗi bản cài.
+51/51 method, bảy engine tương thích và 18 workload native.
+MAC/OMA đã đối chiếu tách lệnh, phí và mandate trên pool hedge hai ví.
+Q121 giữ sáu sai khác FOK của Nautilus trong đối chứng. Khóa hướng
+dẫn retired cùng ví dụ đã kiểm. Cleanup +434.302.976 byte. Còn
+phạm vi quyền động và Data/TS ở AUD-28. CI và public vẫn dừng.
+
+#### AUD-30–31 · Vòng tám
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-8--kiểm-bất-biến-kinh-tế).
+Goal đã duyệt cho cả hai pha trên 4ee9527. Đã so checkpoint 95d4679,
+3000958, 26aaa56, d05872d, bcf5a33 với HEAD, không có commit riêng
+trên shared orders, financial_hedge, financial_replay hoặc carry
+orders. Q121 giữ native, OMA profile, MAC phân bổ rồi RI đọc lại.
+Giữ nguyên giới hạn G4/G5 của AUD-28 khi thiếu bằng chứng.
+
+#### AUD-30 · PASS_LOCAL_SCOPED
+
+[Oracle, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-30--pass_local_scoped).
+301 ca nguồn, 1.258 Rust, Clippy, 4/4 mutation bị bắt. Đã kiểm
+quyền giảm trên replay theo receipt, thu hồi bracket trước IOC,
+joint stress BAR1M hai account một market cùng FX đã nhận. Giữ
+giới hạn quyền động, G4/G5, venue và FOK. Đã kiểm lại năm nhánh
+trước commit. Thu hồi 741.085.184 byte. AUD-31 chạy lại hai vai trò
+trên cùng SHA/tree, giữ CI và phát hành dừng.
+
+#### AUD-31 · PASS_LOCAL_SCOPED
+
+[Ứng viên, hash và JUnit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-31--pass_local_scoped).
+`b652fcf775f62c34ca760fab412eda2eba9f46d9` tree
+`d4550fe6729bb1ada579d0250cc9331a260fe776` đạt 4.064 ca phân biệt
+mỗi vai trò, 51/51 method, 7 engine và 18 workload. Hai wheel
+đồng nhất và cùng ELF. Thu hồi thêm 434.429.952 byte. MAC bcf5a33
+chỉ giao ở mục giữ release trong unified plan. Không nhập lại
+receipt cũ để thay bằng chứng ứng viên. Giữ nợ AUD-30 theo claim.
+Maintainer giữ CI và phát hành dừng. Bàn giao sau kiểm chỉ đổi
+hai tài liệu, không thay runtime hoặc artifact.
+
+#### AUD-32–33 · Vòng chín
+
+[Phạm vi, kiểm, owner, budget và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-9--rủi-ro-tại-biên-sự-kiện).
+Trên 3b25951, đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Chỉ MAC có commit riêng ở unified plan
+về giữ phát hành. Giữ Q121 booking, OMA risk, MAC phân bổ rồi RI đọc
+receipt. Kế thừa AUD-31 đúng phạm vi, không suy rộng parity sàn.
+
+AUD-32a đã sửa [phân bổ theo visit và mốc nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32a--attribution-bar1m).
+65 ca đạt. Giữ clock nguồn cho hồ sơ gốc và clock chốt, nhận của
+ledger cho thanh toán mô phỏng. AUD-32 tiếp tục trên cùng cặp native.
+
+AUD-32b đạt [tape phối hợp](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32b--quyền-giảm-và-trạng-thái-qua-ngắt-phiên).
+37 ca mới và bốn đối chứng mutation. Quyền trên replay ghi nhận
+đúng book và reserve. Còn kiểm độ sâu, stress, cleanup và installed.
+
+AUD-32c đạt [140 ca, 93 mới](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-32c--pass_local_scoped).
+OMA chặn thiếu collateral trước phiên. Q121 kiểm depth còn lại của
+chuỗi IOC, post-only, FOK, IOC. Giữ sai khác Nautilus và giới hạn
+dữ liệu theo từng claim. Đã thu hồi scratch AUD-32. AUD-33 kiểm lại
+hai vai trò installed trên roster bị ảnh hưởng, cùng native AUD-30.
+
+AUD-33 đạt [nghiệm thu installed vòng chín](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-33--pass_local_scoped)
+trên `49de2ffa42ffe72751f52a45d5c7e4cd1bf36719`, tree
+`67fae83645b8dc064f9f6023f8f21cbb71028d91`. Hai vai trò đạt cùng
+432 ca, gồm 93 mới và 339 hồi quy. Wheel đồng nhất, native giữ
+đúng đầu vào AUD-30. Đã thu hồi scratch, giữ artifact và bằng chứng.
+Giới hạn MAC, OMA, đối chứng Q121, Data/TS theo AUD-32c và AUD-33.
+Không thay phạm vi AUD-31. CI và phát hành tiếp tục dừng.
+
+#### AUD-34–35 · Vòng mười
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-10--tranh-chấp-thanh-khoản-và-khôi-phục).
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT d05872d
+và MAC bcf5a33 với a57d267. Chỉ MAC có commit riêng trong plan về
+giữ phát hành. Q121 giữ booking và checkpoint, OMA giữ maintenance,
+MAC phân bổ, RI đọc theo clock. Thiết kế kiểm có seed, đối chứng
+khác dữ liệu tương lai và restore, giữ CI và public dừng.
+
+AUD-34 đạt [136 ca mới và sáu đối chứng âm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-34--pass_local_scoped).
+Đã ghi rõ tương tác giữa hủy và mandate thông thường. Đã kiểm hash
+và thu hồi scratch. Giữ runtime 49de2ff. AUD-35 cài lại hai wheel
+AUD-33, kiểm các ca mới và hồi quy liên quan.
+
+AUD-35 đạt [nghiệm thu local hai vai trò](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-35--pass_local_scoped)
+trên bộ kiểm 011c8b4, runtime 49de2ff. Mỗi vai trò 190/190 ca,
+trong đó 136 mới. Thu hồi scratch hai pha, tăng tổng cộng
+141.971.456 byte. Giữ giới hạn Q121, OMA, MAC và Data/TS theo
+guide. Không mở CI hoặc phát hành.
+
+#### AUD-36–37 · Vòng mười một
+
+[Owner, phạm vi, đối chứng và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-11--đối-chiếu-kinh-tế-giữa-các-endpoint).
+Đã đối chiếu 55aa36f với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Chỉ MAC có commit riêng trong plan
+về giữ phát hành. Q121 giữ khớp và ledger, OMA giữ clock BAR1M,
+MAC target portfolio rồi RI đọc receipt. Duy trì dừng CI và public.
+
+AUD-36 giữ lỗi [journal trên wheel cũ](../.maturin/backtest-execution-audit-r11/aud-36/receipts/cond0.log).
+Dựng lại native, tăng budget AUD-36 lên 6 GiB theo guide. Không thay
+ABI hay điều kiện cấp lot cho lệnh gửi trực tiếp.
+
+**AUD-36 PASS_LOCAL_SCOPED**. MAC/Q121 sửa chênh lệch mục tiêu
+theo số lot sau định cỡ. [Biên nhận và đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-36--pass_local_scoped)
+gồm 160 ca mới, 518 hồi quy và 1.258 ca Rust. Giữ 12 lỗi native
+trên bản cũ để đối chiếu. [Cleanup](../.maturin/backtest-execution-audit-r11/aud-36/cleanup.json)
+đã kiểm hash. AUD-37 kiểm lại cùng roster trên hai vai trò installed.
+
+**AUD-37 PASS_LOCAL_SCOPED**. [Ứng viên, hash và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-37--pass_local_scoped).
+Đã kiểm df5b12b trên hai bản cài độc lập. Mỗi bản đạt 678/678 ca,
+cùng ELF và 896 tệp khớp source. [Cleanup](../.maturin/backtest-execution-audit-r11/aud-37/cleanup.json)
+đạt. Duy trì phạm vi chứng minh riêng theo clock, thanh khoản và
+valuation FX. Không thay đổi các giới hạn của vòng 10. CI và phát
+hành tiếp tục tạm dừng.
+
+#### AUD-38–39 · Vòng mười hai
+
+[Guide, owner, phép kiểm và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-12--vốn-chung-và-thanh-khoản-hữu-hạn).
+Bobby duyệt kiểm tài khoản chung dưới giới hạn vốn và thanh khoản.
+Nền 912a8aa đã so với Q121 95d4679, OMA 26aaa56, RI 3000958, NEXT
+d05872d và MAC bcf5a33. Chỉ MAC có ghi chú riêng trong plan về dừng
+phát hành. Q121 và OMA giữ contract lệnh, risk và posting trước MAC
+phân bổ và RI đọc. Không ghép nhánh hay khởi động CI.
+
+**AUD-38 PASS_LOCAL_SCOPED**. [Kết quả, đối chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-38--pass_local_scoped).
+346 ca source, 6 đối chứng âm riêng. Không phát hiện sai lệch cần
+sửa runtime. [Cleanup](../.maturin/backtest-execution-audit-r12/aud-38/cleanup.json)
+đã giữ log và hash. AUD-39 dùng lại artifact df5b12b, cài mới từng
+vai trò và kiểm lại roster theo đúng quyền đã duyệt.
+
+**AUD-39 PASS_LOCAL_SCOPED**. [Biên nhận, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-39--pass_local_scoped).
+Chốt kiểm thử 5b90138, runtime df5b12b. Wheel trực tiếp và wheel từ
+sdist cùng đạt 346/346. Đã [thu hồi môi trường tạm](../.maturin/backtest-execution-audit-r12/aud-39/cleanup.json)
+và xác minh lại hash. Hai pha tăng tổng 141.979.648 byte trống.
+Không mở thêm phase, CI hoặc phát hành.
+
+#### AUD-40–41 · Vòng mười ba
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-13--độ-phân-giải-và-thứ-tự-trong-nến).
+Từ 34a6322 đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT
+d05872d và MAC bcf5a33. Chỉ MAC có ghi chú riêng trong plan về dừng
+phát hành. Q121 giữ matching và risk, OMA giữ contract mô phỏng
+phút, MAC và RI đọc kết quả theo clock. Giữ CI và phát hành tạm dừng.
+
+**AUD-40 PASS_LOCAL_SCOPED**. [Lỗi, oracle, test, rollback và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-40--sửa-ưu-tiên-maintenance-đúng-tại-stop).
+Đã sửa thứ tự maintenance khi hòa stop ở intrabar reference, Numba
+và Rust đơn/nhiều TP. Cặp cũ trượt 8/24, sau sửa 24/24. Tổng nguồn
+753/753, sáu đối chứng âm, 1.258 Rust và Clippy đạt. AUD-41 cần
+dựng lại cả hai vai trò do có thay đổi runtime. Không đổi version.
+
+**AUD-41 PASS_LOCAL_SCOPED** trên fb0a59a, tree f0f0fe2.
+[Hai vai trò installed và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-41--kiểm-lại-hai-bản-cài).
+Wheel trực tiếp và wheel từ sdist đạt 753/753 mỗi vai trò. Hai lần
+cleanup tăng tổng 1.104.969.728 byte trống tại thời điểm dọn, đã
+kiểm hash sau thu hồi. Chỉ công bố phạm vi local, không mở CI hay phát hành.
+
+#### AUD-42–43 · Vòng mười bốn
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-14--độ-chính-xác-tại-ngưỡng-kinh-tế).
+Từ 2a4faba giữ checkpoint Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. MAC chỉ có ghi chú dừng phát hành trong
+plan. Q121 và OMA kiểm matcher, ledger trước khi đối soát MAC và
+RI. Tách ca mới khỏi hồi quy. CI và phát hành tạm dừng.
+
+**AUD-42 PASS_LOCAL_SCOPED**.
+[Sửa runtime, oracle, giới hạn và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-42--đối-chứng-ngưỡng-và-sửa-runtime).
+Đã tái hiện 130/196 ca mới sai hai lần trên cặp AUD-41.
+Sau sửa đạt 196 mới, 1.720 hồi quy, tám đối chứng và 1.258 ca Rust.
+Q121 sửa tick và giá trị lot, OMA đối soát phí và thanh lý từng phần.
+MAC giữ chính sách reserve cũ. Cần AUD-43 trên cùng ELF 2b2536ff…,
+không suy rộng quá giới hạn binary64 hoặc parity với sàn.
+
+**AUD-43 PASS_LOCAL_SCOPED** trên 01aab54, tree d4e70a0.
+[Đối chiếu hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-43--đối-chiếu-hai-bản-cài).
+Wheel trực tiếp và wheel dựng lại từ sdist giống từng byte. Đạt cùng
+1.916 ID mỗi vai trò trên native 2b2536ff…. Hai lần dọn tăng tổng
+1.103.577.088 byte trống tại thời điểm đo. Giữ nguyên giới hạn
+AUD-42 và các điều kiện dữ liệu trước đó. CI và phát hành vẫn dừng.
+
+#### AUD-44–45 · Vòng mười lăm
+
+[Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-15--sai-số-tích-lũy-và-đối-soát-dài-hạn).
+Trên 25ad128, các mốc Q121 95d4679, RI 3000958, OMA 26aaa56
+và NEXT d05872d đã trong lineage. MAC bcf5a33 chỉ giao plan dừng
+phát hành. Kiểm chung equity, posting, checkpoint từ Q121 và OMA
+trước khi đối chiếu phân bổ MAC và readback RI. Không đồng bộ
+thay đổi riêng của worktree khác. CI và phát hành vẫn dừng.
+
+**AUD-44 PASS_LOCAL_SCOPED**.
+[Ma trận, lỗi, kiểm tra và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-44--ghi-nhận-phần-dư-và-đối-soát).
+34/52 ca mới sai trên AUD-43. Sau sửa đạt 52 mới, 2.206 hồi quy,
+1.259 ca Rust, bảy đối chứng và hai lần đọc packet V4/V5 cũ.
+Q121 giữ phần dư trong ledger và checkpoint, OMA đối soát chi phí
+từng phần, MAC kiểm lại phân bổ ba owner. Đã sửa cả hồi quy do
+bản thử tạo ra. Cần AUD-45 với ELF 2b080ee1… trước khi đóng vòng.
+
+**AUD-45 PASS_LOCAL_SCOPED** trên e1e8631, tree e4f47be.
+[Biên nhận installed và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-45--nghiệm-thu-hai-bản-cài-dài-hạn).
+Hai vai trò đạt cùng 2.258 ID trên ELF 2b080ee1…, wheel giống từng
+byte. Dọn hai pha tăng tổng 1.105.960.960 byte trống tại lúc đo.
+Đóng vòng 15 ở mức local theo giới hạn AUD-44. Giữ CI và phát hành
+tạm dừng. Vòng tiếp theo cần phạm vi và phê duyệt riêng.
+
+#### AUD-46–47 · Vòng mười sáu
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-16--sự-kiện-cạnh-tranh-cùng-timestamp).
+Bobby duyệt từ 83f6d02. Đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT d05872d, MAC bcf5a33. Giữ owner ledger Q121,
+clock OMA, phân bổ MAC và readback RI. Kiểm bằng oracle độc lập,
+hoán vị và restore theo biên hợp lệ, sửa lỗi, lưu baseline và hồi quy,
+nghiệm thu cùng roster trên hai wheel, cleanup riêng từng bước.
+Giữ CI và phát hành tạm dừng.
+
+**AUD-46 PASS_LOCAL_SCOPED**. [Bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-46--kết-quả-đối-chiếu-nền).
+Q121 sửa funding đồng thời, IM/MM danh mục, biên rủi ro và readback
+PnL theo owner. MAC và OMA kiểm các clock trùng nhau trên hai ví,
+lệnh, partial và maintenance. 70/203 ca mới thất bại trên vòng 15.
+Bản trung gian qua 2.486 ca và còn lỗi ở ca báo cáo bổ sung.
+ELF b5ea9f64 đạt 203 mới, 1.402 hồi quy, 7 đối chứng âm, 2 checkpoint
+và 1.260 ca Rust. Cleanup tăng 721.182.720 byte trống. Không thay
+đổi default hay giả định queue. AUD-47 dùng lại đúng 34 module
+của ELF cuối. Còn giới hạn binary64 và chi phí quét danh mục.
+
+**AUD-47 PASS_LOCAL_SCOPED** trên aeaa715, tree 72fa7b9.
+[Biên nhận hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-47--đối-chiếu-hai-bản-cài)
+xác nhận 1.605/1.605 mỗi vai trò, cùng ID, ELF b5ea9f64,
+897 tệp khớp source và 930 ca ghi nhận lời gọi trùng nhau.
+Cleanup tăng 397.508.608 byte trống. Đóng vòng 16 local theo
+giới hạn AUD-46. CI và phát hành vẫn tạm dừng theo yêu cầu.
+
+#### AUD-48–49 · Vòng mười bảy
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-17--đóng-vị-thế-và-đối-soát-lịch-sử).
+Bobby duyệt từ 7b04e8f. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d, MAC bcf5a33 đã đối chiếu. Ưu tiên ledger Q121, cơ chế
+phí và risk OMA, phân bổ MAC và readback RI. Kiểm các chuỗi đóng
+phức tạp từ fill tới báo cáo, oracle độc lập, sửa sai lệch, hồi quy,
+nghiệm thu hai bản cài, cleanup từng bước. Chỉ local.
+
+**AUD-48 PASS_LOCAL_SCOPED.** [Sổ lỗi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-48--đối-soát-từ-fill-đến-kết-quả-đóng).
+Giữ phần dư giá vốn khi tăng vị thế và sai số khi đóng từng phần,
+reset qua zero, mang theo qua checkpoint. Nền trượt 120/148 ca mới.
+Ứng viên đạt 148 mới và 1.708 hồi quy, 1.261 Rust, Clippy, 6 đối
+chứng âm và 4 readback cũ. Cleanup tăng 721.285.120 byte trống.
+Giới hạn theo binary64 và fixture. Giữ đúng archive cũ khi rollback.
+AUD-49 xác minh cùng roster trên hai vai trò cài offline.
+
+**AUD-49 PASS_LOCAL_SCOPED.** Runtime b477733f1296fb582b5724bb9f063ca623b8aa12,
+tree f144b3acc290fd77bec27856f3ba4eac4134ab0c.
+[Biên nhận hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-49--hai-vai-trò-cài-offline).
+Mỗi vai trò đạt 1.856/1.856, cùng ID, wheel 55c915fe54c9, ELF
+d26bc3cf3775, 897 tệp khớp source. Cleanup tăng 417.128.448 byte
+trống. Đóng vòng 17 local theo giới hạn AUD-48. Giữ CI và phát
+hành tạm dừng theo yêu cầu.
+
+#### AUD-50–51 · Vòng mười tám
+
+[Guide, budget và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-18--thanh-khoản-và-số-dư-từng-lệnh).
+Bobby duyệt từ b471014. Rà refs Q121 95d4679, OMA 26aaa56, RI
+3000958, NEXT d05872d và MAC bcf5a33. Giao tại matching, phí,
+reserve và quyền owner. Kiểm Q121 và OMA trước, MAC và RI theo
+fill và receipt. Tạo ca mới, sửa sai lệch, đối chiếu Git từng vòng,
+chạy lại roster chịu ảnh hưởng và kiểm hai vai trò cài offline.
+
+**AUD-50 PASS_LOCAL_SCOPED.** [Ca mới và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-50--biên-nhận-theo-giá-và-số-dư)
+và [tra cứu 58 commit, 181 file vòng 1–17](QUANTBT_EXECUTION_AUDIT_CHANGELOG_R01_R17_VI.md).
+246 mới, 685 hồi quy, 7 đối chứng âm đạt. Không đổi runtime b477733.
+Giữ giới hạn queue mô phỏng và khoảng chờ fill-OCO. Cleanup tăng
+49.078.272 byte trống. AUD-51 kiểm lại hai vai trò bằng artifact đã ghim.
+
+**AUD-51 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 18](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-51--hai-bản-cài-vòng-18)
+trên `ff8ce7d3e32654fc058ed5640c8c7542b8aedee1`, tree
+`5ff1ea74309c6afb1097e1bf5c841a5f6922cb52`. Tái dùng artifact
+b477733 đã kiểm hash, cài mới mỗi vai trò. [Cả hai đạt 931/931](../.maturin/backtest-execution-audit-r18/aud-51/review.json),
+trùng ID và bản ghi gọi hàm, 897 file khớp source. Gọi 10 method
+công khai trong danh mục 51 method. Không có sai lệch mới cần sửa
+trên roster này. [Cleanup](../.maturin/backtest-execution-audit-r18/aud-51/cleanup.json)
+tăng 98.131.968 byte trống. Giữ giới hạn AUD-50, CI và phát hành tạm dừng.
+
+#### AUD-52–53 · Vòng mười chín
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-19--đổi-điều-kiện-trong-khi-lệnh-còn-hiệu-lực).
+Bobby duyệt từ 1117bf4. Rà Q121 95d4679, OMA 26aaa56, RI 3000958,
+NEXT d05872d và MAC bcf5a33. Kiểm thay đổi rule, phí, thanh khoản,
+priority, margin và funding khi GTC đang chờ, gồm restore và clock.
+Dựng oracle cho fill, quyền dùng vốn và báo cáo. Sửa lỗi tái hiện,
+kiểm trên source và hai vai trò cài, ghi nợ và cleanup từng phase.
+
+**AUD-52 PASS_LOCAL_SCOPED.** [Phản chứng và bản sửa](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-52--số-dư-sau-khi-vượt-bậc-phí).
+55/175 ca mới thất bại trên runtime cũ. Q121 sửa hold và lot khả
+dụng của phần chờ theo bậc phí sau fill ở quote và depth. OMA kiểm
+đổi rule, queue, halt, reset và margin. Venue linear chỉ mark/FX,
+funding theo gross riêng. Giữ giới hạn rebase, không có parity venue.
+[598/598 trên source](../.maturin/backtest-execution-audit-r19/aud-52/review.json),
+Rust 1.249 và 12 đối chứng. Cleanup tăng 681.091.072 byte trống.
+AUD-53 ghim native mới và kiểm hai bản cài core đã xác minh hash.
+
+**AUD-53 PASS_LOCAL_SCOPED.** [Nghiệm thu hai bản cài](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-53--hai-bản-cài-vòng-19)
+trên `475345eb8dd0adf76a935f61437d89ec4e14afaa`, tree
+`8cbcfed3d645a5bd03c572b0e2bd38e617f1cd99`. Hai wheel core b477733
+và native mới e956e4364203, [598/598 mỗi vai trò](../.maturin/backtest-execution-audit-r19/aud-53/review.json).
+Kiểm RECORD và 897 file package, 5 method thực gọi.
+[Cleanup](../.maturin/backtest-execution-audit-r19/aud-53/cleanup.json)
+tăng 94.838.784 byte trống. Giữ nợ theo AUD-52. CI và phát hành tạm dừng.
+
+#### AUD-54–55 · Vòng hai mươi
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-20--các-lệnh-cùng-tranh-chấp-tài-khoản).
+Bobby duyệt từ 47c216d. Rà refs Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d và MAC bcf5a33. Kiểm nhiều lệnh cùng tài khoản, phí,
+reserve, inventory, collateral, margin, OCO, funding và liquidation
+trên route phù hợp. Tái hiện, sửa, kiểm lại trên source và hai bản
+cài. Giữ biên nhận, cleanup từng phase, không chạy CI hoặc phát hành.
+
+**AUD-54 PASS_LOCAL_SCOPED.** [Thứ tự maker sau giao dịch cùng tài khoản](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-54--thứ-tự-maker-sau-giao-dịch-cùng-tài-khoản).
+20/195 ca mới thất bại trên native vòng 19. Q121 cập nhật slot maker
+khi giao dịch khác làm đổi khả năng mua theo bậc phí, giữ cutoff
+cho print đã xét. Kiểm cả OCO theo owner, giá vốn, amend, funding,
+thanh lý và hai ví trên từng profile. [Source 895/895](../.maturin/backtest-execution-audit-r20/aud-54/review.json),
+probe phí tăng 24/24 riêng, Rust 1.249 và 12 đối chứng.
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-54/cleanup.json)
+tăng 681.320.448 byte trống. Giữ giới hạn venue, BB và paper/live.
+AUD-55 kiểm hai bản cài từ cùng đầu vào core và ELF mới.
+
+**AUD-55 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 20](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-55--hai-bản-cài-vòng-20)
+trên `b4819dc2b137797010d35396525c9baa4a5285db`, tree
+`b62815de9508ae23b311a9768c98a7909f5186a9`. Hai wheel core b477733
+và ELF fba05dd56418 đạt [895/895 mỗi vai trò](../.maturin/backtest-execution-audit-r20/aud-55/review.json).
+Trùng trace, kiểm RECORD và 897 file package, 5 method thực gọi.
+[Cleanup](../.maturin/backtest-execution-audit-r20/aud-55/cleanup.json)
+tăng 94.855.168 byte trống. Giữ giới hạn theo AUD-54. CI và phát
+hành vẫn tạm dừng.
+
+#### AUD-56–57 · Vòng hai mươi mốt
+
+[Guide và điều kiện nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-21--tranh-chấp-khi-giá-nhảy-qua-nhiều-mức).
+Bobby duyệt nền 75190a9. Rà Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d, MAC bcf5a33. MAC chỉ giao phần bàn giao trong plan.
+Q121/OMA kiểm ưu tiên lệnh khi gap, trailing, OCO, liquidation,
+MAC/RI kiểm phân bổ khi cạn depth và đối chiếu receipt. Giữ phản
+chứng, sửa, kiểm lại source và hai bản cài, cleanup từng phase.
+CI và phát hành tạm dừng.
+
+**AUD-56 PASS_LOCAL_SCOPED.** [R21-01](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-56--cấp-lại-bảo-vệ-sau-hủy-tp).
+OMA/Q121 sửa bước sau khi hủy TP có hiệu lực. Chỉ cấp lại lot đã
+giải phóng, phải đợi điểm chạm mới. 64/504 ca mới từng trượt.
+[Đạt 504 mới và 1.364 hồi quy](../.maturin/backtest-execution-audit-r21/aud-56/review.json)
+sau khi đối chiếu 20 kỳ vọng cũ về reserve, chạy lại module 90/90.
+Rust 1.249 và 12 đối chứng, 0.4.5 riêng. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-56/cleanup.json)
+tăng 683.282.432 byte trống. AUD-57 kiểm lại toàn bộ roster trên
+hai bản cài. Giữ giới hạn parity và dữ liệu theo guide.
+
+**AUD-57 PASS_LOCAL_SCOPED.** [Nghiệm thu vòng 21](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-57--hai-bản-cài-vòng-21)
+trên `17b1de2a0b8a5dfdbcd08348e8090b49068103f4`, tree
+`453a720efe69c5485bc4cef2986954aa63be3499`. Hai wheel core b477733
+cùng ELF 946ea3420d60 đạt [1.868/1.868 mỗi vai trò](../.maturin/backtest-execution-audit-r21/aud-57/review.json).
+13 method thực gọi, trùng trace và hai tệp kịch bản. Giữ biên nhận
+sửa bước tổng hợp JUnit. [Cleanup](../.maturin/backtest-execution-audit-r21/aud-57/cleanup.json)
+tăng 98.680.832 byte trống. Giới hạn theo AUD-56. CI và phát hành
+vẫn tạm dừng. Vòng mới cần duyệt riêng.
+
+#### AUD-58–59 · Vòng hai mươi hai
+
+[Guide, trách nhiệm và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-22--sửa-lệnh-và-bảo-vệ-phần-vị-thế-còn-lại).
+Bobby duyệt từ ec8859c. Đối chiếu Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT d05872d, MAC bcf5a33. MAC chỉ còn giao mục bàn giao
+trong plan. Q121/OMA kiểm thay lệnh, bảo vệ sau partial, trigger
+và thanh lý. MAC/RI kiểm chủ, giá vốn và báo cáo. Sửa gap tái hiện,
+kiểm source và hai bản cài, cleanup. CI và phát hành tạm dừng.
+
+**AUD-58 PASS_LOCAL_SCOPED.** [R22-01–03](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-58--đúng-mã-và-phần-stop-đã-kích-hoạt).
+Q121/OMA chặn sửa nhầm mã và gỡ stop đã kích hoạt, kể cả qua TP.
+104/556 ca mới trượt ở vòng 21. MAC/Q121 sửa kiểu snapshot target
+sau khi 26 ca hồi quy báo lỗi provenance. [Source đạt 1.614/1.614](../.maturin/backtest-execution-audit-r22/aud-58/review.json),
+96 ca tại Open và 8 ca định danh riêng. Rust 1.249 và 12 đối chứng.
+[Cleanup](../.maturin/backtest-execution-audit-r22/aud-58/cleanup.json)
+tăng 685.801.472 byte trống. AUD-59 dựng lại hai bản cài với ELF
+21a1118eb50a. Giới hạn ACK, giá nội nến, BB và venue theo guide.
+
+**AUD-59 PASS_LOCAL_SCOPED.** [Hai bản cài vòng 22](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-59--hai-bản-cài-vòng-22)
+trên `b2a2e2999cea2b07c4fbe757310a6abd938b1b3a`, tree
+`9f40098341379709aecd960bf77e2b3a6ba5d16f`. Hai wheel trùng byte
+với cùng ELF. [Đạt 1.614 ca và 104 phép kiểm riêng mỗi vai trò](../.maturin/backtest-execution-audit-r22/aud-59/review.json).
+13 method thực gọi, 897 tệp package trùng source.
+[Cleanup](../.maturin/backtest-execution-audit-r22/aud-59/cleanup.json)
+tăng 412.983.296 byte trống. Giới hạn theo AUD-58. CI và phát hành
+vẫn tạm dừng.
+
+#### AUD-60–61 · Vòng hai mươi ba
+
+[Guide, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-23--định-giá-và-vốn-dùng-chung).
+Bobby duyệt từ 38738bb sạch. HEAD và merge base Q121 95d4679,
+RI 3000958, OMA 26aaa56 và NEXT d05872d trùng từng nhánh. MAC
+bcf5a33 có base c4e5169c, giao tài liệu plan. Q121 gốc có thay đổi
+plan và input riêng, giữ nguyên. Các nhánh còn lại sạch khi kiểm
+qua index. Q121 kiểm vốn và funding ở chronology, OMA kiểm pool và
+IOC trên BAR1M, MAC kiểm phân bổ trên ledger Q121, RI đọc sau receipt.
+AUD-60 sửa sai lệch tái hiện, AUD-61 kiểm hai bản cài và cleanup.
+CI và phát hành tạm dừng.
+
+**AUD-60 · PASS_LOCAL_SCOPED**. [Ma trận, owner và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-60--vốn-khả-dụng-theo-mốc-và-thanh-lý-sát-biên).
+Trên bản vòng 22 có 25/271 ca mới thanh lý nhầm. Q121 đưa phần dư
+ledger vào phép dự báo MM cuối đoạn ở V4/V5 và intrabar. Duy trì
+thanh lý khi bằng ngưỡng. Kiểm lại UPL, funding, mark/FX, GTC và
+chuỗi IOC sau định giá lại. [Source](../.maturin/backtest-execution-audit-r23/aud-60/review.json)
+đạt 271 mới + 1.033 hồi quy, Rust 1.250 + 12 control. Giữ log lượt
+launcher bị ngắt, dùng lượt chạy lại đầy đủ. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-60/cleanup.json)
+tăng 687.296.512 byte trống. Không đổi ABI, clock hay mặc định.
+Giữ giới hạn binary64 và các profile tách biệt. Tiếp theo AUD-61.
+
+**AUD-61 · PASS_LOCAL_SCOPED**. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-61--nghiệm-thu-hai-bản-cài).
+Nguồn `025bfe8ab4871404a2d33c921c52a56e67bde3bc`, tree
+`b9d985b81d0c3ba900a463f291edd2b281a2af74`. [Mỗi bản cài](../.maturin/backtest-execution-audit-r23/aud-61/review.json)
+đạt 1.304/1.304, wheel trùng byte, cùng ELF. Kiểm import,
+RECORD, 897 tệp package và 14 method thực gọi trong 51 method
+đã đối chiếu khai báo. [Cleanup](../.maturin/backtest-execution-audit-r23/aud-61/cleanup.json)
+tăng 413.040.640 byte trống. Không còn phản chứng chưa xử lý trong
+ma trận này. Giữ phạm vi AUD-60. CI và phát hành vẫn tạm dừng.
+
+#### AUD-62–63 · Vòng hai mươi bốn
+
+[Guide, phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-24--nhiều-mức-cùng-bị-vượt-tại-open).
+Bobby duyệt trên ae7b442 sạch. Q121 95d4679, RI 3000958, OMA
+26aaa56 và NEXT d05872d đã nằm trong lineage. MAC bcf5a33 từ
+c4e5169c chỉ giao plan. Giữ nguyên thay đổi và input ở Q121.
+Q121 giữ matching, ledger và restore, OMA kiểm chính sách lệnh và
+thanh lý, MAC kiểm owner, RI đọc sau receipt. AUD-62 chạy ca mới
+và sửa sai lệch đã tái hiện. AUD-63 đối chiếu hai bản cài và dọn
+scratch. Giữ CI và phát hành tạm dừng.
+
+**AUD-62 · PASS_LOCAL_SCOPED**. [Ma trận, oracle và owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-62--stop-đã-kích-hoạt-và-gap-ngược-chiều).
+Trên vòng 23, 136 ca liên quan TP giành quyền của SL đã kích hoạt
+và 4 ca Rust bỏ qua yêu cầu sửa TP tắt từ đầu. Q121/OMA khóa quyền
+khớp theo strategy và mã, duy trì tra cứu để sửa policy. Bản sửa đầu
+trượt 8 hồi quy, đã giữ kết quả và sửa Rust, kiểm lại 464/464.
+[Ứng viên](../.maturin/backtest-execution-audit-r24/aud-62/review.json)
+đạt 576 mới + 1.345 hồi quy, Rust 1.250 + 12. [Cleanup](../.maturin/backtest-execution-audit-r24/aud-62/cleanup.json)
+tăng 719.790.080 byte trống. Không đổi ABI, clock hay mặc định.
+Giới hạn queue, ACK và binary64 theo guide. Tiếp theo AUD-63.
+
+**AUD-63 · PASS_LOCAL_SCOPED**. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-63--hai-bản-cài-sau-sửa).
+Nguồn `da498b76f057f3967aa966b092cbebfdc923d382`, tree
+`88fbbfaa4cd890a79aa414cd870f5f8f38a94ba4`. [Hai bản cài](../.maturin/backtest-execution-audit-r24/aud-63/review.json)
+đạt 1.921/1.921 mỗi vai trò. Đã giữ log dừng trước pytest do pin
+cũ, kiểm lại ELF cuối. Wheel giống từng byte, 897 tệp package
+khớp source, 12 method thực gọi trong 51 method đã kiểm khai báo.
+[Cleanup](../.maturin/backtest-execution-audit-r24/aud-63/cleanup.json)
+tăng 412.078.080 byte trống. Không còn sai lệch đã tái hiện chưa
+xử lý trong ma trận. Giữ giới hạn AUD-62. CI và phát hành tạm dừng.
+
+#### AUD-64–65 · Vòng hai mươi lăm
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-25--đổi-quyết-định-khi-lệnh-còn-chờ).
+Bobby duyệt từ 8f1a40f sạch. Q121 95d4679, RI 3000958, OMA 26aaa56
+và NEXT d05872d trong lineage. MAC bcf5a33 từ c4e5169c chỉ giao
+plan. Giữ thay đổi riêng của Q121 gốc. Q121 sở hữu matching,
+restore và ledger, OMA kiểm bảo vệ và margin, MAC đối chiếu alpha
+và target, RI đọc sau receipt. AUD-64 kiểm và sửa, AUD-65 nghiệm
+thu installed và dọn scratch. CI, push và phát hành tạm dừng.
+
+AUD-64 PASS_LOCAL_SCOPED. [Biên nhận](../.maturin/backtest-execution-audit-r25/aud-64/review.json)
+và [phân loại](../.maturin/backtest-execution-audit-r25/aud-64/receipts/failure_classes.json).
+Một lỗi kết thúc chu kỳ khi fill qua đúng 0 gây 72 sai lệch trên 588
+ca mới. Sửa ở owner Python/Rust cho nhóm đảo chiều riêng GTC/GTD,
+cập nhật [cách dùng](../docs/conditional_execution.md#changing-a-protected-target-during-a-partial-fill).
+Đạt 1.850/1.850 source cùng ELF ffe2d0b391f0, 1.250+12 Rust,
+Clippy và Ruff phạm vi mới. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-64/cleanup.json)
+tăng 683.646.976 byte trống. Giới hạn và oracle ghi ở [AUD-64](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-64--quyền-giữ-lệnh-khi-qua-0).
+
+AUD-65 PASS_LOCAL_SCOPED. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-65--hai-bản-cài-offline).
+Nguồn 19c758a29c9b68e1f3db782b54dc0efba8fc2ca3, tree
+0a1b279d8151cc7083768acbf3fffcdc95becb96. [Hai bản cài](../.maturin/backtest-execution-audit-r25/aud-65/review.json)
+đạt 1.850/1.850 mỗi vai trò, trùng wheel, ELF, ID và trace.
+897 tệp package khớp source, 11 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r25/aud-65/cleanup.json)
+tăng 412.995.584 byte trống. Không còn lỗi đã tái hiện chưa xử lý
+trong ma trận này. Giữ giới hạn AUD-64 và tạm dừng CI, phát hành.
+
+#### AUD-66–67 · Vòng hai mươi sáu
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-26--hai-alpha-ngược-chiều-trên-cùng-mã).
+Bobby duyệt ad16d1d sạch. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage. MAC bcf5a33 chỉ giao plan. Q121 giữ
+matching và ledger, OMA kiểm bảo vệ và risk, MAC đối soát từng
+alpha, RI đọc sau receipt. AUD-66 kiểm và sửa sai lệch, AUD-67
+nghiệm thu hai vai trò cài đặt. CI và public vẫn tạm dừng.
+
+AUD-66 PASS_LOCAL_SCOPED. [Guide chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-66--phân-bổ-theo-chủ-lệnh-và-vị-thế-thực).
+Hai lỗi ở owner V4/V5 Python và Rust. Khi fill chỉ bù vị thế
+alpha khác, TP/SL phải chờ lot của chính mình. Target ngược
+dấu cần bù NET trước. Lệnh có lượng cố định giữ nguyên giới hạn.
+[Cách dùng](../docs/strategy_inventory.md#opposing-owners-on-the-same-symbol).
+[Baseline và kết quả](../.maturin/backtest-execution-audit-r26/aud-66/review.json)
+384/948 ca sai trên AUD-65, đạt 948 mới và 1.654 hồi quy trên
+source sau sửa. Rust 1.250+12 đạt. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-66/cleanup.json)
+tăng 681.881.600 byte trống. Giữ ranh giới NET vật lý và phân
+bổ ảo. AUD-67 nghiệm thu trên đúng commit này.
+
+AUD-67 PASS_LOCAL_SCOPED. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-67--nghiệm-thu-hai-bản-cài-vòng-26).
+Nguồn c236b59109b47145f90febb1c787f71c525457cd, tree
+ab83c1837b7f0b01d8db3a6b18949c96303ac289. [Hai bản cài](../.maturin/backtest-execution-audit-r26/aud-67/review.json)
+đạt 2.602/2.602 mỗi vai trò, trùng wheel, ELF, ID và trace.
+897 tệp package khớp source. 7 method thực gọi. [Cleanup](../.maturin/backtest-execution-audit-r26/aud-67/cleanup.json)
+tăng 409.436.160 byte trống. Không còn lỗi đã tái hiện chưa xử lý
+trong ma trận. Giữ giới hạn AUD-66. CI và phát hành tạm dừng.
+
+#### AUD-68–69 · Vòng hai mươi bảy
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-27--lệnh-điều-kiện-qua-gián-đoạn-và-mở-cửa-lại).
+Bobby duyệt ac6fcaf sạch. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage. MAC bcf5a33 giao plan. Q121 giữ
+matching và ledger, OMA kiểm protection và risk, MAC kiểm quyền
+lệnh, RI đọc sau receipt. AUD-68 kiểm giả định và sửa lỗi tại owner,
+AUD-69 kiểm hai bản cài và dọn scratch. CI và phát hành tạm dừng.
+
+AUD-68 PASS_LOCAL_SCOPED. [Phản chứng và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-68--tái-hiện-và-quyết-định-nghiệp-vụ).
+AUD-67 sai 88/718 ca mới do REPLACE đã hết hạn vẫn hủy lệnh cũ.
+Q121 từ chối tại Open V4 hoặc Close V5 trước khi hủy, code 16
+qua Python, Rust, wire và báo cáo. Đối soát lệnh khi mở lại, trailing,
+OCO, funding, thanh lý, checkpoint và biên GTD. [Kết quả](../.maturin/backtest-execution-audit-r27/aud-68/review.json)
+2.712 ca đạt lần đầu và 85 ca đạt sau sửa loader cô lập, cùng ELF.
+Rust đạt 1.250 + 12, Clippy qua. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-68/cleanup.json)
+tăng 719.761.408 byte trống. Giữ giới hạn path, biên lịch, lot đã
+cam kết của spot và một TP của profile phút đã kiểm. Chờ hai bản cài.
+
+AUD-69 PASS_LOCAL_SCOPED trên 9a62d3a1742f84470f30360eae171f47bdc3236f,
+tree c6c537848a3e2d29f640031a4be30ef73423c021. [Kết quả installed](../.maturin/backtest-execution-audit-r27/aud-69/review.json)
+2.797/2.797 mỗi vai trò, trùng ID, trace, wheel và ELF. Đã kiểm
+897 tệp package, thực gọi 17/51 method. [Cleanup](../.maturin/backtest-execution-audit-r27/aud-69/cleanup.json)
+tăng 415.567.872 byte trống. Giữ giới hạn AUD-68, CI và phát hành
+tạm dừng. [Vòng 28 đề xuất](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-69--hai-bản-cài-và-bàn-giao-vòng-27)
+kiểm retry sau mất kết nối, chờ duyệt.
+
+#### AUD-70–71 · Vòng hai mươi tám
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-28--gửi-lại-lệnh-và-khôi-phục-trước-ack).
+Bobby duyệt e07050b sạch. Q121 95d4679, RI 3000958, OMA 26aaa56 và
+NEXT d05872d trong lineage, MAC bcf5a33 giao plan. Q121 giữ matching,
+dedup và ledger. OMA kiểm hiệu lực lệnh. MAC và RI đọc receipt sau
+khi công bố. AUD-70 kiểm retry trước ACK, trùng và xung đột ID,
+thứ tự fill với amend/cancel, dòng tiền và restore. AUD-71 kiểm hai
+bản cài rồi cleanup. CI và phát hành vẫn dừng.
+
+AUD-70 PASS_LOCAL_SCOPED. [Oracle, đối chứng và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-70--quyền-sở-hữu-fill-khi-gửi-lại-lệnh).
+Q121 sửa emission, observed và admission để fill theo accepted revision,
+từ chối không gắn nhầm task. OMA giữ thời điểm hiệu lực. Q121-10 kiểm
+lại riêng ACK và fill trên client và native. Không đổi schema hay ABI.
+AUD-69 trượt 294/444 ca mới, sau sửa 444/444 và 773 hồi quy đạt sau
+khi chạy lại 33 ca Q121-10. Thêm 18 restore, Rust 1.250 + 12, Clippy
+và Ruff đạt. Giữ lịch sử lỗi và tăng 681.574.400 byte trống. AUD-71
+được duyệt cùng vòng này, yêu cầu chạy trọn 1.217 ID mỗi bản cài.
+
+AUD-71 [PASS_LOCAL_SCOPED và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-71--hai-bản-cài-và-bàn-giao-vòng-28).
+Ứng viên 4b1257785e7cdd66c4ddee65cf50fd44136414da, tree
+e48a09898c0d07ff079ad59319ded34767845b6d. Hai bản cài đạt 1.217/1.217
+mỗi bản, cùng ID, trace, wheel và ELF. 10/51 method thực gọi, 18 workload
+đối chiếu registry. Cleanup tăng 408.674.304 byte trống. Không có lỗi
+mở trong ma trận. Lịch sử retry cần được giữ khi restore. G97 tổng hợp
+không chứng nhận paper/live. CI và phát hành vẫn dừng. Vòng 29 đề xuất
+đối chiếu correction qua nhiều revision và đảo vị thế, chờ Bobby duyệt.
+
+#### AUD-72–73 · Vòng hai mươi chín
+
+[Scope và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-29--correction-qua-nhiều-revision-và-đảo-vị-thế).
+Bobby duyệt tiếp từ 7642095. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT d05872d trong lineage, MAC bcf5a33 giao tài liệu. Q121 giữ lịch sử
+fill và ledger, OMA kiểm revision và reserve, RI đọc attribution theo
+cutoff. AUD-72 kiểm phản chứng nhiều revision, retry, phí và đảo chiều
+qua restore. AUD-73 nghiệm thu hai bản cài và cleanup. CI và public dừng.
+
+**AUD-72 · PASS_LOCAL_SCOPED.** [Hai lỗi và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-72--kiểm-giới-hạn-từng-lần-sửa-và-mốc-khớp-hết).
+Bản cũ trượt 24 ca quá lượng ở revision trước và 16 ca mất quyền
+sửa giá do lấy mốc của fill đến muộn. Q121 sửa theo tổng có hiệu lực
+từng revision và mốc khớp cuối còn giá trị. OMA kiểm rollback reserve.
+RI đối chiếu PnL hai chiều theo fill và receipt. [Kết quả](../.maturin/backtest-execution-audit-r29/aud-72/review.json)
+494 mới, 870 hồi quy và 1.265 Rust gồm 12 đối chứng đều đạt. Cleanup
+tăng 682.270.720 byte trống. Không đổi ABI. Chờ AUD-73 trên hai bản
+cài, giới hạn theo profile spot và linear đã kiểm.
+
+**AUD-73 · PASS_LOCAL_SCOPED.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-73--hai-bản-cài-với-native-vòng-29)
+và [biên nhận](../.maturin/backtest-execution-audit-r29/aud-73/review.json)
+trên 3a518b00f9f1a84e5f6d08175c6e93b403f1c8e0, tree
+fc8edcd5374b5c982bc0e0dfb12da7afca4feaa6. Hai wheel core kế thừa
+AUD-71 sau đối chiếu đầu vào, cài mới cùng ELF vòng 29. Cả hai đạt
+1.364/1.364, trùng ID, trace, 897 tệp package và RECORD hợp lệ.
+Đã gọi tám method, giữ phạm vi theo từng ca. Cleanup tăng 95.014.912
+byte trống. CI và phát hành dừng. Đề xuất vòng 30 kiểm quyền của lệnh
+con sau correction hoặc bust lệnh mẹ, chờ duyệt.
+
+#### AUD-74–75 · Vòng ba mươi
+
+[Phạm vi, ngân sách và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#vòng-30--quyền-thoát-sau-khi-thay-đổi-lượng-khớp-lệnh-mẹ).
+Bobby duyệt từ cb9f643. Q121 95d4679, RI 3000958, OMA 26aaa56 và
+NEXT d05872d trong lineage, MAC bcf5a33 giao unified plan. Q121 giữ
+ledger, quyền reduce-only và restore, OMA giữ bracket, OCO và reserve,
+RI kiểm receipt. Thử lượng thoát còn lại, kiểm nguyên tử và sửa lỗi
+tái hiện trước hai bản cài. Không thay profile, CI hay phát hành.
+
+**AUD-74 · PASS_LOCAL_SCOPED.** [Phát hiện và đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-74--hai-mốc-kiểm-quyền-thoát-và-chờ-hủy-sau-stp).
+Bản cũ trượt 34 ca quyền giảm linear, 14 ca phí cơ sở spot và 48 ca
+thử lại SL sau STP. Q121 kiểm lịch sử theo thời điểm giao dịch và
+commit. OMA chờ hủy lệnh mẹ sau STP, kiểm lại lượng thoát. RI đối
+chiếu receipt. [Source](../.maturin/backtest-execution-audit-r30/aud-74/review.json)
+đạt 350 ca mới, 1.608 hồi quy, 1.266 Rust gồm 12 đối chứng. Cleanup
+tăng 718.548.992 byte trống. Không đổi ABI. Hạn chế còn lại gồm
+correction tự động cho bracket V2 và chi phí dựng lịch sử khi giao
+dịch đến muộn. AUD-75 kiểm cài mới hai vai trò trên runtime này.
+
+**AUD-75 · PASS_LOCAL_SCOPED.** [Hai vai trò](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-75--kiểm-cài-đặt-quyền-thoát)
+trên d086014, mỗi JUnit 1.958/1.958, cùng ELF. Lượt rebuilt có
+log và JUnit đủ, thiếu exit code do tiến trình cha dừng 143.
+Cleanup tăng 95.158.272 byte trống.
+
+**AUD-76–77 · APPROVED.** [Bổ sung vòng 30](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-7677--vòng-30-bổ-sung-theo-yêu-cầu-qbt-156)
+đối chứng QBT-1/5/6 trên 1.3.0 và ứng viên. Q121 đối soát funding
+08:00, thanh lý và deficit. OMA kiểm năng lực và giới hạn lệnh OKX.
+RI đọc đúng mốc. Exit gồm oracle mới, hồi quy trên hai bản cài,
+hash, giới hạn và cleanup. Mỗi pha offline một slot, thêm 2 GiB,
+giữ 5 GiB và 100.000 inode. CI và phát hành tạm dừng.
+
+**AUD-76 · PASS_LOCAL_SCOPED.** [QBT-1/5/6](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-76--kết-quả-funding-và-năng-lực-lệnh).
+1.047/1.047 ca, gồm 82 mới. Ghi đúng bar và deficit một lần, giữ
+mapping MMR 0, phân biệt stop mới tại adapter và lệnh đã chờ. AMEND
+có đối chứng trên 1.3.0. Chặn metadata venue không thực thi và cột
+mark_px sai route. Cleanup tăng 42.700.800 byte trống. Hai monitor
+AUD-75 đã xác nhận pytest_exit 0. Chờ AUD-77 trên package mới.
+
+**AUD-77 · PASS_LOCAL_SCOPED.** [Ứng viên vòng 30](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-77--ứng-viên-local-vòng-30)
+16a57c4c343a90bb0f51cd8c73db3835194ce85d, tree
+7ca106dd7338f02abebac3a1c87a8b8de262d841. Mỗi wheel đạt 1.047/1.047
+với 82 ca QBT-1/5/6, 965 hồi quy. Cùng hash wheel, ELF, 898 tệp
+package khớp. Cleanup tăng 418.308.096 byte trống. Giữ giới hạn
+của profile OKX, dữ liệu paper/live và correction bracket V2.
+Vòng 31 chờ duyệt. CI và phát hành vẫn tạm dừng.
+
+#### AUD-78–79 · Vòng 31
+
+**APPROVED.** [Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-7879--vòng-31-giữ-yêu-cầu-thực-thi-qua-các-lớp).
+Nền 3e8a186. OMA kiểm lệnh adapter và clock. Q121 kiểm truyền
+yêu cầu qua SDK, prepared, AMEND/REPLACE, margin, funding và sổ
+thanh lý. RI kiểm restore và archive. Phản chứng trước sửa,
+hồi quy có đối chứng, cùng roster trên wheel và sdist, một slot
+offline, 2 GiB mỗi pha, giữ 5 GiB và 100.000 inode. CI tạm dừng.
+
+**AUD-78 · PASS_LOCAL_SCOPED.** [Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-78--đối-chiếu-lệnh-v4-và-biên-nhận).
+140/152 ca mới thất bại trên 3e8a186. Đã chặn sai multiplier
+(NAV 1.001 thành 1.010), lưới, clock, sửa hoặc mất provenance,
+nhận sai mark_px, trùng định danh score và alias biên nhận.
+[Source](../.maturin/backtest-execution-audit-r31/aud-78/review.json)
+đạt 2.138/2.138 sau sửa cả fixture adapter, gồm 1.986 hồi quy.
+Đã thu hồi scratch và giữ log lỗi. OMA/Q121/RI giữ giới hạn
+trong guide. AUD-79 chạy lại cùng roster trên đúng commit này.
+
+**AUD-79 · PASS_LOCAL_SCOPED.** [Guide và artifact](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-79--đối-chiếu-hai-bản-cài-vòng-31).
+Ứng viên 04c6dbfbc12223e5ea16abb49fc5d2bc343f677a, tree
+20f8c112e764fcc111c0e7833c0c3d0b9cb70888. [Hai bản cài](../.maturin/backtest-execution-audit-r31/aud-79/review.json)
+đạt 2.138/2.138 mỗi vai trò, cùng wheel, ELF, dấu vết và 899
+tệp package khớp source. 24 method công khai được gọi. Đã kiểm
+RECORD, giữ artifact, thu hồi scratch. Giữ các giới hạn AUD-78.
+Đề xuất vòng 32 kiểm vòng đời sau khi đã đặt lệnh, nhất là sửa
+phần dư sau partial, cancel/replace và restore khi thay đổi
+quy tắc instrument. Chờ duyệt. CI và phát hành tạm dừng.
+
+#### AUD-80–81 · Vòng 32
+
+**APPROVED** trên 187d784. [Guide và phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8081--vòng-32-sau-khi-lệnh-đã-được-nhận).
+Kiểm partial, sửa tăng giảm, thay thế và hủy sát funding, thay đổi
+quy tắc instrument, reserve, IM, phí, reduce-only và restore. Chốt
+phản chứng, sửa trong hợp đồng, hồi quy source và hai bản cài
+offline, giữ log và cleanup mỗi pha. CI và phát hành tạm dừng.
+
+**AUD-80 · PASS_LOCAL_SCOPED.** [Guide, kết quả và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-80--sửa-lệnh-và-khôi-phục-tại-ranh-giới-hiệu-lực).
+Trên 187d784 có 156/504 ca mới thất bại. Sửa quyền AMEND và
+REPLACE theo lưới và clock, ràng buộc payload và lượng được phép
+sau khi từ chối. [Source](../.maturin/backtest-execution-audit-r32/aud-80/review.json)
+đạt 2.980/2.980, gồm 230 ca reserve, IM, funding và restore sau
+hiệu chỉnh oracle. Giữ giới hạn V4 cố định và native cancel_all.
+Đã kiểm hash và cleanup. Chuyển AUD-81 để xác nhận hai bản cài.
+
+**AUD-81 · PASS_LOCAL_SCOPED.** [Kết quả, giới hạn và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-81--hai-bản-cài-vòng-32).
+Ứng viên e0065afc2d2d6c3857cb1bbc5acf86a4ca9e0836, tree
+10a78f26d1005d59dbd32dfb3ff78cc41c5d1982. [Cả hai bản cài](../.maturin/backtest-execution-audit-r32/aud-81/review.json)
+đạt 2.980/2.980, cùng 504 ca mới, 899 tệp khớp source và cùng ELF.
+Đã kiểm RECORD, cleanup, giữ log và artifact. OMA/Q121 đề xuất
+vòng 33 kiểm lệnh bảo vệ qua đổi định nghĩa và khôi phục. RI giữ
+điều kiện chứng cứ thực. Chờ duyệt vòng 33. CI và phát hành tạm dừng.
+
+### AUD-82–83 · Vòng 33 · Bảo vệ khi thanh khoản hoặc quy tắc đổi
+
+Đã duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8283--vòng-33--bảo-vệ-sau-khi-book-thay-đổi).
+Base AUD-81 `bd4a435`. [Đối chiếu](../.maturin/backtest-execution-audit-r33/aud-82/receipts/overlap.txt)
+giữ Q121 phụ trách matcher và sổ tiền, OMA phụ trách vòng đời và RI
+đọc theo receipt. Giữ các nhánh song song nguyên trạng. Chạy ca mới
+cho sửa/hủy sau partial, stop-limit, bracket/OCO, trailing, reset,
+liquidation và khôi phục, kiểm hồi quy rồi kiểm hai wheel cùng ELF.
+Mỗi bước 2 GiB, giữ 5 GiB và 100.000 inode, dọn scratch riêng.
+Bàn giao từng lỗi với oracle và điều kiện còn mở. CI tiếp tục dừng.
+
+AUD-82 bổ sung build Rust offline do 16 ca hủy hoặc sửa sau mandate dừng phiên. Nâng trần tăng thêm lên 8 GiB trước build, giữ mức dự phòng và chỉ dọn scratch gồm cả target riêng. Giữ wheel native mới, hash source Rust và log test, Clippy. AUD-83 dùng cùng ELF mới cho cả hai vai trò.
+
+#### AUD-82 · PASS_LOCAL_SCOPED
+
+[Guide, ca lỗi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-82--kết-quả-source).
+44/204 ca mới trượt trên AUD-81. OMA/RI sửa readback TP/SL sau reject
+và terminal. Q121 sửa hủy GTC và kiểm lại IOC ở BAR1M khi amend/cancel
+đến sau mandate. Đã kiểm hai feedback, cold, stop-limit, reset, trailing
+và funding. Source 3.852/3.852, Rust 1.266/1.266, Clippy và Ruff đạt.
+Control 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r33/aud-82/cleanup.json)
+tăng 738.660.352 byte trống. Tiếp AUD-83 trên native33b, giữ phạm vi
+mô phỏng, không mở pending submit hoặc correction sau terminal.
+
+#### AUD-83 · PASS_LOCAL_SCOPED · Bàn giao vòng 33
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-83--installed-vòng-33--pass_local_scoped)
+và [biên nhận](../.maturin/backtest-execution-audit-r33/aud-83/review.json)
+ghim `c51cbe809da4feafa76dc974fbf25931ec569450`,
+tree `ede9c959cdf67d4c3d059f38d96ea1154a183bc9`. Cả hai wheel đạt
+3.852 ca trên ELF mới AUD-82, có 24 method được gọi, cùng control
+0.4.5 đạt riêng trên mỗi wheel. [Cleanup](../.maturin/backtest-execution-audit-r33/aud-83/cleanup.json)
+tăng 435.933.184 byte trống. Q121/OMA giữ giới hạn pending submit,
+RI giữ cutoff theo effect. Đề xuất vòng 34 kiểm PLACE đang truyền,
+lần thanh lý kế tiếp và tranh chấp vốn qua restore. Chưa duyệt vòng
+mới. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-84–85 · Vòng 34 · PLACE và thanh lý nhiều lần
+
+Đã duyệt [phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8485--vòng-34--place-và-thanh-lý-nhiều-lần)
+từ AUD-83. [Đối chiếu trước sửa](../.maturin/backtest-execution-audit-r34/aud-84/receipts/overlap.txt)
+giữ baseline đã tích hợp, không sửa nhánh song song. Q121 kiểm arrival
+và ledger trước, OMA kiểm retry và depth, RI kiểm kết quả theo receipt.
+Chốt source, hai vai trò installed và cleanup với trần 8/2 GiB. Giữ
+nợ kèm owner và điều kiện đóng, không chạy CI hoặc phát hành.
+
+#### AUD-84 · PASS_LOCAL_SCOPED
+
+[Guide và owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-84--pass_local_scoped--source-và-native)
+và [receipt](../.maturin/backtest-execution-audit-r34/aud-84/review.json).
+Từ `9efb2ec` trượt 102/214 ca mới. Q121 sửa loại PLACE chưa nhận
+khỏi kiểm exposure đang làm việc và thêm nhãn checkpoint pool. OMA
+giữ đúng cursor cho PLACE đến sau mandate. RI kiểm phân bổ qua restore.
+Source 4.272/4.272 trên native34, Rust 1.266/1.266, Clippy và Ruff đạt.
+Control native 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-84/cleanup.json)
+tăng 703.627.264 byte trống. Tiếp AUD-85. Không đổi latency BAR1M
+hoặc quyền của lệnh đã nhận.
+
+#### AUD-85 · PASS_LOCAL_SCOPED · Bàn giao vòng 34
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-85--pass_local_scoped--installed-vòng-34)
+và [biên nhận](../.maturin/backtest-execution-audit-r34/aud-85/review.json)
+ghim `5b21a670ba43c49cfa64997c618ec2b0b08bb1ff`,
+tree `3347a4120c1575836d1bd2b24342161535377122`. Mỗi wheel đạt
+4.272 ca trên ELF native34, 24 method có trace, control 0.4.5 đạt
+riêng. [Cleanup](../.maturin/backtest-execution-audit-r34/aud-85/cleanup.json)
+tăng 435.982.336 byte trống. Giữ giới hạn AUD-84. Đề xuất vòng 35
+kiểm quyền giảm khi inventory đổi giữa dispatch và arrival. Chưa
+duyệt vòng mới. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-86–87 · Vòng 35 · Quyền giảm khi vị thế thay đổi
+
+Duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8687--vòng-35--quyền-giảm-khi-vị-thế-thay-đổi)
+từ AUD-85. [Overlap](../.maturin/backtest-execution-audit-r35/aud-86/receipts/overlap.txt)
+giữ nguyên nhánh song song. Q121 chốt quyền khi đến và ledger, OMA
+kiểm tranh chấp depth, RI xác minh receipt và restore. Chạy ca mới
+trước/sau, hồi quy và kiểm hai bản cài, ghi nợ theo owner. Budget
+8/2 GiB, giữ 5 GiB và 100.000 inode. Không CI hoặc phát hành.
+
+#### AUD-86 · PASS_LOCAL_SCOPED
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-86--pass_local_scoped--quyền-giảm-và-thời-điểm-có-hiệu-lực)
+và [kết quả](../.maturin/backtest-execution-audit-r35/aud-86/review.json).
+Trên `e7bb6f6`, 236 ca mới đạt, tổng 4.537 source và control native
+0.4.5 đạt riêng. Giữ lần đầu lệch 88 ca do so nhãn ID nội bộ giữa
+replay tĩnh và feedback. Hai stream giữ nguyên raw audit sau restore.
+Không đổi engine. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-86/cleanup.json)
+tăng 67.584.000 byte trống. AUD-87 cài lại artifact đã ghim, kiểm
+cùng roster. Nợ Q121/OMA về delayed hedge theo side giữ riêng.
+
+#### AUD-87 · PASS_LOCAL_SCOPED · Bàn giao vòng 35
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-87--pass_local_scoped--bàn-giao-vòng-35)
+và [biên nhận](../.maturin/backtest-execution-audit-r35/aud-87/review.json)
+ghim `ca80243471d0b33462eac8c818ed4d89773b93b8`, tree
+`794e47c439afcbf8c89a461e4244071867dbc29c`. Hai wheel AUD-85 cài lại
+đều đạt 4.537 ca với cùng native AUD-84, control 0.4.5 đạt riêng,
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r35/aud-87/cleanup.json)
+tăng 121.712.640 byte trống. Giữ nợ theo AUD-86. Đề xuất vòng 36 kiểm
+ACK có hiệu lực cùng tick với khớp thủ công, cancel hoặc amend và FOK
+thiếu depth. Chờ duyệt. CI và phát hành tiếp tục tạm dừng.
+
+### AUD-88–89 · Vòng 36 · Hiệu lực cùng tick và thanh lý hedge có độ trễ
+
+Duyệt từ `177bab8` theo [guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-8889--vòng-36--hiệu-lực-cùng-tick-và-thanh-lý-hedge-có-độ-trễ).
+[Kiểm giao](../.maturin/backtest-execution-audit-r36/aud-88/receipts/overlap.txt)
+Q121, OMA, RI và NEXT đã vào nền, MAC còn tài liệu riêng. Không sửa
+worktree khác. Q121 chốt ingress và arrival, OMA kiểm cạnh tranh,
+RI kiểm receipt và checkpoint. Ca mới trước/sau, hồi quy, hai vai trò
+installed, cleanup 8/2 GiB, giữ 5 GiB và 100.000 inode. Ghi nợ theo
+owner và điều kiện đóng. CI và release tiếp tục dừng.
+
+#### AUD-88 · PASS_LOCAL_SCOPED
+
+[Guide và điều kiện](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-88--pass_local_scoped--hiệu-lực-và-quyền-hedge)
+và [biên nhận](../.maturin/backtest-execution-audit-r36/aud-88/review.json).
+Từ `177bab8` có 78 ca hedge bị chặn và ba kiểm tra contract thiếu.
+Q121 mở IOC thanh lý theo side có submit latency trên linear gross
+một tài khoản với capability riêng. OMA và RI kiểm thêm ACK, cancel,
+amend, REPLACE, FOK và checkpoint. Đạt 341 ca mới, 4.993 hồi quy,
+1.266 Rust, Clippy, Ruff và control native 0.4.5. Giữ nợ delayed
+pool và business ACK theo side cho Q121/OMA.
+[Cleanup](../.maturin/backtest-execution-audit-r36/aud-88/cleanup.json)
+tăng 738.652.160 byte trống. Tiếp AUD-89 trên đúng commit này.
+
+#### AUD-89 · PASS_LOCAL_SCOPED · Bàn giao vòng 36
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-89--pass_local_scoped--bàn-giao-vòng-36)
+và [biên nhận](../.maturin/backtest-execution-audit-r36/aud-89/review.json)
+ghim `fc55728299a7d097eb6f72d876cf174aaaf01d3f`, tree
+`752860af574c59cc4c31917f4e0bbcc2dd2543d9`. Hai bản cài đạt 5.334
+ca mỗi vai trò, cùng ELF, 899 tệp trùng source, 24 method có trace.
+Đối chứng native 0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r36/aud-89/cleanup.json)
+tăng 435.912.704 byte trống. Giữ giới hạn AUD-88. Đề xuất vòng 37
+kiểm khóa pool, tính lại margin, phân bổ phí và depth giữa hai trader
+hedge trước IOC tiếp theo. Chờ duyệt. Không CI hoặc phát hành.
+
+### AUD-90–91 · Vòng 37 · Hai trader hedge tranh quyền thanh lý
+
+Duyệt theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9091--vòng-37--hai-trader-hedge-tranh-quyền-thanh-lý)
+từ `368392c`. [Kiểm giao](../.maturin/backtest-execution-audit-r37/aud-90/receipts/overlap.txt)
+Q121, OMA, RI, NEXT đã tích hợp. MAC còn tài liệu riêng. Chỉ sửa nhánh
+này. Q121 kiểm ingress và khóa pool, OMA đối soát depth và từng ví,
+RI kiểm receipt và restore. Ca mới, source, Rust, hai vai trò installed,
+cleanup 8/2 GiB, giữ 5 GiB và 100.000 inode. Không CI hoặc phát hành.
+
+#### AUD-90 · PASS_LOCAL_SCOPED
+
+[Oracle, thay đổi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-90--source-và-native--pass_local_scoped)
+và [biên nhận](../.maturin/backtest-execution-audit-r37/aud-90/review.json).
+Q121 mở đúng hai trader CrossGross với IOC hedge có độ trễ. Khóa pool
+theo cả hai phía, bỏ check cạnh tranh và yêu cầu microstep rõ khi trùng
+giờ. Chặn đăng ký rỗng ở cả hai lớp sau khi tự kiểm. OMA kiểm lại phí
+lớn hơn MM được nhả, cash và depth. RI kiểm restore giữa hai IOC.
+427 ca mới, 5.334 hồi quy, Rust 1.254 + 12, Clippy và rollback riêng đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r37/aud-90/cleanup.json)
+tăng 738.762.752 byte trống. Chuyển AUD-91. Chưa mở BAR1M hay stress.
+
+#### AUD-91 · PASS_LOCAL_SCOPED
+
+[Hồ sơ installed vòng 37](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-91--pass_local_scoped--bàn-giao-vòng-37)
+và [ứng viên](../.maturin/backtest-execution-audit-r37/aud-91/review.json)
+`076c2fc8a9e997104d25bcbd677bd7f9a1af8c1f`, tree
+`975c55fd1a02eb88f82c943ba8e3c5f58dc6114b`. Hai wheel trùng byte,
+cùng ELF, đạt 5.761 ca mỗi vai trò và đối chứng native 0.4.5 riêng.
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r37/aud-91/cleanup.json)
+tăng 435.970.048 byte trống. Giữ giới hạn AUD-90. Đề xuất vòng 38
+kiểm GTC của trader thứ hai tranh depth tại lúc IOC đến, amend/cancel,
+quyền giảm và khôi phục, Q121/OMA/RI. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-92–93 · Vòng 38 · GTC và IOC cùng đến trong pool hedge
+
+Duyệt trên `77f25a4` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9293--vòng-38--gtc-và-ioc-cùng-đến-trong-pool-hedge).
+[Kiểm giao](../.maturin/backtest-execution-audit-r38/aud-92/receipts/overlap.txt)
+với Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu. Q121 giữ
+quyền thanh lý và thứ tự khớp, OMA kiểm phí, reserve và depth, RI kiểm
+receipt và cold restore. Chạy baseline, source, hồi quy và hai vai trò
+installed. Cleanup 8/2 GiB, chỉ scratch. Không chạy CI hoặc phát hành.
+
+#### AUD-92 · PASS_LOCAL_SCOPED
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-92--source-và-native--pass_local_scoped)
+và [kết quả](../.maturin/backtest-execution-audit-r38/aud-92/review.json).
+136/473 ca mới không đạt trên bản gốc. Q121 kiểm lại quyền ngay trước
+khớp khi GTC đã làm pool hồi phục. OMA kiểm từng tổ hợp hoàn tất của
+cặp SELL giảm vị thế độc lập, ghi đúng reserve và phí. RI đối soát
+receipt và cold restore. 6.234 ca source đạt trên 99 module, Rust 1.254
++ 12, Clippy và rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r38/aud-92/cleanup.json)
+tăng 738.848.768 byte trống. Chuyển AUD-93. Giữ giới hạn hai trader,
+một GTC và một IOC thanh lý cùng mã. Chưa chạy CI.
+
+#### AUD-93 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-93--pass_local_scoped--bàn-giao-vòng-38)
+và [biên nhận installed](../.maturin/backtest-execution-audit-r38/aud-93/review.json)
+trên `8fd8af3c2bebc2f71d42bb22f977eafbf9ddc6c2`, tree
+`133f1a0d6087a7090aaae98d5937f6e5feef3d9d`. Hai wheel trùng byte,
+cùng ELF, 6.234 ca mỗi vai trò, đối chứng native 0.4.5 đạt riêng.
+24 method có trace. [Cleanup](../.maturin/backtest-execution-audit-r38/aud-93/cleanup.json)
+tăng 436.015.104 byte trống. Giữ giới hạn AUD-92. Đề xuất vòng 39
+Q121/OMA/RI kiểm hai GTC cùng một IOC, ưu tiên sau amend, nhiều mức
+giá, funding, reserve và restore. Chưa duyệt. CI và phát hành vẫn dừng.
+
+### AUD-94–95 · Vòng 39 · Nhiều GTC và một IOC thanh lý
+
+Bobby duyệt từ `7fc0a64` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9495--vòng-39--nhiều-gtc-và-một-ioc-thanh-lý).
+[Kiểm giao](../.maturin/backtest-execution-audit-r39/aud-94/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 giữ khớp,
+thứ tự, admission và quyền thanh lý. OMA kiểm phí, giá, funding và
+reserve. RI đối chiếu receipt và restore. Chạy baseline, source, Rust,
+hồi quy và hai vai trò installed. Cleanup 8/2 GiB, chỉ scratch. Không CI.
+
+#### AUD-94 · PASS_LOCAL_SCOPED
+
+[Guide và ví dụ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-94--pass_local_scoped--ưu-tiên-và-tài-sản-theo-ví)
+và [biên nhận](../.maturin/backtest-execution-audit-r39/aud-94/review.json).
+Q121 sửa guard SELL gây mất ưu tiên và chặn IOC khi có nhiều GTC.
+OMA kiểm depth, hold, phí, funding và quyền theo ví. RI kiểm restore.
+Bản gốc trượt 129/273 ca mới. Sau sửa đạt 273 mới và đủ 6.234 cũ,
+Rust 1.254 cộng 12 riêng, Clippy, Ruff và rollback 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r39/aud-94/cleanup.json)
+tăng 708.370.432 byte trống. Chỉ mở rộng hai trader CrossGross cùng
+mã, một đồng và collateral 100%. Sang AUD-95, giữ CI và phát hành dừng.
+
+#### AUD-95 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-95--pass_local_scoped--bàn-giao-vòng-39)
+và [biên nhận](../.maturin/backtest-execution-audit-r39/aud-95/review.json)
+trên `5c3562c8251aaaf9cede5726bef3e69365eb9982`, tree
+`ec9d6a01cc7d23a351514a5d53bccbaec66bfb4c`. Hai wheel trùng byte, cùng
+ELF. Mỗi vai trò đạt 6.507 ID và đối chứng riêng với native 0.4.5.
+Có trace 24 method. [Cleanup](../.maturin/backtest-execution-audit-r39/aud-95/cleanup.json)
+tăng 445.595.648 byte trống. Giữ giới hạn AUD-94. Đề xuất vòng 40
+Q121/OMA/RI kiểm GTC cả hai ví, IOC cùng chủ với một GTC, quyền
+giảm theo lot, hoàn reserve và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-96–97 · Vòng 40 · Quyền giảm vị thế của hai ví
+
+Bobby duyệt trên `29ed122` theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9697--vòng-40--quyền-giảm-vị-thế-của-hai-ví).
+[Đối chiếu giao](../.maturin/backtest-execution-audit-r40/aud-96/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+maintenance_place và pooled_sale_group, OMA kiểm quyền giảm theo ví,
+depth, reserve và tiền, RI kiểm posting và restore. Chạy đối chứng trên
+bản gốc, source, Rust, hai vai trò installed và rollback. Chỉ dọn scratch
+theo ngân sách 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-96 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-96--pass_local_scoped--gtc-và-ioc-cùng-ví)
+và [biên nhận](../.maturin/backtest-execution-audit-r40/aud-96/review.json).
+Q121 sửa quyền IOC còn lại theo ví, giữ ưu tiên SELL và xử lý edit trễ.
+OMA xác minh ranh giới tiền của IOC khi GTC đã giữ tiền. RI kiểm restore.
+Đã sửa kỳ vọng admission ở mark 105 và giữ đầy đủ lượt đầu. Bản gốc
+trượt 206/274 ID chốt. Source đạt 6.781 ca. Rust 1.254 cộng 12 ca
+riêng, Clippy, Ruff, đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r40/aud-96/cleanup.json)
+tăng 738.951.168 byte trống. Sang AUD-97 trong cùng profile.
+
+#### AUD-97 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-97--pass_local_scoped--bàn-giao-vòng-40)
+và [biên nhận](../.maturin/backtest-execution-audit-r40/aud-97/review.json)
+trên `947d7ad1595556b5221219b632ca3638f503d879`, tree
+`157a5b38c54dbd1c4c962e2238edce0a62d76e53`. Hai wheel trùng byte, cùng
+ELF, mỗi lượt đạt 6.781 ID và đối chứng riêng native 0.4.5. Trace
+24 method. [Cleanup](../.maturin/backtest-execution-audit-r40/aud-97/cleanup.json)
+tăng 438.497.280 byte trống. Giữ phạm vi AUD-96. Đề xuất vòng 41
+Q121/OMA/RI kiểm phí tối thiểu theo fill, thanh khoản chia nhiều mức
+và cập nhật sát IOC sau GTC. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-98–99 · Vòng 41 · Phí tối thiểu và thanh khoản nhiều mức
+
+Bobby duyệt từ `68f917b` theo [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-9899--vòng-41--phí-tối-thiểu-và-thanh-khoản-nhiều-mức).
+[Kiểm giao](../.maturin/backtest-execution-audit-r41/aud-98/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+admission, depth và quyền IOC. OMA kiểm phí, funding, tiền từng ví.
+RI kiểm receipt và restore. Chạy baseline, hồi quy, hai bản cài và
+rollback. Dọn scratch theo ngân sách 8/2 GiB. CI và phát hành dừng.
+
+#### AUD-98 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-98--pass_local_scoped--tiền-thực-trả-khi-quét-depth)
+và [biên nhận](../.maturin/backtest-execution-audit-r41/aud-98/review.json).
+Q121 sửa từ chối sớm IOC thanh lý theo side khi cận dự phòng vượt ví.
+OMA kiểm chi phí 115/116 khi cùng 4 lot trị giá 250, giữ tiền GTC và
+từ chối nguyên gói thiếu vốn. RI đối chiếu cold restore và báo cáo trễ.
+Sửa kỳ vọng GTC resting theo quyền khớp thụ động. Bản gốc trượt 146/364
+ca chốt. Source đạt 7.145 ID, Rust 1.254 cộng 12, Clippy, Ruff và đối
+chứng native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r41/aud-98/cleanup.json)
+tăng 707.661.824 byte trống. AUD-99 giữ phạm vi depth tổng hợp AUD-98.
+
+#### AUD-99 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-99--pass_local_scoped--bàn-giao-vòng-41)
+và [biên nhận](../.maturin/backtest-execution-audit-r41/aud-99/review.json)
+trên `394046820b7ed013b7f83e6223dc1dfb9fe55e97`, tree
+`4d0d7667ccdaaa84f293ae4488b7aa661a592b8a`. Hai wheel trùng byte,
+cùng ELF, mỗi lượt đạt 7.145 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r41/aud-99/cleanup.json)
+tăng 446.013.440 byte trống. Giữ giới hạn AUD-98. Đề xuất vòng 42
+kiểm chuyển taker sang maker sau partial, giao dịch đối ứng sát edit
+và thanh lý, chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-100–101 · Vòng 42 · GTC từ taker sang maker
+
+[Phạm vi đã duyệt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-100101--vòng-42--gtc-từ-taker-sang-maker)
+trên `d801346`. [Kiểm giao](../.maturin/backtest-execution-audit-r42/aud-100/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt queue,
+partial và edit, OMA kiểm phí và tiền còn giữ khi thanh lý, RI kiểm
+restore. Baseline, hồi quy, Rust, hai bản cài, rollback, cleanup 8/2 GiB.
+Giữ CI và phát hành dừng.
+
+#### AUD-100 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-100--pass_local_scoped--vai-trò-phí-và-tiền-giữ-sau-partial)
+và [biên nhận](../.maturin/backtest-execution-audit-r42/aud-100/review.json).
+Q121 xác định maker sau partial, taker khi đến và IOC thanh lý.
+OMA sửa giữ dư phí, kiểm ví 156,24/156,25, tách ngân sách print với
+depth. RI kiểm cold restore. Bản gốc trượt 244/330 ID mới. Source đạt
+7.475 ca, Rust 1.254 cộng 12, Clippy, Ruff và đối chứng native 0.4.5
+đạt. [Cleanup](../.maturin/backtest-execution-audit-r42/aud-100/cleanup.json)
+tăng 705.777.664 byte trống. Sang AUD-101, giữ profile AUD-100.
+
+#### AUD-101 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-101--pass_local_scoped--bàn-giao-vòng-42)
+và [biên nhận](../.maturin/backtest-execution-audit-r42/aud-101/review.json)
+trên `aa502be1819fb392c4d38d38f966607210ee6fe3`, tree
+`cb653399942ed70ec1b1a5164a54fcf4809e9640`. Hai wheel trùng byte,
+cùng ELF, mỗi lượt đạt 7.475 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r42/aud-101/cleanup.json)
+tăng 442.003.456 byte trống. Giữ giới hạn AUD-100. Vòng 43 đề xuất
+kiểm hai GTC cùng hàng đợi, phí và volume từng print khi lệnh đầu
+bị sửa, hủy hoặc từ chối. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-102–103 · Vòng 43 · Hai ví cùng hàng đợi
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-102103--vòng-43--hai-ví-cùng-hàng-đợi)
+trên `044c6eb`. [Kiểm giao](../.maturin/backtest-execution-audit-r43/aud-102/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt FIFO
+và ngân sách print, OMA kiểm phí, tiền và reserve từng ví, RI kiểm
+checkpoint. Baseline, source, Rust, hai bản cài, rollback và cleanup
+8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-102 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-102--pass_local_scoped--fifo-khi-mức-giá-bắt-đầu-hiển-thị)
+và [nghiệm thu](../.maturin/backtest-execution-audit-r43/aud-102/review.json).
+Q121 sửa FIFO khi mức giá vừa hiện và GTC đến sau tranh chỗ với phần
+dư cũ. OMA chốt 2/2 lot thay cho 1/3, cash 4,75/44,75 dù NAV vẫn
+9,50. RI kiểm cold restore, gồm hai print cùng clock ở lớp queue.
+Trước sửa trượt 172/311 ca mới. Source đạt 7.786, Rust 1.255 cộng 12,
+Ruff, Clippy và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r43/aud-102/cleanup.json)
+tăng 704.659.456 byte trống. Sang AUD-103. Cần replay từ trước lần
+xếp sai, giữ giới hạn về queue mô phỏng của guide.
+
+#### AUD-103 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-103--pass_local_scoped--bàn-giao-vòng-43)
+và [biên nhận](../.maturin/backtest-execution-audit-r43/aud-103/review.json)
+trên `37e55d313e2a93cc906ccc2cb70e54f4693b7bfc`, tree
+`02180fe8ea4d9334312ba190a1d3ad511ebb0b28`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 7.786 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r43/aud-103/cleanup.json)
+tăng 439.455.744 byte trống. Giữ giới hạn AUD-102. Đề xuất vòng 44
+kiểm mất đồng bộ depth, nhận lại snapshot, giao dịch trùng và quyền
+khớp của lệnh đang chờ qua restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-104–105 · Vòng 44 · Hàng đợi sau mất đồng bộ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-104105--vòng-44--hàng-đợi-sau-mất-đồng-bộ)
+từ `5f9e5e6`. [Kiểm giao](../.maturin/backtest-execution-audit-r44/aud-104/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 chốt FIFO,
+gap, reset và retry, OMA đối chiếu quyền sử dụng tiền, RI kiểm restore.
+Baseline, source, Rust, hai bản cài, rollback và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+#### AUD-104 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-104--pass_local_scoped--giao-dịch-đến-muộn-qua-reset)
+và [nghiệm thu](../.maturin/backtest-execution-audit-r44/aud-104/review.json).
+Q121 chặn trade có trước ước lượng mới và trước lệnh chờ. OMA kiểm
+hai ví hedge, spot, phí và reserve. RI kiểm restore cả token chờ.
+Bản cũ trượt 61/286 biến thể mới. Source đạt 8.072 ID, Rust 1.257
+cộng 12, Clippy, Ruff và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r44/aud-104/cleanup.json)
+tăng 707.239.936 byte trống. Sang AUD-105. Giữ giới hạn của mô hình
+queue và yêu cầu replay trong guide. CI, push và phát hành dừng.
+
+#### AUD-105 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-105--pass_local_scoped--bàn-giao-vòng-44)
+và [biên nhận](../.maturin/backtest-execution-audit-r44/aud-105/review.json)
+trên `855cfa986d8a7bf714fb2dcb2265fb0480e52ef8`, tree
+`71b472665120e0ffbe76e788d0a079e4a690573a`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 8.072 ID và đối chứng riêng native 0.4.5.
+Trace 24 method, 899 tệp package khớp source.
+[Cleanup](../.maturin/backtest-execution-audit-r44/aud-105/cleanup.json)
+tăng 444.706.816 byte trống. Giữ giới hạn AUD-104. Đề xuất vòng 45
+kiểm tuổi từng mức giá và quyền dùng depth sát hạn cho IOC, FOK,
+post-only và thanh lý. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-106–107 · Vòng 45 · Tuổi từng mức giá
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-106107--vòng-45--tuổi-từng-mức-giá)
+từ `4fb8828`. [Kiểm giao](../.maturin/backtest-execution-audit-r45/aud-106/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm hạn
+từng giá, OMA kiểm IOC, FOK, post-only, thanh lý, phí và reserve,
+RI kiểm restore sát hạn. Baseline, source, Rust, hai bản cài,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-106 · PASS_LOCAL_SCOPED
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-106--pass_local_scoped--hạn-của-từng-mức-giá)
+và [biên nhận](../.maturin/backtest-execution-audit-r45/aud-106/review.json).
+Q121 tính hạn từng mức từ lúc quan sát. OMA kiểm IOC, FOK,
+post-only, reset và thanh lý trên hai ví. RI giữ giờ khả dụng
+và khôi phục clock theo nguồn. Bản cũ trượt 92/345 ca mới.
+Source đạt 8.417 ID, Rust 1.259 cộng 12, Clippy, Ruff và phép
+thử riêng native 0.4.5 đạt. Giữ giới hạn và hướng replay trong guide.
+[Cleanup](../.maturin/backtest-execution-audit-r45/aud-106/cleanup.json)
+tăng 741.793.792 byte trống. Sang AUD-107. CI, push và phát hành dừng.
+
+#### AUD-107 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-107--pass_local_scoped--bàn-giao-vòng-45)
+và [biên nhận](../.maturin/backtest-execution-audit-r45/aud-107/review.json)
+trên `2bd8ecea8f7c1226e214131d9bea543f633ca479`, tree
+`c2898a7334e849be6ff2e18e9000b9b33d9a9235`. Cùng ELF, hai wheel
+trùng byte. Mỗi bản đạt 8.417 ID và đối chứng riêng native 0.4.5.
+899 tệp package khớp source, thực gọi 24 method. Giữ giới hạn AUD-106.
+[Cleanup](../.maturin/backtest-execution-audit-r45/aud-107/cleanup.json)
+tăng 443.219.968 byte trống. Đề xuất vòng 46 kiểm tuổi tham chiếu
+riêng của lệnh đuổi giá, amend và restore. Chờ duyệt.
+CI, push và phát hành dừng.
+
+### AUD-108–109 · Vòng 46 · Tuổi tham chiếu và lệnh đuổi giá
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-108109--vòng-46--tuổi-tham-chiếu-và-lệnh-đuổi-giá)
+từ `290c520`. [Kiểm giao](../.maturin/backtest-execution-audit-r46/aud-108/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu.
+Q121 W01/W04 kiểm resolve_reference qua event-driven trước.
+OMA so amend, partial, cancel, ưu tiên, cash và reserve. RI kiểm
+clock actor và restore. Exit gồm đối chứng, Rust, source, hai bản
+cài, rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-108 · PASS_LOCAL_SCOPED
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-108--pass_local_scoped--tuổi-giá-tại-quyết-định)
+và [biên nhận](../.maturin/backtest-execution-audit-r46/aud-108/review.json).
+Q121 W01/W04 sửa tuổi tham chiếu của BBO, chase và slicing. OMA
+kiểm hai lần khớp một phần, amend post-only, cancel, phí và vốn giữ.
+RI đối chiếu trace và ledger qua restore. Bản cũ trượt 204/309 ca
+mới. Source đạt 9.165 ID, Rust 1.261 cộng 12, Clippy, rustfmt, Ruff
+và đối chứng riêng 0.4.5 đạt. Giới hạn và rollback theo guide.
+[Cleanup](../.maturin/backtest-execution-audit-r46/aud-108/cleanup.json)
+tăng 704.905.216 byte trống. Sang AUD-109. CI, push và phát hành dừng.
+
+#### AUD-109 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-109--pass_local_scoped--bàn-giao-vòng-46)
+và [biên nhận](../.maturin/backtest-execution-audit-r46/aud-109/review.json)
+trên `90cc6098161ab39b5644794f32fb45fc5b1d80d6`, tree
+`0a8f4294a5ccc3b98f3af32b1346b9e83475ef63`. Cùng ELF, hai wheel
+trùng byte. Mỗi bản đạt 9.165 ID và đối chứng riêng native 0.4.5.
+899 tệp khớp source, thực gọi 24 method. Giữ giới hạn AUD-108.
+[Cleanup](../.maturin/backtest-execution-audit-r46/aud-109/cleanup.json)
+tăng 443.105.280 byte trống. Đề xuất vòng 47 kiểm hạn mức lệnh con
+của chase và TWAP khi ACK, fill và báo cáo hủy đến muộn. Chờ duyệt.
+CI, push và phát hành dừng.
+
+### AUD-110–111 · Vòng 47 · Phản hồi muộn và hạn mức lệnh con
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-110111--vòng-47--phản-hồi-muộn-và-hạn-mức-lệnh-con)
+từ `23523f3`. [Kiểm giao](../.maturin/backtest-execution-audit-r47/aud-110/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu.
+Q121 kiểm chase/TWAP qua báo cáo lệnh con trước. OMA so khối lượng,
+phí, reserve và cash. RI kiểm known, actual và restore giữa posting
+và receipt. Exit cần đối chứng, Rust, source, hai bản cài, rollback
+và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-110 · PASS_LOCAL_SCOPED
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-110--pass_local_scoped--phản-hồi-đảo-thứ-tự)
+và [biên nhận](../.maturin/backtest-execution-audit-r47/aud-110/review.json).
+Q121-10 tách xác nhận command khỏi snapshot lượng để chase vẫn hủy
+khi đến hạn và TWAP ghi đúng lot còn working sau từ chối hủy. OMA và
+RI so tài sản và quyền quan sát. Trước sửa trượt 96 ca chase, 48 TWAP.
+Sau sửa 433/433, hồi quy 9.165/9.165, 380 seed riêng, Rust 1.263 + 12,
+Clippy, rustfmt, Ruff và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r47/aud-110/cleanup.json)
+tăng 706.674.688 byte trống. Sang AUD-111. CI và phát hành dừng.
+
+#### AUD-111 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-111--pass_local_scoped--bàn-giao-vòng-47)
+và [biên nhận](../.maturin/backtest-execution-audit-r47/aud-111/review.json)
+trên `fa0ebe2fb6e15d0acc7ad914b1fdce359e2d8598`, tree
+`5aca954c271212a72c2328f5558b21e9ab63f107`. Hai wheel trùng byte,
+cùng ELF AUD-110, mỗi bản đạt 9.598 ID và đối chứng native 0.4.5
+riêng. Trace khớp, 899 tệp khớp source, thực gọi 24 method.
+[Cleanup](../.maturin/backtest-execution-audit-r47/aud-111/cleanup.json)
+tăng 415.096.832 byte trống. Giữ phạm vi AUD-110. Vòng 48 đề xuất
+kiểm hạn mức quote, phí và phần dư của lệnh con qua restore.
+Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-112–113 · Vòng 48 · Hạn mức quote của lệnh con
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-112113--vòng-48--hạn-mức-quote-của-lệnh-con)
+từ AUD-111. [Kiểm giao](../.maturin/backtest-execution-audit-r48/aud-112/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121-08 chốt
+lượng và phí trước Q121-10 kiểm chase/TWAP. OMA đối chiếu reserve,
+tranh vốn và phần dư. RI so known/actual và restore. Exit cần đối
+chứng hai mode, Rust, source, installed trực tiếp và qua sdist,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-112 · PASS_LOCAL_SCOPED
+
+[Guide và rollback](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-112--pass_local_scoped--giới-hạn-lot-theo-lệnh)
+và [biên nhận](../.maturin/backtest-execution-audit-r48/aud-112/review.json).
+Q121-08/10 trừ lot đã mua khi tính reserve và matching qua sửa giá.
+OMA kiểm tranh vốn. RI so clock và restore. Bản cũ trượt 292/316
+ca, sau sửa đạt 316/316. 480 seed độc lập, ba checkpoint cũ và
+9.689 hồi quy đạt. Rust 1.264 + 12, Clippy, rustfmt, Ruff và
+đối chứng native 0.4.5 đạt. Tính lại lệnh bị ảnh hưởng từ trước
+partial đầu. [Cleanup](../.maturin/backtest-execution-audit-r48/aud-112/cleanup.json)
+tăng 708.218.880 byte trống. Sang AUD-113. CI và phát hành dừng.
+
+#### AUD-113 · PASS_LOCAL_SCOPED
+
+[Guide bàn giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-113--pass_local_scoped--bàn-giao-vòng-48)
+và [biên nhận](../.maturin/backtest-execution-audit-r48/aud-113/review.json)
+trên `a8c3aa63c4cc2e3bb9c53352c0f8997fc0715911`, tree
+`03d75ff609c657702e32d815f42409ab53b3407f`. Hai wheel trùng byte,
+cùng ELF AUD-112. Mỗi bản đạt 10.005 ID và đối chứng riêng native
+0.4.5. Trace khớp, 899 tệp khớp source, thực gọi 24 method.
+[Cleanup](../.maturin/backtest-execution-audit-r48/aud-113/cleanup.json)
+tăng 446.103.552 byte trống. Giữ phạm vi AUD-112. Đề xuất vòng 49
+kiểm phí base, tài sản thứ ba và quyền bán lại lượng ròng qua
+partial, chuyển bậc phí và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-114–115 · Vòng 49 · Phí và quyền bán lượng ròng
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-114115--vòng-49--phí-và-quyền-bán-lượng-ròng)
+từ AUD-113. [Kiểm giao](../.maturin/backtest-execution-audit-r49/aud-114/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC còn tài liệu. Q121-08 chốt
+posting phí trước Q121-09 đối chiếu queue, OMA so tài sản ròng và
+quyền giảm, RI kiểm clock, funding và restore. Exit cần kiểm gốc, sửa
+gap, source, Rust, hai bản cài, rollback, cleanup 8/2 GiB. CI dừng.
+
+#### AUD-114 · PASS_LOCAL_SCOPED · Quyền bán ròng
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-114--pass_local_scoped--phí-base-và-hàng-chờ-spot)
+từ `843832b`. Q121-08 và OMA chặn chi quá base, dùng lượng giảm sau
+phí để duyệt bán, giữ nguyên mục tiêu FOK. Q121-09 cập nhật hàng chờ
+sau fill làm đổi sức bán, giữ cutoff và ưu tiên. RI so số dư, phí,
+funding và restore. [Oracle](../tests/q12116/test_fee_inventory_rights.py)
+sai 133/350 ca trên bản cũ, đạt 350/350 sau sửa. [Source](../.maturin/backtest-execution-audit-r49/aud-114/review.json)
+đạt 10.423 ca, Rust 1.264 + 12, rollback native 0.4.5 đạt riêng.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-114/cleanup.json)
+tăng 706.932.736 byte trống. Giữ giới hạn về repricing, correction
+và bằng chứng venue. AUD-115 kiểm cài mới trên đúng commit. CI dừng.
+
+#### AUD-115 · PASS_LOCAL_SCOPED · Bàn giao vòng 49
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-115--pass_local_scoped--bàn-giao-vòng-49)
+và [biên nhận](../.maturin/backtest-execution-audit-r49/aud-115/review.json)
+trên `d156b023179850cc2920ab6eb3cdc6705e1d22df`, tree
+`8a95e3983979c3ee3cf25c5d185f9500e100248b`. Hai wheel trùng byte,
+cùng ELF AUD-114, mỗi bản đạt 10.423 ca và đối chứng 0.4.5 riêng.
+Trace khớp, gọi 24 method, 899 tệp khớp source. Giữ giới hạn AUD-114.
+[Cleanup](../.maturin/backtest-execution-audit-r49/aud-115/cleanup.json)
+tăng 443.453.440 byte trống. Đề xuất vòng 50 kiểm quyền bán và FIFO
+sau hoàn reserve không có fill mới trên các mã dùng chung ví, qua
+amend, cancel, expiry và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-116–117 · Vòng 50 · Hoàn reserve và quyền bán
+
+[Guide vòng 50](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-116117--vòng-50--hoàn-reserve-và-quyền-bán)
+từ `c53d7d9`. [Kiểm giao](../.maturin/backtest-execution-audit-r50/aud-116/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ có tài liệu. Q121-08 giữ
+quyền ghi sổ, Q121-09 kiểm FIFO sau hoàn, OMA so quyền chi và RI kiểm
+receipt, restore. Ca mới bao gồm cancel, amend, expiry không phát sinh
+fill mới tại lúc hoàn. Exit cần oracle gốc, sửa lỗi trong phạm vi, Rust,
+source, hai vai trò cài, rollback và cleanup 8/2 GiB. CI dừng.
+
+#### AUD-116 · PASS_LOCAL_SCOPED · Hoàn reserve và FIFO
+
+[Guide, lỗi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-116--pass_local_scoped--quyền-bán-sau-hoàn-reserve)
+từ `c53d7d9`. Q121-08 dự phóng reserve ròng, Q121-09 cập nhật hàng
+chờ sau cancel, amend và GTD kể cả khác mã chung ví. Giữ ưu tiên
+khi IOC/FOK không khớp. OMA so quyền bán sau partial và phí base.
+RI kiểm trade cutoff, feedback và restore. [Bộ kiểm mới](../tests/q12116/test_reserve_release_priority.py)
+sai 159/442 ca ở bản cũ, đạt 442/442 sau sửa. [Source](../.maturin/backtest-execution-audit-r50/aud-116/review.json)
+đạt 10.918 ca, Rust 1.264 + 12, đối chứng native 0.4.5 đạt riêng.
+[Cleanup](../.maturin/backtest-execution-audit-r50/aud-116/cleanup.json)
+tăng 707.108.864 byte trống. Giữ giới hạn về rank thật và sửa lịch sử.
+AUD-117 kiểm hai bản cài cùng ELF. CI và phát hành dừng.
+
+#### AUD-117 · PASS_LOCAL_SCOPED · Bàn giao vòng 50
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-117--pass_local_scoped--bàn-giao-vòng-50)
+và [biên nhận](../.maturin/backtest-execution-audit-r50/aud-117/review.json)
+trên `b4158a46588b0d9dae2f3a077e21c3b964a67a05`, tree
+`aafe42cd5c4e8681521cf977a04d0b028795854d`. Hai wheel trùng byte,
+cùng ELF, mỗi bản đạt 10.918 ca và đối chứng 0.4.5 riêng. Trace khớp,
+gọi 24 method, 899 tệp khớp source. [Cleanup](../.maturin/backtest-execution-audit-r50/aud-117/cleanup.json)
+tăng 443.625.472 byte trống. Giữ giới hạn AUD-116. Đề xuất vòng 51
+kiểm nhiều lệnh tranh cùng lượng vừa hoàn trong một timestamp, qua
+IOC partial, GTC, FOK, STP và restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-118–119 · Vòng 51 · Tranh tài sản cùng timestamp
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-118119--vòng-51--tranh-tài-sản-cùng-timestamp)
+từ `7f8669e`. [Đối chiếu](../.maturin/backtest-execution-audit-r51/aud-118/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ còn tài liệu. Q121-08 kiểm
+chung ledger, Q121-09 FIFO và depth, OMA kiểm quyền chi cùng STP,
+RI so receipt với effect, restore. Kiểm nhiều alpha và mã giành cùng
+tài sản qua IOC, FOK, GTC, hai print cùng tick. Exit cần đối chứng,
+sửa sai lệch, Rust, source, hai vai trò cài, rollback, cleanup 8/2 GiB.
+CI và phát hành dừng.
+
+#### AUD-118 · PASS_LOCAL_SCOPED · Giữ đúng người bán khi trùng timestamp
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-118--pass_local_scoped--fifo-khi-nhiều-mã-cùng-giữ-tạm-một-ví).
+Q121-09 sửa ước lượng FIFO khi IOC/FOK ở mã khác còn giữ tạm tiền
+cùng ví. Hai FOK trượt vẫn phải giữ lệnh 12 trước 14 dù NAV gộp
+21.002 không đổi. OMA kiểm quyền chi thật, hold GTC, STP và ba
+alpha. RI kiểm thứ tự receipt và cold restore. [Source](../.maturin/backtest-execution-audit-r51/aud-118/review.json)
+đạt 11.644 ca, gồm 482 ca mới với 384 biến thể sai trước sửa.
+48 probe ba mã riêng đạt, Rust 1.264 + 12, native 0.4.5 riêng đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r51/aud-118/cleanup.json)
+tăng 706.637.824 byte trống. Giới hạn mô phỏng theo guide, chưa
+chứng nhận rank venue. Chuyển kiểm hai bản cài AUD-119. CI dừng.
+
+#### AUD-119 · PASS_LOCAL_SCOPED · Bàn giao vòng 51
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-119--pass_local_scoped--bàn-giao-vòng-51).
+[Hai bản cài](../.maturin/backtest-execution-audit-r51/aud-119/review.json)
+trên `6645eaaa860737e797fb6f0f125d18f77ee23761`, tree
+`0e0d3d2cfd910b8bbf449124721af54e294f7989`. Mỗi bản đạt 11.644 ca
+và đối chứng native 0.4.5 riêng. Hai wheel trùng byte, cùng ELF,
+khớp ID, trace và RECORD. Thực gọi 24/51 method, giữ giới hạn AUD-118.
+[Cleanup](../.maturin/backtest-execution-audit-r51/aud-119/cleanup.json)
+tăng 442.216.448 byte trống. Đề xuất vòng 52 kiểm print tới muộn
+trùng lúc giữ tạm tài sản trên mã khác, định lượng quyền khớp sát
+biên và đối chiếu sau restore. Chờ duyệt. CI và phát hành dừng.
+
+### AUD-120–121 · Vòng 52 · Giao dịch đến muộn khi ví đang bị giữ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-120121--vòng-52--giao-dịch-đến-muộn-khi-ví-đang-bị-giữ)
+từ `d9f7176`. [Overlap](../.maturin/backtest-execution-audit-r52/aud-120/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp. MAC còn tài liệu. Q121-09 giữ FIFO,
+depth và cutoff, OMA kiểm phí, quyền chi khi mã khác giữ tiền, RI
+kiểm receipt và restore. Exit gồm oracle sát biên, đối chứng bản cũ,
+sửa gap, Rust, source, hai bản cài, rollback và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+#### AUD-120 · PASS_LOCAL_SCOPED · Phần dư của maker khi print tới muộn
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-120--pass_local_scoped--giữ-phần-dư-qua-lần-giữ-tạm).
+Q121-09 sửa hủy nhầm phần dư khi mã khác đang giữ tạm cùng tài sản.
+Print chỉ dùng phần được tài trợ, giữ FIFO cho lần kế. OMA so quyền
+chi, phí và số dư. RI kiểm receipt và cold restore. [Source](../.maturin/backtest-execution-audit-r52/aud-120/review.json)
+đạt 12.589 ca, gồm 526 ca mới với 132 biến thể sai trước sửa. 54
+probe ba mã riêng, Rust 1.264 + 12 và đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r52/aud-120/cleanup.json)
+tăng 707.158.016 byte trống. Giới hạn theo guide. Chuyển AUD-121.
+
+#### AUD-121 · PASS_LOCAL_SCOPED · Bàn giao vòng 52
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-121--pass_local_scoped--bàn-giao-vòng-52).
+[Hai bản cài](../.maturin/backtest-execution-audit-r52/aud-121/review.json)
+trên `28ee52d95eb4684ee6aae5d79b1aba5d689275ca`, tree
+`f750c69d73a65c90156ccc434fdd66a5f4a420db`. Mỗi bản đạt 12.589 ca
+và đối chứng native 0.4.5 riêng. Hai wheel trùng byte, cùng ELF,
+khớp ID, trace và RECORD. Thực gọi 24/51 method, giữ giới hạn AUD-120.
+[Cleanup](../.maturin/backtest-execution-audit-r52/aud-121/cleanup.json)
+tăng 442.826.752 byte trống. Đề xuất vòng 53 kiểm đổi bậc phí khi ví
+đang giữ tạm tài sản, đối chiếu lô, rebate, nợ và lãi qua restore.
+Chờ duyệt. CI và phát hành dừng.
+
+### AUD-122–123 · Vòng 53 · Phí và tồn kho sau nợ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-122123--vòng-53--phí-và-tồn-kho-sau-nợ)
+từ `2051ff0`. [Overlap](../.maturin/backtest-execution-audit-r53/aud-122/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121-09 kiểm
+FIFO, bậc phí và lô, OMA so quyền bán sau nợ gốc, lãi, phí tối
+thiểu và rebate. RI kiểm receipt và restore. Exit cần đối chứng
+số nguyên, sửa gap, Rust, source, hai vai trò cài, rollback và
+cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-122 · PASS_LOCAL_SCOPED · Phí và quyền bán sau mỗi fill
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-122--pass_local_scoped--phí-và-quyền-bán-sau-mỗi-fill).
+Q121-09 sửa phần dư sau rebate, FIFO khi lượng ròng không đổi và
+nhả vốn của maker không đủ lô sau đổi bậc hoặc sweep. OMA kiểm ví,
+nợ và phí. RI so báo cáo và restore. [Source](../.maturin/backtest-execution-audit-r53/aud-122/review.json)
+đạt 13.294 ca, gồm 630 ca mới với 302 biến thể sai trên bản cũ.
+Rust 1.264 + 12 và đối chứng native 0.4.5 riêng đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r53/aud-122/cleanup.json)
+tăng 708.874.240 byte trống. Giới hạn theo guide. Chuyển AUD-123.
+
+#### AUD-123 · PASS_LOCAL_SCOPED · Bàn giao vòng 53
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-123--pass_local_scoped--bàn-giao-vòng-53).
+[Hai bản cài](../.maturin/backtest-execution-audit-r53/aud-123/review.json)
+từ `b41fdadc2794e4333bb59a489878401f247d9d0f`, tree
+`29159a011dcd70df9ad598f87e3cc4c998ad7e44`. Mỗi bản đạt 13.294 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp
+ID, trace và RECORD. Thực gọi 24/51 phương thức, giữ phạm vi AUD-122.
+[Cleanup](../.maturin/backtest-execution-audit-r53/aud-123/cleanup.json)
+tăng 446.009.344 byte trống. Đề xuất vòng 54 kiểm lãi, trả nợ và
+điều chỉnh phải trả giữa hai lần khớp, gồm FIFO, quyền bán và
+restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-124–125 · Vòng 54 · Nghĩa vụ nợ sau khi vào hàng chờ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-124125--vòng-54--nghĩa-vụ-nợ-sau-khi-vào-hàng-chờ)
+từ `16e6d62`. [Overlap](../.maturin/backtest-execution-audit-r54/aud-124/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn tài liệu. Q121 kiểm
+posting, reserve và FIFO, OMA dựng lại quyền bán khi thay đổi
+nợ và lãi giữa hai fill, RI kiểm clock và restore. Exit gồm
+đối chứng bản cũ, sửa gap, Rust, source, hai bản cài,
+rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-124 · PASS_LOCAL_SCOPED · Lãi và khoản phải trả giữa hai lần khớp
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-124--pass_local_scoped--lãi-và-khoản-phải-trả-giữa-hai-lần-khớp)
+ghi 196 biến thể sai quyền hoặc thanh toán, 99 thiếu correction.
+Q121 chỉnh journal và reserve cùng lúc. OMA kiểm ví, thứ tự và phí.
+RI kiểm cutoff và restore. Giữ phần dư đã có fill từ nguồn ngoài
+sau 6 lỗi hồi quy ở lần đầu. [Kết quả](../.maturin/backtest-execution-audit-r54/aud-124/review.json)
+đạt 399 mới, 13.522 hồi quy, Rust 1.264 và 12 ca riêng, rollback
+0.4.5 đạt riêng. [Cleanup](../.maturin/backtest-execution-audit-r54/aud-124/cleanup.json)
+tăng 757.370.880 byte trống. Chỉ cấp correction cho khoản phải trả
+trực tiếp đủ liên kết. Chuyển AUD-125 kiểm hai bản cài.
+
+#### AUD-125 · PASS_LOCAL_SCOPED · Bàn giao vòng 54
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r54/aud-125/review.json)
+từ `140d573aabc8f6436ff4476fd8958e9182d25de5`, tree
+`a4185ed57614969dc821ce90d38bfedacfb58f9b`. Mỗi bản đạt 13.921 ca,
+đối chứng riêng native 0.4.5 đạt. Wheel trùng byte, cùng ELF, khớp
+ID và trace, thực gọi 25/51 phương thức. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-125--pass_local_scoped--bàn-giao-vòng-54)
+giữ giới hạn AUD-124. [Cleanup](../.maturin/backtest-execution-audit-r54/aud-125/cleanup.json)
+tăng 446.554.112 byte trống. Đề xuất vòng 55 kiểm hai cặp spot
+chung tài sản cơ sở, khác đồng định giá khi amend hoặc cancel
+trùng thay đổi nợ, kiểm FIFO, phí, receipt và restore. Chờ duyệt.
+CI, push và phát hành dừng.
+
+### AUD-126–127 · Vòng 55 · Hai đồng định giá dùng chung tài sản cơ sở
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-126127--vòng-55--hai-đồng-định-giá-dùng-chung-tài-sản-cơ-sở)
+từ `dc26a46`. [Overlap](../.maturin/backtest-execution-audit-r55/aud-126/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ có tài liệu riêng.
+Q121 giữ contract spot, reserve và FIFO, OMA kiểm phí và vốn từng ví,
+RI kiểm clock, receipt và restore khi sửa hoặc hủy trùng thay đổi nợ.
+Exit gồm baseline, sửa sai lệch, hồi quy source, Rust nếu đổi native,
+hai bản cài, rollback và cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-126 · PASS_LOCAL_SCOPED · Quyền bán dùng chung hai cặp spot
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-126--pass_local_scoped--quyền-bán-dùng-chung-hai-cặp-spot)
+ghi sai lệch 21.711 so với 21.705 dù cùng bán 7 đơn vị. Q121 trừ
+đồng thời nợ và phần giữ của lệnh khác, OMA đối chiếu phí và FX,
+RI kiểm giao dịch trễ và restore. [Biên nhận](../.maturin/backtest-execution-audit-r55/aud-126/review.json)
+223/454 biến thể trượt trên AUD-125. Sau sửa đạt 454 mới và 13.921
+hồi quy, Rust 1.264 và 12 ca riêng, rollback 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r55/aud-126/cleanup.json)
+tăng 708.378.624 byte trống. AUD-127 kiểm cùng ELF trên hai bản cài.
+
+#### AUD-127 · PASS_LOCAL_SCOPED · Bàn giao vòng 55
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r55/aud-127/review.json)
+từ `0f8f59c49087c1933c938030a9678ace6839701f`, tree
+`940afc860833ee1f6a417bd214b8586ea1af6b3b`. Mỗi bản đạt 14.375 ca
+và đối chứng 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID, trace
+và RECORD. Thực gọi 25/51 phương thức. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-127--pass_local_scoped--bàn-giao-vòng-55)
+giữ phạm vi AUD-126. [Cleanup](../.maturin/backtest-execution-audit-r55/aud-127/cleanup.json)
+tăng 443.756.544 byte trống. Đề xuất vòng 56 kiểm lệnh bán và
+lệnh mua khác cặp cùng chi một đồng tiền, gồm phí, quyền sử dụng
+vốn, receipt và restore. Chờ duyệt. CI, push và phát hành dừng.
+
+### AUD-128–129 · Vòng 56 · Một đồng tiền làm base và quote
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-128129--vòng-56--một-đồng-tiền-làm-base-và-quote)
+từ `842c724`. [Overlap](../.maturin/backtest-execution-audit-r56/aud-128/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm reserve, khớp và phí trên hai cặp cùng chi BTC, OMA
+dựng ba ví, RI kiểm clock, funding, receipt và restore. Exit gồm
+baseline, sửa gap, hồi quy, Rust nếu đổi native, hai bản cài và
+cleanup 8/2 GiB. CI, push và phát hành dừng.
+
+#### AUD-128 · PASS_LOCAL_SCOPED · Quyền sử dụng BTC trên hai cặp
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-128--pass_local_scoped--quyền-sử-dụng-btc-trên-hai-cặp).
+Q121 sửa queue bán spot khi thu tiền và điều chỉnh hold trước bill
+funding cùng ví. OMA kiểm phí, vị thế và số dư ba ví, RI kiểm clock
+và restore. Trên bản trước trượt 195/444 biến thể. Đã sửa cả trường
+hợp tách phí và trùng ID trên bản thử đầu. [Nghiệm thu](../.maturin/backtest-execution-audit-r56/aud-128/review.json)
+đạt 444 mới, 14.384 hồi quy, 1.264 Rust và 12 đối chứng, Clippy,
+rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-128/cleanup.json)
+tăng 743.653.376 byte trống. AUD-129 chạy hai bản cài trên cùng ELF.
+
+#### AUD-129 · PASS_LOCAL_SCOPED · Bàn giao vòng 56
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r56/aud-129/review.json)
+từ `05b9487b83f23d28aa0b9be11839fdda14413a6f`, tree
+`2bad4c3a2b5f4b1c93f1547220cde4747672400c`. Mỗi bản đạt 14.828 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF,
+khớp ID, trace, RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-129--pass_local_scoped--bàn-giao-vòng-56)
+giữ giới hạn AUD-128. [Cleanup](../.maturin/backtest-execution-audit-r56/aud-129/cleanup.json)
+tăng 444.166.144 byte trống. Đề xuất vòng 57 kiểm tranh chấp ví
+phí đồng thứ ba, rebate, sửa bill và restore. Chờ duyệt. CI, push
+và phát hành dừng.
+
+### AUD-130–131 · Vòng 57 · Ví phí dùng chung
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-130131--vòng-57--ví-phí-dùng-chung)
+từ `e6ce389`. [Overlap](../.maturin/backtest-execution-audit-r57/aud-130/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm tranh chấp phí, rebate, reserve và sửa bill. OMA đối chiếu
+từng ví và NAV, RI kiểm receipt và restore. Exit gồm baseline, sửa gap,
+hồi quy, Rust khi thay native, hai bản cài, rollback và cleanup 8/2 GiB.
+CI, push và phát hành vẫn dừng.
+
+#### AUD-130 · PASS_LOCAL_SCOPED · Kiểm từng ví trên cùng bill
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-130--pass_local_scoped--kiểm-từng-ví-trên-cùng-bill).
+Q121 sửa cách tính quyền bán và cập nhật queue khi funding, phí,
+hoàn phí hoặc correction tác động nhiều ví. OMA đối chiếu 4 ví
+và NAV, RI kiểm receipt và restore. Trước sửa trượt 115/324 biến thể.
+[Nghiệm thu](../.maturin/backtest-execution-audit-r57/aud-130/review.json)
+đạt 324 mới, 14.828 hồi quy, Rust 1.264 và 12 ca riêng, Clippy
+và đối chứng 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r57/aud-130/cleanup.json)
+tăng 709.869.568 byte trống. AUD-131 kiểm cùng ELF trên hai bản cài.
+
+#### AUD-131 · PASS_LOCAL_SCOPED · Bàn giao vòng 57
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r57/aud-131/review.json)
+từ `fb61c94bb6dfccfe3d022e47327b3f85afc2753e`, tree
+`c28255afe4637ea400c391eb4c6b15b3c46312b6`. Mỗi bản đạt 15.152 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID,
+trace và RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-131--pass_local_scoped--bàn-giao-vòng-57)
+giữ phạm vi AUD-130. [Cleanup](../.maturin/backtest-execution-audit-r57/aud-131/cleanup.json)
+tăng 446.775.296 byte trống. Đề xuất vòng 58 kiểm khóa, mở khóa,
+chuyển tiền và hoàn trả khi lệnh đang chờ. Chờ duyệt. CI, push và
+phát hành dừng.
+
+### AUD-132–133 · Vòng 58 · Khóa và chuyển vốn khi có lệnh chờ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-132133--vòng-58--khóa-và-chuyển-vốn-khi-có-lệnh-chờ)
+từ `17d6bc5`. [Overlap](../.maturin/backtest-execution-audit-r58/aud-132/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm quyền chi và queue, OMA đối chiếu từng ví, phí và funding,
+RI kiểm receipt và restore. Exit gồm baseline, sửa gap, hồi quy,
+Rust khi đổi native, hai bản cài và cleanup 8/2 GiB. Giữ dừng CI,
+push và phát hành.
+
+#### AUD-132 · PASS_LOCAL_SCOPED · Vốn khả dụng và hàng đợi
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-132--pass_local_scoped--vốn-khả-dụng-và-hàng-đợi).
+Q121 cập nhật queue theo tiền thực nhận, hoàn và mở khóa. OMA kiểm
+phí, funding và quyền chi hai tài khoản. RI kiểm receipt và restore.
+Trước sửa trượt 126/314 biến thể. [Nghiệm thu](../.maturin/backtest-execution-audit-r58/aud-132/review.json)
+đạt 314 mới, 15.164 hồi quy, Rust 1.264 và 12 riêng, Clippy và đối
+chứng 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-132/cleanup.json)
+tăng 709.484.544 byte trống. AUD-133 kiểm hai bản cài cùng ELF.
+
+#### AUD-133 · PASS_LOCAL_SCOPED · Bàn giao vòng 58
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r58/aud-133/review.json)
+từ `040229135a3a4262ea548494c330e4d016450b5d`, tree
+`dd85c0c6c33d62952443594a51f0a0f44ab8480e`. Mỗi bản đạt 15.478 ca
+và đối chứng native 0.4.5 riêng. Wheel trùng byte, cùng ELF, khớp ID,
+trace và RECORD. Thực gọi 25/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-133--pass_local_scoped--bàn-giao-vòng-58)
+giữ phạm vi AUD-132. [Cleanup](../.maturin/backtest-execution-audit-r58/aud-133/cleanup.json)
+tăng 443.310.080 byte trống. Đề xuất vòng 59 kiểm nhiều khoản chuyển
+hai chiều, ghi có, hoàn và khớp tại cùng timestamp. Chờ duyệt.
+CI, push và phát hành dừng.
+
+### AUD-134–135 · Vòng 59 · Nhiều khoản chuyển hai chiều
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-134135--vòng-59--nhiều-khoản-chuyển-hai-chiều)
+từ `84113ef`. [Overlap](../.maturin/backtest-execution-audit-r59/aud-134/receipts/overlap.txt)
+Q121, OMA, RI và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm queue và giới hạn khớp, OMA đối chiếu phí và từng mã chuyển,
+RI kiểm receipt và restore. Exit gồm oracle mới, sửa sai lệch,
+hồi quy chịu ảnh hưởng, hai bản cài và cleanup 8/2 GiB. CI, push và
+phát hành vẫn dừng.
+
+#### AUD-134 · PASS_LOCAL_SCOPED · Chuyển hai chiều và tranh thanh khoản
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-134--pass_local_scoped--chuyển-hai-chiều-và-tranh-thanh-khoản).
+Q121 kiểm ưu tiên ba maker, OMA kiểm theo từng khoản, RI kiểm retry,
+clock và restore. [Source](../.maturin/backtest-execution-audit-r59/aud-134/review.json)
+đạt 216 mới và 4.972 hồi quy sau khi sửa phép kiểm đọc bộ đếm stream.
+Bắt 7/7 đối chứng âm, native 0.4.5 riêng đạt. Giữ runtime `0402291`.
+[Cleanup](../.maturin/backtest-execution-audit-r59/aud-134/cleanup.json)
+tăng 46.968.832 byte trống. AUD-135 dùng lại artifact AUD-132/133.
+
+#### AUD-135 · PASS_LOCAL_SCOPED · Bàn giao vòng 59
+
+[Hai bản cài](../.maturin/backtest-execution-audit-r59/aud-135/review.json)
+trên `d174dfcda13db69d7593c5b5aba975f858facaa6`, tree
+`f4a7eca1cd1e4f6a97f8cf0ee81648851859c714`. Mỗi bản đạt 5.188 ca
+và đối chứng 0.4.5 riêng. Tái sử dụng wheel AUD-133 cùng ELF AUD-132,
+khớp ID, trace gọi phương thức và RECORD. Thực gọi 6/51 phương thức.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-135--pass_local_scoped--bàn-giao-vòng-59)
+giữ giới hạn AUD-134. [Cleanup](../.maturin/backtest-execution-audit-r59/aud-135/cleanup.json)
+tăng 107.352.064 byte trống. Đề xuất vòng 60 kiểm chuyển tiền, amend
+và cancel trên lệnh mua spot đã khớp một phần. Chờ duyệt. CI, push
+và phát hành dừng.
+
+### AUD-136–137 · Vòng 60 · Lệnh mua dùng chung ví sau partial fill
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-136137--vòng-60--lệnh-mua-dùng-chung-ví-sau-partial-fill)
+từ `95cf6f2`. [Overlap](../.maturin/backtest-execution-audit-r60/aud-136/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm thứ tự amend, cancel và fill, OMA kiểm phí và hold khi
+chuyển tiền, RI kiểm ACK muộn và restore. Exit gồm oracle mới,
+sửa sai lệch, hồi quy, hai bản cài, cleanup 8/2 GiB. CI, push và
+phát hành vẫn dừng.
+
+**AUD-136 PASS_LOCAL_SCOPED.** [Source và oracle](../.maturin/backtest-execution-audit-r60/aud-136/review.json)
+từ `95cf6f2`. Q121 sửa depth tự hủy budget còn 99 sau partial fill,
+giữ quyền amend và cancel, trả volume cho lệnh sau. OMA kiểm cash
+và reserve, RI kiểm ACK và ba checkpoint native cũ. 23 lỗi cùng
+nguyên nhân trên 154 ca, sau sửa đạt 154/154. Toàn bộ 634 mới và
+3.795 hồi quy đạt, Rust 1.264 + 12, Clippy và bảy đối chứng âm đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r60/aud-136/cleanup.json)
+tăng 685.535.232 byte trống. Cần replay trước hủy nếu đã ghi sai.
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-136--pass_local_scoped--phần-dư-sau-khi-tách-fill).
+AUD-137 kiểm hai bản cài.
+
+**AUD-137 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r60/aud-137/review.json)
+trên `c9a65e1` đạt 4.429/4.429 mỗi bản. Tái sử dụng hai core AUD-133
+cùng native mới AUD-136. ID, trace, ELF, RECORD và 899 tệp khớp.
+Ba phương thức có lượt gọi thực, đối chứng native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r60/aud-137/cleanup.json)
+tăng 107.704.320 byte trống. Chưa chứng nhận queue sàn thật.
+[Đề xuất vòng 61](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-137--pass_local_scoped--bàn-giao-vòng-60)
+kiểm bậc phí đổi khi lệnh còn phần dư chưa đủ một lot và đang
+chờ sửa hoặc hủy. Chờ duyệt. CI, push và phát hành vẫn dừng.
+
+### AUD-138–139 · Vòng 61 · Phần dư trở lại hàng đợi khi đổi bậc phí
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-138139--vòng-61--phần-dư-trở-lại-hàng-đợi-khi-đổi-bậc-phí)
+từ `ff60b35`. [Overlap](../.maturin/backtest-execution-audit-r61/aud-138/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC còn bàn giao tài liệu.
+Q121 kiểm FIFO, fill và hiệu lực sửa hoặc hủy. OMA kiểm tiền giữ
+và chuyển khi mã khác đổi phí, RI kiểm clock và restore. Exit gồm
+oracle mới, sửa lỗi, hồi quy, hai bản cài và cleanup 8/2 GiB.
+CI, push và phát hành dừng.
+
+**AUD-138 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r61/aud-138/review.json)
+đạt 632 ca mới và 4.492 hồi quy, tám đối chứng âm và rollback 0.4.5.
+Q121 xác minh tái nhập cuối hàng khi phí giảm, OMA xác minh biên
+509/510 và từ chối không tiêu hao lượt, RI kiểm receipt và restore.
+Không thấy sai lệch runtime mới. Giữ `c9a65e1` và ELF AUD-136.
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-138--pass_local_scoped--phí-fifo-và-tiền-khả-dụng)
+và [cleanup](../.maturin/backtest-execution-audit-r61/aud-138/cleanup.json)
+tăng 46.952.448 byte trống. AUD-139 kiểm hai vai trò core.
+
+**AUD-139 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r61/aud-139/review.json)
+trên `65754f2`. Hai vai trò core AUD-133 cùng ELF AUD-136 đạt
+5.124/5.124 mỗi bản, cùng ID, trace và RECORD. Ba phương thức
+có lượt gọi thực. Giữ phạm vi FIFO và phí mô phỏng.
+[Cleanup](../.maturin/backtest-execution-audit-r61/aud-139/cleanup.json)
+tăng 107.704.320 byte trống. Tiếp tục báo Bobby nếu chờ slot
+`primus-build` quá 5 phút. CI, push và phát hành vẫn dừng.
+[Đề xuất vòng 62](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-139--pass_local_scoped--bàn-giao-vòng-61)
+kiểm thay đổi lịch phí khi doanh số không đổi, chờ duyệt.
+
+### AUD-140–141 · Vòng 62 · Lịch phí đổi khi doanh số đứng yên
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-140141--vòng-62--lịch-phí-đổi-khi-doanh-số-đứng-yên)
+từ `62853c1`. [Overlap](../.maturin/backtest-execution-audit-r62/aud-140/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, MAC chỉ còn tài liệu riêng.
+Q121 kiểm FIFO và mốc hiệu lực, OMA kiểm phí và tiền giữ, RI kiểm
+receipt và restore. Oracle mới, sửa lỗi, hồi quy, cài hai vai trò
+và cleanup 8/2 GiB. CI, push và phát hành vẫn dừng.
+
+**AUD-140 · PASS_LOCAL_SCOPED.**
+[Hồ sơ và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-140--pass_local_scoped--hàng-đợi-theo-lịch-phí).
+Q121 cập nhật ưu tiên maker depth khi lịch phí đủ cả hai clock,
+OMA giữ kiểm ví lúc khớp, RI kiểm receipt và restore. 323/498
+biến thể lệch trên ELF AUD-136. ELF mới `c50d86a4` đạt 498/498,
+6.503 hồi quy, 1.276 Rust, Clippy, 8 đối chứng âm và 3 checkpoint
+cũ. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-140/cleanup.json)
+tăng 686.276.608 byte trống. Giữ giới hạn FIFO mô phỏng và chờ
+AUD-141 cài hai vai trò.
+
+**AUD-141 · PASS_LOCAL_SCOPED.**
+[Biên nhận installed](../.maturin/backtest-execution-audit-r62/aud-141/review.json)
+trên `e619107`, tree `d0de2a55`. Hai wheel core AUD-133 cài mới
+cùng ELF AUD-140 đạt 7.001 ID mỗi vai trò, cùng trace, 899 tệp
+khớp source, RECORD và từ chối native 0.4.5 đều đạt. Ba method có
+lượt gọi thực. [Cleanup](../.maturin/backtest-execution-audit-r62/aud-141/cleanup.json)
+tăng 107.802.624 byte trống. CI và phát hành vẫn dừng.
+[Đề xuất vòng 63](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-141--pass_local_scoped--bàn-giao-vòng-62)
+kiểm quy tắc instrument và lịch phí đổi cùng mốc. Chờ duyệt.
+
+### AUD-142–143 · Vòng 63 · Chuyển quy tắc và phí cùng mốc
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-142143--vòng-63--chuyển-quy-tắc-và-phí-cùng-mốc)
+từ `c3d027f`. [Overlap](../.maturin/backtest-execution-audit-r63/aud-142/receipts/overlap.txt)
+Q121, OMA và RI đã hội tụ cùng NEXT. MAC chỉ có tài liệu riêng.
+Q121 kiểm lệnh và depth, OMA kiểm tiền, RI kiểm receipt và restore.
+Ghim hai vai trò installed, cleanup 8/2 GiB. Vận hành hai slot tách
+khỏi hợp đồng engine. Không push, CI hay phát hành.
+
+**AUD-142 · PASS_LOCAL_SCOPED.**
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-142--pass_local_scoped--nguồn-depth-trước-khi-đổi-quy-tắc-giá).
+Sửa quyền dùng depth quan sát trước khi đổi tick hoặc biên giá.
+100/390 biến thể sai trên ELF cũ. Đã sửa thêm hai kỳ vọng trong
+test. ELF `07fb3eef` đạt 684 ca mới, 7.804 hồi quy và 1.276 Rust.
+Bốn checkpoint an toàn đọc lại, hai checkpoint sai bị chặn.
+[Cleanup](../.maturin/backtest-execution-audit-r63/aud-142/cleanup.json)
+tăng 686.804.992 byte trống. Bộ dựng dùng slot tạm systemd được
+Bobby duyệt, 2 CPU và 4/6 GiB. Hồi quy qua primus-build lane check.
+
+**AUD-143 · PASS_LOCAL_SCOPED.**
+[Guide, biên nhận và đề xuất vòng 64](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-143--pass_local_scoped--bàn-giao-vòng-63).
+Trên `294fe99`, tree `294ec5aa`, hai wheel cùng ELF AUD-142 đạt
+8.488 ID mỗi vai trò, trace và RECORD khớp, kiểm từ chối native
+0.4.5 đạt. [Cleanup installed](../.maturin/backtest-execution-audit-r63/aud-143/cleanup.json)
+tăng 107.347.968 byte trống. Hai slot độc lập đã kiểm trên máy.
+Khi main bận chọn lane check phù hợp, báo nếu chờ quá 5 phút.
+Giữ giới hạn depth mô phỏng. CI và phát hành vẫn dừng. Chờ duyệt
+đối chiếu view client và execution khi reconnect trên hai mã.
+
+### AUD-144–145 · Vòng 64 · Sổ client khi nối lại hai mã
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-144145--vòng-64--sổ-client-khi-nối-lại-hai-mã)
+từ `fbbd437`. [Đối chiếu](../.maturin/backtest-execution-audit-r64/aud-144/receipts/overlap.txt)
+Q121, OMA, RI và NEXT cùng lineage đã ghép, MAC còn riêng tài liệu.
+Q121 kiểm depth và BBO, OMA kiểm tiền giữ và fill, RI kiểm receipt
+và restore. Kiểm cả hai vai trò installed, đĩa 8/2 GiB và cleanup.
+
+**AUD-144 PASS_LOCAL_SCOPED.** [350 ca mới](../tests/q12116/test_reconnect_receipt_depth.py)
+phát hiện 113 biến thể lỗi trên AUD-142. Q121 xử lý feedback theo
+thứ tự dispatch của reset hợp lệ, loại gửi lại cùng identity, giữ
+sequence mới khi trade ID lặp. OMA đối soát IOC, FOK, hold và phí
+ở hai mã. RI bảo toàn clock qua restore, 7 checkpoint cũ tiếp tục
+và 6 phải phát lại trước receipt lỗi hoặc trước gửi trùng.
+[Source](../.maturin/backtest-execution-audit-r64/aud-144/review.json)
+4.988/4.988, Rust 1.276, kiểm native cũ đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r64/aud-144/cleanup.json)
+tăng 795.164.672 byte trống. Hạn chế và các lần sửa trung gian
+ghi trong guide. AUD-145 tiếp tục với cùng ELF và core AUD-133.
+
+**AUD-145 PASS_LOCAL_SCOPED.** [Nghiệm thu](../.maturin/backtest-execution-audit-r64/aud-145/review.json)
+trên `3d6108be05538bc70827b7d54cf0a83e3da7cb24`, tree
+`af527f74f1f693fc7e91d3b3b1784ef4f6bd6a75`. Hai wheel core AUD-133
+trên ELF AUD-144 đạt 4.988/4.988 mỗi lượt, cùng ID, trace và RECORD
+đã đối chiếu. [Cleanup](../.maturin/backtest-execution-audit-r64/aud-145/cleanup.json)
+tăng 111.484.928 byte trống. Giữ giới hạn dữ kiện mô phỏng, CI và
+phát hành vẫn dừng. Chờ duyệt AUD-146–147 về chase post-only đã
+partial qua reset, mất mức giá và ACK của revision cũ.
+
+### AUD-146–147 · Vòng 65 · Chase post-only qua reset
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-146147--vòng-65--chase-post-only-qua-reset).
+Bobby duyệt từ `94c2256`. [Đối chiếu lineage và symbol](../.maturin/backtest-execution-audit-r65/aud-146/receipts/overlap.txt)
+Q121, RI, OMA, NEXT đã ghép. MAC không có thay đổi runtime cần ghép.
+Q121 kiểm matching, OMA đối soát FIFO và vốn, RI kiểm ACK và
+restore. Chạy source trước hai bản cài, đĩa 8/2 GiB và cleanup.
+
+**AUD-146 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r65/aud-146/review.json)
+và [chi tiết ca đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-146--kiểm-lệnh-con-và-đối-chứng-theo-thời-điểm).
+Q121 sửa giá và revision khi fill cuối đến trước ACK, chặn ACK
+sai revision sau terminal. OMA và RI đối soát ưu tiên, reserve,
+phí, cash, NAV và 24 checkpoint cũ. Python đạt 3.181/3.181 gồm
+436 ca mới, Rust đạt 1.279. [Cleanup](../.maturin/backtest-execution-audit-r65/aud-146/cleanup.json)
+tăng 722.403.328 byte trống. Phát lại từ trước fill để sửa lịch sử
+lệnh con. Chờ hai lượt installed trên SHA runtime, CI tiếp tục dừng.
+
+**AUD-147 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r65/aud-147/review.json)
+trên `7650a95b380ad3bce8cde4d09b8ac50ce7329453`, tree
+`dd546774c897c3567b500171496f1993f52371de`. Core AUD-133,
+native AUD-146. Mỗi vai trò đạt 3.181/3.181. ID, trace, RECORD,
+nguồn import, ELF và đối chứng từ chối native 0.4.5 đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r65/aud-147/cleanup.json)
+tăng 107.261.952 byte trống. Phạm vi chạy gồm event_driven,
+backtest và simulate. Chưa chứng nhận queue thực. CI và public
+tạm dừng. [Đề xuất vòng 66](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-147--pass_local_scoped--hai-bản-cài-vòng-65)
+chờ duyệt chuỗi nhiều amend, cancel và fill cuối.
+
+### AUD-148–149 · Vòng 66 · Chuỗi amend và cancel
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-148149--vòng-66--chuỗi-amend-và-cancel).
+Bobby duyệt từ `a6170f1`. [Rà nhánh và symbol](../.maturin/backtest-execution-audit-r66/aud-148/receipts/overlap.txt)
+đã ghép Q121, OMA, RI và NEXT, MAC chỉ còn tài liệu.
+Q121 giữ thẩm quyền xử lý phản hồi, OMA kiểm FIFO và số dư,
+RI kiểm lịch sử theo cutoff. Chạy source trước installed, có
+đối chứng lỗi, kiểm checkpoint, dự toán 8/2 GiB và cleanup.
+
+**AUD-148 PASS_LOCAL_SCOPED.** [Biên nhận](../.maturin/backtest-execution-audit-r66/aud-148/review.json)
+và [hợp đồng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-148--quyền-ghi-trạng-thái-sau-hai-amend).
+Q121 kiểm loại phản hồi, ID và revision của chase, chặn kết quả
+mâu thuẫn cho cùng command. OMA và RI kiểm FIFO, reserve, phí,
+NAV và đọc tiếp 32 checkpoint hợp lệ. 328 ca public mới đạt cả
+trước và sau sửa. 2.953/2.953 ca Python, 1.287 Rust, Clippy và
+rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-148/cleanup.json)
+tăng 722.632.704 byte trống. Chờ AUD-149, không mở CI.
+
+**AUD-149 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r66/aud-149/review.json)
+trên `c5d1e4a3bab535b67f480ac408bff822c32ba190`, tree
+`5afd3c9c1967a53d654a36c2acfad2ad0c002ceb`. Core AUD-133, native
+AUD-148. Đạt 2.953/2.953 mỗi lượt. ID, trace, RECORD, import và
+rollback khớp. [Cleanup](../.maturin/backtest-execution-audit-r66/aud-149/cleanup.json)
+tăng 107.302.912 byte trống. Route thực chạy gồm event_driven,
+backtest và simulate. CI và phát hành tạm dừng. Chưa chứng nhận
+queue sàn. [Đề xuất vòng 67](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-149--pass_local_scoped--hai-bản-cài-vòng-66)
+chờ duyệt tranh chấp quyền hủy và tái sử dụng số dư.
+
+### AUD-150–151 · Vòng 67 · Hủy đồng thời và tái sử dụng vốn
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-150151--vòng-67--hủy-đồng-thời-và-tái-sử-dụng-vốn).
+Bobby duyệt từ `7338d08`. [Lineage và symbol](../.maturin/backtest-execution-audit-r67/aud-150/receipts/overlap.txt)
+đã ghép Q121, RI, OMA, NEXT, MAC chỉ còn tài liệu.
+Q121 kiểm thẩm quyền hủy, OMA kiểm reserve và quyền dùng tiền,
+RI kiểm receipt và restore. Source trước installed, có đối chứng
+sai ID, hai vai trò core, ngân sách 8/2 GiB và cleanup.
+
+**AUD-150 PASS_LOCAL_SCOPED.** Q121 tách rejection chưa gắn child,
+bảo vệ vùng ID, kiểm revision và lượng treo khi hủy. OMA kiểm
+cạnh tranh vốn ngay lúc hủy. RI kiểm ACK đến sau và 32 checkpoint
+từ vòng 66. [Ca hồi quy](../tests/q12116/test_chase_cancel_authority.py)
+và [hướng dẫn](../docs/upgrades/q121-10/policy_examples.md).
+[Biên nhận](../.maturin/backtest-execution-audit-r67/aud-150/review.json)
+ghi 24 lỗi public trên bản cũ và năm ca Rust đỏ. Bản mới đạt
+3.229/3.229 gồm 276 ca mới, Rust 1.293, Clippy, rustfmt, Ruff và
+kiểm từ chối native 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r67/aud-150/cleanup.json)
+tăng 687.456.256 byte trống. Giữ CI và public tạm dừng.
+
+**AUD-151 PASS_LOCAL_SCOPED.** [Nghiệm thu installed](../.maturin/backtest-execution-audit-r67/aud-151/review.json)
+trên `542b5649ef214bee1fb4b969de612776e1dc93cf`, tree
+`7e678b528cc15511bce7879ca0bd2a59f7c9a07e`. Core AUD-133
+và native AUD-150 đạt 3.229/3.229 mỗi lượt. ID, trace, import,
+RECORD và từ chối native 0.4.5 đạt. [Cleanup](../.maturin/backtest-execution-audit-r67/aud-151/cleanup.json)
+tăng 107.282.432 byte trống. Giới hạn theo profile spot,
+event_driven, backtest, simulate. CI và phát hành tạm dừng.
+[Đề xuất vòng 68](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-151--pass_local_scoped--hai-bản-cài-vòng-67)
+chờ duyệt TWAP qua ranh giới hai lệnh con.
+
+### AUD-152–153 · Vòng 68 · TWAP qua hai lệnh con
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-152153--vòng-68--twap-qua-hai-lệnh-con)
+từ `ed8e5d0`. [Kiểm giao](../.maturin/backtest-execution-audit-r68/aud-152/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã ghép, MAC chỉ còn tài liệu. Q121 kiểm
+slicing, OMA đối chiếu vốn và phí, RI kiểm receipt và restore.
+Nguồn, Rust, rồi hai vai trò installed. Budget 8/2 GiB, dọn từng
+phase, không mở CI.
+
+**AUD-152 PASS_LOCAL_SCOPED.** [Bốn lỗi Rust](../.maturin/backtest-execution-audit-r68/aud-152/receipts/unit-before.log)
+với phản hồi sai ở controller slicing. 92 ca chọn qua API đã đạt
+trên bản cũ. Q121 kiểm command, revision và trạng thái terminal,
+OMA kiểm phí và ví dùng chung. RI kiểm lặp ACK và đọc tiếp 32
+checkpoint. [Source](../.maturin/backtest-execution-audit-r68/aud-152/review.json)
+đạt 3.825/3.825, gồm [596 ca mới](../tests/q12116/test_twap_slice_boundary.py).
+Rust đạt 1.300, Clippy, rustfmt, Ruff và kiểm từ chối native 0.4.5
+đạt. [Cleanup](../.maturin/backtest-execution-audit-r68/aud-152/cleanup.json)
+tăng 687.046.656 byte trống. Chờ AUD-153, tiếp tục dừng CI.
+
+**AUD-153 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r68/aud-153/review.json)
+trên `aa5a1c841dd6c5d06cc77099c67d203d539876f9`, tree
+`2cad25b0702f3d1b3aa94b6fd2a5da74d6fbff54`. Core AUD-133
+và native AUD-152 đạt 3.825/3.825 mỗi lượt, ID, trace, import,
+RECORD và kiểm từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r68/aud-153/cleanup.json)
+tăng 112.218.112 byte trống. Giới hạn theo profile spot mô phỏng.
+CI và phát hành vẫn dừng. [Đề xuất vòng 69](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-153--pass_local_scoped--hai-bản-cài-vòng-68)
+chờ duyệt correction sau khi phát lệnh con tiếp theo.
+
+### AUD-154–155 · Vòng 69 · Điều chỉnh sau khi phát lệnh con
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-154155--vòng-69--điều-chỉnh-sau-khi-phát-lệnh-con)
+từ `b5d1ec0`. [Kiểm giao](../.maturin/backtest-execution-audit-r69/aud-154/receipts/overlap.txt)
+đã ghép Q121, RI, OMA và NEXT. MAC chỉ còn tài liệu. Q121 kiểm
+trần lệnh mẹ và quyền correction ở controller, OMA kiểm ledger
+recorded, RI kiểm clock, retry và restore. Rust và nguồn trước hai
+bản cài, ngân sách 8/2 GiB, cleanup từng phase. CI vẫn dừng.
+
+**AUD-154 PASS_LOCAL_SCOPED.** [Kết quả](../.maturin/backtest-execution-audit-r69/aud-154/review.json)
+4.292/4.292 trên nguồn, 369 ca mới, Rust 1.307/1.307. Sửa ba
+kiểm quyền controller và lỗi coi xác nhận trước khi hủy là mốc
+kinh tế mới. Chốt bất biến phần đã hủy khi restore. [Chi tiết và
+phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-154155--vòng-69--điều-chỉnh-sau-khi-phát-lệnh-con).
+32 checkpoint khớp. Trong sáu ca nâng cấp riêng, ba checkpoint
+đã lưu sai phân loại cần replay từ trước xác nhận để tiếp nhận
+correction. Q121 giữ nguyên lịch sử. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-154/cleanup.json)
+tăng 758.181.888 byte trống. Tiếp AUD-155 trong gói đã duyệt.
+
+**AUD-155 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r69/aud-155/review.json)
+trên runtime `41f90ad5a1eed831be6af3db97eba697da321a98`, tree
+`5d1f5e8d5e9ef55e821671d94f8ea26f005fa152`, đạt 4.292/4.292
+mỗi lượt. Core AUD-133 và native AUD-154. ID với nguồn, trace
+giữa hai bản, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r69/aud-155/cleanup.json)
+tăng 98.918.400 byte trống. Xong vòng 69 theo phạm vi đã duyệt,
+giới hạn replay checkpoint cũ như AUD-154. CI và phát hành dừng.
+[Đề xuất vòng 70](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-155--pass_local_scoped--hai-bản-cài-vòng-69)
+chờ duyệt thứ tự nhận correction trước fill gốc và chuỗi revision.
+
+### AUD-156–157 · Vòng 70 · Correction đến trước báo cáo gốc
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-156157--vòng-70--correction-đến-trước-báo-cáo-gốc)
+trên `cd75630`. [Overlap](../.maturin/backtest-execution-audit-r70/aud-156/receipts/overlap.txt)
+đã ghép Q121, RI, OMA và NEXT. MAC còn tài liệu riêng. Q121 giữ
+quyền report và retry, OMA kiểm ví và reserve, RI kiểm cutoff.
+Nghiệm thu nguồn và checkpoint trước hai bản cài, 8/2 GiB, giữ
+5 GiB dự phòng, cleanup từng phase. Không CI hay phát hành.
+
+**AUD-156 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r70/aud-156/review.json)
+4.509/4.509 gồm 160 ca mới và toàn bộ 4.292 ID vòng trước.
+Rust 1.313/1.313. Sửa bốn lỗi controller Chase, giữ đúng giá
+đã sửa, quyền lệnh và trạng thái đóng. Kiểm độc lập hai correction
+spot, từng delta, quyền chi tiêu, mask, retry và restore. 24
+checkpoint cũ khớp. [Cleanup](../.maturin/backtest-execution-audit-r70/aud-156/cleanup.json)
+tăng 687.489.024 byte trống. Recorded algorithm vẫn không hỗ trợ
+Chase. AUD-157 đối chiếu hai bản cài.
+
+**AUD-157 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r70/aud-157/review.json)
+trên runtime `79651507542100f6baee1dd032b40090bfac7d32`, tree
+`4f42b57dc99384799ef51cc8b9e2b27f6c33f7c4` đạt 4.509/4.509
+mỗi lượt. Core AUD-133, native AUD-156, ID khớp nguồn, trace
+hai bản khớp, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r70/aud-157/cleanup.json)
+tăng 107.278.336 byte trống. Hoàn tất vòng 70 trong phạm vi đã
+duyệt. CI và phát hành dừng. [Vòng 71](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-157--pass_local_scoped--hai-bản-cài-vòng-70)
+chờ duyệt quyền bán sau correction làm giảm base.
+
+### AUD-158–159 · Vòng 71 · Quyền bán sau khi sửa fill mua
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-158159--vòng-71--quyền-bán-sau-khi-sửa-fill-mua)
+trên e488ee8. [Overlap](../.maturin/backtest-execution-audit-r71/aud-158/receipts/overlap.txt)
+đã ghép Q121, RI, OMA, NEXT. MAC còn tài liệu riêng. OMA kiểm
+quyền bán, phí base và rebate khi giảm fill mua. Q121 kiểm
+nguyên tử, amend, cancel. RI kiểm receipt, retry và restore.
+Nguồn và hai bản cài, 8/2 GiB, dự phòng 5 GiB, cleanup từng
+phase. CI và phát hành dừng.
+
+**AUD-158 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r71/aud-158/review.json)
+3.507/3.507, gồm 102 ca mới và 3.405 hồi quy. 8/16 ca đầu lỗi
+trước sửa. AMEND giảm lượng theo lot được dự tính hoàn đúng phần
+giữ cũ khi khả dụng âm, phải đủ toàn bộ phần còn lại và phí.
+Kiểm cả hai chế độ report, trước và sau receipt, retry, 24
+checkpoint cũ và Rust 1.313/1.313. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-158/cleanup.json)
+tăng 687.443.968 byte trống. Chuyển AUD-159 trên cùng ELF.
+
+**AUD-159 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r71/aud-159/review.json)
+trên runtime `4be730d98e0fd026fa459779805898ee3a81c120`, tree
+`68dbf5c7e531f7c6b9096237f28b875deb850fe8`. Core AUD-133,
+native AUD-158. Mỗi bản 3.507/3.507, RECORD, origin, ID, trace
+và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r71/aud-159/cleanup.json)
+tăng 107.286.528 byte trống. Không suy rộng sang venue hay mọi
+endpoint. CI và phát hành dừng. [Vòng 72](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-159--pass_local_scoped--hai-bản-cài-vòng-71)
+chờ duyệt hai market dùng chung base khi sửa mua nhiều lần.
+
+### AUD-160–161 · Vòng 72 · Hai market chung base qua hai lần sửa
+
+Bobby duyệt [guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-160161--vòng-72--hai-market-chung-base-qua-hai-lần-sửa)
+trên e0177d6. [Overlap](../.maturin/backtest-execution-audit-r72/aud-160/receipts/overlap.txt)
+đã ghép Q121, RI, OMA, NEXT. MAC còn tài liệu riêng. OMA chốt
+oracle ba ví, Q121 kiểm và sửa quyền theo thứ tự sự kiện, RI
+kiểm receipt và restore, sau đó đối chiếu hai bản cài. Ngân sách
+8/2 GiB, dự phòng 5 GiB, cleanup từng phase. CI và phát hành dừng.
+
+**AUD-160 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r72/aud-160/review.json)
+4.129/4.129 gồm 168 ca mới, 3.961 hồi quy, Rust 1.313/1.313.
+Trước sửa lỗi 68/80 ca. Q121 và OMA chặn cấp trùng base khi
+vay, tính lãi, sửa mua hoặc giảm lệnh bán thiếu tài trợ. RI
+kiểm 20 mốc trong mỗi chuỗi. 12 checkpoint cũ tiếp tục đúng,
+12 vi phạm bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-160/cleanup.json)
+tăng 687.194.112 byte trống. Chuyển AUD-161 trên cùng ELF.
+
+**AUD-161 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r72/aud-161/review.json)
+trên runtime `5ff6ff586ad0f1c5cf304725436817ec7e51e618`, tree
+`266aa2bd2000f60bd47851deead5e3e103ef5af6`. Core AUD-133,
+native AUD-160. Mỗi bản 4.129/4.129, RECORD, origin, ID, trace
+và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r72/aud-161/cleanup.json)
+tăng 107.376.640 byte trống. CI và phát hành dừng.
+[Vòng 73](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-161--pass_local_scoped--hai-bản-cài-vòng-72)
+chờ duyệt kiểm nhóm correction qua nhiều market.
+
+### AUD-162–163 · Vòng 73 · Sửa đồng thời giao dịch mua và hai giao dịch bán
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-162163--vòng-73--sửa-đồng-thời-giao-dịch-mua-và-hai-giao-dịch-bán)
+đã duyệt trên `71a929f`. [Overlap](../.maturin/backtest-execution-audit-r73/aud-162/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, giữ bàn giao MAC. Q121 kiểm
+atomicity, OMA kiểm oracle ba ví và quyền giảm sau phí và lãi,
+RI kiểm receipt, retry và checkpoint. Hoán vị batch, kiểm từng
+leg lỗi, sửa sai lệch tái hiện rồi nghiệm thu nguồn và hai bản
+cài cùng ELF, rollback và cleanup. Ngân sách 8/2 GiB theo phase,
+giữ 5 GiB và 100.000 inode, chỉ dọn scratch, giữ log và artifact.
+CI và phát hành dừng.
+
+**AUD-162 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r73/aud-162/review.json)
+4.365/4.365, 197 ca mới, Rust 1.313. Q121 chặn token phong tỏa
+do nguồn gán trong replacement khi bind và đọc lại. Tám ca lỗi
+trên vòng 72. Tám checkpoint hợp lệ tiếp tục, tám ca vi phạm bị
+chặn. OMA kiểm giữ base, lãi, rebate và quyền sau hủy. RI sửa
+oracle lượng trả lại và kiểm đủ bốn callback tại t29. Đã chạy lại
+toàn nhóm bị ảnh hưởng. [Cleanup](../.maturin/backtest-execution-audit-r73/aud-162/cleanup.json)
+tăng 687.923.200 byte trống. AUD-163 kiểm hai bản cài trên cùng ELF.
+
+**AUD-163 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r73/aud-163/review.json)
+trên `7ff2e38a4f83bee48616fa4c42f32c4b53026642`, tree
+`9402987fd2135879317b6fce87fd87f87b5809ad`. Core AUD-133,
+native AUD-162. Mỗi bản 4.365/4.365, 197 ca mới. ID, trace,
+origin, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r73/aud-163/cleanup.json)
+tăng 107.376.640 byte trống. CI và phát hành dừng.
+[Vòng 74](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-163--pass_local_scoped--hai-bản-cài-vòng-73)
+chờ duyệt đối chiếu liên kết các bản sửa qua nhiều revision.
+
+### AUD-164–165 · Vòng 74 · Liên kết qua hai lần sửa giao dịch
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-164165--vòng-74--liên-kết-qua-hai-lần-sửa-giao-dịch)
+đã duyệt trên `cc5d729`. [Overlap](../.maturin/backtest-execution-audit-r74/aud-164/receipts/overlap.txt)
+Q121, RI, OMA và NEXT đã tích hợp, giữ bàn giao MAC. Q121 kiểm
+ràng buộc ID và authority, OMA kiểm tiền và quyền qua hai lần sửa,
+RI kiểm receipt đảo, retry và restore. Sửa lỗi tái hiện trong scope,
+kiểm nguồn và hai bản cài cùng ELF, rollback, cleanup. Mỗi bước
+8/2 GiB tương ứng, giữ 5 GiB và 100.000 inode, dọn riêng scratch
+theo inventory, giữ log lỗi và artifact. CI và phát hành dừng.
+
+**AUD-164 PASS_LOCAL_SCOPED.** [Nguồn](../.maturin/backtest-execution-audit-r74/aud-164/review.json)
+4.827/4.827, 131 ca mới, 19 lỗi trên native vòng 73, Rust 1.313.
+Q121 ràng buộc nguồn, revision, định nghĩa và cause của fill sửa.
+Correlation có thể trùng. OMA xác nhận quyền sau hủy và NAV 2.010.
+RI kiểm t28 nhận trước t33, 12 checkpoint hợp lệ tiếp tục và 26
+checkpoint sai bị chặn. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-164/cleanup.json)
+tăng 687.951.872 byte trống. Chuyển AUD-165 trên cùng ELF.
+
+**AUD-165 PASS_LOCAL_SCOPED.** [Hai bản cài](../.maturin/backtest-execution-audit-r74/aud-165/review.json)
+trên `9c4ef523523368ac1acdf42cdf2e9a8de4f8774d`, tree
+`a6f5109a7e368c74c869a2793f27866263022040`. Core AUD-133,
+native AUD-164. Mỗi bản 4.827/4.827, 131 ca mới. ID, trace,
+origin, RECORD, ELF và từ chối native cũ đạt. [Cleanup](../.maturin/backtest-execution-audit-r74/aud-165/cleanup.json)
+tăng 107.384.832 byte trống. CI và phát hành dừng.
+[Vòng 75](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-165--pass_local_scoped--hai-bản-cài-vòng-74)
+chờ duyệt kiểm chuyển giao phiên khi partial fill và correction
+chưa tới client.
+
+### AUD-166–167 · Vòng 75 · Chuyển giao phiên khi lệnh đang khớp
+
+Bobby duyệt [guide và exit vòng 75](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-166167--vòng-75--chuyển-giao-phiên-khi-lệnh-đang-khớp).
+[Overlap](../.maturin/backtest-execution-audit-r75/aud-166/receipts/overlap.txt)
+trên db012b6. Q121, RI, OMA và NEXT đã hội tụ, MAC riêng tài liệu.
+Q121 giữ ledger và checkpoint, OMA giữ khớp và reserve, RI so
+receipt, phí, funding và posting với phiên liên tục và oracle độc lập.
+AUD-166 kiểm nguồn và đối chứng âm. AUD-167 kiểm hai wheel và rollback.
+Ngân sách lần lượt 8 và 2 GiB, giữ 5 GiB và 100 nghìn inode.
+Chỉ thu hồi scratch đã kiểm kê, giữ log kể cả lỗi, hash và artifact.
+CI, push và phát hành vẫn dừng.
+
+AUD-166 PASS_LOCAL_SCOPED. [Nguồn và đối chứng](../.maturin/backtest-execution-audit-r75/aud-166/review.json)
+5.006/5.006, mới 114, hồi quy 4.892, Rust 1.313 kể cả 12 ca riêng.
+Q121 chặn dùng lại ID tiền và nguồn qua phiên trước posting và khi
+restore. 24 ca trượt trên bản cũ. Giữ bốn checkpoint hợp lệ và
+chặn tám ca lặp với prefix gốc. RI đối chiếu funding và receipt,
+OMA kiểm quyền bán cùng base, phí và reserve qua replay. Chỉ
+áp dụng khi có journal nhập, chưa đo độ trễ khi journal lớn.
+[Cleanup](../.maturin/backtest-execution-audit-r75/aud-166/cleanup.json)
+tăng 723.193.856 byte trống, giữ lỗi và artifact. Tiếp AUD-167.
+
+AUD-167 PASS_LOCAL_SCOPED trên `ad06b8dae8e90941f5258a5d2a788fb55a7a2ef1`,
+tree `ed33bbc3072341843f5223f06a980d70762bff45`.
+[Biên nhận installed](../.maturin/backtest-execution-audit-r75/aud-167/review.json)
+và [RECORD](../.maturin/backtest-execution-audit-r75/aud-167/receipts/installed-records.json).
+Kế thừa hai core AUD-133 không đổi, dựng native AUD-166.
+Mỗi vai trò 5.006/5.006, trùng ID và trace, kiểm 899 tệp và
+rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r75/aud-167/cleanup.json)
+tăng 107.352.064 byte trống. Không suy rộng ra mọi endpoint hay venue.
+CI, push, phát hành dừng. Vòng 76 AUD-168–169 chờ duyệt theo
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-166167--vòng-75--chuyển-giao-phiên-khi-lệnh-đang-khớp)
+cho ba phiên liên tiếp, bust, fill thay thế và sửa phí đến muộn.
+
+### AUD-168–169 · Vòng 76 · Ba phiên và phí đến muộn
+
+Duyệt [guide vòng 76](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-168169--vòng-76--ba-phiên-và-phí-đến-muộn)
+trên f64dfd4. [Rà phần giao](../.maturin/backtest-execution-audit-r76/aud-168/receipts/overlap.txt)
+xác nhận Q121, RI, OMA và NEXT đã hội tụ, MAC riêng tài liệu.
+Q121 chốt ID, ledger và restore. OMA kiểm quyền dùng chung base,
+RI kiểm phí, thời điểm nhận và PnL. Đối chiếu phiên liên tục và
+ba phiên qua bust, fill thay thế, sửa phí, retry và nguồn sai.
+AUD-168 chạy nguồn, AUD-169 kiểm hai bản cài và rollback.
+Ngân sách 8 và 2 GiB, giữ 5 GiB và 100.000 inode. Chỉ dọn
+scratch đã kiểm kê sau khi kiểm hash. Giữ artifact, lỗi và log.
+CI, push và phát hành dừng.
+
+AUD-168 PASS_LOCAL_SCOPED. [Biên nhận](../.maturin/backtest-execution-audit-r76/aud-168/review.json)
+5.168 ca nguồn gồm 67 mới và 5.101 hồi quy, Rust 1.313 gồm 12
+đối chứng riêng. Q121 giữ lịch sử lệnh sau khi hết working, RI
+đối chiếu đúng đầu journal FX và tính mỗi phí một lần. OMA kiểm
+36 ca quyền bán, phí và release cùng base. Sáu ca tái hiện đều
+trượt trên cặp cũ. Bốn checkpoint cũ chạy tiếp, hai ca t18 phải
+dùng prefix t10 để khôi phục. [Cleanup](../.maturin/backtest-execution-audit-r76/aud-168/cleanup.json)
+tăng 700.375.040 byte trống. Tiếp AUD-169 với hai core dựng mới.
+
+AUD-169 PASS_LOCAL_SCOPED trên `64c14f2dee7ebd6795926b64edc6262a74d2cb65`,
+tree `9f1b54c8a4af00203bc39bd7bae6c6d44a21f4f4`.
+[Hai wheel mới](../.maturin/backtest-execution-audit-r76/aud-169/review.json)
+cùng hash, mỗi bản đạt 5.168/5.168 trên cùng ELF. Khớp từng ID,
+trace, origin, 899 tệp và [RECORD](../.maturin/backtest-execution-audit-r76/aud-169/receipts/installed-records.json).
+Trace có 4 method public. Native 0.4.5 chặn delayed pool đúng dự kiến.
+[Cleanup](../.maturin/backtest-execution-audit-r76/aud-169/cleanup.json)
+tăng 422.584.320 byte trống. Hai checkpoint chỉ còn receipt cần
+phát lại từ t10. CI, push và phát hành dừng. Vòng 77 AUD-170–171
+chờ duyệt theo [đề xuất phí khác đồng và FX](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-168169--vòng-76--ba-phiên-và-phí-đến-muộn).
+
+### AUD-170–171 · Vòng 77 · Phí khác đồng và tỷ giá sau hai lần chuyển phiên
+
+Duyệt [guide vòng 77](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-170171--vòng-77--phí-khác-đồng-và-tỷ-giá-sau-hai-lần-chuyển-phiên)
+từ 3b28737. [Kiểm nhánh](../.maturin/backtest-execution-audit-r77/aud-170/receipts/overlap.txt)
+cho thấy Q121, RI, OMA, NEXT đã hội tụ, MAC riêng tài liệu.
+Q121 đối chiếu phí và sửa đổi, OMA quyền chi, RI tỷ giá và PnL
+theo từng receipt. Exit gồm oracle Decimal, checkpoint, kiểm âm,
+hồi quy liên quan trên nguồn và hai wheel, rollback và cleanup.
+Mỗi phase 2 GiB, giữ 5 GiB và 100.000 inode, chỉ dọn scratch đã
+kiểm kê. Giữ bằng chứng gốc, log lỗi và artifact. Dừng CI và phát hành.
+
+AUD-170 PASS_LOCAL_SCOPED. [10 ca trước sửa](../.maturin/backtest-execution-audit-r77/aud-170/receipts/before.log)
+phát hiện RI làm tròn từng dòng phí. Đã quy đổi một lần theo
+nghiệp vụ, phiên bản và đồng tiền, kể cả khi đảo phí sau chuyển
+phiên. Q121 và OMA giữ nguyên ledger và quyền chi.
+[Nguồn](../.maturin/backtest-execution-audit-r77/aud-170/review.json)
+1.982/1.982 gồm 29 mới và 1.953 hồi quy. Rollback đạt.
+[Cleanup](../.maturin/backtest-execution-audit-r77/aud-170/cleanup.json)
+tăng 46.792.704 byte trống. Tiếp AUD-171 trên cùng ELF.
+
+AUD-171 PASS_LOCAL_SCOPED trên `65baa2d7c5f5c9e5a5e9df8d57d847f859141079`,
+tree `e703e506428a836a0e482a12ecb78cadeef96a39`.
+[Hai wheel](../.maturin/backtest-execution-audit-r77/aud-171/review.json)
+đạt 1.982/1.982 mỗi bản, trùng hash, ID, trace, ELF và 899 tệp.
+Bộ đọc RECORD ban đầu nhầm thống kê theo hàm với module.
+[Kiểm lại](../.maturin/backtest-execution-audit-r77/aud-171/receipts/installed-records.json)
+trên cùng hai bản cài xác nhận 29 ID mới và 908 mục mỗi bản.
+Rollback đạt. [Cleanup](../.maturin/backtest-execution-audit-r77/aud-171/cleanup.json)
+tăng 422.662.144 byte trống. Dừng CI, push và phát hành.
+[Đề xuất AUD-172–173](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-170171--vòng-77--phí-khác-đồng-và-tỷ-giá-sau-hai-lần-chuyển-phiên)
+về nhiều bản sửa và đổi đồng thu phí chờ duyệt.
+
+### AUD-172–173 · Vòng 78 · Sửa phí liên tiếp và đổi đồng thu phí
+
+Duyệt [guide vòng 78](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-172173--vòng-78--sửa-phí-liên-tiếp-và-đổi-đồng-thu-phí).
+[Kiểm nhánh](../.maturin/backtest-execution-audit-r78/aud-172/receipts/overlap.txt)
+từ 04e38c7 xác nhận Q121, RI, OMA, NEXT hội tụ, MAC riêng tài liệu.
+Q121 kiểm revision và khôi phục, OMA từng ví, RI tỷ giá và thông báo
+đảo thứ tự. Exit gồm oracle Decimal, từ chối sai nguồn, hồi quy
+liên quan trên nguồn và hai wheel, rollback, kiểm hash và cleanup.
+Mỗi phase dự trù 2 GiB, giữ 5 GiB và 100.000 inode trống. Dọn
+riêng scratch đã kiểm kê. Giữ log, bằng chứng và artifact.
+CI, push và phát hành dừng.
+
+Bobby giao AG kiểm độc lập 79–85 theo [nhiệm vụ](QUANTBT_AG_INDEPENDENT_AUDIT_R79_R85_VI.md)
+ở 6ea07a0. AG dùng worktree `feat/ag-audit-79-85` ghim 04e38c7.
+Giữ test chưa stage, diff và log riêng. Hai bên ghi nối tiếp vào
+`upgrade/local/ag-coordination-79-85/CHANNEL.md` tính từ repo gốc.
+Codex nhận ID, tái hiện, sửa, kiểm lại trên ứng viên mới và commit
+local với BobbyAxerol. Không gán nghiệm thu cho phần đang chờ AG.
+
+Bobby duyệt mở slot probe local và báo AG. [Kiểm vận hành](../.maturin/backtest-execution-audit-r78/host/review.json)
+đạt 16 ca offline và 32 ca spot trong cgroup mới. Một worker,
+1 CPU, 768 MiB/1 GiB RAM, swap 0. Giữ unit main và check.
+[Cleanup](../.maturin/backtest-execution-audit-r78/host/cleanup.json)
+tăng 4.096 byte trống. Slot thứ tư cần duyệt riêng nếu có nhu cầu.
+
+**AUD-172 · PASS_LOCAL_SCOPED.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#aud-172173--vòng-78--sửa-phí-liên-tiếp-và-đổi-đồng-thu-phí)
+và [biên nhận](../.maturin/backtest-execution-audit-r78/aud-172/review.json).
+Q121, OMA và RI đạt 62 ca mới về hai revision, ba ví, quyền chi,
+thứ tự nhận và FX. 2.148 hồi quy đạt, rollback 0.4.5 đúng từ chối,
+cleanup +46.792.704 byte. Chưa cần sửa runtime cho các ca này.
+AUD-173 cài mới hai artifact AUD-171. Các phát hiện của AG
+thuộc lượt tiếp nhận riêng, không tính vào nghiệm thu vòng 78.
+
+**AUD-173 · PASS_LOCAL_SCOPED.** [Biên nhận hai vai trò](../.maturin/backtest-execution-audit-r78/aud-173/review.json)
+tại 62752f7, mỗi vai trò đạt 62 ca mới và 2.148 hồi quy, RECORD,
+899 file source và rollback 0.4.5. [Cleanup](../.maturin/backtest-execution-audit-r78/aud-173/cleanup.json)
++107.360.256 byte. Chưa chạy hosted CI.
+
+### Tiếp nhận AG79–103 · local
+
+[Guide, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-độc-lập-ag79103).
+AG độc lập trên 04e38c7. Codex tái lập trên cùng cây runtime.
+Q121/OMA xử lý funding, transfer, collateral và maintenance.
+MAC xử lý quyền gross và phí capital. RI kiểm cutoff, APF, packed audit.
+Giao AG rà 51 method và 18 workload theo 10 vòng (`GOAL_AG94_103_VI.md`, tệp cục bộ ngoài repo).
+Tách lỗi runtime, fixture, giới hạn và phát hiện lặp. Exit giữ oracle
+trước/sau, Rust và hồi quy theo route trên hai bản cài, rollback,
+cleanup và nợ còn lại. Không đổi version, không push hay CI.
+
+**AG91 · Source.** [Packed audit](../docs/upgrades/q121-16/CARRY_PACKED_ARCHIVE_SOURCE_REPORT.md#ag91--packed-custody-of-retained-native-financial-audit)
+giữ header và page đã kiểm. Tệp cũ thiếu trường không chứng nhận audit.
+Đối chứng nguồn đạt, chờ lượt cài chung.
+
+**AG94–103 RETEST.** [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-độc-lập-ag79103).
+AG đã hoàn thành cả tám việc bổ sung. Kiểm 45/45, đối chiếu 18 ID
+gồm 15 thực thi và ba kế thừa trong manifest AG. Sửa diễn giải
+[liquidation shared portfolio](../docs/native_event_rust_full_contract.md#phase-67-shared-account-portfolio-target-authority).
+Kết quả kiểm này độc lập với exit runtime của Codex.
+
+**AG79–103 · SOURCE_PASS_SCOPED.** [Guide và sáu ca đỏ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79103--sửa-và-kiểm-nguồn).
+Đối chứng AG từ 298/314 lên 308/314. Một lỗi fixing đổi sang từ
+chối có chủ đích, ba giả định sai và hai giới hạn. Hồi quy phát hiện
+72 sai lệch spot trên bản thử. Sửa lại, đạt 2.142/2.142, Rust 1.313,
+Clippy và rollback. Còn installed và cleanup. [AG104–111](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#giao-ag104111)
+đã START theo chỉ đạo Bobby, không thay đổi phạm vi phát hành.
+
+**AG79–111 · PASS_LOCAL_SCOPED cho bản cài của Codex.**
+[Guide, owner, giới hạn và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag79111--nghiệm-thu-installed-của-codex).
+Ứng viên f55364c, tree 98ae444. [Source và hai vai trò](../.maturin/backtest-execution-audit-ag79-85/review.json)
+đều đạt 2.142 ca và rollback, cùng 899 tệp package trên hai wheel.
+[AG104–111 và đối chứng](../.maturin/backtest-execution-audit-ag79-85/interactions.json)
+đạt 44/44 và 31/31. Tổng các kỳ vọng AG 341/358 → 352/358.
+Giữ đầy đủ sáu ngoại lệ và giới hạn về delay, mandate và codec.
+[Cleanup](../.maturin/backtest-execution-audit-ag79-85/cleanup.json)
++1.241.321.472 byte, giữ 894 tệp. AG đã nhận
+RETEST riêng (`CANDIDATE_AG104_111.md`, tệp cục bộ ngoài repo).
+Chưa cấp chứng nhận toàn miền, CI và phát hành tiếp tục tạm dừng.
+
+**AG107-CAND-F01 · SOURCE_PASS_SCOPED.**
+[Phạm vi, owner và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag107--ioc-và-quyền-đóng-khi-thanh-khoản-dư).
+AG104–111 RETEST được kiểm tám seal, 44/44 gốc và 28/29 bổ sung
+ở f55364c. Sửa phần IOC tự trả được và thứ tự GTC đóng Short.
+Đối chứng Codex từ 7 lên 22 rồi 26/26. [Cùng bốn ca AG107](../.maturin/ag107-pool-depth/receipts/focus-fix2.xml)
+đạt 30/30, Rust 1.313 và Clippy đạt. Giữ ứng viên để AG kiểm độc lập
+song song AG112–121 (`GOAL_AG112_121_VI.md`, tệp cục bộ ngoài repo).
+Còn gate hồi quy 28 tệp, hai vai trò installed, rollback và cleanup.
+CI và phát hành tiếp tục tạm dừng.
+
+**AG107 và AG112–121 · PASS_LOCAL_SCOPED.** [Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag107-và-ag112121--nghiệm-thu-local).
+Runtime `374ab03`, tree `f93580ee`. Đóng lỗi IOC dư depth và GTC
+phía Short. [Kiểm installed](../.maturin/ag107-pool-depth/review.json)
+đạt 3.962 source, 4.005 ID trên mỗi wheel, cùng ELF. Rollback đạt
+ba vai trò, Rust 1.313, Clippy đạt. Đã kiểm 11 manifest AG, sửa
+phạm vi trace và chạy lại AG114 với lịch phút thật. [Cleanup](../.maturin/ag107-pool-depth/cleanup.json)
+giữ 746 tệp. Không mở CI hay phát hành.
+
+**RETEST-17 và AG122–133 · ASSIGNED.** Bobby yêu cầu kiểm thêm
+và chạy lại phần chưa đạt. 17 ID gốc (`RETEST_17_IDS.json`, tệp cục bộ ngoài repo)
+gồm 6 kỳ vọng đỏ và 11 ca đã sửa. Gói chính (`GOAL_AG122_129_VI.md`, tệp cục bộ ngoài repo)
+và phần bổ sung (`RETEST_AG81_107_AND_AG130_133_VI.md`, tệp cục bộ ngoài repo)
+giữ pin 374ab03, kiểm ownership Q121/OMA/MAC/RI, receipt, số dư,
+đường giá và rollback. Giữ lỗi gốc, phân loại từng ID và kiểm
+hai vai trò trước khi đóng. AG chỉ thêm test độc lập. Codex nhận
+bằng chứng và xử lý sai lệch đã tái hiện.
+
+**AG81-B · SOURCE_PASS_SCOPED.** [Phạm vi, owner, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag81-b--fill-đến-sau-mốc-xác-định-funding).
+AG130 xác nhận ba ca thiếu funding của một lỗi. Q121 kiểm thứ tự
+trong cùng tick và từ chối fill lịch sử xung đột sau khi chốt
+entitlement. Giữ nguyên giao dịch và tiền đã ghi. Từ 13 lỗi trên
+28 ca về 28/28 trong hai nhóm trọng tâm. Rust 1.313 và Clippy đạt.
+Đang kiểm 23 module, hai vai trò installed, lịch sử RETEST-17,
+AG122–133 và cleanup. CI và phát hành vẫn tạm dừng.
+
+**AG81-B và AG122–133 · PASS_LOCAL_SCOPED.** [Guide, oracle và phần còn mở](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag81-b-và-ag122133--kết-quả-installed).
+Ứng viên `a535935`, tree `27dcb993`. Đã kiểm 13 manifest và 63 tệp
+của AG. Ba ID AG130 cùng tái hiện một lỗi, từ 44/47 lên 47/47.
+[Hồi quy](../.maturin/ag-retest17-codex/review.json) đạt 565 source.
+[Tổng](../.maturin/ag-retest17-codex/coverage.json) đạt 673 ID trên
+mỗi vai trò sau khi loại bốn ID trùng. Giữ RETEST-17 riêng với
+11 đạt và 6 FAIL lịch sử, gồm hai giới hạn AG89. Không nhận claim
+Nautilus từ tên test, đã đối chiếu riêng sáu ca gap có quote.
+[Cleanup](../.maturin/ag-retest17-codex/cleanup.json) đã xác minh.
+Đợi lượt AG kiểm độc lập trên a535935. Giữ CI và phát hành tạm dừng.
+
+**AG134–141 · ASSIGNED.** [Phân công, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag134141--đối-chứng-sau-ag81-b).
+RETEST AG81-B (`CANDIDATE_AG81B_a535935.md`, tệp cục bộ ngoài repo)
+trước tám vòng (`GOAL_AG134_141_VI.md`, tệp cục bộ ngoài repo).
+Codex kiểm riêng hai kỳ funding trên cùng pin. Chưa tính các vòng
+được giao là đã chạy. CI và phát hành vẫn tạm dừng.
+
+**Codex · Hai kỳ funding · PASS_LOCAL_SCOPED.** [Oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#hai-kỳ-funding-của-codex).
+Runtime `a535935` giữ nguyên. 62 ca mới và 46 hồi quy đạt 108/108
+trên mỗi vai trò, gồm checkpoint khi kỳ sau đã trả trước kỳ đầu.
+[Biên nhận](../.maturin/ag134-funding-windows/review.json) và
+[cleanup](../.maturin/ag134-funding-windows/cleanup.json) đã kiểm.
+Q121/RI giữ giới hạn closed_outcomes trên order kèm risk. Báo cáo
+episode đã kiểm riêng qua fill_replay. AG81-B và AG134–141 chờ AG
+xác nhận độc lập. CI và phát hành tiếp tục tạm dừng.
+
+**Codex · Partial close · PASS_LOCAL_SCOPED.** [Phạm vi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#đóng-từng-phần-và-báo-cáo-có-snapshot-risk).
+[24 mới và 90 hồi quy](../.maturin/codex-funded-partial-close/review.json)
+đạt trên source và cả hai wheel. Q121/RI giữ giới hạn báo cáo khi
+kèm risk_request cuối phiên. Chỉ có initial risk vẫn đọc được episode
+trên fixture đã kiểm. [Cleanup](../.maturin/codex-funded-partial-close/cleanup.json)
+đã xác minh. AG đã START, chưa đóng gói AG134–141. CI và phát hành tạm dừng.
+
+**AG81-B, AG134–141 và thanh lý khi có funding · PASS_LOCAL_SCOPED.**
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-ag134141-và-kiểm-funding-khi-thanh-lý).
+Giữ runtime `a535935`. Codex chạy lại [52/52 ID của AG](../.maturin/codex-hedge-reconnect-141/ag-review.json)
+trên hai wheel. AG81-B đạt kiểm độc lập trong phạm vi đã giao.
+Q121/OMA kiểm reserve GTC, partial IOC, thứ tự funding, biên MM,
+số dư đã commit khi không đủ tiền và warm/cold reconnect.
+[87 mới và 56 hồi quy](../.maturin/codex-hedge-reconnect-141/review.json)
+đạt trên source và từng wheel, phát hiện 9/9 đối chứng âm.
+[Cleanup](../.maturin/codex-hedge-reconnect-141/cleanup.json) đã kiểm.
+Không thay đổi hợp đồng hoặc artifact.
+
+**AG142–147 · ASSIGNED.** [Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nhiệm-vụ-ag142147).
+AG kiểm riêng phần còn thiếu của AG135, AG136, AG141 và mở rộng V5,
+reserve khi FX trễ và Nautilus. Codex nhận ca rút gọn, kiểm nguyên nhân
+rồi sửa nếu tái hiện trong phạm vi. Chưa ghi nhận kết quả sáu vòng này.
+CI và phát hành vẫn tạm dừng.
+
+**Q121/OMA · GTC đang sửa khi thanh lý.** [Phạm vi, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gtc-khớp-một-phần-khi-sửa-hoặc-hủy-cạnh-tranh-với-thanh-lý).
+Kiểm lifecycle, quyền đóng, reserve, báo cáo và khôi phục trên cùng
+runtime với AG142–147. AG đã START, hai phần có fixture độc lập.
+
+**PASS_LOCAL_SCOPED** trên runtime `a535935`. [60 ca mới và 26 hồi quy](../.maturin/codex-pool-amend-reconnect/review.json)
+đạt trên source và mỗi wheel, 9/9 đối chứng âm mỗi vai trò. Đã kiểm
+hai đường cùng cash nhưng khác fill, phí và quyền giữ tiền. Không sửa
+runtime. [Cleanup](../.maturin/codex-pool-amend-reconnect/cleanup.json)
+đã kiểm. AG142–147 đang chạy riêng. Các lỗi fixture ban đầu đã phản
+hồi cho AG, chưa ghi là lỗi runtime. CI và phát hành vẫn tạm dừng.
+
+**Q121/OMA · Amend bị từ chối và cancel sau partial.**
+[Phạm vi, oracle, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#từ-chối-amend-sau-partial-và-thời-điểm-hủy-qua-reconnect).
+Giữ pin và đối chiếu quyền ưu tiên, tiền bị giữ, thanh lý, receipt,
+gap ở V4/V5 và checkpoint spot. Phối hợp theo [chu trình AG](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nhận-và-giao-việc-liên-tục-cho-ag)
+đã được Bobby duyệt. Giao gói mới sau khi nghiệm thu gói trước.
+
+**PASS_LOCAL_SCOPED · Codex** trên `a535935`, [137/137 mỗi vai trò](../.maturin/codex-rejected-gtc/review.json).
+[77 mới, 60 hồi quy và 9 kiểm âm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-codex-trên-cùng-pin).
+[Cleanup](../.maturin/codex-rejected-gtc/cleanup.json) đã kiểm. Không đổi
+runtime. AG142–147 đang rà lại fixture. AG148–153 chỉ mở sau khi gói
+trước đủ bằng chứng. Giữ CI và phát hành tạm dừng.
+
+**Q121/OMA · Trailing sau Close.** [Oracle, owner và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#trailing-tại-open-sau-khi-cập-nhật-ở-close).
+Codex kiểm độc lập thời điểm cập nhật và giá thoát khi gap, chạm
+biên hoặc nới khoảng cách. Giữ pin `a535935`, tách khỏi V5 của AG145.
+
+**PASS_LOCAL_SCOPED** với [48 ca mới, 78 hồi quy và chín đối chứng âm](../.maturin/codex-trailing-ag147/review.json)
+mỗi vai trò. [Cleanup](../.maturin/codex-trailing-ag147/cleanup.json)
+đạt. Không sửa runtime. AG145 vẫn cần xác minh V5 direct và prepared.
+CI và phát hành tạm dừng.
+
+**Q121/OMA · AG145.** [Kiểm chéo hai lịch V5 và oracle độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#v5-sau-callback-và-lịch-tape).
+Giữ source và artifact trên `a535935`. Chỉ nhận AG khi đã kiểm
+lịch, fixture và hai vai trò installed.
+
+**Tiếp nhận AG142–147.** [Kết quả và giới hạn từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#tiếp-nhận-ag142147).
+[37 ID gốc](../.maturin/codex-v5-callback-147/ag-review.json) đạt
+trên hai wheel. Giữ bản ban đầu, kiểm riêng sáu ID AG145 sau bổ sung.
+[AG148–153](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gói-tiếp-theo-cho-ag148153)
+chỉ nhận việc theo sổ sau khi đủ biên nhận gói trước.
+
+**PASS_LOCAL_SCOPED · AG142–147 ACCEPTED.** [Ma trận V5, AG145 và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-v5-và-giao-việc).
+319/319 trên source và từng wheel. Sáu ID AG145 kiểm bổ sung giữ
+nguyên số ca. Chênh lệch 100 và 111 do khác lịch. Không sửa runtime.
+Đã giao AG148–153 trên sổ chung (`CHANNEL.md`, tệp cục bộ ngoài repo).
+Chưa nhận kết quả gói mới. Tiếp tục tạm dừng CI và phát hành.
+
+**Q121/OMA · FOK thay stop-limit sau gap.**
+[Phạm vi, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#stop-limit-đã-kích-hoạt-khi-fok-tranh-thanh-khoản).
+Codex kiểm V4/V5 khi IOC cạnh tranh cùng ngân sách khớp. Không thay
+pin của AG148–153. CI và phát hành vẫn tạm dừng.
+
+**PASS_LOCAL_SCOPED** với [192 ca mới, 411 hồi quy và 9 kiểm âm](../.maturin/codex-triggered-replace/review.json)
+mỗi vai trò. Đã [cleanup](../.maturin/codex-triggered-replace/cleanup.json).
+Không sửa runtime. AG đã START lúc 14:54:22 UTC. Đã phản hồi về
+quota BAR1M, quantum package, phí maker và policy restore qua sổ chung.
+
+**Q121/OMA · BAR1M sau hai lát entry.**
+[Phạm vi, oracle và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bar1m-đảo-chiều-sau-khi-khớp-thêm-lệnh-cha).
+Kiểm độc lập phần TP và SL trên cùng phút, quota và anchor tách biệt.
+Giữ nhánh AG riêng và tạm dừng CI, phát hành.
+
+**PASS_LOCAL_SCOPED** với [168 ca mới, 248 hồi quy và 9 kiểm âm](../.maturin/codex-bar1m-activation/review.json)
+trên từng vai trò. [Tài liệu](../docs/ohlcv_execution.md#bar1m-after-the-parent-fills-again)
+đã nêu rõ giới hạn TP giữ toàn bộ quyền bán. Không sửa runtime.
+[Cleanup](../.maturin/codex-bar1m-activation/cleanup.json) đã kiểm.
+
+### Q121 và MAC cùng kiểm tiền bán maker
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bán-maker-và-quyền-thu-hồi-vốn-theo-receipt)
+kiểm hai lần khớp, phí, số dư callback, quyền vốn và restore trên source và
+hai wheel. Kiểm AG148–153 trên hai wheel, giữ nguyên runtime a535935.
+Đưa tình huống AG148 vào hồi quy hai phía, kiểm ranh giới GTD tới 1 ns.
+Đối chứng thêm dải giá SELL một tick và hai tick cùng biểu phí động.
+
+**PASS_LOCAL_SCOPED** trên a535935. 147 ca mới, 572 hồi quy và 9 đối
+chứng âm từng vai trò. [Kết quả AG148–153](../.maturin/codex-maker-recall-153/ag-review.json)
+đạt 30/30 trên mỗi wheel. AG154–159 (`GOAL_AG154_159_VI.md`, tệp cục bộ ngoài repo)
+đã giao qua sổ chung sau khi nghiệm thu. Q121 giữ giới hạn
+[SELL dùng phí động khi cần định giá lại](../docs/order_fill_policies.md#spot-maker-proceeds-and-capital-cutoffs).
+MAC cần frontier hợp lệ từ phía gọi. Chưa có bằng chứng cho parity sàn.
+[Tổng ba lượt theo ID](../.maturin/codex-maker-recall-153/totals.json) và
+[cleanup](../.maturin/codex-maker-recall-153/cleanup.json) đã kiểm.
+Giữ nguyên runtime, CI và phát hành vẫn dừng.
+
+### Q121 · Vòng kiểm tiền bán liên mã
+
+Bobby duyệt kiểm độc lập đồng thời với AG. Theo
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#bán-một-mã-để-tài-trợ-lệnh-trên-mã-khác)
+kiểm spot native currency, quyền dùng tiền đã ghi, thanh khoản và
+khôi phục. Nền f14f624 giữ runtime a535935. Đối chiếu Q121 95d4679,
+RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao ở
+lịch sử plan và hợp đồng receipt, không đổi nguồn của nhánh khác.
+AG154 kiểm stop trên nến nhiều mã, AG159 kiểm queue và Nautilus.
+Codex giữ đường bán và mua khác mã trên cùng ví. Chưa chạy CI.
+Kiểm bổ sung callback trùng giờ và retry cùng ID trên cùng ví qua
+mặc định, SEQUENTIAL_FEEDBACK và SEALED_BATCH_FEEDBACK trong cùng budget.
+
+**PASS_LOCAL_SCOPED** cho Q121. [599/599 ca](../.maturin/codex-spot-rotation-154/review.json)
+trên source và từng wheel gồm 384 ca ví và chiều thời gian, 42 ca
+retry mới và 173 hồi quy. Chín đối chứng âm mỗi vai trò. Bổ sung
+[quyền dùng tiền và cảnh báo callback](../docs/order_fill_policies.md#spending-sale-proceeds-on-another-symbol).
+Không có lỗi runtime cần sửa trong ma trận này. Đã kiểm
+[cleanup](../.maturin/codex-spot-rotation-154/cleanup.json). AG154–159
+đã START, Codex có sáu nhận xét trước nghiệm thu. Giữ nguyên pin
+a535935 và chờ bàn giao để kiểm độc lập trước khi giao lượt mới.
+Không CI hoặc phát hành.
+
+### Nghiệm thu độc lập AG154–159
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kiểm-độc-lập-ag154159-và-giao-lượt-tiếp)
+kiểm hai wheel, oracle, trace và cleanup trước khi giao tiếp.
+Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33
+đã đối chiếu. Giao ở lịch sử plan và hợp đồng clock, không đổi runtime.
+
+**AG154–159 ACCEPTED theo phạm vi** trên a535935, 31/31 ID từng wheel,
+31 dòng kinh tế mỗi vai trò khớp bàn giao, 137/137 mục mới, đã cleanup.
+Không tái hiện lỗi runtime mới. Giữ giới hạn về lịch opportunity,
+projection, FX riêng và khác mô hình L1/L2 ghi ở guide.
+
+**AG160–165 ASSIGNED** lúc 16:11:56 UTC ngày 2026-12-19 theo
+[phiếu sáu vòng](QUANTBT_AG_INDEPENDENT_AUDIT_R160_R165_VI.md).
+AG kiểm stop-limit và TP trước entry, BAR1M partial qua gap, hai FOK
+tranh phí, correction sau mở lại, allocation và FX, trailing theo spread.
+Codex nhận từng finding, kiểm lại hai bản cài trên pin, oracle, đối chứng
+âm, manifest và cleanup trước khi chốt. Giữ CI và phát hành tạm dừng.
+
+### Goal quantbt-codex-c01-c10-ag160-185
+
+Bobby duyệt [10 vòng Codex](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-c01c10-và-hàng-đợi-ag166185)
+và [20 goal AG166–185](QUANTBT_AG_ROLLING_R166_R185_VI.md) sau AG160–165.
+Giao cuốn chiếu qua CHANNEL.md. Milestone tổng sau khi nhận đủ AG160–185.
+AG giữ test độc lập. Codex kiểm, sửa trong scope, cleanup và commit local.
+Kiểm Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d, MAC bcf5a33.
+Giao ở plan và nghĩa execution, clock, reserve. Không ghi các nhánh kia.
+Pin a535935, HEAD tài liệu 2ccbd02. Không CI, push hoặc phát hành.
+
+**Goal Codex quantbt-c01-c10-ag160-195 đang active.** Bobby duyệt thêm
+[10 vòng độc lập](QUANTBT_AG_ROLLING_R186_R195_VI.md). Đã kiểm 36 ID
+liên tiếp AG160–195 và giao hai gói cuối qua CHANNEL lúc 16:27:50 UTC.
+Mốc kiểm tổng chuyển sang sau AG195. Quyền ghi và pin giữ nguyên.
+
+**Codex C01–C10 đã đạt local.** [Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kết-quả-codex-c01c10)
+ghi 346 ca mới, 631 hồi quy và 977/977 mỗi vai trò trên a535935.
+Không còn lỗi runtime tái hiện trong ma trận này. Đã kiểm cleanup.
+AG xác nhận START lúc 16:30:45 UTC. Đã gửi review AG160 và AG161.
+Giữ mở phần nghiệm thu AG160–195 trên đúng pin.
+
+#### Đóng local Goal quantbt-c01-c10-ag160-195
+
+Ngày 19-12-2026, Codex ghi ACCEPTED qua CHANNEL.md sau DONE AG195 và
+hai bổ sung 194b/195b. Đã kiểm [hàng đợi 166–185](QUANTBT_AG_ROLLING_R166_R185_VI.md)
+và [186–195](QUANTBT_AG_ROLLING_R186_R195_VI.md) nối tiếp AG160–165.
+[Sổ đối chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag160195-và-đối-chứng-codex)
+gắn [receipt](../.maturin/codex-verify-ag195/review.json) cùng
+[cleanup](../.maturin/codex-verify-ag195/cleanup.json) trên a535935.
+
+- Codex chịu trách nhiệm kiểm lại hai vai trò installed. Mỗi vai trò đạt
+  1.538 ID gồm 977 C01–C10 và hồi quy, 443 AG cùng 118 bổ sung Codex.
+  72 ID AG187 được tính là hồi quy. Đã kiểm lại hash sau khi AG khôi
+  phục nguồn test 162–164. Giữ ngoại lệ LF lịch sử AG79.
+- Không còn lỗi runtime tái hiện trong ma trận này. Không mở rộng claim
+  từ halt/expiry sang thay đổi universe khi GTC còn hoạt động. Muốn mở
+  claim cần owner portfolio đối chiếu lịch membership, reserve, định giá
+  và quyền đặt lại theo từng cutoff. Không suy ra parity paper/live.
+- AG dừng tại 195. Codex commit local test và tài liệu. Giữ nguyên trạng
+  thái tạm dừng CI, push và phát hành.
+
+#### Giao 20 vòng AG196–215 ngày 20-12-2026
+
+Bobby duyệt [Goal quantbt-ag196-215](QUANTBT_AG_ROLLING_R196_R215_VI.md).
+Nối tiếp [nghiệm thu AG160–195](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag160195-và-đối-chứng-codex).
+AG kiểm độc lập theo thứ tự AG196–200 membership và GTC, AG201–205 quyền
+vốn nhiều alpha, AG206–210 khớp nội bar và depth, AG211–215 thanh lý và
+đối soát. Một phiên, bốn gói, giao qua CHANNEL.md. Chỉ AG ghi START.
+Codex kiểm lại từng ID, nhận xử lý sai lệch sau khi có bằng chứng.
+Mốc giao việc tách riêng khỏi kết quả chạy và nghiệm thu.
+
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và
+MAC bcf5a33. Điểm giao là unified plan, quyền cấp vốn, nghĩa membership
+và clock thực thi. Chỉ thêm kế hoạch tại nhánh causal, không ghép hay
+sửa nhánh khác. HEAD 10297aa giữ runtime a535935, AG ở 04e38c7. Hai
+wheel cùng ELF c5c9d637. Mỗi vòng có ít nhất ba giả thuyết, đối chứng âm,
+trace và cleanup theo phiếu. Chưa nghiệm thu dynamic universe với GTC.
+Owner portfolio giữ phần quyền giao dịch, RI giữ membership báo cáo,
+Q121 và OMA giữ execution cùng sổ tiền. Không CI, push hoặc phát hành.
+
+#### Nghiệm thu AG196–215 ngày 20-12-2026
+
+Codex nhận [bốn gói AG](QUANTBT_AG_ROLLING_R196_R215_VI.md) trên
+a535935, tools 2e83af1. [Ma trận nghiệm thu và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag196215-và-đối-chứng-codex)
+ghi 577 ID đạt trên mỗi bản cài, gồm 136 AG, 114 Codex bổ sung và
+327 hồi quy. [Biên nhận](../.maturin/codex-verify-ag215/review.json)
+và [cleanup](../.maturin/codex-verify-ag215/cleanup.json) giữ cả lượt
+sai oracle AMEND và lỗi đọc tuple trong đối chứng âm funding.
+
+Chấp nhận theo route đã chạy. Caller có thể rời rồi nhập lại trước
+ACK hủy GTC. Đã kiểm archive native, OCO sau partial, TP trước thanh
+lý và funding correction sau khi mở lại short. Portfolio giữ nợ đổi
+universe khi phiên đang mở, Q121 và OMA giữ nợ FX phí đồng thứ hai
+và quyền vốn gắn với fill thực. Chưa chứng nhận paper/live. Không có
+lỗi runtime mới tái hiện. Chỉ commit local test và tài liệu.
+
+#### Giao 20 vòng AG216–235 ngày 20-12-2026
+
+Bobby giao tiếp cho AG. [Goal quantbt-ag216-235](QUANTBT_AG_ROLLING_R216_R235_VI.md)
+nối [nghiệm thu AG196–215](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag196215-và-đối-chứng-codex).
+Dùng mốc 1c8459c cho test và tài liệu, runtime a535935, AG 04e38c7.
+Đã đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và
+MAC bcf5a33. Giữ riêng thay đổi của nhánh khác. Không đổi source, CI,
+push hoặc phát hành.
+
+- AG216–220 kiểm GTC và quyền dùng vốn với portfolio, Q121 và OMA.
+  Tách membership của RI khỏi thay đổi tập instrument của engine.
+- AG221–225 kiểm matching OCO, stop-limit, trailing, depth và Nautilus.
+- AG226–230 kiểm BAR1M khi TP, margin, FX, funding và closeout tương tác.
+- AG231–235 đối chiếu ledger, phí, portfolio và archive theo từng cutoff.
+
+AG ghi START và chạy bốn gói cuốn chiếu theo CHANNEL.md. Exit cần
+hai bản cài, đối chứng âm trên output thật, trace theo ID, oracle,
+hash và cleanup. Codex xác minh lại và xử lý lỗi tái hiện. Mỗi phần
+chưa hỗ trợ giữ owner và điều kiện đóng trong báo cáo. Mốc này chỉ
+giao việc, chưa tính kết quả mới. Dừng sau AG235.
+
+#### Nghiệm thu AG216–235 ngày 20-12-2026
+
+Codex kiểm [bốn gói AG](QUANTBT_AG_ROLLING_R216_R235_VI.md) và
+[ma trận bổ sung](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag216235-và-đối-chứng-codex)
+trên runtime a535935, tools b1fa811. [Mỗi bản cài](../.maturin/codex-capital-ag235/review.json)
+đạt 921 ID gồm 121 AG, 364 Codex mới và 436 hồi quy. Đã kiểm 579 mục
+trong 20 manifest mới và giữ ngoại lệ LF cũ ở AG79. [Dọn hai bản cài](../.maturin/codex-capital-ag235/cleanup.json)
+sau khi kiểm hash. Không xác nhận lỗi runtime mới trong phạm vi này.
+
+Đã ghi rõ thời điểm dùng Last, quyền bán khi TP còn giữ lot và ngân
+sách mặc định khi sizing. Portfolio giữ nợ đổi universe khi phiên mở.
+Q121 và OMA giữ quyền thanh lý cùng GTC, correction trùng fixing sau
+và FX phí đến muộn trong phiên. RI kiểm riêng quyền đọc theo receipt.
+Chỉ test và tài liệu trên nhánh causal. Không chứng nhận paper/live.
+
+#### Giao cuốn chiếu AG236–255 ngày 20-12-2026
+
+Bobby yêu cầu giao tiếp khi nhận bàn giao. [Goal quantbt-ag236-255](QUANTBT_AG_ROLLING_R236_R255_VI.md)
+dùng lại runtime a535935, helper và tools tại 4d060b0 sau
+[AG216–235](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag216235-và-đối-chứng-codex).
+Giữ worktree AG ở 04e38c7. Đã đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao nhau ở unified
+plan và nghĩa của quyền dùng vốn, phí, khớp và receipt. Giữ các
+nhánh khác nguyên trạng.
+
+- AG236–240 kiểm hàng đợi, chase, revision phí và FOK với Q121.
+- AG241–245 kiểm BAR1M, quyền giảm, hedge và thanh lý với OMA.
+- AG246–250 kiểm funding, ví và quyền theo owner với Q121 và portfolio.
+- AG251–255 kiểm portfolio, basket, archive và clock báo cáo với RI.
+
+AG đọc CHANNEL.md, tự ghi START từng gói khi bắt đầu. Sau khi chốt
+bằng chứng gói trước, chạy ngay gói độc lập trong lúc Codex đối soát.
+Chỉ giữ ID phụ thuộc kết quả đang xác minh hoặc đòi đổi pin. Exit
+từng gói cần oracle, đối chứng âm, JUnit hai vai trò, workload, trace,
+manifest và cleanup trên cùng pin. Codex chạy lại, xử lý lỗi tái hiện
+và ghi kết luận theo route. Chưa nghiệm thu các vòng mới. Chỉ thêm
+phiếu và plan, không CI, push hoặc phát hành.
+
+#### Giao nối tiếp AG256–265 ngày 20-12-2026
+
+Theo yêu cầu giao cuốn chiếu của Bobby, [phiếu AG256–265](QUANTBT_AG_ROLLING_R256_R265_VI.md)
+chỉ kích hoạt sau khi AG đóng bằng chứng AG236–255 và thấy ASSIGNED.
+Codex vẫn kiểm gói trước song song. Pin runtime a535935, tools ở 43fbdf6
+với tools_base 4d060b0, AG ở 04e38c7. Giữ nguyên Q121 95d4679, RI
+3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giao nhau tại
+plan và các hợp đồng lệnh, hold, thanh toán, phân bổ và receipt.
+Không thay pin hay ghi nhánh khác.
+
+AG256–260 do Q121 và OMA đối chiếu OCO, stop thiếu depth, FOK,
+chase và đổi phí trên cùng tape. AG261–265 do Q121, portfolio và RI
+đối chiếu ví phí, invalidation FX, quyền dùng lại tiền, expiry và
+liên kết trong archive. Exit cần run độc lập trên hai wheel, xác định
+route và clock, đối chứng âm, kiểm bản sao nguồn, từng ID và cleanup
+như phiếu. Chưa tính kết quả của các vòng này vào AG236–255. Giữ
+CI, push và release tạm dừng.
+
+#### Nghiệm thu local AG236–255 ngày 20-12-2026
+
+Theo [phiếu AG236–255](QUANTBT_AG_ROLLING_R236_R255_VI.md) và
+[guide kết quả, owner và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag236255-và-đối-chứng-codex),
+[biên nhận trên a535935](../.maturin/codex-overlap-ag255/review.json)
+đạt 1.346 ID trên mỗi wheel. Gồm 278 ID AG chạy lại, 513 ID Codex
+bổ sung và 555 hồi quy. Kiểm 671 mục của 20 manifest mới. Giữ ngoại
+lệ LF lịch sử AG79. [Cleanup](../.maturin/codex-overlap-ag255/cleanup.json)
+đã kiểm artifact, log, hash và source. Không xác nhận lỗi runtime mới.
+
+Rà lại giao điểm ở mốc 8315e8e với Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm test và tài liệu
+nhánh causal. Q121 giữ cách hiểu absolute, wallet khi expiry và
+payment khác fixing. OMA giữ IM trước và đúng touch. Portfolio và
+RI giữ giới hạn prepared, nguồn và clock đọc báo cáo. Chưa chứng nhận
+các tổ hợp còn thiếu trong guide. AG256–265 có phiếu riêng theo yêu
+cầu giao cuốn chiếu. Không CI, push hay phát hành.
+
+#### Giao nối tiếp AG266–275 ngày 20-12-2026
+
+Theo yêu cầu giao cuốn chiếu của Bobby, [phiếu AG266–275](QUANTBT_AG_ROLLING_R266_R275_VI.md)
+bắt đầu sau DONE tổng AG256–265 và xử lý REVIEW. Pin a535935, tools
+43fbdf6 trên 4d060b0, worktree AG 04e38c7. Giữ các mốc phối hợp của
+AG256–265. Gói đầu kiểm quyền khớp, trailing, OCO và volume. Gói sau
+kiểm funding, FX, mandate, quyền từng alpha và archive. Q121 và OMA
+giữ matching và ledger, portfolio giữ quyền vốn, RI giữ cutoff đọc.
+Exit theo phiếu gồm ca âm, oracle từng trạng thái, hai wheel cùng ELF,
+manifest, cleanup và Codex chạy lại độc lập. Ghi riêng phần thiếu và
+guard. Chưa tính vào kết quả AG256–265. Giữ CI và phát hành tạm dừng.
+
+#### Nghiệm thu local AG256–265 ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R256_R265_VI.md) và
+[guide nghiệm thu, owner và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag256265-và-đối-chứng-codex),
+[biên nhận](../.maturin/codex-frontier-ag265/review.json) đạt 1.185
+ID mỗi wheel trên a535935. Gồm 197 AG chạy lại, 384 Codex mới và 604
+hồi quy Codex. Cả 324 mục trong 10 manifest mới đã kiểm, giữ ngoại lệ
+LF của AG79. [Cleanup](../.maturin/codex-frontier-ag265/cleanup.json)
+đã xác minh artifact, hash và nguồn. Không tái hiện lỗi runtime mới.
+
+Kiểm lại mốc 3656e43 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Thay đổi gồm test và tài liệu nhánh
+causal. Q121 và OMA phân biệt ưu tiên stop V4/V5 với fill-OCO BAR1M,
+ví phí và payment. Portfolio kiểm snapshot cũ trước owner lock.
+RI kiểm liên kết cha sau đọc archive. Còn thiếu hai bracket độc lập
+trên BAR1M và cuộc đua cancel GTC với refund đồng thời. Không gộp
+với AG266–275. Giữ CI, push và release tạm dừng.
+
+#### Kiểm độc lập Codex song song AG266–275 ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R266_R275_VI.md) và
+[guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#đối-chứng-codex-trong-khi-ag266275-đang-chạy),
+[biên nhận](../.maturin/codex-reversal-ag275/review.json) đạt 709 ID
+mỗi wheel trên a535935, 440 mới và 269 hồi quy. [Cleanup](../.maturin/codex-reversal-ag275/cleanup.json)
+đạt. Đã đối chiếu HEAD 2199dbf với Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm test và tài liệu
+trên nhánh causal, giữ mục bàn giao riêng của MAC. Q121 giữ thứ tự
+FOK, IOC, OCO và sổ ví. OMA giữ quyền stop hai phía, queue L2 và
+phí. RI đọc theo receipt. Không đổi API, ABI hoặc engine.
+
+Đã kiểm hai bracket trên hai phía vật lý, refund với cancel cùng
+mốc và correction sau thoát trailing. Hai chủ cùng phía và lịch phí
+động trên hedge pool vẫn cần profile riêng trước khi cho phép. AG
+tiếp tục theo phiếu, chờ seal để chạy lại độc lập. Chưa tính ca AG
+mới, không mở CI, push hay phát hành.
+
+#### Giao nối tiếp AG276–285 ngày 20-12-2026
+
+Theo [phiếu, pin, 10 phép kiểm và điều kiện bàn giao](QUANTBT_AG_ROLLING_R276_R285_VI.md),
+xếp Goal quantbt-ag276-285 sau DONE tổng AG266–275 và xử lý REVIEW.
+Đối chiếu tại 6cc8c7f với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Chỉ thêm phiếu và plan trên nhánh causal.
+Giữ runtime a535935, tools 43fbdf6 và worktree AG 04e38c7.
+
+AG276–280 kiểm quyền khớp và clock, từ stop-limit đã partial tới
+BAR1M khi thiếu margin. AG281–285 kiểm phí, grid, vốn chung, nợ ngoại
+tệ và chuyển giao lệnh. Q121 giữ matcher và ledger, OMA giữ profile
+và risk, portfolio giữ quyền từng chủ, RI giữ thời điểm đọc kết quả.
+Chốt từng gói 5 vòng bằng hai wheel, cùng ELF, oracle và ca âm, một
+quan sát mỗi ID, manifest, cleanup và Codex chạy lại độc lập. Ghi nợ
+theo owner khi thiếu tổ hợp. Phiếu mới chưa có kết quả. Giữ CI và
+phát hành tạm dừng. Không đổi pin, source engine hoặc seal gói cũ.
+
+#### Nghiệm thu local AG266–275 và quyền khớp khi đổi cận phí ngày 20-12-2026
+
+[Phiếu](QUANTBT_AG_ROLLING_R266_R275_VI.md) và
+[guide, oracle, kết quả, giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#nghiệm-thu-ag266275-và-cận-phí-của-lệnh-đến-sàn).
+Đối chiếu tại 7cf6ffb với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Giữ bàn giao riêng của MAC. Không
+đổi source engine, API, ABI, pin runtime a535935 hay tools 43fbdf6.
+
+Q121 giữ matcher, sổ lệnh và cash. OMA giữ quyền giảm sau dispatch,
+độ sâu và phí. RI đọc theo receipt. Đã đối chiếu hai bản cài, cùng
+ELF c5c9d637 và 899 tệp core mỗi vai trò. [Kết quả](../.maturin/codex-ownership-ag275/review.json)
+700/700 mỗi wheel gồm 411 ID AG chạy lại, 136 ca mới và 153 hồi quy.
+Gói đầu lưu 26 dòng workload, Codex thu độc lập cả 282 ID. Gói sau
+khớp 129/129. [Ca mới](../tests/q12116/test_hedge_pool_arrival_fee_bound.py)
+phân biệt GTC đã đứng với lệnh vừa đến và phí giữ trước với phí thực thu
+tại biên 160/161 cent. Không tái hiện lỗi engine mới. Đổi bậc phí
+trên spot và hedge vẫn là hai phạm vi riêng. [Cleanup](../.maturin/codex-ownership-ag275/cleanup.json)
+đạt, giữ 83 tệp. AG276–285 nghiệm thu riêng. Đã phản hồi AG277 về tuổi
+thanh khoản mô phỏng, AG279 về oracle độc lập và AG280 về TP partial.
+CI và phát hành tiếp tục tạm dừng.
+
+#### Nghiệm thu AG276–280 và phép thử Codex ngày 20-12-2026
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R276_R285_VI.md) và [guide, oracle,
+phạm vi và lần lỗi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag276280-và-đối-chứng-codex-về-quyền-khớp-sau-gián-đoạn).
+So tại de1d1d3 với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07
+d05872d và MAC bcf5a33. Giữ bàn giao MAC và thay đổi ngoài nhánh causal.
+Q121 giữ V4/V5, GTD, FOK và posting. OMA giữ queue L2, trailing, quyền
+thanh lý lặp và thời điểm khả dụng. RI đọc tại receipt. Không đổi
+engine, pin a535935, ABI, phiên bản hay chính sách khớp.
+
+[Kiểm installed](../.maturin/codex-expiry-ag285/review.json) đạt 788 ID
+mỗi vai trò gồm 256 AG, 328 mới Codex, 204 hồi quy. Thêm 8 đối chứng âm
+trên bản sao kết quả. [Cleanup](../.maturin/codex-expiry-ag285/cleanup.json)
+đạt. Gói đầu đã phản hồi và xử lý AG277, AG279, AG280. Gói sau còn
+REVIEW về oracle theo grid, hai giá vốn, trả lãi từng phần và ID thật.
+Chưa tính AG281–285 vào nghiệm thu. Không mở CI, push hoặc phát hành.
+
+#### Giao nối tiếp AG286–295 ngày 20-12-2026
+
+[Phiếu giao, pin và exit](QUANTBT_AG_ROLLING_R286_R295_VI.md). Sau khi
+xử lý REVIEW và DONE AG276–285, AG kiểm hai gói độc lập gồm matching,
+restore rồi accounting và lịch sử. Codex đối chiếu từng ID, giữ ca lỗi
+và commit nguồn đã xác minh. Đối chiếu tại d1db06c với Q121 95d4679,
+RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Q121 giữ
+matcher và posting, OMA giữ profile, portfolio giữ phân bổ, RI giữ
+receipt. Không đổi pin hay hợp đồng. Giữ riêng việc nhập các test lịch
+sử. Chưa ghi nhận kết quả AG286–295. CI và phát hành tạm dừng.
+
+#### Codex · Chuỗi ID sau khớp một phần ngày 20-12-2026
+
+[Phạm vi, oracle và kết quả](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex--hai-lần-thay-id-trước-khi-khớp-một-phần).
+Đối chiếu tại 56dc465 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Q121 giữ V4/V5 và lệnh chờ, OMA giữ
+giới hạn khớp, RI đọc báo cáo. Không đổi hợp đồng, pin hay ABI.
+Hai wheel đạt 424/424 ID mỗi vai trò, gồm 128 mới. Đo từng fill,
+phí, vị thế và NAV. Tách biệt với ca khôi phục AG286 đang thực hiện.
+Dùng chung ngân sách kiểm AG 384 MiB, dự phòng 5 GiB và 100.000 inode.
+[Cleanup](../.maturin/codex-ag-history-280/cleanup.json) đã giữ 69 tệp,
+trống tăng 95.932.416 byte và 1.941 inode. Giữ CI và phát hành tạm dừng.
+
+#### AG79–285 · Lưu nguồn và chốt AG281–285 ngày 20-12-2026
+
+[Phiếu giao](QUANTBT_AG_ROLLING_R276_R285_VI.md) · [Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#kho-kiểm-ag79285-và-nghiệm-thu-ag281285)
+· [Nguồn và cách chạy](ag_cases/README.md) · [Tra từng SHA](ag_cases/COMMITS_VI.md).
+Đối chiếu tại 24a3559 với Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33, giữ nguyên thay đổi và bàn giao riêng.
+AG cung cấp test, Codex nhập bản sao có SHA, kiểm lại và sửa oracle
+vị thế AG283. Q121 giữ phí, sổ và handoff. OMA giữ profile. Portfolio
+giữ phân bổ. RI giữ clock đọc. Không đổi source runtime hoặc ABI.
+
+[Chốt local](ag_cases/verification.json) đạt 390 ID AG276–285 trên
+mỗi wheel. Gộp các ca Codex theo ID được 1.258 mỗi vai trò. 234 module
+trong kho có 2.548 ID, còn 2.158 ngoài lượt chạy lại. Không nâng các
+kết quả lịch sử lên PASS. Giữ ngoại lệ LF tại AG79, giới hạn parity,
+và các lần lỗi. Cùng ngân sách và cleanup 24a3559. Đợt AG286–295
+đã START gói đầu, cần kiểm từng bàn giao. CI và phát hành tạm dừng.
+
+#### Giao nối tiếp AG296–305 ngày 20-12-2026
+
+[Phiếu, pin và tiêu chí](QUANTBT_AG_ROLLING_R296_R305_VI.md). Tại
+e6fabf4 kiểm 10 module tham chiếu trong worktree AG. Đối chiếu Q121
+95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33.
+Q121 giữ OCO, FOK, thanh khoản, reversal và sổ. OMA giữ quyền khớp
+và clock. Portfolio giữ phân bổ. RI đọc kết quả. Sau DONE AG286–295
+và xử lý REVIEW mới chạy. Phân công độc lập với gói AG286–290 đang
+được Codex kiểm lại. Chưa tính ca mới, không mở CI hay phát hành.
+
+#### AG286–290 và Codex · Vòng đời lệnh và rủi ro chung ngày 20-12-2026
+
+[Guide và tiêu chí](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag286290--vòng-đời-lệnh-và-rủi-ro-chung)
+· [Biên nhận](ag_cases/verification-286-290.json). Tại 4085c02
+đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d
+và MAC bcf5a33, giữ thay đổi ngoài phạm vi. Q121 giữ lệnh, vị thế
+và phí. OMA giữ mark và IOC. Portfolio giữ hai ví và stress chung.
+RI giữ receipt. Không thay runtime a535935, ABI hoặc mặc định BAR1M.
+
+AG đạt 140/140 mỗi wheel. H1 của AG290 chưa kiểm chuyển hướng
+stress và từng ví. Codex bổ sung 36 ca đổi dấu sau IOC và 25 hồi
+quy, đạt 61/61 mỗi vai trò. Đối chiếu restore, mark, phí, thời điểm
+fill và receipt. FX cố định. Giữ kết quả lỗi của bộ kiểm ban đầu.
+Ngân sách 384 MiB, dự phòng 5 GiB và 100.000 inode, một worker.
+[Cleanup](../.maturin/codex-stress-ag290/cleanup.json) đã kiểm hash
+và thu hồi scratch. Chờ bàn giao AG291–295, đã giao tiếp AG296–305.
+Chưa tính các vòng đó vào kết quả. CI, push và phát hành tạm dừng.
+
+#### Giao nối tiếp AG306–315 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R306_R315_VI.md). Kiểm tại 2474ac0
+với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC
+bcf5a33. Đã đối chiếu 10 module tham chiếu ở AG. Sau AG296–305 mới
+chạy hai gói matching rồi kế toán. Q121 giữ sổ và lifecycle, OMA giữ
+profile, portfolio giữ phân bổ, RI đọc tại receipt. Giữ các thay đổi
+ngoài nhánh causal và pin a535935. Chưa ghi nhận kết quả của phiếu này.
+CI, push và release tiếp tục tạm dừng.
+
+#### AG291–295 và Codex · Kiểm phí theo lệnh và thời điểm chốt funding ngày 20-12-2026
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag291295--phí-và-quyền-nhận-báo-cáo-theo-lệnh)
+· [Biên nhận](ag_cases/verification-291-295.json). Đối chiếu tại e90fff8
+với Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC
+bcf5a33. Giữ nguyên các thay đổi ngoài phạm vi. Q121 giữ ledger và
+correction, OMA giữ profile, portfolio giữ phân bổ và RI đọc theo
+receipt. Giữ runtime a535935 và ABI.
+
+Đạt 335/335 mỗi wheel, AG 134, Codex 201. Kiểm quyền funding theo
+lượng thực trước fill cùng tick, phí tối thiểu từng fill, correction
+bù nhau, gửi lại và restore. AG295 có giá chuyển đổi tường minh.
+Chưa suy ra parity venue. Một worker, ngân sách 384 MiB, dự phòng
+5 GiB và 100.000 inode. [Cleanup](../.maturin/codex-bills-ag295/cleanup.json)
+đã kiểm SHA và gỡ hai bản cài. Chờ AG296–300 xử lý REVIEW cho FOK,
+sau đó AG301–305 và AG306–315 theo phiếu. Đợi đủ bằng chứng trước
+khi ghi đạt từng gói. CI, push và phát hành tiếp tục tạm dừng.
+
+#### Giao AG316–325 ngày 20-12-2026
+
+[Phiếu, oracle và điều kiện nghiệm thu](QUANTBT_AG_ROLLING_R316_R325_VI.md).
+Kiểm 10 module AG tại 9c4be99, đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33. Giữ nguyên worktree khác.
+Sau AG306–315 mới chạy. Q121 giữ matching và sổ, OMA giữ quyền khớp,
+portfolio giữ phân bổ vốn và RI giữ cutoff. Không tính trước kết quả.
+Pin a535935, offline, CI và phát hành tạm dừng.
+
+#### Nhận cuốn chiếu AG296 trở đi ngày 20-12-2026
+
+Theo yêu cầu Bobby tại 40ec37f, AG gửi READY từng vòng rồi tiếp tục
+không chờ ACCEPTED. [Bộ đọc và hướng dẫn](ag_cases/README.md#nhận-từng-vòng-theo-ready)
+kiểm ngay hai bản, giữ riêng exit của từng attempt. Kiểm AG296–299
+lần lượt 70, 70, 29, 20 ID, 118 mục manifest. Chín thay đổi sai
+trong bộ nhớ đều bị từ chối, kể cả đảo nguồn, trùng ID và sai ELF.
+Chỉ đọc file bằng thư viện chuẩn, không import nguồn AG. Trong
+ngân sách 384 MiB, không sinh scratch riêng. Giữ log và SHA trong
+.maturin/codex-depth-ag300. Chờ kiểm lặp lại và cleanup mới nghiệm
+thu. Không đụng runtime, hợp đồng hay worktree Q121, OMA, RI, MAC,
+NEXT-07. Pin theo [phiếu](QUANTBT_AG_ROLLING_R296_R305_VI.md).
+
+#### Lưu nguồn READY AG296–299 ngày 20-12-2026
+
+[Chi tiết từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag296299--nhận-từng-vòng-trước-khi-đóng-gói).
+Tại 42ecd05 kiểm Q121 95d4679, RI 3000958, OMA 26aaa56, NEXT-07
+d05872d và MAC bcf5a33. Không thay symbol runtime. Giữ bốn module
+và SHA gốc, kiểm 248 module đã lưu. Q121 giữ FOK, OCO và thanh khoản,
+OMA giữ trigger và RI đọc receipt. Chỉ kiểm hồ sơ tại bước này, không
+tạo scratch phụ. 189 ID mỗi vai trò, 168 tổ hợp chính đối chiếu
+workload, trạng thái PRELIMINARY. Chờ chạy lại dưới primus-build,
+nhận AG300 và cleanup theo nhóm. CI và phát hành tiếp tục tạm dừng.
+
+#### Giao AG326–335 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R326_R335_VI.md). Tại 02d7873
+đối chiếu 10 module với AG, Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d và MAC bcf5a33. Q121 giữ sổ, OMA giữ quyền khớp,
+portfolio giữ phân bổ, RI giữ clock. AG đã báo DONE đến 325,
+Codex đang kiểm độc lập. Bàn giao ngay từng vòng, không suy từ
+READY ra nghiệm thu. Giữ a535935, chưa chạy CI hay phát hành.
+
+#### Nghiệm thu local AG296–325 và Codex ngày 20-12-2026
+
+[Guide và ca chốt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag296-325-local)
+· [Sổ theo ID vòng](ag_cases/verification-296-325.json)
+· [Cleanup](../.maturin/codex-depth-ag300/cleanup.json).
+
+Tại e2af50b giữ nguyên src và rust của a535935. Đối chiếu Q121
+95d4679, RI 3000958, OMA 26aaa56, NEXT-07 d05872d và MAC bcf5a33.
+Q121 giữ sổ và depth, OMA giữ quyền thực thi, portfolio phân bổ và
+RI đọc receipt. Không đổi contract hay nhánh khác. Mục tiêu tìm lỗi
+thu hồi depth, quyền giảm sau cưỡng chế, correction qua mở lại và retry
+sau expiry. Exit local đạt 904 ID AG và 276 ID Codex mỗi wheel, gồm
+120 ca Codex mới. Đã khớp source, JUnit, workload, trace, ELF và hai bản
+cài, lưu riêng các lỗi harness. Không đổi runtime. Giữ giới hạn theo
+guide, chưa chứng nhận mọi tổ hợp. Budget 384 MiB, dự phòng 5 GiB và
+100.000 inode. Dọn scratch có kiểm kê, giữ artifact và biên nhận.
+[AG326–335](QUANTBT_AG_ROLLING_R326_R335_VI.md) đã giao qua CHANNEL,
+nhận READY từng vòng để kiểm tiếp. CI và phát hành vẫn tạm dừng.
+
+#### Giao nối tiếp AG336–345 ngày 20-12-2026
+
+[Phiếu và exit](QUANTBT_AG_ROLLING_R336_R345_VI.md). Tại fd70b06
+kiểm 10 module ở AG 04e38c7. AG giữ baseline a535935 để so sánh,
+Codex kiểm ứng viên sửa bằng bản cài riêng. Hợp đồng giao nhau gồm
+priority, quyền thoát, reserve, funding và clock. Q121 giữ ledger,
+OMA giữ profile, portfolio giữ owner, RI đọc sự kiện. Không đổi nhánh
+hay hợp đồng của nhóm khác. READY từng vòng, nghiệm thu sau đối chiếu
+workload, cleanup và chạy lại. Giữ tạm dừng CI và phát hành.
+
+#### Sửa thứ tự chạm giá V4/V5 ngày 20-12-2026
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#path-levels-326)
+· [Hướng dẫn sử dụng](../docs/ohlcv_execution.md#distinct-limit-prices-at-the-same-modeled-path-fraction)
+· [Biên nhận local](../.maturin/codex-path-order-326/review.json)
+· [Cleanup](../.maturin/codex-path-order-326/cleanup.json).
+
+P1 local đạt. Nền runtime a535935, worktree fd70b06, phiếu 7b3db49
+chỉ thay đổi tài liệu. Đã đối chiếu Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d, MAC bcf5a33 và AG 04e38c7. Q121 giữ
+first_passage_fraction và hai vòng đi giá Python/Rust, OMA giữ
+priority, RI đọc pha khớp và funding. Tích hợp cả core và native,
+sau đó chạy hồi quy. Không đổi mặc định, ABI hay phiên bản.
+
+32/112 lỗi trên baseline direct. Sau sửa 112/112 và 16/16 ca hai mã
+trên mỗi wheel. 3.021 hồi quy trên 28 module mỗi vai trò, 10 cảnh báo
+retired dự kiến. Rust 1.132 engine, 170 execution và 12 ca riêng,
+Clippy và rustfmt đạt. Hai wheel 06997015 giống byte, 899 tệp khớp
+nguồn, ELF 36235bfa. Giữ riêng giới hạn thứ tự giữa các mã. Budget
+6 GiB, dự phòng 5 GiB và 100.000 inode. Dọn bản cài, target và
+bản sao tạm, trống tăng 918.224.896 byte và 10.692 inode. Giữ 454
+tệp. CI và phát hành vẫn dừng.
+
+#### Nghiệm thu AG326–335 ngày 20-12-2026
+
+[Guide và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag326-335)
+· [Biên nhận](ag_cases/verification-326-335.json).
+Runtime 6a938c6, tree 82afa2d9, cùng kiểm kê và cleanup với ca V4/V5.
+Nghiệm thu local 3.526 ID mỗi vai trò, gồm 295 AG sau thay AG326,
+210 Codex và 3.021 hồi quy. Không đổi runtime sau khi kiểm. Q121
+giữ khớp và sổ, OMA giữ bảo vệ và reserve, RI giữ receipt. Còn
+chưa đối chiếu mọi tổ hợp depth với funding hoặc mọi ảnh client.
+Đã giao [AG336–345](QUANTBT_AG_ROLLING_R336_R345_VI.md) qua
+CHANNEL, giữ nguyên artifact cũ của AG để chạy đối chứng. Chưa CI.
+
+#### Loop Codex và AG336–355 ngày 20-12-2026
+
+[Guide kiểm định](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md) ·
+[AG336–345](QUANTBT_AG_ROLLING_R336_R345_VI.md) ·
+[AG346–355](QUANTBT_AG_ROLLING_R346_R355_VI.md).
+Codex kiểm V4/V5 khi hai mã tranh vốn, so thời điểm chạm chính xác,
+giá nội suy, thứ tự lệnh và NAV trên Python và Rust. Q121 giữ thứ tự
+khớp, OMA giữ quyền sử dụng vốn, RI đọc kết quả. Nền fbc3ea5.
+Kiểm hai bản cài offline, lưu lỗi trước sửa, chạy lại hồi quy và
+kiểm tra nguồn AG độc lập. Khu tạm codex-intermarket-336 tối đa 6 GiB,
+giữ trống 5 GiB và 100.000 inode. Dọn bản cài và target, giữ JUnit,
+artifact và hash. AG dùng pin a535935 riêng, bàn giao ngay từng vòng,
+đối chiếu nội dung trước khi nhập. Chưa CI hoặc phát hành.
+
+#### AG336–345 · đối chiếu tại fbc3ea5
+
+[Phạm vi và lưu ý](ag_cases/README.md#ag336345) ·
+[Kiểm định](ag_cases/verification-336-345.json) ·
+[Thu hồi](../.maturin/codex-intermarket-336/cleanup-prior.json).
+Đạt 299 ID mỗi wheel, 899 thành phần khớp source. Giữ nguyên sáu ID
+lặp AG339 để truy vết, giới hạn số mới tối đa 254. Thêm 86 đối chứng
+độc lập của Codex đạt với core source và native cũ, gồm 32 ca reconnect,
+24 ca trailing và 30 ca IOC. Chưa dùng kết quả này để nghiệm thu native
+sửa V4/V5. Đã thu hồi hai bản cài cũ, trống tăng 95.887.360 byte và
+1.930 inode. Giữ chứng cứ và gói cài. AG346–350 đã START. CI vẫn dừng.
+
+#### V4/V5 · tranh vốn giữa các mã, checkpoint triển khai
+
+[Guide, owner và ca chốt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag336-345)
+· [Biên nhận tạm](../.maturin/codex-intermarket-336/intermediate.json)
+· [Ca thực thi](../tests/q12116/test_intermarket_price_priority.py).
+Trạng thái PARTIAL. Nền fbc3ea5, cập nhật plan ở b352649, tiếp nhận
+AG ở 263f041. Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07
+d05872d đã nằm trong lineage, MAC bcf5a33 chênh tài liệu. Không đồng
+bộ runtime. Chỉ sửa walker đồng bộ V4/V5, không đổi risk clock,
+quyền reserve hay API. Dựng lại đúng 96/256 ca lỗi trên wheel nền.
+Python sau sửa 128/128, Rust tách bộ so sánh 2/2. Hai core wheel
+trùng byte. Native mới, workspace, Clippy và roster hai bản cài còn
+chờ slot primus-build. Chưa xác nhận parity backend hoặc đóng phase.
+Giữ scratch đang dùng theo inventory và dọn sau khi có kết quả.
+
+#### AG346–349 · kiểm tra biên nhận trước khi chạy lại
+
+[Phiếu công việc](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation).
+Đọc biên nhận đã khóa của AG trên a535935 để kiểm sổ trong khi hai
+job của 6abcc89 chờ cấp tài nguyên. Không nạp engine. Q121 kiểm bảo
+toàn lot và tiền, OMA kiểm theo owner và nhánh bảo vệ, RI kiểm
+giới hạn thông tin công bố. Đầu ra cần phân biệt đối chiếu số học
+và chạy lại trên đúng binary. Khu codex-reconcile-346 tối đa 8 MiB,
+dự phòng 5 GiB và 100.000 inode, không tạo môi trường hoặc cache.
+
+Kết quả HISTORICAL_ONLY trên attempt-001. [96/96 hàng ENGINE](ag_cases/reconciliation-346-349.json)
+đạt kiểm số học, 40 nhóm khớp nhau, bắt 96/96 sai lệch cố ý. Đã
+thử tám digest sai, đều bị chặn. Kiểm nguồn hiện tại từ chối hai
+bản 347–348 đang sửa. Q121 còn cần thứ tự ACK thực tế ở AG347.
+OMA cần đối chứng ngoài gap ở AG348. RI giữ riêng các thế hệ.
+Giữ 10.702 byte trước receipt, không xóa gì, dung lượng trống toàn
+máy giảm 5.894.144 byte. Xem .maturin/codex-reconcile-346/cleanup.json.
+
+Với 6abcc89, hai job local đã xếp hàng. Sau khi đủ bằng chứng Rust
+và hash khớp, .maturin/codex-intermarket-336/follow-local.sh nối
+hai vai trò theo RESUME.md. Phải xem review.json và cleanup trước
+khi chốt. Chưa cấp PASS installed hay mở CI.
+
+#### AG347 · kiểm thứ tự nhận riêng ở lớp đọc hiệu lực
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag346-reconciliation)
+và [nhiệm vụ AG347](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư),
+OMA kiểm trạng thái từng chân qua read_protection_pair_v1. RI kiểm
+cutoff, Q121 kiểm tích lũy qua bản tin lặp. Dùng hai profile, đổi
+thứ tự nhận fill, ACK và hiệu lực hủy, giữ nguyên clock kinh tế.
+Yêu cầu phân biệt ACK với hiệu lực thực, bắt lệch tích lũy tại đúng
+receipt. Đây là phép kiểm adapter riêng, không chứng nhận matching
+native khi hoán đổi report. Chờ hai bản cài của 6abcc89, khu
+codex-receipt-order-347 tối đa 64 MiB, giữ 5 GiB và 100.000 inode.
+
+#### AG350–355 · rà phiếu và ca bị trùng trước khi nhận
+
+Theo [phiếu AG346–355](QUANTBT_AG_ROLLING_R346_R355_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Mục tiêu là kiểm nguyên nhân lỗi AG350 qua JUnit của hai vai trò,
+so trục của bản nháp với test có sẵn và xác định biến thực sự
+thay đổi trước khi tính độ phủ. Q121 kiểm lượng và tiền, OMA kiểm
+hiệu lực, RI kiểm thời điểm. Dùng ảnh mã AG tại lúc rà, không chạy
+mã nhận vào. Dự phòng 5 GiB và 100.000 inode, 8 MiB tăng tối đa ở
+.maturin/codex-preflight-350. Giữ log, hash, biên nhận và ảnh mã.
+
+Đã rà 202 mục khai báo, [chỉ có kết quả thực của hai lần lỗi AG350](ag_cases/preflight-350-355.json)
+trong lần rà này. Hai vai trò cho cùng 14 ID lỗi fixture riêng biệt.
+Giữ 48 tổ hợp AG351 trong nhóm hồi quy nếu giữ nguyên đầu vào.
+AG352 chưa chạm biên đủ 20 lot TP. AG354 còn so nhầm clock với ID
+trên 24 hàng. Đã ghi yêu cầu sửa từng vòng qua CHANNEL. Chưa đóng
+AG350–355. Đọc lại hai lần ra JSON giống nhau, giữ 75.537 byte
+trước cleanup, không xóa tệp, dung lượng trống toàn máy giảm
+1.871.872 byte. Biên nhận tại .maturin/codex-preflight-350/cleanup.json.
+
+#### AG347/350 · đọc clock và lượng chính xác tại adapter
+
+Theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350)
+và [phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag346350--khớp-và-bảo-vệ-phần-dư).
+Kiểm nhỏ tại VenueOrderEffectV1 và VenueWorkingLimitV1. RI kiểm mốc
+nhận trước và đúng cutoff. Q121 kiểm tích lũy và OMA kiểm quyền sửa
+lệnh. Cùng một instant hoặc số nguyên hợp lệ phải cho cùng kết quả
+với int chuẩn. Python một CPU, 10 giây CPU, không biên dịch, tối đa
+32 MiB đĩa trong codex-effects-347, dư 5 GiB và 100.000 inode.
+Mọi build, bộ pytest và nghiệm thu installed tiếp tục qua primus-build.
+
+[Đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#effect-instant-347)
+trên nguồn 1cadc35. 48 ca adapter và 32 ca reference đạt khi gọi
+trực tiếp hàm Python. Không chạy Rust, Numba hay pytest trong bước
+nhỏ này. Lỗi mới gồm 12 lần so Timestamp hoặc ISO có offset với int
+trên hai profile. Mở bản sửa kế tiếp riêng để không đổi hash hai job
+đã xếp hàng. Giữ 7.903 byte trước cleanup, không xóa tệp, dung lượng
+trống hệ thống tăng 24.186.880 byte. Log .maturin/codex-effects-347.
+
+#### AG347/350 · bản sửa kế tiếp trên aae4210
+
+[Phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#effect-instant-347)
+và [hướng dẫn đọc](../docs/execution_validation.md). Tách worktree
+fix/causal-venue-effect-clocks để giữ nguyên nguồn đang chờ native.
+Dùng chung bộ chuyển giờ và kiểm đếm. Oracle là dữ kiện số nguyên
+cùng instant. Kiểm trước và tại cutoff, bản tin lặp, hủy, sửa,
+lot sát biên. Đối chứng lỗi trước và sau trên cả hai adapter.
+Chỉ kiểm nhỏ Python, một CPU, tối đa 10 giây CPU mỗi lệnh.
+Ngân sách 1 GiB gồm checkout, dư 5 GiB và 100.000 inode.
+Giữ checkout và log codex-effects-normalize. Chờ nghiệm thu
+bản cài trước tích hợp. Không sửa các job của aae4210.
+
+Kết quả PASS_SOURCE_SCOPE. [Ca mới và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#chuẩn-hóa-đầu-vào-trước-khi-so-và-cộng).
+Đạt 123/123 lần kiểm Python tại adapter, gồm 15 ca mới, 48 về
+thứ tự nhận, 60 hồi quy. Bản đầu có tám sai lệch trong 15 ca mới,
+gồm hai khác biệt kiểu unsigned. Q121, OMA và RI giữ owner như
+trên. Không có chênh runtime ở các nhánh bàn giao 95d4679,
+3000958, 26aaa56 và d05872d so với kiểm tra lineage lần trước.
+Giữ nhánh con tới khi nghiệm thu installed và ghép sau aae4210.
+Giữ 251.725.888 byte gồm checkout, không xóa, dung lượng trống
+toàn máy giảm 278.781.952 byte. Xem cleanup.json và verified.json
+tại ../causal-execution-conformance/.maturin/codex-effects-normalize.
+Còn chờ installed, CI và phát hành vẫn tạm dừng.
+
+#### AG352 · thanh khoản của TP và stop khi hủy chậm
+
+Theo [phiếu AG352](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [giới hạn bản nháp](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Trên nhánh kiểm thử nối e2d27fc, giữ hai job cha nguyên SHA. Q121
+kiểm sổ tiền, thứ tự khớp và phí từng fill. OMA kiểm phần còn giữ,
+độ sâu và hiệu lực hủy. RI kiểm thời điểm. Hai TP có quyền mười lot
+mỗi chân. Đối chiếu tổng 9/10/11 và 19/20/21. Tách thời điểm hủy
+khỏi lúc thanh khoản có hiệu lực. Dùng các lượt Python nhỏ giới hạn
+một CPU, 10 giây CPU mỗi lượt trên cặp có sẵn a535935. Kiểm hash
+hai vai trò và đọc ngay từng cutoff. Dự phòng 5 GiB và 100.000 inode,
+tối đa 32 MiB cho bằng chứng, 512 MiB cho checkout. Giữ biên nhận ở
+.maturin/codex-bracket-352 trong worktree causal-execution-conformance.
+Không coi đây là chứng nhận cho ELF đang chờ.
+
+[AG352 · kết quả độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex352).
+Đạt 103/103 ca mỗi vai trò trên a535935. Xác minh 899 tệp core
+và 2 tệp native từng bản cài. Báo giá t15 hết hạn trước khi hủy
+ở t16. Không thấy dùng lại thanh khoản cũ. Không gộp số ca này
+vào bàn giao của AG. Giữ log và checkout đang làm việc, không xóa,
+dung lượng trống hệ thống giảm 280.535.040 byte gồm checkout.
+Cần chạy lại với ELF mới. Q121, RI, OMA và NEXT-07 giữ nguyên
+lineage, MAC chỉ lệch tài liệu. Không thay runtime.
+
+#### AG351 · thanh lý lần đầu thiếu quote
+
+[Phiếu AG351](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi),
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Kiểm lệnh sửa hoặc hủy GTC trước, tại và sau lần IOC đầu không
+có quote. OMA kiểm mandate và depth độc lập, Q121 kiểm tiền và
+phí khớp, RI kiểm client trước khi nhận và sau restore. Hai chế
+độ feedback, quote của lần thử lại hoặc hồi phục margin. Giới hạn
+như AG352 cho các phép kiểm nhỏ. Giữ 32 MiB chứng cứ, dư 5 GiB và
+100.000 inode. Ghi tại codex-maintenance-351. Chưa nhận native mới.
+
+[Đối chiếu AG351](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex351)
+đạt 6/6 ca trọng tâm mỗi vai trò trên a535935. Lần gọi trực tiếp
+32 ca bị dừng, không tính kết quả. Giữ 15.212 byte trước biên
+nhận, kiểm lại hash, không xóa, dung lượng trống toàn hệ thống
+giảm 4.624.384 byte. Q121, RI, OMA và NEXT-07 giữ lineage đã đối
+chiếu, MAC chỉ lệch tài liệu. Giữ riêng sửa đổi plan ở cây Q121.
+Chưa thấy lỗi runtime trong 6 ca. Phần còn lại thuộc OMA và Q121.
+Trên e2d27fc cần chạy đủ 32 ca và 103 ca AG352 qua pytest,
+cùng native mới, hai bộ cài, kiểm import, hash và ID JUnit.
+Chờ job đóng gói đạt, dùng lại môi trường đang giữ, một worker
+qua primus-build, tối đa 256 MiB tăng, dư 5 GiB và 100.000 inode.
+Giữ log, script, hash và XML tại .maturin/rolling-351-352.
+Chỉ kiểm kê cache riêng sau khi chạy. CI và phát hành tiếp tục dừng.
+
+#### AG355 · Thời điểm trả IM sau funding
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex355).
+Q121 kiểm cash và entitlement, OMA kiểm admission theo gross, RI
+phân biệt receipt với payment. Đổi riêng mốc hủy dư qua lệnh cạnh
+tranh t17, fixing hai phía fill, long và short, đối chiếu warm/cold.
+Giữ ngân sách 32 MiB, dư 5 GiB và 100.000 inode, một CPU tối đa
+10 giây CPU và 768 MiB mỗi chẩn đoán nhỏ trên bản cài sẵn. Không
+dựng lại. Ghi tại codex-funding-355. Không thay bản giao của AG.
+
+Đạt 8/8 ca trên mỗi vai trò a535935, gồm bốn đối chiếu khôi phục
+ở ngưỡng. Đã sửa lỗi kỳ vọng của test về độ trễ lệnh hủy, giữ
+log lỗi và kiểm lại hash. Chưa thấy lỗi runtime trên tám ca này.
+Giữ 19.905 byte trước biên nhận, không xóa, dung lượng trống hệ
+thống giảm 753.664 byte. Q121, RI, OMA và NEXT-07 giữ lineage
+như AG351, sai khác MAC chỉ ở plan. Phiếu AG355 vẫn cần kiểm
+venue riêng. Tám ca này cần chạy lại khi có ELF mới, ngoài danh
+sách 135 ca đã ghim. Chưa mở CI hoặc phát hành.
+
+#### AG354 · Fixing chậm qua hai phút và correction
+
+[Phiếu nguồn](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi),
+[phạm vi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350)
+và [quy tắc receipt](../docs/ohlcv_execution.md#bar1m-funding-corrections-and-episode-custody).
+OMA kiểm 4 lot thanh lý, Q121 đối chiếu bút toán hai phút và
+correction, RI kiểm cutoff và ảnh giữ lại khi khôi phục. Chỉ
+dịch receipt của fixing thứ nhất quanh receipt correction, giữ
+nguyên seal. Kiểm với hai feedback trên cài đặt a535935 đã giữ.
+Dự phòng 5 GiB và 100.000 inode, thêm tối đa 32 MiB vào
+codex-fixing-354. Chẩn đoán nhỏ giới hạn một CPU, 10 giây CPU
+và 768 MiB, không cài, build, JIT hoặc chạy suite.
+
+[AG354 độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex354)
+đạt 6/6 trên mỗi vai trò a535935 bằng gọi hàm trực tiếp. Bốn ca
+cold restore, không ghi trùng, không lộ bill trước cut. Hash khớp,
+giữ 9.936 byte trước biên nhận, không xóa. Dung lượng trống toàn
+hệ thống giảm 2.592.768 byte. Giữ nguyên lineage Q121, RI, OMA,
+NEXT-07 và phần plan riêng của MAC. Không thay runtime. Cần kiểm
+lại trên ELF mới và nhận bằng chứng độc lập của AG.
+
+#### AG353 · Tách tỷ giá tham chiếu và giá khớp khi đổi tiền
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md#ag351355--thời-điểm-tài-khoản-thay-đổi)
+và [đối chiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Q121 giữ posting của 50, 51, OMA giữ cross và isolated, RI kiểm
+PnL khi nhận đủ. Thay riêng giá khớp của từng chủ hoặc quan sát FX
+mà không dời các sự kiện khác. Kiểm PnL, hai ví và cold restore.
+Dùng hai bộ cài sẵn offline a535935. Ghi codex-conversion-353,
+32 MiB, dư 5 GiB và 100.000 inode, một CPU, giới hạn 10 giây CPU
+và 768 MiB mỗi chẩn đoán nhỏ. Không chạy suite hay dựng artifact.
+
+[AG353 độc lập](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex353)
+đạt 5/5 ca đổi giá trên mỗi bản cài a535935. Lượt có restore chưa
+đủ biên nhận. Giữ hai ca reconnect cho lượt cài mới. Đã kiểm hash
+và giữ 15.724 byte trước biên nhận, không xóa, dung lượng trống
+hệ thống giảm 3.059.712 byte. Không đổi runtime, giữ lineage và
+phân công như AG354. Tổng 156 ID gồm 128 đã đối chiếu trên hai
+bản cài cũ, 26 AG351 và 2 AG353 chưa chốt. Không cộng lượt chạy
+của AG. Chờ native mới cho 135 ca AG351–352 đã xếp và 21 ca
+AG353–355 bổ sung trên cùng bộ cài. Dự phòng như nhóm trước,
+giới hạn 256 MiB cho log, XML và cache riêng tại
+.maturin/rolling-353-355. Giữ log và hash, chỉ rà cache riêng.
+
+#### AG346–355 · Tiếp nhận và nghiệm thu hai bộ cài
+
+[Phiếu](QUANTBT_AG_ROLLING_R346_R355_VI.md) và
+[giới hạn của lần thử trước](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#review-ag350).
+Đối chiếu attempt-002 cho AG347 và AG348, attempt-001 cho tám vòng
+còn lại theo manifest đã khóa. Giữ riêng lịch sử. Kiểm ID, phiên
+bản fixture, trace, kết quả, hai bộ cài và yêu cầu theo từng vòng.
+Q121 giữ ledger, OMA giữ khớp và margin, RI giữ receipt. Không
+suy rộng ra venue. Tái sử dụng cài đặt e2d27fc sau kiểm hash.
+Giới hạn .maturin/codex-ag346-355 ở 512 MiB, một worker qua
+primus-build, giữ 5 GiB và 100.000 inode. Chỉ rà cache riêng,
+giữ artifact, source, các log và XML kể cả khi lỗi. Chạy lại
+phần hết thời gian chờ ở cây cha theo ngân sách đã ghim.
+
+#### AG356–365 · Giao tiếp hai gói độc lập
+
+[Phiếu AG356–365](QUANTBT_AG_ROLLING_R356_R365_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag356-365).
+Kế thừa phép kiểm nguồn từ AG346–355, giữ pin a535935, tách
+nghiệm thu tích hợp. Hai gói kiểm quyền dùng depth, FOK, TWAP,
+phí, thanh lý, funding, expiry và net bằng 0 khi còn hai phía.
+Mỗi vòng một worker, 1 GiB tăng, dư 5 GiB và 100.000 inode.
+Giữ log và artifact, chỉ dọn scratch đã duyệt. Q121, RI, OMA và
+NEXT-07 cùng lineage đã kiểm. MAC chỉ khác plan. Đã kiểm đủ mười
+module nguồn ở AG 04e38c7. Chờ từng READY hoặc PARTIAL, chưa
+nghiệm thu gói mới. Không cấp quyền sửa runtime AG, CI hay push.
+
+AG352 cần kiểm thêm chủ sở hữu TP2. Bản bàn giao tính tp2_lots
+trong got từ công thức kỳ vọng. Giữ bản đã khóa, sửa bản tích hợp
+đọc từ ID lệnh từng fill, thử đổi ID với giá và lượng nguyên vẹn.
+Kiểm lại riêng 54 ID trên cả hai bộ cài. Không cộng vào số ca gốc.
+
+#### AG346–355 · PASS_LOCAL_SCOPED trên e2d27fc
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-ag346-355)
+và [biên nhận](ag_cases/verification-346-355.json). Mỗi wheel đạt
+418/418 từ AG, 156/156 đối chứng riêng và 126/126 adapter. Ghi lại
+lỗi đo TP2 trong fixture và kiểm lại 54 ID, không tính thêm. Đã
+chốt 26 ca AG351 và 2 ca AG353 còn chờ. Không có lỗi runtime mới
+tái hiện trên ma trận này. Vẫn tách clock ACK của adapter khỏi
+độ trễ phản hồi chung của phiên. AG356–365 đã giao.
+
+Đã kiểm lsof, hash và trạng thái Git. Biên nhận cleanup.json tại
+.maturin/rolling-351-352, rolling-353-355, codex-ag346-355 và
+.maturin/adapter-effects-e2d27fc của cây adapter. Dung lượng trống
+tăng lần lượt 40.960, 40.960, 3.661.824 và 54.988.800 byte trong
+các cửa sổ dọn riêng. Giữ hai bộ cài e2d27fc, log, wheel và sdist.
+CI, push và phát hành tiếp tục tạm dừng.
+
+#### Codex · Kiểm bốn mã trước khi nhận AG356
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag336-345).
+Q121 giữ ưu tiên chạm, OMA kiểm tranh vốn và RI đọc từng fill.
+Kiểm hai chạm trước rồi hai mã cùng mốc 2/3. Đảo thứ tự lệnh, mã,
+chiều và đường giá, hai route V4/V5, Python/Rust. Exit cần khớp
+thứ tự phân số, FIFO, phí và NAV trên cả hai bộ cài e2d27fc.
+Một worker probe, tối đa 128 MiB tại .maturin/codex-four-market-356,
+giữ 5 GiB và 100.000 inode, dọn scratch riêng, giữ log và hash.
+
+Đối chứng thêm sau 128 ca đầu trên từng wheel. Chỉ đổi lượng
+hai lệnh đến trước để đủ vốn cho cả hai, một hoặc không lệnh
+nào ở mốc bằng nhau. Đọc phí và chiều từ fill. 384 ID bao gồm
+128 tổ hợp ban đầu. Dùng cùng hạn mức và scratch đã ghi.
+
+[Exit bốn mã](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#four-market-356)
+đạt 384/384 mỗi vai trò, 128 tổ hợp cho từng mức 12, 30 và 40 lot.
+[Biên nhận](ag_cases/verification-four-market.json) ghim mã test,
+wheel, ELF và JUnit của e2d27fc. Đã kiểm lại 21 tệp, Git, lsof
+và dọn scratch, dung lượng trống tăng 45.056 byte. Không phát hiện
+sai lệch mới trong phạm vi trên. Độc lập với phiếu AG356.
+
+#### Đóng nghiệm thu local 6abcc89 và tích hợp nhánh kiểm
+
+[Hồ sơ theo vai trò](ag_cases/verification-intermarket-336.json)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#intermarket-exit).
+96 lỗi trên 256 ca V4/V5 trước sửa đã qua kiểm lại. Cả hai wheel
+đạt 3.790 ID và thêm 264 ID, có 144 ID kiểm lại ở chiến dịch
+adapter mới. Không cộng trùng giữa các ứng viên. Q121 giữ khớp,
+OMA giữ vốn, RI giữ receipt. Đã kiểm lsof, Git và hash 462 tệp
+giữ lại. Cleanup tại .maturin/codex-intermarket-336/cleanup.json
+ghi tăng 918.683.648 byte và 10.107 inode. Cần cài lại nếu kiểm
+wheel cũ. Phần receipt dùng cùng scratch, không dọn thêm.
+
+Chỉ nối fast-forward local sau khi các job đã dừng, các cây sạch,
+nhánh con kế thừa aae4210 và runtime khớp e2d27fc. Giữ hai bộ
+cài mới. Không sửa Q121, RI, OMA, NEXT-07 hay MAC. Chờ AG356–365
+theo từng gói. CI và phát hành tạm dừng.
+
+#### Codex · FOK sau khi IOC đã lấy thanh khoản và sổ lệnh cập nhật
+
+[Phiếu AG357](QUANTBT_AG_ROLLING_R356_R365_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag356-365).
+Cây causal ở 68a2d0a kế thừa Q121, RI, OMA và NEXT-07, MAC chỉ
+khác tài liệu. Tách test riêng khỏi cây AG. Q121 đối chiếu IOC đã
+tiêu trước, FOK rồi IOC kế tiếp, OMA giữ cập nhật từng mức và
+quyền dùng vốn, RI đọc phí và wallet. Exit kiểm số nguyên từng
+mức, fill, clock, số dư và NAV, cả sau restore trên hai wheel
+e2d27fc. Một worker primus-build cho suite. Chẩn đoán nhỏ
+riêng tối đa 10 giây CPU, 768 MiB. Hạn mức .maturin/codex-replenishment-357
+128 MiB, dư 5 GiB và 100.000 inode. Chỉ dọn scratch của lượt này,
+giữ hash, log, kết quả kể cả lỗi. CI và phát hành vẫn tạm dừng.
+
+Rà trước AG365 cùng hạn mức trên, không viết vào worktree AG.
+Q121 và RI kiểm phân hoạch receipt khi cắt ngay trước, tại và sau
+khi short đến. So NET bằng 0 với gross còn mở và với NET đã đóng.
+Bản nháp làm dữ liệu rà tĩnh. Dùng fixture nội bộ cho probe nhỏ.
+
+#### AG366–375 · Xếp hai gói kiểm sau AG356–365
+
+[Phiếu](QUANTBT_AG_ROLLING_R366_R375_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375).
+Giữ thứ tự AG báo từng vòng, Codex kiểm hai bản cài và đối chứng
+rồi mới tích hợp. Q121, OMA, RI và MAC giữ owner như guide.
+Đã rà 10 module trên AG 04e38c7, baseline a535935. Một worker
+qua primus-build, tối đa 1 GiB tăng mỗi vòng, dư 5 GiB và
+100.000 inode. Giữ log, manifest, JUnit và artifact, dọn scratch
+riêng. Không phụ thuộc thay đổi đang chạy ở cây khác. Chưa
+tính ca. Hai ma trận Codex ở trên đang đợi nghiệm thu installed.
+
+Bổ sung kiểm hẹp AG360 trước và sau khi AMEND tranh cùng giá
+với IOC. Giữ phí maker 1, taker 3. Đối chiếu t3 và thứ tự hiệu
+lực quanh t6, lượng đang giữ, phần trả lại khi cancel và số dư
+cuối. Không tự suy từ thời điểm gửi sang ACK. Cùng inventory,
+chẩn đoán nhỏ từng trường hợp trước suite. Q121 giữ thứ tự.
+
+#### Codex AG357/360/365 · PROBES_ONLY
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-357-365)
+và [biên nhận](ag_cases/codex-357-365-probes.json) cho 11 ca gọi
+trực tiếp trong bản direct, 5 ca trong số đó ở bản dựng từ sdist.
+Đã khai báo 110 + 36 + 19 ID và kiểm Ruff. Chưa tính PASS cho
+toàn bộ ma trận. Giữ cùng runtime e2d27fc. Đã báo AG tách 6 lần
+lặp AG357, sửa biến giá đang lấy lượng ở AG360, đối chứng ACK
+ở AG358 và phần nối rỗng AG365. AG xác nhận nhận việc AG366–375.
+
+Hai lượt suite nối tiếp .maturin/codex-replenishment-357, lượt sau
+đợi JUnit rebuilt của lượt đầu. Giữ bộ cài, log và scratch đang chờ.
+Đã kiểm lại 14 hash chẩn đoán và Git, không xóa gì. Hệ thống giảm
+4.096 byte trống và 1 inode. Chỉ cập nhật exit sau khi kiểm đủ
+từng XML, nguồn import, ELF, các đối chứng, hash và cleanup cuối.
+
+#### Codex AG357/360/365 · PASS_LOCAL_SCOPED · 2026-12-21
+
+Đóng phần Codex của [ba oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#codex-357-365)
+trên e2d27fc với test 0ed3dba. [Bốn JUnit và nguồn](ag_cases/verification-codex-357-365.json)
+đã đối chiếu ID, hash, import và không có ca bỏ qua. Đạt 695/695
+trên mỗi vai trò, 165 mới và 530 hồi quy. Lần đầu chờ 894 giây,
+thiếu biến N trước pytest. Đã giữ lỗi và nạp biến cùng shell cho
+hai lượt sau qua primus-build probe. Không thay cấu hình máy.
+
+Đã kiểm SHA trước và sau cleanup tại .maturin/codex-replenishment-357,
+giữ 46 tệp và hai bản cài. Dùng tối đa theo kiểm kê 442.368 byte
+trong ngân sách 128 MiB. Chỉ thu hồi scratch đã dừng, tăng 45.056 byte
+trống và 11 inode. AG356–375 tiếp tục theo sổ chung. Đã gửi AG yêu
+cầu kiểm lại TP, SL và OCO ở AG356. Chưa tính kết quả AG hay CI.
+
+#### AG356–360 · PASS_LOCAL_SCOPED · 2026-12-21
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-ag356-360)
+và [biên nhận](ag_cases/verification-356-360.json). Cả hai vai trò e2d27fc
+đạt 161/161, khớp hồ sơ a535935. AG phân loại 144 mới và 17 hồi quy.
+Đối chiếu bổ sung 132 hàng có quan sát và bắt 132 thay đổi ở từng vai trò.
+Không thấy sai lệch runtime trong các ca trên. Lưu 5 nguồn theo đúng hash.
+Không sửa nhánh đang chạy của Q121, RI, OMA, NEXT-07 hay MAC.
+
+Tại .maturin/codex-ag356-360, kiểm kê 1.019.904 byte trong giới hạn
+512 MiB. Giữ 27 tệp và các bản cài. Sau khi kiểm hash và dọn scratch
+đã dừng, tăng 45.056 byte trống và 11 inode. AG361–365 đang kiểm lại,
+đã chuyển đối chiếu cash theo giá vốn và số lượng chuyển đổi của operation
+51 cho AG. AG366–375 tiếp nối theo phiếu đã giao. Bobby duyệt ngân sách
+tổng 27 GiB chỉ cho lượt mới, phải giữ nguyên mọi tiến trình đang chạy.
+AG báo chưa có quyền quản trị host. Không thay cấu hình hay can thiệp
+job hiện tại. Chưa chạy CI hoặc phát hành.
+
+#### AG361–375 · Theo dõi cục bộ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-monitor)
+và [bộ đọc](ag_cases/watch_handoffs.py). AG đã nhận yêu cầu bảo toàn
+tiến trình. Lịch trước ở môi trường thiếu workspace vẫn tạm dừng.
+Kiểm ba hồ sơ AG356, 360 và 362, thiếu hồ sơ, thiếu manifest, hồ sơ
+lỗi, khóa trùng và hai điều kiện thoát. Trong .maturin/ag-monitor-361-375
+ngân sách 8 MiB, dư 5 GiB và 100.000 inode, giữ log kiểm, không có
+scratch cần dọn. Kiểm hash không đổi, chênh đĩa và inode lúc dọn đều 0.
+Không có thay đổi hợp đồng Q121, RI, OMA, MAC hoặc nhánh khác.
+AG361–375 còn mở. AG369 tách ID trùng fixture fractional touch, AG375
+tách target 0, đã đủ lot và còn dư, chưa dùng controller để kết luận
+về execution. Không mở CI hoặc phát hành.
+
+#### AG376–385 · Giao hai gói nối AG366–375
+
+[Phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-385).
+Đã kiểm 10 module tại 04e38c7. AG chạy a535935, Codex kiểm lại từng
+vòng trên hai bộ cài ứng viên. Q121, OMA và RI giữ hợp đồng hiện có.
+Không đổi cây MAC, NEXT-07 hay các nhánh đang nghiệm thu. Một worker
+primus-build, mỗi vòng tăng tối đa 1 GiB, dư 5 GiB và 100.000 inode.
+Giữ bằng chứng, kiểm cleanup và đối chiếu từng ID trước khi tích hợp.
+Chưa tính ca mới. Không tác động tiến trình đang chạy. Không CI hay push.
+
+Codex kiểm riêng AG362 đã có hồ sơ và mở rộng AG369 trên e2d27fc.
+Dùng Fraction phân biệt hai lần chạm chung phần nguyên nanosecond.
+Kiểm giới hạn biểu diễn trước khi kết luận về từng profile. Exit gồm
+workload, ledger, JUnit, hash, import, hai vai trò và cleanup. Tối đa
+512 MiB, dư 5 GiB và 100.000 inode. Giữ bộ cài và log từng lần lỗi.
+
+#### AG362 và hai mức chạm BAR1M · Kiểm chẩn đoán
+
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#funding-362-clock)
+và [biên nhận AG362](ag_cases/reconciliation-362.json). Đã xác minh 17 tệp
+niêm phong a535935, 48 đối chiếu và 48 biến đổi trên mỗi vai trò. Ghi 24
+đầu vào mới. Không cộng số ID thành số kịch bản khác nhau. Đã viết 32 ca
+BAR1M, chạy chẩn đoán trên e2d27fc và kiểm Ruff. Chờ suite hai bản cài,
+gồm bảo vệ H3 khi không có fill. Q121 kiểm funding, OMA kiểm cursor và
+quyền khớp, RI đọc thời điểm nhận. Không thay runtime hay các nhánh khác.
+
+Tại .maturin/codex-ag362-timing, ngân sách 512 MiB, giữ dư 5 GiB và
+100.000 inode. Đã kiểm hash, giữ cả log từ chối ngoài band và scratch
+đang chờ dùng. Bước kiểm chẩn đoán không xóa gì, thay đổi dung lượng
+trống và inode bằng 0. Chỉ chốt installed sau khi kiểm đủ ba nhóm
+hồi quy, bản H3 siết chặt, tín hiệu clock, XML và cleanup.
+
+#### AG366 và AG371–374 · Rà nguồn trước khi nhận
+
+[94 tổ hợp trùng](ag_cases/preflight-366-374.json) trên năm module.
+Chỉ ghi số lần trùng ở bản nháp đã ghim, không cộng số ca này vào
+độ phủ mới. Đã gửi AG đề nghị bổ sung ca theo từng nhánh. Codex kiểm
+lại hash, request, assertion và kết quả sau bàn giao. Không mở thêm
+job từ bước đọc tĩnh. Phạm vi AG376–385 giữ nguyên.
+
+#### AG386–395 · Giao thêm hai gói kiểm độc lập
+
+[Phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag386-395).
+Đã đối chiếu Q121, RI, OMA, NEXT-07, MAC và hai worktree causal.
+Q121 giữ posting, FX và quyền sử dụng tiền. OMA giữ cạnh tranh theo
+lot, phí và thời điểm nhả reserve. RI đọc từng action theo receipt.
+Không sửa nguồn chung hoặc nhập thay đổi plan của nhánh khác.
+AG chạy 386–390 trước 391–395 và bàn giao từng vòng. Codex kiểm ID,
+trace, oracle và hai vai trò cài độc lập trước khi ghi nhận kết quả.
+Dự toán 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ nguyên
+các job hiện hành, không mở CI hay phát hành.
+
+#### AG361 · Chẩn đoán riêng ngưỡng hủy mandate
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cent-361)
+cùng [biên nhận](ag_cases/diagnostic-361-maintenance.json). Đối chiếu
+Q121, RI, OMA, NEXT-07 và MAC. Thêm test độc lập, giữ runtime e2d27fc.
+Q121 kiểm hai lần phí và posting đúng chủ. OMA xét lại quyền thanh lý
+sau lần khớp thứ hai. RI phân biệt t23 với receipt t27. Đã báo AG lỗi
+đọc account từ report tại dòng 861 CHANNEL. Không đụng lượt đang chờ.
+
+Direct và rebuilt mỗi bên đạt 12 ca kinh tế, 1 cold và 60 đối chứng âm.
+Giữ hai log chẩn đoán chưa đạt, chờ JUnit toàn ma trận restore qua
+primus-build. Cleanup .maturin/codex-hedge-361-mm giữ 23 tệp, kiểm lại
+hash, tăng 45.056 byte trống và 11 inode. Ngân sách 64 MiB, giữ dư
+5 GiB và 100.000 inode. AG361 độc lập và suite AG362 vẫn đang chờ.
+
+#### AG396–405 · Nối sau AG395 và tổng kết nghiệm thu local
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R396_R405_VI.md) và
+[guide, điều kiện tổng kết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag396-405).
+Đã đối chiếu Q121, RI, OMA, NEXT-07, MAC và hai worktree causal.
+Chỉ giao test, không đồng bộ hay sửa runtime. Q121 kiểm matching và
+posting, OMA kiểm quyền khớp và risk theo cursor. MAC đối soát từng
+chủ và ví. RI kiểm kết quả theo receipt. Chạy hai gói năm vòng, tự
+nối RETEST theo phát hiện. Giữ 1 GiB mỗi vòng, dư 5 GiB và 100.000
+inode, giữ log lỗi, kiểm cleanup và hash trước bàn giao.
+
+Tại 50011f6, rà [chỉ mục](ag_cases/sources.json) có đủ AG79–360,
+282 số vòng và 309 tệp khớp hash tích hợp. Đây là kiểm nguồn. Bằng
+chứng runtime thuộc từng ứng viên. [AG356–360](ag_cases/verification-356-360.json)
+đạt 161 ID mỗi vai trò trên e2d27fc. AG361–405 còn 45 số vòng phải
+đối chiếu, kể cả AG362 đã có hồ sơ sơ bộ. Sau khi nhận hết, rà các
+route chịu ảnh hưởng và phản ví dụ tồn đọng trước khi trình tổng kết.
+CI và phát hành vẫn tạm dừng.
+
+#### AG362 và BAR1M · Đã kiểm installed e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-362-369)
+và [biên nhận](ag_cases/verification-codex-362-369.json). Hai vai trò
+đạt 258/258, không skip. Đã kiểm lại SHA nguồn, wheel, ELF, XML và
+workload. Q121 giữ funding, OMA giữ thứ tự touch và cancel, RI kiểm
+receipt. Kiểm chéo Q121, RI, NEXT-07, MAC và hai worktree causal,
+không thay runtime. Cleanup .maturin/codex-ag362-timing giữ 36 tệp,
+tăng 45.056 byte trống và 11 inode trong ngân sách 512 MiB, dư trên
+5 GiB và 100.000 inode. Chờ AG369 độc lập và lượt cold bổ sung AG361.
+
+#### AG406–410 · Giao đối chứng bổ sung khi AG405 bàn giao
+
+[Phiếu AG](QUANTBT_AG_ROLLING_R406_R410_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-410).
+AG đã ACK tới 405 ở dòng 865 của CHANNEL. Đối chiếu Q121, RI, OMA,
+NEXT-07, MAC và hai worktree causal. Không chạm runtime hoặc thay
+đầu vào của lượt đã xếp hàng. OMA kiểm mark và amend, Q121 kiểm
+phí, thanh lý và claim, MAC đối chiếu từng chủ, RI xác nhận clock
+và vị thế theo side. Yêu cầu trace và đối chứng âm, kiểm từng ID
+mới hoặc kế thừa theo hash. Dự toán 1 GiB/vòng, dư 5 GiB và
+100.000 inode, giữ log cũ và biên nhận cleanup. Chờ AG bàn giao.
+
+#### Nghiệm thu cuốn chiếu AG361–410
+
+Mỗi vòng qua kiểm nguồn, oracle, hai vai trò và cleanup được tích hợp
+riêng, không chờ số vòng đứng trước. AG362 đã tích hợp theo
+[biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#installed-362-369).
+Tái kiểm hash và kết quả ở 61aa1b5, không chạy trùng. Nguồn gốc và
+bản bổ sung H3 có hai hash riêng trong [chỉ mục](ag_cases/sources.json).
+Q121, RI, OMA, NEXT-07, MAC và các worktree causal không có thay đổi
+runtime trong lượt này. Giữ riêng các vòng đang chờ kiểm bản cài.
+
+#### AG361–365 · Đã nhận hồ sơ trên a535935
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-baseline)
+và [sổ đối chiếu](ag_cases/reconciliation-361-365.json). Kiểm trực tiếp
+hai vai trò trên 142 ID mỗi bản, 112 phép đối soát và 112 đối chứng âm.
+Đã xác minh cleanup của AG. Không suy ra 142 đầu vào mới. Kế thừa
+54 ID AG362 trên e2d27fc, chờ chạy 88 ID còn lại theo từng vòng.
+Q121 giữ ledger và claim, OMA giữ margin, RI giữ clock, MAC giữ
+owner. Đối chiếu các worktree Q121, RI, NEXT-07, MAC và causal,
+không sửa nguồn runtime. Dự toán .maturin/codex-ag361-365 tăng tối đa
+512 MiB, dư 5 GiB và 100.000 inode, giữ log, XML, snapshot và artifact,
+chỉ dọn scratch đã dừng. Bước đọc hồ sơ không tạo scratch cần dọn.
+
+#### AG368 · Đã trả bổ sung trong khi các vòng khác tiếp tục
+
+[Guide và điều kiện nhận lại](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag368-partial).
+Đọc hồ sơ v1 đã niêm phong, đối soát 16/22 ID mỗi vai trò trên a535935.
+Chưa nghiệm thu giả thuyết dịch thời điểm quan sát. AG bổ sung độc lập,
+Codex kiểm hai bản cài sau khi nhận. Không build, không phát sinh scratch.
+
+#### Cuốn chiếu AG376–410 · Đọc hồ sơ và so đầu vào
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-monitor).
+Theo dõi độc lập với AG361–375. Dự toán 8 MiB, giữ 5 GiB và 100.000 inode.
+Đã kiểm hai luồng cùng hoạt động, kiểm hash và lưu biên nhận không xóa tệp.
+Dung lượng trống toàn máy giảm 10.870.784 byte trong lúc có job khác,
+bộ đọc và hồ sơ mới dưới 32 KiB lúc kiểm. AG382 H1 bản nháp trùng
+24 đầu vào đã có. Trả AG379, AG382 và AG384 để bổ sung trước khi nhận.
+Q121 kiểm nguồn tiền, OMA kiểm trailing, RI kiểm cutoff. Không thay
+runtime, không tính bản nháp vào số ca đạt. Giữ riêng lượt chạy đang chờ.
+
+#### Điều phối RAM · Dự toán cục bộ AG366–410
+
+[Guide và thiết kế](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag-capacity-27).
+Đã kiểm 44 trường hợp cho mô hình chỉ đọc, 4 snapshot thật và hash
+launcher, helper, unit. Mức 27 GiB đã duyệt cho việc mới, chưa cài.
+Đề xuất quản trị host kiểm profile check giới hạn cứng 1 GiB với
+mức tổng 28 GiB cho việc nhỏ. Không sửa slot, tiến trình, đầu vào
+đã xếp hàng hoặc hợp đồng Q121, OMA, RI, MAC. Đã so các worktree.
+Ngân sách 8 MiB, giữ 5 GiB và 100.000 inode. Không có scratch cần dọn.
+Trong .maturin/primus-capacity-27 kiểm hash, ghi cleanup, toàn máy
+giảm 3.698.688 byte trống và tăng 34 inode trống khi có job khác.
+
+#### AG366–370 · Đã nhận 204 ID mỗi vai trò a535935
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-370-preflight).
+Đã kiểm đầu vào đã niêm phong và cleanup, lấy lại 22 ID AG368 v1
+đã ghi trước đó. Phần đọc dùng chung dự toán 8 MiB bên trên. Không có
+scratch mới. AG làm AG371–375 và AG368 bổ sung. Codex đối chiếu retest,
+tính mới và replay ứng viên trước khi nghiệm thu. Không thay engine.
+
+#### AG411–415 · Đối chứng trước hội tụ
+
+[Phiếu](QUANTBT_AG_ROLLING_R411_R415_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag411-415).
+Chốt giá mở cửa, quyền OCO sau partial, phân số ns, tiền phí từng phía
+và thứ tự reduce-only. Giữ quyền ghi của Q121 và OMA, RI đọc theo cutoff.
+Đối chiếu các worktree, không sửa nguồn ở nhánh khác. Một lượt AG qua
+primus-build, 1 GiB đĩa mỗi vòng, giữ 5 GiB và 100.000 inode. Codex
+dự toán 16 MiB đọc hồ sơ, không tạo scratch cần dọn. Giữ CI và phát hành
+tạm dừng. Chưa ghi nhận ca đạt từ phiếu giao việc.
+
+#### AG366–375 · Đối soát đã ghi nhận trên nền AG
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375-reconcile)
+và [biên nhận](ag_cases/reconciliation-366-375.json). 333 ID mỗi vai trò,
+không cộng lượt lặp. Đối soát 232 hàng ngoài AG368, 232 đối chứng âm.
+AG368 đã kiểm fill và funding trên lần 003, tiếp tục chốt requested_at.
+AG375 là controller. Q121 kiểm ledger, OMA kiểm quyền thoát và RI kiểm
+receipt. Chờ kiểm ứng viên. Đã đối chiếu worktree, giữ nguyên job và
+runtime. Kiểm hash và cleanup bước đọc, không có scratch, giữ 33.602
+byte trước biên nhận. Trống toàn máy giảm 27.164.672 byte và 390 inode
+khi có job khác. AG đã ACK AG411–415, đang chạy AG376–380.
+
+#### AG376, AG377, AG379 · Nhận trước các ca gap và trailing
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag376-gap-rolling).
+Đã đối chiếu hồ sơ 106 ID và 80 đột biến mỗi vai trò. Chờ AG hoàn
+tất gói, cleanup gốc và Codex kiểm ứng viên. Kiểm tại .maturin/rolling-gap-376,
+ngân sách 8 MiB, dư 5 GiB và 100.000 inode. Hash đúng, không có scratch
+cần dọn, toàn máy giảm 729.088 byte trống và 3 inode. Không sửa runtime.
+
+#### AG381 và AG385 · Trả AG sửa hai phép tính
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag381-385-preflight)
+ghi các sai lệch ở bản nháp. Q121 đối chiếu phí mỗi fill, cash và NAV.
+OMA kiểm quyền thanh lý cùng TP. RI đọc các receipt sau khi có kết quả.
+Đã gửi qua CHANNEL. AG sửa fixture và bàn giao hai vai trò, Codex kiểm
+độc lập trước khi nhận. Không tính thêm PASS hay lỗi runtime. Đối chiếu
+nguồn, hash và hai lần tính trong .maturin/rolling-381-385-guard.
+Dự toán 8 MiB, giữ 5 GiB và 100.000 inode, không có scratch để dọn.
+Giữ 20.866 byte trước cleanup. Toàn máy giảm 299.008 byte và 12 inode.
+
+#### AG361 · Đã đạt kiểm cold riêng của Codex
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cent-361-cold).
+12/12 mỗi vai trò trên e2d27fc và ELF 96d246d8. Q121 kiểm từng phí
+và posting, OMA kiểm quyết định IOC, RI kiểm mốc receipt. Đối chiếu
+các nhánh và hash nguồn. Giữ nguyên runtime. Ngân sách 512 MiB,
+giữ 5 GiB và 100.000 inode. .maturin/codex-361-cold/cleanup.json
+giữ 16 tệp, dọn scratch riêng sau lsof. Trống thêm 45.056 byte và
+11 inode. Replay 88 ID của AG361, 363–365 tiếp tục có biên nhận riêng.
+
+#### AG369 · Chuẩn bị đối chứng clock phân số trên ứng viên
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag369-subtick).
+OMA kiểm ưu tiên fill/cancel, Q121 kiểm tồn kho và tiền, RI kiểm receipt.
+Đã ghim nguồn, đối chiếu nhánh và guard dải giá. Dự toán 128 MiB, giữ
+5 GiB và 100.000 inode, một probe. Giữ log, JUnit và hash trong
+.maturin/rolling-369-subtick. Khi cả hai vai trò đạt cùng 108 ID,
+kiểm lại nguồn và chỉ dọn tmp, numba, matplotlib và hypothesis trong
+scratch đã hết dùng. Đang chờ slot, chưa nghiệm thu bản sửa fixture.
+
+#### AG416–420 · Giao kiểm chéo các ca còn thiếu sau gap
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag416-420) và
+[phiếu](QUANTBT_AG_ROLLING_R416_R420_VI.md). Đối chiếu Q121, RI, OMA,
+NEXT-07, MAC và causal, không thay runtime hoặc nguồn bàn giao. AG kiểm
+tĩnh trước, chạy nối AG415, 1 GiB mỗi vòng, giữ 5 GiB và 100.000 inode,
+dọn scratch riêng sau khi niêm phong. Chờ hồ sơ và Codex kiểm ứng viên.
+Codex chạy riêng 106 ID AG376, 377, 379 trên hai bản e2d27fc nếu slot
+main được cấp. Dự toán 512 MiB trong .maturin/codex-ag376-gap, cùng
+dự phòng. Giữ log và bản ghim, chỉ dọn scratch sau kiểm tra. Không xếp
+lại các job đã chờ. CI và phát hành vẫn dừng.
+
+#### AG378 và AG380 · Đã phân loại lỗi của attempt-001
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-380-diagnostic).
+18 lỗi dựng fixture spot và 16 kỳ vọng NAV sai mỗi bản, không nâng trạng
+thái lượt gốc. Đối chiếu 32 hàng H1 AG380, bắt sai dấu funding. Giữ riêng
+nghiệm thu installed lần tiếp theo. Không sửa engine trên bằng chứng này.
+Đối chiếu nhánh và hash, dự toán 8 MiB, dư 5 GiB và 100.000 inode.
+.maturin/diagnose-378-380 giữ 6.212 byte trước cleanup. Không có scratch,
+trống toàn máy giảm 397.312 byte và 3 inode khi các job khác hoạt động.
+
+#### S1–S3 · Gỡ nghẽn hàng đợi đã duyệt
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s123).
+Chủ cấu hình máy Bobby, Codex triển khai, AG dùng lệnh chung. Kiểm
+hash và bảo toàn PID, không đổi Q121, RI, OMA, MAC, NEXT-07. Giữ
+64 MiB cho kiểm tra điều phối, dự phòng 5 GiB và 100.000 inode, chỉ
+dọn thư mục tạm của unit test. Bảo toàn cấu hình gốc, log, receipt.
+S1 đã qua 13 ca kiểm ngoại tuyến, nâng probe khi PID 54124 đang chạy
+trong cùng scope và giữ 7 launcher chờ ở thời điểm áp dụng. S2 và S3
+cần kiểm tại chỗ. Bản máy ở upgrade/local/primus-build-s123.
+
+S2–S3 đạt tại máy ngày 21/12/2026. [Biên nhận](ag_cases/primus-s123.json)
+và [quy tắc vận hành](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s123).
+Giữ thời điểm bắt đầu của 8 PID. Thêm 11 ca policy đạt, chạy cùng lúc
+bốn lane, kiểm FIFO và quick mượn check đúng hạn mức. Chỉ diễn tập
+rollback trên bản sao. Codex đã báo AG dùng quick cho lượt mới đủ nhỏ.
+Các launcher cũ tiếp tục đợi lane ban đầu. Không cam kết thời gian chờ
+tối đa. Đối chiếu Q121, RI, OMA, NEXT-07 và MAC, không đổi hợp đồng
+kinh tế. Giữ 233.472 byte cấu hình và bằng chứng trước khi ghi biên nhận.
+Thư mục tạm đã tự dọn, dung lượng trống toàn máy giảm 3.493.888 byte
+và 90 inode khi có công việc khác. CI và phát hành vẫn tạm dừng.
+
+#### AG361–365 · Nghiệm thu cuốn chiếu sau S3
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag361-365-installed)
+và [biên nhận](ag_cases/verification-361-365.json). Cùng e2d27fc trên
+hai bản cài, 88 ID chạy lại và 54 ID kế thừa mỗi bản. 112 thay đổi
+âm đều bị bắt mỗi bản. Q121 giữ quyền ghi sổ, OMA giữ thứ tự lệnh
+và mark, RI đọc kết quả theo clock. Sau đối chiếu nhánh chỉ tích hợp
+fixture, chỉ mục và hồ sơ, không đổi hợp đồng runtime. Kiểm hash
+và cú pháp 314 module trong quick. Dự toán 512 MiB, giữ 5 GiB và
+100.000 inode. Kiểm lại 55 tệp sau khi dọn riêng scratch đã ngừng
+dùng tại .maturin/codex-ag361-365. Trống tăng 45.056 byte và 11
+inode. Vẫn giữ log, JUnit, wheel, ELF và hai môi trường đã kiểm.
+
+#### AG366–375 · Kiểm ứng viên sau S3
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-375-reconcile)
+và [phiếu](QUANTBT_AG_ROLLING_R366_R375_VI.md). Chạy 311 ID ngoài
+AG368 trên hai bản e2d27fc, kiểm riêng trailing và thời điểm yêu cầu.
+Chốt bằng nguồn, JUnit, quan sát, oracle, đối chứng âm và cleanup
+theo vai trò. Dự toán 512 MiB tại .maturin/codex-ag366-375, giữ
+5 GiB và 100.000 inode, chỉ dọn scratch riêng sau khi kiểm hash và
+ngừng sử dụng. Không chạy trùng lượt BAR1M và AG376 đang chờ.
+
+#### AG421–425 · Giao kiểm sau AG420
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag421-425) và
+[phiếu](QUANTBT_AG_ROLLING_R421_R425_VI.md). Q121 kiểm ledger, OMA
+kiểm execution và MAC kiểm target cùng quyền bracket, RI chỉ đọc
+receipt. Không đổi hợp đồng hoặc nguồn các nhánh khi so giao. Ghim
+a535935 cho AG, hai bản cài, 1 GiB mỗi vòng, dư 5 GiB và 100.000
+inode. Chỉ dọn scratch riêng khi đã xác minh hash và ngừng dùng.
+Chờ ACK và bàn giao từng vòng. CI và phát hành vẫn dừng.
+
+#### AG366–375 và AG376, 377, 379 · PASS local theo phạm vi
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag366-installed).
+Sau đối chiếu các nhánh, tích hợp 14 module gồm cả AG368 retest,
+ghim hash nguồn nộp và nguồn đã kiểm. E2d27fc đạt 357 + 106 ID mỗi
+wheel, 312 đối chứng âm trên quan sát và 36 ca âm lệnh trailing.
+Giữ sai sót lần đầu của bộ đối chiếu AG371, sửa parser và kiểm lại cả
+gói. Không đổi runtime, Q121 giữ ledger, OMA giữ trigger, MAC giữ
+controller, RI đọc receipt. Quick kiểm hash và cú pháp 328 module.
+Từng gói 512 MiB, dư 5 GiB và 100.000 inode. Sau dọn scratch đã
+kiểm lại 126 và 38 tệp. Trống toàn máy thay đổi −1.359.872 byte,
++10 inode rồi +45.056 byte, +11 inode. Bảo toàn môi trường và các
+lượt đang chờ. AG421–425 đã giao qua CHANNEL, chờ ACK. CI vẫn dừng.
+
+#### AG369 · Hoàn tất đối chứng Codex đang chờ probe
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag369-subtick)
+và [receipt](ag_cases/verification-369-subtick.json). OMA kiểm điểm
+chạm và hủy, Q121 kiểm tiền và RI chỉ đọc sau receipt. Hai vai trò
+cùng e2d27fc đạt 108 ID mỗi bản, giữ 36 ca stress trong trần mô phỏng
+mở rộng riêng và lịch sử từ chối ban đầu. Không sửa hợp đồng các nhánh.
+Dự toán 128 MiB, giữ 5 GiB và 100.000 inode. Dọn bốn cache riêng
+sau kiểm tra, giữ 22 tệp, trống tăng 40.960 byte và 10 inode.
+
+#### AG378, AG380 · Kiểm độc lập sau lỗi fixture
+
+Theo [phiếu](QUANTBT_AG_ROLLING_R376_R385_VI.md) và [chẩn đoán](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-380-diagnostic).
+Tách lỗi chuẩn bị dữ liệu khỏi khớp thật. Codex dùng ba phút có
+hạn quyền tới C5, kiểm tiền, lot, thứ tự OCO, restore và đối chiếu
+AG380 theo mark, funding và command trên hai bản e2d27fc. Không
+sửa dữ liệu AG. Giữ 512 MiB trong .maturin/codex-ag378-380, dư
+5 GiB và 100.000 inode, chỉ dọn scratch hết dùng, giữ hồ sơ lỗi.
+
+#### AG426–430 · Giao kiểm sau AG425
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag426-430) và
+[phiếu](QUANTBT_AG_ROLLING_R426_R430_VI.md). AG đã ACK AG416–425.
+Giao tiếp năm vòng trên hai bản a535935. OMA giữ clock khớp, Q121
+kiểm reserve và funding, RI đọc receipt. Đã kiểm giao nhánh, không
+đổi hợp đồng. Mỗi vòng giữ 1 GiB, dư 5 GiB và 100.000 inode. Giữ
+biên nhận lỗi, chỉ dọn scratch riêng sau khi ngừng dùng. Chờ từng
+lượt nộp và xác minh độc lập trên ứng viên. Không CI hoặc phát hành.
+
+#### AG378 · Đối chứng độc lập PASS trên e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#gap-third) và
+[receipt](ag_cases/verification-empty-minute.json). Mỗi vai trò đạt
+186 ID, trong đó 42 mới. Đối soát ledger theo ID đã nhận tại mỗi callback,
+8 restore. OMA giữ chính sách khớp, Q121 ledger, RI cutoff. Đã so
+nhánh, không thay runtime. Dùng quick với dự toán 128 MiB trong
+.maturin/codex-gap-third, dư 5 GiB và 100.000 inode, xóa scratch riêng
+không còn dùng. Giữ 32 tệp, trống tăng 45.056 byte và 11 inode.
+Lượt probe1 kiểm bốn tổ hợp khác tại .maturin/codex-ag378-380
+và bộ AG380 trên .maturin/codex-spot-trailing vẫn đợi cấp slot riêng.
+
+#### AG378 và AG380–383 · PASS local trên hai vai trò
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag378-383-recheck)
+và [bằng chứng](ag_cases/verification-378-383.json). OMA khớp lệnh,
+Q121 ledger, RI đọc đúng cutoff. Kiểm giao nhánh và xác minh 333 nguồn.
+Mỗi wheel e2d27fc đạt 154/154, có 116 đối chứng độc lập giữ NAV.
+Không tái hiện lỗi engine. AG379 đã ghi trước đó. Không cộng lại.
+Dự toán trong .maturin cho codex-loaded-378-382 và codex-reserve-383
+là 128 MiB mỗi nơi, codex-spot-trailing 512 MiB. Duy trì dư 5 GiB
+và 100.000 inode. Sau ba lượt dọn scratch riêng giữ 75 tệp, tổng
+chênh lệch đo tại các lần dọn +135.168 byte và 33 inode. Chuyển sang
+AG384–385. Probe riêng 88/93 vẫn xếp hàng, không tính vào exit.
+
+#### AG384–385 và amend giữa hai lần correction · PASS local
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag384-385-corrections)
+và [receipt](ag_cases/verification-amend-funding.json). Q121 giữ funding
+và ledger, OMA giữ IOC, RI đọc receipt. Đã kiểm phần giao các nhánh.
+AG đạt 52 ca và Codex thêm 42 ca qua restore trên mỗi vai trò e2d27fc.
+Đã khép AG376–385 với 312 ID mỗi vai trò, gồm 106 đã lưu trước đó.
+Trong đợt này 10 lượt cho 542 ID JUnit phân biệt mỗi vai trò, gồm
+108 + 186 + 206 + 42. ID khác nhau có thể dùng cùng đầu vào.
+Đã kiểm 335 module AG. Dự toán .maturin/codex-revisions-384 và
+codex-amend-revision 128 MiB mỗi nơi, codex-ag378-380 512 MiB.
+Dư 5 GiB và 100.000 inode. Dọn scratch ba lượt giữ 58 tệp, tổng
+chênh lệch +122.880 byte và 30 inode. Tiếp nhận AG386–395 theo
+[phiếu](QUANTBT_AG_ROLLING_R386_R395_VI.md) khi có bàn giao.
+CI và phát hành vẫn dừng.
+
+#### AG386–390 · PASS local cho expiry và FX từng chủ
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag386-local) và
+[receipt bổ sung](ag_cases/verification-owner-fx.json). Đã kiểm giao
+nhánh, Q121 giữ cash và debt, OMA giữ expiry, RI đọc theo receipt.
+Mỗi vai trò e2d27fc có 74 ID AG và 18 ID bổ sung. Đã kiểm 340 nguồn
+AG. Bốn lỗi AG390 v1 do oracle. Không thay runtime. Dự toán .maturin
+cho codex-expiry-386 và codex-owner-fx mỗi nơi 128 MiB, chừa 5 GiB
+và 100.000 inode. Xóa scratch riêng đã ngừng, giữ 73 tệp và hai bản
+cài, tổng chênh lệch +90.112 byte và 22 inode. Tiếp nhận AG391–395.
+
+#### AG391–395 · PASS local cho correction và phí nhiều book
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag391-local)
+và [receipt](ag_cases/verification-fee-collisions.json). Q121 đối
+soát tiền và volume, OMA kiểm hold, RI đọc view. Không thay hợp đồng
+liên nhánh. Mỗi vai trò e2d27fc đạt 103 ID AG và 43 bổ sung, 345
+module AG đã qua kiểm nguồn. Không tái hiện lỗi runtime. Còn giới hạn
+confirmation nêu trong guide. Dự toán riêng 128 MiB mỗi lượt dưới
+.maturin/codex-correction-391 và codex-fee-collisions. Dư 5 GiB,
+100.000 inode, dọn scratch riêng, giữ 78 tệp. Chênh lệch +90.112
+byte, +22 inode. Nối AG396–400 đã giao, tiếp tục dừng CI và release.
+
+#### AG396–400 · PASS local cho OCO, trailing, gap và depth
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag396-local)
+và [receipt](ag_cases/verification-protected-touch.json). Mỗi vai trò
+e2d27fc đạt 146 ca AG và 36 ca bổ sung, kiểm nguồn 350 module.
+OMA giữ thứ tự khớp, Q121 ghi phí và số dư, RI đọc receipt. Không
+đổi runtime hay hợp đồng liên nhánh. Hai lượt dưới .maturin/codex-oco-396
+và codex-touch-398 có ngân sách 128 MiB mỗi lượt, dự phòng 5 GiB và
+100.000 inode. Dọn hai scratch đã ngừng, giữ 73 tệp, tăng 7.233.536
+byte và 226 inode trống. Tiếp nhận AG401–405.
+
+#### AG401–405 · PASS theo ca đã chạy, PARTIAL cho tổ hợp còn thiếu
+
+[Guide và các exit còn lại](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag401-local)
+· [Đối chiếu AG361–405 theo ID](ag_cases/AG361_405_REVIEW_VI.md).
+Mỗi vai trò direct và từ sdist trên e2d27fc đạt 62 ID AG, 12 ca IM
+và 16 ca funding. Q121 sở hữu ledger và pool, OMA kiểm thứ tự khớp,
+RI đọc sau receipt. Giữ nguyên hợp đồng liên nhánh và runtime. Đã
+đối chiếu ngược 1.172 ID gốc từng vai trò. Không cộng lại các lần
+nộp lỗi. Dự toán 128 MiB mỗi lượt dưới .maturin/codex-risk-401,
+codex-initial-margin-401 và codex-third-wallet-404. Giữ 5 GiB và
+100.000 inode, xóa ba scratch riêng, giữ 87 tệp, tăng 135.168 byte
+và 33 inode trống. Tiếp nhận AG406–415 riêng, đợi RETEST trên các
+tổ hợp đã nêu. CI và release tiếp tục dừng.
+
+#### AG406–415 · Tiếp nhận a535935, chờ đối chiếu ứng viên
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-intake)
+· [Biên nhận](ag_cases/baseline-406-415.json). Kiểm hồ sơ 244 ID mỗi
+vai trò, dựng độc lập 68 hàng mỗi bản, phát hiện 136 thay đổi cố ý
+trên hai bản. OMA kiểm clock, Q121 kiểm depth và phí, RI kiểm receipt.
+AG đã ACK RETEST 406, 407, 409. Giữ nguyên scope và nguồn đang chờ.
+Đọc log có sẵn trong RAM, không build, không tạo scratch hoặc xóa
+tệp. Theo ngân sách và dự phòng của phiếu. Lần xác minh cuối giảm
+4.096 byte trống trên volume dùng chung, inode không đổi. Giữ log gốc,
+chưa chạy lại các ID này trên e2d27fc. CI và release tiếp tục dừng.
+Bước kiểm toàn bộ 355 nguồn AG đã lưu của mốc 405 đạt sau 485 giây
+chờ slot quick, giữ nguyên tiến trình khác.
+
+#### AG431–440 · Giao kiểm sau AG430 và RETEST đã nhận
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-440) và
+[phiếu](QUANTBT_AG_ROLLING_R431_R440_VI.md). Đã đối chiếu các cây
+Q121, RI, OMA, NEXT-07, MAC và causal. Chỉ thêm kế hoạch tại causal,
+không sửa hợp đồng hay tệp đang chạy. OMA đối chiếu clock khớp và
+bảo vệ, Q121 đối chiếu reserve, phí và funding, MAC xác minh NAV
+và rủi ro danh mục, RI kiểm dữ kiện được nhận. AG chạy hai bản a535935
+theo từng ID, Codex tái hiện sai lệch, sửa lỗi đã xác minh rồi kiểm
+ứng viên. Mỗi vòng tăng tối đa 1 GiB, dư 5 GiB và 100.000 inode,
+giữ log và chỉ dọn scratch đã ngừng. Chưa có kết quả AG431–440.
+Không bật CI hoặc phát hành.
+
+#### AG416–420 · Nhận 184 ID mỗi vai trò a535935, AG417 còn PARTIAL
+
+[Hồ sơ](ag_cases/baseline-416-420.json) và [giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag416-intake).
+Q121 kiểm phí và capacity, OMA kiểm activation, RI kiểm prefix.
+Đã gửi AG417 RETEST vào CHANNEL sau gói đến 430. Chưa có kết quả
+ứng viên. AG dọn scratch gói, tăng 688.128 byte và 124 inode trống.
+Codex chỉ đọc hồ sơ và ghi biên nhận, không build hay tạo scratch.
+Trong lúc đối soát giảm 12.288 byte và một inode trống trên volume
+chung, vẫn dư trên 5 GiB và 100.000 inode. Giữ nguyên các job khác.
+
+#### AG425 · PASS local đối chứng thời điểm TP
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag425-clock) và
+[receipt](ag_cases/verification-shared-tp.json). MAC kiểm NAV, OMA
+kiểm thời điểm TP và Q121 đối chiếu phí. Mỗi vai trò e2d27fc đạt
+24 ID độc lập. Chưa tính gói AG421–430 đang chờ. Lượt riêng
+.maturin/codex-shared-tp-425 dự toán 128 MiB, dư 5 GiB và 100.000
+inode. Dọn scratch hết dùng, giữ 14 tệp. Trên volume chung giảm
+552.960 byte trống, tăng 10 inode. Không đổi runtime hay CI.
+
+#### AG406–420 · PASS local theo quan sát của attempt-001
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag406-420-installed)
+· [Biên nhận](ag_cases/verification-406-420.json). Q121 và OMA
+đối chiếu 428 ID mỗi vai trò, 338 đối chứng độc lập. Không thay
+hợp đồng runtime. Lần .maturin/codex-ag406-420 giữ FAILED_COLLECTION,
+0 ca do tên module có tiền tố lưu trữ. Lần mới cùng gốc thêm -retry
+dùng đúng tên module. Mỗi lần giới hạn 128 MiB và một worker,
+dư 5 GiB và 100.000 inode. Chỉ dọn scratch đã ngừng, giữ lần lượt
+59 và 160 tệp. Mỗi lần tăng 45.056 byte và 11 inode trống.
+Đối soát lại lần nộp thứ hai riêng, chưa chạy CI.
+
+#### AG417 · PASS local cạnh tranh tại Open
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag417-open)
+· [Kết quả](ag_cases/verification-same-open.json). OMA và Q121,
+32 ID mới và 128 mô phỏng mỗi vai trò e2d27fc. Giữ giới hạn
+với order book thật. .maturin/codex-same-open-417 dùng một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Đã dọn scratch, giữ 14 tệp,
+tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
+
+#### AG421–430 · PASS local giới hạn theo attempt-001
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag421-430-installed)
+· [Biên nhận](ag_cases/verification-421-430.json). Q121, MAC và OMA
+kiểm 200 ID mỗi vai trò, 136 đối chứng và bốn guard clock riêng.
+Không thay runtime. .maturin/codex-ag421-430 chạy tuần tự một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 110 tệp,
+tăng 45.056 byte và 11 inode trống. CI và phát hành tiếp tục tạm dừng.
+
+#### AG441–450 · Đã lập phiếu nối sau AG440
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-450)
+· [Ca và oracle](QUANTBT_AG_ROLLING_R441_R450_VI.md). OMA giữ
+matching, Q121 giữ ledger, MAC giữ phân bổ. Một worker, 1 GiB mỗi
+vòng, dự phòng 5 GiB và 100.000 inode. Exit từng vòng cần trace,
+đối chứng âm, xác minh độc lập và cleanup. Lập phiếu không chạy
+build hay test. Chờ bằng chứng riêng, không mở CI.
+
+#### AG401–417 · Đã chạy lại attempt-002, còn PARTIAL
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag401-417-retest)
+· [Receipt](ag_cases/verification-retest-401-417.json). Q121 kiểm
+phí và vị thế, OMA kiểm giá và thứ tự, MAC kiểm các ví. 225 lượt
+mỗi vai trò gồm bốn PARTIAL AG403/405. Chờ AG403/406 sửa guard.
+.maturin/codex-ag401-417-retest chạy một worker, 128 MiB, dư
+5 GiB và 100.000 inode. Đã dọn scratch, giữ 110 tệp, tăng 45.056
+byte và 11 inode trống. Không thay runtime hay phạm vi phát hành.
+
+#### AG431–435 · BASELINE_ONLY
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-435-base)
+· [163 ID](ag_cases/baseline-431-435.json). Q121 kiểm ACK và hold,
+OMA kiểm clock chạm. Còn đối chứng và chạy ứng viên. AG thu hồi
+scratch, tăng 688.128 byte và 124 inode trống. Codex chỉ kiểm bản
+lưu, trên volume chung giảm 8.192 byte và một inode trống, không
+tạo scratch. AG đã ACK phiếu AG441–450 qua CHANNEL.md.
+
+#### AG439 · PASS local điểm chạm maintenance của hai mã
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag439-frontier)
+· [Biên nhận](ag_cases/verification-shared-risk-439.json). MAC giữ
+portfolio, OMA giữ thứ tự, Q121 kiểm closeout và writeoff. Ca riêng
+đạt 96/96 trên từng vai trò e2d27fc. Chưa nghiệm thu cả AG436–440
+trên ứng viên. .maturin/codex-shared-risk-439 giới hạn một worker
+128 MiB, dư 5 GiB và 100.000 inode. Dọn scratch, giữ 14 tệp,
+tăng 45.056 byte và 11 inode trống. Không thay runtime hay CI.
+
+#### AG403 · PASS local correction sau thoát một phía
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag403-correction)
+· [Biên nhận](ag_cases/verification-hedge-403.json). Q121 giữ
+episode, OMA kiểm fill. 16/16 mỗi wheel e2d27fc, gồm Short đóng
+một phần hoặc toàn bộ. Giới hạn một mã, một correction và một ví.
+.maturin/codex-hedge-correction-403 dùng 128 MiB, dư 5 GiB và 100.000
+inode. Dọn scratch, giữ 14 tệp, tăng 45.056 byte và 11 inode trống.
+Không đổi runtime, CI hoặc phát hành.
+
+#### AG431–440 · Đã tái hiện, AG438 cần sửa
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag431-440-installed)
+· [Receipt](ag_cases/verification-431-440.json). OMA/Q121 kiểm
+274 ID và 23 lượt AG403/406. RI giữ giới hạn reader. MAC nhận lỗi
+lịch thiếu dòng. Đối chiếu Q121, RI, OMA, NEXT-07, MAC và causal,
+không đồng bộ nhánh. Chỉ sửa đường suy ra lịch native_portfolio
+trên causal, sau đó kiểm direct, prepared, lịch tường minh và
+các ca portfolio chịu ảnh hưởng trên hai bản cài. Chưa mở CI.
+.maturin/codex-ag431-440 giới hạn 128 MiB, dư 5 GiB và 100.000 inode.
+Dọn scratch, giữ 130 tệp, tăng 1.847.296 byte và 49 inode trống.
+
+#### AG451–455 · Đã giao tiếp qua CHANNEL
+
+[Phiếu](QUANTBT_AG_ROLLING_R451_R455_VI.md)
+· [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag451-455).
+Tiếp nối AG450 theo phạm vi rolling, không thay đổi ABI, CI hay
+phát hành. Mỗi lượt một worker, 1 GiB, dư 5 GiB và 100.000 inode.
+Giữ nguyên job khác. Đang chờ bằng chứng và cleanup của AG.
+
+#### AG438 · Sửa lịch suy ra của native_portfolio
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag438-clock)
+· [Biên nhận](ag_cases/verification-calendar-438-source.json).
+MAC sở hữu lịch direct và prepared. Đã đối chiếu các nhánh tại
+b519fce. Giữ nguyên các caller khác của hàm chuẩn hóa Q121, ABI,
+WFO, kế toán, OMA và RI. Giữ HEAD causal cho job đã xếp hàng và
+ghi commit local trên fix/causal-portfolio-clock-438 cùng nền.
+12/72 lỗi mỗi bản cài e2d27fc, sau sửa 182/182 trên source. Để
+tái lập kết quả cũ, truyền lịch tường minh. Còn kiểm hai wheel.
+
+Mỗi lượt một worker, dư 5 GiB và 100.000 inode. Hai lượt trước và
+source dùng ngân sách 128 MiB mỗi lượt. Sau dọn scratch, dung lượng
+trống lần lượt tăng 1.298.432 và 1.605.632 byte, inode tăng 45 và
+34. Lượt installed 512 MiB ở .maturin/codex-calendar-438-after
+chỉ dọn thư mục trong inventory khi đã kiểm. CI vẫn dừng.
+
+#### AG441–445 và AG431/433/435 lần hai · Intake
+
+[Guide và số liệu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-445-packets).
+Xác minh manifest, hai bản ghi từng lượt, cleanup AG441–445 và
+280 chuỗi có thể tính lại trong 318 ID mỗi vai trò trên a535935.
+Chưa xác nhận lại trên e2d27fc. Q121 và OMA kiểm lại từng ID,
+origin và ELF. AG444 qua session Rust, không suy ra từ bộ đếm
+public. Hai lượt Codex ở .maturin/codex-ag441-443 và codex-ag444-445
+mỗi lượt 128 MiB, một worker, dư 5 GiB và 100.000 inode, chỉ dọn
+scratch khi đã xác minh. Không thay đổi hợp đồng của RI hoặc MAC.
+
+#### S4 · Nhận việc nhỏ khi một cgroup bị giới hạn cục bộ
+
+[Guide S4](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s4).
+Bobby sở hữu cấu hình, Codex kiểm và áp dụng riêng helper, AG dùng
+launcher hiện có. Kiểm tại nền 37b57bb và b519fce, không đổi Q121,
+OMA, RI, NEXT-07, MAC hay các job đã đặt. Ngân sách local 64 MiB,
+dự phòng 5 GiB và 100.000 inode. Chỉ dọn tmp sau unit test, giữ
+hash, bản gốc, log và kết quả. Exit cần kiểm chặn, nhận, FIFO,
+giới hạn, PID và cleanup. CI và phát hành vẫn dừng.
+
+S4 đạt trên máy Bobby lúc 11:31 UTC ngày 21/12/2026.
+[Biên nhận](ag_cases/primus_s4/receipt.json). 11 ca hồi quy và
+14 ca mới đạt. Kiểm lại 14 ca trên helper đã cài. Giữ start tick
+của 8 PID. Probe và quick nhận lần lượt PID 286746 và 284097,
+quan sát 14 mẫu có đủ bốn slot đang chạy. Không thay launcher,
+unit, khóa, thứ tự hàng chờ hay giới hạn của job. Main và check
+vẫn phải chờ slot riêng. Không suy ra throughput hay an toàn cho
+tải khác. Kiểm 24 tệp sau khi dọn tmp, giữ 176.128 byte trước
+receipt. Toàn host giảm 18.075.648 byte trống và 290 inode trong
+khoảng có nhiều job đồng thời. CI và phát hành vẫn dừng.
+
+#### AG441–445 và ba lần kiểm lại · Installed e2d27fc đạt
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag441-445-installed).
+318/318 mỗi vai trò, 280 chuỗi dựng lại mỗi bản. Giữ lần lỗi kiểm
+đường dẫn manifest AG444–445, sửa launcher local để kiểm đúng
+worktree trước khi chạy lại. Q121/OMA giữ owner như intake.
+Sau dọn scratch hai lượt, kiểm lại 70 và 35 tệp. Trống tăng lần
+lượt 3.616.768 byte và 113 inode, 45.056 byte và 11 inode.
+Còn AG438 installed trên ứng viên mới và các gói sau AG445.
+Không thay runtime, ABI, CI hay trạng thái phát hành.
+
+#### AG446–450 · Kiểm bàn giao local sau khi khơi thông quick
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag446-450-intake).
+Đã xác minh hồ sơ 187 ID mỗi vai trò trên a535935. AG446 có lỗi
+fixture đã chỉnh và lưu lần lỗi. Đối chiếu riêng 54 chuỗi vốn
+mỗi vai trò. Q121/OMA còn kiểm chéo trên ứng viên, AG451–455
+đã bắt đầu. Không thay engine hoặc trạng thái CI.
+
+#### AG456–465 · Giao hai lô kiểm sau AG455
+
+[Phiếu](QUANTBT_AG_ROLLING_R456_R465_VI.md)
+· [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag456-465).
+Đã đối chiếu các nhánh tại 6934498 và b519fce. Q121, OMA và RI
+giữ owner theo guide. Một worker, tối đa 1 GiB mỗi vòng, giữ
+5 GiB và 100.000 inode. Kiểm và lưu từng vai trò, biên bản dọn
+scratch và đối chứng âm. Đang chờ AG. Chưa mở CI hay phát hành.
+
+#### AG446–455 · Replay hai bản cài e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag446-455-installed).
+Đối chiếu tại 67567b9 và b519fce. Q121/OMA giữ quyền thực thi,
+MAC giữ lịch portfolio, RI đọc kết quả. Mỗi vai trò lặp lại đủ
+335 ID gồm 4 đối chứng lỗi AG438. Mỗi lô 128 MiB, một worker,
+dư 5 GiB và 100.000 inode. Kiểm lại 60 tệp mỗi lô sau dọn scratch.
+Lô 446–450 giảm 180.224 byte trống, tăng 11 inode. Lô 451–455 tăng
+1.298.432 byte và 45 inode. Còn đối chiếu lịch đã sửa trên cặp mới.
+
+#### AG451 · Hồi quy lịch giao dịch của ba mã
+
+[Oracle và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag451-daily).
+MAC xác minh source 230/230, gồm 48 ca mới, 96 ca lịch trước và
+86 ca P07. 23 cảnh báo legacy. Còn kiểm wheel mới. Một worker,
+128 MiB, dư 5 GiB và 100.000 inode. Sau cleanup giữ 10 tệp đã
+xác minh, trống tăng 1.605.632 byte và 34 inode. Không đổi runtime.
+
+#### AG466–475 · Phân công nối tiếp AG456–465
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag466-475)
+và [ma trận](QUANTBT_AG_ROLLING_R466_R475_VI.md). Tại 1b8fff9,
+giữ lượt lịch portfolio b519fce đang xếp hàng. Q121 và OMA kiểm
+entry, trigger, sửa lệnh, depth và khôi phục. MAC và RI kiểm vốn,
+mark/FX và phân bổ funding. Mỗi vòng AG một worker, 1 GiB, chừa
+5 GiB và 100.000 inode. Bàn giao từng ID kèm replay, đối chứng âm
+và biên nhận cleanup. Chờ bằng chứng. CI và phát hành vẫn dừng.
+
+#### AG436, AG438 và AG440 · Chốt đối chứng lần hai
+
+[Chi tiết](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag436-440-repeat).
+Q121, MAC và RI nhận 67 ID mỗi vai trò trên e2d27fc, 42 dòng mỗi
+vai trò tính lại, gồm phạm vi clock phí, lot và reader. Riêng 4 ID
+lịch cũ tái hiện sai lệch đã sửa trên source. Một worker, 128 MiB,
+dư 5 GiB và 100.000 inode. Sau cleanup xác minh lại 40 tệp, trống
+tăng 1.847.296 byte và 49 inode. Chưa kết luận cho wheel lịch mới.
+
+#### AG456–460 · Nhận lô thứ nhất
+
+[Biên nhận Q121 và OMA](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag456-460-installed).
+Hai wheel e2d27fc đạt 116 ID mỗi vai trò. Kiểm riêng 96 dòng
+và đột biến thiếu fill. Còn kiểm thêm rebate cùng thời điểm IOC.
+Hai lượt tuần tự, mỗi lượt 128 MiB, một worker, dự phòng 5 GiB và
+100.000 inode. Giữ 30 và 40 tệp, tăng tổng 90.112 byte trống và 22
+inode qua hai lần dọn scratch. Không thay đổi runtime.
+
+#### Q121/OMA · Stop-limit qua Open và nhiều lần chạm
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#stop-retouch).
+48 ca mới đạt trên mỗi vai trò e2d27fc, cùng ELF, cùng ID. Một
+worker, 128 MiB, dư 5 GiB và 100.000 inode. Xác minh 12 tệp sau
+dọn scratch, tăng 45.056 byte trống và 11 inode. Không đổi engine.
+
+#### AG461–464 · Queue, phí, mark/FX và expiry
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag461-464-installed).
+Q121, OMA, RI nhận 101 ID mỗi vai trò e2d27fc, đối chiếu 90 dòng
+gồm số liệu và nhãn. Còn kiểm sửa giá khi có partial, biên 1 ns và
+correction đổi clock. Hai lượt một worker, 128 MiB mỗi lượt, chừa
+5 GiB và 100.000 inode. Giữ 60 tệp, tổng trống tăng 90.112 byte và
+22 inode sau cleanup. Không đổi runtime hay mở CI.
+
+#### AG476–485 · Giao hai lô tiếp theo
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-485)
+và [phiếu](QUANTBT_AG_ROLLING_R476_R485_VI.md). Từ 2550552,
+Q121 và OMA kiểm FOK, trailing, reserve, queue và funding khi
+thiếu depth. MAC và RI đối chiếu quyền và đáo hạn theo owner. AG
+một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode, nộp
+từng ID cùng cleanup. Chờ kiểm chứng độc lập. CI vẫn dừng.
+
+#### AG460/462/464/465 · Đóng đối chứng bổ sung
+
+[Guide và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag460-465-second).
+Q121, OMA và RI nhận 163 ID mỗi vai trò, 144 dòng tính độc lập.
+Chốt thứ tự rebate theo fixture, partial amend, completion khi
+correction tới muộn và hồi giá sau FOK. Không thay runtime. Một
+worker, 128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch tăng
+45.056 byte trống và 11 inode, kiểm lại 50 tệp giữ nguyên.
+
+#### AG465–470 · Nhận đối chứng trên e2d27fc
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag465-470-installed).
+Q121 và OMA đối chiếu 238 ID mỗi wheel, 205 dòng qua oracle.
+Giữ phạm vi controller, guard, engine và lịch sử riêng. Một worker,
+128 MiB, dự phòng 5 GiB và 100.000 inode. Dọn scratch tăng 45.056
+byte trống và 11 inode. Xác minh lại 70 tệp. Không đổi runtime.
+
+#### AG471–475 và AG463.002 · Đối chiếu cuối gói AG466–475
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag471-475-installed).
+Q121/OMA kiểm reconnect, phí và MM. MAC/RI kiểm mark, FX, owner và
+funding correction. Nhận 191 ID mỗi vai trò, riêng 33 ID kiểm lại
+AG463. Cộng với hai lô trước là 592 lượt test mỗi vai trò e2d27fc
+trong lần nhận này, gồm 54 AG465 gốc, 342 AG466–475 và 196 của
+năm lần bổ sung. Các lô có ca lặp. 507 đối chứng âm độc lập trên
+workload là số riêng. Giữ giới hạn về phạm vi chung của hai clock.
+Hai lô cuối 128 MiB mỗi lô, kiểm JSON 8 MiB, một worker, chừa 5 GiB
+và 100.000 inode. Giữ 50 + 30 + 8 tệp. Dung lượng trống toàn máy
+tăng 1.339.392 byte và 23 inode qua ba lần dọn, kể cả biến động do
+job khác. Chưa xác nhận wheel AG438, AG451. CI và release vẫn dừng.
+
+#### AG486–495 · Giao song song khi nhận AG476–485
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-495)
+và [phiếu](QUANTBT_AG_ROLLING_R486_R495_VI.md). Mốc bàn giao
+ac46d11, cây chạy b519fce. Q121 và OMA kiểm print chung, amend,
+protection và thanh lý. MAC và RI kiểm entitlement, revision, expiry
+và deficit. Exit từng ID cần input, oracle, đối chứng âm, bằng chứng
+hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
+từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
+
+#### AG476–485 · Nghiệm thu hai bản cài e2d27fc
+
+[Guide và bảng từng vòng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-485-installed).
+Q121/OMA nhận 208 + 134 ID mỗi vai trò. MAC/RI kiểm ngân sách, fee
+volume, phân bổ và receipt. So 323 hàng, 5 lỗi và 1.100 biến đổi
+âm riêng. Giữ lịch sử direct v1 và ghi rõ phần cần mở rộng ở AG476,
+477, 482 và 483. Một worker probe, 128 MiB mỗi lô, 8 MiB kiểm JSON,
+chừa 5 GiB và 100.000 inode. Cleanup giữ 61 + 60 + 5 tệp, dung lượng
+trống tăng 3.661.824 byte và 124 inode. Không sửa engine. Wheel mới
+AG438/451 còn chờ check. CI và phát hành dừng.
+
+#### AG476, 477, 482, 483 · Đối chứng clock và quyền bán
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag476-483-arrival).
+Q121 và OMA chốt 54 + 48 ID trên mỗi wheel e2d27fc bằng fill, phí,
+NAV, reserve, funding và restore ở route hỗ trợ. Giữ các vector cũ
+theo đúng thời điểm gửi. Tách receipt khỏi lệnh thực đến. Một worker
+probe, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Đã kiểm nguồn,
+origin, JUnit, hash wheel và ELF. Cleanup giữ 13 + 12 tệp, dung lượng
+trống tăng 90.112 byte và 22 inode. AG xác nhận AG486–495, đã khởi
+động AG486–490. Giữ riêng lượt check AG438 và AG451 phụ thuộc.
+
+#### AG496–505 · Giao song song khi nhận AG486–495
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-505)
+và [phiếu](QUANTBT_AG_ROLLING_R496_R505_VI.md). Mốc bàn giao
+fb6b1db, cây chạy b519fce. Q121 và OMA kiểm touch, trigger,
+book và thuật toán. MAC và RI kiểm tiền giữ lại, phí và thời
+điểm nhận báo cáo. Exit từng ID cần input, oracle, đối chứng âm, bằng chứng
+hai vai trò, kiểm lại độc lập và cleanup. Theo dõi phần thiếu theo
+từng route. AG một worker, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Giao qua CHANNEL. CI và phát hành tiếp tục dừng.
+
+#### AG489–490 · Nghiệm thu bổ sung của Codex
+
+[Guide và lần kiểm lỗi](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag489-490-reject).
+Q121/OMA kiểm lệnh sửa khác owner, policy cũ và hợp lệ cùng grid,
+trail. 72/72 mỗi wheel e2d27fc, kể riêng hai lần sửa test. Đã công
+bố cách đọc audit và giới hạn mô phỏng. Một worker quick, 128 MiB,
+chừa 5 GiB và 100.000 inode. Giữ 24 tệp và dọn scratch, dung lượng
+trống tăng 3.616.768 byte và 113 inode. Giữ nguyên cổng CI.
+
+#### AG486–495 · Đối soát bàn giao và chạy lại AG491–492
+
+[Guide, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-495-controls).
+Q121/OMA kiểm gap, ưu tiên thanh lý và IOC. MAC/RI kiểm NAV, funding,
+phí và receipt. Đã đối soát 327 ID và chặn 6.968 sửa đổi đồng thời
+giá trị đo và đáp án. AG491–492 đạt 78/78 mỗi wheel e2d27fc.
+Tách khỏi phần chờ chạy lại AG486–490 và AG493–495. Một worker
+quick, 128 MiB, đối soát JSON 8 MiB, chừa 5 GiB và 100.000 inode.
+Giữ 30 + 5 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
+AG đã bắt đầu AG496–500. CI và phát hành tiếp tục tạm dừng.
+
+#### AG506–515 · Phiếu kế sau AG505
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag506-515)
+và [nhiệm vụ](QUANTBT_AG_ROLLING_R506_R515_VI.md). Q121/OMA phụ
+trách FOK, suffix BAR1M, risk và hedge. MAC đối soát quyền chi,
+phí tối thiểu và partial. Q121/RI kiểm fixing cũ, expiry, transfer
+và FX. AG kiểm a535935 trên hai vai trò, giữ lệnh chờ hiện hữu.
+Exit từng ID có oracle, receipt, manifest, JUnit, so âm và cleanup.
+Codex kiểm lại độc lập trước khi kết luận trên ứng viên. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. CI và phát hành giữ dừng.
+
+#### AG493–495 · Đối soát sau khi đóng vị thế
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag493-495).
+Q121/OMA kiểm bill, thanh lý và số dư có dấu. MAC/RI kiểm phân bổ,
+nghĩa vụ từng ví và restore. 83/83 mỗi wheel e2d27fc gồm 75 ID mới
+theo nhãn AG và 8 hồi quy. Đạt trong fixture, giữ giới hạn V6.
+Một worker quick, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ
+40 tệp, dọn scratch, thay đổi dung lượng trống
++45056 byte và +11 inode. CI và phát hành giữ dừng.
+
+#### AG492 · Chốt fixing hai phía IOC
+
+[Guide, fixture và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag492-fixing).
+Q121/OMA kiểm 10, 10 và 6 lot ở −1, 0 và +1 ns. MAC/RI kiểm
+tiền từng ví, payment, clock và restore. 24/24 mỗi wheel e2d27fc.
+Giữ riêng lỗi launcher trước khi chạy. Một worker quick, 128 MiB,
+chừa 5 GiB và 100.000 inode. Giữ 14 tệp, dọn scratch, trống tăng
+45.056 byte và 11 inode. CI và phát hành giữ dừng.
+
+#### AG499 · Trailing và ACK
+
+[Guide, giới hạn và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag499-ack).
+Q121/OMA kiểm trailing qua partial, MAC/RI đối chiếu ACK và NAV.
+20 ID từ AG và 24 ID bổ sung đều đạt mỗi wheel e2d27fc. Một worker
+quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ 21 + 13
+tệp, dọn scratch, trống tăng 90.112 byte và 22 inode. Giữ riêng
+lỗi launcher trước khi kiểm đúng cây. CI và phát hành tạm dừng.
+
+#### AG486–490 · Đóng lô và tổng hợp AG486–495
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag486-490-replay).
+Q121/OMA kiểm FIFO, amend và trailing. MAC/RI kiểm fee hold, funding
+từng ví và quyền sửa. 166/166 mỗi wheel e2d27fc, tổng AG486–495
+327/327 mỗi vai trò. Guard và giới hạn kèm từng ID. Một worker
+probe, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 61 tệp, dọn scratch,
+trống tăng 3.616.768 byte và 113 inode. AG xác nhận AG506–515.
+CI và phát hành giữ dừng.
+
+#### AG497 · Tách giá kích hoạt khỏi giá giới hạn
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag497-constant).
+Q121/OMA kiểm điều kiện kích hoạt từng tick. MAC/RI kiểm tài sản
+và restore. 28 ID gốc và 24 bổ sung đạt mỗi wheel e2d27fc. Một
+worker quick, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode. Giữ
+19 + 13 tệp, dọn scratch, trống tăng 90.112 byte và 22 inode.
+CI và phát hành giữ dừng.
+
+#### AG496–500 · Kiểm độc lập bản bàn giao
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-500-controls).
+Q121/OMA dựng lại tick, OCO, partial và thanh lý. MAC/RI đối soát
+tiền, receipt và prefix. 144 ID gốc, 1.518 lần sửa có chủ đích đều
+bị phát hiện. Một worker đối soát JSON 8 MiB, giữ 5 tệp, không tạo
+scratch, chênh lệch 0 byte và 0 inode. AG496/498/500 chờ chạy lại
+96 ID trên hai wheel, một worker probe 128 MiB, chừa 5 GiB và
+100.000 inode. Chỉ chốt sau kiểm hash, JUnit và cleanup. AG504 qua
+bước nhận manifest, còn kiểm nghiệp vụ. CI và phát hành giữ dừng.
+
+#### AG496–500 · Hoàn tất nghiệm thu e2d27fc
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag496-500-installed).
+Q121/OMA kiểm tick thực thi, gap và liquidation. MAC/RI đối chiếu
+tiền và receipt. 96 ID còn lại đạt trên cả hai wheel, tổng 144/144
+mỗi vai trò. Một worker probe, 128 MiB, chừa 5 GiB và 100.000 inode.
+Giữ 41 tệp, dọn scratch, trống tăng 45.056 byte và 11 inode.
+CI và phát hành giữ dừng.
+
+#### AG516–525 · Giao kiểm song song với sửa AG506
+
+[Phiếu](QUANTBT_AG_ROLLING_R516_R525_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag516-525).
+Q121/OMA kiểm mã kết thúc, revision, hedge và MM. MAC/RI kiểm
+quyền sử dụng tài sản và completion theo receipt. AG giữ hai vai
+trò a535935. Codex sở hữu bản sửa. Exit theo ID cần input, oracle,
+đối chứng âm, JUnit, manifest, đối soát và cleanup. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Giữ CI và phát hành.
+
+#### AG506-F1 · Sửa lệch lifecycle và command report
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag506-f1).
+Q121 sở hữu Python cancel, OMA đối chiếu Rust và lệnh FOK, MAC/RI
+kiểm số liệu đọc lại. Đã rà nhánh tại a47505b và 677d9e2. Chỉ sửa
+runtime trên fix/causal-portfolio-clock-438 sau thay đổi calendar.
+Giữ nguyên HEAD và manifest cũ cho AG438 và AG451. Trước sửa 32/96
+ca đỏ mỗi vai trò. Sau sửa 427/427 mỗi wheel, ELF 96d246d8. Một
+worker quick, intake 32 MiB, đối chứng 128 MiB và build Python
+512 MiB, chừa 5 GiB và 100.000 inode. Intake và baseline đã dọn,
+trống tăng 45.056 byte và 11 inode. Giữ môi trường đang kiểm 14
+gói còn lại, chốt cleanup khi xong. CI và phát hành tạm dừng.
+
+#### AG501–516 · Nghiệm thu cuốn chiếu và lịch AG438/451 trên bản ghép
+
+[Guide, owner và phép kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag501-515-installed)
+· [Lịch danh mục](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#calendar-438-installed)
+· [SHA, JUnit, đối chứng và cleanup](ag_cases/verification-501-516.json).
+Chốt runtime 24d798a, tree b3c08a29. Cả hai wheel aa2fca2c trên ELF
+96d246d8 đạt 1.297 ID riêng mỗi vai trò. Đã đối chiếu 354 ID AG
+(322 mới, 32 hồi quy) và 226 đối chứng âm trên bản sao. Tách lịch
+tường minh và lịch hợp trong Phase 16, giữ lỗi gốc, không đổi engine
+để khớp kỳ vọng của lịch cũ. Chốt FX khi thiếu quan sát trung gian.
+Kiểm hash và biên dịch 489 nguồn AG. MAC nhận kết quả lịch trên
+bản ghép. Lượt check AG438 cũ vẫn tách biệt, tiến trình chờ nối
+AG451 cũ đã thoát 143 trước khi chạy. Giữ nguyên các nguồn đã ghim
+trên causal-execution-conformance. Không chuyển kết quả sang SHA cũ.
+
+Giữ ngân sách 512 MiB cho hai cài đặt và hồi quy bổ sung, 8 MiB cho
+đối chứng trên JSON, một worker, tối thiểu 5 GiB và 100.000 inode.
+Đã kiểm lại 2.039 file sau cleanup, trống tăng 66.658.304 byte và
+4.625 inode. AG đã ACK phiếu 516–525. Kiểm tiếp từng ID từ AG517
+khi nộp. Giữ CI, push và phát hành ở trạng thái tạm dừng.
+
+#### AG519 · Chốt phần một lot, theo dõi riêng phần partial
+
+[Guide và kết quả](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag519-one-lot).
+Đạt 28/28 mỗi vai trò 24d798a, thêm 26 mới và 2 hồi quy. Kho có
+490 file kiểm nguyên vẹn. OMA và Q121 chờ 24 ca Rust sau TP đầu,
+đối chiếu direct và prepared, cùng bar hoặc bar sau, long/short,
+vốn ngay dưới, bằng và trên maintenance. Một worker quick,
+128 MiB chung và 8 MiB cho hồ sơ, dự phòng 5 GiB và 100.000 inode.
+Bằng chứng 28 ca đã niêm phong, chênh lệch 0 byte và 0 inode.
+Giữ scratch đang cấp cho lượt partial, chốt riêng khi job kết thúc.
+
+#### AG520 · Tiếp nhận gói trước khi chạy lại
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag520-intake).
+Bộ đối chiếu độc lập trên 12 dòng từ gói 16 ID của AG đã đạt.
+Một worker đọc JSON, 8 MiB, giữ 5 GiB và 100.000 inode. Giữ 9 file,
+trống đổi 0 byte và 0 inode. Chờ nghiệm thu installed trên 24d798a
+sau lượt partial AG519, gồm kiểm tổng lượng từng fill tại C3.
+
+#### AG526–535 · Bàn giao liên tục sau AG525
+
+[Guide và phiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-535).
+Đã rà tại a071b2a với Q121, RI, OMA, NEXT-07 và MAC. Chỉ thêm test,
+chưa đổi hợp đồng hay đồng bộ nhánh. AG kiểm trước trên lịch sử,
+Codex nhận theo ID, tái hiện và sửa trên nhánh tích hợp. Exit từng
+ID cần kiểm chứng nhánh, input và oracle độc lập, warm/cold khi
+hỗ trợ, JUnit hai bản cài, bằng chứng âm, cleanup và giới hạn.
+Một worker Primus, 1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode.
+CI và phát hành vẫn dừng.
+
+#### AG519 · Chốt Rust partial sau TP1
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag519-partial).
+Q121 và OMA chốt 24 ca bổ sung trên cả hai bản cài 24d798a,
+ELF 96d246d8. Sửa fixture thiếu stop, giữ log 24 lỗi đầu vào.
+Đủ 28 ca một lot và 24 ca partial, không cộng lại hồ sơ một lot.
+Giữ 39 file, dọn 3.616.768 byte và 113 inode trong ngân sách đã
+ghim 128 MiB. Không đổi runtime. AG526 tiếp tục với hai TP và
+runner theo phiếu đã giao, CI và phát hành vẫn dừng.
+
+#### AG517–525 · Nghiệm thu trên hai vai trò cài đặt
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag517-525-installed)
+· [Kết quả và cleanup](ag_cases/verification-517-525.json).
+OMA kiểm revision, ACK và pool. MAC kiểm vốn chung. Q121 kiểm
+ledger và RI kiểm thời điểm đọc kết quả. Đã rà phần giao Q121, RI,
+OMA, NEXT-07 và MAC. Không đổi runtime hoặc đồng bộ nhánh.
+
+Ứng viên 24d798a, wheel trực tiếp và wheel từ sdist aa2fca2c,
+ELF 96d246d8. Đạt 137 ID AG517–518 và AG520–525 mỗi vai trò.
+Đủ 189 ID AG516–525 khi tính AG516 và AG519 đã chốt. Thêm 12 ca
+ba revision và 12 ca hai chủ sửa lệnh cùng timestamp. Giữ JUnit
+đầu vào lỗi của bộ ba revision, khắc phục khoảng hiệu lực trước
+khi nghiệm thu. Sửa đối chứng âm AG524 và phép cộng fill AG520.
+Tổng tích lũy 1.510 ID duy nhất mỗi vai trò theo hợp JUnit,
+gồm 1.297 trước đó, 28 AG519, 24 partial TP, 137 và 24 ca trên.
+Hai vai trò có cùng tập ID. Kho kiểm lại khớp 498 file AG.
+
+Một worker Primus, 128 MiB mỗi lô, chừa 5 GiB và 100.000 inode.
+Giữ 20 file ở codex-pool-520 và 107 ở codex-517-525. Mỗi lô
+tăng trống 45.056 byte và 11 inode sau dọn scratch. Tiếp nhận
+[AG526–535](QUANTBT_AG_ROLLING_R526_R535_VI.md) theo từng ID.
+Giữ điều kiện riêng cho parity paper/live. CI và phát hành dừng.
+
+#### AG536–545 · Giao tiếp sau AG535
+
+[Hướng dẫn và phiếu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-545).
+Tiếp tục theo ủy quyền kiểm định cuốn chiếu. Đã đối chiếu phần giao
+Q121, RI, OMA, NEXT-07 và MAC tại 42d2a81. Chỉ giao test. AG thử
+từng ID trên a535935, Codex kiểm độc lập trên ứng viên. Exit cần
+JUnit hai vai trò, hash nguồn, oracle mới, đối chứng thay đổi một
+trường và cleanup. Một worker AG, 1 GiB mỗi vòng, dự phòng 5 GiB và
+100.000 inode. Chờ bằng chứng theo từng nhánh. Không đổi hợp đồng,
+CI, phát hành hoặc tài nguyên máy.
+
+#### AG526–534 · Đọc lại lịch sử và giữ phạm vi nghiệm thu
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-534-intake).
+Đối chiếu tại c2c8108, Q121 và OMA giữ execution và risk, MAC giữ
+cấp vốn, RI kiểm receipt. Không ghép hoặc đổi runtime. Chốt 268 ID
+trên a535935, kho 507 file. Đối soát độc lập thấy 1.012/1.012 phép
+thử âm trên 190 dòng chính. Giữ riêng sai khác file AG528–530.
+Một worker đọc biên nhận, 16 MiB, chừa 5 GiB và 100.000 inode.
+Giữ bảy file, không tạo scratch, chênh lệch 0 byte và 0 inode.
+Đợi hai bản cài 24d798a theo từng nhóm, chưa cộng vào 1.510 ID.
+Check AG526–532 và probe AG533–534 có thư mục riêng, tối đa
+128 MiB mỗi nhóm. AG535 chờ bằng chứng riêng. CI và phát hành dừng.
+
+#### AG535–545 · Theo dõi bàn giao khi chờ worker
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag535-monitor).
+Codex giữ bộ đọc sau rà phần giao tại 16e692d. Không thay đổi
+runtime. Ba kiểm thử thư viện chuẩn đạt, đọc thực AG535 chưa
+niêm phong. Dự toán kiểm 16 MiB, chừa 5 GiB và 100.000 inode.
+Giữ sáu file, trống đổi 0 byte, 0 inode. Snapshot chung tối đa
+3 MiB và tệp tạm thay nguyên tử. Trạng thái sơ bộ không thay
+nghiệm thu installed. Không khởi động thêm lượt test từ bộ đọc.
+
+#### AG546–565 · Nối việc khi kiểm định độc lập
+
+[Guide cùng 20 yêu cầu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag546-565).
+Đã rà tại c3adb44 với Q121, RI, OMA, MAC và NEXT-07. Chỉ giao
+kiểm thử theo ủy quyền hiện có. AG giữ a535935, Codex rà riêng
+ứng viên. Một worker AG, 1 GiB mỗi vòng, chừa 5 GiB và 100.000
+inode. Exit từng ID cần nguồn đã niêm phong, JUnit hai vai trò,
+trace từng fill, đối chứng âm, cleanup và giới hạn. Phiếu mới
+chưa có kết quả. Giữ CI và phát hành tạm dừng.
+
+#### AG526–535 · Nghiệm thu installed và tiếp nhận AG536–565
+
+[Guide và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag526-535-installed)
+· [Biên nhận](ag_cases/verification-526-535.json).
+Đã rà giao tại 2ff7411. Q121 và OMA giữ matching, tiền và margin,
+MAC giữ vốn chung, RI giữ clock báo cáo. PASS_SCOPED trên 24d798a
+cho 292/292 mỗi vai trò, 1.802 ID cộng dồn. Kiểm 508 tệp lưu trữ.
+Giữ log AG526 thiếu workload và lần AG535 bị ngắt. AG528–530 chỉ
+áp dụng cho nguồn đã niêm phong. Không sửa runtime, không suy
+parity venue hay paper/live.
+
+Ba thư mục nghiệm thu, mỗi nhóm tối đa 128 MiB, chừa 5 GiB và
+100.000 inode. Đã kiểm lsof, dọn ba scratch riêng và kiểm lại
+185 tệp giữ nguyên. Chênh lệch trống cộng qua ba lần dọn là
++7.278.592 byte và +237 inode. AG đã ACK hai phiếu, START
+AG536–540 lúc 05:14 UTC ngày 22/12/2026, nối tới AG565 và báo
+bổ sung tại AG560. Codex nhận riêng từng ID. CI và phát hành dừng.
+
+#### AG536–542 · Đối soát trước khi chạy lại trên ứng viên
+
+[Guide, phạm vi và chứng cứ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-542-intake).
+Đã rà phần giao tại 762f0b5. OMA giữ matching và vòng đời,
+Q121 giữ phí và MM, RI giữ receipt. Đối soát hồ sơ AG a535935
+đạt 190 ID mỗi vai trò và 2.712 phép đổi trường trên 130 dòng.
+Ngân sách đọc lại 16 MiB, giữ sáu tệp, không có scratch, trống
+đổi 0 byte và 0 inode. Tách lần chạy trên 24d798a, một worker,
+128 MiB, chừa 5 GiB và 100.000 inode. Chưa cộng vào 1.802 ID.
+MAC và Q121 theo dõi AG543-B về ngưỡng nhận lệnh thứ hai và
+reserve trước fill. AG tiếp tục tới 565. CI và phát hành dừng.
+
+#### AG542 · Ngưỡng kích hoạt lần thanh lý thứ hai
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag542-mm-oracle).
+Đã kiểm phần giao tại 8ccf446. OMA và Q121 sửa kỳ vọng của ba
+fixture pool, giữ nguyên engine. Đọc lại số học 18 điểm và năm
+đối chứng biên đạt. Dự toán 16 MiB, giữ bảy tệp, trống đổi 0 byte
+và 0 inode. Biên nhận tại .maturin/codex-mm-frontier-542.
+Chờ JUnit và so workload của AG536–542 trên ứng viên rồi chạy
+ba tệp bằng primus-build, dự toán 128 MiB, chừa 5 GiB và 100.000
+inode. Cần JUnit từng vai trò và cleanup trước khi tính installed.
+
+#### AG536–542 · Đã kiểm trên hai bản cài của 24d798a
+
+[Guide và JUnit đã ghim](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag536-542-installed).
+Rà tại 5097338. PASS_SCOPED cho 190/190 mỗi vai trò, gồm 175 ID
+mới theo phiếu và 15 hồi quy. Tổng 1.992 ID, giữ giới hạn receipt
+và từng profile của OMA, Q121, RI. Đã dọn scratch riêng cho lô này,
+giữ 105 tệp, chênh lệch +3.616.768 byte và +113 inode. Còn chờ
+hồi quy ba tệp pool và kiểm AG543 trở đi. CI và phát hành dừng.
+
+#### AG542 · Chốt hồi quy trên hai bản cài
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag542-mm-installed).
+Đã rà phần giao tại a6bd0b4. OMA và Q121 đạt 102/102 mỗi vai trò
+với bộ test 5097338. Không cộng lại vào tổng ID AG. Dọn scratch
+riêng sau kiểm hash, giữ 17 tệp, tăng 45.056 byte và 11 inode
+trống. Tiếp tục kiểm AG543–545 và ba phép bổ sung 543-B, 538-B,
+544-B theo CHANNEL. Không đổi runtime, CI hoặc phát hành.
+
+#### AG566–585 · Nối bốn lô sau AG565
+
+[Guide, phiếu và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag566-585).
+Rà tại 59d85ea với AG 04e38c7, đối chứng a535935 và ứng viên
+24d798a. Chỉ thêm phiếu và kế hoạch. Không sửa symbol của OMA,
+Q121 hoặc RI. AG nối 566–570, 571–575, 576–580 và 581–585,
+gửi từng READY, báo trước ở 580. Codex nhận lần lượt, kiểm hash,
+sổ độc lập và hai bản cài rồi mới ghi nhận ID. Đang kiểm 543–545,
+dự toán 128 MiB cho hai vai trò, dọn riêng scratch sau đối soát.
+Giữ nợ kiểm bổ sung từng execution, dấu vị thế và ví phía client.
+CI, push và phát hành tiếp tục dừng.
+
+#### AG543–545 · Nhận 74 ID từ AG
+
+[Guide và oracle](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag543-545-intake).
+Kiểm tại 334eac2. Chỉ sửa hồ sơ kiểm, giữ hợp đồng runtime
+Q121, OMA và RI. Xác nhận 518 nguồn lưu, 50 ca chính, 1.210
+thử âm. Ngân sách 16 MiB, giữ cả 8 tệp trong codex-intake-543-545,
+không có scratch, chênh lệch 0 byte và 0 inode. Chờ hai JUnit
+ứng viên, bổ sung 538-B, 543-B và 544-B. CI vẫn tạm dừng.
+
+#### AG543–545 · Chốt ứng viên 24d798a
+
+[Biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag543-545-installed).
+Kiểm tại f32d0e0. OMA, Q121 và RI giữ nguyên hợp đồng. Đạt
+74/74 từng vai trò, tổng 2.066 ID mỗi vai trò. Dọn scratch riêng,
+giữ 71 tệp, tăng 45.056 byte và 11 inode trống. Chuyển kiểm bổ
+sung FOK, collateral và ví phí qua callback. Ngân sách 128 MiB,
+một worker, chỉ dọn scratch của codex-ag538b-543b sau kiểm hash.
+
+#### AG538-B, AG543-B · Kiểm depth, GTC và receipt ví phí
+
+[Guide và bằng chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag538b-543b).
+Rà tại 50c2971. OMA và Q121 kiểm 51 ID bổ sung, RI chỉ đọc
+dữ kiện đã nhận. Codex thêm 12 ca kiểm 15 cutoff, tách AG544-B.
+Hai vai trò đạt cùng tập 2.117 ID AG và 12 ID Codex. Kiểm 520
+nguồn. Giữ 50 tệp và log lượt đầu, dọn scratch, tăng 45.056
+byte và 11 inode trống. Chờ AG544-B và các lô 546–585 qua
+CHANNEL, không suy parity sàn. CI, push và phát hành vẫn dừng.
+
+#### AG586–605 · Thêm 20 vòng nối sau AG585
+
+[Guide và hợp đồng kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag586-605).
+Rà 9deefc7 với AG 04e38c7 và cây phối hợp b519fce. Chỉ thêm tài
+liệu. Đã kiểm mỗi fixture có mặt trên cả ba cây, không trùng tên
+fixture của hai lô 546–585. Bốn lô 586–590, 591–595, 596–600 và
+601–605. AG báo trước ở 600. Giữ nguyên hợp đồng Q121, RI, OMA.
+Chờ AG544-B. Trong lúc chờ kiểm tĩnh bản thảo AG546–575, ngân sách
+16 MiB, không tạo cache, giữ nguồn và log. Chưa cộng thêm ID runtime.
+CI, push và phát hành dừng.
+
+#### AG546–575 · Rà bản thảo khi chờ AG544-B
+
+[Guide và hai lần kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag546-575-draft).
+Tại bd345d3, không đổi symbol runtime. AG sửa fixture và cách
+ghi trace, Codex kiểm 12 đối chứng cho bộ đọc, rà lại 30 tệp.
+Chỉ chấp nhận kết quả tĩnh. Giữ 76 tệp kiểm, không tạo scratch,
+chênh lệch 0 byte và 0 inode. Cần JUnit và biên nhận hai vai
+trò theo từng ID. Không thay lịch hoặc tài nguyên của job khác.
+
+#### AG606–625 · Nối bốn lô sau AG605
+
+[Phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag606-625).
+Rà tại 5819f10, AG 04e38c7, phối hợp b519fce. Không đổi
+contract Q121, OMA, RI. Đủ 20 fixture trên ba cây, khác tên
+fixture 546–605. Giữ thứ tự chạy, AG báo trước ở 620.
+Codex kiểm AG544-B và AG546–548 trên 24d798a, bổ sung đối
+chứng khác chủ cho AG548. Dự toán mỗi lượt 128 MiB, dọn
+scratch riêng, giữ nguồn và logs. CI và phát hành dừng.
+
+#### AG544-B và AG546–548 · Nhận nguồn a535935
+
+[Phạm vi và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag544b-548).
+Tại 276cbca, AG 04e38c7 và phối hợp b519fce, đối chiếu 108 ID,
+tính độc lập 84 ca, bắt 1.810 sai khác chủ động. Đọc nguồn
+trong 16 MiB, giữ 5 tệp, không scratch, delta 0 byte và 0 inode.
+Chờ hai JUnit và workload ứng viên. Tách quyền reduce khác
+chủ ra khỏi kết quả AG548. Không đổi runtime hoặc cổng CI.
+
+#### AG549–610 · Rà đề và oracle trong khi đợi AG549
+
+[Đối chiếu Q121 và OMA](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag549-610-drafts).
+Tại 2b73f23, AG 04e38c7, phối hợp b519fce. Kiểm tĩnh 62 tệp,
+đối chiếu 24 cấu hình FOK, gửi lại AG551 và AG606–610. Giữ
+70 tệp trong ngân sách 16 MiB, không scratch, delta 0 byte và
+0 inode. Nợ hai bản cài và đối chứng sau sửa. Ghi rõ rủi ro
+SL bị hủy khi partial. Không thay engine hoặc cấu hình host.
+
+#### AG611–625 · Kiểm đường ghi workload và oracle AG551
+
+[Phạm vi kiểm](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag611-625-writer).
+Trên 915a9ca, AG 04e38c7, phối hợp b519fce. Q121 kiểm phép
+tính AG551 đạt 24/24 sau sửa. OMA yêu cầu đổi capacity AG606.
+RI cần biên nhận từng ID, bộ kiểm mới nhận ra 15 bản chỉ ghi
+trace. Giữ 40 tệp trong 16 MiB, không scratch, delta 0 byte và
+0 inode. Chờ JUnit và so workload trước khi nghiệm thu runtime.
+
+#### AG544-B và AG546–548 · Hai bản cài và quyền giảm khác chủ
+
+[Guide, test và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag544b-548-installed).
+Đối chiếu 04f2996 với phối hợp b519fce, AG 04e38c7 và runtime
+24d798a. Q121 và OMA đạt 204/204 mỗi vai trò. Tổng hợp JUnit
+2.333 ID mỗi vai trò. Hai lượt 128 MiB riêng, một worker,
+giữ 81 tệp. Hai scratch đã dọn, dung lượng trống tăng 90.112
+byte và 22 inode. AG607 kiểm hai chủ có tồn. CI vẫn dừng.
+
+#### AG549–565 · Xác nhận ứng viên theo phạm vi
+
+[Hợp đồng, giới hạn và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag549-565-installed).
+Kiểm 72548b4, phối hợp b519fce và AG 04e38c7. Trên 24d798a
+đạt 443/443 mỗi vai trò. Kiểm 308 ca chính và 2.734 thay đổi
+âm. Tổng 2.668 ID AG và 108 Codex mỗi bản. Một worker, 128
+MiB, giữ 236 tệp và hai consumer. Scratch đã dọn, dung lượng
+trống tăng 45.056 byte và 11 inode. Tách mốc FX của AG557,
+kế tiếp AG566–585. CI và phát hành vẫn dừng.
+
+#### AG557 · Bổ sung kiểm FX tại breach và arrival
+
+[Ca kiểm, giới hạn và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag557-fx-deadline).
+Rà tại 73f0906, AG 04e38c7, phối hợp b519fce. OMA và Q121
+đạt 24/24 mỗi vai trò 24d798a, gồm 16 cold restore và 8 guard
+trước native. Một worker, giới hạn 128 MiB. Giữ 13 tệp, dọn
+scratch riêng tăng 45.056 byte và 11 inode. Không đổi engine.
+
+#### AG566–570 và AG566-B · Trailing, partial và sửa hủy
+
+[Guide, oracle và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag566-570-installed).
+Nền 2e969ca, AG 04e38c7, phối hợp b519fce. Q121 và OMA
+đạt 183 AG cùng 120 Codex trên từng bản cài 24d798a.
+Đã loại lượt AG570 bị ngắt. Hai đợt nối tiếp, mỗi đợt một
+worker, 128 MiB, giữ 5 GiB và 100.000 inode. Giữ 113 tệp cùng
+hai consumer, dọn scratch riêng tăng 7.233.536 byte và 226 inode.
+Tiếp tục AG567-B và AG571–575. Chưa chạy CI hoặc phát hành.
+
+#### AG567-B và AG571–575 · Hạn GTD, sửa lượng và depth
+
+[Guide, giới hạn và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag567b-575-installed).
+Nền 98914ad, AG 04e38c7, phối hợp b519fce. Q121 và OMA chốt
+154 ID AG và 48 ID Codex trên mỗi bản cài 24d798a. AG571 chỉ
+xác nhận handler. AG574 chưa xác nhận đảo receipt. Đã gửi yêu
+cầu bổ sung riêng. Hai lượt tuần tự, mỗi lượt 128 MiB, một
+worker, giữ 5 GiB và 100.000 inode. Giữ 112 tệp cùng hai
+consumer. Dọn scratch tăng 90.112 byte và 22 inode. Kế tiếp
+AG576–585 trên cùng artifact. CI và phát hành vẫn tạm dừng.
+
+#### AG576–585 · Phí, reserve, funding V4 và V5
+
+[Guide và receipt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag576-585-installed).
+Nền bf32cb6, AG 04e38c7, phối hợp b519fce. Q121 và OMA
+đạt 248 ID AG cùng 32 ID Codex trên mỗi bản cài 24d798a.
+Hai lượt lỗi test được giữ riêng. Bốn lượt tuần tự, một worker,
+128 MiB mỗi lượt, giữ 5 GiB và 100.000 inode. Dọn scratch riêng
+tăng 180.224 byte và 44 inode, giữ 182 tệp cùng hai consumer.
+Kế tiếp kiểm riêng B của AG571, AG574, AG582, AG584 và
+[AG586–605](QUANTBT_AG_ROLLING_R586_R605_VI.md). Chưa đổi runtime,
+chưa chạy CI hoặc phát hành.
+
+#### AG626–645 · Giao trước bốn lô sau AG625
+
+[Guide, phạm vi và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag626-645)
+và [20 tình huống](QUANTBT_AG_ROLLING_R626_R645_VI.md).
+Rà tại d5b9381, AG 04e38c7 và phối hợp b519fce. Hai mươi fixture
+trùng hash trên cả ba cây, không trùng tên đầu bài AG546–625.
+OMA kiểm intrabar và BAR1M trước, Q121 kiểm depth và rủi ro theo
+phía, RI chỉ đọc kết quả đã công bố. Không đổi nguồn runtime,
+hợp đồng hoặc thứ tự công việc hiện tại. Áp dụng bài học AG571,
+AG574 và AG584 về đầu vào thực, receipt và hồi quy lặp.
+Chỉ mới giao việc. Đợi biên nhận từng ID rồi kiểm độc lập trên
+ứng viên. CI và phát hành tiếp tục tạm dừng.
+
+#### AG571-B, AG574-B, AG582-B và AG584-B · Chốt bốn yêu cầu bổ sung
+
+[Guide, oracle và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag571b-584b-installed).
+Rà tại 2af62e0, AG 04e38c7, phối hợp b519fce. Q121 kiểm lệnh
+sửa và reserve, OMA kiểm FIFO và identity, RI chỉ đọc receipt
+đã tới. 140/140 mỗi bản 24d798a. Tổng 3.393 ID AG và 332 Codex
+mỗi vai trò. Đã giữ 61 tệp, hai bản cài và artifact. Một worker
+128 MiB, chừa 5 GiB và 100.000 inode. Dọn scratch riêng tăng
+45.056 byte và 11 inode. Tiếp tục AG586–605 theo phiếu đã giao.
+Chưa đổi runtime hoặc chạy CI.
+
+#### AG586–600 · BAR1M, funding và thanh lý tại Open
+
+[Guide, biên nhận và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag586-600-installed).
+Rà tại d8f7c0f, AG 04e38c7, phối hợp b519fce. Mỗi bản cài
+24d798a đạt 352 ID AG, 24 ca giữ mốc hủy và 48 ca giữ vốn.
+Tổng theo JUnit 3.745 ID AG và 404 Codex. Đối chiếu 582 nguồn.
+Ba lượt tuần tự mỗi lượt một worker và 128 MiB, giữ 5 GiB
+và 100.000 inode. Giữ 108 tệp và hai môi trường, dọn scratch
+tăng 135.168 byte và 33 inode. OMA theo dõi AG589-B, AG592-B.
+Q121 theo dõi AG596-B và AG599-B. RI chỉ đọc sau receipt.
+Tiếp AG601–605 và các phiếu đã giao. Không đổi engine, CI và
+phát hành tiếp tục tạm dừng.
+
+#### WR01–08 · Sửa phân loại thắng, hòa và thua theo vị thế đã đóng
+
+[Guide và nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-08)
+· [Phiếu độc lập](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md).
+Rà tại 68a3612, AG 04e38c7, phối hợp b519fce. Q121 kiểm tổng phí,
+gross và funding, OMA kiểm lượng đảo chiều, RI kiểm tập mẫu hợp lệ.
+Ca đỏ 24/36 trên bản trước, source đạt 899/899 gồm 60 ca mới.
+Một worker mỗi lượt, 128 MiB cho đối chứng và 512 MiB cho ứng viên,
+giữ tối thiểu 5 GiB và 100.000 inode. Dọn cache hai lượt source và
+ca đỏ tăng 1.531.904 byte, giữ JUnit và manifest. Exit source đạt.
+Chờ kiểm hai bản cài và biên bản AG. Chưa chạy CI hoặc công bố.
+
+#### AG601–605 · Biên nhận trước thay đổi win rate
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag601-605-installed).
+AG 04e38c7, phối hợp b519fce, kiểm chồng tại 40cfa91. Q121 giữ
+claim, OMA kiểm GTD và tiền sau FX, RI chỉ đọc action đủ receipt.
+80/80 mỗi vai trò trên 24d798a. Giữ 66 tệp, hai môi trường và
+artifact. Hai lượt một worker, mỗi lượt 128 MiB, dự phòng 5 GiB
+và 100.000 inode. Dọn hai scratch tăng 90.112 byte và 22 inode.
+Tiếp WR01–08 và AG606–645. Không gộp sang chứng nhận sau sửa.
+
+#### AG589-B đến AG599-B · Nghiệm thu bốn yêu cầu bổ sung
+
+[Guide và sổ nợ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag589b-599b).
+Kiểm tại c45df51, AG 04e38c7 và phối hợp b519fce. OMA giữ FOK và
+quyền sử dụng depth, Q121 kiểm mandate, phí và funding, RI kiểm
+cutoff. Đạt 98/98 mỗi vai trò 24d798a. Một worker, 128 MiB, chừa
+5 GiB và 100.000 inode. Giữ 61 tệp, hai môi trường và artifact.
+Dọn scratch tăng 45.056 byte và 11 inode. Chờ AG606 và WR01–08.
+
+#### AG606–610 · Kiểm phần dư, ưu tiên và mức bảo vệ
+
+[Guide, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag606-610-installed).
+Tại eab554e, AG 04e38c7, phối hợp b519fce. OMA kiểm bracket
+và stop, Q121 đối soát giá vốn và tiền, RI đọc theo receipt.
+128/128 mỗi vai trò 24d798a. Một worker, 128 MiB, chừa 5 GiB
+và 100.000 inode. Giữ 41 tệp, hai môi trường và artifact.
+Dọn scratch tăng 45.056 byte và 11 inode. AG nhận toàn bộ kiểm
+độc lập WR01–08, tiếp AG611–645 và bổ sung AG606-B, AG610-B
+theo kết quả review. CI và phát hành tiếp tục tạm dừng.
+
+#### WR01 · AG646 kiểm win rate sau chia lệnh
+
+[Phạm vi và exit](QUANTBT_AG_WIN_RATE_WR01_WR08_VI.md) ·
+[Oracle và JUnit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-source-ag646).
+Nền e266826, AG 04e38c7. Hai wheel cũ a535935 cùng sai 12/32,
+source 40cfa91 đạt 32/32. Q121 kiểm lại cả hai wheel sau sửa
+với cùng fixture, giữ v1 và v2. Một worker, 128 MiB, chừa 5 GiB
+và 100.000 inode. Giữ 23 tệp, dọn scratch tăng 32.768 byte và
+8 inode. Chưa đóng installed, CI và phát hành vẫn tạm dừng.
+
+#### WR01–03 · Bàn giao installed tại 60fb0d8
+
+[Guide và các lỗi còn mở](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr01-03-installed).
+Nguồn 60fb0d8, AG 04e38c7. Mỗi wheel đạt 899/899 hồi quy và
+WR01 v2 32/32. WR02 v2 10/12 và WR03 v1 28/30. Giữ nguyên
+bằng chứng đỏ. Q121 phụ trách realized, phí và net. AG kiểm
+WR02-B, WR03-B và các gói đã giao. Codex đối chiếu trước khi
+đóng từng mục. Giữ hai môi trường và artifact. Một worker,
+512 MiB build, 128 MiB kiểm bổ sung, chừa 5 GiB và 100.000
+inode. Dọn scratch tăng lần lượt 56.430.592 và 57.344 byte,
+4.672 và 14 inode. CI và phát hành vẫn tạm dừng.
+
+#### WR02 v5 và WR04 v1 · Phí, receipt và funding
+
+[Biên nhận và ngoại lệ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02v5-04-installed).
+Tại 2895b7a, AG 04e38c7, giữ hai bản cài 60fb0d8. WR02 v5
+12/12 và WR04 v1 18/18 mỗi bản. Một worker, 128 MiB, chừa
+5 GiB và 100.000 inode. Giữ 26 tệp, dọn scratch tăng 45.056
+byte và 11 inode. AG nhận WR05–08, WR02-B, WR03-B rồi phần
+còn lại. Q121 đối chiếu trước khi chốt giá vốn và làm tròn.
+CI và phát hành tiếp tục tạm dừng.
+
+#### WR05–07 · Phạm vi đã kiểm trên hai wheel 60fb0d8
+
+[Phạm vi AG, bằng chứng và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr05-07-installed).
+Tại 8047a6d, AG 04e38c7, phối hợp b519fce. OMA giữ receipt,
+Q121 giữ posting và basis, RI đọc theo cutoff. 53/53 mỗi vai
+trò trước sửa Rust, không cộng AG602-B và AG604-B lần nữa.
+Một worker, 128 MiB, chừa 5 GiB và 100.000 inode. Giữ 35 tệp,
+dọn scratch tăng 45.056 byte và 11 inode. Tiếp WR08 và WR02-B,
+WR03-B. Không đổi ngưỡng hòa, chưa chạy CI hoặc phát hành.
+
+#### AG652–671 · Kiểm sau AG645 và thu hẹp các khoảng chưa có bằng chứng
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag652-671)
+và [phiếu](QUANTBT_AG_ROLLING_R652_R671_VI.md). AG giữ phần lớn
+kiểm thử lệnh, tài khoản chung, reconnect, funding và FX. Q121,
+OMA, RI đối chiếu trên cây tích hợp trước khi chốt. Một worker,
+1 GiB mỗi vòng, chừa 5 GiB và 100.000 inode. Kiểm fixture cả ba
+cây, giữ nguồn, JUnit, hash và biên nhận dọn từng lô. Tại AG671
+rà ma trận, bổ sung thiếu sót theo ID và thu nhỏ từng lỗi. Chưa
+kết luận các vòng chưa chạy. Không mở CI hoặc phát hành.
+
+#### WR02-B–WR08 và AG611–615 · Giá vốn, cash và đối chiếu thuật toán
+
+[Guide và số liệu trước sửa](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02b-ag615).
+Từ 219619d, AG 04e38c7 và phối hợp b519fce. OMA giữ khớp,
+Q121 giữ sổ linear và giá vốn, RI giữ cutoff. Nghiệm thu lần
+lượt ledger, báo cáo rồi hai bản cài cùng ELF. Giữ binary64
+và hợp đồng làm tròn từng phần phí V1. Bảo toàn các thất bại
+theo giả thuyết A. Exit cần oracle độc lập khi tách fill, đảo
+chiều, phí đúng biên, archive, đối chứng âm, Rust workspace,
+JUnit và hash của cả hai vai trò. Hai job Rust tối đa, một
+worker cho từng lượt Python. Ngân sách tăng 8 GiB, chừa 5 GiB
+và 100.000 inode. Kiểm danh sách scratch trước dọn. CI và phát
+hành tạm dừng. Chờ kết quả installed cuối, chưa ký nghiệm thu.
+
+Đối chiếu thêm [AG616–620](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag616620--quyền-đóng-và-thanh-lý).
+Đối chứng 60fb0d8 đạt 158 + 144 = 302 ca mỗi vai trò cho AG611–620.
+Tách WR02-C theo cùng root cause WR02-B. WR03-C đạt 22/22 sau
+khi sửa chữ ký fixture. Giữ receipt nền, danh sách ID và lần lỗi
+tại `.maturin/wr02b-native/ag-final/{prior-review,prot-old-review,intake}.json`.
+Trước khi nhận main, giữ bản ghim trước bổ sung cash tại
+`.maturin/wr02b-native/before-cash`. Dựng Python từ 219619d cộng
+hai reader trong `correction/`. Sau khi build2 đối chiếu xong mã
+Python cũ, khớp hai reader vào source theo hash của core-v2 rồi
+kiểm lại JUnit, workspace, cleanup và commit. Giữ nguyên các lượt
+đã đặt. Không nhận kết quả nền thay cho bản mới.
+
+**Kết quả cục bộ d2b2** được ghi ở [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr02-bwr08-và-ag611620--kết-quả-trên-d2b2).
+Đã chốt phần giá vốn, cash và đọc sai phân trong ma trận trên.
+Giữ riêng hai đối chứng hòa vốn mới, chưa dùng d2b2 cho phát hành.
+Hai lượt sửa kế tiếp dùng bản sao Rust độc lập dưới .maturin với
+tối đa 6 GiB tăng thêm mỗi lượt, dự phòng 5 GiB và 100.000 inode.
+Mỗi lượt cần kiểm giá trị trước/sau từng lần đóng, dấu PnL và kết
+quả hai vai trò, Rust workspace, giữ ca lỗi gốc và xác minh cleanup.
+
+#### AG621–645 · Đối chiếu hai vai trò cài đặt
+
+Theo [AG606–625](QUANTBT_AG_ROLLING_R606_R625_VI.md) và
+[AG626–645](QUANTBT_AG_ROLLING_R626_R645_VI.md).
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag621-645-installed).
+439/439 mỗi vai trò trên d2b2. Một worker mỗi lô trong ngân sách
+1 GiB, chừa 5 GiB và 100.000 inode, đã kiểm hash sau cleanup.
+Ba lượt B chờ chứng cứ riêng cho revision và risk. Chưa ký CI.
+
+#### WR-D3 · Phân bổ giá vốn khi đóng từng phần
+
+[Guide, kiểm số dư và seed 546](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-zero).
+Chốt phạm vi lệnh đóng từng phần trên ELF a0bc03c7 và core 94e49ef0.
+Giữ các lỗi đã tái hiện của hệ số hợp đồng và báo cáo hai mã để
+kiểm lại qua ledger, không đổi dung sai và không dùng ngưỡng win.
+AG652–656 bàn giao bốn ca từ chối IOC còn lượng chờ. OMA xử lý
+trên V4/V5 Python và Rust, kiểm cả GTC được khớp một phần cùng peer,
+giữ clock chấp nhận lệnh và trạng thái từ chối cuối riêng. Dự toán
+1 GiB tăng thêm, dự phòng 5 GiB và 100.000 inode cho lô core riêng.
+
+#### WR-D3 · Sổ tiền khi áp dụng hệ số hợp đồng
+
+[Guide và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-scaled).
+Q121 đạt 40/40 ca hệ số, hai bản cài và Rust theo phạm vi trên.
+Giữ ba sai khác của giả thuyết A riêng. Bước tiếp theo của Q121 và
+metrics là đọc gross từng mã khi có posting xen kẽ, kiểm win rate
+và nhận dạng archive trên hai vai trò. Dự toán 1.536 MiB cho core
+và 1 GiB cho lô AG, dự phòng 5 GiB và 100.000 inode. CI vẫn dừng.
+
+#### AG652–656 · Admission và kết quả khớp
+
+[Biên nhận và tiêu chí](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag656-margin).
+OMA chốt AG656 theo hai phía và hai backend, Q121 giữ nguyên các fill
+đã hạch toán. AG657-B tái hiện lỗi khác trên ELF a4da3cbe ở 108 và
+120. Kiểm giá vốn sau các lệnh tăng vị thế đang chờ, reserve từng stop,
+STP, thời điểm hủy và ngưỡng thiếu tiền. Q121 sửa native trong bản
+sao riêng, dự toán 6 GiB với 5 GiB và 100.000 inode dự phòng, chạy
+Rust, cả hai bản cài và lưu lần đỏ. AG làm đối chứng độc lập.
+
+#### AG672–679 · Khoanh vùng sau lỗi reserve
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag672-679)
+và [phiếu kiểm](QUANTBT_AG_ROLLING_R672_R679_VI.md). AG tiếp quản
+tám đối chứng sau AG671. Dùng một worker, 1 GiB mỗi ID, chừa 5 GiB
+và 100.000 inode. Nghiệm thu từng ID theo request, oracle, trace, hai
+vai trò, ca âm và cleanup. Tách lỗi fixture và kiểm đã có. Chưa ký
+các ID chỉ mới giao, không chuyển sang CI.
+
+#### WR-D3/D4 · Exit từng mã
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#wr-episode-multi).
+Q121/metrics đạt 1.402 lượt mỗi vai trò trong phạm vi nhiều mã,
+đảo chiều, ranh giới phí và retry. Giữ giới hạn identity archive cũ,
+lượng không khép kín và khác biệt giả thuyết phí. AG657-B độc lập.
+
+#### AG657–666 · Phạm vi đạt và đối chứng bổ sung
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag657-666).
+224 ID mỗi vai trò trên b0da76d4/a4da3cbe. Giữ giới hạn đếm lời
+gọi AG662 và đối chứng cùng NAV của AG661. Không tính AG657-B vào
+kết quả này. Tiếp nhận AG667–671, phụ lục AG657-C và AG661-B theo
+cùng dự toán, giữ ngưỡng 5 GiB và 100.000 inode dự phòng.
+
+#### AG667–671 · Bàn giao funding, FX và expiry
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag667-671).
+Q121/OMA và reporting đạt 100/100 ca mỗi vai trò b0da76d4/a4da3cbe.
+Khép năm ID này theo phạm vi, giữ lịch sử fixture và giới hạn của hook.
+Các đối chứng bảo vệ cùng giá vốn tiếp tục theo AG657-B/C và AG672-B.
+Kiểm peer đang khớp một phần khi lệnh khác sửa hoặc hủy, đối chiếu
+quyền giảm và khoản giữ sau từng fill, cùng ngân sách AG672.
+
+#### AG673–679 · Bàn giao và kiểm lại hai bản cài
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag673-679-review).
+Q121/OMA đạt 204 ID và 8 ca bù UPL mỗi bản cài trên b0da76d4/078bb6e2.
+Bộ đọc đã kiểm hai cách ghi số biên nhận. Theo chỉ định của Bobby, AG
+bàn giao dần từ 12:00:56 UTC ngày 22/12/2026. Claude tiếp nhận kiểm
+định độc lập. Codex giữ tích hợp và nghiệm thu, chưa ký AG672-B.
+
+#### Claude CL01–CL06 · Kiểm định độc lập sau AG
+
+[Chuyển giao](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-execution-01)
+và [phiếu](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Đã giao qua kênh
+chung, chỉ tính bắt đầu khi có ACK. Claude giữ quyền kiểm thử và phân
+tích. Codex sửa runtime, kiểm chéo trên hai bản cài, ghi nợ và commit.
+Mỗi attempt 1 GiB, chừa 5 GiB và 100.000 inode. Chốt khi có biên nhận
+từng ID, cleanup, kết quả retest đối với bản sửa và bảng bàn giao.
+AG672-B H1b vẫn mở. Giữ CI và phát hành tạm dừng.
+
+#### CL01 · Exit phần quyền mở đầu của AG672-B
+
+[Guide và chứng cứ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-cl01).
+Q121/OMA nhận 35/35 mỗi bản cài. Bốn lỗi thuộc fixture và đối chứng
+quyền, giữ engine. Claude đã nhận CL02 và CL02-B để kiểm quyền động và
+thứ tự cùng tick ở AG673. Giữ nguyên các điều kiện của phiếu Claude.
+
+#### AG657-B/C và AG672 · Exit dự phòng đóng lệnh theo giá vốn
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#ag657-protection).
+Q121/OMA chốt theo tập con lệnh tăng đang làm việc trên cùng vị thế.
+Sửa native tại carry/orders/resources và giữ giới hạn tám cam kết.
+Đạt 116 ca gộp cùng 2.708 hồi quy mỗi bản cài, Rust 1.956 cộng
+12 ca có dữ liệu riêng. Đã giữ bản lỗi và thu hồi scratch. AG672-B
+opening_only có CL01 riêng. Claude tiếp tục kiểm quyền động theo CL02.
+Chưa chạy hosted CI hoặc phát hành.
+
+<a id="cl10-cl39"></a>
+#### Claude CL10–CL39 · Kiểm định liên tục ba mươi vòng bổ sung
+
+**Goal** Kiểm định trạng thái khớp, vốn khả dụng và báo cáo sau CL09
+theo [ma trận 30 vòng](QUANTBT_CLAUDE_EXECUTION_CL10_CL39_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl10-cl39).
+Bobby đã duyệt. Claude ACK ngày 22/12/2026. Trạng thái đang thực hiện.
+
+Mốc W 7053859, Q121 95d4679, RI 3000958, OMA 26aaa56. Giao tài liệu
+và quyền kiểm thử, giữ nguyên ba nhánh và runtime. Q121/OMA giữ hợp
+đồng reserve, matching và pool. RI/APF kiểm đầu ra sau posting và
+receipt. Claude chạy phần lớn ca trên core b0da76d4, ELF 078bb6e2,
+Codex xác minh riêng rồi mới sửa, ghim lại artifact và nghiệm thu.
+CI, push và phát hành tiếp tục tạm dừng.
+
+- CL10–19 kiểm tiền, queue, FOK/IOC, post-only và OCO.
+- CL20–29 kiểm đường giá, V4/V5, trailing, BAR1M, funding và liquidation.
+- CL30–39 kiểm FX, correction, shared account, portfolio và win rate.
+
+**Exit từng ID** Đáp án độc lập, ca mới và ca âm, cutoff, kiểm hai bản
+cài, JUnit, trace, hash, cleanup và kết luận của Codex. Một worker
+cho Claude, tăng tối đa 1 GiB mỗi attempt, chừa 5 GiB và 100.000 inode.
+Claude nộp từng phần rồi chạy tiếp. Ghi owner, ảnh hưởng, phản ví dụ
+và điều kiện retest cho mọi nợ. F1/F2 ở CL03/07 chờ xác minh và sửa
+theo bằng chứng. Chưa tính PASS cho gói hoặc parity sàn.
+
+CL10–12 đã nhận START. [Đối chiếu CL02–09](ag_cases/verification-claude-cl02-09-intake.json)
+ghi 648/680 mỗi vai trò. Ngoài F1/F2, CL09 cần Q121/OMA xác định
+quyền lệnh đóng khi lệnh tăng đến sau làm thiếu tiền. Không lấy số dư
+âm làm đáp án chấp nhận. Claude kiểm tiếp trong CL12, Codex giữ riêng
+quyết định hợp đồng trước khi tích hợp.
+
+<a id="cl40-cl59"></a>
+#### Claude CL40–59 · Bàn giao cuốn chiếu sau CL39
+
+Bobby yêu cầu giao liên tục và nhận từng phần. [Phiếu chi tiết](QUANTBT_CLAUDE_EXECUTION_CL40_CL59_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl40-cl59).
+Giao thêm 20 vòng từ W 9331ad7, giữ pin CL10–39 và các mốc Q121,
+RI, OMA. Không thay đổi nhánh nguồn hay runtime. CL40–49 kiểm reserve,
+fee tier, chase và vòng đời stop. CL50–59 kiểm BAR1M, maintenance,
+funding, expiry, portfolio và archive. Áp dụng exit, scope local và
+ngân sách CL10–39 theo từng attempt. Claude báo ngay từng ID và khi
+còn năm vòng độc lập. Codex kiểm lại trước khi ký. Tạm dừng CI và public.
+
+[Biên nhận CL10–12](ag_cases/verification-claude-cl10-12.json) gắn với
+hai bản cài hiện hành. Codex tái hiện 40 ca đỏ CL11 và kiểm 24 đối
+chứng riêng đều đạt. Q121/OMA chịu trách nhiệm điều tra ngưỡng IM
+và Overflow, retest với dữ kiện sát biên và đơn vị tiền thật. Claude
+bổ sung trace lỗi và chỉnh oracle CL10, CL12. Chưa đóng các vòng này.
+
+**CL16 ACCEPTED local** · [Phép quét FOK và IOC](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#claude-cl16).
+Q121/OMA đạt 28/28 mỗi vai trò, gồm 16 ca restore. Codex tái lập
+hai bản cài, dựng lại depth và tiền hai ví, kiểm cleanup. Không có
+lỗi còn mở trong ma trận này. CL10–15 tiếp tục đối chiếu riêng.
+
+<a id="cl60-cl99"></a>
+#### Claude CL60–99 · Bốn nhóm kiểm chéo độc lập
+
+Bobby duyệt giao thêm 30–50 vòng và tối ưu song song ngày 22/12/2026.
+Chọn 40 vòng trong [ma trận CL60–99](QUANTBT_CLAUDE_EXECUTION_CL60_CL99_VI.md)
+theo [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl60-cl99).
+Mục tiêu là phát hiện quyết định sai khi nhiều cơ chế tương tác.
+Mốc W 3068573, Q121 95d4679, RI 3000958, OMA 26aaa56. Không sửa ba
+nhánh nguồn. Giữ core b0da76d4 và ELF 078bb6e2 cho tới khi có bàn giao
+mới. Không cấp PASS cho vòng mới từ kết quả của vòng trước.
+
+- CL60–69 kiểm điểm chạm, V4/V5 và BAR1M trên đường giá đã biết.
+- CL70–79 kiểm algo, depth, FOK, chase và phần tương thích Nautilus.
+- CL80–89 kiểm ngưỡng vốn, margin, funding, lãi và thanh lý.
+- CL90–99 kiểm quyền shared account, portfolio, replay và báo cáo.
+
+Claude giao từng ID ngay sau khi kiểm, báo khi còn năm ID độc lập.
+Cho phép chồng việc chuẩn bị, chạy và bàn giao, tối đa hai ID chạy
+hoặc chờ theo điều kiện trong guide. Mỗi attempt tăng tối đa 1 GiB,
+sau khi dự trù mọi job vẫn phải chừa 5 GiB và 100.000 inode. Codex
+xác minh hai bản cài, chốt từng ID và ghi owner, ảnh hưởng, cách tái
+hiện, điều kiện sửa và retest cho mọi nợ. Claude đã ACK CL40–99
+lúc 12:53:47 UTC. CI, push, phát hành và giao dịch tiếp tục tạm dừng.
+
+[Tiếp nhận chín lượt CL10–17 và CL20](ag_cases/verification-claude-cl10-20-intake.json)
+đối chiếu hai vai trò đạt 920/990 mỗi bên. Đây là trạng thái của các
+lượt được gửi, không cộng lại CL16 hoặc các attempt cũ. CL11 còn
+70 ca đỏ, Q121/OMA cần định vị phép tính tràn và sai lệch ngưỡng IM.
+Claude bổ sung định danh input cho CL20. Codex kiểm độc lập từng phạm
+vi trước khi chốt. CL60–99 đang chờ thi hành.
+
+<a id="cl100-cl139"></a>
+#### Claude CL100–139 · Bổ sung từ ca đỏ và phạm vi còn thiếu
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL100_CL139_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl100-cl139).
+Bobby giao tiếp, Claude ACK lúc 13:58:40 UTC ngày 22/12/2026.
+W 7725558, Q121 95d4679, RI 3000958, OMA 26aaa56. Giữ pin core
+b0da76d4 và ELF 078bb6e2, không thay đổi các nhánh nguồn.
+CL100–110 ưu tiên trailing khi halt và biên vốn, CL111–123 kiểm
+quyền lệnh, FX và shared account, CL124–139 kiểm intrabar, khớp
+và đối soát. Q121/OMA giữ runtime và ledger, RI/APF giữ readback.
+Claude bàn giao từng ID, Codex kiểm độc lập rồi mới sửa và ký.
+Giữ điều kiện song song, ngân sách và exit của CL60–99. Không cấp
+PASS cho gói mới khi nghiệm thu launcher. Tạm dừng CI và phát hành.
+
+**Exit launcher** · [Biên nhận](ag_cases/verification-claude-cl100-launch.json).
+Đạt 14 kiểm tra, giữ launcher hai chữ số nguyên vẹn trong D, đối chứng
+8/8 mỗi bản cài. Codex tái lập 26 ca đỏ CL49 trên cả hai bản, giữ riêng
+khỏi kết quả CL100–139. F5 tiếp tục do Q121/OMA kiểm nguy cơ dùng
+hết lượt thử khi halt, ưu tiên CL100–105. Đã báo READY cho Claude
+lúc 14:02:58 UTC. Không thay đổi quy tắc khớp hoặc chạy CI.
+
+Claude ghi START lúc 14:03:19 UTC và chia 40 ID cho bốn trợ lý,
+mỗi ID một người. Claude giữ vai trò kiểm, niêm phong và bàn giao.
+
+<a id="cl140-cl179"></a>
+### CL140–179 · Giao và kiểm định cuốn chiếu
+
+[Phiếu](QUANTBT_CLAUDE_EXECUTION_CL140_CL179_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl140-cl179).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK 15:05:27 UTC. Nền W 86bb65b,
+Q121 95d4679, RI 3000958, OMA 26aaa56. Giữ core b0da76d4 và ELF 078bb6e2.
+Q121/OMA kiểm quyền bảo vệ CL140–149, halt và IOC CL150–159, ledger
+CL160–169. RI/APF cùng Q121 kiểm readback, FX và so chéo CL170–179.
+Claude giao từng ID, Codex tái lập trước khi ký và sửa. Exit từng ID
+cần oracle, đối chứng, trace, cả hai JUnit, pin và cleanup. Giữ nguyên
+launcher trước, khóa chung, tối đa một probe và một quick đủ điều kiện.
+Tăng tối đa 1 GiB mỗi lượt, giữ 5 GiB và 100.000 inode sau dự toán.
+Không cấp nghiệm thu runtime từ kiểm launcher. CI và phát hành tạm dừng.
+
+**Tiếp nhận CL100–139 và exit bộ chạy** · [Biên nhận](ag_cases/verification-claude-cl140-launch.json).
+Kiểm 40 manifest theo bảng tổng kết Claude, 3.511 ca mỗi bản, 3.388 đạt
+và 123 đỏ. JUnit trùng ID và trace trùng byte theo vai trò. Claude ghi
+25 READY, 11 FINDING, 4 PARTIAL (116, 117, 126, 138). Theo dõi các
+lượt bổ sung riêng. Chưa ký chấp nhận nghiệp vụ. CL103 và CL128 cùng
+cho thấy F7, dù test CL128 mô tả đúng hành vi hiện tại nên xanh.
+Bộ chạy đạt 14 kiểm tra, gồm khóa chung, mã thoát và chống ghi đè.
+Hai lượt tái lập tách khỏi queue. Thu hồi 65.536 byte và 16 inode,
+giữ 59 tệp kiểm chứng. Đã báo READY lúc 15:09:39 UTC ngày 22/12/2026.
+
+Claude ghi START lúc 15:10:48 UTC, ưu tiên CL140 trên probe. Chia bốn nhóm, mỗi ID một người.
+
+<a id="cl180-cl219"></a>
+### CL180–219 · Kiểm chéo bảo vệ, nguồn vốn và báo cáo
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL180_CL219_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl180-cl219).
+Theo yêu cầu Bobby ngày 22/12/2026, Claude ACK lúc 15:38:06 UTC và
+START lúc 15:39:03 UTC. Nền W 5af6426. Q121 95d4679, RI 3000958,
+OMA 26aaa56. Chỉ nối plan, guide và phiếu mới, không sửa các nhánh
+nguồn. Giữ pin b0da76d4 và ELF 078bb6e2. Q121/OMA kiểm STP và khả
+năng bảo vệ CL180–189, quyền đóng CL190–199 và IM CL200–209.
+Sau khi chốt posting và cutoff, RI/APF cùng Q121 đối soát CL210–219.
+Claude giao từng ID, Codex kiểm độc lập. Giữ kiểm hai bản cài, oracle
+và trace từng ca, cleanup rồi mới ký. Giữ quy tắc CL140–179 về slot
+và mức tăng 1 GiB mỗi lượt với dự phòng 5 GiB và 100.000 inode.
+Tiếp tục tạm dừng CI và phát hành.
+
+**Tiếp nhận CL140–179** · [Biên nhận](ag_cases/verification-claude-cl180-intake.json).
+Đã kiểm 40 manifest lượt chốt, từng JUnit và trace hai bản. Mỗi vai trò
+2.241 đạt, 2 bỏ qua ở CL170 khi không có dòng phí. Claude ghi 35 READY,
+4 PARTIAL và một FINDING. Codex chạy lại CL154 và CL167 trên cả hai bản,
+tái lập F8 và sự thay đổi admission tại biên ký quỹ. Chưa sửa runtime.
+Q121/OMA tiếp tục kiểm F7, F8, IM và route thiếu ở CL165. RI/APF giữ
+CL170 về liên kết archive, CL179 về episode sau restore. OMA kiểm biên
+FX CL175. Đã dọn hai scratch độc lập, tăng 65.536 byte trống và 16 inode,
+giữ 61 tệp. Không cấp PASS toàn gói từ các ca mô tả hiện trạng.
+
+<a id="cl220-cl259"></a>
+### CL220–259 · Giao kiểm định tiếp và nhận bàn giao CL180–219
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL220_CL259_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl220-cl259).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK lúc 17:05:48 UTC,
+START bốn nhóm lúc 17:06:10 UTC. W df4cf3e, Q121 95d4679,
+RI 3000958, OMA 26aaa56. Chỉ nối tài liệu và bằng chứng, giữ nguyên
+nguồn, pin core b0da76d4 và ELF 078bb6e2. Q121/OMA đối chiếu quyền
+OCO CL220–229, trailing CL230–239, ký quỹ và reserve CL240–249.
+Sau khi xác định posting và cutoff, Q121 cùng RI/APF kiểm nối lịch sử
+và báo cáo CL250–259. Giữ quy tắc CL180–219 về Primus, tối đa 1 GiB
+tăng mỗi lượt, dự phòng 5 GiB và 100.000 inode. Claude nộp từng ID
+với oracle, đối chứng, trace, JUnit hai bản và cleanup. Codex kiểm
+độc lập trước khi ký. CI và phát hành tiếp tục tạm dừng.
+
+**Tiếp nhận CL180–219** · [Biên nhận](ag_cases/verification-claude-cl220-intake.json).
+Kiểm 40 manifest lượt chốt, 2.678 ca đạt mỗi vai trò, trùng JUnit theo
+ID và trace. 35 READY và 5 PARTIAL theo bảng Claude. CL199-02 giữ
+hạn chế F7 dù được nhận đủ bảng. F1–F8 tiếp tục mở. Q121/RI giữ CL211
+về correction, CL213 đa tiền tệ, CL215 attribution, CL217 kết quả
+khi từ chối và CL219 nguồn lịch sử. Codex tái lập CL194 và CL219.
+Đã dọn hai scratch, tăng 65.536 byte trống và 16 inode, giữ 62 tệp.
+Claude xác nhận chia đủ 40 ID của CL220–259 lúc 17:07:20 UTC, nộp
+từng ID. Dùng đính chính PARTIAL cho CL230-01 cho tới lượt thay thế.
+Không tính các ca ghim hành vi thành phê duyệt nghiệp vụ.
+
+<a id="cl260-cl299"></a>
+### CL260–299 · Kiểm định cuốn chiếu và tiếp nhận CL220–259
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL260_CL299_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl260-cl299).
+Bobby giao tiếp ngày 22/12/2026. Claude ACK lúc 17:32:56 UTC,
+START lúc 17:34:44 UTC. W d68a405, Q121 95d4679, RI 3000958,
+OMA 26aaa56. Giữ pin core b0da76d4 và ELF 078bb6e2. Chỉ nối plan,
+guide và bằng chứng, giữ nguyên nguồn các nhánh. Q121/OMA kiểm
+reserve CL260–269, rebate và admission CL270–279, matching CL290–299.
+Q121 cùng RI/APF đối chiếu lịch sử CL280–289 trên posting đã xác nhận.
+Mỗi ID cần oracle độc lập, đối chứng, trace, JUnit hai bản, xác minh
+hash và cleanup. Giữ quy tắc Primus của CL220–259, 1 GiB tăng mỗi
+lượt, chừa tổng 5 GiB và 100.000 inode. Claude nộp từng phần và báo
+khi còn mười ID. Codex xác minh độc lập. CI và phát hành tạm dừng.
+
+**Tiếp nhận cuốn chiếu CL220–259 lúc 17:36 UTC** ·
+[Biên nhận](ag_cases/verification-claude-cl260-intake.json).
+Kiểm manifest, JUnit và trace của 36 ID đã nộp. Mỗi vai trò đạt 2.424
+ca. 29 READY, 5 PARTIAL (222, 223, 250, 253, 257), 2 FINDING (233, 245).
+CL230-02 thay CL230-01. Chỉ tính CL233-05 vào bảng chính. Tại mốc này
+còn CL229, CL239, CL258, CL259 cần biên nhận riêng. Q121/OMA giữ
+F11 về lệnh thoát bị hủy và F10 về thẩm quyền dự phóng rebate. Q121/RI
+giữ ràng buộc nguồn sau khi CL251 tái lập sai win rate do ghép nhầm.
+132 ca kiểm lại trên từng bản cài. Thu hồi ba scratch, tăng 98.304
+byte trống và 24 inode, giữ 83 tệp. Chưa đổi runtime hay ký nghiệm thu
+toàn bộ. Giữ các nợ trước cho tới khi có bằng chứng đóng từng mục.
+
+<a id="cl300-cl379"></a>
+### CL300–379 · Nghiệm thu theo từng ca và profile
+
+[Phiếu 80 ID](QUANTBT_CLAUDE_EXECUTION_CL300_CL379_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl300-cl379).
+Bobby yêu cầu 50–100 vòng và commit theo ca. Chọn 80 ID, bốn nhóm
+20 ID. Claude ACK 18:28:15 UTC, START 18:28:44 UTC ngày 22/12/2026.
+W 9c0a2a6, Q121 95d4679, RI 3000958, OMA 26aaa56. Pin b0da76d4
+và ELF 078bb6e2. Giữ nguyên các nhánh nguồn và các tiến trình cũ.
+Q121/OMA kiểm STP và bảo vệ CL300–319, reserve và ký quỹ CL320–339,
+BAR1M và tranh vốn CL360–379. Q121 xác định clock và posting trước
+khi RI/APF kiểm lịch sử CL340–359. Chỉ thử ngoại tuyến trên dữ liệu
+tổng hợp. Giữ quy tắc Primus, dự toán tăng 1 GiB mỗi lượt, chừa 5 GiB
+và 100.000 inode sau dự toán. Mỗi CL cần bảng độc lập, đối chứng,
+profile, request, JUnit hai bản, trace và cleanup. Codex kiểm riêng
+từng ID, commit local với tác giả và người tạo commit BobbyAxerol.
+Khi còn 20 và 10 ID Claude báo tiếp. Giữ CI và phát hành tạm dừng.
+
+<a id="cl380-cl539"></a>
+### 2026-12-22 · CL380–539 · 160 vòng tiếp theo
+
+[Phiếu từng ID](QUANTBT_CLAUDE_EXECUTION_CL380_CL539_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl380-cl539).
+Bobby giao chạy tiếp qua đêm. Claude ACK lúc 18:34:28 UTC. W 5e9eef6,
+Q121 95d4679, RI 3000958, OMA 26aaa56. Chỉ kiểm offline core b0da76d4,
+ELF 078bb6e2. Q121/OMA kiểm matching, STP và depth CL380–419 rồi
+intrabar CL420–459. Q121 đối chiếu ledger với risk OMA CL460–499 trước
+khi kiểm phân bổ, endpoint và RI/APF CL500–539. Tách mode OKX, phần giao
+Nautilus và phép dựng sổ độc lập. Giao từng phần, giữ job đang chạy.
+Mỗi lượt Primus tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Exit
+từng ID cần profile, delta mới, witness, JUnit, trace, pin, cleanup và
+review của Codex. Ghi thiếu capability, finding và retest theo ID.
+Không thay đổi quyền CI, remote, phát hành hoặc hoạt động tài khoản.
+
+### 2026-12-22 · Bàn giao CL220–299 và đợt đầu CL300–379
+
+[Guide và điều kiện đóng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl300-intake)
+và [biên nhận theo từng commit](ag_cases/verification-claude-cl300-intake.json).
+Chốt 18:42:35 UTC. 80 ID trước có 5.117 ca mỗi role, 16 ID mới có 951.
+Tách CL224-03 khỏi lượt bổ sung CL224-05. Mỗi CL mới được ghi riêng,
+61 commit từ afd88f6 đến c9d9688, gồm CL224 hiệu chỉnh, bốn ID hoàn tất
+muộn, CL260–299 và 16 ID đầu CL300–379. Đã kiểm author và committer.
+Không cộng 390 ca Codex tái lập trên mỗi bản cài. Đã thu hồi năm scratch
+riêng, tăng 163.840 byte trống và 40 inode tại lúc đo, kiểm lại 194 tệp.
+Không sửa runtime ở bước kiểm này. F10–F13 và bảy PARTIAL giữ điều kiện
+theo guide. Claude ACK đúng hash CL380–539 lúc 18:38:41 UTC và tiếp tục
+cuốn chiếu theo nhóm. Gói kế nhận từ CL345-02, CL346-01, CL302-03 và
+các bàn giao sau mốc trên, đối chiếu theo ID thay vì chỉ lấy số lớn nhất.
+
+<a id="cl540-cl563"></a>
+### 2026-12-23 · CL540–563 · Phân lập F13–F18
+
+Bobby yêu cầu tiếp tục. [Phiếu 24 ID](QUANTBT_CLAUDE_EXECUTION_CL540_CL563_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl540-cl563).
+W ceb3dbc, Q121 95d4679, RI 3000958, OMA 26aaa56 giữ nguyên. Tách
+quyền reduce, admission và STP của Q121/OMA khỏi đọc lại kết quả Q121/RI.
+Đối chứng synthetic trên b0da76d4 và ELF 078bb6e2. Mỗi lượt Primus
+tăng tối đa 1 GiB, chừa 5 GiB và 100.000 inode. Cần profile, oracle,
+trace, JUnit, cleanup và đối chiếu độc lập theo ID. Không chuyển pin,
+không thay mặc định hay mở CI. Claude nhận qua CHANNEL khi có ACK.
+
+<a id="cl539-intake"></a>
+### 2026-12-23 · Nhận CL300–539 · 240 ID
+
+[Guide và điều kiện sửa](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl539-intake)
+và [ma trận 240 SHA](ag_cases/verification-claude-cl539-intake.json).
+Đã kiểm đủ 244 lượt của 240 ID, gồm 16 ID đã nhận trước và 224 commit
+theo ID từ 785f710 đến 1fa3af2. Trên mỗi vai trò có 10.815 pytest, 65
+đỏ. Tái lập 388 ca trong đó cả 65 đỏ, trùng trace. Thu hồi scratch
+theo receipt. F13–F18, 17 PARTIAL và câu hỏi lifecycle giữ mở, chưa đổi
+engine. Q121/OMA kiểm quyền và thứ tự khớp, sau đó Q121/RI kiểm posting
+và báo cáo. Claude START CL540–563 lúc 02:28:43 UTC trên pin cũ.
+CI và phát hành tiếp tục tạm dừng.
+
+### 2026-12-23 · Correction F14 · post-only trong nhóm STP
+
+Base a17a851, refs Q121 95d4679, RI 3000958, OMA 26aaa56 giữ nguyên.
+Theo [đối chứng F14](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl539-intake)
+và [OMA-07](../docs/upgrades/oma/oma-07-report.md), Q121 kiểm admission
+tại arrival theo book đang hoạt động. OMA giữ ưu tiên khi match. Không
+thay chế độ STP, quyền nhóm, tài khoản hoặc ABI. Pin Claude giữ nguyên.
+Ứng viên riêng chạy probe cho baseline và main cho cargo, hai wheel core
+đã ghim với một ELF mới. Kiểm CL398 cả place và amend, release hold,
+khác nhóm, giới hạn giá, restore và hồi quy Rust. Tăng tối đa 10 GiB,
+chừa 5 GiB và 100.000 inode. Chỉ thu hồi scratch liệt kê trong plan.md
+của codex-f14-arrival sau khi hết dùng. Không CI hay remote.
+
+### 2026-12-23 · CL563 · Đã kiểm chứng bàn giao trên pin cũ
+
+[Xem bảng owner, số ca và exit](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl563-intake).
+Đã nhận đủ 24 ID và ba bổ sung, 27 commit riêng. Kiểm hash đầu vào,
+origin hai vai trò, JUnit, trace và cleanup từng lượt. Mỗi vai có 689
+ca xanh, 202 ca đỏ trong 891 ca. F13–18 còn mở trên pin cũ. Q121/OMA
+ưu tiên F14, F18. Các nhánh phối hợp giữ nguyên mốc ở trên. Không CI.
+
+### 2026-12-23 · F14 · Đã sửa tại source, chờ kiểm native
+
+Từ 785eb48, cùng runtime a17a851. Đã đối chiếu lại ba ref ở trên.
+[Hợp đồng depth](../docs/upgrades/q121-09/queue_latency_limits.md#post-only-checks-at-arrival-in-the-native-depth-model)
+và [điều kiện F14](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl563-intake).
+Q121 sửa admission.rs và stp.rs. OMA giữ priority lúc match. Lệnh đang
+treo giảm cùng giá không nhận priority mới, kể cả khi quote ngoài vượt
+qua limit mà chưa có print. Lệnh mới, tăng size hoặc đổi giá vẫn kiểm
+crossing. Không phân loại IOC/FOK là maker treo lúc nhận lệnh cùng ns.
+Không đổi API, ledger, phí hay checkpoint. Đối chứng cũ 3 đỏ trong
+12 ca sát biên. 11 test mới thuộc test_oma_matching_constraints.py.
+
+Tại .maturin/codex-f14-arrival, trích nguyên predicate Rust, thay môi
+trường bằng kiểu tối thiểu và cờ cho book. Vòng TIF có 24 sai trong
+2.304 tổ hợp trên cũ, vòng có điều kiện retained và giá ngoài có 6.952
+sai trong 36.864 tổ hợp. Bản sửa đạt cả hai, 0 lệch bộ lọc priority
+khi match. Hai ma trận giao nhau. Giữ guard.log của lần trích thừa
+nhánh, probe đã sửa tại post.sh. matrix-cleanup.json ghi +29.016.064
+byte sau khi bỏ bốn binary tạm. Đã kiểm lại hash. Đây là kiểm tách
+nhánh, chưa chứng nhận engine. Bobby cho dùng check riêng F14. Hai
+launcher main và check đã chờ từ trước dùng chung khóa, một lần dựng.
+Exit còn thiếu Rust workspace, wheel mới trên hai vai trò, đối chiếu
+trace, JUnit và cleanup cuối. Giữ pin cũ để quay lui. F18 tách riêng.
+
+<a id="cl564-cl603"></a>
+### 2026-12-23 · CL564–603 · 40 vòng kiểm mới
+
+Bobby duyệt trên 30 vòng. Base 0cf36d2, ba ref phối hợp giữ nguyên,
+không đổi runtime hoặc pin qua phiếu. [Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl564-cl603)
+và [ma trận](QUANTBT_CLAUDE_EXECUTION_CL564_CL603_VI.md). CL564–573
+kiểm risk và reduce-only, CL574–583 kiểm lệnh, CL584–593 kiểm BAR1M
+và V4/V5, CL594–603 kiểm ledger và reporting. Mỗi lượt Primus qua
+probe hoặc quick hợp lệ, một worker, tăng 1 GiB tối đa, dự phòng 5 GiB
+và 100.000 inode. Exit từng ID gồm manifest, hai vai trò, JUnit, trace,
+đối chứng, giới hạn và cleanup. Codex kiểm độc lập và commit theo ID.
+F14 có ứng viên riêng. Chưa đóng F13–18. Không CI hoặc phát hành.
+
+### 2026-12-23 · Primus S5 · Hoàn thành trên host cục bộ
+
+Bobby duyệt [S5 và điều kiện chặn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#primus-s5)
+sau khi check bị chặn bởi áp lực cục bộ dù đủ RAM. 33 kiểm offline
+đạt trên bản trùng hash đã cài, kiểm lại riêng 8 ca S5. Giữ S4 để
+quay lui, không ngắt job. Check F14 giữ nguyên PID, admission sau tổng
+1.224 giây chờ. Dự toán cho hồ sơ S5 là 8 MiB, chừa 5 GiB, 100.000 inode.
+Không còn thư mục test tạm. Lưu số liệu dung lượng, inode, hash, log
+và mẫu chuyển tiếp riêng. Không thay cấu hình package, CI hoặc remote.
+
+### 2026-12-23 · F14 · Đạt cục bộ trong phạm vi kiểm
+
+[Guide và biên nhận](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl-f14-installed).
+Source 0cf36d2. 1.285/1.285 và CL574–581 thêm 296/296 mỗi vai, cùng
+ELF. Rust đạt 1.956 ca và 12 control. Thu hồi riêng scratch chính
++1.017.843.712 byte, giữ 2.429 tệp có hash. Chỉ check dựng native,
+launcher main còn chờ và sẽ thoát theo khóa khi được cấp. Không dừng
+job. Không chuyển pin Claude, không mở CI hay phát hành.
+CL564–603 đang chạy, 15 ID đầu đã có commit riêng. F13, F15, F16,
+F17 và F18 giữ gate riêng. F18 còn 28/73 ca đỏ trên cả hai vai.
+
+### 2026-12-23 · CL564–603 · Hoàn tất kiểm chứng hồ sơ, còn lỗi nghiệp vụ
+
+[Guide và các mốc đối chứng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl603-intake)
+· [Biên nhận từng ID](ag_cases/verification-claude-cl603-intake.json).
+Giao theo 055367c. Q121 95d4679, RI 3000958, OMA 26aaa56 và nhánh
+causal-execution-conformance b519fce giữ nguyên. Codex nhận trên
+fix/causal-portfolio-clock-438, kiểm lại cùng core và ELF của 0cf36d2.
+Không đồng bộ code. Các phần giao gồm admission, mandate, lệnh con,
+sự kiện chuyển quyền và báo cáo. Thứ tự tích hợp đề xuất là Q121/OMA
+xử lý F18 trước, Q121/RI kiểm lại F15 và F13, Q121 kiểm minimum F16
+và OMA xác nhận retry F17. Sau sửa phải chạy lại ca đỏ và đối chứng
+cùng profile trên cả wheel trực tiếp và wheel dựng từ sdist.
+
+- 40 ID và một bổ sung có commit riêng, 86 manifest được kiểm.
+  Mỗi vai 1.634 ca chính từ 152 còn 104 đỏ. Sáu kỳ vọng CL599 đã
+  rút khỏi kết luận nghiệp vụ, giữ nguyên JUnit. CL584 bổ sung 34/34.
+  Ngoài bảng, Codex thêm 46 ca riêng có 23 lỗi đọc hoặc thanh lý và
+  20 ca chẩn đoán dải giá. Giữ giới hạn và đính chính CL588 trong guide.
+- Intake tối đa 128 MiB, mỗi lô kiểm lại 256 MiB, Primus probe một
+  worker nối tiếp hai vai, dự phòng 5 GiB và 100.000 inode. Dọn
+  91 thư mục trống riêng sau khi kiểm, xác minh lại 328 tệp. Chênh
+  lệch dung lượng trống khi dọn ba lượt lần lượt +131.072, +12.288
+  và −45.056 byte, gồm hoạt động đồng thời trên host. Giữ bản cài,
+  log, JUnit, trace và fixture trong .maturin/codex-cl603-intake
+  và các thư mục bằng chứng đã ghim. Không ngắt tiến trình.
+- Claude đã gửi FINAL và WAITING. Đề nghị duyệt riêng sửa F18 theo
+  khóa vị thế và kiểm phục hồi mandate. CI, push và phát hành tạm dừng.
+
+<a id="cl604-cl643"></a>
+### 2026-12-23 · CL604–643 · Bobby duyệt sửa F18, F15, F16, F13, F17
+
+[Guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl604-cl643) và
+[phiếu Claude](QUANTBT_CLAUDE_EXECUTION_CL604_CL643_VI.md).
+Kế thừa checkpoint và chủ trì CL603, không đổi các nhánh song song.
+Codex phụ trách sửa, đối chứng và commit. Claude độc lập trên pin cũ.
+Mỗi lượt build và kiểm local dùng Primus, tăng tối đa 12 GiB, chừa
+5 GiB và 100.000 inode. Chỉ thu hồi target và scratch tạm đã kiểm,
+giữ artifacts, logs và receipt. Exit theo từng nhóm có kiểm ngược,
+hồi quy, hai vai cài và cleanup. CI và phát hành tiếp tục tạm dừng.
+
+#### CL604–643 · Checkpoint 1 · SOURCE_REVIEWED, INSTALLED_PENDING
+
+[Guide, owner, ca đỏ và debt](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-source)
+và [biên nhận](ag_cases/verification-cl643-source.json). Năm sửa đổi
+đã tách commit. Trên 541e2f8 Rust đạt 1.960 ca, 12 ignored. Chốt tạm
+18 ID đầu, 780 ca mỗi vai trên pin cũ. Còn tiếp nhận cuốn chiếu,
+kiểm trên ELF mới với cả hai cách đóng gói, đối chiếu ngưỡng F16,
+bảo vệ F17 và thanh lý F18 sau restore. Target và log còn dùng,
+chưa thu hồi. CI và phát hành vẫn dừng.
+
+#### CL604–643 · Checkpoint 2 · 24/40 ID
+
+[Kiểm lại tên ca và kết quả trên hai mã](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-replay-24).
+Đã xác minh 25 bộ gồm 1.048 ca mỗi vai trên pin Claude. 36/36 ca
+F15 từng đỏ đạt trên source với ELF F14. Chưa nâng trạng thái của
+ELF mới khi main đang có job khác. Giữ mọi job, log và target.
+
+<a id="cl644-cl683"></a>
+### CL644–683 · Bàn giao cuốn chiếu ngày 23/12/2026
+
+Theo [phiếu 40 vòng](QUANTBT_CLAUDE_EXECUTION_CL644_CL683_VI.md)
+và [guide nghiệm thu](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl604-cl643),
+Claude kiểm F17, F15, F18/F16 và F13 trên hai vai trò đã ghim, mỗi nhóm
+nhận tiếp sau bàn giao. Codex kiểm độc lập từng ID qua hash, JUnit, trace,
+oracle và đối chứng âm, giữ riêng bằng chứng bản cũ và tái kiểm bản sửa.
+Exit cần biên nhận từng ID, đính chính có liên kết, cleanup và FINAL.
+Ghi nợ theo ID, owner, route, ca tái hiện và điều kiện đóng. PARTIAL
+không tính đạt. Giữ hạn mức Claude 1 GiB, Codex 12 GiB cho đợt đang chạy,
+chừa 5 GiB và 100.000 inode. Không đổi job, nhánh khác, CI hoặc phát hành.
+
+#### CL621 · Q121/RI khôi phục phân bổ theo lịch
+
+[Hợp đồng, đối chứng âm và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl621-source).
+Giữ slot, ID nguồn và microstep đúng theo policy. Hai ca mới và tám
+ca CL621 tái hiện hồi quy đã đạt trong 182 ca source với ELF F14.
+Giữ nợ kiểm installed hai vai trò, đối chiếu CL654–656 và rollback
+theo pin. Chưa mở hosted CI.
+
+#### CL634–04 · OMA/Q121 kiểm trạng thái child
+
+[Đính chính và điều kiện đóng](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl634-child).
+Đối chiếu order thật và committed lots trên cả hai policy. Lỗi trạng thái
+đã tái hiện trên ELF cũ. Giữ OPEN cho hai vai trò với ELF ứng viên.
+
+#### CL654 · Đối chiếu 15 bộ đã bàn giao
+
+[Phân loại 1.010 ca và 12 khác biệt với kỳ vọng cũ](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl654-recheck).
+Tại mốc này đã tiếp nhận 38/40 ID CL604–643 và CL654 của phiếu mới.
+Còn CL633 và CL638 đợi niêm. Chưa đóng nghiệm thu installed của ứng viên.
+
+#### CL604–643 · Checkpoint 3 · 40/40 biên nhận, INSTALLED_PENDING
+
+[Phân loại, giới hạn CL633/643 và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl643-intake40).
+Claude đã ACK và START CL644–683. Đã kiểm thêm hai ID CL654/655.
+Tách tái hiện trên pin, nghiệm thu source và nghiệm thu hai vai trò.
+Giữ CI, push và phát hành tạm dừng.
+
+<a id="cl684-cl723"></a>
+### CL684–723 · Thứ tự khớp, số vốn khả dụng và độ phủ lịch sử
+
+[Phiếu 40 ID](QUANTBT_CLAUDE_EXECUTION_CL684_CL723_VI.md) nối
+[CL644–683](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl644-cl683).
+Claude nhận tiếp theo bốn nhóm, giới hạn chung bốn nhóm soạn, một probe
+và một quick đủ điều kiện. Giữ pin hai vai trò và ngân sách 1 GiB của
+Claude. Codex kiểm từng hash, trace, JUnit và đối chứng độc lập. Ưu tiên
+CL679 với đoạn giữa trung tính, tách kết quả trên tập con với claim toàn kỳ.
+Exit cần biên nhận từng ID, phân loại nợ theo owner và route, cleanup
+và FINAL. PARTIAL không tính đạt. Chưa có quyền mở CI hoặc phát hành.
+
+Bobby cho phép dùng slot khác cho lượt dựng ELF đang đợi. Codex dùng
+Primus check 2 CPU, 6 GiB, giữ nguyên job và hàng đợi main. Khóa chung
+chỉ cho phép một lượt dựng với source đã ghim. Giữ trần tăng 12 GiB,
+dự phòng 5 GiB và 100.000 inode. Giữ lại log, wheel, sdist, ELF và receipt.
+Không dùng quick hoặc probe để build. Hai vai trò installed phải cùng
+ELF, khớp package source và đối chiếu từng ca, kể cả các ô ghim lỗi cũ.
+
+<a id="cl724-cl843"></a>
+### CL724–843 · 120 vòng, tám nhóm soạn và một người đọc chéo
+
+Bobby duyệt tăng số nhóm ngày 23/12/2026. Theo [phiếu chi tiết 120 ID](QUANTBT_CLAUDE_EXECUTION_CL724_CL843_VI.md)
+và [guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl684-cl723),
+tám nhóm mỗi nhóm nhận 15 ID sau khi giao phần cũ. Thay mức bốn nhóm
+soạn trước đó. Không tăng số lượt chạy đồng thời hoặc ngân sách.
+Kiểm wick, trigger, matcher, sở hữu, funding, margin, reserve, win rate
+và phạm vi archive bằng đối chứng một biến và oracle độc lập. Tách
+đường giá mô phỏng với chứng cứ venue. Claude giao từng ID trên pin cũ.
+Codex đối chiếu hai vai, hash, JUnit, trace và ghi nợ theo route, owner,
+kết quả và điều kiện đóng. Exit cần đủ ID, cleanup, FINAL và tái kiểm
+bản sửa riêng. Không tự ký PARTIAL. Giữ CI và phát hành tạm dừng.
+
+#### CL679 và CL699 · Phạm vi kết quả và phần lẻ funding
+
+[16 ID đã đối chiếu và giới hạn](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl679-source).
+Bổ sung hướng dẫn xác minh đủ đoạn trước khi công bố win rate và thứ tự
+nhận phần lẻ theo bill. Không thay cơ chế accounting. Theo dõi trên
+hai vai trò và giữ nợ đối chứng tập đoạn độc lập ở CL714, CL814–828.
+
+#### CL644–683 · 40 ID đã nhận, chín nhóm installed đã kiểm
+
+[Biên nhận, ngoại lệ lịch sử và cleanup](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl683-installed-checkpoint).
+Giữ nhãn lúc bàn giao, hạ CL652 về PARTIAL sau khi đọc chéo. Đã giao
+năm phép kiểm bổ sung và nối CL684–723 với CL724–843. Claude ACK và
+START cả hai phiếu. Tiếp tục nhận từng ID và so receipt theo đúng pin.
+Chưa đóng toàn bộ roster hay cấp quyền thực hiện hosted CI.
+
+<a id="cl844-cl963"></a>
+### CL844–963 · 120 vòng kiểm định bổ sung ngày 23/12/2026 UTC
+
+Mục tiêu là kiểm lại quyền dùng lot và vốn khi lệnh cạnh tranh, từ thứ tự
+trigger trong nến đến ledger, mẫu số win rate và khôi phục. Theo
+[phiếu và ma trận 120 ID](QUANTBT_CLAUDE_EXECUTION_CL844_CL963_VI.md)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Claude tiếp nhận
+cuốn chiếu tám dải, mỗi dải 15 ID và một người đọc chéo dùng chung.
+Giữ nguyên pin hai vai trò, một probe và một quick qua Primus. Claude
+tăng tối đa 1 GiB, Codex dùng tiếp ngân sách 12 GiB, chừa 5 GiB và
+100.000 inode. Giữ nguyên seal, JUnit, trace, artifact và receipt cleanup.
+
+Exit từng ID cần oracle riêng, đối chứng thay một biến, hash khớp hai vai
+trò và giải trình mọi ca đỏ. Codex kiểm độc lập, ghi commit local từng ID,
+giữ riêng nợ theo owner F13/F15/F16/F17/F18 và chạy lại phần bị ảnh hưởng
+trên ứng viên khi sửa. Giao việc chưa phải nghiệm thu. Không mở CI hay phát hành.
+
+### CL843 · Nghiệm thu cuốn chiếu trên 32a98bc và giao tiếp ngày 23/12/2026
+
+[Đối chiếu và nợ theo owner](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl843-rolling-review)
+và [hash từng nhóm](ag_cases/verification-cl683-installed-final.json).
+Đã nhận 40/40 CL684–723 và 104/120 CL724–843 đến 80eb034. Claude ACK
+CL844–963 theo hash 8a538a92, bắt đầu hai dải V4/V5 và BAR1M. Giữ riêng
+quyết định CL652, CL697, CL820 và bản gốc CL729 đã khôi phục. Codex xác
+minh hai vai trên 28 nhóm, 7.254/7.308 lượt xanh mỗi vai. Còn F10/CL707
+trên hai wheel. Exit cần chặn dùng rebate tương lai và vẫn cho dùng vốn
+đã có, chạy lại CL707 và ca liên quan trên hai vai. Giữ nợ report carry.
+Hai nhóm mới dùng Primus probe nối tiếp, tối đa 256 MiB đĩa mỗi nhóm.
+Không xóa bằng chứng hoặc môi trường còn dùng. Giữ CI và phát hành tạm dừng.
+
+<a id="cl964-cl1155"></a>
+### CL964–1155 · Giao 192 vòng và nghiệm thu kỹ thuật cuốn chiếu
+
+Bobby giao Claude nghiệm thu kỹ thuật ngày 23/12/2026. Codex giữ kiểm
+độc lập, sửa source và commit. Đối chiếu Q121 95d4679, RI 3000958,
+OMA 26aaa56 và NEXT-07 d05872d, không có thay đổi phía các nhánh đó
+tại launcher, guide hoặc plan từ nền chung. Không đồng bộ nhánh.
+Theo [handoff](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md) và
+[guide](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl964-cl1155).
+
+Giữ launcher cũ đến CL999. Tạo bản bốn chữ số từ ba input ghim hash,
+dùng chung khóa và giữ nguyên nơi ghi receipt. Kiểm cú pháp, hai biên
+ID, attempt sai, pin đổi và tính lặp an toàn. Dự phòng 5 GiB và 100.000
+inode, phần kiểm launcher tăng dưới 4 MiB. Giữ bộ chạy mới và log kiểm
+trong ngân sách cũ. Không dừng job, không mở CI hay phát hành.
+
+[Phiếu CL964–1155 và tiêu chí nghiệm thu từng ID](QUANTBT_CLAUDE_EXECUTION_CL964_CL1155_VI.md).
+Claude chấm hai vai trên pin b0da76d4/078bb6e2, bàn giao từng ID và
+kiểm chéo từng nhóm bốn ID. Tám dải 24 vòng gồm V4/V5, BAR1M, phân bổ,
+khả dụng vốn F10, risk, depth, win rate và archive liên endpoint. Chung
+một probe và một quick đủ điều kiện qua Primus. Giữ trần tăng 1 GiB
+cho Claude, ngân sách Codex 12 GiB, chừa 5 GiB và 100.000 inode.
+Exit có oracle, đối chứng, trace từng vai, hash, cleanup, verdict theo
+profile và nợ có owner. Codex kiểm ca nghi vấn và xác nhận bản sửa riêng.
+Giữ F10/CL707, báo cáo carry và khác biệt NAV bằng zero mở đến khi có
+bằng chứng. Không dùng kết quả trên pin cũ thay kiểm ứng viên hiện hành.
+
+[CL889 · F10 tái hiện trên hai vai](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl889-rebate).
+Claude đã ACK ma trận 192 ID và launcher. Đến 6ed615d, lưu riêng
+116/120 ID CL724–843 và 7 ID CL844–963. CL792-03 đã xác minh báo cáo
+gốc f90985ea sau khi một cụm từ được sửa ngoài bản niêm. Hai lượt
+CL889-01/02 là đối chứng bổ sung của F10, chưa thay phần thứ tự bill
+của ID này. Giữ nợ Q121/OMA mở, chưa cho phép dùng rebate chưa ghi sổ.
+
+<a id="cl1156-cl1283"></a>
+### CL1156–1283 · Bàn giao 128 vòng sau khi Claude tiếp tục phiên
+
+Bobby giao tiếp ngày 23/12/2026 UTC. Theo
+[ma trận và tiêu chí nghiệm thu](QUANTBT_CLAUDE_EXECUTION_CL1156_CL1283_VI.md)
+và [quy trình chung](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md).
+Mục tiêu là xác minh thứ tự giá và lệnh, bảo vệ sau khi thanh lý bị bác,
+vốn có thể dùng, độ mới FX và lịch sử. Tám nhóm chốt phần dở rồi nhận
+mỗi nhóm 16 ID. Claude nghiệm thu hai vai trên pin cũ, báo từng ID và
+kiểm chéo mỗi bốn ID. Codex kiểm nguồn, JUnit, trace, oracle và bản sửa
+trên ứng viên riêng. Giữ mỗi ID thiếu hợp đồng hoặc dữ kiện ở PARTIAL.
+Không coi số lượt xanh là số hành vi đã xác nhận.
+
+Giữ một probe, một quick đủ điều kiện, tăng tối đa 1 GiB cho Claude,
+Codex tiếp tục trong 12 GiB. Chừa 5 GiB và 100.000 inode, giữ artifacts,
+JUnit, trace, log và cleanup từng lượt. Q121 95d4679, RI 3000958, OMA
+26aaa56, NEXT-07 d05872d không đổi tại checkpoint. Phần giao chỉ là
+plan và bằng chứng, không ghép nhánh, CI, push hay phát hành.
+
+[Đối chiếu CL724–843 sau đính chính](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl843-corrected).
+Đủ 120 ID đã nhận, 113 READY, hai FINDING và năm PARTIAL trên pin Claude.
+Tại 69c2f3c có biên nhận đầu tiên của 114 ID CL844–963 và 32 ID CL964–1155.
+Tiếp tục kiểm theo từng lần bổ sung. Claude đã nối lại sau khi hết hạn mức
+phiên, chốt lượt đã chạy trước khi nhận dải kế. Giữ mở các câu hỏi về
+bảo vệ khi thanh lý bị bác, STP, FX muộn và sức mua F10 trên ứng viên.
+
+<a id="cl1284-cl1443"></a>
+### CL1284–1443 · Kiểm tra journal xuyên phiên và khớp lệnh
+
+[Ma trận 160 ID](QUANTBT_CLAUDE_EXECUTION_CL1284_CL1443_VI.md) và
+[quy trình phối hợp](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Bobby giao
+tiếp ngày 23/12/2026 UTC. Claude nhận tám dải 20 ID, kiểm từng ID và
+đọc chéo mỗi bốn ID, ưu tiên CL1256/F19, F10 và trạng thái bảo vệ sau
+reject. Q121 phụ trách posting, OMA xét lifecycle, RI kiểm readback.
+Codex kiểm độc lập trước khi sửa và xác nhận trên ứng viên riêng.
+Ghi rõ oracle, giới hạn, JUnit, trace hai vai, lỗi có đối chứng, owner
+và biên nhận cleanup. Không nâng kết quả pin cũ lên xác nhận bản sửa.
+
+Đối chiếu Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Chỉ ghi kế hoạch và bằng chứng trong cây đang dùng. Claude dùng một
+probe và một quick đủ điều kiện, tăng tối đa 1 GiB, Codex tiếp tục
+trong 12 GiB. Chừa 5 GiB và 100.000 inode. Giữ bản cài, log và manifest.
+Không chạm job khác, không đồng bộ, CI, push hoặc phát hành.
+
+[Đã đối chiếu CL844–963](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl963-reviewed).
+Đủ 120 ID, 105 READY, 10 PARTIAL, 5 FINDING trên pin cũ. Claude ACK
+phiếu CL1284–1443 lúc 13:07:05 UTC ngày 23/12, nhận cuốn chiếu tám dải
+20 ID. Nhóm lịch sử nhận F19, kiểm riêng quyền ghi posting khi nhập
+journal. Chưa nghiệm thu toàn phiếu mới.
+
+[F19 · CL1256 đã tái hiện trên 32a98bc](QUANTBT_BACKTEST_EXECUTION_AUDIT_GUIDE_VI.md#cl1256-f19).
+Sau khi nhập journal, fill mới dùng lại ID cũ có thể ghi phí và vị thế
+lần hai. Bảy ca đỏ mỗi vai trên hai lượt, chưa sửa runtime. Q121 giữ
+OPEN và kiểm lại trường hợp có quyền correction. Tại 93cad3f đã lưu
+biên nhận của 158/192 ID CL964–1155 và 33/128 ID CL1156–1283. Giữ kết
+luận theo từng lần kiểm. Claude rút READY của CL1139 và CL1146 để bổ
+sung đối chứng có funding. Không coi ID đã tiếp nhận là đã đạt.
+
+<a id="cl1444-cl1603"></a>
+### CL1444–1603 · Liên kết bút toán và quyền sử dụng tài sản
+
+Bobby giao tiếp ngày 23/12/2026 UTC. [Ma trận 160 ID](QUANTBT_CLAUDE_EXECUTION_CL1444_CL1603_VI.md)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md) giữ tám dải 20 ID,
+một người đọc chéo mỗi bốn ID. Claude chốt dải cũ, tự nghiệm thu từng ID
+trên hai vai b0da76d4/078bb6e2. Ưu tiên tách lỗi mất liên kết F20 khỏi
+trùng ID F19. Đo sai lệch từ sự kiện đầu, kiểm đối chứng âm và restore.
+Codex kiểm manifest, JUnit, trace, cleanup rồi nhận từng ID. Sai fixture
+hoặc thiếu chứng cứ giữ mở. Kiểm lại độc lập bản sửa trên ứng viên riêng.
+Claude giữ D, tăng tối đa 1 GiB. Codex giữ K trong 12 GiB quay vòng.
+Chừa 5 GiB và 100.000 inode. Giữ bản niêm, không xóa job hoặc dữ liệu,
+không CI hay phát hành. Kết thúc bằng FINAL theo từng ID và danh sách nợ.
+
+### CL964–1155 · Đối chiếu sau hai bản đính chính
+
+[192 ID và hash từng lần được chọn](ag_cases/verification-cl964-cl1155-final.json)
+trên pin Claude b0da76d4 và ELF 078bb6e2 cho 153 READY, 16 FINDING và
+23 PARTIAL. Mỗi vai có 5.864 lượt, gồm quan sát và 78 ca đỏ. Các ID
+FINDING thuộc họ đã biết. CL1137 hạ xuống PARTIAL, giữ số của lượt 09.
+CL1151 do fixture lọc theo cutoff. CL1130 chỉ chứng minh từ receipt trở đi.
+
+Codex lưu riêng 28 ID cuối dải này, 87 ID của CL1156–1283 và 108 ID của
+CL1284–1443 trong các commit 75029c7 đến f357dc8. Mỗi biên nhận ghi đúng
+attempt đã kiểm. Khi chốt dải dùng cả các đính chính đã niêm. Không dùng
+CL1137-11, CL1412-03 hay CL1412-05 để xác nhận đủ trace theo từng test.
+Giữ bằng chứng gốc và launcher. Chưa nghiệm thu runtime qua các số này.
+
+<a id="cl1412-f20"></a>
+### F20 · CL1412, mất liên kết khi đọc kết quả đóng vị thế
+
+[Đối chứng trên hai bản cài](ag_cases/verification-cl1412-recorded-links.json)
+của 32a98bc, core 39148704 và ELF f7bd0976. CL1412-06 khớp trace Claude.
+Mỗi vai 7/17 ca đỏ. Bốn ca gọi lại advance trên phiên đã kết thúc. Bản
+sao chỉ bỏ bước gọi lại đó. Đọc kết quả sau restore cho cùng kết quả với
+chạy liền. Còn 5/17 đỏ mỗi vai, 10 đối chứng đạt và 2 ca chỉ quan sát.
+
+Lệnh 10, report 732, operation 32. Khi đổi riêng source_event_id từ 32
+sang 33, ledger chấp nhận và giữ 33, carry.execution_links vẫn xuất 32.
+Cash 108, phí 2 và lot đúng nhưng closed_outcomes trả invalid thay vì
+PnL 8. Cả long và short, liền và restore, đều tái hiện. Khi sửa phí
+lên 3, cash 107 đúng và PnL 7 vẫn không đọc được. Giữ F20 mở cho owner
+native recorded_reports và Q121 readback. Chốt nghĩa ID nguồn trên từng
+bảng, xác minh liên kết khi sửa phí, không nới guard chặn gắn nhầm lệnh.
+F19 về dùng lại ID là ca riêng. Claude đã START CL1584–1603.
+
+Primus probe vào ngay cả hai lượt. Giữ log, fixture, trace và JUnit.
+Hai thư mục tmp trống. Không xóa dữ liệu. Dung lượng khả dụng toàn máy
+giảm 27.607.040 byte giữa hai lần đo có tiến trình khác chạy cùng.
+
+<a id="cl1604-cl2603"></a>
+### CL1604–2603 · Kiểm định liên tục qua đêm
+
+Bobby giao thêm 1.000 ID. [Quy trình chung](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md)
+và [phiếu liền trước](QUANTBT_CLAUDE_EXECUTION_CL1444_CL1603_VI.md).
+Chốt tiến độ vào 10h sáng gần nhất 24/12/2026 giờ Việt Nam (03:00 UTC),
+tiếp tục tới khi hoàn thành phần đã giao. Không cam kết chạy khi quota bị ngắt.
+
+- [CL1604–1803](QUANTBT_CLAUDE_EXECUTION_CL1604_CL1803_VI.md) · Khớp intrabar và liên kết báo cáo V6
+- [CL1804–2003](QUANTBT_CLAUDE_EXECUTION_CL1804_CL2003_VI.md) · Cạnh tranh thanh khoản, quyền thoát và phí
+- [CL2004–2203](QUANTBT_CLAUDE_EXECUTION_CL2004_CL2203_VI.md) · Danh mục, sizing và win rate
+- [CL2204–2403](QUANTBT_CLAUDE_EXECUTION_CL2204_CL2403_VI.md) · Profile giao dịch, clock và reconnect
+- [CL2404–2603](QUANTBT_CLAUDE_EXECUTION_CL2404_CL2603_VI.md) · Kiểm chéo, biến đổi dữ liệu và dựng lại ledger
+
+Claude giữ b0da76d4 / 078bb6e2, tám nhóm soạn đề, một người đọc chéo.
+Mỗi nhóm nhận 25 ID mỗi phiếu, xong dải nào nối dải kế của nhóm đó.
+Ghi nhận ID đang giữ dưới flock. Ưu tiên đối chứng F20 giữa V2 và V6,
+F19 trùng ID, F10 rebate và các giao điểm matching, risk, reporting.
+Chỉ dùng probe và quick theo hợp đồng trước. Một worker mỗi lượt.
+Giữ task đã xếp nếu phiên bị gián đoạn. Không chạy lại lượt đã có đủ
+manifest, JUnit, hash, trace và kết luận. Sau bốn ID và cuối dải phải có
+đọc chéo. Mỗi phiếu có FINAL chọn một kết luận cho từng ID, kèm debt và
+kết quả sửa fixture riêng. Codex kiểm từng biên nhận, kiểm lại phản ví dụ
+trên ứng viên và giữ quyền tích hợp. Số ID giao chưa phải số ID đạt.
+
+Nền 09f5e01, Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Đã đối chiếu thay đổi từ nền chung. Phần giao chỉ ở hợp đồng đã công bố,
+không sửa symbol, runtime, pin hoặc nhánh song song. Kiểm cục bộ ma trận,
+liên kết và launcher dưới 16 MiB tăng thêm. Claude giữ tổng tăng tối đa
+1 GiB cho năm phiếu, Codex giữ ngân sách 12 GiB quay vòng. Chừa 5 GiB
+và 100.000 inode. Kiểm trước mỗi lượt, giữ nguyên artifact, log, receipt,
+không xóa khi chưa xác nhận scratch tái tạo được. Không CI hoặc phát hành.
+
+Kiểm phiếu trước khi giao đạt 1.000 ID liên tiếp, 40 dải, 44 liên kết,
+không trùng nguyên văn tình huống với các ma trận cũ đã đọc. Launcher
+bốn chữ số khớp hash đã ghim. Không tạo scratch kiểm phiếu hoặc xóa tệp.
+Toàn máy còn 511.998.820.352 byte và 80.669.002 inode sau kiểm, giảm
+16.601.088 byte khả dụng từ lúc nhận việc, có tiến trình khác chạy cùng.
+
+### Tiếp nhận khi giao CL1604–2603 · Đính chính sau đọc chéo 18
+
+[97 biên nhận cũ và sáu ID cần kiểm bù](ag_cases/verification-cl1604-intake-crossread18.json)
+từ 7da7daf tới 79d1577 có 59 READY, 18 PARTIAL và 20 FINDING theo lần
+chạy gốc. Trong đó F10 có 11 ID và F20 có 9 ID. Đây là nhiều ca cùng họ.
+Rút READY của CL1332-02 và CL1335-01 trong 97 lượt trên. CL1276-06,
+CL1285-02, CL1303-01 và CL1375-02 ở các lượt khác cũng phải kiểm bù.
+Claude giữ sáu ID đến khi đủ bằng chứng. Giữ ca gốc và đối chiếu lại
+sau đính chính. Chưa suy ra khả năng dùng rebate từ ca thiếu FX.
+
+Claude ACK đủ năm phiếu lúc 17:12:37 UTC ngày 23/12/2026. SHA256 của
+CL1604_CL2603.sha256 là c5d2a26eee870d2943aedbe26a3cd816f76e5c1ab7b9f7cbdc8401e6b04a416c.
+Mỗi nhóm đã nhận thứ tự dải qua cả năm phiếu, ghi START khi chốt dải cũ.
+
+<a id="cl2604-cl3603"></a>
+### CL2604–3603 · Năm phiếu dự phòng cho tám nhóm
+
+Bobby yêu cầu giao tiếp qua sáng. [Hàng trước](implement.md#cl1604-cl2603)
+và [quy trình](QUANTBT_CLAUDE_EXECUTION_HANDOFF_VI.md). Nối 1.000 ID sau
+dải tương ứng của từng nhóm, không tăng số worker hay mở thêm lane.
+
+- [CL2604–2803](QUANTBT_CLAUDE_EXECUTION_CL2604_CL2803_VI.md) · Quyền khớp sau amend và liên kết chéo
+- [CL2804–3003](QUANTBT_CLAUDE_EXECUTION_CL2804_CL3003_VI.md) · Clock, thanh khoản và phân bổ tiền
+- [CL3004–3203](QUANTBT_CLAUDE_EXECUTION_CL3004_CL3203_VI.md) · Nguồn dữ liệu và sức mua sau partial
+- [CL3204–3403](QUANTBT_CLAUDE_EXECUTION_CL3204_CL3403_VI.md) · Đơn vị, giới hạn số và checkpoint
+- [CL3404–3603](QUANTBT_CLAUDE_EXECUTION_CL3404_CL3603_VI.md) · Phản ví dụ phân biệt và kiểm bù
+
+Mỗi phiếu có tám dải, mỗi dải 25 ca. Claude giữ b0da76d4 / 078bb6e2,
+một người đọc chéo sau bốn ID và khi hết dải. Ghi ACK theo hash,
+START khi nhận dải và FINAL theo ID. Báo tiến độ lúc 03:00 UTC ngày
+24/12/2026. Nếu phiên bị gián đoạn, so khóa, manifest và hai vai trước
+khi tiếp tục. Ưu tiên ca kiểm bù. CL1634-01, CL1636-01, CL1638-01 đã
+rút READY vì chưa tách được trigger khỏi fill. Dùng trạng thái quan sát
+trực tiếp hoặc đối chứng phân biệt được hai thời điểm. Kiểm thêm F19
+và F20 khi tổng đúng nhưng bản ghi có thể gắn sai chủ. Chỉ kết luận
+theo route và oracle đã đo. Codex giữ trách nhiệm kiểm chứng độc lập.
+
+Nền 9cedc6e, Q121 95d4679, RI 3000958, OMA 26aaa56 và NEXT-07 d05872d.
+Đã so phần giao từ nền chung, chỉ giao kiểm các hợp đồng sẵn có. Không
+đổi symbol, mã nguồn, pin, hạ tầng hoặc nhánh song song. Claude giữ
+tổng trần tăng 1 GiB gồm hàng đang chạy. Codex giữ 12 GiB quay vòng,
+riêng kiểm phiếu dưới 16 MiB, chừa 5 GiB và 100.000 inode. Giữ logs,
+receipt và môi trường. Chỉ thu hồi scratch đã duyệt sau từng lượt.
+Không CI hoặc phát hành.
+
+Kiểm trước giao đủ 1.000 ID liên tiếp, 40 dải, 44 liên kết đúng đích,
+không có ID trùng hoặc dòng tình huống trùng nguyên văn với ma trận cũ.
+Launcher giữ đúng hash. Không có scratch cần xóa. Hệ thống còn
+511.828.299.776 byte và 80.654.700 inode, toàn máy giảm 8.122.368
+byte khả dụng từ đầu lượt trong khi các tiến trình khác cùng chạy.
+
+### CL2604–3603 · Xác nhận bàn giao và kiểm hai phiếu trước
+
+Claude xác nhận đủ năm phiếu lúc 18:34:03 UTC ngày 23/12/2026. SHA256
+của CL2604_CL3603.sha256 là 521a75c6cfdfc49610971b2ce8c33626e720d3969f4114e5ecddf7e0490bb157.
+Tại ACK chưa chạy ID dự phòng. Nhóm nào chốt dải trước nối việc ngay.
+
+- [CL1156–1283](ag_cases/verification-cl1156-cl1283-final.json) đối chiếu
+  128/128 ID với 3.770 lượt mỗi vai, 116 đỏ.
+- [CL1284–1443](ag_cases/verification-cl1284-cl1443-final.json) đối chiếu
+  159/160 ID với 4.417 lượt mỗi vai, 161 đỏ. Giữ riêng CL1375-04.
+  Hai vai có 82 JUnit nhưng chỉ 80 dòng workload. Hai guard hedge dùng
+  tên test làm hash và ghi side dạng số khác ID trong JUnit. Claude nhận
+  yêu cầu bổ sung định danh và digest đúng, giữ bản cũ để đối chiếu.
+
+Đã kiểm hash, JUnit, trace, nguồn import, bản cài và cleanup theo từng
+attempt được chọn. Số lượt gồm cả quan sát, lỗi fixture và ca đối chứng.
+Không dùng số ca đỏ làm số lỗi độc lập. Chưa duyệt runtime, CI hay release.
+Hai tệp tổng hợp giữ trong vùng biên nhận. Không xóa tệp hay dừng job.
+
+<a id="claude-c01-c05"></a>
+### Claude sở hữu C01–C05 từ READY ngày 24/12/2026
+
+[Quyết định bàn giao, oracle, ngân sách và exit](QUANTBT_CLAUDE_CONVERGENCE_C01_C05_VI.md).
+Bobby chuyển toàn bộ sửa source, build, nghiệm thu và commit local cho
+Claude tại W. C01 đến CL2603 đồng thời C02 F10/F19/F20. Giữ dự phòng
+CL2604–3603. C03 gồm cả F21/F22. C04 kiểm hai vai trên cùng ứng viên.
+C05 chốt publication và trình duyệt CI riêng. Không chờ Goal Codex.
+Nền 5f807be, runtime 32a98bc. Q121 95d4679, RI 3000958, OMA 26aaa56,
+NEXT-07 d05872d không đổi. Lượt chuyển quyền chỉ cập nhật tài liệu.
+Kiểm link và pin dưới 16 MiB, không tạo scratch, giữ mọi job và receipt.
+
+#### Lượt tích hợp C02–C04 tại W
+
+**Quy tắc kế thừa từ R025–R032 và các đợt sau.** Theo
+[quy tắc nghiệm thu](../docs/acceptance_evidence.md), AG ghi từng claim
+trong ma trận R030, Claude kiểm chéo và Codex rà phần giao. R032 dẫn
+biên nhận gốc, SHA/tree, hash, phạm vi phụ thuộc, ca chạy mới, ca kế thừa
+và nợ. Không chạy lại chỉ vì đổi SHA. Bằng chứng mới trái kết quả cũ
+mở lại claim liên quan. Kế thừa quan sát tại Close không xác nhận admission
+hay thanh lý. Giữ riêng kết quả offline, locked, hosted và release.
+Lượt tài liệu riêng dựa trên 54b269e, chỉ chạm rules, hướng dẫn và plan.
+Kiểm link, diff, đối chiếu helper và review tác động khi tích hợp. Không
+đổi runtime, pin hay roster. Chưa cấp quyền hosted CI hoặc phát hành.
+
+Phạm vi sửa: F10 rebate chưa post, F19 định danh đã tiêu, F20 liên kết
+theo operation, F21 phân bổ phần trăm, F22 thứ tự package, F1/F2/F4 ký
+quỹ ở đúng một đơn vị tiền, F3 lệnh thêm dưới lệnh đóng đang chờ, F5
+thoát vị thế khi thị trường dừng, F6 đọc giao dịch của tài khoản lớn, F7
+quyền của lệnh bảo vệ, F8 bảo vệ cùng STP tổng hợp, F11 đường đi giả
+định của lệnh khác, F12 tự khớp khi không có giá bên ngoài, F17 lệnh
+thoát bị từ chối vì chính giá hoặc cỡ của nó, F23 giá đến trước
+`starts_at`. F9 là giới
+hạn đã công bố ở [hồ sơ OCO](../docs/upgrades/q121-10/oco_bracket_profiles.md).
+Mỗi lỗi có test đỏ trên 32a98bc, xanh trên ứng viên và guard âm.
+
+Ngân sách: tối đa 12 GiB quay vòng trong `.maturin/claude-convergence`,
+chừa 5 GiB và 100.000 inode, hai job nặng cùng lúc qua Primus. Kiểm kê
+trước chạy: giữ `artifacts`, `receipts`, `logs`, `replay`, `split` và hai
+consumer cuối. Scratch tái tạo được gồm `scratch/target`, `scratch/snap`,
+`scratch/tmp`, `replay/t` và consumer trung gian. Chỉ xóa sau khi hồi
+quy và ca đỏ của lượt đó đã có biên nhận.
+
+Cổng thoát: test mới và Rust xanh, hồi quy chịu ảnh hưởng không đỏ thêm,
+mọi ô đỏ cũ xanh hoặc có giải thích theo hợp đồng, hai consumer cùng ELF.
+
+Kết quả trên ứng viên `041d9855b30ec2c21d53e746c35def8671ce9b3b` (tree `ba3cb43d4c7003e4e955bf4fd93564751a753bea`, chưa push), thay ứng viên `089dcfb`:
+
+| Phần | Kết quả |
+|---|---|
+| Wheel native | `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17`, ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`, hai consumer cùng ELF |
+| Wheel core trực tiếp và từ sdist | cùng byte `3dc25c0b093acbe89cada8a2e0fac4f59af6fffbc2087fa25cb1af523cce4e41`, sdist `0b0ffda18b1c9b6cfaad8576d808b12e1c006a3d0e3e884ee9ae65d4642b8519` |
+| Rust toàn workspace | 1.983 xanh, 0 đỏ, 12 bỏ qua; clippy đạt. Chạy trên `2308a3f`, cùng cây `rust/` `2568c3b6832a71aae167456eb52cd8a85bbb22a3` với ứng viên. Lượt đầu 13 đỏ vì bản xuất thiếu `src/` (`ws-2308a3f.log`, exit 101), chạy lại đủ tệp thì xanh (`ws-2308a3f-full.log`, exit 0) |
+| Margin trên hai consumer | 412 xanh, 0 đỏ ở mỗi consumer |
+| 23 tệp test thêm hoặc sửa từ `a130f4a` | 561 xanh, 0 đỏ ở mỗi consumer |
+| Sáu lượt kiểm margin cũ, 1.091 ô | 1.019 xanh, 72 đỏ đã biết, trùng từng ô với `a130f4a` trên hai consumer |
+| Hồi quy 380 tệp, consumer trực tiếp | 16.948 xanh, 271 đỏ đã biết. So JUnit với `a130f4a`: 0 xanh thành đỏ, 0 đổi lý do, 35 đỏ thành xanh |
+| Thứ tự thời gian (owner và public), consumer trực tiếp | 166 xanh, 0 đỏ |
+| Rollback với `089dcfb` | gói thường và gói QBTFR002 khôi phục hai chiều; `089dcfb` từ chối gói mang lý do margin mới |
+| Kiểm ngược năm bản sửa | cả năm đột biến bị test bắt (lượt B3 đầu chạy nhầm ca, lượt cả nhóm `algorithms_v1` bắt đúng ca) |
+| Tám cổng nguồn, registry, API, tài liệu của `ci.yml` | đạt |
+
+62 ô kém hơn ở 1e8 với đơn vị 1e-8 đã được sửa ở `a130f4a` và `240f27d`: lệnh thiếu
+một đơn vị tiền bị từ chối. Trong sáu lượt cũ còn 72 ô đỏ: các ô `Overflow` của CL11
+(sổ vượt miền số được hỗ trợ) và bốn ô CL246 lệch khoảng 1e-14.
+
+Thay đổi hành vi về phí (`041d985`): `dca_ladder` và `signal_notional(backend="legacy")`
+trước đây bỏ qua `fee_rate` và `slippage_bps`, nay áp dụng; `fee` và `fee_rate` mâu thuẫn
+thì báo `ValueError`. Kết quả cũ của hai tuyến này chạy bằng tham số mới cần tính lại.
+Các tuyến native không quy đổi `slippage` cũ (`signal_notional`, `orders`, `basket`,
+`arbitrage`, `options`, `walk_forward` native) giữ nguyên số và phát `UserWarning`
+khi truyền `slippage` khác 0.
+
+Đối chiếu lịch sử 133 tệp đỏ của ứng viên `089dcfb` (lượt CI còn lại 972 tệp: 839 xanh, 133 đỏ) với nền `7965ccd`, so từng ID và lý do đỏ:
+
+| Lý do | Tệp | Trên nền |
+|---|---|---|
+| cổng ghim nguồn đã duyệt | 41 | đỏ sẵn vì `pending_basis.rs` và tệp khác; lượt này thêm tệp mới vào danh sách |
+| thiếu biên nhận cũ trong `.maturin` | 28 | đỏ như nhau |
+| gọi route V3 đã ngừng | 17 | đỏ như nhau |
+| máy không có `cmaes` | 13 | đỏ như nhau |
+| 11 liên kết trong tệp này trỏ ra ngoài repo | 6 | đỏ như nhau |
+| kỳ vọng cũ, thiếu biến môi trường hoặc bản dựng riêng | 25 | đỏ như nhau |
+| trình chạy nạp sẵn native | 2 | xanh khi chạy đúng môi trường |
+| test đọc tên hàm đã đổi | 1 | đỏ mới do dda5f71, đã sửa ở 81a9b6d |
+
+#### AG-R015–R024 · Trước khi trình duyệt CI
+
+Phạm vi: phiếu `AG_R015_R024_PRE_CI_VI.md`. Gói cài hiện tại là `8fec6e1`, thay `041d985`.
+So với `041d985`, `src/` chỉ đổi `endpoint.py` (cảnh báo slippage và siêu dữ liệu
+`fill_replay`); NAV, phí và lệnh khớp không đổi. Cây `rust/` vẫn là `2568c3b6`.
+
+| Gói `8fec6e1` | SHA-256 |
+|---|---|
+| ELF, hai consumer | `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72` |
+| Wheel native | `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17` |
+| Wheel core, trực tiếp và từ sdist | `5ae67d386bbbf24edc656df65ae9216f979e31fc9ad0bca6a4dd2a7684c8dfe9` |
+| sdist | `5d964d5177b2c65b25d5c25670f07c65459b55c292d01437ebe47b1da58b2b3b` |
+
+| ID | Kết quả | Commit |
+|---|---|---|
+| R015 | cấy lại lỗi thứ tự dừng lỗ/rủi ro và funding, đối chứng một tick | `9bad0ec` |
+| R016 | lịch sử đóng lệnh trên owner native thật, phí dời nến bị từ chối | `94a4fbc` |
+| R017 | giá thật của Nautilus 1.230.0; chưa có ACK hủy thì không đặt lệnh mới | `718ef02` |
+| R018 | fixture options nạp hợp lệ | `96b58f0` |
+| R019 | bốn bản QMS build xong; 53 node thiếu bản QMS xanh | không đổi mã |
+| R020 | lỗi nguồn FX giữ đúng phần tiền đã ghi | `026711d` |
+| R021 | 331 node đỏ có nguyên nhân từng ID; 85 node thuộc cổng ghim nguồn | không đổi mã |
+| R022 | 444 ca tính tay; 30 tuyến đủ, 12 tuyến một phần, 9 tuyến phụ trợ | `2d385ba`, `7c5ba87` |
+| R023 | cảnh báo đúng tuyến và đúng dòng gọi, số liệu giữ nguyên | `0e60ccb`, `8fec6e1` |
+| R024 | 736/736 test mới và liên quan trên từng consumer; `ci-core` đầy đủ chưa có kết quả | |
+
+Hai loại môi trường, không gộp kết quả:
+
+- **Offline (đang dùng):** 74/87 gói đúng phiên bản khóa, 13 gói lệch phiên bản lân cận.
+  `cmaes` 0.12.0 đóng gói lại từ bản cài có sẵn, chưa đối chiếu được mã băm của file khóa.
+- **Đúng file khóa:** chưa chạy. Cần tải 13 wheel, khoảng 52 MB, khi Bobby cho phép.
+
+Chỉ chạy Python 3.12; `ci.yml` còn chạy 3.11 và 3.13.
+
+Nợ đã biết:
+
+- 12 tuyến một phần thiếu ca thanh lý, ký quỹ hoặc chỉ số báo cáo (Nautilus, WFO,
+  options, arbitrage, danh mục alpha; Sharpe, Sortino, Calmar, Omega, CAGR).
+- Nautilus: phần còn lại của lệnh được tính trước khi hủy đồng bộ. Nếu có khớp ngay trong
+  lúc hủy, số này sẽ cũ. Chưa tìm thấy đường chạy nào tới đó.
+- Tuyến native ghi `metadata["slippage"]` theo giá trị được truyền, không phải giá trị áp dụng.
+  Đọc `slippage_bps` để biết mức thật.
+
+Rollback: cài lại cặp gói `041d985`; cùng ELF nên điểm lưu dùng được hai chiều.
+
+Thứ tự SHA: runtime và gói cài là `8fec6e1`; các commit tài liệu sau đó không đổi `src/`, `rust/`, `pyproject.toml`, `MANIFEST.in` hay `CHANGELOG.md`. Wheel không chứa test hay tài liệu.
+
+Cổng chưa đủ chứng nhận:
+
+- Bộ `ci-core` đầy đủ, 265 nhóm, chưa chạy đầy đủ đúng môi trường file khóa: còn 13 gói lệch phiên bản khóa (chờ Bobby đồng ý tải).
+- Các cổng ghim nguồn đã duyệt (`tests/metrics/test_boundaries.py` ghim ở `4e817a9` và các cổng nguồn khác) cần một người duyệt lại trước phát hành; không tự ghim lại và không tắt cổng.
+- `signal_notional` native và walk-forward native chỉ cảnh báo, chưa áp dụng `slippage` cũ; chờ quyết định.
+- Ma trận endpoint: 12 trong 51 tuyến mới có sổ tính tay một phần.
+
+### Đóng gói core-only `AG-R025–R036` (runtime `209b746`, `rust/` không đổi `2568c3b6`)
+
+Các commit trên nhánh `fix/causal-portfolio-clock-438` sau `54b269e`:
+
+| Commit | Nội dung |
+|---|---|
+| `01a8a54` | `test(r022)`: bổ sung 50 ca oracle cho tuyến một phần (`test_r022_partial_route_oracles.py`). |
+| `0372918` | `feat(nautilus)` (`R025`): quan sát cảnh báo vượt ký quỹ (`margin_observation.py`, `endpoint.py`), ghi rõ hợp đồng chưa cưỡng chế thanh lý trong docs/`CHANGELOG.md` và test pre-join. |
+| `094f108` | `test(r027)`: bổ sung 31 ca oracle arbitrage, stat-arb native và Nautilus. |
+| `8193a38` | `fix(nautilus)` (`R017`): chặn trùng `cancel`/`modify` trong khi chờ hủy. |
+| `7d7956a` | `fix(nautilus)` (`R028b`): `replace_native()` kiểm tra kết quả `_place()`, không phát `ACCEPTED` khi từ chối hoặc bị `REJECTED`/`EXPIRED_BEFORE_SUBMIT`; thêm 5 ca `_place()` thật. |
+| `209b746` | `fix(nautilus)` (`R028c`): chặn tái nhập `AMEND`/`REPLACE`/qty-only `AMEND` khi đang hủy (`CANCEL_PENDING`), deduplicate `canceled()` cùng `timestamp_ns` và ném lỗi khi lệch `timestamp_ns`; Codex (`REVIEW_OK_CALLBACK`) và Claude (`REVIEW_OK`). |
+
+Kết quả kiểm chứng độc lập:
+
+- **`AG-R026` (`r024-ci-core`, 265/265 nhóm, `runner exit 1`)**: `80.030 passed, 80 failed, 5 error, 497 skipped, 807 deselected, 0 xfailed, 0 xpassed` (`287` subtests tách riêng trên 12 nhóm). Toàn bộ `85` node đỏ duy nhất = `47 source_pin_path_set + 38 source_pin_bytes`, `0 unexpected`, `0` lỗi nghiệp vụ/tài chính. Codex khớp `85/85` node ID/trạng thái/nguyên nhân (`REVIEW_OK`).
+- **`AG-R029` (core-only trên `209b746`, không chạy `rustc`)**: cặp wheel lõi giống nhau từng byte `dda46ac43ab26e64f506e2565a05ac80f19f701d3def97108f1db5b86db3e8eb`, sdist `f290e52213685e0213485f3263888378dc86bc505d4518be642b5b6eb945a684`, giữ nguyên native wheel `52033f1bb8a9aba72bcd446a48000da9d4b1eee8ba0a94248f8eac5a9ae86f17` và ELF `1c6702bedf19e7a0dde4f7f6518111e6f7e504c47424e73ca2d6c107dccc0f72`. Trên mỗi consumer cài đặt (`209b746-direct` và `209b746-rebuilt`): core `150/150 PASS`, `probe-cs` `6/6 PASS`, 60 tệp Nautilus `b1..b6` = `2.180 passed, 38 failure, 2 error, 1 skipped` (`b7` `tests/test_real_endpoints.py` `exit=5`, 0 test). `0` khác biệt `direct` vs `rebuilt`; `0` regression/chuyển trạng thái so với `8fec6e1` (chỉ 3 `REASON_CHANGED` trên `source_pin_path_set` do thêm `margin_observation.py`).
+- **`AG-R030` / `AG-R034`**: sao lưu matrix `v9`, phát hành matrix `v10` (`e71da7b0e6f3...`) và manifest kế thừa `r034-manifest-209b746.json` (`ae9faf5eaa03...`) kiểm bằng `verify_manifest_reuse.py` (`5f9575a0096d...`, `37/37` kiểm chứng tổng hợp `PASS`, `13 PASS / 1 INHERITED / 1 RERUN`). Neo kế thừa `8fec6e1` dùng `CODEX_R034_8fec6e1_REVIEW.json` (`736` node duy nhất mỗi role đã bao gồm `444` node R022 — không cộng dồn); giữ `r015*` riêng là `source_python_installed_elf`.
+
+Kết luận phát hành: **CHƯA SẴN SÀNG PHÁT HÀNH / HOSTED CI**. Các mục còn mở:
+
+1. **Nautilus IM/MM enforcement (`RED`)**: mới chỉ quan sát cảnh báo vượt ký quỹ, chưa cưỡng chế thanh lý thật.
+2. **`AG-R025-CONTRACT-SIZE` pre-join (`RED`)**: trên `W`, `probe-cs` `6/6` xác nhận `orders`/`signal` linear còn bỏ qua `contract_size`; đã vá bên `p0-preci` (`ab690b0` + `90b58ad` + `F8/cca6a38`), chờ `P0-JOIN` và `p0-after-209b746.patch` (`34d4c70b`).
+3. **`P0-06-C5` làm tròn half-even trong Rust (`BLOCKER_RED`)**: trên ELF `1c6702bedf19`, `fill_replay` native còn lệch half-unit (`34/48` ca bên `p0-preci`); chờ ELF Rust C5 mới và cổng native đầy đủ trong `P0-JOIN`.
+4. **Source pins `ci-core` (`RED`)**: `85` node (`47 path_set + 38 bytes`) chờ Bobby rà duyệt pin.
+5. **QMS08 (`OPEN`)**: giữ nguyên `qualified-8fec6e1/cp312/proof.json` (`bc68dc5da1f7...`), chưa dựng lại trên `209b746` vì `/tmp/quantbt-uv-cache` đang được PID `1126193`/`1128798` ánh xạ trực tiếp và `tools/qms08_package.py` chạy build Rust `476s` (không đổi `rust/` hay mã QMS giữa `8fec6e1..209b746`).
+6. **`R033` (`OPEN`)**: các commit tài liệu `3ec4fc5`/`cc40141`/`8112796` chưa cherry-pick vào `W`, chờ Bobby xác nhận với Claude.
+
+### P0 · Nghiệm thu chín capability trước khi chọn phạm vi 1.4.0 · 26/12/2026
+
+Bobby duyệt ưu tiên cả chín nhóm. Goal local là bảo toàn vị thế, tiền, quyền dùng vốn và clock qua endpoint công khai. Ba nhóm đầu làm song song. [Guide, điều kiện nghiệm thu và sổ nợ](../docs/upgrades/p0/README.md). Đối chiếu [thiết kế arbitrage](arbitrage_engine_design.md), [oracle](arbitrage_validation_plan.md), [Shared và BAR1M](QUANTBT_CAUSAL_PORTFOLIO_EXECUTION_CONFORMANCE_V1_VI.md) và [hedge pool](QUANTBT_HEDGE_POOL_BAR1M_PORTFOLIO_MARGIN_GUIDE_VI.md).
+
+Base 54b269ebb46abf5f0238e4297d504f7473918762, tree 11f7ad72c2c27dcda3cbb57cb38d32e0c3ff537b, nhánh feat/p0-execution-profiles. AG giữ quyền ghi cây R024. Claude đối chiếu R026 và R035. Codex giữ P0 riêng. Khi đồng bộ, ghép R017–036 trước rồi P0, so ba chiều endpoint.py, hợp đồng admission, margin, clock và implement.md. Không gộp số liệu giữa hai SHA. Không push, CI hosted hoặc release trong lượt này.
+
+Mọi hàng bắt đầu OPEN. Review phải ghi owner, route, oracle, negative, bằng chứng, giới hạn, tác động, cách đóng và rollback. Dùng test tổng hợp, Primus cho tải nặng, giới hạn đĩa tăng 256 MiB, dự phòng 17 GiB và 100k inode. Lưu log và hash ở .maturin/p0. Không xóa môi trường hay chứng cứ nhánh khác. Chỉ đóng sau khi kiểm lại các route ảnh hưởng trên direct và rebuilt cùng ELF của ứng viên tích hợp. Nếu lỗi, quay về cặp đã ghim trước P0 và bỏ chọn profile mới.
+
+#### P0 · Nghiệm thu source và giao kiểm chéo
+
+[Biên nhận theo từng capability](../docs/upgrades/p0/README.md) và [phiếu TS, Claude, AG](../docs/upgrades/p0/cross-review.md). Bốn commit sau kế hoạch 2f078ab gồm BAR1M 86fcbeb, shared 05d76f0, oracle db8b6f2 và arbitrage b2bbaa5. Kiểm nguồn 192/192, trong đó chạy lại 43/43 bật JIT. Ví dụ bốn chân còn 997,20 sau phí và funding. Đã sửa lỗi tại ngưỡng IM, giải phóng vốn cùng gói, tín hiệu NaN, tái khớp IOC và đọc tỷ lệ. Giữ cảnh báo đường legacy và giới hạn Close.
+
+TS-P0, CLAUDE-P0, AG-P0 được giao qua CHANNEL.md. Chờ xác nhận riêng và kiểm chéo. Chưa chứng nhận installed hoặc phát hành. Không chuyển lỗi tiền, khớp hay cutoff còn tái hiện trên phạm vi công bố thành nợ sau release. P0-04 cần kiểm thực thi thanh lý riêng. Giữ rollback của từng profile và điều kiện ghép R033–036.
+
+#### P0-01 · Kiểm chéo lưới và tỷ lệ
+
+Cây fix/p0-cross-review từ 5ec8bea giữ nguyên cây độc lập cho AG và Claude. Codex kiểm F1 của Claude cùng đổi thang và tỷ lệ lúc thiếu close. Sáu tái hiện đỏ trước và xanh sau trên hai backend. 131/131 pytest với JIT qua Primus. [Hợp đồng và hồi quy](../docs/upgrades/p0/arbitrage.md). Đối chứng 340 fixture Claude trên từng backend đã hết năm lệch qty ban đầu. Còn phân loại 123 ca khác số hàng báo cáo và rand-8-40, oracle lấy tỷ lệ t9 trong khi quyết định t8. Không ký nghiệm thu bộ này trước review. Giữ bản trước khi rollback và tạo lại plan. Còn kiểm installed.
+
+AG-P0 kiểm chéo trên dc59215 kèm guard. Đối chiếu manifest và chạy lại đúng 47 ID JUnit của AG, đạt 47/47. AG-F1 tái hiện lỗi direct target Rust khi tăng A trước khi giảm B. ABI chưa hỗ trợ admission nguyên gói nên chặn cấu hình này trước chuẩn bị, giữ nguyên Numba. [Năm ca](../tests/q12116/test_p0_package_runtime.py) gồm đối chứng auto, numba và thoát lệch tick. Trước 1 đỏ 4 xanh, sau 5/5 gọi trực tiếp. AG-F2 giữ invariant vị thế flat. AG-F3 từ chối giá lệch tick kể cả khi thoát, không tự tạo giá. Chưa chứng nhận Rust hoặc liquidation toàn phạm vi.
+
+#### P0-01 · Kiểm chéo F2, F3 và Q1
+
+Đã tái hiện cả 10 ca mục tiêu trên 206193d và kiểm lại sau sửa. F3 giữ PnL, phí, funding ở dạng hữu tỉ khi duyệt vốn. Quy ước Q1 tính IM và MM theo mark của sổ sau giao dịch, slippage tính trên delta, phí theo giá fill. F2 tách lịch đầu vào khỏi sổ thực sau thanh lý, sắp báo cáo từ chối theo clock. [Oracle](../tests/q12116/test_p0_package_account.py) và [giới hạn](../docs/upgrades/p0/arbitrage.md).
+
+Primus đạt 148/148 ca tắt JIT và cùng 148/148 khi bật JIT trên source. Chạy lại oracle expected2 của Claude qua 390 fixture mỗi backend, không lệch 780 lượt. Không cộng dồn với vòng trước. Lưu log, JUnit, hash và cleanup tại .maturin/p0 của p0-cross-review. Chưa xác nhận parity Rust, TS thực hay hai bản cài. Đề nghị AG và Claude kiểm chéo trên commit mới trước khi đồng bộ. Rollback về trước gói P0 và tắt profile nếu chưa qua.
+
+#### P0 · Mở rộng trước CI từ a15ce41
+
+Mục tiêu mới theo yêu cầu Bobby. [Chín owner và tiêu chí](../docs/upgrades/p0/README.md), [arbitrage](../docs/upgrades/p0/arbitrage.md), [BAR1M](../docs/upgrades/p0/bar1m.md), [shared](../docs/upgrades/p0/shared.md), [oracle còn lại](../docs/upgrades/p0/other.md). Giữ R024 và cây kiểm chéo bất động. Cây feat/p0-preci, 256 MiB kể cả checkout, giữ 17 GiB và 100k inode. Primus cho tải nặng, giữ log, JUnit và hash, chỉ thu hồi cache JIT riêng sau kiểm.
+
+Ưu tiên kiểm quyết định tái cân bằng theo tỷ lệ, biên vốn giữ lại và giới hạn gross cho gói atomic 2–N chân trên một ví. Không thay mặc định hoặc giả lập vay. Kiểm hoán vị, phí, funding, thiếu giá, từ chối và giảm rủi ro. Kiểm thêm clock BAR1M, quyền giảm sau ACK, thanh lý từng phần và oracle khác theo từng profile. Exit cần ca thực thi với oracle độc lập, đối chứng sai, công bố hợp đồng và nợ. Không suy từ source sang bản cài hoặc CI. Quay lui bằng bản đã ghim và bỏ chọn capability mới, vẫn phải từ chối cấu hình sai.
+
+#### P0 · Biên nhận nguồn 5453466 và phần còn mở
+
+[Ma trận công bố chín capability](../docs/upgrades/p0/README.md) và [quy tắc sử dụng](../docs/endpoint.md#arbitrage). 3a7ecab và d420169 khóa split BAR1M cùng từ chối trailing. ab690b0 chặn multiplier không được Nautilus hỗ trợ. f2ad45b thêm tái cân bằng và giới hạn vốn, chặn cập nhật một phần khi delta nhỏ và tính lại từ sổ thực sau IOC bị từ chối. 5453466 chặn journal trùng hoặc lệch provenance. Tồn 6/3 của hai chủ sau thanh lý 1 lot, NAV 59 và MM 60, shortfall 1. Không đổi tài khoản hoặc chính sách mặc định.
+
+Biên nhận .maturin/p0 của feat/p0-preci. all.xml 1871 đạt và 2 lỗi thiếu file profile Binance ở checkout rút gọn, tái hiện cả nền cũ. Phục hồi file trùng blob Git. check.xml 112/112 gồm hai ID đó. arb2.xml 178/178 bật JIT với hai ca mới nhất. Hợp theo classname và name có 1909 ID từng đạt. Đây là nhiều lượt source, không phải một lượt trên cùng artifact. Giữ log đỏ, hash và cleanup. Chưa chạy hosted CI, không release.
+
+Owner Q121, OMA, MAC, QMS và RI giữ các điều kiện ghi trong ma trận. Claude xác minh mở rộng f2ad45b, AG kiểm chéo thanh lý và multiplier. Chờ R024 runner exit trước khi ghi W. Ghép R025 và P0 theo file/symbol/contract, đặc biệt engines.py và endpoint.py. Slot main đang có hàng đợi trước nên chưa có wheel mới. Cần đóng gói sau hội tụ, giữ hash, kiểm import, ABI, hai vai trò và rollback trên SHA cuối. Nếu buộc bỏ phần mở rộng thì tắt feature và kiểm lại giới hạn, không đưa lại lỗi đã biết vào tuyến công bố.
+
+#### P0 · Kiểm chéo cục bộ trước ghép W ngày 26/12
+
+[Hồ sơ và giới hạn](../docs/upgrades/p0/installed-review.md) thay trạng thái chờ đóng gói P0. 92f39d2 sửa cảnh báo sai route Close, 558935b bổ sung đối chứng stop qua gap. Hai bản cài cùng ELF đạt 695 ID mỗi bên, bao gồm kiểm lại AG và Claude. Oracle riêng đạt 360 ca trên hai backend mỗi vai trò và bắt sai NAV. Đã kiểm lại hash sau cleanup. Giữ giới hạn của chín profile và cổng ghép. AG xử lý xung đột kỳ vọng multiplier R025 tại thời điểm tích hợp, Claude kiểm chéo. Phải chạy lại ca ảnh hưởng trên đúng ứng viên ghép, kiểm ABI, rollback và bàn giao. Chưa chạy hosted CI hay phát hành.
+
+#### P0-05 · Đối soát options và nhận bàn giao A2, C1, C2
+
+[Hợp đồng và các ca sát ngưỡng](../docs/upgrades/p0/other.md#p0-05--bán-quyền-chọn-và-sát-ngưỡng-im). Q121 giữ options/ledger.py, margin.py và validation.py. Không chạm W đang chạy R024. Trên 4114dfe đạt 452 ID mỗi wheel nhưng mở lại sau sáu ca bán tiếp. Trên b41dfdb5d8deb3766c1b85e9bf75db67347f0acf, tree d1a40a50da3cf6697c66d01da062188da1f692a7, 471/471 ID trùng giữa source, wheel trực tiếp và wheel từ sdist. Gồm 82 ca short mới và sweep Claude 150 lịch × 3 mức vốn. JIT tắt. SHA-256 wheel 396ef6e0f74c2c3dbaa095f28abe6a9d5ee13dc6e29f95af5f27b0208418edf1, sdist fc43addf517cff7ee6f45021032241cda6f923f0c97c5b20de753d3cc3059d8c, giữ ELF 1c6702bedf19. Biên nhận .maturin/p0/opt2/verified.sha256 37abe4f2103dbac97552c560a085a2a367a1cc0d83ddd30457407f27634649c5. Cleanup hai lần giải phóng lần lượt 50.176.000 và 50.192.384 byte theo df. Manifest tạm first.sha256 chụp giữa lúc repeat.log đang ghi. Đã xác minh lại khi kết thúc qua options/verified.sha256 9105990610dbdc9ce2545847a7af0bf4d727f7b60236831e97aa98a3eaf64f11.
+
+Trên hai bản cài 4114dfe, A2 đạt 5 ID xử lý amend và expiry trên validator, dùng lại receipt. C2 đạt 240 seed 5000–5239 trên mỗi vai trò, hedge năm chủ, funding và thanh lý từng phần. C1 đạt 120 fixture × hai backend mỗi vai trò, gồm 72 fixture thanh lý. Event so fill, vectorized so lệnh trong plan. Không cộng vào 471 ID. AG và Claude tiếp tục rà A1 cùng C3. Phải kiểm lại sau khi ghép, không chuyển kết quả thành chứng nhận venue hoặc CI.
+
+#### P0-09 · Gói Nautilus và overlap R025
+
+[Giới hạn công bố](../docs/upgrades/p0/other.md#p0-09--kiểm-hệ-số-trước-khi-khớp-package). OMA và Q121 giữ helper trong adapters/nautilus/instruments.py, gọi từ engines.py và endpoint.py. Claude phát hiện 15/27 ca sai trên b41dfdb. Codex tái hiện trên bản cài, dùng chung guard trong 90b58adaa120f11527f3ba5c2da5f64333950e50, tree 7947de480e69949164e5c030d4d104e358572fbb. 405 ID trùng và đạt trên source và từng bản cài, có 27 ca độc lập và 14 ca hồi quy mới. 37 cảnh báo mỗi lượt. JIT tắt. Hai wheel 453cd665f528860153da0d73f7bbc26f4b54b2bb5fafb56e37266daa2f5c7b73, sdist fd9a4def696687636dc3feba706f3dd98123f5d6e6eadbc36d80c60ec6ea0f5f, ELF 1c6702bedf19. Manifest .maturin/p0/c3/final.sha256 d3bdbfbc333516764473aa5fe37a9b1178a04ca7985b8f1071a3549a113be036. Cleanup hai cây dựng, tăng 50.192.384 byte trống.
+
+AG giữ W trong R024. Bản vá test A3 dành riêng lúc ghép R025 với P0, không áp vào nền cũ. Claude kiểm 39/39 trên nháp trước 90b58ad. Sau ghép phải kiểm lại guard trên chín tuyến, tách riêng lệnh bị từ chối do IM và khả năng cưỡng chế MM. Không suy diễn kết quả 405 ID cho toàn bộ W hoặc hosted CI.
+
+#### P0-02 · A1 thứ tự xử lý tại Close
+
+[Ca hủy sau partial tại Close](../docs/upgrades/p0/bar1m.md#a1--hủy-một-phần-còn-lại-tại-close). OMA và Q121 giữ thứ tự dispatch trong carry/orders/control.rs. Đối chiếu §10.7.4 của guide OMA, phân biệt callback tuần tự và callback cuối batch. Đã giữ lần đỏ của AG, sửa phép tính số dư khả dụng trong test và kiểm riêng lệnh gửi trước với độ trễ 1 hoặc 2 ns. Không đổi runtime. 12 ID mới và 13 hồi quy đạt trên từng bản cài 90b58ad, gồm cold restore trước receipt. JUnit và cleanup ở .maturin/p0/a1. A4 theo dõi riêng phản hồi lệnh hủy tới sau khi đã fill đủ.
+
+#### P0-08 · Nghiệm thu nhận giá và chuyển vốn
+
+[Phạm vi và oracle](../docs/upgrades/p0/other.md#p0-08--giá-hết-hạn-tại-mốc-nạp-vốn). MAC/APF giữ observation và normalization. Trên source 575351d và hai vai trò 90b58ad cùng ELF 1c6702bedf19, đạt 6 ca mới và 6 hồi quy test_mac_p13_evidence. Hai bản cài cùng đạt 360 seed Claude và 300 seed mới. Không cộng lại guard dân số hay lượt dở mã 143. Tái lập trong .maturin/p0/apf bằng repeat.sh, redist.sh, retry.sh, original.sh 1000 và 2000, edge.sh qua Primus. verify.py kiểm JUnit. Manifest eaa50113c418cd37913df3b3c112bb845100caa2b07ad08162dc6ecacd3a96af. Budget 20 MiB, giữ log và receipt, không có scratch cần xóa. Chưa chuyển kết quả sang ứng viên W.
+
+#### P0-02 và P0-09 · A4/A5
+
+[Điều khiển sau khớp đủ](../docs/upgrades/p0/bar1m.md#a4--hủy-sau-khớp-đủ). Đã tái hiện 6/8 sai kỳ vọng của test gốc AG. Tách dispatch đã muộn và command từng được xếp hàng theo orders/lifecycle_v1/commands.rs. Không đổi runtime. Đạt 8 A4 qua warm/cold restore và 7 A5 cho multiplier khác universe, alias và InstrumentSpec trên từng bản cài 90b58ad. Không cộng lại 12 ca APF đã kiểm. Biên nhận .maturin/p0/a45, chạy final.sh qua Primus, manifest 0b599458afad6abfebb69b735ca93fb54ac1ab15fee6e3a36d53691589aad1bd. Giữ nguyên lượt đỏ, budget 12 MiB, không có scratch cần xóa. Q121 kiểm consumer riêng qua C7.
+
+#### P0-06 · C5 RED trước hội tụ
+
+[Ca tối thiểu và quyết định IM](../docs/upgrades/p0/other.md#p0-06--c5-chặn-nghiệm-thu-sổ-tiền-native). Claude phát hiện seed 1092. Codex xác nhận 4/4 lỗi trên mỗi vai trò bằng .maturin/p0/c5/red.sh, JUnit red-dist và red-rebuilt, manifest 4ab394b18fcf905cd34cb1285ddb5139d4a3e5457f67bed1368dc4572092d00b. Budget 15 MiB, chỉ giữ evidence. Q121 native giữ phép tính. Claude chuẩn bị patch tách biệt, AG kiểm chiều ngược và checkpoint, Codex kiểm ghép trên P0 trước R029. Không nới tolerance. Exit yêu cầu đúng posting, quyết định IM, restore, hồi quy các sản phẩm liên quan, ABI và rollback. R024 tiếp tục trên W đóng băng.
+
+#### P0-06 · C5b mở rộng phạm vi RED
+
+[Đối chứng fill_replay](../docs/upgrades/p0/other.md#c5b--đối-chứng-độc-lập-bằng-fill_replay). 34/48 trường hợp lệch cùng ID giữa hai vai trò 90b58ad. Giữ nguyên các ca âm và dương trong .maturin/p0/c5b, gồm red.sh qua Primus, JUnit hai vai trò, oracle phân số và biên nhận cleanup. Manifest 912dd2e34730b7347c04573620be15f148eedb525bd871c1a642ec9e54724871. Budget 20 MiB, không có scratch cần xóa. Cùng owner Q121 và exit C5. Mở rộng kiểm đúng giá thập phân trước chuyển đổi, không chấp nhận tolerance làm mất các giá hai bên điểm giữa.
+
+#### P0-03 · C7 giao nhau giữa GTD và cancel
+
+[Hợp đồng và oracle](../docs/upgrades/p0/shared.md#c7--hủy-đang-trên-đường-tới-sàn-khi-lệnh-gtd-hết-hạn). Claude phát hiện, Codex tái hiện 24/238 sai khác mỗi chiều trên d9877e6. MAC sửa validate_received_rights, giữ nguyên native Q121. Kiểm chéo trên W 54b269e không có sửa đồng thời. Dùng bản sửa giới hạn ở cặp expiry và cancel có chứng cứ cùng revision. Một tape thật qua 24 hoán vị và 192 đối chứng âm trên source. Đã bắt và sửa thêm ca working dương lọt qua phép lọc terminal. Budget 192 MiB, giữ log, JUnit và artifact. Smoke .maturin/p0/c7, manifest 9b6ea938efb8e8b940d9730c0ad6f3b89f3751cfa7b86be1806f49516081eda0, không có scratch cần xóa ở bước này. Còn hồi quy và kiểm hai bản cài trước khi chuyển claim cho AG.
+
+#### P0-03, P0-05, P0-06 · C5c và C5d RED
+
+[Quyết định IM, restore, UPL và ADL](../docs/upgrades/p0/other.md#c5c-và-c5d--quyết-định-ở-biên-tiền-hạch-toán). Trên mỗi vai trò 90b58ad, C5c sai 6/6 và C5d sai 6/26 với cùng ID. Giữ JUnit, probe và red.sh trong .maturin/p0/c5c và c5d. Manifest lần lượt de02a56a44d2ca9db3281a7311b2b5d36917ca8c24ffb847434fd351482db19a và 9553850fe1bc13775404642b24460ab86c91c7fdd870148d6563f57d39a7aea7. Budget 16 MiB mỗi phần, không có scratch cần xóa.
+
+Q121 giữ ledger. Claude chuẩn bị cơ sở tính giá vốn, Codex ghép điều kiện dùng UPL trong borrowing.rs và binance_takeover.rs. AG kiểm ABI và handoff phiên. Thử ghép độc lập từ 4f2a014, W 54b269e tiếp tục chỉ đọc trong R024. Budget .maturin/p0/c5join 6 GiB, giữ dư 5 GiB. Kiểm đầy đủ C5–C5d và hồi quy liên quan với cùng ELF mới trên hai bản cài, ABI, checkpoint cũ và rollback. Không dùng kết quả ELF cũ chứng nhận thay đổi Rust.
+
+#### P0 · R026 đối chiếu cuối
+
+[Đã đối chiếu 85/85 node đỏ](../docs/upgrades/p0/cross-review.md#r024-và-r026--đối-chiếu-độc-lập-sau-khi-runner-kết-thúc). W 54b269e đã kết thúc R024 với exit 1. AG tiếp nhận R028–036. Giữ log, verifier và final.json SHA256 edbf396026d64c33f62ad5f8a00a7586b3591468cf2d1f1098f680b035ddd21e trong .maturin/p0/r026. Budget 12 MiB, kiểm hash trong final.cleanup, không có scratch cần xóa.
+
+#### P0-01 · atomic exit với phí vượt equity
+
+[Phạm vi linear_package_v1](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Trên hai bản cài 4f2a014, 2/10 ca đỏ mỗi vai trò. Vốn ban đầu 20,25, lỗ 20 sau phí mở 0,20. Equity 0,05 không đủ phí đóng 0,18. Khi MMR bằng 0, owner arbitrage cho đóng toàn bộ và cả hai kernel ghi đủ phí, không cho vay để tăng rủi ro. Đổi giá sau thoát sang 60 hoặc 110 phải giữ nguyên NAV −0,13. Kiểm 28 biến thể mới trong 114 ca source đạt khi tắt JIT. Giữ .maturin/p0/atomic-close/source.sha256 và source.cleanup. Budget 16 MiB probe, 192 MiB hai bản cài và 64 MiB JIT. Còn kiểm installed và JIT trước khi ghép.
+
+#### P0 · C7 hai bản cài và R028
+
+[C7](../docs/upgrades/p0/shared.md#c7--gtd-expiry-and-an-outstanding-cancellation) đạt 1.544/1.544 ID mỗi vai trò. Giữ .maturin/p0/c7/release.sha256 (99c854e84f65ae4ff8bcc6746ae93cda143f16f6988b114bc2077bb10a6534fe), review.json, release.cleanup. Đã xóa riêng staging src và sd, đĩa trống tăng 50.188.288 byte trong khoảng cleanup.build trên máy dùng chung. Lượt rebuild bị ngắt đã chạy lại đầy đủ.
+
+Kiểm tĩnh R028 tại W 8193a38, tree 58e95099716db835a47c784dbd2b922dd9234689. Bốn commit đúng tác giả và committer, Rust tree 2568c3b6 giữ nguyên, đủ tám log P3 đạt. Manifest .maturin/p0/r026/r028.sha256 có digest ad24933628e2f0b335e200ccc7432ef821f55426472ba2be0e1bc6b1df24b25a. AG kiểm tiếp R017 trước R029. Quan sát breach tại close trên Nautilus không chứng nhận cưỡng chế margin.
+
+#### P0-01 · nghiệm thu installed atomic close
+
+Ứng viên dcaa02d206afac11033ad6ad77ff4fa54a84f87b, tree b189c8c56f15bdb4d2fdca8032b8355e70f4ac16. Hai core wheel SHA256 fd121b2619f76c702d75ff964b09d18765cdeff21e390b25949dea99bbdd8fbe từ source và sdist 45be3f7cbd75a9dd380cb12c845707bc014f261c89574826dec4ec106036669e. Cùng ELF 1c6702be. Hai bản cùng 114/114 ID với source. Bật Numba JIT kiểm lại 28/28 ca mới trên mỗi vai trò. Trường hợp equity 0,05 đóng hai chân về 0, NAV −0,13 trên cả hai đường giá tương lai. Chỉ áp dụng cho exit flat linear_package_v1 khi MMR bằng 0.
+
+Giữ .maturin/p0/atomic-close/final.sha256 (b33cabd360e1e84c5867670bc90c0e5b65b2ac6f67f967000dff4428e613c7be). Đã kiểm hash sau khi bỏ staging src, sd và cache JIT riêng. Đĩa trống tăng 50.188.288 và 1.351.680 byte trong hai khoảng đo. Chưa chứng nhận ứng viên W với ELF C5.
+
+#### P0-09 · R028c và ghép thử R025
+
+[Kiểm chéo callback và multiplier](../docs/upgrades/p0/cross-review.md#p0-09--r017-và-r025-khi-ghép-hai-nhánh). 248/248 ca ghép thử đạt trên source. Chuyển patch cho AG, chờ cặp installed sau ghép. Budget 64 MiB R028b, 96 MiB mỗi lần ghép. Đã bỏ các bản sao Git và thư mục thử patch sau kiểm. Đĩa chung giảm 166.952.960 byte trong khoảng đo R028b và tăng 25.538.560 byte khi dọn hai lần ghép. Giữ log và hash trong .maturin/p0, r028b/red.sha256 357a24cc, wjoin1/manifest.sha256 c162a496, wjoin2/manifest.sha256 c1bc71a2, wjoin.cleanup.
+
+C5 kiểm quay lui trên core dcaa02d và ELF 1c6702be. Giữ 6 checkpoint mỗi vai trò tại t22 và t32 với giá đầu 92, 93 và 94. Cả hai bản qua handshake cũ, cold bằng warm kể cả khi kết quả tiền cũ lệch oracle. Đây là baseline để nhận diện thay đổi, không chứng nhận công thức cũ. Lượt đầu thiếu hypothesis, đã thêm đường dẫn dự phòng dependency sau hai package ghim. Giữ cả log lỗi và base2.log. Budget 32 MiB không có scratch, rollback-c5/base.sha256 ee97ab4b8dd171bf85857e06cfecada59bef27c858f6665bfb48dd9f1caaa9db. Còn lượt ELF mới và quay về ELF cũ.
+
+#### P0-09 · F8 kiểm hệ số theo tên chuẩn
+
+[Hợp đồng tên mã Nautilus](../docs/upgrades/p0/other.md#f8--tên-mã-trong-cấu-hình-nautilus). Tái hiện 12/39 lỗi do khác tên trên signal, orders, portfolio. Lượt đầu sau sửa còn ba lỗi DEFAULT. Giữ đối chứng cấu hình instrument và chặn cả alias xung đột. 76/76 ca source đạt sau sửa. Giữ .maturin/p0/f8/source.sha256 và source.cleanup, budget 32 MiB, không có scratch. Kiểm installed cùng F7 trước khi ghép W.
+
+#### P0-01 · F7 admission chính xác trên toàn gói
+
+[Điều kiện tại biên phí](../docs/upgrades/p0/arbitrage.md#admission-and-liquidation-reporting). Kiểm lại F7 của Claude và thêm oracle hai chân khi giá lớn. Trước sửa 36/71 ca đỏ, gồm 16 ca tự dựng. Khi gói linear đã qua preflight chính xác, cả hai kernel giữ nguyên quyết định, không xét lại tiền khả dụng riêng theo từng chân. Giữ kiểm tra của route khác. Bổ sung đối chứng thiếu một bước biểu diễn vốn trên cùng fixture. 217/217 ca source đạt gồm kiểm lại 71 ca và hồi quy. Budget 256 MiB cho .maturin/p0/f7, giữ source.sha256 và source.cleanup. Còn kiểm hai bản cài bật JIT cùng F8.
+
+#### P0 · R029 B1–4 và R034
+
+[Kiểm cặp W và công cụ kế thừa](../docs/upgrades/p0/cross-review.md#r029-và-r034--kiểm-chéo-trước-khi-ghép-p0). B1 còn đỏ. R029 chờ các nhóm tiếp và biên nhận khôi phục artifact từ AG. R034 kết hợp hai patch có SHA256 5f9575a0096d0e33efeaec939407db1979cd76208457c31a48b0a133496f6335, chờ xác nhận áp dụng. Budget 12 và 8 MiB. Giữ .maturin/p0/r029/partial.sha256 a1f63040 và r034/review.sha256 5612bc47, hash đã kiểm, fixture tạm đã thu hồi, không xóa artifact.
+
+#### P0 · Kiểm bàn giao R029–R036 và lần ghép thử thứ ba
+
+[Phạm vi từng kết quả](../docs/upgrades/p0/cross-review.md#w-209b746-và-ghép-thử-p0-cca6a38). W f0a4740 chỉ cập nhật kế hoạch sau 209b746. Hai bản cùng trạng thái B1–6, B1 đỏ, B7 rỗng. Budget R029 12 MiB chỉ lưu chứng cứ, đĩa chung tăng 1.463.959.552 byte từ lúc bắt đầu. Giữ .maturin/p0/r029/final.sha256 af4a627f. Ghép thử 650/650 đạt, budget 96 MiB, dọn bản sao Git tăng 12.591.104 byte, wjoin3/manifest.sha256 e4d89be5. Chờ kiểm ghép thật và Rust C5. C5 đã qua cargo check --tests với tệp kiểm thêm của Claude, chưa tính là đã chạy Rust. Bỏ source và target tái tạo riêng tăng 49.639.424 byte, giữ c5-compile/final.sha256 2d10a317.
+
+#### P0 · Nghiệm thu hai bản cài F7–F8 và nhận W a4be5a8
+
+[Biên nhận và điều kiện công bố](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). 293/293 mỗi bản P0 khi bật JIT. AG tiếp tục kiểm hai bản W, Claude kiểm chéo. R034 trên W trước ghép đạt đúng 142/142 mỗi bản. A8 đạt 10/10 trên hai bản P0, A9 tái hiện 11 ca đỏ mỗi bản. C5 vẫn mở. Giữ .maturin/p0/f7/paired.sha256 28988087 (256 MiB, dọn hai bản sao source và cache riêng tăng 53.231.616 byte), r034w/final.sha256 126271ec (96 MiB, dọn archive giải nén tăng 37.007.360 byte), a89/red.sha256 7cd01292 (32 MiB, không scratch, đĩa chung tăng 36.610.048 byte trong lúc dọn R034). Không cộng các chênh lệch đồng thời.
+
+#### P0-03 · Kế thừa A8 cho quyền giảm vị thế
+
+[Phạm vi A8](../docs/upgrades/p0/cross-review.md#kiểm-bản-cài-f7-f8-và-tiếp-nhận-w-a4be5a8). Giữ 16 ca trong tests/q12116/test_p0_expiry_cancel_race.py. Cố định receipt native và chèn amend vào bước kiểm quyền, không suy ra kết quả khớp amend. Kiểm cả hai chiều và hai chế độ báo fill. Khi giảm yêu cầu từ 5 xuống 3, trước và ngay lúc nhận terminal không được tái dùng dù một lot. Sau đó được dùng đúng 3 lot còn lại. Hai terminal thống nhất nhưng tổng fill thực lệch vẫn phải bị từ chối. Hai bản cài cca6a38 đạt cùng 51/51 ID gồm các ca received release. Budget 32 MiB, không có scratch, đĩa chung giảm 614.400 byte. Giữ .maturin/p0/a8keep/final.sha256 140924953249a6470e999af96fff718ca881c1b2f70eb5bdbc564cc8445b352e và cleanup. Cần chạy lại trên bản ghép khi đổi ELF.
+
+#### P0-06 · Kiểm phân số C5 trước ghép native
+
+[Oracle và phạm vi](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Probe độc lập khớp 15.888/15.888 đầu vào trên năm cách làm tròn. Giữ .maturin/p0/c5-math/verified.sha256 d26472243f18e07e99ab02c4a78cd9d48a05097f47705301b1cb05e44a2b24b6. Budget 64 MiB, chỉ dọn executable tạm tăng 4.628.480 byte. Claude kiểm thêm correction khác instrument. Codex giữ kiểm ghép C5 và khôi phục, AG ghi W. Chưa đổi Rust trên nhánh.
+
+#### P0 · Cặp cài W trước đổi native
+
+[Digest và giới hạn](../docs/upgrades/p0/cross-review.md#w-a4be5a8--hai-bản-cài-python). Từ W a4be5a8, 666/666 mỗi bản trên ELF cũ, JIT tắt. Budget 256 MiB, giữ log, JUnit, package, hai consumer và .maturin/p0/join-core/first.sha256 b4a2cc207ec4bd2a1ee0620aed9b79d308333e144e7d893e5cde534b0c259762. Dọn bản sao test và staging riêng tăng 74.805.248 byte. Giữ bản sao thứ hai cho lượt 148 ca. AG vẫn ghi W. C5, ABI, rollback và source guard còn mở trước CI.
+
+#### P0 · Bổ sung R034 và cleanup trên W a4be5a8
+
+[Kiểm giao ID](../docs/upgrades/p0/cross-review.md#đối-chiếu-r034-và-quyền-cleanup-nautilus). Trên mỗi bản cài đạt thêm 148 ca, tổng 814 ID. Tiến trình chờ cũ mất trên host trước khi chạy, giữ log và chạy lại dưới micro. Trong budget 256 MiB của join-core, đã dọn bản sao companion, đĩa chung tăng 37.117.952 byte. Giữ .maturin/p0/join-core/second.sha256 7630591c44eb332b34cda3f4891877c5af68ea332dbfa806d2aa2870dd31c7a3, hai bản cài và toàn bộ JUnit. C5 và kiểm quay lui còn mở.
+
+#### P0 · Đối chiếu đầy đủ phạm vi source của R024
+
+[Đường dẫn và phạm vi](../docs/upgrades/p0/cross-review.md#r024--so-nguồn-sau-ghép-với-mac). W a4be5a8 khớp 1.543 tệp Git. Bản rà 257 thay đổi mang trạng thái REVIEW_REQUIRED, chưa đổi pin. Giữ .maturin/p0/pins-w/review.json 01ae8dc85a14dc697c34bcbb7b9cc3cac6a6f6710568340113e682feed449790 và manifest.sha256 9306eaeb. Budget 16 MiB, không phát sinh scratch, đĩa chung giảm 132.517.888 byte trong khoảng kiểm. AG đối chiếu lại sau C5, Codex kiểm chéo trước CI.
+
+#### P0-06 · C5 khi sửa giao dịch trên mã thứ hai
+
+[Phạm vi C5](../docs/upgrades/p0/other.md#c5--đối-chứng-số-học-tách-riêng). Claude bàn giao test Rust chưa chạy. Codex tính lại độc lập từng mã bằng phân số. Khi sửa giá bán mã 1 từ 110 lên 112, chênh lệch riêng mã 1 là +2. Nếu lần đính chính tính lại toàn bộ lịch sử, khoản đã chốt cũ 11 hoặc 13 của mã 0 được đối chiếu về 12. Tổng thay đổi khi đó lần lượt +3 hoặc +1, so với +2 trên phiên mới. Cả ba cùng kết thúc tại 1.048. Đây là oracle dự kiến cho restatement toàn sổ. Fixture sửa trực tiếp số dư để mô phỏng lệch cũ, chưa chứng minh tương thích checkpoint bằng artifact. Giữ .maturin/p0/c5-lineage/manifest.sha256 1317a998453a8fda01918bd71f49db0ad7f1779525bc2661d7c513f089ff5526. Budget 2 MiB, đĩa chung giảm 49.152 byte, không có scratch. Cần chạy test này với C5 ghép, kiểm riêng checkpoint gốc và không sửa lịch sử đã quan sát.
+
+#### P0 · Bản đối chứng trước C5 trên W
+
+[Kiểm chéo AG và phiên khôi phục](../docs/upgrades/p0/cross-review.md#w-trước-c5--kiểm-chéo-artifact-và-phiên-khôi-phục). Hai vai trò cùng 61 ca đỏ trên 189, không đóng C5. Giữ .maturin/p0/c5-pair/red.sha256 31e6a11f7648e639fa539d08b41b5bda86f514bc39e02438352760b04265e555, budget 96 MiB, đĩa chung giảm 16.400.384 byte. Kiểm 24 checkpoint mới và 12 cũ trên cùng ELF, giữ c5-cross/old.sha256 6f939a3fab68b413321980d3059d3c0cc723302933bc925d593cdce94ec7ca90, budget 32 MiB, đĩa chung tăng 9.187.328 byte. Không có scratch. Codex giữ kiểm ELF hai chiều, AG rà pin trước CI.
+
+#### P0 · Chốt số đường dẫn theo từng roster
+
+[Đối chiếu ba mốc](../docs/upgrades/p0/cross-review.md#phân-biệt-ba-lượt-kiểm-source). R024 có 70, R029 B1 có 71, W pin-delta có 75 đường dẫn trong thông báo. Đã gửi AG và Claude cặp kết quả theo ID. Chưa thay pin. Giữ .maturin/p0/pins-compare/manifest.sha256 3fc1e970c1e76339ffbff9771d9e6c2727b05caf729f64c33e81cc1f4a83b1f5. Budget 16 MiB, không scratch, đĩa chung giảm 122.880 byte.
+
+#### P0 · Kiểm lại các ID lỗi trên W 2b0e235
+
+[Đối chiếu 89 ID sau ghép](../docs/upgrades/p0/cross-review.md#kiểm-lại-hợp-các-ca-đỏ-trên-w-2b0e235). Hai bản cài cùng 84 failure và 5 lỗi setup. Một ca cần bổ sung cmaes để đi tới guard. Chưa thay pin hay chấp nhận lock. Giữ .maturin/p0/pins-union/manifest.sha256 353c97da0466e66a8e267c3e264da1f5473a8ec5eb90639b5391884cfbdfce2d. Budget 64 MiB, không có scratch, đĩa chung tăng 3.674.112 byte. AG đối chiếu phạm vi nguồn khi tích hợp C5.
+
+#### P0 · Bảng chín capability trên W
+
+[Phạm vi công bố trước CI](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w). Đối chiếu lại 666 + 148 ID riêng trên mỗi bản từ JUnit, kiểm chín hàng và các đích liên kết, giữ .maturin/p0/w-domain/matrix-814.json 839058ca4b54273457fbadd7f98db183b20d13d14bdc3f08f2617cbe240a153d. Đây là đọc lại biên nhận join-core đã dọn, không tạo scratch. Tách các ca từ chối khỏi khả năng thực thi và giữ điều kiện chặn C5, guard. Codex đang kiểm thêm 65 tệp trên hai vai trò, budget 128 MiB, giữ XML, log và hash đầu vào. Chưa dùng lượt đang chạy để mở rộng claim.
+
+#### P0 · R019 kiểm chéo offline
+
+[Phạm vi lock và RECORD](../docs/upgrades/p0/cross-review.md#r019--nguồn-wheel-và-phiên-bản-cài). Codex kiểm W 2b0e235, 18/32 SHA trong kho wheel khớp, 74/87 phiên bản khớp trong phạm vi metadata. Không đổi pin. AG kiểm đầu vào thực dùng. Budget 8 MiB, không tạo scratch, giữ .maturin/p0/lock-check/manifest.sha256 d48ab756f548e1c85e9e1926793fd6f422960d1c56dd19f545bb849468ca183a đã đọc lại, đĩa chung giảm 2.056.192 byte.
+
+#### P0 · Đối chiếu nhóm A của Claude
+
+[100 ID trên mỗi bản cài trước C5](../docs/upgrades/p0/cross-review.md#c5--tín-dụng-và-thanh-lý-trước-khi-ghép-native). Codex kiểm hai bộ JUnit, giữ .maturin/p0/c5-extra/manifest.sha256 e41a1d98fd06f28a3a60bd95ca639b083f1353252d70723f27d975027f724eb8 đã đọc lại. Budget 16 MiB, không scratch, đĩa chung tăng 2.007.040 byte. Chờ ELF mới. Giao qua CHANNEL cho AG bốn gói W-A/S/M/I và Claude ba gói C-A/B/S, phiếu P0/Codex/w-2b0e235-next.md SHA256 a47304855b58e9be30f51fa8df62329536dc785b4b3fef8f7db0d461c88d8509. Yêu cầu fixture, oracle độc lập, đối chứng âm và bằng chứng từng gói, AG duy nhất ghi W.
+
+#### P0 · Nhận AG-P0, AG-PINS và AG-LOCK
+
+Codex kiểm biên nhận d453f2cf385c, 30a5114efb78 và 6c6f2edff162. [Bảng công bố](../docs/upgrades/p0/README.md#phạm-vi-có-bằng-chứng-trên-w) tách chế độ JIT, từ chối Rust target cho gói tùy chỉnh, các nhóm Nautilus và giới hạn WFO. Các mốc 70/71/75 đúng theo phạm vi. R019 có bước đóng gói lại bằng ZIP_STORED. Giữ giới hạn offline, không đổi lock. Chỉ đọc bằng chứng, không tạo scratch. AG xác nhận bốn gói lúc 13:39:19 UTC.
+
+#### P0 · Kiểm tra W-I và checkpoint trước C5
+
+Codex xác minh c8d8c4b tree d33aaecefa0b2e3ce0322f886d445829255c3f85 ghép đúng hai parent 2b0e235 và 8f31f69, thay đúng bốn tệp tài liệu. [Đối chiếu 12 cặp checkpoint](../docs/upgrades/p0/cross-review.md#c5--checkpoint-trước-thay-đổi-native) giữ .maturin/p0/c5-wire/manifest.sha256 e9f6e74e4d0fdefd927617e84976401b7d2c3362ed7634220c19ac4e9fd5a1f8 đã đọc lại, budget 4 MiB, không scratch, đĩa chung giảm 15.261.696 byte. Chưa chốt rollback C5.
+
+#### P0-01 · Giảm dưới ngưỡng vốn sau funding
+
+[Oracle và test cố định](../docs/upgrades/p0/arbitrage.md#partial-reduction-below-the-free-equity-floor). Codex kiểm c8d8c4b dùng lại hai core c39ecf5c và ELF 1c6702be, JIT tắt. Cả 8 ID đạt từng vai trò, hai backend, hai thứ tự chân, tăng lại hoặc đảo chiều. Bỏ min_free_equity trong bộ nhớ làm sai inventory cả 8 ID trên direct. Lượt âm đầu lỗi đọc cột khi báo cáo rỗng, đã chuyển kiểm inventory lên trước và giữ cả hai log. Không sửa runtime. Budget chung W-A 32 MiB, không scratch, đĩa chung giảm 86.310.912 byte trong lần kiểm cuối. Đã đọc lại .maturin/p0/wa/buffer.sha256 86956b9ff72e925a512ae20a79b3f8d05d6c4fd7013cecf47c0b5b61f82432df. W-A 4 fixture đang chờ riêng.
+
+#### P0 · F9 đóng IOC bắt buộc tại giá vốn
+
+[Đối chứng Claude và Codex](../docs/upgrades/p0/cross-review.md#f9--đóng-bắt-buộc-tại-giá-hòa-vốn). W c8d8c4b kế thừa core a4be5a8. Codex kiểm lại đúng 6 lỗi trên 20 ID mỗi vai trò, không skip. Giữ .maturin/p0/c5-f9/red.sha256 d341ef0391bccb2e11478c4c858088cb26746a368cb7ebf7428acd826785d135 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung giảm 28.119.040 byte. Join3 là draft C5 thêm F9, test Rust dấu lãi và fixture mới, 4 GiB tăng thêm, giữ 5 GiB trống. Chưa nhận kết quả build. AG giữ W.
+
+#### P0 · Nhận W-A, W-S và kiểm lại shared, package
+
+[Biên nhận trước đổi ELF](../docs/upgrades/p0/cross-review.md#w--kiểm-chéo-shared-và-package-trên-elf-1c6702be). Codex đối chiếu hai vai trò, 3.103 ID kể cả một ID chạy lại trên W. Giữ .maturin/p0/w-domain/partial.sha256 798d45b9b466fc1bc2772998fc50e8fa609b845a87debed56827520da7bd6968, budget 128 MiB, đĩa chung giảm 604.819.456 byte tới mốc này. BAR1M còn chạy. 28 ID W-A và 11 W-S khớp từng vai trò, giữ .maturin/p0/wa/ws-wa.sha256 a4d2d84ca830257e9f42cf64d513964b886671cc7dd4c2f4e8002c823383a719 đã kiểm. Budget W-A 32 MiB, không scratch, đĩa chung giảm 536.514.560 byte. Claude đã khóa C-B. Đọc lại hash c5-accept và cb-sealed cùng log 14/48/6/125/100 trên ELF riêng của Claude, chưa kế thừa cho join3. AG cần siết fixture W-S.
+
+#### P0-03/04 · Nhận W-S r4 và W-M r6
+
+[Đối chiếu Codex trên hai vai trò](../docs/upgrades/p0/cross-review.md#w-s-r4-và-w-m-r6--phân-bổ-sau-funding). 19 ID khớp, gồm 11 ID thay thế. Chuyển vốn sau funding gây hai trạng thái lợi suất không hợp lệ, chưa nhận thanh lý. AG W-M2 và Claude C-S kiểm riêng quyền chuyển claim. Giữ .maturin/p0/ws-m/manifest.sha256 e6f9c743f767b9a7b28855601ec1de81fda9abd63c75ed361e0d97481b82de1c đã đọc lại. Budget 64 MiB, không scratch, đĩa chung giảm 221.184 byte.
+
+#### P0-01 · Nghiệm thu W-A và C-A
+
+[Đối chiếu ba bên](../docs/upgrades/p0/cross-review.md#w-a-và-c-a--kiểm-chéo-ba-bên). Codex chạy thêm kiểm tra chi phí và lý do từ chối, 76/76 từng vai trò trước C5, 48 ID ngoài lịch cũ. Giữ .maturin/p0/ca/manifest.sha256 5278bda0bdd97536d90768aef600e6d3af19f8bdc94b955df0e669eaed2c7db7 đã đọc lại. Budget 32 MiB, không scratch, đĩa chung tăng 7.536.640 byte.
+
+#### P0-04 · Đối chiếu C-S và biên vốn kinh tế
+
+[Phân biệt principal và equity](../docs/alpha_portfolio.md#principal-and-owner-equity-at-a-transfer). Cùng hai vai trò c39ecf5c, ELF 1c6702be, JIT tắt. Codex kiểm 14 ID C-S từ posting và 14 ID mới tại debit 76/77/78/79/107/108/109, giờ quyết định t15 hoặc t17 quanh receipt t16. 28/28 mỗi vai trò. Chuyển 30 là đúng hạn mức principal P11. Trừ phí khỏi hạn mức này sẽ đổi cả oracle P10 từ 20 xuống 18 và P11 từ 30 xuống 28. NAV tài khoản và residual khớp, không ép lợi suất hợp lệ sau redemption. Không cấp claim cô lập lỗ từng alpha hay thanh lý tự động. Giữ W-M2 về correction và quyền dùng vốn sau chuyển. Đã kiểm .maturin/p0/cs/manifest.sha256 e230c67c2a8c577a090e08da3f7d17604d5528153560b37d30e8349340d63da6. Budget 32 MiB, không scratch, đĩa chung giảm 765.952 byte.
+
+#### W trước C5 và C-B · kiểm ghép 26/12
+
+[Ma trận](../docs/upgrades/p0/cross-review.md#w-trước-c5--đối-chiếu-theo-id) đã kiểm cùng ID hai vai trò, 4.254 đạt trên ELF 1c6702be và một đối chứng từ chối trên 99a644fb. Giữ cả lỗi harness và skip, đã có replay đúng điều kiện. .maturin/p0/w-domain/final.sha256 61351a5b80379b141ec23be6aba7d3b242af745a98771df1793cc698788c3bd1. Budget 128 MiB, giữ 1.184.881 byte khi đo, không scratch, đĩa chung giảm 695.250.944 byte khả dụng.
+
+[C-B](../docs/upgrades/p0/bar1m.md#c-b--giá-khớp-ngoài-và-lệnh-đối-ứng-cùng-tài-khoản) 528 ID mỗi vai trò gồm 4 ID mô tả hành vi STP cũ cần thay bằng oracle độc lập. C-S 30 đạt, Claude 6 đỏ và 6 đối chứng đúng mỗi vai trò. Fixture Codex ban đầu thiếu handshake, sửa harness rồi tái hiện 14 đỏ và 6 đối chứng đúng mỗi vai trò. Manifest .maturin/p0/cb/baseline.sha256 af4e5d1db3bdac19e77e86a3859e9fe5916c07b73485947acd23cc0368649a78, stp/baseline.sha256 065b60d2b23004d69c130fff0dd3e2a9271f1c3e79b3d18fda5b262305f84d57, stp/touch.sha256 3566aae2672c90cacdaae9ac92c25096bc0f32f7a9e4826fbe720de3b89ac8eb. Budget 48 và 64 MiB, giữ log và XML, không scratch, đĩa chung giảm lần lượt 17.883.136 và 85.139.456 byte khả dụng. Codex xử lý tại hai nhánh modeled path, kiểm lại hai vai trò và ABI. AG kiểm ghép W, Claude đối chứng độc lập. Join3 thoát 143 khi đợi slot, chưa có kết quả build. Giữ join4 chờ main.
+
+#### P0 shared · C-S bracket và biên vốn khi đóng
+
+[Contract và test](../docs/upgrades/p0/shared.md#a-reduce-only-stop-can-be-rejected-before-it-trades). Codex đối chiếu Claude C-S hai owner, hai hướng, hai kỳ funding, phí và quyền theo receipt, 16/16 từng bản. Trong 47 ID của Claude có 40 đạt và 7 phản ví dụ cho giả định mọi reduce-only đều được đóng. Bốn lệnh market vượt khả năng tài trợ tại biên và ba stop short trần từ 6.800. Giữ nguyên kết quả đỏ. Kiểm riêng 32/32 ID mỗi bản đảo biên thuận và nghịch, limit và market, long và short, so lý do từ chối, cash và vị thế. Không đổi admission hay suy ra parity sàn. Cùng core c39ecf5c và ELF 1c6702be trước C5, JIT tắt. AG kiểm lại khi ghép native. Budget 24 + 16 MiB, không scratch, giữ log và XML, dung lượng khả dụng chung giảm 851.968 byte từ đầu lượt. Đã đọc lại .maturin/p0/bands.sha256 dc9645518ea999a8deb675531274093e5dcbccd650ee2cd92144ec35ea2d33c1.
+
+#### C-B · Giá chạm, lượng được phép khớp và lỗi terminal
+
+[Oracle BAR1M](../docs/upgrades/p0/bar1m.md#c-b--khi-nào-lệnh-cũ-còn-có-thể-khớp). Core c39ecf5c, ELF 1c6702be trước sửa, hai vai trò JIT tắt, khớp ID và trạng thái XML. Codex kiểm riêng từng tập sau, có đầu vào trùng nên không cộng số ca.
+
+- cbv3 có 424 đỏ trên 1.240. Trong 680 lượt v3 có 400 đỏ đúng các đường hai luật khác nhau. Riêng seeded_052 có 4 lỗi terminal. Trong 528 ca v2 thay 4 kỳ vọng cũ bằng đường giá gốc thì chính 4 ca đó đỏ. Còn 6/12 ca stop và 14/20 ca ưu tiên sai.
+- cbv3b có 90 đỏ trên 288 lượt partial. Riêng 32 ca cold restore tại 9 mốc đều lặp lại đúng kết quả, không chứng minh fill đúng. Dust có 2 đỏ trên 4. Codex kiểm thêm 48 gồm 20 ca ưu tiên và 28 ca lưới tiền. 14/28 sai khi quantum bằng 2, gồm cả volume 3 chỉ sai trạng thái hủy.
+- seed052 đổi limit bán 91 sang 96, giữ giá 100 hoặc 97 nếu được khớp. Với volume phút hai 2, 4, 5 thì 12/12 đối chứng 96 khớp đúng, cả khi giá vốn lẻ. Tại 91 có 4 sai fill và 8 terminal. Không hạ yêu cầu oracle.
+- Giữ .maturin/p0/stp-red.sha256 10425ffb6f8a1b3a77e55f62a3a2e56c1695d1ec6bc769d4ebd59a5f3221dc23 gồm liên kết partial-old.sha256, seed052.sha256 43dbd2b7fe1d6750047663629df854d3e139476d6301a9dc768a5ff6449269e9. Kiểm hash sau chạy, giữ XML, log và input, không scratch. Budget 96/48/12/24/16 MiB. Dung lượng chung từ đầu cbv3 tới khi chốt stp-red giảm 3.661.824 byte khả dụng, lượt seed052 giảm 167.936 byte.
+- Claude phát hiện thiếu xử lý Result ở F9, Codex kiểm chữ ký position_key_v1 và sửa trong join5. Trước khi main nhận việc, thay bản nháp join4 bằng join5 với manifest riêng b22fd559dc9278d051bbd34e5c8c755d9223adabe02b5f6cf88857ec97661081, giữ nguyên slot và bản gốc. Kiểm demand_lots của cả hai phía tại giá chạm với volume còn lại trên hai nhánh modeled. Chờ build, hồi quy nghiệp vụ trên hai vai trò, ABI và rollback. AG giữ quyền ghép W.
+
+#### C5 · Kiểm lại môi trường của Claude trên W
+
+[Đối chiếu theo ID](../docs/upgrades/p0/cross-review.md#c5--rà-lại-61-lỗi-môi-trường-trên-elf-trước-sửa). Codex đạt 14 U09 source và 47 FX/WFO trên từng bản cài với ELF trước sửa. Tổng 61 ID phân biệt theo đúng vai trò, không tính cmaes R021 là lock. Giữ 121 tệp capture FX giống từng byte mỗi vai trò, XML và bằng chứng child. Kiểm lại .maturin/p0/env61-old.sha256 098c7d45dc577fc4a54ab07f03e5c3957d5146704921f0e82c8a717a0392a020. Budget 96 MiB, giữ 4.701.550 byte, không scratch, đĩa chung giảm 7.622.656 byte khả dụng. Cần đối chiếu lại trên ELF tích hợp, kiểm riêng U02 và giữ giới hạn source pin.
+
+#### P0 · W 8a3a218, U02 và C5 trước đổi ELF
+
+AG ghép c332b52 vào c8d8c4b tại a920a3e, plan đúng 9d779575c5831500c79f42cdf0d20585fa7eda9364c1471dde430e2ac607e2b6. Codex kiểm 8a3a218 tree 35a7269b46d8571acb3a4eb7e7d73e05c4ba0227 giữ nguyên src và rust của W. W-S trùng byte với fixture r4, đối chiếu lại XML 11 ID mỗi vai trò. W-A khớp lại đủ 16 hàng hai vai trò và hai oracle, receipt 370ce6be376d2aec5411b959818b5ab8a3bd9a59da70de7a895930f862b28342. Không cộng các lần đọc lại.
+
+[U02 và đối chiếu ledger](../docs/upgrades/p0/cross-review.md#u02-và-rollback-theo-tài-khoản). Đã kiểm 62/62 ID môi trường trên baseline theo đúng vai trò, gồm 14 source và 48 installed mỗi bản. Kiểm 24 packet gốc về clock, số lot, lãi, phí, cash, reserve, NAV và margin. Giữ sai lệch đã tái hiện. Cần chạy cả chiều đọc cũ, mới và rollback. Giữ .maturin/p0/ledger-old.sha256 068ec5720d2e9882c4c00b7a5f3cce82be68799c46bbfa98c136f76092d31398 đã đọc lại. Budget 16 + 24 MiB, không scratch, đĩa chung giảm 61.050.880 byte khả dụng.
+
+#### P0 shared, BAR và WFO · W-M2
+
+[Biên nhận theo nhóm](../docs/upgrades/p0/cross-review.md#w-m2-và-kiểm-chéo-sau-ghép-8a3a218). Codex kiểm hai XML 65 ID của W, 37 W-M2 đạt mỗi vai trò, đối chiếu 8 đỏ trong 32 AG-BAR, 3 ca CLI và sampler đạt, score còn lệch request. Giữ .maturin/p0/review-wm.sha256 ebfc46fd10eeaaa26d64074cd7dbc2e12856905e85c9194b2a2f7010af2cd378 đã xác minh. Budget 48/32/24/96 MiB. Giữ fixture score sao từ hồ sơ gốc để kiểm lại, log, XML và hash. Đĩa chung giảm 4.624.384 byte khả dụng. AG giữ writer W. Codex kiểm score và nghiệm thu lại sau khi đổi ELF.
+
+#### P0 score 117–118 và AG-BAR-DUST
+
+[Chi tiết kiểm chéo](../docs/upgrades/p0/cross-review.md#score-117118-và-ag-bar-dust-trước-join5). Codex giữ nguyên hash gốc, 7/7 weekly score mỗi bản, tái hiện 2/8 đỏ dust trên từng bản. Chờ join5 để xét STP và chạy lại. Budget lineage 96 MiB, score2–4 mỗi lượt 32 MiB, dust 16 MiB. Giữ bản lịch sử, packet, log và XML phục vụ rollback, không xóa. Đĩa chung đổi 5492736 byte khả dụng từ score4. Đã đọc lại .maturin/p0/score-review.sha256 103ed1fb91cb9e677a074c5dce84be965f2b9e103475c324b2a0cdfa307a5641.
+
+#### P0 kiểm kê 98 ID và BAR1M trước join5
+
+[Đối chiếu từng ID](../docs/upgrades/p0/cross-review.md#bar1m-quote-exact-và-kiểm-kê-98-id-trước-join5). Codex đã tái hiện 202/984 đỏ mỗi bản, kiểm 54/54 one-touch và đối chiếu 26 lô C5. Claude giữ oracle, AG kiểm độc lập, Codex yêu cầu join5 xanh cùng ID. Budget 96 + 16 + 16 MiB, giữ log, XML, fixture và biên nhận lỗi. Không xóa scratch. Đĩa chung tăng 288.583.680 byte khả dụng. Đã kiểm .maturin/p0/bar4.sha256 4b5aefa7b4c9096686b40046202aa0287ffb319da53315292bfc731608d56b64.
+
+#### P0 C5 · Identity và rollback của AccountSession
+
+[Oracle và giới hạn](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5). Codex kiểm join5 native 50676411, Rust engine 1.179 đạt, 12 ignored. Giữ bốn lỗi đọc chéo, xác nhận 72 lần từ chối đúng hợp đồng. Restore cùng phiên 24 mới, 24 cũ, 12 lưu trước. Ghi lại nợ tương thích, chưa có migration qua ELF. Kiểm 3/3 mỗi core gồm hai ca đổi nhãn mới. Budget build 4 GiB, binding/refuse/ledger/owner lần lượt 32/16/24/16 MiB. Giữ target đang dùng, wheel, ELF, log và checkpoint. Đĩa chung thay đổi 5181440 byte từ ledger5. Đã kiểm .maturin/p0/owner5.sha256 59becb7d4b9ae4553a678b7570d2602527a33a74276a1d2f3ba4ced3c986292e. Còn hồi quy ghép và AG kiểm W.
+
+#### P0 atomic spot · Thứ tự cấp vốn và rollback sổ nhiều mức
+
+[Quy tắc và sáu thứ tự](../docs/upgrades/p0/arbitrage.md#spot-packages-on-the-native-order-route). Codex kiểm trên hai core join5. Mỗi bản đạt 504/504 split depth v2 của Claude (v1 đã thấy kết quả, v2 điều chỉnh giả định), 26/26 bảng sáu thứ tự mở rộng và 24/24 hồi quy cố định trong repo với cảnh báo thành lỗi. Giữ lượt trước có cảnh báo. Các lượt chồng phạm vi, không cộng tổng. Phân biệt thực thi tất cả hoặc không chân nào với cấp tiền tuần tự, chỉ spot cùng quote. Budget 64/32/16/16 MiB, giữ fixture, hash, XML và log. Đĩa chung đổi -29900800 byte, không xóa. Đã kiểm .maturin/p0/atomic7.sha256 3875a01a103033f57af71d0b511ffbe7e69b665a75a540fd1b738ca304180d64. AG kiểm độc lập. Chưa suy rộng sang multi-currency hay thanh khoản thực.
+
+#### P0 join5 · BAR1M, hồi quy C5 và đối chứng nguồn
+
+[Biên nhận từng nhóm và 98 ID](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Mỗi core 1.945/1.945 trên chín nhóm và v4c 984/984. Giữ nguyên bốn
+lỗi đọc chéo accept5 và lỗi follow5, kiểm âm và rollback tách riêng.
+Codex xác minh chín ca thiếu tệp trên cả hai bản, 22 lệch source và
+một đường dẫn còn mở. Claude kiểm B–D. AG giữ W và R036. Budget
+accept5 và extra5 mỗi lượt 256 MiB, missing9 512 MiB. Xóa duy nhất
+bản sao missing9/case sau khi khớp 15.710 tên. Đĩa chung tăng
+312.287.232 byte lúc dọn. Kiểm lại 2.792 tệp gốc, log, XML và hash
+.maturin/p0/combined5.sha256 efe74750bf03d1369e89fd7f2bd2d65480c235d4705ddf8ae8dadd4a8fe6510d.
+
+#### P0 native · Chốt đúng source join5 trên p0-preci
+
+Codex nhập cùng một đơn vị nghiệm thu gồm 23 tệp Rust đã sửa và hai tệp
+exact_basis mới. So toàn bộ 622 tệp với manifest trước build
+b22fd559dc9278d051bbd34e5c8c755d9223adabe02b5f6cf88857ec97661081.
+Bản gốc Rust trùng W 8a3a218. Giữ [C5 và rollback](../docs/upgrades/p0/other.md#c5--khôi-phục-tài-khoản-danh-mục-trên-join5),
+[STP và số ca đã kiểm](../docs/upgrades/p0/cross-review.md#join5--so-theo-id-trên-hai-bản-cài).
+Kiểm lại hash ELF, wheel, log, XML và cargo fmt cho quantbt-engine.
+Không suy ra kết quả ghép W từ việc khớp riêng Rust. AG giữ quyền ghi
+W. Budget 32 MiB, giữ hồ sơ .maturin/p0/freeze5, không xóa.
+Đĩa chung đổi -598016 byte khả dụng.
+
+#### P0 C5 · Hồ sơ theo lineage và visual sau di chuyển
+
+[Đối chiếu 23 ID](../docs/upgrades/p0/cross-review.md#phân-loại-23-id-còn-lại-của-c5).
+Codex giữ nguyên guard, đối chiếu 22 ca nguồn gốc theo phiên bản và sửa
+đọc visual ở worktree mới. Hai bản cài đạt 62/62 visual. Tách 22 bằng
+chứng lịch sử khỏi chứng nhận W. Không sửa baseline, hash hoặc gọi lại
+tài khoản lịch sử. Budget seal23 512 MiB và visual5 64 MiB. Giữ bản sao
+tách biệt để kiểm ghép, không xóa. Đĩa dùng chung giảm 605.290.496
+byte khả dụng từ đầu seal23. Đã đọc lại .maturin/p0/seal23.sha256
+094b88308d304dcf21bab120e1ba47aed3e6582813c2653fca93642e4e2da12b.
+
+#### P0 · Cây ghép thử 3ac368b
+
+[Kiểm blob, journal và hai vai trò](../docs/upgrades/p0/cross-review.md#ghép-thử-w-8a3a218-và-p0-019fdfc).
+Codex kiểm đủ 861/861 mỗi core trên join5. Giữ các lần thiếu đầu vào.
+Budget 128 + 32 + 128 MiB. Giữ index tạm, bản sao test và XML để so
+khi AG ghép W, không xóa. Đĩa chung thay đổi -970911744 byte khả dụng.
+Đã kiểm .maturin/p0/mergedFull/receipt.sha256 433c2471c60968a4d7d8e7b93e5d18e6648f81b3ab7167ff15433bd56db5af4c.
+Còn ghép W, đối chiếu guards, các tier và R036.
+
+#### P0 · R035 sau ghép thử
+
+[Đối chiếu route và phạm vi claim](../docs/upgrades/p0/cross-review.md#r035--đối-chiếu-51-route-trên-cây-thử).
+Codex xác nhận danh sách 51 route, chọn 89 ID trong 861 ID mỗi vai trò để
+so 12 route partial trên tree 3ac368b. Giữ riêng giới hạn margin và liquidation.
+Budget 8 MiB. Giữ toàn bộ bằng chứng, không xóa. Kiểm SHA plan, script và
+kết quả tại .maturin/p0/r035/cleanup, đĩa chung giảm 520192 byte khả dụng.
+R036 chờ W, hồi quy, phân loại guard và rollback trên ứng viên ghép.
+
+#### P0-03 · Thẩm quyền của biên nhận giảm vị thế
+
+Codex kiểm [quyền hoàn lot](../docs/upgrades/p0/shared.md) bằng 12 phép thay
+ID lệnh, revision và cờ hợp lệ trên bản sao báo cáo native. Hai core a4be5a8
+với join5 cùng bỏ lọt 11/12. Sau sửa, source đạt 141/141 gồm 12 đối chứng.
+Giữ nguyên lịch sử thứ tự ACK theo report ID khi đối chiếu revision đã nhận.
+Budget 32 MiB, giữ log, test, XML, không xóa. Đĩa chung giảm 11509760 byte.
+.maturin/p0/ack16/first.sha256 587aea550a72c600ef23aa6942eb051509b5ef6186078f33ab838fa96fcfc6a9.
+Probe more2.log còn lỗi IOC khớp 2/5, quyền dư 3 bị giữ. Kiểm và sửa tiếp
+trước khi nghiệm thu chung hai core.
+
+#### P0-03 · IOC khớp một phần rồi hủy dư
+
+[Shared account và oracle](../docs/upgrades/p0/shared.md#p0-03--hoàn-quyền-sau-ioc-khớp-một-phần).
+Hai bản cài cũ cùng đỏ 12/20 ca mới. Source sửa đạt 161/161 trên join5.
+Chỉ cấp lại quyền theo phần hủy đã nhận, giữ nguyên ledger native.
+Budget 256 MiB gồm bước dựng tiếp theo. Giữ logs, XML, source và script.
+Đĩa chung giảm 1171456 byte. .maturin/p0/ack17/source.sha
+26782751bba605e4386567ef56395c35e4209f18e2260caef8696a02869b9bb6.
+Đang chờ chạy hai bản cài sau ghép và đối chiếu trên W.
+
+#### P0-03 · Hoàn quyền sau revision đã khớp hết
+
+[Hợp đồng V2 và giới hạn](../docs/upgrades/p0/shared.md#p0-03--kết-thúc-revision-sau-amend).
+Codex nhận hai bộ Claude ba7ac946 và 42b3e411, tái hiện 64/66 trên
+1a82c6f + join5. Hai ca còn lại là giới hạn của received_release_v1.
+MAC giữ V1 và mặc định, bổ sung received_release_v2 opt-in, identity riêng.
+Sau sửa test nhập thiếu cancel (10 NameError được giữ), source qua 278/278
+gồm số lượng còn lại, hai phía, đối chứng sớm 1 nhịp, dư 1 lot, mandate,
+bracket, STP, IOC 1–3 mức và phí. Kiểm theo tên riêng, không cộng dồn.
+Budget 32 MiB, giữ bản gốc và XML, không xóa, đĩa chung giảm 11186176 byte.
+.maturin/p0/ack18/files.sha 082943d265eb5e56bb4613919be72a16cd8064051d910948f02ccf092b676df9.
+Còn kiểm độc lập của Claude và rerun V2 trên cả hai bản cài của W.
+Bản dựng 49941c4 đang chờ main chỉ bao gồm thay đổi đến 1a82c6f.
+
+#### P0 · Oracle V2 và guard
+
+[Đối chiếu riêng từng nhóm](../docs/upgrades/p0/cross-review.md#đối-chiếu-oracle-shared-v2-và-guard-nguồn).
+Giữ nguyên 191 ID đỏ. Oracle 57/57 trên fa6e251, thuộc bộ 99/99 đã tích hợp.
+Budget 16+4 MiB. Giữ hai lượt nhập, SHA và XML, không xóa. Đĩa chung giảm
+292274176 và 4014080 byte. .maturin/p0/ack19/linked.sha
+bfcb13a09dbad8081f5d1c5098c1b08e317c9c41c92ef9ed7b31e38b7d96ed9a.
+Codex tiếp tục kiểm hai terminal cùng revision khi cancel đến sau fill.
+
+#### P0-03 · Cancel đến sau completion và kiểm ghép của AG
+
+[Biên nhận kép](../docs/upgrades/p0/shared.md#hủy-đến-sau-khi-lệnh-đã-kết-thúc).
+Codex tái hiện duplicate terminal sau fill và FOK tự hủy. Tách lệnh gốc
+khỏi yêu cầu hủy đúng revision, giữ nghiêm clock và lượng lũy kế.
+Giữ lần đầu giả định sai khi FOK không có depth, trường hợp đó cancel
+bị từ chối. Sau sửa 369/369 source với join5 và 53/53 kiểm bổ sung
+(23 seed đỏ Claude, 30 ca đối chứng). Không tính chốt độ phủ generator
+đã thất bại là PASS. Cần kiểm bộ sinh mới với nhiều lịch hợp lệ hơn.
+
+AG V1 commit đúng f4832cf6e981cb510b997018d632267182a40b9f, tree
+d096890effb1dd021718c2b544dfb2ed6a9b2827. Xác minh cả hai parent,
+journal, Rust cùng 019fdfc và JUnit 566/566. Đã báo AG đính chính
+SHA trong markdown. V2 của hàng đợi AG dùng core a4be5a8 và join5.
+Kiểm XML hai vai trò, BAR 32, dust 8, phút sau 4 đạt mỗi vai trò.
+So đúng ID, 8 + 2 ca lỗi cũ trên ELF trước chuyển xanh. Chưa dùng
+để chứng nhận shared mới. Giữ build-deps, 8fec6e1 và R021 cho kiểm ghép.
+
+Budget 16 MiB giữ script, JUnit và log, không xóa, đĩa chung giảm
+20598784 byte. .maturin/p0/ack20/hashes
+2406854db643a03e6c62ed9cbc1adb4a8f2403bab94b475b469fd55dce171064.
+
+### P0 Codex ACK17 và ACK21 · đối soát AG-V4 ngày 26/12
+
+[Shared](../docs/upgrades/p0/shared.md) · AG giữ W. Cây ghép thử
+49941c4e0baadd60b0c6e98fd5dae4d079f70b88 với ELF 50676411 đạt 161/161
+mỗi vai trò, 901 tệp khớp mỗi bản cài, hai wheel cùng SHA256
+8cf83c7770ef173fb0bf1cac694c8704fe3fed272cefbf443d41e9bf3f8f99d6.
+Chưa bao gồm shared V2 mới. AG V4 r2 trên a4be5a8 đạt 8 mỗi vai trò.
+Kiểm bổ sung trên source 30d4d88 và join5 đạt 8/8 gồm so ID thật khi
+restore cùng chế độ. Khác số Decision giữa hai chế độ, kiểm theo liên kết.
+Chạy lại trên W sau ghép trước khi công bố.
+
+Budget 256 và 16 MiB, chỉ bỏ hai build trung gian ACK17, đĩa chung tăng
+24858624 byte lúc dọn. Giữ log, artifact và đối chứng. Đã kiểm lại hash.
+.maturin/p0/ack17/retained.sha 093f53a810670ab755bdbc3b1b4ef9071167d290f3a4efc1af0873b84f7147ee
+.maturin/p0/ack21/hashes 356bf0f916e0cdb48bb6d99dc4978a0ac40b2d6a9cad7b134d1253bb650b82ec
+
+### P0 ACK23 · AG-V6, vốn spot tại từng chân của firm quote
+
+[Quy tắc và đối chứng](../docs/upgrades/p0/arbitrage.md#firm-quotes-and-the-cash-needed-before-each-leg).
+Codex kiểm W b8c1be6 với join5, 32/32 mỗi bản cài ACK22. Hai policy,
+hai thứ tự, một và hai đơn vị FOK, bốn biên tiền và inventory. Giữ ID
+7 và 2 khi đảo node. Thứ tự cấp vốn theo node đã khai báo giải thích
+ca 19/20. Không suy rộng sang thanh toán ròng venue hoặc multi-currency.
+Giữ log, XML và hash, budget 32 MiB, không xóa, đĩa chung giảm 2498560 byte.
+.maturin/p0/ack23/proof 2427744c157662bbab9e95ad0d2a96b9d1930569d7b16b6e67c0061980cbbbd0.
+Job join2 lịch sử đã kết thúc sau chờ 9776 s, Rust 1172 đạt, bỏ qua 12.
+Giữ ELF 95611e34 tách khỏi join5 đang dùng.
+
+### P0 ACK22 · W b8c1be6 và rollback
+
+[Artifact và giới hạn](../docs/upgrades/p0/cross-review.md#w-b8c1be6--kiểm-độc-lập-bản-cài-và-quay-lui).
+Kiểm 1.128/1.128 mỗi bản cài với join5, 24 checkpoint mới, 12 rollback
+lịch sử trên đúng cặp. Giữ lượt thiếu helper và bằng chứng sau sửa fixture.
+Budget 384 MiB, chỉ dọn hai thư mục build trung gian sau đối chiếu, đĩa
+chung tăng 24858624 byte. Đã đọc lại hash và kiểm lại các gói sau dọn.
+.maturin/p0/ack22/retained.sha 047f9cd9d7bcbdc587604fea2921a16375dc080ef9536be3c1cf113ee2360ab7.
+Chờ đối chiếu W-M2, AG và Claude cùng các tier trước R036.
+
+### P0 ACK24a · V6 năm chân và W-M2
+
+[Miền tiền đầu kỳ](../docs/upgrades/p0/arbitrage.md#signed-opening-balances-in-a-replay).
+Ca AG r4 âm một giữ nguyên kết quả đỏ. Oracle gốc lấy cận dưới
+trong miền không âm rồi trừ một. Kiểm riêng cận signed −102 và −103,
+14 ca mới cùng 24 cũ đạt trên từng bản cài ACK22. Đối chứng cùng fixture
+AG 7/7 mỗi vai trò. Test W-M2 của 31b3249 đạt 13/13 mỗi bản, trần
+thu hồi vốn gốc không tăng theo funding. Không đổi luật runtime.
+Budget chung ACK24 64 MiB, giữ toàn bộ, đĩa chung tăng 25866240 byte
+tại mốc này. Đã kiểm lại .maturin/p0/ack24/subset.sha
+a8313fa0af4a55cba796f281a8c2e4ba111cd77f4f7cbf31c084c0d4eee5f1d5.
+
+### P0 · Đối chiếu Claude đến b.012
+
+[Guard và tier](../docs/upgrades/p0/cross-review.md#claude--đối-chiếu-riêng-guard-và-các-lô-b000012).
+Giữ 194 ID guard lịch sử riêng. Kiểm 11.535 ID qua 13 lô, 69 chưa đạt
+đều thuộc 98 ID cũ. Chờ các lô sau và chạy lại b.011 trên bản cố định.
+Budget 16 MiB, giữ log, XML, script, không xóa. Đĩa chung giảm 1176096768 byte.
+Đã đọc lại .maturin/p0/tier-audit/b012.sha
+270455db6fc5753630adb51d8dead98888444050757cb0b03fcc6bfff6418e66.
+
+### P0 ACK24b · Nghiệm thu chéo AG và Claude
+
+[Chi tiết](../docs/upgrades/p0/cross-review.md#ack24b--đối-chứng-chéo-ag-và-claude-trên-hai-bản-cài-w).
+1.581/1.582 mỗi vai trò, cùng ca V6 ngoài miền oracle gốc đã kiểm riêng.
+Giữ kết quả gốc. Budget ACK24 64 MiB, giữ tất cả, không xóa, đĩa chung
+tăng 17027072 byte kể từ đầu ACK24. Đã kiểm lại .maturin/p0/ack24/all.sha
+0d561c4bf3b1d9c49f9ab025e1a54344cc4f699c3a8ac0f97e9765de6d05e0ec.
+
+### P0 ACK25–26 · Tách lỗi môi trường khỏi kiểm nguồn lịch sử
+
+[Đối chiếu từng nhóm](../docs/upgrades/p0/cross-review.md#ack2526--chạy-lại-trên-đầu-vào-cố-định).
+Đến b.014, 64/69 ID chưa đạt đã có lượt kiểm lại đạt theo đúng vai trò.
+Năm ID còn lại nằm trong 20 guard controller. Trên cả hai wheel, 20/20
+từ chối nguồn W và 20/20 đạt với nguồn đã niêm. Giữ kết quả tách biệt.
+Chưa thay pin, chưa chứng nhận controller mới. Còn các lô b.015–026
+và lượt b.011 cố định. Budget 128 + 256 MiB, giữ bản đối chiếu, artifact,
+log và capture, không xóa. Đĩa chung giảm 235683840 byte kể từ ACK25.
+Đã kiểm lại .maturin/p0/ack25/retained.sha
+0fcce9652524a553c43d7f3cf52c41daa5fe648389173271654d89820e95ef98.
+
+### P0 ACK29 · Đối chiếu W 977234f và phạm vi duyệt nguồn
+
+[Đối chiếu với Claude và AG](../docs/upgrades/p0/cross-review.md#ack29--phạm-vi-rà-soát-nguồn-w-sau-ghép).
+270 đường dẫn khác nền trong sáu phạm vi. Kiểm danh mục API và nguồn
+đóng gói. Tiếp tục duyệt logic theo tệp trước khi trình thay đổi pin.
+Budget 32 MiB, không xóa, đĩa chung giảm 946176 byte. Đã kiểm lại
+.maturin/p0/ack29/final.sha 457903ea43d6550c2c34721506484acbc70ef3d45c5ddab8562af1701d782cda.
+
+### P0 ACK30 · Minimum phí và rebate khi raw làm tròn về 0
+
+[BAR1M qua hai phút](../docs/upgrades/p0/bar1m.md#phí-của-lệnh-gtc-qua-hai-phút).
+12/12 mỗi wheel ACK22, cùng ID, gồm phần còn lại của GTC và bracket.
+Phí per fill theo taker. Minimum lấy dấu của rate. Không đổi runtime.
+Budget 16 MiB, giữ toàn bộ, đĩa chung giảm 897024 byte. Đã kiểm
+.maturin/p0/ack30/retained.sha ca95fefb7dbb75bf8208b2772d41cc569a72036b245e08cb90868fcbb6ef0b3a.
+
+### P0 ACK31 · Q121/OMA · reserve theo vị thế vật lý
+
+[Oracle và phạm vi](../docs/upgrades/p0/shared.md#ack31--hai-mã-khớp-lệnh-cùng-tác-động-một-giá-vốn).
+W 977234f, ACK22 + join5 lỗi 18/30 mỗi vai trò. Chỉ đổi resources.rs,
+join6 ELF 5b0467c9, Rust 1179 đạt, 12 bỏ qua, ACK22 direct và rebuilt
+251/251 mỗi vai trò cùng ID. Quay lui bằng join5 cùng core, lỗi alias trở lại.
+.maturin/p0/ack31/retained.sha dbe0fc00228461844eb5049f79264d61ba166451b1f39916230e357db097c1f7.
+4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo, không xóa. Đĩa chung
+501067149312 → 499708440576 byte. Chờ kiểm lại trên ứng viên ghép.
+
+### P0 ACK33 · Arbitrage · không đóng gói do làm tròn
+
+[Chính sách và ca biên](../docs/upgrades/p0/arbitrage.md#ack33--tín-hiệu-khác-0-nhưng-ngân-sách-dưới-bước-chung).
+W 977234f với join6, oracle hai chiều và hai policy cùng fixture Claude.
+Trước sửa 12 lỗi/13. Sau sửa 76/76 gồm Phase 8 A–H. Kiểm nguồn,
+chờ wheel sau ghép. Quay lui core trả lại lỗi, giữ nguyên native.
+64 MiB, không xóa, đĩa chung 500478582784 → 498890272768 byte.
+.maturin/p0/ack33/retained.sha 092c8d38dbbf6782d1a7634ae85546114e063fa3e5ccd8ef144c3869aed9bedb.
+
+### P0 · Kiểm chéo AG và Claude trước ghép
+
+[Phạm vi và chặn còn lại](../docs/upgrades/p0/cross-review.md#ack27-ack28-và-ack34--tách-lỗi-đầu-vào-khỏi-kết-quả-hành-vi).
+Giữ log và manifest, không xóa. Dưới .maturin/p0 theo từng ACK,
+retained.sha đã kiểm, dung lượng trống trên đĩa dùng chung tính bằng byte.
+
+| ACK | Budget | Trước → sau | SHA256 |
+|---|---|---|---|
+| 27 |32 MiB|501381771264 → 498890280960|d8761be22db4f51ba3bcdb37873003a4ae0262760908dfb3a1cf0239343d9b2f|
+| 28 |48 MiB|501370941440 → 500405882880|742c0f8ad6cefefb4a9ec6639b433f33ad431fe0336756f55bd1201bc8915ca8|
+| 34 |48 MiB|499708522496 → 498890403840|c081765d1acb0654542e9fe70e1ec6c0a88383c05ac65b6fb2938ba0db6c02f4|
+
+### P0 ACK32 · D1 · checkpoint sau khi đầy nhật ký
+
+[Oracle, tương thích và giới hạn](../docs/upgrades/p0/shared.md#ack32--khôi-phục-sau-khi-nhật-ký-kết-quả-đầy).
+ACK22 với join5 lỗi 4/16 mỗi bản cài. join7 gồm ACK31 và D1,
+ELF 84a7e4d0, Rust 1179 đạt và 12 bỏ qua. Direct và rebuilt đều đạt
+331/331 cùng ID. Quay lui join5 tái hiện lỗi. Chờ cặp core mới kèm ACK33.
+4 GiB + 32 MiB, giữ bản dựng cho kiểm chéo. Đĩa chung 500756873216 →
+498881490944 byte. Đã kiểm .maturin/p0/ack32/retained.sha
+bbfca868316bb08d7c09ac3285fa043324a9ca8d0a077b54cd3eadc7e21480ea.
+
+#### P0 · R094 · Bàn giao ứng viên trước CI
+
+[Đọc kết quả, chỉ mục, SHA và giới hạn](../docs/upgrades/p0/R094_PRE_CI_VI.md).
+Codex kiểm 55a5f04 → 5c7b22a. Không đổi runtime, chỉ bổ sung tài liệu
+sau R094. AG giữ quyền ghi W và đối chiếu khi đồng bộ. ACK279 128 MiB,
+giữ script, log và hash, không xóa. Byte trống 454624858112 → 454640246784.
+retained.sha a6dd6a113938d930efcbfb1fdea20a773484df111d62f0901ddf9122e48dcd2b.
+Không push, hosted CI hoặc phát hành.
+
+#### P0 · ACK282 · Đối chiếu R024–R036
+
+[Đối chiếu 91 ID và 51 route](../docs/upgrades/p0/R094_PRE_CI_VI.md#r024r036--đối-chiếu-cuối-trước-ci).
+Codex sửa SHA R024 từ final.json và kiểm log gốc cùng ancestry Git.
+85 ID đỏ, bốn ID sau ghép và hai API đạt từng bên ở ACK260. Tách
+89 ID ACK188 cho 12 route partial. W 55a5f04 do AG quản lý.
+Chỉ đổi tài liệu sau 789b04e, cần ràng buộc lại B8. 128 MiB, giữ
+script, chỉ mục và log, không xóa. Trống 454607802368 → 454607106048
+byte. SHA256 retained.sha f55091f6f2cfcb37dab9da92a74cd66eeb013c57ff3b9b6b7c4b489d6065154c.
+
+#### P0 · Package documentation before version selection
+
+Codex owns docs/p0-release-readiness from W 13f799e. AG retains W.
+Use [the local evidence](../docs/upgrades/p0/R094_PRE_CI_VI.md)
+and [reuse rules](../docs/acceptance_evidence.md) for the unchanged
+execution contracts. Align both distribution descriptions, endpoint map,
+changelog and publication instructions. Check links, package metadata,
+current pair wiring and release tests. Preserve historical receipts.
+Budget 1 GiB, reserve 10 GiB. Keep scripts, logs and artifacts locally.
+Changed descriptions invalidate package hashes. No version edits, hosted
+CI, tags or uploads in this phase.
+
+Docs exit on 2026-12-27. GitHub [v1.4.0](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0)
+points to d773e23 with the same tree as dev 0f84d58. Core publish
+48740663535 was cancelled. PyPI lists core 1.3.0 and native 0.4.6.
+See [channel status](../docs/release_packaging.md) and the
+[capability guide](../docs/execution_capabilities.md). Version decision pending.
+First run 88 passed and one README pair-table failure. Restored the registry
+table, retained the failure and passed 89/89, with one retirement warning.
+Links and native handoff audit passed. Both offline core wheels match
+891cabc0d4e33bbc304ec2edbc717117eac6a68119a8315614c75396524fb16b,
+901 package files each. Core and native Markdown metadata matched both
+READMEs. Native metadata only. No native build or upload. Keep these
+non-publishable artifacts local. No deletion. Host free bytes
+454290513920 → 454170255360. Verified .maturin/doc-p0/retained.sha
+35bc6e60b15f24f9a06ca8802e44ddf5727c97ba6a787080c2ae3e674179c450.
+
+#### Release preparation · 1.5.0 and 0.4.7
+
+Bobby approved the new pair on 2026-12-27. Codex works on
+feat/quantbt-1.5.0-preci after docs 6ec2716. AG retains W 13f799e.
+[Packaging](../docs/release_packaging.md), [gates](../docs/testpypi_release_checklist.md)
+and [reviewed limits](../docs/execution_capabilities.md) apply. No
+financial rule changes. Pin package and generated contracts, verify the
+exact source delta, local native build, direct and sdist installations,
+ABI, paired affected cases, archive and rollback. Retain prior receipts
+as historical only. Budget 12 GiB, reserve 10 GiB. Keep artifacts, logs
+and evidence. No hosted CI, remote writes, tag or publication.
+
+#### 1.5.0 · CI and publication authorization
+
+Bobby authorized hosted CI, in-scope repairs, integration via dev and main,
+certification and protected native-first PyPI publication. Codex owns the
+release and requested AG review through the shared channel. PR #79 starts
+at a6048c7. Apply the release checklist above on each promoted tree.
+The old Make target compared the frozen V1.1 outputs against current
+package versions and ran 18 historical V3 cases as current. Use the
+Phase 56 Git snapshot check for all six artifacts, current factory coverage
+and Native Gate's hash-checked V3 roster. Local make rehearsal passed 213,
+18 routed to history. No changes to execution, packages or frozen artifacts.
+Keep the 12 GiB budget and 10 GiB reserve for local release verification.
+
+#### PR 79 · Rust 1.101 compatibility
+
+Hosted Native Gate 52070497317 hit two new Clippy diagnostics. e42d37b
+retains the no-fill branch before division and reads the first profile
+directly. The exact source delta adds only those two Rust paths. Local
+1.101 Clippy passed on the matching Rust snapshot. Engine tests on
+1.100.1 passed 1179 with 12 ignored. Source guards passed 76. Rebuild
+native and rerun installed roles, archive, restore and hosted matrices
+before promotion. Discard the interrupted quick lint as evidence.

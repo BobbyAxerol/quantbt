@@ -24,7 +24,6 @@ impl CarrySessionV1 {
         let venue = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
             && risk
                 .profiles
-                .as_slice()
                 .first()
                 .is_some_and(|p| p.method.is_venue_admission())
             && risk.profiles.len() == 1;
@@ -80,6 +79,19 @@ impl CarrySessionV1 {
         Ok(())
     }
 
+    // This BAR1M profile shocks the mark only. Settlement conversion
+    // follows the same committed price and age policy as the base book.
+    pub(super) fn project_bar_scenario_fx(&self, request: &mut RiskRequestV1) {
+        if self.modeled_maintenance_enabled() && request.uses_joint_portfolio_margin() {
+            for scenario in &mut request.scenarios {
+                scenario
+                    .frame
+                    .fx_to_reporting
+                    .clone_from(&request.frame.fx_to_reporting);
+            }
+        }
+    }
+
     pub(super) fn current_order_risk_request(
         &self,
         template: &RiskRequestV1,
@@ -105,6 +117,7 @@ impl CarrySessionV1 {
                 &mut request.frame.instrument_marks,
                 &self.frame.instrument_marks,
             )?;
+            self.project_bar_scenario_fx(&mut request);
             if !self.state.products.managed.is_empty() {
                 request.frame = self.product_order_risk_frame(&request, at);
             }

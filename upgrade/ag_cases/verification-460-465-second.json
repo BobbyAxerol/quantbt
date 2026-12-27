@@ -1,0 +1,214 @@
+{
+  "460": {
+    "packet": {
+      "attempt": 2,
+      "calls": {
+        "backtest": 50,
+        "event_driven": 50,
+        "simulate": 50
+      },
+      "count": 28,
+      "entries": 23,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "56fae1c6209d20d9ca6d05666321628688f4130fee5de8814c5f5324e8c9328d",
+      "round": "AG460",
+      "source": "test_ag_r460_shared_fee_currency_two_rebates_ioc_peer.py",
+      "source_sha256": "357cc3de2e640aa483b997fdd28b6cd3eb583fc70909a6d3ef5e9c9ba8d13b48",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag460-a535-direct-v2",
+        "ag460-a535-rebuilt-v1"
+      ],
+      "workload": "c16afccd4b06169511d3542c89874189e36475768b083ef3c0b625067433dfa7"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "1572494ce0a2682a7a789dbaa96d50b6ac7650c18bbc162fa06d6cce2a157ed2",
+        "log": "e25be758b5257ea09d5e8779b7eb9b04ffcee7ca864d5e0f488af577210e8924",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "843651b096dbd2ecc112fa7a92ba9a68db3ef1ce29e30d0cb09db886e216003b"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "e9862d3859f07bdfc6e5b002175b4b9f50f97b8546b572875fea20189ab53dfa",
+        "log": "f76566a21b46435b0cd6b10e6f692c145796e50a347563a0a6b95c649a5eeb8b",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "843651b096dbd2ecc112fa7a92ba9a68db3ef1ce29e30d0cb09db886e216003b"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "357cc3de2e640aa483b997fdd28b6cd3eb583fc70909a6d3ef5e9c9ba8d13b48"
+  },
+  "462": {
+    "packet": {
+      "attempt": 2,
+      "calls": {
+        "backtest": 74,
+        "event_driven": 74,
+        "simulate": 74
+      },
+      "count": 28,
+      "entries": 23,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "a4959429909773524689632f62a9118497ac1821635641e4cb8edfc048aece77",
+      "round": "AG462",
+      "source": "test_ag_r462_definition_fee_collision_partial_amend_grid.py",
+      "source_sha256": "03e2085d7b8fece0dcf43734aaca082fdbbee9e6296da6c36391a96b76ffdc97",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag462-a535-direct-v2",
+        "ag462-a535-rebuilt-v1"
+      ],
+      "workload": "15daf9bb2bcae848f90bd12f7fe3e586132043d315e8d079178c1470525ab84e"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "60364bc046b68ce47a8461492aa99a62936ce4ff3890d5caef33ac069d3288e1",
+        "log": "eca8b3dab15261ad9b0f35d1c5586c10867eb6112694569f2dac8214daaadad1",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "3aba99eefd83d8827be06b5778ff70ebc6838ec1d06a048800201a618664972e"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 24,
+        "junit": "1f13eee36ab589288a2488fbe5f0dcfd038f9654f9e12074d8bd0921eed1df8d",
+        "log": "cb8834a9a4cc4ee582ef357c1a883afcd2a97416bba8533783f05e91d38ec957",
+        "passed": 28,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "3aba99eefd83d8827be06b5778ff70ebc6838ec1d06a048800201a618664972e"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "03e2085d7b8fece0dcf43734aaca082fdbbee9e6296da6c36391a96b76ffdc97"
+  },
+  "464": {
+    "packet": {
+      "attempt": 2,
+      "calls": {
+        "backtest": 52,
+        "event_driven": 52,
+        "simulate": 52
+      },
+      "count": 53,
+      "entries": 23,
+      "kinds": {
+        "new": 51,
+        "regression": 2
+      },
+      "manifest": "54246a888cf28d393994c61be22b97d7a28a897730ec1e30fc12994304c7b618",
+      "round": "AG464",
+      "source": "test_ag_r464_physical_action_expiry_receipts_fx_funding_shift.py",
+      "source_sha256": "0d4ddb8e7a6947245cb9e40bd96ebcb33f2b1f036268ff9ca93edcd3650b34ef",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag464-a535-direct-v2",
+        "ag464-a535-rebuilt-v1"
+      ],
+      "workload": "0efaf195f7ea98dcde1266d79bcfa612fc503b872f18390b8a647a5fef3c31c6"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 48,
+        "junit": "6e607c1980837d90542a3de8446005975683ec20dfc1d566d5e440eeb19f5fd5",
+        "log": "d4b27edff35c44d1bd69fd4b38870981f63721e57d6028d6a776b3921e050230",
+        "passed": 53,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "186940b421f9974ef613ea6c0cb4c51808e7c5d8cbbe929098e233d9fa3bfb3b"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 48,
+        "junit": "fcc778f28fc79a79fa1ca9c4cde9d11a98750013d753fdde1135e56716b5e4e4",
+        "log": "cf7f0c906699f20a162b351c2aa44ae43a25e4f0c29a074604d0dd0ec85a2e44",
+        "passed": 53,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "186940b421f9974ef613ea6c0cb4c51808e7c5d8cbbe929098e233d9fa3bfb3b"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "0d4ddb8e7a6947245cb9e40bd96ebcb33f2b1f036268ff9ca93edcd3650b34ef"
+  },
+  "465": {
+    "packet": {
+      "attempt": 2,
+      "calls": {
+        "backtest": 108,
+        "event_driven": 108,
+        "event_driven_chronological": 108,
+        "simulate": 108
+      },
+      "count": 54,
+      "entries": 16,
+      "kinds": {
+        "new": 50,
+        "regression": 4
+      },
+      "manifest": "92a359296bc3dbec1ea82f66ddea383e95e14a41e5d53034ee740fa66e4e6de1",
+      "round": "AG465",
+      "source": "test_ag_r465_oco_partial_tp_gap_stop_replace_frontier.py",
+      "source_sha256": "47f5c95e783ef7315a57d8f75f4d1d8f976dc8edb32f28f3bfdd422a73fe399b",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag465-a535-direct-v1",
+        "ag465-a535-rebuilt-v1"
+      ],
+      "workload": "60aa167261ec638c881ce29ebac251e485cda42ab622daaf6cdba08b72561ff7"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 48,
+        "junit": "d2373c192ea1cb0a0b20769ecf7e483c4c17a73f3401d2462f0b1ccfbe67cb61",
+        "log": "e6f6620d9f86e11d6e1b240257be49395f3784c0dfdc034ebaebf754ba1509b3",
+        "passed": 54,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "11e164bfe75d0aa23158635e70c3a9b5ec1ae6cd34ea654f8b0cad1d8105c3e2"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 48,
+        "junit": "2be42556967a09ba38bd257485226398b02a70005b059ea284676734d38cdf28",
+        "log": "dc4bea6efd31adb13bdcc539d67a4501006fa205184ec58cfcb00e61391b430a",
+        "passed": 54,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "11e164bfe75d0aa23158635e70c3a9b5ec1ae6cd34ea654f8b0cad1d8105c3e2"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "47f5c95e783ef7315a57d8f75f4d1d8f976dc8edb32f28f3bfdd422a73fe399b"
+  },
+  "codex-ag460-465-retake": {
+    "after": [
+      528205840384,
+      80864506
+    ],
+    "allocated_upper_bound": 880640,
+    "before": [
+      528205795328,
+      80864495
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "8c9e3f6d5e15b5ce09cd7b97122a8fe77a318702004b2ab41e2fedab798063d6",
+    "removed": [
+      ".maturin/codex-ag460-465-retake/scratch"
+    ],
+    "retained": 50,
+    "status": "PASS_CLEANUP"
+  }
+}

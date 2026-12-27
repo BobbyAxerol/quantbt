@@ -1,0 +1,45 @@
+{
+  "attempt": "CL483-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL483-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b0003de5954ee50d97c105e10957c6dd5fd0ab7b4bbd262a121e8e7b514f463e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_entry_fees_decide_the_breach": 8,
+    "test_fee_of_a_reduction_decides_the_breach": 10,
+    "test_resting_take_profit_on_long_then_long_maintenance": 4,
+    "test_resting_take_profit_on_long_then_short_maintenance": 4,
+    "test_resting_take_profit_on_short": 4,
+    "test_restore": 4
+  },
+  "trace_kinds": {
+    "entry-fee": 8,
+    "reduce-fee": 10,
+    "tp-long": 4,
+    "tp-short-only": 2,
+    "tp-short": 2,
+    "tp-on-short": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b40fe7040ee07820ec335dbc40187b892e5aea79fa1976cf0b72b06245583356",
+    "plan_copy.md": "168b0e7445e9ba80343810a827fc821aafe55be61652de66e86694a82c32f636",
+    "direct.xml": "c0380a8d9cc8473081ce24195172d4ee40cbcb8eaad4ead72bd4ae4efd80b423",
+    "rebuilt.xml": "6a37db909b6352267a6e021a56e49b826a65eaf0235a4e37710ea40f4ab5d16f",
+    "direct.trace.jsonl": "4422c730adf861d8343543f860c08578d67bebc2d6cc31af63195a84b84922fe",
+    "rebuilt.trace.jsonl": "4422c730adf861d8343543f860c08578d67bebc2d6cc31af63195a84b84922fe",
+    "report.md": "ae93fe481b31053b1d60b39890ccde22cdf7af67ab6c926cb69ac8f3e26531a2",
+    "cleanup.json": "21285622124dab517e5ad4baf06316070d532b2c470aa8c775a3d50991eaa1d5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Hedge cùng instrument, liquidate một side sau fee.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 34
+}

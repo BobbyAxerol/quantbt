@@ -1,0 +1,41 @@
+{
+  "attempt": "CL743-01",
+  "profile": "Synthetic offline. test_fixed_lots_never_offer_more_than_the_entry, test_one_trigger_for_two_targets_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL743-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1371878daf6692e0d2a161bbc2e893fd7d9285d1f9d76f19d9748739b42100c9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_fixed_lots_never_offer_more_than_the_entry": 8,
+    "test_one_trigger_for_two_targets_is_refused": 2,
+    "test_restore_between_target_and_stop": 4,
+    "test_shares_are_floored_on_the_real_entry": 24
+  },
+  "trace_kinds": {
+    "new": 28,
+    "control": 4,
+    "not-approved": 8,
+    "restore": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "b2c86542c3098d0743ffea9db6f58e1c7d5eab0e1a4ac6bfcdce08c8e390d4aa",
+    "plan_copy.md": "5d250bf82e1bdde477dc16f76670e74e042ca8fbe8116e573b34668eab017ef2",
+    "direct.xml": "7417099ad0118e40783690aae3e93e9d5e8ef95baf490ea1b86a7c44b2bec29d",
+    "rebuilt.xml": "b324e506e238124c4eae79fda7a671231f0583d75b4db207824dd88657fc34b8",
+    "direct.trace.jsonl": "600d2a2b1d7514e7596c7f5e389e926a81316208711a412fdd31fd6b569cd112",
+    "rebuilt.trace.jsonl": "600d2a2b1d7514e7596c7f5e389e926a81316208711a412fdd31fd6b569cd112",
+    "report.md": "d6cee11b96d106b2f9a284380f7b4247b6291e462f1eebefa2b6a81e55c4d1fc",
+    "cleanup.json": "a555fcf9c87e4bf7a179e84728b3bd76a5f43db32a6032a65406982bf47d407d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Hai child dùng cùng trigger nhưng khác tỷ trọng, entry chỉ khớp một lot. Dựng tổng lượng có thể thoát khi cả hai cùng chạm.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F17"
+}

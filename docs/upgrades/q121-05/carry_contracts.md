@@ -142,8 +142,15 @@ Availability and client receipt clocks can follow the bill's economic clock.
 `FundingCorrection` identifies the original payment and advances its revision.
 Its economic clock must be at or after the original payment and within the
 physical owner lifetime for a detached V6 owner. It appends only corrected-minus-old
-cash at the new frontier. Original trace and source references remain. Outcome
-readback uses the original native dispatch and the optional
+cash at the new frontier. Original trace and source references remain.
+The `carry.funding_payments` page shows the latest amount and revision
+of each payment. Summing that page with prior versions would count the
+original bill twice. When a correction coincides with a new fixing after
+a reversal, attribute it to the earlier position. The later fixing uses
+its own side, size and reference even if both positions are flat by payment.
+[Reversal and restore example](../../../tests/q12116/test_funding_revision_at_next_fix.py)
+
+Outcome readback uses the original native dispatch and the optional
 `financial_funding_fixing_anchors_v1` evidence for late same-tick fixings.
 Archives lacking the required order evidence report unavailable. The policy ID is
 `retain_observed_entitlement_v1`: historical fill corrections do not silently
@@ -247,3 +254,66 @@ intrabar or package matching is not inferred from this adapter. Those actual
 lowering/risk/product integrations remain Q121-06/07/08/11/12/15. They must reuse
 these financial/carry laws and requalify their full packet; helper conformance
 does not promote a different public execution route.
+
+### AG81–89 · Boundaries for proposed and recorded account operations
+
+Raw financial operations form an ordered journal. Swapping two same-time
+postings can change the spendable balance. A late funding fixing with an
+explicit anchor requires earlier economic fills for that position to have
+reached the exchange by the anchor dispatch. At the same timestamp the
+dispatch order matters. If the earlier fill was already booked outside this
+prefix, the fixing fails and the partial result retains the fill.
+
+After the engine has captured an entitlement, a newly reported trade
+strictly predating the fixing on the same account, instrument and physical
+side would require restating the entitlement. Reject that report before
+changing the order or ledger. Preserve any payment already posted. Neither
+checkpoint restore nor late client delivery changes this rule. A trade at
+the fixing timestamp can still follow the fixing. Unanchored historical
+fixings retain the boundary-first rule. Existing correction and duplicate
+report policies still apply.
+
+A modeled withdrawal from a replay account with open lots lacks a live
+collateral release check and is rejected. An order session with only spot
+bindings and no margin request retains its original wallet hold checks.
+Explicit request fees in an order session can be charged even if the
+principal is denied. A terminal risk frame cannot
+authorize it. In a replay without an order session, transfer principal and
+fees must pass one preview. An insufficient proposal creates no claim and
+charges no fee. Recorded external facts retain their original treatment.
+Risk collateral haircuts apply to positive custody separately from negative
+available cash. An overdraft keeps its full value.
+
+For immediate side-specific maintenance, one hedge trader can share gross
+cross collateral with one or two donors under a single settlement currency,
+unit collateral factor, quote liquidity and no delayed business responses.
+A working reduce-only GTC holds only its accepted remaining lots. The IOC
+can use residual inventory and depth after checking the pool again.
+This does not qualify a delayed three-account IOC or two simultaneous
+mandates at one risk frontier.
+
+#### AG107 · Settlement of an immediate pooled hedge reduction
+
+An unfunded projection of the entire unreserved maintenance IOC cannot
+displace an earlier funded GTC covering the same Short or closing the same
+Long. The manual order is still subject to its own checks. The IOC sees the
+remaining quote after that fill and the engine rechecks the pool.
+
+For an adverse or flat linear close on this single-quote profile with
+nonnegative fees, the IOC attempts the largest exact lot multiple that fits
+the trader's wallet, capped by its mandate, free lots and residual depth.
+The native ledger previews realized loss and actual fees without consuming
+the quote. A zero affordable quantity retains the existing refusal.
+All risk checks still apply to the selected quantity. A partial liquidation
+may leave a maintenance deficit. Donors never pay for the trader's fill.
+
+For example, after the GTC, a trader with 62 in cash can realize 35 of loss
+and pay a fee of 1 once. Even if two lots are offered, the IOC fills one
+lot, leaving 26 in cash. The unfilled quantity expires. This sizing rule
+does not extend to FOK, manual IOC, delayed sweeps, multiple depth levels,
+rebate schedules or credit-backed liquidation.
+
+Observation rows retain FX and mark witnesses only when both economic and
+availability times are at or before sampling, including restored rows.
+Execution evidence omits reports received after the request horizon.
+An unpriceable terminal NAV remains null with UNKNOWN reconciliation.

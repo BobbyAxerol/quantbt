@@ -1,0 +1,40 @@
+{
+  "attempt": "CL916-01",
+  "profile": "Synthetic offline. test_lots_of_the_bill, test_mid_state",
+  "receipt": ".maturin/claude-review-01/receipts/CL916-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e97704e546d11682348d03bdd01d1fbd2ee8fd50c2a61987e1234711c944209f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 49,
+  "test_groups": {
+    "test_lots_of_the_bill": 26,
+    "test_mid_state": 10,
+    "test_other_leg_keeps_its_own_bill": 6,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "bill": 26,
+    "pair": 6,
+    "mid": 10,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "f0aaacd0be6592edeb21997fee8c4bae4af630dc8c4d25676b796ddb1ec7884e",
+    "plan_copy.md": "af21f0b8ce3a4a059c1c701e04d8c886b133608c2b3435b700eb3fc7bf10cc76",
+    "direct.xml": "c6a52df1bfd3b95dd8e4085180643ed1a0db50d7bf8be48c51be4859f9aacd51",
+    "rebuilt.xml": "b41e4bb3577c7884820e9804d8955386316af5a9aebe0cf9071edc9ec7e3b16c",
+    "direct.trace.jsonl": "8da92b9579f00403cd7b478bde429a8cd070166b9d92bdf4272364c8becb2701",
+    "rebuilt.trace.jsonl": "8da92b9579f00403cd7b478bde429a8cd070166b9d92bdf4272364c8becb2701",
+    "report.md": "75bed10ecc675352e1785a0554dcb3dbbe0c71fe9667549f1b21ad93954c90fa",
+    "cleanup.json": "0422693afd3b34a8646b841c22cac296e2a4d141df64891a3382ee656ef89248"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 49,
+  "assignment": "Thanh lý một chân trước funding receipt nhưng sau fixing, kiểm lot tính bill",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F18"
+}

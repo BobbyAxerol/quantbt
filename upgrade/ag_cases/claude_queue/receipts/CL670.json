@@ -1,0 +1,40 @@
+{
+  "attempt": "CL670-02",
+  "profile": "Synthetic offline. test_fee_one_count_short_and_the_depth_left, test_pinned_today_not_approved_sell_position_reserve_basis",
+  "receipt": ".maturin/claude-review-01/receipts/CL670-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "863838d6e372485df47046e60904a787e2c99e31e94053ffc039e7a2e27add6f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_fee_one_count_short_and_the_depth_left": 9,
+    "test_pinned_today_not_approved_sell_position_reserve_basis": 3,
+    "test_pinned_today_not_approved_which_reason_when_both_fail": 3,
+    "test_restore_between_the_two_orders": 5
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 3,
+    "restore": 5,
+    "not-approved": 6
+  },
+  "sha256": {
+    "test_copy.py": "5b6355d58043701fbf83f65853ae4f6d8baa803b06d3b73ada71788f586e448f",
+    "plan_copy.md": "35b5d3d3350deb050f6717e50444e778694d9904404802836ab82b0b2ee22e65",
+    "direct.xml": "122c4ada79fdfa145bed40ca0e67c86d5e807ee4142076e511b738de43171d98",
+    "rebuilt.xml": "7beb53eda443d2f5ad29e8f6b0921fc0fd63850020aa260590ac9ee51a710377",
+    "direct.trace.jsonl": "e224499bc9d2288a3435529dcdaa5de18ce641ec57c1f21dd365ef769cfd526c",
+    "rebuilt.trace.jsonl": "e224499bc9d2288a3435529dcdaa5de18ce641ec57c1f21dd365ef769cfd526c",
+    "report.md": "7b2804f70d88fe9cc4d380d19d2b8168ec5f94bdd565460ed559e1dc4f8bae06",
+    "cleanup.json": "ee526accaa8d6c9c0a352a930a153127342d7c286b391bc75effa5d095616d72"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Giá limit đủ notional nhưng phí làm thiếu vốn một quantum. Kiểm lý do bác và lệnh kế dùng lại depth.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F16"
+}

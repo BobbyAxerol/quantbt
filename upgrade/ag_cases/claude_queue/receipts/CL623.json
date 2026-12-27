@@ -1,0 +1,62 @@
+{
+  "attempt": "CL623-01",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_money_books_and_transfer",
+  "receipt": ".maturin/claude-review-01/receipts/CL623-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ee633fee9e08694c0f44d7cb785baec39ed6b4d21be1efccdbaeb7f8ba295e23",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 36,
+    "test_money_books_and_transfer": 36,
+    "test_pinned_today_not_approved_report_ns_differences": 4,
+    "test_policies_agree_at_a_slot_without_receipt": 8
+  },
+  "trace_kinds": {
+    "control": 44,
+    "contract": 36,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "0197401345b7f764ea5b6a1b9e14378b7d43f036b80ebe0a86e4879a422f5cd3",
+    "plan_copy.md": "27f6673745c69e1a8a2de9a9e7444b7d3766dda0f62c08ec6d7f78de109e775a",
+    "direct.xml": "b0bac13e022ac24aaf2cfd8d55f505edba11d746f1bfb93d9835bbc7ee16ddc9",
+    "rebuilt.xml": "b776525cd2ae00198e78eab1b8f4538a8d98237ced3b5e8cdd47dcbf856ede17",
+    "direct.trace.jsonl": "181007f6441804f6d77c16346d5b51d1efb68702fb70ff9d7545fc862ee6f6a2",
+    "rebuilt.trace.jsonl": "181007f6441804f6d77c16346d5b51d1efb68702fb70ff9d7545fc862ee6f6a2",
+    "report.md": "0c43b73ed2608afaa8f604419c5440c699de05c7d6832001a0ea50e62cb1b749",
+    "cleanup.json": "5547a4ae72d1f0a95b9ffdad4e7e2bfc64e0e0cd20506767eff67e5cc04de1b2"
+  },
+  "failed_ids": [
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-seven-first-sequential-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-three-first-sequential-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-seven-first-sequential-report-ns]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-three-first-sequential-report-ns]"
+  ],
+  "reported_distinct_hashes": 84,
+  "assignment": "So chính sách feedback tuần tự và batch ở clock hợp lệ. Giữ riêng trường hợp khác quy tắc.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_belongs_to_the_holder_at_the_fixing[long-seven-first-sequential-report-ns]",
+    "request_hash": "95574e39f055c040489196f33e745d0326e11c1513100ff31a601130c9471f5c",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL874-01",
+  "profile": "Synthetic offline. test_new_right_only_after_the_receipt, test_observed_slot_on_the_receipt_ns",
+  "receipt": ".maturin/claude-review-01/receipts/CL874-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5a71ff2ecec70865bfcf21bd5f0343e00bee86ee121b80cd957c961aa0305eea",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_new_right_only_after_the_receipt": 20,
+    "test_observed_slot_on_the_receipt_ns": 4,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 20,
+    "not-approved": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "fd5ca7cd4f4799a5fcd2230943eab089ccd400587d8f01e8f4428ef2dad215f4",
+    "plan_copy.md": "bcee75c39187fe877f73f5ea64a92d97da461fd49f6ed2e61109a0fce4d9b0d3",
+    "direct.xml": "e64c10c2f63452b5a9acc089cd207d73e4deeb5dd53a2632b45ef27ab7b11d45",
+    "rebuilt.xml": "9d8e2962a428254dc00dda252d27e12c2242b84540f96f284c2e556af38ce60c",
+    "direct.trace.jsonl": "278d880573c31ba2f93ff41c34b004331370c54ccd1ae7f420eb7ba3eff9f695",
+    "rebuilt.trace.jsonl": "278d880573c31ba2f93ff41c34b004331370c54ccd1ae7f420eb7ba3eff9f695",
+    "report.md": "8bf240f0aa71e1aeac94a6806b85fc16128a984f0c933e312884fdf44500551a",
+    "cleanup.json": "22f62bdf2e80eb9f53cf5eaefb3034a2cc15ef6b77cb6583189aa634ac04f76d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Một owner giảm về zero rồi tăng lại khi ACK cũ còn trễ, kiểm quyền mới",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

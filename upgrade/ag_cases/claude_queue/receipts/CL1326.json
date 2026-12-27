@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1326-01",
+  "profile": "Synthetic offline. test_a_new_visible_name_keeps_the_owner, test_guard_a_new_owner_id_is_no_new_name",
+  "receipt": ".maturin/claude-review-01/receipts/CL1326-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "579d17fea187e608e181112694e989729a06702054e3fe6cb77c8c805d6386a7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_a_new_visible_name_keeps_the_owner": 8,
+    "test_guard_a_new_owner_id_is_no_new_name": 2,
+    "test_restore_around_the_change_of_name": 16
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 6,
+    "restore": 16,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "c8afe7c3504b5bf080e4b393dac814276833cb017ca98ec2fb5fe7c31d361823",
+    "plan_copy.md": "4135fa0d20d8848034314e605d31b04ad16b07a013f89bb2b3cc4e7738ee187e",
+    "direct.xml": "70680ce40c1928b595a82c35adb9ffab2e3f4f4cd2dd743873eed698f7a1f3a8",
+    "rebuilt.xml": "3a917ddbe6417aacb3ff4d2e5fc07070ac505209cfc4e551e392cfa04d93fd8b",
+    "direct.trace.jsonl": "d775d39a6c58b768365006e92a54aba69912a1d9c6de902e39a74ce3ba73ba72",
+    "rebuilt.trace.jsonl": "d775d39a6c58b768365006e92a54aba69912a1d9c6de902e39a74ce3ba73ba72",
+    "report.md": "0d13a776ebe6c8ce4b7f8e9ff12885f5f9067fb8c6eab3d22a2f09b4feec3323",
+    "cleanup.json": "0b6f02e9001d8d5a8182480fe45ebf6e8b05c7746541802383ea7763779b80e9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Thay alpha khi journal đang mở. Kiểm đổi tên nhìn thấy của alpha giữ nguyên owner ID.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F15"
+}

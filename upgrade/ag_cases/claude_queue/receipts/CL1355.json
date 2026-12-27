@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1355-01",
+  "profile": "Synthetic offline. test_new_fee_charged_when_cash_covers_it, test_no_switch_before_the_fill",
+  "receipt": ".maturin/claude-review-01/receipts/CL1355-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "15b6b049f968f6eb6e44ba4779ee6dd86d6295a705cae96ec7f17c176b81fd0d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_new_fee_charged_when_cash_covers_it": 1,
+    "test_no_switch_before_the_fill": 2,
+    "test_observe_between_the_two_budgets": 2,
+    "test_one_short_of_the_old_budget": 1
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 2,
+    "observe": 2
+  },
+  "sha256": {
+    "test_copy.py": "8a0cf1ec7ba6ae03aab310ff5b2c2a25cc0fc5e3d88cb3419bdf50da7e7bc400",
+    "plan_copy.md": "9f45597e06e2dea72889e8f01c2966a10330af9b880fec2f539150bcc37f2e3c",
+    "direct.xml": "dd9e650e93ef6f755888df319c8efb5642b8236e7a52c0e024446fcc99df7797",
+    "rebuilt.xml": "6355a69d1f9dd6bbb9e962badbe696fd3ab04eeff64dc1afdded4d960c0110b3",
+    "direct.trace.jsonl": "93260f4f52e1c9e3cbeb4bcdce8af45bad8fc4dda06d5e2cd912dd0ef73091be",
+    "rebuilt.trace.jsonl": "93260f4f52e1c9e3cbeb4bcdce8af45bad8fc4dda06d5e2cd912dd0ef73091be",
+    "report.md": "057d8abf0e95753dd401213df68f0ef73b935efa4ad8c1e909eb5dc62ae36f83",
+    "cleanup.json": "1d7f47b8d056e7c31344edad5ab71c6db2ea0d6a820761f197f321cf42107dc8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "Phí trong margin theo giá biên. Kiểm chiết khấu hết hạn giữa reserve và lần khớp đầu.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F10"
+}

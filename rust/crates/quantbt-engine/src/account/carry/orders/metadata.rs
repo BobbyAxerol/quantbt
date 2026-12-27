@@ -130,6 +130,23 @@ impl CarrySessionV1 {
         event: &CarryEventV1,
         kind: FinancialOperationKindV1,
     ) -> FinancialResult<FinancialOperationV1> {
+        self.order_operation_at(
+            offset,
+            event.event_id,
+            event.economic_at,
+            event.available_at,
+            kind,
+        )
+    }
+
+    pub(super) fn order_operation_at(
+        &self,
+        offset: u64,
+        cause: u64,
+        economic_at: i64,
+        available_at: i64,
+        kind: FinancialOperationKindV1,
+    ) -> FinancialResult<FinancialOperationV1> {
         let start = self
             .order_execution
             .as_ref()
@@ -142,10 +159,10 @@ impl CarrySessionV1 {
         Ok(FinancialOperationV1 {
             operation_id: id,
             source_event_id: id,
-            causation_id: Some(event.event_id),
-            correlation_id: event.event_id,
-            economic_at: event.economic_at,
-            available_at: event.available_at,
+            causation_id: Some(cause),
+            correlation_id: cause,
+            economic_at,
+            available_at,
             definition_revision: 0,
             revision: 0,
             kind,

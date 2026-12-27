@@ -80,6 +80,30 @@ def test_options_endpoint_delta_hedged_contract_returns_combined_equity():
     assert report["final_equity"] == pytest.approx(result.combined_equity.iloc[-1])
 
 
+@pytest.mark.parametrize("clock", ["time", "timestamp_ns"])
+def test_options_hedge_checks_row_clock_before_aligning_marks(clock):
+    chain, registry = _gamma_chain_and_registry()
+    run = build_gamma_scalping_strategy_run(
+        chain, registry, GammaScalpingConfig(
+            hedge_policy=OptionHedgeConfig(policy="fixed_threshold", threshold=0.01),
+        ),
+    )
+    index = pd.date_range("2026-01-01", periods=3, freq="D", tz="UTC")
+    other = index[[0, 2, 1]]
+    prices = pd.DataFrame({"close": [100_000., 102_000., 99_000.]}, index=index)
+    endpoint = QuantBTEndpoint.options(initial_capital=100_000., reporting_currency="USD", fee_rate=0.)
+    with pytest.raises(ValueError, match="source market calendar"):
+        endpoint.backtest(chain=chain, instruments=registry, strategy_run=run,
+                          underlying=prices.assign(**{clock: other if clock == "time" else other.asi8}))
+
+    just_after = index[1] + pd.Timedelta(nanoseconds=1)
+    source = prices.reset_index(drop=True).assign(time=[
+        index[0].isoformat(), just_after.tz_convert("Asia/Singapore").isoformat(), index[2].isoformat(),
+    ])
+    result = endpoint.backtest(chain=chain, instruments=registry, strategy_run=run, underlying=source)
+    assert result.hedge_report["underlying_price"].tolist() == [100_000., 100_000., 99_000.]
+
+
 def _gamma_chain_and_registry() -> tuple[pd.DataFrame, OptionInstrumentRegistry]:
     ts = [int(pd.Timestamp(value, tz="UTC").value) for value in ("2026-01-01", "2026-01-02", "2026-01-03")]
     expiry = int(pd.Timestamp("2026-02-01 08:00:00", tz="UTC").value)

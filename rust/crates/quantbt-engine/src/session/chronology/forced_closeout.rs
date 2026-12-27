@@ -53,6 +53,7 @@ impl FullSession {
     pub(super) fn project_closeout_equity_v1(
         &self,
         mut equity: f64,
+        mut residual: f64,
         prices: &[f64],
     ) -> Result<f64, String> {
         let rate = self
@@ -60,7 +61,7 @@ impl FullSession {
             .ok_or("forced closeout policy missing")?;
         for (_, symbol, quantity) in self.closeout_lots_v1() {
             let side = if quantity > 0.0 { SIDE_SELL } else { SIDE_BUY };
-            let fill = self
+            let mut fill = self
                 .execution_model
                 .preview_fill(
                     FillCostInputV1 {
@@ -76,8 +77,17 @@ impl FullSession {
                     &self.liquidity_ledger,
                 )?
                 .ok_or("mandatory closeout projection requires an actual full fill")?;
-            equity += -quantity * (prices[symbol] - fill.price) * self.contract_sizes[symbol]
-                - (fill.fee + fill.turnover * rate);
+            self.price_grid_fill(symbol, &mut fill);
+            equity = crate::chronology::post_equity(
+                equity,
+                &mut residual,
+                self.signed_exposure(symbol, -quantity, prices[symbol] - fill.price),
+            );
+            equity = crate::chronology::post_equity(
+                equity,
+                &mut residual,
+                -(fill.fee + fill.turnover * rate),
+            );
         }
         if !equity.is_finite() {
             return Err("nonfinite forced closeout projection".to_owned());
@@ -192,6 +202,7 @@ impl FullSession {
                     "native mandatory full closeout left unqualified partial quantity".to_owned(),
                 );
             }
+            self.price_grid_fill(symbol, &mut fill);
             let ordinary_fee = fill.fee;
             let additional_fee = fill.turnover * rate;
             fill.fee += additional_fee;
@@ -272,6 +283,7 @@ impl FullSession {
             self.owned_observe_termination(bar)?;
             self.observe_executed_closeout_adjustment_v1(bar, writeoff);
             self.equity += writeoff;
+            self.equity_residual = 0.0;
         }
         self.owned_finish_closeout_v1();
         self.liquidated = true;

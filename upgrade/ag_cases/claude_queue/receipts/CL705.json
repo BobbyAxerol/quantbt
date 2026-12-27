@@ -1,0 +1,41 @@
+{
+  "attempt": "CL705-01",
+  "profile": "Synthetic offline. test_control_without_the_old_order, test_old_reduce_after_closeout",
+  "receipt": ".maturin/claude-review-01/receipts/CL705-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e0ead3383ea4a8821d29f4d2600bc5cfec8bf2f3a3adfd3127c69f64a3a0d8fd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_control_without_the_old_order": 2,
+    "test_old_reduce_after_closeout": 12,
+    "test_restore_after_the_closeout": 4,
+    "test_state_between_steps": 6
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 6,
+    "guard": 4,
+    "mid": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "c5225d33a3f76fc9c7192a1e7211601e5b127ed655dc36a1199d182507264552",
+    "plan_copy.md": "f92ba20625e04accbb5baf0d3ce09ded88d8b538517d2e204e661dd738e8edfc",
+    "direct.xml": "a5373a9cf5278e8054ba852931f1412cff834f60972a02c1fff87027a3ff9b3a",
+    "rebuilt.xml": "9609bd950652d576114a88728b7834179dcf19c293cd912ac225271e0b53685e",
+    "direct.trace.jsonl": "d5308e3fdce2dafad210cf0d52e30704dd659250988152909b9213f16a4911d4",
+    "rebuilt.trace.jsonl": "d5308e3fdce2dafad210cf0d52e30704dd659250988152909b9213f16a4911d4",
+    "report.md": "10248f26b07d3c1902147925fa815ba70b4679e705f4bc20c8a1c64adbf0e327",
+    "cleanup.json": "4dd948cc7f77a1c576197a9a08090f8090443104caa4c4b2ec17b5ec2e3fd07e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Một order giảm dư trên chân short, reset vị thế về zero do closeout rồi mở lại bằng giá vốn khác. Không dùng quyền giảm cũ để tăng short.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F18"
+}

@@ -1,0 +1,41 @@
+{
+  "attempt": "CL748-01",
+  "profile": "Synthetic offline. test_a_bad_minute_is_refused_with_its_data, test_control_high_at_or_above_open_runs",
+  "receipt": ".maturin/claude-review-01/receipts/CL748-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4c46e8c891026fd27313f7f64bc8bababc4d7f661cc22af56d13fd4780cb8b6b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 51,
+  "trace_rows_per_role": 51,
+  "distinct_trace_request_hashes": 51,
+  "test_groups": {
+    "test_a_bad_minute_is_refused_with_its_data": 12,
+    "test_control_high_at_or_above_open_runs": 2,
+    "test_control_intrabar_with_high_equal_open": 3,
+    "test_control_order_routes_with_high_equal_open": 4,
+    "test_intrabar_bracket_refuses_the_frame": 12,
+    "test_order_routes_refuse_the_frame": 16,
+    "test_the_native_candle_event_refuses_the_same_shape": 2
+  },
+  "trace_kinds": {
+    "new": 42,
+    "control": 9
+  },
+  "sha256": {
+    "test_copy.py": "0a819b2414aa5e957c76c54fb4265988b30abfc28a1238f2e3a1564d856df814",
+    "plan_copy.md": "2c494f4a25ec1a93d54ce3877218202421603161701c13ec3eb378490a5ae19b",
+    "direct.xml": "af76916c60ab47da8a1bd00a594e1b07cf8661aae01b45c9d72ce39df9dc27a3",
+    "rebuilt.xml": "68a9e6ef23a1d340a2d0f83f0ccec3603df1bceade952435b752fa593e01f3fd",
+    "direct.trace.jsonl": "f22ae758d2b5d4435aaf043b5f6769f82237ff4ee6d9b1a84925ced18a9bc926",
+    "rebuilt.trace.jsonl": "f22ae758d2b5d4435aaf043b5f6769f82237ff4ee6d9b1a84925ced18a9bc926",
+    "report.md": "3bb695af65ad81ef5938522059329db43587d950e476d0d085411998f1e1c52c",
+    "cleanup.json": "3958a0747323772f4fd8542102dd29c833bfd3e56f1b4fa1d8d23cea9bd22389"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 51,
+  "assignment": "Chèn phút có Low hợp lệ nhưng High thấp hơn Open. Kiểm từ chối trước khi ghi bất kỳ fill nào.",
+  "pass_count_by_junit_per_role": 51,
+  "parent": "F17"
+}

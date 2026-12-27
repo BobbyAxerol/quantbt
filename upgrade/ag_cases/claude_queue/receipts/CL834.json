@@ -1,0 +1,37 @@
+{
+  "attempt": "CL834-01",
+  "profile": "Synthetic offline. test_apf_reading_before_and_after_the_receipt, test_later_correction_leaves_every_earlier_row_identical",
+  "receipt": ".maturin/claude-review-01/receipts/CL834-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f9da520648eba1d60696ebf35a2e2c1115c37e9f0988957defad62dae67a47b1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_apf_reading_before_and_after_the_receipt": 12,
+    "test_later_correction_leaves_every_earlier_row_identical": 4,
+    "test_point_holds_what_was_committed_and_waits_for_its_receipt": 12
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 20
+  },
+  "sha256": {
+    "test_copy.py": "a926f572b9b06e5cfbd8b60dcb5fff80fa1c8ae28a1301f63cf78d8ec39f239c",
+    "plan_copy.md": "7e1fb6b01b73b85e80a39dfa07bfc0f70e76153964aa07d476c245be36bb5183",
+    "direct.xml": "c60423233f90425feb562c07759750e35d67132eab2c6e37cf89268c9d417bd0",
+    "rebuilt.xml": "72d6ce5c03baf08cbb424e0bb047fc0a70573fe38c6ef6f8e6a6131b7b63a5a5",
+    "direct.trace.jsonl": "fa01f2500008a31c0a82f73d94cbdc98cb97eefe6f845144761cbcb0284b0f21",
+    "rebuilt.trace.jsonl": "fa01f2500008a31c0a82f73d94cbdc98cb97eefe6f845144761cbcb0284b0f21",
+    "report.md": "7cea711d8a79f430fb9dce806a5faa3244e36247e090fcdc391798ee0034a6a0",
+    "cleanup.json": "8dad0c9c7686a84601626b594fec47bf636d171b3acc4660ff5c26523cff369b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Chuyển trạng thái từ known sang corrected qua receipt. Chụp APF trước và sau, kiểm không sửa prefix theo dữ kiện tương lai.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F13"
+}

@@ -1,0 +1,132 @@
+{
+  "attempt": "CL546-03",
+  "profile": "Synthetic offline. test_amend_to_crossing_price_is_refused, test_external_book_moves_then_reduce",
+  "receipt": ".maturin/claude-review-01/receipts/CL546-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7d2d1ada600eec190be7aef095c4219767b8c6da62710b4d84a6d8996866edae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_amend_to_crossing_price_is_refused": 4,
+    "test_external_book_moves_then_reduce": 4,
+    "test_precondition_A_and_B_rest_crossed": 4,
+    "test_reduce_keeps_order_and_priority": 10,
+    "test_restore_before_the_amend": 8,
+    "test_size_increase_not_approved_contract_silent_on_stp": 2
+  },
+  "trace_kinds": {
+    "control": 14,
+    "new": 4,
+    "guard": 4,
+    "not-approved": 2,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "0c0819c8d519979d0afa7e413098634a42174d50fa033b4cd9f61ac8b22834ed",
+    "plan_copy.md": "b60b16c7bba9b6fafcb8d714a33a7824985a7372ffe17d1945ea5f635c69de30",
+    "direct.xml": "1a76d759b2aadaf00edccd5df6f23db51fe090c68475f2af3197d06367d19b33",
+    "rebuilt.xml": "f82170174852f52aee41f259e82b713985244780a711320221510421407ac51a",
+    "direct.trace.jsonl": "55c53753c6eced006faa381579940614b8de8fa4dec59251f29f660fb16d8ec0",
+    "rebuilt.trace.jsonl": "55c53753c6eced006faa381579940614b8de8fa4dec59251f29f660fb16d8ec0",
+    "report.md": "cbc8a8872bfc2d335f9fe469155fdfeeae86240b71a993e08a3b26c91b230c08",
+    "cleanup.json": "2573a8110674766f67f131bc8cd387706b3dcec9670051076f996a11097df489"
+  },
+  "failed_ids": [
+    "test_amend_to_crossing_price_is_refused[100--1]",
+    "test_amend_to_crossing_price_is_refused[100-1]",
+    "test_amend_to_crossing_price_is_refused[101--1]",
+    "test_amend_to_crossing_price_is_refused[101-1]",
+    "test_external_book_moves_then_reduce[98--1]",
+    "test_external_book_moves_then_reduce[98-1]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Amend chỉ giảm size của post-only so với đổi giá chéo. Đo quyền ưu tiên cũ sau reject.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_amend_to_crossing_price_is_refused[100-1]",
+    "request_hash": "fc9649e2b64af25b7e032bbfa9338cb8a71cbba9a9b6431244f0627db5235f29",
+    "observed": {
+      "10": {
+        "filled_working_state": [
+          0,
+          3,
+          "Working"
+        ],
+        "money": [
+          [
+            19700,
+            300
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason": []
+      },
+      "30": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "money": [
+          [
+            20000,
+            0
+          ],
+          [
+            45,
+            5
+          ]
+        ],
+        "reason": []
+      }
+    },
+    "expected": {
+      "10": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "money": [
+          [
+            19505,
+            495
+          ],
+          [
+            50,
+            0
+          ]
+        ],
+        "reason": [
+          "POST_ONLY_WOULD_TAKE"
+        ]
+      },
+      "30": {
+        "filled_working_state": [
+          0,
+          5,
+          "Working"
+        ],
+        "money": [
+          [
+            20000,
+            0
+          ],
+          [
+            45,
+            5
+          ]
+        ],
+        "reason": []
+      }
+    }
+  }
+}

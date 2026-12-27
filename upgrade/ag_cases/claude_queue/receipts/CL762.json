@@ -1,0 +1,38 @@
+{
+  "attempt": "CL762-01",
+  "profile": "Synthetic offline. test_each_cohort_keeps_its_own_opening_mark, test_nav_sizing_reference_age",
+  "receipt": ".maturin/claude-review-01/receipts/CL762-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "0f845ca074e66dc0facaa3597a9018d9f4fea55d8a67a526e3ae18467931fb12",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_each_cohort_keeps_its_own_opening_mark": 6,
+    "test_nav_sizing_reference_age": 2,
+    "test_non_positive_opening_mark_of_one_cohort": 4,
+    "test_reference_of_one_cohort": 16
+  },
+  "trace_kinds": {
+    "new": 10,
+    "published-guard": 18
+  },
+  "sha256": {
+    "test_copy.py": "bf37931174f177f46871e9fa6b9820b854e3747211fbddc7d14418ed0b2df4fc",
+    "plan_copy.md": "be4c0b59fcadcf0b81712a886e0ecdb33ebb6cd7dc40ba7c15d2c57c7d99d3ca",
+    "direct.xml": "652d48282696b65173cc2efeda1540fa1be347068901b62ea1cd50faede1b510",
+    "rebuilt.xml": "9dda5533a74e02b839e535e13ccda6dc01165243a72be79b4e4311bd476061fb",
+    "direct.trace.jsonl": "299f778a882da9867b1233516b06c678e3e2eb88ee498cad5bb23ad81f2201eb",
+    "rebuilt.trace.jsonl": "299f778a882da9867b1233516b06c678e3e2eb88ee498cad5bb23ad81f2201eb",
+    "report.md": "ff8435136093fb694070558e4e698e2c83327ed46219330127110e09de60137d",
+    "cleanup.json": "6b04e158b978231bd6e5719754d8464fab0b284ac40b7aaa87ffdbc9e16fc1ed"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Hai actor cùng mã có opening mark khác nhau do nguồn cũ và mới. Kiểm từ chối tham chiếu không hợp lệ từng actor.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

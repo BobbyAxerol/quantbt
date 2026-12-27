@@ -1,0 +1,37 @@
+{
+  "attempt": "CL879-02",
+  "profile": "Synthetic offline. test_clocks_of_the_other_alpha_are_identical, test_the_other_alpha_is_untouched",
+  "receipt": ".maturin/claude-review-01/receipts/CL879-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0d346bfb680ee0e8b9725f260122440e0e8de0031761a22dd69e3de88aa39a0f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_clocks_of_the_other_alpha_are_identical": 2,
+    "test_the_other_alpha_is_untouched": 6
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "d9b6124d3a837289651b955b83040c40b98370b12e9c50a7be335aea3a96749d",
+    "plan_copy.md": "962c40e1f469fc82d7ee6f4a1baa07f21c5776eb731e4cfcfd595eca14cd730e",
+    "direct.xml": "4f1e9080c41c25f1b61c62156b59a1d6b35756aadf538434ce8e7d45bd6248aa",
+    "rebuilt.xml": "e55740cdbee65b96ff9fb3156f26c6d3543d06e112d641920f5cd28808f921da",
+    "direct.trace.jsonl": "85d69152b7b97dd5c9794ba02db24ef4b476170295eb8570e02d80055fc6f226",
+    "rebuilt.trace.jsonl": "85d69152b7b97dd5c9794ba02db24ef4b476170295eb8570e02d80055fc6f226",
+    "report.md": "0ceae7e31371c6378c501de38485d004a19051834e6588fcd36c6a6dcc14c038",
+    "cleanup.json": "9d58321d92191e21ab3ab37bfc632e1965bf83798e7783e7f495dec15047945d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Một alpha bị từ chối trước admission, kiểm callback của alpha còn lại",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F15"
+}

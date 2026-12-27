@@ -71,6 +71,7 @@ impl CarrySessionV1 {
                     .ok_or(FinancialErrorV1::Poisoned)?;
                 return self.advance_pending_bar_terminal(horizon, publication, delivery);
             }
+            let previous = self.clock.frontier().map(|at| at.ts);
             let Some(node) = self
                 .clock
                 .pop_next()
@@ -78,7 +79,7 @@ impl CarrySessionV1 {
             else {
                 break;
             };
-            self.dispatch_node_with_feedback(&node, delivery)?;
+            self.dispatch_node_with_feedback(&node, delivery, previous)?;
             if self.failed_event.is_some() {
                 continue;
             }

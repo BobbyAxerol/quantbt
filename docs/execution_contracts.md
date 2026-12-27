@@ -1,5 +1,11 @@
 # QuantBT Execution Contracts
 
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
 Execution contract is the promise between a strategy signal and the backtest
 engine. It says when the signal is known, when an order may be submitted, which
 price can fill, and which accounting rules are certified.

@@ -1,6 +1,13 @@
 # QuantBT Documentation Map
 
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 Use this page as the first stop when deciding which QuantBT document to read.
+
+Start with [Choosing a QuantBT backtest](execution_capabilities.md) for
+order clocks, margin enforcement, shared inventory, evidence and exclusions.
+Check [release status](release_packaging.md) before using checkout examples.
 
 ## Package At A Glance
 
@@ -9,7 +16,7 @@ Use this page as the first stop when deciding which QuantBT document to read.
 | Install | `pip install quantbt-engine` or `poetry add quantbt-engine` |
 | Import | `from quantbt import QuantBTEndpoint` |
 | Published rollback baseline for MAC | `quantbt-engine==1.3.0` with `quantbt-native==0.4.5`, identified by the [published artifact hashes](upgrades/mac-v0.5/p00/artifact_manifest.json) |
-| MAC candidate pairing | Verify the core and native wheel hashes in the [local qualification plan](../upgrade/implement.md#mac-v05-p14) |
+| GitHub MAC release | v1.4.0 identifies the earlier MAC source. Check the installed pair independently and retain the [original hashes](../upgrade/implement.md#mac-v05-p14). |
 | Native companion install | Exact marked dependency on Linux x86_64 CPython 3.11-3.13; certified wheels require glibc, musl does not auto-fallback |
 | Native policy | Rust auto only for exact one-symbol Native Strategy IR `score` at >=2,000 bars; Python/Numba otherwise |
 

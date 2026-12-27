@@ -1,0 +1,90 @@
+{
+  "results": {
+    "476": {
+      "errors": 0,
+      "measured": 62,
+      "rejected": 242,
+      "workload": "5c2b6d60bf68f0f8e0fdf4883ce05eafba9e1e679bb2f59cc62f141a47b67954"
+    },
+    "477": {
+      "errors": 0,
+      "measured": 58,
+      "rejected": 166,
+      "workload": "c6f575ecfc7e4e152f6e1a83799ccdbf7f967e8f7916d83b20bd49e1df8da4e7"
+    },
+    "478": {
+      "errors": 0,
+      "measured": 32,
+      "rejected": 112,
+      "workload": "d110d141db15bedd0aa344788ebaad2ab76fcb4c71e896f167c66c6c482527dd"
+    },
+    "479": {
+      "errors": 0,
+      "measured": 25,
+      "rejected": 62,
+      "workload": "de002f7832f36b7fca129cd513b20ea68f21a6637dc4774d8b96a7a7a2fea273"
+    },
+    "480": {
+      "errors": 0,
+      "measured": 21,
+      "rejected": 63,
+      "workload": "36d510c156cf6e51f8ffd9dbdc60889a133986d3e6d9683be7aa0fb6d9c343ae"
+    },
+    "481": {
+      "errors": 3,
+      "measured": 20,
+      "rejected": 69,
+      "workload": "91070c59f812d38fcaea2bd4fd9c51a00f6ff085a34c8475ed2b3e914c635d14"
+    },
+    "482": {
+      "errors": 0,
+      "measured": 28,
+      "rejected": 106,
+      "workload": "fdeb91f8c9ee0ad7f65cd441ebb446984a9a3f657d7800ec249905d899e5afc7"
+    },
+    "483": {
+      "errors": 0,
+      "measured": 25,
+      "rejected": 71,
+      "workload": "f18e1ee482321e7216ccce0f31c5f25ede7ef942ae758c2ee93602283e03faad"
+    },
+    "484": {
+      "errors": 0,
+      "measured": 36,
+      "rejected": 141,
+      "workload": "acbe750d341ca7c1f4c8a8d1dfc8976c60f8e8cd477784734ab66ec2af2e5295"
+    },
+    "485": {
+      "errors": 2,
+      "measured": 16,
+      "rejected": 68,
+      "workload": "d03535730d85d10b18c4c2f06ff159a7628c5de8a38bc33f85f82e002a329d45"
+    }
+  },
+  "totals": {
+    "rejected_fields": 1100,
+    "measured_rows": 323,
+    "error_rows": 5
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 5,
+    "removed": [],
+    "before": [
+      528136425472,
+      80863632
+    ],
+    "after": [
+      528136425472,
+      80863632
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "allocated_upper_bound": 28672,
+    "manifest": "94681d8f310204bfdb01edbedf767019ae1ebb0b1f802c425991c562f15b2a2d"
+  },
+  "scripts": {
+    "reconcile_476_485.py": "00e702713d6e01f88a65aec44a55ac3c078b54e4939dfb495fccd789701c5bd2",
+    "check_controls_476_485.py": "6c4b2b08b5a3c35e599779c6d150cdf1102a04b4c58539ba2d949163bede63f4"
+  }
+}

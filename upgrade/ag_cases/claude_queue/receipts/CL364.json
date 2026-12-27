@@ -1,0 +1,32 @@
+{
+  "attempt": "CL364-04",
+  "profile": "Offline synthetic. Two NET brackets across a market halt",
+  "receipt": ".maturin/claude-review-01/receipts/CL364-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b851a9e8bb62fec25964061d2bef1ff013417ee9401721a0537ab4b34caad987",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 55,
+  "trace_rows_per_role": 55,
+  "distinct_trace_request_hashes": 53,
+  "test_groups": {
+    "test_entry_threshold_of_the_frame": 2,
+    "test_halt_against_missing_depth": 52,
+    "test_halt_needs_synthetic_depth": 1
+  },
+  "trace_kinds": {
+    "new": 52,
+    "guard": 3
+  },
+  "sha256": {
+    "test_copy.py": "ee2c90ea0ff508c771b2f8ddb8db4881dc5d84ad6784ce5412d63a0b55792ca2",
+    "plan_copy.md": "3dafae1b0e79cb7ae10c1f3e5134fa7c5a26003d4ee8875fdfc876c5044f07e7",
+    "direct.xml": "2bc367cc7cfa162d6b88452d69b53aa9bc971de7c9ab14949ae6a4bfb8d14522",
+    "rebuilt.xml": "dd2385b4da6563ea906ea56720150bc9328984901840b4848c43525d8449d793",
+    "direct.trace.jsonl": "ba30f4dfe0755e827bc45214e3599725b29e9b5b83d65a46bec591ee275e92ad",
+    "rebuilt.trace.jsonl": "ba30f4dfe0755e827bc45214e3599725b29e9b5b83d65a46bec591ee275e92ad",
+    "report.md": "b62660edd4f49d23ff88d31959a91cbffea7e0f1e87a7557046c6140987a215c",
+    "cleanup.json": "6b2e2be0b4e1e6554ca75d5ddfadb4ef251b301d41d1bea2005f4d8f1ab55703"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1157-01",
+  "profile": "Synthetic offline. test_amend_stamp_around_the_close",
+  "receipt": ".maturin/claude-review-01/receipts/CL1157-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "70fc6fb1e7f3f82aa55f48a93536d01d6abdde16ae17419131c06caa0bc0fd10",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_amend_stamp_around_the_close": 24
+  },
+  "trace_kinds": {
+    "guard": 8,
+    "not-approved": 8,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "4afcde1f31df58ce4d71c6b7dc443f21ab3ec767cbbdd86b67a71a9d27d29df6",
+    "plan_copy.md": "a23f727193fb2244a5a7f17f0daba3e5e5c30ff9cd19a8b2c6206fd6c203b7f4",
+    "direct.xml": "049baf77c2bc942272c2f076fbed84a14da13b312e09a45df84601ab2e00e4e9",
+    "rebuilt.xml": "81759995ebf374574b5e5dbe66f433e50d1f53048b1fce29d5f7d43bfbe60d02",
+    "direct.trace.jsonl": "56d76aeaaf4c7767011c7915570456b8b3b58eda2448de6487027f7997a47109",
+    "rebuilt.trace.jsonl": "56d76aeaaf4c7767011c7915570456b8b3b58eda2448de6487027f7997a47109",
+    "report.md": "3e419f162596140143aa70b47cecbb06c2e67a2cde97a4c8fa5709e7dc6ada19",
+    "cleanup.json": "11126aa03838341ce77dd506c83eeb52d2d4c3486082a5a46d333a2cfd3d3910"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL855, tín hiệu mang nhãn lệch Close một ns. Kiểm V5 AMEND chỉ giá cũ được chạm tại Open kế, ghi revision.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

@@ -1,0 +1,88 @@
+{
+  "codex-arrival-477-483": {
+    "review": {
+      "test": "tests/q12116/test_exit_arrival_funding_and_holds.py",
+      "source": "697449ec7251a782b07e82f78321863dfbef989444012bcca21e7e6bed9f4359",
+      "roles": {
+        "direct": {
+          "passed": 48,
+          "junit": "336485a5b22e371185315a03d6ec45f94132f808ebcbc443a795cfbcfab5fc98",
+          "log": "7b42703823b8d37bf7db99ebfe0e1a9e33b454d6ed1b9fc0229c35d41ad778c8",
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 48,
+          "junit": "7944de4e821d531483c450cdd2365a7caec18c1dac39228ad98c5acdb7c4c367",
+          "log": "c3977866bb691393edbe3c083e0d6ad071aa2e67bfb46edfaa6f5116456f6676",
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      },
+      "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+      "nodes": "fdcefa21473d07f1598685c0cf8239ce54167567c3f7bf324c3358ce2845460d"
+    },
+    "cleanup": {
+      "status": "PASS_CLEANUP",
+      "retained": 13,
+      "removed": [
+        ".maturin/codex-arrival-477-483/scratch"
+      ],
+      "before": [
+        528019156992,
+        80861590
+      ],
+      "after": [
+        528019202048,
+        80861601
+      ],
+      "free_bytes_delta": 45056,
+      "free_inodes_delta": 11,
+      "allocated_upper_bound": 217088,
+      "manifest": "99bce13c73ab6306800848e6ce289a25f9bca64577e47bb842c7833ce26a51dc"
+    }
+  },
+  "codex-first-attempt-clocks": {
+    "review": {
+      "test": "tests/q12116/test_first_wick_and_quote_arrival.py",
+      "source": "34aa4ea209249727bff6064ef735b6bb70f0de556a050351ee41a77f33cc987d",
+      "roles": {
+        "direct": {
+          "passed": 54,
+          "junit": "2b6999a2983ce5511c7797ad885aa8de27035a61e0d8e268e79e3a57a3b9cbe5",
+          "log": "e81f743cf30c46b61159a474593aad4a5706d02e5c023773d92a69f4cb3698c5",
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 54,
+          "junit": "8a391bd984045e9bf72a66b6d0536340eb3108bda8966edcedcfaee8e50b1b27",
+          "log": "9105f9c0b4f21bb89baccee514ef5c0ae47f854b906fd79e539ba8ef8b7c00e7",
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      },
+      "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+      "nodes": "54a7ef4b02b0a79e6d657c7ec5f8b4b943deb54d241297efc4566db1e868addf"
+    },
+    "cleanup": {
+      "status": "PASS_CLEANUP",
+      "retained": 12,
+      "removed": [
+        ".maturin/codex-first-attempt-clocks/scratch"
+      ],
+      "before": [
+        528019120128,
+        80861597
+      ],
+      "after": [
+        528019165184,
+        80861608
+      ],
+      "free_bytes_delta": 45056,
+      "free_inodes_delta": 11,
+      "allocated_upper_bound": 221184,
+      "manifest": "4502c0235586b6391aeb1c20f2efe830dd9c17dae9c6e0f094a5ee3fa795da2d"
+    }
+  }
+}

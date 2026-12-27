@@ -235,6 +235,16 @@ not durable account/WFO restoration; funded/order/corrected state composition
 across independently imported owners needs its own complete authority. Use a
 single complete native lifetime for the general scoped report above.
 
+Before publishing a full-period win rate, compare the ordered segment
+identities and hashes against the original run inventory. Include segments
+that leave cash and inventory unchanged. For example, closing and reopening
+two lots at the same price with zero additional fees can leave identical
+boundary balances. In the CL679 fixture, both histories show 185 cents net.
+The complete history has one win in two episodes (50%). Omitting the
+middle segment gives one win in one episode (100%). Boundary checks alone
+cannot establish completeness. If the original inventory is unavailable,
+label the result as covering only the supplied segments.
+
 ## Corrected fills
 
 The current native artifact exposes `financial_revised_audit_metadata_v1` and
@@ -437,3 +447,11 @@ remain binary64. An overflow during conversion or accumulation raises the
 financial overflow error. Missing or premature prices follow the valuation
 capability's unavailable status. Historical receipts retain their original
 valuation output.
+
+### Linked native fill history
+
+For a V1 history join, give each distinct fill a stable operation ID and
+a stable source event ID across all segments. Reusing either ID for a
+later fill invalidates the join, even if the opening and closing balances
+agree. Deduplicate imported facts before replay. A refused join leaves
+the original results available and publishes no combined win rate.

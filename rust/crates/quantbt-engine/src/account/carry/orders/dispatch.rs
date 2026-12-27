@@ -112,6 +112,7 @@ impl CarrySessionV1 {
             }
             OrderActionV1::ImportCorrectionHistoryV1(handoff) => {
                 handoff.validate(&self.account)?;
+                handoff.journal.carry_bases(&mut self.account)?;
             }
             OrderActionV1::ConfigureRiskObservationsV2(opening) => {
                 self.configure_order_risk_observations_v2(opening, event.available_at)?;

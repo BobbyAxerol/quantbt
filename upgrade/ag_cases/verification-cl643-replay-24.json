@@ -1,0 +1,126 @@
+{
+  "role": "source + F14 ELF 7f25113e",
+  "inputs": [
+    "CL604",
+    "CL605",
+    "CL606",
+    "CL607",
+    "CL608",
+    "CL609",
+    "CL610",
+    "CL614",
+    "CL615",
+    "CL616",
+    "CL617",
+    "CL618",
+    "CL619",
+    "CL620",
+    "CL624",
+    "CL625",
+    "CL626",
+    "CL627",
+    "CL628",
+    "CL634",
+    "CL639",
+    "CL639-01",
+    "CL640",
+    "CL641",
+    "CL642"
+  ],
+  "old_pin_by_parent": {
+    "F18-samples": 175,
+    "F18-red": 47,
+    "F15-samples": 446,
+    "F15-red": 36,
+    "F16-samples": 135,
+    "F16-red": 25,
+    "F17-samples": 292,
+    "F17-red": 0
+  },
+  "verified_replays": {
+    "CL614-03": {
+      "tests": 72,
+      "old_red_now_pass": 4,
+      "pinned_behavior_changed": 8,
+      "xml": "money/py.xml",
+      "sha256": "c79f3a5520eab92ee6ed615a2f58b223b951826df0310f69e2e5f42815ef987d"
+    },
+    "CL615-01": {
+      "tests": 58,
+      "old_red_now_pass": 4,
+      "pinned_behavior_changed": 0,
+      "xml": "wave2/py.xml",
+      "sha256": "b8d59974762c3d38756f0a7e098ba79db06df55bfb039e64ad7e28d69540a09e"
+    },
+    "CL616-01": {
+      "tests": 56,
+      "old_red_now_pass": 8,
+      "pinned_behavior_changed": 0,
+      "xml": "wave3/second.xml",
+      "sha256": "2ed5c98f592aceeaa8c80ae7450e45927a471ba135152fde7489d5911266f7c7"
+    },
+    "CL617-01": {
+      "tests": 80,
+      "old_red_now_pass": 8,
+      "pinned_behavior_changed": 0,
+      "xml": "wave3/second.xml",
+      "sha256": "2ed5c98f592aceeaa8c80ae7450e45927a471ba135152fde7489d5911266f7c7"
+    },
+    "CL618-01": {
+      "tests": 60,
+      "old_red_now_pass": 4,
+      "pinned_behavior_changed": 0,
+      "xml": "wave4/py.xml",
+      "sha256": "3f80c2ac165f18f562f97f5b5ab408d97657436509295127bf84db44e0f013e2"
+    },
+    "CL619-01": {
+      "tests": 48,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "wave4/py.xml",
+      "sha256": "3f80c2ac165f18f562f97f5b5ab408d97657436509295127bf84db44e0f013e2"
+    },
+    "CL620-01": {
+      "tests": 72,
+      "old_red_now_pass": 8,
+      "pinned_behavior_changed": 0,
+      "xml": "wave5/py.xml",
+      "sha256": "d2c3de602388df2b17f88cdb71667baf610f56c5be9f6f94a13e50f60dc2b6cb"
+    },
+    "CL639-03": {
+      "tests": 36,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "wave2/py.xml",
+      "sha256": "b8d59974762c3d38756f0a7e098ba79db06df55bfb039e64ad7e28d69540a09e"
+    },
+    "CL640-01": {
+      "tests": 32,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "wave3/second.xml",
+      "sha256": "2ed5c98f592aceeaa8c80ae7450e45927a471ba135152fde7489d5911266f7c7"
+    },
+    "CL641-01": {
+      "tests": 96,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "paths/py.xml",
+      "sha256": "9e2ecd2a0bf9078fab0187f9277f74540107c1c5dac8772758f873c846567861"
+    },
+    "CL642-03": {
+      "tests": 28,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "wave4/py.xml",
+      "sha256": "3f80c2ac165f18f562f97f5b5ab408d97657436509295127bf84db44e0f013e2"
+    },
+    "CL639-01": {
+      "tests": 64,
+      "old_red_now_pass": 0,
+      "pinned_behavior_changed": 0,
+      "xml": "owned/py.xml",
+      "sha256": "37c3bc15a66f5737476d78eb4398e9723e22689557cf59556dc90d5f8938ac4a"
+    }
+  }
+}

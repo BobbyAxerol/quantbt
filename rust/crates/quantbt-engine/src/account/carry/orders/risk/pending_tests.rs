@@ -703,3 +703,122 @@ fn zero_pending_never_makes_an_empty_candidate_packet_valid() {
         Err(FinancialErrorV1::Capacity)
     );
 }
+
+#[test]
+fn quote_completion_cannot_reuse_the_filled_lots_after_repricing() {
+    let (session, _) = fixture(20_000, 0);
+    for mode in [
+        OrderQuoteBudgetModeV1::TradeNotional,
+        OrderQuoteBudgetModeV1::FeeInclusive,
+    ] {
+        let mut order = quote_order(101, mode);
+        let mut binding = session.effective_order_binding(&order).unwrap();
+        binding.maximum_lots = 5;
+        order.quote_budget.as_mut().unwrap().spent_notional_count = 300;
+        order.actual_fill_lots = 3;
+        for ticks in [80, 100] {
+            for (available, expected) in [(1, 1), (2, 2), (7, 2)] {
+                assert_eq!(
+                    session.demand_lots_with_binding(
+                        &order,
+                        &binding,
+                        ticks,
+                        OrderLiquidityRoleV1::Maker,
+                        available
+                    ),
+                    Ok(expected)
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn clipped_pending_still_blocks_another_fill_on_the_same_key_even_at_zero() {
+    for held in [0, 3] {
+        let (mut session, _) = fixture(10_000, held);
+        let candidate = working_order(100, 1, 2);
+        let mut reduction = working_order(102, -1, 4);
+        reduction.place.reduce_only = true;
+        pending(&mut session, reduction);
+        assert_eq!(
+            read_only(&session, || session.check_order_risk(
+                &candidate,
+                &[proposed(&session, &candidate, 100)],
+                100
+            )),
+            invalid("pending reduce-only completion requires path-dependent sizing")
+        );
+    }
+}
+
+#[test]
+fn clipped_pending_uses_real_lots_and_a_dense_mask_without_consuming_spot_cash_twice() {
+    for held in [0, 3] {
+        for reduction_first in [true, false] {
+            let (mut session, _) = fixture(10_000, held);
+            let mut reduction = working_order(if reduction_first { 101 } else { 103 }, -1, 4);
+            reduction.place.reduce_only = true;
+            let mut spot = working_order(102, 1, 1);
+            spot.place.symbol = 1;
+            pending(&mut session, reduction);
+            pending(&mut session, spot);
+            let template = session
+                .order_execution
+                .as_ref()
+                .unwrap()
+                .risk
+                .as_ref()
+                .unwrap();
+            let mut request = session.current_order_risk_request(template, 100).unwrap();
+            let (reductions, _) = read_only(&session, || {
+                session.pending_order_risk(&mut request, None, &[], true, None, |_| true)
+            })
+            .unwrap();
+            assert_eq!(request.commitments.len(), 1 + usize::from(held > 0));
+            assert_eq!(reductions.len(), usize::from(held > 0));
+            if held > 0 {
+                let index = usize::from(!reduction_first);
+                assert_eq!(reductions[0].bit, 1 << index);
+                let fill = request.commitments[index].operations.last().unwrap();
+                assert_eq!(fill.kind.position_fill().unwrap().3, -held);
+            }
+            let other = request
+                .commitments
+                .iter()
+                .find(|p| p.commitment_id == 102)
+                .unwrap();
+            assert_eq!(other.operations.len(), 1);
+        }
+    }
+}
+
+#[test]
+fn an_unposted_maker_rebate_never_funds_another_order() {
+    // Four pending lots, five requested, 10 margin per lot: 90 is needed.
+    for currency in [USD, ALT] {
+        for side in [1, -1] {
+            for (cash, accepted) in [(89, false), (90, true)] {
+                let (mut session, _) = fixture(cash, 0);
+                let state = session.order_execution.as_mut().unwrap();
+                state.bindings.get_mut(&0).unwrap().maker_fees = vec![OrderFeeRuleV1 {
+                    currency: u32::from(currency.0),
+                    basis: OrderFeeBasisV1::NativePerLot,
+                    rate: "-2".parse().unwrap(),
+                    minimum_count: 0,
+                }];
+                let mut maker = working_order(101, side, 4);
+                maker.place.post_only = true;
+                pending(&mut session, maker);
+                let taker = working_order(100, side, 5);
+                let fill = proposed(&session, &taker, 100);
+                let result = read_only(&session, || session.check_order_risk(&taker, &[fill], 100));
+                assert_eq!(
+                    result.is_ok(),
+                    accepted,
+                    "{currency:?} {side} {cash} {result:?}"
+                );
+            }
+        }
+    }
+}

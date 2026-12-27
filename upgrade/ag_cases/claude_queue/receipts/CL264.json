@@ -1,0 +1,33 @@
+{
+  "attempt": "CL264-04",
+  "profile": "Offline synthetic. Split exits against the reservation bound",
+  "receipt": ".maturin/claude-review-01/receipts/CL264-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2cea245400918080ac7acbf80b1d7faed66866ab0c550da7cec30222e690bf1c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_pinned_today_not_approved_split_close": 48
+  },
+  "trace_kinds": {
+    "pinned_today": 48
+  },
+  "sha256": {
+    "test_copy.py": "9eaa8fce87493993ca4caa6ca9aba29f8cb00fa76682ed718094cea3d16673c5",
+    "plan_copy.md": "6817fa179f4a2aa5806d909568730ba69dd5ed91579741c10cd7e090370a2d5b",
+    "direct.xml": "1ee91aaf665d7b44797d4a57b6238acc7aa82c0ebe13bc6d9e8c3bb69f69556e",
+    "rebuilt.xml": "5a3d2c9e05bc4056092e94dbeae6e77edaf206927682985628116f974b5505a6",
+    "direct.trace.jsonl": "8f2e403fb8a7b56554560a7b69ba0ca056d603e86b8882bd4bc70a63758a44af",
+    "rebuilt.trace.jsonl": "8f2e403fb8a7b56554560a7b69ba0ca056d603e86b8882bd4bc70a63758a44af",
+    "report.md": "0b47b07f3a621eaaace9b37777700dbd7cba1d624a89cb3ee34649d8f379078f",
+    "cleanup.json": "866a2c705fb720fd4763defeda836217c9a9b893a1c711806cd679dc32e1b410"
+  },
+  "reviewer_reported": {
+    "requests": "48",
+    "comparisons": "4; 4; 24"
+  }
+}

@@ -1,11 +1,31 @@
 # QuantBT Packaging And Release
 
-This document describes the single-source package and native-first release
-workflow. The current candidate is `quantbt-engine==1.4.0` with
-`quantbt-native==0.4.6`. See the
-[MAC release scope](upgrades/mac-v0.5/p14/pre_release_audit.md)
-and [native release handoff](migration/native_release_handoff.md) for its
-artifact, compatibility and release gates.
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
+## Publication status checked 2026-12-27
+
+| Channel | Verified state |
+|---|---|
+| [GitHub v1.4.0](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0) | Published on 2026-12-11 at `d773e23`. The tag is occupied. |
+| [Core on PyPI](https://pypi.org/project/quantbt-engine/1.3.0/) | Latest core 1.3.0 selects native 0.4.5 on supported Linux. The [1.4.0 publish run](https://github.com/BobbyAxerol/quantbt/actions/runs/48740663535) was cancelled. |
+| [Native on PyPI](https://pypi.org/project/quantbt-native/0.4.6/) | 0.4.6 already has CPython 3.11–3.13 wheels. Preserve them. |
+
+The earlier MAC source declared `quantbt-engine==1.4.0` with
+`quantbt-native==0.4.6`. The later [P0 review](execution_capabilities.md)
+used local builds with those same labels but different code. Do not
+publish those builds or mix them with public wheels. Identify local
+artifacts by commit, hashes and compatibility handshake.
+
+Before packaging, recheck the tag namespace and both indexes including
+pre-releases and yanked files. Select unused versions for both distributions.
+Update the core dependency marker, native metadata, registry, generated
+contracts, lockfiles, consumers and release tests together. Follow the
+[publication checklist](testpypi_release_checklist.md). Rebuild both packages
+after metadata or README changes. Verify the final wheel, wheel rebuilt
+from sdist, ELF, ABI and rollback on the intended artifacts. Rebind the
+archive evidence to the final SHA and tree. Retain the earlier
+[MAC scope](upgrades/mac-v0.5/p14/pre_release_audit.md) separately.
 
 The [1.2.0 qualification supplement](mode5/M5_12_RELEASE120_REPORT.md),
 [M5-12 preparation](mode5/M5_12_PREPARATION.md) and the earlier NEXT-03,
@@ -188,17 +208,15 @@ from quantbt import QuantBTEndpoint
 - Source layout is `src/quantbt`.
 - Root production source is retired; `src/quantbt` is the only importable
   implementation tree.
-- The current candidate package release line is `1.4.0`, continuing the GitHub
-  release series without changing the public Python import contract.
+- Use an unused GitHub tag matching the approved core version.
+
 - Earlier `0.1.x` references belong to the pre-PyPI packaging plan and were not
   published.
 - Phase 48F TestPyPI artifact and functional endpoint gates passed for the
   historical `1.0.7rc2` candidate. Phase 55B adds native-first public upload
   and Poetry consumer proof for the `1.1.1` governed-native patch release.
 - Python is the canonical/full-featured implementation for the first release.
-- `quantbt-native==0.4.6` is the exact wheel-only Linux x86_64 companion for
-  candidate core `1.4.0`. Public release status requires native-first OIDC
-  publication and consumer proof for the approved pair.
+- Publish the approved native version first, then core and public consumer proof.
 
 NEXT-03 retired the reviewed root source mirror after a clean candidate-wheel,
 canonical-origin, and type-identity proof. Distribution artifacts are built

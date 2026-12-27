@@ -1,0 +1,69 @@
+{
+  "attempt": "CL553-01",
+  "profile": "Synthetic offline. test_one_budget_step_past_the_limit_aborts_at_either_clock, test_pinned_today_not_approved_limit_needed",
+  "receipt": ".maturin/claude-review-01/receipts/CL553-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "70fd4fa3ae3b99ac962fd3020f0da544e2ffe41148042d31b8471dbcc2a90092",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_one_budget_step_past_the_limit_aborts_at_either_clock": 2,
+    "test_pinned_today_not_approved_limit_needed": 4,
+    "test_the_run_goes_on_with_each_clock_counted_apart": 8
+  },
+  "trace_kinds": {
+    "receipt": 8,
+    "budget": 8,
+    "measure": 4,
+    "over": 2
+  },
+  "sha256": {
+    "test_copy.py": "dcb83585925afede5092b653d08ce920e089040c232debdfa5f69611188a9c8a",
+    "plan_copy.md": "c797bf1dddb76021e415a8361e17a68b7191ab4a2d677b772e22fb68fea7a73c",
+    "direct.xml": "c3d598cde181c3ccfe781fad60160840cd77ddeaba973770871f04ffd24ae1d9",
+    "rebuilt.xml": "36ef9bd719d126664902df57b06b8f0268790a34f701ec44870e834cba336d9d",
+    "direct.trace.jsonl": "3a3a9c9b96b34ab5b11279652b9418f82dfcf93a002011336b97de2c85078d74",
+    "rebuilt.trace.jsonl": "3a3a9c9b96b34ab5b11279652b9418f82dfcf93a002011336b97de2c85078d74",
+    "report.md": "ccb63487e2732ace110672d59b068b5ba9ccef19cb866975386c504ab2c98f24",
+    "cleanup.json": "409675e43e4e2fe0d5be92e80d7a9dbf873c7d9c37a43ae1db85f6417bf57802"
+  },
+  "failed_ids": [
+    "test_one_budget_step_past_the_limit_aborts_at_either_clock[8]",
+    "test_one_budget_step_past_the_limit_aborts_at_either_clock[9]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "Cùng số lần bác, dịch riêng receipt 1 ns. Kiểm giới hạn từng clock và giá trị budget còn lại.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_one_budget_step_past_the_limit_aborts_at_either_clock[8]",
+    "request_hash": "9e4bde53c954ef34fa33ffdadba4e4996a135a128a76263210d58af30e1002a8",
+    "observed": {
+      "error": "InvalidInput(\"generated order causal batch\")",
+      "ran": false
+    },
+    "expected": {
+      "base": 10,
+      "fills": [
+        [
+          5,
+          1,
+          100,
+          5
+        ],
+        [
+          5,
+          1,
+          100,
+          5
+        ]
+      ],
+      "quote": 19000,
+      "ran": true
+    }
+  }
+}

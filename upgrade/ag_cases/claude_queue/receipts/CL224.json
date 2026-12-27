@@ -1,0 +1,32 @@
+{
+  "attempt": "CL224-03",
+  "profile": "Offline synthetic. Bracket rearm after incremental entry fills",
+  "receipt": ".maturin/claude-review-01/receipts/CL224-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "547ac50a86fd7c04bb0222fc880a4f7ccdedf3e465239398042a5bea9551dcda",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_pinned_today_not_approved_lots_added_after_the_take_profit_trigger": 48,
+    "test_restore_after_the_added_lots": 8
+  },
+  "trace_kinds": {
+    "main": 48,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "629e761d8619ee16b7c372571afe7f1d64951af05493853766c0205dd25ec411",
+    "plan_copy.md": "ec65c885a5aa2de1b9fd269d35c52aadea48581f1da2ede8b57712aea034b7a0",
+    "direct.xml": "82f61641653ab7e9a1146bfbc0598de587bcf0937bcfd992f681615fa4ecb863",
+    "rebuilt.xml": "a79c74da0e69c5650f82ec47e9c9ef91c5cce7c494085de33b499a4ffe467d9b",
+    "direct.trace.jsonl": "d4b799e4e77417bf7c733edd6585f16e477b9b30f786128dadb6fb1a21e12c6e",
+    "rebuilt.trace.jsonl": "d4b799e4e77417bf7c733edd6585f16e477b9b30f786128dadb6fb1a21e12c6e",
+    "report.md": "7da87bd0443bcddb9bf97fc44cd248d7d09badd753bba5299568a7f70beb130b",
+    "cleanup.json": "84cdc3825b8e2643b22e1f9482defa27aa9d094568a8fec2210b263e2519101d"
+  },
+  "excluded_supplement": "CL224-05, 24 tests. Main matrix uses CL224-03."
+}

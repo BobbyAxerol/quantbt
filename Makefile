@@ -21,8 +21,9 @@ NATIVE_DIST ?= dist/native
 docs-check:
 	$(PYTHON) tools/check_docs_links.py
 
+# Phase 56 regenerates the six frozen artifacts from Git snapshot 62b8ea1a,
+# checks them byte-for-byte and checks current factory coverage separately.
 v1_1-baseline-check:
-	$(PYTHON) tools/generate_v1_1_baseline.py --check
 	$(PYTEST) -q tests/test_phase56_v1_1_baseline.py
 
 v1_1-phase57-check:
@@ -50,13 +51,12 @@ test-contracts:
 	$(PYTHON) tools/generate_native_event_contracts.py --check
 	$(PYTHON) tools/generate_product_contracts.py --check
 	$(PYTHON) tools/generate_public_api_inventory.py --check
-	$(PYTHON) tools/generate_v1_1_baseline.py --check
 	$(PYTHON) tools/check_v1_1_phase57_foundation.py
 	$(PYTHON) tools/check_v1_1_phase58_market_instrument.py
 	$(PYTHON) tools/check_v1_1_phase59_linear_accounting.py
 	$(PYTHON) tools/check_module_architecture.py
 	$(PYTHON) tools/check_docs_links.py
-	$(PYTEST) -q tests/native_event/contract tests/test_phase56_v1_1_baseline.py tests/test_phase57_v1_1_specs_oracle_trace.py tests/test_phase58_market_calendar_instrument_v2.py tests/test_phase59_linear_accounting_fill_replay.py
+	$(PYTEST) -q -p tools.v3_test_roster --v3-test-lane=current tests/native_event/contract tests/test_phase56_v1_1_baseline.py tests/test_phase57_v1_1_specs_oracle_trace.py tests/test_phase58_market_calendar_instrument_v2.py tests/test_phase59_linear_accounting_fill_replay.py
 
 test-differential:
 	$(PYTEST) -q tests/native_event/test_reactive_lifecycle_parity.py tests/native_event/test_reactive_accounting_parity.py

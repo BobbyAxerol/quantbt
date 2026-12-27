@@ -248,6 +248,7 @@ pub const REJECT_REDUCE_ONLY_NO_POSITION: i64 = 5;
 pub const REJECT_UNSUPPORTED_ACTION: i64 = 6;
 pub const REJECT_PARENT_OUTCOME_NOT_ELIGIBLE: i64 = 7;
 pub const REJECT_FOK_INSUFFICIENT_QUANTITY: i64 = 15;
+pub const REJECT_EXPIRED_REPLACEMENT: i64 = 16;
 
 pub const LIQ_NONE: i64 = 0;
 pub const LIQ_INTRABAR: i64 = 1;
@@ -1079,6 +1080,7 @@ pub struct FullSession {
     pub output_mask: u8,
     pub positions: Vec<f64>,
     pub equity: f64,
+    equity_residual: f64,
     pub liquidated: bool,
     pub liquidation_bar: i64,
     pub liquidation_reason: i64,
@@ -1217,6 +1219,7 @@ impl FullSession {
             output_mask: OUTPUT_ALL,
             positions: vec![0.0; n_symbols],
             equity: initial_capital,
+            equity_residual: 0.0,
             liquidated: false,
             liquidation_bar: -1,
             liquidation_reason: LIQ_NONE,
@@ -1295,6 +1298,7 @@ impl FullSession {
         self.positions.resize(self.market.n_symbols, 0.0);
         self.positions.fill(0.0);
         self.equity = self.initial_capital;
+        self.equity_residual = 0.0;
         self.liquidated = false;
         self.liquidation_bar = -1;
         self.liquidation_reason = LIQ_NONE;
@@ -1935,13 +1939,40 @@ impl FullSession {
         }
     }
 
+    fn signed_exposure(&self, symbol: usize, quantity: f64, price: f64) -> f64 {
+        let step = if self.chronology.is_some() {
+            self.owned_execution
+                .as_ref()
+                .map_or(0.0, |o| o.quantity_steps()[symbol])
+        } else {
+            0.0
+        };
+        crate::chronology::signed_grid_value(quantity, price, self.contract_sizes[symbol], step)
+    }
+
+    fn price_grid_fill(&self, symbol: usize, fill: &mut crate::execution_model::ExecutionFillV1) {
+        if self.chronology.is_some() {
+            fill.turnover = self.margin_notional(symbol, fill.quantity, fill.price);
+            fill.fee = fill.turnover * self.fee_rates[symbol];
+        }
+    }
+
+    fn margin_notional(&self, symbol: usize, position: f64, price: f64) -> f64 {
+        self.signed_exposure(symbol, position.abs(), price)
+    }
+
     fn compute_close_margin(&self, bar: usize) -> (f64, f64) {
+        if self.chronology.is_some() {
+            return self.chronological_margins(None);
+        }
         let mut initial = 0.0;
         let mut maintenance = 0.0;
         for symbol in 0..self.market.n_symbols {
-            let notional = self.positions[symbol].abs()
-                * self.valuation_price(bar, symbol)
-                * self.contract_sizes[symbol];
+            let notional = self.margin_notional(
+                symbol,
+                self.positions[symbol],
+                self.valuation_price(bar, symbol),
+            );
             initial += notional / self.leverages[symbol];
             maintenance += notional * self.maintenance_ratio;
         }
@@ -1949,8 +1980,8 @@ impl FullSession {
     }
 
     /// Return margin at the bar-close valuation without scanning symbols more
-    /// than once per bar. A fill updates the cached symbol contribution in
-    /// O(1); liquidation invalidates the cache because all positions reset.
+    /// than once per bar. Legacy fills update the cached symbol contribution in
+    /// O(1). Chronological fills invalidate it to avoid rounded delta drift.
     fn close_margin(&mut self, bar: usize) -> (f64, f64) {
         if self.margin_cache.valid && self.margin_cache.bar == bar {
             return (
@@ -1976,6 +2007,10 @@ impl FullSession {
         old_position: f64,
         new_position: f64,
     ) {
+        if self.chronology.is_some() {
+            self.margin_cache.valid = false;
+            return;
+        }
         if !(self.margin_cache.valid && self.margin_cache.bar == bar) {
             let (initial_margin, maintenance_margin) = self.compute_close_margin(bar);
             self.margin_cache = MarginCache {
@@ -1988,10 +2023,9 @@ impl FullSession {
             return;
         }
         let close = self.valuation_price(bar, symbol);
-        let contract_size = self.contract_sizes[symbol];
         let leverage = self.leverages[symbol];
-        let old_notional = old_position.abs() * close * contract_size;
-        let new_notional = new_position.abs() * close * contract_size;
+        let old_notional = self.margin_notional(symbol, old_position, close);
+        let new_notional = self.margin_notional(symbol, new_position, close);
         self.margin_cache.initial_margin += (new_notional - old_notional) / leverage;
         self.margin_cache.maintenance_margin +=
             (new_notional - old_notional) * self.maintenance_ratio;
@@ -2025,6 +2059,7 @@ impl FullSession {
         self.liquidation_bar = bar as i64;
         self.liquidation_reason = reason;
         self.equity = 0.0;
+        self.equity_residual = 0.0;
         self.positions.fill(0.0);
         self.margin_cache.valid = false;
         self.bump_derived_versions(DerivedAccountInvalidationV1 {
@@ -2040,7 +2075,11 @@ impl FullSession {
     fn find_pending(&self, order_id: i64) -> Option<OrderHandle> {
         let handle = self.order_aliases.resolve(order_id)?;
         let order = self.orders.get(handle)?;
-        if (order.active || order.waiting_parent) && order.status == STATUS_PENDING {
+        // A disabled owned leg remains a pending policy handle. Matching
+        // still requires an active order and amendments check the owner.
+        if (order.active || order.waiting_parent || order.policy_disabled)
+            && order.status == STATUS_PENDING
+        {
             Some(handle)
         } else {
             None
@@ -2593,6 +2632,13 @@ impl FullSession {
                     || (child.activation as i64 == ACTIVATION_ON_PARENT_FULL_FILL
                         && parent_fully_filled))
             {
+                // A fill against another owner's lots has no inventory to protect.
+                if self.owned_managed(&child)
+                    && self.owned_reduction_position(&child, self.positions[child.symbol as usize])
+                        == 0.0
+                {
+                    continue;
+                }
                 if let Some(child_mut) = self.orders.get_mut(handle) {
                     child_mut.waiting_parent = false;
                     child_mut.active = true;
@@ -3455,7 +3501,12 @@ impl FullSession {
                             let mut order =
                                 self.build_request_order(code, value, expiry.at(command_index))?;
                             let activation_parent = if valid {
-                                match self.admit_parent_attachment(&mut order, &aliases) {
+                                let admission = if self.replacement_expired_at_ingress(&order) {
+                                    Err(REJECT_EXPIRED_REPLACEMENT)
+                                } else {
+                                    self.admit_parent_attachment(&mut order, &aliases)
+                                };
+                                match admission {
                                     Ok(parent) => parent,
                                     Err(reject_code) => {
                                         rejected += 1;
@@ -3712,7 +3763,7 @@ impl FullSession {
             }
             let handle = if due {
                 let replacement = replacements.pop_front().expect("due replacement");
-                let Some(handle) = self.match_fok_replacement(bar, replacement, sink)? else {
+                let Some(handle) = self.match_fok_replacement(replacement, sink)? else {
                     rejected += 1;
                     continue;
                 };
@@ -3901,7 +3952,7 @@ impl FullSession {
             let symbol = order.symbol as usize;
             let cs = self.contract_sizes[symbol];
             let close = self.valuation_price(bar, symbol);
-            let Some(fill) = self.execution_model.preview_fill(
+            let Some(mut fill) = self.execution_model.preview_fill(
                 FillCostInputV1 {
                     symbol,
                     side: order.side,
@@ -3968,19 +4019,13 @@ impl FullSession {
             let qty = fill.quantity;
             let delta = qty * order.side as f64;
             let exec_price = fill.price;
+            self.price_grid_fill(symbol, &mut fill);
             let notional = fill.turnover;
             let fee = fill.fee;
-            let (cur_initial, cur_maintenance) = self.close_margin(bar);
             let reject_code = if self.chronology.is_some() {
-                self.chronological_fill_reject(
-                    &order,
-                    delta,
-                    exec_price,
-                    fee,
-                    cur_initial,
-                    cur_maintenance,
-                )?
+                self.chronological_fill_reject(&order, delta, exec_price, fee)?
             } else {
+                let (cur_initial, cur_maintenance) = self.close_margin(bar);
                 let old_initial = current.abs() * close * cs / self.leverages[symbol];
                 let new_initial =
                     (current + delta).abs() * exec_price * cs / self.leverages[symbol];
@@ -4130,7 +4175,7 @@ impl FullSession {
         }
 
         for replacement in replacements.drain(..) {
-            self.match_fok_replacement(bar, replacement, sink)?;
+            self.match_fok_replacement(replacement, sink)?;
             rejected += 1;
         }
         canceled += self.owned_synchronize(sink)?;

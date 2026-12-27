@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1366-01",
+  "profile": "Synthetic offline. test_mid_state, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1366-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "86dc663a11566847a51cac300f8e4fe977ee983dbf0a4dfb2bd3e97623b12358",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_mid_state": 15,
+    "test_restore": 25,
+    "test_two_loans": 20
+  },
+  "trace_kinds": {
+    "two-loans": 20,
+    "mid": 15,
+    "restore": 25
+  },
+  "sha256": {
+    "test_copy.py": "2407d1e2c3fb245f7676e1b9b084f56816cc063893f53e65af2bfbebd32fd8b5",
+    "plan_copy.md": "f43982e24fa4c966edff8ca62557f4a8b28e6dd2da3a4902e5dfb23be1d308ed",
+    "direct.xml": "3fce6d068a727d9850c18943bc80ca931a154e1ada2e50fe99c04021aaff7a3d",
+    "rebuilt.xml": "e738d494e8fcdeef81f96f2214e45896e8c54b754d152b2248947d639e7489b7",
+    "direct.trace.jsonl": "bfeed660d4bfa1b99a4710f2d565fb729b2539a0e4a56de2b196f8610cee9208",
+    "rebuilt.trace.jsonl": "bfeed660d4bfa1b99a4710f2d565fb729b2539a0e4a56de2b196f8610cee9208",
+    "report.md": "f2707cec4b5e7218434acf7e1b54372119774966cfcbaa9fb4a65f31e091931b",
+    "cleanup.json": "3faf8498612c58b629dc45789d4e1eadfa58daef3297313d0a142e1bc6e7f7a0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Dư nợ ít hơn một đơn vị thanh toán. Kiểm hai khoản cùng principal nhưng kỳ lãi khác nhau sau restore.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}

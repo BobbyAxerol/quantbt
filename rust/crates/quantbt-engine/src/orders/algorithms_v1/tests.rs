@@ -788,14 +788,14 @@ fn cancel_pending_and_late_fill_do_not_reuse_slice_budget() {
         decide(&mut state, 10, 100).commands[0].kind,
         OrderCommandKindV1::Cancel { .. }
     ));
-    report(
-        &mut state,
-        0,
-        2,
-        OrderReportKindV1::Filled,
-        [2, 2, 2, 0],
-        11,
-    );
+    // MAIN attributes the late execution to the original place,
+    // even though cancel is the last command on the child.
+    let mut fill = notice(&state, 0, 2, OrderReportKindV1::Filled, [2, 2, 2, 0], 11);
+    let before = state.clone();
+    assert!(state.on_report(&fill).is_err());
+    assert_eq!(state, before);
+    fill.command_id = 1000;
+    state.on_report(&fill).unwrap();
     assert!(decide(&mut state, 11, 100).commands.is_empty());
     assert_eq!(
         (
@@ -1273,3 +1273,1008 @@ fn preflight_signed_time_id_ranges_and_unsupported_quote_protection() {
 
 #[path = "handoff_tests.rs"]
 mod handoff_tests;
+
+#[test]
+fn elapsed_age_beyond_signed_range_is_a_stale_reference() {
+    let mut policy = state(bbo());
+    let action = policy.decide(1, &[row(1, 100, i64::MIN)], 1).unwrap();
+    assert!(action.commands.is_empty());
+    assert_eq!(
+        policy.output().reason,
+        Some("REFERENCE_STALE_OR_UNAVAILABLE")
+    );
+}
+
+#[test]
+fn single_clock_reference_cannot_be_selected_before_availability() {
+    for at in [4, 5, 6] {
+        let mut spec = bbo();
+        spec.policy = AlgorithmPolicyV1::Bbo {
+            reference: BboReferenceV1 {
+                maximum_age_ns: 0,
+                ..reference(ReferenceResolveV1::Refresh)
+            },
+        };
+        let mut policy = state(spec);
+        let action = policy.decide(at, &[row(1, 100, 5)], 1).unwrap();
+        assert_eq!(!action.commands.is_empty(), at == 5);
+    }
+}
+
+#[test]
+fn late_chase_ack_validates_revision_without_rolling_back_the_fill() {
+    let mut value = spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 5,
+    });
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 10, 0],
+        1,
+    );
+    decide(&mut state, 10, 102);
+    let mut ack = notice(&state, 0, 2, OrderReportKindV1::Amended, [0, 0, 10, 0], 11);
+    ack.received_at = 16;
+    let mut fill = notice(&state, 0, 3, OrderReportKindV1::Filled, [3, 3, 7, 0], 12);
+    fill.revision_id = ack.revision_id;
+    state.on_report(&fill).unwrap();
+    let before = state.output();
+    let mut bad = ack.clone();
+    bad.revision_id += 1;
+    assert!(state.on_report(&bad).is_err());
+    assert_eq!(state.output(), before);
+    state.on_report(&ack).unwrap();
+    let after = state.output();
+    state.on_report(&ack).unwrap();
+    assert_eq!(state.output(), after);
+    let child = &state.children[0];
+    assert_eq!(child.last_report_key, Some((12, 3)));
+    assert_eq!((child.filled, child.working), (3, 7));
+    assert!(child.pending.is_none());
+    assert_eq!(child.place.revision_id, ack.revision_id);
+    assert_eq!(after.children[0].accepted_price_ticks, Some(102));
+    assert!(decide(&mut state, 20, 102).commands.is_empty());
+}
+
+#[test]
+fn delayed_cancel_rejection_only_settles_its_own_command() {
+    let mut value = slicing(false, None);
+    value.locus = AlgorithmLocusV1::Client;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 4, 0],
+        1,
+    );
+    decide(&mut state, 10, 100);
+    let mut reject = notice(&state, 0, 2, OrderReportKindV1::Rejected, [0, 0, 4, 0], 11);
+    reject.received_at = 17;
+    let mut fill = notice(&state, 0, 4, OrderReportKindV1::Filled, [2, 2, 2, 0], 12);
+    fill.command_id = 1000;
+    state.on_report(&fill).unwrap();
+    let mut other = reject.clone();
+    other.command_id = 1000;
+    other.report_id = 3;
+    other.received_at = 16;
+    // The accepted place cannot later be rejected. A separate owner
+    // cancel may be rejected without clearing the controller's request.
+    let before = state.clone();
+    assert!(state.on_report(&other).is_err());
+    assert_eq!(state, before);
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    other.command_id = 902;
+    state.on_report(&other).unwrap();
+    assert!(state.children[0].pending.is_some());
+    assert!(state.stopped.is_none());
+    state.on_report(&reject).unwrap();
+    assert_eq!(state.stopped, Some("KNOWN_CANCEL_REJECTED"));
+    let child = &state.children[0];
+    assert!(child.pending.is_none());
+    assert_eq!((child.filled, child.working), (2, 2));
+    assert_eq!(child.last_report_key, Some((12, 4)));
+    assert!(decide(&mut state, 20, 100).commands.is_empty());
+}
+
+fn reopened_chase(side: i8) -> (AlgorithmStateV1, OrderReportV1, OrderReportV1) {
+    let mut value = spec(AlgorithmPolicyV1::Chase {
+        reference: reference(ReferenceResolveV1::Refresh),
+        cadence_ns: 10,
+        max_attempts: 3,
+        max_distance_ticks: 5,
+    });
+    value.locus = AlgorithmLocusV1::Client;
+    value.template.side = side;
+    value.template.post_only = true;
+    let mut state = state(value);
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Accepted,
+        [0, 0, 10, 0],
+        1,
+    );
+    report(&mut state, 0, 2, OrderReportKindV1::Filled, [2, 2, 8, 0], 3);
+    let mut level = row(side, 100 + i64::from(side) + 1, 9);
+    level.epoch = 2;
+    state.decide(10, &[level], 1).unwrap();
+    let mut ack = notice(&state, 0, 3, OrderReportKindV1::Amended, [2, 2, 8, 0], 11);
+    ack.received_at = 16;
+    let mut fill = notice(&state, 0, 4, OrderReportKindV1::Filled, [10, 10, 0, 0], 12);
+    fill.revision_id = ack.revision_id;
+    fill.fill_delta_lots = 8;
+    fill.fill_price_ticks = Some(101);
+    (state, ack, fill)
+}
+
+#[test]
+fn reopened_chase_terminal_fill_and_ack_commute() {
+    for side in [1, -1] {
+        let (mut late, ack, fill) = reopened_chase(side);
+        let mut ordered = late.clone();
+        let mut early = ack.clone();
+        early.received_at = 11;
+        ordered.on_report(&early).unwrap();
+        ordered.on_report(&fill).unwrap();
+        late.on_report(&fill).unwrap();
+        assert!(late.output().children[0].terminal);
+        assert_eq!(late.output().children, ordered.output().children);
+        late.on_report(&ack).unwrap();
+        let out = late.output();
+        assert_eq!(out.children[0].revision_id, ack.revision_id);
+        assert_eq!(
+            out.children[0].accepted_price_ticks,
+            Some(101 + i64::from(side))
+        );
+        assert_eq!(out.children, ordered.output().children);
+        late.on_report(&ack).unwrap();
+        assert_eq!(late.output(), out);
+        assert!(decide(&mut late, 20, 103).commands.is_empty());
+    }
+}
+
+#[test]
+fn reopened_chase_terminal_fill_does_not_hide_a_bad_ack() {
+    for side in [1, -1] {
+        let (mut state, mut ack, fill) = reopened_chase(side);
+        state.on_report(&fill).unwrap();
+        let before = state.output();
+        ack.revision_id += 1;
+        assert!(state.on_report(&ack).is_err());
+        assert_eq!(state.output(), before);
+    }
+}
+
+#[test]
+fn reopened_chase_old_fill_before_rejection_receipt_keeps_original_limit() {
+    for side in [1, -1] {
+        let (mut state, mut ack, mut fill) = reopened_chase(side);
+        let old = state.output().children[0].clone();
+        fill.command_id = state.commands[0].command_id;
+        fill.revision_id = old.revision_id;
+        fill.fill_price_ticks = old.accepted_price_ticks;
+        ack.kind = OrderReportKindV1::Rejected;
+        ack.revision_id = old.revision_id;
+        state.on_report(&fill).unwrap();
+        state.on_report(&ack).unwrap();
+        let out = state.output();
+        let child = &out.children[0];
+        assert!(child.terminal);
+        assert_eq!(child.revision_id, old.revision_id);
+        assert_eq!(child.accepted_price_ticks, old.accepted_price_ticks);
+        assert!(decide(&mut state, 20, 103).commands.is_empty());
+    }
+}
+
+fn revision_race_second_amend(side: i8) -> (AlgorithmStateV1, OrderReportV1, OrderReportV1) {
+    let (mut state, first, _) = reopened_chase(side);
+    state.on_report(&first).unwrap();
+    assert_eq!(decide(&mut state, 20, 101).commands.len(), 1);
+    let second = notice(&state, 0, 4, OrderReportKindV1::Amended, [2, 2, 8, 0], 21);
+    assert_ne!(first.revision_id, second.revision_id);
+    (state, first, second)
+}
+
+#[test]
+fn revision_race_wrong_rejection_cannot_release_an_amend() {
+    for side in [1, -1] {
+        let (mut state, first, mut reply) = revision_race_second_amend(side);
+        let before = state.output();
+        reply.kind = OrderReportKindV1::Rejected;
+        reply.revision_id = 1; // superseded by the first amend
+        assert!(state.on_report(&reply).is_err());
+        assert_eq!(state.output(), before);
+        reply.revision_id = first.revision_id;
+        state.on_report(&reply).unwrap();
+        assert!(state.children[0].pending.is_none());
+        assert_eq!(state.output().children[0].revision_id, first.revision_id);
+    }
+}
+
+#[test]
+fn revision_race_place_ack_cannot_settle_amend() {
+    for side in [1, -1] {
+        let (mut state, first, mut reply) = revision_race_second_amend(side);
+        let before = state.output();
+        reply.kind = OrderReportKindV1::Accepted;
+        reply.revision_id = first.revision_id;
+        assert!(state.on_report(&reply).is_err());
+        assert_eq!(state.output(), before);
+        assert!(decide(&mut state, 30, 103).commands.is_empty());
+    }
+}
+
+#[test]
+fn revision_race_conflicting_decisions_cannot_mutate_a_later_child_snapshot() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        state.on_report(&second).unwrap();
+        let before = state.output();
+        state.on_report(&first).unwrap();
+        assert_eq!(state.output(), before);
+        let mut conflict = second.clone();
+        conflict.kind = OrderReportKindV1::Rejected;
+        conflict.revision_id = first.revision_id;
+        conflict.report_id = 5;
+        conflict.received_at = 26;
+        assert!(state.on_report(&conflict).is_err());
+        assert_eq!(state.output(), before);
+    }
+}
+
+#[test]
+fn revision_race_terminal_fill_cannot_use_a_superseded_command_with_new_revision() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        let mut fill = notice(&state, 0, 5, OrderReportKindV1::Filled, [10, 10, 0, 0], 22);
+        fill.revision_id = second.revision_id;
+        fill.command_id = first.command_id;
+        fill.fill_delta_lots = 8;
+        let before = state.output();
+        assert!(state.on_report(&fill).is_err());
+        assert_eq!(state.output(), before);
+        fill.command_id = second.command_id;
+        state.on_report(&fill).unwrap();
+        state.on_report(&second).unwrap();
+        assert_eq!(state.output().children[0].revision_id, second.revision_id);
+    }
+}
+
+#[test]
+fn revision_race_rejected_amend_cannot_later_fill_or_be_accepted() {
+    for side in [1, -1] {
+        let (mut state, first, second) = revision_race_second_amend(side);
+        let mut rejection = second.clone();
+        rejection.kind = OrderReportKindV1::Rejected;
+        rejection.revision_id = first.revision_id;
+        state.on_report(&rejection).unwrap();
+        let before = state.output();
+        let mut late = second.clone();
+        late.report_id = 5;
+        late.received_at = 24;
+        assert_eq!(
+            state.on_report(&late),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        let mut fill = notice(&state, 0, 6, OrderReportKindV1::Filled, [3, 3, 7, 0], 25);
+        fill.fill_delta_lots = 1;
+        fill.revision_id = second.revision_id;
+        assert_eq!(
+            state.on_report(&fill),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        assert_eq!(state.output(), before);
+        fill.command_id = first.command_id;
+        fill.revision_id = first.revision_id;
+        state.on_report(&fill).unwrap();
+        assert_eq!(state.children[0].filled, 3);
+        assert_eq!(state.children[0].working, 7);
+    }
+}
+
+#[test]
+fn revision_race_reordered_old_fill_cannot_roll_back_accepted_price() {
+    for side in [1, -1] {
+        let (mut state, first, mut second) = revision_race_second_amend(side);
+        let mut old = notice(&state, 0, 5, OrderReportKindV1::Filled, [3, 3, 7, 0], 20);
+        old.fill_delta_lots = 1;
+        old.command_id = first.command_id;
+        old.received_at = 28;
+        second.filled_count = 3;
+        second.actual_fill_lots = 3;
+        second.working_count = 7;
+        state.on_report(&second).unwrap();
+        let expected = state.output().children;
+        state.on_report(&old).unwrap();
+        state.on_report(&first).unwrap();
+        assert_eq!(state.output().children, expected);
+        assert!(matches!(
+            decide(&mut state, 30, 103).commands[0].kind,
+            OrderCommandKindV1::Cancel { .. }
+        ));
+        let mut rejected = notice(&state, 0, 6, OrderReportKindV1::Rejected, [3, 3, 7, 0], 31);
+        rejected.revision_id = first.revision_id;
+        let pending = state.output();
+        assert!(state.on_report(&rejected).is_err());
+        assert_eq!(state.output(), pending);
+        rejected.revision_id = second.revision_id;
+        state.on_report(&rejected).unwrap();
+        assert_eq!(state.stopped, Some("MAXIMUM_ATTEMPTS"));
+        assert!(state.children[0].pending.is_none());
+        assert_eq!(state.children[0].commitment(), 7);
+    }
+}
+
+#[test]
+fn revision_race_cancel_ack_must_bind_current_terms() {
+    let (mut state, first, second) = revision_race_second_amend(1);
+    state.on_report(&second).unwrap();
+    decide(&mut state, 30, 103);
+    let mut ack = notice(&state, 0, 5, OrderReportKindV1::Canceled, [2, 2, 0, 8], 31);
+    let before = state.output();
+    ack.revision_id = first.revision_id;
+    assert!(state.on_report(&ack).is_err());
+    assert_eq!(state.output(), before);
+    ack.revision_id = second.revision_id;
+    state.on_report(&ack).unwrap();
+    assert!(state.children[0].terminal);
+    let closed = state.output();
+    ack.kind = OrderReportKindV1::Rejected;
+    ack.report_id += 1;
+    assert_eq!(
+        state.on_report(&ack),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    assert_eq!(state.output(), closed);
+}
+
+#[test]
+fn revision_race_delayed_external_cancel_rejection_can_precede_the_latest_amend() {
+    let (mut state, first, second) = revision_race_second_amend(1);
+    state.on_report(&second).unwrap();
+    let mut old = notice(&state, 0, 5, OrderReportKindV1::Rejected, [2, 2, 8, 0], 18);
+    old.command_id = 902;
+    old.revision_id = first.revision_id;
+    old.received_at = 27;
+    state
+        .observe_external_cancel(&OrderCommandV1 {
+            command_id: old.command_id,
+            kind: OrderCommandKindV1::Cancel {
+                order_id: old.order_id,
+            },
+        })
+        .unwrap();
+    let before = state.output().children;
+    state.on_report(&old).unwrap();
+    assert_eq!(state.output().children, before);
+}
+
+fn owner_cancel(id: u64) -> OrderCommandV1 {
+    OrderCommandV1 {
+        command_id: id,
+        kind: OrderCommandKindV1::Cancel { order_id: 100 },
+    }
+}
+
+#[test]
+fn cancel_authority_reserved_ids_include_issued_and_future_requests() {
+    for id in [1000, 1001, 1002, 1032] {
+        let (mut state, _, _) = reopened_chase(1);
+        let before = state.clone();
+        assert!(
+            state.observe_external_cancel(&owner_cancel(id)).is_err(),
+            "{id}"
+        );
+        assert_eq!(state, before);
+    }
+}
+
+#[test]
+fn cancel_authority_external_ack_overtakes_amend_without_losing_terms() {
+    for side in [1, -1] {
+        let (mut late, ack, _) = reopened_chase(side);
+        let mut ordered = late.clone();
+        let mut early = ack.clone();
+        early.received_at = 11;
+        ordered.on_report(&early).unwrap();
+        let mut cancel = notice(
+            &ordered,
+            0,
+            4,
+            OrderReportKindV1::Canceled,
+            [2, 2, 0, 8],
+            13,
+        );
+        cancel.command_id = 902;
+        for state in [&mut ordered, &mut late] {
+            state.observe_external_cancel(&owner_cancel(902)).unwrap();
+            state.on_report(&cancel).unwrap();
+        }
+        late.on_report(&ack).unwrap();
+        assert_eq!(late.output().children, ordered.output().children);
+        assert_eq!(late.children[0].commitment(), 0);
+        assert!(decide(&mut late, 20, 101).commands.is_empty());
+    }
+}
+
+#[test]
+fn cancel_authority_unknown_revision_cannot_release_or_resize_a_child() {
+    for kind in [OrderReportKindV1::Canceled, OrderReportKindV1::Rejected] {
+        let (mut state, ack, _) = reopened_chase(1);
+        state.on_report(&ack).unwrap();
+        state.observe_external_cancel(&owner_cancel(902)).unwrap();
+        let mut receipt = notice(&state, 0, 4, kind, [2, 2, 0, 8], 18);
+        receipt.command_id = 902;
+        receipt.revision_id = 42;
+        let before = state.clone();
+        assert!(state.on_report(&receipt).is_err());
+        assert_eq!(state, before);
+    }
+}
+
+#[test]
+fn cancel_authority_superseded_revision_cannot_close_the_current_book() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.on_report(&ack).unwrap();
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut cancel = notice(&state, 0, 4, OrderReportKindV1::Canceled, [2, 2, 0, 8], 18);
+    cancel.command_id = 902;
+    cancel.revision_id = 1;
+    let before = state.clone();
+    assert!(state.on_report(&cancel).is_err());
+    assert_eq!(state, before);
+}
+
+#[test]
+fn cancel_authority_ack_cannot_leave_working_quantity() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.on_report(&ack).unwrap();
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut cancel = notice(&state, 0, 4, OrderReportKindV1::Canceled, [2, 2, 8, 0], 18);
+    cancel.command_id = 902;
+    let before = state.clone();
+    assert!(state.on_report(&cancel).is_err());
+    assert_eq!(state, before);
+}
+
+#[test]
+fn cancel_authority_rejection_observes_revision_but_does_not_ack_our_amend() {
+    let (mut state, ack, _) = reopened_chase(1);
+    state.observe_external_cancel(&owner_cancel(902)).unwrap();
+    let mut rejected = notice(&state, 0, 4, OrderReportKindV1::Rejected, [2, 2, 8, 0], 13);
+    rejected.command_id = 902;
+    rejected.revision_id = ack.revision_id;
+    state.on_report(&rejected).unwrap();
+    assert_eq!(state.children[0].place.revision_id, ack.revision_id);
+    assert!(state.children[0].pending.is_some());
+    assert_eq!(state.children[0].commitment(), 8);
+    state.on_report(&ack).unwrap();
+    assert!(state.children[0].pending.is_none());
+    assert_eq!(state.children[0].commitment(), 8);
+}
+
+fn twap_boundary_pending() -> AlgorithmStateV1 {
+    let mut s = state(slicing(false, None));
+    decide(&mut s, 0, 100);
+    report(&mut s, 0, 1, OrderReportKindV1::Accepted, [0, 0, 4, 0], 1);
+    report(&mut s, 0, 2, OrderReportKindV1::Filled, [1, 1, 3, 0], 5);
+    decide(&mut s, 10, 100);
+    s
+}
+
+#[test]
+fn twap_boundary_wrong_revision_cannot_free_the_next_slice() {
+    let mut s = twap_boundary_pending();
+    let mut ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    ack.revision_id += 1;
+    let before = s.clone();
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_cancel_must_not_leave_working_lots() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 3, 0], 11);
+    let before = s.clone();
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_contradictory_cancel_decision_after_replacement() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    let next = decide(&mut s, 11, 100);
+    assert_eq!(placed(&next, 0).order_id, 101);
+    let before = s.clone();
+    s.on_report(&ack).unwrap();
+    assert_eq!(s, before);
+    let mut conflict = ack.clone();
+    conflict.kind = OrderReportKindV1::Rejected;
+    conflict.report_id += 1;
+    assert!(s.on_report(&conflict).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_place_ack_cannot_masquerade_as_cancel_response() {
+    let mut s = twap_boundary_pending();
+    let fake = notice(&s, 0, 3, OrderReportKindV1::Accepted, [1, 1, 3, 0], 11);
+    let before = s.clone();
+    assert!(s.on_report(&fake).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_old_cancel_cannot_close_new_slice_even_with_same_revision() {
+    let mut s = twap_boundary_pending();
+    let ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    let mut forged = ack.clone();
+    forged.report_id = 5;
+    forged.order_id = 101;
+    let before = s.clone();
+    assert!(s.on_report(&forged).is_err());
+    assert_eq!(s, before);
+    s.on_report(&ack).unwrap();
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_full_fill_preempts_cancel_without_new_budget() {
+    let mut s = twap_boundary_pending();
+    let mut fill = notice(&s, 0, 3, OrderReportKindV1::Filled, [4, 4, 0, 0], 11);
+    fill.command_id = 1000;
+    s.on_report(&fill).unwrap();
+    let mut ack = notice(&s, 0, 4, OrderReportKindV1::Canceled, [4, 4, 0, 0], 12);
+    let next = decide(&mut s, 11, 100);
+    assert_eq!(placed(&next, 0).order_id, 101);
+    s.on_report(&ack).unwrap();
+    s.on_report(&fill).unwrap();
+    assert_eq!(s.output().filled_count, 4);
+    assert_eq!(s.output().pending_count, 4);
+    assert_eq!(s.output().unreleased_count, 2);
+    let before = s.clone();
+    ack.revision_id += 1;
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn twap_boundary_late_snapshot_must_not_rewrite_a_closed_slice() {
+    let mut s = twap_boundary_pending();
+    let mut ack = notice(&s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    s.on_report(&ack).unwrap();
+    decide(&mut s, 11, 100);
+    let before = s.clone();
+    ack.report_id += 1;
+    ack.filled_count += 1;
+    ack.actual_fill_lots += 1;
+    ack.terminal_unfilled_count -= 1;
+    assert!(s.on_report(&ack).is_err());
+    assert_eq!(s, before);
+    // A real correction under the original terms is a distinct event.
+    ack.kind = OrderReportKindV1::Corrected;
+    ack.command_id = 1000;
+    s.on_report(&ack).unwrap();
+    assert_eq!(s.output().filled_count, 2);
+    assert_eq!(s.output().unreleased_count, 4);
+}
+
+fn slice_correction_state() -> AlgorithmStateV1 {
+    let mut s = twap_boundary_pending();
+    report(&mut s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    report(&mut s, 1, 5, OrderReportKindV1::Filled, [2, 2, 2, 0], 13);
+    s
+}
+
+#[test]
+fn slice_correction_cannot_use_cancel_as_execution_authority() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        s.observe_external_cancel(&owner_cancel(902)).unwrap();
+        for id in [1001, 902, 1002] {
+            let mut row = notice(&s, 0, 6, kind, [2, 2, 0, 2], 14);
+            row.command_id = id;
+            let before = s.clone();
+            assert!(s.on_report(&row).is_err(), "{kind:?} {id}");
+            assert_eq!(s, before);
+        }
+    }
+}
+
+#[test]
+fn slice_correction_cannot_reopen_closed_leaves() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        let mut row = notice(&s, 0, 6, kind, [2, 2, 2, 0], 14);
+        row.command_id = 1000;
+        let before = s.clone();
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+#[test]
+fn slice_correction_cannot_shrink_accepted_quantity() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let mut s = slice_correction_state();
+        let mut row = notice(&s, 1, 6, kind, [2, 2, 0, 0], 14);
+        row.accepted_count = 2;
+        let before = s.clone();
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+fn slice_correction_after_cancel(target: i64, next_fill: i64) -> AlgorithmStateV1 {
+    let mut value = slicing(false, None);
+    value.template.demand = OrderDemandV1::Lots(target);
+    value.locus = AlgorithmLocusV1::Client;
+    let mut s = state(value);
+    decide(&mut s, 0, 100);
+    report(&mut s, 0, 1, OrderReportKindV1::Accepted, [0, 0, 4, 0], 1);
+    report(&mut s, 0, 2, OrderReportKindV1::Filled, [1, 1, 3, 0], 5);
+    decide(&mut s, 10, 100);
+    report(&mut s, 0, 3, OrderReportKindV1::Canceled, [1, 1, 0, 3], 11);
+    decide(&mut s, 11, 100);
+    report(&mut s, 1, 4, OrderReportKindV1::Accepted, [0, 0, 4, 0], 12);
+    if next_fill > 0 {
+        report(
+            &mut s,
+            1,
+            5,
+            OrderReportKindV1::Filled,
+            [next_fill, next_fill, 4 - next_fill, 0],
+            13,
+        );
+    }
+    s
+}
+
+#[test]
+fn slice_correction_overrun_cancels_only_live_successor_once() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        for next in [0, 1, 3, 4] {
+            for revised in 0..=4 {
+                let mut s = slice_correction_after_cancel(6, next);
+                let mut row = notice(&s, 0, 6, kind, [revised, revised, 0, 4 - revised], 14);
+                row.command_id = 1000;
+                row.received_at = 16;
+                s.on_report(&row).unwrap();
+                let before = s.clone();
+                s.on_report(&row).unwrap();
+                assert_eq!(s, before);
+                let over = revised + 4 > 6;
+                let d = decide(&mut s, 16, 100);
+                assert_eq!(s.output().filled_count, revised + next);
+                assert_eq!(s.output().reason == Some("KNOWN_TARGET_OVERRUN"), over);
+                if over && next < 4 {
+                    assert_eq!(d.commands.len(), 1);
+                    assert_eq!(
+                        d.commands[0].kind,
+                        OrderCommandKindV1::Cancel { order_id: 101 }
+                    );
+                    assert_eq!(s.output().pending_count, 4 - next);
+                    assert!(decide(&mut s, 17, 100).commands.is_empty());
+                    report(
+                        &mut s,
+                        1,
+                        7,
+                        OrderReportKindV1::Canceled,
+                        [next, next, 0, 4 - next],
+                        18,
+                    );
+                    assert_eq!(s.output().pending_count, 0);
+                    assert_eq!(s.output().filled_count, revised + next);
+                    assert!(decide(&mut s, 20, 100).commands.is_empty());
+                } else {
+                    assert!(d.commands.is_empty());
+                    assert_eq!(s.output().working_count, 4 - next);
+                    if !over && next == 4 && revised < 2 {
+                        assert_eq!(
+                            placed(&decide(&mut s, 20, 100), 0).demand,
+                            OrderDemandV1::Lots(2 - revised)
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn slice_correction_catchup_is_ordered_by_publication() {
+    let mut s = slice_correction_after_cancel(6, 2);
+    let mut later = notice(&s, 0, 7, OrderReportKindV1::Corrected, [0, 0, 0, 4], 15);
+    later.command_id = 1000;
+    let mut older = notice(&s, 0, 6, OrderReportKindV1::Reconciled, [3, 3, 1, 0], 9);
+    older.command_id = 1000;
+    older.received_at = 17;
+    s.on_report(&later).unwrap();
+    let current = s.output().children;
+    s.on_report(&older).unwrap();
+    assert_eq!(s.output().children, current);
+    assert_eq!(s.output().unreleased_count, 2);
+    assert!(decide(&mut s, 17, 100).commands.is_empty());
+    older.filled_count = 0;
+    let before = s.clone();
+    assert_eq!(
+        s.on_report(&older),
+        Err(FinancialErrorV1::DuplicateConflict)
+    );
+    assert_eq!(s, before);
+}
+
+#[test]
+fn slice_correction_rejected_placement_has_no_execution_to_revise() {
+    let mut s = state(slicing(false, None));
+    decide(&mut s, 0, 100);
+    let mut rejected = notice(&s, 0, 1, OrderReportKindV1::Rejected, [0, 0, 0, 4], 1);
+    rejected.accepted_count = 0;
+    s.on_report(&rejected).unwrap();
+    let before = s.clone();
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let row = notice(&s, 0, 2, kind, [2, 2, 0, 2], 2);
+        assert!(s.on_report(&row).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+#[test]
+fn inverted_correction_must_prove_terms_before_ack() {
+    for side in [1, -1] {
+        for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+            let (mut state, ack, mut fill) = reopened_chase(side);
+            let mut update = fill.clone();
+            update.kind = kind;
+            update.report_id = 5;
+            update.available_at = 13;
+            update.received_at = 14;
+            update.fill_delta_lots = 0;
+            fill.received_at = 15;
+            state.on_report(&update).unwrap();
+            assert_eq!(state.output().children[0].revision_id, ack.revision_id);
+            assert_eq!(
+                state.output().children[0].accepted_price_ticks,
+                Some(101 + i64::from(side))
+            );
+            let closed = state.output().children;
+            state.on_report(&fill).unwrap();
+            state.on_report(&ack).unwrap();
+            assert_eq!(state.output().children, closed);
+        }
+    }
+}
+
+#[test]
+fn inverted_correction_cannot_cross_chase_revisions() {
+    for kind in [OrderReportKindV1::Corrected, OrderReportKindV1::Reconciled] {
+        let (mut s, first, second) = revision_race_second_amend(1);
+        s.on_report(&second).unwrap();
+        s.observe_external_cancel(&owner_cancel(902)).unwrap();
+        for (command, revision) in [
+            (first.command_id, second.revision_id),
+            (second.command_id, first.revision_id),
+            (902, second.revision_id),
+        ] {
+            let mut bad = notice(&s, 0, 5, kind, [3, 3, 7, 0], 22);
+            bad.command_id = command;
+            bad.revision_id = revision;
+            let before = s.clone();
+            assert!(s.on_report(&bad).is_err(), "{kind:?} {command} {revision}");
+            assert_eq!(s, before);
+        }
+    }
+}
+
+#[test]
+fn inverted_correction_cannot_use_rejected_amendment() {
+    let (mut s, mut denied, mut update) = reopened_chase(1);
+    denied.kind = OrderReportKindV1::Rejected;
+    denied.revision_id = s.children[0].place.revision_id;
+    s.on_report(&denied).unwrap();
+    update.report_id = 5;
+    update.kind = OrderReportKindV1::Corrected;
+    update.received_at = 17;
+    let before = s.clone();
+    assert!(s.on_report(&update).is_err());
+    assert_eq!(s, before);
+}
+
+#[test]
+fn inverted_correction_cannot_reopen_or_resize_closed_chase() {
+    for counts in [[2, 2, 8, 0], [2, 2, 0, 1]] {
+        let (mut s, ack, fill) = reopened_chase(1);
+        s.on_report(&fill).unwrap();
+        s.on_report(&ack).unwrap();
+        let mut bad = notice(&s, 0, 5, OrderReportKindV1::Corrected, counts, 17);
+        bad.accepted_count = counts[0] + counts[2] + counts[3];
+        let before = s.clone();
+        assert!(s.on_report(&bad).is_err());
+        assert_eq!(s, before);
+    }
+}
+
+#[test]
+fn inverted_correction_partial_before_amend_ack_keeps_pending_and_deduplicates() {
+    for side in [1, -1] {
+        let (mut s, ack, mut fill) = reopened_chase(side);
+        fill.filled_count = 5;
+        fill.actual_fill_lots = 5;
+        fill.working_count = 5;
+        fill.fill_delta_lots = 3;
+        fill.received_at = 15;
+        let mut change = fill.clone();
+        change.report_id = 5;
+        change.kind = OrderReportKindV1::Corrected;
+        change.filled_count = 3;
+        change.actual_fill_lots = 3;
+        change.working_count = 7;
+        change.fill_delta_lots = -2;
+        change.available_at = 13;
+        change.received_at = 14;
+        s.on_report(&change).unwrap();
+        assert!(s.children[0].pending.is_some());
+        assert_eq!(s.output().children[0].revision_id, ack.revision_id);
+        let before = s.clone();
+        s.on_report(&change).unwrap();
+        assert_eq!(s, before);
+        change.fill_price_ticks = Some(99);
+        assert_eq!(
+            s.on_report(&change),
+            Err(FinancialErrorV1::DuplicateConflict)
+        );
+        assert_eq!(s, before);
+        s.on_report(&fill).unwrap();
+        assert!(s.children[0].pending.is_some());
+        s.on_report(&ack).unwrap();
+        assert!(s.children[0].pending.is_none());
+        assert_eq!((s.children[0].filled, s.children[0].working), (3, 7));
+        assert_eq!(
+            s.output().children[0].accepted_price_ticks,
+            Some(101 + i64::from(side))
+        );
+    }
+}
+
+#[test]
+fn inverted_correction_of_prior_execution_preserves_live_chase_limit() {
+    for side in [1, -1] {
+        let (mut s, first, second) = revision_race_second_amend(side);
+        s.on_report(&second).unwrap();
+        let live_price = s.output().children[0].accepted_price_ticks;
+        let mut update = notice(&s, 0, 5, OrderReportKindV1::Corrected, [1, 1, 9, 0], 22);
+        update.economic_at = 3;
+        update.received_at = 24;
+        update.command_id = 1000;
+        update.revision_id = 1;
+        update.fill_delta_lots = -1;
+        update.fill_price_ticks = Some(100);
+        s.on_report(&update).unwrap();
+        assert_ne!(first.revision_id, second.revision_id);
+        assert_eq!(s.output().children[0].revision_id, second.revision_id);
+        assert_eq!(s.output().children[0].accepted_price_ticks, live_price);
+        assert_eq!((s.children[0].filled, s.children[0].working), (1, 9));
+    }
+}
+
+#[test]
+fn a_static_refusal_closes_task_on_the_wake_of_its_receipt() {
+    for (reason, remainder) in [
+        ("QUANTITY_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
+        ("NOTIONAL_MINIMUM", "MINIMUM_CHILD_REMAINDER"),
+        ("QUANTITY_MAXIMUM", "REFUSED_CHILD_REMAINDER"),
+        ("PRICE_BAND", "REFUSED_CHILD_REMAINDER"),
+        ("UNBOUNDED_ORDER_PRICE", "REFUSED_CHILD_REMAINDER"),
+        ("NO_TRADABLE_PRICE_IN_BAND", "REFUSED_CHILD_REMAINDER"),
+        (
+            "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE",
+            "REFUSED_CHILD_REMAINDER",
+        ),
+        ("PROTECTED_LOTS_CLOSED", "PROTECTED_LOTS_CLOSED"),
+    ] {
+        let mut state = state(bracket_expiring_at(None));
+        decide(&mut state, 0, 100);
+        report(
+            &mut state,
+            0,
+            1,
+            OrderReportKindV1::Filled,
+            [10, 10, 0, 0],
+            1,
+        );
+        state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
+        decide(&mut state, 2, 100);
+        let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, [0, 0, 0, 10], 3);
+        rejected.accepted_count = 0;
+        rejected.reason = Some(reason);
+        state.on_report(&rejected).unwrap();
+        assert_eq!(state.output().reason, None);
+        assert!(decide(&mut state, 3, 100).commands.is_empty());
+        let out = state.output();
+        assert_eq!(out.reason, Some(remainder));
+        assert_eq!(out.status, AlgorithmStatusV1::Incomplete);
+        assert_eq!((out.open_protection_lots, out.exit_committed_lots), (10, 0));
+        state.on_report(&rejected).unwrap();
+        assert_eq!(out, state.output());
+        assert!(decide(&mut state, 3, 100).commands.is_empty());
+    }
+}
+
+#[test]
+fn lots_bought_later_in_the_refusal_nanosecond_are_a_new_right() {
+    for bought_after in [false, true] {
+        let mut state = state(bracket(
+            OcoCancelV1::Fill,
+            ProtectionActivationV1::PartialFill,
+        ));
+        decide(&mut state, 0, 100);
+        let kind = OrderReportKindV1::Filled;
+        report(&mut state, 0, 1, kind, [4, 4, 6, 0], 1);
+        state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+        assert_eq!(
+            placed(&decide(&mut state, 2, 100), 0).demand,
+            OrderDemandV1::Lots(4)
+        );
+        let mut rejected = notice(&state, 1, 5, OrderReportKindV1::Rejected, [0, 0, 0, 4], 3);
+        rejected.accepted_count = 0;
+        rejected.reason = Some("PROTECTED_LOTS_CLOSED");
+        state.on_report(&rejected).unwrap();
+        let id = if bought_after { 6 } else { 4 };
+        let mut fill = notice(&state, 0, id, kind, [8, 8, 2, 0], 3);
+        fill.fill_delta_lots = 4;
+        state.on_report(&fill).unwrap();
+        let sent = decide(&mut state, 3, 100).commands.len();
+        assert_eq!(sent, usize::from(bought_after));
+    }
+}
+
+#[test]
+fn minimum_refusal_does_not_block_next_target_or_stop() {
+    let mut state = state(bracket_expiring_at(None));
+    decide(&mut state, 0, 100);
+    report(
+        &mut state,
+        0,
+        1,
+        OrderReportKindV1::Filled,
+        [10, 10, 0, 0],
+        1,
+    );
+    state.on_observation(TriggerSourceV1::Last, 110, 2).unwrap();
+    let tp = decide(&mut state, 2, 100);
+    assert_eq!(placed(&tp, 0).demand, OrderDemandV1::Lots(4));
+    let mut rejected = notice(&state, 1, 2, OrderReportKindV1::Rejected, [0, 0, 0, 4], 3);
+    rejected.accepted_count = 0;
+    rejected.reason = Some("QUANTITY_MINIMUM");
+    state.on_report(&rejected).unwrap();
+    assert!(decide(&mut state, 3, 100).commands.is_empty());
+    state.on_observation(TriggerSourceV1::Last, 120, 4).unwrap();
+    let next = decide(&mut state, 4, 100);
+    assert_eq!(next.commands.len(), 1);
+    assert_eq!(placed(&next, 0).demand, OrderDemandV1::Lots(6));
+    assert_eq!(
+        placed(&next, 0).style,
+        OrderStyleV1::Limit { price_ticks: 119 }
+    );
+}

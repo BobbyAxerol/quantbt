@@ -1,0 +1,35 @@
+{
+  "attempt": "CL814-01",
+  "profile": "Synthetic offline. test_groups_against_manifest",
+  "receipt": ".maturin/claude-review-01/receipts/CL814-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e4ad40d124d0110ade66a5f9b6df74aed227a7c9c8694d1f19db137ceb2ed2cd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_groups_against_manifest": 48
+  },
+  "trace_kinds": {
+    "control": 12,
+    "guard": 36
+  },
+  "sha256": {
+    "test_copy.py": "6dbf9d1f3a55d4a46f628c2608fee661f3c47d026cc2a65614bcaa0bd6de7aff",
+    "plan_copy.md": "406e270cd4bbef9399285f01aac50bd2accaf1d2dcedda0353ad99c816057009",
+    "direct.xml": "e00fb64e3cd9c5867c10f53b513417c86f8a7e04fb3917725550d4f813b4e0c0",
+    "rebuilt.xml": "a7fecb3f5b3f1c9a22f8b846edddc93095b79e9c5b4df5e2757e15e674fba2f2",
+    "direct.trace.jsonl": "7cf5814026e3dc2508f80eb847b4dcfba23ea59c34185101b4b507fa7d187125",
+    "rebuilt.trace.jsonl": "7cf5814026e3dc2508f80eb847b4dcfba23ea59c34185101b4b507fa7d187125",
+    "report.md": "cf940b7328f5e0f1da521c19e3e78dba72c3f98cb11e7a3ed20289a9f0ed17b1",
+    "cleanup.json": "631b21c22b6c981cf273a744fba762912a7b7870c14ec91b83d975df5b479aa6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Đoạn giữa có hai lần đóng hòa và một lần mở lại. Đối soát nhóm win/loss/flat và mẫu số theo episode với manifest.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F13"
+}

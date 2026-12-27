@@ -1,0 +1,40 @@
+{
+  "attempt": "CL468-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL468-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "14b444aa3aff2a44681835f8b1a26a2dd51631b906128f7f745139bb50857bdd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_correction_after_restore_keeps_the_fixing_denominator": 4,
+    "test_later_mark_and_fx_do_not_change_the_amount": 4,
+    "test_reference_is_the_denominator": 28,
+    "test_two_fixings_use_their_own_denominators": 6
+  },
+  "trace_kinds": {
+    "denominator": 28,
+    "mark_fx": 4,
+    "two": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "177df59619e2418e0b9f5c6c2962cb1f0a5a66f4fe829e39ec3add8b10ffa1fb",
+    "plan_copy.md": "4d1b6f92c3edae9643546f77f3d2d3940318cc9fe45b378db2193c865fe364c7",
+    "direct.xml": "30c8706a3662e1f46e1a0574c0607ed9a66184042c26878e9f857101d8b083c3",
+    "rebuilt.xml": "5d902072a12022627b48684409d156186db9096369543f8b5f459abade707e66",
+    "direct.trace.jsonl": "bc84db0f5a2ef39c3645a3102935a754a776be83c283f25c577e3c0d062d2ad2",
+    "rebuilt.trace.jsonl": "bc84db0f5a2ef39c3645a3102935a754a776be83c283f25c577e3c0d062d2ad2",
+    "report.md": "06201e77ee72a6246e1a45150f9feff59751289eaa32a7d0841db76d6aab12ea",
+    "cleanup.json": "a8c6388e2ff2880e8609edd80437f5b4ade5f58c6b866345901d4e7e4c5c6830"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "Funding inverse và tiền thế chấp, đổi denominator tại fixing.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}

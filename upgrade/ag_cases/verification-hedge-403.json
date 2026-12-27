@@ -1,0 +1,57 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "89c558c83f7956b332f67fa3daf67db43581f227a1c9bd80b08366e08c2e289a",
+  "roles": {
+    "direct": {
+      "passed": 16,
+      "junit": "5013c0d4b26d9673612d4151f76b9d1b2b8f9d74edaf67a4bf45f3e801eb45df",
+      "log": "49d3af6aa3af54338ea629a9a639e75869491ab34f86397482793e33e6870a6b",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 16,
+      "junit": "8b86d4fe308c742732d6a668b42baa27192c5c44bdde6c2ec0ec1ce2d69ec439",
+      "log": "4de3a617f2e0f3dc062b34fbe1c5edf7a2d746e528fa9ec57786172804a9b42b",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-0-long-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-0-long-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-0-short-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-0-short-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-200-long-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-200-long-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-200-short-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[2-200-short-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-0-long-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-0-long-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-0-short-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-0-short-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-200-long-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-200-long-SEQUENTIAL_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-200-short-SEALED_BATCH_FEEDBACK]",
+    "test_hedge_correction_after_cover.py::test_revision_after_short_cover[6-200-short-SEQUENTIAL_FEEDBACK]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-hedge-correction-403/scratch"
+    ],
+    "before": [
+      528615460864,
+      80878941
+    ],
+    "after": [
+      528615505920,
+      80878952
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 118784,
+    "manifest": "22cb2a2214274578b9293128062572afae077b77302f5dd76171b7f4454abf7b"
+  }
+}

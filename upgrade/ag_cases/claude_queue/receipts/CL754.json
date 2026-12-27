@@ -1,0 +1,38 @@
+{
+  "attempt": "CL754-01",
+  "profile": "Synthetic offline. test_available_at_swapped_between_the_twins, test_each_source_keeps_its_own_fixing",
+  "receipt": ".maturin/claude-review-01/receipts/CL754-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6a97ba3b0deba6c89e0bab4e0f5e71a2e564396f883a680482a7bde1b8e5f7c8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_available_at_swapped_between_the_twins": 4,
+    "test_each_source_keeps_its_own_fixing": 18,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 18,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "6fd3b9a7bdd46ab37aaa6c4aa4895e8e9f245db468fe82f2c388f85bf49a02ff",
+    "plan_copy.md": "00ea967fa63ba8a27c43960cd7b7f375d3b6aa6d51af08961f8c1442caf02dc5",
+    "direct.xml": "a67469fabf5403bb2f89b04f60380e75096c7193d80458774417df50f31b019c",
+    "rebuilt.xml": "dcbc0086f12c165f63ce1cc1c52154ad491826b8b0388af552447763c8316a47",
+    "direct.trace.jsonl": "ad587cc39b664d052054382f37791c3b8256659876da4d707280895956c4dcdb",
+    "rebuilt.trace.jsonl": "ad587cc39b664d052054382f37791c3b8256659876da4d707280895956c4dcdb",
+    "report.md": "5e32e6b2fc89b25600b61f169592a65f76bda7823602f0fa574a0a7305d711b8",
+    "cleanup.json": "7c0f9d0874730d8c5d1fa97080a96516e12de32ec819ebf27e37c8906b4b75c8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Ba wake cùng ns, hai nguồn chia sẻ economic_at nhưng available_at khác. So ghép từng nguồn khi đổi thứ tự truyền vào.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F15"
+}

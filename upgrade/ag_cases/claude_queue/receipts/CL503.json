@@ -1,0 +1,190 @@
+{
+  "id": "CL503",
+  "attempts": [
+    {
+      "attempt": "CL503-03",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL503-03",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "FINDING",
+      "manifest_sha256": "deb2afa4f07371c48084500a422cf9eee74cfa5216484d084d198220965c990c",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 58,
+      "trace_rows_per_role": 58,
+      "distinct_trace_request_hashes": 58,
+      "test_groups": {
+        "test_bill_follows_the_holder_at_the_fixing": 40,
+        "test_pinned_today_not_approved_slot_while_the_first_batch_is_in_flight": 6,
+        "test_pinned_today_not_approved_transfer_slot_equals_a_fill_receipt": 6,
+        "test_restore_between_transfer_and_correction": 6
+      },
+      "trace_kinds": {
+        "main": 40,
+        "restore": 6,
+        "slot_receipt": 6,
+        "slot_in_flight": 6
+      },
+      "sha256": {
+        "test_copy.py": "f81ac4169b117c4245ef064027a0959ed5a1cf389e79f1927a00e02d77b7f041",
+        "plan_copy.md": "05ed4dbbd8d08ad2cd3c91497800230872436319a96b21a8674e20e86d2d65f6",
+        "direct.xml": "bfb3ebf8cec7158072a796c81e573fb994485de1d44c3a3251211781db77867d",
+        "rebuilt.xml": "708e63b714d56bf813fc9ddb94d03b308220c724d7bfc34357c1b6de640b54fc",
+        "direct.trace.jsonl": "dc2570439b794d4f632a5cfdda63e3f093538b0e0a845060e70a62e6638818a3",
+        "rebuilt.trace.jsonl": "dc2570439b794d4f632a5cfdda63e3f093538b0e0a845060e70a62e6638818a3",
+        "report.md": "62107ff57602adb21f7d36748074d298169882dd5ac63776d019395e27df100d",
+        "cleanup.json": "af1e025b9964e18ecea98f241b1cde8bea6182bbd1284d5d88d38f3246b242e7"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 58,
+      "assignment": "Chia inventory giữa alpha cùng mã, funding sửa sau chuyển quyền.",
+      "finding": "F15",
+      "sample_trace": {
+        "test_id": "test_pinned_today_not_approved_transfer_slot_equals_a_fill_receipt[long-uncorrected]",
+        "request_hash": "7714295a4676fcd1ae626078e3950b7ed837f69996929a41781e4e2c84ba7a37",
+        "expected": {
+          "attribution": "OutcomeInvalid: internal transfer lacks its native decision clock",
+          "books": {
+            "a": 0,
+            "b": 10
+          },
+          "cash": 19999,
+          "outstanding": [],
+          "transfers": [
+            8
+          ]
+        },
+        "observed": {
+          "attribution": "OutcomeInvalid: internal transfer lacks its native decision clock",
+          "books": {
+            "a": 0,
+            "b": 10
+          },
+          "cash": 19999,
+          "outstanding": [],
+          "transfers": [
+            8
+          ]
+        },
+        "proposed": {
+          "attribution": "{'a': 0, 'b': -1}",
+          "books": {
+            "a": 0,
+            "b": 10
+          },
+          "cash": 19999,
+          "outstanding": [],
+          "transfers": [
+            8
+          ]
+        }
+      },
+      "pinned_behavior_cases": 12,
+      "pass_count_by_junit_per_role": 58
+    },
+    {
+      "attempt": "CL503-06",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL503-06",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "FINDING",
+      "manifest_sha256": "bbca70fece915fc08f4a093e45f03b2d947bbf11da219df223c2a469dd8c9570",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 12,
+      "trace_rows_per_role": 12,
+      "distinct_trace_request_hashes": 12,
+      "test_groups": {
+        "test_control_same_transfer_on_a_declared_slot_without_maintenance": 2,
+        "test_control_same_wake_without_a_transfer": 4,
+        "test_guard_maintenance_with_a_declared_slot_is_refused": 2,
+        "test_pinned_today_not_approved_transfer_on_the_funding_receipt_wake": 4
+      },
+      "trace_kinds": {
+        "wake_transfer": 4,
+        "wake_no_transfer": 4,
+        "slot_control": 2,
+        "guard": 2
+      },
+      "sha256": {
+        "test_copy.py": "ddcbb807c1b33e16a42ff3df9cdf917d471cf875e3f38931f556c352da9fb150",
+        "plan_copy.md": "25d6d2ff4d2b77e69e484154384ecb2c6b2b6eb94e80f455cd346e1a0b3e25fb",
+        "direct.xml": "7bf7c5e94550d2dd6137415b5e5e68d230bca07978942266fcb3a4cc047b03d9",
+        "rebuilt.xml": "1cdb0600b29b281faee9cfb9294f983684b001865d3adb6bfecee0068b4c50be",
+        "direct.trace.jsonl": "e4914959f23b6964bfcfe831df4ab9cd50f147b8f59911c03b145c3ecd6539d0",
+        "rebuilt.trace.jsonl": "e4914959f23b6964bfcfe831df4ab9cd50f147b8f59911c03b145c3ecd6539d0",
+        "report.md": "5f2aec36c01b415e03907bfdea4bc9e62ff4eefd1cae033c2b1910717fb434bc",
+        "cleanup.json": "7a98642c373e1deb756ddcb63256f887fd82855f44266ed48482c0e6d6f6f178"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 12,
+      "assignment": "Chia inventory giữa alpha cùng mã, funding sửa sau chuyển quyền.",
+      "finding": "F15",
+      "sample_trace": {
+        "test_id": "test_pinned_today_not_approved_transfer_on_the_funding_receipt_wake[long-32]",
+        "request_hash": "8b99deed427ce9976a9a6c1a24b5e1438c49271107da61a9507fca841bf90a73",
+        "expected": {
+          "books": {
+            "1h": 86,
+            "4h": -80,
+            "6h": 42
+          },
+          "funding": "OutcomeInvalid: internal transfer lacks its native decision clock",
+          "outstanding": [],
+          "physical": 48,
+          "transfers": [
+            [
+              "1h",
+              "6h",
+              10,
+              30
+            ]
+          ]
+        },
+        "observed": {
+          "books": {
+            "1h": 86,
+            "4h": -80,
+            "6h": 42
+          },
+          "funding": "OutcomeInvalid: internal transfer lacks its native decision clock",
+          "outstanding": [],
+          "physical": 48,
+          "transfers": [
+            [
+              "1h",
+              "6h",
+              10,
+              30
+            ]
+          ]
+        },
+        "proposed": {
+          "books": {
+            "1h": 86,
+            "4h": -80,
+            "6h": 42
+          },
+          "funding": {
+            "1h": -12,
+            "4h": 8,
+            "6h": -4
+          },
+          "outstanding": [],
+          "physical": 48,
+          "transfers": [
+            [
+              "1h",
+              "6h",
+              10,
+              30
+            ]
+          ]
+        }
+      },
+      "pinned_behavior_cases": 4,
+      "pass_count_by_junit_per_role": 12
+    }
+  ],
+  "review": "Complementary matrices. Both kept under a single ID."
+}

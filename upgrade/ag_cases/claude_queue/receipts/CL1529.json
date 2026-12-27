@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1529-02",
+  "profile": "Synthetic offline. test_empty_fee_wallet_recorded_at_the_dead_rate, test_live_clocks_then_a_dead_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1529-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f27613eb19e2e80feba7e9b751acf099ebf4153be7969f7bdd104a6fa0fed26d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_empty_fee_wallet_recorded_at_the_dead_rate": 2,
+    "test_live_clocks_then_a_dead_rate": 2,
+    "test_restore_final_money": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "not-approved": 2,
+    "control": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "71afaabc936f234faf4c972f0df3fc7e60f151d042def475c46b7d7d18e4fc2b",
+    "plan_copy.md": "89602a3231f3639af94acb1db44bc3794b846d90cc33186fb87337e10d2e27e7",
+    "direct.xml": "b391162843edfe2f46a97f1b2cbe8a549b038d4a5e862f685695edb1cdda3687",
+    "rebuilt.xml": "c047ad208a4aafa2e26f15e2e3636b7a9af7d662f760aaf603fb7c1c3c71ed0a",
+    "direct.trace.jsonl": "8075bec17ec3d52854ba0e81ac27dd072c51510c844aa7b3ded99043e276b865",
+    "rebuilt.trace.jsonl": "8075bec17ec3d52854ba0e81ac27dd072c51510c844aa7b3ded99043e276b865",
+    "report.md": "3e6438647c5d8676f1ef07d07f86c29d4a4975eeac584af630c1832472a6ffd9",
+    "cleanup.json": "a2494536da07cda938a787de82e54ff237925f00c7fe903ecab92f2e543a7df3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Hai ví cùng settlement tham chiếu. Kiểm đổi FX ví trả phí sau fill.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F18"
+}

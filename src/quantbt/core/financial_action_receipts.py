@@ -256,8 +256,11 @@ def _recorded_roots(pages, clock, detached=None):
         identity = row['operation_id']
         if identity is None:
             continue
-        require(identity in by_id and identity not in linked
-                and row['source_id'] == by_id[identity]['source_event_id'],
+        fact = by_id.get(identity)
+        # The link's source_id is the original fill operation, never the
+        # source_event_id of the fact. A fill is its own root.
+        require(fact is not None and identity not in linked
+                and row['source_id'] == (fact['target'] if fact['kind'] == 'Correction' else identity),
                 'recorded monetary operation lacks its original unique order link')
         linked[identity] = row['order_id']
     recorded = {root['operation_id']: root for root in clock.roots() if root['binding'] == 'RECORDED_REPORT'}
@@ -276,7 +279,7 @@ def _recorded_roots(pages, clock, detached=None):
                 earlier = [row for row in link.original_pages.rows('carry.execution_links')
                            if row['operation_id'] == target]
                 require(len(earlier) == 1 and earlier[0]['order_id'] == order_id
-                        and earlier[0]['source_id'] == link.original['source_event_id'],
+                        and earlier[0]['source_id'] == target == link.original['operation_id'],
                         'native record correction changed its detached original order fill')
                 original = link.original
             else:
@@ -287,6 +290,8 @@ def _recorded_roots(pages, clock, detached=None):
                 original = by_id[target]
             replacement = operations[fact['replacement_row']]
             account = original['account']
+            require(fact['source_event_id'] == original['source_event_id'],
+                    'native recorded correction changed the source of its original fill')
             require(replacement['parent_row'] == fact['row'] and replacement['kind'] == 'PositionFill'
                     and replacement['operation_id'] == target and replacement['account'] == account
                     and replacement['instrument'] == original['instrument'],

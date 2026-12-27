@@ -223,6 +223,90 @@ def test_post_only_rejects_a_same_group_maker_even_without_crossing_external_quo
     assert balances(result)[(0, 1)][:2] == (0, 2)
 
 
+@pytest.mark.parametrize("same_group", (True, False))
+@pytest.mark.parametrize("arrival", ("prior-maker", "in-flight", "amend"))
+def test_grouped_post_only_checks_the_book_at_arrival_and_preserves_prior_hold(same_group, arrival):
+    raw = grouped_book("cancel_maker", "gtc", same_group=same_group)
+    bundle = raw.order_bundle
+    rest, incoming = bundle.scheduled_commands
+    amend = arrival == "amend"
+    incoming = replace(incoming, command=replace(incoming.command, price_ticks=99 if amend else 101, post_only=True))
+    if amend:
+        # The buy entered first. Its replacement must check the newer resting sell.
+        rest = replace(rest, economic_at=5, available_at=5, received_at=5)
+        change = place(30, 10, action="amend", order_id=20, revision_id=2, demand_unit="lots", demand_count=5)
+        change = replace(change, command=replace(change.command, price_ticks=101))
+        scheduled = (incoming, rest, change)
+    else:
+        scheduled = (rest, incoming)
+    # With latency, both commands are sent before either is admitted.
+    profile = replace(bundle.profile, submit_latency_ns=5 if arrival == "in-flight" else 0)
+    book_without_cross = book_event(1, 1, levels=((1, 90, 1), (-1, 102, 3)))
+    liquidity = replace(bundle.liquidity_bundle, events=(book_without_cross,))
+    result = run(replace(raw, order_bundle=replace(bundle, profile=profile, scheduled_commands=scheduled,
+                                                    liquidity_bundle=liquidity)))
+    assert fills(result) == []
+    assert ("POST_ONLY_WOULD_TAKE" in result.native.order_execution.report_reasons) == same_group
+    assert balances(result)[(0, 1)][:2] == (0, 2)
+    held = (495 if amend else 0) if same_group else 505
+    assert balances(result)[(1, 0)][:2] == (20000 - held, held)
+    assert _order_state(result, 20)[1] == (5 if held else 0)
+
+
+@pytest.mark.parametrize("tif", ("ioc", "fok"))
+def test_grouped_post_only_ignores_immediate_order_at_same_arrival(tif):
+    raw = grouped_book("cancel_taker", "gtc")
+    first, incoming = raw.order_bundle.scheduled_commands
+    first = replace(first, command=replace(first.command, tif=tif, post_only=False))
+    incoming = replace(incoming, economic_at=2, available_at=2, received_at=2,
+                       command=replace(incoming.command, price_ticks=101, post_only=True))
+    book = book_event(1, 1, levels=((1, 90, 1), (-1, 102, 3)))
+    liquidity = replace(raw.order_bundle.liquidity_bundle, events=(book,))
+    bundle = replace(raw.order_bundle, scheduled_commands=(first, incoming), liquidity_bundle=liquidity)
+    result = run(replace(raw, order_bundle=bundle))
+    assert fills(result) == []
+    assert _order_state(result, 10)[1:3] == (0, "Terminal")
+    assert _order_state(result, 20)[1:3] == (5, "Working")
+    assert balances(result)[(1, 0)][:2] == (19495, 505)
+
+
+@pytest.mark.parametrize("total,expected", [(3, 3), (6, 5)])
+def test_grouped_post_only_amend_after_quote_moves_through_resting_price(total, expected):
+    # No print. Only the size increase creates a new taker opportunity.
+    tape = (
+        book_event(1, 1, levels=((1, 90, 1), (-1, 102, 3))),
+        book_event(2, 3, previous=1, levels=((1, 90, 1), (-1, 98, 3))),
+    )
+    commands = (
+        place(10, 2, price=99, post_only=True),
+        place(20, 4, action="amend", order_id=10, revision_id=2, demand_unit="lots", demand_count=total),
+    )
+    result = run(request(tape, commands))
+    assert fills(result) == []
+    assert _order_state(result, 10)[1:3] == (expected, "Working")
+    assert balances(result)[(0, 0)][:2] == (20000 - 99 * expected, 99 * expected)
+    assert ("POST_ONLY_WOULD_TAKE" in result.native.order_execution.report_reasons) == (total > 5)
+
+
+def test_grouped_post_only_size_reduction_retains_priority_with_a_stale_book():
+    raw = grouped_book("cancel_taker", "gtc")
+    sell, buy = raw.order_bundle.scheduled_commands
+    buy = replace(buy, economic_at=2, available_at=2, received_at=2,
+                  command=replace(buy.command, price_ticks=101, post_only=True))
+    sell = replace(sell, economic_at=5, available_at=5, received_at=5,
+                   command=replace(sell.command, post_only=False))
+    shrink = place(30, 7, action="amend", order_id=20, revision_id=2, demand_unit="lots", demand_count=3)
+    book = book_event(1, 1, levels=((1, 90, 1), (-1, 102, 3)))
+    liquidity = raw.order_bundle.liquidity_bundle
+    liquidity = replace(liquidity, events=(book,), profile=replace(liquidity.profile, maximum_age_ns=2))
+    bundle = replace(raw.order_bundle, scheduled_commands=(buy, sell, shrink), liquidity_bundle=liquidity)
+    result = run(replace(raw, order_bundle=bundle))
+    assert fills(result) == []
+    assert _order_state(result, 10)[1:3] == (2, "Working")
+    assert _order_state(result, 20)[1:3] == (3, "Working")
+    assert balances(result)[(1, 0)][:2] == (19697, 303)
+
+
 def test_opt_in_stp_own_maker_has_priority_at_an_equal_external_price():
     raw = grouped_book("cancel_taker", "ioc")
     rest, incoming = raw.order_bundle.scheduled_commands

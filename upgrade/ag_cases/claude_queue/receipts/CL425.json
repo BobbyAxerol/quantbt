@@ -1,0 +1,44 @@
+{
+  "attempt": "CL425-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL425-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f649e1bbda224ae2713ff852e1c803a7ae3321025320eaf0d42c36c7d5ba32dd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 50,
+  "test_groups": {
+    "test_future_late_observation_keeps_the_prefix": 4,
+    "test_guard_one_feed_numbered_by_economic_time_cannot_deliver_the_older_record_late": 4,
+    "test_index_arrives_late": 24,
+    "test_old_touch_arriving_while_protection_is_active_triggers_at_arrival": 2,
+    "test_pinned_cache_keeps_the_last_arrival_not_the_latest_economic_price": 16,
+    "test_restore_between_the_late_value_and_the_entry": 2
+  },
+  "trace_kinds": {
+    "new": 24,
+    "pinned_today": 18,
+    "guard": 4,
+    "restore": 2,
+    "prefix": 4,
+    "full": 4
+  },
+  "sha256": {
+    "test_copy.py": "2dbc3181fa62da485690f4df42b84dc27fa8e2ec06685ac3ed1285d5c3af576c",
+    "plan_copy.md": "28a44e0b2016583fbb0dba3373d3718ad87841e667c3484aeb3a6ddb5554eb6a",
+    "direct.xml": "6fab1785fd82206f7d466a608be35b0d5cbc2fb78e9697d0cb90210a5f62e872",
+    "rebuilt.xml": "3963c3341646c59391fbe64b8bf323570636c9207dea30790baa4d752dff56f6",
+    "direct.trace.jsonl": "f0d658b4d87a30905accbaee3884be832a901b8039cc76468a875e442f8cb70d",
+    "rebuilt.trace.jsonl": "f0d658b4d87a30905accbaee3884be832a901b8039cc76468a875e442f8cb70d",
+    "report.md": "520638e470a55f8ec611b7d112355355fbde4c9765db58a6125fc49161105b13",
+    "cleanup.json": "ac58279cbfe330c7bd2ffbec25a94285ebea8ba1a0c2f1c679d964224259d22b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 50,
+  "assignment": "Điều kiện theo Last, Mark, Index, Index tới trễ.",
+  "pinned_behavior_cases": 16,
+  "pass_count_by_junit_per_role": 52
+}

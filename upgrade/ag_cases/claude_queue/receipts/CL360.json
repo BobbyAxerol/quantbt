@@ -1,0 +1,34 @@
+{
+  "attempt": "CL360-03",
+  "profile": "Offline synthetic. Two-symbol stop retries at expiry",
+  "receipt": ".maturin/claude-review-01/receipts/CL360-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c0c7d93e3297ede9c31b364e9a6ad73159d24714ef1dd5bcce3df53850d2fc1c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_every_nanosecond": 2,
+    "test_ids_swapped": 4,
+    "test_lifetime_of_the_stuck_stop": 18,
+    "test_restore_around_the_expiry": 4
+  },
+  "trace_kinds": {
+    "new": 22,
+    "guard": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "c2a4eac902b0920064d546bb8f7019d0e837897b89b322285e52311a30a75f15",
+    "plan_copy.md": "daed4c7cf3014ca7b1410789c5ea28aef0c2db22e5c713b4d47d754ad91533fe",
+    "direct.xml": "ddd19f4c3821039f7ca0a83aea9410c7269c46360d354021ac72aa5744cb35bb",
+    "rebuilt.xml": "e35583dc100acc5eb435894a8b766b01f0ea444ca3d2e8e56d9b56191d159521",
+    "direct.trace.jsonl": "b29d42bbc4b6e95a17c878a2d244b3a3f1792f2f78c6c3e35c5a43e8a8945267",
+    "rebuilt.trace.jsonl": "b29d42bbc4b6e95a17c878a2d244b3a3f1792f2f78c6c3e35c5a43e8a8945267",
+    "report.md": "3f5ea40f3ed81b11420c9b69f2758b7dc9db661fdfb9d4a35f304b2450fcb3e3",
+    "cleanup.json": "99633895f2e04441ca14892de5724da95bc6a0b21db3ee161b2cbb9b489ae46a"
+  }
+}

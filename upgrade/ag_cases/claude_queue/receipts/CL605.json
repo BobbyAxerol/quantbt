@@ -1,0 +1,68 @@
+{
+  "attempt": "CL605-01",
+  "profile": "Synthetic offline. test_maintenance, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL605-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "f1ce12a863fbcf371b275353309fbda9914657bb02f22998b77f6572b8fccc31",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_maintenance": 12,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "mid": 6,
+    "end": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "432592ee5a991ec297c160e78c2978276b5ed8ecb6045e2652051dbcd0582068",
+    "plan_copy.md": "cd0cdd60069b9fa6d666d49505c8949563721910926b054bacb52a8abb8e9553",
+    "direct.xml": "cf394637d2a21a2e35a85e3408ec46912e4bb29c17fb672dbdf5003ca91ca86e",
+    "rebuilt.xml": "3ff1c79fc326eb8a6b29b6eb354497f4c3c82ddfd760d7b18ffb9017462ce439",
+    "direct.trace.jsonl": "6e4b50fed15e67727d93e3cd7e9cbe2e5ad6d56631adaf9ba7c8836c593c0aec",
+    "rebuilt.trace.jsonl": "6e4b50fed15e67727d93e3cd7e9cbe2e5ad6d56631adaf9ba7c8836c593c0aec",
+    "report.md": "138a9063ffa877b4aea0962216edd7e50c14b6bb700903c88bdb969d8eb960b6",
+    "cleanup.json": "02f48e17815fa374a1fe7467b19741ae79be82b40ed739304961a7d9cafd2faf"
+  },
+  "failed_ids": [
+    "test_maintenance[cross-7-after-ioc]",
+    "test_restore[7]"
+  ],
+  "reported_distinct_hashes": 14,
+  "assignment": "Hai trader chung pool. IOC A giảm một phần khi TP ví B dư cùng instrument.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_maintenance[cross-7-after-ioc]",
+    "request_hash": "f6c75884ad2ab62bab36bd21ef3244435695ededd4dbc04d9f69f442e1031b73",
+    "observed": {
+      "cash": {
+        "0": 7900,
+        "1": 2900
+      },
+      "liquidated": 0,
+      "lots": {
+        "0": 10,
+        "1": -6
+      },
+      "tp_working": 7
+    },
+    "expected": {
+      "cash": {
+        "0": 800,
+        "1": 2900
+      },
+      "liquidated": 2,
+      "lots": {
+        "0": 8,
+        "1": -6
+      },
+      "tp_working": 7
+    }
+  }
+}

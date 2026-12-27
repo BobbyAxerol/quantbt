@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1297-01",
+  "profile": "Synthetic offline. test_limit_one_ulp",
+  "receipt": ".maturin/claude-review-01/receipts/CL1297-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "da692eafc9e40b4133db9759efdb3c3840fc5e313e308bc91243bc9c9d63d404",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_limit_one_ulp": 24
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "c5de8f9b5a484971e85ba35591e112a4e3417ccea1ee59aa9b32d40d6e1c132c",
+    "plan_copy.md": "26c24f42a7b2c948df4ebd58ea50dbff03d60d9f9a9bdb29d587e9b8d4ec8c25",
+    "direct.xml": "8ee3c98c0cb21d60adcf62cd4e43ffe674df677b4e738bc0584ff0b5d2bfd79f",
+    "rebuilt.xml": "1e1be1b3a6022d772e45c3ac8dbbd4b7a55816361ce2c2da67e770c3b6fcf9ca",
+    "direct.trace.jsonl": "d645bc0b84b5853d1cfeef1c7dbe52988cd4779a8f3ea829d36aefded365a78e",
+    "rebuilt.trace.jsonl": "d645bc0b84b5853d1cfeef1c7dbe52988cd4779a8f3ea829d36aefded365a78e",
+    "report.md": "85e8607e5b269aa7319a045a677268b134d1d73933b0dfb8a38c0ab4c02a71c7",
+    "cleanup.json": "efbfe3722f5407233ab204803bd0292d4a0a7c1aa91551d829bf8e8244743cb6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Giá chạm qua lưới không đối xứng. Kiểm giá stop hợp lệ nhưng limit lệch một ULP.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

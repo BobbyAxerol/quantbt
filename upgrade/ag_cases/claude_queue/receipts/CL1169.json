@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1169-01",
+  "profile": "Synthetic offline. test_partial_then_expiry",
+  "receipt": ".maturin/claude-review-01/receipts/CL1169-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "11a1b76d7cc4282320523bcab5a3672016536ac1bb0b1c98dc036843048fbab7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_partial_then_expiry": 40
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 16,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "36371ed7ff52ee9d4d1f2139244f6410f262f9efd248d0ce1c0fcfb59f368b06",
+    "plan_copy.md": "270941f4f059b678dd7794b671c3c5c3fd8b1a6ec4235355037e64199cc1061d",
+    "direct.xml": "8594893c574e2982ea8d14da46d68da16bc9df675c2871b1c36ac1487c8c39fe",
+    "rebuilt.xml": "1531ce1833eb3ed4f928a0d13462afa8da9c2628d07e1f101b92ec1b246c9d52",
+    "direct.trace.jsonl": "5af21edf335c25cd998350e815fe98c62b9bd32c4db7cfa3653c74871890b8cf",
+    "rebuilt.trace.jsonl": "5af21edf335c25cd998350e815fe98c62b9bd32c4db7cfa3653c74871890b8cf",
+    "report.md": "c88b7930fb6557302441dcf0c133972692305cde30737b3b098da1bb55730363",
+    "cleanup.json": "fbcd0b3268edbf8180e9f7f31fc0782e9e7176902a6ae633c0494b3d17e65112"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Q-WORKINGQTY, tách khối lượng yêu cầu và khả dụng. Kiểm lệnh partial rồi expire với phần dư dưới lot.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F17"
+}

@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1181-01",
+  "profile": "Synthetic offline. test_band_changes_notional_not_lots",
+  "receipt": ".maturin/claude-review-01/receipts/CL1181-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "a9aa5d9929ea45178d939cc791f2a7a2c9d2a30fcb1ef7a714b1620a0978932e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_band_changes_notional_not_lots": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "829e631b49848d90e2f52d5567c747c6177ae296ca9bded9f66ed4a4218a7f06",
+    "plan_copy.md": "d4143729fee95bb17a8027627c048fc2fdc34af79ab53cfb595e618af95fb86c",
+    "direct.xml": "d9e562c46da80cf305c1511dce713755c024b635ff397ed6abc326687b08a734",
+    "rebuilt.xml": "963b3a9e8b84ab093885fd592266154341ff402994147ca14505841e48eebaf6",
+    "direct.trace.jsonl": "e70937d29e1aa4cdfec2393d4916d3f2e13467568a24b6d070522cd5007c5bdf",
+    "rebuilt.trace.jsonl": "e70937d29e1aa4cdfec2393d4916d3f2e13467568a24b6d070522cd5007c5bdf",
+    "report.md": "539a53664293efedae5ac98e12ac8e4f485f8772f7fe001acddb0d5158772270",
+    "cleanup.json": "c00242aefc37828423f283592cc4bb00135a84be96419df3943601126d63beaf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL861/862, TP không đủ minimum. Kiểm price band làm thay đổi min notional nhưng không đổi lot.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F17"
+}

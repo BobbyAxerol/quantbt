@@ -1,0 +1,83 @@
+{
+  "attempt": "CL439-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL439-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "12c00a58bf892cc494a240e05f2f86a7fa5ca20a7402763eceba6ad169c4e770",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_cause_only_the_action_budget_reduced": 2,
+    "test_cause_only_the_carry_microstep_limit_raised": 2,
+    "test_cause_threshold_in_maximum_actions": 4,
+    "test_client_locus_with_a_refused_child": 16,
+    "test_control_nothing_refused": 4,
+    "test_future_observation_keeps_the_prefix": 4,
+    "test_pinned_native_locus_resends_until_the_budget_is_gone": 8,
+    "test_restore_after_the_native_refusals": 4
+  },
+  "trace_kinds": {
+    "pinned_today": 8,
+    "new": 20,
+    "control": 4,
+    "restore": 4,
+    "prefix": 4,
+    "cause": 4
+  },
+  "sha256": {
+    "test_copy.py": "da1630b031fe1fd79251273a4c638d61447457da3bb0ca18d2f34befc11551c3",
+    "plan_copy.md": "0372bf960caaa3f0143d7bab8d38ad8c357599596248df65dc2c3b13230138b2",
+    "direct.xml": "45035b469d1dfa5df35f9019af6a023eb0ee2d00c6a7f435c769861ab4027e1d",
+    "rebuilt.xml": "9ebe7cdc84445f1d2442f1f1cd94f8f984fe5d5f45921c0f9894629147e357e5",
+    "direct.trace.jsonl": "695e2bd6ca5e548a4b0ed753fc849c51441d015ff266668292123da86dceeadb",
+    "rebuilt.trace.jsonl": "695e2bd6ca5e548a4b0ed753fc849c51441d015ff266668292123da86dceeadb",
+    "report.md": "0b4abee74e0addef3030340b2c2c3bcc7a906c2db937128c23d108cc4728f0b2",
+    "cleanup.json": "b54e89e84950f803c73feb339053b4fe034fbba2c8eac8879398c74d89be6329"
+  },
+  "failed_ids": [
+    "test_client_locus_with_a_refused_child[full_or_cancel-stop-s0f0]",
+    "test_client_locus_with_a_refused_child[full_or_cancel-stop-s0f1]",
+    "test_client_locus_with_a_refused_child[full_or_cancel-stop-s2f0]",
+    "test_client_locus_with_a_refused_child[full_or_cancel-stop-s2f1]",
+    "test_client_locus_with_a_refused_child[full_or_cancel-tp-s0f0]",
+    "test_client_locus_with_a_refused_child[incremental-stop-s0f0]",
+    "test_client_locus_with_a_refused_child[incremental-stop-s0f1]",
+    "test_client_locus_with_a_refused_child[incremental-stop-s2f0]",
+    "test_client_locus_with_a_refused_child[incremental-stop-s2f1]",
+    "test_client_locus_with_a_refused_child[incremental-tp-s0f0]"
+  ],
+  "reported_distinct_hashes": 38,
+  "assignment": "Bảo vệ sau fill từng phần, reject một child sau fill cuối.",
+  "finding": "F17 and Q-BUDGET",
+  "sample_trace": {
+    "test_id": "test_client_locus_with_a_refused_child[incremental-tp-s0f0]",
+    "request_hash": "dcac5dde779cefe3428bcd2851a9bc443e4424430290903faa8debad591a9f9e",
+    "expected": {
+      "base": 0,
+      "fills": [
+        [
+          5,
+          1,
+          100,
+          5
+        ],
+        [
+          25,
+          -1,
+          97,
+          5
+        ]
+      ],
+      "quote": 19985
+    },
+    "observed": {
+      "error": "InvalidInput(\"generated order causal batch\")"
+    }
+  },
+  "pinned_behavior_cases": 8,
+  "pass_count_by_junit_per_role": 34
+}

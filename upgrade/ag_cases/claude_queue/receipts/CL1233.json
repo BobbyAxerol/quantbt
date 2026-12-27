@@ -1,0 +1,44 @@
+{
+  "attempt": "CL1233-01",
+  "profile": "Synthetic offline. test_mark_decides_not_the_offer, test_mark_on_the_clock_of_the_check",
+  "receipt": ".maturin/claude-review-01/receipts/CL1233-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e6d9e84e457d1dc97449da6ae641e83fa5507cd44cc5be77b708cf7fde443e6f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 35,
+  "trace_rows_per_role": 35,
+  "distinct_trace_request_hashes": 35,
+  "test_groups": {
+    "test_mark_decides_not_the_offer": 4,
+    "test_mark_on_the_clock_of_the_check": 2,
+    "test_neither_the_old_mark_nor_the_offer_is_used": 2,
+    "test_offers_are_not_a_mark": 16,
+    "test_opening_order": 4,
+    "test_reduction": 2,
+    "test_restore": 5
+  },
+  "trace_kinds": {
+    "source": 18,
+    "basis": 4,
+    "order": 4,
+    "not-approved": 4,
+    "restore": 5
+  },
+  "sha256": {
+    "test_copy.py": "3a7153c2af9e98f25bd95c56827663ce6eaf04ac0d76ae84bfef796637b0f6b5",
+    "plan_copy.md": "77ec68183236eb14b5d3fbbf59eacd5e97081a342f5d684fc784fd2b068cbb8d",
+    "direct.xml": "fddf9896648336259c6dc9da8d1d02623d8ec525604fc604db58c60b835a8e7e",
+    "rebuilt.xml": "519dae52afe7f87e14c7904afb535757d74a6aa4039a6e76c246004b69cc2b13",
+    "direct.trace.jsonl": "52261f762cc7d23ae2bb00883efdb0e5e917a5516d6b0e277143c36faaa9ade3",
+    "rebuilt.trace.jsonl": "52261f762cc7d23ae2bb00883efdb0e5e917a5516d6b0e277143c36faaa9ade3",
+    "report.md": "8afb10ea852663af3387a5bc2e0a35b8099959602107c9e957a006cd8f4ebd3e",
+    "cleanup.json": "69729a1ddb06848d27df609a8e8fdc3c2b2b01aedd6c9392a28395921d4b5b78"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 35,
+  "assignment": "CL911, báo cáo khi không thể tính MM. Kiểm tape chỉ có quote mới nhưng thiếu mark, so với mark thật cùng timestamp.",
+  "pass_count_by_junit_per_role": 35,
+  "parent": "F18"
+}

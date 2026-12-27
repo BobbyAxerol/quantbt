@@ -1,0 +1,73 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "70284fcc20b2d95005456d3db29c0bb80a21adc0afe276e14a2910dbf6201323",
+  "roles": {
+    "direct": {
+      "passed": 32,
+      "junit": "7424905f16f09a08ad18c80c3753c257f48d8458919ce3958516aed91f883fb6",
+      "log": "68549551c26ad4ec6888e0936940e57329e69d0089305dfc9ed3d399f0b12321",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 32,
+      "junit": "52db1fa506a00afa271c463ffda627d1cc7d0fe9995e7a8b2a1af026c34c4d03",
+      "log": "8d90b847df2c4a8fd61c71e4bb99c8e7d8492e36e61c28e7490a4d264f26d10c",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok--1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok--1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok--1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok--1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok-1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok-1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok-1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-fok-1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc--1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc--1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc--1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc--1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc-1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc-1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc-1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[False-ioc-1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok--1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok--1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok--1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok--1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok-1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok-1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok-1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-fok-1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc--1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc--1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc--1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc--1-5-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc-1-4-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc-1-4-rust]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc-1-5-python]",
+    "test_gap_exit_same_open.py::test_same_open_exit_competition[True-ioc-1-5-rust]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-same-open-417/scratch"
+    ],
+    "before": [
+      528667049984,
+      80880037
+    ],
+    "after": [
+      528667095040,
+      80880048
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 126976,
+    "manifest": "bcc1cc333435a19c8d7cac2fc7c88adfc150e44a068f66da288f0efd483b0452"
+  }
+}

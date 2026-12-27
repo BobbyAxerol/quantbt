@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1272-01",
+  "profile": "Synthetic offline. test_one_owner_gets_the_new_mark",
+  "receipt": ".maturin/claude-review-01/receipts/CL1272-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5dcb266e99575bd4749de7a5d8d9e7917c44e10a925560354c43a1e51dce209b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 4,
+  "trace_rows_per_role": 4,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_one_owner_gets_the_new_mark": 4
+  },
+  "trace_kinds": {
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "226ff04cc88887f63a3b3789a55abbdbaf291420c2b6f1f86f568be41d8e41b1",
+    "plan_copy.md": "34cf176b8ff6e47517f9c3b1c09db74f6b571c680c5adc2fe940a34be7a8dc97",
+    "direct.xml": "5e2d35154cd245d7c3f7774eb6c2156d462d4ea6fadd50e51b1f0d4af049591c",
+    "rebuilt.xml": "7ed94d57cc0eac102004d267d8977ecb867c910a7c253c38c543806d2e3ea675",
+    "direct.trace.jsonl": "9c6ce4bfdceb552bf91402d2a1000b38eee26a667c71f57a35dc0101ec23a60d",
+    "rebuilt.trace.jsonl": "9c6ce4bfdceb552bf91402d2a1000b38eee26a667c71f57a35dc0101ec23a60d",
+    "report.md": "5a3e6d10bbe54bf85a4f3958a13c1b893827447b13a54ddafb4b68af673285c0",
+    "cleanup.json": "63b350f368f028bcfb702d6da7a45c0e45b676ae799f723c6fbfa976566f731c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "CL962, quyết định phụ thuộc NAV. Kiểm hạ risk bằng mark mới ngay sau cutoff, chỉ đổi một owner.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F13"
+}

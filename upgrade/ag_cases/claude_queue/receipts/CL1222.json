@@ -1,0 +1,45 @@
+{
+  "attempt": "CL1222-02",
+  "profile": "Synthetic offline. test_cash_for_four_small_orders, test_cash_for_one_large_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL1222-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "49804c364f8c9a135249ce6fada7c9fc16b4d2387ca61162beb88203389519e9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 78,
+  "trace_rows_per_role": 82,
+  "distinct_trace_request_hashes": 79,
+  "test_groups": {
+    "test_cash_for_four_small_orders": 20,
+    "test_cash_for_one_large_order": 10,
+    "test_cash_for_two_small": 4,
+    "test_large_order_keeps_the_difference": 5,
+    "test_large_order_one_cent_short": 5,
+    "test_restore": 8,
+    "test_the_same_cash_in_small_orders": 10,
+    "test_two_small_against_one_large": 16
+  },
+  "trace_kinds": {
+    "large": 15,
+    "small": 30,
+    "not-approved": 5,
+    "restore": 8,
+    "two": 24
+  },
+  "sha256": {
+    "test_copy.py": "ad65232e6b215a4fa53008cbfb7c90035e9f4e4e8b74a229194bf00f3e6dfc97",
+    "plan_copy.md": "bbe461258af2c206bd8258753cd4f4282edd11fe7da589548a35670dea32fe8c",
+    "direct.xml": "8a04574ca6c9d1fa4bb597f1bab456aeb0fb9e531ebb703116abfefe89df9442",
+    "rebuilt.xml": "c597d597388c3d6fe85d5b1a5de65c3367710d128a8e0d6e84757400781cd027",
+    "direct.trace.jsonl": "1c064871be1b99e488109d7640f8c10143de0f84595a05af9b3d3e4282c2441c",
+    "rebuilt.trace.jsonl": "1c064871be1b99e488109d7640f8c10143de0f84595a05af9b3d3e4282c2441c",
+    "report.md": "668eef29aca865b660c78bd0dd53734a788557f52ee65c1720cddf9f58d129c1",
+    "cleanup.json": "12b8c65bb70511221ea7919258e9107c2ed3dbe41e91b9f38921ce4b83092755"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 79,
+  "assignment": "CL788, thanh lý vượt tiền trả lỗ. Kiểm phí có minimum khiến hai IOC nhỏ đắt hơn một IOC lớn.",
+  "pass_count_by_junit_per_role": 78,
+  "parent": "F18"
+}

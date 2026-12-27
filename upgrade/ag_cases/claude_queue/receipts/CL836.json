@@ -1,0 +1,38 @@
+{
+  "attempt": "CL836-02",
+  "profile": "Synthetic offline. test_join_across_a_tick_change, test_one_run_with_a_coarser_tradable_step",
+  "receipt": ".maturin/claude-review-01/receipts/CL836-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "277eb545ccacbac9436cea9d72577adafec244a35feea5c7a404f49a20620c7e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_join_across_a_tick_change": 10,
+    "test_one_run_with_a_coarser_tradable_step": 4,
+    "test_other_lot_unit_under_the_same_symbol_is_refused": 6
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 12,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "839c1f745b6c6166b9eab79661fd78804d97782d81735da879c7ed819300cbaa",
+    "plan_copy.md": "274ae08011f16f227d9fe57b02933b02176f6ada2a47a48780496a4004ebdcad",
+    "direct.xml": "5de5c2822cd92d07eb98db88a9fec3e89597d59db4fa96fe6c2f3176b38cc17c",
+    "rebuilt.xml": "7d587749c5cbdf9198f00ab44a77fbfc8352417dcc91a66d6799d1e92feef177",
+    "direct.trace.jsonl": "bf293034fc67a17e55a94b8be333af520704fed1d1ae303313b729573515b230",
+    "rebuilt.trace.jsonl": "bf293034fc67a17e55a94b8be333af520704fed1d1ae303313b729573515b230",
+    "report.md": "fef0f691d3a3fd388b22d3414bfa1745e69288a9443e37134ef03f0d9e39356f",
+    "cleanup.json": "77cc267738d90825ad89b52d26bd7297cb9335147f383819ff17dfccf9957a42"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Hai đoạn có audit đầy đủ nhưng khác tick size tại rollover. Xác nhận không suy diễn cùng đơn vị từ symbol giống nhau.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F13"
+}

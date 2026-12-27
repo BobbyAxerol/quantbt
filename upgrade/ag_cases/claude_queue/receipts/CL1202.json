@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1202-01",
+  "profile": "Synthetic offline. test_a_refused_name_takes_no_share_of_a_forced_close, test_an_empty_name_is_not_in_the_denominator",
+  "receipt": ".maturin/claude-review-01/receipts/CL1202-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "232e05a4a5f4fef846467508b89493b7bc121aed726c497e4b40b1b42a20a7fc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_a_refused_name_takes_no_share_of_a_forced_close": 4,
+    "test_an_empty_name_is_not_in_the_denominator": 42,
+    "test_restore_after_every_callback": 12
+  },
+  "trace_kinds": {
+    "new": 40,
+    "control": 6,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "f10e163b7ec4c6d4ca68931dbbd5f64b538855ee0e6a6efd7ea616f324657088",
+    "plan_copy.md": "b3c6a894215d025f6e8605b4e52e41f2ada11ecb0f11d4749fe156baff8c4443",
+    "direct.xml": "def290a0816332d10363e178288ab88102b37f9707f264862edb91e15f85044b",
+    "rebuilt.xml": "98b30b607a9d15b03868aa669231a320c2604b3c680af77d9e294dc78b90a8fe",
+    "direct.trace.jsonl": "a7e1a6f1d7f618d6c19530f373deda7d2e8dacdaa6a483080c00a98e6270ddb5",
+    "rebuilt.trace.jsonl": "a7e1a6f1d7f618d6c19530f373deda7d2e8dacdaa6a483080c00a98e6270ddb5",
+    "report.md": "1dd6579093ff1efff0347dfa6af01c642e30d17b4ee7f474b4904f3a1579ce1f",
+    "cleanup.json": "735bbc1fb7d3f5ac2821f57820831b68480f15fc6c95a9f3f2982f235fab8eb0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 58,
+  "assignment": "CL762/768, vòng đời quyền trên nhiều cohort. Kiểm một cohort rỗng cùng mã với cohort có vị thế, kiểm mẫu số.",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F15"
+}

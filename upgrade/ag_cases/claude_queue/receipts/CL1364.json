@@ -1,0 +1,49 @@
+{
+  "attempt": "CL1364-01",
+  "profile": "Synthetic offline. test_client_order_after_the_payment, test_control_rate_in_time",
+  "receipt": ".maturin/claude-review-01/receipts/CL1364-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0e5d2f6fc881d28fdf8cf44a4ef24d720b29b7c92b4230c26aeed9dbe85f97fb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_client_order_after_the_payment": 4,
+    "test_control_rate_in_time": 4,
+    "test_least_charge_on_a_part_of_a_cent": 1,
+    "test_nothing_to_charge_on_no_debt": 2,
+    "test_order_on_the_payment_clock": 8,
+    "test_paid_in_full_on_the_accrual_clock": 20,
+    "test_remainder_does_not_grow": 4,
+    "test_restore": 13,
+    "test_the_cent_that_was_not_paid": 4
+  },
+  "trace_kinds": {
+    "paid": 20,
+    "remainder": 8,
+    "control": 4,
+    "same-clock": 8,
+    "order": 4,
+    "no-debt": 2,
+    "not-approved": 1,
+    "restore": 13
+  },
+  "sha256": {
+    "test_copy.py": "0c6e20be86a1d9a951288175e0645b0ab7d3a7f89272f14454ce7ad1899f6db2",
+    "plan_copy.md": "b901413c4d167e485a7ee06f241da80932bc89039ce3ef942c6f79b869e94fe0",
+    "direct.xml": "c20572bf0e9712b674e2f92f582af2dc6c06de7d0752346c650737504d6cca51",
+    "rebuilt.xml": "a5e12284a146225229551df88d0687085595c75c50e1f5f63187098817c9f957",
+    "direct.trace.jsonl": "8ceed272e910148515fa5aaf289c8a9c64c42d99870ae8854541d52ee5858f5f",
+    "rebuilt.trace.jsonl": "8ceed272e910148515fa5aaf289c8a9c64c42d99870ae8854541d52ee5858f5f",
+    "report.md": "00ae52315c80b60e29cd329f40ff5b8fbc1baefa800ba75e3b83c6175fa7ecb8",
+    "cleanup.json": "fb6b02e28b84ffefe031de7e487faed7940c8d61316c2ca4f3ceae3279987527"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Dư nợ ít hơn một đơn vị thanh toán. Kiểm trả hết tại đúng mốc cộng lãi, kiểm phần dư.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}

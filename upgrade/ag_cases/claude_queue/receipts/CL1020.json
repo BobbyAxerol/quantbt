@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1020-01",
+  "profile": "Synthetic offline. test_each_reader_sees_its_own_trader_names, test_mixed_up_reader_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL1020-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "912712bad7fb9dd97567044357da72360ce2a236cb068010032ff7ea7510162e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_each_reader_sees_its_own_trader_names": 8,
+    "test_mixed_up_reader_is_refused": 6,
+    "test_not_approved_equal_numbers_inside_one_account": 4,
+    "test_the_same_after_a_restore": 8,
+    "test_two_readers_on_one_native_result": 4
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 8,
+    "guard": 6,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "24c600c59c6fa14293df9c21f767edc4dd242c1863db5b708701ac9f8f5d0c22",
+    "plan_copy.md": "98d5d2170f7a0a16a7eb0ed07aa90b75b3b700c0f669165d3c3f756db499c1f4",
+    "direct.xml": "788d9b373d71fd73e5bbbfc46bd721afca0451ac6ae4d739f386a08ab9400484",
+    "rebuilt.xml": "d943f4b19f76ca88d771461156cda3ada6358161db338789bbcdfddc53323a91",
+    "direct.trace.jsonl": "c09659ed189ac6b6f1d3336fa6f59d21017c8de699d3fae0f9303e19ec160d79",
+    "rebuilt.trace.jsonl": "c09659ed189ac6b6f1d3336fa6f59d21017c8de699d3fae0f9303e19ec160d79",
+    "report.md": "06e4f0335c3d65b9385da5c9b464d08668c597a5e50a2034f59f0b8be7b0162a",
+    "cleanup.json": "a1e799f137f1c2aaee21cacce888790788df73304c1441921519ebfcd6a886f3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Hai endpoint dùng chung tài khoản. Kiểm lọc theo trader khi order ID trùng.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15"
+}

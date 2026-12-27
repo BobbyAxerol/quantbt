@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1530-01",
+  "profile": "Synthetic offline. test_factor_on_the_debt_wallet_recorded, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1530-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1ee1db8cd5831caae8646beb0a70f798a9e3101b3358a00c6d4ffd8cc0da390b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_factor_on_the_debt_wallet_recorded": 2,
+    "test_restore": 2,
+    "test_the_factor_of_the_asset_wallet": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "not-approved": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "ca54ad4ed56d36928ec6e8f0ab912f4efe07852a9c23889add38be87b291422f",
+    "plan_copy.md": "58d08f1bf5afcb15f61bdaddd0a6f422830bb649182ad5c593a80ae52e3e1e5e",
+    "direct.xml": "25f0b4e881b4d2e310ff67f5c84091ef8316c28d3ac89fd087694c37cfae57ec",
+    "rebuilt.xml": "04c699a257cb9499882fa5e38e78c649e5f76447c468035808c7344e0cdcdf92",
+    "direct.trace.jsonl": "daa933d985e7dc3a728234899fc09917d9c9e958862b5b6aaff1cd0891a52e7f",
+    "rebuilt.trace.jsonl": "daa933d985e7dc3a728234899fc09917d9c9e958862b5b6aaff1cd0891a52e7f",
+    "report.md": "97d7fb2e217a1580b221859838bd0f86ee1665e4d18e08aa6bab29a5cd1ae752",
+    "cleanup.json": "3b820d77228ca2bfa98c52c7e5f7f47a4e67ce4ade07bd3f5bdf1f2ece915663"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Hai ví cùng settlement tham chiếu. Kiểm haircut thay đổi khi nợ khác ví.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F18"
+}

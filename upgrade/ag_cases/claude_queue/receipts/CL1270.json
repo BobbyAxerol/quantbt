@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1270-02",
+  "profile": "Synthetic offline. test_old_rate_revised_after_the_newer_expired, test_which_clock_ages_a_quote_without_revision",
+  "receipt": ".maturin/claude-review-01/receipts/CL1270-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "3ec2e57e8baaecbc73a1f5be9b7865674cc829bd2312849a5b8915d81735cb1b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_old_rate_revised_after_the_newer_expired": 4,
+    "test_which_clock_ages_a_quote_without_revision": 2
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 2,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "eaa56a37d479b710378cc9c4109b34117c1196eadd80d80d41f128d67907ff43",
+    "plan_copy.md": "9b0fa51560e57f6ae9b7948775bfe5df861fbc968b92a415b860dae0eac5c623",
+    "direct.xml": "435b2709979a0ca3a56abaee48df6d00eb6c8e7d7583c85c14cf1956c7618902",
+    "rebuilt.xml": "f1906fba443ca036f53635d2a23265fa7250ef5b88ed1591a78d84d0a9943434",
+    "direct.trace.jsonl": "be5b43f80e2f9854600a624738b949f9cb410258c3d75e71da95acddb9be7016",
+    "rebuilt.trace.jsonl": "be5b43f80e2f9854600a624738b949f9cb410258c3d75e71da95acddb9be7016",
+    "report.md": "7d5eedfc03bb3ef7bcfe9ddba2465916bfcc232238f9e51389fec494617beffb",
+    "cleanup.json": "c1ed445ad6f3e175cd26349c660f4f4637a3ae725050231b578a7bdcf9b6872b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL839/891, revision FX cũ nhận muộn. Kiểm sửa rate cũ sau khi rate mới hết hạn, kiểm stale theo clock nào.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F13"
+}

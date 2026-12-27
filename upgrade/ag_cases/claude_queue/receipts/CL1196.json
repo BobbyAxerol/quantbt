@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1196-01",
+  "profile": "Synthetic offline. test_a_fee_changed_after_the_owner_has_left, test_a_wallet_left_empty_still_shows_the_fact",
+  "receipt": ".maturin/claude-review-01/receipts/CL1196-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "03d265567dabdc58d013db4ac3e29ac41336511dafaec624105dbd1ac3abe9c4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_a_fee_changed_after_the_owner_has_left": 48,
+    "test_a_wallet_left_empty_still_shows_the_fact": 8,
+    "test_both_owners_get_their_own_change": 4,
+    "test_control_the_change_of_b_does_not_touch_a": 4
+  },
+  "trace_kinds": {
+    "control": 28,
+    "new": 36
+  },
+  "sha256": {
+    "test_copy.py": "04bef397e15ebd0e29a7dd725ee85b78182b47c5659e249d18b5457faa065c68",
+    "plan_copy.md": "109779535df1fa818f00b8556d9879d7d27e8f15859063f748021be73cb33f26",
+    "direct.xml": "7b4a83daa465d5e93802cc417e9039a212e8177254f1c131cb8dbf951872d03d",
+    "rebuilt.xml": "bd17b25943ce266dd124e136e412300e1a3fa258e477a0966b6d1e50e5ffece4",
+    "direct.trace.jsonl": "b798cd72b6cf5127ebe08d6a0a8d78112318279c90d8d90c527e5a36f197e59c",
+    "rebuilt.trace.jsonl": "b798cd72b6cf5127ebe08d6a0a8d78112318279c90d8d90c527e5a36f197e59c",
+    "report.md": "d68a1f632cfd3af656be52ed5051efc2e3af5c805255d2de38b42d8c3c3db8c3",
+    "cleanup.json": "01b53b0ee7683ece792fb5227f13c8909c8ca108d2fb0c8dbe89019fff9696fe"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "CL881/759, sửa phí sau chuyển quyền. Kiểm đổi fee bằng posting thật khi owner cũ đã thoát.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F15"
+}

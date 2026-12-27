@@ -130,6 +130,50 @@ selected Last/Mark/Index observations; they never substitute a missing feed or
 read candle extrema. Source clocks and book clocks retain their separate roles.
 Triggering a stop-limit does not imply a fill through a gap.
 
+### Which price starts a trailing stop?
+
+On the native-currency algorithm route, the controller evaluates the
+latest known observation of the selected source when it learns about
+the entry fill. A price from before entry can still be current at that
+point, also when it arrived before the task's `starts_at`. A newer Last replaces an older Last. A Mark update cannot replace
+Last when the policy selects Last. Neither an execution price nor a candle
+high supplies a missing observation.
+
+For example, a long activates at 110 with a five-tick distance. Last is
+125 at t4 and the entry fills at 100 at t6. If t5 updates only Mark, Last
+is still 125 at activation. Last at 100 at t10 crosses the stop and an
+eligible bid at t13 can fill it. If t5 instead updates Last to 100, the
+same t10 price does not activate this policy. Provide the actual sequence
+of selected prices through the fill. For a strategy that requires a fresh
+post-fill observation, check this timing explicitly before adopting this
+profile. See the [paired paths and restore checks](../../../tests/q12116/test_trailing_equal_extrema.py).
+
+## Reference age and cancel latency
+
+For BBO, chase and reference-priced slices, check both the book's
+maximum age and `BboReference.maximum_age_ns`. Keep each source
+observation's `economic_at`, `available_at` and `received_at`.
+The native controller sees updates on availability. The client sees
+them after receipt. Both evaluate the selected level from its original
+observation time. A fresh second price cannot replace a stale first
+price when the policy asks for level 1.
+
+For example, at 7 ns with a policy limit of 3 ns, a bid observed at
+4 and available at 6 has `source_known_at=6` and `quote_age_ns=3`
+in a successful reference trace. It qualifies exactly at the limit.
+Changing only the observation to 3 makes the price too old. Chase
+stops with `REFERENCE_STALE_OR_UNAVAILABLE` and requests cancellation
+of its live child. With two nanoseconds of client cancel latency,
+a fill at 8 is still possible. Check the actual order reports and
+remaining hold before reusing that capital.
+
+A resolved limit keeps its price in transit. The effective book still
+determines whether a post-only amendment crosses. If it is rejected,
+the previous price and priority survive. See
+[the public route tests](../../../tests/q12116/test_algorithm_depth_age.py).
+Replay older runs from before the affected decision to recompute their
+orders and ledger. Restoring later preserves already posted fills.
+
 ## Timing And Budget Rules
 
 - Decision fixes the first reference at `starts_at`; Refresh resolves at
@@ -166,6 +210,105 @@ Triggering a stop-limit does not imply a fill through a gap.
   this profile. Quote/third-currency fees still use the financial owner. This
   guard does not restrict ordinary BBO/chase/slicing fee contracts.
 
+## Quote budgets and lot caps
+
+On the modeled order route, track two limits for a quote-sized buy.
+The child can spend its remaining quote and can execute at most
+`maximum_lots - actual_fill_lots` additional gross lots. Repricing
+the same order preserves both counters. Actual fills consume
+notional in `quote_notional` mode and also consume debited quote
+fees in `quote_fee_inclusive` mode. The wallet pays fees in either
+case. Apply the fee minimum to each execution.
+
+For example, set the child lot cap to two and the fee to one quote
+unit per fill. After buying one lot at 100 and one at 101, the wallet
+has paid 203. With target 405 the unfilled demand is 204 in notional
+mode and 202 in fee-inclusive mode. A capped GTC child releases its
+hold and reports the terminal remainder with `NO_TRADABLE_REMAINDER`.
+A smaller amount that cannot buy a lot at today's price alone does
+not exhaust the lot cap. FOK still rejects an affordable remainder
+blocked by the cap.
+
+Chase stops with the unspent amount. TWAP can reuse it for a new
+child when its schedule and feedback allow. The client may still
+issue a cancel before learning that the earlier child terminated.
+Use the financial balances to determine spendable funds.
+
+When upgrading, replay affected orders from before the first partial
+fill. A checkpoint with a working quote order already at its cap or
+an overfill under unchanged definitions is rejected. Older partial
+reserves may reflect the former sizing rule even below the cap.
+
+## Feedback ordering
+
+The native policy sees reports at availability. The client policy acts
+on receipt. A newer cumulative fill owns the quantity snapshot. A delayed
+response can still settle the matching pending command. An accepted
+amendment updates the revision and price. A rejection keeps the old terms.
+Neither can undo the fill or reopen a completed child.
+
+A fill carrying the pending amend command and its new revision confirms
+the accepted limit in the native child state, even if the final fill arrives
+first. The limit comes from the amendment. Execution may have improved on
+that price. A partial fill leaves the response pending. A fill on the old
+revision cannot confirm the new limit. An amendment ACK must identify the
+issued command, order and revision even after completion. To reconstruct
+affected historical child state, replay from before the overtaking fill.
+
+For consecutive chase edits, distinguish the requested revision on the
+business response from the accepted revision in the published snapshot.
+If revision 3 is live and request 4 is rejected, the rejection reports
+revision 3. A later fill at those terms still belongs to the command that
+introduced revision 3. A placement ACK cannot settle an edit. Retrying
+the same report is safe. Reversing a command decision with a new report
+ID fails validation. A delayed external cancel response may describe an
+earlier revision and cannot settle a different pending request.
+
+An account cancel needs its own command ID outside the algorithm's
+reserved range. If its target does not exist at submission, the
+`UNKNOWN_ORDER` rejection stays in the command journal. A later child
+with that order ID cannot inherit the rejection or its zero quantities.
+
+When an account cancel succeeds on an amended chase before the client
+receives the amend ACK, the cancel identifies the accepted revision.
+The ACK cannot reopen the child. A rejected cancel can also reveal
+the new revision, but cannot acknowledge the outstanding amend.
+Use the effective cancellation time for reserve release. A competing
+order can then spend those funds once, even if both the deadline
+and the account owner requested cancellation.
+
+For a cancel already in flight when the last lot trades, check the fill
+quantity and terminal remainder. An idempotent cancel ACK with zero
+remainder releases no additional funds. A cancel submitted against a
+child that has already closed can instead receive ORDER_NOT_WORKING.
+
+For example, a client chase amends a five-lot bid from 99 to 100.
+The amendment takes effect at 7, one lot fills at 8 and the amendment
+response arrives at 13. With deadline 12 and cancel latency 2, the
+remaining four lots can still trade until cancellation takes effect
+at 15. The client sends the cancel at 13. No action is backdated to 12.
+
+TWAP always uses the original submission clock for its cadence. With
+a five-lot target, three-lot slices and slots at 2, 8 and 14, suppose
+one lot trades at 4. A client requests cancellation at 8. If the
+remaining two lots trade at 9, the next slice may request only two
+lots. The late cancellation of zero remaining lots cannot add budget.
+If only one more lot trades at 9, a cancellation effective at 10 frees
+the physical reserve then. A client receiving the ACK at 14 can request
+three lots at 14. Another order may already have spent that cash.
+
+For each slice, attribute fills to the accepted placement and its
+revision, even during cancellation. Keep the cancellation response on
+its own command ID. Replay an identical report without changing the
+ledger. Use an explicit correction or reconciliation to revise the
+filled quantity of a closed slice.
+
+For TWAP, a rejected cancel after two fills of a three-lot child
+leaves one lot working. Check the working quantity, the financial
+reserve and the stop reason separately. A parent deadline or failed
+cancel cannot release those funds. A late rejection resolves the
+pending count even if the deadline already set the first stop reason.
+
 ## Read The Result
 
 `result.native.order_execution.algorithms` exposes readonly typed buffers with
@@ -184,3 +327,47 @@ The fixture's BASE valuation100 is deliberately fixed for reporting; quotes are
 not automatically valuation/FX updates. Supply eligible financial valuation
 events for a changing mark. No Sharpe/win-rate/account-return panel is invented
 from terminal NAV, and no partial account is forced flat at the horizon.
+
+## Late changes to a slice
+
+A correction or reconciliation in the native slicing controller must reference
+the original placement, revision and accepted size. A cancel command cannot
+authorize a change to a fill. A newer snapshot cannot reopen a closed child.
+A delayed older snapshot cannot replace the latest execution state.
+
+For example, take a target of six lots. The first child fills one and closes.
+The next child fills one and still works three. Revising the first fill to
+three puts seven lots at risk. The controller stops releasing slices and
+requests cancellation of the three working lots once. Both actual fills
+remain in the total. A cancel request alone does not release the hold.
+
+This controller check is separate from importing recorded executions.
+RecordedAlgorithmOrderBundleV2 accepts ActualFillBracket only and does not
+offer TWAP correction replay. For independent recorded spot orders, use the
+order report history and signed fee deltas. A correction can reduce available
+cash below zero while another order retains its reserve. This does not grant
+new buying power. Use receipt time for client decisions even when the ledger
+already reflects the change.
+
+For a canceled or expired partial order, a delayed cumulative report may
+repeat an earlier fill total without posting anything. This requires a
+positive unchanged total, the current revision, an advancing source
+sequence, an economic event strictly before closure and no financial
+operation. A tied timestamp needs proof of order. An authorized revision
+still names the actual execution, never that confirmation. To reprocess a
+history already imported by an older runtime with this ambiguity, replay
+from before the confirmation.
+
+### Corrections and chase amendments
+
+The Chase controller checks a correction or reconciliation against the
+placement or amendment that supplied the execution terms. A cancellation,
+a rejected amendment or an unrelated revision cannot authorize it. A
+terminal adjustment on a pending price revision can prove the accepted
+limit before its ACK arrives. Partial execution still waits for the ACK.
+Correcting an earlier fill after a later amendment preserves the current
+working price. See the [controller tests](../../../rust/crates/quantbt-engine/src/orders/algorithms_v1/tests.rs).
+
+This is a controller invariant. The recorded algorithm interface still
+excludes Chase. For independent recorded orders, follow the
+[receipt rules](../q121-08/public-order-contract.md#receiving-a-revision-before-its-fill).

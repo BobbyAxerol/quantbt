@@ -1,0 +1,74 @@
+{
+  "attempt": "CL673-02",
+  "profile": "Synthetic offline. test_eligibility_and_fee_ability_do_not_follow_fx, test_price_dependent_fee_wallets_do_not_follow_fx",
+  "receipt": ".maturin/claude-review-01/receipts/CL673-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "f364eb344c77f74e3b250034229fc837b2b9097c85d9819075c2de6d9b642420",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_eligibility_and_fee_ability_do_not_follow_fx": 24,
+    "test_price_dependent_fee_wallets_do_not_follow_fx": 2,
+    "test_recorded_position_with_a_short_fee_wallet": 6,
+    "test_restore_before_the_order": 2
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 14,
+    "not-approved": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "da7752dd2223ae3649aa353bf88b296ecf204aae7a0e050895f297997cbcccc9",
+    "plan_copy.md": "3163fe63c9ee1f14338bce8bcadb6737e2da62f7405aa97f552f7e815659ecc5",
+    "direct.xml": "018bb429bfee40c9cf55d59d7c62ca28b48410dd772ac8450739d32be96d4cd7",
+    "rebuilt.xml": "1aba91494e9274792c2e802cc4f15dbc678fc12efda049fa956ecaee98936bec",
+    "direct.trace.jsonl": "32009ac3dc983bd43473a52ef26f573f569b3c1640166dbc6e6b32fa8556e34b",
+    "rebuilt.trace.jsonl": "32009ac3dc983bd43473a52ef26f573f569b3c1640166dbc6e6b32fa8556e34b",
+    "report.md": "b2f43ecb0d70f22038d6ab716846c09be816d9968b7b4d549498981981dc28cf",
+    "cleanup.json": "72afdd7e60af71deb8f879de8f17d8348dc9d71b6e9e25b6e2125cb8524cdc23"
+  },
+  "failed_ids": [
+    "test_eligibility_and_fee_ability_do_not_follow_fx[sell-over-fee-ok-fx-high]",
+    "test_eligibility_and_fee_ability_do_not_follow_fx[sell-over-fee-ok-fx-low]",
+    "test_eligibility_and_fee_ability_do_not_follow_fx[sell-over-fee-ok-fx1]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Thay đổi riêng FX quy đổi phí khi quote minimum giữ nguyên. Kiểm eligibility tách khỏi khả năng trả phí.",
+  "pass_count_by_junit_per_role": 31,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_eligibility_and_fee_ability_do_not_follow_fx[sell-over-fee-ok-fx1]",
+    "request_hash": "9d5fe5fd7f1087a90eaa3411c89ed977d2278f7af423210f744f8d8be678d1f3",
+    "observed": {
+      "cash_cents": 2040060,
+      "filled": 4,
+      "held": [
+        0,
+        0,
+        0
+      ],
+      "inventory": 46,
+      "refusal": [],
+      "tokens": 0
+    },
+    "expected": {
+      "cash_cents": 2000000,
+      "filled": 0,
+      "held": [
+        0,
+        0,
+        0
+      ],
+      "inventory": 50,
+      "refusal": [
+        "NOTIONAL_MINIMUM"
+      ],
+      "tokens": 12
+    }
+  }
+}

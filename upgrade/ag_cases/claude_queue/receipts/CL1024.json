@@ -1,0 +1,126 @@
+{
+  "attempt": "CL1024-01",
+  "profile": "Synthetic offline. test_a_bill_of_one_count_is_not_split_or_lost, test_first_half_on_the_report_ns",
+  "receipt": ".maturin/claude-review-01/receipts/CL1024-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "93d3c2208add3d0eafd7526166c42beb77ccf6c2ef825987be56b7e5339c0e89",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_a_bill_of_one_count_is_not_split_or_lost": 4,
+    "test_first_half_on_the_report_ns": 4,
+    "test_restore_after_every_callback": 4,
+    "test_the_same_with_sequential_feedback": 4,
+    "test_two_parts_around_the_fixing": 18
+  },
+  "trace_kinds": {
+    "new": 22,
+    "control": 4,
+    "restore": 4,
+    "report-ns": 4
+  },
+  "sha256": {
+    "test_copy.py": "e72f3c452cbb1f430a4ed9dfd2269942e72918ec1c38fc8545d0874ead99bf5c",
+    "plan_copy.md": "67b6819813b441aae52b157b7762b667bb28aac17d0d0ee414663dc115d18574",
+    "direct.xml": "e6db55ad83a896fc95ec74612d79986d44961a22d54d4892e4af99f17a668e31",
+    "rebuilt.xml": "f0d6998d23ebe4a1297acfdcc6eefdeb459ef99d8c06e3eb577376d2ca675e16",
+    "direct.trace.jsonl": "225097391dde434e8925293a56adc1c799bf9a12ebecbd63170d48f05a6495a7",
+    "rebuilt.trace.jsonl": "225097391dde434e8925293a56adc1c799bf9a12ebecbd63170d48f05a6495a7",
+    "report.md": "e3b27c00e3465cd3c162b324023c040a57bf3023e92c24bfb40eb56ba0bd720c",
+    "cleanup.json": "9639561447e84c7f20c32cb9fc5f39b09c3a56459d92e0cb9c9fc711570a33a3"
+  },
+  "failed_ids": [
+    "test_first_half_on_the_report_ns[long-sequential]",
+    "test_first_half_on_the_report_ns[short-sequential]"
+  ],
+  "reported_distinct_hashes": 34,
+  "assignment": "Chuyển lô cạnh tranh với funding. Kiểm chuyển một nửa trước fixing và nửa sau.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_first_half_on_the_report_ns[long-sequential]",
+    "request_hash": "208b88fbf8ae67a722158629081be38f3236e291e6cac2f2fa5cd7b0da138486",
+    "observed": {
+      "bills": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "a": 0,
+        "b": 10
+      },
+      "cash": 19980,
+      "fees": {
+        "a": 10,
+        "b": 0
+      },
+      "fills": [
+        10
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          5,
+          8
+        ],
+        [
+          "a",
+          "b",
+          5,
+          12
+        ]
+      ],
+      "value": {
+        "a": 0,
+        "b": -10000000
+      }
+    },
+    "expected": {
+      "bills": [
+        {
+          "amounts": {
+            "a": -5,
+            "b": -5
+          },
+          "entitled": {
+            "a": 5,
+            "b": 5
+          },
+          "received": 30
+        }
+      ],
+      "books": {
+        "a": 0,
+        "b": 10
+      },
+      "cash": 19980,
+      "fees": {
+        "a": 10,
+        "b": 0
+      },
+      "fills": [
+        10
+      ],
+      "transfers": [
+        [
+          "a",
+          "b",
+          5,
+          8
+        ],
+        [
+          "a",
+          "b",
+          5,
+          12
+        ]
+      ],
+      "value": {
+        "a": 0,
+        "b": -10000000
+      }
+    }
+  }
+}

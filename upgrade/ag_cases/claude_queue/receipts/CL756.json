@@ -1,0 +1,38 @@
+{
+  "attempt": "CL756-01",
+  "profile": "Synthetic offline. test_control_only_one_instrument_moves, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL756-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "ee29b3e2b28fab112601646d2e3f00087cb43f469f3c5ec375a233ef08a53785",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_control_only_one_instrument_moves": 4,
+    "test_restore_after_every_callback": 4,
+    "test_value_and_lots_stay_per_instrument": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "1aebec44d3c4f1cdaedfa1ff4a17a48fbf7e6bbf9cf14216d2b7c887c944829a",
+    "plan_copy.md": "24f731bb4ecbe687d16284aaef642690669bbf5a324461feade832564e4444c1",
+    "direct.xml": "4bebf0e45bcdbaad438ffe82afdff41ff029907f9ec48d563046e1e8d5b1a5ce",
+    "rebuilt.xml": "793f012c076a8df55530f517923ecd223ea895559019cdbba88f08c2112a71b9",
+    "direct.trace.jsonl": "92b6f684343ab1f79414d9a9d6a39c8d398d29a3dcb5e55313f047c170463505",
+    "rebuilt.trace.jsonl": "92b6f684343ab1f79414d9a9d6a39c8d398d29a3dcb5e55313f047c170463505",
+    "report.md": "6a8054a7957baccf790bdeac6e4cd423836f9a3c06927d2030c555bfeced66e6",
+    "cleanup.json": "5f545558082843d0f8d09f1d70a3517128d2286d1252260e80787c720a3b7f44"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Một cặp alpha trao đổi hai mã theo hai hướng. Tách dấu, quantum và đơn vị lot khi tổng giá trị chuyển bằng nhau.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15"
+}

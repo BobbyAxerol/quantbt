@@ -1,0 +1,37 @@
+{
+  "attempt": "CL761-01",
+  "profile": "Synthetic offline. test_restore_after_every_callback, test_source_and_transfer_stay_linked",
+  "receipt": ".maturin/claude-review-01/receipts/CL761-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2f0a2c820677beebb4edf8b34871f445ae54ac4e0e8838eace21892f7af7f0f0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_restore_after_every_callback": 4,
+    "test_source_and_transfer_stay_linked": 24
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 12,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b501dfb528702497ebb331b3d081d00fcec291345747935743b78e4fcc10d4ef",
+    "plan_copy.md": "e499ab1cf4f1409eb4f98245c843c542104233ebf4b77564d12fc431e8f5bcaf",
+    "direct.xml": "f8e6c83710280ebd427300c5742610079a44c14db5068d3fa3d670691a4aa7fa",
+    "rebuilt.xml": "b0c709de57ae0e9a400d151c18da17d283a6f31f7c7cdc62261a39d37a162060",
+    "direct.trace.jsonl": "06dca8b79dc110178c7afbe50fc64571baaf1b4a5cbb13a8ac2f4fb21a0b59f1",
+    "rebuilt.trace.jsonl": "06dca8b79dc110178c7afbe50fc64571baaf1b4a5cbb13a8ac2f4fb21a0b59f1",
+    "report.md": "3a2c4ee2708fe30a2be75b54c322265274341077a233d490ea53762dd3a52e3a",
+    "cleanup.json": "cfea505b15f3f07d19d2b057677ca891685b621d427f002669c2a8305cb45276"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Có callback không tạo lệnh trước lần chuyển thật. Xóa callback trống trong oracle, giữ đúng quan hệ nguồn và transfer.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

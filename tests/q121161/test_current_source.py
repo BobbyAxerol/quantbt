@@ -16,11 +16,15 @@ def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificat
     assert len(historical.members) == 777
     assert result["source_commit"] == guard.CURRENT_SOURCE_COMMIT
     assert result["source_commit"] != historical.source_commit
-    assert result["pair"] == {"core": "1.4.0", "native": "0.4.6"}
+    assert result["pair"] == {"core": "1.5.0", "native": "0.4.7"}
     assert historical.pair == ("1.2.1", "0.4.4")
     mac_delta = json.loads((guard.ROOT / guard.MAC_SOURCE_DELTA).read_text())["approved_delta"]
+    p0_delta = json.loads((guard.ROOT / guard.P0_SOURCE_DELTA).read_text())["approved_delta"]
+    assert len(p0_delta) == 270
     assert result["members"] == 1491 + sum(
-        int(before is None) - int(after is None) for before, after in mac_delta.values()
+        int(before is None) - int(after is None)
+        for delta in (mac_delta, p0_delta)
+        for before, after in delta.values()
     )
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]
@@ -173,3 +177,26 @@ def test_47_historical_failures_have_exact_nonempty_successor_inventory():
     assert rows == original
     assert len({r["current_node"] for r in mapping["rows"]}) == 47
     assert mapping["historical_status"] == "HISTORICAL_NOT_PASS_UNCHANGED"
+
+
+def test_release_150_delta_rejects_unrelated_runtime_edits():
+    data = json.loads((guard.ROOT / guard.RELEASE_150_DELTA).read_text())
+    changes = data["approved_delta"]
+    assert len(changes) == 14
+    assert {k for k in changes if k.endswith((".py", ".rs"))} == {
+        "src/quantbt/__init__.py",
+        "src/quantbt/core/generated_product_contracts.py",
+        "rust/crates/quantbt-domain/src/generated_product_contracts.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs",
+        "rust/crates/quantbt-engine/src/orders/parent_fill_basis.rs",
+    }
+    before = {k: v[0] for k, v in changes.items()}
+    after = {k: v[1] for k, v in changes.items()}
+    for altered in (after | {"src/quantbt/endpoint.py": "0" * 64},
+                    after | {"pyproject.toml": "0" * 64}):
+        with pytest.raises(AssertionError, match="source delta"):
+            guard._verify_successor_delta(
+                "Release 1.5.0", data["schema"], guard.RELEASE_150_DELTA,
+                guard.RELEASE_150_DELTA_SHA256, guard.P0_SOURCE_COMMIT,
+                guard.CURRENT_SOURCE_COMMIT, before, altered,
+            )

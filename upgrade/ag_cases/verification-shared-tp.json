@@ -1,0 +1,65 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "cae85f4dc3ec5f3c4021d6402c745d2ea17c081f50e33d50c1b1d81b67c34b67",
+  "roles": {
+    "direct": {
+      "passed": 24,
+      "junit": "78d0f72af4e63ffbf9cbd1d1d5ba2bfddaf117b2f30147fab45bb1c350345aa7",
+      "log": "0d94f28c68b07de41841344d539a27d44df81d6ff286bfdc7a623520965f376e",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 24,
+      "junit": "da7bb24b7bf8eebf35df557058da3856334e9c42aa4aeb988bb00b94b99dff9e",
+      "log": "90f2b248feb5767198b31d5bcb20d02ffad3211923b41fa279056b1ae0b36337",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.25-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.25-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.25-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.25-CloseIngressOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.50-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.50-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.50-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.50-CloseIngressOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.75-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.75-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.75-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[0-104.75-CloseIngressOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.25-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.25-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.25-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.25-CloseIngressOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.50-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.50-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.50-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.50-CloseIngressOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.75-ChronologicalOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.75-ChronologicalOHLCV1-rust]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.75-CloseIngressOHLCV1-python]",
+    "test_shared_tp_tick_clocks.py::test_exit_bar_and_fee_posting_follow_first_qualified_touch[1-104.75-CloseIngressOHLCV1-rust]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-shared-tp-425/scratch"
+    ],
+    "before": [
+      528681689088,
+      80880385
+    ],
+    "after": [
+      528681136128,
+      80880395
+    ],
+    "free_bytes_delta": -552960,
+    "free_inodes_delta": 10,
+    "allocated_upper_bound": 126976,
+    "manifest": "242b7d74edb781ae89d3f63ea10cbbb24e268ba138a79e1fbb0d033f067461da"
+  }
+}

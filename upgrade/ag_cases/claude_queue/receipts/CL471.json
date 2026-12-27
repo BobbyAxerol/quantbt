@@ -1,0 +1,38 @@
+{
+  "attempt": "CL471-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL471-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a59aaa8057d7eb3de5fc0f01467d0b2ece206608d7b0948d96e6d57871b0bcd2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_order_of_the_bills_decides_a_thin_wallet": 6,
+    "test_restore_between_the_bills": 12,
+    "test_two_bills_net_after_their_own_rounding": 18
+  },
+  "trace_kinds": {
+    "pair": 18,
+    "restore": 12,
+    "thin": 6
+  },
+  "sha256": {
+    "test_copy.py": "cdb7491c6bf2a50e408e480c86b41549f62310cfa9c5ab278307b96fdb231fae",
+    "plan_copy.md": "f2be59ef57e71f9d8b0b0a7236586e8e5acba3a4840440effb16c75dab868d48",
+    "direct.xml": "36a0596a12c7c872d69b2c3ad0978eba7dab170407e562edf489e059adfb7afc",
+    "rebuilt.xml": "a1384039c104ff38a492445332afb78ce8fa9e144aa2bac486b9faa8f3ea45e3",
+    "direct.trace.jsonl": "4b9f72a53c14afe4cd0f2cab49ab9f2a1f2148aabec7898aa0d17db59f05df61",
+    "rebuilt.trace.jsonl": "4b9f72a53c14afe4cd0f2cab49ab9f2a1f2148aabec7898aa0d17db59f05df61",
+    "report.md": "b2dee62f39f6f3c9763e7769bd62ddc166f0740671707da947ace86969d38741",
+    "cleanup.json": "af3e358ad6110e9168e386efe14fa993768ff90730e53f01034af36ffd45c8af"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Funding inverse và tiền thế chấp, hai bill trái chiều qua restore.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 36
+}

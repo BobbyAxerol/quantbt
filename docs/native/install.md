@@ -1,5 +1,8 @@
 # Native Companion Installation
 
+[Staged pair and migration](../migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 QuantBT has one public Python API and two release artifacts:
 
 | Distribution | Imported by users | Responsibility |
@@ -14,11 +17,18 @@ required native numeric capabilities need the exact compatible companion:
 pip install quantbt-engine
 ```
 
-The MAC release candidate pairs `quantbt-engine==1.4.0` with
-`quantbt-native==0.4.6` on the supported Linux profile. Use the staged
-candidate artifacts for qualification and the matching pair from the
-public index after publication. See the
-[MAC release plan](../../upgrade/implement.md#mac-v05-audit-to-release).
+The GitHub MAC release declared `quantbt-engine==1.4.0` with
+`quantbt-native==0.4.6`. This pair was not available together from
+PyPI on 2026-12-27. Check [distribution status](../release_packaging.md).
+Never install an unrelated native wheel to enable a feature.
+
+```bash
+python -m pip show quantbt-engine quantbt-native
+python -m pip check
+```
+
+For local qualification use a separate environment with the exact
+staged artifacts. Retain their hashes and check the native handshake.
 
 The published `v1.3.0` rollback baseline installs `quantbt-engine==1.3.0` with
 `quantbt-native==0.4.5` on the supported Linux profile. Six fresh PyPI

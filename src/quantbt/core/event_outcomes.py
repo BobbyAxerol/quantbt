@@ -97,6 +97,7 @@ def produce_event_outcomes(result, source):
     realized = fees = funding = adjustment = 0.
     fill_cursor = adjustment_count = checked_bar = 0
     previous_bar = 0
+    funding_legs = []
     termination_bar = None
     public_positions = result.positions.to_numpy()
 
@@ -113,6 +114,10 @@ def produce_event_outcomes(result, source):
         if sequence != ordinal or not previous_bar <= bar <= source.processed_bar:
             raise OutcomeInvalid("complete ordered native event sequence/calendar required")
         check_positions(bar)
+        if bar != previous_bar and funding_legs:
+            funding_by_bar[previous_bar] = math.fsum(funding_legs)
+            funding += funding_by_bar[previous_bar]
+            funding_legs.clear()
         previous_bar = bar
         if kind != 3:
             if not 0 <= symbol < len(positions):
@@ -135,7 +140,7 @@ def produce_event_outcomes(result, source):
                 near(gross, 0., "native event opening/scale-in cannot realize PnL")
             episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity, realized=gross,
                 fee=fee, sequence=sequence, bar=bar, timestamp=calendar[bar], reason="fill",
-                exact_opening_clock=False)
+                exact_opening_clock=False, running_total=type(source) is not EventOutcomeSourceV1)
             positions[symbol] = after
             realized += gross
             fees += fee
@@ -148,8 +153,7 @@ def produce_event_outcomes(result, source):
             for value in (quantity, gross, fee, writeoff):
                 near(value, 0., "native event funding has no fill/realized/fee/adjustment")
             episodes.funding(symbol=symbol, position=before, cost=cost)
-            funding += cost
-            funding_by_bar[bar] += cost
+            funding_legs.append(cost)
         elif kind == 2:
             if (fill_index != -1 or before == 0 or price <= 0 or symbol in terminated
                     or not source.non_fill_liquidation or adjustment_count):
@@ -193,6 +197,9 @@ def produce_event_outcomes(result, source):
         near(source.total_terminated_unrealized, 0., "native event no terminated unrealized")
     elif any(position != 0 for position in positions):
         raise OutcomeInvalid("native event non-fill liquidation left live inventory")
+    if funding_legs:
+        funding_by_bar[previous_bar] = math.fsum(funding_legs)
+        funding += funding_by_bar[previous_bar]
     for actual, expected, label in ((realized, source.total_realized, "total realized"),
             (fees, source.total_fee, "total fee"), (funding, source.total_funding, "total funding"),
             (adjustment, source.total_account_adjustment, "total account adjustment"),
@@ -210,10 +217,10 @@ def produce_event_outcomes(result, source):
             near(float(left), float(right), "native event " + label)
     records = episodes.finish(final_sequence=source.event_count,
         terminal_unrealized=dict(zip(source.symbols, source.terminal_unrealized)))
-    net = sum(row.net_pnl for row in records)
+    net = math.fsum(row.net_pnl for row in records)
     near(sum(row.gross_pnl for row in records), realized, "native event gross allocation")
     near(sum(row.allocated_fee for row in records), fees, "native event fee allocation")
-    near(sum(row.allocated_funding_cost for row in records), funding, "native event funding allocation")
+    near(math.fsum(row.allocated_funding_cost for row in records), funding, "native event funding allocation")
     unrealized = sum(source.terminal_unrealized)
     reconciled = source.initial_equity + net + unrealized + source.total_terminated_unrealized + adjustment
     near(reconciled, source.terminal_equity, "native event initial/net/unrealized/termination/adjustment identity")

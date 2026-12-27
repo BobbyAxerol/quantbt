@@ -27,6 +27,7 @@ DORMANT_PRODUCT_CLAIMS_CAPABILITY = 'financial_imported_dormant_product_claims_v
 FX_BOUNDARY_CAPABILITY = 'financial_imported_fx_source_boundary_v1'
 FX_INVALIDATION_BOUNDARY_CAPABILITY = 'financial_imported_fx_invalidation_boundary_v1'
 OPENING_FRONTIER_CAPABILITY = 'financial_imported_opening_frontier_v1'
+SPENT_IDENTITIES_CAPABILITY = 'financial_imported_spent_identities_v1'
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -404,6 +405,15 @@ def _native_imported_owner_boundary_v12(before, request, prefix):
                 prefix.requires_cumulative_order_history(), prefix.position_receipts())
     return (opening, tuple(profiles.values()), tuple(sorted(closed)), fx, prefix.product_claims(),
             tuple(row.wire() for row in products), (), None, None), None, False, False, ()
+
+
+def _native_imported_spent_identities_v1(before, prefix):
+    """Root postings of every predecessor owner: operation, source event and revision."""
+    require(type(prefix) is FinancialActionImportV1 and prefix.identity == before.action_import_identity(),
+            'spent identities require their sealed predecessor')
+    return [(row['operation_id'], row['source_event_id'], row['revision'])
+            for segment in prefix.history.segments for row in segment.pages.rows('account.operations')
+            if row['parent_row'] is None]
 
 
 def _native_imported_dormant_product_claims_v1(before, request, prefix):

@@ -1,0 +1,72 @@
+{
+  "attempt": "CL558-01",
+  "profile": "Synthetic offline. test_cash_and_virtual_ledger, test_control_no_late_transfer",
+  "receipt": ".maturin/claude-review-01/receipts/CL558-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ef247430982e897f6245d23a5f2aa5759e1e46b231e3e1da76e113ff50d80a73",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_cash_and_virtual_ledger": 16,
+    "test_control_no_late_transfer": 4,
+    "test_owner_at_fixing_is_readable": 16
+  },
+  "trace_kinds": {
+    "ledger": 16,
+    "attribution": 16,
+    "control_no_late": 4
+  },
+  "sha256": {
+    "test_copy.py": "373bdf5d7f5f40f1b5ba4fac9e8f89765cbb5d72b25e01322268989c17c5ddf5",
+    "plan_copy.md": "336d60168a40da0916beebe1a4675256426e4374c744c1c5016c087a5bf19721",
+    "direct.xml": "33de07cc80b3ecb041f59bb2a39a82f01a3f4a54cd21707306d1d7359b1e1c33",
+    "rebuilt.xml": "b1edaf54c2cc13d98d99282bcc2d108473906e2ebfc1bf183df6ec77af9a0068",
+    "direct.trace.jsonl": "f33b2c0d098ff6ab503923bbebcac78ac83d4f92a0ce85e4af96e8086999ce6b",
+    "rebuilt.trace.jsonl": "f33b2c0d098ff6ab503923bbebcac78ac83d4f92a0ce85e4af96e8086999ce6b",
+    "report.md": "93903f7f868dd432f433ba345d8460da61e1aab49ad6642d653dc479b77fb649",
+    "cleanup.json": "d32b69f0e4815a5ae5b485ee151d87dd824cc644e5b0628b301833b0aad3f727"
+  },
+  "failed_ids": [
+    "test_owner_at_fixing_is_readable[long-a-held-at-fixing-t30-payment]",
+    "test_owner_at_fixing_is_readable[long-a-held-at-fixing-t31-correction-reversed]",
+    "test_owner_at_fixing_is_readable[long-a-held-at-fixing-t31-correction]",
+    "test_owner_at_fixing_is_readable[long-b-held-at-fixing-t30-payment]",
+    "test_owner_at_fixing_is_readable[long-b-held-at-fixing-t31-correction-reversed]",
+    "test_owner_at_fixing_is_readable[long-b-held-at-fixing-t31-correction]",
+    "test_owner_at_fixing_is_readable[short-a-held-at-fixing-t30-payment]",
+    "test_owner_at_fixing_is_readable[short-a-held-at-fixing-t31-correction-reversed]",
+    "test_owner_at_fixing_is_readable[short-a-held-at-fixing-t31-correction]",
+    "test_owner_at_fixing_is_readable[short-b-held-at-fixing-t30-payment]",
+    "test_owner_at_fixing_is_readable[short-b-held-at-fixing-t31-correction-reversed]",
+    "test_owner_at_fixing_is_readable[short-b-held-at-fixing-t31-correction]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Correction funding tới wake chuyển nội bộ. Kiểm chủ tại fixing ngay cả khi report không đọc được.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_owner_at_fixing_is_readable[long-a-held-at-fixing-t30-payment]",
+    "request_hash": "e123e03dba525be130cb06b8bcc9f493e2d79bf7f1e86f542a19030e7cf9d56a",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": -20,
+          "b": 0,
+          "c": 0
+        },
+        "entitled": {
+          "a": 10,
+          "b": 0,
+          "c": 0
+        },
+        "received": 31,
+        "revision": 1
+      }
+    ]
+  }
+}

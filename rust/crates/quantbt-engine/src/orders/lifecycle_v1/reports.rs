@@ -4,6 +4,7 @@ use super::state::{reserve_slot, validate_times};
 use super::*;
 use crate::session::causal_clock::EventTimesV1;
 use std::cmp::Ordering;
+use std::collections::{BTreeMap, BTreeSet};
 
 impl SingleOrderV1 {
     /// Quantity reconciliation only. Commit the returned fact/correction with
@@ -63,23 +64,34 @@ impl SingleOrderV1 {
                     .ok_or(OrderErrorV1::ArithmeticUnderflow)?
                     .checked_add(quantity)
                     .ok_or(OrderErrorV1::ArithmeticOverflow)?;
-                (filled, report)
-            }
-            ExecutionValueV1::Cumulative { .. } if confirmation => (self.quantities.filled, report),
-            ExecutionValueV1::Cumulative { sequence, .. } => {
-                let mut book = CumulativeBook::before(&self.reports)?;
-                book.apply(report, admission, true)?;
-                let (frontier, total) = book.latest().ok_or(OrderErrorV1::InvalidTotal)?;
-                let filled_by = if matches!(
-                    admission,
-                    ReportAdmissionV1::AuthorizedCumulativeRestatement { .. }
-                ) {
-                    book.validate_revised_limits(sequence, &self.revisions)?;
-                    frontier
+                let check_prior = self
+                    .current_revision()
+                    .is_some_and(|r| r.id != report.order_revision);
+                let completing =
+                    self.lifecycle.is_working() && filled == self.quantities.accepted_total;
+                let frontier = if check_prior
+                    || (completing
+                        && self
+                            .reports
+                            .iter()
+                            .any(|r| r.report.times.economic >= report.times.economic))
+                {
+                    self.incremental_frontier(Some(report), check_prior)?
+                        .unwrap_or(report)
                 } else {
                     report
                 };
-                (total, filled_by)
+                (filled, frontier)
+            }
+            ExecutionValueV1::Cumulative { .. } if confirmation => (self.quantities.filled, report),
+            ExecutionValueV1::Cumulative { .. } => {
+                let mut book = CumulativeBook::before(&self.reports)?;
+                book.apply(report, admission, true)?;
+                let (frontier, total) = book.latest().ok_or(OrderErrorV1::InvalidTotal)?;
+                if self.revisions.len() > 1 {
+                    book.validate_revised_limits(&self.revisions)?;
+                }
+                (total, frontier)
             }
         };
         let lifecycle = self.lifecycle_after_report(filled, filled_by, report.times);
@@ -165,10 +177,7 @@ impl SingleOrderV1 {
         }
         let mut book = CumulativeBook::before(&self.reports)?;
         let deltas = book.apply_group(&rows, frontier)?;
-        let ExecutionValueV1::Cumulative { sequence, .. } = first.value else {
-            return Err(OrderErrorV1::ReportModeMismatch);
-        };
-        book.validate_revised_limits(sequence, &self.revisions)?;
+        book.validate_revised_limits(&self.revisions)?;
         let (filled_by, total) = book.latest().ok_or(OrderErrorV1::InvalidTotal)?;
         let lifecycle = self.lifecycle_after_report(total, filled_by, first.times);
         let after = self.with_quantity(lifecycle, self.quantities.accepted_total, total)?;
@@ -221,12 +230,23 @@ impl SingleOrderV1 {
         };
         let eligible = match self.lifecycle {
             LifecycleV1::PartiallyFilled => true,
-            LifecycleV1::Terminal(terminal) => {
-                terminal.reason == TerminalReasonV1::Filled
-                    && quantity == self.quantities.accepted_total
-                    && report.times.economic >= terminal.times.economic
-                    && report.times.available >= terminal.times.available
-            }
+            LifecycleV1::Terminal(terminal) => match terminal.reason {
+                TerminalReasonV1::Filled => {
+                    quantity == self.quantities.accepted_total
+                        && report.times.economic >= terminal.times.economic
+                        && report.times.available >= terminal.times.available
+                }
+                // A pre-close duplicate total arriving after cancellation
+                // is still a receipt, not a new economic snapshot that
+                // would freeze the quantity of the last actual execution.
+                TerminalReasonV1::Canceled | TerminalReasonV1::Expired => precedes(
+                    report.times.economic,
+                    report.economic_ordinal,
+                    terminal.times.economic,
+                    terminal.economic_ordinal,
+                ),
+                TerminalReasonV1::Rejected => false,
+            },
             _ => false,
         };
         self.mode == ReportModeV1::Cumulative
@@ -370,28 +390,89 @@ impl SingleOrderV1 {
             .ok_or(OrderErrorV1::InvalidCorrection)
     }
 
+    // The last packet delivered can belong to an earlier execution. Use
+    // the latest effective version of each fill, retaining its original
+    // economic position. A bust contributes neither lots nor a closing edge.
+    pub(super) fn incremental_frontier(
+        &self,
+        candidate: Option<ExecutionReportV1>,
+        check_prior: bool,
+    ) -> OrderResultV1<Option<ExecutionReportV1>> {
+        let mut seen = BTreeSet::new();
+        let mut totals = BTreeMap::new();
+        let mut last: Option<ExecutionReportV1> = None;
+        for report in candidate
+            .into_iter()
+            .chain(self.reports.iter().rev().map(|row| row.report))
+        {
+            let ExecutionValueV1::Incremental { fill, quantity, .. } = report.value else {
+                return Err(OrderErrorV1::ReportModeMismatch);
+            };
+            if !seen.insert(fill) || quantity == 0 {
+                continue;
+            }
+            if check_prior {
+                let total = totals.entry(report.order_revision).or_insert(0_u64);
+                *total = total
+                    .checked_add(quantity)
+                    .ok_or(OrderErrorV1::ArithmeticOverflow)?;
+            }
+            if let Some(previous) = last {
+                match compare_economic(
+                    previous.times.economic,
+                    previous.economic_ordinal,
+                    report.times.economic,
+                    report.economic_ordinal,
+                ) {
+                    Some(Ordering::Less) => last = Some(report),
+                    None => {
+                        last = Some(ExecutionReportV1 {
+                            economic_ordinal: None,
+                            ..previous
+                        })
+                    }
+                    _ => {}
+                }
+            } else {
+                last = Some(report);
+            }
+        }
+        if check_prior {
+            let mut filled = 0_u64;
+            for rev in &self.revisions {
+                filled = filled
+                    .checked_add(totals.remove(&rev.id).unwrap_or(0))
+                    .ok_or(OrderErrorV1::ArithmeticOverflow)?;
+                if filled > rev.terms.total {
+                    return Err(OrderErrorV1::Overfill {
+                        accepted: rev.terms.total,
+                        reported: filled,
+                    });
+                }
+            }
+            if let Some(id) = totals.keys().next() {
+                return Err(OrderErrorV1::UnknownRevision(*id));
+            }
+        }
+        Ok(last)
+    }
+
     pub(crate) fn validate_cumulative_restatements(&self) -> OrderResultV1<()> {
-        let first = self
-            .reports
-            .iter()
-            .filter_map(|row| match (row.admission, row.report.value) {
-                (
-                    ReportAdmissionV1::AuthorizedCumulativeRestatement { .. },
-                    ExecutionValueV1::Cumulative { sequence, .. },
-                )
-                | (
-                    ReportAdmissionV1::AuthorizedCumulativeGroup { .. },
-                    ExecutionValueV1::Cumulative { sequence, .. },
-                ) => Some(sequence),
-                _ => None,
-            })
-            .min();
-        if let Some(sequence) = first {
+        if self.mode == ReportModeV1::Cumulative
+            && (self.revisions.len() > 1
+                || self.reports.iter().any(|row| {
+                    matches!(
+                        row.admission,
+                        ReportAdmissionV1::AuthorizedCumulativeRestatement { .. }
+                            | ReportAdmissionV1::AuthorizedCumulativeGroup { .. }
+                    )
+                }))
+        {
             let book = CumulativeBook::before(&self.reports)?;
-            if book.latest().map(|(_, quantity)| quantity) != Some(self.quantities.filled) {
+            if book.latest().map_or(0, |(_, quantity)| quantity) != self.quantities.filled {
                 return Err(OrderErrorV1::InvalidTotal);
             }
-            book.validate_revised_limits(sequence, &self.revisions)?;
+            book.validate_revised_limits(&self.revisions)?;
         }
         Ok(())
     }

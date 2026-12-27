@@ -1,4 +1,4 @@
-use super::{envelope, liquidity, planner, pools, types::*, validation::*};
+use super::{envelope, exact_margin, liquidity, planner, pools, types::*, validation::*};
 use crate::account::{carry::LiquidityPointV1, native_currency::*};
 use quantbt_domain::ids::AccountId;
 
@@ -316,6 +316,24 @@ pub(super) fn snapshot(
             .zip(collateral)
             .map(|(m, c)| finite((m - c).max(0.0)))
             .transpose()?;
+        let exact_margin = match (usable, collateral, margin) {
+            (Some(profile), Some(collateral), Some(margin))
+                if exact_margin::is_needed(
+                    account, &base, request, profile, collateral, margin,
+                )? =>
+            {
+                let charges = exact_margin::charges(request, completed, |id| id == physical);
+                exact_margin::assess(account, request, &base, profile, charges)?
+            }
+            _ => None,
+        };
+        let (initial_shortfall, maintenance_shortfall) = match &exact_margin {
+            Some(exact) => (
+                Some(exact.initial_gap().max(0.0)),
+                Some(exact.maintenance_gap().max(0.0)),
+            ),
+            None => (initial_shortfall, maintenance_shortfall),
+        };
         let rows = liquidity::currency_liquidity(account, request, ladder, physical)?;
         for row in &rows {
             if row.shortfall_risk_value.is_none() {
@@ -421,6 +439,7 @@ pub(super) fn snapshot(
             initial_shortfall,
             maintenance_shortfall,
             currency_shortfall_risk_value,
+            exact_margin,
             status: status(&flags),
             flags,
             liquidity: rows,

@@ -18,8 +18,13 @@ def begin(owner,bar):
 def available(owner,symbol):
     if not configured(owner):return math.inf
     cap=owner.chronology.fill_capacity.quantities[owner._capacity_bar][symbol]
-    remaining=max(0.,cap-float(owner._capacity_used[symbol]))
-    return capacity_quantity_floor(remaining, float(owner.constraints.qty_step[symbol]))
+    used = float(owner._capacity_used[symbol])
+    step = float(owner.constraints.qty_step[symbol])
+    if step == 0.:
+        return max(0., cap - used)
+    # Subtract whole lots, not a cancellation-prone difference of quantities.
+    budget = capacity_quantity_floor(cap, step)
+    return max(0, round(budget / step) - round(used / step)) * step
 
 
 def can_cross(owner,state):

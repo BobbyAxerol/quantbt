@@ -1,0 +1,38 @@
+{
+  "attempt": "CL429-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL429-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2e133f7e15a4421ea0aa52af7cd2aab034ef74c6d87b4e9057b5dedb49ee5182",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 82,
+  "trace_rows_per_role": 82,
+  "distinct_trace_request_hashes": 82,
+  "test_groups": {
+    "test_nautilus_on_every_tick_of_the_path": 16,
+    "test_nautilus_on_the_four_prices_only": 2,
+    "test_quantbt_returns_to_the_limit": 64
+  },
+  "trace_kinds": {
+    "new": 64,
+    "peer": 18
+  },
+  "sha256": {
+    "test_copy.py": "51a35db0992154a1e89a46cc35a15e7c8857cf1e3bc4300d5a6cc502af50b05d",
+    "plan_copy.md": "346e0ebbf8f3aebb952d0f63a2e5fb1ca2957ee9ad92541ff2a2f79a097fc256",
+    "direct.xml": "e5f78992cb2886193f9f2c68958781d7bfe7ae1ec967aeecab6096f778279525",
+    "rebuilt.xml": "b0c36f045dd5441ae576e78e2e131b3a95ec81995fa9fc6d363bd58a9a7e8121",
+    "direct.trace.jsonl": "9f7f37c8ec986250cac4097c8d32eee8d85f28ca3db72ddddfc5e13c6a8509ab",
+    "rebuilt.trace.jsonl": "9f7f37c8ec986250cac4097c8d32eee8d85f28ca3db72ddddfc5e13c6a8509ab",
+    "report.md": "e1cc304256d42557c26ae09282381d42d545764997fe062eec32f6fc2a7454da",
+    "cleanup.json": "ead9f7ecc7b731b1f04a4d20e581fe37c9c85068fcd65a600d3ca1ba4d895464"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 82,
+  "assignment": "Stop-limit qua gap hai phía, quay về limit cùng phút.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 82
+}

@@ -51,10 +51,9 @@ executes an independent cash account or sums standalone equity curves.
 - Lifecycle edits cannot amend/replace/cancel another owner's order. Once
   ownership is enabled, cancel-all is restricted to the command owner, including
   the unassigned bucket. A parent/OCO relationship cannot cross owners.
-- Python V4 refuses use of an OCO group ID while that ID has a pending order
-  owned by another strategy. A rejected replacement preserves the working
-  target, its aliases and its priority. Rust scopes OCO siblings by owner, so
-  different owners may reuse an OCO group ID with independent orders.
+- V4/V5 scope chronological OCO siblings by owner on Python and Rust.
+  Different owners may reuse a group ID with independent orders. A rejected
+  replacement preserves the working target, its aliases and its priority.
 - Liquidation records non-fill terminal MTM and the account writeoff separately;
   it does not manufacture exit fills or realized trade outcomes.
 
@@ -65,6 +64,42 @@ realization split with the same total. Do not compare or sum those realization
 columns as if their cost-basis conventions were identical. Fees/funding are
 separate posted costs. With multiplier2and fee.001, account NAV from1000is
 1059.34; the supplied funding control instead ends1027.8.
+
+## Opposing owners on the same symbol
+
+On chronological V4/V5, distinguish a **signed position target** from
+a **fixed order size** before submitting an opposite instruction.
+Suppose A owns +5, B owns zero and the account holds no other lots.
+
+| B's instruction | Required sale with sufficient margin and depth | Final A | Final B |
+|---|---:|---:|---:|
+| Sell 8 lots | 8 | 0 | −3 |
+| Explicit `PortfolioTargetV1(-8)` with reversal enabled | 13 | 0 | −8 |
+| Target zero or reduce-only from B | 0 | +5 | 0 |
+
+A target across zero can close **all opposing owners** first. The target
+size is not a maximum order size. Use a fixed order to bound the submitted
+quantity. Use an owner-scoped reduction to protect other owners' lots.
+The target freezes in units at the first eligible price. Each retry uses
+the current NET quantity when opposed and the owner's quantity otherwise.
+Priority, expiry, margin, lot size, active closing policies and available
+depth still apply. A sequence of conflicting targets is order-dependent.
+
+For either sale, if only 2 lots execute, A retains 3, B owns zero and B
+pays that fill's fee. A realizes the change from its own cost basis.
+B's managed TP/SL cannot activate on this offset alone. Its first
+newly owned lot supplies the basis. A completed offset leaves no new
+protection. Check the [execution tests](../tests/q12116/test_opposing_owned_execution.py)
+and [competing targets](../tests/q12116/test_owner_exit_add_contention.py).
+
+For simultaneous long and short **virtual** allocations, use the
+[netted intent actor](alpha_portfolio.md#allocate-virtual-targets-on-one-instrument).
+An internal transfer at a declared reference changes sleeve PnL but
+creates no physical fee or volume. Attribute funding to the lots at
+fixing and use the effective revision at its receipt clock. A physical
+liquidation posting is already reflected in the trade flows. Do not add
+its realization to virtual mark PnL a second time.
+[Signed fees and transfer checks](../tests/q12116/test_cross_owner_cashflows.py).
 
 ## Reading results and callbacks
 

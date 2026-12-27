@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1195-03",
+  "profile": "Synthetic offline. test_lots_under_a_stop_are_not_for_sale, test_not_approved_short_stop_under_a_wide_price_band",
+  "receipt": ".maturin/claude-review-01/receipts/CL1195-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "77721be761329043d2375efd1b9d2dade31451db01bf8e5012b3754a2dcb0e23",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_lots_under_a_stop_are_not_for_sale": 12,
+    "test_not_approved_short_stop_under_a_wide_price_band": 2,
+    "test_restore_keeps_the_stop_whole": 16,
+    "test_the_same_while_the_stop_order_is_under_way": 6,
+    "test_without_names_the_account_would_sell_them": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 6,
+    "restore": 16,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "179b018a303b519ab3aa0fd886db4d28a3bfff764d7403d98e3e10f296bb4c95",
+    "plan_copy.md": "48ec355ec8fe28773dce5b27868887b01f66c0d2310ce4c4fb1c253ce7a965f3",
+    "direct.xml": "0672b4d9eaee608d31e6a3a7c31e2675bfc071d2a4205bf2fff660bca2710703",
+    "rebuilt.xml": "1d861f01acc26c96557017d63fc5c667f78b153acd22d4311951a7e91ae50863",
+    "direct.trace.jsonl": "fe4c77d78d170d168712d7895f3e86e6d8f0f1718c9b1a1484154c78c1405ab0",
+    "rebuilt.trace.jsonl": "fe4c77d78d170d168712d7895f3e86e6d8f0f1718c9b1a1484154c78c1405ab0",
+    "report.md": "5090c9a384ef58110a86bf36544e61262cd8def4ab5979eb4c2b62e70780e34c",
+    "cleanup.json": "1c2cd9e7551749ffa6df071ea7e3ebce2d74de8ba2c41967e2328222021b140b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "CL742, yêu cầu vượt phần đang sở hữu. Kiểm lệnh nhắm vào lot đang bị stop của owner khác giữ.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F15"
+}

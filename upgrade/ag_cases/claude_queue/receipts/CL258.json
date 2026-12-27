@@ -1,0 +1,34 @@
+{
+  "attempt": "CL258-04",
+  "profile": "Offline synthetic. Fill and funding correction receipt cutoffs",
+  "receipt": ".maturin/claude-review-01/receipts/CL258-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4c1662977216102ad1082212f85759c1983839fa9e71fb6a6112f68aac64b4c6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_cut_just_before_receipt_equals_a_request_that_never_had_the_revision": 8,
+    "test_fill_and_funding_revisions_together_at_the_receive_clock": 24,
+    "test_guard_funded_account_wants_the_correction_at_its_receive_clock": 4,
+    "test_one_revision_left_in_the_request": 24
+  },
+  "trace_kinds": {
+    "guard": 8,
+    "new": 36,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "f3dd8538d485bd3b0823befb6537f277de59e064f894197c00afe83da9435d82",
+    "plan_copy.md": "041a5b546d29ddd1a3ca9889d5e67daf4d09da88d941ca5ccfcf9f906207d44b",
+    "direct.xml": "3884b488ee676eaa675dfbe0c421fa883ad7a3ca341c8f17542dc6b039c18c30",
+    "rebuilt.xml": "966b07e6af1768ac8b054399a0a8fcbce8b4c6212da952479db89326b2eea5f7",
+    "direct.trace.jsonl": "e0fc9768d6ad1743dfacf38768190a9652154c658b2627de92bd6a24f64bc4ec",
+    "rebuilt.trace.jsonl": "e0fc9768d6ad1743dfacf38768190a9652154c658b2627de92bd6a24f64bc4ec",
+    "report.md": "3bbfbbf59df3348be4f1ae7c609f9a260cfbead42b51a18b1f1cabb8ed065adc",
+    "cleanup.json": "d144d8db5d63b0a3e41ef2223f840b6e67101c053cce5ac891d23281d8475631"
+  }
+}

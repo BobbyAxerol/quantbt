@@ -1,0 +1,46 @@
+{
+  "attempt": "CL913-01",
+  "profile": "Synthetic offline. test_cash_and_debt_in_one_bucket_are_not_netted, test_control_same_amount_as_cash",
+  "receipt": ".maturin/claude-review-01/receipts/CL913-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b5975c368ff3e328ca2b06057580e76353cc97cf86a0677d56cef2f5faf21401",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_cash_and_debt_in_one_bucket_are_not_netted": 4,
+    "test_control_same_amount_as_cash": 8,
+    "test_debt_and_collateral_with_opposite_rates": 20,
+    "test_mid_state": 2,
+    "test_overdraft": 2,
+    "test_rates_that_arrive_after_the_check": 4,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "loan": 20,
+    "cash": 8,
+    "not-netted": 4,
+    "late": 4,
+    "not-approved": 2,
+    "mid": 2,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "895cfb89b5a4124be6dd11f78f1b640ebe442ed833fb2ef0e6c9ee4fec23d8d7",
+    "plan_copy.md": "58d8364fe47e7c2fe25c463bddbd2ec76aa862da1685739fc325e76ba8d6b607",
+    "direct.xml": "cea12f6855b5d0745726d1ece13662b5c9439d389c5611741710baada52113fc",
+    "rebuilt.xml": "e04f3e3cd8c96f67e9456a980f918d8adcfb9f3b6172a8038b68c1c278a7c17f",
+    "direct.trace.jsonl": "a52ded9ab176606522caf9c55aad6ada3e6f2781efedd6b510e8eec2dc0a8fd0",
+    "rebuilt.trace.jsonl": "a52ded9ab176606522caf9c55aad6ada3e6f2781efedd6b510e8eec2dc0a8fd0",
+    "report.md": "accad1ef3fa3bcbf7d92467dc2693a8b5b10c4ca851629de4748cef241408105",
+    "cleanup.json": "90b9ff5ded7275c2e563ecaa3716d20b37013e40f2b59ff25c5f93cae60191c0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Hai tỷ giá ngược chiều, kiểm quy ước FX khi collateral âm",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F18"
+}

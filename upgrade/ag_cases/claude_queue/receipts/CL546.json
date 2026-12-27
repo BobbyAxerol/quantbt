@@ -1,0 +1,86 @@
+{
+  "attempt": "CL546-02",
+  "profile": "Synthetic offline. test_amend_then_print, test_hold_before_the_print",
+  "receipt": ".maturin/claude-review-01/receipts/CL546-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "bc7ca7e0bd452ccc1817a11d5209f8be159d83bc2a453d1feaea4e76c1a23082",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_amend_then_print": 12,
+    "test_hold_before_the_print": 6
+  },
+  "trace_kinds": {
+    "control": 10,
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "aeb992281a4d5ca6569790b499f5fdd767f1287b1c8041b801ff41594343d276",
+    "plan_copy.md": "0025f900df3ff34f98daeb47b4d4be3ea074fe381118c7441e84174f3506abef",
+    "direct.xml": "d3f6bafab8170094e5a0bbeb91a39cb78952f626a2f460c8855c0d6f6fa32320",
+    "rebuilt.xml": "2aafa1fd8985baa5338acf1efd0754113d803b4617fc3d0b7dc6bfb3d18bfa80",
+    "direct.trace.jsonl": "83e4b1e180472ab5cd6d465ea5882bcab670d7565c4076d9f1d8dd3f990b14cc",
+    "rebuilt.trace.jsonl": "83e4b1e180472ab5cd6d465ea5882bcab670d7565c4076d9f1d8dd3f990b14cc",
+    "report.md": "34ed4cbd7810e499a8d75ae6aca58d61e5596e691b115b05cbefbf9bfa067ed6",
+    "cleanup.json": "1ca6848ab2d38f61c80be305f443b883f1686af5d884b7cde2faa06dc4d6df43"
+  },
+  "failed_ids": [
+    "test_amend_then_print[cross-own-maker-after--1]",
+    "test_amend_then_print[cross-own-maker-after-1]",
+    "test_hold_before_the_print[cross-own-maker-after-1]"
+  ],
+  "reported_distinct_hashes": 12,
+  "assignment": "Amend chỉ giảm size của post-only so với đổi giá chéo. Đo quyền ưu tiên cũ sau reject.",
+  "pass_count_by_junit_per_role": 15,
+  "parent": "F14",
+  "sample_trace": {
+    "test_id": "test_amend_then_print[cross-own-maker-after-1]",
+    "request_hash": "d90b61e309a5871a012af2f4ffe46eccd70fce4167f281b7704f52a2f9ac4033",
+    "observed": {
+      "A": [],
+      "A_account": [
+        [
+          19495,
+          505
+        ],
+        [
+          50,
+          0
+        ]
+      ],
+      "B": [
+        [
+          99,
+          5
+        ]
+      ],
+      "reason_A": []
+    },
+    "expected": {
+      "A": [
+        [
+          99,
+          5
+        ]
+      ],
+      "A_account": [
+        [
+          19505,
+          0
+        ],
+        [
+          55,
+          0
+        ]
+      ],
+      "B": [],
+      "reason_A": [
+        "POST_ONLY_WOULD_TAKE"
+      ]
+    }
+  }
+}

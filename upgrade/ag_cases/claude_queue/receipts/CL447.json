@@ -1,0 +1,41 @@
+{
+  "attempt": "CL447-05",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL447-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e9b5d3f6fb15440e5f7bbf587149f3fa6853d238c85f4d4ba2ef68fc6fb4530f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 25,
+  "trace_rows_per_role": 25,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_a_minute_observed_after_two_seals_is_refused": 4,
+    "test_late_receipt_does_not_move_the_fill": 20,
+    "test_nautilus_moves_the_fill_to_the_delivery_time": 1
+  },
+  "trace_kinds": {
+    "quantbt": 20,
+    "control": 2,
+    "guard": 2,
+    "peer": 1
+  },
+  "sha256": {
+    "test_copy.py": "c4416228d4334411303446968d0a5f51eba7d1f49918cf3f8a20c26f5d6012e3",
+    "plan_copy.md": "bb4ab30d173d57ea90aa28974abedc86f33002e8bee2378f634bf51f629e0df4",
+    "direct.xml": "dd8a449fc00fc22631fab326321a7b6095741a67a5546d21fb44f7811e4ced82",
+    "rebuilt.xml": "c5dfca916e4bfc962d01cfb5f9407e50cd2e3d7443a6185ccf255ac7866ece2e",
+    "direct.trace.jsonl": "aa8ea7de1c7b976a9272b3ed39996af5436c301b8843e4c661d55e89ebb0976d",
+    "rebuilt.trace.jsonl": "aa8ea7de1c7b976a9272b3ed39996af5436c301b8843e4c661d55e89ebb0976d",
+    "report.md": "48be7d5da277ba581d5ef84fb83a007dfcc35d1680910d3944acd963f43a4463",
+    "cleanup.json": "9231eb660bff00a593afcf664e8521384311c034dae53f3e7e9fec44f101079a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 25,
+  "assignment": "Mất trật tự quan sát trong BAR1M, receipt trễ qua hai seal.",
+  "coverage_gap": "Phút quan sát tới sau hai seal không có tuyến công khai",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 25
+}

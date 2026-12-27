@@ -1,0 +1,49 @@
+{
+  "attempt": "CL584-06",
+  "profile": "Synthetic offline. test_a_later_minute_gets_no_new_attempt_after_the_maximum, test_a_triggered_stop_uses_one_later_touch_in_the_next_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL584-06",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "657d2a250ec0eeb171c862b6e472bc88d7059d6f1f70e0fa3327f65df011ac1a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 52,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 65,
+  "test_groups": {
+    "test_a_later_minute_gets_no_new_attempt_after_the_maximum": 4,
+    "test_a_triggered_stop_uses_one_later_touch_in_the_next_minute": 2,
+    "test_control_minimum_at_the_stop_value_passes": 1,
+    "test_control_nothing_refused_leaves_nothing_open": 1,
+    "test_control_path_where_the_stop_takes_everything_has_no_refusal": 2,
+    "test_each_pass_of_the_stop_level": 18,
+    "test_not_approved_reference_price_of_the_stop_minimum": 3,
+    "test_refused_leftover_stop_is_bounded_and_gets_nothing_on_the_way_back": 6,
+    "test_restore_after_the_first_minute_seals": 4,
+    "test_restore_keeps_the_refusals": 2,
+    "test_the_second_minute_does_not_change_the_first": 3,
+    "test_the_way_back_through_the_level_gets_no_new_capacity": 3,
+    "test_what_is_left_after_the_stop_is_refused": 3
+  },
+  "trace_kinds": {
+    "control": 13,
+    "new": 30,
+    "restore": 6,
+    "not-approved": 17
+  },
+  "sha256": {
+    "test_copy.py": "ba9cf01b0e154e2cc5f455f5995ba9ccf66420163c1d943c15d85fbc5d1af488",
+    "plan_copy.md": "2dfba835f531e8d0682eac9dbbd9c24edc96f063eaf03e0b2785b419a41bcdb2",
+    "direct.xml": "77bbaa3c74a71f7b32192d5d8241a818a364d65dfa8432ce15ccd7a5c7e1bd88",
+    "rebuilt.xml": "f4c3b3f76064437e49c950c7cb8759815567280fde5f87228405b16c42390afd",
+    "direct.trace.jsonl": "afac4fa54d56de438fe597a42c03cc4d8c195c7a61b01dd74fa62e80f639d53f",
+    "rebuilt.trace.jsonl": "afac4fa54d56de438fe597a42c03cc4d8c195c7a61b01dd74fa62e80f639d53f",
+    "report.md": "d910e3e18eff5dd156d6fa201cf06577c200082dd71755ad854d9fc182dc891f",
+    "cleanup.json": "baf4ea039c10d73aaa9b0150e9a0ce58f6c9128d78c884059a5119e9b99bfdf4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 65,
+  "assignment": "BAR1M, stop chạm sau entry ở đỉnh shared waypoint rồi quay đầu qua stop lần hai. Kiểm retry budget mỗi lần đi qua, không dùng lại một điểm.",
+  "pass_count_by_junit_per_role": 52,
+  "parent": "F17"
+}

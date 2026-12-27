@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1080-01",
+  "profile": "Synthetic offline. test_before_the_takeover, test_deficit_against_the_fund",
+  "receipt": ".maturin/claude-review-01/receipts/CL1080-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "daaf4a4c9c9be2c092c9bf46dbf02fb59d4bf9d412655227f6faab8aa1b35a72",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_before_the_takeover": 6,
+    "test_deficit_against_the_fund": 24,
+    "test_restore": 30
+  },
+  "trace_kinds": {
+    "fund": 24,
+    "mid": 6,
+    "restore": 30
+  },
+  "sha256": {
+    "test_copy.py": "a1172e77c6ab7f0c11cb947219cbae4d78b3d25190abb203d2d02c8f08bfb54e",
+    "plan_copy.md": "90519d992a2d6439f9e84d6143cae416783a5e447dafa5242dab255c4b9a5b6d",
+    "direct.xml": "f8f8520e846b01b5e0022c66ecf912deba38c6ab0be02ce1fc9f30b0f294983e",
+    "rebuilt.xml": "f2b6b24a1cac4a87aee60d1971cdec17e546c81a4b6bf983106d5342d29a5bce",
+    "direct.trace.jsonl": "aed16131b830f5a9c5b71bc1269e145599ce6e06b49b9c67c947419dcc5b8cf7",
+    "rebuilt.trace.jsonl": "aed16131b830f5a9c5b71bc1269e145599ce6e06b49b9c67c947419dcc5b8cf7",
+    "report.md": "f0fe4bf93228a1704a78a8793c7d207c182ba73553e6b97668ac48db70805efe",
+    "cleanup.json": "62e04482efc3ff0e57275ef4a0f2fc728dd8c25083379552f2d9c8439e59c25b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Đối soát rủi ro sau pool cạn. Kiểm thiếu hụt ít hơn quỹ một count.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}

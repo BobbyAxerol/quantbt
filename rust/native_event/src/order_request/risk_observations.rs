@@ -69,10 +69,12 @@ pub(super) fn source(
             .collect::<std::collections::BTreeSet<_>>()
             .len()
             == accounts.len()
-        && matches!(risk.profiles.first().map(|profile| &profile.method),
-            Some(RiskMethodV1::CrossGross(pool)) if risk.profiles.len() == accounts.len()
-                && risk.profiles.iter().zip(accounts).all(|(profile, account)|
-                    profile.account == *account && profile.method == RiskMethodV1::CrossGross(*pool)))
+        && quantbt_engine::account::risk::declared_hedge_pool(risk, accounts).is_some()
+        && risk
+            .profiles
+            .iter()
+            .zip(accounts)
+            .all(|(profile, account)| profile.account == *account)
         && let Some(liquidity) = optional_attr(bundle, "liquidity_bundle")?.filter(|v| !v.is_none())
     {
         let fidelity = liquidity

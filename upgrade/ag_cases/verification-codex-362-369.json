@@ -1,0 +1,47 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "submitted_sha256": "5c5c9ba06d06602dcb934e9cdb5c873c49bc2e590a6bf4925b7ac0aab458cb14",
+  "stricter_sha256": "da9d13a282622459fde349d0a8d1271441b0bb8f70263fbe4733b6d0f77fd144",
+  "bar_test_sha256": "dc25bbf796362a6e410dc17900fdfff5c7af333dbc6bb788c182d332525351d4",
+  "roles": {
+    "direct": {
+      "passed": 258,
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "log": "4ab0461f741ba564b8ec9d2cb793ff00d887bcfbe38f6ae31ef21584ff7f2c54",
+      "xml": "7a78dbbec950916c7a964c5bfecdbbb89ffa983e13dd8b5612dab7203d96a2c3",
+      "workload": "7d8af21e0a6802d1880c35a437058154ebbc3c464eb5fa84c602d4ff1f0518ae",
+      "independent": {
+        "checked": 48,
+        "sign_pairs": 24,
+        "mutated": 48,
+        "inputs": 53,
+        "credit_rate_inputs": 24
+      }
+    },
+    "rebuilt": {
+      "passed": 258,
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "log": "72c77a9bea910074e2488069110e56341337d67e681a9a9963e03358b878d281",
+      "xml": "7ace7a1e6121f4a8f357474be32f41dd6cb7e2cd6c199eab886c3b6a9ecba18c",
+      "workload": "7d8af21e0a6802d1880c35a437058154ebbc3c464eb5fa84c602d4ff1f0518ae",
+      "independent": {
+        "checked": 48,
+        "sign_pairs": 24,
+        "mutated": 48,
+        "inputs": 53,
+        "credit_rate_inputs": 24
+      }
+    }
+  },
+  "cases": {
+    "test_ag_r362_funding_without_depth_second_rate_sign_flip.py": 54,
+    "test_funding_without_depth.py": 72,
+    "test_bar1m_rational_frontier.py": 72,
+    "test_oma_bar1m_lifecycle.py": 28,
+    "test_bar1m_fractional_cancel_competition.py": 32
+  },
+  "scope": "Synthetic only. 32 sub-nanosecond tests and 54 AG362 IDs including 24 credit-rate scenarios not in the baseline matrix. Remaining 172 regression IDs."
+}

@@ -1,0 +1,99 @@
+{
+  "status": "SOURCE_PASS_ONLY",
+  "before": {
+    "review": {
+      "status": "REPRODUCED",
+      "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+      "direct": {
+        "total": 72,
+        "failed": [
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-None-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-None-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-order1-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-order1-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-B-order2-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-B-order2-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-None-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-None-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-order1-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-order1-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-B-order2-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-B-order2-implicit-prepared]"
+        ],
+        "junit": "f7712ded62583a42e1036bae678fe5d174e1e7407ce224eae7c8df1958846823"
+      },
+      "rebuilt": {
+        "total": 72,
+        "failed": [
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-None-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-None-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-order1-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-A-order1-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-B-order2-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[data-B-order2-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-None-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-None-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-order1-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-A-order1-implicit-prepared]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-B-order2-implicit-direct]",
+          "test_one_missing_clock_does_not_hide_another_symbols_exit[closes-B-order2-implicit-prepared]"
+        ],
+        "junit": "84451d293e50b1e40c691a6b0ad36c744c0ee53bfb86cd3d3228d2b0f53feb7f"
+      }
+    },
+    "cleanup": {
+      "status": "PASS_CLEANUP",
+      "retained": 13,
+      "removed": [
+        ".maturin/codex-calendar-438-before/scratch"
+      ],
+      "before": [
+        528607526912,
+        80878587
+      ],
+      "after": [
+        528608825344,
+        80878632
+      ],
+      "free_bytes_delta": 1298432,
+      "free_inodes_delta": 45,
+      "allocated_upper_bound": 1400832,
+      "manifest": "0eda63e58a50f5655bf7345b054d94028140693c11d263dbd08db4c2651a9000"
+    }
+  },
+  "source": {
+    "review": {
+      "passed": 182,
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "endpoint": "a5dab8d6fe632618f1110904f95e7e499af6f4b08a376e196944105c12d3dd92",
+      "junit": "92d37d3a1933e77231c60a923ba23cd1256966ccb88ee20b42028b3a79d1929c",
+      "counts": {
+        "tests.q12116.test_portfolio_missing_clock": 72,
+        "tests.q12116.test_portfolio_sparse_union": 24,
+        "tests.test_mac_p07_portfolio_market_authority": 86
+      }
+    },
+    "cleanup": {
+      "status": "PASS_CLEANUP",
+      "retained": 10,
+      "removed": [
+        ".maturin/codex-calendar-438-source/scratch"
+      ],
+      "before": [
+        528597323776,
+        80878460
+      ],
+      "after": [
+        528598929408,
+        80878494
+      ],
+      "free_bytes_delta": 1605632,
+      "free_inodes_delta": 34,
+      "allocated_upper_bound": 1687552,
+      "manifest": "89d4c12795a5badb95a3327689dbbd6b453540a7ac3bc7984b3fa37436641f4d"
+    }
+  },
+  "base": "b519fce509c336681f4bf21debe332e5d9f486b2",
+  "patch": "3523bd73eba86dc00ef26ecbd41170945f60c40ac2b1ece98d123d45a01b537e",
+  "core_manifest": "10e0a98ba0b4781547142b9580225b1337efa60dd86a49dd142a541f12a050f6"
+}

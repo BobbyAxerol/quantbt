@@ -1,0 +1,40 @@
+{
+  "attempt": "CL463-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL463-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e8315b7b5f0b464eaee91722f10ac50d229e9fd6c466f50e6d6b62e51303c09e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_base_mark_one_tick_from_the_fill_price": 8,
+    "test_restore_between_buy_and_sale": 4,
+    "test_token_rebate_needs_no_token_and_is_valued_at_fx": 6,
+    "test_token_wallet_pays_and_fx_only_values": 36
+  },
+  "trace_kinds": {
+    "token_fee": 36,
+    "base_mark": 8,
+    "rebate": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "cef614a2fc313e5e98f816634a6a6e412b92f53a90ead5ca4e3d852a5947e71d",
+    "plan_copy.md": "f862d59cbd4fea2bc29de3657de8d2bb5807c076b22fd3dae8979626f35cec80",
+    "direct.xml": "9867f7fdaea43b9ced0baeb6c54e8d6d627441b31d10c96a915c68e53f923ca1",
+    "rebuilt.xml": "3008b11f60eb6a1e9e5a2bed7c649ee8d7df8f4638f13b18ad28c7d001857b3e",
+    "direct.trace.jsonl": "af14982c219b873d5f9e9ad5e836392296a2d75beb89e7f106aec4d53930dc15",
+    "rebuilt.trace.jsonl": "af14982c219b873d5f9e9ad5e836392296a2d75beb89e7f106aec4d53930dc15",
+    "report.md": "6b838691dbf406884d0ebc71b1b03f7f1f6599dcfc0ec32327e4f8f8fe61755a",
+    "cleanup.json": "9143c8c16c648b5fc270566eefb50730b23cf746e5825c8a890ab81a3698458d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 54,
+  "assignment": "Phí và hoàn phí theo lot, FX lệch một tick so với lot cuối.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 54
+}

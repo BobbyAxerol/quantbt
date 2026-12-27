@@ -6,6 +6,8 @@ use serde::{Deserialize, Serialize};
 
 pub const FINANCIAL_CHECKPOINT_SCHEMA_V1: &str = "quantbt.financial_owner_checkpoint.v1";
 const MAGIC: &[u8; 8] = b"QBTFC001";
+/// The same packet followed by nonzero released protection rights.
+const RELEASED_MAGIC: &[u8; 8] = b"QBTFR001";
 const HEADER: usize = 48;
 fn invalid() -> FinancialErrorV1 {
     FinancialErrorV1::InvalidInput("financial checkpoint identity, state or integrity")
@@ -131,13 +133,21 @@ impl CarrySessionV1 {
             "arm financial durable checkpoint before dispatch",
         ))?;
         self.validate_durable_state()?;
-        let body = codec::encode(&BorrowedPacket {
+        let released = self.released_protection_rows();
+        let mut body = codec::encode(&BorrowedPacket {
             session: self,
             caller: &caller,
         })
         .map_err(|_| invalid())?;
+        if !released.is_empty() {
+            body.extend(codec::encode(&released).map_err(|_| invalid())?);
+        }
         let mut packet = Vec::with_capacity(HEADER + body.len() + 32);
-        packet.extend_from_slice(MAGIC);
+        packet.extend_from_slice(if released.is_empty() {
+            MAGIC
+        } else {
+            RELEASED_MAGIC
+        });
         packet.extend_from_slice(&(body.len() as u64).to_le_bytes());
         packet.extend_from_slice(&identity);
         packet.extend_from_slice(&body);
@@ -159,7 +169,7 @@ impl CarrySessionV1 {
         let expected = self.initial_checkpoint_identity()?;
         if bytes.len() < HEADER + 32
             || bytes.len() > codec::MAX_BYTES + HEADER + 32
-            || &bytes[..8] != MAGIC
+            || (&bytes[..8] != MAGIC && &bytes[..8] != RELEASED_MAGIC)
             || bytes[16..48] != expected
             || u64::from_le_bytes(bytes[8..16].try_into().unwrap())
                 != (bytes.len() - HEADER - 32) as u64
@@ -167,8 +177,15 @@ impl CarrySessionV1 {
         {
             return Err(invalid());
         }
-        let packet: Packet =
-            codec::decode(&bytes[HEADER..bytes.len() - 32]).map_err(|_| invalid())?;
+        let body = &bytes[HEADER..bytes.len() - 32];
+        let mut packet: Packet;
+        if &bytes[..8] == RELEASED_MAGIC {
+            let released;
+            (packet, released) = codec::decode(body).map_err(|_| invalid())?;
+            packet.session.restore_released_protection(released)?;
+        } else {
+            packet = codec::decode(body).map_err(|_| invalid())?;
+        }
         let caller = CallerStateV1::new(
             packet.caller.schema().to_owned(),
             packet.caller.bytes().to_vec(),
@@ -249,9 +266,76 @@ impl CarrySessionV1 {
         restored.restore_bar_publication()?;
         if let Some(order) = &mut restored.order_execution {
             order.rotate_durable_liquidity_authority()?;
+            if let (Some(exchange), Some(client)) =
+                (&order.liquidity, &mut order.received_liquidity)
+            {
+                use crate::orders::execution_v1::OrderActionV1;
+                if !exchange.spec().fidelity.is_bar_model() {
+                    // Count pending as well as delivered envelopes. A legacy
+                    // retry may already be scheduled to beat the first receipt.
+                    let published = restored
+                        .economic
+                        .values()
+                        .filter(|event| {
+                            matches!(
+                                event.action,
+                                CarryActionV1::Order(OrderActionV1::LiquidityFeedback { .. })
+                            )
+                        })
+                        .count();
+                    if published as u64 != exchange.counters().events {
+                        return Err(FinancialErrorV1::InvalidInput(
+                            "depth publication count in checkpoint; replay before retransmission",
+                        ));
+                    }
+                }
+                client.rebind_received_resets(restored.economic.values().filter_map(|event| {
+                    let source = match &event.action {
+                        CarryActionV1::Order(
+                            OrderActionV1::LiquidityFeedback { source_event_id }
+                            | OrderActionV1::BarLiquidityFeedback {
+                                source_event_id, ..
+                            }
+                            | OrderActionV1::BarLiquidityFeedbackV2 {
+                                source_event_id, ..
+                            },
+                        ) => *source_event_id,
+                        _ => return None,
+                    };
+                    let (_, Some(delivery)) =
+                        restored.clock.registered_dispatch_v1(event.event_id)?
+                    else {
+                        return None;
+                    };
+                    let (_, ordinal) = restored.clock.registered_dispatch_v1(source)?;
+                    let CarryActionV1::Order(OrderActionV1::Liquidity(row)) =
+                        &restored.economic.get(&source)?.action
+                    else {
+                        return None;
+                    };
+                    Some((delivery, ordinal?, event.available_at, row))
+                }))?;
+            }
+            for book in [&mut order.liquidity, &mut order.received_liquidity]
+                .into_iter()
+                .flatten()
+            {
+                use crate::orders::execution_v1::OrderActionV1;
+                book.rebind_level_clocks(restored.economic.values().filter_map(|source| {
+                    match &source.action {
+                        CarryActionV1::Order(OrderActionV1::Liquidity(row)) => {
+                            Some((row, source.economic_at, source.available_at))
+                        }
+                        _ => None,
+                    }
+                }))?;
+            }
         }
         if let Some(history) = &mut restored.observations {
             history.rebind_checkpoint_cache(restored.account.owner);
+        }
+        if let Some(handoff) = restored.imported_correction().cloned() {
+            handoff.journal.carry_bases(&mut restored.account)?;
         }
         restored.inherited_work = Some(lineage);
         Ok(restored)
@@ -352,7 +436,7 @@ impl CarrySessionV1 {
             self.validate_modeled_immediate_checkpoint()?;
             self.validate_depth_definition_checkpoint()?;
             self.validate_modeled_suffix_checkpoint()?;
-            self.validate_modeled_quote_fok_checkpoint()?;
+            self.validate_modeled_quote_checkpoint()?;
             if order.paused_for_callback {
                 self.order_decision_view()?;
             }

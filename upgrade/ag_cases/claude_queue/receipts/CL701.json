@@ -1,0 +1,69 @@
+{
+  "attempt": "CL701-01",
+  "profile": "Synthetic offline. test_guard_digest_refuses_every_changed_clock, test_guard_trusted_checkpoint_digest",
+  "receipt": ".maturin/claude-review-01/receipts/CL701-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "ea98f564d7a4e08d9fef136871e8fd22dc64a367eb70154a710aca83af8f93cd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_guard_digest_refuses_every_changed_clock": 4,
+    "test_guard_trusted_checkpoint_digest": 8,
+    "test_known_f15_witness_original_on_a_feedback_clock": 2,
+    "test_original_money_and_bill": 4,
+    "test_pinned_today_not_approved_copy_with_a_new_digest": 16,
+    "test_pinned_today_not_approved_forged_checkpoint_with_its_own_digest": 4,
+    "test_pinned_today_not_approved_rows_changed_under_a_feedback_policy": 2
+  },
+  "trace_kinds": {
+    "contract": 6,
+    "not-approved": 22,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "1fd02d6f607732fd68ec5142816b98248e60e6658e073f2476d1901e8c77613b",
+    "plan_copy.md": "f67fdb0ce225df96f130ea1ad26391ebbaa118bed6dc7ca900d50f6047db987e",
+    "direct.xml": "02ff3f35241dbdc57073b61ea7d236fc79fc11903c6baf467fc6f73839ab4504",
+    "rebuilt.xml": "a2803ee2f617ef3abc24e769926d3cca46e5b96404e644807ca670e2bb95827c",
+    "direct.trace.jsonl": "3191a774d16a88856a0cff4df74fb4a4fb6187cf9031014cbf3bce1052a231fb",
+    "rebuilt.trace.jsonl": "3191a774d16a88856a0cff4df74fb4a4fb6187cf9031014cbf3bce1052a231fb",
+    "report.md": "8a1406efb51489d6da8bc15dc55c4efb5198375e88b984222ce764c8de4790ba",
+    "cleanup.json": "23a4ac1c49ef719d59e9a97d39e152b3b5eea2cc210fb49f92924f280b53de27"
+  },
+  "failed_ids": [
+    "test_known_f15_witness_original_on_a_feedback_clock[long]",
+    "test_known_f15_witness_original_on_a_feedback_clock[short]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Hai callback có clock giống nhau, sửa cặp ID nguồn và dispatch cùng lúc trên bản sao. Ghi ranh giới xác thực digest riêng với clock.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_known_f15_witness_original_on_a_feedback_clock[long]",
+    "request_hash": "65a283a3840554557c6c19ea256375b785bfda4a0aa3bc3b0670f4229fe40958",
+    "observed": [
+      19980,
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": [
+      19980,
+      [
+        {
+          "amounts": {
+            "a": 0,
+            "b": -10
+          },
+          "entitled": {
+            "a": 0,
+            "b": 10
+          },
+          "received": 30
+        }
+      ]
+    ]
+  }
+}

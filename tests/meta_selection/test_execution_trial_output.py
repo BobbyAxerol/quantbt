@@ -8,6 +8,7 @@ import pandas as pd
 import pytest
 
 from examples.wfo_meta_execution import generate, make_endpoint, market
+from quantbt import ChronologicalOHLCV1
 from quantbt.endpoint import _make_walkforward_endpoint_scorer
 from quantbt.optimization.execution_trial_output import execution_trial_config
 from quantbt.optimization.meta_selection.common import wire
@@ -18,13 +19,17 @@ from quantbt.wfo_execution import execute_window
 
 
 @pytest.mark.parametrize("route", ("event_driven", "order_commands"))
-@pytest.mark.parametrize("clock", ("event_lifecycle_v2_next_bar_close", "event_lifecycle_v3_next_open"))
-def test_trial_paths_measurement_and_final_audit_are_identical(route, clock):
+@pytest.mark.parametrize("chronological", (False, True), ids=("v2", "v4"))
+def test_trial_paths_measurement_and_final_audit_are_identical(route, chronological):
     endpoint = make_endpoint(route, "off", trials=2)
-    config = replace(endpoint.config.wfo_execution_config, execution_contract=clock)
+    config = replace(endpoint.config.wfo_execution_config, execution_contract="event_lifecycle_v2_next_bar_close")
+    data = market(end="2021-03-15")
+    if chronological:
+        opening = (data.index - pd.Timedelta("12h")).as_unit("ns")
+        config = replace(config, execution_contract=ChronologicalOHLCV1(tuple(opening.asi8), "OHLC"),
+                         reactive_kernel_mode="single_pass", audit_mode="native_trace")
     trial = execution_trial_config(config, route=route,
         metadata={"execution_trial_output": "account_paths_v1"})
-    data = market(end="2021-03-15")
     output = generate(route, data, {"window": 5}, data.index)
     audit = execute_window(config, data, output)
     compact = execute_window(trial, data, output)
@@ -32,7 +37,12 @@ def test_trial_paths_measurement_and_final_audit_are_identical(route, clock):
         np.testing.assert_array_equal(getattr(audit, field), getattr(compact, field))
     assert audit.fills == compact.fills
     assert audit.liquidated == compact.liquidated
-    assert audit.full_report(trading_days=365, scope="full") == compact.full_report(trading_days=365, scope="full")
+    audit_report = dict(audit.full_report(trading_days=365, scope="full"))
+    trial_report = dict(compact.full_report(trading_days=365, scope="full"))
+    if chronological:
+        assert audit_report.pop("closed_outcomes_v1")["status"] == "available"
+        assert trial_report.pop("closed_outcomes_v1")["status"] == "unavailable"
+    assert audit_report == trial_report
     adapter = ResultMetricAdapter(canonical_metric_contract())
     kwargs = dict(expected_index=data.index, economics_id=economics_identity(config),
         input_signature=market_signature(data, data.index, config=config), execution_config=config)
@@ -40,7 +50,7 @@ def test_trial_paths_measurement_and_final_audit_are_identical(route, clock):
     assert config.report_level == "audit"
     assert trial.report_level == "standard"
     if route == "event_driven":
-        assert audit.metadata["oracle_engine_runs"] == 1
+        assert audit.metadata["oracle_engine_runs"] == (0 if chronological else 1)
         assert compact.metadata["oracle_engine_runs"] == 0
 
 

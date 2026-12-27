@@ -1,6 +1,9 @@
 //! Boundary and first-passage math for the chronological clock correction.
 //! No account mutation or public execution capability is implemented here.
 
+mod sum;
+pub(crate) use sum::SimultaneousSum;
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BoundaryAccountV1 {
     pub equity: f64,
@@ -49,6 +52,34 @@ fn vector(values: &[f64], length: usize, name: &str, allow_zero: bool) -> Result
     Ok(())
 }
 
+/// Signed exposure for a price move or funding basis on committed lots.
+/// Use the same decimal factors as margin, retaining the no-grid fallback.
+pub fn signed_grid_value(quantity: f64, price: f64, multiplier: f64, step: f64) -> f64 {
+    if step <= 0.0 || price == 0.0 || quantity == 0.0 {
+        return quantity * price * multiplier;
+    }
+    let value = crate::session::owned_execution::grid_notional(
+        quantity.abs(),
+        step,
+        price.abs(),
+        multiplier,
+    );
+    if (quantity < 0.0) != (price < 0.0) {
+        -value
+    } else {
+        value
+    }
+}
+
+fn risk_notional(qty: f64, price: f64, multiplier: f64, steps: Option<&[f64]>, i: usize) -> f64 {
+    match steps {
+        Some(grid) if grid[i] > 0.0 => {
+            crate::session::owned_execution::grid_notional(qty.abs(), grid[i], price, multiplier)
+        }
+        _ => qty.abs() * price * multiplier,
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn mark_boundary(
     equity: f64,
@@ -59,6 +90,72 @@ pub fn mark_boundary(
     multipliers: &[f64],
     leverages: &[f64],
     maintenance_ratios: &[f64],
+) -> Result<BoundaryAccountV1, String> {
+    mark_boundary_with_steps(
+        equity,
+        positions,
+        previous_valuation_prices,
+        valuation_prices,
+        risk_prices,
+        multipliers,
+        leverages,
+        maintenance_ratios,
+        None,
+    )
+}
+
+/// TwoSum followed by renormalization keeps charges smaller than one
+/// account ULP available for later postings. Never use an epsilon for cash.
+#[inline]
+pub fn post_equity(balance: f64, residual: &mut f64, delta: f64) -> f64 {
+    let sum = balance + delta;
+    let part = sum - balance;
+    let error = (balance - (sum - part)) + (delta - part);
+    let correction = error + *residual;
+    let value = sum + correction;
+    let low = value - sum;
+    *residual = (sum - (value - low)) + (correction - low);
+    value
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn mark_boundary_with_steps(
+    equity: f64,
+    positions: &[f64],
+    previous_valuation_prices: &[f64],
+    valuation_prices: &[f64],
+    risk_prices: &[f64],
+    multipliers: &[f64],
+    leverages: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+) -> Result<BoundaryAccountV1, String> {
+    mark_with_residual(
+        equity,
+        positions,
+        previous_valuation_prices,
+        valuation_prices,
+        risk_prices,
+        multipliers,
+        leverages,
+        maintenance_ratios,
+        steps,
+        &mut 0.0,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn mark_with_residual(
+    equity: f64,
+    positions: &[f64],
+    previous_valuation_prices: &[f64],
+    valuation_prices: &[f64],
+    risk_prices: &[f64],
+    multipliers: &[f64],
+    leverages: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+    residual: &mut f64,
 ) -> Result<BoundaryAccountV1, String> {
     let mut equity = finite(equity, "equity")?;
     let length = quantities(positions)?;
@@ -72,17 +169,33 @@ pub fn mark_boundary(
         vector(values, length, name, false)?;
     }
     vector(maintenance_ratios, length, "maintenance_ratios", true)?;
-    let (mut initial, mut maintenance, mut gross) = (0.0, 0.0, 0.0);
-    for i in 0..length {
-        let pnl = checked(
-            positions[i] * (valuation_prices[i] - previous_valuation_prices[i]) * multipliers[i],
-        )?;
-        equity = checked(equity + pnl)?;
-        let notional = checked(positions[i].abs() * risk_prices[i] * multipliers[i])?;
-        gross = checked(gross + notional)?;
-        initial = checked(initial + notional / leverages[i])?;
-        maintenance = checked(maintenance + notional * maintenance_ratios[i])?;
+    if let Some(steps) = steps {
+        vector(steps, length, "quantity_steps", true)?;
     }
+    let [mut initial, mut maintenance, mut gross] =
+        std::array::from_fn(|_| SimultaneousSum::default());
+    for i in 0..length {
+        let pnl = checked(signed_grid_value(
+            positions[i],
+            valuation_prices[i] - previous_valuation_prices[i],
+            multipliers[i],
+            steps.map_or(0.0, |grid| grid[i]),
+        ))?;
+        equity = checked(post_equity(equity, residual, pnl))?;
+        let notional = checked(risk_notional(
+            positions[i],
+            risk_prices[i],
+            multipliers[i],
+            steps,
+            i,
+        ))?;
+        gross.add(notional);
+        initial.add(notional / leverages[i]);
+        maintenance.add(notional * maintenance_ratios[i]);
+    }
+    let gross = checked(gross.total())?;
+    let initial = checked(initial.total())?;
+    let maintenance = checked(maintenance.total())?;
     Ok(BoundaryAccountV1 {
         equity,
         initial_margin: initial,
@@ -120,7 +233,13 @@ pub fn first_passage_fraction(
     if !reached {
         return Ok(None);
     }
-    Ok(Some(checked((threshold - start) / (end - start))?))
+    if threshold == end {
+        return Ok(Some(1.0));
+    }
+    // A strict interior touch must not inherit open or close processing
+    // when the subtraction or quotient rounds to an endpoint.
+    let fraction = checked((threshold - start) / (end - start))?;
+    Ok(Some(fraction.clamp(0.0_f64.next_up(), 1.0_f64.next_down())))
 }
 
 /// Inventory is constant and both declared price feeds are linear on the
@@ -137,6 +256,61 @@ pub fn risk_crossing_fraction(
     multipliers: &[f64],
     maintenance_ratios: &[f64],
 ) -> Result<Option<f64>, String> {
+    risk_crossing_fraction_with_steps(
+        equity_start,
+        positions,
+        valuation_start,
+        valuation_end,
+        risk_start,
+        risk_end,
+        multipliers,
+        maintenance_ratios,
+        None,
+    )
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn risk_crossing_fraction_with_steps(
+    equity_start: f64,
+    positions: &[f64],
+    valuation_start: &[f64],
+    valuation_end: &[f64],
+    risk_start: &[f64],
+    risk_end: &[f64],
+    multipliers: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+) -> Result<Option<f64>, String> {
+    risk_crossing_with_residual(
+        equity_start,
+        0.0,
+        positions,
+        valuation_start,
+        valuation_end,
+        risk_start,
+        risk_end,
+        multipliers,
+        maintenance_ratios,
+        steps,
+    )
+}
+
+/// Preview the same carried balance as the next mark without posting it.
+/// The opening snapshot is already rounded. Its low part participates
+/// exactly once when the segment PnL is added.
+#[allow(clippy::too_many_arguments)]
+pub fn risk_crossing_with_residual(
+    equity_start: f64,
+    residual: f64,
+    positions: &[f64],
+    valuation_start: &[f64],
+    valuation_end: &[f64],
+    risk_start: &[f64],
+    risk_end: &[f64],
+    multipliers: &[f64],
+    maintenance_ratios: &[f64],
+    steps: Option<&[f64]>,
+) -> Result<Option<f64>, String> {
     let equity_start = finite(equity_start, "equity_start")?;
     let length = quantities(positions)?;
     for (values, name) in [
@@ -149,17 +323,33 @@ pub fn risk_crossing_fraction(
         vector(values, length, name, false)?;
     }
     vector(maintenance_ratios, length, "maintenance_ratios", true)?;
-    let (mut equity_end, mut mm_start, mut mm_end) = (equity_start, 0.0, 0.0);
-    for i in 0..length {
-        let pnl = checked(positions[i] * (valuation_end[i] - valuation_start[i]) * multipliers[i])?;
-        equity_end = checked(equity_end + pnl)?;
-        mm_start = checked(
-            mm_start + positions[i].abs() * risk_start[i] * multipliers[i] * maintenance_ratios[i],
-        )?;
-        mm_end = checked(
-            mm_end + positions[i].abs() * risk_end[i] * multipliers[i] * maintenance_ratios[i],
-        )?;
+    if let Some(steps) = steps {
+        vector(steps, length, "quantity_steps", true)?;
     }
+    let [mut equity_end, mut mm_start, mut mm_end] =
+        std::array::from_fn(|_| SimultaneousSum::default());
+    equity_end.add(equity_start);
+    equity_end.add(finite(residual, "residual")?);
+    for i in 0..length {
+        let pnl = checked(signed_grid_value(
+            positions[i],
+            valuation_end[i] - valuation_start[i],
+            multipliers[i],
+            steps.map_or(0.0, |grid| grid[i]),
+        ))?;
+        equity_end.add(pnl);
+        mm_start.add(
+            risk_notional(positions[i], risk_start[i], multipliers[i], steps, i)
+                * maintenance_ratios[i],
+        );
+        mm_end.add(
+            risk_notional(positions[i], risk_end[i], multipliers[i], steps, i)
+                * maintenance_ratios[i],
+        );
+    }
+    let equity_end = checked(equity_end.total())?;
+    let mm_start = checked(mm_start.total())?;
+    let mm_end = checked(mm_end.total())?;
     let head_start = checked(equity_start - mm_start)?;
     let head_end = checked(equity_end - mm_end)?;
     if head_start <= 0.0 {
@@ -174,6 +364,28 @@ pub fn risk_crossing_fraction(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn segment_end_includes_the_fee_remainder_once() {
+        // 72 - 64 equals MM. Half an ULP of 8 rounds to 8, one ULP survives.
+        for (tail, breach) in [(0., true), (4., true), (8., false), (-8., true)] {
+            let residual = tail * f64::EPSILON;
+            let crossing = risk_crossing_with_residual(
+                72.,
+                residual,
+                &[1.],
+                &[128.],
+                &[64.],
+                &[128.],
+                &[64.],
+                &[1.],
+                &[0.125],
+                Some(&[1.]),
+            )
+            .unwrap();
+            assert_eq!(crossing.is_some(), breach);
+        }
+    }
 
     fn close(actual: f64, expected: f64) {
         assert!((actual - expected).abs() < 1e-10, "{actual} != {expected}");
@@ -269,6 +481,19 @@ mod tests {
         close(row.gross_notional, 3470.0);
         close(row.initial_margin, 850.0);
         close(row.maintenance_margin, 46.4);
+    }
+
+    #[test]
+    fn interior_touches_never_share_the_open_or_close_sentinel() {
+        for (start, end, threshold, above) in [
+            (100.0, 10.0, 10.0_f64.next_up(), false),
+            (1.0e-100, 1.0e300, 1.0e-100_f64.next_up(), true),
+        ] {
+            let at = first_passage_fraction(start, end, threshold, above)
+                .unwrap()
+                .unwrap();
+            assert!(at > 0.0 && at < 1.0);
+        }
     }
 
     #[test]

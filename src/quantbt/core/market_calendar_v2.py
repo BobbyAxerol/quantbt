@@ -18,6 +18,9 @@ from typing import Mapping, Optional, Sequence
 import numpy as np
 import pandas as pd
 
+from .market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
+from .ohlcv_observations import require_executable_candles
+
 
 MARKET_CALENDAR_V2_SCHEMA = "market-calendar-v2"
 
@@ -58,12 +61,7 @@ def _readonly(values, dtype) -> np.ndarray:
 
 
 def _utc_index(index, *, symbol: str) -> pd.DatetimeIndex:
-    if not isinstance(index, pd.DatetimeIndex):
-        index = pd.DatetimeIndex(pd.to_datetime(index, utc=True, errors="raise"))
-    elif index.tz is None:
-        index = index.tz_localize("UTC")
-    else:
-        index = index.tz_convert("UTC")
+    index = market_utc_index(index)
     if len(index) == 0:
         raise ValueError(f"market calendar for {symbol!r} is empty")
     if index.has_duplicates:
@@ -72,7 +70,7 @@ def _utc_index(index, *, symbol: str) -> pd.DatetimeIndex:
     if not index.is_monotonic_increasing:
         raise ValueError(f"market calendar for {symbol!r} must be strictly increasing")
     # CalendarPlanV2 stores and hashes the physical timestamp integers as nanoseconds.
-    return index.as_unit("ns")
+    return index
 
 
 def _first_exact_divergence(reference: pd.DatetimeIndex, candidate: pd.DatetimeIndex) -> tuple[int, object, object]:
@@ -644,7 +642,14 @@ def _normalize_frames(data, *, symbols, cutoff_timestamp) -> dict[str, pd.DataFr
     for symbol, frame in values.items():
         if not isinstance(frame, pd.DataFrame):
             raise TypeError(f"market data for {symbol!r} must be a DataFrame")
-        index = _utc_index(frame.index, symbol=symbol)
+        timestamp = market_clock_column(frame.columns)
+        clock = frame.index
+        if timestamp is not None:
+            clock = market_utc_index(frame[timestamp])
+            labeled = labeled_market_index(frame.index)
+            if labeled is not None:
+                require_same_market_clock(labeled, clock)
+        index = _utc_index(clock, symbol=symbol)
         item = frame.copy(deep=False)
         item.index = index
         if cutoff is not None:
@@ -664,6 +669,7 @@ def _validate_frame(frame: pd.DataFrame, symbol: str) -> None:
     missing = [name for name in required if name not in lookup]
     if missing:
         raise ValueError(f"market data for {symbol!r} is missing required OHLC columns: {missing}")
+    require_executable_candles(frame, source=f"market data for {symbol!r}")
     ohlc = np.column_stack([pd.to_numeric(frame[lookup[name]], errors="raise").to_numpy(dtype=np.float64) for name in required])
     if not bool(np.isfinite(ohlc).all()):
         raise ValueError(f"market data for {symbol!r} has non-finite observed OHLC")

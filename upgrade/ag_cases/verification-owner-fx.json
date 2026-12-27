@@ -1,0 +1,59 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "e7f80363f93b0b734ac67d6683acb7e55e077cade266f2e5f3175265b238d690",
+  "roles": {
+    "direct": {
+      "passed": 18,
+      "junit": "40f70653f5bf24a1cef1f7ec6f1ad1188caba3e247f3d780fc3ac24def90af17",
+      "log": "33ea0b22985284533251785ca2eba1e48d0adc48eafe8e8192d991be9f1696d4",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 18,
+      "junit": "ad50fb06a8c8ff05c8757e18103c5c6da3645e96b28c0b4649b97ba4c2db9c58",
+      "log": "bf1c15ee68900081c0abdb4c00582967c4e1374378f8de8fbcf26d3b3ae6d89d",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[32-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[32-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[33-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[33-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[34-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_after_both_settlements_cannot_reprice_correction[34-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.00390625-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.00390625-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.024-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.024-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.026-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.026-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.0625-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.0625-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.1875-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.1875-True]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.75-False]",
+    "test_scope_fx_quantization_cutoff.py::test_fx_at_owner_quantum_before_settlement_and_repayment[1.75-True]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-owner-fx/scratch"
+    ],
+    "before": [
+      528718229504,
+      80882664
+    ],
+    "after": [
+      528718274560,
+      80882675
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 118784,
+    "manifest": "df1ab7ac15580917f053e5d19f40e02de086f9d760f26b223c1274bdf5170e08"
+  }
+}

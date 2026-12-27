@@ -42,6 +42,12 @@ impl FinancialCorrectionLineageV1 {
         self.operations.iter().find(|fact| fact.operation_id == id)
     }
 
+    pub(crate) fn contains_source(&self, source: u64) -> bool {
+        self.operations
+            .iter()
+            .any(|fact| fact.source_event_id == source)
+    }
+
     pub(crate) fn replacement(&self, id: u64) -> Option<&FinancialOperationV1> {
         self.operations
             .iter()
@@ -106,6 +112,14 @@ impl FinancialCorrectionLineageV1 {
         vintage == (claim.amount, claim.revision)
     }
 
+    /// The opening book states its averages in binary64. The predecessor's own
+    /// operations still give them exactly, together with the successor's fills.
+    pub(crate) fn carry_bases(&self, successor: &mut FinancialAccountV1) -> FinancialResult<()> {
+        let exact = self.correction_account(successor)?.derived_bases()?;
+        successor.bases.extend(exact);
+        Ok(())
+    }
+
     pub(crate) fn correction_account(
         &self,
         successor: &FinancialAccountV1,
@@ -120,6 +134,7 @@ impl FinancialCorrectionLineageV1 {
             FinancialAccountV1::new(self.plan.clone(), self.opening.clone(), successor.retention)?;
         view.completed_external_causes
             .clone_from(&successor.completed_external_causes);
+        view.spent.clone_from(&successor.spent);
         view.append_revised_facts(&successor.state, &self.operations, &[], &[], &[], &[]);
         view.append_revised_facts(&successor.state, &successor.history, &[], &[], &[], &[]);
         if view.history.len() != view.applied.len()

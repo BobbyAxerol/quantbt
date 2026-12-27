@@ -761,16 +761,18 @@ fn modeled_maintenance_margin(
     request: &FinancialReplayRequestV1,
     risk: &crate::account::risk::RiskRequestV1,
 ) -> bool {
-    use crate::account::risk::RiskMethodV1::{CrossGross, Gross};
+    use crate::account::risk::RiskMethodV1::Gross;
 
     match (request.plan.accounts.as_slice(), risk.profiles.as_slice()) {
         ([trader], [profile]) => profile.account == *trader && profile.method == Gross,
         (accounts, [active, ..]) if (2..=4).contains(&accounts.len()) => {
-            matches!(active.method, CrossGross(pool)
-                if risk.profiles.len() == accounts.len()
-                    && risk.profiles.iter().zip(accounts).all(|(profile, account)|
-                        profile.account == *account && profile.method == CrossGross(pool)))
-                && risk.scenarios.is_empty()
+            crate::account::risk::declared_hedge_pool(risk, accounts).is_some()
+                && (!active.method.is_pooled_scenario() || accounts.len() == 2)
+                && risk
+                    .profiles
+                    .iter()
+                    .zip(accounts)
+                    .all(|(profile, account)| profile.account == *account)
                 && risk.obligations.is_empty()
                 && risk.horizons.is_empty()
                 && risk.commitments.is_empty()
@@ -907,7 +909,7 @@ impl CarrySessionV1 {
             let Some(order) = state.orders.get(handle).cloned() else {
                 continue;
             };
-            if self.would_self_trade(&order)? {
+            if self.would_self_trade_at(&order, Some((touch.price_ticks, remaining)))? {
                 self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
                 continue;
             }

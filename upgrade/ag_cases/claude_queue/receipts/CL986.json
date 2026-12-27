@@ -1,0 +1,35 @@
+{
+  "attempt": "CL986-01",
+  "profile": "Synthetic offline. test_off_grid_open",
+  "receipt": ".maturin/claude-review-01/receipts/CL986-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f08ad5aacff69ce3bf0122f29a5343fa853e543e0dc7116948d5aea736f88e0a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_off_grid_open": 64
+  },
+  "trace_kinds": {
+    "control": 32,
+    "new": 32
+  },
+  "sha256": {
+    "test_copy.py": "5cf5bf7001ce3c8270c3b2b97bd19230a8213ab875162e9bdf6dd40fa6eb9bc2",
+    "plan_copy.md": "050b4e45fb02f60b0f30e711b50be3ee4e70ec13c6688ae1858072a0763aa870",
+    "direct.xml": "8320dd305f69373552e7bb63376aee9676fb02dd13e092b3ade4130895283e17",
+    "rebuilt.xml": "9cf26832dea70cad28408986e7aca85069444656944b76691e865312a8673574",
+    "direct.trace.jsonl": "124ca1a7d747174ef0f1f2dd51ab95923787fb45ed54304f7b2157f34d1d1a6a",
+    "rebuilt.trace.jsonl": "124ca1a7d747174ef0f1f2dd51ab95923787fb45ed54304f7b2157f34d1d1a6a",
+    "report.md": "cda68f3affa0ce63954c326832b6e79fc584405493d3ed03f81d1d53a42660eb",
+    "cleanup.json": "b16db72d95fb5bb10e6a0f79718fab706912430788bab28b3c74ef84c56110c2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Đường giá với tick 0,05 và spread ba tick. Kiểm Open lệch lưới hướng có lợi.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}

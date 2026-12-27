@@ -1,0 +1,41 @@
+{
+  "attempt": "CL706-01",
+  "profile": "Synthetic offline. test_between_withdrawal_and_quote, test_control_one_cross_pool",
+  "receipt": ".maturin/claude-review-01/receipts/CL706-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9fc94beb9eeeb814f54b868da8ba09dac2d1234d2e8d52febfcc5f1f63af68c8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_between_withdrawal_and_quote": 3,
+    "test_control_one_cross_pool": 2,
+    "test_control_without_withdrawal": 2,
+    "test_restore_between_withdrawal_and_quote": 3,
+    "test_withdrawal_after_admission": 12
+  },
+  "trace_kinds": {
+    "end": 12,
+    "control": 4,
+    "mid": 3,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "0e391f78b8f0bd04f5951b9083ad852c05139ea3331647c61c009ade0bcac950",
+    "plan_copy.md": "0ab2a86ae2c0c3aa3f0ef02b4cebad71e4d1f7b1cc5be283fb35fc8529d90d0c",
+    "direct.xml": "be906bd501c6498218b3f0eb51e22e1f1b9bce5974f174814db2125bde5d10d9",
+    "rebuilt.xml": "98aaad301436951111e4ebd3ea74acc7b0c5ce7a282f10f73c2e8e70cf4c1783",
+    "direct.trace.jsonl": "b4c4c5fdc0290d8ddae1ae0cfad398d33f6583b7b202e1d04b4feb8d2000a4c0",
+    "rebuilt.trace.jsonl": "b4c4c5fdc0290d8ddae1ae0cfad398d33f6583b7b202e1d04b4feb8d2000a4c0",
+    "report.md": "267e6cbc761b57c0d4e732513bdc5f63517bfc9c4ba01d311a9823a78ccf83e3",
+    "cleanup.json": "61666c3f9d597bcd92cc401ac25a57aae400e4b8323981e6ee52144658978832"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Hai ví cùng mã, một ví mất collateral sau khi đã qua admission. Đổi riêng số tiền rút quanh ngưỡng, kiểm execution-time guard và depth ví kia.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F18"
+}

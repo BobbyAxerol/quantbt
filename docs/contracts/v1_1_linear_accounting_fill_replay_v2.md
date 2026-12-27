@@ -83,7 +83,10 @@ is rejected as `DUPLICATE_FUNDING_EVENT` (12).
 
 The account checks maintenance on each new mark, again after any pre-fill
 funding, and on the final close state after supplied fills and any post-fill
-funding. Supplied fills also undergo post-cost margin admission. A breach enters
+funding. Supplied fills also undergo post-cost margin admission. For equality
+at the maintenance boundary, FillReplay V2 treats `equity <= MM + 1e-12` as a
+maintenance breach (a fill may be admitted in preview if post-fill equity meets
+the threshold, then liquidated on the bar-end maintenance check). A breach enters
 deterministic liquidation state,
 cancels/reserves no hidden exposure, and emits ordinary executable close fills
 in ascending symbol order at the observed mark. The terminal state is

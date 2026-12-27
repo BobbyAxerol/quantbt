@@ -1,0 +1,68 @@
+{
+  "attempt": "CL559-01",
+  "profile": "Synthetic offline. test_capture_before_and_after_the_wake, test_reread_from_final_snapshot",
+  "receipt": ".maturin/claude-review-01/receipts/CL559-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "274aca885045f6cc08083e637fa242c8401394f632e5a4e172344ef30840264b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_capture_before_and_after_the_wake": 6,
+    "test_reread_from_final_snapshot": 6,
+    "test_restore_attribution_is_readable": 12,
+    "test_restore_keeps_cash_and_ledger": 12
+  },
+  "trace_kinds": {
+    "restore_ledger": 12,
+    "restore_attribution": 12,
+    "capture": 6,
+    "reread": 6
+  },
+  "sha256": {
+    "test_copy.py": "78b16b65fc32ae6eed9286bed21f323fb850451c9542d1e48ee992737986e897",
+    "plan_copy.md": "dc9022537fde827215590cacb3fdee4eba0c6e942cdca0280498d4689802f4ad",
+    "direct.xml": "641086c9ed73840f1921f900894d9d6f36fbdbc8bbe12d766facc0611f8f5152",
+    "rebuilt.xml": "9e22775018d7da30efb3e41576adc7b19258a0d34ffec233b38ea868186dc0f5",
+    "direct.trace.jsonl": "ab64e7e10c5e3e1266c457b10d0109c98a463d80170bee4f1d8c336dc80c0b73",
+    "rebuilt.trace.jsonl": "ab64e7e10c5e3e1266c457b10d0109c98a463d80170bee4f1d8c336dc80c0b73",
+    "report.md": "62f3eef1d90a205e72cf76c48784149bd931134b341fbfbcb6fb218de5ec559f",
+    "cleanup.json": "0b47ecc67998f8c98421f8ca410d2d4e9cedd28e57c81af3fb1af71b4f1a0cd1"
+  },
+  "failed_ids": [
+    "test_reread_from_final_snapshot[long-t31-correction]",
+    "test_reread_from_final_snapshot[short-t31-correction]",
+    "test_restore_attribution_is_readable[long-t31-correction-after]",
+    "test_restore_attribution_is_readable[long-t31-correction-before]",
+    "test_restore_attribution_is_readable[short-t31-correction-after]",
+    "test_restore_attribution_is_readable[short-t31-correction-before]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Chụp trước và sau wake có transfer, so khôi phục với đọc lại archive nếu có hỗ trợ.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_restore_attribution_is_readable[long-t31-correction-before]",
+    "request_hash": "822831992dcfe6c6e9ec18b88e6f02225ecdccbe32b177a8e0dd70cb08cb9c9f",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": -20,
+          "b": 0,
+          "c": 0
+        },
+        "entitled": {
+          "a": 10,
+          "b": 0,
+          "c": 0
+        },
+        "received": 31,
+        "revision": 1
+      }
+    ]
+  }
+}

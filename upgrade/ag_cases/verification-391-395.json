@@ -1,0 +1,256 @@
+{
+  "391": {
+    "packet": {
+      "calls": {
+        "backtest": 26,
+        "event_driven": 26,
+        "simulate": 26
+      },
+      "count": 22,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "34335a2d947ec22bae9d081d792ef99935a10976cf334f620b76b55129b50f0b",
+      "round": "AG391",
+      "source": "test_ag_r391_inverted_correction_fee_roundtrip.py",
+      "source_sha256": "8db75fb61a0ff39ce05d710081c37665d0a6723415fa613a40cf3cc797f0727c",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag391-a535-direct-v1",
+        "ag391-a535-rebuilt-v1"
+      ],
+      "workload": "0912bfee5d4051c53888c7adb781831f76715f1b003018c1b4e1dcafff36b55a"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "67ccdd8dce871ebe3752a12a990f0ea76f05beda8dfac699340c94a995da0cec",
+        "log": "417e69f2177ca96710babc4d5ff5ad58f68dc622c81fc9a88cf1f7a61b834c60",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "cdb9fce2c95f6948e583f5d22483e98a1c691bac41d83cfedb595102d31b1a4c"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "e301e925a99a00e2bd23232dd1459e63a7c63f896a3e18f11fdb9839863d2438",
+        "log": "335bbea7acc1b31db304365cfcc5eaefb329a05494d7f9ea1cb113adcb5caf2c",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "cdb9fce2c95f6948e583f5d22483e98a1c691bac41d83cfedb595102d31b1a4c"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "8db75fb61a0ff39ce05d710081c37665d0a6723415fa613a40cf3cc797f0727c"
+  },
+  "392": {
+    "packet": {
+      "calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 17,
+      "entries": 32,
+      "kinds": {
+        "new": 12,
+        "regression": 5
+      },
+      "manifest": "c0b6ae201c799c7715b819153d534fc5d42e67ca243623b630d7a0847df28129",
+      "round": "AG392",
+      "source": "test_ag_r392_recorded_cumulative_bust_fee_frontier.py",
+      "source_sha256": "f61614d4cb18a8db5a383cfe6a39efc62f74bb3fccf2c898a96cd2a7efa074b9",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag392-a535-direct-v2",
+        "ag392-a535-rebuilt-v2"
+      ],
+      "workload": "a8f39f9e251771ecbbf8762f89e986fde30e79bc464b33fa945fdfa69e4fc1f0"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 12,
+        "junit": "0f8c95929c30415e928f0f68374f20928b56b84542d63b3a983a334abe2fcea9",
+        "log": "5492998179ac304b35953c3c3c9682c308513b91ce00b267850b7b78a67f75f0",
+        "passed": 17,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "6d856cc4b4ee2f7ad39ab10d0ecaa2d2b29344aa44381d6452633ffa0dec90ab"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 12,
+        "junit": "e13a0dc1b5bfda1dc420d18ba8df8491e39fa8aaa5e980dea9dacb829622871f",
+        "log": "c0fd426453cc762d6b1cf161f5f3446ab0d7db9873937a1a44afa072495a99a2",
+        "passed": 17,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "6d856cc4b4ee2f7ad39ab10d0ecaa2d2b29344aa44381d6452633ffa0dec90ab"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "8defa1115551f44a44c719c1892e9e3062cfdeb031befc2136e111407d19bd90"
+  },
+  "393": {
+    "packet": {
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 22,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "10cf15d52af9cd79bafbc51947261db0b8f816dcee3a62209e4810fed69711ac",
+      "round": "AG393",
+      "source": "test_ag_r393_shared_spot_batch_swapped_delayed.py",
+      "source_sha256": "6386a5ae053947dff520258ed981bf5a569e1cfeba6de9b1ef3f5a607558aa2c",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag393-a535-direct-v1",
+        "ag393-a535-rebuilt-v1"
+      ],
+      "workload": "49ccfec0409889b8c877daedd4b6dbb1196647133fd2658a8255c10223815c7e"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "c0d01e86d46aa66796ff0ed59512b2469a95214596c6e772d1e316cdc6454148",
+        "log": "f55403e6ac25fe2e13e8a1bb473397790acf144c1f2662324617d3b9d08f837d",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "02f63226ad10b42d239de0cfa2a514f42b5591cf36ce62d2068c8fed4d7fe065"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "19ccdfd0611d38fedc76890b92781416f06140b073da343643239bfa511d0077",
+        "log": "0ae1f8bef859716181281109db09943de8ac7cfc401885ccf15ad0022b58fd77",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "02f63226ad10b42d239de0cfa2a514f42b5591cf36ce62d2068c8fed4d7fe065"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "6386a5ae053947dff520258ed981bf5a569e1cfeba6de9b1ef3f5a607558aa2c"
+  },
+  "394": {
+    "packet": {
+      "calls": {
+        "backtest": 22,
+        "event_driven": 22,
+        "simulate": 22
+      },
+      "count": 22,
+      "entries": 16,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "853f28632e90aaa441c2b9135ccd552f4cdda046eb6305d86e6ba7012e8f2f8b",
+      "round": "AG394",
+      "source": "test_ag_r394_shared_spot_lot_step_base_fee.py",
+      "source_sha256": "5cbb7edcd6a0ec1638b4f6a5eb3a2ef0d2b3af4dc10a26b20a669ea695459718",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag394-a535-direct-v1",
+        "ag394-a535-rebuilt-v1"
+      ],
+      "workload": "d56687d05abc42cc481f35413fccd38ae2efa958daef8d60ad13a7b0c2b8bd30"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "6634e4362cc6a247eda64b2c87ef3bc7334010745c94639d4657727e737ca6c1",
+        "log": "c9ca12056284fa43741d23880d38ad8d57276c7be2056e1c63c524411afbbd15",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "1a9f15f8a4e848abae7787f3fc8ff8b22c05f7a4ff15ccef23da3a89d1e971bf"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 16,
+        "junit": "5492e2de4ff345f2208de2f5015943b6fc03919cb04c1977456872360597ff9a",
+        "log": "9cfe982319beab01d0d420d54f0702450c54f6f8ca0477b8c2efe6ab67391ff3",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "1a9f15f8a4e848abae7787f3fc8ff8b22c05f7a4ff15ccef23da3a89d1e971bf"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "5cbb7edcd6a0ec1638b4f6a5eb3a2ef0d2b3af4dc10a26b20a669ea695459718"
+  },
+  "395": {
+    "packet": {
+      "calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 20,
+      "entries": 16,
+      "kinds": {
+        "new": 14,
+        "regression": 6
+      },
+      "manifest": "edc611aae3ab6a811ab5141d59cfc50c0498465643f408887aa9ded75df5c6e8",
+      "round": "AG395",
+      "source": "test_ag_r395_spot_fee_debt_minimum_quantum.py",
+      "source_sha256": "0ff5e20bfc0c21b12c9da9f71aeb471438148a065275424590b60832063b7f02",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag395-a535-direct-v1",
+        "ag395-a535-rebuilt-v1"
+      ],
+      "workload": "a4bb00fbf5ec3c5c8d13d7ca34f01d586a320074ce122a3d9b024caefbec8ce6"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 12,
+        "junit": "31e6c3034064f29582469632449021d25e7feea9cd58480c4c84743b08b18336",
+        "log": "1ce468fabbd4a321718284f907a5e4132fdb310b1fc45aedf0a476e24e894a5f",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "b071cba72e4f6e2d8292c234841315db8a8719771cb54b8838b680a9435b83a1"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 12,
+        "junit": "46da7f2c638e5025e6f0fa17aa4ce939140fef2485c7cc0720543985967251ff",
+        "log": "3ae3fcd07af9c3c39b4771d87ce320e2199aa02799ea7f9ab0ff93b34c474d65",
+        "passed": 20,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "b071cba72e4f6e2d8292c234841315db8a8719771cb54b8838b680a9435b83a1"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "0ff5e20bfc0c21b12c9da9f71aeb471438148a065275424590b60832063b7f02"
+  },
+  "codex-correction-391": {
+    "after": [
+      528707325952,
+      80882236
+    ],
+    "allocated_upper_bound": 757760,
+    "before": [
+      528707280896,
+      80882225
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "1a261a28a4afb598986a4e7372f9277f97e30a6c3a1210fe74bc3adb79b10c7e",
+    "removed": [
+      ".maturin/codex-correction-391/scratch"
+    ],
+    "retained": 64,
+    "status": "PASS_CLEANUP"
+  }
+}

@@ -1,5 +1,11 @@
 # General portfolio execution upgrade
 
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
 **Current cross-endpoint readback:** [report](upgrades/q121-16/CROSS_ENDPOINT_READBACK_REPORT.md)
 verifies current705core/native04 across owned DCA, strategy inventory, actual
 conditional portfolio sizing/limit/TP/SL and shared capital originals.403packet

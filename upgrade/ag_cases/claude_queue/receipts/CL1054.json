@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1054-01",
+  "profile": "Synthetic offline. test_before_the_adjustment_is_available, test_late_adjustment_moves_only_cash",
+  "receipt": ".maturin/claude-review-01/receipts/CL1054-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fcba2d6c3beaaaf373ab630f17f014ad2c489c46fd74cd09dd41f4cf7a00b446",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_before_the_adjustment_is_available": 6,
+    "test_late_adjustment_moves_only_cash": 36
+  },
+  "trace_kinds": {
+    "new": 36,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "0195e9e68008c6301b9191a6df2b0b361c3fd1972d34deb5ea875a111c6b3eba",
+    "plan_copy.md": "089353a8e32bfe788565def8efc712de0231b2f10a75aa7ca30e509dcb54977f",
+    "direct.xml": "6811a8559450d98ac08cb6020662e00812dc837922deb27badbc69f504145295",
+    "rebuilt.xml": "312d9fbaea114c0bf04f30664776b04e7573e6f7ca4e15d1353d573299c90023",
+    "direct.trace.jsonl": "e7925ac0893ac0da9befc701f620e10971a4578991e811b252eb8230b5d65fbd",
+    "rebuilt.trace.jsonl": "e7925ac0893ac0da9befc701f620e10971a4578991e811b252eb8230b5d65fbd",
+    "report.md": "dd824a02e0981547632dd96e2a61072ba2c93b4c1fde8bfc7ffd8b8cf84c58fb",
+    "cleanup.json": "f2413130c243025acc301084d298c3782d3711049dab5d0593f4659c5e85121b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Phí đóng sau khi quay qua zero. Kiểm ghi phí trước khi đổi side rồi điều chỉnh sau.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F15"
+}

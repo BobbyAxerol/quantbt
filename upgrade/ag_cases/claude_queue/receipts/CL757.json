@@ -1,0 +1,37 @@
+{
+  "attempt": "CL757-01",
+  "profile": "Synthetic offline. test_empty_callbacks_add_nothing, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL757-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5441778eedd8aeca8c7eb9db463ba499659dbe0279bfc653287cbea0c71c8082",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_empty_callbacks_add_nothing": 24,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "38967e1912fe6054ce8aa8f09f68bb919ed11f43d634c26104c61837264764d2",
+    "plan_copy.md": "47c95fe9fd9b9314298b2c7e423b3dfe1d75a3d7c8b5f0474fabc03884eec294",
+    "direct.xml": "a721e13108a33cf6d64415572169fb3017882b0948ef0b4184b49583dbe97727",
+    "rebuilt.xml": "0c9527fa165d65edbb040f9e43dda7047f725d1276cc80a6011ed1ff98d0e5d1",
+    "direct.trace.jsonl": "777494f6a7dcc9e4dee1d659d9a9aa81e3a3d8030339ecdf2c275d6f72ab0f39",
+    "rebuilt.trace.jsonl": "777494f6a7dcc9e4dee1d659d9a9aa81e3a3d8030339ecdf2c275d6f72ab0f39",
+    "report.md": "1ed24a11abc7bfa80e5e5028bc789dc743a572544933da3cf3f0a266567075f7",
+    "cleanup.json": "bbc3bd16e894ae226f1cb37691835748100649b2ca927d8b7faa51d0b89e71c0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Hai alpha gửi target giữ nguyên sau transfer. Thêm callback trống không được sinh realized PnL hoặc bill mới.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

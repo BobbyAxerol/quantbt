@@ -1,0 +1,65 @@
+--- a/attach.py
++++ b/attach.py
+@@ -210,0 +211,38 @@
++def full_us(path):
++    row = next(line for line in path.read_text().splitlines() if line.startswith("full "))
++    return int(dict(x.split("=") for x in row.split()[1:])["total"])
++
++
++def pressure_snapshot():
++    vm = counters(Path("/proc/vmstat"))
++    host = (vm["oom_kill"], vm["pgscan_direct"], vm["pgscan_kswapd"],
++            vm["pgscan_direct_throttle"],
++            tuple(sorted((k, v) for k, v in vm.items() if k.startswith("allocstall_"))))
++    local = {}
++    for name, unit in SLICES.items():
++        node = BASE / unit
++        if node.exists() and populated(node):
++            events = counters(node / "memory.events")
++            if events["oom"] or events["oom_kill"]:
++                raise Busy(f"{name} OOM recorded: operator review")
++            local[name] = (events["high"], events["max"], full_us(node / "memory.pressure"))
++    return host, full_us(Path("/proc/pressure/memory")), local
++
++
++def local_only(before, after):
++    host, total, nodes = before
++    end_host, end_total, end_nodes = after
++    if host != end_host or end_total < total or nodes.keys() != end_nodes.keys():
++        return False
++    # Require an active slice with high events and a concurrent stall at
++    # least as long as the host full stall. Never sum overlapping stalls.
++    witness = False
++    for name, (high, limit, stalled) in nodes.items():
++        new_high, new_limit, new_stalled = end_nodes[name]
++        if new_limit != limit or new_high < high or new_stalled < stalled:
++            return False
++        if new_high > high and new_stalled - stalled >= max(50000, end_total - total):
++            witness = True
++    return witness
++
++
+@@ -222 +260,13 @@
+-    if short >= 10 or spare < GIB:
++    if short >= 10:
++        if lane not in FALLBACK or spare < 2 * GIB:
++            raise Busy(why)
++        try:
++            start = pressure_snapshot()
++            time.sleep(0.5)
++            end = pressure_snapshot()
++        except (OSError, ValueError, KeyError, StopIteration) as exc:
++            raise Busy(why + " incomplete evidence") from exc
++        if not local_only(start, end):
++            raise Busy(why + " no local-only allowance")
++        return True  # Recheck the projected budget under the admission lock.
++    if spare < GIB:
+@@ -257 +307,7 @@
+-    pressure_guard(requested, spare)
++    if pressure_guard(requested, spare):
++        info = counters(Path("/proc/meminfo"))
++        spare = capacity(
++            BASE, lane, requested, info["MemTotal:"] * 1024, info["MemAvailable:"] * 1024
++        )
++        if spare < 2 * GIB:
++            raise Busy("memory pressure spare fell below 2 GiB")

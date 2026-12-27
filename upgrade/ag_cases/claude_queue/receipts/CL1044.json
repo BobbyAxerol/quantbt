@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1044-01",
+  "profile": "Synthetic offline. test_each_symbol_keeps_its_own_bill, test_the_first_posting_decides_a_proposal",
+  "receipt": ".maturin/claude-review-01/receipts/CL1044-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5444d2c02766ed9356366d0480fe6b053fbd71cbb339891b0351b3eb121f164f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_each_symbol_keeps_its_own_bill": 8,
+    "test_the_first_posting_decides_a_proposal": 8
+  },
+  "trace_kinds": {
+    "contract": 16
+  },
+  "sha256": {
+    "test_copy.py": "294af575abc0c662d7c5c1d9d6f99ac0a1faad569cf5c680aaa3b7a8b98fad7d",
+    "plan_copy.md": "31ba5e6fcf4cef085b0ce65c78b5a1d98791aa91109bd2b0f48f07f79eff881e",
+    "direct.xml": "4e05a03f5636910d71fc0f92e496f20cc586962c6586ff737eb9dd727bdba661",
+    "rebuilt.xml": "7e0cde9c06ba693f89f61a023122c33d5c529179e2dc221a6f41e59ab08c289a",
+    "direct.trace.jsonl": "894703101241419779c514e2f9c3492ce86b86bc02d6e7af03038084a9a4a9dc",
+    "rebuilt.trace.jsonl": "894703101241419779c514e2f9c3492ce86b86bc02d6e7af03038084a9a4a9dc",
+    "report.md": "4bd78a187bdb49e4ad018836ffe77305c882679684059385b1634277bf466719",
+    "cleanup.json": "ec644d9c87213f13efda2b94f1f8ff1261ad26d52a58fb44bc8c04ca1c8010a8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Funding adjustment có nhiều ví. Kiểm hai rate đối dấu cùng settlement khác mã.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}

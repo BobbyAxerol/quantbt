@@ -1,0 +1,79 @@
+{
+  "attempt": "CL607-01",
+  "profile": "Synthetic offline. test_late_open, test_resting_open",
+  "receipt": ".maturin/claude-review-01/receipts/CL607-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7ca59f9229f9281a94f7496baf36ffa3a785dcb4c90c80f31ad6badfa84f3b62",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_late_open": 16,
+    "test_resting_open": 16,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "mid": 16,
+    "end": 16,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "558b53b2ffb6af99a6b28468e623f379a73bd0bec8e817ccd1cf7b6e229041a4",
+    "plan_copy.md": "f1f9250d32e79f0011b71a7d9a5c11d787735e47a31f214df357ce9d967151ea",
+    "direct.xml": "15e1e336cb8ce05ce22d1d5c9e85c0fbb027d226a86c1feb8469e35ddcd765d2",
+    "rebuilt.xml": "fd3730ef38a037c09a3b8e7506fb482c3f27d9a93ddd932a97318901a2aac155",
+    "direct.trace.jsonl": "dc0ba5311b5a3fe0bdc41259887a9ad1efad3ee9e46ab478dbe3bc6c184cb2a8",
+    "rebuilt.trace.jsonl": "dc0ba5311b5a3fe0bdc41259887a9ad1efad3ee9e46ab478dbe3bc6c184cb2a8",
+    "report.md": "1f5fa9111ef666127f73ef0f23fb2f82b0d7e16b2733aab1ba0b95c18c741d55",
+    "cleanup.json": "e1f019ebf82a81cce535de5a829fa853e2f2c52808a77171abef90e7256be429"
+  },
+  "failed_ids": [
+    "test_late_open[0-1-at-threshold-admitted]",
+    "test_late_open[0-1-at-threshold-end]",
+    "test_late_open[1-0-at-threshold-admitted]",
+    "test_late_open[1-0-at-threshold-end]",
+    "test_late_open[1-1-at-threshold-admitted]",
+    "test_late_open[1-1-at-threshold-end]",
+    "test_resting_open[0-1-100000-end]",
+    "test_resting_open[0-1-7150-end]",
+    "test_resting_open[1-0-100000-end]",
+    "test_resting_open[1-0-7150-end]",
+    "test_resting_open[1-1-100000-end]",
+    "test_resting_open[1-1-7150-end]",
+    "test_restore[late]",
+    "test_restore[resting]"
+  ],
+  "reported_distinct_hashes": 34,
+  "assignment": "Hai TP dư khác mã rồi một fill mở ở mã thứ ba. Kiểm headroom và phí.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_late_open[1-0-at-threshold-admitted]",
+    "request_hash": "26688f1ba4071834d730674322b1fe0f0a82fd91c9cca52155f6756b13f99dc7",
+    "observed": {
+      "cash": 6825,
+      "lots": {
+        "0": 9,
+        "1": 6,
+        "2": 4
+      },
+      "open": 0,
+      "tp_a": 10,
+      "tp_b": 6
+    },
+    "expected": {
+      "cash": 6825,
+      "lots": {
+        "0": 9,
+        "1": 6,
+        "2": 4
+      },
+      "open": 3,
+      "tp_a": 10,
+      "tp_b": 6
+    }
+  }
+}

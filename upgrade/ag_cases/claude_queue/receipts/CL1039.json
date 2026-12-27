@@ -1,0 +1,67 @@
+{
+  "attempt": "CL1039-02",
+  "profile": "Synthetic offline. test_cancel_releases_margin_but_pays_nothing, test_control_a_fills_before_b",
+  "receipt": ".maturin/claude-review-01/receipts/CL1039-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5e8d6afec2703d0de9c6fd993f9284ae9e38431bac29a81cca4de6c0dddb5cdf",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_cancel_releases_margin_but_pays_nothing": 4,
+    "test_control_a_fills_before_b": 2,
+    "test_control_resting_a_with_no_fee": 2,
+    "test_restore_around_arrival": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "94ab6ab57d59a9178ede4c76e7513cb1ff5f0884314be222d6e2100ad7ccfcbd",
+    "plan_copy.md": "301c754b433ee692fdf40449207f3d4315c99ae4a41d25ad7815afdc93c64fcb",
+    "direct.xml": "4f5c1b311e8fbcf24e39c626cebb194f67029dcf91be64195ee957486416d2a1",
+    "rebuilt.xml": "546dc1cc995b3ac4613059d9763c79d14146e2cd24c8134779b8fac9c970b157",
+    "direct.trace.jsonl": "1698a0cb03513485438776f139fc589ce6e497019924c1dc1a208d4729b265cd",
+    "rebuilt.trace.jsonl": "1698a0cb03513485438776f139fc589ce6e497019924c1dc1a208d4729b265cd",
+    "report.md": "f4a97d51e8c4e466a24e647fcb62ecfe933d64e88027d0d9b52505dd175a0bc1",
+    "cleanup.json": "ab506999eea77c798e4cd263d0e83905a81f60ced257b6120816d64fbd9dac03"
+  },
+  "failed_ids": [
+    "test_cancel_releases_margin_but_pays_nothing[cancel-after-B-one-short]",
+    "test_restore_around_arrival[19]",
+    "test_restore_around_arrival[21]"
+  ],
+  "reported_distinct_hashes": 10,
+  "assignment": "F10, rebate A trước admission B với cash thiếu một count. Kiểm thay maker fill bằng cancel không có rebate.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_cancel_releases_margin_but_pays_nothing[cancel-after-B-one-short]",
+    "request_hash": "4dc021bd6be58599784c3aa123c6282913c4a236391cf87905f57a74c9984ac9",
+    "observed": {
+      "cash": 6999,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        1,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 7099,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        1,
+        1
+      ]
+    }
+  }
+}

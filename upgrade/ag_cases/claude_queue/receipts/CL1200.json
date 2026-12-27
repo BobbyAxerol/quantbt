@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1200-01",
+  "profile": "Synthetic offline. test_a_new_deadline_needs_a_new_order, test_an_amended_total_keeps_the_old_deadline",
+  "receipt": ".maturin/claude-review-01/receipts/CL1200-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fbc83120e2f9caf811c595249fb90033520464e713eabed190cd2032643e9af8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 41,
+  "trace_rows_per_role": 41,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_a_new_deadline_needs_a_new_order": 12,
+    "test_an_amended_total_keeps_the_old_deadline": 4,
+    "test_restore_between_the_two_parts": 8,
+    "test_the_deadline_itself_cannot_be_amended": 1,
+    "test_the_deadline_moves_across_the_second_part": 16
+  },
+  "trace_kinds": {
+    "new": 28,
+    "control": 4,
+    "guard": 1,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "7500c8aa3f2cbdbc20d3040806dc8ddf4b722d723f8b558cbe3885a25425dfe6",
+    "plan_copy.md": "bb6015e680511961909b125b196214e51a54b3b5aa6c8e6fd71cb1e1612dc9a7",
+    "direct.xml": "fdce5845458553c7364be472d96210d0d83042933aa9594824aeaeb9a67ca2a6",
+    "rebuilt.xml": "20b7204401e3330ff86650eb58c56d60027599ae58b8d89b496d0d151ffcc9dd",
+    "direct.trace.jsonl": "d9dd3a0dfe2a39bffa8fdbce684713ded8ca720c9e5f35efe046b0157c9b888a",
+    "rebuilt.trace.jsonl": "d9dd3a0dfe2a39bffa8fdbce684713ded8ca720c9e5f35efe046b0157c9b888a",
+    "report.md": "2957737f887fe2d598434f6afd7062175ce2b4f9394697c04bf63f6b989c01d9",
+    "cleanup.json": "433caee6a636470d6439afb4d0c87e15524de54ec1cdf80f86ffb210529e944e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "CL762/768, vòng đời quyền trên nhiều cohort. Kiểm thay mốc hết hạn quyền giữa hai phần fill cùng order.",
+  "pass_count_by_junit_per_role": 41,
+  "parent": "F15"
+}

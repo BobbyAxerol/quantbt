@@ -1,0 +1,40 @@
+{
+  "attempt": "CL808-01",
+  "profile": "Synthetic offline. test_exchange_minimum_never_rounds_the_tail_up, test_restore_before_the_tail",
+  "receipt": ".maturin/claude-review-01/receipts/CL808-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d5cd6a456563a240bcd8316dfb41ee7a1aa2d72e7fa71a897aae4769afc9cf45",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_exchange_minimum_never_rounds_the_tail_up": 4,
+    "test_restore_before_the_tail": 4,
+    "test_short_fill_moves_the_tail": 8,
+    "test_tail_of_the_parent": 24,
+    "test_tail_with_a_native_owner": 4
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 28,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "54d7f854d6bffa1d32f8057a1acb6266d0494f87fb3c661e6c199b5487ed096d",
+    "plan_copy.md": "5e7b3643737f93e7546566ea4db7131eac46f3df5b7b83105526040b267eae35",
+    "direct.xml": "baaa4f37aa752e9f899903cb185953f220ca262c5e644f0ecabce0c4c1c5c960",
+    "rebuilt.xml": "3107df166a016cbe8ecef12a958da4e962365f913630c3e5aa48556da13d0b6c",
+    "direct.trace.jsonl": "17fd03b2fe1eccda9557d066dcfac23dd839d8c0f423c0e81175b07cb7d8d184",
+    "rebuilt.trace.jsonl": "17fd03b2fe1eccda9557d066dcfac23dd839d8c0f423c0e81175b07cb7d8d184",
+    "report.md": "6a8463cd41316be2fa19097491f4d20b3fa319f548c244dce898ef468119a21b",
+    "cleanup.json": "76ef5c2508ea2640b3475e500fb04040292bf2d283c925587f4837489fca9621"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Lệnh ice hoặc slice thiếu lot tối thiểu ở đuôi. Tính lượng đã phát, còn chờ và terminal reason, không làm tròn thành lot mới.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F16"
+}

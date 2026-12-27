@@ -1,0 +1,38 @@
+{
+  "attempt": "CL989-02",
+  "profile": "Synthetic offline. test_guard_a_take_profit_has_no_post_only, test_one_tp_lot_after_the_book_changes",
+  "receipt": ".maturin/claude-review-01/receipts/CL989-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "8eaf59e84bfab11e4cde605b0d9abf33c59d66be5d633b26b60c6e20e6c9fb44",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_guard_a_take_profit_has_no_post_only": 1,
+    "test_one_tp_lot_after_the_book_changes": 8,
+    "test_restore_after_the_partial_tp": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 4,
+    "guard": 1
+  },
+  "sha256": {
+    "test_copy.py": "2607e0c18587367c9de2b46ec15a5415d077843dc6d9426a3dcdd8b4ebcba4e7",
+    "plan_copy.md": "5eb141fc4dbdbebaeb2d065de381900a96ea5815bbda372d4f246f137c7f390a",
+    "direct.xml": "3353e30a339eb6931c72341413f2241446e9649587b931c7d9fbc7ebde101ce2",
+    "rebuilt.xml": "b24b3c7e7b70e98c8fdc4142950cc2a65123fcfd63509f18905009c0db774ad0",
+    "direct.trace.jsonl": "fd0b51adc156c04cf448dc6a3b62343e05592743019ee62eb1904e0927144759",
+    "rebuilt.trace.jsonl": "fd0b51adc156c04cf448dc6a3b62343e05592743019ee62eb1904e0927144759",
+    "report.md": "836855df1c43a978f91cae1800ea2f7ac6b5807f7f5b81a1f8da13385ddd79aa",
+    "cleanup.json": "2950a65719632b0a3de042dfc92b9b8a25c367980b537b7407cd649befb25720"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Stop trong lúc TP không có thanh khoản. Kiểm TP GTC bị bác post-only sau khi đổi book.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F17"
+}

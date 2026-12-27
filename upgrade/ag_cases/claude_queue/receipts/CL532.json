@@ -1,0 +1,43 @@
+{
+  "attempt": "CL532-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL532-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1c6b434975ade2030f9e34b6a5a4968ae7ed8e990fa7c0a49261a38e7888f6b9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_control_without_duplicate": 2,
+    "test_extra_execution_on_the_filled_order_is_refused": 8,
+    "test_identical_row_appended_after_restore_is_deduplicated": 2,
+    "test_late_redelivery_new_transport_is_refused": 2,
+    "test_late_redelivery_same_outer_id_is_refused": 2,
+    "test_new_transport_behind_the_horizon_is_refused": 2,
+    "test_redelivery_in_the_original_tape_posts_once": 4
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4,
+    "restore": 2,
+    "guard": 24
+  },
+  "sha256": {
+    "test_copy.py": "e87162bb4e424d3c8d5747cbba692862064eb8f8b11be43cd5cd70a61f036e41",
+    "plan_copy.md": "e4dbe30393831b07717a2123134b42b2ec0c06bda2aa8dfb5fb6af38faf43dcc",
+    "direct.xml": "0cb75057b3c334f3f7089b5f548a651d31906b285a41302b325cf70ff649f7e8",
+    "rebuilt.xml": "c363fe84d49cc8b68996bce688887a9acfb4838bda7c31272d513f34c541937c",
+    "direct.trace.jsonl": "4f73414c779d18a7735e700f3762f8d474d8628f48548b61390a6e30095ad8fb",
+    "rebuilt.trace.jsonl": "4f73414c779d18a7735e700f3762f8d474d8628f48548b61390a6e30095ad8fb",
+    "report.md": "5a69801de69edb97e3fe396ef4e24019a769e282d74845da04d9d568f0fa3880",
+    "cleanup.json": "9fababd4613ab8d7d0c2aa01dca87729b0a1f200df2d89f1d03e8fdeb29c636f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Replay và archive sau mất kết nối, mất ACK rồi nhận fill trùng.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 22
+}

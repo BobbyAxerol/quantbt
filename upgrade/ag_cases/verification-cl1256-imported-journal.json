@@ -1,0 +1,335 @@
+{
+  "installed": {
+    "input_hash": "1a8172ab3f84a0064516fe341e738cd9b4fe170643404c4ef31570f06fda97db",
+    "native_elf": "f7bd097685f29fa04a1ac7f285a9843cb90764eeb7ed458951524b4c28d90d39",
+    "package_files": 899,
+    "build": "CPython 3.12, dev native, offline local check only",
+    "artifacts": {
+      "direct": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "rebuilt": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "sdist": "4cbbc2c3e2612e368196f20e6064509987ace7e45f770b1a861ffbda45a93681",
+      "native": "8a37a3c55df758500ca40ce545e4b6f84567b4cf04de26b4d8f143f28bceebba"
+    }
+  },
+  "verified_groups": {
+    "wave24": {
+      "direct": {
+        "tests": 4,
+        "passed": 2,
+        "failed": 2,
+        "junit": "cf84836471007184f3b4a589667025a15a95c98a43f5319a3eaae485c134e976",
+        "trace": "ecc83aa350f0df645da9d741b9a810893b696e8cf50bac16c281126d3af0cacd"
+      },
+      "rebuilt": {
+        "tests": 4,
+        "passed": 2,
+        "failed": 2,
+        "junit": "5816cfc6bdc503e73d9662b56f460257c4372fa6d8dc6eb3c2c24f59e2b9fe3a",
+        "trace": "ecc83aa350f0df645da9d741b9a810893b696e8cf50bac16c281126d3af0cacd"
+      },
+      "attempt": "CL1256-04",
+      "manifest": "60a1e6c6f09855f58780bdf708fe2fd49df26ea0ee7065a9ed9412c2967b0534",
+      "fixture": "8e96b5fa99b543eadba5f1f188151ccb8755eb4f138caf50ac7e436b1f419722",
+      "job": [
+        "primus-build lane=probe admitted wait_s=0 slot=check",
+        "rss=253336 elapsed=32.02"
+      ],
+      "failed_ids": [
+        "test_restore[new operation, spent source-after the fill]",
+        "test_restore[new operation, spent source-before the fill]"
+      ],
+      "red_postings": {
+        "test_restore[new operation, spent source-before the fill]": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              34,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              32,
+              9
+            ]
+          ]
+        },
+        "test_restore[new operation, spent source-after the fill]": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              34,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              32,
+              9
+            ]
+          ]
+        }
+      },
+      "excluded_fixture_ids": [],
+      "observation_only": []
+    },
+    "wave25": {
+      "direct": {
+        "tests": 13,
+        "passed": 8,
+        "failed": 5,
+        "junit": "4fd70f50b58e875cd2efbb078681ece6108530611bf0d093856fe4677d504af2",
+        "trace": "c400a92dbde3489e7573c21269f16a7b2f592b5372109041d12d30893e2b3849"
+      },
+      "rebuilt": {
+        "tests": 13,
+        "passed": 8,
+        "failed": 5,
+        "junit": "2fbbc15d7c113f6e1e0dddbb3e3a094310ebfc7e98fa34a74f38ef5c85ba60ac",
+        "trace": "c400a92dbde3489e7573c21269f16a7b2f592b5372109041d12d30893e2b3849"
+      },
+      "attempt": "CL1256-03",
+      "manifest": "40f0851a221ed4aae1d926bb29ae35d24209f158ced18e8d6335a288453eb27c",
+      "fixture": "f0eac86cdc6dbadb5ea622717d3cf650a742b31ab59c0bf087d3b58a9b6cea32",
+      "job": [
+        "primus-build lane=probe admitted wait_s=0 slot=check",
+        "rss=253232 elapsed=41.41"
+      ],
+      "failed_ids": [
+        "test_spent_operation_id",
+        "test_spent_source_on_the_other_account",
+        "test_spent_source_with_a_new_operation[2^53+1]",
+        "test_spent_source_with_a_new_operation[small pooled]",
+        "test_spent_source_with_a_new_operation[small]"
+      ],
+      "red_postings": {
+        "test_spent_source_with_a_new_operation[small]": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              34,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              32,
+              9
+            ]
+          ]
+        },
+        "test_spent_source_with_a_new_operation[2^53+1]": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              34,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              9007199254740993,
+              9
+            ]
+          ]
+        },
+        "test_spent_source_with_a_new_operation[small pooled]": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              34,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              32,
+              9
+            ]
+          ]
+        },
+        "test_spent_source_on_the_other_account": {
+          "cash": [
+            [
+              109,
+              0
+            ],
+            [
+              88,
+              10
+            ]
+          ],
+          "cash posted": {
+            "34": -2
+          },
+          "lots": {
+            "1": 2
+          },
+          "lots posted": [
+            [
+              34,
+              1,
+              2
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              34,
+              32,
+              9
+            ]
+          ]
+        },
+        "test_spent_operation_id": {
+          "cash": [
+            [
+              107,
+              0
+            ],
+            [
+              90,
+              10
+            ]
+          ],
+          "cash posted": {
+            "32": -2
+          },
+          "lots": {
+            "0": -1,
+            "1": 1
+          },
+          "lots posted": [
+            [
+              32,
+              0,
+              -1
+            ]
+          ],
+          "operations": [
+            [
+              "PositionFill",
+              32,
+              34,
+              9
+            ]
+          ]
+        }
+      },
+      "excluded_fixture_ids": [
+        "test_spent_source_with_a_new_operation[small after a restore]",
+        "test_exact_copy_posts_nothing"
+      ],
+      "observation_only": [
+        "test_cut_without_a_working_order[new operation, spent source]"
+      ]
+    }
+  },
+  "cleanup": {
+    "free_bytes_before": 513500811264,
+    "free_bytes_after": 513087348736,
+    "inodes_after": 80687970,
+    "removed": 0,
+    "retained": "Retained installed roles, tests, raw failures, logs and traces. Primus probe, 256 MiB per run. No removal."
+  },
+  "source": "32a98bc",
+  "status": "REPRODUCED_OPEN",
+  "issue": "F19 / CL1256",
+  "scope": "Raw position fill on imported action prefix with a working order. Sources and operations must remain spent across ownership transfers in this journal.",
+  "claude_summary": "2207b0d31351f9a543aae606c1f3ed007f88141bf532ce3cc631d4f4da39cf08"
+}

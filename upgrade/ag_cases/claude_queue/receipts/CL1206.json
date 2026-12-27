@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1206-01",
+  "profile": "Synthetic offline. test_the_rebate_stays_with_its_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL1206-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0477398a7accf87a1efc845a74d49bddaef87629a0ae0c9bc07f59ea0ec100eb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_the_rebate_stays_with_its_account": 8
+  },
+  "trace_kinds": {
+    "new": 8
+  },
+  "sha256": {
+    "test_copy.py": "c445f9c380f4faf575cd5fa3d9d7f8bedce01fccd8f53b38367b2e303c86148e",
+    "plan_copy.md": "d1930779b9781c6edc002753d23ab8cd47544bf50fd91f4aeb9f6ce84be9a779",
+    "direct.xml": "b1fde71a92ed8651c0a6679937dcc29de5899a5d7d4480cf0639eb495f815424",
+    "rebuilt.xml": "6fef581dc63c19a1721547b4f0b0c4277fe084289d12947dffb013783b7a9835",
+    "direct.trace.jsonl": "ef73eb5072e488be378d0fc6dbeafe34de82c79d3e47fbe8adaf8a59499b1493",
+    "rebuilt.trace.jsonl": "ef73eb5072e488be378d0fc6dbeafe34de82c79d3e47fbe8adaf8a59499b1493",
+    "report.md": "6db91a2f7185d9acf21d85ad4fda2197e0c9f8172a34556de52cd839456324a8",
+    "cleanup.json": "0ad45d05245460cbb9946416d38fbbb2360251404e03080fa40329e4a5bf8c6d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "CL889, rebate của A chưa post khi nhận B. Kiểm A và B cùng đồng quote nhưng khác account, chỉ A có rebate.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F10"
+}

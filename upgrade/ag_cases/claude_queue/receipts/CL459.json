@@ -1,0 +1,37 @@
+{
+  "attempt": "CL459-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL459-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "44b6578bdd0fd519998e857a26c94e238c80716082fd9c9431531f125f3a33f1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_guard_a_deadline_at_a_seal_is_refused": 24,
+    "test_substitute_a_deadline_after_the_last_seal": 8
+  },
+  "trace_kinds": {
+    "guard": 24,
+    "quantbt": 8
+  },
+  "sha256": {
+    "test_copy.py": "bd3afdfc7b5d15f93a17981e2dfaa38c3e8bdbfbd4be3f03ce64318d7693634a",
+    "plan_copy.md": "122eeb8c12c44bd0357939811d93c730881827397da1bffa22dfb80b0105fa2a",
+    "direct.xml": "1aff745ad215045129d0f8fe1e9071d322e2eed6f12bd418c7e9c98cf0538206",
+    "rebuilt.xml": "53b902319f8f683649b3fad6967bb8505d417fbf31fd4da3aaf1195611ad1279",
+    "direct.trace.jsonl": "92a613a6bc97d7182d52cca57fdb87bd21313da3ff842e07729319f6d9f66dc7",
+    "rebuilt.trace.jsonl": "92a613a6bc97d7182d52cca57fdb87bd21313da3ff842e07729319f6d9f66dc7",
+    "report.md": "6d04f882daea778e387c533476940bac36234dd95500ce754a9b7089c720a8f1",
+    "cleanup.json": "54498f3262d48c00e7bdb115f6e290b130ff8fd64d152b8f0843c08ada06decd"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Thanh lý với bảo vệ đang chờ, hết hạn mandate đúng seal.",
+  "coverage_gap": "BAR1M từ chối bracket hết hạn đúng seal",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 32
+}

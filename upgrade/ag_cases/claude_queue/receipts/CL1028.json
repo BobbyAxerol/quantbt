@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1028-01",
+  "profile": "Synthetic offline. test_every_count_lands_on_an_owner_of_the_part, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1028-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "43dd6de7fecd711cd106ec4b3920659e17c4d58352708fdbad2795d4bb74363b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_every_count_lands_on_an_owner_of_the_part": 20,
+    "test_restore_after_every_callback": 4,
+    "test_swapping_the_two_equal_parts_changes_no_owner_fee": 10
+  },
+  "trace_kinds": {
+    "new": 26,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "85693507a97e6363e85f3dbff13388cb80e11e27444b383697f03cf0972c9aef",
+    "plan_copy.md": "6f7bcdfe1420367af4f3354b28ac70d3309cd9816040e98e23e5dff713bb9cfa",
+    "direct.xml": "b2bd995ece4fae6e0efc7d2edac7037b595d01c1563e025e1ca1a61e80995d58",
+    "rebuilt.xml": "7ff54a80beda3ffeb605a48612b1ee894a6639363393bbe7f6c0c6bed032041f",
+    "direct.trace.jsonl": "a579d62dd0aa0f820265848d7c196b51ec2a0dbc8d171290fe418c5ce88aa514",
+    "rebuilt.trace.jsonl": "a579d62dd0aa0f820265848d7c196b51ec2a0dbc8d171290fe418c5ce88aa514",
+    "report.md": "e88b8a48cf2c8883eab318719c6c099e977d0385b976d4bf2ef5ab16b780a2cf",
+    "cleanup.json": "1d3b26066cb19800f4b13ecc7ee2eedff6b8df2cdff54ecd8072c987e802123c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Phân bổ phí giữa ba chủ lẻ lot. Kiểm đảo kích thước hai phần bằng nhau.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F15"
+}

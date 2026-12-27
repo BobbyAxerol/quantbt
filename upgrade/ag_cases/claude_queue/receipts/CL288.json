@@ -1,0 +1,34 @@
+{
+  "attempt": "CL288-03",
+  "profile": "Offline synthetic. Refusal provenance without a new episode",
+  "receipt": ".maturin/claude-review-01/receipts/CL288-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7ac35405956702a8b72356f8e0d23ee5ea6a5c53b63b183aee3dbf745f39c790",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_a_refusal_adds_no_episode_and_hides_no_source": 72
+  },
+  "trace_kinds": {
+    "new": 48,
+    "guard": 24
+  },
+  "sha256": {
+    "test_copy.py": "2432733b79704512b09d2b49fc199b8ed31974cd090ffc7cb837eb7247f423d2",
+    "plan_copy.md": "5a4f9e8c2c85bb58e2b19dd11a58e0784fea3d2d051b6f6df5781107ee49396d",
+    "direct.xml": "fdaba89a5aa8964ec6bbb8be1b80453c40992192ad861e67931e3a59edfcead4",
+    "rebuilt.xml": "08e7c42ba9b9f7e968c9de7bec0e56526a5f97e758932fbafad30ceddc31e72a",
+    "direct.trace.jsonl": "62eb013db649578d20f502fc6109ce1fc339292d36b475dcdc34f51a06596890",
+    "rebuilt.trace.jsonl": "62eb013db649578d20f502fc6109ce1fc339292d36b475dcdc34f51a06596890",
+    "report.md": "fd9daf37a817856b0d09bba6d620879609757db69a9ec4e4b3d6a5318091e0e2",
+    "cleanup.json": "b469cf387c57763d450f373126e68199a3d2ce542cdf0361e1afbb918d47894c"
+  },
+  "reviewer_reported": {
+    "requests": "72",
+    "comparisons": "54"
+  }
+}

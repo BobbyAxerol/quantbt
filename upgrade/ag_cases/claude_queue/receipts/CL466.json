@@ -1,0 +1,42 @@
+{
+  "attempt": "CL466-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL466-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e61a55ae333055b4a53eaa868fccb7ad3453c5c145a93ff0d79c7941091a05d0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_captured_amount_is_paid_after_flat": 24,
+    "test_future_rate_does_not_change_the_prefix": 2,
+    "test_late_receipt_of_the_payment": 2,
+    "test_payment_after_horizon_is_not_money": 2,
+    "test_restore_between_flat_and_payment": 12
+  },
+  "trace_kinds": {
+    "flat": 24,
+    "late_receipt": 2,
+    "unpaid": 2,
+    "restore": 12,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "f5b03dc9388ae9c6f965a8d058b6d126fb9163109d153b63fada0d0171a8745e",
+    "plan_copy.md": "7d126c538feae725fcb85e203edc37b2017da7cec5b88950185bdd6a96b836b0",
+    "direct.xml": "50abbb026d40cadb8b6eb973c0de014dfb03c378e397ca7fca5330deb9ac34d0",
+    "rebuilt.xml": "7a51bda545d98c5f09fea5e912d0d48696ca750d0355f6b07c8cc58a5212fe3d",
+    "direct.trace.jsonl": "e6abb65074d41f88a8225bfcd58366f496b0650dcd72996a6282aa02d6bff77a",
+    "rebuilt.trace.jsonl": "e6abb65074d41f88a8225bfcd58366f496b0650dcd72996a6282aa02d6bff77a",
+    "report.md": "46d658242ad61e41dbe5209a5e8ed02e8fbb9665087f5b21e699c9d788b64c75",
+    "cleanup.json": "77bc389e4ca4387cf572e8bacc87440fb9eba869470ee56e824889137ac47811"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Funding hợp đồng linear, payment tới sau khi đã flat.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}

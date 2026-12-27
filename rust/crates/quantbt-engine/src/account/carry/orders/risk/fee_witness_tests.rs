@@ -305,7 +305,7 @@ fn pending_sell_two_and_candidate_sell_two_require_48_not_47_99() {
 }
 
 #[test]
-fn fee_bound_uses_canonical_signed_max_with_rounding_minima_and_rebates() {
+fn fee_bound_keeps_the_largest_debit_and_drops_projected_rebates() {
     let (mut session, order) = linear(100000, 0);
     let original = session.account.state().clone();
     let state = session.order_execution.as_mut().unwrap();
@@ -326,12 +326,12 @@ fn fee_bound_uses_canonical_signed_max_with_rounding_minima_and_rebates() {
     let operations = session.order_completion_proposal(&order, &event()).unwrap();
     let low_counts = [200, 350, 50, -200, -30, 25, 50];
     let high_counts = [401, 400, 50, -400, -40, 25, 50];
-    let expected = [401, 400, 50, -200, -30, 25, 50];
+    let expected = [401, 400, 50, 0, 0, 25, 50];
     assert_eq!(operations[0].fees.len(), expected.len());
     for (i, &count) in expected.iter().enumerate() {
         assert_eq!(lower.fees[i].count, low_counts[i]);
         assert_eq!(upper.fees[i].count, high_counts[i]);
-        assert_eq!(count, low_counts[i].max(high_counts[i]));
+        assert_eq!(count, low_counts[i].max(high_counts[i]).max(0));
         assert_eq!(
             operations[0].fees[i],
             FinancialFeeV1 {

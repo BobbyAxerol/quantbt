@@ -1,0 +1,37 @@
+{
+  "attempt": "CL274-01",
+  "profile": "Offline synthetic. Rebate rounding across six prints",
+  "receipt": ".maturin/claude-review-01/receipts/CL274-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "40b76d2525a08f62f9def51a1669799ec568a0899a202a31c8e0d56788c973ac",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 94,
+  "trace_rows_per_role": 94,
+  "distinct_trace_request_hashes": 90,
+  "test_groups": {
+    "test_pinned_today_not_approved_one_order_six_prints": 10,
+    "test_pinned_today_not_approved_split_orders_one_print": 80,
+    "test_restore_between_the_prints": 4
+  },
+  "trace_kinds": {
+    "new": 90,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "306a532cfbef1d18fdcbaaead5e34afafdb8a6c4b62a170946a3f4bb5613d958",
+    "plan_copy.md": "d576cded0ff2b6770b88d63a18eae2eb00fafd3fe119f4ed8b76e3c635c35004",
+    "direct.xml": "a7280c451af34af689652af6bbe3dc580f2b472dce6dd2849cd43659a0a61ca4",
+    "rebuilt.xml": "c08e498ee43972721779f1f426d60893728ceaf4e7da3c0711308d64cc47eff4",
+    "direct.trace.jsonl": "66021f4aa436e6fd6da6cc9480a35457c580e158f92317af1690644c73ee8d55",
+    "rebuilt.trace.jsonl": "66021f4aa436e6fd6da6cc9480a35457c580e158f92317af1690644c73ee8d55",
+    "report.md": "ea3ed5c021c13ee7f86f6ee53213212b9e24ba5a0605721b786dce0e073751e4",
+    "cleanup.json": "64159584e9be906a41c1e05f3f1d0d13de7a36f9432acca4ad343d75f4338527"
+  },
+  "reviewer_reported": {
+    "requests": "90",
+    "comparisons": "16 ca"
+  },
+  "rows_with_differs": 50
+}

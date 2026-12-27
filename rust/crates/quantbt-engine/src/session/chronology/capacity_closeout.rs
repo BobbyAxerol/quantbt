@@ -295,6 +295,7 @@ impl FullSession {
             if fill.quantity != quantity {
                 return Err("mandatory capacity quantity changed after preview".to_owned());
             }
+            self.price_grid_fill(symbol, &mut fill);
             let ordinary_fee = fill.fee;
             let additional_fee = fill.turnover * rate;
             fill.fee += additional_fee;
@@ -383,6 +384,7 @@ impl FullSession {
             self.owned_observe_termination(bar)?;
             self.observe_executed_closeout_adjustment_v1(bar, writeoff);
             self.equity += writeoff;
+            self.equity_residual = 0.0;
         }
         self.liquidated = true;
         self.liquidation_bar = bar as i64;

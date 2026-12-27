@@ -1,4 +1,5 @@
 """Actual-fill protection on the existing Python V4 account, with no cash ledger."""
+from ..core.price_offset import offset_price
 from dataclasses import dataclass
 
 from ..core.orders import OrderAction
@@ -91,8 +92,8 @@ def after_fill(owner,bar,state):
             continue
         sibling.working_qty=lease.quantity
         if exit_command.order_type is OrderType.LIMIT:
-            sibling.working_price=lease.basis*(1+lease.sign*lease.policy.take_profit_pct)
+            sibling.working_price=offset_price(lease.basis, lease.sign * lease.policy.take_profit_pct, True)
         else:
-            sibling.working_trigger=lease.basis*(1-lease.sign*lease.policy.stop_loss_pct)
+            sibling.working_trigger=offset_price(lease.basis, -lease.sign * lease.policy.stop_loss_pct, True)
         owner._active_snapshot_dirty=True
         owner._event(bar,exit_command,'actual_fill_reprice',sibling.status)

@@ -1,0 +1,35 @@
+{
+  "attempt": "CL848-01",
+  "profile": "Synthetic offline. test_stop_on_the_old_high",
+  "receipt": ".maturin/claude-review-01/receipts/CL848-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "158fdb7f93199e6bc3f4dc422ef3e81aab842c60e2b4a6720b7cdf449fe8dd17",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_stop_on_the_old_high": 64
+  },
+  "trace_kinds": {
+    "control": 32,
+    "new": 32
+  },
+  "sha256": {
+    "test_copy.py": "f534240d06ceb0d141919d909e8df185fe1f9e36d6438e6d74eccceb3173a13d",
+    "plan_copy.md": "5ec773e037dd43db53e1a5d2a53127e843e5e067e7dbcd024a1240fabb128c53",
+    "direct.xml": "a79ebc31eab2316cfb568d99d4830cba980c766e5ae1d98fe5b110ec4d427f40",
+    "rebuilt.xml": "92aab274d72736aa35d7348d9e69ce2d8c6f5f5cea68204ae4b51bad7a2567b4",
+    "direct.trace.jsonl": "0f2f4645601e8af858d94edb65b8e0cb789a69b6e6a98e55299b2698927b1696",
+    "rebuilt.trace.jsonl": "0f2f4645601e8af858d94edb65b8e0cb789a69b6e6a98e55299b2698927b1696",
+    "report.md": "0b47793047dac9343024d233f8235a121749ac833d21fe47c7e44697acb53cd2",
+    "cleanup.json": "bd40a8e0a5621f3b7f4ee56c2eed460e380ee69353af2b73752683a6ef85d292"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Short sau Low, stop đúng High cũ khi chạm lần hai",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}

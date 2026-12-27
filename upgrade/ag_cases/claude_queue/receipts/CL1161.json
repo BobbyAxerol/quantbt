@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1161-01",
+  "profile": "Synthetic offline. test_wick_to_the_old_limit",
+  "receipt": ".maturin/claude-review-01/receipts/CL1161-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5adb8deee7910cfa544f96c52f4c43bdd7438bcf051ee1a3a3c94dac37bac07d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_wick_to_the_old_limit": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "e5b42e55057f253c39e6d6d237da2c9fd4a1bc4df4687461b4d4495ccfef08de",
+    "plan_copy.md": "8b6eb4cd7cda78374610db2c69dbc9b024ddd09bb05dc8349281960e89d19eeb",
+    "direct.xml": "6e0d7dfdfcb93ed344d6da3f2270ffbea679912bcfd3d8858c2bd74e791a2346",
+    "rebuilt.xml": "1b3f94773090c0b61e2e85ff5669409982e17f5b90b73fa6134943eeb840e6f2",
+    "direct.trace.jsonl": "2d4681bc1e850671aeae122124858ff7031cbbc3d7b379d1255623b6b5eac3c3",
+    "rebuilt.trace.jsonl": "2d4681bc1e850671aeae122124858ff7031cbbc3d7b379d1255623b6b5eac3c3",
+    "report.md": "d8b018a34bed4794f2a415f5edb63e348511ab60255a165f54e3404bbc09659f",
+    "cleanup.json": "3da8602e4d365535f14ff2d82a1b605f6d9d5c30bf8a68331c4801d4347829a2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL844, entry vượt trigger ở gap. Kiểm chỉ wick sau gap chạm limit cũ sau khi revise trigger.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

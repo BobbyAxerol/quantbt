@@ -1,0 +1,75 @@
+{
+  "attempts": {
+    "own": {
+      "direct": {
+        "failed": 20,
+        "junit": "ae3abf1cbd2f1f9605074ba36209f1b2a7613c09f76299634b0be617ec3ef8e3"
+      },
+      "rebuilt": {
+        "failed": 20,
+        "junit": "50c55aecbbe6a3d4095380edcd575bac9ee6eb1be42313516e3dc83fb975705f"
+      }
+    },
+    "second": {
+      "direct": {
+        "failed": 8,
+        "junit": "fb10e176e968caf7920e19df1127b877ce9b23318fb69ef8a453c028d769b3f1"
+      },
+      "rebuilt": {
+        "failed": 8,
+        "junit": "5109e4256c0c133abf204cc004d3b0aebf10b586be66ef18899fd8715fc78e21"
+      }
+    },
+    "third": {
+      "direct": {
+        "failed": 0,
+        "junit": "6a699601242d0d487dfbf0a3da5306c2d871ed3f5de7019f4edab0db63641e68"
+      },
+      "rebuilt": {
+        "failed": 0,
+        "junit": "de2c33480a75e76d72e118e88379f7c9d72860dee0138494fdb943c036bd3055"
+      }
+    }
+  },
+  "review": {
+    "test": "tests/q12116/test_owned_reject_and_trailing_defaults.py",
+    "source": "12ea065a6e63e8eb529f4458ca0eaebe7142c4d3ee4e6e26457fcf3af36a3a6a",
+    "roles": {
+      "direct": {
+        "passed": 72,
+        "junit": "6a699601242d0d487dfbf0a3da5306c2d871ed3f5de7019f4edab0db63641e68",
+        "log": "dc5cd1423f5301d87f864ceab075a575cd86639cafd75df434108ae770a13d84",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      },
+      "rebuilt": {
+        "passed": 72,
+        "junit": "de2c33480a75e76d72e118e88379f7c9d72860dee0138494fdb943c036bd3055",
+        "log": "fdedd7a450332c73d9563fa91d8b2e53b6a308f75ed0343e1b69e951f44b850c",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "nodes": "6eced74ba925bdc59304dddc750dbd2ba1045ad3c53d2758f575e036eb5aaeab"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 24,
+    "removed": [
+      ".maturin/codex-ownership-489-490/scratch"
+    ],
+    "before": [
+      528071602176,
+      80862484
+    ],
+    "after": [
+      528075218944,
+      80862597
+    ],
+    "free_bytes_delta": 3616768,
+    "free_inodes_delta": 113,
+    "allocated_upper_bound": 4161536,
+    "manifest": "86fd10f6707634d1c6dfcb7998b0120eb8d75e93a6372edbebc4378e9ab4d729"
+  }
+}

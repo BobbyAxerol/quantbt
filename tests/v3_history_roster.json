@@ -1,11 +1,15 @@
 {
   "details": {
+    "hma_compact_feedback": {
+      "count": 7,
+      "reason": "Archived V3 compact feedback test."
+    },
     "mode5": {
       "count": 450,
       "reason": "V3-only producer, runtime, or transactional prepared fixture with original semantics."
     },
     "native_event": {
-      "count": 136,
+      "count": 141,
       "reason": "Historical open price, intrabar ambiguity, exact matching frontier or V3 transport path."
     },
     "numeric_visible_row": {
@@ -13,7 +17,7 @@
       "reason": "V3 primitive writer and literal open/NAV oracle have no V4 equivalent writer."
     },
     "reactive_and_wfo": {
-      "count": 102,
+      "count": 81,
       "reason": "Archived V3 execution, co-runtime work, economics, or numeric selection contract."
     }
   },
@@ -67,14 +71,6 @@
         "test_quarterly_roll_flatten_prices_and_each_one_way_fee[event_lifecycle_v3_next_open]"
       ],
       "sha256": "a625512b2e8b4aa3c2372c4f294f38f0491b1fc129ab82b463bc04e37b46806d"
-    },
-    "tests/meta_selection/test_execution_trial_output.py": {
-      "group": "reactive_and_wfo",
-      "nodes": [
-        "test_trial_paths_measurement_and_final_audit_are_identical[event_lifecycle_v3_next_open-event_driven]",
-        "test_trial_paths_measurement_and_final_audit_are_identical[event_lifecycle_v3_next_open-order_commands]"
-      ],
-      "sha256": "906828ace5205262accbb2b6739282eeeb02fe1d467ab210e2dbd54891e8b4d5"
     },
     "tests/mode5/test_continuous_event_producer.py": {
       "group": "mode5",
@@ -733,15 +729,6 @@
       ],
       "sha256": "72eccc955abd2ea857497ab04e948cb0cd1bc271692a654526e35c87d3cfc989"
     },
-    "tests/native_event/test_reduce_only_margin_release.py": {
-      "group": "native_event",
-      "nodes": [
-        "test_fee_affordability_uses_actual_fill_price_equity[callback_python]",
-        "test_fee_affordability_uses_actual_fill_price_equity[numba]",
-        "test_fee_affordability_uses_actual_fill_price_equity[rust]"
-      ],
-      "sha256": "c929c3d5c6a50e29388a0cf6d6f59fa8bf033dc0bae393fdc25d8ca8ec9ea3f5"
-    },
     "tests/orders_q12108/test_legacy_acceptance.py": {
       "group": "reactive_and_wfo",
       "nodes": [
@@ -859,31 +846,6 @@
       ],
       "sha256": "7b9c42d7fbbc29a1b3d1fc24d2d9bb3b78d0fae7e5daf2b16c33d5bd48dc7a56"
     },
-    "tests/test_phase76_reactive_wfo.py": {
-      "group": "reactive_and_wfo",
-      "nodes": [
-        "test_phase76_adaptive_r3b_is_deterministic_and_quality_gated",
-        "test_phase76_batch_candidate_local_error_is_pruned_without_poisoning_peer",
-        "test_phase76_batch_rejects_process_transport_and_bad_quality_contract",
-        "test_phase76_budget_rejects_before_reactive_strategy_preparation",
-        "test_phase76_fixed_candidate_batch_matches_scalar_selection_rows[mode_1_decay]",
-        "test_phase76_fixed_candidate_batch_matches_scalar_selection_rows[mode_3_flat_minima]",
-        "test_phase76_fixed_candidate_batch_matches_scalar_selection_rows[mode_4_is_only_robust]",
-        "test_phase76_fixed_candidate_batch_matches_scalar_selection_rows[mode_5_full_robust]",
-        "test_phase76_process_worker_certifies_in_clean_single_thread_subprocess",
-        "test_phase76_process_worker_matches_inprocess_and_tears_down_without_market_ipc",
-        "test_phase76_reactive_batch_schedule_is_explicit_and_bounded",
-        "test_phase76_reactive_wfo_keeps_absolute_clock_and_reset_flat_score_audit_parity[mode_1_decay]",
-        "test_phase76_reactive_wfo_keeps_absolute_clock_and_reset_flat_score_audit_parity[mode_4_is_only_robust]",
-        "test_phase76_reactive_wfo_opt_in_research_audit_keeps_reset_flat_financial_scope",
-        "test_phase76_reactive_wfo_rejects_sbb_and_non_reset_account_policy_before_execution",
-        "test_phase76_sequential_reuses_certified_per_fold_selection_schedules[mode_1_decay-per_fold_decay]",
-        "test_phase76_sequential_reuses_certified_per_fold_selection_schedules[mode_4_is_only_robust-per_fold_causal]",
-        "test_phase76_worker_cancel_discards_active_child_without_leak",
-        "test_phase76_worker_death_recovers_with_new_generation_and_no_market_ipc"
-      ],
-      "sha256": "ab4e3b66915e12566d0c4e2cd47917b1561252e4a182a12d6e1dbd91bb6100e3"
-    },
     "tests/test_phase77_3_reactive_parity.py": {
       "group": "reactive_and_wfo",
       "nodes": [
@@ -897,6 +859,6 @@
       "sha256": "c228e8e9b2a40baa8187a8b090d2ce22167fcf178eda926b3c103b6fc89b574f"
     }
   },
-  "historical_count": 704,
+  "historical_count": 680,
   "schema": "quantbt.test-v3-history.v1"
 }

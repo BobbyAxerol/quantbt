@@ -1,0 +1,40 @@
+{
+  "attempt": "CL876-03",
+  "profile": "Synthetic offline. test_a_price_change_needs_cancel_and_new_order, test_cold_restore_between_the_amends",
+  "receipt": ".maturin/claude-review-01/receipts/CL876-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "def50242f8a0944ba03637ea2def30663af4349a1162ab6502f4ec09e7b1bdb2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_a_price_change_needs_cancel_and_new_order": 2,
+    "test_cold_restore_between_the_amends": 4,
+    "test_revision_numbers_are_per_order": 6
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 2,
+    "restore": 4,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "a69990783ea763784e28c5e2fb8dd54fa137ad8b92223b5c447e142cd5d1405a",
+    "plan_copy.md": "a4a047538a3bc0200ded88ff1bd7dd5f43d6a5d00a8037d44f64ff345be099a9",
+    "direct.xml": "6e9b516d9ef94d94051728611482c3305507e7cabaf7ab769253454afc687176",
+    "rebuilt.xml": "3216dfe9eb5d420671ff78913b8febb941763ddab10e54031edbfb461b5f6b79",
+    "direct.trace.jsonl": "ec38ccc36244473333ca367fbea28d67e9c6392e639ee698fa75e677ae848930",
+    "rebuilt.trace.jsonl": "ec38ccc36244473333ca367fbea28d67e9c6392e639ee698fa75e677ae848930",
+    "report.md": "259a19a790d791b8ac70afec75749d454c09a022dd28d4972a37bb821103ab6d",
+    "cleanup.json": "143f0bc9f9d9a546b5643dba5f1bcdaed293006ddcaab45e8a729ac2e93fe867"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Hai alpha trùng số revision, reject stale amend trong lúc bên kia khớp",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15"
+}

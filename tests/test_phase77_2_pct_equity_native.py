@@ -96,6 +96,7 @@ def _assert_endpoint_parity(reference, native) -> None:
         "path": None,
         "observed_intrabar_order": False,
         "joint_sequence_certified": False,
+        "pnl_bounds_established": False,
         "certification_scope": "DECLARED_MODEL_ONLY",
         "supports_limit_entry": False,
         "individual_fill_ambiguity_is_joint_sequence_proof": False,

@@ -1,0 +1,67 @@
+{
+  "attempt": "CL632-01",
+  "profile": "Synthetic offline. test_duplicate_after_posting, test_duplicate_before_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL632-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b6069acdfb87ad6d876ddcb09c561077bfcd3f1a821fd0ea0428225e2805239d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_duplicate_after_posting": 24,
+    "test_duplicate_before_posting": 6,
+    "test_pinned_today_not_approved_twin_arrives_next_segment": 2,
+    "test_twins_joined": 24,
+    "test_twins_one_run": 12
+  },
+  "trace_kinds": {
+    "control": 24,
+    "new": 12,
+    "guard": 30,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "724d33d19b3e55a5849157eb3e313be75e0a4258abfac10ec52134e9c67e915f",
+    "plan_copy.md": "4767a7fab4e14467a88169e0a27fa7c03dc1afbd7ddf436442813fa1edaebb3a",
+    "direct.xml": "8ad8f08b9ae07045daa61c78e911f7716981020570a13c8a029e543f2e14a599",
+    "rebuilt.xml": "38e7726994ad1a736553f1da8c16ccdace8ffd2c865d987fa4e298bcf09569b1",
+    "direct.trace.jsonl": "d82fcc845a519b08add8559d13349b6ff16dc0b2ec95a32570d0703a2bdaae5f",
+    "rebuilt.trace.jsonl": "d82fcc845a519b08add8559d13349b6ff16dc0b2ec95a32570d0703a2bdaae5f",
+    "report.md": "3729649b5fb7698e327e6c361002382a1a20817f2c75a7ffe7d534b041d8edd2",
+    "cleanup.json": "8b859201308e19d0a91985135497987993543aab9707926aaa7551724330e71a"
+  },
+  "failed_ids": [
+    "test_duplicate_after_posting[close--1-v1-list]",
+    "test_duplicate_after_posting[close--1-v1-nested]",
+    "test_duplicate_after_posting[close-1-v1-list]",
+    "test_duplicate_after_posting[close-1-v1-nested]",
+    "test_duplicate_after_posting[open--1-v1-list]",
+    "test_duplicate_after_posting[open--1-v1-nested]",
+    "test_duplicate_after_posting[open-1-v1-list]",
+    "test_duplicate_after_posting[open-1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 68,
+  "assignment": "Hai fill thật cùng ns cùng giá khác identity, đọc paged đảo thứ tự và nối đoạn.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_duplicate_after_posting[close-1-v1-list]",
+    "request_hash": "54fe708cca7640224ee21e26fc2c8a60de9e31879f36cc7b773f49a3ffb70e47",
+    "observed": {
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "fee": 19,
+      "gross": 400,
+      "net": 381,
+      "win_rate": 1.0
+    },
+    "expected": "REFUSED"
+  }
+}

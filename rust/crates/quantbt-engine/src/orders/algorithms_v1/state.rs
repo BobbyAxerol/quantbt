@@ -1,7 +1,11 @@
 use super::fill_bracket::FillBracketStateV1;
+use super::references::{KnownRules, ReferenceLevels};
 use super::{types::*, validation::*};
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
-use crate::orders::{execution_v1::*, liquidity_v1::LiquidityLevelViewV1};
+use crate::orders::{
+    execution_v1::*,
+    liquidity_v1::{LiquidityLevelViewV1, LiquidityStateV1},
+};
 use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -112,6 +116,11 @@ pub struct AlgorithmStateV1 {
     pub(super) protection: Protection,
     pub(super) fill_bracket: Option<FillBracketStateV1>,
     pub(super) projection: AlgorithmOutputV1,
+    /// Entry lots another order, an expiry or a liquidation already closed.
+    /// Exchange truth, so only a Native policy reads it for its own decisions.
+    /// A checkpoint carries it in a separate section, and only when nonzero.
+    #[serde(skip)]
+    pub(super) released: i64,
 }
 
 impl AlgorithmStateV1 {
@@ -207,6 +216,7 @@ impl AlgorithmStateV1 {
             },
             fill_bracket,
             projection,
+            released: 0,
         })
     }
 
@@ -245,6 +255,12 @@ impl AlgorithmStateV1 {
         }
         if self.commands.iter().any(|row| row == command) {
             return Ok(());
+        }
+        // The exact internally issued cancel above is a legitimate echo.
+        // Reserve future command IDs as well, just like MAIN at ingress.
+        let base = self.spec.command_id_base;
+        if (base..=base + self.spec.maximum_actions as u64).contains(&command.command_id) {
+            return Err(Error::DuplicateConflict);
         }
         if let Some(old) = self.external_cancels.get(&command.command_id) {
             return if *old == order_id {
@@ -338,6 +354,43 @@ impl AlgorithmStateV1 {
         &mut self,
         at: i64,
         levels: &[LiquidityLevelViewV1],
+        price_tick_multiple: i64,
+    ) -> FinancialResult<AlgorithmDecisionV1> {
+        // Standalone callers supply a single clock for each price.
+        self.decide_with_levels(
+            at,
+            ReferenceLevels {
+                rows: levels,
+                source: None,
+                rules: None,
+            },
+            price_tick_multiple,
+        )
+    }
+
+    pub(crate) fn decide_on_book(
+        &mut self,
+        at: i64,
+        source: Option<&LiquidityStateV1>,
+        price_tick_multiple: i64,
+        rules: Option<KnownRules<'_>>,
+    ) -> FinancialResult<AlgorithmDecisionV1> {
+        let rows = source.map_or_else(Vec::new, |book| book.snapshots_at(at));
+        self.decide_with_levels(
+            at,
+            ReferenceLevels {
+                rows: &rows,
+                source,
+                rules,
+            },
+            price_tick_multiple,
+        )
+    }
+
+    fn decide_with_levels(
+        &mut self,
+        at: i64,
+        levels: ReferenceLevels<'_>,
         price_tick_multiple: i64,
     ) -> FinancialResult<AlgorithmDecisionV1> {
         let mut staged = self.clone();
@@ -472,7 +525,7 @@ impl AlgorithmStateV1 {
         }
         let protected = protective(&self.spec.policy);
         let open = if protected {
-            (lots - exit_lots).max(0)
+            self.known_right(lots, exit_lots)
         } else {
             0
         };

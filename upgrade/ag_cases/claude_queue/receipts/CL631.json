@@ -1,0 +1,91 @@
+{
+  "attempt": "CL631-01",
+  "profile": "Synthetic offline. test_fresh_event_control, test_join_after_posting",
+  "receipt": ".maturin/claude-review-01/receipts/CL631-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c2f4073f3723cddcd4f6c24024847864267fb902c0f349b9c6b761f1c0159db0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_fresh_event_control": 24,
+    "test_join_after_posting": 48,
+    "test_one_run_before_posting": 12
+  },
+  "trace_kinds": {
+    "guard": 60,
+    "control": 24
+  },
+  "sha256": {
+    "test_copy.py": "ac0a59d31621252c80b527aebf3c5c2c777337fba9d54fec8e985aa1a6f70bbb",
+    "plan_copy.md": "f470f60f1d8e5c48e4d71cb1734122e4709e1e4672ef82495fba704e8123fbd7",
+    "direct.xml": "6e63b17f6a2869bef1624dc2d1ac182390883b0184dcebe646acfd0f92f7009d",
+    "rebuilt.xml": "abce5f6402ff483120d08074d3539da4565cd89c5aa180436b54e8e6e95650b1",
+    "direct.trace.jsonl": "4283d1798823842dcc0b37b3a3f12e72ea631571b18d1cab09e1f43554fa8b56",
+    "rebuilt.trace.jsonl": "4283d1798823842dcc0b37b3a3f12e72ea631571b18d1cab09e1f43554fa8b56",
+    "report.md": "a66698c06cee6ebaba88df10e426041dd522a6e8d25172e1dc9e963da366bfe6",
+    "cleanup.json": "4d50139f2a4852da1e4b1a0cd6fb0266d892498ed40814b6f39c088aa76676bb"
+  },
+  "failed_ids": [
+    "test_join_after_posting[-10-101--1-v1-list]",
+    "test_join_after_posting[-10-101--1-v1-nested]",
+    "test_join_after_posting[-10-101-1-v1-list]",
+    "test_join_after_posting[-10-101-1-v1-nested]",
+    "test_join_after_posting[-10-99--1-v1-list]",
+    "test_join_after_posting[-10-99--1-v1-nested]",
+    "test_join_after_posting[-10-99-1-v1-list]",
+    "test_join_after_posting[-10-99-1-v1-nested]",
+    "test_join_after_posting[0-101--1-v1-list]",
+    "test_join_after_posting[0-101--1-v1-nested]",
+    "test_join_after_posting[0-101-1-v1-list]",
+    "test_join_after_posting[0-101-1-v1-nested]",
+    "test_join_after_posting[0-99--1-v1-list]",
+    "test_join_after_posting[0-99--1-v1-nested]",
+    "test_join_after_posting[0-99-1-v1-list]",
+    "test_join_after_posting[0-99-1-v1-nested]",
+    "test_join_after_posting[10-101--1-v1-list]",
+    "test_join_after_posting[10-101--1-v1-nested]",
+    "test_join_after_posting[10-101-1-v1-list]",
+    "test_join_after_posting[10-101-1-v1-nested]",
+    "test_join_after_posting[10-99--1-v1-list]",
+    "test_join_after_posting[10-99--1-v1-nested]",
+    "test_join_after_posting[10-99-1-v1-list]",
+    "test_join_after_posting[10-99-1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 84,
+  "assignment": "Source event lặp sau reversal và thay dấu fee, kiểm cả gross và win rate.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_join_after_posting[10-101-1-v1-list]",
+    "request_hash": "1bfb01ed5e1d1e4eb2e7d078b233ad03dd5a669519902bead213c6974c76a68a",
+    "observed": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 168
+      },
+      "view": {
+        "counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fee_cents": 32,
+        "gross_cents": 200,
+        "net_cents": 168,
+        "win_rate": 0.5
+      }
+    },
+    "expected": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 168
+      },
+      "view": "REFUSED"
+    }
+  }
+}

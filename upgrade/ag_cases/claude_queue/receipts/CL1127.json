@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1127-01",
+  "profile": "Synthetic offline. test_result_does_not_depend_on_capital",
+  "receipt": ".maturin/claude-review-01/receipts/CL1127-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "02969bd16dae27996a2335f7038674067d03d1a657eb29e6239425ddd1d5c871",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_result_does_not_depend_on_capital": 24
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "f4b3fcdaeca12cc5d72ae18aa3917bc23017a1f1c1c3c0a34810d350f4be59f1",
+    "plan_copy.md": "32272d6415cb1d3f70923fc2324cdc57d9133fa95b463e18ac10bc2be2d0bc5e",
+    "direct.xml": "c408998720d4d22bda17e29e4b16b46de7c422163d86e1182eaa1d44e35025b0",
+    "rebuilt.xml": "4059ea01251a2dd374e58c4ec1911c212c1b9e7d440462f35c85b5074652dc54",
+    "direct.trace.jsonl": "93cf49a110aa9f6bd306313639b8adab44a1467108064c9364b636069ef0ed61",
+    "rebuilt.trace.jsonl": "93cf49a110aa9f6bd306313639b8adab44a1467108064c9364b636069ef0ed61",
+    "report.md": "05e86f44f4ed67b3a7cb51233454e0baa1f106a75886cd104026ff1b06942e53",
+    "cleanup.json": "6a926c720a42788477de947976192213b1bd56ffc85a1cb89279497d488ae52e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Báo cáo account so với alpha. Kiểm hai side cùng mã có mức vốn khác nhau.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}

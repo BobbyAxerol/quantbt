@@ -1,0 +1,77 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "8aa94a2e5a5e5a6c75a5083e0188534206ee6a6434ee6bacfea200927254a040",
+  "roles": {
+    "direct": {
+      "passed": 36,
+      "junit": "2314179710e6b03e6723f2805a7267035e1e29c6a0bd2c6bd35335ca908d3db9",
+      "log": "6710424a5ab1e8e14f967e1a960b7755e537834ef005f0ff69396d72fe9e6fdf",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 36,
+      "junit": "92bc55e33a8b193b246b8c91611dfd7a59db9ef2a5cda23932dadc1e6fb76e28",
+      "log": "7c90fca208e001cfa617c0fed41057644f933571971e7a4aa84f618e884c6443",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids": [
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[1-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[1-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[1-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[1-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[2-OHLC-SEALED_BATCH_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[2-OHLC-SEQUENTIAL_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[2-OLHC-SEALED_BATCH_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_armed_limit_recovers_to_exact_tick_then_recedes[2-OLHC-SEQUENTIAL_FEEDBACK]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3--1-4-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3--1-4-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3--1-5-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3--1-5-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3-1-4-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3-1-4-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3-1-5-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[3-1-5-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4--1-4-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4--1-4-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4--1-5-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4--1-5-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4-1-4-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4-1-4-rust]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4-1-5-python]",
+    "test_protected_touch_at_boundary.py::test_prior_ioc_keeps_stop_after_failed_fok_replacement[4-1-5-rust]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OHLC-numba]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OHLC-reference]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OHLC-rust]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OLHC-numba]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OLHC-reference]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[-1-OLHC-rust]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OHLC-numba]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OHLC-reference]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OHLC-rust]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OLHC-numba]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OLHC-reference]",
+    "test_protected_touch_at_boundary.py::test_reversal_stop_at_open_ignores_both_later_extremes[1-OLHC-rust]"
+  ],
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 14,
+    "removed": [
+      ".maturin/codex-touch-398/scratch"
+    ],
+    "before": [
+      528691642368,
+      80881818
+    ],
+    "after": [
+      528695259136,
+      80881931
+    ],
+    "free_bytes_delta": 3616768,
+    "free_inodes_delta": 113,
+    "allocated_upper_bound": 3702784,
+    "manifest": "04f96a859d2e63f2831fed7906a4770bedc407ec3e565a0e47901f115dcdcf34"
+  }
+}

@@ -1,5 +1,6 @@
 //! Passive average-cost facts from the existing chronological account mutations.
 
+use super::owned_execution::cost;
 use super::{FullSession, chronology::CHRONOLOGICAL_CONTRACT_CODE_V1};
 use crate::account::preview_position_delta;
 use quantbt_domain::enums::Side;
@@ -59,6 +60,10 @@ pub(super) struct EventOutcomeCheckpointV1 {
     rows: usize,
     limit: usize,
     average: Vec<f64>,
+    #[serde(skip)]
+    remainders: Vec<f64>,
+    #[serde(skip)]
+    open_realized: Vec<f64>,
     positions: Vec<f64>,
     realized: f64,
     fee: f64,
@@ -73,6 +78,49 @@ pub(super) struct EventOutcomeCheckpointV1 {
 }
 
 impl EventOutcomeJournalV1 {
+    pub(super) fn entry_state(&self) -> impl Iterator<Item = f64> + Clone + '_ {
+        self.state
+            .remainders
+            .iter()
+            .chain(&self.state.open_realized)
+            .copied()
+    }
+
+    pub(super) fn restore_remainders(&mut self, values: &[f64]) -> Result<(), String> {
+        let count = self.state.positions.len();
+        if !values.is_empty() && values.len() != 2 * count {
+            return Err("wrong outcome entry cost count".to_owned());
+        }
+        self.state.remainders = vec![0.; count];
+        self.state.open_realized = vec![0.; count];
+        if !values.is_empty() {
+            self.state.remainders.copy_from_slice(&values[..count]);
+            self.state.open_realized.copy_from_slice(&values[count..]);
+        } else if self.state.dropped == 0 {
+            // Legacy packets predate the accumulator. Only a complete
+            // journal can reconstruct it. A retained prefix may end mid-
+            // position, before a close or reversal reset the running gross.
+            // Current writers explicitly tag every nonzero accumulator.
+            for row in &self.rows {
+                if row.kind == 0 || row.kind == 2 {
+                    let total = self
+                        .state
+                        .open_realized
+                        .get_mut(row.symbol as usize)
+                        .ok_or("invalid checkpoint cost symbol")?;
+                    if row.position_after == 0.
+                        || row.position_after.signum() != row.position_before.signum()
+                    {
+                        *total = 0.;
+                    } else {
+                        *total += row.realized_delta;
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+
     pub(super) fn capture_limit(&self) -> usize {
         self.state.limit
     }
@@ -81,6 +129,16 @@ impl EventOutcomeJournalV1 {
         let s = &self.state;
         if s.limit > EVENT_OUTCOME_ROW_LIMIT_V1
             || s.average.len() != symbols
+            || s.open_realized.len() != symbols
+            || s.open_realized
+                .iter()
+                .zip(&s.positions)
+                .any(|(&x, &q)| !x.is_finite() || (q == 0. && x != 0.))
+            || s.remainders.len() != symbols
+            || s.remainders
+                .iter()
+                .zip(&s.positions)
+                .any(|(&x, &q)| !x.is_finite() || (q == 0.0 && x != 0.0))
             || s.positions.len() != symbols
             || s.rows != self.rows.len()
             || self.rows.len() > s.limit
@@ -121,6 +179,8 @@ impl EventOutcomeJournalV1 {
                 rows: 0,
                 limit,
                 average: vec![0.0; symbols],
+                remainders: vec![0.0; symbols],
+                open_realized: vec![0.; symbols],
                 positions: vec![0.0; symbols],
                 realized: 0.0,
                 fee: 0.0,
@@ -223,6 +283,28 @@ impl EventOutcomeJournalV1 {
             }
         }
         self.state.invalid |= delta.new_qty != after;
+        let basis = self.state.average[symbol];
+        let remainder = &mut self.state.remainders[symbol];
+        if delta.closed_qty == 0.0 {
+            *remainder = cost::add(before, basis, *remainder, qty, price, delta.new_avg_entry);
+        } else {
+            delta.realized_pnl = cost::reduce(
+                before,
+                basis,
+                remainder,
+                delta.closed_qty,
+                price,
+                multiplier,
+                self.state.open_realized[symbol],
+            );
+            if before.signum() != after.signum() || after == 0.0 {
+                *remainder = 0.0;
+                self.state.open_realized[symbol] = 0.;
+            } else {
+                self.state.open_realized[symbol] += delta.realized_pnl;
+            }
+        }
+        self.state.invalid |= !remainder.is_finite();
         self.state.average[symbol] = delta.new_avg_entry;
         self.state.positions[symbol] = after;
         self.state.realized += delta.realized_pnl;
@@ -255,7 +337,6 @@ impl EventOutcomeJournalV1 {
 
     fn funding(&mut self, bar: usize, symbol: usize, position: f64, cost: f64) {
         self.state.invalid |= self.state.positions[symbol] != position;
-        self.state.funding += cost;
         self.append(EventOutcomeFactV1 {
             sequence: self.state.events,
             bar,
@@ -288,8 +369,15 @@ impl EventOutcomeJournalV1 {
             if before == 0.0 {
                 continue;
             }
-            self.state.terminated +=
-                before * (prices[symbol] - self.state.average[symbol]) * sizes[symbol];
+            self.state.terminated += cost::mark(
+                before,
+                self.state.average[symbol],
+                self.state.remainders[symbol],
+                prices[symbol],
+                sizes[symbol],
+            );
+            self.state.remainders[symbol] = 0.;
+            self.state.open_realized[symbol] = 0.;
             self.state.positions[symbol] = 0.0;
             self.state.average[symbol] = 0.0;
             self.append(EventOutcomeFactV1 {
@@ -413,7 +501,13 @@ impl FullSession {
                     0.0
                 } else {
                     let price = self.valuation_price(self.last_bar.unwrap_or(0), symbol);
-                    quantity * (price - state.average[symbol]) * self.contract_sizes[symbol]
+                    cost::mark(
+                        quantity,
+                        state.average[symbol],
+                        state.remainders[symbol],
+                        price,
+                        self.contract_sizes[symbol],
+                    )
                 }
             })
             .collect();
@@ -474,17 +568,16 @@ impl FullSession {
         }
     }
 
-    pub(super) fn observe_executed_funding(
-        &mut self,
-        bar: usize,
-        symbol: usize,
-        position: f64,
-        cost: f64,
-    ) {
-        if let Some(journal) = &mut self.executed_outcomes
-            && (position != 0.0 || cost != 0.0)
-        {
-            journal.funding(bar, symbol, position, cost);
+    pub(super) fn observe_executed_funding(&mut self, bar: usize, costs: &[f64], net: f64) {
+        if let Some(journal) = &mut self.executed_outcomes {
+            // Retain each entitlement but record exactly one account posting.
+            journal.state.funding += net;
+            for (symbol, &cost) in costs.iter().enumerate() {
+                let position = self.positions[symbol];
+                if position != 0.0 || cost != 0.0 {
+                    journal.funding(bar, symbol, position, cost);
+                }
+            }
         }
     }
 

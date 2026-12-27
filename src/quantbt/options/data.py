@@ -159,7 +159,32 @@ def _coerce_int64(frame: pd.DataFrame, columns: Iterable[str], *, required: set[
             if column in required:
                 raise ValueError(f"missing required integer column {column!r}")
             continue
-        frame[column] = pd.to_numeric(frame[column], errors="raise").astype("int64")
+        frame[column] = _exact_int64_series(frame[column], column)
+
+
+def _exact_int64_series(values: pd.Series, name: str) -> pd.Series:
+    message = f"{name} must contain exact signed 64-bit integers"
+    if values.dtype.kind in "bcmM" or (
+        values.dtype.kind == "O" and values.map(lambda value: isinstance(value, (bool, np.bool_))).any()
+    ):
+        raise ValueError(message)
+    try:
+        numeric = pd.to_numeric(values, errors="raise")
+    except (TypeError, ValueError, OverflowError) as error:
+        raise ValueError(message) from error
+    if numeric.isna().any():
+        raise ValueError(message)
+    if numeric.dtype.kind == "f":
+        array = numeric.to_numpy()
+        safe_limit = (1 << (np.finfo(array.dtype).nmant + 1)) - 1
+        if (np.abs(array) > safe_limit).any() or not np.equal(array, np.trunc(array)).all():
+            raise ValueError(message)
+    elif numeric.dtype.kind == "u":
+        if (numeric > np.iinfo(np.int64).max).any():
+            raise ValueError(message)
+    elif numeric.dtype.kind != "i":
+        raise ValueError(message)
+    return numeric.astype("int64")
 
 
 def _coerce_float(frame: pd.DataFrame, columns: Iterable[str]) -> None:

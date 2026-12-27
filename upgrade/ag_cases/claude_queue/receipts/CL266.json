@@ -1,0 +1,33 @@
+{
+  "attempt": "CL266-03",
+  "profile": "Offline synthetic. NET hold isolation across instruments",
+  "receipt": ".maturin/claude-review-01/receipts/CL266-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "922581838311b84b1abfd2a83669b94b489743c030a5199e5a5b552aa352e612",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_pinned_today_not_approved_add_on_a_second_symbol": 24
+  },
+  "trace_kinds": {
+    "pinned_today": 24
+  },
+  "sha256": {
+    "test_copy.py": "0eafffe4f62693912016b7b500ac7ac369781c2d9b12fc37a7b38362bff7e40f",
+    "plan_copy.md": "91f7016f3cf2a1ee88633025d034ef771b9228f07af4243b0d086d35ec0aa563",
+    "direct.xml": "5e814cb47a5f584f7e3811d78d2102f352beedcd7f8b11f1d8167f0e17045268",
+    "rebuilt.xml": "249bb4fc881643d9f673bad786957d29acd7e5cc14f8d74933e16f681e0c1b95",
+    "direct.trace.jsonl": "1656b7cbfa62d8c7f3d2347cb5debc0fdb58601749c8bda3c10744298806f749",
+    "rebuilt.trace.jsonl": "1656b7cbfa62d8c7f3d2347cb5debc0fdb58601749c8bda3c10744298806f749",
+    "report.md": "ebf561878c49b2dffa794bdc525a92af834b43c83fb7e80773fbac0c329a4150",
+    "cleanup.json": "145a75169001d92b8ceae15285c0b6bf37e745d744b08f06da8a9a8325e59752"
+  },
+  "reviewer_reported": {
+    "requests": "24",
+    "comparisons": "12"
+  }
+}

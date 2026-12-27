@@ -1,0 +1,46 @@
+{
+  "attempt": "CL293-05",
+  "profile": "Offline synthetic. F12 self-cross checks against external liquidity",
+  "receipt": ".maturin/claude-review-01/receipts/CL293-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b224772f721081e139d884e8853f517c957bbd748da549f63353f348fd8438fe",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_guard_stp_bundle_refuses_before_looking_at_the_group": 8,
+    "test_pinned_today_not_approved_crossing_own_order_and_the_external_book": 24,
+    "test_pinned_today_not_approved_take_profit_against_a_maker": 48,
+    "test_restore_between_refusals": 4
+  },
+  "trace_kinds": {
+    "main": 48,
+    "guard": 8,
+    "restore": 4,
+    "plain": 24
+  },
+  "sha256": {
+    "test_copy.py": "891103fe2c23d273119009a9e339a3b014a113c408c7e0b2641eda863f9c898c",
+    "plan_copy.md": "d4c023521c38f32efa7b206ee6e527a2b86a4d5d6bcd77b93fd0daacf91098ce",
+    "direct.xml": "7a2f99d9a7ae0692567866efd1ff02c4bf12a0e231d8ebd93712851f7cec3c6b",
+    "rebuilt.xml": "aec4a5c8017c71d45ab09503c78238b28298f3cf71f860f03b05088780205f8b",
+    "direct.trace.jsonl": "9da7ac6b89c16d32f7a0a5ba58bb68c85caf20059f4b01bf87d48abfa624b930",
+    "rebuilt.trace.jsonl": "9da7ac6b89c16d32f7a0a5ba58bb68c85caf20059f4b01bf87d48abfa624b930",
+    "report.md": "69a025c65f47b85dd6e434d0d13e0260a72fd0fb74aa81d30787b35f0be29ffa",
+    "cleanup.json": "d04dc871967917fba282ee69597002015d97baaeeaa66d4886c05597848f9325"
+  },
+  "reviewer_reported": {
+    "requests": "80",
+    "comparisons": "28"
+  },
+  "rows_with_differs": 16,
+  "rows_with_unprotected_lots": 20,
+  "independent_replay": {
+    "cases": 84,
+    "trace": "9da7ac6b89c16d32f7a0a5ba58bb68c85caf20059f4b01bf87d48abfa624b930"
+  },
+  "witness": "Same-owner limits at 110 remain crossed without an eligible external bid. No self fill observed. STP scope open."
+}

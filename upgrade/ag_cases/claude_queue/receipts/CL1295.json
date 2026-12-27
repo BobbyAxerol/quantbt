@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1295-01",
+  "profile": "Synthetic offline. test_mark_triggered_sibling",
+  "receipt": ".maturin/claude-review-01/receipts/CL1295-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "be98f14bc43475c55e218851f3b229784ac0dd79ca44ea223bf49ddde66ad43d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_mark_triggered_sibling": 16
+  },
+  "trace_kinds": {
+    "control": 8,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "54cdc7522b91044671f992bca848062b504cbd8d52bec65e4a8c7f392e8c83c3",
+    "plan_copy.md": "4617699008885dc236326790cfa6e3ccbcb90eab66cdd5d75de886e04ad31527",
+    "direct.xml": "f5b9018f24d2243b0537bf917155964c2883f06c2069063b9c7bf593c2154959",
+    "rebuilt.xml": "c552575b5e35420737cbe8401084aa9ccc3e91a7fda9c8b4950547c19a13d052",
+    "direct.trace.jsonl": "6553e587bced445d6e12b0bcd385ab9a85f05a3f8eb07f4008d68217f26900b2",
+    "rebuilt.trace.jsonl": "6553e587bced445d6e12b0bcd385ab9a85f05a3f8eb07f4008d68217f26900b2",
+    "report.md": "b976f17c30084fc5eb97cbb7a2578b8e0cfdbdab6a6917bff4754f45cee45f3f",
+    "cleanup.json": "72247f12e456e2114300be1b2e153029314f7e8a2fd29428077b64181382f532"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Cụm OCO có hai chủ và hai mã. Kiểm một sibling kích hoạt trên giá mark, sibling kia dựa trên trade.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F17"
+}

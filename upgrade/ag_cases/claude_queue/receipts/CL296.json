@@ -1,0 +1,37 @@
+{
+  "attempt": "CL296-03",
+  "profile": "Offline synthetic. Intraminute reversal versus BAR1M extrema",
+  "receipt": ".maturin/claude-review-01/receipts/CL296-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "99d7575af8372826d8a9cfa86ffd665cd2638de774400b0688316f7703f57c73",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_bar1m_sees_only_the_four_prices": 4,
+    "test_restore_in_the_middle_of_the_path": 14,
+    "test_tick_path": 28
+  },
+  "trace_kinds": {
+    "tick": 28,
+    "bar1m": 4,
+    "restore": 14
+  },
+  "sha256": {
+    "test_copy.py": "6b3cca0d5c6dbc45a05e86416e67d00ceb3ff0babe3f4fccea58cc8deb49e54a",
+    "plan_copy.md": "154884a7dbd9904f08ce9810d273d6ed2715a73275c9557d300c889e262f5b25",
+    "direct.xml": "5bdab79edec42391c77d7cda92e8cc10d8905884df3eefffcf84a6d5f07bf342",
+    "rebuilt.xml": "bcfd27eeeb02d0fb9d8dd467c0a88e4cd31fcd47918588d204ed26e939282755",
+    "direct.trace.jsonl": "1694869b7c6ce60b5082348e812b16ac6fbf771670a24f18dac8818e2e21ee57",
+    "rebuilt.trace.jsonl": "1694869b7c6ce60b5082348e812b16ac6fbf771670a24f18dac8818e2e21ee57",
+    "report.md": "4e5cd2deab17b245ab0d4fd55ed5f37f4a5b5b88112ef8f551795dd42deba481",
+    "cleanup.json": "47411c1ffe05a811d590f40ac4433bdb142f291b69a45ecb19cf4b5bc3e604a8"
+  },
+  "reviewer_reported": {
+    "requests": "30",
+    "comparisons": "14"
+  }
+}

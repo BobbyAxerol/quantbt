@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1073-01",
+  "profile": "Synthetic offline. test_fee_against_the_lower_tier, test_fee_that_enlarges_the_shortfall",
+  "receipt": ".maturin/claude-review-01/receipts/CL1073-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a1c0c944581e32815080c5b7bd9a7daf43e0ece8626cf9f7bba81dd93e796fed",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 47,
+  "trace_rows_per_role": 47,
+  "distinct_trace_request_hashes": 47,
+  "test_groups": {
+    "test_fee_against_the_lower_tier": 28,
+    "test_fee_that_enlarges_the_shortfall": 3,
+    "test_mid_state": 6,
+    "test_restore": 6,
+    "test_second_check_after_the_fee": 4
+  },
+  "trace_kinds": {
+    "fee": 28,
+    "second": 4,
+    "not-approved": 3,
+    "mid": 6,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "561f208433b8772755dbe65530d19eb638dc5e2b80da6b166f589eddeb738621",
+    "plan_copy.md": "1bf21de863a6cb1cb0ce808e2afe7f278af8b8919ab74931e7c12305cda53d5c",
+    "direct.xml": "820351dbe5a258abb64361c622c2800f7abf27b6f87361d38c1506c9611ff0d9",
+    "rebuilt.xml": "b0b1a7fcbc5e1f1a8647263de68aa205ade2c512775b180379f6f274b11e2884",
+    "direct.trace.jsonl": "a01793e5a8d039ca0d9317e016baf07744648aafb8eed5ea26bc018dd450d1e4",
+    "rebuilt.trace.jsonl": "a01793e5a8d039ca0d9317e016baf07744648aafb8eed5ea26bc018dd450d1e4",
+    "report.md": "21d093ec575f198308d10afd0b9c549b4889c9aea76109dfa36cd3d82d51691a",
+    "cleanup.json": "78b1c1766c701ee23966bd225bbd04e0958a6627e4bcb5774b9f59143a5220f2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 47,
+  "assignment": "Liquidation dựa trên bậc margin. Kiểm phí làm quay lại dưới MM sau bậc thấp.",
+  "pass_count_by_junit_per_role": 47,
+  "parent": "F18"
+}

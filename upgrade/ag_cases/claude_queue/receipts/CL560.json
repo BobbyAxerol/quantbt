@@ -1,0 +1,63 @@
+{
+  "attempt": "CL560-03",
+  "profile": "Synthetic offline. test_one_run_refuses_the_redelivery_and_books_a_new_fill, test_the_join_at_the_boundary",
+  "receipt": ".maturin/claude-review-01/receipts/CL560-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c2ecf8f687d3a538d7ecc41a9984688058676ec2ca850c79e3486205ee06f6e1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_one_run_refuses_the_redelivery_and_books_a_new_fill": 8,
+    "test_the_join_at_the_boundary": 32,
+    "test_the_true_trade_in_one_run": 4
+  },
+  "trace_kinds": {
+    "control": 20,
+    "guard": 20,
+    "pinned_q_backdate": 4
+  },
+  "sha256": {
+    "test_copy.py": "d3b81ed8aac6101a8807047bead193fdf42c6c22d54436ea4d6ee81018d7184f",
+    "plan_copy.md": "787aee3171d7f5de87d9a6121a1de35f8435ae227b2eea795316748a9ee5412f",
+    "direct.xml": "2d0514de0d3314dca642f34cca59b962450c8fd6487a02bfa93c134a57c783d6",
+    "rebuilt.xml": "fe13130c851420f5e89d04c888bf42a67128ed0d589e80556903d79db30d12dd",
+    "direct.trace.jsonl": "e6ec658a6d270ec8962fa0c7ac427472b361bbdd04fdc63a2484334b548f7c70",
+    "rebuilt.trace.jsonl": "e6ec658a6d270ec8962fa0c7ac427472b361bbdd04fdc63a2484334b548f7c70",
+    "report.md": "9a6b56254cf2ed1ff4dbd2dcb5d004c19a33bbd00c113dd6cbbefa155a66ceb7",
+    "cleanup.json": "2b89f39a85ea0778bd8bb63ad3cd7a0fe88174b54c3f710c19ff027a86086d20"
+  },
+  "failed_ids": [
+    "test_the_join_at_the_boundary[same-3--1-v1-list]",
+    "test_the_join_at_the_boundary[same-3--1-v1-nested]",
+    "test_the_join_at_the_boundary[same-3-1-v1-list]",
+    "test_the_join_at_the_boundary[same-3-1-v1-nested]",
+    "test_the_join_at_the_boundary[same-4--1-v1-list]",
+    "test_the_join_at_the_boundary[same-4--1-v1-nested]",
+    "test_the_join_at_the_boundary[same-4-1-v1-list]",
+    "test_the_join_at_the_boundary[same-4-1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 44,
+  "assignment": "Đoạn B nhận lại cùng fill dưới ID mới tại đúng mốc biên A. So event trùng với event mới cùng giá.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_the_join_at_the_boundary[same-3-1-v1-list]",
+    "request_hash": "1d938da9596de2021ec432b18eca5d0523f77877d37cef37a9968491ef0abc91",
+    "observed": {
+      "counts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "fee_cents": 25,
+      "net_cents": 275,
+      "win_rate": 1.0
+    },
+    "expected": "REFUSED"
+  }
+}

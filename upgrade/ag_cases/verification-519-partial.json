@@ -1,0 +1,98 @@
+{
+  "cleanup": {
+    "after": [
+      527751860224,
+      80857673
+    ],
+    "allocated_upper_bound": 4042752,
+    "before": [
+      527748243456,
+      80857560
+    ],
+    "free_bytes_delta": 3616768,
+    "free_inodes_delta": 113,
+    "manifest": "b9ae846cbba01209c03bcecb44c4242ce870652e7ae5a66804162a66b5e426a3",
+    "removed": [
+      ".maturin/codex-fee-mm-519/scratch"
+    ],
+    "retained": 39,
+    "status": "PASS_CLEANUP"
+  },
+  "controls": 26,
+  "initial_attempt": {
+    "direct": {
+      "failed": 24,
+      "junit": "aae67f4a5b4f288e796dbb1f603a3ca3a89a6330a074af793fc7b34b354e821b"
+    },
+    "outcome": "Rejected before matching. Mandatory multi-TP stop missing. Restored fixture sets the stop one tick beyond the adverse extreme.",
+    "rebuilt": {
+      "failed": 24,
+      "junit": "76b79ad1299e579f1df189e3ebb0d759f272e474ea4c2b171a090af0a05725d7"
+    },
+    "source": "13b5ac29168c3290e75323d379ff877d961fd5fed629c88f40b91e5cd967fce0"
+  },
+  "oracle": "Long or short, 2 lots at 128. First lot exits with gain 4. Mark remaining lot against 64 or 192 with both fees, gross maintenance 1/8. Vary opening equity by one ULP. Same minute or next minute. Direct or prepared Rust.",
+  "packet": {
+    "attempt": 1,
+    "calls": {
+      "backtest": 33,
+      "intrabar_bracket_chronological": 34,
+      "simulate": 33
+    },
+    "count": 28,
+    "entries": 16,
+    "kinds": {
+      "new": 26,
+      "regression": 2
+    },
+    "manifest": "8b5e0b0673ebf602e7e6e9f4d49917920f7c0aa9f9a38265dab016aa1b401336",
+    "round": "AG519",
+    "source": "test_ag_r519_intrabar_residual_maintenance_entry_fee_mm_post_tp.py",
+    "source_sha256": "e09fc6533cc402c6cacded9c483245123d97c164a3e64eca3ad562d3479818d1",
+    "status": "PRELIMINARY",
+    "stems": [
+      "ag519-a535-direct-v1",
+      "ag519-a535-rebuilt-v1"
+    ],
+    "workload": "def491834232caa17ff2d86bc114d11d8db0e109fe1f8d5b0ce62d601584e42f"
+  },
+  "partial_test": "f620a3a7e2d5a0391a3d99b5131e959f60dd881b4340c159fc77db51b2f99366",
+  "roles": {
+    "direct": {
+      "AG519": {
+        "count": 28,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "491dbc5937de00f2578b7a985cf1717c28e4b7059c8da1233accb71ddd6b5987",
+        "log": "ff1c1ea1bf4f46241ca651452ff74806264b7206ef1c36097ac66e5c211863fe",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+        "workload": "422047e6c4fa126ffc24d6223886bf4f5aae613639889edb6b6920ea7b65dcf9"
+      },
+      "corrected": {
+        "count": 24,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "c1f315473c2017755c07f012adb1f802dcb1c1e53ff0a82f5a903c14207c4bb3",
+        "log": "6a4baaa14124467c81a10681eed3df940fe9154c763f0326ce44f072e932527f",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      }
+    },
+    "rebuilt": {
+      "AG519": {
+        "count": 28,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "12e4d2b5728e1170adbf34dd93e3340694ebe12f31d95ecdb9931acc3a264594",
+        "log": "5cc0c2d14e08baf48ed5761ff60aca5ac0427273b61ed5f18053cc0c36f4ca1e",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+        "workload": "422047e6c4fa126ffc24d6223886bf4f5aae613639889edb6b6920ea7b65dcf9"
+      },
+      "corrected": {
+        "count": 24,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "ef615628a7b3453a933ca4bc86e4c84cf9081ca7fd3c4c075c34f75c51cde7e6",
+        "log": "738f068daee98dd3ee7b838baeec05be7b7c41a187133fa22e21d2a16acfd4c2",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "scope": "The earlier AG519 28 one-lot cases are inherited and counted once. The 24 additional cases use modeled paths, without funding or slippage."
+}

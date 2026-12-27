@@ -1,0 +1,97 @@
+{
+  "attempt": "CL481-05",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL481-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "4c20250fe0d3750a99330cc7d40d03eb25c4ad5a77c264f2c30e2b77acbb0cf1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_net_other_symbol": 4,
+    "test_oversized_alone": 6,
+    "test_replaced_by_ten": 2,
+    "test_restore": 2,
+    "test_short_order_after_resting_long": 12,
+    "test_short_order_sent_first": 6
+  },
+  "trace_kinds": {
+    "after": 12,
+    "first": 6,
+    "restore": 2,
+    "alone": 6,
+    "replaced": 2,
+    "net": 4
+  },
+  "sha256": {
+    "test_copy.py": "67f5a70628a77fe63326f108871dc2d989bf5efdeb8f3693d6a2568514211d35",
+    "plan_copy.md": "81374e50f5d16b9c4f445188d84225556b5d136cb5afd36e892d2379b45adcea",
+    "direct.xml": "feb6d709d38075c8ebabcdb0b718db09d90703c291483f027a4773cfa716b872",
+    "rebuilt.xml": "825b7932794b4794a826dca5603ff4b9db52ca94bf6292966c51d83acac3e494",
+    "direct.trace.jsonl": "2a54492a089e777606c3b8dc1a590ce48eda0ab2778be86a16b798851cae3576",
+    "rebuilt.trace.jsonl": "2a54492a089e777606c3b8dc1a590ce48eda0ab2778be86a16b798851cae3576",
+    "report.md": "2306635593d5b689459e6f4e48e44913c27629093ce31a9930b14338ae56132d",
+    "cleanup.json": "cf1b56504726ccfe274b27ab551f48732cf20d8afb99d9a63aac2d5008c53bb9"
+  },
+  "failed_ids": [
+    "test_net_other_symbol[11-open]",
+    "test_net_other_symbol[11-reduce]",
+    "test_restore[11]",
+    "test_short_order_after_resting_long[11-add-2]",
+    "test_short_order_after_resting_long[11-close-2]",
+    "test_short_order_after_resting_long[11-close-6]",
+    "test_short_order_after_resting_long[14-add-2]",
+    "test_short_order_after_resting_long[14-close-2]",
+    "test_short_order_after_resting_long[14-close-6]",
+    "test_short_order_sent_first[11-add-2]",
+    "test_short_order_sent_first[11-close-2]",
+    "test_short_order_sent_first[11-close-6]",
+    "test_short_order_sent_first[14-add-2]",
+    "test_short_order_sent_first[14-close-2]",
+    "test_short_order_sent_first[14-close-6]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Hedge cùng instrument, đóng short khi long treo reduce.",
+  "finding": "F18",
+  "sample_trace": {
+    "test_id": "test_short_order_after_resting_long[11-close-2]",
+    "request_hash": "a56ebf469cb43a687e355eb48525ce1682a4856683147014233ced2b07382b96",
+    "expected": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -4,
+          110.0,
+          400
+        ]
+      },
+      "cash": 100100,
+      "resting": 11
+    },
+    "observed": {
+      "book": {
+        "long": [
+          10,
+          100.0,
+          0
+        ],
+        "short": [
+          -6,
+          110.0,
+          0
+        ]
+      },
+      "cash": 99800,
+      "resting": 11
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 17
+}

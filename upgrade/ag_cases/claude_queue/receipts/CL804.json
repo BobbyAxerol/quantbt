@@ -1,0 +1,37 @@
+{
+  "attempt": "CL804-01",
+  "profile": "Synthetic offline. test_reprice_inside_the_spread, test_restore_keeps_cost_and_place",
+  "receipt": ".maturin/claude-review-01/receipts/CL804-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ad1e50dcc0deb497b6af46da8acefa18690a6ccc42bce04df4c0d14d0fc088e3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_reprice_inside_the_spread": 12,
+    "test_restore_keeps_cost_and_place": 12
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 4,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "7adc9b079834707f0d275a7140f24cc40fbe8d1f9cff32bfadb78100539fd037",
+    "plan_copy.md": "05daea9d34039b4410dae5512433315e31a9e0fe303143b362e125406f278f14",
+    "direct.xml": "8dad109508e7b309a26279769791fcdcd2c6edb4f7637bf3fec775f62b2d51a1",
+    "rebuilt.xml": "02b50e481346398998547721854c55fbc6d408b7dc623c3a73836600b57d65e9",
+    "direct.trace.jsonl": "1d6e0f4267f66c16c2d8eca3fcabd8c55bb998300a3d5c4457dbdd0245f6ed1d",
+    "rebuilt.trace.jsonl": "1d6e0f4267f66c16c2d8eca3fcabd8c55bb998300a3d5c4457dbdd0245f6ed1d",
+    "report.md": "22e5e17d74ed1329f40a4d1e4631915cd692989b5f747482a5e221faf4167198",
+    "cleanup.json": "168e6cf73ae1bbabadfa1e0b033cf11386098c53e994b5b3d1e099f02fe50a5b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Khớp maker một phần, amend giá vào spread nhưng chưa crossing. Kiểm giá vốn phần cũ, priority và pending fee.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16"
+}

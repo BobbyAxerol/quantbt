@@ -2,9 +2,128 @@
 
 All notable changes to `quantbt-engine` are documented here.
 
+## [Unreleased]
+
+### Candidate Core 1.5.0 / Native 0.4.7
+
+Read the [migration guide](docs/migration/quantbt_1_5_0.md) for upgrades
+from PyPI 1.3.0 and GitHub v1.4.0. The package versions have changed.
+Native Event API 0.4 and core ABI 0.5 remain unchanged.
+
+### Execution and account behavior
+
+- Choose explicit V4 next-open or supported V5 close ingress for new candle
+  studies. Unordered candle V1/V2, static legacy DCA and legacy vectorized
+  portfolio profiles emit retirement warnings. New V3 execution is blocked.
+- BAR1M checks effective times and parent receipts. Compare path assumptions
+  for partial fills, protective orders and cancellation races.
+- Scheduled shared-account replay can release unused reduction rights after
+  a received terminal revision with the opt-in `received_release_v2` policy.
+- Custom linear spreads validate leg weights, funding controls, multipliers
+  and joint admission. A failed leg blocks the modeled IOC update.
+- See [profile limits and migration](docs/execution_capabilities.md) before
+  comparing historical results or promoting an alpha to paper trading.
+
+- Apply canonical `fee_rate`, `slippage_bps`, and `ExecutionConfig` uniformly
+  across all single-symbol legacy `BacktestEngine` routes (`dca_ladder`,
+  `pct_equity`, `signal_notional(backend="legacy")`,
+  `single_signal(..., backend="legacy")`, `walk_forward` legacy scalar
+  targets, and direct `EndpointConfig`). Conflicting legacy and canonical
+  cost arguments now raise `ValueError`; omitted cost defaults (`fee=0.0004`,
+  `slippage=0.0001`) are unchanged. Native routes that do not convert legacy
+  `slippage` (`signal_notional`, `orders`, `basket`, `arbitrage`, `options`,
+  and native `walk_forward`) leave execution numbers unchanged and now emit a
+  `UserWarning` when a nonzero legacy `slippage` is supplied.
+- Warn when `slippage_bps` is given to `fill_replay` or a Nautilus route, which
+  use their own fill prices and ignore it. Slippage warnings now point at the
+  calling line and no longer recommend `slippage_bps` where it has no effect.
+  `fill_replay` metadata reports the applied value, 0. No account value changes.
+- Report that Nautilus signal, order, bracket and DCA routes enforce neither
+  initial margin nor liquidation. They reject non-unit contract sizes on
+  traded symbols. Portfolio, basket and market-IOC arbitrage routes run
+  `portfolio_close_admission` for initial margin without maintenance liquidation.
+  Bar-close breaches or missing valuations on held positions produce a warning
+  and entries in `metadata["nautilus_margin_observation_v1"]`. The observation
+  cannot identify intrabar breaches. The recorded configuration no longer
+  claims `reject_on_insufficient_margin` on routes that do not enforce it.
+  Observation alone does not change fills or equity.
+- Keep a maker rebate out of the cash that other orders can reserve until
+  its fill posts. A pending rebate no longer admits an order the account
+  cannot fund.
+- Refuse operation and source IDs already posted by an earlier owner of an
+  imported action prefix. Core and native wheels must both advertise
+  `financial_imported_spent_identities_v1`.
+  [Session checkpoints](docs/native_session_checkpoint.md)
+- Reconcile V6 recorded reports whose source event number differs from the
+  operation ID, including later corrections of the same fill.
+- Size `alloc_per_trade` above one as a percent on the Rust `%_equity` route
+  and its walk-forward deployment, as the Numba route does. Rust runs that
+  passed 50 for 50% used 50 times equity and must be repeated.
+  [Contract](docs/contracts/pct_equity_transition_v1.md)
+- Rank packages with one start clock by `package_id` instead of their place in
+  the `plans` tuple.
+  [Migration](docs/upgrades/q121-16/migration.md#package-priority-at-one-start-clock)
+- Decide initial and maintenance margin at one unit of the account currencies.
+  Float noise no longer cancels a working close, and a shortage of one unit is
+  no longer accepted. A currency without a balance does not affect the decision.
+  Atomic packages, package borrows and package recovery follow the same rule.
+  Accounts of billions keep the rule: margin is computed again from integer
+  balances and decimal prices, and an order is refused by name when an averaged
+  price or a venue profile cannot show one unit.
+  [Limits](docs/upgrades/q121-16/migration.md#margin-decisions-at-one-currency-unit)
+- Make a later addition fund the larger debit it causes for a reduce-only close
+  that is already working. The addition is refused when the cash is missing.
+  [Migration](docs/upgrades/q121-16/migration.md#additions-after-an-accepted-close)
+- Keep an accepted order when only a hypothetical path leaves another order's
+  reserve short. A first sale was cancelled with `RESERVATION_BOUND_EXCEEDED`
+  when a buy and a second sale arrived in the same nanosecond.
+- End the right of a bracket or trailing exit to lots that another order,
+  an expiry or a liquidation already closed. It no longer sells inventory opened
+  later, even in the same nanosecond. A Client exit for such lots is refused
+  with `PROTECTED_LOTS_CLOSED` and not repeated. [Migration](docs/upgrades/q121-16/migration.md#protection-after-an-outside-close)
+- Hold a triggered exit during a known market halt and send it at the reopening,
+  instead of spending the mandate's order budget on refusals. A Client also
+  learns of the halt from the refusal of its own exit.
+- Evaluate protection against the latest selected price even when it arrived
+  before the mandate's `starts_at`. Such a price was dropped, so a stop that was
+  already crossed at the entry fill waited for the next print.
+- Count a V4/V5 chronological trade with several exits as a breakeven when its
+  exact result is zero. The report added the partial results in a way that left
+  about 1e-17, so the win rate could gain a win or a loss. Cash was right.
+- Stop repeating an exit that the instrument rules refuse (price band, size
+  limits, a market exit without an upper band) until its price, its size or a
+  newer definition known to its actor makes it acceptable. With
+  zero latency the repeats could end the whole run with
+  `generated order causal batch`. A stop refused this way with no other child
+  left ends its task with `REFUSED_CHILD_REMAINDER`.
+- Refuse bracket or trailing mandates together with the synthetic depth STP
+  bundle before anything trades. Their exits were always rejected.
+- Cancel an arriving taker that crosses the same account's resting order when
+  no outside quote is available, as with an outside quote.
+  [Migration](docs/upgrades/q121-16/migration.md#self-trade-prevention-without-an-outside-quote)
+- Read closed trades of accounts above about 8 million units whose average entry
+  is not exact in binary. The run and its equity were already correct.
+- Run [shared NET targets](docs/alpha_portfolio.md#shared-net-targets-across-instruments)
+  across linear instruments using delivered NAV and a single native account.
+  Reconcile virtual trades, fees and funding against retained physical fills.
+  Create a fresh actor per run and replay old netting caller checkpoints
+  from their original inputs to establish the stronger account binding.
+- Disclose modeled opening-gap priority in V4 and V5 when competing OCO
+  levels may be executable at the same quote.
+
+- Document endpoint selection, causal minute inputs, path ambiguity, reserve
+  and order-effect assumptions, with a read-only normalized Paper/venue
+  receipt comparison. [Execution validation](docs/execution_validation.md)
+- Attribute paid funding revisions and actual native maintenance fills to
+  virtual sleeves of a linear quote NET cohort using native clocks and postings.
+  [Scope and checkpoint](docs/alpha_portfolio.md#allocate-virtual-targets-on-one-instrument)
+
 ## [1.4.0]
 
 ### Core 1.4.0 / Native 0.4.6
+
+GitHub release dated 2026-12-11. Native 0.4.6 was published on PyPI.
+The core publish run was cancelled. See [distribution history](docs/release_packaging.md).
 
 - Added opt-in `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha
   instrument sets, one quote-settled linear account and one native ledger.

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL767-02",
+  "profile": "Synthetic offline. test_fees_and_bills_follow_the_name, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL767-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "79a8cefaef252fd8817c5fa51d763eb16a72e191f2f5240fcce3aa2a2fe1e959",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_fees_and_bills_follow_the_name": 4,
+    "test_restore_after_every_callback": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "39318a5199301aee7076f3b7678a73fd26abec1050d471c39e6ba89f7f65751c",
+    "plan_copy.md": "c26cd90cbfe09849215b989a534be0ceb04efe8a79e0ddb0e5225ef45f069317",
+    "direct.xml": "4414b759f5527c0904037cd1d86f25d5bcbc68dbc1f6bc017065d8a4dfebe9df",
+    "rebuilt.xml": "46713024eeed96bd3bd9f27e7109995c3bfbaf3fd0c6b9495f083706533edeae",
+    "direct.trace.jsonl": "dc01258d94100fe3c640245b815a7c86921ae500b33dca5aa53bee962a076a07",
+    "rebuilt.trace.jsonl": "dc01258d94100fe3c640245b815a7c86921ae500b33dca5aa53bee962a076a07",
+    "report.md": "9587471fd3b08e5996462ad96386c4fa1d32184cfa77d7e4c5e1c63e343fb9e0",
+    "cleanup.json": "7f8ef3fa9a8ca70d282448adc31192d872dcc89d7e3ad1f86c4331e99ba2d342"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "Một owner rời rồi trở lại cùng tên sau khi sổ flat. So cách liên kết các phí và bill cũ theo identity.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F15"
+}

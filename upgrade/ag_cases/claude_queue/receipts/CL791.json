@@ -1,0 +1,48 @@
+{
+  "attempt": "CL791-02",
+  "profile": "Synthetic offline. test_control_equal_factors, test_fx_of_bucket_one",
+  "receipt": ".maturin/claude-review-01/receipts/CL791-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e9d4167032bd5201809c60f395bb727b5c8294caf3b4ca64ed118ea97ee044d9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_control_equal_factors": 3,
+    "test_fx_of_bucket_one": 6,
+    "test_mid_state": 4,
+    "test_move_between_buckets": 4,
+    "test_recorded_expired_fx": 3,
+    "test_restore_after_fx": 2,
+    "test_restore_after_move": 2,
+    "test_restore_split": 2,
+    "test_split_decides": 16
+  },
+  "trace_kinds": {
+    "split": 16,
+    "control": 3,
+    "fx": 6,
+    "move": 4,
+    "mid": 4,
+    "restore": 6,
+    "not-approved": 3
+  },
+  "sha256": {
+    "test_copy.py": "c096ec343e791341c1e0407eed5ba5bf559f6b5810394e9dc5a4c02dd91b5804",
+    "plan_copy.md": "39b3c5072cadb0c8b2bc32614bb71c8afeccafa55e636c6c3ac6e66f3d81c441",
+    "direct.xml": "ace477842e15415826c8af45b1387e19353d55f41fa75338aae8005c7ab82956",
+    "rebuilt.xml": "c2d9f862a4c48b9c703082b705e991fae7b46e4d4778f523cb9baa092587927a",
+    "direct.trace.jsonl": "d36e0a84c398472bd98f7f9b39676ee245841ed9476d916c485ee468ccff7c9a",
+    "rebuilt.trace.jsonl": "d36e0a84c398472bd98f7f9b39676ee245841ed9476d916c485ee468ccff7c9a",
+    "report.md": "6d49589ac632365e5145ca368e5e8ed4f9d860b5de352b1adfa8dcf400d551ca",
+    "cleanup.json": "2e72b4769131d2cf719607b55e2624804355524a8fce2c285e7141cd15d6d96e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Giữ nguyên tổng vốn, đổi tỷ trọng giữa hai wallet có haircut khác nhau. Kiểm nguồn định giá từng bucket.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F18"
+}

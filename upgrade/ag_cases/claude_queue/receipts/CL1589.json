@@ -1,0 +1,66 @@
+{
+  "attempt": "CL1589-01",
+  "profile": "Synthetic offline. test_the_book, test_the_report",
+  "receipt": ".maturin/claude-review-01/receipts/CL1589-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "83ea801de2373eb998863e6949a2e6699364665bdb4396683de9be355385860b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_the_book": 12,
+    "test_the_report": 36
+  },
+  "trace_kinds": {
+    "control": 16,
+    "guard": 8,
+    "new": 12,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "5c35bde280b85c8dd7452e38d9116adf13231b9842fe76286807509881092504",
+    "plan_copy.md": "f9a15254e642be68f21b7394a5cff237dc5049b90d9b80009983c59c3fef3c42",
+    "direct.xml": "bd1001d703b1b5465f880e3e4df068c20d250b35d764658ed7ccce25366acc8d",
+    "rebuilt.xml": "ca9900a838301726e36843699142f1e6b07bfdf7e541e899be5cb6ce66e146a4",
+    "direct.trace.jsonl": "c95f5d897067c1195ceb9682578ce7839bec7cdf04f230b4ad5b9dee53deccdb",
+    "rebuilt.trace.jsonl": "c95f5d897067c1195ceb9682578ce7839bec7cdf04f230b4ad5b9dee53deccdb",
+    "report.md": "cbcd1ba53f4b55047b55b02b3a04e43e8259fd3dd33a8251cbe1cd8b9d8d4860",
+    "cleanup.json": "f5b54674c9faabb1eb21da4bf08bfecc2f263a35c978fde53b046bcad0e693ad"
+  },
+  "failed_ids": [
+    "test_the_report[plan V6 after FX-one run-31]",
+    "test_the_report[plan V6 after FX-one run-39]",
+    "test_the_report[plan V6 after FX-restored at the end-31]",
+    "test_the_report[plan V6 after FX-restored at the end-39]",
+    "test_the_report[plan V6 after FX-restored before the fill-31]",
+    "test_the_report[plan V6 after FX-restored before the fill-39]",
+    "test_the_report[plan V6 after FX-short-31]",
+    "test_the_report[plan V6 after FX-short-39]",
+    "test_the_report[plan V6-one run-31]",
+    "test_the_report[plan V6-one run-39]",
+    "test_the_report[plan V6-restored at the end-31]",
+    "test_the_report[plan V6-restored at the end-39]",
+    "test_the_report[plan V6-restored before the fill-31]",
+    "test_the_report[plan V6-restored before the fill-39]",
+    "test_the_report[plan V6-short-31]",
+    "test_the_report[plan V6-short-39]"
+  ],
+  "reported_distinct_hashes": 48,
+  "assignment": "Giữ order và nguồn đổi riêng operation. Kiểm operation nhỏ hơn nguồn.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F20",
+  "sample_trace": {
+    "test_id": "test_the_report[plan V6-one run-39]",
+    "request_hash": "e2d01227d0cf8d13bb0fd2df19d243373f295cc989e5c3b3c38bce3abe143575",
+    "observed": "invalid: recorded monetary operation lacks its original unique order link",
+    "expected": [
+      1,
+      7,
+      3,
+      1.0
+    ]
+  }
+}

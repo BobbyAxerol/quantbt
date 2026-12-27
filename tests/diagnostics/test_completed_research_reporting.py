@@ -3,6 +3,8 @@
 import ast
 from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
+from inspect import getsourcefile
 from pathlib import Path
 import pickle
 import random
@@ -46,13 +48,25 @@ def result_shell(result_type, metadata):
 def test_current_endpoint_and_result_accessors_match_reviewed_q121_source():
     from tools.q121_runtime.current_source import convergence_profile
     source = convergence_profile()
-    for path in ('src/quantbt/endpoint.py', 'src/quantbt/core/types.py', 'src/quantbt/core/results.py'):
-        current = ast.parse(source.assert_member(path).decode())
-        methods = []
-        for node in current.body:
-            if isinstance(node, ast.ClassDef):
-                methods.extend(n for n in node.body if isinstance(n, ast.FunctionDef) and n.name=='research_report')
-        assert len(methods) == (4 if path.endswith('results.py') else 1)
+    modules = (
+        ("src/quantbt/endpoint.py", QuantBTEndpoint, 1),
+        ("src/quantbt/core/types.py", BacktestResult, 1),
+        ("src/quantbt/core/results.py", BacktestResultV2, 4),
+    )
+
+    def accessors(content):
+        return [
+            (cls.name, ast.dump(method))
+            for cls in ast.parse(content).body if isinstance(cls, ast.ClassDef)
+            for method in cls.body if isinstance(method, ast.FunctionDef) and method.name == "research_report"
+        ]
+
+    for path, current_class, count in modules:
+        reviewed = subprocess.check_output(["git", "show", f"{source.source_commit}:{path}"], cwd=source.root)
+        assert sha256(reviewed).hexdigest() == source.members[path]
+        current_accessors = accessors(Path(getsourcefile(current_class)).read_bytes())
+        assert current_accessors == accessors(reviewed)
+        assert len(current_accessors) == count
 
 
 @pytest.mark.parametrize('kind', RESULT_TYPES)
