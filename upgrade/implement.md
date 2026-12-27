@@ -99034,3 +99034,16 @@ exact source delta, local native build, direct and sdist installations,
 ABI, paired affected cases, archive and rollback. Retain prior receipts
 as historical only. Budget 12 GiB, reserve 10 GiB. Keep artifacts, logs
 and evidence. No hosted CI, remote writes, tag or publication.
+
+#### 1.5.0 · CI and publication authorization
+
+Bobby authorized hosted CI, in-scope repairs, integration via dev and main,
+certification and protected native-first PyPI publication. Codex owns the
+release and requested AG review through the shared channel. PR #79 starts
+at a6048c7. Apply the release checklist above on each promoted tree.
+The old Make target compared the frozen V1.1 outputs against current
+package versions and ran 18 historical V3 cases as current. Use the
+Phase 56 Git snapshot check for all six artifacts, current factory coverage
+and Native Gate's hash-checked V3 roster. Local make rehearsal passed 213,
+18 routed to history. No changes to execution, packages or frozen artifacts.
+Keep the 12 GiB budget and 10 GiB reserve for local release verification.
