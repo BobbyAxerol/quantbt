@@ -2,6 +2,8 @@
 
 from math import nextafter
 from dataclasses import replace
+from decimal import Decimal
+from itertools import permutations
 
 import pandas as pd
 import pytest
@@ -465,3 +467,44 @@ def test_package_close_authority_before_alignment(backend, route, case):
 def test_package_complex_direction_cannot_trade_its_real_component(backend):
     with pytest.raises(ValueError, match="real numeric"):
         run(package(), backend, signal=[0, 1+2j, 1+2j, 0, 0])
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("order", list(permutations(range(4))))
+@pytest.mark.parametrize("side", (1, -1))
+@pytest.mark.parametrize("boundary", (-1, 0, 1))
+def test_atomic_reversal_with_funding_at_initial_margin(backend, order, side, boundary):
+    # Entry gross 400. At 08Z A pays on the old 200, then all legs reverse
+    # to twice their size. Trading notional 1200, final IM 800.
+    entry_fee = Decimal("0.4")
+    bill = Decimal(2 * side)
+    reversal_fee = Decimal("1.2")
+    minimum = Decimal(800) + entry_fee + bill + reversal_fee
+    cap = float(minimum)
+    if boundary:
+        cap = nextafter(cap, 0 if boundary < 0 else float("inf"))
+    accepted = Decimal(str(cap)) >= minimum
+    r = run(
+        package(tuple(LEGS[i] for i in order)),
+        backend,
+        signal=(0, side, -2 * side, 0, 0),
+        capital=cap,
+        rate=0.01,
+    )
+    for leg in LEGS:
+        q = side * leg.ratio
+        assert r.positions["Position_" + leg.symbol].tolist() == [
+            0,
+            q,
+            -2 * q if accepted else q,
+            0,
+            0,
+        ]
+    opened = Decimal(str(cap)) - entry_fee
+    after = opened - bill - (reversal_fee if accepted else 0)
+    flat = after - entry_fee * (2 if accepted else 1)
+    assert r.equity.tolist() == pytest.approx(
+        [cap, float(opened), float(after), float(flat), float(flat)], rel=0, abs=1e-12
+    )
+    assert r.metadata["package_rejection_report"].empty == accepted
+    assert r.metadata["package_pnl_report"]["pnl_residual"].abs().max() < 1e-12

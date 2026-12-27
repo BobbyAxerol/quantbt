@@ -152,3 +152,89 @@ def test_cancel_in_transit_across_checkpoint(feedback, delta, cut):
         cold.drain(resumed)
         assert facts(cold.result(finalize=True)) == facts(result)
         assert resumed.trace == actor.trace
+
+
+class CancelBoth(CompetingActor):
+    def __init__(self, reverse):
+        super().__init__()
+        self.reverse = reverse
+        self.sent = False
+
+    def on_order_event(self, context):
+        super().on_order_event(context)
+        if not self.sent and context.received_at == C4 - 3:
+            for order in (31, 30) if self.reverse else (30, 31):
+                context.submit(
+                    OrderExecutionCommand(command_id=order + 10, action="cancel", order_id=order)
+                )
+            self.sent = True
+
+
+@pytest.mark.parametrize("feedback", FEEDBACK_POLICIES)
+@pytest.mark.parametrize("delta", [0, 1, 20])
+@pytest.mark.parametrize("volume", [1, 2, 4, 6])
+@pytest.mark.parametrize("reverse", [True, False])
+@pytest.mark.parametrize("cut", [-1, 19])
+def test_two_cancels_straddling_seal_release_only_unfilled_cash(feedback, delta, volume, reverse, cut):
+    import json
+    from .test_oma_bar1m_multi_close import row, bundle, START, ASSETS
+
+    req = financial_request()
+    b = req.financial.order_bundle
+    b = replace(
+        b,
+        decision_times=tuple(sorted((*b.decision_times, C4 - 3))),
+        profile=replace(b.profile, cancel_latency_ns=delta + 3),
+    )
+    req = replace(req, financial=replace(req.financial, order_bundle=b))
+    minute = [
+        row("execution", START + C2, START + C3, START + C4, price="101", volume="3"),
+        row(
+            "execution", START + C3, START + C4, START + C4 + 1, index=1, price="101", volume=str(volume)
+        ),
+    ]
+    market = replace(inputs(), execution_minutes=bundle("execution", (minute,), assets=ASSETS))
+    a = CancelBoth(reverse)
+    r = endpoint().simulate(
+        financial_request=req, market_inputs=market, strategy=a, feedback_policy=feedback
+    )
+    # At seal both in-flight cancels precede execution. Later arrivals
+    # leave at most one lot of the older order, then four for the next.
+    n = min(volume, 5) if delta > 0 else 0
+    expected = [(30, C3, 3)]
+    if n:
+        expected.append((30, C4, 1))
+    if n > 1:
+        expected.append((31, C4, n - 1))
+    assert fill_facts(r) == [(o, t, t, t + 20, 101, q) for o, t, q in expected]
+    assert balances(r)[0, 0][:2] == (20000 - (3 + n) * 101, 0)
+    assert balances(r)[0, 1][:2] == (3 + n, 0) and r.nav == 20000 - (3 + n)
+    ack = [x for x in reports(r) if x["report_kind"] == 7]
+    assert len(ack) == 2 and {x["order_id"]: x["terminal_unfilled_count"] for x in ack} == {
+        30: int(n == 0),
+        31: 4 - max(n - 1, 0),
+    }
+    assert all(x["received_at"] == C4 + max(20, delta + 1) for x in ack)
+    prep = prepare_bar1m_close(req, market, feedback_policy=feedback)
+    before = CancelBoth(reverse)
+    with Bar1MCloseStreamV1(prep, horizon=C4 + cut) as stream:
+        stream.drain(before)
+        assert before.sent
+        cp = stream.checkpoint(
+            caller_schema=CALLER,
+            caller_state=json.dumps(
+                dict(json.loads(actor_bytes(before)), sent=before.sent, reverse=reverse)
+            ).encode(),
+        )
+    detached = Bar1MCloseCheckpointV1.from_manifest(cp.manifest(), cp.packet)
+    restored, state = Bar1MCloseStreamV1.restore(
+        prep, detached, expected_sha256=cp.fingerprint, caller_schema=CALLER
+    )
+    with restored:
+        after = CancelBoth(json.loads(state)["reverse"])
+        prev = resume_actor(state)
+        after.trace, after.submitted, after.sent = prev.trace, prev.submitted, json.loads(state)["sent"]
+        restored.append(END, expected_generation=0)
+        restored.drain(after)
+        assert facts(restored.result(finalize=True)) == facts(r)
+        assert after.trace == a.trace and after.sent == a.sent

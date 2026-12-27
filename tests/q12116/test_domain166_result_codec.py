@@ -366,7 +366,10 @@ def test_shape_bomb_is_rejected_before_buffer_allocation():
         decode_result(wire)
 
 
-@pytest.mark.parametrize("suffix", (b"trailing", gzip.compress(b"{}")))
+@pytest.mark.parametrize("suffix", (
+    b"trailing",
+    pytest.param(gzip.compress(b"{}", mtime=0), id="second-gzip-member"),
+))
 def test_gzip_trailing_multimember_and_truncation_rejected(suffix):
     packet = gzip.compress(json.dumps(encode(handmade()), allow_nan=False).encode())
     for invalid in (packet + suffix, packet[:-4]):

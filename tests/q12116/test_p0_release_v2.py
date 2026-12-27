@@ -162,3 +162,86 @@ def test_two_owners_after_cancel(side, mode, at, size, latency):
     assert result.received_lots(23) == {(0, 0, "net", owner): 0 for owner in "ab"}
     assert wallets(result) == {(0, 1): (20000, 0)}
     assert plan.reconcile(physical, expected_plan_identity=plan.identity).receipts == result.receipts
+
+
+def _competing_exit_plan(side, mode, depth, at):
+    # A closes two, then amends to two. B already has three lots queued.
+    p = build(side, 5, (7, 2, 0), (depth,), at, 3, mode=mode)
+    req = p.financial_request
+    f = req.financial
+    b = f.order_bundle
+    peer = _command(20, 4, 0, -side, 3, 100, reduce_only=True)
+    rows = sorted((*b.scheduled_commands, peer), key=lambda r: r.available_at)
+    req = replace(req, financial=replace(f, order_bundle=replace(b, scheduled_commands=tuple(rows))))
+    return SharedNettingV1.from_orders(
+        financial_request=req,
+        command_owners=((10, "a"), (20, "b"), (15, "a"), (30, "a")),
+        opening_splits=p.opening_splits,
+        reduction_policy="received_release_v2",
+    )
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("mode", ["incremental", "cumulative"])
+@pytest.mark.parametrize("depth", range(1, 8))
+def test_amend_to_filled_releases_only_to_its_owner_behind_older_exit(side, mode, depth):
+    from .test_shared_owned_orders import wallets
+
+    with pytest.raises(OutcomeInvalid, match="insufficient received"):
+        _competing_exit_plan(side, mode, depth, 10).simulate()
+    p = _competing_exit_plan(side, mode, depth, 11)
+    result = p.simulate()
+
+    def expected(a, b):
+        return {(0, 0, "net", "a"): a * side, (0, 0, "net", "b"): b * side}
+
+    assert result.received_lots(8) == expected(5, 3)
+    assert result.received_lots(9) == result.received_lots(22) == expected(3, 3)
+    assert (
+        result.received_lots(23)
+        == result.received_lots(32)
+        == expected(3 - min(3, max(0, depth - 3)), max(0, 3 - depth))
+    )
+    assert result.received_lots(33) == expected(0, 0)
+    assert wallets(result) == {(0, 1): (20000, 0)}
+
+
+@pytest.mark.parametrize("side", [-1, 1])
+@pytest.mark.parametrize("mode", ["incremental", "cumulative"])
+@pytest.mark.parametrize("cut", [6, 7, 9, 10, 11, 20, 22, 23])
+def test_competing_exit_restore_during_amend_to_filled(side, mode, cut):
+    from hashlib import sha256
+    from quantbt.backends.financial_stream_adapter import NativeFinancialStreamSessionV2
+    from .test_shared_owned_orders import wallets
+    from .test_physical_action_durable_receipts import _advance
+
+    p = _competing_exit_plan(side, mode, 4, 11)
+    req = p.financial_request
+    f = req.financial
+    b = f.order_bundle
+    prefix = replace(
+        req,
+        financial=replace(
+            f,
+            as_of=cut,
+            risk_request=replace(f.risk_request, frame=replace(f.risk_request.frame, as_of=cut)),
+            order_bundle=replace(
+                b,
+                scheduled_commands=tuple(x for x in b.scheduled_commands if x.received_at <= cut),
+                opportunities=tuple(x for x in b.opportunities if x.received_at <= cut),
+            ),
+        ),
+    )
+    schema = "quantbt.test.p0.receipt.v2"
+    with NativeFinancialStreamSessionV2(prefix) as s:
+        _advance(s)
+        packet = s.checkpoint(caller_schema=schema, caller_state=p.identity.encode())
+    s, owner = NativeFinancialStreamSessionV2.restore(
+        prefix, packet, expected_sha256=sha256(packet).hexdigest(), caller_schema=schema
+    )
+    with s:
+        s.append(req, expected_generation=0)
+        _advance(s)
+        got = p.reconcile(s.result(finalize=True), expected_plan_identity=owner.decode())
+    ref = p.simulate()
+    assert got.receipts == ref.receipts and wallets(got) == wallets(ref)
