@@ -62,3 +62,31 @@ Không đổi trạng thái của lượt cũ. Transport lịch sử chỉ đố
 3.353/3.366 pin, tám thay đổi môi trường và năm nguồn ngoài chưa xác minh.
 Đối chiếu SHA/tree sau đồng bộ, kiểm các thay đổi mới và giữ cổng
 CI riêng. Không dùng báo cáo này để chứng nhận paper/live hoặc phát hành.
+
+## R024–R036 · Đối chiếu cuối trước CI
+
+ACK282 xác nhận R024 chạy trên 54b269ebb46abf5f0238e4297d504f7473918762,
+tree 11f7ad72c2c27dcda3cbb57cb38d32e0c3ff537b. Đã sửa lỗi sao chép SHA
+trong [sổ R024](cross-review.md). Log gốc không đổi, runner trả 1.
+
+| Vòng | Kết quả có thể kiểm lại |
+|---|---|
+| R024, R026 | [91 ID kiểm nguồn và API](r024-successors.tsv) gồm 85 ID đỏ ban đầu (42 sai đường dẫn, 5 lỗi setup do đường dẫn, 38 sai nội dung), bốn ca sau ghép và hai API. Mỗi ID có một PASS ở mỗi XML ACK260. Giữ nguyên lỗi gốc. |
+| R025, R027 | Nautilus chỉ quan sát breach trên các tuyến đã nêu. Phân biệt lệnh khớp với cơ chế tự thanh lý. |
+| R028–R029 | Xác nhận quan hệ tổ tiên qua 209b746, 977234f, 60984cf, 55a5f04 và 3714eff. Dùng cặp ACK183 cho runtime đã ghép. |
+| R030, R035 | [51 chữ ký route](ack152-routes.tsv) khớp ACK188. 30 GREEN, 12 GREEN_PARTIAL, 9 SUPPORT_NO_LEDGER theo v10. ACK188 có 89 ID đạt mỗi bên cho 12 route partial, tách khỏi 91 ca ACK260. Số 0 ở cột cuối nghĩa là ngoài lựa chọn này. |
+| R031–R032 | Giữ biên nhận cleanup và artifact local, không gộp với hosted. Rollback chỉ theo 24 trạng thái BAR1M trên cùng ELF. |
+| R033–R036 | Giữ ma trận gốc 23 hàng của AG tại 60984cf với 11 PASS, 6 INHERITED, 6 OPEN. ACK260 kiểm nguồn kế tiếp. Các ca M1 joint166 và G4 ingress chỉ kế thừa đúng profile archive. QMS08 dùng proof ACK201 của build riêng. |
+
+G1 chỉ xác nhận quan sát margin. G2 giữ phạm vi slippage đã công bố.
+G3 tách offline khỏi môi trường khóa phiên bản. G4 không suy từ
+guard lịch sử sang mọi nhánh risk hiện tại. G5 giữ đối chứng nội bộ
+riêng vì chưa tái hiện lỗi kinh tế qua API công khai. G6 chỉ xác nhận
+cleanup. Chưa có quyết định chứng nhận phát hành.
+
+Để kiểm lại archive từ thư mục gốc của worktree ứng viên, dùng
+`python3 -B tools/verify_core_archive_receipt.py --commit "$(git rev-parse HEAD)" --tree "$(git rev-parse HEAD^{tree})" --evidence-root "$EVIDENCE_ROOT" --receipt "$RECEIPT"`.
+EVIDENCE_ROOT là repo QuantBT chứa các worktree trong upgrade/local.
+RECEIPT là hồ sơ local đã đối chiếu cho chính SHA và tree cần kiểm.
+Nếu đổi SHA, xác minh lại source của từng node, XML và custody trước
+khi nhận kết quả. Không thay hash bằng tay để vượt guard.

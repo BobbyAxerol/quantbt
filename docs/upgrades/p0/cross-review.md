@@ -21,7 +21,7 @@ Giữ W bất động tới runner exit. AG duy nhất ghi W theo bàn giao. M�
 
 ## R024 và R026 · đối chiếu độc lập sau khi runner kết thúc
 
-W `54b269ebb46abf5f0238e4297d5ab82a6c1d046e4`, log SHA256 `f55ee277dd73f2c698278f436dc42a58d5c8b6faef70b697015c61e41971cb4f`. Runner trả 1. Đủ 265 nhóm, 31 nhóm lỗi. Tổng theo tiến trình là 80.030 đạt, 497 bỏ qua, 807 loại khỏi lựa chọn, 80 thất bại và 5 lỗi thiết lập. Tách 287 subtest, không cộng thêm.
+W `54b269ebb46abf5f0238e4297d504f7473918762`, log SHA256 `f55ee277dd73f2c698278f436dc42a58d5c8b6faef70b697015c61e41971cb4f`. Runner trả 1. Đủ 265 nhóm, 31 nhóm lỗi. Tổng theo tiến trình là 80.030 đạt, 497 bỏ qua, 807 loại khỏi lựa chọn, 80 thất bại và 5 lỗi thiết lập. Tách 287 subtest, không cộng thêm.
 
 Codex đọc lại theo nhóm và so từng ID, trạng thái, nhóm và nguyên nhân với AG `f429f3e1`. Khớp 85/85. Có 42 thất bại và 5 lỗi thiết lập do tập đường dẫn, 38 thất bại do nội dung. Claude xác nhận cùng tổng. Cả 70 đường dẫn được nhắc đều có trong Git của W, 11 khác P0 `c8c6fec`. Đây là tập được báo lỗi, chưa bao phủ các kiểm tra có thể dừng ngay lần sai đầu tiên.
 

@@ -98985,3 +98985,13 @@ sau R094. AG giữ quyền ghi W và đối chiếu khi đồng bộ. ACK279 128
 giữ script, log và hash, không xóa. Byte trống 454624858112 → 454640246784.
 retained.sha a6dd6a113938d930efcbfb1fdea20a773484df111d62f0901ddf9122e48dcd2b.
 Không push, hosted CI hoặc phát hành.
+
+#### P0 · ACK282 · Đối chiếu R024–R036
+
+[Đối chiếu 91 ID và 51 route](../docs/upgrades/p0/R094_PRE_CI_VI.md#r024r036--đối-chiếu-cuối-trước-ci).
+Codex sửa SHA R024 từ final.json và kiểm log gốc cùng ancestry Git.
+85 ID đỏ, bốn ID sau ghép và hai API đạt từng bên ở ACK260. Tách
+89 ID ACK188 cho 12 route partial. W 55a5f04 do AG quản lý.
+Chỉ đổi tài liệu sau 789b04e, cần ràng buộc lại B8. 128 MiB, giữ
+script, chỉ mục và log, không xóa. Trống 454607802368 → 454607106048
+byte. SHA256 retained.sha f55091f6f2cfcb37dab9da92a74cd66eeb013c57ff3b9b6b7c4b489d6065154c.
