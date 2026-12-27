@@ -1,7 +1,7 @@
 # Native Companion Installation
 
-[Staged pair and migration](../migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
-`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+[Version pair and migration](../migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. [Capabilities, evidence and publication status](../qualification_1_5_0.md).
 
 QuantBT has one public Python API and two release artifacts:
 

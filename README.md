@@ -10,6 +10,8 @@ QuantBT is a transparent backtesting engine for systematic research,
 event-driven execution, multi-symbol portfolios, arbitrage, options, and
 walk-forward validation.
 
+[1.5.0 capability and evidence guide](https://github.com/BobbyAxerol/quantbt/blob/v1.5.0/docs/qualification_1_5_0.md) · [Release history](https://github.com/BobbyAxerol/quantbt/releases)
+
 ## Choose an execution model
 
 | Decision | Recommended starting point |
@@ -239,7 +241,9 @@ Release pair declared by this source revision:
 | `quantbt-native` | `0.4.7` candidate | Matching native execution companion |
 
 See [upgrading from PyPI 1.3.0 or GitHub v1.4.0](docs/migration/quantbt_1_5_0.md).
-This pair is staged for qualification. Check your installed distributions with
+The candidate labels record the source registry at build time. Verify public
+availability and final artifact hashes in the [1.5.0 release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.5.0).
+Check your installed distributions with
 
 ```bash
 python -m pip show quantbt-engine quantbt-native
@@ -247,12 +251,9 @@ python -m pip check
 ```
 
 The [GitHub v1.4.0 release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0)
-describes core 1.4.0 with native 0.4.6. On 2026-12-27 the latest
-[core on PyPI](https://pypi.org/project/quantbt-engine/) was 1.3.0.
-It selects native 0.4.5 on supported Linux. Installing
-[native 0.4.6](https://pypi.org/project/quantbt-native/0.4.6/) separately
-does not upgrade the core. Features in the development checkout require
-a matching build. See [release status](docs/release_packaging.md).
+describes core 1.4.0 with native 0.4.6. Its core upload was cancelled.
+Use matching versions in a fresh environment. Check the
+[installation and test evidence](https://github.com/BobbyAxerol/quantbt/blob/v1.5.0/docs/qualification_1_5_0.md).
 
 The published rollback pair is `1.3.0 / 0.4.5`. QMS is opt-in. Enabling its
 compiled capability does not enable meta selection or change an existing

@@ -1,7 +1,7 @@
 # Native Release Handoff
 
-[Staged pair and migration](quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
-`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+[Version pair and migration](quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. [Capabilities, evidence and publication status](../qualification_1_5_0.md).
 
 This guide is the release-facing contract for the governed
 `quantbt-native` companion. It supplements the generated
