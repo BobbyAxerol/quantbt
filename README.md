@@ -10,19 +10,35 @@ QuantBT is a transparent backtesting engine for systematic research,
 event-driven execution, multi-symbol portfolios, arbitrage, options, and
 walk-forward validation.
 
-**RETIRED for new strategies** — unordered OHLC, legacy static DCA,
-and vectorized portfolio rebalancing. See [migration and strict
-checks](docs/ohlcv_execution.md#retired-execution-profiles) before
-selecting an endpoint.
+## Choose an execution model
+
+| Decision | Recommended starting point |
+|---|---|
+| Signal or portfolio targets | `signal_notional()`, `pct_equity()` or `portfolio(backend="native_portfolio")` |
+| Orders, OCO, brackets or grid | Explicit V4 for next-open execution or V5 for supported close ingress |
+| Higher-timeframe signals with intrabar orders | Opt into BAR1M with complete minute bars. Compare OHLC and OLHC as scenarios. Neither bounds PnL. |
+| Spread or basket | Check `arbitrage_support_matrix()`. Custom linear packages model simultaneous IOC at observed closes in one quote wallet. |
+| Reconciliation | Replay supplied fills to check accounting. Verify matching separately. |
+
+**RETIRED for new strategies** — unordered V1/V2 candles, legacy static DCA
+and vectorized portfolio rebalancing. V3 blocks new execution. Omitting
+the clock can still select V2. See [migration and strict checks](docs/ohlcv_execution.md#retired-execution-profiles).
+
+Read the [capability guide](docs/execution_capabilities.md) for the exact
+profile limits. A margin warning does not establish that a liquidation
+trade occurred. Check actual fills and postings before comparing NAV.
+These simulations do not guarantee queue priority or paper/live parity.
 
 The public API stays Pythonic. NumPy and Numba power portable research paths,
 while a governed Rust/PyO3 companion accelerates certified event workloads.
 Completed research/audit runs use the shared result/report surface. Explicit
 score/compact profiles retain only their documented outputs, not full audit data.
 
-The supported Linux pairing for **QuantBT 1.4.0** uses native **0.4.6**.
-The [multi-alpha portfolio](docs/alpha_portfolio.md) uses one native account and
-one quote currency, with disjoint instruments assigned to each alpha.
+Install the core package and let its dependency marker select the native
+companion. The [multi-alpha portfolio](docs/alpha_portfolio.md) supports a
+single quote-settled linear account with disjoint instruments. For scheduled
+orders sharing inventory, see [owner rights and release clocks](docs/upgrades/p0/shared.md).
+
 V4/V5 support explicit causal execution, strategy-owned partial
 TP/SL, adaptive safety/amendments and portfolio targets with limits on the same
 Python or qualified Rust account. Native capability descriptors and exact
@@ -213,12 +229,31 @@ contracts still require a matching native wheel. Alpine/musl is not covered:
 the dependency marker cannot distinguish musl from glibc, so installation may
 fail there rather than automatically fall back.
 
+### Check the installed pair
+
 Release pair declared by this source revision:
 
-| Distribution | Version | Purpose |
-|---|---:|---|
-| `quantbt-engine` | `1.4.0` candidate | Public API, multi-alpha portfolio, Python/Numba engines and APF |
-| `quantbt-native` | `0.4.6` candidate | Internal PyO3 extension, shared account capital resources and existing QMS capabilities |
+| Distribution | Version | Meaning |
+|---|---|---|
+| `quantbt-engine` | `1.4.0` candidate | Local core metadata inherited from the MAC release |
+| `quantbt-native` | `0.4.6` candidate | Local native build required for the reviewed code |
+
+The candidate labels describe the source registry. Both numbers were
+already used for the GitHub release. Post-MAC code requires new release
+numbers before publication. Check your installed distributions with
+
+```bash
+python -m pip show quantbt-engine quantbt-native
+python -m pip check
+```
+
+The [GitHub v1.4.0 release](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0)
+describes core 1.4.0 with native 0.4.6. On 2026-12-27 the latest
+[core on PyPI](https://pypi.org/project/quantbt-engine/) was 1.3.0.
+It selects native 0.4.5 on supported Linux. Installing
+[native 0.4.6](https://pypi.org/project/quantbt-native/0.4.6/) separately
+does not upgrade the core. Features in the development checkout require
+a matching build. See [release status](docs/release_packaging.md).
 
 The published rollback pair is `1.3.0 / 0.4.5`. QMS is opt-in. Enabling its
 compiled capability does not enable meta selection or change an existing

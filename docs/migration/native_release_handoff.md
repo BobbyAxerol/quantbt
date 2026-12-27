@@ -5,11 +5,15 @@ This guide is the release-facing contract for the governed
 [compatibility table](../contracts/generated_product_compatibility.md); the
 generated registry remains the executable source of truth.
 
-## Current Candidate
+## Release identity
 
-The release candidate is `quantbt-engine==1.4.0` with
-`quantbt-native==0.4.6`, native API 0.4 and core ABI 0.5. The staged, installed
-and public-index gates are in the [MAC release plan](../upgrades/mac-v0.5/p14/pre_release_audit.md).
+The GitHub MAC release paired `quantbt-engine==1.4.0` with
+`quantbt-native==0.4.6`, native API 0.4 and core ABI 0.5. These
+distribution labels are reserved. Check [distribution status](../release_packaging.md)
+and select new versions before packaging post-MAC changes.
+See the [MAC release plan](../upgrades/mac-v0.5/p14/pre_release_audit.md)
+for historical gates.
+
 Use the published `1.3.0/0.4.5` pair for rollback. The previous release scope is
 recorded in [NEXT-06](../../upgrade/QUANTBT_NEXT_RELEASE_QUALIFICATION_PLAN_VI.md#next-06-review-packet). The
 [Q121 acceptance report](../upgrades/q121-16/CURRENT_ACCEPTANCE_STATUS.md)

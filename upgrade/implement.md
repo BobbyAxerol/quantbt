@@ -98995,3 +98995,30 @@ Codex sửa SHA R024 từ final.json và kiểm log gốc cùng ancestry Git.
 Chỉ đổi tài liệu sau 789b04e, cần ràng buộc lại B8. 128 MiB, giữ
 script, chỉ mục và log, không xóa. Trống 454607802368 → 454607106048
 byte. SHA256 retained.sha f55091f6f2cfcb37dab9da92a74cd66eeb013c57ff3b9b6b7c4b489d6065154c.
+
+#### P0 · Package documentation before version selection
+
+Codex owns docs/p0-release-readiness from W 13f799e. AG retains W.
+Use [the local evidence](../docs/upgrades/p0/R094_PRE_CI_VI.md)
+and [reuse rules](../docs/acceptance_evidence.md) for the unchanged
+execution contracts. Align both distribution descriptions, endpoint map,
+changelog and publication instructions. Check links, package metadata,
+current pair wiring and release tests. Preserve historical receipts.
+Budget 1 GiB, reserve 10 GiB. Keep scripts, logs and artifacts locally.
+Changed descriptions invalidate package hashes. No version edits, hosted
+CI, tags or uploads in this phase.
+
+Docs exit on 2026-12-27. GitHub [v1.4.0](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0)
+points to d773e23 with the same tree as dev 0f84d58. Core publish
+48740663535 was cancelled. PyPI lists core 1.3.0 and native 0.4.6.
+See [channel status](../docs/release_packaging.md) and the
+[capability guide](../docs/execution_capabilities.md). Version decision pending.
+First run 88 passed and one README pair-table failure. Restored the registry
+table, retained the failure and passed 89/89, with one retirement warning.
+Links and native handoff audit passed. Both offline core wheels match
+891cabc0d4e33bbc304ec2edbc717117eac6a68119a8315614c75396524fb16b,
+901 package files each. Core and native Markdown metadata matched both
+READMEs. Native metadata only. No native build or upload. Keep these
+non-publishable artifacts local. No deletion. Host free bytes
+454290513920 → 454170255360. Verified .maturin/doc-p0/retained.sha
+35bc6e60b15f24f9a06ca8802e44ddf5727c97ba6a787080c2ae3e674179c450.

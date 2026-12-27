@@ -4,7 +4,11 @@ Codex đối chiếu ứng viên local 5c7b22ad6564a1f5e9f6efa395866299fadfe6e8,
 tree 23b0f92efc9dc10af5fa4a456a85449769f65b50. Mốc W của AG là
 55a5f04710658da9ee06e4526f059e526d30940a. Năm commit nối tiếp chỉ
 đổi tools, tests và docs. Bản bàn giao chỉ thêm tài liệu và chỉ mục.
-Chưa có xác nhận đồng bộ W hoặc kết quả hosted CI trên ứng viên.
+AG đã đồng bộ W lên `13f799e` và Codex kiểm lại tree
+`20077ff10f3a7f7bec748137f365608060fba2e9`. Trên mốc này B8 đạt
+268/268 hồ sơ lịch sử và P3 đạt 8/8. Chưa chạy hosted CI cho bản này.
+Các hash wheel bên dưới thuộc bản kiểm local trước khi thay tài liệu
+đóng gói. Xem [phạm vi công bố](../../execution_capabilities.md).
 
 ## Cách kiểm bằng chứng
 

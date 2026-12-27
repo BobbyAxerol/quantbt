@@ -1,12 +1,9 @@
 # QuantBT Public Core/Native Release Checklist
 
-This is the release-owner checklist for a future governed public release.
-The version values below identify the pair prepared for certification.
-
-```text
-quantbt-engine==1.4.0
-quantbt-native==0.4.6
-```
+Check [publication status](release_packaging.md) before preparing either
+artifact. The GitHub pair `quantbt-engine==1.4.0` and `quantbt-native==0.4.6`
+is historical. Never reuse that tag or the published native version.
+The placeholders below require a newly approved pair.
 
 For a later release, select new unpublished core/native versions and update
 current-candidate examples to that exact pair; preserve historical reports,
@@ -89,7 +86,7 @@ binary wheel.
 ## TestPyPI Sequence
 
 This optional channel requires separately prepared and approved RC metadata.
-The current project uses the final version format `1.4.0`. Prepare matching
+Prepare matching
 RC metadata before creating an RC tag. An RC/core-version change also regenerates native
 product metadata and requires a matching artifact certificate. This section
 does not authorize creating an RC or dispatching any workflow. The RC examples
@@ -164,22 +161,20 @@ print(status)
 PY
 ```
 
-Set the expected versions to the exact uploaded pair. For the PyPI
-1.4.0 release, set `EXPECTED_CORE_VERSION=1.4.0` and
-`EXPECTED_NATIVE_VERSION=0.4.6`. Run the smoke with the default PyPI source
-after the production publication steps succeed.
+Set `EXPECTED_CORE_VERSION` and `EXPECTED_NATIVE_VERSION` to the approved
+pair. Use a fresh project with the default PyPI source for the production
+smoke after both uploads. Do not reuse TestPyPI source settings.
 
 ## Production Sequence
 
-1. Work from the final clean current `main` commit and create the matching
-   final tag `v1.4.0`. The tag must equal `project.version` and
-   point to the exact current `main` tip.
+1. Confirm both versions are unused and the final clean `main` commit
+   matches the qualified source. Create the previously unused tag
+   `v<core-version>` matching `project.version` at that exact tip.
 2. Verify **Native Release Certification** on the final tag. Run
-   **Publish quantbt-native** with `ref: v1.4.0`, `index: pypi`. Approve
-   its protected `pypi` environment only after checking the wheel names and
-   certificate.
-3. Verify `quantbt-native==0.4.6` is visible on PyPI for CPython 3.11-3.13.
-4. Create and publish the GitHub Release for `v1.4.0`. The existing
+   **Publish quantbt-native** with that tag and `index: pypi`. Approve
+   its protected environment after checking wheel names and certificates.
+3. Verify the exact approved native wheels on PyPI for CPython 3.11–3.13.
+4. Publish the GitHub Release on the same new tag. The existing
    **Publish quantbt-engine** workflow preflights the public companion,
    performs core regression/build/install gates, and then waits for the
    protected PyPI approval before upload.

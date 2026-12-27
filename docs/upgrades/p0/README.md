@@ -1,6 +1,6 @@
 # P0 · Điều kiện nghiệm thu theo hợp đồng
 
-**[Ứng viên local R094 · 5c7b22a](R094_PRE_CI_VI.md)** · Xem chỉ mục 1.861 ID, hai bản cài, rollback và giới hạn của chín nhóm trước khi kế thừa. Các biên nhận bên dưới giữ nguyên phạm vi lịch sử.
+**[Đã ghép W · 13f799e](R094_PRE_CI_VI.md)** · Xem chỉ mục 1.861 ID, hai bản cài, rollback và giới hạn của chín nhóm trước khi kế thừa. Các biên nhận bên dưới giữ nguyên phạm vi lịch sử.
 
 ## Cách dùng kết quả
 

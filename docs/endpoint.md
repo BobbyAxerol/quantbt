@@ -1,5 +1,7 @@
 # QuantBT Endpoint Contract
 
+[Choose a route by strategy and review its evidence](execution_capabilities.md) before using the factory table. A backend default is not an execution qualification.
+
 **RETIRED for new work** — unordered candle matching, legacy DCA including
 `static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
 Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).

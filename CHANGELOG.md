@@ -4,6 +4,20 @@ All notable changes to `quantbt-engine` are documented here.
 
 ## Unreleased
 
+### Execution and account behavior
+
+- Choose explicit V4 next-open or supported V5 close ingress for new candle
+  studies. Unordered candle V1/V2, static legacy DCA and legacy vectorized
+  portfolio profiles emit retirement warnings. New V3 execution is blocked.
+- BAR1M checks effective times and parent receipts. Compare path assumptions
+  for partial fills, protective orders and cancellation races.
+- Scheduled shared-account replay can release unused reduction rights after
+  a received terminal revision with the opt-in `received_release_v2` policy.
+- Custom linear spreads validate leg weights, funding controls, multipliers
+  and joint admission. A failed leg blocks the modeled IOC update.
+- See [profile limits and migration](docs/execution_capabilities.md) before
+  comparing historical results or promoting an alpha to paper trading.
+
 - Apply canonical `fee_rate`, `slippage_bps`, and `ExecutionConfig` uniformly
   across all single-symbol legacy `BacktestEngine` routes (`dca_ladder`,
   `pct_equity`, `signal_notional(backend="legacy")`,
@@ -101,6 +115,9 @@ All notable changes to `quantbt-engine` are documented here.
 ## [1.4.0]
 
 ### Core 1.4.0 / Native 0.4.6
+
+GitHub release dated 2026-12-11. Native 0.4.6 was published on PyPI.
+The core publish run was cancelled. See [distribution history](docs/release_packaging.md).
 
 - Added opt-in `QuantBTEndpoint.alpha_portfolio()` for disjoint alpha
   instrument sets, one quote-settled linear account and one native ledger.
