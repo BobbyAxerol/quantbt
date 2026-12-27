@@ -19,8 +19,12 @@ def test_exact_current_source_is_not_a_reissued_financial_or_artifact_certificat
     assert result["pair"] == {"core": "1.4.0", "native": "0.4.6"}
     assert historical.pair == ("1.2.1", "0.4.4")
     mac_delta = json.loads((guard.ROOT / guard.MAC_SOURCE_DELTA).read_text())["approved_delta"]
+    p0_delta = json.loads((guard.ROOT / guard.P0_SOURCE_DELTA).read_text())["approved_delta"]
+    assert len(p0_delta) == 270
     assert result["members"] == 1491 + sum(
-        int(before is None) - int(after is None) for before, after in mac_delta.values()
+        int(before is None) - int(after is None)
+        for delta in (mac_delta, p0_delta)
+        for before, after in delta.values()
     )
     assert result["inventory_scans"] == 1
     assert not result["historical_financial_invariance_claim_reissued"]

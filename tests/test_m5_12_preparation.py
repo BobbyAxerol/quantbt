@@ -80,7 +80,15 @@ def test_endpoint_baselines_are_additive(baseline):
         method = current_methods[name]
         assert ast.dump(method.args) == ast.dump(reviewed.args), name
         assert api.callable_contract(method) == api.callable_contract(reviewed), name
-    assert api.exports((ROOT / api.INIT).read_bytes()) == api.exports(reviewed_exports)
+    # R086 adds a typed specification, not an additional endpoint method.
+    baseline = api.exports(reviewed_exports)
+    assert "LinearPackageArbSpec" not in baseline
+    current = (ROOT / api.INIT).read_bytes()
+    assert api.exports(current) == baseline | {"LinearPackageArbSpec"}
+    exported, = (ast.literal_eval(node.value) for node in ast.parse(current).body
+                 if isinstance(node, ast.Assign)
+                 and any(isinstance(target, ast.Name) and target.id == "__all__" for target in node.targets))
+    assert len(exported) == len(set(exported))
 
 
 def _release120_blob(name):
