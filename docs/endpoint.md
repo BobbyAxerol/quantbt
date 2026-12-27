@@ -1,7 +1,7 @@
 # QuantBT Endpoint Contract
 
-[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
-`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+[Version pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. [Capabilities, evidence and publication status](qualification_1_5_0.md).
 
 [Choose a route by strategy and review its evidence](execution_capabilities.md) before using the factory table. A backend default is not an execution qualification.
 

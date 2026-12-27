@@ -1,14 +1,14 @@
 # QuantBT Packaging And Release
 
-[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
-`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+[Version pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. [Capabilities, evidence and publication status](qualification_1_5_0.md).
 
-## Publication status checked 2026-12-27
+## Historical baseline before 1.5.0
 
 | Channel | Verified state |
 |---|---|
 | [GitHub v1.4.0](https://github.com/BobbyAxerol/quantbt/releases/tag/v1.4.0) | Published on 2026-12-11 at `d773e23`. The tag is occupied. |
-| [Core on PyPI](https://pypi.org/project/quantbt-engine/1.3.0/) | Latest core 1.3.0 selects native 0.4.5 on supported Linux. The [1.4.0 publish run](https://github.com/BobbyAxerol/quantbt/actions/runs/48740663535) was cancelled. |
+| [Core on PyPI](https://pypi.org/project/quantbt-engine/1.3.0/) | Rollback core 1.3.0 selects native 0.4.5 on supported Linux. The [1.4.0 publish run](https://github.com/BobbyAxerol/quantbt/actions/runs/48740663535) was cancelled. |
 | [Native on PyPI](https://pypi.org/project/quantbt-native/0.4.6/) | 0.4.6 already has CPython 3.11–3.13 wheels. Preserve them. |
 
 The earlier MAC source declared `quantbt-engine==1.4.0` with

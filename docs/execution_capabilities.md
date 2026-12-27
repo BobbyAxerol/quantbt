@@ -1,7 +1,7 @@
 # Choosing a QuantBT backtest
 
-This guide covers the source reviewed at `13f799e`. It describes local
-qualification before hosted CI. A checkout, a GitHub release and an installed
+See the [1.5.0 test roster and hosted evidence](qualification_1_5_0.md)
+for qualification following the P0 review at `13f799e`. A checkout, a GitHub release and an installed
 wheel can have different capabilities. Check [installation](native/install.md)
 and record the resolved backend before comparing two runs.
 
