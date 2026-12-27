@@ -1,0 +1,37 @@
+{
+  "attempt": "CL678-01",
+  "profile": "Synthetic offline. test_order_cut_while_partly_filled, test_order_uninterrupted",
+  "receipt": ".maturin/claude-review-01/receipts/CL678-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7e04e8652ea134c25e80d580df2118dbb9f3e8b36dd9c43363e6f9492f36947c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_order_cut_while_partly_filled": 12,
+    "test_order_uninterrupted": 6,
+    "test_partial_fills_cut": 12
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "245b35b912d378b69e9e418cd9624462afee9e5d35cfb9b3608798532b60075b",
+    "plan_copy.md": "6bfe7a375c0d5ee0f7e96b8eadd3eb17c34c34cf650675f0da6e71b192b85423",
+    "direct.xml": "30111d4eb283181b7e7c2777367a32008aceda580c79cb79e3d7f04a85692cf5",
+    "rebuilt.xml": "66857699d668d22af1d0bb62d27d2e458c4cd2b2cb701346dd96feb5bf2c227a",
+    "direct.trace.jsonl": "2b64522834c369dc2df43dbf3150f36ffb9ffd8506712719b65168eea93bc336",
+    "rebuilt.trace.jsonl": "2b64522834c369dc2df43dbf3150f36ffb9ffd8506712719b65168eea93bc336",
+    "report.md": "30a55e48f33687a901760638667beebae14d1b0ebbed18d6ab67995fc9081515",
+    "cleanup.json": "7fd5e5731192cf601712ed562af8751458c244e872120c01b4bc852111e51da2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Tách lịch sử tại một phần fill maker có rebate. Cộng rebate và đối soát gross/net từng bên.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F13"
+}

@@ -1,0 +1,82 @@
+{
+  "attempt": "CL661-01",
+  "profile": "Synthetic offline. test_bill_returns_to_the_original_after_up_and_down, test_money_at_each_stage",
+  "receipt": ".maturin/claude-review-01/receipts/CL661-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "3cd47f18b59fba07225c4718091eb7106309dd1f12436b19967065fb9c98604f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_bill_returns_to_the_original_after_up_and_down": 32,
+    "test_money_at_each_stage": 32
+  },
+  "trace_kinds": {
+    "control": 32,
+    "contract": 32
+  },
+  "sha256": {
+    "test_copy.py": "8141e9237e986b3ef49b75b51d92121492ebaf7f936260cae34bd406c56df9f8",
+    "plan_copy.md": "114639bce2ce7f6a1f1e17da09c5ce730dde0da64a611f236cdbdfc6675a68fb",
+    "direct.xml": "1adfb22e0484a003c6e7c31a9c011b90f2d997023dc3dc7d0eeb8c15b46c1a3f",
+    "rebuilt.xml": "2f83daa8394daf5a8dc685779303df868a52dc89846718271fafec3e94349546",
+    "direct.trace.jsonl": "43e8e35ba7dbea55c0cf8ba84fc23c9b5469e0d3dd365a0b611ae6073c9bace5",
+    "rebuilt.trace.jsonl": "43e8e35ba7dbea55c0cf8ba84fc23c9b5469e0d3dd365a0b611ae6073c9bace5",
+    "report.md": "2ae1f7a92915d63d65a835d80f14f061681c1f1d32f3651afb678f34d57b5346",
+    "cleanup.json": "5246d4c29b10cd78fdae41b478ab4db4fdafc678bf16a4d0da7193287c591dcf"
+  },
+  "failed_ids": [
+    "test_bill_returns_to_the_original_after_up_and_down[long-every-sequential-on-report-ns-odd]",
+    "test_bill_returns_to_the_original_after_up_and_down[long-every-sequential-on-report-ns-whole]",
+    "test_bill_returns_to_the_original_after_up_and_down[long-none-sequential-on-report-ns-odd]",
+    "test_bill_returns_to_the_original_after_up_and_down[long-none-sequential-on-report-ns-whole]",
+    "test_bill_returns_to_the_original_after_up_and_down[short-every-sequential-on-report-ns-odd]",
+    "test_bill_returns_to_the_original_after_up_and_down[short-every-sequential-on-report-ns-whole]",
+    "test_bill_returns_to_the_original_after_up_and_down[short-none-sequential-on-report-ns-odd]",
+    "test_bill_returns_to_the_original_after_up_and_down[short-none-sequential-on-report-ns-whole]"
+  ],
+  "reported_distinct_hashes": 64,
+  "assignment": "Correction dương, âm khôi phục bill gốc sau chuyển quyền. Kiểm sai số lot tối thiểu từng chủ.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_returns_to_the_original_after_up_and_down[long-none-sequential-on-report-ns-whole]",
+    "request_hash": "188baef2354c6fb414a0d209be65c17897f1fe9dffcafc2ead6ce79f9aeb5d9d",
+    "observed": [
+      "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "OutcomeInvalid: internal transfer lacks its native decision clock"
+    ],
+    "expected": {
+      "back_to_original": true,
+      "entitled": [
+        {
+          "a": 3,
+          "b": 7
+        },
+        {
+          "a": 3,
+          "b": 7
+        },
+        {
+          "a": 3,
+          "b": 7
+        }
+      ],
+      "received": [
+        30,
+        31,
+        33
+      ],
+      "sums": [
+        -10,
+        -30,
+        -10
+      ],
+      "within_one_count": true
+    }
+  }
+}

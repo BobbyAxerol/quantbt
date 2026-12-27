@@ -1,0 +1,44 @@
+{
+  "attempt": "CL712-01",
+  "profile": "Synthetic offline. test_fok_accepts_only_unspendable_dust, test_half_cent_lots",
+  "receipt": ".maturin/claude-review-01/receipts/CL712-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "db5ff3f151fddf2950222cf113978240bdd1dd16ece394fd203bd905e55a7751",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_fok_accepts_only_unspendable_dust": 2,
+    "test_half_cent_lots": 4,
+    "test_lots_around_the_threshold": 24,
+    "test_maker_fill_leaves_no_hold_for_the_dust": 4,
+    "test_minimum_uses_the_executable_lots_not_the_budget": 2,
+    "test_pinned_today_not_approved_half_cent_threshold": 2,
+    "test_restore_between_the_placement_and_the_print": 4,
+    "test_two_price_levels": 6
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 30,
+    "not-approved": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "b8c4fce9e0a5178f8dd9921dc47d711c7f5f6152e1632e1621566ed26499ab91",
+    "plan_copy.md": "2e562b329c1d18ad4b938d9132f78c83c9ca37cbdb9806bcf9ef5071e99eab26",
+    "direct.xml": "381c8a0ee51deb0bdef6e1832b284af38a1f97f92c55667552b4299de0609672",
+    "rebuilt.xml": "b7bce4850e2ebf9454695b756d61e6c0e806242962eb07c36d56260530432968",
+    "direct.trace.jsonl": "5cf2bd0eea89341cca6e672767f83af38c44903f7b64d79fba3fca78816564c8",
+    "rebuilt.trace.jsonl": "5cf2bd0eea89341cca6e672767f83af38c44903f7b64d79fba3fca78816564c8",
+    "report.md": "248934cd393da35faaf79a4952e6bfafe8a941958844fa9f4ab5332f57e0ee4b",
+    "cleanup.json": "b11212c72e69c9ebd3c088ee3e1c125dfdb31a471f29bce8938d7f5971204e02"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Lệnh mua bằng quote budget, tick và lot lẻ. Dựng bảng số lot quanh ngưỡng khi trừ phí quote hoặc base.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F16"
+}

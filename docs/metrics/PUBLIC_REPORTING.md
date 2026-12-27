@@ -26,6 +26,36 @@ by actual closed/opened quantity. Embedded slippage is not charged twice.
 Open episodes remain open and do not enter closed win rate. Breakevens stay in
 the closed denominator; zero closed episodes has undefined win rate, not 0%.
 
+For example, one closed position earning 1 gross with ten recorded fees of
+0.1 and no funding breaks even. It contributes one closed episode and zero
+wins. Splitting the entry across fills at the same total recorded cost must
+preserve that classification. The episode reducer sums each component before
+computing net PnL and apportions reversal fees using both actual quantities.
+The default threshold is zero. An explicit currency tolerance classifies
+both boundaries as breakeven. This cannot recover precision lost upstream.
+
+For linear FillReplay V2, buying one contract at 100 and nine at 101
+then selling ten at 101 earns exactly 1 gross at unit multiplier.
+Total fees of 1 produce a breakeven. The native book carries the remainder
+of the entry notional through marks and partial exits. Recomputing PnL
+from the displayed average of 100.9 can turn this example into a loss.
+Use the recorded realized amounts and keep the original trace when
+reproducing an older result. A report alone cannot repair an earlier
+native posting. Replay the same fills with a compatible native build.
+
+The V4 and V5 chronological routes round each partial exit so that a running
+total ends at the right cash. Closed trades now add them in the same way.
+Buying four lots at 100 and one at 101, then selling one at 101 and four at
+100, is one breakeven. Earlier builds could show `-2.8e-17`
+and count a loss, or a win for a Short. Account cash was always right. Build
+the report again from the saved result; a replay is not needed.
+
+Use `closed_trade.win_rate` for closed episodes, `closed_action.win_rate` for
+completed actions with an authoritative roster and `period.win_rate` for
+positive return periods. The ratios are fractions, so a value of 0.25
+displays as 25%. The separate `period.nonzero_win_rate` excludes zero
+returns. Long and short state hit rates describe account bars.
+
 The automatic group requires the exact full result, source identity, calendar,
 complete required source facts and terminal account reconciliation. Scoped clones cannot reuse
 the full population implicitly. Compact/score output and other routes without

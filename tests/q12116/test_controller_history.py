@@ -28,7 +28,7 @@ def owner(start=0):
         fee_path=result.fees.to_numpy().copy(),funding_path=result.funding.to_numpy().copy(),turnover_path=None,
         retain_fill_ledger=True,retain_event_ledger=False,fills=fills,events=[],fill_count=3,event_count=0,
         equity_path=result.equity.to_numpy().copy(),pos_path=result.positions.to_numpy().copy(),
-        market_arrays=SimpleNamespace(closes=close_values),contract_sizes=np.ones(1),
+        market_arrays=SimpleNamespace(closes=close_values),contract_sizes=np.ones(1),constraints=SimpleNamespace(qty_step=np.ones(1)),
         liquidated=True,liquidation_bar=start+3,liquidation_execution=LiquidationCloseoutV2(additional_fee_rate=.01),
         chronology=ChronologicalOHLCV1(tuple(range(-10 * start, 40, 10)),'OHLC',
             fill_capacity=CandleFillCapacityV1(((9.,),) * start + ((0.,),(2.,),(1.,),(1.,)))),

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL272-01",
+  "profile": "Offline synthetic. Rebate release after shrinking a partial order",
+  "receipt": ".maturin/claude-review-01/receipts/CL272-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8f12d56199f65a691b980194adc1c10c9d1e39f9617ef232bb63d0e7ad0ced4c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_control_without_amend": 8,
+    "test_pinned_today_not_approved_larger_quantum": 4,
+    "test_pinned_today_not_approved_order_around_the_amend": 48,
+    "test_restore_around_the_amend": 4
+  },
+  "trace_kinds": {
+    "new": 52,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "f4c7b98c8cef3cc2ed7394ca4ea8760f1e0c852447ba36243a0abf325df97a00",
+    "plan_copy.md": "9c4c6bccc2646e1a7057d89902d1cb7f252df2839dc384c2a23d9dcac5566839",
+    "direct.xml": "5c13f7838e31a15f5e184ad8ca770543a88e49cf8c3b3ca2f3f091417731d038",
+    "rebuilt.xml": "fc9c9d4dcf364e7c7b3bf30af35fa3a5f6d691e7325c9b5208c0fa5d06ae04ac",
+    "direct.trace.jsonl": "8fd06d2062861c28d8dab2b01be5b8f76eb5afbf54df9df89841b5b465154393",
+    "rebuilt.trace.jsonl": "8fd06d2062861c28d8dab2b01be5b8f76eb5afbf54df9df89841b5b465154393",
+    "report.md": "3c6ae3aad0ce0556111e8b33148376edc8d207f8d159d1767d3f79de2d7b9932",
+    "cleanup.json": "fa71b7e8f75141a66ff6098205e26c0de1444cd18aba5528a4deb3f2e00141b4"
+  },
+  "reviewer_reported": {
+    "requests": "60",
+    "comparisons": "8 ca"
+  },
+  "rows_with_differs": 30
+}

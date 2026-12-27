@@ -1,5 +1,73 @@
 # Conditional orders and portfolio execution assumptions
 
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
+## Changing a protected target during a partial fill
+
+When multiple strategies share the symbol, check the
+[opposing owner examples](strategy_inventory.md#opposing-owners-on-the-same-symbol).
+A signed reversal target can trade more than its absolute value to clear
+opposing inventory. Protection follows the lots actually acquired.
+
+For chronological V4/V5 with `OwnedProtectionV2`, use a fresh group ID
+for a new cycle and set `allow_reversal=True` explicitly for reversals.
+Use the actual per-strategy inventory to size the remaining change.
+For example, moving from +5 to −3 requires selling 8. If only 5 execute,
+the old protection ends at zero. The reversing GTC or unexpired GTD
+order retains 3 lots when it has its own group and both bracket legs.
+The legs stay inactive while flat. After the next fill, protection uses
+the new quantity and cost basis. A cancel, expiry or superseding target
+can still retire those leaves. IOC cannot carry them forward.
+
+A partial stop exit locks out new exposure while it is closing. A partial
+take profit also blocks additions unless the policy explicitly enables
+`refill_after_partial_tp`. On V5 a standing stop can finish at Open before
+a fresh decision enters at Close. Do not interpret a zero inventory sample
+as either an order cancellation or permission to repeat an 8-lot sale.
+Check the [fill, fee and lifecycle examples](../tests/q12116/test_target_flat_bridge.py).
+
+## Minute risk and scheduled entries
+
+* Use [chronological candles](ohlcv_execution.md) for modeled order
+  priority. Preserve the source flags including `listed_mask` on **every**
+  row, even when the position already has a stop. Reject a gap or use
+  an explicit non-executable interval. Never pad from the first price.
+* `max_drawdown_pct` measures drawdown on the reported equity samples.
+  A short of 200 at 100 on 20,000 equity sees 16,000 at a high of 120
+  before taking profit at 90 under OHLC. If the next sample is 22,000,
+  sampled drawdown can be zero despite a modeled 20% excursion. Under
+  OLHC that high arrives after exit. Measure path risk on ordered marks
+  while inventory is active, including the mark before each close.
+  Candle extrema alone cannot identify a venue's actual worst drawdown.
+* Check `liquidated`, liquidation time, fills and the account adjustment.
+  With the supported chronological full-closeout policy, read
+  `chronological_liquidation_v1` for equity **before** closeout and MM.
+  A zero terminal NAV can follow a signed deficit. It conveys neither
+  the size of the deficit nor the price of an actual closeout.
+* Feed a TWAP child only information available at its own decision.
+  Use a completed history for impact. Do not backfill the beginning
+  of a rolling series from future minutes or post OHLC4 at the Open.
+  Check protection against actual inventory before increasing exposure.
+  An exit must account for pending orders, late fills and cancel receipts.
+  A schedule alone does not attach stop management to independent tasks.
+* In the BB session example, 2% of historical turnover estimates the
+  number of slices. This is **not a participation limit**. If a hard
+  cap is required, supply separately authorized executable quantities
+  per opportunity, with causal availability, shared consumption and
+  a completion audit. In the tested native spot profile each market
+  child reserves at the instrument's upper price bound. This does
+  not guarantee the parent will complete or fund its full remaining size.
+
+Use the BB signal adapter and native account session for execution
+experiments. The frozen standalone alpha's impact and adaptive TWAP
+simulators are historical research controls. In stress tests their
+reported equity floor and constant liquidation flag can hide deficits.
+Do not rely on those modes for pilot risk or capacity claims.
+
 **Native actual closeout / current:** the [scoped report](upgrades/q121-16/RUST_FORCED_CLOSEOUT_REPORT.md)
 qualifies explicit Python/current Rust V4/V5 synchronous full-quantity linear
 perpetual closeout through static, callback and conditional-portfolio owners.
@@ -233,6 +301,40 @@ symbol order takes precedence over column order. Every target cell must be a
 finite real number, including the final close observation. Boolean and string
 values fail before account creation.
 
+For a positive quantity step, the conditional target owner computes the
+difference between the sized target and the actual inventory in whole lots.
+For example, moving from 0.17 to 0.18 at step 0.01 requests one lot. When
+building a static order tape, subtract lot counts before converting to units.
+A raw floating-point subtraction can fall below the minimum and is still
+subject to the ordinary order quantity rule.
+
+For a conditional target fill, inspect `portfolio_target_resolution`
+in the fill metadata. Its `actual_owner_units` and `account_equity`
+describe the sizing decision before the fill. Read the ledger for the
+post-fill balance. Preserve the built-in numeric types when replaying
+the audit. If an earlier Python build failed with `unsupported native
+event public fill provenance` after resizing, rerun on the corrected
+build with the original inputs.
+
+Compare predeclared close targets with V4 or V5 only after aligning the
+eligible bar, price and funding entitlement. A reversal at the funding bar
+can change which side pays. V4 can trade at the open before fixing. V5
+processes the close command after funding. The result records a positive
+funding cost for a debit. Subtract this cost once when reconstructing NAV.
+A spot BAR1M round trip can share the same terminal quote balance as an
+unleveraged linear simulation when prices, quantities and fees coincide.
+Reserved balances and client receipt times must be checked separately.
+
+V4/V5 and chronological intrabar brackets compare marked equity with
+maintenance along each modeled price segment. The preview includes the
+ledger's carried rounding remainder once, alongside the change in PnL.
+Equality still triggers liquidation. For example, a displayed balance of
+80 before a loss of 64 can leave equity one binary64 step above maintenance
+of 16 after accounting for the carried fraction of the entry fee. Rounding
+each posting separately can turn that surviving position into a liquidation.
+For older runs near the boundary, replay the original inputs with matching
+updated core and native builds. A later price recovery cannot undo an exit.
+
 With candle capacity, the command report's `working_qty` is the remaining
 executable quantity. Fully filled orders have zero working quantity on both
 backends. Superseding a partially filled entry retires its leaves and keeps
@@ -344,6 +446,73 @@ order does not establish complete campaign protection. Legacy text reproduction
 remains available explicitly.
 
 ## Matching and outcome accounting are separate gates
+
+### Normalize an open-labeled market for FillReplay V2
+
+Use `QuantBTEndpoint.fill_replay(accounting_backend="rust_v2",
+bar_timestamp_semantics="open")` with `backtest(data=bars,
+datetime_index=close_times, fill_replay=fills)`. Supply one aware close per
+source Open in the same row order. Intervals must have positive duration and
+may have gaps. A run with funding supplies `funding_replay` at the declared
+Close boundaries. The replay retains both market signatures and applies its
+declared same-close funding phase. The clock binding certifies the accounting
+axis for supplied fills. It provides no lifecycle or order-placement evidence.
+
+### Check a new OKX SWAP conditional at placement
+
+Pass an optional `VenuePlacementReferenceV1` to
+`OKXSwapExecutionAdapter.translate(..., placement_reference=reference)`. Use
+the same instrument definition and trigger source as the order. Supply integer
+ticks and the economic, available and received clocks for the observed
+reference. An expired or later-received reference fails before translation.
+An already crossed stop or TP raises `TRIGGER_PRICE_ALREADY_CROSSED` with the
+source-specific OKX code. Equality requires the actual venue verdict. A
+working stop may trigger at a subsequent eligible market event. The optional
+check records caller-declared reference evidence. For a supported V4 lowering,
+the placement check is bound to the declared Open frontier and the matcher
+uses its own modeled prices. Venue ACK, attached OCO activation and execution
+parity require their own evidence. [OKX API v5 error codes](https://app.okx.com/docs-v5/en/#error-code)
+
+### Place and amend venue limits with declared state
+
+The OKX adapter's `limit_with_pending_margin` and
+`limit_batch_with_pending_margin` bind a single-instrument USDT SWAP net cross
+view. The result includes initial margin, adverse order loss and the declared
+positive fee allowance. The batch projects prior accepted limits before
+checking the next one in the given priority order. Native admission still
+checks live modeled funds, position and order eligibility when it executes.
+[OKX cross margin and order loss](https://www.okx.com/en-ae/help/futures-margin-calculation-rules)
+
+OKX and Binance USD-M adapters accept a `VenueWorkingLimitV1` and explicit
+`quantity_basis` in `amend`. Use the working revision's received cumulative
+fills to translate leaves to the wire total. Match the requested amendment
+against an observed terminal or working effect with the same order, request
+and clock. The quantity oracle accounts for fills arriving before the
+effect. A protective pair remains pending until both leg effects are known
+and both legs' cumulative fills reconcile to the authorized position.
+
+Use integer UTC nanoseconds or timezone-aware instants for the economic,
+available and received clocks. Working orders and effects store all three
+as UTC nanoseconds. At the receipt cutoff the cumulative fill is visible,
+including when a cancellation arrives before an earlier fill report.
+Replaying the same event with an equivalent time zone leaves the total
+unchanged. A request ACK alone does not release inventory. Order counts
+are exact integers. An amendment whose filled plus remaining lots exceed
+int64 fails with `NUMERIC_OVERFLOW` before an order is submitted.
+[Clock and quantity checks](../tests/q12116/test_exact_venue_effect_inputs.py)
+
+In `read_protection_pair_v1`, a `REJECTED` amendment with positive
+`working_lots` leaves the leg active. Inspect the original effect for the
+rejection and use the received leaves when deciding whether to replace
+protection. A rejected leg with zero leaves is terminal. Later reports
+may repeat a terminal state with the same quantities. A change to that
+state or its quantities fails reconciliation. This projection has no
+correction event. A terminal pair can still leave unprotected inventory,
+so check `remaining_lots` before declaring the position flat.
+[OKX amend](https://app.okx.com/docs-v5/en/#order-book-trading-trade-post-amend-order)
+· [Binance Modify Order](https://developers.binance.com/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/trade#modify-order-trade)
+
+### Ledger and outcome readback
 
 The V4/V5 bar owner advances its processed-bar frontier only after the bar
 has finished. A matching, funding or projection failure aborts the endpoint

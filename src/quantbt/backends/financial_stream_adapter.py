@@ -61,13 +61,13 @@ class NativeFinancialStreamSessionV2:
                 DORMANT_PRODUCT_CLAIMS_CAPABILITY, FinancialActionImportV1, FX_BOUNDARY_CAPABILITY,
                 FX_INVALIDATION_BOUNDARY_CAPABILITY,
                 OPENING_FRONTIER_CAPABILITY,
-                PRODUCT_BOUNDARY_CAPABILITY,
+                PRODUCT_BOUNDARY_CAPABILITY, SPENT_IDENTITIES_CAPABILITY,
             )
             if type(imported_action_prefix) is not FinancialActionImportV1:
                 raise TypeError("exact FinancialActionImportV1 required")
             fx=imported_action_prefix._preflight_fx(request,outcome_plan)
             import_identity=imported_action_prefix.identity
-            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY)
+            import_capabilities=(PRODUCT_BOUNDARY_CAPABILITY,OPENING_FRONTIER_CAPABILITY,SPENT_IDENTITIES_CAPABILITY)
             component, _ = _component(request)
             if imported_action_prefix.dormant_product_claims(component):
                 import_capabilities=(*import_capabilities,DORMANT_PRODUCT_CLAIMS_CAPABILITY)
@@ -200,6 +200,19 @@ class NativeFinancialStreamSessionV2:
         if not callable(reader):
             raise RuntimeError("native wheel lacks the MAC capital resource reader")
         return reader(decision_id, event_id)
+    def received_nav_at_pending_decision(self, decision_id, event_id):
+        """Report native quote NAV projected only from delivered client facts."""
+        reader = getattr(self._open(), "received_nav_at_pending_decision_v1", None)
+        if callable(reader):
+            return reader(decision_id, event_id)
+        payload = self.capital_resources_at_pending_decision(decision_id, event_id, include_received=True)
+        if payload.get("schema") != "quantbt.mac.capital_resources.v2":
+            raise RuntimeError("received NAV requires the exact V2 capital resource view")
+        received = payload["received_policy"]
+        if "nav" not in received:
+            raise RuntimeError("native wheel lacks received NAV; policy sizing requires a qualified projection")
+        return received["nav"]
+
     def fail_order_callback(self):
         return self._open().fail_order_callback()
     def result(self,*,finalize=False):

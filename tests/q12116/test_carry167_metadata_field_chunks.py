@@ -1,19 +1,17 @@
 """Tiny authored output-only chunk gates; no data, alpha, or native execution."""
 from copy import deepcopy
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
-isolated_packages(Path(__file__).resolve().parents[2])
-
-from quantbt.core.research_audit import ColumnarResearchTableV1
-from tools.q121_runtime import carry167_score_supplement as codec
-from tools.q121_runtime.carry167_study_archive import Limits, StudyArchive, iter_records
-from tools.q121_runtime.carry167_study_provenance import StudySink
-from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1
+    from tools.q121_runtime import carry167_score_supplement as codec
+    from tools.q121_runtime.carry167_study_archive import Limits, StudyArchive, iter_records
+    from tools.q121_runtime.carry167_study_provenance import StudySink
+    from tools.q121_runtime.wfo163_study_archive import chunk_payload, restore_chunk
 
 
 FIELD_TABLES = (

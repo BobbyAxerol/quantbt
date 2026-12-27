@@ -1,0 +1,40 @@
+{
+  "attempt": "CL682-02",
+  "profile": "Synthetic offline. test_converted_fee, test_late_fill_fee_after_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL682-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "658aa615c74f95e241be7f59156578bddea3b0dee81233cc737191546f1e35f4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_converted_fee": 6,
+    "test_late_fill_fee_after_restore": 4,
+    "test_pinned_today_not_approved_fee_of_the_previous_segment": 2,
+    "test_restated_fee_joined": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "not-approved": 2,
+    "control": 2,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "0d0aff17fb6b017ac27375affde6e7e32541d95da60e658cda6c19f68fd74ad2",
+    "plan_copy.md": "74508a006497595acf89d4caaa4ebd106966bb0dfdb48a323aaa399637d1ca90",
+    "direct.xml": "9dd4035dd764b3c803eae54741639cdfa48ca3096ca2140301c0890938f88ec5",
+    "rebuilt.xml": "4322ba91e2a814ec965bb7735d22822fcc62de27f9bdd011d8cea762ceae69a5",
+    "direct.trace.jsonl": "21352e1590c4bee9fe3a5262f9909fb29b2f28f6bd0a0f9cb84c592b4239e426",
+    "rebuilt.trace.jsonl": "21352e1590c4bee9fe3a5262f9909fb29b2f28f6bd0a0f9cb84c592b4239e426",
+    "report.md": "42849ed6c3a347bafef4484c074de1edb4ba329402af000eb8b0edf7bec902b0",
+    "cleanup.json": "facf21987b665a7da1db3b15f1e2a75ef11de580f79ac92ae49ca9a1d062429a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Restore đoạn chứa phí quy đổi đến trễ, cùng lot được điều chỉnh. Kiểm một fill và một bút toán phí.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F13"
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1358-01",
+  "profile": "Synthetic offline. test_observe_with_a_rebate_that_would_close_the_gap, test_the_fill_needs_margin_at_the_new_mark",
+  "receipt": ".maturin/claude-review-01/receipts/CL1358-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5591538667a58822d872e6657ff86d9343a01980143a3846cfcbb8162b37735b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 7,
+  "trace_rows_per_role": 7,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_observe_with_a_rebate_that_would_close_the_gap": 2,
+    "test_the_fill_needs_margin_at_the_new_mark": 3,
+    "test_without_the_mark_change": 2
+  },
+  "trace_kinds": {
+    "new": 3,
+    "control": 2,
+    "observe": 2
+  },
+  "sha256": {
+    "test_copy.py": "baec818596dd5d3e99bc1fdb21e7e306e8432c31c02fd9f59ceb21c47503fad3",
+    "plan_copy.md": "74ad002d90823b06d305b6deb9b010c76dcaf8d72cd2d5be460e7fda332aa7d8",
+    "direct.xml": "b2573805bedbe954d8fa981b9bb801e4d11af79896227386f357e833ba850fac",
+    "rebuilt.xml": "d51d69be4c3b37c1a69af714250079e6cb9709b14bfd0a6dfaa5716e539a33b4",
+    "direct.trace.jsonl": "f08cda3849cd84fd4e3d94be650f439cb6ac32ec9f080f1d6058997b898a29f6",
+    "rebuilt.trace.jsonl": "f08cda3849cd84fd4e3d94be650f439cb6ac32ec9f080f1d6058997b898a29f6",
+    "report.md": "de1cd76f73cfc711f508ce00d7d23894ac21ba6958f0865fc1dad57fdb40c65f",
+    "cleanup.json": "7234cab3a6777b9ca1b14c707a228ed24298844fc6920064ce53117e17885b43"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 7,
+  "assignment": "CL890, phân biệt preview và posting. Kiểm ngắt sau reserve trước khớp, mark đổi làm thiếu tiền.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F10"
+}

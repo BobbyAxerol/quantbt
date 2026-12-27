@@ -129,7 +129,10 @@ fn decode_packet(
             "schema, root, length or full packet SHA256 differs",
         ));
     }
-    let packet: Packet = codec::decode(&bytes[HEADER..bytes.len() - 32]).map_err(invalid)?;
+    let (mut packet, residual, costs) =
+        equity_body::decode::<Packet>(&bytes[HEADER..bytes.len() - 32]).map_err(invalid)?;
+    packet.data.state.equity_residual = residual;
+    equity_body::apply(&mut packet.data, costs).map_err(invalid)?;
     if packet.stream.root_identity.as_slice() != &bytes[16..48] {
         return Err(invalid("root envelope/body differs"));
     }
@@ -183,14 +186,17 @@ impl FullSession {
         }
         CallerStateV1::new(caller.schema().to_owned(), caller.bytes().to_vec()).map_err(invalid)?;
         let checkpoint = self.capture_committed_session_v1(caller)?;
-        let body = codec::encode(&BorrowedPacket {
-            financial_state_schema: DURABLE_SESSION_SCHEMA_V3,
-            market: &self.market,
-            data: &checkpoint.data,
-            stream: &stream.state,
-            owner_schema,
-            owner_metadata,
-        })
+        let body = equity_body::encode(
+            &BorrowedPacket {
+                financial_state_schema: DURABLE_SESSION_SCHEMA_V3,
+                market: &self.market,
+                data: &checkpoint.data,
+                stream: &stream.state,
+                owner_schema,
+                owner_metadata,
+            },
+            &checkpoint.data,
+        )
         .map_err(invalid)?;
         let mut bytes = Vec::with_capacity(HEADER + body.len() + 32);
         bytes.extend_from_slice(MAGIC);

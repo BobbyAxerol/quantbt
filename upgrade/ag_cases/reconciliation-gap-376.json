@@ -1,0 +1,112 @@
+{
+  "376": {
+    "packet": {
+      "status": "PRELIMINARY",
+      "round": "AG376",
+      "source": "test_ag_r376_gap_linked_stop_limit_recovery_and_tp_passed.py",
+      "source_sha256": "f96dadfb0e463968eb45ff1b0c7369a564391825e7f15afd34314c838eb9882c",
+      "calls": {
+        "event_driven_chronological": 44,
+        "event_driven": 44,
+        "simulate": 44,
+        "backtest": 44
+      },
+      "count": 44,
+      "kinds": {
+        "new": 36,
+        "regression": 8
+      },
+      "manifest": "f4ef5a9dce8d23c4da48e6c28366eaf26a356291e51579ed1191c463412d7f2e",
+      "entries": 17,
+      "stems": [
+        "ag376-a535-direct-v1",
+        "ag376-a535-rebuilt-v1"
+      ]
+    },
+    "roles": {
+      "direct": {
+        "hash": "ecae4dac9b3cf3b89c73e25dae0aa662d290ecb3981e73e61474086f12229bb2",
+        "checked": 32,
+        "mutations": 32
+      },
+      "rebuilt": {
+        "hash": "ecae4dac9b3cf3b89c73e25dae0aa662d290ecb3981e73e61474086f12229bb2",
+        "checked": 32,
+        "mutations": 32
+      }
+    }
+  },
+  "377": {
+    "packet": {
+      "status": "PRELIMINARY",
+      "round": "AG377",
+      "source": "test_ag_r377_gap_stop_fok_vs_ioc_competition.py",
+      "source_sha256": "21093f22a55b1c7a3364050046693b4dd173145015f012ba34172dd949330534",
+      "calls": {
+        "event_driven_chronological": 40,
+        "event_driven": 40,
+        "simulate": 40,
+        "backtest": 40
+      },
+      "count": 40,
+      "kinds": {
+        "new": 36,
+        "regression": 4
+      },
+      "manifest": "6f75e712ecaef97480c195c5c53284f9342f81db1f4e847fb3db9e06ab5b3cc9",
+      "entries": 16,
+      "stems": [
+        "ag377-a535-direct-v1",
+        "ag377-a535-rebuilt-v1"
+      ]
+    },
+    "roles": {
+      "direct": {
+        "hash": "caa3da6506ee71de05365dabd3d3876fe17fa3fdf623078719939a68873a6287",
+        "checked": 32,
+        "mutations": 32
+      },
+      "rebuilt": {
+        "hash": "caa3da6506ee71de05365dabd3d3876fe17fa3fdf623078719939a68873a6287",
+        "checked": 32,
+        "mutations": 32
+      }
+    }
+  },
+  "379": {
+    "packet": {
+      "status": "PRELIMINARY",
+      "round": "AG379",
+      "source": "test_ag_r379_trailing_two_entries_extreme_order_restore.py",
+      "source_sha256": "96858950c289cf9628c2348977f19675031f5bd0664935f8acb2b26afac1fa89",
+      "calls": {
+        "event_driven": 22,
+        "simulate": 22,
+        "backtest": 22
+      },
+      "count": 22,
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "manifest": "f792050c00f35432da8b655a4af5703a3f07e069b0801b55cec72da6c8f476c2",
+      "entries": 16,
+      "stems": [
+        "ag379-a535-direct-v1",
+        "ag379-a535-rebuilt-v1"
+      ]
+    },
+    "roles": {
+      "direct": {
+        "hash": "03bd4842d30ad719659add56fcc6aa488ea6b66417f253d960abbbfd3993a7f7",
+        "checked": 16,
+        "mutations": 16
+      },
+      "rebuilt": {
+        "hash": "03bd4842d30ad719659add56fcc6aa488ea6b66417f253d960abbbfd3993a7f7",
+        "checked": 16,
+        "mutations": 16
+      }
+    }
+  }
+}

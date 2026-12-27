@@ -751,6 +751,10 @@ fn imported_boundary(
     } else {
         None
     };
+    let spent = bridge
+        .getattr("_native_imported_spent_identities_v1")?
+        .call1((before, prefix))?
+        .extract::<Vec<(u64, u64, u32)>>()?;
     Ok(Some(ImportedFinancialBoundaryV1 {
         opening_at,
         products,
@@ -764,6 +768,9 @@ fn imported_boundary(
         correction,
         funding,
         product_lifecycle,
+        spent: std::sync::Arc::new(
+            quantbt_engine::account::native_currency::SpentIdentitiesV1::new(spent),
+        ),
     }))
 }
 
@@ -1169,6 +1176,15 @@ impl FinancialFeedbackOwner {
                     .map_err(error)?;
             }
         }
+        let spent = root
+            .imported
+            .as_ref()
+            .map(|boundary| std::sync::Arc::clone(&boundary.spent));
+        if let Some(spent) = &spent {
+            checkpoint
+                .validate_imported_spent_identities(spent)
+                .map_err(error)?;
+        }
         let horizon = checkpoint.stream().horizon();
         let mut risk = self.final_risk.clone();
         if let Some(risk) = &mut risk {
@@ -1182,6 +1198,9 @@ impl FinancialFeedbackOwner {
             .session
             .restore_financial_stream_checkpoint_v2(&root.input, checkpoint, DRIVER_SCHEMA, schema)
             .map_err(error)?;
+        if let Some(spent) = spent {
+            self.session.bind_spent_identities(spent).map_err(error)?;
+        }
         let imported = self.stream.as_mut().unwrap().imported.take();
         self.stream = Some(FinancialStreamDriverV2 {
             input,

@@ -1,0 +1,74 @@
+{
+  "attempt": "CL1408-01",
+  "profile": "Synthetic offline. test_a_true_copy_changes_nothing, test_only_the_economic_time_differs",
+  "receipt": ".maturin/claude-review-01/receipts/CL1408-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "014add4ecbf16465f5fa10bf844e5dd8d0b0f18d181dd54d236695fc035c415f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 17,
+  "trace_rows_per_role": 17,
+  "distinct_trace_request_hashes": 17,
+  "test_groups": {
+    "test_a_true_copy_changes_nothing": 1,
+    "test_only_the_economic_time_differs": 12,
+    "test_seen_late_with_an_earlier_time": 4
+  },
+  "trace_kinds": {
+    "control": 11,
+    "new": 6
+  },
+  "sha256": {
+    "test_copy.py": "88a95a92907a85514181e8c3d76c959f4ebd1e2006235e5bb85cd2495caae9e9",
+    "plan_copy.md": "196fd772d4d3e0abef6dd4ded1825adeca46a8662a4a176eb846d43d3a56551a",
+    "direct.xml": "b5a58e5e8eff8e3227f637e1499d0c1d64197a7676b0eb7434c851e93b8b00b7",
+    "rebuilt.xml": "c6337e63dc96fe1fa1dc98c5aab5d47cb200d83d0a1c10a43035d96c5e54bd63",
+    "direct.trace.jsonl": "d1408feea9d136d406bcc809b14369e75e5eae59863161e3c2cd7642f18d1727",
+    "rebuilt.trace.jsonl": "d1408feea9d136d406bcc809b14369e75e5eae59863161e3c2cd7642f18d1727",
+    "report.md": "972ded33550bc00dfaeecbf790e7072cabbd133b3d2a849911ccc269738ab953",
+    "cleanup.json": "5f9ee43e58f9e1aaa65c6245a9e3fcc9368ae5717a70099135774ac9086c53f0"
+  },
+  "failed_ids": [
+    "test_only_the_economic_time_differs[operation 32, new source-cut 8 short]",
+    "test_only_the_economic_time_differs[operation 32, new source-cut 8]",
+    "test_only_the_economic_time_differs[operation 32, new source-cuts 8 10]",
+    "test_only_the_economic_time_differs[operation 32, source 1032-cut 8 short]",
+    "test_only_the_economic_time_differs[operation 32, source 1032-cut 8]",
+    "test_only_the_economic_time_differs[operation 32, source 1032-cuts 8 10]",
+    "test_seen_late_with_an_earlier_time[both new-4]",
+    "test_seen_late_with_an_earlier_time[both new-9]",
+    "test_seen_late_with_an_earlier_time[operation 32, new source-4]",
+    "test_seen_late_with_an_earlier_time[operation 32, new source-9]"
+  ],
+  "reported_distinct_hashes": 17,
+  "assignment": "Operation đã dùng, nguồn mới. Kiểm giữ nguyên payload đổi riêng economic time.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_only_the_economic_time_differs[operation 32, new source-cut 8]",
+    "request_hash": "a9bb5853d2de2ab89924b97fd8249010180e4807cc10391e32b53516160ba2a4",
+    "observed": {
+      "cash": {
+        "0": 118,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          32,
+          1040,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 1,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}

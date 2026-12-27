@@ -1,5 +1,5 @@
 use super::{
-    references::quantize,
+    references::{KnownRules, quantize},
     state::{ExitFamily, Observation},
     validation::*,
     *,
@@ -7,7 +7,62 @@ use super::{
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::execution_v1::*;
 
+/// Refusals that the same order meets again: its size, price or style against
+/// the instrument rules, or lots that are no longer its own to close. Returns the
+/// reason reported when no other child is left to close them.
+pub(super) fn refused_remainder(reason: Option<&str>) -> Option<&'static str> {
+    match reason? {
+        "QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM" => Some("MINIMUM_CHILD_REMAINDER"),
+        "QUANTITY_MAXIMUM"
+        | "PRICE_BAND"
+        | "UNBOUNDED_ORDER_PRICE"
+        | "NO_TRADABLE_PRICE_IN_BAND"
+        | "INVERSE_REQUIRES_VENUE_FIXED_LOT_IMMEDIATE" => Some("REFUSED_CHILD_REMAINDER"),
+        "PROTECTED_LOTS_CLOSED" => Some("PROTECTED_LOTS_CLOSED"),
+        _ => None,
+    }
+}
+
 impl AlgorithmStateV1 {
+    /// Lots this policy may still close, as its own actor knows them. A Client
+    /// policy cannot see an unreceived outside close; the exchange still caps
+    /// its orders.
+    pub(super) fn known_right(&self, entry: i64, exited: i64) -> i64 {
+        let released = match self.spec.locus {
+            AlgorithmLocusV1::Native => self.released,
+            AlgorithmLocusV1::Client => 0,
+        };
+        entry.saturating_sub(exited).saturating_sub(released).max(0)
+    }
+
+    pub(crate) fn protects_entries(&self) -> bool {
+        protective(&self.spec.policy)
+    }
+
+    /// Child order identity and whether it is an entry.
+    pub(crate) fn child_orders(&self) -> impl Iterator<Item = (u64, bool)> + '_ {
+        self.children.iter().map(|child| {
+            (
+                child.place.order_id,
+                child.role == AlgorithmChildRoleV1::Entry,
+            )
+        })
+    }
+
+    pub(crate) fn released_protection(&self) -> i64 {
+        self.released
+    }
+
+    pub(crate) fn release_protection(&mut self, lots: i64) -> FinancialResult<()> {
+        self.released = self.released.checked_add(lots).ok_or(Error::Overflow)?;
+        self.refresh_projection()
+    }
+
+    /// Restore the exchange fact beside an already validated projection.
+    pub(crate) fn restore_released_protection(&mut self, lots: i64) {
+        self.released = lots;
+    }
+
     pub(super) fn require_modeled_path_protection(&self) -> FinancialResult<()> {
         if self.spec.locus != AlgorithmLocusV1::Native
             || !matches!(self.spec.template.side, -1 | 1)
@@ -43,7 +98,7 @@ impl AlgorithmStateV1 {
         }
         let (_, entry_lots, _) = self.entry_totals()?;
         let (exit_lots, _) = self.exit_totals()?;
-        if entry_lots <= exit_lots {
+        if self.known_right(entry_lots, exit_lots) == 0 {
             return Ok(Vec::new());
         }
         let Some(rules) = self.bracket_rules() else {
@@ -107,6 +162,12 @@ impl AlgorithmStateV1 {
         at: i64,
     ) -> FinancialResult<()> {
         self.record_price(source, price, at, true)
+    }
+
+    /// Keep the latest known price of a task that has not started. Nothing is
+    /// evaluated or traced until an entry report activates protection.
+    pub(crate) fn remember_price(&mut self, source: TriggerSourceV1, price: i64, at: i64) {
+        self.observations[source.index()] = Some(Observation { price, at });
     }
 
     fn record_price(
@@ -320,7 +381,10 @@ impl AlgorithmStateV1 {
             .iter()
             .filter(|child| matches!(child.role, AlgorithmChildRoleV1::TakeProfit { .. }))
             .all(|child| child.terminal);
-        if entry > exited && stop_terminal && (profit_filled || profit_terminal) {
+        if self.known_right(entry, exited) > 0
+            && stop_terminal
+            && (profit_filled || profit_terminal)
+        {
             self.protection.winner = None;
             self.protection.revision = self
                 .protection
@@ -356,10 +420,104 @@ impl AlgorithmStateV1 {
         }
     }
 
+    // The original stop remains eligible. Once STP has canceled it,
+    // resubmitting on its own receipt can consume the entire action budget
+    // before the entry cancel takes effect. Wait for authoritative terminal
+    // entry knowledge, including any additional fills during the cancel.
+    fn stop_waits_for_entry_cancel(&self) -> bool {
+        self.children.iter().any(|child| {
+            child.role == AlgorithmChildRoleV1::Entry && !child.terminal && child.cancel.is_some()
+        }) && self.children.iter().any(|child| {
+            child.role == AlgorithmChildRoleV1::Stop
+                && child.terminal
+                && child
+                    .last_report_key
+                    .and_then(|(_, id)| self.reports.get(&id))
+                    .is_some_and(|row| row.reason == Some("STP_CANCEL_TAKER"))
+        })
+    }
+
+    // Reject receipts are wakes too. Re-emitting the same refused leg on its
+    // own receipt drains the action budget before the stop can fire, and at
+    // zero latency it exhausts the clock and fails the whole run.
+    // A re-quantized limit or a new definition is a distinct proposal, and so
+    // is a quantity on the other side of a refused size limit. Any other rule
+    // refuses every quantity. Closed lots come back only with a later entry
+    // fill.
+    fn refused_unchanged(
+        &self,
+        role: AlgorithmChildRoleV1,
+        lots: i64,
+        style: OrderStyleV1,
+        rules: Option<KnownRules<'_>>,
+    ) -> Option<&'static str> {
+        // Two exits can be in flight at once. The receipt of one must not send
+        // the other again, so look at every refused child and not only the last.
+        self.children
+            .iter()
+            .filter(|child| child.role == role && child.terminal && child.place.style == style)
+            .find_map(|child| {
+                let row = self.reports.get(&child.last_report_key?.1)?;
+                let OrderDemandV1::Lots(refused) = child.place.demand else {
+                    return None;
+                };
+                let same_rules = rules.is_none_or(|known| known.already_judged(row.report_id));
+                let holds = row.kind == OrderReportKindV1::Rejected
+                    && match row.reason? {
+                        "PROTECTED_LOTS_CLOSED" => !self.entry_filled_after(row.report_id),
+                        "QUANTITY_MAXIMUM" => same_rules && lots >= refused,
+                        "QUANTITY_MINIMUM" | "NOTIONAL_MINIMUM" => same_rules && lots <= refused,
+                        _ => same_rules,
+                    };
+                holds.then(|| refused_remainder(row.reason))?
+            })
+    }
+
+    /// Lots bought after a refusal are a new right. Report numbers follow the
+    /// order of events, also inside one nanosecond.
+    fn entry_filled_after(&self, refusal: u64) -> bool {
+        self.children.iter().any(|child| {
+            child.role == AlgorithmChildRoleV1::Entry
+                && self.reports.values().any(|row| {
+                    row.order_id == child.place.order_id
+                        && row.fill_delta_lots > 0
+                        && row.report_id > refusal
+                })
+        })
+    }
+
+    /// Whether any exit of this policy was refused on arrival.
+    pub(crate) fn has_refused_exit(&self) -> bool {
+        self.children.iter().any(|child| {
+            child.role != AlgorithmChildRoleV1::Entry
+                && child
+                    .last_report_key
+                    .and_then(|(_, id)| self.reports.get(&id))
+                    .is_some_and(|row| row.kind == OrderReportKindV1::Rejected)
+        })
+    }
+
+    /// A Client can learn of a halt from its own refused exit before the feed
+    /// shows it. Only a later book fact can say that the market has reopened.
+    pub(super) fn told_of_halt_after(&self, book_known_at: Option<i64>) -> bool {
+        self.spec.locus == AlgorithmLocusV1::Client
+            && self.children.iter().any(|child| {
+                child.role != AlgorithmChildRoleV1::Entry
+                    && child
+                        .last_report_key
+                        .and_then(|(_, id)| self.reports.get(&id))
+                        .is_some_and(|row| {
+                            row.reason == Some("ORDER_MARKET_HALTED")
+                                && book_known_at.is_none_or(|known| known <= row.economic_at)
+                        })
+            })
+    }
+
     pub(super) fn emit_protection(
         &mut self,
         at: i64,
         multiple: i64,
+        rules: Option<KnownRules<'_>>,
         commands: &mut Vec<OrderCommandV1>,
     ) -> FinancialResult<()> {
         if !self.protection.activated || self.stopped.is_some() {
@@ -367,17 +525,25 @@ impl AlgorithmStateV1 {
         }
         let (_, entry, _) = self.entry_totals()?;
         let (exited, committed) = self.exit_totals()?;
-        let mut free = entry
-            .checked_sub(exited)
-            .and_then(|value| value.checked_sub(committed))
-            .ok_or(Error::InvalidInput("algorithm protection overcommitment"))?;
+        if exited
+            .checked_add(committed)
+            .is_none_or(|used| used > entry)
+        {
+            return Err(Error::InvalidInput("algorithm protection overcommitment"));
+        }
+        // A working exit can briefly exceed a right that shrank after it was
+        // sent. The exchange caps its fills; no new exit is sent meanwhile.
+        let mut free = (self.known_right(entry, exited) - committed).max(0);
         if free == 0 {
             return Ok(());
         }
         if self.protection.stop_triggered && self.protection.winner != Some(ExitFamily::Profit) {
+            if self.stop_waits_for_entry_cancel() {
+                return Ok(());
+            }
             let limit =
-                if let Some(rules) = self.bracket_rules() {
-                    rules.stop_limit_ticks
+                if let Some(bracket) = self.bracket_rules() {
+                    bracket.stop_limit_ticks
                 } else {
                     match self.spec.policy {
                         AlgorithmPolicyV1::Trailing {
@@ -403,6 +569,15 @@ impl AlgorithmStateV1 {
                 },
                 None => OrderStyleV1::Market,
             };
+            if let Some(reason) =
+                self.refused_unchanged(AlgorithmChildRoleV1::Stop, free, style, rules)
+            {
+                // Do not cancel siblings or an entry that can still increase the lot count.
+                if self.children.iter().all(|child| child.terminal) {
+                    self.stop(reason, AlgorithmCancelCauseV1::ProtectionCorrection, at);
+                }
+                return Ok(());
+            }
             self.place_child(
                 AlgorithmChildRoleV1::Stop,
                 OrderDemandV1::Lots(free),
@@ -412,10 +587,10 @@ impl AlgorithmStateV1 {
             )?;
             return Ok(());
         }
-        let Some(rules) = self.bracket_rules() else {
+        let Some(bracket) = self.bracket_rules() else {
             return Ok(());
         };
-        let targets = rules.take_profits.to_vec();
+        let targets = bracket.take_profits.to_vec();
         if self.protection.winner == Some(ExitFamily::Stop) {
             return Ok(());
         }
@@ -439,19 +614,15 @@ impl AlgorithmStateV1 {
                 })?;
             let size = (allocation - used).max(0).min(free);
             if size > 0 {
-                let placed = self.place_child(
-                    AlgorithmChildRoleV1::TakeProfit { target },
-                    OrderDemandV1::Lots(size),
-                    OrderStyleV1::Limit {
-                        price_ticks: quantize(
-                            spec.limit_ticks,
-                            -self.spec.template.side,
-                            multiple,
-                        )?,
-                    },
-                    at,
-                    commands,
-                )?;
+                let role = AlgorithmChildRoleV1::TakeProfit { target };
+                let style = OrderStyleV1::Limit {
+                    price_ticks: quantize(spec.limit_ticks, -self.spec.template.side, multiple)?,
+                };
+                if self.refused_unchanged(role, size, style, rules).is_some() {
+                    continue;
+                }
+                let placed =
+                    self.place_child(role, OrderDemandV1::Lots(size), style, at, commands)?;
                 if !placed {
                     break;
                 }

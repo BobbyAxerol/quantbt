@@ -1,0 +1,66 @@
+{
+  "attempt": "CL1506-01",
+  "profile": "Synthetic offline. test_restore_one_short, test_second_fill_never_comes",
+  "receipt": ".maturin/claude-review-01/receipts/CL1506-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "93b54d0b15aff330f4d476916bc1a60f309f5d11bf238c063ef62bdae9fe119f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 7,
+  "trace_rows_per_role": 7,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_restore_one_short": 3,
+    "test_second_fill_never_comes": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 2,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "427638f423cf0258ddf9441107f957b0fb32628c8963268d5c6de471ea1c10a8",
+    "plan_copy.md": "fd43ba406f8f7dba5ae6ad469e3eca2825c38fb1309854779d5d7f5bc407fb3b",
+    "direct.xml": "10888b46644e779609a048c0855a6e4033a6be39f0358d8e2f89d3d830a8dbfa",
+    "rebuilt.xml": "fd74bc0b13a796b14dab5214a3e3d2894b1f8f6667644a0664fbef46c7fe886d",
+    "direct.trace.jsonl": "3d6e38b4f6c8b8475ddec480222d2ef84a681ce4d66298faee818b40cdf7e041",
+    "rebuilt.trace.jsonl": "3d6e38b4f6c8b8475ddec480222d2ef84a681ce4d66298faee818b40cdf7e041",
+    "report.md": "84d4bac067a71069af057fbe6a6e9017c8078fb4159df18e5f5cddcadfcbb472",
+    "cleanup.json": "2c8db47c2fa1561c49f7f20ee5805e7a810f7778bccd48d9c168e5209897fd8c"
+  },
+  "failed_ids": [
+    "test_restore_one_short[19]",
+    "test_restore_one_short[20]",
+    "test_restore_one_short[21]",
+    "test_second_fill_never_comes[rebate-one-short]"
+  ],
+  "reported_distinct_hashes": 7,
+  "assignment": "Rebate chỉ có sau lần khớp thứ hai. Kiểm lần hai không bao giờ đến.",
+  "pass_count_by_junit_per_role": 3,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_second_fill_never_comes[rebate-one-short]",
+    "request_hash": "6e5bdbce03dd71c81d371fabc45db823450a647a26d965708fb5fbc1e154c311",
+    "observed": {
+      "cash": 6999,
+      "filled": {
+        "302": 8
+      },
+      "lots": [
+        3,
+        -9
+      ]
+    },
+    "expected": {
+      "cash": 7099,
+      "filled": {
+        "302": 0
+      },
+      "lots": [
+        3,
+        -1
+      ]
+    }
+  }
+}

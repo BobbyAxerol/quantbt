@@ -1,0 +1,80 @@
+{
+  "attempt": "CL681-01",
+  "profile": "Synthetic offline. test_far_back_source, test_far_back_source_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL681-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "8b95e63348c362a76e6aaa10d4e5da61a26c3a2d63a48ccf29b683788a8594ae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_far_back_source": 48,
+    "test_far_back_source_one_run": 6
+  },
+  "trace_kinds": {
+    "control": 24,
+    "guard": 30
+  },
+  "sha256": {
+    "test_copy.py": "8df84cd8c3c997cbeabf4bb6691f79f70b4c8a9e9a9dfa5618daf99cc9428832",
+    "plan_copy.md": "8a23c46c9e80ddb5f5341d30a67d17b94052924caa4c92286a7edbb9f58b57eb",
+    "direct.xml": "caadaf8a6e2bb8bacd1784534190f2b5c76b9e14d3e528e674e84cdfc74a1d8b",
+    "rebuilt.xml": "c6682b2b5539c39d1613ed539b0bef4b44f6c2c35a7d6b21d5175d05a5362f01",
+    "direct.trace.jsonl": "6e5154191340e4b80795e8a0853171324e80878515b61fa6a90906a520850e81",
+    "rebuilt.trace.jsonl": "6e5154191340e4b80795e8a0853171324e80878515b61fa6a90906a520850e81",
+    "report.md": "ebf41ebf0d5a276b6a0631cbb7b831feaf5fc50986dd9b22433d319d0eca6c62",
+    "cleanup.json": "fda51c72214557b6c60634c8b0402466e8c244710306e02231effcaa3b0b16ba"
+  },
+  "failed_ids": [
+    "test_far_back_source[repeat-1--1-v1-list]",
+    "test_far_back_source[repeat-1--1-v1-nested]",
+    "test_far_back_source[repeat-1-1-v1-list]",
+    "test_far_back_source[repeat-1-1-v1-nested]",
+    "test_far_back_source[repeat-3--1-v1-list]",
+    "test_far_back_source[repeat-3--1-v1-nested]",
+    "test_far_back_source[repeat-3-1-v1-list]",
+    "test_far_back_source[repeat-3-1-v1-nested]",
+    "test_far_back_source[repeat-8--1-v1-list]",
+    "test_far_back_source[repeat-8--1-v1-nested]",
+    "test_far_back_source[repeat-8-1-v1-list]",
+    "test_far_back_source[repeat-8-1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 54,
+  "assignment": "Lặp ID nguồn của lệnh mở rất xa qua nhiều lần đóng ngắn. Kiểm không quên khi reset summary.",
+  "pass_count_by_junit_per_role": 42,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_far_back_source[repeat-1-1-v1-list]",
+    "request_hash": "af918cb3d6259a475457c92fdb5c1c85ab8d5e6474463786a09b166b47175c44",
+    "observed": {
+      "full": {
+        "counts": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "fee_cents": 4.0,
+        "gross_cents": 200.0,
+        "net_cents": 196.0,
+        "win_rate": 1.0
+      },
+      "last": {
+        "counts": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "fee_cents": 2.0,
+        "gross_cents": 100.0,
+        "net_cents": 98.0,
+        "win_rate": 1.0
+      }
+    },
+    "expected": "identity"
+  }
+}

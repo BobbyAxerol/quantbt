@@ -1,0 +1,40 @@
+{
+  "attempt": "CL493-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL493-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "83b74720311795f9d1acab302fdb13e9071412bcb553924efd69315c8e590cc9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_a_buy_that_would_cross_the_waiting_exit_does_not_change_the_basis": 4,
+    "test_new_borrowing_rate_applies_to_the_later_draw": 6,
+    "test_new_entry_price_changes_the_commitment": 22,
+    "test_restore_with_the_exit_waiting": 6
+  },
+  "trace_kinds": {
+    "basis": 22,
+    "cross": 4,
+    "rate": 6,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "a42c679173549d85594a41d39b6270f2898b1c5d80b9bca985ac3701c4c57e08",
+    "plan_copy.md": "c0fee8d6da0d8fd7d4c19f07dbb35307937eeb85a65e57d3447a4aa329a25daf",
+    "direct.xml": "2570aa8a13b19473b15a941bbc94b87f090090603b8ce3c341d2b2858030c15b",
+    "rebuilt.xml": "4c78c1b2a38ff4f14eaea4a1a88712fd0537ca05b97ab9b649bfcf28c3f503a0",
+    "direct.trace.jsonl": "63b9a69c0cba4c42b7c07501feb5fe7f79b1594b59b62cc2140580ef14c28cc1",
+    "rebuilt.trace.jsonl": "63b9a69c0cba4c42b7c07501feb5fe7f79b1594b59b62cc2140580ef14c28cc1",
+    "report.md": "1d89d091c607b4cdd60bae7aca5d4ddcd145a2d94d99e355ad7aa00cef96364c",
+    "cleanup.json": "7f6bdb35b878b801599d746249915080b3fa79454fc1b918f5cca5b7b98db580"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Vay và lãi trên margin, thay giá vốn khi GTC chờ.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}

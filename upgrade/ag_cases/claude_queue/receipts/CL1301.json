@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1301-02",
+  "profile": "Synthetic offline. test_one_nanosecond_off_the_open, test_reused_market",
+  "receipt": ".maturin/claude-review-01/receipts/CL1301-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2eab8af0d3484191114321cc819f8e90057995c07d0faedcf72e0d5a24e93bd1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_one_nanosecond_off_the_open": 16,
+    "test_reused_market": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "guard": 16
+  },
+  "sha256": {
+    "test_copy.py": "141340c0bf1842e203f4873d0aa2bd2515c490b1f0c0deeb80ea028ebe003523",
+    "plan_copy.md": "f7ddc384580fce44961080710aec35ff0b740778b64967c86d88b783fd841a84",
+    "direct.xml": "328e391f75909a3551a8059dff7c783867089c0a6b337e58ee680185c1dc4ecd",
+    "rebuilt.xml": "770b116eb1443857d92b6fff2d6e8e25a351c16f40522bdb0c33b068a0323354",
+    "direct.trace.jsonl": "6fdb2118e7da8356bea19e20ff50f5e4fb87c5f49a26d05ef1b4397c42fde4cb",
+    "rebuilt.trace.jsonl": "6fdb2118e7da8356bea19e20ff50f5e4fb87c5f49a26d05ef1b4397c42fde4cb",
+    "report.md": "0e3101a43d464c21fdfaa199b561f24828976e3c2bfdcdbd327353960f98ee68",
+    "cleanup.json": "dc1a58d5168bd24073db604e5b6e25a14e39a7784db3dedd9c3558a766426b86"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Tape sau chuẩn bị lại. Kiểm hai expiry cách nhau một ns cùng Open, cache dùng lại.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

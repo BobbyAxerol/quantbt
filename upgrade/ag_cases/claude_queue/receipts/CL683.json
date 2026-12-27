@@ -1,0 +1,72 @@
+{
+  "attempt": "CL683-01",
+  "profile": "Synthetic offline. test_three_segments",
+  "receipt": ".maturin/claude-review-01/receipts/CL683-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b1060115fa6050c78541e92e18e4af884c5073e9394241a58513b69d5606c021",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_three_segments": 84
+  },
+  "trace_kinds": {
+    "control": 8,
+    "not-approved": 28,
+    "guard": 48
+  },
+  "sha256": {
+    "test_copy.py": "58bd4f52da01723fa1df174e8586a64ca07b4fb738c94d36faf034f96314db46",
+    "plan_copy.md": "a537554c13aacf63a8e22ef3f23d99aa6401d8b1778f3a8d712b5a20d80992f5",
+    "direct.xml": "bd304100b301a5083b1d67556996dbbc55f7568c6701410e0f64e22bc5365f3d",
+    "rebuilt.xml": "f64be3ad8129facc2e5fbf6118f0bd7485d2c04af564c3802923fcba7bf3d415",
+    "direct.trace.jsonl": "7a014895918046e94a789c28f5eabcbe9c0894dd3e78c53621f5cc0fdc76420b",
+    "rebuilt.trace.jsonl": "7a014895918046e94a789c28f5eabcbe9c0894dd3e78c53621f5cc0fdc76420b",
+    "report.md": "4be6b406f79022e053d09382e567bd1a3359e3c76a7357129ce588bcfa657019",
+    "cleanup.json": "a954db985013b2a02be646fc7ce69ddc541b91f3fae03562e96c9ece7874b4ab"
+  },
+  "failed_ids": [
+    "test_three_segments[12-source--1-flat-v1]",
+    "test_three_segments[12-source--1-left-v1]",
+    "test_three_segments[12-source-1-flat-v1]",
+    "test_three_segments[12-source-1-left-v1]",
+    "test_three_segments[13-source--1-flat-v1]",
+    "test_three_segments[13-source--1-left-v1]",
+    "test_three_segments[13-source-1-flat-v1]",
+    "test_three_segments[13-source-1-left-v1]",
+    "test_three_segments[23-source--1-flat-v1]",
+    "test_three_segments[23-source--1-left-v1]",
+    "test_three_segments[23-source-1-flat-v1]",
+    "test_three_segments[23-source-1-left-v1]"
+  ],
+  "reported_distinct_hashes": 84,
+  "assignment": "Ba đoạn có xung đột nguồn, ghép trái hoặc phải. Kiểm bác nhất quán và bản gốc không đổi.",
+  "pass_count_by_junit_per_role": 72,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_three_segments[12-source-1-flat-v1]",
+    "request_hash": "30b3725997cd46943ac52799f0b15b0e1ed5a60a5d5ecc072b045adc28dd5cd1",
+    "observed": {
+      "unchanged": true,
+      "view": {
+        "counts": [
+          3,
+          3,
+          0,
+          0
+        ],
+        "fee_cents": 27.0,
+        "gross_cents": 600.0,
+        "net_cents": 573.0,
+        "win_rate": 1.0
+      }
+    },
+    "expected": {
+      "unchanged": true,
+      "view": "identity"
+    }
+  }
+}

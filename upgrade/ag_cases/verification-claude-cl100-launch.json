@@ -1,0 +1,113 @@
+{
+  "scope": "Isolated launcher checks only. No 3-digit Claude IDs consumed.",
+  "launcher": "dc5f8bb6060a12515b34fd20beb9a5885ba9eb390f7aaa948031b8b0971bfcf0",
+  "runner": "88ae2837be14d55c9f803d3d15a578f62447b4d274f1b998ac85fc657d9a0824",
+  "ticket": "e838736a832a2371f59056504fb32ff0e44667cce5975a34a6414591ac6df608",
+  "checks": [
+    [
+      "CL00 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL99 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL010 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL140 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL1000 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL1xx 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL100 00 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL100 01 main",
+      "2",
+      "2"
+    ],
+    [
+      "CL137 01 probe",
+      "6",
+      "6"
+    ],
+    [
+      "CL100 01 quick",
+      "4",
+      "4"
+    ],
+    [
+      "CL139 01 probe",
+      "75",
+      "75"
+    ],
+    [
+      "CL100 01 probe",
+      "1",
+      "1"
+    ],
+    [
+      "CL100 01 probe",
+      "5",
+      "5"
+    ],
+    [
+      "CL139 01 probe",
+      "0",
+      "0"
+    ]
+  ],
+  "CL49_05_manifest": "b5422d5f41499aa8d44c2329e286e739ddea19da94dc066a873e0e78dc48ac79",
+  "reproduction": {
+    "CL49-05": {
+      "tests_per_role": 72,
+      "failed_per_role": 26
+    },
+    "CL00 control": {
+      "tests_per_role": 8,
+      "failed_per_role": 0
+    }
+  },
+  "artifacts": ".maturin/codex-cl100-launch",
+  "CL49_trace": "ed332d8a1f5a80cb60dd39301dd80838a9116d8287c167c3be5352e3a690e661",
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 53,
+    "removed": [
+      ".maturin/codex-cl100-launch/receipts/CL100-01/scratch",
+      ".maturin/codex-cl100-launch/receipts/CL139-01/scratch"
+    ],
+    "before": [
+      522925670400,
+      80810491
+    ],
+    "after": [
+      522925735936,
+      80810507
+    ],
+    "free_bytes_delta": 65536,
+    "free_inodes_delta": 16,
+    "allocated_upper_bound": 475136,
+    "manifest": "7ba54c5cff7edbe89209eb79162fef4618f1660570711feef431a25d20da0be1"
+  },
+  "candidate": "7725558",
+  "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49"
+}

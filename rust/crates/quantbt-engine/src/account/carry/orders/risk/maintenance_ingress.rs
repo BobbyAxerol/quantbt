@@ -195,6 +195,24 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
         })
         .collect();
     let mut frontiers: BTreeMap<_, BTreeSet<_>> = BTreeMap::new();
+    // A collateral-only member cannot acquire the two-trader latency contract.
+    let delayed_hedge_pool = profile.submit_latency_ns > 0
+        && modeled_bounds.is_none()
+        && request.plan.accounts.len() == 2
+        && hedge_scopes.len() == 2
+        && hedge_scopes
+            .values()
+            .all(|(_, scope)| !scope.position_sides.is_empty())
+        && request
+            .plan
+            .accounts
+            .iter()
+            .all(|a| hedge_scopes.keys().any(|(owner, _)| owner == a))
+        && risk
+            .profiles
+            .iter()
+            .all(|p| matches!(p.method, RiskMethodV1::CrossGross(_)))
+        && crate::account::risk::declared_hedge_pool(risk, &request.plan.accounts).is_some();
     let mut ranked_arrivals = BTreeSet::new();
     let mut checks_by_command = BTreeMap::new();
     let mut modeled_quotes = BTreeMap::new();
@@ -248,14 +266,20 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 || scope.position_sides.get(&check.order_id) != Some(position_side)
                 || scope_at > event.available_at
                 || business_plan.is_some()
-                || profile.submit_latency_ns != 0
+                || (profile.submit_latency_ns != 0
+                    && !delayed_hedge_pool
+                    && (modeled_bounds.is_some()
+                        || request.plan.accounts.len() != 1
+                        || !matches!(owner.method, RiskMethodV1::Gross)))
                 || !matches!(
                     owner.method,
-                    RiskMethodV1::Gross | RiskMethodV1::CrossGross(_)
+                    RiskMethodV1::Gross
+                        | RiskMethodV1::CrossGross(_)
+                        | RiskMethodV1::CrossScenario(_)
                 )
             {
                 return invalid(
-                    "maintenance authority does not match the immediate gross hedge side",
+                    "maintenance authority does not match hedge side or permitted latency",
                 );
             }
         } else if !hedge_scopes.is_empty() {
@@ -303,7 +327,8 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
             }
             RiskMethodV1::CrossGross(id) => (true, id),
             RiskMethodV1::CrossScenario(id)
-                if modeled_bounds.is_none()
+                if (modeled_bounds.is_none()
+                    || (shared_pool && physical_hedge && joint.is_none()))
                     && business_plan.is_none()
                     && profile.submit_latency_ns == 0 =>
             {
@@ -315,12 +340,15 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 );
             }
         };
-        let rank = if modeled_bounds.is_some() {
+        // Same-clock checks in a delayed hedge pool need distinct explicit
+        // microsteps. Their ordering is local to this pool and timestamp.
+        let rank = if modeled_bounds.is_some() || delayed_hedge_pool {
             event.microstep
         } else {
             0
         };
-        if rank != 0
+        if !delayed_hedge_pool
+            && rank != 0
             && (rank > 4
                 || !multiple
                 || !cross_minute
@@ -358,7 +386,10 @@ pub(in crate::account::carry) fn validate_maintenance_ingress(
                 (joint.map_or(check.account == request.plan.accounts[0], |markets| {
                     markets.trades(check.account, request.plan.accounts[0])
                 }) || hedge_scopes.contains_key(&(check.account, check.symbol)))
-                    && matches!(owner.method, RiskMethodV1::CrossGross(_))
+                    && matches!(
+                        owner.method,
+                        RiskMethodV1::CrossGross(_) | RiskMethodV1::CrossScenario(_)
+                    )
             } else {
                 matches!(owner.method, RiskMethodV1::Gross)
             };

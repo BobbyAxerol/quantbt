@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1399-01",
+  "profile": "Synthetic offline. test_each_clock, test_nothing_before_the_change",
+  "receipt": ".maturin/claude-review-01/receipts/CL1399-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bc8ee91a041adaf11ac9bbfb01f69fb173d9678da5ca8a32800aa44b0590c46a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_each_clock": 34,
+    "test_nothing_before_the_change": 6,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 36,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "f0665313ddfd13870eb157f1814f2cc8f8b9c9592cad722b2bb4e4379afb4769",
+    "plan_copy.md": "2e5c8663d421514fd6168eac6aa9a7c3109b8a0b1c86d7e8da49dbcd20cdfe83",
+    "direct.xml": "093f63953e99082f04769dba2d3516ac3a14d4991c2c99b3565e86920aeea34e",
+    "rebuilt.xml": "97ff34b0c751670609ce580fbdb702493943a59771ec7734a0806c4c678d32bc",
+    "direct.trace.jsonl": "6d1a86fc720519945bcca6f3776fe200d4c1a1ac7a358ccfe2619a6dbfc37d6f",
+    "rebuilt.trace.jsonl": "6d1a86fc720519945bcca6f3776fe200d4c1a1ac7a358ccfe2619a6dbfc37d6f",
+    "report.md": "18fe0ab47bd21d43f9b4eb3b920128f6c84be59558a4bdd25173121c259ffdc4",
+    "cleanup.json": "25e661bf6cd4f6aae6b92f69139399187e059dfdf6651f50bdc7e45dd324a73e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Algo chia nhỏ cùng tham chiếu. Kiểm đổi volume sau cutoff một slice, so trước và sau lần tính target.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F16"
+}

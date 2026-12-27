@@ -38,6 +38,15 @@ Transfer keeps the original report and financial operation identities.
 Grouped or batched corrections registered beyond the cutoff still need
 their own detached authority.
 
+An operation or source ID that posted before the cutoff stays spent for
+every later owner in the chain, also after a checkpoint restore. A new
+report that reuses one is refused as a duplicate conflict and posts
+nothing. A linked correction may reuse the source of the fill it
+corrects when it carries a later source revision. The pair advertises
+`financial_imported_spent_identities_v1`; a core and native wheel
+without it cannot open an imported prefix. Prefixes exported earlier
+already hold the rows this check needs.
+
 The /142 audited recorded stream carries a pending atomic correction
 event and all of its orders through the same sealed boundary. Its
 linked claim-restatement authorizations travel with the batch. The original
@@ -295,7 +304,9 @@ zero new financial work. `financial_continuation_work_v1()` is available only
 after completion/failure and separates cumulative, inherited and physical suffix
 work. Every restore mints fresh preview and liquidity authority while preserving
 logical history/print budgets. Financial packets use QBTFC001, the same32MiB body
-limit and explicit1MiB caller bound. Corrupt, incompatible, unknown-label, oversized
+limit and explicit1MiB caller bound. A packet named `QBTFR001` has the same layout
+plus the lots a protective mandate can no longer close; see
+[Protection after an outside close](upgrades/q121-16/migration.md#protection-after-an-outside-close). Corrupt, incompatible, unknown-label, oversized
 or poisoned state refuses before target installation.
 
 This requires the same predeclared full horizon; arbitrary append/new data,

@@ -1,0 +1,123 @@
+{
+  "before": {
+    "a0bc": 3,
+    "ag656": 4,
+    "d2b2": 7,
+    "symbols": 12
+  },
+  "core_manifest": "d0772396d6ba8bda3aca9ebce0c49f6381afec53569aa928000c1c3e3bdf2d1a",
+  "evidence": {
+    "codex-wrd3-interleaved": {
+      "cleanup": {
+        "after": [
+          524850057216,
+          80818333
+        ],
+        "allocated_upper_bound": 175947776,
+        "before": [
+          524780892160,
+          80812668
+        ],
+        "free_bytes_delta": 69165056,
+        "free_inodes_delta": 5665,
+        "manifest": "d8a760678e172307ce08caf47ff302332cbcd5a0e49d822c711b99c9e1819892",
+        "removed": [
+          ".maturin/codex-wrd3-interleaved/scratch/numba",
+          ".maturin/codex-wrd3-interleaved/scratch/tmp",
+          ".maturin/codex-wrd3-interleaved/scratch/matplotlib",
+          ".maturin/codex-wrd3-interleaved/scratch/hypothesis",
+          ".maturin/codex-wrd3-interleaved/scratch/overlay",
+          ".maturin/codex-wrd3-interleaved/scratch/core-v2"
+        ],
+        "retained": 1928,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "7e105f97a9b61a7bcb00751f81586c7256b2fc229a3167abd2da4015e3ff9d7d",
+      "review": "cdf95fdea1562575b12af00d75225ce2f0a251b23597de191e4bb7314acbca05"
+    }
+  },
+  "limits": "Audit multi-symbol linear tape with exact quantity closure, legacy metadata retained. No inference of missing multipliers.",
+  "native": "f6bb28a80ca18d439190f766df2522822753f269ec5436be120544d31b1f36f6",
+  "roles": {
+    "direct": {
+      "cases": {
+        "ag656": {
+          "ag_manifest": "16184c4e06e0355388e16c748e5d0631367c25907bfa3cf4999025abd365669a",
+          "ag_xml": "a0cd7329045e44470cd8e0f25a1189d18aac6ea1adb05fa26db0d073268f24af",
+          "count": 30,
+          "log": "f90f3588a0a6904e2fcc64a922f7f8200a3fee18646154566399e526b4e63d55",
+          "red_xml": "6616f2fc1786e601eb30a4968ba36cfb936653782e4e2f11a5d47fd607711b57",
+          "source": "87e79d683454fd68994d2fb0ff410633b51dc07d5d236d498fa8fa7fc0c8088a",
+          "xml": "19d4223eeb7a7b7a86df5fd42b6f202080084e668c46f88df73ac00f2c513957"
+        },
+        "roster": {
+          "count": 1297,
+          "log": "8d052694b910face2c2f21b366c7bacf47eb0e84ed723c10cff8d733be63afb7",
+          "xml": "4213e367e7574a80eeb4f45dbcf4f0f29dc5e1b7bcc1413ea2a7547197541fb3"
+        },
+        "supp": {
+          "count": 22,
+          "log": "7d7476c258f11abf4a3455104f70a09f82749fa8580a2deaca6f1dd12f7696be",
+          "xml": "c53adfb5b52456c6acea76d0880818002de04ad32b243b0b25adf2a48629d714"
+        },
+        "wrd3": {
+          "ag_manifest": "73b6ef297a86b60995ff3c9e8bf702d20e4f7d8dd6862d4926f5288b95909be7",
+          "ag_xml": "f1861eb4a2f1ede298f91169289be6c3e8f15b653e83d0129ba9ad5de7ef2c69",
+          "count": 23,
+          "log": "9542b6ae5b6e99746821c664b0dbffee353354e94f3a374154db64d19bf37479",
+          "red_xml": "74e9fba5322703ea908a8c65d202d85032c3243b0364df16ec7b3fddeea2a00f",
+          "source": "848394d75a74ed7cc768fc00c4ed796eec4465a899e622f30c5254543656f100",
+          "xml": "e1927058a4c553a4ffa3619f637f6455a7aeb9ff2e93e1bf4e0615daea6cb81a"
+        },
+        "wrd4_ag656b": {
+          "count": 30,
+          "log": "b62f074a887f280dbd3982d15e0c2365c944a096f6cf248c09331d55faaf75d0",
+          "xml": "1df676944bd7178170aee82d1f099338dea26046bd2f8afe6870a1ec2a4d4836"
+        }
+      },
+      "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+      "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51"
+    },
+    "rebuilt": {
+      "cases": {
+        "ag656": {
+          "ag_manifest": "16184c4e06e0355388e16c748e5d0631367c25907bfa3cf4999025abd365669a",
+          "ag_xml": "f83479301a2f5e19d446579162613c93ed03164eac15c25eaa8f3ab6b8c65536",
+          "count": 30,
+          "log": "612defde6a470e1d6a209de4e96459765f44fd0c63569f58fbcbac3b3e6c1f0a",
+          "red_xml": "e5f7a1adcffc3921a3ddb2bc67ada75f74a2d1f460805aab2cb0c4dbafd90e6f",
+          "source": "87e79d683454fd68994d2fb0ff410633b51dc07d5d236d498fa8fa7fc0c8088a",
+          "xml": "84616eeeca658deccb372cfb1a93d8059d9668771ce9273951401b27450c06e0"
+        },
+        "roster": {
+          "count": 1297,
+          "log": "a8fbb282321c6fb46f63aaf84861e276be5599972388f174dd280b4890c956ed",
+          "xml": "08bfa7f359ec61cbbc95133d8be9f7a0d56520a4735fb09a391a585024eb5247"
+        },
+        "supp": {
+          "count": 22,
+          "log": "d6f83acc4a88b6c1c5fc356448802f664e63030fd6bcb8a04768c546e8c5974e",
+          "xml": "e20ecdcf992f8158fa23ff7c568871ba4bc275e5f205906c59e71cf51c04f627"
+        },
+        "wrd3": {
+          "ag_manifest": "73b6ef297a86b60995ff3c9e8bf702d20e4f7d8dd6862d4926f5288b95909be7",
+          "ag_xml": "a7b651e2c655f62b9c78a05c32e875ce4e18ad52ccd5165fb0b784c77b78fba4",
+          "count": 23,
+          "log": "590582a41178612f70e17493a92f261065678ec7a4b9c12fb9de18a8fcd822d1",
+          "red_xml": "85e65f71eed0a5e698d60a679e7581263ee2341a3b19dd295ba2fe1f8d2788eb",
+          "source": "848394d75a74ed7cc768fc00c4ed796eec4465a899e622f30c5254543656f100",
+          "xml": "7ac83cac2d5b297f076ac1dfda0fe76857e15741a468a62f3a8834eac4e91b9f"
+        },
+        "wrd4_ag656b": {
+          "count": 30,
+          "log": "f640803615b74f902745c04e83d88595e778b460dc24a7de7e42c819747e317d",
+          "xml": "315b6d875874948385fbecc5fdb35c3ab9e152d558c4d640f7628a38c944b7df"
+        }
+      },
+      "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+      "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51"
+    }
+  },
+  "sdist": "4ae084b8a6fa1e2e521e667fbc4b96b79182718dfcf539f18bb2081907cabf7d",
+  "status": "PASS_INSTALLED_SCOPED"
+}

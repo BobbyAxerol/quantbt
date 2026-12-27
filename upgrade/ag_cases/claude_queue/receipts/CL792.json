@@ -1,0 +1,43 @@
+{
+  "attempt": "CL792-03",
+  "profile": "Synthetic offline. test_control_mandate_before_the_stop_level, test_control_no_breach",
+  "receipt": ".maturin/claude-review-01/receipts/CL792-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "331a04793fad892aef2970a06f078e3b184ec53635d6a794b6ed6c2e577ba69b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_mandate_before_the_stop_level": 4,
+    "test_control_no_breach": 2,
+    "test_forced_sale_after_an_unheard_stop_fill": 16,
+    "test_restore": 8,
+    "test_second_mandate_in_the_same_minute": 6
+  },
+  "trace_kinds": {
+    "stop-first": 16,
+    "control": 6,
+    "second": 6,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5a87189ed896e688c3d696be199193ea8bae3e92ad14fc502f87b6224e750e2f",
+    "plan_copy.md": "823b7814d4d97d64f47f5259f717531ea6d62294f4ce36432a841d2a5c9cd175",
+    "direct.xml": "0625ae65593be8067ffdd437506c998d36acb2bddeb74c75d126e22eaf09f7bb",
+    "rebuilt.xml": "5c9411b54072785544180cb82ac1a2fdf5294878e5ae49ef50f357d4283e2579",
+    "direct.trace.jsonl": "485893436f20724a65050e0617dbeb9bfdaa72eafbf0ad7cd05b2553dc77d243",
+    "rebuilt.trace.jsonl": "485893436f20724a65050e0617dbeb9bfdaa72eafbf0ad7cd05b2553dc77d243",
+    "report.md": "f90985eac8a81034f5a511f17644c14a3bb7bbc3aa5d2d315ea66326f92ce2bd",
+    "cleanup.json": "7935b96a800174cdb9519c2d0243e9c5028e6f8afcf0b75504e1d7f22b7ebde9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Vị thế đã được stop bảo vệ, mandate cưỡng bức tới trước receipt stop. Đối soát tồn khả dụng và tránh hai lần ghi phí.",
+  "original_report": ".maturin/claude-review-01/restored/CL792-03.report.original.md",
+  "later_wording_sha256": "ad856825e0ee32d2086d50370a22e39ee50a7082029224acc2a03573e15f71aa",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F18"
+}

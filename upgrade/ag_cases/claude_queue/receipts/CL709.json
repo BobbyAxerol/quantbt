@@ -1,0 +1,38 @@
+{
+  "attempt": "CL709-01",
+  "profile": "Synthetic offline. test_control_first_order_fits_exactly, test_one_lot_short_then_the_next_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL709-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a35283ff54d4e5599e344b50d21118a9f44d0db47bf487c1c6606578ac4a60fc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_first_order_fits_exactly": 12,
+    "test_one_lot_short_then_the_next_order": 24,
+    "test_restore_keeps_the_depth_for_the_other_owner": 8
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 24,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5405e57581874d56c6379125d7ea061ee7abd3a1622cb0c74985df06e113b361",
+    "plan_copy.md": "14a1ddd9f7095946d77e3af056ac1073cc9d941cfde57d79ddcdee4427b7e228",
+    "direct.xml": "39baeb9edbfa86cfec9dce88804bf1feb63d30686ade503cd7ffd76a51cc69fa",
+    "rebuilt.xml": "8e580664a6f78c03e1083fbd5d3d6cd3611b384669459a1b76deeecfaf58eb02",
+    "direct.trace.jsonl": "bb2b4a3ffb9d51ad59161e2cb7653f4ae26c8d90ec3d6729588c2b44ee879a7b",
+    "rebuilt.trace.jsonl": "bb2b4a3ffb9d51ad59161e2cb7653f4ae26c8d90ec3d6729588c2b44ee879a7b",
+    "report.md": "4f54270fa5bd2ac2e4b5d9b3dab52a234449a4a010daf712874a97ba8a68dee6",
+    "cleanup.json": "f1d301e5b954dac69ae74e27d3576e3513af74e9f5b4ef6fbb4a172a2db08f3c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "FOK bị bác trên mức cuối vì thiếu một lot, thử lệnh kế cùng limit khác owner và đối chiếu depth sau restore.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F16"
+}

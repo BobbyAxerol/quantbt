@@ -1,0 +1,29 @@
+{
+  "attempt": "CL320-04",
+  "profile": "Offline synthetic. Resting limit holds around print timestamps",
+  "receipt": ".maturin/claude-review-01/receipts/CL320-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2bda44c1b19354b853851ef1776b4b2fafa6e6f36f4ceeedf18fd5b538839c38",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 216,
+  "distinct_trace_request_hashes": 212,
+  "test_groups": {
+    "test_pinned_today_not_approved_cancel_across_the_exit_print": 72
+  },
+  "trace_kinds": {
+    "pinned_today": 216
+  },
+  "sha256": {
+    "test_copy.py": "f60a6c8d7fa0cca591be59fe6a2a4373b247a838868c454f9b6d9b1d0cd51a0a",
+    "plan_copy.md": "d0a81de4cc7ecb2892e79164d8b83e75d067c1731ecf29e9cfcd9f3ba6f9b3cd",
+    "direct.xml": "b5ee9df80ec0991bef9b6e2988d4c1e00d065d42a86db7f6bc8c8f66086549b1",
+    "rebuilt.xml": "adc20785ac37f8cc37ae6ea56ade65e7356dd7cc302e0cdd9b2ff7dffe97f46a",
+    "direct.trace.jsonl": "cd2da3a566e7c56c88e875a0aeb9b2f6907093aca093c6d1b39a007ad135279e",
+    "rebuilt.trace.jsonl": "cd2da3a566e7c56c88e875a0aeb9b2f6907093aca093c6d1b39a007ad135279e",
+    "report.md": "2e3aa3a57962eebceda30e339346706c1b620a5c66fd7186226cd4d5340d732c",
+    "cleanup.json": "21e98c3d567976867eecc3eacb1cda1b18e0e9b884de80958b3fa7b4427ad0ec"
+  }
+}

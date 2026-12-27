@@ -1,9 +1,10 @@
 """Public projection over the one Rust chronological account authority."""
 from __future__ import annotations
 
-from ..core.event_contracts import REJECT_FOK_INSUFFICIENT_QUANTITY
+from ..core.event_contracts import REJECT_EXPIRED_REPLACEMENT, REJECT_FOK_INSUFFICIENT_QUANTITY
 from ..core.event_chronology_contract import expiry_ns
 from ..core.orders import OrderAction
+from ..core.venue_command import snapshot_metadata
 from ..core.reactive import NativeFillEvent, NativeOrderEvent
 from ..core.schema import OrderSide
 from .native_event_chronology_wire import decode_chronological_step_v1
@@ -171,8 +172,8 @@ class RustChronologyProjection:
                 leaves = normalize_lot_quantity(leaves, step)
             state.cancelled_qty += leaves
             state.working_qty = 0.0
-        elif fact[6] == 1 and self.owner.chronology.fill_capacity is not None:
-            # A terminal fill records the matched order's quantity. Its
+        elif fact[6] in (1, 3) and self.owner.chronology.fill_capacity is not None:
+            # A terminal fill or reject retains the last native quantity. Its
             # working remainder is zero once native retires the order.
             state.working_qty = 0.0
         state.reject_code = fact[23]
@@ -190,6 +191,8 @@ class RustChronologyProjection:
             metadata["reject_reason"] = "MIN_NOTIONAL_AT_ELIGIBLE_FILL_PRICE"
         if reason == 14:
             metadata['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+        if reason == REJECT_EXPIRED_REPLACEMENT:
+            metadata["reject_reason"] = "REPLACEMENT_EXPIRED_AT_INGRESS"
         if reason == REJECT_FOK_INSUFFICIENT_QUANTITY:
             metadata["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
         metadata.update(detail or {})
@@ -402,7 +405,7 @@ class RustChronologyProjection:
                         qty=fill[3], price=fill[4], fee=fill[5], order_id=command.order_id, tag=command.tag,
                         campaign_id=command.metadata.get("campaign_id"), cycle_id=command.metadata.get("cycle_id"),
                         level_id=command.metadata.get("level_id"), parent_order_id=command.parent_order_id,
-                        oco_group_id=command.oco_group_id, metadata={**command.metadata, **_trace(owner, bar, point),
+                        oco_group_id=command.oco_group_id, metadata={**snapshot_metadata(command), **_trace(owner, bar, point),
                             **({'portfolio_target_resolution':resolution} if resolution is not None else {}),
                             'native_source_command_index':fact[21],
                             **({'strategy_id':command.strategy_id} if command.strategy_id is not None else {}),

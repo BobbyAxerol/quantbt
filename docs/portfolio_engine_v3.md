@@ -26,12 +26,53 @@ uses 0 and explicit `None` uses 0.0001 per UTC 8-hour event. A supplied
 scalar or per-symbol rate overrides the default. Disable funding explicitly
 when the profile has no funding.
 
+### Close targets on different calendars
+
+For the standalone `QuantBTEndpoint.portfolio(backend="native_portfolio")`
+close-target route, supply `datetime_index` to set the execution clock
+explicitly. Without it, direct and prepared runs use the sorted union
+of the selected symbols' timestamped closes. Use labeled series or
+frames for asynchronous inputs. The order of symbols does not choose
+the clock. A target timestamp alone cannot create an execution bar.
+
+For example, A has no row at 12:00 and B has a close of 100. If A
+needs no trade, B can exit at 100 at 12:00. If the same rebalance
+requires a trade in A, the joint update still needs an executable
+price for A. See the [two-market test](../tests/q12116/test_portfolio_missing_clock.py)
+and [staggered calendar test](../tests/q12116/test_portfolio_sparse_union.py).
+
+**Migration.** Earlier runs could inherit only the first symbol's
+calendar. To reproduce that clock, pass that symbol's index as
+`datetime_index` to `backtest` or `prepare_service_context`. Recreate
+prepared contexts when the calendar changes. This rule is local to
+close targets. Conditional execution, WFO and explicit calendar
+contracts keep their own clock rules.
+
+For `hedge_type="unit"`, each instrument's first eligible close on
+the chosen calendar fixes its scale, even if that quote precedes the
+first nonzero target. With a budget of 100 and a multiplier of 2, a
+first eligible close of 80 anchors 0.625 units. If an explicit calendar
+starts later and the first eligible close is 100, the same signal
+anchors 0.5 units. An earlier quote may still appear as a valuation
+mark. Check the [calendar and sizing examples](../tests/test_phase16_prepared_service_context.py)
+before comparing runs on different calendars.
+
 The portfolio calendar can include bars without a quote for a symbol.
 Carried prices remain available to value positions. With the default
 zero-staleness policy, an order needs an observed close for its symbol.
 `signal_notional` fixes the units for each signal at its first eligible
 execution price after the portfolio's initialization bar. An earlier
 valuation mark can represent the pending target.
+
+For the default native long/short portfolio with pyramiding enabled,
+`signal_notional` scales each signal by `alloc_per_trade` (default 100,000).
+Setting `initial_capital` changes the wallet. Set the allocation explicitly
+to size from a different budget. At an entry price of 100 with a multiplier
+of 3 and a whole-lot step, a signal of 0.003 requests 300 of notional on
+the default budget, enough for one lot. With an allocation of 10,000 the
+same signal requests 30 and rounds to zero lots. See the [long and short
+funding examples](../tests/q12116/test_signal_budget_vs_equity.py).
+
 `target_units` preserves the submitted units where supported. Nautilus
 package orders use the matching instrument's observed OHLCV. The portfolio
 report uses the declared calendar in chronological UTC order for valuation.

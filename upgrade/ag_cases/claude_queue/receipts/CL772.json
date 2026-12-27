@@ -1,0 +1,41 @@
+{
+  "attempt": "CL772-03",
+  "profile": "Synthetic offline. test_control_only_the_receipt_order_differs, test_final_cash_and_both_bills",
+  "receipt": ".maturin/claude-review-01/receipts/CL772-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "fe9899a3e7c21c7f72cf4ba599bb5d9a7217f74653e1bc478ca435af87a53f6c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_control_only_the_receipt_order_differs": 2,
+    "test_final_cash_and_both_bills": 4,
+    "test_ledger_and_client_nav_at_every_decision": 4,
+    "test_replaced_second_rate_changes_nothing_before_its_payment": 2,
+    "test_restore_keeps_the_client_view": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 2,
+    "future": 2,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "a203c25353ea1e8fad3e956f857a1091e601221f179c6c8709dd3e07fec2e5a5",
+    "plan_copy.md": "a68193f939556c4056fe76cd7feb3df685a9a521ce407a36bc29a5df3875b760",
+    "direct.xml": "1cfecc9762af82ed3b69f94af2e8eb93eb343c861c1fff439730d47bc844a730",
+    "rebuilt.xml": "089775f7683c8ac66ec6d1718a91f6ab376c2997265252f330f8c80e2ee6093c",
+    "direct.trace.jsonl": "b6783f5206e4bda4d6662bfb0147e2918a9f2a06900807fd837d52e5d5f99eb6",
+    "rebuilt.trace.jsonl": "b6783f5206e4bda4d6662bfb0147e2918a9f2a06900807fd837d52e5d5f99eb6",
+    "report.md": "61aea9a8cdf17d5fcc94ec2070239ce018d714a7cfb216e32ccac8822c7cf7e7",
+    "cleanup.json": "9bc7aabd925515a97ca937dd52c01fc61b9538c7a8fdc700668de48165ea89f0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Hai lần fixing không đổi vị thế nhưng rate đổi dấu. Dời receipt bill đầu sau bill thứ hai, kiểm balance và NAV client.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F15"
+}

@@ -1,0 +1,45 @@
+{
+  "attempt": "CL797-01",
+  "profile": "Synthetic offline. test_adverse_mark_that_becomes_available_late, test_all_checks_of_the_minute",
+  "receipt": ".maturin/claude-review-01/receipts/CL797-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "dca8c5febd13d87a12cf37763884798637e77159853e601562535d79fa05bb86",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 74,
+  "trace_rows_per_role": 74,
+  "distinct_trace_request_hashes": 74,
+  "test_groups": {
+    "test_adverse_mark_that_becomes_available_late": 4,
+    "test_all_checks_of_the_minute": 8,
+    "test_dip_between_two_checks_is_not_seen": 2,
+    "test_one_check_identifies_its_mark": 48,
+    "test_recorded_check_that_names_the_older_mark": 2,
+    "test_recorded_mark_and_check_at_one_clock": 2,
+    "test_restore_inside_the_minute": 8
+  },
+  "trace_kinds": {
+    "single": 48,
+    "sequence": 8,
+    "late": 4,
+    "control": 2,
+    "not-approved": 4,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "2e5c724b76651c98018313dfdb7665a566054b923120f02052b9aa3b8a5f50cb",
+    "plan_copy.md": "955c14c6cfd260c357c0a4b3543e0139c199e67d25f3297102f2d249054ce73d",
+    "direct.xml": "27cebde8ad272d40eb12ac2b7e038b25c57481e9522f54c966cc711686292bab",
+    "rebuilt.xml": "b0f3b64568225090d310136205673e648134f54b1e0b5a741c7fd7cca5309b2c",
+    "direct.trace.jsonl": "570aaabb22bdfbe3ec88a2cd947a8b26d84bbb129d0795a5689a40ed1b592a19",
+    "rebuilt.trace.jsonl": "570aaabb22bdfbe3ec88a2cd947a8b26d84bbb129d0795a5689a40ed1b592a19",
+    "report.md": "07409245336c67e971efbdcd3e39abe6f66679ec3f9b2c61f51f602caaea29f5",
+    "cleanup.json": "5b945d3236fabb9b19cbab967090a89dff3b8fc4ab92d5fd34dd02d0279729c3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 74,
+  "assignment": "PnL chưa thực hiện chuyển dấu trong một phút, cùng điểm đóng. Kiểm mark hợp lệ dùng tại từng risk check.",
+  "pass_count_by_junit_per_role": 74,
+  "parent": "F18"
+}

@@ -1,0 +1,111 @@
+{
+  "384": {
+    "packet": {
+      "calls": {
+        "backtest": 20,
+        "event_driven": 20,
+        "simulate": 20
+      },
+      "count": 18,
+      "entries": 44,
+      "kinds": {
+        "new": 14,
+        "regression": 4
+      },
+      "manifest": "d44a9d0cd2c5dbe9f936f3dbf5adc9a9dc7a810e424fac6b3b87e64c78dc63f2",
+      "round": "AG384",
+      "source": "test_ag_r384_order_funding_two_revisions_amend_delta.py",
+      "source_sha256": "b04d976ca2f0f06d989d125362157c278212c99b4889df8d753cc0b3527bb00f",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag384-a535-direct-v3",
+        "ag384-a535-rebuilt-v3"
+      ],
+      "workload": "2d7d9c90a1f1110ea4934ccd5339d9dd7127c85a123040a24745dda05892b1a8"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_rows": 12,
+        "junit": "9566e820e401b8ff78def52c6ab84c581876c82af284975e29627c1dd3ef6eab",
+        "log": "a1702a97109945076746eedaa15ece1b2b1afc25dc0fe64895857a2d206cbaff",
+        "passed": 18,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "b0d9e90cd918a9f58fa89220d0f60443bd6004a051fb4cec59178b65f928354f"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_rows": 12,
+        "junit": "fd8beb9dd4071bb63cfbd74286924514ca196b3bbd5238ad31e10ee8619ffd8f",
+        "log": "4fe5c53a2ddd28851fc53e261701f1ed40cb243a82493603086e993fef5d7450",
+        "passed": 18,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "b0d9e90cd918a9f58fa89220d0f60443bd6004a051fb4cec59178b65f928354f"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "b04d976ca2f0f06d989d125362157c278212c99b4889df8d753cc0b3527bb00f"
+  },
+  "385": {
+    "packet": {
+      "calls": {},
+      "count": 34,
+      "entries": 46,
+      "kinds": {
+        "new": 26,
+        "regression": 8
+      },
+      "manifest": "308ac122b476ec3ee2f1a48e507fe49d5c7192d97fb08cf99b3203ace30729fb",
+      "round": "AG385",
+      "source": "test_ag_r385_maintenance_bracket_ioc_depth_boundary_reconnect.py",
+      "source_sha256": "e44dcaa16c89691d0996a54b50c558ba6f15e4c946e1bedebd1c91c5589bf851",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag385-a535-direct-v3",
+        "ag385-a535-rebuilt-v3"
+      ],
+      "workload": "ad3776ee0af0958d6ac6112ad01310855206e81ffdc6d4a4e73b0de7c1f47845"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_rows": 24,
+        "junit": "70e5802a6a2b77a8b9e51cf14fa682cb78aadbf3d60b4e23d514eeac87b96ae8",
+        "log": "a9cdfacd5ccab6e8dc3d8c5df3b8fb01218500829a83bd574c8570fcc3eb4f7a",
+        "passed": 34,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "33848518ee5924065d7163cb7f03500a027fae42e65a37cac408205e8b9953ea"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_rows": 24,
+        "junit": "6caf610e7823d104ef6e0ca8e53a6d72c0d3465672d1bb8cc6c95999eb91154e",
+        "log": "ea0cfea1223db7e72510ab5a3c55b5cca92dab63444aac6414e5fb6491545dc1",
+        "passed": 34,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "33848518ee5924065d7163cb7f03500a027fae42e65a37cac408205e8b9953ea"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "e44dcaa16c89691d0996a54b50c558ba6f15e4c946e1bedebd1c91c5589bf851"
+  },
+  "codex-revisions-384": {
+    "after": [
+      528742514688,
+      80883188
+    ],
+    "allocated_upper_bound": 372736,
+    "before": [
+      528742469632,
+      80883177
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "15addea99d3633b0ec54f370676e213bb3d5e20143deb605b4c2eddf1c9db126",
+    "removed": [
+      ".maturin/codex-revisions-384/scratch"
+    ],
+    "retained": 29,
+    "status": "PASS_CLEANUP"
+  }
+}

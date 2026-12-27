@@ -1,0 +1,48 @@
+{
+  "attempt": "CL1230-02",
+  "profile": "Synthetic offline. test_fee_money_waiting, test_fee_that_cannot_be_paid",
+  "receipt": ".maturin/claude-review-01/receipts/CL1230-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "df8768f995f19cc976b47e710bdf1281b167343dffc3a8dfc9e826a2934338be",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_fee_money_waiting": 4,
+    "test_fee_that_cannot_be_paid": 8,
+    "test_forced_close_pays_after_the_refresh": 12,
+    "test_free_close": 4,
+    "test_free_forced_close": 4,
+    "test_last_fee_empties_the_wallet": 4,
+    "test_restore": 9,
+    "test_sent_while_expired": 3
+  },
+  "trace_kinds": {
+    "free": 8,
+    "fee-money": 2,
+    "control": 2,
+    "unpaid": 8,
+    "after-refresh": 12,
+    "not-approved": 5,
+    "after-last-fee": 2,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "6d591ebbd1cfe7671549168806fbbd89bd95449b8d900d9a89e5afe822dec689",
+    "plan_copy.md": "4153460ba8879322ecb374ea64d6f16d0f09b5633d1a8aeb935b980265c3debd",
+    "direct.xml": "fecc6630df61afa8b7bbc5b1b032c391e2752a191b4b3daece7a83e4ab83dbea",
+    "rebuilt.xml": "f9e0269dd4557737b25fc47211a67b41c7eb60a2c00ff6717531b7992ca03e7a",
+    "direct.trace.jsonl": "1afeb5a8ac1c791c1b3dfde5602651a2fbda590881e574755ca688ee32f15438",
+    "rebuilt.trace.jsonl": "1afeb5a8ac1c791c1b3dfde5602651a2fbda590881e574755ca688ee32f15438",
+    "report.md": "61d84c7cc526554b918f57ff622fb09516c8b6e64c424df5888e1f4e3da620c1",
+    "cleanup.json": "588e1b9944aa256ac1570a9a753761a88397db65492d3cd5922c36049526fe96"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "CL1064, FX cũ khi cần giảm rủi ro. Kiểm FX cũ chỉ dùng cho phí chưa thu, kiểm quyền đóng miễn phí.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F18"
+}

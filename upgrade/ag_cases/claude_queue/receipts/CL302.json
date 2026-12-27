@@ -1,0 +1,42 @@
+{
+  "attempt": "CL302-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL302-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ca03c05365bdbbf8cd00f057e90a9e22b946571431f4e2321b51ad7cf5d4b454",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 78,
+  "trace_rows_per_role": 78,
+  "distinct_trace_request_hashes": 78,
+  "test_groups": {
+    "test_cancel_made_effective_by_latency": 6,
+    "test_command_id_of_the_cancel_does_not_order_the_tick": 6,
+    "test_control_other_owner_maker_still_live": 6,
+    "test_pair_already_crossed": 24,
+    "test_taker_arrives_with_the_quote": 36
+  },
+  "trace_kinds": {
+    "resting": 24,
+    "arriving": 36,
+    "command_id": 6,
+    "latency": 6,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "7253ba231ce2419b99be6a0587bcc82edab0e08ff8bbcade2ceac8a8b3792e0f",
+    "plan_copy.md": "fb91d11189e46282497d7129443c2fd00489812468026ed50b509b391f05048c",
+    "direct.xml": "57b722c012aecb904eb197b029bf29a586b79ab97372d194f4db3ee10d3f1ac5",
+    "rebuilt.xml": "eb032e5166c467f9f35fbe84d6163199bcc4ac8ce8ed20a44e8b544e6ac1848a",
+    "direct.trace.jsonl": "8746bf2408e2e6ed7a60c7fc9677775a96783af7d6555be10ae30201b18b515b",
+    "rebuilt.trace.jsonl": "8746bf2408e2e6ed7a60c7fc9677775a96783af7d6555be10ae30201b18b515b",
+    "report.md": "30e2a1b49bbeba3e28a5539891d1c81a5cc0a72c6d4919d68a02a6719fd26814",
+    "cleanup.json": "8ee74beb1ae2f26079ac2756f009ee51ea9828a54e299591d6db4dcd9f2920ee"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 78,
+  "assignment": "Hủy maker cùng tick quote, đổi thứ tự hiệu lực rồi dời riêng ACK. Kiểm không tự khớp.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 78
+}

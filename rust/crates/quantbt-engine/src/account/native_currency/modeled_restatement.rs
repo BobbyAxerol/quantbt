@@ -4,6 +4,7 @@ use super::{transaction::FinancialJournalV1, *};
 use std::collections::{BTreeMap, BTreeSet};
 
 type RestatedFill = (FinancialOperationV1, FinancialPositionV1);
+type SettledPosition = (u64, FinancialPositionV1, Option<CostBasisV1>);
 type RestatedReductionEvidence<'p> = (&'p [RestatedFill], &'p [u64]);
 
 impl FinancialAccountV1 {
@@ -46,7 +47,7 @@ impl FinancialAccountV1 {
     pub(crate) fn modeled_settlement_positions_v3<'p>(
         &self,
         preview: &'p FinancialPreviewV1,
-    ) -> FinancialResult<&'p [(u64, FinancialPositionV1)]> {
+    ) -> FinancialResult<&'p [SettledPosition]> {
         self.check_modeled_preview_v3(preview)?;
         Ok(&preview.journal.settlement_positions)
     }
@@ -140,7 +141,7 @@ impl FinancialAccountV1 {
                         .journal
                         .settlement_positions
                         .iter()
-                        .any(|(id, _)| *id == settlement_operation_id)
+                        .any(|(id, ..)| *id == settlement_operation_id)
                     || op.causation_id.and_then(|id| corrections.get(&id))
                         != Some(&(key, op.available_at))
                     || op.source_event_id != op.operation_id

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1518-01",
+  "profile": "Synthetic offline. test_restore_between_the_parts, test_two_roles",
+  "receipt": ".maturin/claude-review-01/receipts/CL1518-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f1eb0887f88c597b04cb81433a9505bfb41ffd6b0d67507bf6ef8d0689537af2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 7,
+  "trace_rows_per_role": 7,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_restore_between_the_parts": 2,
+    "test_two_roles": 5
+  },
+  "trace_kinds": {
+    "new": 5,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "887b821cc54c9338698dbc3c0c38b7ddc689da40d82be26fbb600f108c4a3984",
+    "plan_copy.md": "39d44ece29d845f894404ed3cc4090c396d404e7858edb7a1489c393cd02bc7b",
+    "direct.xml": "5e75ce973c932c040bc326e9bb625f1a9003a9bfeaa4e84b7102009060d41a09",
+    "rebuilt.xml": "975f97d62d3246f4e07a3e3b89b6227cb9c991faea806abd1cd3f791679409e4",
+    "direct.trace.jsonl": "aec71db2f0200a4b64123e66b0cb08b5b6f272ed594792632b5e238fa64d737b",
+    "rebuilt.trace.jsonl": "aec71db2f0200a4b64123e66b0cb08b5b6f272ed594792632b5e238fa64d737b",
+    "report.md": "e791eb6294a6e1fd9a17667f6a9cb2fff44644710497a5740a68322dee3f6360",
+    "cleanup.json": "f54fec74a14652dd01d0b993a74f33d15a4a6545b2981444f70a6f9f3e79287b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 7,
+  "assignment": "Rebate bù phí khi đảo qua zero. Kiểm hai mức giá hai vai trò phí.",
+  "pass_count_by_junit_per_role": 7,
+  "parent": "F10"
+}

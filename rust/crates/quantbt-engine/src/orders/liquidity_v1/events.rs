@@ -3,6 +3,14 @@ use super::*;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
+impl LiquidityBookEventV1 {
+    pub(super) fn starts_epoch(&self, previous: Option<(u64, i64)>, at: i64) -> bool {
+        matches!(self.kind, LiquidityEventKindV1::Snapshot { reset: true })
+            && self.previous_sequence.is_none()
+            && previous.is_none_or(|(epoch, known)| self.epoch > epoch && at >= known)
+    }
+}
+
 impl LiquidityStateV1 {
     /// Price-rule activation invalidates matching without erasing source facts.
     pub(crate) fn invalidate_symbol_at(&mut self, symbol: u32, at: i64) -> FinancialResult<()> {
@@ -36,21 +44,55 @@ impl LiquidityStateV1 {
         event: &LiquidityBookEventV1,
         known_at: i64,
     ) -> FinancialResult<LiquidityApplyV1> {
-        self.apply_event(event, known_at, Self::apply_new)
+        self.apply_observed(event, known_at, known_at)
+    }
+
+    /// Source time ages each price. Availability still controls when the
+    /// source chain can advance and the book can be queried or matched.
+    pub(crate) fn apply_observed(
+        &mut self,
+        event: &LiquidityBookEventV1,
+        observed_at: i64,
+        available_at: i64,
+    ) -> FinancialResult<LiquidityApplyV1> {
+        if observed_at > available_at {
+            return invalid("liquidity available before its observation");
+        }
+        self.apply_event(event, available_at, |next, row, at| {
+            next.apply_new(row, at, observed_at)
+        })
     }
 
     pub(crate) fn receive(
         &mut self,
         event: &LiquidityBookEventV1,
+        observed_at: i64,
         available_at: i64,
+        source_dispatch: usize,
     ) -> FinancialResult<()> {
-        if !matches!(event.kind, LiquidityEventKindV1::MarketHalt) {
-            return self.apply(event, available_at).map(|_| ());
+        // A superseded receipt must not invalidate the client's reset.
+        // An actual source regression AFTER that reset is still a gap,
+        // even when the exchange timestamps tie.
+        let current = self.symbols.get(&event.symbol);
+        if current.is_some_and(|book| {
+            event.epoch < book.epoch
+                && book
+                    .reset_dispatch
+                    .is_some_and(|reset| source_dispatch < reset)
+        }) {
+            return Ok(());
         }
-        // The exchange already validated the source frontier. A late status
-        // message cannot undo an explicit reset already received by the client.
-        let epoch = self.symbols.get(&event.symbol).map(|book| book.epoch);
-        if epoch.is_some_and(|epoch| event.epoch < epoch) {
+        let epoch = current.map(|book| book.epoch);
+        if !matches!(event.kind, LiquidityEventKindV1::MarketHalt) {
+            let result = self.apply_observed(event, observed_at, available_at)?;
+            if result == LiquidityApplyV1::Applied
+                && matches!(event.kind, LiquidityEventKindV1::Snapshot { reset: true })
+            {
+                self.symbols
+                    .get_mut(&event.symbol)
+                    .expect("applied reset")
+                    .reset_dispatch = Some(source_dispatch);
+            }
             return Ok(());
         }
         self.apply_event(event, available_at, |next, event, available_at| {
@@ -295,6 +337,7 @@ impl LiquidityStateV1 {
         &mut self,
         event: &LiquidityBookEventV1,
         known_at: i64,
+        observed_at: i64,
     ) -> FinancialResult<LiquidityApplyV1> {
         increment(
             &mut self.counters.levels_visited,
@@ -316,11 +359,10 @@ impl LiquidityStateV1 {
             return self.record_halt(event, known_at);
         }
         let reset = matches!(event.kind, LiquidityEventKindV1::Snapshot { reset: true });
-        let explicit_new_epoch = reset
-            && previous
-                .as_ref()
-                .is_none_or(|book| event.epoch > book.epoch)
-            && event.previous_sequence.is_none();
+        let explicit_new_epoch = event.starts_epoch(
+            previous.as_ref().map(|book| (book.epoch, book.known_at)),
+            known_at,
+        );
         let eligible = if let Some(book) = &previous {
             known_at >= book.known_at
                 && (explicit_new_epoch
@@ -363,6 +405,7 @@ impl LiquidityStateV1 {
                     value.displayed = 0;
                     value.consumed = 0;
                     value.known_at = known_at;
+                    value.observed_at = observed_at;
                 }
                 for level in &event.levels {
                     let key = (level.side, level.price_ticks);
@@ -375,6 +418,7 @@ impl LiquidityStateV1 {
                             displayed: level.lots,
                             consumed,
                             known_at,
+                            observed_at,
                         },
                     );
                 }
@@ -391,6 +435,7 @@ impl LiquidityStateV1 {
                             displayed: 0,
                             consumed: 0,
                             known_at,
+                            observed_at,
                         });
                     let displayed = if matches!(event.kind, LiquidityEventKindV1::Delta) {
                         value
@@ -406,6 +451,7 @@ impl LiquidityStateV1 {
                     value.displayed = displayed;
                     value.consumed = value.consumed.min(displayed);
                     value.known_at = known_at;
+                    value.observed_at = observed_at;
                 }
             }
             LiquidityEventKindV1::Trade {

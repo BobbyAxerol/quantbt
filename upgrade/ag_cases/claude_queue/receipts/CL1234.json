@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1234-01",
+  "profile": "Synthetic offline. test_control_without_a_gap, test_history_at_every_cutoff",
+  "receipt": ".maturin/claude-review-01/receipts/CL1234-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8acf6b6000172b0780c87f809aeb3cfe380b91658be1468a980b7940a1f1c743",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 61,
+  "trace_rows_per_role": 61,
+  "distinct_trace_request_hashes": 55,
+  "test_groups": {
+    "test_control_without_a_gap": 2,
+    "test_history_at_every_cutoff": 50,
+    "test_history_inside_one_full_run": 1,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "history": 50,
+    "control": 2,
+    "restore": 8,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "ea81c7caa4bda2c1859f94f3d214cfac8d8607ae0502a09d284d10092e8d1f4c",
+    "plan_copy.md": "cc6d8b60e43712b9dbefed1046684d8871781c7b7225c703c17df3f51902732b",
+    "direct.xml": "0bcd13765a89ce07bfe20420dc5401b50defbbd96e58dc6aeab129df095df30d",
+    "rebuilt.xml": "af32977647462958525b7d728ae7f807d1d1485b24a01c78a2972f24882a75b0",
+    "direct.trace.jsonl": "7ce2f0ebff1b9c8ae5592c7f4d69ef2f3ad245a1e6872bbacc3d8f140f6315f6",
+    "rebuilt.trace.jsonl": "7ce2f0ebff1b9c8ae5592c7f4d69ef2f3ad245a1e6872bbacc3d8f140f6315f6",
+    "report.md": "917907b15778bdb78aa12e8b82bfb7d15f476782acf7b14c8cdd334980f35115",
+    "cleanup.json": "531e33519d725fe42fe58cd038eef55fe142f50cb6bca1866f8ef5b0a9671fe0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 55,
+  "assignment": "CL911, báo cáo khi không thể tính MM. Kiểm lần đánh giá hụt nằm giữa hai lần hợp lệ, xem lịch sử tại từng cutoff.",
+  "pass_count_by_junit_per_role": 61,
+  "parent": "F18"
+}

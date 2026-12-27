@@ -1,0 +1,37 @@
+{
+  "attempt": "CL830-01",
+  "profile": "Synthetic offline. test_carried_price_values_but_does_not_fill, test_ledger_mark_age",
+  "receipt": ".maturin/claude-review-01/receipts/CL830-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a0914d1bfb08c4c2e9fb3102953ec5bf508ee349af9fadef04aaef861152ec84",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_carried_price_values_but_does_not_fill": 48,
+    "test_ledger_mark_age": 16
+  },
+  "trace_kinds": {
+    "new": 48,
+    "control": 8,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "46fbfcccb9d55858702b4155035898edd30206d387f43f0d79060db6535405d8",
+    "plan_copy.md": "18929ba9c90100003497921f84b10ec1aa01ab56313cc2e36eb0eee09d831a9a",
+    "direct.xml": "79780eaa43b24b5e7c1118a8a263124161cf64a1194fa484d8694875679ea702",
+    "rebuilt.xml": "fe48fc71a7084ab961d53ee03579b3dc431621ed7a227999fef1dd1be1314fc2",
+    "direct.trace.jsonl": "adf614b0312b406f2cb9484e5571111786607d902e60d86480b7c4127194d370",
+    "rebuilt.trace.jsonl": "adf614b0312b406f2cb9484e5571111786607d902e60d86480b7c4127194d370",
+    "report.md": "6c0d329e0e6d51fa02b4579e55861643e263bb0bbfbc9e4990d999207e8839d0",
+    "cleanup.json": "f1ed91c6918ad2ead69269e6aa83f8318aec1e1777fa722cef6437fbcde1f54f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Có hai asset dùng cùng lịch nhưng một asset ngừng báo giá. So mark carry hợp lệ với cấm dùng giá carry làm fill.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F13"
+}

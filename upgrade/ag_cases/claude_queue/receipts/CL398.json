@@ -1,0 +1,274 @@
+{
+  "id": "CL398",
+  "attempts": [
+    {
+      "attempt": "CL398-03",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL398-03",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "FINDING",
+      "manifest_sha256": "9addce290210fc7cdc60826ee9252d53008408b9dd3089b85effc238d5fa5f7a",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 57,
+      "trace_rows_per_role": 57,
+      "distinct_trace_request_hashes": 56,
+      "test_groups": {
+        "test_declared_group": 18,
+        "test_default_bundle_pinned": 4,
+        "test_later_book": 2,
+        "test_money_after_a_later_sell_print": 3,
+        "test_restore": 6,
+        "test_timing": 24
+      },
+      "trace_kinds": {
+        "guard": 10,
+        "new": 21,
+        "pinned": 4,
+        "restore": 6,
+        "control": 16
+      },
+      "sha256": {
+        "test_copy.py": "26038fe1ec1505c2f90aa4709988731d3ff07763c1f4db741dd8e173a5dad1af",
+        "plan_copy.md": "17fb22ffaae0ffd98adda6b7ab7fcdaad1876999f4ca5766dbbdd95ac0cfb18c",
+        "direct.xml": "9b68fe1b6d6d7024bd30b06e2c7e0f103f10b7bab66d609b6767f5ae4683518c",
+        "rebuilt.xml": "567643c0c5c685d4d2f0c765964d68d3c7dbe88dbde3f72cb9877cda480c267e",
+        "direct.trace.jsonl": "e6e6eca75e2de209d0c86a63990cba6311a137be50db9785d90581d888987a55",
+        "rebuilt.trace.jsonl": "e6e6eca75e2de209d0c86a63990cba6311a137be50db9785d90581d888987a55",
+        "report.md": "107f2342bc6614cab3d9713a71757daa624aa7149ebca294f90140b3cc2162dc",
+        "cleanup.json": "43de6d303f89a0261fd36f4d886db7e8b30297ccfc02ac7016e4e33c7243a5ce"
+      },
+      "failed_ids": [
+        "test_declared_group[maker-arrives-first--1]",
+        "test_declared_group[maker-arrives-first-1]",
+        "test_declared_group[same-clock-maker-id-first--1]",
+        "test_declared_group[same-clock-maker-id-first-1]",
+        "test_money_after_a_later_sell_print[3-3-0]",
+        "test_money_after_a_later_sell_print[3-5-5]",
+        "test_restore[maker-arrives-first--1]",
+        "test_restore[maker-arrives-first-1]",
+        "test_timing[3-3-0-True-101]",
+        "test_timing[3-5-5-True-101]"
+      ],
+      "reported_distinct_hashes": 56,
+      "assignment": "Post-only khi lệnh đến muộn, own maker đứng trước BBO ngoài.",
+      "finding": "F14",
+      "sample_trace": {
+        "test_id": "test_declared_group[maker-arrives-first-1]",
+        "request_hash": "d123663356a098acb4f30477f0b112f2c910ea10b833527eba60edc5bf4f32c3",
+        "expected": {
+          "fills": {
+            "10": [],
+            "5": []
+          },
+          "money": {
+            "0:0": [
+              20000,
+              0
+            ],
+            "0:1": [
+              45,
+              5
+            ],
+            "1:0": [
+              20000,
+              0
+            ],
+            "1:1": [
+              50,
+              0
+            ]
+          },
+          "orders": {
+            "10": [
+              0,
+              0,
+              "Terminal"
+            ],
+            "5": [
+              0,
+              5,
+              "Working"
+            ]
+          },
+          "reasons": {
+            "10": [
+              "POST_ONLY_WOULD_TAKE"
+            ],
+            "5": []
+          }
+        },
+        "observed": {
+          "fills": {
+            "10": [],
+            "5": []
+          },
+          "money": {
+            "0:0": [
+              20000,
+              0
+            ],
+            "0:1": [
+              45,
+              5
+            ],
+            "1:0": [
+              19495,
+              505
+            ],
+            "1:1": [
+              50,
+              0
+            ]
+          },
+          "orders": {
+            "10": [
+              0,
+              5,
+              "Working"
+            ],
+            "5": [
+              0,
+              5,
+              "Working"
+            ]
+          },
+          "reasons": {
+            "10": [],
+            "5": []
+          }
+        }
+      },
+      "pinned_behavior_cases": 4,
+      "pass_count_by_junit_per_role": 47
+    },
+    {
+      "attempt": "CL398-04",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL398-04",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "FINDING",
+      "manifest_sha256": "b84bcd67317e818ed536093cd24a5fc86ae725ceb0b4bf948fdace41d2f988ae",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 14,
+      "trace_rows_per_role": 14,
+      "distinct_trace_request_hashes": 14,
+      "test_groups": {
+        "test_plain_limit_amend": 8,
+        "test_post_only_amend": 4,
+        "test_post_only_amend_other_group": 2
+      },
+      "trace_kinds": {
+        "control": 8,
+        "new": 6
+      },
+      "sha256": {
+        "test_copy.py": "7589262bc00c541f792138ec7883a59637885e74b4bace9d710c08a7a13deb5d",
+        "plan_copy.md": "c3c5937eb21aa3bf1bd1bc748754cf38ba33091eaf6a37664a773e725330e9ce",
+        "direct.xml": "e10baa37c65fbd0007029fd4ee4c49280d73d3ccbcdcb7f41e0e47e4aead4295",
+        "rebuilt.xml": "5e589f4cb7b26c32d05cff2877410d3a5b9c8636bbd74e46e4a29e491daf90c6",
+        "direct.trace.jsonl": "ea25d44a036feb94e3164dd195923860957f063dd114ba7513762c4a02eb6096",
+        "rebuilt.trace.jsonl": "ea25d44a036feb94e3164dd195923860957f063dd114ba7513762c4a02eb6096",
+        "report.md": "6e2a2e871937adb3cef6dbbd4cb52f67282cfa7234388890b70d0375a334ceac",
+        "cleanup.json": "8dd62a4a56958f5367cca2f586edac9ac3b19923d98170aba6cd56e7944ea976"
+      },
+      "failed_ids": [
+        "test_post_only_amend[maker-after--1]",
+        "test_post_only_amend[maker-after-1]"
+      ],
+      "reported_distinct_hashes": 14,
+      "assignment": "Post-only khi lệnh đến muộn, own maker đứng trước BBO ngoài.",
+      "finding": "F14",
+      "sample_trace": {
+        "test_id": "test_post_only_amend[maker-after-1]",
+        "request_hash": "cec07788751603302e3e40aff13161fa482933975196a8a1288b40a93851d742",
+        "expected": {
+          "fills": {
+            "10": [],
+            "5": []
+          },
+          "money": {
+            "0:0": [
+              20000,
+              0
+            ],
+            "0:1": [
+              45,
+              5
+            ],
+            "1:0": [
+              19505,
+              495
+            ],
+            "1:1": [
+              50,
+              0
+            ]
+          },
+          "orders": {
+            "10": [
+              0,
+              5,
+              "Working"
+            ],
+            "5": [
+              0,
+              5,
+              "Working"
+            ]
+          },
+          "reasons": {
+            "10": [
+              "POST_ONLY_WOULD_TAKE"
+            ],
+            "5": []
+          }
+        },
+        "observed": {
+          "fills": {
+            "10": [],
+            "5": []
+          },
+          "money": {
+            "0:0": [
+              20000,
+              0
+            ],
+            "0:1": [
+              45,
+              5
+            ],
+            "1:0": [
+              19495,
+              505
+            ],
+            "1:1": [
+              50,
+              0
+            ]
+          },
+          "orders": {
+            "10": [
+              0,
+              5,
+              "Working"
+            ],
+            "5": [
+              0,
+              5,
+              "Working"
+            ]
+          },
+          "reasons": {
+            "10": [],
+            "5": []
+          }
+        }
+      },
+      "pinned_behavior_cases": 0,
+      "pass_count_by_junit_per_role": 12
+    }
+  ],
+  "review": "Complementary matrices. Both kept under a single ID."
+}

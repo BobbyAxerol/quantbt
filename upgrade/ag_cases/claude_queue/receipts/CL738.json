@@ -1,0 +1,36 @@
+{
+  "attempt": "CL738-02",
+  "profile": "Synthetic offline. test_suffix_after_the_winner, test_the_same_commands_without_a_winner",
+  "receipt": ".maturin/claude-review-01/receipts/CL738-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9d819fe06f9084c006a889c69f7f915c8a7393b63b5d5095dd3e9303c74b8274",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 92,
+  "trace_rows_per_role": 92,
+  "distinct_trace_request_hashes": 92,
+  "test_groups": {
+    "test_suffix_after_the_winner": 80,
+    "test_the_same_commands_without_a_winner": 12
+  },
+  "trace_kinds": {
+    "new": 80,
+    "control": 12
+  },
+  "sha256": {
+    "test_copy.py": "c8a087a99b173f59b4c949f4cf7e9385c802c10e306d69512dd02ccd817ab961",
+    "plan_copy.md": "c7ab2f551f53c83c2aedf7027a30f7f78d718508d8e727062b2e26e283278ed1",
+    "direct.xml": "d2945b83b281dd06483b90d7c063359347dcf7c65e6fdf591a062962c5e30e46",
+    "rebuilt.xml": "9c81ae436d32224c1e38ca3be6b246d93a7e9a2fb084027c03720e92c0c741ea",
+    "direct.trace.jsonl": "aea3edb95db26fc7c254688f107b07cfbcff141794d63c809926a4e87cd0549b",
+    "rebuilt.trace.jsonl": "aea3edb95db26fc7c254688f107b07cfbcff141794d63c809926a4e87cd0549b",
+    "report.md": "22f19c86b252833a272dc67466931afda39277d25828822420e98e2e5ee673c0",
+    "cleanup.json": "a55af580b930cb37eb410bec72cc24a87b9fbf86a880d566efb06fa36bfe24e6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 92,
+  "assignment": "Đổi riêng order tape suffix sau lần hủy OCO thắng. Kiểm prefix fill, winner, phí và trạng thái lệnh còn lại ở Python và Rust.",
+  "pass_count_by_junit_per_role": 92,
+  "parent": "F17"
+}

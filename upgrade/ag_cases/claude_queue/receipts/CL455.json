@@ -1,0 +1,40 @@
+{
+  "attempt": "CL455-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL455-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "b0fb02043ff7310f5cdb49ad8a6fe9821086bc2e317405ce15f0ef2fdfe37a48",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 11,
+  "trace_rows_per_role": 11,
+  "distinct_trace_request_hashes": 7,
+  "test_groups": {
+    "test_a_continuation_with_another_id_is_refused": 8,
+    "test_an_account_order_cannot_take_the_child_client_id": 1,
+    "test_control_the_unchanged_history": 1,
+    "test_two_tasks_cannot_share_the_algorithm_id": 1
+  },
+  "trace_kinds": {
+    "refusal": 8,
+    "guard": 2,
+    "control": 1
+  },
+  "sha256": {
+    "test_copy.py": "bbbe98bc3d750a8846ef7f9b2b0e86295dc7c34b5e068f05befab50e418c2742",
+    "plan_copy.md": "3cd1063999bad9f3ade4dedd99ae77754cd9e4a08fd8629313e3222448dada9b",
+    "direct.xml": "b7475601e09ddb1e961f08fa1ddad9e70a9e00cf36e63eb0565564ffdb2579ec",
+    "rebuilt.xml": "021c091ad81c5c6db65219542a5597ec0d38fb885030e314d62641843059cddc",
+    "direct.trace.jsonl": "66e50f62d0abcfd8702aa8f884841ea6e95b837c1d5e8ddefc10362df5d46775",
+    "rebuilt.trace.jsonl": "66e50f62d0abcfd8702aa8f884841ea6e95b837c1d5e8ddefc10362df5d46775",
+    "report.md": "3d00cb46e91e8277c19ecc85aeba22dfbecd5f7afc3d95226837a8da709649f4",
+    "cleanup.json": "9de122355e523a86d0a1abc13700e01ea678f8fc79d1247438ae048b312bceba"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 7,
+  "assignment": "Lệnh algo sau reconnect, đổi client ID cùng algo ID.",
+  "coverage_gap": "Không đổi được client ID của algo đang sống",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 11
+}

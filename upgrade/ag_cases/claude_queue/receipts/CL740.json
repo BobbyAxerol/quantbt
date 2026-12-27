@@ -1,0 +1,39 @@
+{
+  "attempt": "CL740-01",
+  "profile": "Synthetic offline. test_one_jump_ends_at_the_same_stop, test_restore_between_minutes",
+  "receipt": ".maturin/claude-review-01/receipts/CL740-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "eb4c679c87286f0c2246142edb38f20aebb8dc4235b454b1341a5b369e6c807b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_one_jump_ends_at_the_same_stop": 6,
+    "test_restore_between_minutes": 8,
+    "test_three_minutes_of_small_moves": 36,
+    "test_typed_table_agrees_with_fractions": 6
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 36,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "5ad0e558ca083e31ce2feb383cf21b666adfc9ee32006404d0c57c4da74b65bf",
+    "plan_copy.md": "97f43ed79e6205456fe50de864905f41654210cdc5af6f6590497ded884da11b",
+    "direct.xml": "f89b76c6e3921fc70c8df23660eab5be72ae064648320e7836db049a65327cba",
+    "rebuilt.xml": "a14db2c3ca155993bb6626ac8a7edbc7154b59783a647103015cac5759e9c7a7",
+    "direct.trace.jsonl": "5b1a1cb606f3d3db19d06f378e8fed8da381b9ac0b6c12b5cc6f2914ea677587",
+    "rebuilt.trace.jsonl": "5b1a1cb606f3d3db19d06f378e8fed8da381b9ac0b6c12b5cc6f2914ea677587",
+    "report.md": "9fbc5c156778a7188d91fc7b147ae14d6f62bebdd52ae90794d8d1ca28fc8405",
+    "cleanup.json": "aec72abedda0590e32e8e8427f038e37a9487a0165344a2705cc18dfceaae5c5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 56,
+  "assignment": "Trailing theo tỷ lệ, watermark nhích ít hơn một tick stop qua ba phút. Đối chiếu làm tròn từng bước với watermark thật.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F17"
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1524-01",
+  "profile": "Synthetic offline. test_control_rate_one_ns_longer_than_arrival, test_rate_dead_one_ns_before_the_reserve",
+  "receipt": ".maturin/claude-review-01/receipts/CL1524-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "63d198ca892877863b59235bda5e328e8d8bee001362999b702928113f0cfc83",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_control_rate_one_ns_longer_than_arrival": 2,
+    "test_rate_dead_one_ns_before_the_reserve": 4,
+    "test_restore_while_the_order_is_in_flight": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "a5abd3185c525f30a51fd43b209fb4aa8b6840cec065266fa835a92e44b2b8a8",
+    "plan_copy.md": "1c682b8a7a26e3877a58cf0414591fd2a4d8b2f90927b12b00cb80b8ff20b514",
+    "direct.xml": "c710ae7f6ef7418473e54264b17db66fc02949909273be6c56a96859537f1b37",
+    "rebuilt.xml": "66b86de8222a3d4eb73476f26a59ce24c0cf6c0aa327ec96819dee8c6e15a7f0",
+    "direct.trace.jsonl": "9cf856b3e267fc4d72ee364d8029685cc1f6829cc83662fee1c6e6a48f067bd8",
+    "rebuilt.trace.jsonl": "9cf856b3e267fc4d72ee364d8029685cc1f6829cc83662fee1c6e6a48f067bd8",
+    "report.md": "499e98c1f54a349992ac1248f048350cb953d4848c2121ccb0a2c214bb046825",
+    "cleanup.json": "6ff03cab5cf4a3764e502d69d74f2130dc68ddc1de62597d455efea574a745a7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "FX đổi giữa nhận lệnh và giữ IM. Kiểm hết hạn trước reserve một ns.",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F18"
+}

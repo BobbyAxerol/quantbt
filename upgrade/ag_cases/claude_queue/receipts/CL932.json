@@ -1,0 +1,37 @@
+{
+  "attempt": "CL932-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore_in_and_after_the_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL932-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "49fce7a880afeb74a7ce84fa55d3ac27cbab423478eb92f345c9d0da90c7f74b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 45,
+  "trace_rows_per_role": 45,
+  "distinct_trace_request_hashes": 45,
+  "test_groups": {
+    "test_each_clock": 30,
+    "test_restore_in_and_after_the_gap": 15
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 24,
+    "restore": 15
+  },
+  "sha256": {
+    "test_copy.py": "0334adf66f3e8514bc65b6da0c2676439c54c09182962d8c79f6201d9f60ade6",
+    "plan_copy.md": "498ea04ef6c6f21b6c25b73018f9b003a67f1ad3bc7b909a583b8b67637cce03",
+    "direct.xml": "cd1b2e2481ed880e3bd049912f16490ce24ea6582086dc8f833873e5898fcb49",
+    "rebuilt.xml": "3fb51107271854e2f7651b0b66b35eca1c075434e686adcfc91df002ed1aa90f",
+    "direct.trace.jsonl": "2178fcdc63bc25f6ec4eca3339fa4579b8eff27effaa5f21d749a024ca516006",
+    "rebuilt.trace.jsonl": "2178fcdc63bc25f6ec4eca3339fa4579b8eff27effaa5f21d749a024ca516006",
+    "report.md": "2ee02a0b54f72c146254c8cfb54e568bf10be069a606863d35375d56bfc38659",
+    "cleanup.json": "f2eeed9d5340aefa9d0b2eedc1a85cec7803aeb5d005938763ac93ab62b8eb9d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 45,
+  "assignment": "GTC qua gap chạm lại cùng quote ID, so refresh bằng sequence mới",
+  "pass_count_by_junit_per_role": 45,
+  "parent": "F16"
+}

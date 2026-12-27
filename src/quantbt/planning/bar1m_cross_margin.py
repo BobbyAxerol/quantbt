@@ -6,13 +6,14 @@ from ..contracts.data import _check
 from ..core.financial_hedge import hedge_setup
 from ..core.order_maintenance import BAR1M_DETECTION_KIND, MAX_BAR1M_MAINTENANCE_CHECKS
 from ..core.order_risk_observations import OrderRiskObservationPlanV2
-from ..core.risk import CrossMarginRiskProfileV1, RiskProfile
+from ..core.risk import CrossMarginRiskProfileV1, RiskProfile, uses_portfolio_margin
 
 
 def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False, additional_collateral=(), owned_funding=False):
     orders = component.order_bundle
     initial = orders.initial_risk
     report = component.risk_request
+    stress = hedge and cross_market is None and uses_portfolio_margin(initial)
     _check(len(component.accounts) == 2 + len(additional_collateral)
            and component.accounts[2:] == additional_collateral
            and len(set(component.accounts)) == len(component.accounts)
@@ -20,12 +21,12 @@ def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False,
            and type(orders.risk_observation_plan) is OrderRiskObservationPlanV2
            and initial is not None and report is not None
            and tuple(profile.account for profile in initial.profiles) == component.accounts
-           and all(type(profile) is RiskProfile and profile.method == "gross" for profile in initial.profiles)
+           and (stress or all(type(p) is RiskProfile and p.method == "gross" for p in initial.profiles))
            and report.profiles == initial.profiles
            and initial.frame.risk_currency == report.frame.risk_currency == component.reporting_currency
            and report.frame.as_of == component.as_of
            and not any(value for risk in (initial, report) for value in
-                       (risk.scenarios, risk.obligations, risk.horizons, risk.commitments, risk.planner, risk.factor_bands))
+                       (risk.scenarios if not stress else (), risk.obligations, risk.horizons, risk.commitments, risk.planner, risk.factor_bands))
            and (cross_market is not None or len(active.checks) == 1
                 or hedge and active.maintenance.kind == BAR1M_DETECTION_KIND
                 and (len(active.checks) == 2 or len(hedge_setup(component)) == 2)),
@@ -41,6 +42,10 @@ def validate_bar1m_cross_margin(component, active, cross_market, *, hedge=False,
 
 def bind_bar1m_cross_margin(component, pool_id):
     orders = component.order_bundle
+    if uses_portfolio_margin(orders.initial_risk):
+        _check(all(p.pool_id == pool_id for p in orders.initial_risk.profiles),
+               "BAR1M_CROSS_MARGIN_SCOPE", "pool_id", "joint margin must preserve the declared pool")
+        return component
     fields_to_copy = tuple(field.name for field in fields(RiskProfile) if field.name != "method")
     profiles = tuple(CrossMarginRiskProfileV1(pool_id=pool_id, **{
         name: getattr(profile, name) for name in fields_to_copy

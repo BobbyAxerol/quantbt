@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1276-04",
+  "profile": "Synthetic offline. test_late_first_nav",
+  "receipt": ".maturin/claude-review-01/receipts/CL1276-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "afb382f36b146e500a9dd7741ddcd868c55c8b6d47e97c696a19ea318925ec6d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_late_first_nav": 6
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 4
+  },
+  "sha256": {
+    "test_copy.py": "a4ad3c56bb5a29064e960df4f0e0896de069be44b67268f6eea13f2499043652",
+    "plan_copy.md": "9549aa7c6220d383b090c42744addb3aeef99d1d4b4754a27978ed4d2ac48af3",
+    "direct.xml": "c40f354bd97ab1d4dc2f016f7a53c647e80648ad6efc44bca57e8b8ae9cd6b85",
+    "rebuilt.xml": "22469b5cc8c1febf0e3e0ac2bae9795c9d591d8eca619aa9f055ae16e3b44151",
+    "direct.trace.jsonl": "8fbde5f1de2b262822f52ae610b2a1b43fc173f557a2f7da89e9212d3bc29952",
+    "rebuilt.trace.jsonl": "8fbde5f1de2b262822f52ae610b2a1b43fc173f557a2f7da89e9212d3bc29952",
+    "report.md": "87153bc32082602409e7221b54581affc39879cc96de7a7ec50be282afcdf844",
+    "cleanup.json": "c2336def6acb4b6d9bba3f43a6f0eaf688a67154abe1d6faff2be8d646fcce8b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "APF và RI ở thời điểm sửa dữ kiện. Kiểm vòng đầu có PnL nhưng NAV trễ qua ranh cohort.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F13"
+}

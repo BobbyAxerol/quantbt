@@ -1,0 +1,41 @@
+{
+  "attempt": "CL697-02",
+  "profile": "Synthetic offline. test_control_no_hand_over, test_holder_at_each_fixing_and_the_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL697-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9b139c20eeb2a24961a6a191e2a63c63f7adaa6104766de10bdfc9f202666557",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_no_hand_over": 4,
+    "test_holder_at_each_fixing_and_the_fee": 24,
+    "test_observed_fixing_on_the_tick_of_the_last_fill": 2,
+    "test_observed_slot_while_the_first_order_is_open": 2,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 4,
+    "restore": 4,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "479f18eca8daafcc2bbeecde43ceec826ddee529e91525b3314e4376911a6005",
+    "plan_copy.md": "0b6ef912012a5bc1a226991e8b95e3540ed28e601ac0a9a6d85c74e5a3408b56",
+    "direct.xml": "9ed0c645ebf135419724d2602986b449f0f4126fbbb9ece33b34573a4e8b25b5",
+    "rebuilt.xml": "17fdb7e8281fef24e2fab96afc2129eaf993826c582cdd9935d2220ffb6826c5",
+    "direct.trace.jsonl": "af35046fbffea58381b7bc5ec815b3be0714f557cec98d24e4dafc53f01ce28c",
+    "rebuilt.trace.jsonl": "af35046fbffea58381b7bc5ec815b3be0714f557cec98d24e4dafc53f01ce28c",
+    "report.md": "3ede662bcfeeb0423e477fefa43a18d5825313fb71af0f333e235e64f23dbd41",
+    "cleanup.json": "c6058185a434eb1f8482ea9a16f28961bc1bb6d7514f439fc97d73b5d76610d0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Một nhượng lot diễn ra khi lệnh bên ngoài vẫn còn partial. Chốt owner tại hai fixing kẹp lần fill cuối và phần phí.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}

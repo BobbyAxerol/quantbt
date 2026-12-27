@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from quantbt.backends.linear_package_preflight import _ATOMIC_ADMISSION
 from quantbt.backends.numba_unit_observation import observe_numba_units_backend, activate_numba_unit
 from quantbt.core.capital_returns import (
     POSITIVE_CAPITAL_PREFIX, capital_prefix_returns, retain_capital_prefix_on_deficit,
@@ -62,10 +63,14 @@ def backend(monkeypatch):
     performance = ModuleType("quantbt.metrics.performance")
     performance.compute_performance_metrics = metrics
     monkeypatch.setitem(sys.modules, "quantbt.metrics.performance", performance)
+    from quantbt.core.bankruptcy import disclose_funding_floor
+
     namespace = dict(__name__="_cold_numba_backend", __package__="quantbt.backends", np=np, pd=pd,
         observe_numba_units_backend=observe_numba_units_backend, activate_numba_unit=activate_numba_unit,
         POSITIVE_CAPITAL_PREFIX=POSITIVE_CAPITAL_PREFIX, capital_prefix_returns=capital_prefix_returns,
         retain_capital_prefix_on_deficit=retain_capital_prefix_on_deficit,
+        disclose_funding_floor=disclose_funding_floor,
+        _ATOMIC_ADMISSION=_ATOMIC_ADMISSION,
         _engine_units_v2=fake_dispatcher, build_quantity_constraints=lambda *a, **kw: constraints,
         quantize_target_units_matrix=quantize, BacktestResultV2=lambda **kw: NS(**kw),
         BacktestScalarScoreResult=scalar_result, capacity_metadata=lambda *a: {})

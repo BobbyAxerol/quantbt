@@ -1,0 +1,143 @@
+{
+  "cleanup": {
+    "cleaned_at": "2026-12-21T11:35:52Z",
+    "free_bytes_after": 528277385216,
+    "free_bytes_before": 528274894848,
+    "free_bytes_delta": 2490368,
+    "free_inodes_after": 80866592,
+    "free_inodes_before": 80866430,
+    "pack": "AG446-450+REVIEW-438-440",
+    "removed_paths": [
+      ".maturin/ag-audit/batch-r446-r450"
+    ],
+    "scratch_bytes_removed": 93313737,
+    "status": "PASS_CLEANUP"
+  },
+  "cleanup_sha256": "f436165e0a8fa272ba5bf5ae53744779e9126e873242e3ca6a6d92c24217f91c",
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "coverage_sha256": "9e01054a8a46be93db0cb84ec82c21d8d73ecfa86c2caadf8d2e58d4862f0c50",
+  "rounds": {
+    "446": {
+      "calls": {
+        "backtest": 60,
+        "event_driven": 60,
+        "simulate": 60
+      },
+      "count": 61,
+      "entries": 23,
+      "guard_subset": 4,
+      "kinds": {
+        "new": 58,
+        "regression": 3
+      },
+      "manifest": "51dca492355c85a42c36f8c90bbf630efa4fdd41f9608672e104cd71e3629f9c",
+      "observations_per_role_sha256": "d91574925ffd1f95e8dd08d9df270c00b2c4bbea1ea212af0e591055baacb86d",
+      "round": "AG446",
+      "source": "test_ag_r446_shared_ioc_capacity_clock_v4_v9.py",
+      "source_sha256": "8ccbcca00de0fe5338d9ebc075931a51bf1423cebd1b24c76a68cc52100aa698",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag446-a535-direct-v2",
+        "ag446-a535-rebuilt-v1"
+      ]
+    },
+    "447": {
+      "calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 28,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "8f6a6db677267921f9f9584af6526fab288a699d16e5708eb50f3cca6b52e506",
+      "observations_per_role_sha256": "f54af57e42f88c5828381d8b7bbc43680020c94870d8234d96f94672316ae098",
+      "round": "AG447",
+      "source": "test_ag_r447_sibling_fee_priority_split_prints.py",
+      "source_sha256": "e5f2a96e98146e3c6a458c369588c94f83cac88ee5da0164dc2ca999353f3ecc",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag447-a535-direct-v1",
+        "ag447-a535-rebuilt-v1"
+      ]
+    },
+    "448": {
+      "calls": {
+        "backtest": 16,
+        "event_driven": 16,
+        "simulate": 16
+      },
+      "count": 20,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 18,
+        "regression": 2
+      },
+      "manifest": "a8b10eb785f5ba83052253d7c6c5e6c0c9636a4fbeed57247584b883680c2465",
+      "observations_per_role_sha256": "70272e15d1d4b2ad7ee5312685ae8cca639925df1262de376ca7d1ace1eba544",
+      "round": "AG448",
+      "source": "test_ag_r448_order_funding_collisions_5lot_corr_1ns.py",
+      "source_sha256": "072ec78b3e195e91103da5666c1c0eba51225f6f80bbf15c273f0aed73b88a74",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag448-a535-direct-v1",
+        "ag448-a535-rebuilt-v1"
+      ]
+    },
+    "449": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "simulate": 38
+      },
+      "count": 40,
+      "entries": 23,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 38,
+        "regression": 2
+      },
+      "manifest": "5ab036a976941133162283a4975d859dcd2d1f349620d8a681b4884555e3ad45",
+      "observations_per_role_sha256": "af4599a34ba84d7c331af7bfe4d8eece3281aa778e73d2458361477a0d6f506d",
+      "round": "AG449",
+      "source": "test_ag_r449_spot_fee_debt_frontier_rebate_split.py",
+      "source_sha256": "f79a9b9988deeb5257274d3687e0b0a3ed65e867ffce0c8fb01ee70b35382601",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag449-a535-direct-v2",
+        "ag449-a535-rebuilt-v1"
+      ]
+    },
+    "450": {
+      "calls": {
+        "backtest": 36,
+        "event_driven": 36,
+        "event_driven_chronological": 36,
+        "simulate": 36
+      },
+      "count": 38,
+      "entries": 18,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "d0a50d9bd73465235868e05fb5c41ff9ed22ca87027c41cad9e96b891f5e9283",
+      "observations_per_role_sha256": "a80b030ad63a3d6a0b310a0f9d521e26594e5f1007ad4208e70f4b27433f76ae",
+      "round": "AG450",
+      "source": "test_ag_r450_owned_partial_priority_same_group_cutoff.py",
+      "source_sha256": "4fa75b315703a86d9f364daeead9b7ddd1648b540ea85ab1f16d9775e881eadb",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag450-a535-direct-v1",
+        "ag450-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

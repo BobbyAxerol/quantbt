@@ -1,0 +1,141 @@
+{
+  "cleanup": {
+    "cleaned_at": "2026-12-21T11:38:56Z",
+    "free_bytes_after": 528270721024,
+    "free_bytes_before": 528268779520,
+    "free_bytes_delta": 1941504,
+    "free_inodes_after": 80866403,
+    "free_inodes_before": 80866245,
+    "pack": "AG451-455",
+    "removed_paths": [
+      ".maturin/ag-audit/batch-r451-r455"
+    ],
+    "scratch_bytes_removed": 92770787,
+    "status": "PASS_CLEANUP"
+  },
+  "cleanup_sha256": "a9737c573350e5a47c69fddbb7bff35a0324871e2de3fbd13b9d93182321e460",
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "coverage_sha256": "bc77fbfc2cc1091283533efcf8b05391e71bcb9602e0b6b6fef7411a3c8f1613",
+  "rounds": {
+    "451": {
+      "calls": {
+        "backtest": 11,
+        "portfolio": 22
+      },
+      "count": 22,
+      "entries": 23,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 22
+      },
+      "manifest": "1678e8dda51712d6f042a2ca14c5bed09832c5105cc85c40feb20818b9657e26",
+      "observations_per_role_sha256": "7ff3bc06074fdca5c62c50d3d662d5c00590eda34da546c28c51d629c83823cd",
+      "round": "AG451",
+      "source": "test_ag_r451_portfolio_3sym_explicit_vs_inferred_calendar.py",
+      "source_sha256": "ccdd48cba7e03f751414b54194a32b03ea3962cfccdddac810b9eb14bed0cd62",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag451-a535-direct-v2",
+        "ag451-a535-rebuilt-v1"
+      ]
+    },
+    "452": {
+      "calls": {
+        "backtest": 14,
+        "event_driven": 14,
+        "simulate": 14
+      },
+      "count": 16,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "f35c39c1e7df6f78e137f6c36acf0b89bd9ce50fb8314d1c56144b0f1d896dc7",
+      "observations_per_role_sha256": "1957d76ed28044cdb55039ff5a351ffeadda1ce37ada4f718b741f0744213129",
+      "round": "AG452",
+      "source": "test_ag_r452_hedge_bar1m_cover_touch_1ns_cancel_race.py",
+      "source_sha256": "54a6a61dc694b5e3296318594ebb2497d4d3577c22ad61b5db667edfb2b99d7e",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag452-a535-direct-v1",
+        "ag452-a535-rebuilt-v1"
+      ]
+    },
+    "453": {
+      "calls": {
+        "backtest": 52,
+        "event_driven": 52,
+        "event_driven_chronological": 52,
+        "simulate": 52
+      },
+      "count": 54,
+      "entries": 23,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 50,
+        "regression": 4
+      },
+      "manifest": "c278736152a589e78d4d30788c67dd21f0a0497b98b392a8fd77e7148cf8702a",
+      "observations_per_role_sha256": "e8281384a32b0eb6e5386b67e3e08821b887425c298834851914006aae81f7ba",
+      "round": "AG453",
+      "source": "test_ag_r453_oco_capacity_replacement_4lot_ioc_fok.py",
+      "source_sha256": "16d27b48a6dafaf86eb1e8f98d423c7f05e2d24b2d814268797239cc9a6139ba",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag453-a535-direct-v2",
+        "ag453-a535-rebuilt-v1"
+      ]
+    },
+    "454": {
+      "calls": {
+        "backtest": 12,
+        "event_driven": 12,
+        "simulate": 12
+      },
+      "count": 16,
+      "entries": 16,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 14,
+        "regression": 2
+      },
+      "manifest": "30e5af135f6dfd43a0be8b380de953c65164f85e178f8a5bb8a5b6c33e0adf05",
+      "observations_per_role_sha256": "6e3975c550cdb2221b200e8611eaa1762d30f1d50522d5661bd211c4895481eb",
+      "round": "AG454",
+      "source": "test_ag_r454_order_funding_collisions_corr_rate_0_cross.py",
+      "source_sha256": "18cf3b9a8c5aba92264ad86a774c6359c6ce6952ae8f1172598708af834cc60f",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag454-a535-direct-v1",
+        "ag454-a535-rebuilt-v1"
+      ]
+    },
+    "455": {
+      "calls": {
+        "backtest": 38,
+        "event_driven": 38,
+        "simulate": 38
+      },
+      "count": 40,
+      "entries": 18,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 38,
+        "regression": 2
+      },
+      "manifest": "df29b6dd5147605bbc0e909e68708ce38d6b42aaec84eb4a60f56110a52178f9",
+      "observations_per_role_sha256": "ddfb32fdbdc9894346273172de3f79763460fe58c38cdd1911c721a8d3631dc3",
+      "round": "AG455",
+      "source": "test_ag_r455_shared_ioc_capacity_clock_v3_v8_fee2.py",
+      "source_sha256": "51a461cc6c5835783a9f249a46e1310ad2c1cafd9f1f527514ba4528f378cbc0",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag455-a535-direct-v1",
+        "ag455-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

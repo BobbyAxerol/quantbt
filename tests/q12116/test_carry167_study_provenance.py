@@ -12,15 +12,14 @@ import pandas as pd
 import numpy as np
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = "b" * 64
-isolated_packages(ROOT)
-
-from quantbt.core.research_audit import ColumnarResearchTableV1
-from tools.q121_runtime import carry167_public_projection as public_projection
-from tools.q121_runtime import carry167_study_provenance as provenance
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1
+    from tools.q121_runtime import carry167_public_projection as public_projection
+    from tools.q121_runtime import carry167_study_provenance as provenance
 
 
 class OriginalFailure(RuntimeError):

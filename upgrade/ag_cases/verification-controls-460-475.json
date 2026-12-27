@@ -1,0 +1,197 @@
+{
+  "cases": {
+    "AG460.002": {
+      "fields": {
+        "admitted": 5,
+        "fills": 5,
+        "final_4wallets": 5,
+        "nav": 4,
+        "prefix_4wallets": 5
+      },
+      "rejected": 24,
+      "workload": "c16afccd4b06169511d3542c89874189e36475768b083ef3c0b625067433dfa7"
+    },
+    "AG462.002": {
+      "fields": {
+        "bal7_avail_res": 3,
+        "bal8_avail_res": 3,
+        "cancel_reasons": 3,
+        "fees": 2,
+        "fills": 2,
+        "nav": 2,
+        "revision_id": 3,
+        "terminal_reasons": 3,
+        "terminal_remainder": 3
+      },
+      "rejected": 24,
+      "workload": "15daf9bb2bcae848f90bd12f7fe3e586132043d315e8d079178c1470525ab84e"
+    },
+    "AG463.002": {
+      "fields": {
+        "outcome": 28
+      },
+      "rejected": 28,
+      "workload": "78d591c53ea5508b472ba7e14a8195baa3b95a67c01093ef028af50a77fa0b7b"
+    },
+    "AG464.002": {
+      "fields": {
+        "alpha_funding": 7,
+        "alpha_net": 7,
+        "alpha_pending": 7,
+        "alpha_terminal_at": 7,
+        "beta_terminal_at": 7,
+        "closed_count": 6,
+        "ledger_avail": 7
+      },
+      "rejected": 48,
+      "workload": "0efaf195f7ea98dcde1266d79bcfa612fc503b872f18390b8a647a5fef3c31c6"
+    },
+    "AG465.001": {
+      "fields": {
+        "fills": 16,
+        "pos_end": 16,
+        "working_any": 16
+      },
+      "rejected": 48,
+      "workload": "04a1b8ddc48a3cbb234f4e648fbc8c586b45389b56b054cca33aeefd6bd6a9c3"
+    },
+    "AG465.002": {
+      "fields": {
+        "fills5": 16,
+        "pos_end": 16,
+        "prefix4_tp_working": 16
+      },
+      "rejected": 48,
+      "workload": "60aa167261ec638c881ce29ebac251e485cda42ab622daaf6cdba08b72561ff7"
+    },
+    "AG466.001": {
+      "fields": {
+        "canceled": 4,
+        "equity": 4,
+        "fees": 4,
+        "fill_count": 6,
+        "fills": 4,
+        "pos_end": 5,
+        "retouch_bar2": 5
+      },
+      "rejected": 32,
+      "workload": "0bbf63ebbe8e939bdfc6a070ff1dca561b270bc26c2906d00056248484bb4a38"
+    },
+    "AG467.001": {
+      "fields": {
+        "fees": 4,
+        "fills": 4,
+        "outcome": 27
+      },
+      "rejected": 35,
+      "workload": "8b463901769a0faa1e499e54dd97af9a9b6beaa056063f8bf41c6cb4c84c1c66"
+    },
+    "AG468.001": {
+      "fields": {
+        "actions": 16,
+        "actual": 1,
+        "fees": 4,
+        "fills": 4,
+        "known": 1,
+        "venue_reserved": 1
+      },
+      "rejected": 27,
+      "workload": "af0d44ca40a6331ffd0449c9fb9af45d9c50dca643b6cdd60b8908feccba1561"
+    },
+    "AG469.001": {
+      "fields": {
+        "event": 2,
+        "fills": 24,
+        "reject_code": 1,
+        "rejected": 24,
+        "state": 2
+      },
+      "rejected": 53,
+      "workload": "c09c427742cfececae3001752ead17cb693c4c5695f6cb3e31b736733bae86b9"
+    },
+    "AG470.001": {
+      "fields": {
+        "fills": 5,
+        "nav": 4,
+        "total_sold": 1
+      },
+      "rejected": 10,
+      "workload": "2feef278f875ce10eadaa98b818da5a5ef18b0a687d55e242ab81d95988681eb"
+    },
+    "AG471.001": {
+      "fields": {
+        "fills": 12,
+        "nav": 12
+      },
+      "rejected": 24,
+      "workload": "1a56358ed7d8daee423c35dd4d08a1f51666f72f2b9f06d8c52ead459d11587a"
+    },
+    "AG472.001": {
+      "fields": {
+        "edit_reason": 4,
+        "fees": 3,
+        "fills": 3,
+        "funded": 3,
+        "nav": 3,
+        "revision_id": 4,
+        "working": 4
+      },
+      "rejected": 24,
+      "workload": "0edaf85473a0613af9c45079e56f45e3e2cea30f1cb093aacc980269fd882b53"
+    },
+    "AG473.001": {
+      "fields": {
+        "accept": 2,
+        "final_nav": 2,
+        "index": 3,
+        "nav": 8,
+        "nav25": 3,
+        "receipts_30": 8,
+        "req25": 3,
+        "seen": 3
+      },
+      "rejected": 32,
+      "workload": "e9f9a8c5a3f9d855d44ab4fdfd41b91a9be7bea6e41e4af867692d2544201537"
+    },
+    "AG474.001": {
+      "fields": {
+        "gap_eq_wick": 8,
+        "nav": 2,
+        "net_minus_mm": 8,
+        "pref_fills": 2,
+        "residual_1h": 2,
+        "residual_6h": 2,
+        "survives": 8
+      },
+      "rejected": 32,
+      "workload": "2f12f8d94f0a2a6e9ba907c3d86c9339dcf9bc7854146bedfefe3d2c75273d6e"
+    },
+    "AG475.001": {
+      "fields": {
+        "amount_counts": 6,
+        "final_amt": 3,
+        "funding_count": 3,
+        "nav": 6
+      },
+      "rejected": 18,
+      "workload": "d8ed9c8f37b040aa6cf0e81fab47f64c783b9abebab4bb1bbb9ba9946dde6578"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 8,
+    "removed": [],
+    "before": [
+      528182759424,
+      80864222
+    ],
+    "after": [
+      528182759424,
+      80864222
+    ],
+    "free_bytes_delta": 0,
+    "free_inodes_delta": 0,
+    "allocated_upper_bound": 36864,
+    "manifest": "607df877957e1bedc91037687fc5aac5111f5d8d53e12ffe7877b409212721c1"
+  }
+}

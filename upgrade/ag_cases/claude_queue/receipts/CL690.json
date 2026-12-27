@@ -1,0 +1,45 @@
+{
+  "attempt": "CL690-01",
+  "profile": "Synthetic offline. test_account_mark_is_not_a_mark_observation, test_depth_book_prices_do_not_depend_on_the_mark",
+  "receipt": ".maturin/claude-review-01/receipts/CL690-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1ea1247d45bb912f7a8cf423726b337fccdee05cc0d278956a081911c8fa5eeb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 69,
+  "trace_rows_per_role": 69,
+  "distinct_trace_request_hashes": 69,
+  "test_groups": {
+    "test_account_mark_is_not_a_mark_observation": 4,
+    "test_depth_book_prices_do_not_depend_on_the_mark": 4,
+    "test_falling_mark_without_depth_fills_nothing": 4,
+    "test_mark_through_the_entry_limit_does_not_open": 2,
+    "test_mark_touches_first_and_leaves": 40,
+    "test_restore_after_mark_left_and_before_depth": 4,
+    "test_stop_limit_fills_only_at_depth_that_meets_it": 4,
+    "test_target_triggered_by_mark_needs_its_own_depth": 4,
+    "test_types_have_no_place_for_a_mark_as_depth": 3
+  },
+  "trace_kinds": {
+    "new": 46,
+    "control": 16,
+    "restore": 4,
+    "guard": 3
+  },
+  "sha256": {
+    "test_copy.py": "440316e014283bafbe6d55b1f9b061ab644481c5af3180cf49ac16e34fa5c1dc",
+    "plan_copy.md": "a126bef13356cb31d8aa55af78c02c1013a31e30abef9829f64c0a0451a50dce",
+    "direct.xml": "c1d764cb64ac622dd197b1786049e5571376d37a7c58d0db6e9d397cf3ee78b0",
+    "rebuilt.xml": "198b371131e124917e7d57e6574a0f55a2d4cdef0d4efd60a54f4a6512ef7229",
+    "direct.trace.jsonl": "e15a21a207be28e0db3d3446cc03e6dcea4c65b6524ef1506956574d28ceea73",
+    "rebuilt.trace.jsonl": "e15a21a207be28e0db3d3446cc03e6dcea4c65b6524ef1506956574d28ceea73",
+    "report.md": "3c5a1b53a66b9347174f63e6d03dcdd60d7c037fb88b66e639fda9f1d715e39b",
+    "cleanup.json": "23801ca1c001907a0bfbe789d21f67fafb0594e7f0f2897ac78bbeb8ff3c3735"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 69,
+  "assignment": "Trigger theo mark chạm trước trade, sau đó trade chạm khi mark đã rời. Ghi loại nguồn được phép và chặn dùng mark làm depth.",
+  "pass_count_by_junit_per_role": 69,
+  "parent": "F17"
+}

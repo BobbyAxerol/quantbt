@@ -1,0 +1,152 @@
+{
+  "attempt": "CL1022-01",
+  "profile": "Synthetic offline. test_other_receipt_ns_with_sequential_feedback, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1022-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "cad771be489c1a4091fb1769d5e90d6d87760ff5622b27f49f2a64114cd91a92",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_other_receipt_ns_with_sequential_feedback": 2,
+    "test_restore_after_every_callback": 4,
+    "test_the_same_with_sequential_feedback": 10,
+    "test_two_schedules_of_one_alpha": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 10,
+    "restore": 4,
+    "report-ns": 2
+  },
+  "sha256": {
+    "test_copy.py": "714854e400b6340c7bd29443b74661bac80be684dfac2c8d89de0d720aecfa17",
+    "plan_copy.md": "3cae06b8978741134570f99ab741b78b3406df3b52562fbe9eac211961c8be05",
+    "direct.xml": "d2b763732caaed4858fa99e6fbe417dfd55e3401c427dafca66be0466b1a09f9",
+    "rebuilt.xml": "6c1621c68d3c76794d4467704b4d53c2b23557f1f9eb392b00258adbc4a3e92f",
+    "direct.trace.jsonl": "ccc62537e564afb1f538903aad95f0f9c9a336de9c4ac0d7eba3092cb3f997ec",
+    "rebuilt.trace.jsonl": "ccc62537e564afb1f538903aad95f0f9c9a336de9c4ac0d7eba3092cb3f997ec",
+    "report.md": "409f83b671b6bbb11b16fcf3d0ca8507e381adab25a559124c0941bf24d64467",
+    "cleanup.json": "6a9f3520ed8e4366ef71b433610e6bf1dd306030bb464eacfc6802c965e523b9"
+  },
+  "failed_ids": [
+    "test_other_receipt_ns_with_sequential_feedback[long]",
+    "test_other_receipt_ns_with_sequential_feedback[short]"
+  ],
+  "reported_distinct_hashes": 28,
+  "assignment": "Hai endpoint dùng chung tài khoản. Kiểm hai callback cùng alpha khác lịch.",
+  "pass_count_by_junit_per_role": 26,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_other_receipt_ns_with_sequential_feedback[long]",
+    "request_hash": "1a63f7d65ab87570dbef91802d9a880b59ae3e7e78f255c626a18f75a4396ecf",
+    "observed": {
+      "bills": "OutcomeInvalid: internal transfer lacks its native decision clock",
+      "books": {
+        "0": {
+          "a": 2,
+          "b": 4
+        },
+        "1": {
+          "a": 1,
+          "b": 4
+        }
+      },
+      "cash": 19970,
+      "fees": {
+        "0": {
+          "a": 10,
+          "b": 4
+        },
+        "1": {
+          "a": 5,
+          "b": 0
+        }
+      },
+      "transfers": {
+        "0": [],
+        "1": [
+          [
+            "a",
+            "b",
+            4,
+            17
+          ]
+        ]
+      },
+      "waiting": {
+        "0": [],
+        "1": []
+      }
+    },
+    "expected": {
+      "bills": {
+        "0": [
+          {
+            "amounts": {
+              "a": -2,
+              "b": -4
+            },
+            "entitled": {
+              "a": 2,
+              "b": 4
+            },
+            "received": 31
+          }
+        ],
+        "1": [
+          {
+            "amounts": {
+              "a": -1,
+              "b": -4
+            },
+            "entitled": {
+              "a": 1,
+              "b": 4
+            },
+            "received": 32
+          }
+        ]
+      },
+      "books": {
+        "0": {
+          "a": 2,
+          "b": 4
+        },
+        "1": {
+          "a": 1,
+          "b": 4
+        }
+      },
+      "cash": 19970,
+      "fees": {
+        "0": {
+          "a": 10,
+          "b": 4
+        },
+        "1": {
+          "a": 5,
+          "b": 0
+        }
+      },
+      "transfers": {
+        "0": [],
+        "1": [
+          [
+            "a",
+            "b",
+            4,
+            17
+          ]
+        ]
+      },
+      "waiting": {
+        "0": [],
+        "1": []
+      }
+    }
+  }
+}

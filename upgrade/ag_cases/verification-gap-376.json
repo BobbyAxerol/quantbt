@@ -1,0 +1,97 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "status": "PASS_LOCAL_SCOPED",
+  "rounds": {
+    "AG376": {
+      "source": "f96dadfb0e463968eb45ff1b0c7369a564391825e7f15afd34314c838eb9882c",
+      "roles": {
+        "direct": {
+          "passed": 44,
+          "junit": "4b94b7a5c8e5341c7630f30d20f9f1637b2dc9473cc11c3669a167048bcab709",
+          "log": "380a574fd251908ad6da5353cc6b4e71671c026c1249a83a89a036aa3b2dc8c5",
+          "workload": "c57fff77571f272a7d168a722b9d582fdb4d6180b0d5252ad633f03bbf75adc1",
+          "independent_mutations": 32,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 44,
+          "junit": "b10ff34f2a1e82f94c20ca019211870716ff4670a6d2a1dcd1222187b7260d39",
+          "log": "cd492df7fa07b643a8ede29d4b0929b715aad8d78cf6a67f534c3fbc3676517d",
+          "workload": "c57fff77571f272a7d168a722b9d582fdb4d6180b0d5252ad633f03bbf75adc1",
+          "independent_mutations": 32,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG377": {
+      "source": "21093f22a55b1c7a3364050046693b4dd173145015f012ba34172dd949330534",
+      "roles": {
+        "direct": {
+          "passed": 40,
+          "junit": "3283b70e0030b46bbdf833a576422508503bf66d6437d47bf9347e1c51cbdfb5",
+          "log": "cfe8ea37a6f1cc37a80f19575d01eb615ef680ab4c3ed9ff3dfc05c9fd9e7ec1",
+          "workload": "bcf18f9c3fe7c41c2cac558cd57c3ad3ab0c05fd4fd9d14490ecc4af93bb5bcd",
+          "independent_mutations": 32,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 40,
+          "junit": "85c07a0868e5c86dab24a260ee6e0365f82650026a2d143e31881c0d92e89978",
+          "log": "f2ebfa3d6f3a417a79657876c36d5dc593b4bb803a1abebe3c4244f153b45aed",
+          "workload": "bcf18f9c3fe7c41c2cac558cd57c3ad3ab0c05fd4fd9d14490ecc4af93bb5bcd",
+          "independent_mutations": 32,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG379": {
+      "source": "96858950c289cf9628c2348977f19675031f5bd0664935f8acb2b26afac1fa89",
+      "roles": {
+        "direct": {
+          "passed": 22,
+          "junit": "850246d523a7b7f68299935662d65335e899599d1e971251d7a450f971e4f198",
+          "log": "b6a3aade7f257bd52e3be377b6477a2a719135445b7c91ae1d268ebb94ce21d3",
+          "workload": "26c76370d7959eba7aae1c896a48a6eca7e7fa98a5222b31344f492e128dc921",
+          "independent_mutations": 16,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 22,
+          "junit": "943ea80581f25345b2110a9e72754c620b282f9bdbe18f968806e92cc3319544",
+          "log": "062966bff6ca2b358f99e424c16e296e05e61a41479375673a4a703d4ba59bc9",
+          "workload": "26c76370d7959eba7aae1c896a48a6eca7e7fa98a5222b31344f492e128dc921",
+          "independent_mutations": 16,
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    }
+  },
+  "ids_per_role": 106,
+  "independent_controls_per_role": 80,
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 38,
+    "removed": [
+      ".maturin/codex-ag376-gap/scratch"
+    ],
+    "before": [
+      528794300416,
+      80884201
+    ],
+    "after": [
+      528794345472,
+      80884212
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 557056,
+    "manifest": "7ce1a3b11b6964af6601d88400463f7a9e9d4c40668d3a8f1aa6935fc2204171"
+  }
+}

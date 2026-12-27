@@ -104,6 +104,16 @@ def scope_opening_fx_cash(sources, currency, start, *, include_debt=False):
     return baseline, debt_adjustment, witnesses
 
 
+def _fee_totals(pages):
+    """One signed amount per operation vintage and denomination before FX rounding."""
+    totals = {}
+    for fee in pages.rows('account.fees'):
+        amounts = totals.setdefault(fee['operation_row'], {})
+        currency = fee['currency']
+        amounts[currency] = amounts.get(currency, 0) + fee['count']
+    return totals
+
+
 def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,expected_funding,native_debt=None):
     require(type(sources) is tuple and sources and all(type(s) is FinancialActionFxSourceV1 for s in sources),
         'complete immutable actual FX source sequence required')
@@ -132,6 +142,7 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
     knowledge = None
     previous_pages = []
     history_knowledge = {}
+    journal_start = 0
     for index,source in enumerate(sources):
         source.validate()
         require(source.segment.binding.plan.identity==plan.identity and source.policy.to_metadata()==policy,
@@ -140,10 +151,16 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
         knowledge = _fx_knowledge(source, knowledge)
         original=source.pages.rows('account.operations')
         detached = detached_fill_corrections(source.pages, previous_pages)
-        if detached:
-            require(source.revised is not None and previous_pages, 'detached FX revision lacks its complete native book')
+        imported = source.imports_correction_journal
+        if not imported:
+            journal_start = index
+        expanded = imported and source.revised is not None
+        if detached or expanded:
+            require(source.revised is not None and journal_start < index,
+                    'detached FX revision lacks its complete native book')
+            opening_pages = previous_pages[journal_start]
             for name in ('opening_balances', 'opening_positions'):
-                require(source.revised.rows('account.'+name) == previous_pages[0].rows('account.'+name),
+                require(source.revised.rows('account.'+name) == opening_pages.rows('account.'+name),
                         'detached FX revised opening differs from its original lifetime')
         aliases={r['operation_id']:(knowledge, r['operation_id']) for r in original
                  if r['parent_row'] is None and r['kind']!='Correction'}
@@ -187,7 +204,9 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                 and op['currency']!=currency and op['count']):
                 _,witness=fixing(op['operation_id'],op['currency'])
                 retain(dict(source=source.identity,kind='ORIGINAL_FUNDING_AUTHORITY_ONLY',**witness))
-        current=source.pages if detached else source.current_pages
+        # The prefix has already contributed its cash and fees. Project only
+        # this segment and charge the delta for revisions of earlier fills.
+        current=source.pages if detached or expanded else source.current_pages
         operations,effective=_effective_operations(current, detached)
         by_row={r['row']:r for r in effective.values()}
         known={r['operation_id']:r for r in operations if r['parent_row'] is None}
@@ -203,25 +222,31 @@ def attribute_action_fx(sources,plan,*,opening,expected_capital,expected_fees,ex
                     require((owner,c) in native_capital,'FX capital has undeclared physical owner')
                     native_capital[owner,c]+=sign*row['count']
                     if c!=currency and crosses:capital[owner]+=sign*converted
-        for row in current.rows('account.fees'):
-            op=by_row.get(row['operation_row'])
-            if op is None:continue
-            owner=_fee_owner(op,claims);c=row['currency']
-            require((owner,c) in native_fees,'FX fee lacks its current native payer/currency')
-            native_fees[owner,c]+=row['count']
-            fees[owner]+=value(op['operation_id'],c,row['count'],'CURRENT_FEE',owner)
+        # Keep per-ordinal authority above. Round monetary roots, never the
+        # fee lines separately or the difference between two revisions.
+        for operation_row, amounts in _fee_totals(current).items():
+            op = by_row.get(operation_row)
+            if op is None:
+                continue
+            owner = _fee_owner(op, claims)
+            for denomination, count in amounts.items():
+                require((owner, denomination) in native_fees, 'FX fee lacks its current native payer/currency')
+                native_fees[owner, denomination] += count
+                fees[owner] += value(op['operation_id'], denomination, count, 'CURRENT_FEE', owner)
         revised_targets = set()
+        prior_totals = {}
         for link in detached.values():
             identity = link.original['operation_id']
             if identity in revised_targets:
                 continue
             revised_targets.add(identity)
             owner = link.prior['account']
-            for row in link.prior_pages.rows('account.fees'):
-                if row['operation_row'] == link.prior['row']:
-                    denomination = row['currency']
-                    native_fees[owner,denomination] -= row['count']
-                    fees[owner] -= value(identity,denomination,row['count'],'SUPERSEDED_DETACHED_FEE',owner)
+            page_id = link.prior_pages.identity
+            if page_id not in prior_totals:
+                prior_totals[page_id] = _fee_totals(link.prior_pages)
+            for denomination, count in prior_totals[page_id].get(link.prior['row'], {}).items():
+                native_fees[owner, denomination] -= count
+                fees[owner] -= value(identity, denomination, count, 'SUPERSEDED_DETACHED_FEE', owner)
         for op in effective.values():
             if native_debt and op['kind'] in ('AccrueInterest', 'PayInterest'):
                 owner, denomination = op['account'], op['currency']

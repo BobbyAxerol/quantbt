@@ -1,0 +1,70 @@
+{
+  "attempt": "CL666-02",
+  "profile": "Synthetic offline. test_guard_same_side, test_mid_after_funding",
+  "receipt": ".maturin/claude-review-01/receipts/CL666-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "58f47bfcfe61078be776801e88bb9dea0018440d82e6b4f42248e870ae996ae9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 19,
+  "trace_rows_per_role": 19,
+  "distinct_trace_request_hashes": 19,
+  "test_groups": {
+    "test_guard_same_side": 2,
+    "test_mid_after_funding": 3,
+    "test_remainder_threshold": 12,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "end": 12,
+    "mid": 3,
+    "guard": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "afde1db4971b6364d018462e0cad8d5bd662a132e59eae574f9acab48bccf001",
+    "plan_copy.md": "66c8e2f4f2b94c2904b0b0cfa882f056cd06dedcf9a15cb454d3e553cf8c7556",
+    "direct.xml": "23db7c21ee7cdfd038818f9678429627fcb19bd9195c4e1fa3bf4f1efab38fdc",
+    "rebuilt.xml": "8984467096fbb6ea9cc1457bbdd833a468d70a63655ecd9a24ff6f3bd43865c1",
+    "direct.trace.jsonl": "50d619b12165a38fe4c88089c143be027cd1c7fc7bdd1a967f05df626676c288",
+    "rebuilt.trace.jsonl": "50d619b12165a38fe4c88089c143be027cd1c7fc7bdd1a967f05df626676c288",
+    "report.md": "1cdd05e5935a783982c980a04ac44b65744666a50c873eb3c1630cf306970de7",
+    "cleanup.json": "1f2b619b8d3a3053989df18b4d59b9ed835ab5d59f49442688d3d834fafc5b77"
+  },
+  "failed_ids": [
+    "test_mid_after_funding[7]",
+    "test_remainder_threshold[0-7-at-threshold]",
+    "test_remainder_threshold[0-7-one-cent-below]",
+    "test_remainder_threshold[0.01-7-at-threshold]",
+    "test_remainder_threshold[0.01-7-one-cent-below]",
+    "test_restore[7]"
+  ],
+  "reported_distinct_hashes": 19,
+  "assignment": "Partial ở chân hedge, funding debit ngay trước preview còn lại. Đối chiếu IM cả hai phía.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_remainder_threshold[0.01-7-at-threshold]",
+    "request_hash": "38565db779c7e2c795ebc4ba36509c54bd0f7e4b621c0b3abf1aea1216c5bfd6",
+    "observed": {
+      "add": 0,
+      "add_fills": [],
+      "cash": 12200,
+      "long": 10,
+      "short": -6,
+      "tp": 7
+    },
+    "expected": {
+      "add": 0,
+      "add_fills": [
+        10,
+        10
+      ],
+      "cash": 12000,
+      "long": 30,
+      "short": -6,
+      "tp": 7
+    }
+  }
+}

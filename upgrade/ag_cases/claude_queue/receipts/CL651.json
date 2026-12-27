@@ -1,0 +1,38 @@
+{
+  "attempt": "CL651-02",
+  "profile": "Synthetic offline. test_depth_returns_at_the_same_price, test_restore_between_the_two_records",
+  "receipt": ".maturin/claude-review-01/receipts/CL651-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "26a1fe29df8e25ef2d0c58cec3ed1040387be3addd4737cf217856c1ace0ac51",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_depth_returns_at_the_same_price": 16,
+    "test_restore_between_the_two_records": 4
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4,
+    "guard": 10,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "e78dfc2cac568f6432479dbd220052e69ab2afd2bec723b16de1f6e1f2ee62af",
+    "plan_copy.md": "20b923fc3b0a974dea2400bac3befbe1923bcfbcc0c3f74b873d7fd116d060de",
+    "direct.xml": "ce7217d473f64b49544199f85a418e7e572886bdbccc6abc4172057fed964111",
+    "rebuilt.xml": "17dc94292a4ceb5e2bb83c152f24771e9009a3706f4e63c6771d704f5166f844",
+    "direct.trace.jsonl": "81eaf815d9fb6c13b49d4fb4252a8593fe479581de59b97343bfb95f099959a2",
+    "rebuilt.trace.jsonl": "81eaf815d9fb6c13b49d4fb4252a8593fe479581de59b97343bfb95f099959a2",
+    "report.md": "6f1f5716273be2fd3bad96aba9c8f980831b52c6212288eb2663223973adbe79",
+    "cleanup.json": "a9806b041e85d053cb9ebeedd73481c957fb636f58bb239f6ad57788c9b18644"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Bổ sung depth cùng giá sau phần khớp đầu. So snapshot mới và report cũ gửi lại, không tái dùng depth.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F17"
+}

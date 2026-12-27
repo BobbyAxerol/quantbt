@@ -79,3 +79,17 @@ rerun is required for those cold checks. Full28x128/mature-meta/continuous-publi
 Carry still needs its own feasible clock/output/time admission; no backdating,
 smaller horizon or invented ETA. Legacy native owners, Mode1matched/soak and
 16.8final artifacts/installed/coverage/docs remain separate open requirements.
+
+### AG91 · Packed custody of retained native financial audit
+
+New packed writes with a retained financial audit store detached
+`native.financial_audit_metadata_v1` and `native.financial_audit_page_v1`
+as data. The latter maps each section to ordered pages of one row each.
+An empty section retains one identity page. The reader requires no financial
+runtime. It receives no executable methods or authority to submit operations.
+The writer checks section, horizon, owner, generation and contiguous coverage.
+The capture limit is 4,096 pages and 8 MiB of JSON page payload before the
+existing archive limits. On incomplete audit, overrun or identity mismatch
+retain the original owner and the failure receipt. For older archives without
+these fields, `complete_output` alone cannot establish financial audit coverage.
+The packed file contract remains separate from financial qualification.

@@ -1,0 +1,34 @@
+{
+  "attempt": "CL285-01",
+  "profile": "Offline synthetic. Middle segment replacement with equal boundary states",
+  "receipt": ".maturin/claude-review-01/receipts/CL285-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "51fe5ff2d54de5523f8975651ec632eb2b9c32447c318e136df4cc9a8784ed3e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_a_middle_segment_with_the_same_boundary_states": 30
+  },
+  "trace_kinds": {
+    "control": 6,
+    "lineage": 24
+  },
+  "sha256": {
+    "test_copy.py": "81ddf3338e2f0f8a90f5c16188aee236ec153ca28760c2cb66bfa36baeac3836",
+    "plan_copy.md": "a42f512ac4acb8cfa06b2bc762853e45d360b35b74642051c95fb3976e7a59d6",
+    "direct.xml": "cd4d9208d6a12309b02393be97261abafdc9b11790a7198b0c27273364c90d38",
+    "rebuilt.xml": "527482f63ba561751237bd4ec3339629bc0107c9a7ac5c5e088ef3ef969ae1b4",
+    "direct.trace.jsonl": "a6d01fc045e795164b335111125126c538b384d2e04bb7fe26ffef9977c5d43a",
+    "rebuilt.trace.jsonl": "a6d01fc045e795164b335111125126c538b384d2e04bb7fe26ffef9977c5d43a",
+    "report.md": "4e2026ea2e9306e4815dbb8afaf2b8f8d4547aef62f1e67f0fa772c6ec64ea55",
+    "cleanup.json": "b0a59661767de994a538502abd72c4812f80d6223e407a56b1a3ecb21daba8ad"
+  },
+  "reviewer_reported": {
+    "requests": "30",
+    "comparisons": "24"
+  }
+}

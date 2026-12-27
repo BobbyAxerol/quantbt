@@ -1,0 +1,83 @@
+{
+  "attempt": "CL662-01",
+  "profile": "Synthetic offline. test_liquidation_only_over_lots_held_before_dispatch, test_money_books_and_held_target",
+  "receipt": ".maturin/claude-review-01/receipts/CL662-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2d0f7209b37954d0ca2afa1d647b15332025a89101d9a237a70c0cfbd5f7f050",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_liquidation_only_over_lots_held_before_dispatch": 36,
+    "test_money_books_and_held_target": 36,
+    "test_pinned_today_not_approved_ids_on_a_single_symbol": 8
+  },
+  "trace_kinds": {
+    "control": 36,
+    "contract": 36,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "71642e38050d92579ab08d8f77123600b6395a940badaba8ac33cb8f36d3545f",
+    "plan_copy.md": "12453291abf3c8b9cf2cbb06b280a197f1ed9c2653f53e601c9f2d5807af6116",
+    "direct.xml": "9a35e41141b16148d02ddf3d58cb5a324c18797a9499f761b98b070abb7d202e",
+    "rebuilt.xml": "9ad9f3135ff0f97682cb3849b5251d52972548d194b76457b552ca3cf19dec59",
+    "direct.trace.jsonl": "752146103d5fa7e7a6ded4b45b9b8518eeb50206460ef72123790394c280d937",
+    "rebuilt.trace.jsonl": "752146103d5fa7e7a6ded4b45b9b8518eeb50206460ef72123790394c280d937",
+    "report.md": "9a033345f36b9f6ca5f8be989505a26eb59d1dac6ffd565f344c71f47e419037",
+    "cleanup.json": "794607ca7faeb1d3cc83bcb94d1f11b50e1734df82c1ed051e9c23d64c4e73de"
+  },
+  "failed_ids": [
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sealed-batch-after-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sealed-batch-after-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sealed-batch-before-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sealed-batch-before-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sequential-after-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sequential-after-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sequential-before-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[long-sequential-before-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sealed-batch-after-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sealed-batch-after-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sealed-batch-before-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sealed-batch-before-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sequential-after-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sequential-after-closeout-32]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sequential-before-closeout-16]",
+    "test_liquidation_only_over_lots_held_before_dispatch[short-sequential-before-closeout-32]"
+  ],
+  "reported_distinct_hashes": 80,
+  "assignment": "Sau nhượng một phần, thanh lý bên nhận. Chỉ phần đã nhận trước dispatch mới chịu phân bổ.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_liquidation_only_over_lots_held_before_dispatch[long-sequential-before-closeout-32]",
+    "request_hash": "167ad653fddc5cbb2fe38834f0ae7cdc2718b99398c754627c3203ea6a01b549",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": {
+      "fee_total": [
+        2
+      ],
+      "funding": [
+        {
+          "a": -16,
+          "b": 0
+        }
+      ],
+      "lots": [
+        {
+          "a": -20,
+          "b": -12
+        }
+      ],
+      "realized": [
+        {
+          "a": -360,
+          "b": -216
+        }
+      ]
+    }
+  }
+}

@@ -804,7 +804,7 @@ impl CarrySessionV1 {
         if remaining == 0 {
             return Ok(());
         }
-        if self.would_self_trade(&order)? {
+        if self.would_self_trade_at(&order, Some((price_ticks, remaining)))? {
             return self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER");
         }
         let side = -order.place.side;

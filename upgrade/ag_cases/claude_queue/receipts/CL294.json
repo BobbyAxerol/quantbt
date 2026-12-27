@@ -1,0 +1,39 @@
+{
+  "attempt": "CL294-02",
+  "profile": "Offline synthetic. Expiry at the stop arrival boundary",
+  "receipt": ".maturin/claude-review-01/receipts/CL294-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5798b331342d8c6f6ddf4b24f61406de82a0e3d65251dda37184dc9d4a7cd5a4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 98,
+  "trace_rows_per_role": 98,
+  "distinct_trace_request_hashes": 98,
+  "test_groups": {
+    "test_control_far_deadline": 4,
+    "test_ordinary_expiry_against_the_stop_arrival": 6,
+    "test_pinned_today_not_approved_expiry_around_the_gap": 84,
+    "test_restore_at_the_gap": 4
+  },
+  "trace_kinds": {
+    "main": 84,
+    "control": 4,
+    "ordinary": 6,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "34b10f36248f75884d8ecb9a552d8c6feee849d277b40bb57e0330399cfbd492",
+    "plan_copy.md": "8ab3c4394ff13fa14f209ded5246258f82f2406af970ff73758fbade2840460f",
+    "direct.xml": "3270188daa2df067d33772dcc4ca3fc697cef1fc814b0ce0c1f18a5839d5f121",
+    "rebuilt.xml": "ae2d17b00f3f901ec795a9a072099ea8448bd2c21d0c35e7a0cae2b84278434a",
+    "direct.trace.jsonl": "46f8a3475d406b2e772e17012d166e7f296253b8d95cc0d141654969de7c1121",
+    "rebuilt.trace.jsonl": "46f8a3475d406b2e772e17012d166e7f296253b8d95cc0d141654969de7c1121",
+    "report.md": "9f68700ac2908e7d290b38ed58385f6a02e2230ae5a3fa64a9dabb61c06fbc3a",
+    "cleanup.json": "eeb89339d0032a704d95560728779af700942af091c44f10a44c8a078f9c7b5b"
+  },
+  "reviewer_reported": {
+    "requests": "94",
+    "comparisons": "44"
+  }
+}

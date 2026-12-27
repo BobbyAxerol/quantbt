@@ -1,0 +1,874 @@
+{
+  "old_pin": {
+    "status": {
+      "READY": 17,
+      "FINDING": 21,
+      "PARTIAL": 2
+    },
+    "count": 40,
+    "cases_per_role": 1915,
+    "failed_per_role": 186,
+    "supplement": "CL650-03, 36 additional, distinct minimum quantity control"
+  },
+  "installed": {
+    "input_hash": "1a8172ab3f84a0064516fe341e738cd9b4fe170643404c4ef31570f06fda97db",
+    "native_elf": "f7bd097685f29fa04a1ac7f285a9843cb90764eeb7ed458951524b4c28d90d39",
+    "package_files": 899,
+    "build": "CPython 3.12, dev native, offline local check only",
+    "artifacts": {
+      "direct": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "rebuilt": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "sdist": "4cbbc2c3e2612e368196f20e6064509987ace7e45f770b1a861ffbda45a93681",
+      "native": "8a37a3c55df758500ca40ce545e4b6f84567b4cf04de26b4d8f143f28bceebba"
+    }
+  },
+  "verified_groups": {
+    "routes": {
+      "direct": {
+        "tests": 1537,
+        "passed": 1521,
+        "failed": 16,
+        "junit": "c0e816800c0bd47586e5dcc92c25add4e0bbd222530f7ca0051b66a3709315e8"
+      },
+      "historical_file_sha256": "3e0aa154531ce92e26cc8b0a2296149133c565ad2eaa064863ee569ee4c5df29",
+      "historical_failures": "All 16 exact V3 archive-only nodes; kept as raw failures",
+      "rebuilt": {
+        "tests": 1537,
+        "passed": 1521,
+        "failed": 16,
+        "junit": "d8844cf94ca8baa064d709c1b7b6604ec61356330f32c2fe8b2ba06e836a8f63"
+      }
+    },
+    "v3guard": {
+      "direct": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "junit": "3db14916d77defa2c637b97a03317add1535088441e393cc9d6aa1a1c79bbf68"
+      },
+      "rebuilt": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "junit": "4d23f853d4d08bce3333860dbddd7132c77a5058907ee0d1193304aa1238c7c3"
+      }
+    },
+    "wave1": {
+      "direct": {
+        "tests": 205,
+        "passed": 197,
+        "failed": 8,
+        "junit": "439ca56b5350abea5ad3375eef8e7c35eb2b26b470217cf61f135f542c6474eb",
+        "trace": "325a7d3163e515bcb67e4079eadfb46874acfa061cba7be968315de032aa2aca"
+      },
+      "rebuilt": {
+        "tests": 205,
+        "passed": 197,
+        "failed": 8,
+        "junit": "52740eb566a9e7bc637058f6009d05e143e939b61218027d7671be7c97a8981f",
+        "trace": "325a7d3163e515bcb67e4079eadfb46874acfa061cba7be968315de032aa2aca"
+      },
+      "raw_failure_ids": [
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[long-seven-first-scheduled-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[long-seven-first-sequential-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[long-three-first-scheduled-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[long-three-first-sequential-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[short-seven-first-scheduled-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[short-seven-first-sequential-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[short-three-first-scheduled-on-report-ns]",
+        "test_pinned_today_not_approved_other_report_id_in_a_copy[short-three-first-sequential-on-report-ns]"
+      ]
+    },
+    "wave2": {
+      "direct": {
+        "tests": 183,
+        "passed": 183,
+        "failed": 0,
+        "junit": "d149f4f27a041aa0f66db7da600b5b5c102c8577fe8c953a7fd71b2d582a57c4",
+        "trace": "62dbd52c2f994f93b42b4b3bb6e4e1ab6266c9d9724e4162d8600d685a3248a0"
+      },
+      "rebuilt": {
+        "tests": 183,
+        "passed": 183,
+        "failed": 0,
+        "junit": "5d66010a762b3d099cdf9a8810220ebe795101de08d64671d556eb1447e1ad95",
+        "trace": "62dbd52c2f994f93b42b4b3bb6e4e1ab6266c9d9724e4162d8600d685a3248a0"
+      }
+    },
+    "wave3": {
+      "direct": {
+        "tests": 199,
+        "passed": 199,
+        "failed": 0,
+        "junit": "ce07dd572e525448c5a1c0e68be1d5bac5dd7a94f577498622f6067b4ef90714",
+        "trace": "988612799861b6297fba789bd55106ece1481df90e3786a6987132198c745ed2"
+      },
+      "rebuilt": {
+        "tests": 199,
+        "passed": 199,
+        "failed": 0,
+        "junit": "01dbe180432971f6ce082e83abe89e711b54e6525b6fdbf274f31159d4c732e3",
+        "trace": "988612799861b6297fba789bd55106ece1481df90e3786a6987132198c745ed2"
+      }
+    },
+    "wave4": {
+      "direct": {
+        "tests": 193,
+        "passed": 193,
+        "failed": 0,
+        "junit": "c5b97fef7be7ddcf89c9fd36c388a244fb4c32a2d0eb04b5a1725d745e06b284",
+        "trace": "a15a7069eff6db12f3fa910b087a12ad30ba2ff8356ca36b98bd1fad754f4b80"
+      },
+      "rebuilt": {
+        "tests": 193,
+        "passed": 193,
+        "failed": 0,
+        "junit": "f49203c54459ed6ded46abc5ace98f25b404dc2db8c7dd2d15d8aa0128914e1e",
+        "trace": "a15a7069eff6db12f3fa910b087a12ad30ba2ff8356ca36b98bd1fad754f4b80"
+      }
+    },
+    "wave5": {
+      "direct": {
+        "tests": 108,
+        "passed": 108,
+        "failed": 0,
+        "junit": "370796f87229e18d48fa2766f75d805b11f039ff6c941f57b8094b00c78579fa",
+        "trace": "cd31dcc1c2511a07ba2d7dc1ff9c3941a0bd1ea1f2626b6106b6474c9e6dde32"
+      },
+      "rebuilt": {
+        "tests": 108,
+        "passed": 108,
+        "failed": 0,
+        "junit": "bde179a9c11280edb3bbbdf4e765db97dd15ab168c497f9d632e7edab46edf2a",
+        "trace": "cd31dcc1c2511a07ba2d7dc1ff9c3941a0bd1ea1f2626b6106b6474c9e6dde32"
+      }
+    },
+    "wave6": {
+      "direct": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "5b3cf22e0d05ac1008874ea33225baf7146d409c823d0bf55d891478796c7a1a",
+        "trace": "5a478f644b08cb0312c818414db2d9c0d367372645852cfe1a40f57e94c1c276"
+      },
+      "rebuilt": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "f315441417fea9621774011dd7b205bedcfd1cf83bf66ce6b513f661cfd2d4f0",
+        "trace": "5a478f644b08cb0312c818414db2d9c0d367372645852cfe1a40f57e94c1c276"
+      }
+    },
+    "wave7": {
+      "direct": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "d8e16f2bc0402af7c36295615587a40ae7ebec364ff6dce036fab23443cee87e",
+        "trace": "867ccb60304a218e592effda250a26eebd579872c716d9cf15cb4646bcb2e3b4"
+      },
+      "rebuilt": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "e2da0d5f477f7c231ab1f1ff31bc60e5bce557e8bc7c1a9281e1b994f16b1bc5",
+        "trace": "867ccb60304a218e592effda250a26eebd579872c716d9cf15cb4646bcb2e3b4"
+      }
+    },
+    "wave8": {
+      "direct": {
+        "tests": 244,
+        "passed": 240,
+        "failed": 4,
+        "junit": "c6bfd5d7fd1482a631386ad4b67acb194f299d254615cefb3564a74a26ca3647",
+        "trace": "2eda54d3db45f93bd88a73eb437ce5c18a1075d8452b64a43ab7dc270854d6c1"
+      },
+      "rebuilt": {
+        "tests": 244,
+        "passed": 240,
+        "failed": 4,
+        "junit": "c0f5dcc881412f19a6080badcb53a39bea98f8cca1898f011ded2f4233d128ca",
+        "trace": "2eda54d3db45f93bd88a73eb437ce5c18a1075d8452b64a43ab7dc270854d6c1"
+      },
+      "raw_failure_ids": [
+        "test_pinned_today_not_approved_report_ns_differences[long-seven-first]",
+        "test_pinned_today_not_approved_report_ns_differences[long-three-first]",
+        "test_pinned_today_not_approved_report_ns_differences[short-seven-first]",
+        "test_pinned_today_not_approved_report_ns_differences[short-three-first]"
+      ]
+    },
+    "wave9": {
+      "direct": {
+        "tests": 280,
+        "passed": 280,
+        "failed": 0,
+        "junit": "5d7bcf3f738aea59bb06f0c3260f946f78d7865acdb8dddc7bb0b41651103278",
+        "trace": "a44ca8d58a46f04e3caebf4b4720040e1a56f012f35621408245ea9a96fa0bf0"
+      },
+      "rebuilt": {
+        "tests": 280,
+        "passed": 280,
+        "failed": 0,
+        "junit": "573d69410ce364ba552f1b3c49f2f3d26cb70f39b99ba9a4e22b61e881f05ce7",
+        "trace": "a44ca8d58a46f04e3caebf4b4720040e1a56f012f35621408245ea9a96fa0bf0"
+      }
+    },
+    "wave10": {
+      "direct": {
+        "tests": 84,
+        "passed": 84,
+        "failed": 0,
+        "junit": "571e0d1da4377f47831d2aae33d40203e4c7e6e8a8c817da22cedd4f95ccfe53",
+        "trace": "021ec33cacd62a3c94308a8ebe7dd711081037b52cda8298e0426bf2b0b0046c"
+      },
+      "rebuilt": {
+        "tests": 84,
+        "passed": 84,
+        "failed": 0,
+        "junit": "7dcc964a6059e43e813af0b872d587a957d01d4d294f6f5a7c00b1cdfdb76e24",
+        "trace": "021ec33cacd62a3c94308a8ebe7dd711081037b52cda8298e0426bf2b0b0046c"
+      }
+    },
+    "wave11": {
+      "direct": {
+        "tests": 138,
+        "passed": 134,
+        "failed": 4,
+        "junit": "92a39507265e0053492f8defc8bad75883f4e46038fcef1a472564142d81a393",
+        "trace": "da98b734b75fd36c0bb67c8597a4f2c74d488686eb94babf05d6cf4d0781e562"
+      },
+      "rebuilt": {
+        "tests": 138,
+        "passed": 134,
+        "failed": 4,
+        "junit": "4aa3bd04cd085eedb5903649d0485fb51ae7474f3fcf5124628499d42774f8a2",
+        "trace": "da98b734b75fd36c0bb67c8597a4f2c74d488686eb94babf05d6cf4d0781e562"
+      },
+      "raw_failure_ids": [
+        "test_join[new-1-s2]",
+        "test_join[new-1-both]",
+        "test_join[new--1-s2]",
+        "test_join[new--1-both]"
+      ]
+    },
+    "wave12": {
+      "direct": {
+        "tests": 264,
+        "passed": 264,
+        "failed": 0,
+        "junit": "b94358f960a4a1c2bcf6d16ae98d31cf9795b3657a93c0f950d5d45d32f7f90f",
+        "trace": "de7cbf90e71766e7279ddb1f6a93dce94caf325ba9f2298c1969f769160f52c0"
+      },
+      "rebuilt": {
+        "tests": 264,
+        "passed": 264,
+        "failed": 0,
+        "junit": "8144f9028fc4f2e8d755a7bb9a5907d1e5491be43ff3cc959025682042d3bd62",
+        "trace": "de7cbf90e71766e7279ddb1f6a93dce94caf325ba9f2298c1969f769160f52c0"
+      }
+    },
+    "wave13": {
+      "direct": {
+        "tests": 584,
+        "passed": 578,
+        "failed": 6,
+        "junit": "249dbb5506746a4c54584c58f505bdafc37466b31fad224b45c2e3318a12ec31",
+        "trace": "ed52e7ef9efc6ce96c995f3001f694d647af245d0a760e5b1cdd33fbd2f024d1"
+      },
+      "rebuilt": {
+        "tests": 584,
+        "passed": 578,
+        "failed": 6,
+        "junit": "492cb88f4996c9cd80fc8af4cd5e562bbb3d217db5942bc944b306bd80920898",
+        "trace": "ed52e7ef9efc6ce96c995f3001f694d647af245d0a760e5b1cdd33fbd2f024d1"
+      },
+      "raw_failure_ids": [
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[long-maintenance-T14-peer-event]",
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[long-one-fill-T8-peer-event]",
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[long-two-fill-T8-peer-event]",
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[short-maintenance-T14-peer-event]",
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[short-one-fill-T8-peer-event]",
+        "test_pinned_today_not_approved_swapped_source_id_in_a_copy[short-two-fill-T8-peer-event]"
+      ]
+    },
+    "wave14": {
+      "direct": {
+        "tests": 207,
+        "passed": 207,
+        "failed": 0,
+        "junit": "5eb9afe95e74dddd1e053193179e6ac478ac4ccaf9a7fb5285564571165bb516",
+        "trace": "673b80105a671c5c47e9920276c2cbb4d099e2724cd275bb2407800b669dffb6"
+      },
+      "rebuilt": {
+        "tests": 207,
+        "passed": 207,
+        "failed": 0,
+        "junit": "ef41a77261d802aa25a0d8c13e1d1b74900c9d250d839c470ca0531658164cf1",
+        "trace": "673b80105a671c5c47e9920276c2cbb4d099e2724cd275bb2407800b669dffb6"
+      }
+    },
+    "wave15": {
+      "direct": {
+        "tests": 426,
+        "passed": 426,
+        "failed": 0,
+        "junit": "2f47f68707d754c7f19aafd1644ed9cc002e4a741c6e722f7d5860b296bb9cb2",
+        "trace": "e548257f3f9129af9060eb5f1144f4ce731cd677c46247a2ef031dba447aba3a"
+      },
+      "rebuilt": {
+        "tests": 426,
+        "passed": 426,
+        "failed": 0,
+        "junit": "801ccabaaee3607049a7043c7330258b37119e5d6431d8c39b130d2c840a141f",
+        "trace": "e548257f3f9129af9060eb5f1144f4ce731cd677c46247a2ef031dba447aba3a"
+      }
+    },
+    "wave16r": {
+      "direct": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "157d59a0ad1bc345094761da618cba658bfaebe209e90489e45c3246cf7fd799",
+        "trace": "7db1d226d74ebfe8775b64f876a6cebe8cf712e1438ea9bb971b4ea3d34f6658"
+      },
+      "rebuilt": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "c0a96ad69889303d2c4eb36394ba8d793db0926012f22f708ba6ad5b1ea960b8",
+        "trace": "7db1d226d74ebfe8775b64f876a6cebe8cf712e1438ea9bb971b4ea3d34f6658"
+      }
+    },
+    "wave17": {
+      "direct": {
+        "tests": 172,
+        "passed": 172,
+        "failed": 0,
+        "junit": "9a0b920abf5655c86b54a727863cfc6039953448c3e02bd138434f9820ae10ca",
+        "trace": "f420b1a2e8bace5a10c18bdd5003b291437b6ce16a85f7373f01f9648e90b705"
+      },
+      "rebuilt": {
+        "tests": 172,
+        "passed": 172,
+        "failed": 0,
+        "junit": "7f6b9d28764e65793058b916302059bbbc479f241c426d0fac16fa9724613dfc",
+        "trace": "f420b1a2e8bace5a10c18bdd5003b291437b6ce16a85f7373f01f9648e90b705"
+      }
+    },
+    "wave18": {
+      "direct": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "a96d09b9a623d0159af34eab98deee8e75edf72b39e365fae1054c9ed26e4fb3",
+        "trace": "e4b691b7d0e769bae4b24a87810ebd930ca62c826578dce069df711bd80c5bb8"
+      },
+      "rebuilt": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "1585f6fd16481bf78d6e4a48ba307c557e0572deeb6f5c5ca258a7f8a5b5292a",
+        "trace": "e4b691b7d0e769bae4b24a87810ebd930ca62c826578dce069df711bd80c5bb8"
+      }
+    },
+    "wave19": {
+      "direct": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "09635d38c8cc3862e06a5e83e0746ded6681a6acbbdb0dc14fa721c4e71b18ff",
+        "trace": "aa728755af42eadbb885e1f8ec0c9a52af64c476db31a9c9d1f9a52b20f4d8f7"
+      },
+      "rebuilt": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "64d61f9228f94493c213851761e7faff1dad9749ac98fd43fb0035e7f62feba8",
+        "trace": "aa728755af42eadbb885e1f8ec0c9a52af64c476db31a9c9d1f9a52b20f4d8f7"
+      }
+    },
+    "wave20": {
+      "direct": {
+        "tests": 164,
+        "passed": 154,
+        "failed": 10,
+        "junit": "a662494846a85ee3306873855454aab6809da3fb043e4d5ee0b526eda57c522c",
+        "trace": "b386a196262d6d7ea6349bebc84fec88414c6afece2bbdf3baadd0843d2c1841"
+      },
+      "rebuilt": {
+        "tests": 164,
+        "passed": 154,
+        "failed": 10,
+        "junit": "400f11da244c0c090fd3422b5f383a10cc48dd87d15dece53ee42069023ef1be",
+        "trace": "b386a196262d6d7ea6349bebc84fec88414c6afece2bbdf3baadd0843d2c1841"
+      },
+      "CL707": [
+        {
+          "at": 22,
+          "e": 0,
+          "expected": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7100,
+            "lots": [
+              5,
+              1
+            ]
+          },
+          "horizon": 40,
+          "kind": "end",
+          "lag": 0,
+          "observed": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7000,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "rate": "-2",
+          "reasons": [
+            [
+              302,
+              3,
+              20,
+              null
+            ],
+            [
+              201,
+              3,
+              22,
+              null
+            ]
+          ],
+          "request_hash": "4bc813bce4c530bc2e66036b4bfee772276196b59afa34049a58752968cea799",
+          "round": "CL707",
+          "seed": 0,
+          "test_id": "test_rebate_around_the_admission[rebate-after-exact]"
+        },
+        {
+          "at": 22,
+          "e": 1,
+          "expected": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7101,
+            "lots": [
+              5,
+              1
+            ]
+          },
+          "horizon": 40,
+          "kind": "end",
+          "lag": 0,
+          "observed": {
+            "a_working": 0,
+            "b_working": 0,
+            "cash": 7001,
+            "lots": [
+              5,
+              9
+            ]
+          },
+          "rate": "-2",
+          "reasons": [
+            [
+              302,
+              3,
+              20,
+              null
+            ],
+            [
+              201,
+              3,
+              22,
+              null
+            ]
+          ],
+          "request_hash": "ab4f2ab4f211382e28c8b2faf6cde5f289a38356085b3770074974d0c498d89c",
+          "round": "CL707",
+          "seed": 0,
+          "test_id": "test_rebate_around_the_admission[rebate-after-one-cent-over]"
+        }
+      ],
+      "CL688_review": {
+        "unfilled_tp_no_stop": 12,
+        "one_lot_tp_rearmed_only_first_task": 16,
+        "scope": "Generic trigger-OCO only. Post-run independent trace assertions."
+      },
+      "fixture_hashes": {
+        "test_CL341.py": "c8a308f299466aebdfdd6cd99d31d7b943c8937f0b7e5bf32f0e71931ff3a8cf",
+        "test_CL380.py": "dffbf0a98ec11a6961118a87500c9bebacb8be8b24c2af076e3807881b61537c",
+        "test_CL481.py": "67f5a70628a77fe63326f108871dc2d989bf5efdeb8f3693d6a2568514211d35",
+        "test_CL520.py": "ea208557a863b4d348a96030ffdeea051101ab94d804db4c3f17f8648c2e71fb",
+        "test_CL522.py": "2ac285c2735254bdd066683e0a03b1fa81cbe4d6128aa491bff1f40ff3e22617",
+        "test_CL556.py": "8635baabea6f9f6cd63d7956d05eca5908449172c592cf9414e56a249dfc6472",
+        "test_CL566.py": "cfc57643e4bef957f27bf2a24e4a046d7bb9e5bab0e0fd7b4ee51e711f78723f",
+        "test_CL587.py": "f98faccda773f8db3936209c6d67a24fc9faa01554114ef907f943c90b3260a7",
+        "test_CL594.py": "b1dbb8f9ee85578f59138db7e0af7e54cd3aa661813e0cdc34e4330c8d943df5",
+        "test_CL614.py": "648a9afb9d881478dd5ed26de485cbef8a884d9676c1e0c0a2ef245815f3fd2c",
+        "test_CL634.py": "66ef956f181e09c557327d3af43809c0529854077544c2903dd5377562b78ff5",
+        "test_CL674.py": "86d8d5698c5ba7ac34802698ba13d6e22ffd09bd8851e254c51d0df39c4e4123",
+        "test_CL688.py": "a6e5944fe0ffd6a7524999d74c43287994d779e800e3fc7566d0336323c3acd8",
+        "test_CL694.py": "e66feeebfc5cf53a695fdfecd7ce9f9860034c329299b836fad66604e7d3b9cf",
+        "test_CL707.py": "552158c70ac65564c7001e3ed3877313aa1f0e6debde2cac317f809b3e6128fe",
+        "test_CL714.py": "7762cacad4f0238e0248564e9ad6f4c538a68ac3939ec6b96bd97577b11a1901",
+        "test_CL716.py": "63bc3999f2fd027f2c5ca23caa174ce86522ef16ec6c672855d5414da984b0b4",
+        "test_CL720.py": "526e44b2e3b6e105ff93b6922f3b5cbbbd3e32c988b499222a8597b2323394a6"
+      }
+    },
+    "wave21": {
+      "direct": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "junit": "0af47ab8ea30628e6959ee776e60a5d99afeb6d099eb3fc820947e9fa66d5f8e",
+        "trace": "c162691b8c121cfbbcd64c3d8f8f545ea40abf1693393049acea7aa87a584914"
+      },
+      "rebuilt": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "junit": "550d86378d4bac82b3314556ab0ebdf0fa620579f0644874aa7b058e439e494d",
+        "trace": "c162691b8c121cfbbcd64c3d8f8f545ea40abf1693393049acea7aa87a584914"
+      },
+      "fixture_hashes": {
+        "test_CL341.py": "c8a308f299466aebdfdd6cd99d31d7b943c8937f0b7e5bf32f0e71931ff3a8cf",
+        "test_CL380.py": "dffbf0a98ec11a6961118a87500c9bebacb8be8b24c2af076e3807881b61537c",
+        "test_CL481.py": "67f5a70628a77fe63326f108871dc2d989bf5efdeb8f3693d6a2568514211d35",
+        "test_CL520.py": "ea208557a863b4d348a96030ffdeea051101ab94d804db4c3f17f8648c2e71fb",
+        "test_CL556.py": "8635baabea6f9f6cd63d7956d05eca5908449172c592cf9414e56a249dfc6472",
+        "test_CL566.py": "cfc57643e4bef957f27bf2a24e4a046d7bb9e5bab0e0fd7b4ee51e711f78723f",
+        "test_CL614.py": "648a9afb9d881478dd5ed26de485cbef8a884d9676c1e0c0a2ef245815f3fd2c",
+        "test_CL674.py": "86d8d5698c5ba7ac34802698ba13d6e22ffd09bd8851e254c51d0df39c4e4123",
+        "test_CL694.py": "fe4cba24c839f414b23abdf84b01b211f3582394971188ac08fdd4ccf9f745d7",
+        "test_CL707.py": "4d2f65f6e8a6b633f16cdb641e88913a8e847e371ab25a3a397652a85f912362",
+        "test_CL714.py": "7762cacad4f0238e0248564e9ad6f4c538a68ac3939ec6b96bd97577b11a1901",
+        "test_CL716.py": "bc3d07b51c3d989d31a62ce365462f7cf4102314095dcf70e77d239708bcaa80"
+      }
+    },
+    "paths": {
+      "direct": {
+        "tests": 96,
+        "passed": 96,
+        "failed": 0,
+        "junit": "1183307b59e8096631cc17557db944e6e9e9ab2ccdc20101e2bd787d9d83b58d",
+        "trace": "259bbd5b4a855381511323a1616a073ef4a96d717adec5d144bc1e7fbffe6e7a"
+      },
+      "rebuilt": {
+        "tests": 96,
+        "passed": 96,
+        "failed": 0,
+        "junit": "8dd10725e6352fe4b8b0802224d0147adc22122807debe5c80ab30155601e35c",
+        "trace": "259bbd5b4a855381511323a1616a073ef4a96d717adec5d144bc1e7fbffe6e7a"
+      }
+    },
+    "owned": {
+      "direct": {
+        "tests": 64,
+        "passed": 64,
+        "failed": 0,
+        "junit": "58b4763bfc837ec1cddc5ee7a4df8c2924a09084315c8edaf6bfe165efe4b677",
+        "trace": "64c8300192df144f2bf90816c070155710b61cfa3037f8e9aae595516891bfdd"
+      },
+      "rebuilt": {
+        "tests": 64,
+        "passed": 64,
+        "failed": 0,
+        "junit": "b67b3c364e9e7d07b0e1e9cd038d0769577389000d18bb48e02102d19bad210b",
+        "trace": "64c8300192df144f2bf90816c070155710b61cfa3037f8e9aae595516891bfdd"
+      }
+    },
+    "residual": {
+      "direct": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "e5ee10ebd8ace1a898c41704fb343d4a1d17492579f3a2db0c0813d450ab766d",
+        "trace": "db86feed0773c82f9c65950ebb6022c960d509eb527e357eeef7577b42d46382"
+      },
+      "rebuilt": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "7733ea6b513486b28051de106ca0369e780702c9f2a1169f2272fecb5f6b36e0",
+        "trace": "db86feed0773c82f9c65950ebb6022c960d509eb527e357eeef7577b42d46382"
+      }
+    },
+    "clock": {
+      "direct": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "junit": "733dee61ecac07590cbc9da51502a647b797e7d044a510f35ea18b4f0f39bd96",
+        "trace": "2fc2293d6a427104702e67c7e100adcdd8911959e219c436f2fcfc7173178be6"
+      },
+      "rebuilt": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "junit": "794391cad4bd3a27ce50eae516deccaab0d9fb2829f7641d55ab0c51286a7e6a",
+        "trace": "2fc2293d6a427104702e67c7e100adcdd8911959e219c436f2fcfc7173178be6"
+      }
+    },
+    "sealed": {
+      "direct": {
+        "tests": 1634,
+        "passed": 1628,
+        "failed": 6,
+        "junit": "2140f46e9fda4be30a5e4ac20d40018d9b593eb29de9faec03406e6e54250682",
+        "trace": "05fb3810a380836847312d90c72c2143bbec70b504ae69368ae3f030725668b6"
+      },
+      "rebuilt": {
+        "tests": 1634,
+        "passed": 1628,
+        "failed": 6,
+        "junit": "5bd226e7557418a535ffb82710d6e84de299f878999627aafe2969739b109f91",
+        "trace": "05fb3810a380836847312d90c72c2143bbec70b504ae69368ae3f030725668b6"
+      },
+      "raw_failure_ids": [
+        "test_stored_clock_maps_back_to_the_decision[long-fill-report-only]",
+        "test_stored_clock_maps_back_to_the_decision[long-fill-and-funding]",
+        "test_stored_clock_maps_back_to_the_decision[long-funding-only]",
+        "test_stored_clock_maps_back_to_the_decision[short-fill-report-only]",
+        "test_stored_clock_maps_back_to_the_decision[short-fill-and-funding]",
+        "test_stored_clock_maps_back_to_the_decision[short-funding-only]"
+      ]
+    }
+  },
+  "cleanup": {
+    "free_bytes_before": 518840549376,
+    "free_bytes_after": 518453645312,
+    "inodes_after": 80728459,
+    "removed": 0,
+    "retained": "Retained installed pair for F10 regression, sealed fixtures, logs, hashes and both JUnit histories. No removal.",
+    "rolling_free_before": 518491697152,
+    "rolling_change_bytes": -38051840
+  },
+  "runners": {
+    "lane": "check",
+    "native_wait_seconds": 222,
+    "packaging_retry_wait_seconds": 354,
+    "first_build": "native built; Python module build unavailable. Retained first failure; used cached build and hooks in isolated scratch for retry.",
+    "fixture_retry": "wave16 omitted helper CL647-01 at collection. Kept error and reran both roles as wave16r.",
+    "operator_review": "Kernel cgroup OOM in unrelated main scope. Confirmed empty slice, saved counters and kernel evidence, restarted only empty main with unchanged unit, launcher and helper. No process signalled by reviewer."
+  },
+  "minimum": {
+    "old": {
+      "disagreements": 12,
+      "cells": 23,
+      "sha256": "2f98529e1c4e58499777d13cd475487a757c8aeaeced648a23fe10e8145856ea"
+    },
+    "direct": {
+      "disagreements": 0,
+      "cells": 23,
+      "sha256": "8374a2f6f13e59fa8d6689cefad967497b4dcd1982c6b0986afe2c85279578e8"
+    },
+    "rebuilt": {
+      "disagreements": 0,
+      "cells": 23,
+      "sha256": "061d8fcc557ec83e799f5a9b5b68138ead0cf8ea17dcd5410f414408b7d1a06a"
+    }
+  },
+  "intake644": {
+    "first_attempts": 40,
+    "initial_delivery": {
+      "READY": 17,
+      "FINDING": 21,
+      "PARTIAL": 2
+    },
+    "cases_per_role": 1915,
+    "failed_per_role": 186,
+    "supplements": [
+      {
+        "attempt": "CL646-04",
+        "status": "READY",
+        "tests": 28,
+        "failed": 0,
+        "manifest": "314d7d5f1d2162bc3d13da505725cb77d427ac8288ae62a5b39d9aca1e5e3cc4"
+      },
+      {
+        "attempt": "CL650-03",
+        "status": "READY",
+        "tests": 36,
+        "failed": 0,
+        "manifest": "7546b16a7fdd4654266b28a70506e88ba831a2756b3d653d9776e13351728be1"
+      },
+      {
+        "attempt": "CL651-03",
+        "status": "READY",
+        "tests": 28,
+        "failed": 0,
+        "manifest": "cc467b0785fa0c14ef620d311861a93f89fb344a9c70215c267ecd064bb25346"
+      },
+      {
+        "attempt": "CL652-03",
+        "status": "READY",
+        "tests": 20,
+        "failed": 0,
+        "manifest": "6ed8b2938b6600c5abb509e71b39d5b5e443d9eb70e4bb9534b7524df86d877f"
+      },
+      {
+        "attempt": "CL655-03",
+        "status": "READY",
+        "tests": 20,
+        "failed": 0,
+        "manifest": "878d696b88bc1668a93343807954ea5ef3c7b9bb2c81ecdb80dc79c0f0feb2ca"
+      },
+      {
+        "attempt": "CL670-03",
+        "status": "READY",
+        "tests": 17,
+        "failed": 0,
+        "manifest": "82a89d1a293f8360aa76215109417ac94ed0e4266c51a22cec5a626f15ad9f77"
+      },
+      {
+        "attempt": "CL682-07",
+        "status": "PARTIAL",
+        "tests": 3,
+        "failed": 2,
+        "manifest": "130bad5a9e90b33494fa2da90ca1ad5a7b4133e82395c7ff93284df055be207c"
+      }
+    ]
+  },
+  "intake684": {
+    "first_attempts": 40,
+    "initial_delivery": {
+      "READY": 30,
+      "FINDING": 9,
+      "PARTIAL": 1
+    },
+    "cases_per_role": 1632,
+    "failed_per_role": 40,
+    "supplements": [
+      {
+        "attempt": "CL685-02",
+        "status": "READY",
+        "tests": 16,
+        "failed": 0,
+        "manifest": "a54aaed07ef06fc5a93bb92ab50c3923815fa31ceaf7d29df0d2ba3d65cdb718"
+      },
+      {
+        "attempt": "CL694-03",
+        "status": "READY",
+        "tests": 8,
+        "failed": 0,
+        "manifest": "7a2003ff825d88c30f5eaaa282eab26c1eb902182aafe6861acd3b1cf24ba164"
+      },
+      {
+        "attempt": "CL695-02",
+        "status": "FINDING",
+        "tests": 8,
+        "failed": 4,
+        "manifest": "8136b4c2ef1e2076f34c0f221cc27787b6546a4fc9e0581d4818ef8d52dd8d83"
+      },
+      {
+        "attempt": "CL696-02",
+        "status": "FINDING",
+        "tests": 4,
+        "failed": 2,
+        "manifest": "f51565047092cc4c34bfb91d73c4748dbe854c9bfea3c38bc58d1842f9441fa7"
+      },
+      {
+        "attempt": "CL699-02",
+        "status": "READY",
+        "tests": 12,
+        "failed": 0,
+        "manifest": "790846925f4d267870c12a5518641b70bff3b22a2b4a1163c6b50ad5700f47fe"
+      },
+      {
+        "attempt": "CL707-03",
+        "status": "READY",
+        "tests": 4,
+        "failed": 0,
+        "manifest": "90b8a3376fe3dfb1d87a30e5c854aef710e48bb4205815561742d72c8bbe62ce"
+      },
+      {
+        "attempt": "CL716-03",
+        "status": "READY",
+        "tests": 8,
+        "failed": 0,
+        "manifest": "bd6821d85e3f8e367292637527d8ea5beb4137176961934ea6db304a2986b29d"
+      }
+    ]
+  },
+  "intake724": {
+    "first_attempts": 104,
+    "initial_delivery": {
+      "READY": 98,
+      "PARTIAL": 5,
+      "FINDING": 1
+    },
+    "cases_per_role": 4517,
+    "failed_per_role": 2,
+    "supplements": [
+      {
+        "attempt": "CL726-04",
+        "status": "READY",
+        "tests": 15,
+        "failed": 0,
+        "manifest": "ad6681f85334f8d07aff4707dafa8927591d2f508bd8aadd7c4704a5e745685e"
+      },
+      {
+        "attempt": "CL728-03",
+        "status": "READY",
+        "tests": 22,
+        "failed": 0,
+        "manifest": "1b8d3b69a2e567f0ebbc28d86e7940aa8aa63a6d95578b09784e99eefb28d7a0"
+      },
+      {
+        "attempt": "CL732-02",
+        "status": "READY",
+        "tests": 24,
+        "failed": 0,
+        "manifest": "03a31d45b25522cdcffd1c02eb7a49ace6368d65fd752a7813cf1f49fc0be737"
+      },
+      {
+        "attempt": "CL746-05",
+        "status": "READY",
+        "tests": 12,
+        "failed": 0,
+        "manifest": "c1435b8cc0c7f2909a8b890b529665d071dfab1303074550b85f3180bcd9d4e7"
+      },
+      {
+        "attempt": "CL756-02",
+        "status": "READY",
+        "tests": 20,
+        "failed": 0,
+        "manifest": "f29b29b3b8f8434e30e6e76d71e58fc8458bc1b4df09c1dec65ad8d75b7e18c4"
+      },
+      {
+        "attempt": "CL819-02",
+        "status": "READY",
+        "tests": 16,
+        "failed": 0,
+        "manifest": "dc5ed7168974c26f663c0722379e4951878b132168c9919512cb7b37d4507328"
+      },
+      {
+        "attempt": "CL839-05",
+        "status": "READY",
+        "tests": 46,
+        "failed": 0,
+        "manifest": "8eb9f552604b0992de1a5ef14e1eb9bc20866a4b8974bd07f412a56fccac62ad"
+      }
+    ]
+  },
+  "CL729": {
+    "original_report": "49b4f4cc0b0ebf750dcb08ad2f391fa0a1a4473af29284d20f3111d3e9d6cc95",
+    "restored_path": "restored/CL729-01.report.original.md",
+    "appended_limit_line": "d46d59b07d47d032a8650436503fa004144acce0156b3edd404bb6b7939e82be"
+  },
+  "snapshot_per_role": {
+    "tests": 7308,
+    "passed": 7254,
+    "failed": 54
+  },
+  "limitations": "Local source 32a98bc. Totals are executions, include overlapping and observational tests. Preserve failures: V3 retired 16, CL614/623/656/599 historical 24, CL633 empty carry 4, CL694 superseded 8, CL707 open 2. No release signoff.",
+  "review_adjustments": {
+    "CL652": "PARTIAL, task cancellation coverage",
+    "CL697": "PARTIAL, working order during transfer missing",
+    "CL820": "PARTIAL, episode count only. Check trade count separately."
+  },
+  "source": "32a98bc"
+}

@@ -1,0 +1,195 @@
+{
+  "attempt": "CL1418-01",
+  "profile": "Synthetic offline. test_one_run, test_one_run_without_the_duplicate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1418-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e71be7c6092a5a63fc431cac48b792f93b8d5951bcdc30d4240b6f2d1af6d2ff",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_one_run": 1,
+    "test_one_run_without_the_duplicate": 1,
+    "test_the_duplicate_stands_between_two_rates": 4
+  },
+  "trace_kinds": {
+    "new": 2,
+    "guard": 2,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "ded85c08825ed4b36b036020b3e62058d5443eb67d4efd529f11a0b9078b4d46",
+    "plan_copy.md": "d44a12eea4caa3372d920b383c8baed8ba1a86ef08eeba47808c9095c5776f77",
+    "direct.xml": "f38daa39d246cb718033dd379c759777872ada9b6715595394207ae8a7dbe57f",
+    "rebuilt.xml": "956520f18e67609de0a3594cc9ea88097c27a5400fc1ac0a35b967ccf0696159",
+    "direct.trace.jsonl": "d4a597bb03671a85e59801f1d9b5cb49f55cabbfe3532e06272f5271e57be83e",
+    "rebuilt.trace.jsonl": "d4a597bb03671a85e59801f1d9b5cb49f55cabbfe3532e06272f5271e57be83e",
+    "report.md": "f1ac2fa9c90047c62ccd206c4c3aba15a314da5ff69c35dd453a035c0b9432b9",
+    "cleanup.json": "257ca62ab33dd250a077cee648963e21c1db2637e51aee1f6c0d65f80335cf78"
+  },
+  "failed_ids": [
+    "test_the_duplicate_stands_between_two_rates[source of owner 1-after the rate changed]",
+    "test_the_duplicate_stands_between_two_rates[source of owner 1-before the rate changes]"
+  ],
+  "reported_distinct_hashes": 6,
+  "assignment": "Tính nguyên tử khi trùng trong batch. Kiểm chèn duplicate giữa hai posting có FX khác nhau.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_the_duplicate_stands_between_two_rates[source of owner 1-before the rate changes]",
+    "request_hash": "10acb20868afb2b5865b5fd7fed971891e3aa024ef804e39ca29103de0442020",
+    "observed": {
+      "batch": {
+        "cash": {
+          "0": 167,
+          "0/1": 80,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "1/0": 3
+        },
+        "wrote": [
+          [
+            "PositionFill",
+            34,
+            1034,
+            0,
+            9
+          ],
+          [
+            "SpotFill",
+            39,
+            1039,
+            0,
+            12
+          ],
+          [
+            "PositionFill",
+            40,
+            1032,
+            0,
+            14
+          ],
+          [
+            "SpotFill",
+            41,
+            1041,
+            0,
+            16
+          ]
+        ]
+      },
+      "before": {
+        "cash": {
+          "0": 111,
+          "0/1": 100,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        }
+      },
+      "clean retry": {
+        "cash": {
+          "0": 161,
+          "0/1": 80,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        },
+        "wrote": [
+          [
+            34,
+            1034
+          ],
+          [
+            39,
+            1039
+          ],
+          [
+            41,
+            1041
+          ]
+        ]
+      },
+      "duplicate in the journal": null,
+      "restored": {
+        "cash": {
+          "0": 111,
+          "0/1": 100,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        }
+      }
+    },
+    "expected": {
+      "batch": {
+        "refused": "a spent id"
+      },
+      "before": {
+        "cash": {
+          "0": 111,
+          "0/1": 100,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        }
+      },
+      "clean retry": {
+        "cash": {
+          "0": 161,
+          "0/1": 80,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        },
+        "wrote": [
+          [
+            34,
+            1034
+          ],
+          [
+            39,
+            1039
+          ],
+          [
+            41,
+            1041
+          ]
+        ]
+      },
+      "duplicate in the journal": false,
+      "restored": {
+        "cash": {
+          "0": 111,
+          "0/1": 100,
+          "1": 100,
+          "1/1": 100
+        },
+        "lots": {
+          "0/0": 1,
+          "1/0": 3
+        }
+      }
+    }
+  }
+}

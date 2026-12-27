@@ -522,6 +522,25 @@ impl NativeFeedbackSessionCore {
     ) -> PyResult<Option<crate::order_output::OrderDecisionCore>> {
         self.financial_mut()?.pending_decision_v1()
     }
+    fn received_nav_at_pending_decision_v1(
+        &mut self,
+        py: Python<'_>,
+        expected_decision_id: &Bound<'_, PyAny>,
+        expected_event_id: &Bound<'_, PyAny>,
+    ) -> PyResult<Option<f64>> {
+        if !expected_decision_id.is_exact_instance_of::<pyo3::types::PyInt>()
+            || !expected_event_id.is_exact_instance_of::<pyo3::types::PyInt>()
+        {
+            return Err(PyValueError::new_err(
+                "capital resource decision and event IDs require exact uint64",
+            ));
+        }
+        self.financial_mut()?.received_nav_at_pending_decision(
+            py,
+            expected_decision_id.extract()?,
+            expected_event_id.extract()?,
+        )
+    }
     fn capital_resources_at_pending_decision_v1<'py>(
         &mut self,
         py: Python<'py>,

@@ -1,0 +1,41 @@
+{
+  "scope": "Original two-role deliveries, not installed acceptance of the new build.",
+  "tickets": 40,
+  "delivery": {
+    "FINDING": 27,
+    "READY": 11,
+    "PARTIAL": 2
+  },
+  "cases_per_role": 1798,
+  "red_per_role": 210,
+  "separate_supplement": [
+    "CL639-01",
+    64
+  ],
+  "recheck": {
+    "CL633": {
+      "count": 40,
+      "failure": [
+        "test_join[new-1-s2]",
+        "test_join[new-1-both]",
+        "test_join[new--1-s2]",
+        "test_join[new--1-both]"
+      ]
+    },
+    "CL638": {
+      "count": 38,
+      "failure": []
+    },
+    "CL655": {
+      "count": 60,
+      "failure": []
+    }
+  },
+  "junit": "3c67473f8ad4d19a6e7c33d916fb8a1e26c93d0519fab4a8e9c19d183e3123d8",
+  "runtime": "32a98bc source with F14 ELF 7f25113e",
+  "remaining": "CL633 empty CarryBundle without funded outcome authority, CL643 real reconnect not covered. Candidate installed pair pending.",
+  "free_before": 518883528704,
+  "free_after": 518846156800,
+  "inodes_after": 80746879,
+  "cleanup": "No deletions. Retained receipts, logs, installed artifacts and active build scratch."
+}

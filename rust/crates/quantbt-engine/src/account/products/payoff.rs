@@ -6,40 +6,34 @@ use quantbt_domain::quantity_contract::ExactDecimalV1;
 pub(super) fn settlement_count(
     d: &FinancialInstrumentV1,
     p: &ProductProfileV1,
-    pos: FinancialPositionV1,
+    lots: i64,
+    basis: Option<&CostBasisV1>,
     fixing: ExactDecimalV1,
     close: bool,
     spec: &NativeCurrencySpecV1,
 ) -> FinancialResult<i64> {
-    let quantity = decimal_float(d.quantity_quantum.amount(pos.lots)?)?;
-    let m = decimal_float(d.multiplier)?;
-    let price = decimal_float(fixing)?;
-    let value_per_unit = if close && p.kind.option() {
-        let strike = decimal_float(p.strike)?;
-        let intrinsic = if p.kind.call() {
-            (price - strike).max(0.0)
-        } else {
-            (strike - price).max(0.0)
-        };
-        let payoff = if p.kind.inverse_option() {
-            intrinsic / price
-        } else {
-            intrinsic
-        };
-        if d.product == FinancialProductV1::Premium {
-            payoff
-        } else {
-            payoff - pos.average_entry
-        }
-    } else if d.product == FinancialProductV1::Inverse {
-        1.0 / pos.average_entry - 1.0 / price
-    } else {
-        price - pos.average_entry
+    let (false, Some(basis)) = (lots == 0, basis) else {
+        return Ok(0);
     };
-    let count = if pos.lots == 0 {
-        0
+    let price = Fraction::decimal(fixing);
+    if !(close && p.kind.option()) {
+        return basis.realized_count(d, spec, spec.rounding, lots, &price);
+    }
+    let strike = Fraction::decimal(p.strike);
+    let intrinsic = if p.kind.call() {
+        price.minus(&strike)
     } else {
-        book_float(spec, quantity * m * value_per_unit)?
+        strike.minus(&price)
+    }
+    .or_zero();
+    let payoff = if p.kind.inverse_option() {
+        intrinsic.times(&price.inverted()?)
+    } else {
+        intrinsic
     };
-    Ok(count)
+    if d.product == FinancialProductV1::Premium {
+        cash_count(d, spec, spec.rounding, lots, &payoff)
+    } else {
+        basis.gain_count(d, spec, lots, &payoff)
+    }
 }

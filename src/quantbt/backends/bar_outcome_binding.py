@@ -1,6 +1,8 @@
 """Attach committed bar audit observers to existing execution owners."""
 import hashlib
+import math
 
+from ..core.entry_basis import COST_POLICY
 from ..core.bar_outcome_journal import BarOutcomeJournalV1
 from ..core.bar_outcome_source import bind_bar_outcome_source
 from ..core.outcome_source import OutcomeInvalid
@@ -16,14 +18,14 @@ def initialize_python_capture(owner, *, requested, currency):
     owner._bar_outcome_policy = policy
     owner._bar_outcome_market = _market(owner, policy)
     owner._bar_outcome_journal = BarOutcomeJournalV1(owner.symbols, owner.contract_sizes,
-        quantity_steps=owner.constraints.qty_step)
+        quantity_steps=owner.constraints.qty_step, carry_cost=True)
 
 
 def capture_python_funding(owner, bar, costs, total):
     journal = getattr(owner, "_bar_outcome_journal", None)
     if journal is None:
         return
-    near(float(costs.sum()), total, "Python funding entitlement total")
+    near(math.fsum(costs), total, "Python funding entitlement total")
     for symbol, (position, cost) in enumerate(zip(owner.current_pos, costs)):
         if position or cost:
             journal.funding(bar=bar, symbol=symbol, position=float(position), cost=float(cost))
@@ -45,7 +47,7 @@ def attach_python_result(result, owner):
         currency=owner._bar_outcome_currency, policy=dict(execution_policy=hashlib.sha256(policy.encode()).hexdigest(),
             market=owner._bar_outcome_market, chronology=owner.chronology.to_metadata(),
             quantity_steps=tuple(map(float,owner.constraints.qty_step)),
-            basis_arithmetic='stable_incremental_weighted_mean_v1',
+            basis_arithmetic=COST_POLICY,
             **({'liquidation_execution_v1':owner.liquidation_execution.to_metadata()}
                if owner.liquidation_execution is not None else {})))
 

@@ -1,0 +1,66 @@
+{
+  "attempt": "CL606-01",
+  "profile": "Synthetic offline. test_maintenance, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL606-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "1a127ef8e6f3df0d6f3f15f1ac9a79d5043a92d636bccc6a8f1733dadec6e93d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_maintenance": 12,
+    "test_restore": 3
+  },
+  "trace_kinds": {
+    "mid": 6,
+    "end": 6,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "499f99c244ba5e6a87105662ed3cf88d3db58b7898c113e1a96277197c2afc43",
+    "plan_copy.md": "5c542eb6528ae8afeef084e9ef577230da33cf2847c69494fe2e184810488024",
+    "direct.xml": "c2e52373f0a137829e96278039efd67656dd09fcc693c777e6b7e2f52a29e475",
+    "rebuilt.xml": "cc39b536bd8d1b3c258209a1757d43c6e5c9b36b8a175284369f06653ec82a5d",
+    "direct.trace.jsonl": "ee69d37e0ec625a9143167f84d06d6c6900bac1e7f58b79996edc346943088f6",
+    "rebuilt.trace.jsonl": "ee69d37e0ec625a9143167f84d06d6c6900bac1e7f58b79996edc346943088f6",
+    "report.md": "9a0e41d4087578a92241f9fc40c7412b6bc7a55e0d6bfbd726934cb6e0097184",
+    "cleanup.json": "40e0a7d275f8b5096b369bd0681cdcb3d0337a6337dd1ebe028f367c52ca9c26"
+  },
+  "failed_ids": [
+    "test_maintenance[liq-long-tp7-after-ioc]",
+    "test_restore[liq-long-tp7]"
+  ],
+  "reported_distinct_hashes": 15,
+  "assignment": "Hedge. Thanh lý Long trong khi Short treo TP mua dư, đổi riêng side.",
+  "pass_count_by_junit_per_role": 13,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_maintenance[liq-long-tp7-after-ioc]",
+    "request_hash": "5c2fed48c4e34f706518bb838d832b9c8c7344e28ec708d152abfaf9719c16ef",
+    "observed": {
+      "cash": 10800,
+      "liquidated": 0,
+      "lots": {
+        "long": 10,
+        "short": -6
+      },
+      "mm": 9.6,
+      "nav": 8.0,
+      "tp_working": 7
+    },
+    "expected": {
+      "cash": 3700,
+      "liquidated": 2,
+      "lots": {
+        "long": 8,
+        "short": -6
+      },
+      "mm": 8.4,
+      "nav": 17.0,
+      "tp_working": 7
+    }
+  }
+}

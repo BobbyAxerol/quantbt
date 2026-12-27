@@ -1,0 +1,39 @@
+{
+  "attempt": "CL899-01",
+  "profile": "Synthetic offline. test_a_receipt_after_the_horizon_changes_nothing, test_control_the_payment_itself_moves_a_day",
+  "receipt": ".maturin/claude-review-01/receipts/CL899-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6cd8af91435241407229e8e92698d1d6375620af6047809c7eef3183f525f7aa",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 62,
+  "trace_rows_per_role": 62,
+  "distinct_trace_request_hashes": 62,
+  "test_groups": {
+    "test_a_receipt_after_the_horizon_changes_nothing": 2,
+    "test_control_the_payment_itself_moves_a_day": 2,
+    "test_the_lots_of_the_fixing_and_the_day_of_the_posting": 54,
+    "test_two_sessions_one_receipt_day": 4
+  },
+  "trace_kinds": {
+    "contract": 58,
+    "future": 2,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "711349ce721a29a25ed22448a69278d9ac1052de0d2cff8ae93222ad8df2792b",
+    "plan_copy.md": "fc26676578ab69ac84a7b0915f4f9200a40a697430e4b21434b45dc04702fc7e",
+    "direct.xml": "ddee45d19cc514bd434d126f92c3c86fa3ec7116f1b21b21b722fc2e6991a594",
+    "rebuilt.xml": "68104635376fddc9225e9ab0de1247a7ebcbc65fd94f2ce782600da56d5fe349",
+    "direct.trace.jsonl": "0733dce71118425290af32aff4da41191b700bc870684a3fc457a2f520ae2475",
+    "rebuilt.trace.jsonl": "0733dce71118425290af32aff4da41191b700bc870684a3fc457a2f520ae2475",
+    "report.md": "a08436a2b7955d6fff33381515523478c4bbc305eafa46e106e55f64fd73208a",
+    "cleanup.json": "8ae735fc86d58b773df3047495b720cfa8a99aa3f8248349c7296d42f6ca62ef"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 62,
+  "assignment": "Funding cuối UTC, thay ngày receipt giữ nguyên phiên tính entitlement",
+  "pass_count_by_junit_per_role": 62,
+  "parent": "F15"
+}

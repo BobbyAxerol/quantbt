@@ -1,0 +1,33 @@
+{
+  "attempt": "CL265-01",
+  "profile": "Offline synthetic. One-nanosecond offset of the position increase",
+  "receipt": ".maturin/claude-review-01/receipts/CL265-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c876be427e2ee6438bc98c19801e0cac9b3c2512fab1f64dbd6cdb10750abf63",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_pinned_today_not_approved_add_arrives_one_ns_apart": 36
+  },
+  "trace_kinds": {
+    "pinned_today": 36
+  },
+  "sha256": {
+    "test_copy.py": "85a103f6fe16228bd6e3f70bd2314bad457630233bf40b3514dc2913a107864b",
+    "plan_copy.md": "c986c7e75f8d0ffc6f36f79c4ffb94d552ecb4c7826f522f8d2559c1227880dc",
+    "direct.xml": "19fb2a3b7f38ae5655419e8d4dea57bb45fecd3330c5408af0a28de7aecae44f",
+    "rebuilt.xml": "83e08a1c7581c3a0fd431de48c9c3a8f826e6ae88cdf79b4f896fe6fafce6196",
+    "direct.trace.jsonl": "73a180f8749320e9ac8b9f390737f0de4c3b4f27550f3ea9d79e09b4162152c4",
+    "rebuilt.trace.jsonl": "73a180f8749320e9ac8b9f390737f0de4c3b4f27550f3ea9d79e09b4162152c4",
+    "report.md": "553f8a2ae2c510fb9c8f3ecf0f5219035196aa3f95aaab368dfff44071eecd10",
+    "cleanup.json": "2059b2fabe56d150eaaf6e8c256727572f1d842116b8a256d23495c0c346d4ca"
+  },
+  "reviewer_reported": {
+    "requests": "36",
+    "comparisons": "24"
+  }
+}

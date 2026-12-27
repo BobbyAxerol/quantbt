@@ -17,6 +17,7 @@ from math import isclose, isfinite
 from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING, Dict, Mapping, Optional, Sequence, Union
+import sys
 import warnings
 
 import numpy as np
@@ -39,6 +40,7 @@ from .core.arbitrage import (
     CrossExchangeArbSpec,
     FundingArbitrageSpec,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     OptionsVolArbSpec,
     SpotPerpCashCarrySpec,
     StatArbPairSpec,
@@ -69,9 +71,12 @@ from .core.fill_replay_v2 import (
     FundingReplayTapeV2,
     run_fill_replay_v2_native,
 )
-from .core.market_tape import PreparedMarketTape, prepare_market_tape
+from .core.market_tape import PreparedMarketTape, market_utc_index, prepare_market_tape
+from .core.market_tape import standardize_compatibility_frame as _standardize_frame
+from .core.ohlcv_observations import require_executable_candles
 from .core.capital_returns import POSITIVE_CAPITAL_PREFIX, capital_prefix_returns
-from .core.preprocessor import PreparedMarketArrays, align_portfolio_prices, slice_prepared_market_arrays, validate_datetime
+from .core.preprocessor import (PreparedMarketArrays, align_portfolio_prices, normalize_series_clock, reindex_series_asof,
+                                slice_prepared_market_arrays, validate_datetime)
 from .core.market_calendar_v2 import (
     CalendarPolicyV2,
     MissingObservationPolicyV1,
@@ -415,10 +420,13 @@ class EndpointConfig:
                     require_chronological_owner(self.execution_contract,self.native_backend,self.reactive_runtime)
                     if self.mode.lower().strip()!='native_event_dca_grid':
                         raise ValueError('DCA cycle requires native_event_dca_grid with explicit Python V4')
-            from .core.ohlcv_sequence_notice import ConditionalProtectionWarning,structured_dca_protection_assumptions
+            from .core.ohlcv_sequence_notice import RetiredDcaWarning,structured_dca_protection_assumptions
             assumptions=structured_dca_protection_assumptions(self.structured_order_spec)
             if assumptions is not None and assumptions['can_reopen_after_exit']:
-                warnings.warn(assumptions['summary'],ConditionalProtectionWarning,stacklevel=3)
+                warnings.warn(assumptions['summary'],RetiredDcaWarning,stacklevel=3)
+            elif getattr(self.structured_order_spec, 'cycle_policy', None) == 'static_legacy':
+                warnings.warn("RETIRED static_legacy DCA. Use owned_actual_fill_v2 with V4 for new cycles.",
+                              RetiredDcaWarning, stacklevel=3)
 
     @property
     def v2_fee_rate(self) -> float:
@@ -429,35 +437,82 @@ class EndpointConfig:
         return self.v2_fee_rate
 
 
+_LEGACY_SINGLE_MODES = frozenset({
+    "single_signal",
+    "pct_equity",
+    "%_equity",
+    "signal_notional",
+    "dca_ladder",
+})
+_LEGACY_AUTO_MODES = frozenset({"pct_equity", "%_equity", "dca_ladder"})
+_LEGACY_AUTO_SIZINGS = frozenset({"pct_equity", "%_equity", "dca_ladder", "dca"})
+_WF_SCALAR_TARGETS = frozenset({
+    "",
+    "single_signal",
+    "pct_equity",
+    "%_equity",
+    "signal_notional",
+    "dca_ladder",
+    "dca",
+    "notional",
+    "unit",
+})
+
+
+def _uses_legacy_backtest_costs(
+    mode: str, sizing: str, backend: str, walkforward_target_mode: str = ""
+) -> bool:
+    backend_norm = str(backend).lower().strip()
+    if backend_norm not in {"auto", "legacy"}:
+        return False
+    mode_norm = str(mode).lower().strip()
+    sizing_norm = str(sizing).lower().strip()
+    if mode_norm in _LEGACY_SINGLE_MODES:
+        if backend_norm == "legacy":
+            return True
+        return mode_norm in _LEGACY_AUTO_MODES or sizing_norm in _LEGACY_AUTO_SIZINGS
+    if mode_norm == "walk_forward":
+        wf_target = str(walkforward_target_mode or "").lower().strip()
+        if wf_target in _WF_SCALAR_TARGETS:
+            if backend_norm == "legacy":
+                return True
+            return wf_target in _LEGACY_AUTO_SIZINGS or sizing_norm in _LEGACY_AUTO_SIZINGS
+    return False
+
+
 def _uses_pct_equity_costs(mode: str, sizing: str, backend: str) -> bool:
-    mode = mode.lower().strip()
-    return backend.lower().strip() in {"auto", "legacy"} and (
-        mode == "pct_equity" or (
-            mode in {"single_signal", "signal_notional", "%_equity", "walk_forward"}
-            and sizing.lower().strip() in {"pct_equity", "%_equity"}
-        )
-    )
+    return _uses_legacy_backtest_costs(mode, sizing, backend)
+
+
+def _require_legacy_fee_agreement(round_trip_fee: float, one_way_fee: float) -> None:
+    if not isclose(float(round_trip_fee) / 2.0, float(one_way_fee), rel_tol=0.0, abs_tol=1e-15):
+        raise ValueError("legacy BacktestEngine routes require fee_rate to equal legacy fee / 2 when both are supplied")
 
 
 def _require_pct_equity_fee_agreement(round_trip_fee: float, one_way_fee: float) -> None:
-    if not isclose(float(round_trip_fee) / 2.0, float(one_way_fee), rel_tol=0.0, abs_tol=1e-15):
-        raise ValueError("pct_equity requires fee_rate to equal legacy fee / 2 when both are supplied")
+    _require_legacy_fee_agreement(round_trip_fee, one_way_fee)
 
 
-def _resolve_pct_equity_execution(config: EndpointConfig) -> ExecutionConfig:
+def _resolve_legacy_backtest_execution(config: EndpointConfig) -> ExecutionConfig:
     fee_rate = float(config.v2_fee_rate)
     if not isfinite(fee_rate) or fee_rate < 0.0:
-        raise ValueError("pct_equity fee must be finite and >= 0")
-    _require_pct_equity_fee_agreement(config.fee, fee_rate)
+        raise ValueError("legacy BacktestEngine fee must be finite and >= 0")
+    _require_legacy_fee_agreement(config.fee, fee_rate)
     slippage = float(config.slippage)
     if not isfinite(slippage) or not 0.0 <= slippage < 1.0:
-        raise ValueError("pct_equity slippage must be finite and in [0, 1)")
+        raise ValueError("legacy BacktestEngine slippage must be finite and in [0, 1)")
     execution = config.execution
     if execution.slippage_bps == 0.0:
         return replace(execution, slippage_bps=slippage * 10_000.0) if slippage else execution
     if not isclose(execution.slippage_rate, slippage, rel_tol=0.0, abs_tol=1e-15):
-        raise ValueError("pct_equity requires ExecutionConfig.slippage_bps to equal legacy slippage when both are supplied")
+        raise ValueError(
+            "legacy BacktestEngine routes require ExecutionConfig.slippage_bps to equal legacy slippage when both are supplied"
+        )
     return execution
+
+
+def _resolve_pct_equity_execution(config: EndpointConfig) -> ExecutionConfig:
+    return _resolve_legacy_backtest_execution(config)
 
 
 @dataclass(frozen=True)
@@ -926,8 +981,13 @@ class QuantBTEndpoint:
         >>> result = endpoint.backtest(data=df, signal_col="position")
         """
         self.config = config or _config_from_kwargs(**kwargs)
-        if _uses_pct_equity_costs(self.config.mode, self.config.sizing, self.config.backend):
-            execution = _resolve_pct_equity_execution(self.config)
+        if _uses_legacy_backtest_costs(
+            self.config.mode,
+            self.config.sizing,
+            self.config.backend,
+            self.config.walkforward_target_mode,
+        ):
+            execution = _resolve_legacy_backtest_execution(self.config)
             if execution is not self.config.execution:
                 self.config = replace(self.config, execution=execution)
         reject_retired_event_contract(self.config.execution_contract)
@@ -1178,6 +1238,7 @@ class QuantBTEndpoint:
                 # The caller owns an isolated frame and has already proven the
                 # no-reindex/no-rename contract.  Avoid a second pandas deep
                 # copy before immediately packing immutable native arrays.
+                require_executable_candles(data, source="canonical native-event market")
                 frame = data
             else:
                 frame = _standardize_frame(data, datetime_index=datetime_index)
@@ -1523,6 +1584,9 @@ class QuantBTEndpoint:
         fills were generated. `accounting_backend="numba_v1"` preserves the
         historical single-symbol comparator. `"rust_v2"` selects the typed
         linear gross-cross authority with explicit funding replay support.
+        For ``bar_timestamp_semantics="open"``, pass the explicit close clock
+        in ``backtest(datetime_index=...)``. Row order and the declared
+        ``funding_phase`` are preserved at the explicit close boundaries.
         ``"native_currency_v1"`` accepts only ``financial_request=`` with the
         typed native-currency/carry contract, not a candle replay or matcher.
         """
@@ -1921,6 +1985,8 @@ class QuantBTEndpoint:
 
         Supported today:
 
+        - `LinearPackageArbSpec`: custom signed legs on one linear account,
+          atomic market IOC simulation at observed closes.
         - `BasisArbitrageSpec` and `StatArbPairSpec`: native event, native
           vectorized, and Nautilus best-effort leg validation.
         - `CalendarSpreadSpec`, `FundingArbitrageSpec`, and
@@ -1946,9 +2012,10 @@ class QuantBTEndpoint:
             return cls(_config_from_kwargs(**family_config_values(spec, facade="arbitrage",
                 arb_type=arb_type, backend=backend, default_backend="native_event", kwargs=kwargs)))
         metadata = dict(kwargs.pop("metadata", {}))
+        if isinstance(spec, LinearPackageArbSpec) and arb_type != spec.arb_type.value:
+            raise ValueError("LinearPackageArbSpec requires arb_type='linear_package_v1'")
         metadata["arb_type"] = arb_type
-        if isinstance(spec, StatArbPairSpec):
-            kwargs.setdefault("contract_size", None)
+        kwargs.setdefault("contract_size", None)
         return cls(
             _config_from_kwargs(
                 mode="arbitrage",
@@ -2023,6 +2090,16 @@ class QuantBTEndpoint:
                 "sizing": "native lots/currency counts require a separate family request",
                 "requires": "FamilyExecutionSpec with accounting_backend='native_currency_v1'",
                 "limits": "ARBITRAGE_NATIVE_CURRENCY_REQUIRED for legacy spot/debt/yield; no implicit legacy-spec translation",
+            },
+            "LinearPackageArbSpec": {
+                "status": "supported",
+                "backends": "native_event,native_vectorized",
+                "route": "run_package_arbitrage",
+                "account_profile": "linear_package_v1",
+                "admission_limits": "min_free_equity,max_gross_notional",
+                "rebalance": "signal change by default, also ratio change if freeze_on_entry=False",
+                "sizing": "target_base_qty,target_gross_notional,target_notional_to_base_qty",
+                "limits": "one venue and quote, signed linear legs, close MARKET IOC atomic simulation only; vectorized uses Numba units, no direct Rust target ABI",
             },
             "IndexBasketArbSpec": {
                 "status": "supported",
@@ -2126,14 +2203,14 @@ class QuantBTEndpoint:
                 "endpoint": "QuantBTEndpoint.nautilus_validation(...)",
                 "scope": "single-symbol target signal replay",
                 "order_types": "market delta orders generated by adapter",
-                "notes": "supports signal_notional, notional, unit, and %_equity sizing",
+                "notes": "supports signal_notional, notional, unit, and %_equity sizing; initial margin and liquidation are reported, not enforced",
             },
             "explicit_orders": {
                 "status": "supported",
                 "endpoint": "QuantBTEndpoint.orders(backend='nautilus', ...)",
                 "scope": "single-symbol OrderIntent replay",
                 "order_types": "market, limit, stop_market, stop_limit",
-                "notes": "preserves TIF, reduce_only, tags, price and trigger_price where Nautilus supports them",
+                "notes": "preserves TIF, reduce_only, tags, price and trigger_price where Nautilus supports them; initial margin and liquidation are reported, not enforced",
             },
             "lifecycle_commands": {
                 "status": "supported_native_event_adapter_aligned",
@@ -2154,35 +2231,35 @@ class QuantBTEndpoint:
                 "endpoint": "QuantBTEndpoint.nautilus_dca_grid(...)",
                 "scope": "base order, safety limit orders, TP/SL package",
                 "order_types": "market, limit, bracket/OCO exits",
-                "notes": "Phase 5.2C; compiles to explicit OrderIntent packages for Nautilus validation",
+                "notes": "Phase 5.2C; compiles to explicit OrderIntent packages for Nautilus validation; initial margin and liquidation are reported, not enforced",
             },
             "bracket_oco": {
                 "status": "experimental",
                 "endpoint": "QuantBTEndpoint.nautilus_bracket_orders(...)",
                 "scope": "entry plus linked stop-loss/take-profit exits",
                 "order_types": "bracket/OCO package",
-                "notes": "Phase 5.2C; sibling cancellation is handled by the Nautilus package strategy",
+                "notes": "Phase 5.2C; sibling cancellation is handled by the Nautilus package strategy; initial margin and liquidation are reported, not enforced",
             },
             "basket_pair": {
                 "status": "experimental",
                 "endpoint": "QuantBTEndpoint.basket(backend='nautilus', ...)",
                 "scope": "multi-leg frozen hedge-ratio packages",
                 "order_types": "per-leg explicit market/limit orders",
-                "notes": "Phase 5.2D; compiles BasketSpec signals into Nautilus package orders",
+                "notes": "Phase 5.2D; compiles BasketSpec signals into Nautilus package orders; uses portfolio_close_admission for initial margin at observed closes, maintenance liquidation is not enforced",
             },
             "multi_symbol_portfolio": {
                 "status": "experimental",
                 "endpoint": "QuantBTEndpoint.portfolio(backend='nautilus', ...)",
                 "scope": "position-matrix transitions across one Nautilus venue/account",
                 "order_types": "per-symbol target delta orders",
-                "notes": "Phase 5.2D; supports pre-scalable signal_notional/notional/unit modes",
+                "notes": "Phase 5.2D; supports pre-scalable signal_notional/notional/unit modes; uses portfolio_close_admission for initial margin at observed closes, maintenance liquidation is not enforced",
             },
             "arbitrage_package_orders": {
                 "status": "experimental",
                 "endpoint": "QuantBTEndpoint.arbitrage(..., backend='nautilus')",
                 "scope": "basis/stat-arb package validation",
                 "order_types": "package market orders",
-                "notes": "supported for selected arbitrage specs; not a general basket endpoint yet",
+                "notes": "supported for selected arbitrage specs; market IOC targets use portfolio_close_admission for initial margin at observed closes, maintenance liquidation is not enforced",
             },
             "parity_audit": {
                 "status": "supported",
@@ -2529,6 +2606,8 @@ class QuantBTEndpoint:
             validate_meta_route(wf_config)
         sizing = kwargs.pop("sizing", kwargs.pop("hedge_type", default_sizing))
         backend = kwargs.pop("backend", "auto")
+        if target_mode == "arbitrage":
+            kwargs.setdefault("contract_size", None)
         if wf_config.meta_selection is not None and target_mode == "single_signal" and sizing == "single_signal":
             sizing = "signal_notional"
         endpoint = cls(
@@ -3558,20 +3637,40 @@ class QuantBTEndpoint:
         return self.result
 
     def _run_fill_replay_v2(self, data, datetime_index, symbols, fill_replay, funding_replay):
-        if str(self.config.metadata.get("bar_timestamp_semantics", "close")).lower().strip() != "close":
+        semantics = str(self.config.metadata.get("bar_timestamp_semantics", "close")).lower().strip()
+        open_labeled = semantics == "open"
+        if open_labeled and datetime_index is None:
             raise NotImplementedError(
-                "fill_replay rust_v2 is certified for close-timestamp bars only"
+                "fill_replay rust_v2 requires close-timestamp bars or an explicit close datetime_index"
             )
+        if open_labeled and isinstance(data, PreparedMarketTape) and np.any(data.funding_event_mask):
+            raise ValueError("open-labeled replay requires funding_replay at the declared close boundaries")
+        source_timezone = self.config.metadata.get("source_timezone")
         tape = prepare_market_tape(
             data=data,
-            datetime_index=datetime_index,
+            datetime_index=None if open_labeled else datetime_index,
             symbols=symbols,
             funding_rate=0.0,
             use_funding=False,
             validation_mode="strict",
-            source_timezone=self.config.metadata.get("source_timezone"),
-            bar_timestamp_semantics="close",
+            source_timezone=source_timezone,
+            bar_timestamp_semantics=semantics,
         )
+        clock_metadata = {}
+        if open_labeled:
+            from .core.market_tape import bind_replay_close_axis
+
+            source_signature = tape.signature
+            tape = bind_replay_close_axis(tape, datetime_index, source_timezone=source_timezone)
+            clock_metadata = {
+                "bar_timestamp_semantics": "close",
+                "fill_replay_clock_normalization_v1": {
+                    "source_bar_timestamp_semantics": "open",
+                    "source_signature": source_signature,
+                    "canonical_close_signature": tape.signature,
+                    "row_order": "unchanged",
+                },
+            }
         contract_sizes = [_scalar_for_symbol(self.config.contract_size, symbol) for symbol in tape.symbols]
         if isinstance(fill_replay, FillReplayTapeV2):
             fill_tape = fill_replay
@@ -3626,6 +3725,7 @@ class QuantBTEndpoint:
         metadata = {
             **dict(self.config.metadata),
             **dict(replay.metadata),
+            **clock_metadata,
             "symbol": tape.symbols[0] if len(tape.symbols) == 1 else None,
             "symbols": list(tape.symbols),
             "phase": "59_linear_accounting_fill_replay_v2",
@@ -3643,6 +3743,7 @@ class QuantBTEndpoint:
             initial_capital=float(self.config.account.initial_capital),
             leverage=float(self.config.account.leverage),
             liquidated=bool(replay.score["liquidated"]),
+            liquidation_bar=replay.metadata["liquidation_bar"],
             fees=replay.fees,
             funding=replay.funding,
             margin=replay.margin if replay.margin is not None else pd.DataFrame(index=replay.equity.index),
@@ -3865,7 +3966,7 @@ class QuantBTEndpoint:
             slot_size=config.slot_size,
             min_qty=config.min_qty,
             min_notional=config.min_notional,
-            equity_fraction=config.alloc_per_trade,
+            equity_fraction=_pct_equity_fractions(config.alloc_per_trade),
         )
         accepted_positions = result.positions.copy(deep=True)
         requested_positions = pd.DataFrame(
@@ -4109,6 +4210,8 @@ class QuantBTEndpoint:
             "package_metadata": plan.metadata,
             "order_count_input": len(plan.orders),
         }
+        if isinstance(spec, DcaGridSpec) and spec.cycle_policy == "static_legacy":
+            params["retired_execution_model"] = "static_legacy"
         backend = _resolve_backend(self.config)
         if backend == "native_event":
             from .core.ohlcv_sequence_notice import structured_dca_protection_assumptions
@@ -4263,7 +4366,7 @@ class QuantBTEndpoint:
         spec = self.config.arbitrage_spec
         if spec is None:
             raise ValueError("arbitrage endpoint requires an arbitrage spec")
-        phase_g_package_specs = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec)
+        phase_g_package_specs = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec, LinearPackageArbSpec)
         schema_only_specs = (CrossExchangeArbSpec, TriangularArbSpec, OptionsVolArbSpec)
         if isinstance(spec, schema_only_specs):
             if isinstance(spec, OptionsVolArbSpec):
@@ -4281,6 +4384,11 @@ class QuantBTEndpoint:
                 f"got {type(spec).__name__}"
             )
         from .backends.linear_arbitrage_validation import validate_linear_arbitrage_spec
+        if isinstance(spec, LinearPackageArbSpec):
+            from .backends.linear_arbitrage_validation import validate_package_controls
+            # Previously serialized specs may bypass dataclass construction.
+            spec = replace(spec)
+            validate_package_controls(vars(self.config))
         validate_linear_arbitrage_spec(spec)
         backend = _resolve_backend(self.config)
         if backend not in ("native_event", "native_vectorized", "nautilus"):
@@ -4297,6 +4405,7 @@ class QuantBTEndpoint:
             datetime_index=datetime_index,
             symbols=symbols or spec_symbols,
             preserve_observations=True,
+            require_unique_clock=isinstance(spec, LinearPackageArbSpec),
         )
         if backend == "nautilus":
             if not isinstance(spec, (BasisArbitrageSpec, StatArbPairSpec)):
@@ -4318,6 +4427,7 @@ class QuantBTEndpoint:
         if backend == "native_event":
             self.engine = NativeEventBackend(
                 NativeEventConfig(
+                    _close_package=spec if isinstance(spec, LinearPackageArbSpec) else None,
                     account=self.config.account,
                     execution=self.config.execution,
                     fee_rate=self.config.v2_fee_rate,
@@ -4405,6 +4515,8 @@ class QuantBTEndpoint:
         from .walkforward import WalkForwardConfig
 
         wf_config = self.config.walkforward_config or WalkForwardConfig(target_mode=self.config.walkforward_target_mode)
+        if wf_config.calendar_contract != "legacy_v1":
+            closes, highs, lows = (_walkforward_price_series(prices) for prices in (closes, highs, lows))
         target_mode = self.config.walkforward_target_mode.lower().strip()
         if target_mode in {"pct_equity", "%_equity", "dca_ladder", "signal_notional", "single_signal", "unit", "notional"}:
             scalar_config = _walkforward_scoring_config(self.config, target_mode)
@@ -4422,6 +4534,12 @@ class QuantBTEndpoint:
                 raise ValueError("META_METHODOLOGY_UNSUPPORTED: optimizing param_ranges required")
             if target_mode in {"basket", "arbitrage"} and hedge_ratios is not None:
                 raise ValueError("META_ROUTE_UNSUPPORTED: external dynamic hedge ratios are not bound to IS/observer package scoring")
+        if hedge_ratios is not None and target_mode != "arbitrage":
+            raise ValueError("walk-forward hedge_ratios require target_mode='arbitrage'")
+        if not (symbols or self.config.symbols):
+            package_spec = {"arbitrage": self.config.arbitrage_spec, "basket": self.config.basket}.get(target_mode)
+            if package_spec is not None:
+                symbols = tuple(leg.symbol for leg in package_spec.legs)
         native_proxy_scorer_required = (
             wf_config.scoring_backend == "proxy"
             and str(wf_config.proxy_validation_mode).lower().strip() != "off"
@@ -4437,6 +4555,7 @@ class QuantBTEndpoint:
                 market_highs=highs,
                 market_lows=lows,
                 market_datetime_index=datetime_index,
+                market_hedge_ratios=hedge_ratios,
                 meta_metric_support=meta_enabled or wf_config.flat_selector == "feasible_support_projection_v1",
             )
             if wf_config.scoring_backend == "endpoint" or native_proxy_scorer_required
@@ -4463,7 +4582,7 @@ class QuantBTEndpoint:
         self, data, closes, highs, lows, hedge_ratios, datetime_index, symbols, params, param_ranges,
         *, wf_config, target_mode, scorer, native_proxy_scorer_required, meta_history,
     ):
-        from .walkforward import WalkForwardEngine
+        from .walkforward import WalkForwardEngine, _align_data_to_datetime_index
 
         engine = WalkForwardEngine(
             strategy=self.config.strategy_class,
@@ -4491,6 +4610,30 @@ class QuantBTEndpoint:
                 scope.require_scored_index(stitched.index)
                 data = _slice_wf_data_to_index(data, scope.scored_index)
                 datetime_index = scope.scored_index
+        if wf_config.calendar_contract != "legacy_v1":
+            indexed = next(iter(stitched.values())) if isinstance(stitched, dict) else stitched
+            positional_clock = indexed.index if datetime_index is not None else None
+            original_index = datetime_index if datetime_index is not None else (
+                data.index if isinstance(data, (pd.DataFrame, pd.Series)) else None
+            )
+            datetime_index = indexed.index
+            if (
+                isinstance(original_index, pd.DatetimeIndex)
+                and original_index.freq is not None
+                and isinstance(datetime_index, pd.DatetimeIndex)
+                and datetime_index.freq is None
+                and original_index.tz == datetime_index.tz
+                and original_index.equals(datetime_index)
+            ):
+                datetime_index = original_index
+            data = _align_data_to_datetime_index(
+                data, datetime_index, calendar_contract=wf_config.calendar_contract,
+                positional_clock=positional_clock,
+            )
+            if wf_config.calendar_contract == "intersection_v2":
+                closes, highs, lows = (
+                    _walkforward_price_series(prices, datetime_index) for prices in (closes, highs, lows)
+                )
         account_policy = str(wf_result.metadata.get("fold_account_policy", "carry_position"))
         account_plan = dict(wf_result.metadata.get("account_execution_plan", {}) or {})
         if account_policy == "reset_flat":
@@ -4877,6 +5020,7 @@ class QuantBTEndpoint:
             datetime_index=datetime_index,
             symbols=symbol_list,
             preserve_observations=True,
+            portfolio_union=backend == "native_portfolio" and self.config.mode.lower().strip() == "portfolio",
         )
         if backend == "nautilus":
             from .core.nautilus_liquidity import is_native_candle_profile
@@ -5023,11 +5167,12 @@ class QuantBTEndpoint:
         resolve_market_targets=False, target_constraints=None,
     ):
         from .adapters.nautilus import NautilusBackendConfig, NautilusBacktestEngine
-        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals
+        from .adapters.nautilus.instruments import require_distinct_binance_perpetuals, require_unit_contracts
         from .adapters.nautilus.package_admission import require_legacy_bracket_clock
         from .core.nautilus_liquidity import is_native_candle_profile
 
         require_distinct_binance_perpetuals(symbols)
+        require_unit_contracts(symbols, self.config.contract_size, self.config.instruments)
         if is_native_candle_profile(self.config.execution_contract):
             if resolve_market_targets:
                 raise NotImplementedError("native candle packages require explicit order quantities")
@@ -5213,9 +5358,14 @@ def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
         metadata["event_driven_facade"] = dict(config.metadata["event_driven_facade"])
     payload = _endpoint_run_config_payload(config)
     _sync_applied_nautilus_config(payload, metadata)
+    if config.mode == "fill_replay" and payload["execution"]["slippage_bps"]:
+        # The supplied fills already carry their prices; report what was applied.
+        payload["requested_execution"] = dict(payload["execution"])
+        payload["execution"].update(slippage_bps=0.0, slippage_policy="supplied_fill_prices")
     if config.mode == "options":
         payload["requested_funding"] = payload["funding"]
         payload["funding"] = {"use_funding": False, "funding_rate": None, "policy": "option_settlement_events"}
+    _observe_nautilus_margin(result, config, payload)
     metadata["run_config"] = payload
     metadata.setdefault("initial_capital", payload["account"]["initial_capital"])
     metadata.setdefault("leverage", payload["account"]["leverage"])
@@ -5227,6 +5377,60 @@ def _attach_endpoint_run_config(result, config: EndpointConfig) -> None:
     metadata.setdefault("slippage", payload["execution"]["legacy_slippage_rate"])
     metadata.setdefault("slippage_bps", payload["execution"]["slippage_bps"])
     metadata.setdefault("use_funding", payload["funding"]["use_funding"])
+
+
+def _ignored_nautilus_contract_size(symbols, contract_size):
+    if contract_size is None:
+        return None
+    if isinstance(contract_size, dict):
+        ignored = {s: float(v) for s, v in contract_size.items() if s in symbols and v is not None and float(v) != 1.0}
+        return ignored or None
+    val = float(contract_size)
+    return val if val != 1.0 else None
+
+
+def _observe_nautilus_margin(result, config: EndpointConfig, payload: Dict) -> None:
+    """Say which margin rules a generic Nautilus run left unenforced, without changing it."""
+    if payload.get("backend") != "nautilus" or "native_candle_execution" in payload or not len(result.equity):
+        return
+    # Update reject_on_insufficient_margin BEFORE try so an observer error cannot leave a false True.
+    admission = "portfolio_close_admission" in result.metadata
+    if not admission:
+        payload["execution"]["reject_on_insufficient_margin"] = False
+    try:
+        from .adapters.nautilus.margin_observation import observe_margin, warn_unenforced
+
+        raw_step = result.metadata.get("qty_step") or result.metadata.get("lot_size")
+        # Generic Nautilus routes instantiate make_binance_perpetual (native multiplier 1.0)
+        # and reject non-unit sizes on traded symbols before dispatch.
+        observation = observe_margin(
+            result,
+            leverage=config.account.leverage,
+            maintenance_ratio=config.account.maintenance_ratio,
+            admission=admission,
+            multiplier=1.0,
+            size_increments=raw_step,
+        )
+        ignored_cs = _ignored_nautilus_contract_size(result.symbols, config.contract_size)
+        if ignored_cs is not None:
+            observation["ignored_contract_size"] = ignored_cs
+        result.metadata["nautilus_margin_observation_v1"] = observation
+    except Exception as exc:
+        result.metadata["nautilus_margin_observation_v1"] = {
+            "schema": "nautilus-margin-observation-v1",
+            "status": "observation_error",
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+        warnings.warn(
+            f"Nautilus margin observation failed ({type(exc).__name__}: {exc}); "
+            "the completed backtest result was not modified.",
+            UserWarning,
+            stacklevel=_caller_stacklevel(),
+        )
+        return
+    # Emit warning OUTSIDE try so callers using -W error receive the UserWarning cleanly
+    # instead of having it swallowed and overwritten as observation_error.
+    warn_unenforced(observation, stacklevel=_caller_stacklevel())
 
 
 def _sync_applied_nautilus_config(payload: Dict, metadata: Dict) -> None:
@@ -5466,7 +5670,30 @@ def _require_matching_metadata(metadata: Dict, key: str, value: object) -> None:
     metadata[key] = value
 
 
+_ROUTES_WITHOUT_SLIPPAGE = {
+    "options": "option chain and `option_execution`",
+    "fill_replay": "supplied fills",
+}
+
+
+def _price_owner_without_slippage(mode: str, backend: object) -> Optional[str]:
+    if str(backend).lower().strip() == "nautilus":
+        return "Nautilus matcher"
+    return _ROUTES_WITHOUT_SLIPPAGE.get(mode)
+
+
+def _caller_stacklevel() -> int:
+    """Stack level of the first frame outside this module, seen from its caller."""
+    frame, level = sys._getframe(1), 1
+    while frame.f_back is not None and frame.f_globals.get("__name__") == __name__:
+        frame, level = frame.f_back, level + 1
+    return level
+
+
 def _config_from_kwargs(**kwargs) -> EndpointConfig:
+    if isinstance(kwargs.get("arbitrage_spec"), LinearPackageArbSpec):
+        from .backends.linear_arbitrage_validation import validate_package_controls
+        validate_package_controls(kwargs)
     mode_name = str(kwargs.get("mode", "")).lower().strip()
     if mode_name == "portfolio" and "funding_rate" in kwargs and kwargs["funding_rate"] is None:
         # An explicit None requests the portfolio model's default rate.
@@ -5507,6 +5734,8 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
     if slippage_bps is not None and legacy_slippage_supplied:
         raise ValueError("pass either slippage_bps or legacy slippage, not both")
     execution_supplied = execution is not None
+    converted_legacy_slippage = False
+    price_owner = _price_owner_without_slippage(mode_name, kwargs.get("backend", "auto"))
     if execution is None:
         if slippage_bps is not None:
             execution = ExecutionConfig(slippage_bps=float(slippage_bps))
@@ -5520,21 +5749,51 @@ def _config_from_kwargs(**kwargs) -> EndpointConfig:
                 "QuantBT native endpoints use slippage_bps as the source of truth; "
                 "legacy slippage was converted to slippage_bps for compatibility.",
                 DeprecationWarning,
-                stacklevel=3,
+                stacklevel=_caller_stacklevel(),
             )
             execution = ExecutionConfig(slippage_bps=float(legacy_slippage_value) * 10_000.0)
+            converted_legacy_slippage = True
         else:
             execution = ExecutionConfig(slippage_bps=0.0)
 
-    if _uses_pct_equity_costs(mode_name or "single_signal", kwargs.get("sizing", "signal_notional"),
-                             kwargs.get("backend", "auto")):
+    uses_legacy_costs = _uses_legacy_backtest_costs(
+        mode_name or "single_signal",
+        kwargs.get("sizing", "signal_notional"),
+        kwargs.get("backend", "auto"),
+        kwargs.get("walkforward_target_mode", ""),
+    )
+    if uses_legacy_costs:
         fee_rate = kwargs.get("fee_rate")
         if fee_rate is not None:
             if "fee" in kwargs:
-                _require_pct_equity_fee_agreement(kwargs["fee"], fee_rate)
+                _require_legacy_fee_agreement(kwargs["fee"], fee_rate)
             kwargs["fee"] = float(fee_rate) * 2.0
         if not legacy_slippage_supplied and (slippage_bps is not None or execution_supplied):
             kwargs["slippage"] = execution.slippage_rate
+    elif legacy_slippage_supplied and not converted_legacy_slippage and legacy_slippage_value is not None:
+        try:
+            _legacy_slip_nonzero = float(legacy_slippage_value) != 0.0
+        except (TypeError, ValueError):
+            _legacy_slip_nonzero = True
+        if _legacy_slip_nonzero:
+            advice = (
+                f"This route has no `slippage_bps` either; its fill prices come from the {price_owner}."
+                if price_owner is not None
+                else "Pass `slippage_bps` (or `execution=ExecutionConfig(slippage_bps=...)`) instead."
+            )
+            warnings.warn(
+                "QuantBT native endpoints ignore legacy `slippage`: the supplied value is "
+                "not applied to execution. " + advice,
+                UserWarning,
+                stacklevel=_caller_stacklevel(),
+            )
+    if price_owner is not None and mode_name != "options" and execution.slippage_bps:
+        # Options already refuse this setting by name.
+        warnings.warn(
+            f"`slippage_bps` is not applied on this route; its fill prices come from the {price_owner}.",
+            UserWarning,
+            stacklevel=_caller_stacklevel(),
+        )
 
     dca_kwargs = kwargs.pop("dca_kwargs", {})
     for key in (
@@ -5642,6 +5901,7 @@ def _make_walkforward_endpoint_scorer(
     market_lows=None,
     market_datetime_index=None,
     meta_metric_support=False,
+    market_hedge_ratios=None,
 ):
     if config.wfo_financial_provider is not None:
         from .backends.financial_wfo_scorer import FinancialWfoEndpointScorerV1
@@ -5657,6 +5917,7 @@ def _make_walkforward_endpoint_scorer(
         market_highs=market_highs,
         market_lows=market_lows,
         market_datetime_index=market_datetime_index,
+        market_hedge_ratios=market_hedge_ratios,
         **({"meta_metric_support": True} if meta_metric_support else {}),
     )
 
@@ -5755,6 +6016,7 @@ class QuantBTPreparedContext:
                 datetime_index=datetime_index,
                 symbols=symbol_list,
                 preserve_observations=True,
+                portfolio_union=True,
             )
             fee_oneway = config.canonical_one_way_fee_rate
             backend = NativePortfolioBackend(
@@ -5907,6 +6169,7 @@ class _WalkForwardEndpointScorer:
         market_lows=None,
         market_datetime_index=None,
         *,
+        market_hedge_ratios=None,
         meta_metric_support=False,
     ):
         self.config = config
@@ -5922,6 +6185,7 @@ class _WalkForwardEndpointScorer:
         self.market_highs = market_highs
         self.market_lows = market_lows
         self.market_datetime_index = market_datetime_index
+        self.market_hedge_ratios = market_hedge_ratios
         self.meta_metric_support = bool(meta_metric_support)
         self.mode5_metric_policy = None
         if wf_config is not None and wf_config.mode5_calibration is not None:
@@ -6019,6 +6283,24 @@ class _WalkForwardEndpointScorer:
                 "reference_fallback": "original_result_required_not_scalar_placeholder",
                 "prepared_witness": "qualified_same_pass_native_support_only",
             }
+
+    def validate_walkforward_plan(self, index, folds) -> None:
+        """Use the study's market calendar before any prepared or fallback score."""
+        if self.wf_config is None or self.wf_config.calendar_contract == "legacy_v1":
+            return
+        from .walkforward import _align_data_to_datetime_index
+
+        positional_clock = index if self.market_datetime_index is not None else None
+        self.market_data = _align_data_to_datetime_index(
+            self.market_data, index, calendar_contract=self.wf_config.calendar_contract,
+            positional_clock=positional_clock,
+        )
+        self.market_datetime_index = index
+        if self.wf_config.calendar_contract == "intersection_v2":
+            self.market_closes, self.market_highs, self.market_lows = (
+                _walkforward_price_series(prices, index)
+                for prices in (self.market_closes, self.market_highs, self.market_lows)
+            )
 
     def bind_walkforward_context(self, context) -> None:
         """Bind one run-local prepared WFO snapshot to this scorer instance."""
@@ -6186,6 +6468,7 @@ class _WalkForwardEndpointScorer:
         self.market_highs = None
         self.market_lows = None
         self.market_datetime_index = None
+        self.market_hedge_ratios = None
         self._single_market_maps.clear()
         self._single_market_cache.clear()
         self._single_full_market_cache.clear()
@@ -6221,14 +6504,22 @@ class _WalkForwardEndpointScorer:
         score_config = (self._execution_trial_config if report_level is None
             else replace(self.score_config, report_level=report_level))
         temp = QuantBTEndpoint(score_config)
-        sliced_data = _slice_wf_data_to_index(data, index)
         symbol_list = self._symbol_list(output)
+        if self.market_closes is not None and score_config.mode in {"portfolio", "arbitrage", "basket"}:
+            inputs = dict(closes=self.market_closes, highs=self.market_highs, lows=self.market_lows,
+                          datetime_index=index, symbols=symbol_list)
+            if score_config.mode == "portfolio":
+                return temp.backtest(positions=output, **inputs)
+            return temp.backtest(signal=output, hedge_ratios=self.market_hedge_ratios, **inputs)
+        sliced_data = _slice_wf_data_to_index(data, index)
         from .wfo_execution import EXECUTION_ROUTES, execute_window
         if self.target_mode in EXECUTION_ROUTES:
             return execute_window(score_config, sliced_data, output.slice(index), symbols=symbol_list)
         if self.score_config.mode == "portfolio":
             return temp.backtest(data=sliced_data, positions=output, symbols=symbol_list)
-        return temp.backtest(data=sliced_data, signal=output, symbols=symbol_list)
+        return temp.backtest(
+            data=sliced_data, signal=output, symbols=symbol_list, hedge_ratios=self.market_hedge_ratios,
+        )
 
     def _score_single_vectorized_prepared(
         self,
@@ -6742,6 +7033,22 @@ def _intrabar_fills_to_frame(fills) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _walkforward_price_series(prices, index: Optional[pd.DatetimeIndex] = None):
+    """Normalize split price inputs and keep only eligible source observations."""
+    if prices is None:
+        return None
+    normalized = {}
+    for symbol, series in prices.items():
+        if isinstance(series, pd.Series):
+            clock = market_utc_index(series.index)
+            if not clock.equals(series.index):
+                series = series.set_axis(clock)
+            if index is not None:
+                series = series.loc[clock.isin(index)]
+        normalized[symbol] = series
+    return normalized
+
+
 def _slice_wf_data_to_index(data, index: pd.DatetimeIndex):
     if isinstance(data, pd.DataFrame):
         return data.reindex(index).copy()
@@ -6765,11 +7072,16 @@ def _normalize_single_data(data, signal, signal_col, datetime_index):
     sig = signal if signal is not None else _signal_from_data(frame, signal_col)
     if sig is None:
         raise ValueError("single-symbol endpoint requires signal or signal_col")
-    sig = sig.copy()
-    if isinstance(sig.index, pd.DatetimeIndex):
-        sig.index = sig.index.tz_localize("UTC") if sig.index.tz is None else sig.index.tz_convert("UTC")
-    sig = sig[~sig.index.duplicated(keep="first")].reindex(frame.index, method="ffill").fillna(0.0)
+    sig = _align_series(sig, frame.index).fillna(0.0)
     return frame, frame.index, sig
+
+
+def _pct_equity_fractions(allocation):
+    from .sizing.fractions import pct_equity_fraction
+
+    if isinstance(allocation, dict):
+        return {symbol: pct_equity_fraction(value) for symbol, value in allocation.items()}
+    return pct_equity_fraction(allocation)
 
 
 def _bind_legacy_single_inputs(config: EndpointConfig, instrument: str) -> EndpointConfig:
@@ -6833,16 +7145,30 @@ def _intrabar_marker_columns(frame: pd.DataFrame) -> list[str]:
     return found
 
 
-def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *, preserve_observations=False):
+def _normalize_symbol_data(data, closes, highs, lows, datetime_index, symbols, *,
+                           preserve_observations=False, portfolio_union=False, require_unique_clock=False):
     if closes is None:
         if not isinstance(data, dict):
             raise ValueError("multi-symbol endpoint requires data dict or explicit closes")
-        frames = {s: _standardize_frame(data[s], datetime_index=None) for s in (symbols or data)}
+        frames = {
+            s: _standardize_frame(data[s], datetime_index=None, require_unique_clock=require_unique_clock)
+            for s in (symbols or data)
+        }
         closes = {s: frame["close"] for s, frame in frames.items()}
         highs = {s: frame.get("high", frame["close"]) for s, frame in frames.items()}
         lows = {s: frame.get("low", frame["close"]) for s, frame in frames.items()}
     symbol_list = list(symbols or closes)
     idx = _ensure_utc_index(datetime_index if datetime_index is not None else closes[symbol_list[0]].index)
+    if portfolio_union and datetime_index is None and len(symbol_list) > 1:
+        # Valuation and tradability are aligned separately. A missing row
+        # must not remove another market's execution opportunity.
+        for symbol in symbol_list[1:]:
+            if not isinstance(closes[symbol], pd.Series):
+                continue
+            clock = _ensure_utc_index(closes[symbol].index)
+            if not idx.equals(clock):
+                idx = idx.union(clock)
+        idx = validate_datetime(idx)
 
     def market_map(source):
         if preserve_observations:
@@ -6968,42 +7294,6 @@ def _annotate_orders_for_depth(orders: Sequence[OrderIntent], params: Dict) -> t
             metadata.setdefault("package_id", str(package_id))
         out.append(replace(order, metadata=metadata))
     return tuple(out)
-
-
-def _standardize_frame(data, datetime_index=None) -> pd.DataFrame:
-    if not isinstance(data, pd.DataFrame):
-        raise ValueError("data must be a pandas DataFrame")
-    frame = data.copy()
-    frame = frame.rename(
-        columns={
-            "Datetime": "timestamp",
-            "Date": "timestamp",
-            "Timestamp": "timestamp",
-            "Open": "open",
-            "High": "high",
-            "Low": "low",
-            "Close": "close",
-            "Volume": "volume",
-        }
-    )
-    if datetime_index is not None:
-        frame.index = _ensure_utc_index(datetime_index)
-    elif "timestamp" in frame.columns:
-        frame["timestamp"] = pd.to_datetime(frame["timestamp"], utc=True, errors="coerce")
-        frame = frame.dropna(subset=["timestamp"]).set_index("timestamp")
-    else:
-        frame.index = _ensure_utc_index(frame.index)
-    frame = frame[~frame.index.duplicated(keep="first")].sort_index()
-    if "close" not in frame.columns:
-        raise ValueError("data must contain close/Close")
-    for col in ("high", "low"):
-        if col not in frame.columns:
-            frame[col] = frame["close"]
-    if "open" not in frame.columns:
-        frame["open"] = frame["close"]
-    if "volume" not in frame.columns:
-        frame["volume"] = 0.0
-    return frame
 
 
 def _is_native_event_canonical_frame(data) -> bool:
@@ -7268,11 +7558,9 @@ def _infer_index(data, datetime_index):
 
 
 def _ensure_utc_index(index) -> pd.DatetimeIndex:
-    return pd.DatetimeIndex(pd.to_datetime(index, utc=True))
+    return market_utc_index(index)
 
 
 def _align_series(series: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
-    ser = series.copy()
-    if isinstance(ser.index, pd.DatetimeIndex):
-        ser.index = ser.index.tz_localize("UTC") if ser.index.tz is None else ser.index.tz_convert("UTC")
-    return ser[~ser.index.duplicated(keep="first")].reindex(idx, method="ffill")
+    ser = normalize_series_clock(series)
+    return reindex_series_asof(ser[~ser.index.duplicated(keep="first")], idx)

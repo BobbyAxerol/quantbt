@@ -1,0 +1,38 @@
+{
+  "attempt": "CL289-01",
+  "profile": "Offline synthetic. V1 and V2 event identity and continuity guards",
+  "receipt": ".maturin/claude-review-01/receipts/CL289-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a01aa16b523f9e61d3db1a3642d0ae8269544f101c7c54827c73927d1aa11aeb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 90,
+  "trace_rows_per_role": 90,
+  "distinct_trace_request_hashes": 90,
+  "test_groups": {
+    "test_one_changed_attribute_picks_its_own_guard": 90
+  },
+  "trace_kinds": {
+    "control": 10,
+    "guard": 80
+  },
+  "sha256": {
+    "test_copy.py": "336a47b6a77394cee159037ad5ae9be0d1a9310854306f15c958436ce55eb797",
+    "plan_copy.md": "83b00b258fe4bd644a7163b09145e5a2f742e68d4a8cb13616bb0542340e8fa3",
+    "direct.xml": "18b36d1d8675552594e153eb418ec35df2a80167ef1441f7de0246d45ebf68d6",
+    "rebuilt.xml": "ed2fee2690da67baaf9cf3d5562489ba85b855ca066d02bceef625279192e7b5",
+    "direct.trace.jsonl": "4566129a63448427b3003dca6808f6f8f61dd4dc5c118ac900cbb96d5a568ebc",
+    "rebuilt.trace.jsonl": "4566129a63448427b3003dca6808f6f8f61dd4dc5c118ac900cbb96d5a568ebc",
+    "report.md": "62186ccb3dcfbcc6ed3f8c457f52c47e68b45e53b6982a545fe823a30e8d2ba3",
+    "cleanup.json": "d0d95c8b50c4ab2d5ab51bb6b4a1029f01426663bfb85a0c726751235f90cb10"
+  },
+  "reviewer_reported": {
+    "requests": "90",
+    "comparisons": "80"
+  },
+  "independent_replay": {
+    "cases": 90,
+    "trace": "4566129a63448427b3003dca6808f6f8f61dd4dc5c118ac900cbb96d5a568ebc"
+  }
+}

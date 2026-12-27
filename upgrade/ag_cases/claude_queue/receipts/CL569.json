@@ -1,0 +1,55 @@
+{
+  "attempt": "CL569-04",
+  "profile": "Synthetic offline. test_far_above_threshold, test_other_symbol_threshold",
+  "receipt": ".maturin/claude-review-01/receipts/CL569-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d0fba808eefdd2ba817127091c5f87b911cfaecc78e35975b6525b1f64610ce5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_far_above_threshold": 6,
+    "test_other_symbol_threshold": 6,
+    "test_reduce_itself_held_like_exact": 4
+  },
+  "trace_kinds": {
+    "threshold": 6,
+    "ample": 6,
+    "self": 4
+  },
+  "sha256": {
+    "test_copy.py": "5c1020baa953299ab21a5b0bc67ff87ab0daad844dfed7381589905b68f203dd",
+    "plan_copy.md": "3b7346575d6c3dcf55767272449d1a086959300a290f7d7267b50070885acc1f",
+    "direct.xml": "40dbf1abc5927b05912c71b0a5d1c91c3baf17ee3cf64309f1effc614a850417",
+    "rebuilt.xml": "200adc96edf44f6f38e0c624e8c2bfefdd207ea9697e204e2d24aeb0c8e06dd3",
+    "direct.trace.jsonl": "441246aaca41df8177e70c93019c6d18c34f58770b076335466fa08e00568e5c",
+    "rebuilt.trace.jsonl": "441246aaca41df8177e70c93019c6d18c34f58770b076335466fa08e00568e5c",
+    "report.md": "548c8c6733768224d58b3566563906f856338f083494ffe87683e02ac3b69b71",
+    "cleanup.json": "85f2f0b1276d58fc5ba81b46d8556d20119ea8befc3244580d0ecae5933452d2"
+  },
+  "failed_ids": [
+    "test_far_above_threshold[11-open]",
+    "test_far_above_threshold[11-reduce]",
+    "test_other_symbol_threshold[11-at]",
+    "test_other_symbol_threshold[11-one-cent-below]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "Sát ngưỡng IM, so lượng reduce bị cắt với lệnh đúng cỡ và phí tối thiểu nhiều mức. Một quantum chênh phải dẫn về đúng nguyên nhân.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_other_symbol_threshold[11-one-cent-below]",
+    "request_hash": "a124cd2d67b1457960f06e5bd5461e7b867381d45d0c4c64ad5a5bbe050b8ff5",
+    "observed": {
+      "accepted": false,
+      "path_reason": true
+    },
+    "expected": {
+      "accepted": false,
+      "path_reason": false
+    }
+  }
+}

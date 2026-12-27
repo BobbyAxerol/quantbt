@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
     ("1.3.0rc1", "0.4.5", True),
     ("1.3.0", "0.4.5", True),
     ("1.4.0", "0.4.6", True),
+    ("1.5.0", "0.4.7", True),
 ])
 def test_public_consumer_requires_qms_for_successor_pairs(core, native, required):
     from tools.verify_public_native_consumer import requires_qms_proof

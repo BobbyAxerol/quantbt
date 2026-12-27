@@ -1,0 +1,64 @@
+{
+  "attempt": "CL604-01",
+  "profile": "Synthetic offline. test_restore, test_shrink_then_mandate",
+  "receipt": ".maturin/claude-review-01/receipts/CL604-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "d3c18ca16c79f6d04b1591cc370f540cda4f21a98e10b0f7479132ceca85c9eb",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_restore": 2,
+    "test_shrink_then_mandate": 24
+  },
+  "trace_kinds": {
+    "mid": 12,
+    "end": 12,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "8b3965b6c545ac1ffdbdba0652b431507a4d976a7febda4754cafebb2f4d1143",
+    "plan_copy.md": "4a84ee7441ec234fe703dccf2611ddf12b5c7c0a9b81d88dbf8b6b023968a7e9",
+    "direct.xml": "95e3d18b67524a04e42138835115219140901fd380e385a1007e541d0b0dea0a",
+    "rebuilt.xml": "73affd7f7b956fe34260415fae827bb73b8f894a17e6db5a3d8cdfef164da51f",
+    "direct.trace.jsonl": "81c4f58a0118704c3bca10caa3960e91ef997be6413f3a5e73f0451a074b5b3f",
+    "rebuilt.trace.jsonl": "81c4f58a0118704c3bca10caa3960e91ef997be6413f3a5e73f0451a074b5b3f",
+    "report.md": "3451de3353cc7a73f58e4eac4c2be7e95ed8a59381a99325bb7bfb3a57491688",
+    "cleanup.json": "58a175ff44c1e37a6b317c75af8598b2bdfdf11c96abdb79869b25acd713c84d"
+  },
+  "failed_ids": [
+    "test_restore[1]",
+    "test_restore[2]",
+    "test_shrink_then_mandate[6-1-after-mandate]",
+    "test_shrink_then_mandate[6-2-after-mandate]"
+  ],
+  "reported_distinct_hashes": 26,
+  "assignment": "Mandate NET sau khi recorded fill giảm B, TP mua từ đúng thành dư, giữ nguyên mark A.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_shrink_then_mandate[6-1-after-mandate]",
+    "request_hash": "6673f7b9b3a60136456b6f7742442bfb09cc2e677c0aa273caab640e6c3bdda3",
+    "observed": {
+      "cash": 15800,
+      "liquidated": 0,
+      "lots": {
+        "0": 10,
+        "1": -5
+      },
+      "tp_working": 6
+    },
+    "expected": {
+      "cash": 8700,
+      "liquidated": 2,
+      "lots": {
+        "0": 8,
+        "1": -5
+      },
+      "tp_working": 6
+    }
+  }
+}

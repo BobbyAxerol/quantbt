@@ -1,0 +1,409 @@
+{
+  "scope": "Launcher qualification and intake only. No Claude attempts consumed. No runtime acceptance.",
+  "launcher": "0e346210038875d0e45b950dd681fa93f672e3410f3a8fe97fb3ceb1b405ac31",
+  "runner": "3cd61b52b4b247d440f113712e9ae8ef6a2ab1850425f3f5dc5771ed23905ca2",
+  "ticket": "9fe1de834133c5f0e1b83b71bb225b3db280b5f7f7a79051d902334bd554be39",
+  "checks": [
+    [
+      "CL00 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL99 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL010 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL139 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL1000 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL1xx 01 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL140 00 probe",
+      "2",
+      "2"
+    ],
+    [
+      "CL140 01 main",
+      "2",
+      "2"
+    ],
+    [
+      "CL150 01 probe",
+      "6",
+      "6"
+    ],
+    [
+      "CL140 01 quick",
+      "4",
+      "4"
+    ],
+    [
+      "CL179 01 probe",
+      "75",
+      "75"
+    ],
+    [
+      "CL140 01 probe",
+      "1",
+      "1"
+    ],
+    [
+      "CL140 01 probe",
+      "5",
+      "5"
+    ],
+    [
+      "CL179 01 probe",
+      "0",
+      "0"
+    ]
+  ],
+  "artifacts": ".maturin/codex-cl140-launch",
+  "replays": {
+    "CL103-04": {
+      "tests_per_role": 100,
+      "failed_per_role": 20,
+      "trace": "0eb630c39ac002156ba1c87053a0ca048638cc0b5564a779bdc98b6a35b700fb",
+      "illustrative_fills": [
+        [
+          4,
+          5,
+          100
+        ],
+        [
+          8,
+          -5,
+          100
+        ],
+        [
+          20,
+          3,
+          100
+        ],
+        [
+          24,
+          -3,
+          112
+        ]
+      ]
+    },
+    "CL128-03": {
+      "tests_per_role": 98,
+      "failed_per_role": 0,
+      "trace": "8dc2c5dc8346eacda538671f0af504506477a2b998b5913f7f30f5c16d0166ab",
+      "illustrative_fills": [
+        [
+          1,
+          95,
+          10
+        ],
+        [
+          -1,
+          100,
+          10
+        ],
+        [
+          1,
+          95,
+          10
+        ],
+        [
+          -1,
+          91,
+          10
+        ]
+      ]
+    }
+  },
+  "intake": {
+    "CL100-03": {
+      "status": "FINDING",
+      "tests_per_role": 68,
+      "failed_per_role": 8,
+      "sha256": "8905fda454b8f444234db7e78e96c1afc211438ef59d4f9d9aaddfc31485f784"
+    },
+    "CL101-03": {
+      "status": "FINDING",
+      "tests_per_role": 92,
+      "failed_per_role": 8,
+      "sha256": "eb0a002c8ca69258abf2edfab48f821fb48d5c6ff4a2b45e0c8c1f4dde68f993"
+    },
+    "CL102-03": {
+      "status": "FINDING",
+      "tests_per_role": 92,
+      "failed_per_role": 8,
+      "sha256": "eeb80541a121e853aa81140938b321cf6373992e2ddc6cbb8c83d5f6a5c3c979"
+    },
+    "CL103-04": {
+      "status": "FINDING",
+      "tests_per_role": 100,
+      "failed_per_role": 20,
+      "sha256": "8bb4e9ea361d0fd0db2f1eece851d6931fba19e99381bbe9e8df4504be4cf393"
+    },
+    "CL104-01": {
+      "status": "FINDING",
+      "tests_per_role": 98,
+      "failed_per_role": 18,
+      "sha256": "3e6e7d99cc1fb2935b858c99b09bb561986aa722f4f27788d7d168e13be7bd4b"
+    },
+    "CL105-02": {
+      "status": "FINDING",
+      "tests_per_role": 100,
+      "failed_per_role": 8,
+      "sha256": "711ebe7a6b06bc8a65032448f0cf55d14064ae14038c525913ec73b20543e21d"
+    },
+    "CL106-02": {
+      "status": "FINDING",
+      "tests_per_role": 99,
+      "failed_per_role": 17,
+      "sha256": "8b82a3d0406763d79a99a58e4543e3714c83d07198d637c7f18ffa572e56d4ee"
+    },
+    "CL107-01": {
+      "status": "FINDING",
+      "tests_per_role": 84,
+      "failed_per_role": 8,
+      "sha256": "7db70e2fc847fbcf085ba73ed0a48dfee3a3468bb4a79b44edfd51e0dc6e8010"
+    },
+    "CL108-01": {
+      "status": "FINDING",
+      "tests_per_role": 96,
+      "failed_per_role": 16,
+      "sha256": "74f83368db9880a69ce144960242711ea737ce94f432fb9c0941caa40da0fd2c"
+    },
+    "CL109-01": {
+      "status": "FINDING",
+      "tests_per_role": 90,
+      "failed_per_role": 10,
+      "sha256": "85f374053bd0cf255678d7faee95df0c085ee4cc6da24508b18ab27099d397fd"
+    },
+    "CL110-03": {
+      "status": "READY",
+      "tests_per_role": 90,
+      "failed_per_role": 0,
+      "sha256": "3f479e913e1b1164884e2bb705e10800445810ce20d13584add1bfeb0944b043"
+    },
+    "CL111-01": {
+      "status": "READY",
+      "tests_per_role": 36,
+      "failed_per_role": 0,
+      "sha256": "b478f71867190e942bad222080c2d3b31b24d25cef7d2ebaba847483bba562b1"
+    },
+    "CL112-01": {
+      "status": "READY",
+      "tests_per_role": 68,
+      "failed_per_role": 0,
+      "sha256": "f8be6c5f6779280888dd6773f921899ecbc67865c70260dc4a9a12fefad4cb6e"
+    },
+    "CL113-02": {
+      "status": "READY",
+      "tests_per_role": 96,
+      "failed_per_role": 0,
+      "sha256": "c5eb616f396e9a9e2e497985693b09a6be684c758a05908bb05b153c89b7176d"
+    },
+    "CL114-04": {
+      "status": "READY",
+      "tests_per_role": 96,
+      "failed_per_role": 0,
+      "sha256": "a6119a1f30a9f1b88a85abcf1241d2a19d6b98f0c0a505c31696f03e489c3459"
+    },
+    "CL115-08": {
+      "status": "READY",
+      "tests_per_role": 97,
+      "failed_per_role": 0,
+      "sha256": "326823574c76abb354f8b344c86f4da98f29e129657e2deea7462354cfea0289"
+    },
+    "CL116-03": {
+      "status": "PARTIAL",
+      "tests_per_role": 30,
+      "failed_per_role": 0,
+      "sha256": "5c7259a3ae24ad9e168712f19bf7b329f75f967bf56e53a58843b6f081774a0c"
+    },
+    "CL117-04": {
+      "status": "PARTIAL",
+      "tests_per_role": 53,
+      "failed_per_role": 0,
+      "sha256": "9e3b0a20fa0e229c199542ea3eca711bb890fe69fec9cfe0f840a99fb55b85b8"
+    },
+    "CL118-04": {
+      "status": "READY",
+      "tests_per_role": 94,
+      "failed_per_role": 0,
+      "sha256": "340af2d7e8bc4abdbc69114ce1518d50bb37bfe60d611fd8b9856868255bf227"
+    },
+    "CL119-02": {
+      "status": "READY",
+      "tests_per_role": 84,
+      "failed_per_role": 0,
+      "sha256": "d3aad702785308e27b54abe100937192c3faca9cc6900375c22ca2e2dea61811"
+    },
+    "CL120-03": {
+      "status": "READY",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "f68ad0ec907c2ff0c2821350006112b2b72ccac960ab8b02f0c271b8664436f7"
+    },
+    "CL121-03": {
+      "status": "READY",
+      "tests_per_role": 80,
+      "failed_per_role": 0,
+      "sha256": "420cb5ea2bc751d2d312a10ebbfe212e0ac0137ae1f497bdf33e0e51530c4044"
+    },
+    "CL122-01": {
+      "status": "READY",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "e1c808fd7ef147aa5437e3e9f5ecdc4045c3744772d22c3b7f8e87899f7fac5b"
+    },
+    "CL123-07": {
+      "status": "READY",
+      "tests_per_role": 97,
+      "failed_per_role": 0,
+      "sha256": "0e37469d7485e78d2c0f04e20780f545f47a85db4417cc9dfda61b0fd9e0eeb7"
+    },
+    "CL124-03": {
+      "status": "READY",
+      "tests_per_role": 90,
+      "failed_per_role": 0,
+      "sha256": "0dea7bf694622dacdff8f0fd6030ce925b21953cd4cdd64b83ecf11bf8b97203"
+    },
+    "CL125-01": {
+      "status": "READY",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "3e0fd21ace18807543908ec5e6505ac5e06e00814383aa519c4d60ea770e46af"
+    },
+    "CL126-01": {
+      "status": "PARTIAL",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "31c13160e0a94ab9ec22b32ce9506e516c2d1aa9ae686960758f7e80c917d2a7"
+    },
+    "CL127-08": {
+      "status": "READY",
+      "tests_per_role": 140,
+      "failed_per_role": 0,
+      "sha256": "cd394f3ce7cc8239803994bb0c5726710c336c4c538552000aafbfaf1d57be27"
+    },
+    "CL128-03": {
+      "status": "READY",
+      "tests_per_role": 98,
+      "failed_per_role": 0,
+      "sha256": "12355248650cf9e4191a2cb26b23d4f8fe214838181e9d946da47fc6283f8514"
+    },
+    "CL129-02": {
+      "status": "READY",
+      "tests_per_role": 88,
+      "failed_per_role": 0,
+      "sha256": "13618bd13d727128b7b333ba4ea7e71723195f1b3633509855a8567974f77a50"
+    },
+    "CL130-02": {
+      "status": "READY",
+      "tests_per_role": 93,
+      "failed_per_role": 0,
+      "sha256": "01aaf0d8144738e2beeacd6f389793c989e97a28c1d339d70cd66751aad2ada8"
+    },
+    "CL131-04": {
+      "status": "READY",
+      "tests_per_role": 81,
+      "failed_per_role": 0,
+      "sha256": "7491a330d82bfa7974d38c635708b1344ea5c1a225a7d7e395f89dde40acd3db"
+    },
+    "CL132-02": {
+      "status": "READY",
+      "tests_per_role": 96,
+      "failed_per_role": 0,
+      "sha256": "4a36db91e96df57dc63aeb42271a3a63cb5258959ab51d51bdbfffb474ae15ae"
+    },
+    "CL133-02": {
+      "status": "READY",
+      "tests_per_role": 68,
+      "failed_per_role": 0,
+      "sha256": "1fa4a4dd64d702e1256161d392283b8607b92e15cad78b2c89a4d8bfa2a8283c"
+    },
+    "CL134-01": {
+      "status": "READY",
+      "tests_per_role": 60,
+      "failed_per_role": 0,
+      "sha256": "ca73f6cae1ccb176df6679c3822c564dd5a2c88f1ac4bfc43a9eb783c17d7e21"
+    },
+    "CL135-04": {
+      "status": "READY",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "e1460ec38b98866c81ff26fd06bffd34d68ed352035064ebdf423af051e26eb1"
+    },
+    "CL136-04": {
+      "status": "FINDING",
+      "tests_per_role": 97,
+      "failed_per_role": 2,
+      "sha256": "d17f2f7c946f6653f08535470c0aa109c9beaf93597b4f6a7b207d223d8f8cfd"
+    },
+    "CL137-01": {
+      "status": "READY",
+      "tests_per_role": 96,
+      "failed_per_role": 0,
+      "sha256": "72e57acff998ec0a8139a4b235ff4fd9bd42a923be3b564d6fb9185955eeb226"
+    },
+    "CL138-01": {
+      "status": "PARTIAL",
+      "tests_per_role": 64,
+      "failed_per_role": 0,
+      "sha256": "b466a2ecec04660ecd14cadb009947b4d1a170c0d2197465ef8044c084ecf215"
+    },
+    "CL139-02": {
+      "status": "READY",
+      "tests_per_role": 100,
+      "failed_per_role": 0,
+      "sha256": "dce39bbfba948c4b26f664b8460004504f164770a3c6dcdd5a53c35216245c09"
+    }
+  },
+  "rollup_sha256": "3ae77bc10e1fe92a9d3a36a69d27d8593ea2afe77ca1ffac4d639ad2e437b4a2",
+  "snapshot": {
+    "status": {
+      "FINDING": 11,
+      "READY": 25,
+      "PARTIAL": 4
+    },
+    "tests_per_role": 3511,
+    "failed_per_role": 123,
+    "source": "FINAL_CL01_CL139_VI.md, selected attempts CL100–139 only. Later supplements separate.",
+    "limits": "Cases per installed role. Finding counts are not unique defects. CL128-03 includes two descriptive spot examples."
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 59,
+    "removed": [
+      ".maturin/codex-cl140-launch/receipts/CL140-01/scratch",
+      ".maturin/codex-cl140-launch/receipts/CL179-01/scratch"
+    ],
+    "before": [
+      522787606528,
+      80806436
+    ],
+    "after": [
+      522787672064,
+      80806452
+    ],
+    "free_bytes_delta": 65536,
+    "free_inodes_delta": 16,
+    "allocated_upper_bound": 958464,
+    "manifest": "5e029920c76342b3db414436caf3d53f799929f51db77198083a2013bc3869fc"
+  }
+}

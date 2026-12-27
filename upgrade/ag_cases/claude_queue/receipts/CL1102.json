@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1102-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1102-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "de65b166f0c8fe6a2cf2e648e21ea4318e6655a2cf9e3b33931279553c5f611b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_each_clock": 26,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 20,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "b7c9dd93c2330a4079ed782324b9b13fa03607dbe0f6e2ff9320c869a02a7f64",
+    "plan_copy.md": "fce137f09c7a7c2df77023093c202e318c8d687f8c7b0d85ea69402e41b4f613",
+    "direct.xml": "59d7901fd67d3c182a92064994ce251a48579ce8b2327a0a3a7cd8f57c30571a",
+    "rebuilt.xml": "c1b551a125f01a8e723c030c2ce009cdc2907b377381379c69be2e503ee242a0",
+    "direct.trace.jsonl": "c86a361b6250e13a888bc631b14cf0a8fa300067c35df41e9c0a48df510a9d8a",
+    "rebuilt.trace.jsonl": "c86a361b6250e13a888bc631b14cf0a8fa300067c35df41e9c0a48df510a9d8a",
+    "report.md": "6495fe43618fe7d96b7c7a27579b96f99b333305279bc193ad396f85c1754403",
+    "cleanup.json": "37e6c0341dd4010f5f31ac532b37efce725afcce34ccdec936cb379718a18f18"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Iceberg và slice. Kiểm replenish cùng price level bị xóa rồi thêm lại.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}

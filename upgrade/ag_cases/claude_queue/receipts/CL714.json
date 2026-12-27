@@ -1,0 +1,36 @@
+{
+  "attempt": "CL714-01",
+  "profile": "Synthetic offline. test_full_period_request",
+  "receipt": ".maturin/claude-review-01/receipts/CL714-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5136d3cfe9a77031bf25fc89a1819d3f886a03760646a06fcbfd59aed83fc026",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_full_period_request": 32
+  },
+  "trace_kinds": {
+    "control": 8,
+    "not-approved": 8,
+    "guard": 16
+  },
+  "sha256": {
+    "test_copy.py": "7762cacad4f0238e0248564e9ad6f4c538a68ac3939ec6b96bd97577b11a1901",
+    "plan_copy.md": "92e7f818e6374eebea5176058eb72a646f443c7508cd025d32f818d14e829662",
+    "direct.xml": "4350abb85474e53517e4d2088339481060d04c3ae6d6ad68c2b92e0539dfe1ca",
+    "rebuilt.xml": "338b0cd1219d146868f12f0ea4c48c3a9bfceed0facdc06900d82c377bfb294a",
+    "direct.trace.jsonl": "81ee30eb462938d404b795991819084c93829f1849459064a5d873b3a17b088a",
+    "rebuilt.trace.jsonl": "81ee30eb462938d404b795991819084c93829f1849459064a5d873b3a17b088a",
+    "report.md": "2942d74b5ba6f4eae80081aa88f2e31950c60d0234fb915c9eb30ba695203d65",
+    "cleanup.json": "d57c310d2dd72604e1fc44929caa6081e184a1593e69de4ca353ce953a6cb01b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "CL679 với đoạn giữa hòa vốn nhưng thay số lần thắng và thua. Dùng manifest độc lập chốt đầy đủ đoạn, so win rate toàn kỳ và tập con.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F13"
+}

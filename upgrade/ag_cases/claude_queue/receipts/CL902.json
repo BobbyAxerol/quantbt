@@ -1,0 +1,37 @@
+{
+  "attempt": "CL902-01",
+  "profile": "Synthetic offline. test_control_same_precision_gives_the_same_bill, test_control_the_symbols_change_wallets",
+  "receipt": ".maturin/claude-review-01/receipts/CL902-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a0b9955598d4e59e404ec3e524923b3451a802a6cf8cd5d39c9e27c3fd323dd6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_control_same_precision_gives_the_same_bill": 10,
+    "test_control_the_symbols_change_wallets": 4,
+    "test_each_wallet_rounds_in_its_own_quantum": 40
+  },
+  "trace_kinds": {
+    "contract": 40,
+    "control": 14
+  },
+  "sha256": {
+    "test_copy.py": "b307bff108ee1ced93ef4729a8d4f082a3768391ad9fb52f5a8b7fcb4db7c9bd",
+    "plan_copy.md": "2798f8a824648906827e05e75ac8994ff19bb7b2df6f939b89713676b96d73c1",
+    "direct.xml": "84c58e346faece04f51bcc3455c5a3a643a112e0e125a486987a51968f585f7e",
+    "rebuilt.xml": "699dffb5d93bd1c81544f32228949f3d9a1487b83faf9fe7ad9ca95de7e6ac6d",
+    "direct.trace.jsonl": "08dda5ec92c394581efc74d4feed2a257c7d1c4cc8d3d9c2cd0e363443989396",
+    "rebuilt.trace.jsonl": "08dda5ec92c394581efc74d4feed2a257c7d1c4cc8d3d9c2cd0e363443989396",
+    "report.md": "3c7baab3b20230deeec00cd1e321da2d37f26e23493e6065f5f333668ffeca99",
+    "cleanup.json": "8cc8f35d4481134462fff5c61fbb59e3a04a6a819353776441488ee73e39b369"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 54,
+  "assignment": "Hai settlement cùng số dư khác precision, hoán vị thứ tự fee",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F15"
+}

@@ -1,0 +1,80 @@
+{
+  "attempt": "CL602-01",
+  "profile": "Synthetic offline. test_audit_equals_the_forward_continuous_run, test_bills_per_instrument",
+  "receipt": ".maturin/claude-review-01/receipts/CL602-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "3841a834bfa70866249779806a2db6b11c0f088032881ed91d34d53c0b45cb02",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 88,
+  "trace_rows_per_role": 88,
+  "distinct_trace_request_hashes": 88,
+  "test_groups": {
+    "test_audit_equals_the_forward_continuous_run": 24,
+    "test_bills_per_instrument": 32,
+    "test_cash_books_and_transfers": 32
+  },
+  "trace_kinds": {
+    "control": 48,
+    "report_wake": 16,
+    "restore": 24
+  },
+  "sha256": {
+    "test_copy.py": "65184ff9360aa9f8dcc63504b30e8f5e95596ef183194e088a4038581f9df3b4",
+    "plan_copy.md": "c6a1768a90b0e57d81f269e2bc20b3f0140a427db26c08826d0f9aee95d5fcc3",
+    "direct.xml": "10b97e131607b6edf8f8dab844d867be69da2f2c74a8eb5f1d6bfcab1b8c262e",
+    "rebuilt.xml": "f2a4f0e859cdd8ce62d84a951af12ce1145d88d1bf243ca9a7130b4bc2a5f2b7",
+    "direct.trace.jsonl": "6bfdfad574f86ed2839aeffc4d5b80bf1415382b799b344afa109596033102fb",
+    "rebuilt.trace.jsonl": "6bfdfad574f86ed2839aeffc4d5b80bf1415382b799b344afa109596033102fb",
+    "report.md": "09962888a14efc9450a3d142da7a6530844c67d394cfc7af52d785779f61a994",
+    "cleanup.json": "7e5420232d03433946a3bbd36a65e56826e42b5e35f04436db3b5523a6d4de92"
+  },
+  "failed_ids": [
+    "test_bills_per_instrument[long-on-other-bill-forward-every]",
+    "test_bills_per_instrument[long-on-other-bill-forward-none]",
+    "test_bills_per_instrument[long-on-other-bill-reversed-every]",
+    "test_bills_per_instrument[long-on-other-bill-reversed-none]",
+    "test_bills_per_instrument[short-on-other-bill-forward-every]",
+    "test_bills_per_instrument[short-on-other-bill-forward-none]",
+    "test_bills_per_instrument[short-on-other-bill-reversed-every]",
+    "test_bills_per_instrument[short-on-other-bill-reversed-none]"
+  ],
+  "reported_distinct_hashes": 88,
+  "assignment": "Restore sau từng lần nhận trên hai instrument có wake chồng nhau. Đảo thứ tự trình bày input nhưng giữ clock, đối chiếu attribution và audit.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bills_per_instrument[long-on-other-bill-forward-none]",
+    "request_hash": "7a3dd27cfb7520b5309949af31eb06af1f868f6f0ce18aabd4d5e20bd30ad76e",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": {
+      "0": [
+        {
+          "amounts": {
+            "a": 0,
+            "b": -10
+          },
+          "entitled": {
+            "a": 0,
+            "b": 10
+          },
+          "received": 30
+        }
+      ],
+      "1": [
+        {
+          "amounts": {
+            "a": 12,
+            "b": 0
+          },
+          "entitled": {
+            "a": -6,
+            "b": 0
+          },
+          "received": 31
+        }
+      ]
+    }
+  }
+}

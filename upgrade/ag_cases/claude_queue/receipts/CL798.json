@@ -1,0 +1,39 @@
+{
+  "attempt": "CL798-01",
+  "profile": "Synthetic offline. test_one_reconnect, test_only_the_client_hears_earlier",
+  "receipt": ".maturin/claude-review-01/receipts/CL798-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a964a651feaa093484318a65331bb03037bc782681ad1ee5483d58d642d9756d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_one_reconnect": 42,
+    "test_only_the_client_hears_earlier": 12,
+    "test_two_reconnects": 8,
+    "test_uninterrupted": 6
+  },
+  "trace_kinds": {
+    "end": 6,
+    "restore": 50,
+    "received": 12
+  },
+  "sha256": {
+    "test_copy.py": "8bb14bf60dacc93b86bb176c0c748144ceb2d557529cf78870535800817898eb",
+    "plan_copy.md": "cd3a74d3f917769acbfb601f145c77b6cf2f794ce9e84e2b3fdc557c2ba6103f",
+    "direct.xml": "5bda2e189ab68d8661fa24b3dead7fd36a36338bbcc48a2df9451f2752c10a01",
+    "rebuilt.xml": "75b0d6c18effeacdd3435eff1e2bf0c300188492ef007d2b93e99a7603872e59",
+    "direct.trace.jsonl": "4e7b1d16e1f1896bfacfe6f1b20573276047a89a8875ac23aa01d1ba2ba0c7c5",
+    "rebuilt.trace.jsonl": "4e7b1d16e1f1896bfacfe6f1b20573276047a89a8875ac23aa01d1ba2ba0c7c5",
+    "report.md": "4280e5e0f7ba3b0e76f1dbbc79ec1c07c1f53953e4fffbc71f7132d0211800fc",
+    "cleanup.json": "7992be28485e13fb22ebfa065c3b0083218bd77749f8e3352df95e046351a3c7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Chỉ thay clock reconnect sau bankruptcy. Tổng deficit, tiền bồi hoàn và số lot cưỡng bức phải bất biến trên sổ native.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F18"
+}

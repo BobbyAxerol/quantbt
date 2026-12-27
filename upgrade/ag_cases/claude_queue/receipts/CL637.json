@@ -1,0 +1,39 @@
+{
+  "attempt": "CL637-02",
+  "profile": "Synthetic offline. test_deadline_at_last_reject, test_native_deadline_at_venue_reject",
+  "receipt": ".maturin/claude-review-01/receipts/CL637-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "31a6cd2611b556943fb31a1f4d05fc17f8cae61d340c0a0023709ec5b9cf3f97",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 70,
+  "distinct_trace_request_hashes": 70,
+  "test_groups": {
+    "test_deadline_at_last_reject": 32,
+    "test_native_deadline_at_venue_reject": 12,
+    "test_restore_before_the_deadline": 4
+  },
+  "trace_kinds": {
+    "control": 22,
+    "not-approved": 22,
+    "new": 22,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "07fde646f422f22e0c9cfeaa6b27c107ec7057322de7e0e50a05d6e12f4772ff",
+    "plan_copy.md": "96eba6ee03aecafa79ff426a303e34dde6eb58c6bbe0dba0b4c390fb3a35941d",
+    "direct.xml": "96d9cf987b0797d9676c95c91eee4299e49e0ab459008b4fb19114bd600ddbf7",
+    "rebuilt.xml": "de9345697d4c555fac9ccb43caae026a6e94cf30eda59c4d0434326f13fe3a53",
+    "direct.trace.jsonl": "b5a6a4b41ecb1c42324929641faf43682d534e14ec7b479bb33b9215fd2c44c4",
+    "rebuilt.trace.jsonl": "b5a6a4b41ecb1c42324929641faf43682d534e14ec7b479bb33b9215fd2c44c4",
+    "report.md": "e538dfe9d5b43d7e62516a266b80698bf7514c23fd33fd98bba4d8d477ef9bb7",
+    "cleanup.json": "96d5c1a07933d45cda7c9dbecff230d1c79d973bff62c1a99ab10bc7945c3d85"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 70,
+  "assignment": "Deadline trùng receipt reject cuối. Kiểm cả hai locus, restore ngay trước deadline.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F17"
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL872-01",
+  "profile": "Synthetic offline. test_control_the_same_hedge_without_trailing_runs, test_guard_bar1m_hedge_refuses_trailing",
+  "receipt": ".maturin/claude-review-01/receipts/CL872-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "9e3e2136b45d59eae8a551f2b8046a8281a60d7d60bd7d641e05246e9ec6c10a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 8,
+  "trace_rows_per_role": 8,
+  "distinct_trace_request_hashes": 2,
+  "test_groups": {
+    "test_control_the_same_hedge_without_trailing_runs": 4,
+    "test_guard_bar1m_hedge_refuses_trailing": 4
+  },
+  "trace_kinds": {
+    "guard": 4,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "922de4eaa613092b8720e9604b29485340821bb87f3808d2ea33b2fe9c0bb192",
+    "plan_copy.md": "84caf493943a1dfb6e6c1ae3e628f1e6b6b76ddf65ef726b7f4ae583ba96e978",
+    "direct.xml": "4614179e49d1a5cda7b02abba005ff3518c973d3a09b3e34ed37cd4916f76f7b",
+    "rebuilt.xml": "a7099f076cbe6932fb9b82e4fb140f76c5af27fe9c2e72fe80ad56ad10cdb3a9",
+    "direct.trace.jsonl": "185bd47feb173e22c375ef49f56702ddfec0ef8dbafb2cd37a0da2d626fe40c9",
+    "rebuilt.trace.jsonl": "185bd47feb173e22c375ef49f56702ddfec0ef8dbafb2cd37a0da2d626fe40c9",
+    "report.md": "9f62c27a9635c55eefdbb9691f34644eccb4badd709ef34671774c424411e788",
+    "cleanup.json": "31ff4c0e7bbd49559f946e39c4d0fd0a95740eb7268161a3affc21500d2a7a39"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 2,
+  "assignment": "Hedge hai bên đối xứng có trailing, chỉ một mark hết hạn trong phút",
+  "pass_count_by_junit_per_role": 8,
+  "parent": "F17"
+}

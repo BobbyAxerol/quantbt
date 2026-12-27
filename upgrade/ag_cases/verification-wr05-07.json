@@ -1,0 +1,97 @@
+{
+  "baseline": "a535935",
+  "build_source": "60fb0d84528cae4ac89e1c63f370b7306540bd79",
+  "core": "40cfa91",
+  "evidence": {
+    "codex-wr05-07": {
+      "cleanup": {
+        "after": [
+          526400950272,
+          80842846
+        ],
+        "allocated_upper_bound": 528384,
+        "before": [
+          526400905216,
+          80842835
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "5f50a8feb388ad4c579d96b3fe8922614f9260dca571953bc710d413f8139e1e",
+        "removed": [
+          ".maturin/codex-wr05-07/scratch"
+        ],
+        "retained": 35,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "bfbad9a58f1c53d53ed025e661107f9e67df3b5fa6fa481661aba87dc857749e",
+      "review": "56e43f236e4775c173010d2af35195914e268cbb46739d2ea5f714fb504af725"
+    }
+  },
+  "pending": [
+    "WR02-B average basis",
+    "WR03-B fee rounding"
+  ],
+  "prior_review": "verification-wr01-03-installed.json",
+  "regression_sha256": "417910bf2739003490e191724f41d22af19dd59901772ec57606a2608570de5e",
+  "status": "WR05_WR06_WR07_INSTALLED_SCOPED",
+  "wr05": {
+    "count": 22,
+    "direct": {
+      "after_junit": "be894501ceb304a884c050eec5f7615bf3c928a385bcd4ca7d37724d2e8efc48",
+      "before_junit": "b0089b22105d588be659257562a1a26e9137760b82dc6f5f119ec03bd33db031",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "cf667446d58d02d97f8960be1f44495d4497361671303f9661791c7030bce912"
+    },
+    "fail": 0,
+    "failed_ids": [],
+    "pre_fix_fail": 0,
+    "rebuilt": {
+      "after_junit": "29e40d79499298a30e9aeaab5f07baac64f3924a8d860c76c88452c56a1b536a",
+      "before_junit": "7d074034339c551152a7b3d902ccdf3c9b758aae754ddb3da7d216ed423e2bf4",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "cf667446d58d02d97f8960be1f44495d4497361671303f9661791c7030bce912"
+    },
+    "test": "e8f2b8c0374296aa6d435c5f4f5e35860765c589becb34e4920342bbe683a525",
+    "version": 2
+  },
+  "wr06": {
+    "count": 24,
+    "direct": {
+      "after_junit": "dd0132b049fff40fa039d013b89771bcce7099ec9ac276c778fdb5dfe2d33237",
+      "before_junit": "3b5a882c2e7f9299e9e2a12ed9b38cb74d315dd9085d69a55c996e2a2ce485b9",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "eeb18ad919f13a637c74d8f99ea604b98a538fcd541166d85b19ab71229328b6"
+    },
+    "fail": 0,
+    "failed_ids": [],
+    "pre_fix_fail": 0,
+    "rebuilt": {
+      "after_junit": "a8c582712fffd52159d87e0d219d577ef1dac81160ce3c179867f35db29d9b35",
+      "before_junit": "c41185923dc5c47803fbe307b7b51be74617c41a6703ef504b4030a6cd31ca27",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "eeb18ad919f13a637c74d8f99ea604b98a538fcd541166d85b19ab71229328b6"
+    },
+    "test": "04a896c8872704c15462658113a37396b230939f67e063f98aa68560c81eb5c8",
+    "version": 2
+  },
+  "wr07": {
+    "count": 7,
+    "direct": {
+      "after_junit": "0e5f1209c8da64de31b9ba743df83d4bf9111f6c12af75dee6378f4110fe84f1",
+      "before_junit": "44467031f5b71ee4ff606d344047c817d71f1b31d7f1ccd3989351ac0e7ccec9",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "0c0b0c20ae924131b5ed0305bd2e8d4f3ce2a9c86b47b26907ca17845b084b09"
+    },
+    "fail": 0,
+    "failed_ids": [],
+    "pre_fix_fail": 0,
+    "rebuilt": {
+      "after_junit": "93572f8604756331ef5188c654a5d2b79ffeb6cee3a21cdf29e9640bc3aafe6b",
+      "before_junit": "8f709afd6809dbdf335504d6d9a1139f3930a532d2163f242614b09d893a9f35",
+      "origin": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "report": "0c0b0c20ae924131b5ed0305bd2e8d4f3ce2a9c86b47b26907ca17845b084b09"
+    },
+    "test": "9149da5800ea9b50706f1092f28017b64feb613011855483af43b4f06e6c0052",
+    "version": 2
+  }
+}

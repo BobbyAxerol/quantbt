@@ -1,0 +1,123 @@
+{
+  "attempt": "CL1282-03",
+  "profile": "Synthetic offline. test_flat_after_stale",
+  "receipt": ".maturin/claude-review-01/receipts/CL1282-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "73397b6bf02198edad59ad816e421b675b060268296e88e2aad03163779cb432",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_flat_after_stale": 18
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 6
+  },
+  "sha256": {
+    "test_copy.py": "ba27db20eba025b43bbf7c2fd13866f24d42f80fe7bb0fd3dfc9a53260b3cc70",
+    "plan_copy.md": "c9db0b882d311de33122e75adcfac13444e6aacc9eae51c0dcb94eb21cf55126",
+    "direct.xml": "a132de5732d1f84602853ce8a05818bb676223b59cce2d49c49da4aaff7fc4ef",
+    "rebuilt.xml": "58617421a097b7c48a0eaec7b95821c28e65fe1397d170d4119f636e28881516",
+    "direct.trace.jsonl": "f69aa461aac0b56babadbbc68e408ebfb965a41fe8a2ea955d48dac66f34ae64",
+    "rebuilt.trace.jsonl": "f69aa461aac0b56babadbbc68e408ebfb965a41fe8a2ea955d48dac66f34ae64",
+    "report.md": "d18d405a355a9a596c6a168d5d5eb16eddf90bbfdb72db136900a8741eb28547",
+    "cleanup.json": "f9ac25b402421ad6a0c411c1125eb609173b07b296f30cbeb34fe5d0bcd0b213"
+  },
+  "failed_ids": [
+    "test_flat_after_stale[legacy--1-stale-B-flat]",
+    "test_flat_after_stale[legacy--1-stale-B-held]",
+    "test_flat_after_stale[legacy-1-stale-B-flat]",
+    "test_flat_after_stale[legacy-1-stale-B-held]",
+    "test_flat_after_stale[shared--1-stale-B-flat]",
+    "test_flat_after_stale[shared-1-stale-B-flat]"
+  ],
+  "reported_distinct_hashes": 18,
+  "assignment": "Đối soát liên route cùng dữ liệu. Kiểm portfolio và event khi tín hiệu flat tới sau mark stale, so lý do từ chối.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_flat_after_stale[legacy-1-stale-B-flat]",
+    "request_hash": "efae3ff1a0347d17927fd9537b6de76a613f8207bacfd57d80636f0eb9a3306c",
+    "observed": {
+      "equity": [
+        100000.0,
+        100000.0,
+        100050.0,
+        100200.0,
+        100200.0
+      ],
+      "reasons": [
+        "NON_TRADABLE",
+        "POST_COST_MARGIN"
+      ],
+      "rejected": [
+        [
+          2,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ]
+      ],
+      "units": {
+        "A": [
+          0.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0
+        ],
+        "B": [
+          0.0,
+          -10.0,
+          -10.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "expected": {
+      "equity": [
+        100000.0,
+        100000.0,
+        100050.0,
+        100200.0,
+        100200.0
+      ],
+      "reasons": [
+        "STALE_PRICE"
+      ],
+      "rejected": [
+        [
+          2,
+          "A"
+        ],
+        [
+          2,
+          "B"
+        ]
+      ],
+      "units": {
+        "A": [
+          0.0,
+          10.0,
+          10.0,
+          0.0,
+          0.0
+        ],
+        "B": [
+          0.0,
+          -10.0,
+          -10.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

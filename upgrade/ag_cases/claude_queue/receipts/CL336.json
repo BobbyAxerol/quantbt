@@ -1,0 +1,34 @@
+{
+  "attempt": "CL336-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL336-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d953faefb3d3b139647fbd41c4d784445891e4a8854144ca60c0534db4621678",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_rebate_follows_lots_filled_before_the_cancel_takes_effect": 42
+  },
+  "trace_kinds": {
+    "money": 42
+  },
+  "sha256": {
+    "test_copy.py": "3d9dac38c77a56a626b6afc295d3e0c3f3af6a85ec6f8b5b853eb7c952ce891e",
+    "plan_copy.md": "a61d44d271a410fe6faab6f4599bf17c6669cd1bd40bc886fd623854060c9878",
+    "direct.xml": "ba3dde9cd7644b591d74027a2d5904fa74f603ed4b8005d54cb92101d997b319",
+    "rebuilt.xml": "3ade098cc1220f7ca710c8a035d1ed815171d51de045fe65b17749f7055cad6c",
+    "direct.trace.jsonl": "4e3af8095f0c87f622bc16cc3b9cc63b9b40d270b2156db8c781bb38b7347265",
+    "rebuilt.trace.jsonl": "4e3af8095f0c87f622bc16cc3b9cc63b9b40d270b2156db8c781bb38b7347265",
+    "report.md": "77be1f77dae223dfddb5e08825b03e034ebfebf1100af2d3dc467cfc4cc6a47c",
+    "cleanup.json": "0b1b94e5e1d1018bbb8c62ee6cef4cd10ec529614ec0833d7e41dcb1bfc8f07a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Partial maker có rebate sau khi khách đã gửi cancel. Kiểm quyền ghi phí theo fill thực tại cancel effective.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}

@@ -1,0 +1,39 @@
+{
+  "attempt": "CL739-01",
+  "profile": "Synthetic offline. test_activation_at_the_high_then_opening_at_the_stop, test_close_of_the_same_minute_at_the_new_stop",
+  "receipt": ".maturin/claude-review-01/receipts/CL739-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1adea5aba88cc6dde099ee69cdc0e9ceceaa76f7505ddae577089b51e6b52f8e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 70,
+  "trace_rows_per_role": 70,
+  "distinct_trace_request_hashes": 70,
+  "test_groups": {
+    "test_activation_at_the_high_then_opening_at_the_stop": 48,
+    "test_close_of_the_same_minute_at_the_new_stop": 8,
+    "test_minute_bars_anchor_at_the_close_not_the_high": 6,
+    "test_restore": 8
+  },
+  "trace_kinds": {
+    "new": 44,
+    "control": 18,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "de3cbb31af1c988844e7c6b71b4d854afb9f6ab9c3219f8c12d91cbe718a6367",
+    "plan_copy.md": "6cf36aa659afe5bca5b3ce2c49909e06e305ba638019087aee3bdbed3868afc2",
+    "direct.xml": "3f44f9920fa0a0c44327ae03fbdeacf353f0f2b3c93dc78ff93d248f7baa5441",
+    "rebuilt.xml": "6ff4a12c796ebbe5a2b8ddb808011b2f7dfd4d744f990b3c801032731dceed59",
+    "direct.trace.jsonl": "bf3df0990c3c5c4258c4345c9714a8bfc38199bb0fc1f94cb5e3e4d7112726ac",
+    "rebuilt.trace.jsonl": "bf3df0990c3c5c4258c4345c9714a8bfc38199bb0fc1f94cb5e3e4d7112726ac",
+    "report.md": "8aef4ca4810713d4eacd51bfaa11869b2eafdf4783d9ee12a8504091e3cf79d3",
+    "cleanup.json": "e9b1a654c97bcab482be685858aa49cfdc17f6880ffc1d161c97a8ae977d59a4"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 70,
+  "assignment": "Trailing long bật chính tại High phút trước, phút sau mở ở ngưỡng dừng. So bằng ngưỡng và lệch một tick.",
+  "pass_count_by_junit_per_role": 70,
+  "parent": "F17"
+}

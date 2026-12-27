@@ -1,0 +1,34 @@
+{
+  "attempt": "CL361-01",
+  "profile": "Offline synthetic. Trigger-OCO wallet priority under permutations",
+  "receipt": ".maturin/claude-review-01/receipts/CL361-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1598a62a110006699618694c1bb6edf5050c72dceaff61485fec7f37ce4d48f0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_control_original_declaration": 2,
+    "test_declaration_order": 18,
+    "test_declaration_order_with_ids_swapped": 6,
+    "test_restore_with_the_reordered_declaration": 2
+  },
+  "trace_kinds": {
+    "new": 24,
+    "guard": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "9c6f583d14d3e90d73cccbfd661006df5db55c82e04cfccdad38a7aef3b326cc",
+    "plan_copy.md": "b0677e8be235e5ac258bbc080825fcf41ac7a4abc536c8ac8b89c1d0063fabf4",
+    "direct.xml": "b99b2ecf135b0906d543b21efc3c0d5f089bc794f549e9f30bb2ec1e4827f602",
+    "rebuilt.xml": "ebf81fdbfd5b1ef0bd6abadf20b5f5b76389f0b62a7bf1b1518fff1b05ad951c",
+    "direct.trace.jsonl": "8f41e1f3a5e63e6f81d03f72857ce904f3123c238d366e51a615474024723f0c",
+    "rebuilt.trace.jsonl": "8f41e1f3a5e63e6f81d03f72857ce904f3123c238d366e51a615474024723f0c",
+    "report.md": "d2b7b4924b73146c7aa87983d69eff1c83b0093e5f95b407cde3a392cac203fc",
+    "cleanup.json": "d545d910b8d9acf9a3ea6b6b44c71367c9246616f37855c093fc89921a03a46d"
+  }
+}

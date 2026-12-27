@@ -1,0 +1,41 @@
+{
+  "attempt": "CL785-02",
+  "profile": "Synthetic offline. test_between_steps, test_close_rights_in_deficit",
+  "receipt": ".maturin/claude-review-01/receipts/CL785-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "37f6a4f83ce158a5f898b1ccaa001373a0d945b0e4df95a230ba66a4018cc12b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_between_steps": 2,
+    "test_close_rights_in_deficit": 4,
+    "test_control_one_reduce_only": 2,
+    "test_new_lot_needs_both_legs": 8,
+    "test_restore_after_the_mark": 2
+  },
+  "trace_kinds": {
+    "end": 12,
+    "control": 2,
+    "mid": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "ee5ffb2ea585a632a60ce07b07681fa694996666c695ef86573ccb9b540265c2",
+    "plan_copy.md": "bbad183c9996abf9506502e8ade51796617982dd281c942f00916d12bde2825c",
+    "direct.xml": "f70b6bfb7641a0e0b0e5ab3dd0cd9656d796d81fc852496552d335c8dfad6af3",
+    "rebuilt.xml": "fee9641657c53b909e6b280ccf0d30af9eab8a902bfe38b23e17ad5dbfa32750",
+    "direct.trace.jsonl": "fdb02cce3ccb166adf0d6fc6dacd4a61c2f9628b1c8c9c962bc76b38d7596b23",
+    "rebuilt.trace.jsonl": "fdb02cce3ccb166adf0d6fc6dacd4a61c2f9628b1c8c9c962bc76b38d7596b23",
+    "report.md": "b708ec44c4f37b88a810331236e6684e947863b78cf94fbc2fb8ef05e2e800d9",
+    "cleanup.json": "e57bc823c766cf445ada536b2971fbd9b9805816a306788f6b31d38d6dbdb727"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Tồn short và long bằng nhau cùng mã, mark đi qua ngưỡng của một chân. So gross IM và quyền đóng độc lập.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18"
+}

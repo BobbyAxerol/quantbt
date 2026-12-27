@@ -9,6 +9,7 @@ simulation.
 
 from __future__ import annotations
 
+from .price_offset import offset_price
 from dataclasses import dataclass, field
 import math
 from typing import Dict, Optional, Sequence
@@ -284,7 +285,7 @@ def build_dca_grid_order_plan(
     for safety_index in range(int(spec.safety_order_count)):
         level = safety_index + 2
         deviation = _cumulative_grid_deviation(spec.step_pct, spec.step_scale, safety_index)
-        trigger = entry_price * (1.0 - deviation if spec.side is OrderSide.BUY else 1.0 + deviation)
+        trigger = offset_price(entry_price, -side_sign * deviation, True)
         if trigger <= 0.0:
             raise ValueError("DCA grid trigger price must be > 0")
         qty_base = float(spec.safety_qty if spec.safety_qty is not None else float(spec.safety_notional) / trigger)
@@ -330,10 +331,10 @@ def build_dca_grid_order_plan(
     exit_side = _opposite_side(spec.side)
     tp_price = spec.take_profit_price
     if tp_price is None and spec.take_profit_pct is not None:
-        tp_price = avg_full_ladder * (1.0 + spec.take_profit_pct if spec.side is OrderSide.BUY else 1.0 - spec.take_profit_pct)
+        tp_price = offset_price(avg_full_ladder, side_sign * spec.take_profit_pct, True)
     sl_price = spec.stop_loss_price
     if sl_price is None and spec.stop_loss_pct is not None:
-        sl_price = entry_price * (1.0 - spec.stop_loss_pct if spec.side is OrderSide.BUY else 1.0 + spec.stop_loss_pct)
+        sl_price = offset_price(entry_price, -side_sign * spec.stop_loss_pct, True)
 
     exit_meta = {
         **spec.metadata,

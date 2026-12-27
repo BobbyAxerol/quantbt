@@ -308,3 +308,51 @@ fn metamorphic_consumption_partition_and_independent_candidates() {
         assert_eq!(ask(&original, 101), (10, 0, 10));
     }
 }
+
+#[test]
+fn delayed_level_age_and_availability_stay_distinct_in_both_books() {
+    let mut exchange = seeded();
+    let mut client = seeded();
+    let update = event(11, LiquidityEventKindV1::Absolute, vec![level(-1, 101, 3)]);
+    exchange.apply_observed(&update, 101, 109).unwrap();
+    client.receive(&update, 101, 109, 1).unwrap();
+    for book in [&mut exchange, &mut client] {
+        assert!(book.snapshots_at(108).is_empty());
+        assert_eq!(book.symbol_view(7).unwrap().known_at, 109);
+        assert_eq!(
+            book.levels_for(7, 1, None, 110).unwrap(),
+            vec![level(-1, 101, 3), level(-1, 102, 4)]
+        );
+        assert_eq!(
+            book.levels_for(7, 1, None, 111).unwrap(),
+            vec![level(-1, 101, 3)]
+        );
+        assert!(book.levels_for(7, -1, None, 111).is_err());
+        assert_eq!(
+            book.apply_observed(&update, 101, 112).unwrap(),
+            LiquidityApplyV1::Duplicate
+        );
+        assert!(book.levels_for(7, 1, None, 112).is_err());
+        assert!(book.snapshots_at(112).iter().all(|row| !row.valid));
+    }
+}
+
+#[test]
+fn expired_head_cannot_promote_a_price_outside_the_depth_cap() {
+    let mut book = seeded();
+    let update = event(
+        11,
+        LiquidityEventKindV1::Absolute,
+        vec![level(-1, 102, 2), level(-1, 103, 8)],
+    );
+    book.apply_observed(&update, 107, 111).unwrap();
+    assert_eq!(
+        book.levels_for(7, 1, None, 111).unwrap(),
+        vec![level(-1, 102, 2)]
+    );
+    assert_eq!(book.levels_for(7, 1, Some(101), 111).unwrap(), vec![]);
+    let old = book.clone();
+    assert!(book.apply_observed(&print(12, 1, 10), 113, 112).is_err());
+    assert_eq!(book, old);
+    assert!(!book.fresh(i64::MIN, i64::MAX).unwrap());
+}

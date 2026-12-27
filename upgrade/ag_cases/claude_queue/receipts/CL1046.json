@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1046-01",
+  "profile": "Synthetic offline. test_the_wallet_amount_does_not_depend_on_the_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1046-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "84172ba1de4cbfbfca3f5b378f974c8a263bdea8275459ed2c346e5dc0444713",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_the_wallet_amount_does_not_depend_on_the_rate": 12
+  },
+  "trace_kinds": {
+    "contract": 12
+  },
+  "sha256": {
+    "test_copy.py": "4755a84df5775490b44c027457ff4d4be192273bff9d486ccc6bfaddf72ca332",
+    "plan_copy.md": "459711b30acece6e814c1a5e5627c026bff0564092d8106c2a9c1dab6732fd31",
+    "direct.xml": "df54af53d93801c272e17d5b24573db5ec7273bac65daa907c45b0407e91f0fb",
+    "rebuilt.xml": "cc89fb9ea14a954afd5a7e2c58ff97005c66e1bd2b326f206a4865a4237a2009",
+    "direct.trace.jsonl": "8ee9f282f67e53c8e9c0b563911b52b93ec0ebb22e166224478dadb2b091da5e",
+    "rebuilt.trace.jsonl": "8ee9f282f67e53c8e9c0b563911b52b93ec0ebb22e166224478dadb2b091da5e",
+    "report.md": "608d1cb2bea44e731f5d2dc6b5e51898193cabab40fa28327b05d0471a4d3666",
+    "cleanup.json": "b88f0bee3673ce4cb17c24478eeeb96b43c69c221d998dd411098b6fb28afcd9"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "Funding adjustment có nhiều ví. Kiểm correction trước và sau khi khóa FX.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15"
+}

@@ -1,4 +1,4 @@
-use super::{state::ExitFamily, validation::*, *};
+use super::{protection::refused_remainder, state::ExitFamily, validation::*, *};
 use crate::account::native_currency::{FinancialErrorV1 as Error, FinancialResult};
 use crate::orders::execution_v1::*;
 
@@ -87,13 +87,29 @@ impl AlgorithmStateV1 {
         {
             return Err(Error::InvalidInput("algorithm canonical quantity snapshot"));
         }
-        let command_known = self.commands.iter().any(|command| {
-            command.command_id == report.command_id
-                && match &command.kind {
-                    OrderCommandKindV1::Place(place) => place.order_id == report.order_id,
-                    OrderCommandKindV1::Amend { order_id, .. }
-                    | OrderCommandKindV1::Cancel { order_id } => *order_id == report.order_id,
+        let issued = self
+            .commands
+            .iter()
+            .find(|cmd| cmd.command_id == report.command_id);
+        let command_known = issued.is_some_and(|command| {
+            match &command.kind {
+                OrderCommandKindV1::Place(place) => {
+                    place.order_id == report.order_id && report.kind != OrderReportKindV1::Amended
                 }
+                OrderCommandKindV1::Cancel { order_id } => {
+                    *order_id == report.order_id && report.kind != OrderReportKindV1::Amended
+                }
+                // A terminal fill may have retired the pending command before its ACK.
+                OrderCommandKindV1::Amend {
+                    order_id,
+                    revision_id,
+                    ..
+                } => {
+                    *order_id == report.order_id
+                        && (report.kind != OrderReportKindV1::Amended
+                            || *revision_id == report.revision_id)
+                }
+            }
         });
         let external_cancel_known = self.external_cancels.get(&report.command_id)
             == Some(&report.order_id)
@@ -110,6 +126,12 @@ impl AlgorithmStateV1 {
         if !command_known && !external_cancel_known {
             return Err(Error::InvalidInput("algorithm report command identity"));
         }
+        if matches!(
+            self.spec.policy,
+            AlgorithmPolicyV1::Chase { .. } | AlgorithmPolicyV1::Slicing { .. }
+        ) {
+            self.validate_entry_response(issued.map(|cmd| &cmd.kind), child, report)?;
+        }
         let supplied_at = self.actor_at(report);
         let at = supplied_at.max(self.frontier.unwrap_or(supplied_at));
         self.advance(at)?;
@@ -118,15 +140,7 @@ impl AlgorithmStateV1 {
         {
             basis.observe_entry_report(report)?;
         }
-        // Catch-up may include a historical now-known notice. Record its retry
-        // identity, but never replace a newer publisher snapshot with that row.
-        let key = (report.available_at, report.report_id);
-        let stale = self.children[index]
-            .last_report_key
-            .is_some_and(|old| key < old);
-        if !stale {
-            self.apply_child_snapshot(index, report, key, at)?;
-        }
+        self.apply_child_report(index, report, at)?;
         self.reports.insert(report.report_id, report.clone());
         self.push_trace(
             at,
@@ -153,6 +167,20 @@ impl AlgorithmStateV1 {
         }
         let (_, entry_lots, _) = self.entry_totals()?;
         let (exit_lots, exit_commitment) = self.exit_totals()?;
+        let open_lots = self.known_right(entry_lots, exit_lots);
+        // A modeled stop may never receive another price or decision wake.
+        // Report the stranded position on the terminal admission receipt.
+        // Elsewhere the wake of this receipt decides, with the rules it knows.
+        if !evaluate_cached_price
+            && let Some(reason) = refused_remainder(report.reason)
+            && place_rejection
+            && self.children[index].role == AlgorithmChildRoleV1::Stop
+            && self.children.iter().all(|child| child.terminal)
+            && open_lots > 0
+            && self.children[index].place.demand == OrderDemandV1::Lots(open_lots)
+        {
+            self.stop(reason, AlgorithmCancelCauseV1::ProtectionCorrection, at);
+        }
         if protective(&self.spec.policy)
             && i128::from(exit_lots) + i128::from(exit_commitment) > i128::from(entry_lots)
         {
@@ -167,15 +195,165 @@ impl AlgorithmStateV1 {
         Ok(())
     }
 
-    fn apply_child_snapshot(
+    // Chase and slicing may issue multiple commands for one child. Check provenance
+    // before a stale snapshot can be discarded or settle a pending edit.
+    fn validate_entry_response(
+        &self,
+        command: Option<&OrderCommandKindV1>,
+        child: &super::state::Child,
+        report: &OrderReportV1,
+    ) -> FinancialResult<()> {
+        use OrderReportKindV1 as Kind;
+        let terms = match command {
+            Some(OrderCommandKindV1::Place(place)) => Some(place.revision_id),
+            Some(OrderCommandKindV1::Amend { revision_id, .. }) => Some(*revision_id),
+            _ => None,
+        };
+        let live_revision = child.place.revision_id;
+        let slicing = matches!(self.spec.policy, AlgorithmPolicyV1::Slicing { .. });
+        // Chase only reprices, and slices never amend. An adjustment
+        // belongs to the accepted execution terms, never to a cancel.
+        let adjustment = matches!(report.kind, Kind::Corrected | Kind::Reconciled);
+        if adjustment
+            && (terms != Some(report.revision_id)
+                || report.accepted_count != count(child.place.demand))
+        {
+            return Err(Error::InvalidInput("entry adjustment lacks accepted terms"));
+        }
+        if child.terminal
+            && child
+                .last_report_key
+                .is_some_and(|key| (report.available_at, report.report_id) > key)
+        {
+            // An older working snapshot may legitimately arrive late.
+            if (slicing || adjustment) && report.working_count != 0 {
+                return Err(Error::InvalidInput("closed entry cannot resume working"));
+            }
+            if slicing
+                && !adjustment
+                && (report.filled_count != child.filled || report.actual_fill_lots != child.lots)
+            {
+                return Err(Error::InvalidInput(
+                    "closed slice changed without correction",
+                ));
+            }
+        }
+        if slicing {
+            if report.kind == Kind::AmendPending {
+                return Err(Error::InvalidInput("unexpected slice amendment"));
+            }
+            if report.revision_id != live_revision {
+                return Err(Error::InvalidInput("slice report revision mismatch"));
+            }
+            if matches!(report.kind, Kind::Canceled | Kind::Expired) && report.working_count != 0 {
+                return Err(Error::InvalidInput("terminal slice still working"));
+            }
+        } else if report.kind == Kind::Canceled && report.working_count != 0 {
+            return Err(Error::InvalidInput("canceled chase still working"));
+        }
+        let valid = match report.kind {
+            Kind::Accepted => {
+                matches!(command, Some(OrderCommandKindV1::Place(_)))
+                    && terms == Some(report.revision_id)
+            }
+            // Executions and automatic terminal reports belong to the
+            // accepted terms, even after a subsequent price change.
+            Kind::Filled | Kind::Expired => terms == Some(report.revision_id),
+            Kind::Canceled if terms.is_some() => terms == Some(report.revision_id),
+            // The controller serializes its own requests. An external
+            // cancel can race an amend and arrive on an older revision.
+            Kind::Rejected | Kind::Canceled | Kind::CancelPending if command.is_none() => {
+                let pending_revision = child.pending.as_ref().is_some_and(|pending| {
+                    pending.kind == AlgorithmPendingV1::Amend
+                        && pending.revision == report.revision_id
+                });
+                let stale = child
+                    .last_report_key
+                    .is_some_and(|key| (report.available_at, report.report_id) < key);
+                live_revision == report.revision_id
+                    || pending_revision
+                    || (stale
+                        && report.kind != Kind::Canceled
+                        && self.reports.values().any(|old| {
+                            old.order_id == report.order_id
+                                && old.revision_id == report.revision_id
+                                && matches!(old.kind, Kind::Accepted | Kind::Amended | Kind::Filled)
+                        }))
+            }
+            Kind::Rejected | Kind::Canceled
+                if matches!(
+                    command,
+                    Some(OrderCommandKindV1::Cancel { .. } | OrderCommandKindV1::Amend { .. })
+                ) =>
+            {
+                report.revision_id == live_revision
+            }
+            _ => true,
+        };
+        if !valid {
+            return Err(Error::InvalidInput(if slicing {
+                "slice command mismatch"
+            } else {
+                "chase command or revision mismatch"
+            }));
+        }
+        // Exact retries are handled by on_report. A new report ID cannot
+        // reverse a prior command decision. A fill is evidence of acceptance.
+        let accepted = |kind| match kind {
+            Kind::Accepted | Kind::Amended | Kind::Filled | Kind::Canceled | Kind::Expired => {
+                Some(true)
+            }
+            Kind::Corrected | Kind::Reconciled => Some(true),
+            Kind::Rejected => Some(false),
+            _ => None,
+        };
+        if let Some(decision) = accepted(report.kind)
+            && let Some(previous) = self
+                .reports
+                .values()
+                .rev()
+                .filter(|old| old.command_id == report.command_id)
+                .find_map(|old| accepted(old.kind))
+            && decision != previous
+        {
+            return Err(Error::DuplicateConflict);
+        }
+        Ok(())
+    }
+
+    fn apply_child_report(
         &mut self,
         index: usize,
         report: &OrderReportV1,
-        key: (i64, u64),
         at: i64,
     ) -> FinancialResult<()> {
         let child = &mut self.children[index];
-        if (report.filled_count < child.filled || report.actual_fill_lots < child.lots)
+        let matching = child
+            .pending
+            .as_ref()
+            .is_some_and(|row| row.command_id == report.command_id);
+        let pending_kind = child.pending.as_ref().map(|row| row.kind);
+        // A fill can overtake the response to a different command. It owns
+        // the newer quantities, but cannot acknowledge that amend or cancel.
+        let key = (report.available_at, report.report_id);
+        let stale = child.last_report_key.is_some_and(|old| key < old);
+        if stale
+            && !(matching
+                && matches!(
+                    (pending_kind, report.kind),
+                    (
+                        Some(AlgorithmPendingV1::Amend),
+                        OrderReportKindV1::Amended | OrderReportKindV1::Rejected
+                    ) | (
+                        Some(AlgorithmPendingV1::Cancel),
+                        OrderReportKindV1::Rejected
+                    )
+                ))
+        {
+            return Ok(());
+        }
+        if !stale
+            && (report.filled_count < child.filled || report.actual_fill_lots < child.lots)
             && !matches!(
                 report.kind,
                 OrderReportKindV1::Corrected | OrderReportKindV1::Reconciled
@@ -185,15 +363,37 @@ impl AlgorithmStateV1 {
                 "algorithm cumulative regression without correction",
             ));
         }
-        let matching = child
-            .pending
-            .as_ref()
-            .is_some_and(|row| row.command_id == report.command_id);
-        let pending_kind = child.pending.as_ref().map(|row| row.kind);
         let place_rejected = matching
             && pending_kind == Some(AlgorithmPendingV1::Submit)
             && report.kind == OrderReportKindV1::Rejected;
-        if matching && report.kind == OrderReportKindV1::Amended {
+        // Execution evidence on the requested revision proves its terms
+        // even if it closes the child before the ACK. A partial still
+        // waits for the response. Use the requested limit, not the fill.
+        let amended_execution = matches!(
+            report.kind,
+            OrderReportKindV1::Filled
+                | OrderReportKindV1::Corrected
+                | OrderReportKindV1::Reconciled
+        ) && child.pending.as_ref().is_some_and(|pending| {
+            pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
+        });
+        // An external cancel snapshot can be the first proof that the
+        // amendment took effect. Bind its terms before terminal cleanup,
+        // without treating the external response as our own amend ACK.
+        let external_snapshot = self.external_cancels.get(&report.command_id)
+            == Some(&report.order_id)
+            && matches!(
+                report.kind,
+                OrderReportKindV1::Canceled
+                    | OrderReportKindV1::Rejected
+                    | OrderReportKindV1::CancelPending
+            )
+            && child.pending.as_ref().is_some_and(|pending| {
+                pending.kind == AlgorithmPendingV1::Amend && pending.revision == report.revision_id
+            });
+        if external_snapshot
+            || matching && (report.kind == OrderReportKindV1::Amended || amended_execution)
+        {
             let pending = child
                 .pending
                 .as_ref()
@@ -207,21 +407,24 @@ impl AlgorithmStateV1 {
             child.place.revision_id = pending.revision;
         }
         let prior_lots = child.lots;
-        child.accepted = report.accepted_count;
-        child.filled = report.filled_count;
-        child.lots = report.actual_fill_lots;
-        child.working = report.working_count;
-        child.last_report_key = Some(key);
-        let closed = matches!(
-            report.kind,
-            OrderReportKindV1::Canceled | OrderReportKindV1::Expired
-        ) || place_rejected
-            || (report.accepted_count > 0
-                && report.working_count == 0
-                && report.filled_count + report.terminal_unfilled_count == report.accepted_count);
-        // A terminal snapshot is authoritative; a late pending notice must not
-        // resurrect it. Corrections may change fills, never invent new leaves.
-        child.terminal |= closed;
+        if !stale {
+            child.accepted = report.accepted_count;
+            child.filled = report.filled_count;
+            child.lots = report.actual_fill_lots;
+            child.working = report.working_count;
+            child.last_report_key = Some(key);
+            let closed = matches!(
+                report.kind,
+                OrderReportKindV1::Canceled | OrderReportKindV1::Expired
+            ) || place_rejected
+                || (report.accepted_count > 0
+                    && report.working_count == 0
+                    && report.filled_count + report.terminal_unfilled_count
+                        == report.accepted_count);
+            // A terminal snapshot is authoritative; a late pending notice must not
+            // resurrect it. Corrections may change fills, never invent new leaves.
+            child.terminal |= closed;
+        }
         if child.terminal {
             child.pending = None;
             child.working = 0;

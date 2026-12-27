@@ -1,0 +1,390 @@
+{
+  "evidence": {
+    "codex-ag566-570": {
+      "cleanup": {
+        "after": [
+          527265902592,
+          80848885
+        ],
+        "allocated_upper_bound": 5062656,
+        "before": [
+          527262285824,
+          80848772
+        ],
+        "free_bytes_delta": 3616768,
+        "free_inodes_delta": 113,
+        "manifest": "b0b0f9aa2dc597f5818a8a2302eb80ce03cf2c32422a82621e2d835940ebc7c1",
+        "removed": [
+          ".maturin/codex-ag566-570/scratch"
+        ],
+        "retained": 100,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "0693de0f9fd23000e1471713b1f42b07496e894f4d9dba2cb6c1ac1ac8166d47",
+      "review": "3dd3f97cc13e576b24b1a50391eed94d2574992262b0817b2ba39a34a9574aa7"
+    },
+    "codex-trailing-retention-566": {
+      "cleanup": {
+        "after": [
+          527258492928,
+          80848960
+        ],
+        "allocated_upper_bound": 3715072,
+        "before": [
+          527254876160,
+          80848847
+        ],
+        "free_bytes_delta": 3616768,
+        "free_inodes_delta": 113,
+        "manifest": "5d362db41959269c73d6f2f886d08ccb1babd04439dd458f435e6ccd55f88678",
+        "removed": [
+          ".maturin/codex-trailing-retention-566/scratch"
+        ],
+        "retained": 13,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "6b9c31013c031cbd1e2ae7620d68b17505c8639ddc50fde46d0d1b3b1815c036",
+      "review": "99346fdbb3e15d0bec7c1587699ccad3b35b3850907ac87baafef4f94a76397e"
+    }
+  },
+  "excluded": "AG570 first attempt exit 143, missing rebuilt JUnit. Both roles restarted from pinned sources.",
+  "joint_receipt": "f64e9a2393a9eeeaaaa18932ca680e508c975567496219ac205584daab4ee004",
+  "model": "8f0bb8d7020c1275b04c73e0e82b016754bc2688b63ebd2969589185e5916d95",
+  "parent": "42a8469a6ce8f6bcc86e0c9727630b773a8941a16aa76a09029cc705e4fa5c33",
+  "retained_stop": {
+    "distinct_per_role": 120,
+    "ids_sha256": "bcdfe0a308f65bfaf326fd7cdf276f1aa0171350f2a924b2ece371ce12bd726b",
+    "roles": {
+      "direct": {
+        "count": 120,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "3bde9b4a643143122cb2971db8b24b32b1dce7b72cc5192466b3d57270584655",
+        "log": "eadeefd3d871ee602e38eaf565a458941ec90a01b9205d78dd0171ce0e825265",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      },
+      "rebuilt": {
+        "count": 120,
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "junit": "36a59d16d6bebde4074151ebc85a90c0b22c9c3ba2db2e78ba48bb6896d5b8ca",
+        "log": "42948a3106747aa70fc2dd4dc352dce74666e0c8f5d3891de6c80ae113ff6162",
+        "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576"
+      }
+    },
+    "source": "980e6c164807c1afbe8edd650dda9fc1b26ada500abf78f711e9d70b045f3fe2",
+    "status": "PASS_SCOPED"
+  },
+  "rounds": {
+    "566": {
+      "checks": {
+        "changes_detected": 900,
+        "rows": 36
+      },
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 46,
+          "intrabar_bracket_chronological": 47,
+          "simulate": 46
+        },
+        "count": 44,
+        "entries": 34,
+        "kinds": {
+          "new": 42,
+          "regression": 2
+        },
+        "manifest": "44582fd05dc37adba364e047a9a8a878b251083f4d5cf1bbb0946b77324dce76",
+        "round": "AG566",
+        "source": "test_ag_r566_trailing_reversal_old_peak_isolation.py",
+        "source_sha256": "7060229ab9641ca73f7a5d62251912a7be3547ac0bd393f85fb16b16d6e0f688",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag566-a535-direct-v3",
+          "ag566-a535-rebuilt-v1"
+        ],
+        "workload": "96ca824c8ead9545eb9fa93a84cfcb722ef344e34c9bdfd7eba6858dc6dedbb3"
+      },
+      "roles": {
+        "direct": {
+          "count": 44,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "c0f355c314e8ba59a4b2c8049e5128e5c78738aa1b68423b498eaede28d5e479",
+          "log": "e17afe3c6e53e18b7d194c0af84329b08beb29a9980630345b304ddeb9b758f8",
+          "trace": "bf36146759e055e39af626ec04518dd8ae04f9a39f201bef19b243d1913d6ab0",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "5f915d551407a4a499e80b797fd1a79d469dd2565486dc39178e5204e368776d"
+        },
+        "rebuilt": {
+          "count": 44,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "3015a69f4d037b960bb55302c04f09ad556e311388fe2566231cb5496ed97fd6",
+          "log": "63715240cd71524da1e459c40e93b1d667bcf062c3ba80568af908729c2c9752",
+          "trace": "c04f6fba63863a86c8ed06bcda9fe4ecbee480cb9def7fbef1c1c08adc331fff",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "5f915d551407a4a499e80b797fd1a79d469dd2565486dc39178e5204e368776d"
+        }
+      }
+    },
+    "566b": {
+      "checks": {
+        "changes_detected": 312,
+        "rows": 36
+      },
+      "packet": {
+        "calls": {
+          "backtest": 36,
+          "intrabar_bracket_chronological": 36,
+          "simulate": 36
+        },
+        "count": 36,
+        "entries": 24,
+        "manifest": "e541f93e238851c51896ff4aa138c81cdefdbdc0f2850d73e88457c10191f304",
+        "round": "AG566-B",
+        "source": "test_ag_r566b_trailing_sign_active_and_entry_controls.py",
+        "source_sha256": "c1175893cee956ee2b89efcdc61307c0837d325e323dbe0dfc11af12b5277580",
+        "stems": [
+          "ag566b-a535-direct-v2",
+          "ag566b-a535-rebuilt-v1"
+        ],
+        "workload": "da893e605607a0902d347c76e551282effad747a93299b259fd45e5cffaf63dc"
+      },
+      "roles": {
+        "direct": {
+          "count": 36,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "d67ff1b32ffb9edc95d0c89d0089fadea72b32e6d25d041dc7b90c582c664dec",
+          "log": "307b3e3c6ec3af1240a4b1b4718b0e6251037cecfd942f28f5ff393969b76834",
+          "trace": "85417f32948f697f26418e905e119d026200a5b797d78477129a14f1d7e3cc15",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "7472f331a3a41eb91cfcecf3ac6e288f72be12e978918add72671feb7838b771"
+        },
+        "rebuilt": {
+          "count": 36,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "b31f648db2565cef3cc63001f5220ce7c6a8ec0e0ef8673e7bf579a02f5e1811",
+          "log": "128606cd22f28de3d85c962be495ebb0f3aa91d52b9d5753f303ded30151fbd3",
+          "trace": "ac8795b4e3b901f67c8267c53cb64d9625d198c142432d40d98b0d8a48a8c2b1",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "7472f331a3a41eb91cfcecf3ac6e288f72be12e978918add72671feb7838b771"
+        }
+      }
+    },
+    "567": {
+      "checks": {
+        "changes_detected": 360,
+        "rows": 24
+      },
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 36,
+          "event_driven": 32,
+          "intrabar_bracket_chronological": 4,
+          "simulate": 36
+        },
+        "count": 32,
+        "entries": 26,
+        "kinds": {
+          "new": 30,
+          "regression": 2
+        },
+        "manifest": "129e60dfebb245beab0b923db8cf4dfcb573d5c29a1201bba5df6bc4316bd942",
+        "round": "AG567",
+        "source": "test_ag_r567_gap_risk_trailing_clip1_shifted_q2.py",
+        "source_sha256": "727ee0328a0cc14a5e960abe82a71f8b87eee1d28a5010c28ee07b12d7dc89b6",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag567-a535-direct-v2",
+          "ag567-a535-rebuilt-v1"
+        ],
+        "workload": "04a36f529ac7d9bef87d349ebe1f6686a2102bb5b035c083fc906697a259fe1f"
+      },
+      "roles": {
+        "direct": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "05c3065d6607e87461419fc61688fd23bfea563be64f91bc51fab2d2b2d94ca3",
+          "log": "f8ce6982fca425e2fb7340f11eb86b1b9654ef7a4b9976b817932508fdcb48eb",
+          "trace": "22c63559ee007a74e82a3ec6bb53259b1171c1be7e0fc1dba4cddfb5b70beeea",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "c397f215ad4787db4a6b02e06ac8658af12fffc3deaa8bcb35e28d8533a82fd8"
+        },
+        "rebuilt": {
+          "count": 32,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "73a7b884c6dc6ad28bb6dcdb2a169582650cac061e8a39c4b81c03a92e8c814a",
+          "log": "a1402785d2d9b6c9340eaa197948e086d99c1d6b074411a0019372e6b9cf78a2",
+          "trace": "6c538b87510c19eceec89f218dcd5a49926a76faff1bb6898b491b46e662f24b",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "c397f215ad4787db4a6b02e06ac8658af12fffc3deaa8bcb35e28d8533a82fd8"
+        }
+      }
+    },
+    "568": {
+      "checks": {
+        "changes_detected": 390,
+        "rows": 18
+      },
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 32,
+          "event_driven": 32,
+          "simulate": 32
+        },
+        "count": 26,
+        "entries": 18,
+        "kinds": {
+          "new": 24,
+          "regression": 2
+        },
+        "manifest": "1752df9b7bfc47aaf1af80c6a196390d9807937e260a787bc3ab45faa17e8fc4",
+        "round": "AG568",
+        "source": "test_ag_r568_halt_trailing_shifted_quote_funding.py",
+        "source_sha256": "1673cbd82864ec7d32ca19e5b4d11e89ff830a71ffdacce1c6aa10c2dbcd5c3d",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag568-a535-direct-v1",
+          "ag568-a535-rebuilt-v1"
+        ],
+        "workload": "1c368494af34f4656d5bc3b2a9c3cb3629c186cb95d968e7d75a72bc02c8b2c4"
+      },
+      "roles": {
+        "direct": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "09f4f51ac48d295e2b16fc84c6f1edc5bfc3bceca34cb59e591020fd3f58ceef",
+          "log": "3164e9cbaad0931ee5cbd7de3ee9c87fd480527147301cfba1fd6135021a6bac",
+          "trace": "54ee7ceda7f229e76e1fee610971827b8580a9fb09b291697c119257ec1f227c",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e1e8889bcc471ce2a0a9cddca45e5f9e306684e83807668c178f6a02810d4c51"
+        },
+        "rebuilt": {
+          "count": 26,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "e08504b68da0c131f4772ca8f166052d5a37aaf01b9d2240f0a0920ded3c208d",
+          "log": "5062e95d43a1dd48bef2d1f2df5bbd190473ec5c6bb187e627e21a1c0f22b395",
+          "trace": "62b53252f4a83cae11eb7ec94a8c79a0f6304604daadc2ab0c2f1152a2397ce4",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "e1e8889bcc471ce2a0a9cddca45e5f9e306684e83807668c178f6a02810d4c51"
+        }
+      }
+    },
+    "569": {
+      "checks": {
+        "changes_detected": 376,
+        "rows": 12
+      },
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 2,
+          "event_driven": 2,
+          "simulate": 2
+        },
+        "count": 21,
+        "entries": 26,
+        "kinds": {
+          "new": 19,
+          "regression": 2
+        },
+        "manifest": "cac9aa34d10a102dccfc2a61380358a6761332a2b3ef752b497afc56800710b4",
+        "round": "AG569",
+        "source": "test_ag_r569_modeled_amend_business_ack_terminal_reserve.py",
+        "source_sha256": "6e8b37d3521b767b0c658c2738dec88d4466acad8e1ef339f51f1c17bc60233f",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag569-a535-direct-v2",
+          "ag569-a535-rebuilt-v1"
+        ],
+        "workload": "2dec7fb0f9a65517dbe72eb3b18057c80bef2f7355516d2f732288e59f400cce"
+      },
+      "roles": {
+        "direct": {
+          "count": 21,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "f63e57e669b4cf440018260d924a354dca8da6d07c2f6a9666df9207a390ec2a",
+          "log": "74f68018cb4b1b6e158ee952fd3763a31da9a0e887a8880c09f8ad2cd059c320",
+          "trace": "69677351404c2e3082b3da64be7f30683306326328243a25dbfba4663f34ebfc",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "d5d8a5510cf4e73e86ad543643a721567f9ed58ff16e9511154cdcdfa727b5b7"
+        },
+        "rebuilt": {
+          "count": 21,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "fdc95c28463ce5fc5f148b9b8ad52fb65b5430fe4a1e3f9323b2289d12631be4",
+          "log": "e7922b58b8f9cbf8a8869269366378586abf021dc6b70ac6f488b9dc8d2a966a",
+          "trace": "bc5809c1f04fd009f807da571a319358fd60fed6fbf93fd788be2dc2a7850027",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "d5d8a5510cf4e73e86ad543643a721567f9ed58ff16e9511154cdcdfa727b5b7"
+        }
+      }
+    },
+    "570": {
+      "checks": {
+        "changes_detected": 256,
+        "rows": 16
+      },
+      "packet": {
+        "attempt": 1,
+        "calls": {
+          "backtest": 26,
+          "event_driven": 26,
+          "simulate": 26
+        },
+        "count": 24,
+        "entries": 28,
+        "kinds": {
+          "new": 22,
+          "regression": 2
+        },
+        "manifest": "58c6cef30853582c27b405d29315ce159940cc5244db57642106a63bd4b8e300",
+        "round": "AG570",
+        "source": "test_ag_r570_chase_cancel_authority_reused_id_feed.py",
+        "source_sha256": "80823dc03469d2dc20968df0f3025f2886e050cb0cdd1bb46d0f10ec6b0b08af",
+        "status": "PRELIMINARY",
+        "stems": [
+          "ag570-a535-direct-v2",
+          "ag570-a535-rebuilt-v1"
+        ],
+        "workload": "4c89a864946cfe7f002fbbce7ca920cf4e215059fe0a789d02b40ae632dc3a93"
+      },
+      "roles": {
+        "direct": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "7aaa9e64cb59ba1adb231b0d0004bfae7e767ecb1fc0fe3acefd7e71545664c6",
+          "log": "b4c65fb70fc287a4f577325268cb6de067304a491ab955fec5b95b6dd72afa37",
+          "trace": "2fb4696b59d3d5f4c395daf7188072de8c184a119c4b877c060fd082a07bb19f",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "19b0baee7ed4f26943fd3ddb583a901fd1fd8ab1812edf13dcbbfd968e3815db"
+        },
+        "rebuilt": {
+          "count": 24,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "cde5bf2c555b69d15a13276b52ce7e7f4271633ba6d9afd8003a54db0906652a",
+          "log": "6b41e43d8a3a2f9acc85317ab4509191e8212bfa8a18055eebf1d6eca97d7731",
+          "trace": "759b566a5b6052ebb30216f589d9d28a617b6a974483194d2fca1f1832507974",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "19b0baee7ed4f26943fd3ddb583a901fd1fd8ab1812edf13dcbbfd968e3815db"
+        }
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "status": "PASS_SCOPED",
+  "totals": {
+    "detected": 2594,
+    "ids": 183,
+    "kinds": {
+      "new": 173,
+      "regression": 10
+    },
+    "primary": 142
+  },
+  "union": {
+    "ag_distinct_per_role": 2851,
+    "ag_sha256": "d4205be90d4832b10f65d84cc79225b094db78ce66dca85fd6ba234ba0cc013f",
+    "codex_separate": 252,
+    "combined_sha256": "ce9cf57677fba55a326df7f027c5a829639d739704bb93763641e33a26a3b1ef"
+  }
+}

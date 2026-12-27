@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1187-01",
+  "profile": "Synthetic offline. test_resume_around_the_replacement",
+  "receipt": ".maturin/claude-review-01/receipts/CL1187-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1d7fef0fd17d8d90a282525b4197453e6d20da87e80923b563bf3f3ae4b11969",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 4,
+  "test_groups": {
+    "test_resume_around_the_replacement": 24
+  },
+  "trace_kinds": {
+    "restore": 24
+  },
+  "sha256": {
+    "test_copy.py": "c5d529e56305bd2083fe0aafc0b86990d2c5c4dc9cd8ab3098e213a05ddef731",
+    "plan_copy.md": "42ae36c6bd05b86a78f0fa0742e0a0e1fab8168f9b5e8758d1402eb8ef499ef0",
+    "direct.xml": "2f7d7de3b973f189eab5232d2560ca7cce76074d90b67fb91b1167529212915e",
+    "rebuilt.xml": "57f68aaf994421c0933bb449079eaeb1eab4d9d5c715945ffcc9ddafc7c6e6eb",
+    "direct.trace.jsonl": "ba040a50215e67115e1599fd570c8e654d32868920bdb434f06c6e9c8a068d49",
+    "rebuilt.trace.jsonl": "ba040a50215e67115e1599fd570c8e654d32868920bdb434f06c6e9c8a068d49",
+    "report.md": "31ce60bd0a2b42a05ed39867b54ff75254db1cc72cf247269ce4b828b22a939d",
+    "cleanup.json": "8b462659f0d4cdfff585e136b848e4b9af1d9584b2a88a75b54b8a483799be2a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 4,
+  "assignment": "CL859, hủy child khi task còn sống. Kiểm cold resume sau ACK hủy khi controller chuẩn bị gửi replacement.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

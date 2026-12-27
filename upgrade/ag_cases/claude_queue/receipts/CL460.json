@@ -1,0 +1,42 @@
+{
+  "attempt": "CL460-05",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL460-05",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1bac2956b02c817972ad7d3758717c0626e194ced89c655f42477c6e338bc2e4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 0,
+  "test_groups": {
+    "test_between_prints_only_the_posted_part_is_free": 8,
+    "test_future_print_does_not_change_earlier_money": 2,
+    "test_posted_rebate_is_spendable_to_the_unit": 16,
+    "test_rebate_posts_only_with_its_fill": 30,
+    "test_restore_between_prints": 4
+  },
+  "trace_kinds": {
+    "money": 30,
+    "boundary": 16,
+    "mid": 8,
+    "restore": 4,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "9834d535522c7f28a1083c8bb09525d8124ffd1544d70ff5b206d5e947466673",
+    "plan_copy.md": "5ac5b6a058563995087af8044d3608dc22f14960573b97b8fe8ec804852a5a6e",
+    "direct.xml": "3460309e4cd661fed698b4ebe3e8b6b3b43b940aaab0bc76fb32a46ffd1ae8f2",
+    "rebuilt.xml": "4cefd547e73bcd199cb290c81ddc6af4acff6a62b580918dc1ed85fba8cdc863",
+    "direct.trace.jsonl": "e7de8baf977d2ab95040cdfec6c60e1d9d7fd1623bfbcf45d35265ef387b82c7",
+    "rebuilt.trace.jsonl": "e7de8baf977d2ab95040cdfec6c60e1d9d7fd1623bfbcf45d35265ef387b82c7",
+    "report.md": "4fcd8772e89d1cf0741c8cc413750c4c6a68b3d510d6ee3ce25ac946cf82a333",
+    "cleanup.json": "9f1094fee1292a2f860cea052efc2011ed15b10105ff4c920cdac003b30d2ff7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 0,
+  "assignment": "Phí và hoàn phí theo lot, rebate lớn hơn fee còn nợ.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 60
+}

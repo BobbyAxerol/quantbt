@@ -277,15 +277,17 @@ fn risk_stop_and_target_ties_have_declared_priority() {
             request.intent.stop_value[0] = 100.0;
             request.intent.take_profit_value[0] = 100.0;
             let result = ordered(request).execute_checked().unwrap();
-            assert_eq!(
-                result.audit.fills[1].reason,
-                if qty == 200.0 {
-                    INTRABAR_FILL_LIQUIDATION
-                } else {
-                    INTRABAR_FILL_STOP_LOSS
-                }
-            );
-            assert_eq!(result.ambiguity_count, 1);
+            if qty == 200.0 {
+                // Equity equals maintenance before any protective order exists.
+                assert_eq!(result.rejected_count, 1);
+                assert!(result.audit.fills.is_empty());
+                assert_eq!(result.ambiguity_count, 0);
+                assert!(!result.liquidated);
+                near(result.final_equity, 1000.0);
+            } else {
+                assert_eq!(result.audit.fills[1].reason, INTRABAR_FILL_STOP_LOSS);
+                assert_eq!(result.ambiguity_count, 1);
+            }
             reconcile(&result);
         }
     }
@@ -450,6 +452,18 @@ fn actual_entry_slippage_is_marked_to_open_before_risk() {
         let mut request = fixture(&[FLAT, FLAT], side, 180.0);
         request.account.slippage_rate = 0.01;
         request.execution_model = ExecutionModelPlanV1::legacy(0.01).unwrap();
+        // The proposed fill alone leaves 820 against maintenance of 900.
+        let rejected = ordered(request.clone()).execute_checked().unwrap();
+        assert_eq!(rejected.rejected_count, 1);
+        assert!(rejected.audit.fills.is_empty());
+        assert!(!rejected.liquidated);
+        assert_eq!(rejected.total_fee, 0.0);
+        near(rejected.final_equity, 1_000.0);
+        reconcile(&rejected);
+
+        // An admitted entry may still cross the identical boundary at funding.
+        request.account.initial_capital = 1_180.0;
+        funding(&mut request, 1, f64::from(side) * 0.01);
         let result = ordered(request).execute_checked().unwrap();
         let witness = result.multi_tp_liquidation.unwrap();
         assert!(result.liquidated);

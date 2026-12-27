@@ -1,0 +1,231 @@
+{
+  "check_b_sha256": "336d9824f6c1596400fed16329966e6476cb533c683b77c9cc44a07800bea408",
+  "evidence": {
+    "codex-supplements-589-599": {
+      "cleanup": {
+        "after": [
+          526672961536,
+          80846144
+        ],
+        "allocated_upper_bound": 876544,
+        "before": [
+          526672916480,
+          80846133
+        ],
+        "free_bytes_delta": 45056,
+        "free_inodes_delta": 11,
+        "manifest": "4f566fc20de837d3d8d45e8d3bf8ef2785d4e9db10c6ffd9dc2056138490f918",
+        "removed": [
+          ".maturin/codex-supplements-589-599/scratch"
+        ],
+        "retained": 61,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "ad49762a4f47ad81e25880b982c275dd001c26febe1365cd06b07e28d95b9ef4",
+      "review": "cf1fe776e486e1669b1d97b7cc1459930839595892ef7611a791ad738c088c94"
+    }
+  },
+  "limits": [
+    "Counts are JUnit IDs, not unique economic outcomes.",
+    "AG599-B changes the fee recorded in an intermediate revision, retaining the last fee.",
+    "Before 40cfa91."
+  ],
+  "model": "882ce57953972fe896a144c0a6ac5777b0dae7bf3e6bfdc93d13cb3909015060",
+  "parent": "4c3db3a50f5bbdc318720dc16ec30707fd8dd68e28625aefc70387f6d83aa2eb",
+  "rounds": {
+    "589b": {
+      "checks": {
+        "changes_detected": 392,
+        "rows": 32
+      },
+      "packet": {
+        "calls": {
+          "backtest": 36,
+          "event_driven": 36,
+          "event_driven_chronological": 36,
+          "simulate": 36
+        },
+        "count": 36,
+        "entries": 20,
+        "manifest": "650c1fc6fe8be771c1ae1bf5894772765b1ff923d5dd2fb5b86c99156ce99456",
+        "round": "AG589-B",
+        "source": "test_ag_r589b_oco_replace_marketable_tick_and_ioc_order.py",
+        "source_sha256": "c8f0bcd5538bec344872050268fab5fa9c8544d3a00789ddee49b7d908d18ca6",
+        "stems": [
+          "ag589b-a535-direct-v1",
+          "ag589b-a535-rebuilt-v1"
+        ],
+        "workload": "db623c9caeea35ad06baebd20f9e5231282d387f7a37b34f842a94ffe8bae615"
+      },
+      "roles": {
+        "direct": {
+          "count": 36,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "6d863affa5be85f21075d25aa8f67ebcf5ac1274d01e5655e9cfc57c8e2c1fc2",
+          "log": "5b925d5f2e105cf86a1cd609bf60c8dcbecb90730f4834848c9c7ff5cbb506e6",
+          "trace": "5c874f5a1b36b85d278d56f5ea870b5b341355efe1a021dfcdbd2d63381db905",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "59cfe6ac43b8ada1e434ac08c6012590cea6424bea935bfb7e7c752940134b3f"
+        },
+        "rebuilt": {
+          "count": 36,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "20c0355c366dd74100b499747464b33512f26b0893cadc980c136c9859f0d462",
+          "log": "42ef57a416ea8279f754ee9c0ba3342d7ec3977b4c3945ef9eeacca33198af74",
+          "trace": "f0049f0abbb20d7e2c1c5d06521bc405a017e96050c69b25f905cb9b62a0d14c",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "59cfe6ac43b8ada1e434ac08c6012590cea6424bea935bfb7e7c752940134b3f"
+        }
+      }
+    },
+    "592b": {
+      "checks": {
+        "changes_detected": 204,
+        "rows": 12
+      },
+      "packet": {
+        "calls": {
+          "backtest": 18,
+          "event_driven": 18,
+          "simulate": 18
+        },
+        "count": 18,
+        "entries": 20,
+        "manifest": "f910bbdf516412ff20e79de7a71c2d9e68abbc4c4aa26d723694e1fc78f1c2cb",
+        "round": "AG592-B",
+        "source": "test_ag_r592b_split_print_around_shrink_and_recv_shift.py",
+        "source_sha256": "f84ab899b8f92906a79c106f44e55adf96c18c9173fed0c5906203301c1539b0",
+        "stems": [
+          "ag592b-a535-direct-v1",
+          "ag592b-a535-rebuilt-v1"
+        ],
+        "workload": "40a428f85da712117d14875ee619ee37b21db2bd421d858c6ca8f43a31f8bd75"
+      },
+      "roles": {
+        "direct": {
+          "count": 18,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "398326821bb96979073c21229d12d2893bbea09b1de5c5accd0341ef919d9f50",
+          "log": "5372555c6c120b3db86f1024b55cb19d9506e999e5885e81b0632dc9da0a49f5",
+          "trace": "3c366aad192dfe3356167ebadba30db3dd6fb25e0ea218189be49723a15890b1",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "1dfc83dd0d7d9c097663f09035f7233953e9bd09c8ae4ad7e7258314ffe6d23e"
+        },
+        "rebuilt": {
+          "count": 18,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "dddeee1d1c8fe23abc795a0dc0343d30df682f775b03545c61c54f6c399c404a",
+          "log": "d8a806fa0fa0cc4234bb1db0c70df06bddadf5fe0f4a1bd071d7829437782815",
+          "trace": "3565329c57cdecc6aad9a9d35e29c4e028612b8b7fcdab048b9d9708d8ae0fa8",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "1dfc83dd0d7d9c097663f09035f7233953e9bd09c8ae4ad7e7258314ffe6d23e"
+        }
+      }
+    },
+    "596b": {
+      "checks": {
+        "changes_detected": 120,
+        "rows": 16
+      },
+      "packet": {
+        "calls": {
+          "backtest": 24,
+          "event_driven": 24,
+          "simulate": 24
+        },
+        "count": 22,
+        "entries": 28,
+        "manifest": "399e1aac891dad93273ec08acac92e2bfcad7802234d64a9931d4706eae67a27",
+        "round": "AG596-B",
+        "source": "test_ag_r596b_missed_first_funding_flip_before_retry.py",
+        "source_sha256": "9d12f6fa1193d389f633c093503441f3614caa19cdd29223da0f6046820f9757",
+        "stems": [
+          "ag596b-a535-direct-v2",
+          "ag596b-a535-rebuilt-v1"
+        ],
+        "workload": "d3b059663f53c888f5cc957f56fb41a28d0e0b43057a94475ba57a0e5ea1bf6e"
+      },
+      "roles": {
+        "direct": {
+          "count": 22,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "489c886e29b26a12a5e025f3a9c0cd6520da2ab6a1c166ace46e8744dc506074",
+          "log": "8445c4a8beed8922680613bb2d419bf68552f62e52855c335ffb8ff40ba38cd6",
+          "trace": "1ce0bc1ec3196cdfbe3138b462e080c4c95a7c22c85a769fbf28ed9f91bbbde8",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "da41f6fbd7586af42d7f4b079e485cd21db6fb9749bbcdd090991849591a38b3"
+        },
+        "rebuilt": {
+          "count": 22,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "5d45040c3592425975bc101aa8e8a6e63ed58aa014b3b4fb40b11a8dc6165883",
+          "log": "c8d8393f64cc81d0554d61702af7d73937fcea2880951c907aa4457e1b9c322d",
+          "trace": "28fe42cf1c59e1445709740901eb96f1c7b037791bdba5c4784ca9037e4ca551",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "da41f6fbd7586af42d7f4b079e485cd21db6fb9749bbcdd090991849591a38b3"
+        }
+      }
+    },
+    "599b": {
+      "checks": {
+        "changes_detected": 112,
+        "rows": 16
+      },
+      "packet": {
+        "calls": {
+          "backtest": 24,
+          "event_driven": 24,
+          "simulate": 24
+        },
+        "count": 22,
+        "entries": 36,
+        "manifest": "c7e8883a396ce72121d2d06b77d34c9591138b895a84fb8b7ab1409a12230254",
+        "round": "AG599-B",
+        "source": "test_ag_r599b_opposite_corrections_fee_split_snapshots.py",
+        "source_sha256": "d0734ef70deb5895f8fe582fcdc1c7a9a86a1e386f6e369d44a784fc0ddbc454",
+        "stems": [
+          "ag599b-a535-direct-v3",
+          "ag599b-a535-rebuilt-v1"
+        ],
+        "workload": "05e3af3d56d79dca4c364063ad9b097f372e509de964e74ddd629e48603d4561"
+      },
+      "roles": {
+        "direct": {
+          "count": 22,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "908c72e5eb6246265049a8123cbbf35d9a75d9e8bd5ea46fe8bc2f3220735b91",
+          "log": "eecfdbe74dfa2c277c2ced6399bc583dbaa530b2e5d59ddaf0f9415a829413a1",
+          "trace": "cbfe90dc33b5b39b62357960cbebd8503c7f9b284565c90ab5c3d9be4adc8914",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "4d79fbcdec6d71130f37bf0acb4fd6a10183040f87228e8befc2e33b831d1599"
+        },
+        "rebuilt": {
+          "count": 22,
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+          "junit": "fe3f1e18b361c5549bc0a6b794bcc552ff5ded24a888228fa4fd7a0f78b1b585",
+          "log": "12791ead5742d401396fc712c7311bf1628a97ab907cb5849512e04f056d3884",
+          "trace": "0f6a0e4e8b578695f58c284d5219d2e126c2acc680300257efb748db9a53d068",
+          "wheel": "aa2fca2c2e7130666b9dbbba0b655396a9590dc343b2ec8b1fddb6608d12e576",
+          "workload": "4d79fbcdec6d71130f37bf0acb4fd6a10183040f87228e8befc2e33b831d1599"
+        }
+      }
+    }
+  },
+  "runtime": "24d798ad273ff2e4ce21ee21b418938ef67aa415",
+  "status": "PASS_SCOPED",
+  "totals": {
+    "detected": 828,
+    "ids": 98,
+    "kinds": {
+      "new": 90,
+      "regression": 8
+    },
+    "primary": 76
+  },
+  "union": {
+    "ag_distinct_per_role": 3923,
+    "ag_sha256": "38190de7cc8bcdd4b75ee64c206265f808ba63d6672231f591430ea81b8799a0",
+    "codex_separate": 404,
+    "combined_sha256": "255937c124a4c78fb864e0508542a5f9d344f8faf688973d92fbccc70d5e41f3"
+  }
+}

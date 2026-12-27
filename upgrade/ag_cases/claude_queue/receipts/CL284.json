@@ -1,0 +1,34 @@
+{
+  "attempt": "CL284-02",
+  "profile": "Offline synthetic. Breakeven episodes in the joined denominator",
+  "receipt": ".maturin/claude-review-01/receipts/CL284-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "144618e12149decdb71148b37b2d3c5a994626d2b432b2f87fd45ffe0485d87a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 54,
+  "test_groups": {
+    "test_breakeven_episodes_enter_the_denominator_only_inside_the_joined_scope": 54
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 48
+  },
+  "sha256": {
+    "test_copy.py": "9760dbfc422b7ffa891f78124c961eceb6d4003d60bbff0a5656d491b16745af",
+    "plan_copy.md": "dd037790bd650a455a7a0998565de4de283d4c5a3aec95c23846780828d09d26",
+    "direct.xml": "cd9588db3ec35fcce67eee53808829fd7e35dceb454bbd7d5e4b33e7103d96ec",
+    "rebuilt.xml": "7a87696a30bc945809ee921229615c90ab1dc5fecdceda7974675ff7dd8eb858",
+    "direct.trace.jsonl": "7cb3965bd8d1de22afe7fd27046bed32c7427c67b855110937d1b97cafbab758",
+    "rebuilt.trace.jsonl": "7cb3965bd8d1de22afe7fd27046bed32c7427c67b855110937d1b97cafbab758",
+    "report.md": "165a12ef158099db1c3bda15a9f47237234e98076ee404ec5e8b1aed6d19fd09",
+    "cleanup.json": "2605ec00d6774930715e9c4c1ab08ba716fc0d13ae70dc377ab12504431a3c41"
+  },
+  "reviewer_reported": {
+    "requests": "54",
+    "comparisons": "48"
+  }
+}

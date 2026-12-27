@@ -1,0 +1,39 @@
+{
+  "attempt": "CL959-02",
+  "profile": "Synthetic offline. test_apf_keeps_growth_and_withdraws_what_needs_the_missing_mark, test_archive_reads_back_the_same_claims",
+  "receipt": ".maturin/claude-review-01/receipts/CL959-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0911019c0df9849726dd77b362027f9a9ee5bb31272f8af95881fa4a60220a59",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 72,
+  "test_groups": {
+    "test_apf_keeps_growth_and_withdraws_what_needs_the_missing_mark": 18,
+    "test_archive_reads_back_the_same_claims": 18,
+    "test_ledger_is_the_same_and_the_hole_is_not_filled": 18,
+    "test_ri_does_not_call_a_holed_path_complete": 18
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 48,
+    "restore": 18
+  },
+  "sha256": {
+    "test_copy.py": "5b9aa0c7593de2a915134a13fa86ae1b2e70c359f5f0a1f4fac47a75a0f6347b",
+    "plan_copy.md": "7a4f0e0d7667e0107fdcfe2833bc89bc35832d74c91d4989849e61349e817666",
+    "direct.xml": "8aa96935c9fd734a129213c50af6e49efebc819de5b0b0ec8307ae4c1a2f9993",
+    "rebuilt.xml": "ba77626e82214d7ed8af36d51cd198d3634b457ec247d3692a83b0849544fdf2",
+    "direct.trace.jsonl": "8cbc1c504ed9b1ad055e87665fad773266c62e4f689ffc669769633f2c28474e",
+    "rebuilt.trace.jsonl": "8cbc1c504ed9b1ad055e87665fad773266c62e4f689ffc669769633f2c28474e",
+    "report.md": "4c68b633480337c25f9bb8ced5109157b36b8727c6446f4b8092fc5eb20a615a",
+    "cleanup.json": "72539addd08dc2dc78a0e904dac01bc805e556db7e3c1c30fbd0508a8b1d0f26"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 72,
+  "assignment": "Đối chiếu APF với ledger khi cash hợp lệ nhưng một mark giữa kỳ thiếu",
+  "pass_count_by_junit_per_role": 72,
+  "parent": "F13"
+}

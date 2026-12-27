@@ -1,0 +1,161 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "ag_baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "ag": {
+    "AG356": {
+      "status": "PRELIMINARY",
+      "round": "AG356",
+      "source": "test_ag_r356_owned_partial_priority_peer_qty_single_leg_amend.py",
+      "source_sha256": "352d01e1ee61b63c05b8bd750eaa9348897595d9e428794218d89db5cf78d4c0",
+      "calls": {
+        "event_driven_chronological": 38,
+        "event_driven": 38,
+        "simulate": 38,
+        "backtest": 38
+      },
+      "count": 38,
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "manifest": "2158641cca0029cb532ecdf20749ae998b95176f5a65e94473b4096adc4906f1",
+      "entries": 25,
+      "stems": [
+        "ag356-a535-direct-v2",
+        "ag356-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG357": {
+      "status": "PRELIMINARY",
+      "round": "AG357",
+      "source": "test_ag_r357_literal_fok_depth_shift_ioc_remainder.py",
+      "source_sha256": "484a598ebb3d292b33e6a66b6a8e4197f4da9719ccb907f2cf3998912d3654e4",
+      "calls": {
+        "event_driven": 23,
+        "simulate": 23,
+        "backtest": 23
+      },
+      "count": 23,
+      "kinds": {
+        "new": 20,
+        "regression": 3
+      },
+      "manifest": "4e5637051c89b9b623688405652c8ea17fb9ef311caca553b653bb3c944cb87f",
+      "entries": 31,
+      "stems": [
+        "ag357-a535-direct-v2",
+        "ag357-a535-rebuilt-v2"
+      ],
+      "attempt": 1
+    },
+    "AG358": {
+      "status": "PRELIMINARY",
+      "round": "AG358",
+      "source": "test_ag_r358_twap_slicing_cancel_ack_cadence_restore.py",
+      "source_sha256": "da0d13dd424432cf288e6642541109d2fbdc4d73f3fbf87719e1947023d412df",
+      "calls": {
+        "event_driven": 24,
+        "simulate": 24,
+        "backtest": 24
+      },
+      "count": 28,
+      "kinds": {
+        "new": 24,
+        "regression": 4
+      },
+      "manifest": "ce845066618fe79996be520e0b58c89a288f7df5a14d13b7472a7b73f40482ee",
+      "entries": 17,
+      "stems": [
+        "ag358-a535-direct-v1",
+        "ag358-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG359": {
+      "status": "PRELIMINARY",
+      "round": "AG359",
+      "source": "test_ag_r359_fee_schedule_effective_shift_split_vs_separate.py",
+      "source_sha256": "c690f59aaaf061822facde6a83472c48d41911c9f17731ad90b241126776139e",
+      "calls": {
+        "event_driven": 40,
+        "simulate": 40,
+        "backtest": 40
+      },
+      "count": 40,
+      "kinds": {
+        "new": 38,
+        "regression": 2
+      },
+      "manifest": "8e54a3f43be5781678c451e2ae8648ef57938fc997fc5ff0636d6838da259ba1",
+      "entries": 17,
+      "stems": [
+        "ag359-a535-direct-v1",
+        "ag359-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    },
+    "AG360": {
+      "status": "PRELIMINARY",
+      "round": "AG360",
+      "source": "test_ag_r360_partial_maker_amend_taker_ioc_race_cancel.py",
+      "source_sha256": "3bd25c9207e1296b5eedf329e8a897e76379ce3e4ffc92d000a39cb564477d5f",
+      "calls": {
+        "event_driven": 32,
+        "simulate": 32,
+        "backtest": 32
+      },
+      "count": 32,
+      "kinds": {
+        "new": 28,
+        "regression": 4
+      },
+      "manifest": "4b9ef15f748043a932ff29be6f313b09e60e69779f20f642ae6059cea9eb352a",
+      "entries": 19,
+      "stems": [
+        "ag360-a535-direct-v1",
+        "ag360-a535-rebuilt-v1"
+      ],
+      "attempt": 1
+    }
+  },
+  "roles": {
+    "direct": {
+      "passed": 161,
+      "junit": "f433a35d391486c6ba515bcdae1525c44529ec56b0d87318afdc6756f9bf2a3d",
+      "log": "61a3496004bb6d920759fc9e78f7bf588a6d8f261f2011fc3137f0e134c348c0",
+      "workload": "d9d29524c2467290656619e6866f3568a1bd78698320f87e9020d6bd5192fce8",
+      "independent_mutations": {
+        "AG356": 32,
+        "AG357": 18,
+        "AG358": 20,
+        "AG359": 36,
+        "AG360": 26
+      },
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 161,
+      "junit": "b3571c238576e169c98e02e8f2e98e7587d11292201191151ea583649c7673e7",
+      "log": "37d0071686911440383063be2387f30e296eb579820055fc1dddd3356deb125f",
+      "workload": "d9d29524c2467290656619e6866f3568a1bd78698320f87e9020d6bd5192fce8",
+      "independent_mutations": {
+        "AG356": 32,
+        "AG357": 18,
+        "AG358": 20,
+        "AG359": 36,
+        "AG360": 26
+      },
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "ids_per_role": 161,
+  "categories": {
+    "new": 144,
+    "regression": 17
+  },
+  "scope": "Synthetic inputs only. Both installed roles match the submitted per-ID records. Additional independent checks on 132 rows with observed fields, remaining 29 by test and receipt only."
+}

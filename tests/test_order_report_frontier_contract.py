@@ -141,7 +141,7 @@ def test_unknown_fidelity_or_status_is_not_relabelled_as_observed():
 
 
 def test_strategy_context_has_no_schedule_or_actual_frontier_getter():
-    assert {field.name for field in fields(FinancialOrderContext)} == {"observations","_maximum","_commands","_information"}
+    assert {field.name for field in fields(FinancialOrderContext)} == {"observations","received_nav","_maximum","_commands","_information"}
     assert next(field for field in fields(FinancialOrderContext) if field.name == "_information").kw_only
     assert not hasattr(FinancialOrderContext,"report_frontiers")
     assert not hasattr(FinancialOrderContext,"business_response_plan")
@@ -179,7 +179,7 @@ def test_native_source_deferred_acceptance_keeps_unchanged_preflight_and_reserva
     source = (ROOT/"rust/crates/quantbt-engine/src/account/carry/orders/admission.rs").read_text()
     assert source.index("self.validate_working_order") < source.index("self.defer_business_response")
     assert source.index("self.check_order_risk") < source.index("self.defer_business_response")
-    assert source.index("self.prepare_order_reservation") < source.index("self.defer_business_response")
+    assert source.index("self.prepare_admission_reservation") < source.index("self.defer_business_response")
     assert source.index("self.defer_business_response") < source.index("self.commit_order_financial")
 
 

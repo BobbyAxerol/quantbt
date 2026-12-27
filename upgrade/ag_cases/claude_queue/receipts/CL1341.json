@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1341-01",
+  "profile": "Synthetic offline. test_the_same_account_in_a_journal_of_its_own, test_two_accounts_with_their_own_unit",
+  "receipt": ".maturin/claude-review-01/receipts/CL1341-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "5797557d99f59d4463c6b56e40b2f6a6e369ab81d058e3c2591b1adfdc2a01d3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_the_same_account_in_a_journal_of_its_own": 16,
+    "test_two_accounts_with_their_own_unit": 32
+  },
+  "trace_kinds": {
+    "new": 16,
+    "control": 32
+  },
+  "sha256": {
+    "test_copy.py": "e978884c3ab367751025516e9190c5e55cddb23d0290c7c061e572c095dac47b",
+    "plan_copy.md": "a347fd7c2156312a251a694fe0c4d53ad0e74a582d427e9955cc8787f63dabdd",
+    "direct.xml": "08891169124f934040002ec5525d9d794ce781aeebdeef01bd62a9858b20b4ec",
+    "rebuilt.xml": "45be997448c27225a4b3afb1c0e38ae1c509a26911d86a99d3fc0dea8e9dcbea",
+    "direct.trace.jsonl": "5cbb63217c8efaed63b123cc292fa9ca7a668a1f33ee2be96a86cfa722c5a19a",
+    "rebuilt.trace.jsonl": "5cbb63217c8efaed63b123cc292fa9ca7a668a1f33ee2be96a86cfa722c5a19a",
+    "report.md": "0e84d92d510f62e99003c2629d8cafa184c5e665649ebe57a92d3331406826a4",
+    "cleanup.json": "57eca7e9350734bacfd302a1f7366ce33e95b130ca35ba5f5c1c523346cbdcc1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Tách tài khoản cùng instrument. Kiểm hai account dùng cùng currency nhưng khác precision khai báo.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15"
+}

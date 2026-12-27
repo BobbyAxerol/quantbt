@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1115-03",
+  "profile": "Synthetic offline. test_new_entry_would_hit_the_own_closing_order, test_one_callback_closes_and_opens",
+  "receipt": ".maturin/claude-review-01/receipts/CL1115-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9ac3fd1e3171835a70b7e55fadea61837ba209d6ce06f8e04b7403d456f2c8ae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 66,
+  "trace_rows_per_role": 66,
+  "distinct_trace_request_hashes": 66,
+  "test_groups": {
+    "test_new_entry_would_hit_the_own_closing_order": 12,
+    "test_one_callback_closes_and_opens": 54
+  },
+  "trace_kinds": {
+    "new": 48,
+    "control": 18
+  },
+  "sha256": {
+    "test_copy.py": "63388c9d4f3fddd9e0d9ae1504d2dfe99c63102a1fdf1757559ae2c43d1ad2b5",
+    "plan_copy.md": "a7013817f2689512b0c7e37c6198c8e88f5fb7f9edf1396ba7aa39e03bbfa061",
+    "direct.xml": "3f46242567115ba561525cb40f1ea9fe7d9800fa3676a7b0bcb661294b8a7a88",
+    "rebuilt.xml": "18f19950174a26bae83c53e0bd94db9ec7387da0135fb965b44f492f8e2bf034",
+    "direct.trace.jsonl": "02a15182e1af0a65ac520dffd2f84eccbe4a513626d8646ecc1e233e6f93c3c9",
+    "rebuilt.trace.jsonl": "02a15182e1af0a65ac520dffd2f84eccbe4a513626d8646ecc1e233e6f93c3c9",
+    "report.md": "a01571ab061c0623096bf6bf99c3450819dc87e5e0b11b9268557495af14a057",
+    "cleanup.json": "43bf4426f0db18880cb43b40d8b920e0ba05d7d8e2be5b6bf2993c11a6361e60"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 66,
+  "assignment": "Định danh giao dịch đã đóng. Kiểm đóng hết rồi mở lại trong cùng callback.",
+  "pass_count_by_junit_per_role": 66,
+  "parent": "F13"
+}

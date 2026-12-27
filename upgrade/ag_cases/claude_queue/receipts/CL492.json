@@ -1,0 +1,50 @@
+{
+  "attempt": "CL492-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL492-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1d070ece1e85b33389d795c4817804cea28dd4d6784d09208a47b00b338297c6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 39,
+  "trace_rows_per_role": 39,
+  "distinct_trace_request_hashes": 39,
+  "test_groups": {
+    "test_accrual_after_the_terms_expired": 1,
+    "test_age_at_the_fill": 9,
+    "test_cash_covers_part_of_the_loss": 3,
+    "test_one_interest_period_with_live_terms": 2,
+    "test_one_lot_order_needs_credit_only_for_itself": 6,
+    "test_price_decides_whether_credit_is_needed": 8,
+    "test_restore_before_the_fill": 4,
+    "test_terms_arriving_at_the_fill_clock": 2,
+    "test_two_lots_and_capacity": 4
+  },
+  "trace_kinds": {
+    "age": 9,
+    "need": 8,
+    "size": 4,
+    "cash": 3,
+    "arrive": 2,
+    "interest": 2,
+    "interest-expired": 1,
+    "restore": 4,
+    "one-lot": 6
+  },
+  "sha256": {
+    "test_copy.py": "481a59af19c11581a4f9aa55543d7e9491f6e13247081d0ed469415e5e268eac",
+    "plan_copy.md": "f42ab06af719ffac0a8d67a8037c502ae46acaf7c844db807e70cee2a8b6263a",
+    "direct.xml": "b770d281db808790ff6fc2e15b1bc7baeb444c6fc5f1727b1aae6f3314471077",
+    "rebuilt.xml": "124dbefeb3492dece6db5b9f606dbc2f93dec981ce99561996c37b11f94184e8",
+    "direct.trace.jsonl": "051a3927a9f022edb4e14a826dc58eb481dbee40b58a835464546ee0dcd59c78",
+    "rebuilt.trace.jsonl": "051a3927a9f022edb4e14a826dc58eb481dbee40b58a835464546ee0dcd59c78",
+    "report.md": "975790459241ba730081f0014074ce07c07849a8ffaf55a33c40c03977a26658",
+    "cleanup.json": "4df355e4b32608b2e97a7af720373bb7bb7ee51076f6ef64811bd704ecf2c05e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 39,
+  "assignment": "Vay và lãi trên margin, credit hết hạn đúng fill.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 39
+}

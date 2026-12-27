@@ -1,5 +1,6 @@
 //! Proposals and recorded facts use the same delta-producing operation kernels.
 use super::{
+    exact_basis::{CostBasisV1, Fraction},
     transaction::{FinancialAccountV1, FinancialJournalV1},
     types::*,
 };
@@ -421,7 +422,17 @@ impl FinancialAccountV1 {
                 }
                 let currency = definition.settlement;
                 let spec = &self.plan.currencies[currency.0 as usize];
-                let realized = book_float(spec, delta.realized_pnl)?;
+                let basis = self.staged_basis(journal, key)?;
+                let realized = match &basis {
+                    Some(basis) if old.lots.signum() != lots.signum() => basis.realized_count(
+                        definition,
+                        spec,
+                        spec.rounding,
+                        lots.saturating_abs().min(old.lots.saturating_abs()) * old.lots.signum(),
+                        &Fraction::decimal(price),
+                    )?,
+                    _ => 0,
+                };
                 let cash = if definition.product != FinancialProductV1::Premium {
                     realized
                 } else {
@@ -460,6 +471,14 @@ impl FinancialAccountV1 {
                     realized_native_count: add(old.realized_native_count, realized)?,
                 };
                 journal.positions.insert(key, after);
+                let basis = CostBasisV1::after_fill(
+                    basis.as_ref(),
+                    definition.product,
+                    old.lots,
+                    lots,
+                    price,
+                )?;
+                journal.bases.insert(key, basis);
                 if journal.retention == FinancialRetentionV1::Audit {
                     journal.position_postings.push(PositionPostingV1 {
                         operation_id: op.operation_id,
@@ -598,7 +617,9 @@ impl FinancialAccountV1 {
         };
         let balance = self.state.balances.get(&key).copied().unwrap_or_default();
         let reservation = reservation_id.and_then(|id| self.state.reservations.get(&id));
-        spot_reduction_capacity(balance, key, reservation) >= debit
+        // Recorded reports and restatements check the actual debit against
+        // the original wallet. They do not reassign modeled working holds.
+        spot_reduction_capacity(balance, key, reservation, 0) >= debit
     }
 
     pub(super) fn spend(
@@ -768,15 +789,8 @@ impl FinancialAccountV1 {
     }
 }
 
-pub(crate) fn spot_reduction_capacity(
-    balance: NativeBalanceV1,
-    (account, base): BalanceKeyV1,
-    reservation: Option<&FinancialReservationV1>,
-) -> i128 {
-    if balance.available < 0 {
-        return 0;
-    }
-    let held = reservation
+fn spot_hold((account, base): BalanceKeyV1, reservation: Option<&FinancialReservationV1>) -> i128 {
+    reservation
         .filter(|reservation| reservation.account == account)
         .and_then(|reservation| {
             reservation
@@ -784,9 +798,19 @@ pub(crate) fn spot_reduction_capacity(
                 .iter()
                 .find(|row| row.currency == base)
         })
-        .map_or(0, |row| row.count);
-    let spendable = i128::from(balance.available) + i128::from(held);
-    spendable.min(balance.settled_liquid_inventory()).max(0)
+        .map_or(0, |row| i128::from(row.count))
+}
+
+/// Only this order may use its own token. Other holds and debt are
+/// simultaneous claims, even if another symbol's print arrives first.
+/// The FIFO estimate alone may disregard transient IOC/FOK locks.
+pub(crate) fn spot_reduction_capacity(
+    balance: NativeBalanceV1,
+    key: BalanceKeyV1,
+    reservation: Option<&FinancialReservationV1>,
+    transient: i128,
+) -> i128 {
+    balance.spot_sale_capacity(spot_hold(key, reservation) + transient)
 }
 
 fn operation_account(op: &FinancialOperationV1) -> FinancialResult<quantbt_domain::ids::AccountId> {

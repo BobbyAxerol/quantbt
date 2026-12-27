@@ -1,0 +1,35 @@
+{
+  "attempt": "CL641-01",
+  "profile": "Synthetic offline. test_reversal_paths_with_a_late_entry",
+  "receipt": ".maturin/claude-review-01/receipts/CL641-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "48c13c8449676d51249f947c921d10c7704c94a8a08aea1c0fe40470681126e7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_reversal_paths_with_a_late_entry": 96
+  },
+  "trace_kinds": {
+    "control": 48,
+    "new": 48
+  },
+  "sha256": {
+    "test_copy.py": "7eee7cd9930ece66ecb30c0880ce511606220636457fa4bff1a34919f62901df",
+    "plan_copy.md": "840f9d6d11467644d26af76be8613abbbfbcdc9a15d63aa8825d20770acdfda9",
+    "direct.xml": "1719c66713aa41e43fe641c4415e61bc8e5b945cd422d1c5e20398ae324769d2",
+    "rebuilt.xml": "393a91140ef86fc78027a18e5d4a47671fcde52bd503697c7b25b522bae94863",
+    "direct.trace.jsonl": "259bbd5b4a855381511323a1616a073ef4a96d717adec5d144bc1e7fbffe6e7a",
+    "rebuilt.trace.jsonl": "259bbd5b4a855381511323a1616a073ef4a96d717adec5d144bc1e7fbffe6e7a",
+    "report.md": "c1eaf69706a548c55446dbdff7e265fc98052446128afe0a38f553948b83504a",
+    "cleanup.json": "224c03c5a302c0aa06d2c7a9580c33da8f3b8745f01d49ae8fa25b2aeaaa86e8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 96,
+  "assignment": "Đường quay đầu trong nến có cùng O H L C, entry chưa đến ở lần chạm đầu, kiểm Nautilus khi tương đương.",
+  "pass_count_by_junit_per_role": 96,
+  "parent": "F17"
+}

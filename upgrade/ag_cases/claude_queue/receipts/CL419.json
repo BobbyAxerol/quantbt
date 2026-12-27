@@ -1,0 +1,40 @@
+{
+  "attempt": "CL419-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL419-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e3dedc44df4a3856d819e7a0e4708ea1170391b393e81750793a87efef06da76",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 25,
+  "trace_rows_per_role": 25,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_refused_suffix_and_recovery_from_the_checkpoint": 2,
+    "test_restore": 4,
+    "test_side": 7,
+    "test_wrong_side_is_refused": 12
+  },
+  "trace_kinds": {
+    "new": 6,
+    "control": 1,
+    "guard": 14,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "1decf1a57c35010af55fa8a37997715d23249df08151b0a56bee55b1ab037e7b",
+    "plan_copy.md": "f5f61ddcd76b1cc2a29240a95a410e9eccb568b65d326f75c81d16a23583aa6b",
+    "direct.xml": "819ffd1658ba7d0fce95d4e17933dd512a1e259f009e3f6c2540ace659b91094",
+    "rebuilt.xml": "48000dbff3a26d5a500b15e834e83b008d0a928eef3a1099f5e4f3bbd261db50",
+    "direct.trace.jsonl": "2936b15863249395548d07aba199c68673fcf031c589f6e6a992463def1f807e",
+    "rebuilt.trace.jsonl": "2936b15863249395548d07aba199c68673fcf031c589f6e6a992463def1f807e",
+    "report.md": "0d1eb15300dc680f7a9e9e64feab1f1f752fa088357bb75eb3eb137839fd347a",
+    "cleanup.json": "60bc64b69c9b3822b0821b866aca9dca27dab7763613253f0b1f3d8916feec78"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 25,
+  "assignment": "Lệnh giảm vị thế cạnh tranh nhau, hedge side sai trong cùng account.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 25
+}

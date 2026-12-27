@@ -1,0 +1,52 @@
+{
+  "test_sha256": "1653f3067c81569952f71055bedaa4c22480cfbddff8ac9d3230b37a77af1221",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "roles": {
+    "direct": {
+      "passed": 108,
+      "frontier": 36,
+      "regression": 72,
+      "restore": 12,
+      "first_rejected": 36,
+      "log": "ba168b5af1f4907fc7ab65a3335b631f0a350cffc6f09d04b1957e10ece2ca3e",
+      "xml": "c3e8fdf4be704b2d1b1053851cb0e394d924e4f3124ec96df15fce4396c99521",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 108,
+      "frontier": 36,
+      "regression": 72,
+      "restore": 12,
+      "first_rejected": 36,
+      "log": "51df4383e49d2956e2a0a0055714c3cfa02a1a886f63d5e808411c055be922b5",
+      "xml": "d78cba17d595f6d1cce6a370ac29f56805f9594d76a13b6d0d73f0c93c2a80d3",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 22,
+    "removed": [
+      ".maturin/rolling-369-subtick/scratch/tmp",
+      ".maturin/rolling-369-subtick/scratch/hypothesis",
+      ".maturin/rolling-369-subtick/scratch/matplotlib",
+      ".maturin/rolling-369-subtick/scratch/numba"
+    ],
+    "before": [
+      528786980864,
+      80884051
+    ],
+    "after": [
+      528787021824,
+      80884061
+    ],
+    "free_bytes_delta": 40960,
+    "free_inodes_delta": 10,
+    "allocated_upper_bound": 507904,
+    "manifest": "0c1ba024727551c9ad53fb2c601ff967802d4375b8f78dcf84e26fe044be8cf2"
+  },
+  "status": "PASS_LOCAL_SCOPED",
+  "scope": "36 synthetic visit and cancel boundaries, 12 restore checks within that set, 72 regressions per role. Original ceiling rejected all 36 stress inputs."
+}

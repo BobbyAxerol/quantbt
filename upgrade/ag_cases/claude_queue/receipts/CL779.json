@@ -1,0 +1,38 @@
+{
+  "attempt": "CL779-01",
+  "profile": "Synthetic offline. test_every_fill_pays_its_own_minimum, test_only_the_small_part_fills_then_the_rest_is_cancelled",
+  "receipt": ".maturin/claude-review-01/receipts/CL779-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "675bed3ee04972ff629bf156183d48764bf37628e8096250a2912fda42d1dc92",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_every_fill_pays_its_own_minimum": 40,
+    "test_only_the_small_part_fills_then_the_rest_is_cancelled": 4,
+    "test_restore_between_the_two_parts": 4
+  },
+  "trace_kinds": {
+    "contract": 40,
+    "new": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "f95e74a29553275970416dbba57771b9d51f774efaa7b72c958765a4ff18cf47",
+    "plan_copy.md": "330880ad30b15990e9503db2fb471b8c3009576a37b336fa208df13f2349cf43",
+    "direct.xml": "56f7f84e46a8c0358dc31990583b6f47b9e3ccfe207ba131e6817f3edab7adba",
+    "rebuilt.xml": "92f439edeaee3d55e57a6e386ca0dcb845e35716113f9018f77be7351f984e70",
+    "direct.trace.jsonl": "1c9608246c39473447780c8f5287d092a42ab89d9266407fa04e58a715dbc558",
+    "rebuilt.trace.jsonl": "1c9608246c39473447780c8f5287d092a42ab89d9266407fa04e58a715dbc558",
+    "report.md": "2b2e8c3adf716c3bcb8ea68243e07e8db55d6b6d4377fdb4a6eb6f01cc4f081b",
+    "cleanup.json": "8774398c89ba690eb3d4fc4f684ee0b34838083969cba37e4918c6f8f280d941"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Partial cuối thấp hơn fee minimum. So điều kiện thu theo fill và theo order, chỉ chấm mô hình khai báo.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15"
+}

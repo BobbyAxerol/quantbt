@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1330-01",
+  "profile": "Synthetic offline. test_only_the_free_lots_can_go, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1330-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "20932cc090f9e4e4df4a84dccc239c2ff9ed13f4092d140eb384eb85c01a6692",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_only_the_free_lots_can_go": 12,
+    "test_restore_after_every_callback": 6
+  },
+  "trace_kinds": {
+    "new": 4,
+    "control": 8,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "dce5485dc5b7adabaa3a0abe6ddf02355dd1899415c640478ca92b81ccd50094",
+    "plan_copy.md": "bf946b5075c1416098e3d850212a58f80f006436919a9c886878d0fdc1b09f3d",
+    "direct.xml": "d9c623c9433c75a41fe24247ab9b8eb49593fbad87ee812ce6b9300279e048ba",
+    "rebuilt.xml": "1ea9bf33965abb4e39d5d98e69eab696af203c27d09d4fa6290fc94d324acba6",
+    "direct.trace.jsonl": "95e3a0133b27a412f00d7881bae83a4d26d31db352d28f3bee9a88d45388db15",
+    "rebuilt.trace.jsonl": "95e3a0133b27a412f00d7881bae83a4d26d31db352d28f3bee9a88d45388db15",
+    "report.md": "a1e39584fd2e9122e7c6ef75d0ef8af013b0a4c7acabb0f035ada568637c5ac4",
+    "cleanup.json": "69d1bf08511bbb96323edb92e5ecc36e1ea0a4cc2b743cd5a14426d3c57e2263"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Resource trước và sau bù trừ. Kiểm chuyển đúng số lượng chưa được bảo vệ sau partial TP.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F15"
+}

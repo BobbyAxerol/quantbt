@@ -1,0 +1,80 @@
+{
+  "attempt": "CL583-01",
+  "profile": "Synthetic offline. test_minimum_above_the_limit_notional_is_refused, test_minimum_at_or_below_the_limit_notional",
+  "receipt": ".maturin/claude-review-01/receipts/CL583-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7070dd786771676ed6a5e2199a7c928367e4fdcbd537b44524c9aef2ff116c2b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_minimum_above_the_limit_notional_is_refused": 20,
+    "test_minimum_at_or_below_the_limit_notional": 8,
+    "test_restore_fok": 4,
+    "test_without_a_band": 8
+  },
+  "trace_kinds": {
+    "control": 16,
+    "new": 20,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "9e4335732dfcc559bb4aeb9e42126f50913481602e560d4df94b36ca7078bd96",
+    "plan_copy.md": "4c0d77f50e776a0fe1fec0de4b1868b0de867c4fe008c4718cd6cf99e628baf6",
+    "direct.xml": "d8144501b1e5d94720c1075c936018d208a1f82858b1f1bc10eea01aef982090",
+    "rebuilt.xml": "ccf3e3a9e29ceff476193597d00b91dd72e840e3774483a799bd89c4c4b141da",
+    "direct.trace.jsonl": "1c3475e4123a4447e79e44c49c9d6564a5d2c8ce87c11846141830cf8f370635",
+    "rebuilt.trace.jsonl": "1c3475e4123a4447e79e44c49c9d6564a5d2c8ce87c11846141830cf8f370635",
+    "report.md": "4a90b8e38fdeadd7dedc6a817fcc1f183ff268db1695cccad42834f4f3f953c8",
+    "cleanup.json": "6f6693366e013027ebd8f4d4ac0c1ab3fba30001691774e50534ce17542082be"
+  },
+  "failed_ids": [
+    "test_minimum_above_the_limit_notional_is_refused[30001-coarse-price-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[30001-coarse-price-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[30001-coarse-size-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[30001-coarse-size-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[30500-coarse-price-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[30500-coarse-price-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[30500-coarse-size-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[30500-coarse-size-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[31001-coarse-price-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[31001-coarse-price-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[31001-coarse-size-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[31001-coarse-size-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[60000-coarse-price-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[60000-coarse-price-resting]",
+    "test_minimum_above_the_limit_notional_is_refused[60000-coarse-size-fok]",
+    "test_minimum_above_the_limit_notional_is_refused[60000-coarse-size-resting]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Hai SELL có cùng notional nhưng tick và lot scale nghịch nhau. Đối chiếu với FOK khi chỉ mức giá thứ hai vượt minimum, giữ cận phí.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_minimum_above_the_limit_notional_is_refused[30001-coarse-price-resting]",
+    "request_hash": "d4f8543f9bfae35045fb30787738aa0d193922d16fe71f1cccd56664fa18342a",
+    "observed": {
+      "base_hold": "3",
+      "base_units": "50",
+      "fills": [],
+      "quote_cents": 2000000,
+      "quote_hold": 0,
+      "reasons": [],
+      "working_units": "3"
+    },
+    "expected": {
+      "base_hold": "0",
+      "base_units": "50",
+      "fills": [],
+      "quote_cents": 2000000,
+      "quote_hold": 0,
+      "reasons": [
+        "NOTIONAL_MINIMUM"
+      ],
+      "working_units": "0"
+    }
+  }
+}

@@ -9,6 +9,27 @@ use std::collections::BTreeMap;
 type RecordedExecutionBinding = (i64, Vec<(CurrencyId, i64)>, u64);
 
 impl CarrySessionV1 {
+    // A detached account has a fresh local index, but the trade namespace
+    // spans the cut. Only a linked revision may reuse the original source.
+    // Exact retries have already taken the idempotent lifecycle path.
+    pub(super) fn validate_inherited_trade_identity(
+        &self,
+        operation: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        let Some(prior) = self.imported_correction() else {
+            return Ok(());
+        };
+        if prior.journal.operation(operation.operation_id).is_some() {
+            return invalid("recorded execution financial identity/clock");
+        }
+        if !matches!(operation.kind, FinancialOperationKindV1::Correction { .. })
+            && prior.journal.contains_source(operation.source_event_id)
+        {
+            return Err(FinancialErrorV1::DuplicateConflict);
+        }
+        Ok(())
+    }
+
     pub(super) fn bind_recorded_execution(
         &self,
         order: &NativeOrderV1,
@@ -17,6 +38,7 @@ impl CarrySessionV1 {
         delta: i64,
         operation: &FinancialOperationV1,
     ) -> FinancialResult<RecordedExecutionBinding> {
+        self.validate_inherited_trade_identity(operation)?;
         if operation.economic_at != report.times.economic.0
             || operation.available_at != report.times.available.0
             || operation.operation_id >= (1 << 56)
@@ -25,6 +47,7 @@ impl CarrySessionV1 {
         {
             return invalid("recorded execution financial identity/clock");
         }
+        self.validate_recorded_replacement(operation)?;
         let binding = self.order_binding(order)?;
         if admission.correction_target().is_none()
             && operation.definition_revision != binding.definition_revision

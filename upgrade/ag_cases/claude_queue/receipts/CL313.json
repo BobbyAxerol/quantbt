@@ -1,0 +1,85 @@
+{
+  "attempt": "CL313-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL313-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "1867ea5ed4bd5957e23d46bfa422deceb60e01b9d4431fc2d9c16ff69b0d7015",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 88,
+  "trace_rows_per_role": 88,
+  "distinct_trace_request_hashes": 88,
+  "test_groups": {
+    "test_pinned_today_not_approved_trigger_oco_with_the_last_send": 16,
+    "test_pinned_today_not_approved_trigger_order_and_sends": 72
+  },
+  "trace_kinds": {
+    "main": 48,
+    "control": 24,
+    "oco_trigger": 16
+  },
+  "sha256": {
+    "test_copy.py": "d79e5a07e1e29ef4badfc1a7dcf4a9904f3d32b4bcdd31eff8c9826a838a52ec",
+    "plan_copy.md": "295fca90d7e68473622b235825a67da25dadd80beb4db6be04833d1a3a149f16",
+    "direct.xml": "e385b77d56669f4ab2f284341b31cbec65e080ad2a368a7eeb02c74de16ae9dc",
+    "rebuilt.xml": "6e6b99531f3e344f22e33bb54c392da76864fe35b0e8f3f105f12f32b402d6ed",
+    "direct.trace.jsonl": "8570834a62cfae40b60ff3a1f3b1168eacf4f0c2a1a4d1d9eb73a551f0edca17",
+    "rebuilt.trace.jsonl": "8570834a62cfae40b60ff3a1f3b1168eacf4f0c2a1a4d1d9eb73a551f0edca17",
+    "report.md": "ad44124c56cef1f23e0623f60cd6fd24ec931d11cf199e371bfcd1fe3e1b6ba6",
+    "cleanup.json": "b64fc16fc58b63a46315dbf9af1e257dad3e129a62f2846ff0b6d10dd8037a2d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 88,
+  "assignment": "TP bị bác tĩnh trước SL, so đổi thứ tự hai trigger khi chỉ còn một lượt gửi.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_trigger_order_and_sends[1-stp-native-tp_first-3]",
+    "request_hash": "72c1f99dde9a4373a3861e7d783999eb0c2de96106be32aef444b588ef01a08f",
+    "expected": {
+      "band_refusals": 0,
+      "cash": 19995,
+      "children": [
+        [
+          12,
+          "limit",
+          110
+        ]
+      ],
+      "fills": [
+        [
+          2,
+          5,
+          100
+        ]
+      ],
+      "lot_refusals": 1,
+      "position": [
+        5
+      ]
+    },
+    "observed": {
+      "band_refusals": 0,
+      "cash": 19995,
+      "children": [
+        [
+          12,
+          "limit",
+          110
+        ]
+      ],
+      "fills": [
+        [
+          2,
+          5,
+          100
+        ]
+      ],
+      "lot_refusals": 1,
+      "position": [
+        5
+      ]
+    }
+  },
+  "pinned_behavior_cases": 88,
+  "pass_count_by_junit_per_role": 88
+}

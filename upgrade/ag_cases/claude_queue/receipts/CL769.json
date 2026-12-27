@@ -1,0 +1,41 @@
+{
+  "attempt": "CL769-02",
+  "profile": "Synthetic offline. test_another_later_rate_changes_nothing_before_the_payment, test_fixing_and_close_around_the_first_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL769-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "44bb79e4a362705e488fd277417c6d034d8f3975be5c63b7530057c3d9a25859",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_another_later_rate_changes_nothing_before_the_payment": 2,
+    "test_fixing_and_close_around_the_first_clock": 20,
+    "test_native_dispatch_puts_the_fixing_before_the_fill": 2,
+    "test_partial_close_in_the_fixing_tick_still_pays_on_five": 4,
+    "test_restore_after_the_first_clock": 8
+  },
+  "trace_kinds": {
+    "new": 24,
+    "control": 2,
+    "restore": 8,
+    "future": 2
+  },
+  "sha256": {
+    "test_copy.py": "45a3f223d7fffd27a4af00bd5a5bc4d971a46bd02d0498dc1a297fe8d0dcba65",
+    "plan_copy.md": "7bde4f6440de2aecac712a931ff757684b87d980e233e87c52777b40ef7c9986",
+    "direct.xml": "f47295ad98f158e5c33708614b074b1071e2ef174d586928b518453545ac7ac7",
+    "rebuilt.xml": "3351f13be74f1f6a519345c4ff3809ff0da01b66d9c0140e3e3286c6708e6724",
+    "direct.trace.jsonl": "c2ba5acd609dbbe1747ee7b96a397dbf5dfc3dc03eb5e82ed571472af37644d0",
+    "rebuilt.trace.jsonl": "c2ba5acd609dbbe1747ee7b96a397dbf5dfc3dc03eb5e82ed571472af37644d0",
+    "report.md": "eff44c30137616471158186605901f444b7266f51c23cb6a5233e8ad5f86191e",
+    "cleanup.json": "ca567ba741a934d38c9050314c17f6874ebc4b225d3b0adabf7e7a7f11a2b993"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Funding âm đúng t0 với vị thế short mở sẵn, lệnh đóng tại cùng tick. Ghi fixing và thứ tự fill theo dispatch.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F15"
+}

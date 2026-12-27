@@ -1,0 +1,34 @@
+{
+  "attempt": "CL1274-01",
+  "profile": "Synthetic offline. test_holiday_after_the_cutoff",
+  "receipt": ".maturin/claude-review-01/receipts/CL1274-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e8f7be13bbd5f202d7fac8c0f222a098ee3cd6e2760fd133e3f200efcd870e0e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_holiday_after_the_cutoff": 6
+  },
+  "trace_kinds": {
+    "new": 6
+  },
+  "sha256": {
+    "test_copy.py": "55e4446cef6bc58b03f144d7a2022aa562c8ba98da54f31e23058249300f35f0",
+    "plan_copy.md": "804c96a58563ac19cce159222df6bcb538b3c36f283b7f20cbb164296cb6add9",
+    "direct.xml": "4fd7f6d13037c17116377efb4cfc999199c90ac8cdcfe8ef5d1dba874210d7b6",
+    "rebuilt.xml": "190efd17bcdbba63a273bc355b9878bb535a61bc22ea75faed80c5fd7f3af128",
+    "direct.trace.jsonl": "98c037cb66d26f1e2104c86e34542dcb74f26187fb8ffdae5bdb4efdad4eb600",
+    "rebuilt.trace.jsonl": "98c037cb66d26f1e2104c86e34542dcb74f26187fb8ffdae5bdb4efdad4eb600",
+    "report.md": "82e89ceff39694e9e1c73d99fc276c96f6316150edeaa239c16ea99925de2f3d",
+    "cleanup.json": "0c053720b25df0614259ec486da698018a2e5d65872e98c5b73d01ad1ba21df5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "CL962, quyết định phụ thuộc NAV. Kiểm thay đổi riêng ngày nghỉ của ví phụ sau cutoff rồi đọc lại prefix.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F13"
+}

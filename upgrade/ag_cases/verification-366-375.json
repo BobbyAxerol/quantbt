@@ -1,0 +1,359 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "status": "PASS_LOCAL_SCOPED",
+  "rounds": {
+    "AG366": {
+      "source": "d35a900f92be3142c8e3b536933ddec37564c8972e65667e6f276a2fecd7905e",
+      "roles": {
+        "direct": {
+          "passed": 52,
+          "junit": "de7d7d19d19754d1d42a4b1e729468178934abe59d0db51677ade0e38dfb5464",
+          "log": "80d46d98019eb17775e833caf4dd54f66b8d5ed5c88adf44b60c2d95df200829",
+          "workload": "97008cc7c1b47f8db92a596b4663721d37bd2b4155931c5193d444f273a6a486",
+          "independent_mutations": {
+            "checked": 32,
+            "mutated": 32,
+            "other_ids": 20
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 52,
+          "junit": "b58dade03d77214a31d31cf3c3872d2c82c96e474ffc0ed69bafe055cbca5cb6",
+          "log": "251a4de6ef3a82fe6d1f3ec0b024b8866c65671da60a3324d193d4d7b832c74a",
+          "workload": "97008cc7c1b47f8db92a596b4663721d37bd2b4155931c5193d444f273a6a486",
+          "independent_mutations": {
+            "checked": 32,
+            "mutated": 32,
+            "other_ids": 20
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG367": {
+      "source": "237682f73f2913f7013f166ac0007f8106803a74ff2f1d2f7ed0b9deaa3e8d43",
+      "roles": {
+        "direct": {
+          "passed": 70,
+          "junit": "f6bdc4a5741885271bbcd27704dd4cbff26897410cae7a7fc790f11aa7a9e88c",
+          "log": "9aa8e6144f8d91e77ac98ecde20eceb948c6dd0f8a25d84e98aef6960c95a5a5",
+          "workload": "5992facda7ee7481bdd04c59c92ea5692d0f453bef48ce138f3c99cbb00386ac",
+          "independent_mutations": {
+            "checked": 64,
+            "mutated": 64,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 70,
+          "junit": "6509e91e7540be00ccc40a935e8ced67103f533c7e1a00d14db83c52d6405573",
+          "log": "07196960fd96940e064f05f9504dc4716f511c7344affddeb90ae3f1d895a061",
+          "workload": "5992facda7ee7481bdd04c59c92ea5692d0f453bef48ce138f3c99cbb00386ac",
+          "independent_mutations": {
+            "checked": 64,
+            "mutated": 64,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG369": {
+      "source": "a2a354eef298393e894fd9f68e87930419869ca05a855acf8e7bd3d1703e2871",
+      "roles": {
+        "direct": {
+          "passed": 38,
+          "junit": "2b76d833607155fd142f1e33e17b40326ae9cb8ac4534641fe64a08868ad1eb3",
+          "log": "4341e8d063c921e2e7faba1ef2b5c815cd625589f3305b159d22d92db07a3f62",
+          "workload": "32fc2997da6503455d4f50df43b01ee1e43afeba5a4aae6f21548ef8df26e2f5",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 14
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 38,
+          "junit": "19be6ac28b2fa0012843727f61737a37a9d973046b0a48d6e0863d895615fbae",
+          "log": "5f8060a37f553776acaf9a323750c0eae4469185dac99fd4614525cb7de633c2",
+          "workload": "32fc2997da6503455d4f50df43b01ee1e43afeba5a4aae6f21548ef8df26e2f5",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 14
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG370": {
+      "source": "58a44be891fd9c7358987001f9baac57693bf844d7184609afaf60c75170e0b0",
+      "roles": {
+        "direct": {
+          "passed": 22,
+          "junit": "b95dc3770c201306719e79dd37e3fd57758be5469414bdb3a1fec5c2454761cc",
+          "log": "76ff9b7c05380e6d908183d05d24bd65ac06fcc94cd9c891bf9e4021767f08fb",
+          "workload": "39a6affc2b1ff7de19dc7e2a17e814e036af2737453afb6af2bb05a4e64e22c1",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 22,
+          "junit": "61517a0e87fcff84c07b32e5b3d2eb72931490426d58beed9f10722f1be24c36",
+          "log": "9cf4ba5c0458801e4a5dfa0f998829fdef439c9ba9a9d50a01b280bf97252613",
+          "workload": "39a6affc2b1ff7de19dc7e2a17e814e036af2737453afb6af2bb05a4e64e22c1",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG371": {
+      "source": "00363217dec599f7c1ff0234923f186a34947f1408f69d9af40174f9a1918377",
+      "roles": {
+        "direct": {
+          "passed": 25,
+          "junit": "a71bbc8038ae9e2eed77ac31596e34559f97af9c15e729387321e7735d89e2a9",
+          "log": "4cbcf33ffe2552aa4d23e1d500617d3c5eb59215cb0c77c3c644c8b85b212581",
+          "workload": "4be276365e3d3dadd7584ea7c8afd6c3bb778b1537f466ddbf2c7dead91c8007",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 9
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 25,
+          "junit": "eb44194fc428d0f86dec3fe6abab25e808c890193e997a0d885559151cedfa82",
+          "log": "e34d1793c6cad3484f407b35d2b8a06677c268a5a082f13bdc5847f0dc0ff775",
+          "workload": "4be276365e3d3dadd7584ea7c8afd6c3bb778b1537f466ddbf2c7dead91c8007",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 9
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG372": {
+      "source": "d399437e582b3e5ba2ec3636cc14942d061f4a524c268018dfdc8b9d9717ea90",
+      "roles": {
+        "direct": {
+          "passed": 30,
+          "junit": "f384bd2c98517b342b2fb36a6e80f8b568bc59d1c0d4299a5d9e260ec8be50c8",
+          "log": "45472b9c39d98618b4340790aafd6af8a50b6ff664e93f607da2d297c4b1d219",
+          "workload": "1d69294a274b577ddb40e1b163e4cd474ef9a325ef745c91ef7c5961856a344e",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 30,
+          "junit": "9deea072a6f8793b1e2d8d117ead826001a4f68e1dc9a88d13cfc37fa51e784d",
+          "log": "f478603de789837922bbb43dc21d2695d4f949b7d2c0aaca9bd70c4425697c64",
+          "workload": "1d69294a274b577ddb40e1b163e4cd474ef9a325ef745c91ef7c5961856a344e",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG373": {
+      "source": "6413e7f668082c9aa493ebc0111cdb249a895d6f0238f64094a9cc238671d67a",
+      "roles": {
+        "direct": {
+          "passed": 30,
+          "junit": "966b3cdd1c5e0d8678175a6b5bab4e1d78e067aaa533fea18cde81b55a956367",
+          "log": "11ae78135276f87eb251aa12d5bb57e2d1d8fde282e3800dc8bf3ef546ce6c61",
+          "workload": "039e39b7850e752686c0e13f6f2ecf29914dec02f8d08606bb999b5714e69fce",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 30,
+          "junit": "939548b8175c5421b6dff01703e89456353e9245bc3a0d55e1996d8bb1ba84b3",
+          "log": "7a1970230c98d3da8c92d3632586d8f6e39c8c1f8b8c6aa32236037d0f1147f5",
+          "workload": "039e39b7850e752686c0e13f6f2ecf29914dec02f8d08606bb999b5714e69fce",
+          "independent_mutations": {
+            "checked": 24,
+            "mutated": 24,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG374": {
+      "source": "9beb4c086231f5954c2c22e2fa15fef6a134236186a360fc3de1a1daf17043b6",
+      "roles": {
+        "direct": {
+          "passed": 22,
+          "junit": "f485b561bc20c06e1cd044dd001800d47439eea12bfdbae1e98c31025ac740a6",
+          "log": "2c4144938b16d803e5f821695eedc1f47379334d1276ab7989f64b393723da4e",
+          "workload": "7fa26458b892bbc6be381b512a7525592561c4da84decbaaa19c9550ffcdd47f",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 22,
+          "junit": "e8f39e51470eba8a1fce9b2d6468cd32144affeddf1fd6df98a695d5ca7c4cbb",
+          "log": "8245abcd85a806fc31072b67b8e4dd8024c4784b77388da57fbaf2f9e328e41a",
+          "workload": "7fa26458b892bbc6be381b512a7525592561c4da84decbaaa19c9550ffcdd47f",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    },
+    "AG375": {
+      "source": "f44b5ff2cb52fd5e92f40fc51e1373a5ea0f4c56e1be3930b5bfe81ec5933887",
+      "roles": {
+        "direct": {
+          "passed": 22,
+          "junit": "071e8fcfa450f40e207a8501eaed9fc9ece2b51c187944f8144220f74d9f396b",
+          "log": "eee1d83e91e47210a19a05ace8abff967045e5ae356cb7e44b83cca7f82f28d8",
+          "workload": "45cf492f302dd921880dbc7351ae9cc8a62a54d5f9290b4e6139abd08f06849d",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        },
+        "rebuilt": {
+          "passed": 22,
+          "junit": "416ab98522175e2e523fe233878572733f0bde055b2223fa8306efefb07f866e",
+          "log": "f2816b61bd69c9c0c1ee79d938de75b2cce99267f1b27449d2a9936da7a1a89d",
+          "workload": "45cf492f302dd921880dbc7351ae9cc8a62a54d5f9290b4e6139abd08f06849d",
+          "independent_mutations": {
+            "checked": 16,
+            "mutated": 16,
+            "other_ids": 6
+          },
+          "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+          "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+        }
+      }
+    }
+  },
+  "ids_per_role": 357,
+  "independent_controls_per_role": 232,
+  "failed_initial_verifier": {
+    "log": "0a305bd0ae6d23f750d1bb5e6f54369b7cb2a42973615cdddebc6aeb29be07ac",
+    "cause": "AG371 parameter contained slash. 25 distinct IDs collapsed to 24. Exit 1 retained. Rechecked all nine suites on original JUnit and workloads.",
+    "corrected": "30dc571a0aa57b558541a939395b21e37b9bbe93c672f676468d6e8416c241a4"
+  },
+  "controller_ids": 22,
+  "AG368": {
+    "direct": {
+      "first": {
+        "log": "22cf9fa3a19de25ee43b8bb4d8a777ae72074656ab5568780362f166f75d5f99",
+        "xml": "8e27f0cfda5caa49c213c6359c7a717a940c484713a8d47761b678213181546b",
+        "json": "b5985fc4b6ea563a88f29ce981e116d592a97a0919c3674d763332bb0f837d1c"
+      },
+      "second": {
+        "log": "64b8e460c345b5f1e1951bc49633464c160aafb95bd7dcccab1c5adb22ca50a1",
+        "xml": "d6d505dcdf292c32da4f7c14a8fba0c8a6122e30cb0ec600c1fe79c88b6e41dc",
+        "json": "c965dde80e07aa6e3c2cd4bf0ef36a96e3a0997bdccd288cd40f97e4dced024e"
+      }
+    },
+    "rebuilt": {
+      "first": {
+        "log": "871f670b2b67acb0a00be2135a50516c719ec4e455a5222090e142e786a11cfa",
+        "xml": "436f19debf361165299dc1b701ab97363a7e4aa2e9d98a232247e7a8a01154ad",
+        "json": "b5985fc4b6ea563a88f29ce981e116d592a97a0919c3674d763332bb0f837d1c"
+      },
+      "second": {
+        "log": "ed47a6c074e964212fb42365e5f47db696e180cb7e10f9ab3f8e259069a6c458",
+        "xml": "44f6c5803d90934309797af039fe37d90e7848b2d69333d617db53fc275d3b8e",
+        "json": "c965dde80e07aa6e3c2cd4bf0ef36a96e3a0997bdccd288cd40f97e4dced024e"
+      }
+    },
+    "source_pair": {
+      "AG368": {
+        "original": "e96e77c64191c20cfb40f9e76a316d738f1b9347054ec06ff227b630fec06198",
+        "integrated": "383c149641dcbdaf24c0d56a0a45a21c54c6c0f326b39383ab70aa5ee2c54cac",
+        "manifest": "5f3c2a385545d769d0739f1ebf2c0ae77f6778b4ac42a6fee30ac02d72206b18"
+      },
+      "AG368-RETEST-003": {
+        "original": "4d3fa197ea494813e1a0b948e6d9c77290680741e197189bd532bd78a4e12ba7",
+        "integrated": "6ed720810e4b6a4ce45a61b3899363ef5e79bb220229177731cebbd83648f8db",
+        "manifest": "f428f99cd891d2027c09db13cb4e4184f4595c5923b18b2f079c07a421c088e7"
+      }
+    },
+    "verifier_note": "First and second differ in module directory. The raw digest equality assertion failed. Replacing only the directory matches byte for byte per role. The node suffix must be preserved in full."
+  },
+  "trailing_split": {
+    "original": 22,
+    "retest_attempt_003": 12,
+    "paid_companion": 12,
+    "negative_controls_per_role": 36,
+    "not_counted": "attempt-002, warm rerun, mutation variants and initial diagnostic"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 126,
+    "removed": [
+      ".maturin/codex-ag366-375/scratch"
+    ],
+    "before": [
+      528794374144,
+      80884193
+    ],
+    "after": [
+      528793014272,
+      80884203
+    ],
+    "free_bytes_delta": -1359872,
+    "free_inodes_delta": 10,
+    "allocated_upper_bound": 2220032,
+    "manifest": "0d80ba4835c9ae515943621b1b9b890d6762568278982bb03ccae9d25443f90c"
+  }
+}

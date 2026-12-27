@@ -1,0 +1,99 @@
+{
+  "attempt": "CL1151-01",
+  "profile": "Synthetic offline. test_at_the_edge",
+  "receipt": ".maturin/claude-review-01/receipts/CL1151-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "df082947bb2e87d27ec590a6708d5eec4286ee77b2b050ad396223d19ab4c9f2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_at_the_edge": 36
+  },
+  "trace_kinds": {
+    "new": 36
+  },
+  "sha256": {
+    "test_copy.py": "c747a96d2592b2799434f254908b5cec21815a6bc4d99187ff35fea8451d9109",
+    "plan_copy.md": "1421d4a963b77bfd2b6210bc43c2f2547b60e3ff3fc4ef089746d6afbfea5c4f",
+    "direct.xml": "f6e56504d508321727633a417619755b7b7bd1e88e365dc3d5cc6d2e3bd04ed2",
+    "rebuilt.xml": "0746e84d149dfaa6a8d91cd2de9aa1a68eb184102af04481342f35b94930d3fe",
+    "direct.trace.jsonl": "987a66d34009d4f63bb592bbdb927661eae622a078dd6d0beafe1e8c67022bc1",
+    "rebuilt.trace.jsonl": "987a66d34009d4f63bb592bbdb927661eae622a078dd6d0beafe1e8c67022bc1",
+    "report.md": "8dab4f064ada8f361e520337311fc76cd23fcf0dab9733236eada1fd3b9e094a",
+    "cleanup.json": "77e3cdb152e87dde687a9b3234d4003cfaf8768a74092c1e633672586be37bd2"
+  },
+  "failed_ids": [
+    "test_at_the_edge[1--1-2-four-folds]",
+    "test_at_the_edge[1--1-2-one-window]",
+    "test_at_the_edge[1--1-8-four-folds]",
+    "test_at_the_edge[1--1-8-one-window]",
+    "test_at_the_edge[1-0-2-four-folds]",
+    "test_at_the_edge[1-0-2-one-window]",
+    "test_at_the_edge[1-0-8-four-folds]",
+    "test_at_the_edge[1-0-8-one-window]",
+    "test_at_the_edge[1-1-2-four-folds]",
+    "test_at_the_edge[1-1-2-one-window]",
+    "test_at_the_edge[1-1-8-four-folds]",
+    "test_at_the_edge[1-1-8-one-window]",
+    "test_at_the_edge[2--1-2-four-folds]",
+    "test_at_the_edge[2--1-2-one-window]",
+    "test_at_the_edge[2--1-8-four-folds]",
+    "test_at_the_edge[2--1-8-one-window]",
+    "test_at_the_edge[2-0-2-four-folds]",
+    "test_at_the_edge[2-0-2-one-window]",
+    "test_at_the_edge[2-0-8-four-folds]",
+    "test_at_the_edge[2-0-8-one-window]",
+    "test_at_the_edge[2-1-2-four-folds]",
+    "test_at_the_edge[2-1-2-one-window]",
+    "test_at_the_edge[2-1-8-four-folds]",
+    "test_at_the_edge[2-1-8-one-window]",
+    "test_at_the_edge[3--1-2-four-folds]",
+    "test_at_the_edge[3--1-2-one-window]",
+    "test_at_the_edge[3--1-8-four-folds]",
+    "test_at_the_edge[3--1-8-one-window]",
+    "test_at_the_edge[3-0-2-four-folds]",
+    "test_at_the_edge[3-0-2-one-window]",
+    "test_at_the_edge[3-0-8-four-folds]",
+    "test_at_the_edge[3-0-8-one-window]",
+    "test_at_the_edge[3-1-2-four-folds]",
+    "test_at_the_edge[3-1-2-one-window]",
+    "test_at_the_edge[3-1-8-four-folds]",
+    "test_at_the_edge[3-1-8-one-window]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "WFO readback trên archive nhỏ đã có. Kiểm revision đến sau cutoff một ordinal cùng ns.",
+  "pass_count_by_junit_per_role": 0,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_at_the_edge[1--1-2-four-folds]",
+    "request_hash": "b56ba4f40f2fc8c140be5b8d6bf2a44ba85ec744831e5b1c0b1669ad4866d54c",
+    "observed": {
+      "readback": {
+        "refused": "financial order session: UnsupportedCorrection"
+      },
+      "refused": "financial order session: UnsupportedCorrection"
+    },
+    "expected": {
+      "final": 20003.0,
+      "path": [
+        20003.0,
+        20003.0,
+        20003.0,
+        20003.0
+      ],
+      "readback": {
+        "final": 20003.0,
+        "path": [
+          20003.0,
+          20003.0,
+          20003.0,
+          20003.0
+        ]
+      }
+    }
+  }
+}

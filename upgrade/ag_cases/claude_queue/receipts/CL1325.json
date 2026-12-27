@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1325-01",
+  "profile": "Synthetic offline. test_guard_an_alpha_can_not_be_left_out_of_a_batch, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1325-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7afc6d8ee9a02fb05c9e7171799f0f9dec39230490fbdbc02cb770e49a44e9a3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_guard_an_alpha_can_not_be_left_out_of_a_batch": 2,
+    "test_restore_after_every_callback": 4,
+    "test_the_old_claim_stays_with_the_alpha_that_left": 12
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 4,
+    "restore": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "0f2acbc22e63ddfd257508ab89a67d2da8442e1503dc3675709453ac099f21b7",
+    "plan_copy.md": "47e6c18f978f9aca7276dc98bdd3e86fd0e2e720bb1377995fbef31ace5e7f55",
+    "direct.xml": "b0d1e5f40944e35e40f834999195ba6f3f87c2b13aaedb9a2089acc3b9b79a02",
+    "rebuilt.xml": "ad81b40bc65152db527acc1eec56f4a927a605d769465d2e6732575b37111148",
+    "direct.trace.jsonl": "2453cf7e22762bed23e58b709e8c2a8d402c5d8d3fbeea4a5705e4fb83b78f34",
+    "rebuilt.trace.jsonl": "2453cf7e22762bed23e58b709e8c2a8d402c5d8d3fbeea4a5705e4fb83b78f34",
+    "report.md": "e112f80f31f01a3dc8cb023c8d6cb07d79bde4d0525608140cab3f67b432361b",
+    "cleanup.json": "4185c285e0e21c3358e41a4a334b2808e826508ce1a01eb34eaeed853b5fd441"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Thay alpha khi journal đang mở. Kiểm rút một alpha giữ pending funding, không chuyển claim cũ.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F15"
+}

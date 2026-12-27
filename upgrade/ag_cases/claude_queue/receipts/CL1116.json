@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1116-02",
+  "profile": "Synthetic offline. test_folds_around_a_waiting_order",
+  "receipt": ".maturin/claude-review-01/receipts/CL1116-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e04968e4195fde799f371755e0185945af871b35edbf29ac8135398c8ec14398",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_folds_around_a_waiting_order": 36
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 18,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "ecc98020ce44ca316d1f60a6da7299c6ad6004cf901e529fa0d52f863fd1d04d",
+    "plan_copy.md": "43b4b55276afa1bee6671086a76f95353bdc9394b1c24eca22207903bdf4b4c7",
+    "direct.xml": "672791ee3e27b1c88400697f9184db051e6f88e6a22f0f04506ffc072ca60588",
+    "rebuilt.xml": "ac2c4511eee282578118c237e336ea1c12f5783227085717c05ec0f911c32e4a",
+    "direct.trace.jsonl": "6c78b44d00002b2fc0a151a13903ce0ac2e36faef5f7c47323d2b14f1feae881",
+    "rebuilt.trace.jsonl": "6c78b44d00002b2fc0a151a13903ce0ac2e36faef5f7c47323d2b14f1feae881",
+    "report.md": "993db4fdb71605d64a28dccebf5b9fb47f471b930e9dec5c3744431119a3df20",
+    "cleanup.json": "0a4814d71112a0abf97128dd46eb26c28a5e8b190b100187014f4594b8f1ec0d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Mẫu số khi nhiều trạng thái. Kiểm một lệnh chờ qua hai fold xen giữa hai vòng đóng.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13"
+}

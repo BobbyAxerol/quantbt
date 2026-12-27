@@ -1,0 +1,37 @@
+{
+  "attempt": "CL924-01",
+  "profile": "Synthetic offline. test_each_clock, test_restore_before_and_after_the_amend",
+  "receipt": ".maturin/claude-review-01/receipts/CL924-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a5c0ff4ba00ed64bce274092e64489c94e05fe6861c71722e9d25c6ec0e78865",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_each_clock": 22,
+    "test_restore_before_and_after_the_amend": 8
+  },
+  "trace_kinds": {
+    "new": 17,
+    "control": 5,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "8b8d5ecb6d3d72b16f760e88ef17023c3fd0901de15e1f15c4ac709b5eb44b44",
+    "plan_copy.md": "d4570f9eea4fc5869e23ab06fe9464d5b376fa6e8e601e03ba17e1ab9522c492",
+    "direct.xml": "d7f2e783c357cbce4679426be3defaf556be7bdf089351085502caf15e61be84",
+    "rebuilt.xml": "e111e452a6238b1206be07b28466b78ca050066eb6664e731229ef9f15e6c602",
+    "direct.trace.jsonl": "e17f19e01603414ec96fb95aab0ad888cf38bd7a3653c0d7fc9d7f3a02348292",
+    "rebuilt.trace.jsonl": "e17f19e01603414ec96fb95aab0ad888cf38bd7a3653c0d7fc9d7f3a02348292",
+    "report.md": "724f6c00663a251457d13fb07e56457d342d1f0afefe4dba3140bba96a97d1f7",
+    "cleanup.json": "e87b58996c77f09fafd547ae0d2e6bd9d22bcdccfdf6094c4df58ae077af462c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "AMEND marketable sau FOK thiếu một lot, so hàng đợi khi amend rejected",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F16"
+}

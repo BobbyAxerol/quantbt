@@ -1,0 +1,36 @@
+{
+  "attempt": "CL592-01",
+  "profile": "Synthetic offline. test_control_without_the_stop_same_forced_fill, test_open_decides",
+  "receipt": ".maturin/claude-review-01/receipts/CL592-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e2847da7b0e5d100a2208f5693a958df32ab8a869d2dac11b381cfb889bfc6af",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_control_without_the_stop_same_forced_fill": 8,
+    "test_open_decides": 72
+  },
+  "trace_kinds": {
+    "new": 72,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "167e51ea744be3f083f2700c7d11ac0a13b75277c361cb32efd1b6b5687f1b73",
+    "plan_copy.md": "cb806af828dc0761ff8df6f316b129c289e9d034e6cfa2246f6f6ad6e8d61da0",
+    "direct.xml": "33a23fa38c97ba8fc941f6c86d950031d119a049cfb9b5eba294f4a93ce053ed",
+    "rebuilt.xml": "7bfd8148c97e713b793400e69c6c76e5d4585037a27d239c9c4bfc920f498454",
+    "direct.trace.jsonl": "f8092bb8f50f053f5d71764bf39d871f1b1fed6f020f560448381b7f4ad3cdc9",
+    "rebuilt.trace.jsonl": "f8092bb8f50f053f5d71764bf39d871f1b1fed6f020f560448381b7f4ad3cdc9",
+    "report.md": "151c53626bf0ce3e14b67a58cf316f4c0b5326de94bb85e5f6e61fdf62dd717a",
+    "cleanup.json": "041c3ae7ed39b88586bad88bf88fa29442656c04c8a91421a60700507e7789e3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 80,
+  "assignment": "Cùng giá Open quyết định liquidation và stop. Chỉ thay đuôi nến sau clock xử lý, kiểm giá khớp, phí và lần tiếp theo.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F17"
+}

@@ -1,0 +1,42 @@
+{
+  "attempt": "CL479-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL479-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4da84ecd949d2016b828cd9b0651c0963511bf6785d29eee93693c915c5082fc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_displayed_depth_changes_how_much_is_liquidated": 12,
+    "test_increase_is_refused": 2,
+    "test_mandate_runs_with_negative_equity": 16,
+    "test_ordinary_reduce_only_is_accepted_and_clipped": 6,
+    "test_restore_before_the_reduction": 4
+  },
+  "trace_kinds": {
+    "mandate": 16,
+    "cut": 6,
+    "add": 2,
+    "restore": 4,
+    "depth": 12
+  },
+  "sha256": {
+    "test_copy.py": "f855daa5815f7b6848a44f9b2434088df81c1e329d11ac95ad30afb597ece253",
+    "plan_copy.md": "1b913ef9be47139291b6a009f85425a342d3696d1e727baa6aaefba0276dc4de",
+    "direct.xml": "bd086af11a95e4b06b9c27b93b648018f0ecb3c71ef48e90f61071c653c1052b",
+    "rebuilt.xml": "122b09245a0105f0a4d6f61d66ac4e510b6f0b3804915578a571c46939be2338",
+    "direct.trace.jsonl": "a40246b66deddc045356e1efd5575b1485931b17d7a4a864ab746fa3d6134960",
+    "rebuilt.trace.jsonl": "a40246b66deddc045356e1efd5575b1485931b17d7a4a864ab746fa3d6134960",
+    "report.md": "70396a427819ade38ed68979b51d5f0925a3b4c346798db4a431c0de691136dd",
+    "cleanup.json": "05b6e4a630a6c538abec39e561fc5477ab36386649b6823b1ed1fbe3c0cd5b8d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Biên IM và MM sau phí, NAV âm vẫn cần giảm vị thế.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 40
+}

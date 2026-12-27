@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1424-02",
+  "profile": "Synthetic offline. test_complete, test_control_the_middle_earns_money",
+  "receipt": ".maturin/claude-review-01/receipts/CL1424-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "518ff06ca49f3bf28661182d6ac83383eb88bbaadba145759567c311f37ef5f5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_complete": 2,
+    "test_control_the_middle_earns_money": 2,
+    "test_recorded_windows_over_the_gap": 6,
+    "test_the_breakeven_middle_is_missing": 2
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 2,
+    "guard": 2,
+    "not-approved": 6
+  },
+  "sha256": {
+    "test_copy.py": "dabace33385568e39024aa34a2ddf00264bc6709894289a759bba8e6f4a07ff7",
+    "plan_copy.md": "f92589d9685c5eacc2d501197e084009593e77b697edd6108ee6a4f9734f630a",
+    "direct.xml": "d9a43d95eb9d8d8bc63cc08b10ae4a10e4bd62fd12b53378699a0bb14b4a9d16",
+    "rebuilt.xml": "7b3f0ba56fead2327e78f26541e5f41bc863b63ea3b754b855cb6f6ffa5e8987",
+    "direct.trace.jsonl": "e0f37d247e59172a4b1db66fd944fd2c38a10cd5707f9c0eab100d664ab677a6",
+    "rebuilt.trace.jsonl": "e0f37d247e59172a4b1db66fd944fd2c38a10cd5707f9c0eab100d664ab677a6",
+    "report.md": "8a78b7be673bc17f332bd5541db9c3b94c936c81ba4a6a013a0336629eb69cb1",
+    "cleanup.json": "68767698a19e6efa06f1273010bfe13393f002d8ef15cb2d8e1cfa31003ddf63"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "CL828, thời điểm nhìn thấy khoảng trống. Kiểm thiếu đoạn giữa chỉ có hòa vốn, tổng cash như cũ.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F13"
+}

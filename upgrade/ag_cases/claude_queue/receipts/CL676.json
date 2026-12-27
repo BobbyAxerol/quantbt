@@ -1,0 +1,36 @@
+{
+  "attempt": "CL676-02",
+  "profile": "Synthetic offline. test_two_legs_joined, test_two_legs_one_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL676-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0ede2313eb29023be2451224a84667dc0caf636756d3d4a9f8b178d467c4bdca",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_two_legs_joined": 64,
+    "test_two_legs_one_run": 16
+  },
+  "trace_kinds": {
+    "control": 20,
+    "new": 60
+  },
+  "sha256": {
+    "test_copy.py": "61089502cbbb34c761f5ca9cdee2d7a48b28ed1917da6058201b2716b498c1c5",
+    "plan_copy.md": "40f08fe203fdce697a0d1d86b5125531a8e9e5d84f45e169b177cd574697e045",
+    "direct.xml": "d3c4083e17cf8ee469109cb6e09b37665edea26f55b7d331f008d6e05c93a3b0",
+    "rebuilt.xml": "b6b1cc32e788eb2a74d6ca43207195f57cab5897b40f7011e982f487119f13f5",
+    "direct.trace.jsonl": "b783b78b3e377bda88709697ff90bf035b1260970c9b30c2d19a4cd2de540dea",
+    "rebuilt.trace.jsonl": "b783b78b3e377bda88709697ff90bf035b1260970c9b30c2d19a4cd2de540dea",
+    "report.md": "b2f9da75ed5ba707083ad9e2aa85c2dc2c64ee53232bdd3fd002455e8c18f87a",
+    "cleanup.json": "a3b48c33b1eb86fa9fada6dbbee6f2f33981ae101044926b35eb331df67bf4cb"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 80,
+  "assignment": "Cùng số trade ở hai instrument với source khác. Kiểm không mất một chân khi group theo tài khoản.",
+  "pass_count_by_junit_per_role": 80,
+  "parent": "F13"
+}

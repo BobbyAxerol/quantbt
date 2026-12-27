@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1328-01",
+  "profile": "Synthetic offline. test_control_without_the_old_order, test_flat_account_with_an_order_from_before",
+  "receipt": ".maturin/claude-review-01/receipts/CL1328-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d818ce2e23d265dcd0777288de957d8f6e61b247c9c46acd7a9ad3c319d134b7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_control_without_the_old_order": 2,
+    "test_flat_account_with_an_order_from_before": 6,
+    "test_not_approved_what_the_flat_account_still_holds": 2,
+    "test_restore_on_the_flat_account": 6
+  },
+  "trace_kinds": {
+    "new": 6,
+    "restore": 6,
+    "not-approved": 2,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "bfd79b73222b1f3e21a2ea760b5b6e77388ea5b91c2fc970054eb7e1c8f53eac",
+    "plan_copy.md": "1c294713a7fa1a1d2e8e3db26fe7e4690d39bc66e6a8ae46850b9560957101d6",
+    "direct.xml": "d46c1789a535acd3911406183abe6733c06a28a266c17f99acee73cf60ce584a",
+    "rebuilt.xml": "0df79ff50497b7a8c8fea75a84167bf0967e5ee15d6a46e06b8f68f56d5ee845",
+    "direct.trace.jsonl": "e638bb1bf2f999932edaf0a323eb4d5151f794ea5d5b18485ae1fb8ad3001b1e",
+    "rebuilt.trace.jsonl": "e638bb1bf2f999932edaf0a323eb4d5151f794ea5d5b18485ae1fb8ad3001b1e",
+    "report.md": "d5013d84862e23c0d151b1a1dc7cfd987ad30b861ee688dfba355873006e2ad3",
+    "cleanup.json": "16ef1ddf13ced901b2df39c92d7f07a017f0c5fea3c9c23fb8b81bd182e140d2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Resource trước và sau bù trừ. Kiểm quyền sở hữu thực bằng zero, vẫn có order treo từ trước.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F15"
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL833-01",
+  "profile": "Synthetic offline. test_action_report_has_the_same_money_and_its_own_unit, test_rounds_forced_fills_and_fees_in_the_archive",
+  "receipt": ".maturin/claude-review-01/receipts/CL833-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "58087339ac794341095888cbba110afdd233421c5720f858dd7d87e69b931353",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_action_report_has_the_same_money_and_its_own_unit": 6,
+    "test_rounds_forced_fills_and_fees_in_the_archive": 24
+  },
+  "trace_kinds": {
+    "new": 22,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "26d55a94b0f2f2f50c8e48c0ef6a29849a2f2066d7bca8e458d362c96c23744c",
+    "plan_copy.md": "0f54ddb08aa96c7b47727e72c8c6ef51b0154a70823fd2431b7ad0caf1a143fd",
+    "direct.xml": "ff0d0c189cdd96112709949624ef19f5cba355df3af130ec54192f59dc166faf",
+    "rebuilt.xml": "5861561be4d53387b12d8f5bc90ab18ac4fe632586d4cd71fec6192cca13c7f7",
+    "direct.trace.jsonl": "9e70636f8a622fc515e9f5f227fddf9c8ea66624dc853e515dfc81a8f5418c44",
+    "rebuilt.trace.jsonl": "9e70636f8a622fc515e9f5f227fddf9c8ea66624dc853e515dfc81a8f5418c44",
+    "report.md": "85dd98534aafd18fe7d23895a961106db0089e51ffd97c1b504d9a05d5f34825",
+    "cleanup.json": "e2c97c5c2a71d08077685fa0696c49ec6958581b07834bd68e7cbe87584b98b7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Thanh lý chia hai IOC và có fill thủ công xen giữa. Kiểm số episode, số forced fills và tổng phí trong archive.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F13"
+}

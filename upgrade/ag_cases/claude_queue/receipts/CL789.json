@@ -1,0 +1,40 @@
+{
+  "attempt": "CL789-02",
+  "profile": "Synthetic offline. test_recorded_liqcash, test_restore_between_retries",
+  "receipt": ".maturin/claude-review-01/receipts/CL789-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "58ae6ca3989ee584cae671a848a23fadb782ee4915e2493be8161b3e51f1a7a7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_recorded_liqcash": 6,
+    "test_restore_between_retries": 3,
+    "test_retries_around_one_cent": 6,
+    "test_state_between_retries": 3
+  },
+  "trace_kinds": {
+    "end": 6,
+    "mid": 3,
+    "restore": 3,
+    "not-approved": 6
+  },
+  "sha256": {
+    "test_copy.py": "6a6d0f44043e049992a9ec49525e18a34c62f5272fb7d0ba1a6d87627af2ad05",
+    "plan_copy.md": "e83a276b031a19dbef23796d230b11bde24dfdeec436d87406181110fcc5f19b",
+    "direct.xml": "af174b64d7656a02de40e1788628896c6c77c2e168b8baddefd61167bd4fab59",
+    "rebuilt.xml": "b022b814d9648d17e232db72bc064ce9b345537cbb1e54b30023bfb251f65f00",
+    "direct.trace.jsonl": "84e27632d1160b8c2222458bfbe2d447f26f1e13fa759d5fcd4a47b297a306e0",
+    "rebuilt.trace.jsonl": "84e27632d1160b8c2222458bfbe2d447f26f1e13fa759d5fcd4a47b297a306e0",
+    "report.md": "50264ae6e621eeb770dffd59266b1484cd2cbc3b341877445594fcf6d6b51c7e",
+    "cleanup.json": "382e163381608b5d186ecd0208429f9783a33dd4a4725fb677f736cb0f9517f1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Thanh lý partial kèm phí làm breach kéo dài một quantum. Đo số lần retry và thời điểm mở mandate mới.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F18"
+}

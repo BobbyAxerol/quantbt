@@ -12,6 +12,27 @@ It requires OHLC/OLHC, uses post-fee entry admission and ordered maintenance,
 and defaults to audit without forced terminal close. The historical examples
 below preserve their original factory/default reproduction contract.
 
+For drawdown, compare the sampling clock to the execution clock. See
+[the short position example and TWAP limits](conditional_execution.md#minute-risk-and-scheduled-entries).
+
+### First mark and maintenance
+
+For new chronological bracket entries and native multi-TP, the proposed
+fill must pass initial margin and survive the Open mark after fees and
+execution slippage. An account at or below maintenance on that first
+mark rejects the entry before posting its fee. A previously accepted
+position can still liquidate on a later price move, opening gap or
+funding debit. A reversal's closing fill remains committed even if
+the new exposure fails admission.
+
+For example, 0.3 units at 100 with multiplier 1 and a modeled 12.5%
+maintenance ratio require 3.75 maintenance. With leverage 10 and no
+costs, exactly 3.75 rejects the new entry. A representable balance
+strictly above 3.75 survives a flat price path. This synthetic boundary
+deliberately makes maintenance more restrictive than initial margin.
+When comparing older runs, check rejected entries as well as liquidation
+counts. An older build could admit and immediately liquidate this entry.
+
 Optional meta-enabled WFO uses the existing financial endpoint through
 `QuantBTEndpoint.walk_forward(execution_endpoint=financial, target_mode="intrabar", ...)`.
 The [stable typed call and fold-account contract](meta_selection/EXECUTION_WFO.md)
@@ -101,6 +122,20 @@ exit_short
 2 percent distance from entry price. `price_distance` and `absolute_price` are
 available when the strategy emits price distances or absolute levels.
 
+For single-target chronological brackets, use `NaN` for an absent
+trailing update. A zero or negative distance also skips the update.
+Validate positive distances in the strategy if protection is mandatory.
+For a long with Close 105, a price-distance update of 2 sets a stop at
+103 for the following bar when no prior stop is active. An update of
+−1 leaves that position without a new stop. This setting cannot model
+a trailing stop that continuously follows intrabar highs and lows.
+
+With `qty_step=0` the single-target route permits fractional quantities.
+For example, a requested 1.5 units stays 1.5 with no other constraints
+and rounds down to 1 with `qty_step=1`. Supply the instrument's actual
+lot grid for venue simulations. Native multi-TP requires positive
+quantity and price steps.
+
 Legacy `technical_exit` is still accepted for compatibility and maps to both
 long and short exits. New alphas should emit `exit_long` and `exit_short`, so an
 exit signal cannot accidentally close the wrong side.
@@ -121,6 +156,12 @@ trailing prices are quantized conservatively to the exchange tick.
 Protective comparisons treat binary encodings within two floating-point
 steps and one hundred-millionth of a declared tick as the same touch.
 This preserves inclusive trigger semantics at decimal tick boundaries.
+For example, on a 0.001 grid a stored chronological TP at 68123.002
+cannot be hit by 68123.001. The price-grid conversion uses integer
+decimal factors when representable, including for percentage and
+distance offsets. The legacy TP exit retains its historical second
+rounding. Use the chronological bracket for new path-sensitive tests.
+[Lot and margin examples](ohlcv_execution.md#decimal-lots-and-exact-touches).
 
 ### Fixed-Notional Units And Zero-Fill Diagnostics
 
@@ -184,6 +225,34 @@ existing reference, compiled Numba (scalar/session) and explicit Rust routes. An
 `OLHC_PATH` is mandatory. It uses post-entry-fee admission, checks genuine
 opening maintenance before ordinary exits, rechecks after funding, and orders
 maintenance/SL/TP by first passage along the declared path (risk first at ties).
+Risk is evaluated up to the first protective price on each segment. For
+example, one long unit bought at 100 with 19 cash, no fees and 10% maintenance
+has equity 9 at 90, exactly equal to maintenance. A stop at 90 loses that
+tie to liquidation even if the price later reaches 79. Earlier builds could
+report a stop instead on the longer segment. Rerun threshold-sensitive
+studies with the corrected core and native pair and a fresh Numba cache.
+[Resolution and maintenance tests](../tests/q12116/test_resolution_chronology.py)
+cover both sides and the next representable cash amount above the tie.
+
+For a declared lot grid, the chronological route values the committed
+lot count for entry fees, initial margin, funding, price changes and exits.
+For example, three lots of 0.1 at 100 have notional 30. At leverage 32
+and a fee rate of 1/32, cash 1.875 exactly covers the fee and initial
+margin. Equality at maintenance still triggers liquidation when enabled.
+For market prices the reconciliation window is at most two upward ULPs
+of the grid level and at most 1e-8 of a tick. Outside that window buys
+round up and sells round down. See the [boundary tests](../tests/q12116/test_intrabar_economic_frontiers.py).
+Valuations use binary64 if the decimal factors exceed the reconstruction
+limits. Prices, rates, changes and account balances retain binary64 precision.
+
+Chronological intrabar runs carry forward the rounding remainder of
+equity postings. For example, 2,048 fees of 1/16,384 cost 0.125 in
+total even if each subtraction alone would leave the reported NAV
+unchanged. Position sizing and admission use the updated account.
+Re-run long studies near admission thresholds with a fresh Numba
+cache and matching core and native builds. See the
+[long-run Decimal checks](../tests/q12116/test_long_ledger_decimal.py).
+
 The Rust route requires `native_intrabar_ordered_risk_v1` schema1 and rejects
 older wheels before execute. Numba executes this single-TP contract with actual
 nopython kernels; multi-TP remains explicitly unsupported there. The legacy

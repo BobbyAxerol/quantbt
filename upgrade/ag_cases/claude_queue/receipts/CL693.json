@@ -1,0 +1,39 @@
+{
+  "attempt": "CL693-02",
+  "profile": "Synthetic offline. test_neighbour_with_a_target_that_is_not_terminal, test_next_minute_after_the_bracket_is_complete",
+  "receipt": ".maturin/claude-review-01/receipts/CL693-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "21586462aff95208bae16f382b03ca6cf7df1485543fbf2d9f442a7808132c16",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_neighbour_with_a_target_that_is_not_terminal": 8,
+    "test_next_minute_after_the_bracket_is_complete": 28,
+    "test_ohlcv_bracket_ignores_the_minute_after_its_target": 6,
+    "test_restore_before_the_receipt": 2
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 30,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "268adb8b209e65dd796a1483c570f7a15231936ebbf70e0ed691bfe1f79f98fd",
+    "plan_copy.md": "d6a36f363aeba445d1b06f9743f98f6f3fc0abbb8c0fb55ea380a47649b24c46",
+    "direct.xml": "32406c2cc526887b191d158599de7785f6a480096eb734888d0d61b74d4fab98",
+    "rebuilt.xml": "0c19408618e8ad2e25b771281eef0e489a4f9c9fddfeb8b9de1b0650206a251f",
+    "direct.trace.jsonl": "40fa1b4113d979a99f290b508fad1f17239892392d4370fbee20b089cbef06aa",
+    "rebuilt.trace.jsonl": "40fa1b4113d979a99f290b508fad1f17239892392d4370fbee20b089cbef06aa",
+    "report.md": "6c0de42d888ffb64f8e87adac725354c997e65b27c24d41630eebebee5ce7a83",
+    "cleanup.json": "80d2c2f853505bac1a342828d431e3cb582db2bdebc965487dc38c86b1edc63c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Đổi riêng volume và wick của phút sau cùng target đã terminal. Kiểm prefix report, phí và trạng thái bracket đã hoàn tất.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F17"
+}

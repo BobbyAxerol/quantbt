@@ -1,0 +1,36 @@
+{
+  "attempt": "CL824-01",
+  "profile": "Synthetic offline. test_import_dedup_is_a_different_thing, test_report_is_idempotent",
+  "receipt": ".maturin/claude-review-01/receipts/CL824-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f70a0a2bc0799b8e8b72d28b4e41aaf164e4359dc83f41901f5520ccc1961fc6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_import_dedup_is_a_different_thing": 2,
+    "test_report_is_idempotent": 16
+  },
+  "trace_kinds": {
+    "new": 16,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "3f24ea1cacf3d4488796af0bba724222739f6444b29ed05738395035b8847c59",
+    "plan_copy.md": "34e042d6f1c01e6ad0d903b9d853bec7d5b8065d17bb500cccd416d2a253a6d2",
+    "direct.xml": "4b52a74c775e656c52ec0129acbcfb852fa478a0025b50541a1eb8c03a9be873",
+    "rebuilt.xml": "493236f1f9ceeba75cf3d09f5682a781523c004c39903a8cc0d195395d14a745",
+    "direct.trace.jsonl": "f0dda33b3412ec73942506d46a256c3ff41cc38605f8dabbc3a48521118c3443",
+    "rebuilt.trace.jsonl": "f0dda33b3412ec73942506d46a256c3ff41cc38605f8dabbc3a48521118c3443",
+    "report.md": "817bb282118a1c39dd007d2afb395810fb3d896444ba47a8208ac5bb671170ac",
+    "cleanup.json": "3d9b1d14eb070aa509c52760963b5e1c3b1c2652eefda90efbf62a4e4d13d3df"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Thay đổi thứ tự đọc các trang audit giữa hai lần tính. Tách idempotence của report khỏi dedup lúc nhập.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13"
+}

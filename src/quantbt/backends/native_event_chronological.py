@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction
+from ..core.equity_accumulation import post_equity, post_fill
+from ..core.event_chronology import first_passage_fraction, mark_boundary, risk_crossing_fraction, simultaneous_sum
+from ..core.quantity_lattice import below_grid_minimum, signed_grid_value
 from ..core.event import (
     LIQ_INTRABAR, LIQ_AFTER_FUNDING, ORDER_STATUS_CANCELED, REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN, REJECT_MIN_NOTIONAL_AT_FILL, REJECT_NONE,
@@ -31,23 +33,34 @@ def point_fill(order_type, side, price, trigger, armed, current, slippage):
     return bool(touched), float(execution) if touched else 0.0, bool(armed), 0, 0
 
 
+def chronological_margins(owner, changed=None, proposed=0.0):
+    """Value the whole proposed book before rounding either margin total."""
+    initial, maintenance = [], []
+    for symbol, held in enumerate(owner.current_pos):
+        qty = proposed if symbol == changed else held
+        if qty == 0.0:
+            continue
+        value = signed_grid_value(abs(qty), owner._chronology_prices[symbol],
+                                  owner.contract_sizes[symbol], owner.constraints.qty_step[symbol])
+        initial.append(value / owner.leverages[symbol])
+        maintenance.append(value * owner.maintenance_ratio)
+    label = "chronological post-fill margin"
+    return simultaneous_sum(initial, label), simultaneous_sum(maintenance, label)
+
+
 def margin_allows_fill(owner, bar, symbol, delta, execution, fee, reduce_only):
     """Admit against post-fill equity and margin at the current valuation point."""
     current = owner.current_pos[symbol]
     point = owner._chronology_prices[symbol]
     multiplier = owner.contract_sizes[symbol]
-    projected_equity = owner.equity + delta * (point - execution) * multiplier - fee
+    pnl = signed_grid_value(delta, point - execution, multiplier, owner.constraints.qty_step[symbol])
+    projected_equity, _ = post_fill(owner.equity, owner._equity_residual, float(pnl), float(fee), True)
     if not np.isfinite(projected_equity):
         raise ValueError("chronological post-fill equity arithmetic overflow")
     reduction = current * delta < 0.0 and abs(delta) <= abs(current)
     if reduce_only and reduction:
         return bool(projected_equity >= 0.0)
-    initial, maintenance = owner._refresh_close_margin(bar)
-    notional_change = (abs(current + delta) - abs(current)) * point * multiplier
-    projected_initial = initial + notional_change / owner.leverages[symbol]
-    projected_maintenance = maintenance + notional_change * owner.maintenance_ratio
-    if not np.isfinite(projected_initial) or not np.isfinite(projected_maintenance):
-        raise ValueError("chronological post-fill margin arithmetic overflow")
+    projected_initial, projected_maintenance = chronological_margins(owner, symbol, current + delta)
     return bool(projected_equity >= projected_initial
                 and (reduction or projected_maintenance <= 0.0
                      or projected_equity > projected_maintenance))
@@ -66,19 +79,26 @@ def replacement_is_due(owner, command, symbol):
     return armed
 
 
+def replacement_expired_at_ingress(owner, bar, command):
+    """A replacement must be live before it can release the working order."""
+    if owner.chronology is None or command.expires_at is None:
+        return False
+    clock = (owner.chronology.opening_ns[bar] if owner._chronology_trace["phase"] == "OPEN"
+             else owner.idx[bar].as_unit("ns").value)
+    return expiry_ns(command.expires_at) <= clock
+
+
 def replacement_reject_reason(owner, bar, command, symbol):
     """Preview a due FOK at its matching priority without touching the old order."""
     from .chronological_capacity import available, configured
     from .owned_protection import entry_can_fill
     from ..core.quantity_lattice import normalize_lot_quantity
 
-    clock = (owner.chronology.opening_ns[bar] if owner._chronology_trace["phase"] == "OPEN"
-             else owner.idx[bar].as_unit("ns").value)
     touched, execution, *_ = point_fill(
         command.order_type, command.side.sign, command.price, command.trigger_price,
         False, owner._chronology_prices[symbol], owner.slippage,
     )
-    if not touched or (command.expires_at is not None and expiry_ns(command.expires_at) <= clock):
+    if not touched:
         return REJECT_FOK_INSUFFICIENT_QUANTITY
     if not entry_can_fill(owner, command):
         return 12  # owned protection is missing its eligible children
@@ -97,11 +117,12 @@ def replacement_reject_reason(owner, bar, command, symbol):
         requested = normalize_lot_quantity(requested, step)
     if eligible <= 0.0 or eligible < requested:
         return REJECT_FOK_INSUFFICIENT_QUANTITY
-    notional = eligible * execution * owner.contract_sizes[symbol]
+    notional = signed_grid_value(eligible, execution, owner.contract_sizes[symbol], step)
     if not command.reduce_only:
-        if configured(owner) and eligible < owner.constraints.min_qty[symbol]:
+        if configured(owner) and below_grid_minimum(eligible, step, 1., 1., owner.constraints.min_qty[symbol]):
             return 13  # modeled capacity is below the minimum lot quantity
-        if notional < owner.constraints.min_notional[symbol]:
+        if below_grid_minimum(eligible, step, execution, owner.contract_sizes[symbol],
+                              owner.constraints.min_notional[symbol]):
             return REJECT_MIN_NOTIONAL_AT_FILL
     fee = notional * owner.fee_rates[symbol]
     if not margin_allows_fill(owner, bar, symbol, eligible * command.side.sign, execution, fee, command.reduce_only):
@@ -136,11 +157,44 @@ def _order_crossings(owner, end):
     return crossings
 
 
+def _constrain_touch(prices, start, end, crossings):
+    """Resolve near ties before allowing another book to consume capital."""
+    import math
+
+    symbol = crossings[0][1]
+    if all(s == symbol for _, s, _ in crossings):
+        nearest = min if start[symbol] < end[symbol] else max
+        prices[symbol] = nearest(p for _, _, p in crossings)
+        return
+
+    # Use the segment origin, even after a fill. An interpolated mark
+    # rounded by one ULP must not break a later tie on the original path.
+    from fractions import Fraction
+
+    def passage(symbol, level):
+        origin = Fraction(float(start[symbol]))
+        return (Fraction(float(level)) - origin) / (Fraction(float(end[symbol])) - origin)
+
+    times = {(s, p): passage(s, p) for _, s, p in crossings}
+    first = min(times.values())
+
+    # A price interpolated on another book may round onto a later limit.
+    # Retain one representable step until that order's own contact.
+    for _, symbol, level in crossings:
+        if times[symbol, level] == first:
+            prices[symbol] = level
+        elif start[symbol] < end[symbol]:
+            prices[symbol] = min(prices[symbol], math.nextafter(level, -math.inf))
+        else:
+            prices[symbol] = max(prices[symbol], math.nextafter(level, math.inf))
+
+
 def _mark(owner, prices):
     result = mark_boundary(owner.equity, owner.current_pos, owner._chronology_prices,
         prices, prices, owner.contract_sizes, owner.leverages,
-        [owner.maintenance_ratio] * owner.n_symbols)
-    owner.equity = result.equity
+        [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step,
+        residual=owner._equity_residual)
+    owner.equity, owner._equity_residual = result.equity, result.residual
     owner._chronology_prices = np.array(prices, dtype=float, copy=True)
     owner.margin_dirty = True
 
@@ -169,6 +223,7 @@ def _expire(owner, bar, clock):
 
 def _walk_segment(owner, bar, end, segment, closing):
     progress = 0.0
+    origin = owner._chronology_prices
     while not owner.liquidated:
         from .native_capacity_closeout import pending
         if pending(owner):
@@ -182,18 +237,15 @@ def _walk_segment(owner, bar, end, segment, closing):
         if np.any(owner.current_pos != 0.0):
             risk_fraction = risk_crossing_fraction(owner.equity, owner.current_pos,
                 start, end, start, end, owner.contract_sizes,
-                [owner.maintenance_ratio] * owner.n_symbols)
+                [owner.maintenance_ratio] * owner.n_symbols, quantity_steps=owner.constraints.qty_step,
+                residual=owner._equity_residual)
         candidates = [value for value in (order_fraction, risk_fraction) if value is not None]
         fraction = min(candidates) if candidates else 1.0
         prices = start + (end - start) * fraction
         if fraction == 1.0:
             prices = end
-        elif fraction > 0.0:
-            # The analytical event occurs at the exact threshold. Avoid a
-            # rounded interpolation landing one ULP on the untriggered side.
-            for crossing, symbol, threshold in crossings:
-                if crossing == fraction and threshold is not None:
-                    prices[symbol] = threshold
+        elif fraction > 0.0 and order_fraction == fraction:
+            _constrain_touch(prices, origin, end, crossings)
         _mark(owner, prices)
         progress += (1.0 - progress) * fraction
         owner._chronology_trace.update(phase="PATH", segment=segment, segment_fraction=float(progress))
@@ -287,8 +339,13 @@ def process_bar(owner, bar):
         _expire(owner, bar, owner.idx[bar].as_unit("ns").value)
         if owner.use_funding and owner.market_arrays.is_funding_bar[bar]:
             with np.errstate(over="ignore", invalid="ignore"):
-                costs = owner.current_pos * owner._chronology_prices * owner.contract_sizes * owner.market_arrays.funding[bar]
-                cost = float(np.sum(costs))
+                costs = np.array([
+                    signed_grid_value(q, price, multiplier, step)
+                    for q, price, multiplier, step in zip(
+                        owner.current_pos, owner._chronology_prices, owner.contract_sizes,
+                        owner.constraints.qty_step, strict=True)
+                ]) * owner.market_arrays.funding[bar]
+                cost = simultaneous_sum(costs, 'chronological funding')
             if not all(np.isfinite(value) for value in (cost, owner.equity - cost, owner.total_funding + cost)):
                 raise ValueError("chronological funding arithmetic overflow")
             if getattr(owner,'strategy_inventory',None) is not None:
@@ -296,7 +353,7 @@ def process_bar(owner, bar):
                     owner.strategy_inventory.funding(symbol=symbol,cost=float(amount))
             from .bar_outcome_binding import capture_python_funding
             capture_python_funding(owner, bar, costs, cost)
-            owner.equity -= cost
+            owner.equity, owner._equity_residual = post_equity(owner.equity, owner._equity_residual, -cost)
             owner.total_funding += cost
             owner._chronology_account_event(bar, "funding_settlement", dict(amount=cost,
                 entitlement_positions=tuple(map(float, owner.current_pos)),

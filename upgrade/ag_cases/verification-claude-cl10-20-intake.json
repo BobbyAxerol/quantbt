@@ -1,0 +1,87 @@
+{
+  "scope": "Receipt audit for nine attempts delivered 12:53:47 UTC, 2026-12-22. Not independent runtime signoff. CL16 previously accepted.",
+  "base": "3068573",
+  "ticket_sha256": "ab82cd5c918abe513cbc08ee68427a017336f16958466c4ccbe520b771524a22",
+  "attempts": {
+    "CL10-03": {
+      "manifest": "d0df288e34b3f1df07acb633b4c9971b2c89114924974a80a28afa4756d67414",
+      "trace": "1357bfaee42ed7f38b0768ba57f1f86112da0f56b3b110a84539e03f21b0c268",
+      "cases": 362,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL11-02": {
+      "manifest": "63c6cbf9feecc140c2aebcc76069441da774b5820b3b9a289166cde4d4126b76",
+      "trace": "71b9a3b2e3bfa032ba83cc659e41a48eac2d317cb44997f1d8cd2664fc8170ff",
+      "cases": 249,
+      "failures": 70,
+      "missing_request_hash_by_kind": {
+        "guard": 3
+      },
+      "failure_groups": {
+        "open_reject": 8,
+        "open_accept": 1,
+        "close_reject": 22,
+        "overflow": 39
+      }
+    },
+    "CL12-03": {
+      "manifest": "64295bdc22e1d794b93321606bf9c55c607f1b2cdca053032f590296535ac03d",
+      "trace": "b02de90ed3b132d42e011a4ee13939812a41a3f6d89ddf8fa73adf2d16ce064e",
+      "cases": 161,
+      "failures": 0,
+      "missing_request_hash_by_kind": {
+        "guard": 1
+      }
+    },
+    "CL13-03": {
+      "manifest": "c10a13801ced27e1de5117c8f5759a4d0125be85a9d8c315c63a29c7f15d28bc",
+      "trace": "3554abed8fc0bd33dba77f2d360f7b59f64ae9a7c8fa1e6d22c80d5464473641",
+      "cases": 42,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL14-02": {
+      "manifest": "e2e36b86a7049dd6b2bd81f2b2f530d2bb160ffde9ba2bae6a19e91dd344f20b",
+      "trace": "5b394b8d2473fc52c9b56fbc69e975a17737c6a2f0cd5c0351dae4e36e9416df",
+      "cases": 13,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL15-02": {
+      "manifest": "e991512f5307a2389b2f202f3e9ad3c2be01edf244810581a97b8355383517d6",
+      "trace": "1df76581fefaa0fa87b8950b512ff2f4d484254843b711367fae94e871eb0f47",
+      "cases": 16,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL16-01": {
+      "manifest": "3c67104d6a8b6f0875ba742c6985b0566be9906b35eb734598f1aad82beb87a9",
+      "trace": "4076fcbd60767839c1923ebf1a59fcd87b11bc2574159b1fb69db22d18836505",
+      "cases": 28,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL17-02": {
+      "manifest": "2d8ef73d5cb2602313e6394080a4f61c77d806efeeb9494144abbbca7ab91c72",
+      "trace": "bb08624eed8c227f30f3d9bebb3c6984e5d5dd2b4de7c1a71ac8e036ed40d55e",
+      "cases": 38,
+      "failures": 0,
+      "missing_request_hash_by_kind": {}
+    },
+    "CL20-01": {
+      "manifest": "db40463c5c0c5313f5991d51a7f843ef4fba74a8a39e934c05253a1d8a236244",
+      "trace": "87692c9259a507026ab62bdf154afe467e31cf0438530707a5d61b9988fec0d3",
+      "cases": 81,
+      "failures": 0,
+      "missing_request_hash_by_kind": {
+        "new": 80,
+        "guard": 1
+      }
+    }
+  },
+  "per_role": {
+    "cases": 990,
+    "failures": 70
+  }
+}

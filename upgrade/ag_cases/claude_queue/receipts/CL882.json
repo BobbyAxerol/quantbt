@@ -1,0 +1,37 @@
+{
+  "attempt": "CL882-01",
+  "profile": "Synthetic offline. test_control_uninterrupted, test_reconnect_replays_without_new_rights",
+  "receipt": ".maturin/claude-review-01/receipts/CL882-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a039cfdd4be19af5ceebe3186d6b6b49e7bc2f4db6d5cca8fcee12ee95a8e33e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_control_uninterrupted": 2,
+    "test_reconnect_replays_without_new_rights": 20
+  },
+  "trace_kinds": {
+    "control": 2,
+    "restore": 20
+  },
+  "sha256": {
+    "test_copy.py": "a532f2c9aff84663e016d613911e4fd70402f810c430be03ddc43b3ca4aab85a",
+    "plan_copy.md": "7e7dd6d7f60c3d5ea342627ec5b0796b66044f3a020de2ffec433a0f7c087189",
+    "direct.xml": "77ba04c5cf8c8de1f74e7c47700c22d8942ced0bedb8fc3dd0609427fbf6ba3b",
+    "rebuilt.xml": "3935615d08e1937024d83cc0ad12e8975cef2472f6efc66b027c6d35a1c8ab4f",
+    "direct.trace.jsonl": "0bd4df4361ff5e030ca5eebda5d842df9e87dbc469ccec30566cfa84f50bd638",
+    "rebuilt.trace.jsonl": "0bd4df4361ff5e030ca5eebda5d842df9e87dbc469ccec30566cfa84f50bd638",
+    "report.md": "17f9047b49ea01a1f9e7ef30093e004ccd0e92cf9dd898b14170f98f4e13e6b1",
+    "cleanup.json": "e36ed38d88e94e414c6be7d22d6ae8ec54ffbc9c08c387df8ba4fe763e8f68a0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Lặp receipt sau reconnect giữa partial và cancel, không cấp lại quyền",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F15"
+}

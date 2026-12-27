@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1531-01",
+  "profile": "Synthetic offline. test_both_orders_give_the_same_threshold, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL1531-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a3339e86ad9e4abaf9eb49e72e5034781f74e8d62097acf4914548a8ecc3bfb9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 10,
+  "distinct_trace_request_hashes": 10,
+  "test_groups": {
+    "test_both_orders_give_the_same_threshold": 8,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "73cb231b3d5fc01e182082d4e9d348db8eb825edd0cd58c6b0c76c027390c4a4",
+    "plan_copy.md": "1932f0ed459713186fe89c144c2dd8f5b4c909977432f905ff7b0b5e7f17d3fb",
+    "direct.xml": "493a6104f719ebe4ec5995ce405ebefc18b94f0a0a2b209b14d38f26cc9e65b2",
+    "rebuilt.xml": "046112193a98b5e41d5eebadb2d7231223525b9ab08880fc54eb1e553c365f0d",
+    "direct.trace.jsonl": "d709a1ec62e81f1a9c0dd7025f44fccd3d2ee9335e92e8b89a0f2e95cce5ca88",
+    "rebuilt.trace.jsonl": "d709a1ec62e81f1a9c0dd7025f44fccd3d2ee9335e92e8b89a0f2e95cce5ca88",
+    "report.md": "67d957dd98f3f54fdde64f0eb57e61306092ab5c19eed0e41e22cbda15feab87",
+    "cleanup.json": "a1b0e559acfef22a15563a1db59d97448a3fa5b8584329c4247fd50b91ad8626"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 10,
+  "assignment": "Hai ví cùng settlement tham chiếu. Kiểm đảo thứ tự định giá ví.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F18"
+}

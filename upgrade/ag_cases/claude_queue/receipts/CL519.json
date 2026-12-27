@@ -1,0 +1,38 @@
+{
+  "attempt": "CL519-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL519-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a12a991bb437aea1b8e8d3ec3b795d57313d07f1d7b1e6e7b32b978e699f37fc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_flat_after_deficit_without_maintenance": 12,
+    "test_pinned_today_not_approved_with_maintenance": 6,
+    "test_prices_after_the_close_do_not_move_a_flat_account": 2
+  },
+  "trace_kinds": {
+    "main": 12,
+    "control": 2,
+    "pinned_today_not_approved": 6
+  },
+  "sha256": {
+    "test_copy.py": "f9b5659327695876d680fcef2c34ddc30d7f0e6925e758dc5265adb18ba0ea8a",
+    "plan_copy.md": "0fb8e968484d916b64314735b4fb69690a4055a1d817a378afa13dc70ad42cd7",
+    "direct.xml": "bc6d13b521a2c34659d90c247a6d90153fd23062923e33e2e27887d8afe17286",
+    "rebuilt.xml": "0bc73b13feef0477ba086becc3e82722ee4a99b2dc1516974c282f5fa9b78e85",
+    "direct.trace.jsonl": "8d2dc2b66077eefbbb1ba4b2ae209ab07652aff6b26b205ec98cfd61370dee1d",
+    "rebuilt.trace.jsonl": "8d2dc2b66077eefbbb1ba4b2ae209ab07652aff6b26b205ec98cfd61370dee1d",
+    "report.md": "a831bbe2c1529f3cbee2b8f7f7d63ca2bcaccfa2247ee9d6959806b422722971",
+    "cleanup.json": "9dcc429f44d2ea2268264f14af3339ca62fe65da6aab429b01b7371d01688601"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Stat-arb, basis và lịch kỳ hạn, tín hiệu flat sau NAV âm.",
+  "pinned_behavior_cases": 6,
+  "pass_count_by_junit_per_role": 20
+}

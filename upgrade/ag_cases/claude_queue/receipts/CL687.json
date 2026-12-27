@@ -1,0 +1,38 @@
+{
+  "attempt": "CL687-01",
+  "profile": "Synthetic offline. test_depth_returns, test_restore_with_the_stop_waiting",
+  "receipt": ".maturin/claude-review-01/receipts/CL687-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ab4b6b844d774f82a39d7a81ff94b073a6c6c0dcd53e56512902782364cb1fbd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_depth_returns": 28,
+    "test_restore_with_the_stop_waiting": 4
+  },
+  "trace_kinds": {
+    "not-approved": 28,
+    "control": 4,
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "6eb4958a5dc1bc6f80abcb622e86bbd37116381d91c5768de5d760e3820a5c50",
+    "plan_copy.md": "b16a9ad00a53ccb19fd3a9f99f6db257ac86d4e9daa65486c828f2ecd0764506",
+    "direct.xml": "de8587ecb493613a3d77352457d2ce62c4cd5f4e58389933d51b76a5295eb9eb",
+    "rebuilt.xml": "a19b496553f9245a7728cb010cda10ad0c11e983efe7a816542f44de31985eef",
+    "direct.trace.jsonl": "67b6d41106031943769686703b321ebaef03a7385c57e6cb1e07503bb4f88579",
+    "rebuilt.trace.jsonl": "67b6d41106031943769686703b321ebaef03a7385c57e6cb1e07503bb4f88579",
+    "report.md": "7b90f99bcd94886da0c16a124332b41ca5c48927f189d1c5e1cace02cf01eb88",
+    "cleanup.json": "9ba14319f723572aed9a38e1a80316344d02a8d94a730fc5ba85d8e059abcf80"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Stop đã kích hoạt khi quote bị rút. Giữ trade trigger, đổi riêng giá ask và bid khi depth quay lại.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

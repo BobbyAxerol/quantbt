@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1377-02",
+  "profile": "Synthetic offline. test_client_reduces, test_control_rate_in_time",
+  "receipt": ".maturin/claude-review-01/receipts/CL1377-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7bff56036e1017426583ecad206955cab64f3c04de9e3aa662d08b144f6f7409",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 58,
+  "trace_rows_per_role": 58,
+  "distinct_trace_request_hashes": 58,
+  "test_groups": {
+    "test_client_reduces": 8,
+    "test_control_rate_in_time": 4,
+    "test_new_rate": 8,
+    "test_restore": 10,
+    "test_wallet_with_only_interest": 28
+  },
+  "trace_kinds": {
+    "interest": 24,
+    "control": 8,
+    "new-rate": 8,
+    "client": 8,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "75b43ccd66774f5a5cc51cb20fb5322429c0912eef2946def8905d6ffc2582cf",
+    "plan_copy.md": "07bb0d9ed46694fc9b51d104cbbbaade87119fd402f5bc6346cf47fd9d4bf6e5",
+    "direct.xml": "02e97ee5fe6fed692b83b3b836cafe8c93feeb939eaf0d7a73cd9d4ccdd8e253",
+    "rebuilt.xml": "b65e993e4c91eaf1c97aa0e45abec3b135eeecf3b3d77da4539d2cfc10870d65",
+    "direct.trace.jsonl": "c6f7cee74ac705eaf0e28ad8f919f0d5d01a3bd2b78166d949d56923b6185ab9",
+    "rebuilt.trace.jsonl": "c6f7cee74ac705eaf0e28ad8f919f0d5d01a3bd2b78166d949d56923b6185ab9",
+    "report.md": "9617ba8e9bd4c7d6efa0d334838fd738ba94d46568f5234db3be3a72b5a01a2e",
+    "cleanup.json": "d7f8f72ad0462b8e5318d9c85cbc4b436c02bc1c6be2ce8a3d40c1a7b84ee42a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 58,
+  "assignment": "CL1229, ví stale không liên quan. Kiểm ví không có lot nhưng còn lãi phải trả.",
+  "pass_count_by_junit_per_role": 58,
+  "parent": "F18"
+}

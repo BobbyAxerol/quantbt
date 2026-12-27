@@ -1,0 +1,46 @@
+{
+  "attempt": "CL703-02",
+  "profile": "Synthetic offline. test_guard_another_order_range_binds_the_result, test_guard_opening_claim_without_its_receivable_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL703-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "a8bdd1a52b3da0ccd0db70aa2caa4eb0000600b374743f36c928064eee0ccd58",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_guard_another_order_range_binds_the_result": 2,
+    "test_guard_opening_claim_without_its_receivable_is_refused": 6,
+    "test_guard_the_other_actor_refuses_this_caller_state": 4,
+    "test_physical_opening_claim_of_its_own_trader": 2,
+    "test_physical_pending_amount_blocks_only_its_own_trader": 4,
+    "test_physical_pending_transfer_belongs_to_its_own_trader": 2,
+    "test_physical_settle_and_return_reach_only_the_named_accounts": 2,
+    "test_pinned_today_not_approved_a_transfer_record_names_no_trader": 2,
+    "test_pinned_today_not_approved_one_result_two_owners": 2,
+    "test_virtual_own_evidence": 4
+  },
+  "trace_kinds": {
+    "new": 10,
+    "guard": 10,
+    "not-approved": 6,
+    "contract": 4
+  },
+  "sha256": {
+    "test_copy.py": "d8038d4136aedfbff59705483f9163845febe26592722d2a0f626e6b7cff364c",
+    "plan_copy.md": "339c4c18b647281662df0483097f76b6104750422481578ecc7adc7fa95cab8b",
+    "direct.xml": "c9b8d4e8a7dd0813b3ae094f3bae3c0ec4a6c5c04097d18e0ce508be0d1a3015",
+    "rebuilt.xml": "5bb70ffd16b20001c08a8ce7a66ad1fdc63c2f856047d0309d0efa1ce14d482b",
+    "direct.trace.jsonl": "44439f64c361143d035dee6b29adb8ea8262fdf7f85965dbc00cd17a70926a7e",
+    "rebuilt.trace.jsonl": "44439f64c361143d035dee6b29adb8ea8262fdf7f85965dbc00cd17a70926a7e",
+    "report.md": "a698f56bcd7ccb719030d61299ea097fe680b651b981fb01850574975fc50102",
+    "cleanup.json": "31675e3782d444eba812dad21c5f54e2006c3822ef3d611a03bef470ffcce126"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Hai trader cùng số dư, chỉ một người có pending transfer. Bác gắn nhầm bằng chứng người kia hoặc ghi rõ thiếu binding.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15"
+}

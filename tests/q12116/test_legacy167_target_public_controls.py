@@ -14,7 +14,7 @@ import pytest
 
 from tools.q121_runtime import legacy167_target_public_controls as controls
 from tools.q121_runtime import legacy167_target_public_worker as worker
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTROL_SOURCE = ROOT / "tools/q121_runtime/legacy167_target_public_controls.py"
@@ -25,11 +25,11 @@ COUNTERS = ("account_starts", "entered_scoring_bars", "scored_bars",
 FRONTIERS = ("last_entered_bar", "last_completed_bar")
 
 # Use the established source-only namespace, never the public/native facade.
-isolated_packages(ROOT)
-from quantbt.optimization import legacy_work_capture as legacy
-from quantbt.optimization.work_capture import capture_actual_work
-from tools.q121_runtime import carry167_public_projection as projection
-from tools.q121_runtime import carry167_score_supplement as supplement
+with carry_imports():
+    from quantbt.optimization import legacy_work_capture as legacy
+    from quantbt.optimization.work_capture import capture_actual_work
+    from tools.q121_runtime import carry167_public_projection as projection
+    from tools.q121_runtime import carry167_score_supplement as supplement
 
 
 def independent_expected(*, active=True, shared=False):

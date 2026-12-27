@@ -1,0 +1,34 @@
+{
+  "attempt": "CL731-02",
+  "profile": "Synthetic offline. test_doji_returns",
+  "receipt": ".maturin/claude-review-01/receipts/CL731-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "14b46ac69ba44de8f9174dfda21322672e6c5d99ddbd39ecae6070d1da578df5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_doji_returns": 64
+  },
+  "trace_kinds": {
+    "new": 64
+  },
+  "sha256": {
+    "test_copy.py": "7c710056e5264c0b4c8d60a046c0ee09bc5a35aa797394985c54f884c5b2e657",
+    "plan_copy.md": "08f43688ae77177b76b1134d429188e735e884e078e4053261fbc2443ea3901e",
+    "direct.xml": "7238cbae4450eb4d4a866665af3f475515b3d671f9663fdf2c43c21d08300937",
+    "rebuilt.xml": "5f4c2d5faa0b83d182a208bb6686b9f4149484a61dd41abd5b0bb6cf96adb806",
+    "direct.trace.jsonl": "7803f36ec304c780f4abff9fe3747e9c549f14bf635ee73da634f871042ad4ef",
+    "rebuilt.trace.jsonl": "7803f36ec304c780f4abff9fe3747e9c549f14bf635ee73da634f871042ad4ef",
+    "report.md": "248f58c1db072f0d0bb23ea687b222bbfe1e8f12404d84b1f8cd3a347e65c8d0",
+    "cleanup.json": "df795e8808b624bd987d452e0d4daaa6c024fc2804ad6c30a84942556d3b7545"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Bar doji cùng O và C, có hai lần trở về Open sau entry. Tách biến động tròn khỏi số lần chạm được dùng.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}

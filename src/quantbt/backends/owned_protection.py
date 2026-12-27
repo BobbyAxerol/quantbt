@@ -1,8 +1,9 @@
 """Protection lifecycle on the existing chronological owner and inventory book."""
+from ..core.price_offset import offset_price
 from dataclasses import dataclass,field,replace
 import math
 from ..core.orders import OrderAction
-from ..core.schema import OrderSide,OrderType
+from ..core.schema import OrderSide,OrderType,TimeInForce
 from ..core.event import ORDER_STATUS_CANCELED,ORDER_STATUS_FILLED
 
 REJECT_OWNED_PROTECTION=12
@@ -67,7 +68,7 @@ def after_fill(owner,bar,state):
         if lease is not None and (state.command.order_type is OrderType.STOP_MARKET
                                  or not lease.policy.refill_after_partial_tp):
             entries_stop(owner,bar,state)
-    synchronize(owner,bar)
+    synchronize(owner,bar,filled=state)
 
 
 def ready_to_fill(owner,state):
@@ -96,12 +97,26 @@ def blocks_mutation(owner,command):
     return target is not None and managed(target)
 
 
+def _stop_armed(owner, identity):
+    return any(
+        order.trigger_armed and managed(order) and owner._is_pending(order)
+        and key(order.command) == identity
+        and order.command.order_type is OrderType.STOP_MARKET
+        for order in owner.pending
+    )
+
+
 def amend_policy(owner,bar,command):
     if command.action is not OrderAction.AMEND or command.owned_protection is None:return False
     target=owner._lookup_pending(command.target_order_id);lease=_groups(owner).get(key(command))
     if (target is None or not managed(target) or lease is None
             or key(target.command)!=key(command) or command.group_id not in lease.groups):
         owner._event(bar,command,'reject',3,reject_code=REJECT_OWNED_PROTECTION)
+        return True
+    # A policy edit targets the entire book, even when it names the TP.
+    # An armed stop already owns a market exit waiting for capacity.
+    if command.owned_protection.stop_loss_pct is None and _stop_armed(owner, key(command)):
+        owner._event(bar, command, "reject", 3, reject_code=REJECT_OWNED_PROTECTION)
         return True
     lease.policy=command.owned_protection
     synchronize(owner,bar)
@@ -110,7 +125,24 @@ def amend_policy(owner,bar,command):
     return True
 
 
-def synchronize(owner,bar):
+def _continuing_reversal(owner, identity, lease, filled):
+    """Only the fill that closed this book can carry its own new group."""
+    if filled is None or not lease.policy.allow_reversal or lease.closing:
+        return None
+    c = filled.command
+    if (key(c) != identity or c.owned_protection is None or c.reduce_only
+            or c.tif not in (TimeInForce.GTC, TimeInForce.GTD)
+            or not owner._is_pending(filled) or filled.working_qty <= 0
+            or c.side.sign == lease.sign or len(lease.groups) < 2):
+        return None
+    children = [s.command for s in owner.pending if owner._is_pending(s)
+                and managed(s) and key(s.command) == identity and s.command.group_id == c.group_id]
+    if len(children) != 2 or any(child.parent_order_id != c.order_id for child in children):
+        return None
+    return c
+
+
+def synchronize(owner,bar,*,filled=None):
     """Actual inventory is the only quantity/basis authority, never a ladder."""
     groups=_groups(owner)
     if not groups:return
@@ -129,14 +161,40 @@ def synchronize(owner,bar):
         quantity=owner.strategy_inventory.quantity(strategy,column)
         if quantity==0:
             if lease.entered:
+                new = _continuing_reversal(owner, identity, lease, filled)
                 for state in tuple(owner.pending):
-                    if key(state.command)==identity and owner._is_pending(state):
-                        if state.command.group_id is not None:lease.groups.add(state.command.group_id)
-                        owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,state.command)
+                    c = state.command
+                    if key(c) != identity or not owner._is_pending(state):
+                        continue
+                    if new is not None:
+                        if state is filled:
+                            continue
+                        if managed(state) and c.parent_order_id == new.order_id:
+                            # No inventory to protect until the next execution.
+                            state.active = False
+                            state.policy_disabled = True
+                            owner._active_snapshot_dirty = True
+                            continue
+                    if c.group_id is not None:
+                        lease.groups.add(c.group_id)
+                    owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,c)
+                if new is not None:
+                    lease.groups.discard(new.group_id)
                 owner.closed_order_groups.update((symbol,strategy,group) for group in lease.groups)
-                del groups[identity]
-            elif not any(key(s.command)==identity and owner._is_pending(s) and not s.command.reduce_only for s in owner.pending):
-                del groups[identity]
+                if new is None:
+                    del groups[identity]
+                else:
+                    lease.groups = {new.group_id}
+                    lease.entered = False
+                    lease.sign = new.side.sign
+            else:
+                for state in tuple(owner.pending):
+                    if (key(state.command) == identity and managed(state)
+                            and (state.policy_disabled or state.waiting_parent)
+                            and owner._is_pending(state) and owner._lookup_pending(state.command.parent_order_id) is None):
+                        owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,state.command)
+                if not any(key(s.command)==identity and owner._is_pending(s) and not s.command.reduce_only for s in owner.pending):
+                    del groups[identity]
             continue
         sign=1 if quantity>0 else -1;lease.entered=True
         if sign!=lease.sign:
@@ -147,19 +205,25 @@ def synchronize(owner,bar):
                     owner._cancel_state(bar,state,'cancel',ORDER_STATUS_CANCELED,c)
         lease.sign=sign
         lot=owner.strategy_inventory.lots[(strategy,column)];basis=lot.basis
+        # Keep the TP addressable for policy edits, but the market stop
+        # already owns the remainder even if no lot has executed yet.
+        stop_armed = _stop_armed(owner, identity)
         for state in tuple(owner.pending):
             c=state.command
             if not owner._is_pending(state) or key(c)!=identity or not managed(state):continue
             facts=owner.parent_outcomes.lookup(c.parent_order_id)
             eligible=bool((facts is not None and facts.ever_filled) or lease.policy.adopt_inventory)
-            pct=lease.policy.take_profit_pct if c.order_type is OrderType.LIMIT else lease.policy.stop_loss_pct
+            if c.order_type is OrderType.LIMIT:
+                pct = None if stop_armed else lease.policy.take_profit_pct
+            else:
+                pct = lease.policy.stop_loss_pct
             old=(state.working_qty,state.working_price,state.working_trigger,state.active,state.waiting_parent,state.policy_disabled,c.side)
             state.working_qty=abs(quantity)
             state.waiting_parent=not eligible
             state.policy_disabled=eligible and pct is None
             state.active=eligible and pct is not None
             if pct is not None:
-                price=basis*(1+sign*pct if c.order_type is OrderType.LIMIT else 1-sign*pct)
+                price = offset_price(basis, sign * pct if c.order_type is OrderType.LIMIT else -sign * pct, True)
                 if not math.isfinite(price) or price<=0:raise ValueError('owned protection price arithmetic overflow')
                 if c.order_type is OrderType.LIMIT:state.working_price=price
                 else:state.working_trigger=price

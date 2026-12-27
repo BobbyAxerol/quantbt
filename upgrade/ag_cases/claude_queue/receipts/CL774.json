@@ -1,0 +1,41 @@
+{
+  "attempt": "CL774-02",
+  "profile": "Synthetic offline. test_control_same_symbol, test_pinned_today_not_approved_restore_before_the_second_look",
+  "receipt": ".maturin/claude-review-01/receipts/CL774-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "550a89205dc038211a52d7d43dfb6dae9b2d5ed877a065a357fcabbc6c08da69",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 89,
+  "trace_rows_per_role": 89,
+  "distinct_trace_request_hashes": 87,
+  "test_groups": {
+    "test_control_same_symbol": 2,
+    "test_pinned_today_not_approved_restore_before_the_second_look": 3,
+    "test_pinned_today_not_approved_second_look_at_the_match": 12,
+    "test_posting_clock_decides_the_admission_of_b": 60,
+    "test_restore_around_the_admission": 12
+  },
+  "trace_kinds": {
+    "new": 60,
+    "not-approved": 15,
+    "restore": 12,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "27afb066fc254be200aa6499de79398c5064430a65be9cd9118e2bf17b4ebd78",
+    "plan_copy.md": "8640ab5e480643e19bf33d0da0c3789a6dcb88603b7b0721808d141f661203f7",
+    "direct.xml": "17098601751dcb6058c33d7105f8efd53c1edbe3a5fe6d9b1394bd9a11299f38",
+    "rebuilt.xml": "2d36024286ed368ef706f27ad731f1c60d45535ef0a5d16dde5e839122ce373d",
+    "direct.trace.jsonl": "4fdff1e3c97ab5c119f774754e5a00f1638429a838a0b2b6b0e0845f9dc0c8f6",
+    "rebuilt.trace.jsonl": "4fdff1e3c97ab5c119f774754e5a00f1638429a838a0b2b6b0e0845f9dc0c8f6",
+    "report.md": "27ec2b526ea9041d50507498490c44914a5ff3b04da82bc5fa4f0ab3a16c75bd",
+    "cleanup.json": "2f13086944cb1744429ab86a68abc98bbe6b3f86a58a2ed24f8d0b4ecff0f453"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 87,
+  "assignment": "Bill của mã A nhận muộn sau khi mã B dùng hết cash. So clock economic, posting và admission từng lần.",
+  "pass_count_by_junit_per_role": 89,
+  "parent": "F15"
+}

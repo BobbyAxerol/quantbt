@@ -1,0 +1,66 @@
+{
+  "attempt": "CL1357-01",
+  "profile": "Synthetic offline. test_restore_one_short, test_the_rebate_does_not_lower_the_limit",
+  "receipt": ".maturin/claude-review-01/receipts/CL1357-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "3208a72d3e2cf75d4575a5f183ffc91fe83a36799606200bbc3979c791c03bd8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 11,
+  "trace_rows_per_role": 11,
+  "distinct_trace_request_hashes": 11,
+  "test_groups": {
+    "test_restore_one_short": 3,
+    "test_the_rebate_does_not_lower_the_limit": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "51e44ca53a66fe413bae0bf896341bb64f5b3046daf410964b7875de787d0c94",
+    "plan_copy.md": "b89f70391fbd8c21fae5f35a165a82c8ebd4b8aed4c9c42108c3e164659f5c64",
+    "direct.xml": "9b4c5e18bfe2827deb5200bf6358fb9f0e557dd648bba89555acd2776b98d958",
+    "rebuilt.xml": "8be4d81ca64e3e1fb630cb701d03902db07985db1169c19501308709e7775ec7",
+    "direct.trace.jsonl": "a66f408a9a5f8a81e85156fc7c044f615ac8a9780475e953dd5371f2a1257a83",
+    "rebuilt.trace.jsonl": "a66f408a9a5f8a81e85156fc7c044f615ac8a9780475e953dd5371f2a1257a83",
+    "report.md": "fe4256982de47e9031e5fd471e6fd580e2e6453098ddd2a60ef4d8b771ab266e",
+    "cleanup.json": "3fbff30c00239fc97652680c0290df9751535885abb9c0ece49dea2e3dc567c7"
+  },
+  "failed_ids": [
+    "test_restore_one_short[10]",
+    "test_restore_one_short[8]",
+    "test_restore_one_short[9]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-128]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-139]"
+  ],
+  "reported_distinct_hashes": 11,
+  "assignment": "CL890, phân biệt preview và posting. Kiểm maker rebate chỉ đủ phần IM của leg mở khi đảo chiều.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_the_rebate_does_not_lower_the_limit[rebate-12-128]",
+    "request_hash": "ce26a472e97a257902cbb687596555f56ed7e1e39a0dc4097fd5bedf0c6ec63a",
+    "observed": {
+      "cash": 140,
+      "fills": [
+        [
+          10,
+          12
+        ]
+      ],
+      "lots": [
+        7
+      ]
+    },
+    "expected": {
+      "cash": 128,
+      "fills": [],
+      "lots": [
+        -5
+      ]
+    }
+  }
+}

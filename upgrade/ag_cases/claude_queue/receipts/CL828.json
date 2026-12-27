@@ -1,0 +1,74 @@
+{
+  "attempt": "CL828-01",
+  "profile": "Synthetic offline. test_manifest_against_archive",
+  "receipt": ".maturin/claude-review-01/receipts/CL828-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e9ad76b253d7b000872c5328fd7c204fc7242f0c5dbb14b19eaa41db63a9111b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_manifest_against_archive": 32
+  },
+  "trace_kinds": {
+    "new": 24,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "544179039885deb8d3bcc92232a208da069b453b2b41a8f8e7b77bb25934fa6e",
+    "plan_copy.md": "91cbe911f31245708ea08aecd53902736ed4b1f180190764afffb344fa0f1de4",
+    "direct.xml": "447d5bd04910bfdd8137d1a649590a325bc94c384e358635ad2bf65d34534862",
+    "rebuilt.xml": "fd875ab1285d9c7b2159903d354a375c773852311c3929c5cce979a72f0aaa17",
+    "direct.trace.jsonl": "1af968c9f89a16150e30bf25eceb9b43b4d956494aa1d9979f27e367e50f3014",
+    "rebuilt.trace.jsonl": "1af968c9f89a16150e30bf25eceb9b43b4d956494aa1d9979f27e367e50f3014",
+    "report.md": "5dff3474d44b3f9e52c6b9c45a7812e5dfc16d14346fd57ecc37109c18078dab",
+    "cleanup.json": "23cf8b398f369778ccedb66cb08454f234af27ec026253b4c191a7e47f30a66b"
+  },
+  "failed_ids": [
+    "test_manifest_against_archive[neutral-rebuilt--1-v1]",
+    "test_manifest_against_archive[neutral-rebuilt--1-v2]",
+    "test_manifest_against_archive[neutral-rebuilt-1-v1]",
+    "test_manifest_against_archive[neutral-rebuilt-1-v2]",
+    "test_manifest_against_archive[one-win-one-loss-rebuilt--1-v1]",
+    "test_manifest_against_archive[one-win-one-loss-rebuilt--1-v2]",
+    "test_manifest_against_archive[one-win-one-loss-rebuilt-1-v1]",
+    "test_manifest_against_archive[one-win-one-loss-rebuilt-1-v2]"
+  ],
+  "reported_distinct_hashes": 32,
+  "assignment": "Kết quả archive thiếu đoạn đã được niêm ngoài archive. So hash theo thứ tự, tách giới hạn xác minh với lỗi tính tiền.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_manifest_against_archive[neutral-rebuilt-1-v1]",
+    "request_hash": "7802fccfeb861154fd0b1948f8dffce5880ec16d68138a1fb52517fc1803cf62",
+    "observed": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 200
+      },
+      "matches_manifest": false,
+      "missing": [
+        0,
+        1,
+        2
+      ],
+      "same_net": true,
+      "same_win_rate": true,
+      "status": "available"
+    },
+    "expected": {
+      "account": {
+        "open_lots": [],
+        "wallet_cents": 200
+      },
+      "matches_manifest": true,
+      "missing": [],
+      "same_net": true,
+      "same_win_rate": true,
+      "status": "available"
+    }
+  }
+}

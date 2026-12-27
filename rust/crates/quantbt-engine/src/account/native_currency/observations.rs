@@ -216,6 +216,11 @@ impl FinancialObservationHistoryV1 {
         let mut frame = frame.clone();
         frame.as_of = clock.sampled_at;
         let valuation = account.value(&frame, &mut self.cache)?;
+        // Retain stale observations for audit, but never transport a future
+        // witness alongside an earlier sample (even for an empty wallet).
+        let known = |p: &FinancialPriceV1| {
+            p.economic_at <= clock.sampled_at && p.available_at <= clock.sampled_at
+        };
         let row = FinancialObservationV1 {
             clock,
             valuation,
@@ -236,13 +241,13 @@ impl FinancialObservationHistoryV1 {
                 .fx_to_reporting
                 .iter()
                 .enumerate()
-                .filter_map(|(i, p)| p.map(|p| (0, i as u32, p)))
+                .filter_map(|(i, p)| p.filter(known).map(|p| (0, i as u32, p)))
                 .chain(
                     frame
                         .instrument_marks
                         .iter()
                         .enumerate()
-                        .filter_map(|(i, p)| p.map(|p| (1, i as u32, p))),
+                        .filter_map(|(i, p)| p.filter(known).map(|p| (1, i as u32, p))),
                 )
                 .collect(),
         };

@@ -1,0 +1,63 @@
+{
+  "attempt": "CL862-01",
+  "profile": "Synthetic offline. test_control_without_a_stop_print_nothing_is_sold, test_stop_after_every_tp_is_terminal",
+  "receipt": ".maturin/claude-review-01/receipts/CL862-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2b0867b175c47f3402e0d084e0ef419e4968330a84529c005ce6fafdb6caf82a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_control_without_a_stop_print_nothing_is_sold": 8,
+    "test_stop_after_every_tp_is_terminal": 32
+  },
+  "trace_kinds": {
+    "new": 32,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "7536cf48dcb12e867eca8756820da639cbda81b9d3706b63ff164b6a8e1ef047",
+    "plan_copy.md": "dbb99f6dd70727b0196912cd6e4e5a675d9e37744e61ab45b4d84dbaa4f7878c",
+    "direct.xml": "6b176ab701cf6eff90df29124a74d0b67da896aec82c54e584a74af5f1129415",
+    "rebuilt.xml": "f12de9db5a69bb357355ab858aa7a70d731ce33f5bc9b581c7e0f4003fb3ea82",
+    "direct.trace.jsonl": "a998cccd1407a8fc7a03d24c712bd10d0d01eb30c7fe3cac9d8f72efd4721f1e",
+    "rebuilt.trace.jsonl": "a998cccd1407a8fc7a03d24c712bd10d0d01eb30c7fe3cac9d8f72efd4721f1e",
+    "report.md": "d33e693fcaf24ea4f69eb3705fc45ac56124972c5af91c482d529c6430560c18",
+    "cleanup.json": "f0f9f4996dc56d95b60a6c6d0468b50b5881a80419be96fe077a846661828253"
+  },
+  "failed_ids": [
+    "test_stop_after_every_tp_is_terminal[-1-native-fill-refused-one-stop-print]",
+    "test_stop_after_every_tp_is_terminal[-1-native-fill-refused-two-stop-prints]",
+    "test_stop_after_every_tp_is_terminal[-1-native-trigger-refused-one-stop-print]",
+    "test_stop_after_every_tp_is_terminal[-1-native-trigger-refused-two-stop-prints]",
+    "test_stop_after_every_tp_is_terminal[1-native-fill-refused-one-stop-print]",
+    "test_stop_after_every_tp_is_terminal[1-native-fill-refused-two-stop-prints]",
+    "test_stop_after_every_tp_is_terminal[1-native-trigger-refused-one-stop-print]",
+    "test_stop_after_every_tp_is_terminal[1-native-trigger-refused-two-stop-prints]"
+  ],
+  "reported_distinct_hashes": 40,
+  "assignment": "Toàn bộ TP terminal không fill, kiểm stop với dữ kiện trigger kế tiếp",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_stop_after_every_tp_is_terminal[1-native-trigger-refused-one-stop-print]",
+    "request_hash": "fe321f1dd5ea717af945ea1132eb8a74b55df92c0b8bfc0e10adcb68720080cc",
+    "observed": {
+      "cash": 20000,
+      "held": 8,
+      "prices": [],
+      "total": 0
+    },
+    "expected": {
+      "cash": 19952,
+      "held": 0,
+      "prices": [
+        94
+      ],
+      "total": 8
+    }
+  }
+}

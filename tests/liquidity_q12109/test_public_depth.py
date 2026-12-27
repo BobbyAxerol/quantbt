@@ -426,3 +426,16 @@ def test_callback_failure_keeps_committed_facts_and_new_run_has_no_depletion_lea
     assert partial.order_execution.command_count == 1  # Failed staged command not submitted.
     assert partial.order_execution.liquidity.counters[3] == 5
     assert fills(run(value)) == [(10, 100, 5)]
+
+
+@pytest.mark.parametrize("tif", ["fok", "ioc", "gtc"])
+@pytest.mark.parametrize("minimum", [300, 301])
+def test_sell_minimum_uses_limit_before_price_improvement(tif, minimum):
+    book = book_event(1, 1, levels=((1, 110, 1), (1, 100, 2), (-1, 120, 2)))
+    raw = request([book], [place(10, 5, side=-1, price=100, lots=3, tif=tif)])
+    instrument = replace(raw.order_bundle.instruments[0], minimum_quote_notional_count=minimum,
+                         upper_price_ticks=200)
+    out = run(replace(raw, order_bundle=replace(raw.order_bundle, instruments=(instrument,)),
+                      opening_balances=raw.opening_balances + ((0, 1, (3, 0, 0, 0, 0, 0, 0)),)))
+    assert fills(out) == ([(10, 110, 1), (10, 100, 2)] if minimum == 300 else [])
+    assert out.nav == (20310 if minimum == 300 else 20300)

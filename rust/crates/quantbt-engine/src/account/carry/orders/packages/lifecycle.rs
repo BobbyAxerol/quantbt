@@ -1,4 +1,5 @@
 use super::*;
+use crate::account::carry::orders::risk::MoneyUnitsV1;
 use crate::account::risk::*;
 
 impl CarrySessionV1 {
@@ -113,7 +114,9 @@ impl CarrySessionV1 {
         if flags.unavailable {
             return invalid("package recovery risk unavailable");
         }
-        Ok(flags.margin_breach
+        let breached = flags.margin_breach
+            && MoneyUnitsV1::new(&self.account.plan, &request.frame)?.breached(&snapshot)?;
+        Ok(breached
             || flags.currency_shortfall
             || flags.borrow_recall_pending
             || flags.negative_nav)

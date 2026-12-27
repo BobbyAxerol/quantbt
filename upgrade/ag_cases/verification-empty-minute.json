@@ -1,0 +1,45 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "source": "637a2c23c24e9d89d697d355009db031a51bfa221a102ec497399ef0519a3b4c",
+  "roles": {
+    "direct": {
+      "passed": 186,
+      "log": "ce2ec8fd73929f9fe1a693233b378e3caf1521bef522525d9ea74baa5b88aee0",
+      "junit": "ef4db722358016dbaa64419e5fb433d958737f16e128f81b0a1a873a41737f5d",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "passed": 186,
+      "log": "37136b87a3df5adf6ddb2b4c9a4db885367f26f1698d51a57e576e1c973d6206",
+      "junit": "816fe0f8134501a4742bde53a6c0b29812a4719980d92f82ac79e2e2e1f3d8d6",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "new": 42,
+  "regression": 144,
+  "cold": 8,
+  "receipt_prefix": 16,
+  "deadline_guard": 2,
+  "status": "PASS_LOCAL_SCOPED",
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 32,
+    "removed": [
+      ".maturin/codex-gap-third/scratch"
+    ],
+    "before": [
+      528763158528,
+      80883748
+    ],
+    "after": [
+      528763203584,
+      80883759
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 335872,
+    "manifest": "d99d9743eb19cf382c1aa495ce5d9421d401a3eb33c238bd14d455e54e33a56f"
+  }
+}

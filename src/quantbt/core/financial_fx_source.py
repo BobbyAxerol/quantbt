@@ -83,7 +83,7 @@ class FinancialActionFxSourceV1:
             self.revised.validate()
             original=self.segment.pages
             names = ['plan_accounts', 'plan_currencies', 'plan_instruments', 'terminal_balances', 'terminal_positions']
-            if self.has_detached_correction:
+            if self.has_detached_correction or self.imports_correction_journal:
                 identity = getattr(executed.request, 'action_import_identity', None)
                 require(callable(identity) and identity() is not None,
                         'expanded revised native book requires its sealed predecessor')
@@ -114,6 +114,17 @@ class FinancialActionFxSourceV1:
         return _component(request)[0]
     @property
     def pages(self):return self.segment.pages
+    @property
+    def imports_correction_journal(self):
+        # Native revisions replay the entire imported book, even if this
+        # particular correction targets a fill from the current segment.
+        from .financial_imported_order_receipts import CORRECTION_SEED_EVENT
+
+        return self.clock_binding is not None and any(
+            event['event_id'] == CORRECTION_SEED_EVENT
+            for event in self.clock_binding.clock.events()
+        )
+
     @property
     def has_detached_correction(self):
         roots = {row['operation_id']: row for row in self.pages.rows('account.operations') if row['parent_row'] is None}

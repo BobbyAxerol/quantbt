@@ -1,0 +1,42 @@
+{
+  "attempt": "CL917-02",
+  "profile": "Synthetic offline. test_alone, test_packet_of_the_other_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL917-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "09e43126e318386ed6fa2a0d1fcc327135f4467390c554da573f119a6eb45872",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 27,
+  "test_groups": {
+    "test_alone": 6,
+    "test_packet_of_the_other_account": 3,
+    "test_restore_beside_the_other": 6,
+    "test_same_seed_one_poor": 12,
+    "test_two_equal_sessions": 3
+  },
+  "trace_kinds": {
+    "pair": 12,
+    "alone": 12,
+    "equal": 3,
+    "restore": 6,
+    "wrong-packet": 3
+  },
+  "sha256": {
+    "test_copy.py": "2508dbd8709ea54a5d28fd3cf44ac7f1593ebec47168417d870d6629c9f409e7",
+    "plan_copy.md": "7078f7054ca1fd07bbf1130c75d7bb983e4fc13f9f3fa573de6aa0893dedb7cf",
+    "direct.xml": "95ae9ec0a754097fe1b974c5185122f37f0098bc721434b2fa8ff3a131b82510",
+    "rebuilt.xml": "a85cddc65c62259860f21145e8484ba51b01d554752db6a3a18c32624811a41b",
+    "direct.trace.jsonl": "7d0a0868fc792ab2c3868139fd05eed295612042d6b4347a1125625083763895",
+    "rebuilt.trace.jsonl": "7d0a0868fc792ab2c3868139fd05eed295612042d6b4347a1125625083763895",
+    "report.md": "4f4a3de54882ac798f6fcfb7e6e130a89845a8a064591c705eddb1a3f3eb7203",
+    "cleanup.json": "ff076f0be34ec0c937a981ddb8b9d78edf674595e1f36bef332338f5b4f664a1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 27,
+  "assignment": "Hai phiên cùng seed tách tài khoản, chỉ một phiên thiếu collateral",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F18"
+}

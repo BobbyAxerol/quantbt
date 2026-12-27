@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1032-02",
+  "profile": "Synthetic offline. test_a_catches_up_from_the_later_view, test_a_misses_its_slot_as_well",
+  "receipt": ".maturin/claude-review-01/receipts/CL1032-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "829e35b2f6cbb1322caa6b63c1647f83fc4344c0a5bfe98fb96ba045b37fe394",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_a_catches_up_from_the_later_view": 10,
+    "test_a_misses_its_slot_as_well": 2,
+    "test_saved_while_a_is_away": 8
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 10,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "373dd591f6f21bde8a046b1c07f25017e51988c439ade5aa7be5c7604ecc4c12",
+    "plan_copy.md": "9602ec3810f512aa5fb7b7405cf8dd5ba9cdb3090a6cf24a2d81c0d2d20cc293",
+    "direct.xml": "5e123f10de82a9006c0313434004bb4c880e1379bbf13d5d05d2a52f1d1ee893",
+    "rebuilt.xml": "e4bfeda394fbb8142ee57b2a472855d343da7152346d726aadfa419a9ea59e5d",
+    "direct.trace.jsonl": "acb908269f91e356a1faddc89a441da96854b70b785834c4b098da92a91a8367",
+    "rebuilt.trace.jsonl": "acb908269f91e356a1faddc89a441da96854b70b785834c4b098da92a91a8367",
+    "report.md": "8a3b9b2cbcf643145a23b8b055fdcc72d389fb8a1ec883adf493f0e408ca34a0",
+    "cleanup.json": "178dec0a779fdccbcc6bcaa9b0278a5968fd0a8661454fb6c546aa20092e926c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Quyền quan sát khi client trễ. Kiểm một owner disconnect giữa hai receipt của cùng fill.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F15"
+}

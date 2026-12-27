@@ -1,13 +1,15 @@
 """Versioned venue translation, not matching or a second account owner."""
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 import hashlib
+from typing import ClassVar
 from urllib.parse import urlsplit
 
 from ..contracts._shared import ContractError, canonical_json, require_identifier, strict_json, timestamp_ns
 from ..contracts.numeric import checked_count, PriceDomain, QuantityUnit, validate_rate
 from ..contracts.profiles import InstrumentDefinitionV1, RevisionWindowV1
+from .venue_conditional_placement import VenuePlacementReferenceV1, validate_okx_placement
 from .venue_policy import VenuePolicyRevisionV1
 
 
@@ -264,6 +266,7 @@ class VenueOrderMappingV1:
     route: str
     payload_json: str
     attached: tuple[VenueAttachedExitV1, ...] = ()
+    placement_reference: ClassVar[VenuePlacementReferenceV1 | None] = None
 
     def __post_init__(self):
         if type(self.context) is not VenueExecutionContextV1 or type(self.order) is not VenueOrderSpecV1:
@@ -324,6 +327,11 @@ class VenueOrderMappingV1:
             attached_activation="NOT_QUALIFIED" if self.attached else "not_applicable")
         if self.context.profile.policy is not None:
             result["venue_policy_v1"] = asdict(self.context.profile.policy)
+        if self.placement_reference is not None:
+            result["conditional_placement_v1"] = {
+                "status": "DIRECTION_RULE_PASSED", "placement_ns": self.context.decision_ns,
+                "reference": asdict(self.placement_reference), "source_authentication": "CALLER_DECLARED",
+            }
         return result
 
     def _validate_binding(self):
@@ -331,7 +339,11 @@ class VenueOrderMappingV1:
             from .binance_usdm_execution import BinanceUsdMExecutionAdapter as Adapter
         else:
             from .okx_swap_execution import OKXSwapExecutionAdapter as Adapter
-        expected = Adapter(self.context).translate(self.order, attached=self.attached)
+        if self.placement_reference is not None:
+            expected = Adapter(self.context).translate(self.order, attached=self.attached,
+                                                       placement_reference=self.placement_reference)
+        else:
+            expected = Adapter(self.context).translate(self.order, attached=self.attached)
         if (expected.route, expected.payload_json) != (self.route, self.payload_json):
             raise ValueError("venue mapping payload/route differs from its exact typed inputs")
 
@@ -363,7 +375,9 @@ class VenueOrderMappingV1:
         preflight = quantize_signed_quantity(quantity,1.,1.,float(definition.quantity_step.amount(1)),0.,0.)
         if definition.quantity_step.count(preflight,RoundingMode.HALF_EVEN) != self.order.lots:
             raise ValueError("legacy quantity preflight cannot preserve the requested lot count")
-        return OrderCommand(timestamp=timestamp, symbol=definition.instrument_id,
+        from dataclasses import replace
+        from ..core.venue_command import venue_digest
+        command = OrderCommand(timestamp=timestamp, symbol=definition.instrument_id,
             side=OrderSide.BUY if self.order.side == 1 else OrderSide.SELL,
             order_type=OrderType(self.order.kind), qty=quantity,
             price=exact_float(definition.price_tick, self.order.limit_ticks),
@@ -372,6 +386,7 @@ class VenueOrderMappingV1:
             expires_at=None if self.order.expires_at_ns is None else pd.Timestamp(self.order.expires_at_ns,tz="UTC"),
             order_id=self.order.client_id, metadata={"venue_execution_mapping_v1":self.to_metadata(),
                 "venue_modeled_execution_binding_v2":binding})
+        return replace(command, venue_digest=venue_digest(command))
 
     def _opening_binding(self, timestamp, profile, index):
         import pandas as pd
@@ -393,16 +408,20 @@ class VenueOrderMappingV1:
         if row==0:
             raise ValueError("initial snapshot bar cannot execute a venue command")
         opening=int(profile.opening_ns[row])
+        if self.placement_reference is not None and opening != self.context.decision_ns:
+            raise ValueError("conditional placement reference is bound to another opening frontier")
         if opening<self.context.decision_ns:
             raise ValueError("mapped decision is after the actual opening; command cannot be backdated")
         context = self.context
-        if context.profile.policy is not None and any(
+        if any(
             not record.window.permits(opening, context.known_at_ns,
                                       allow_counterfactual=context.allow_counterfactual)
             for record in (context.profile, context.definition)
         ):
             raise ContractError("POLICY_CHANGED_BEFORE_OPEN", "effective_opening_ns",
                                 "resolve the applicable policy and definition again before lowering")
+        ends = [record.window.effective_to_ns for record in (context.profile, context.definition)
+                if record.window.effective_to_ns is not None]
         expiry=self.order.expires_at_ns
         if expiry is not None:
             if expiry<=opening:
@@ -411,11 +430,12 @@ class VenueOrderMappingV1:
                 raise ValueError("GTD expiry must name an explicit opening or closing boundary")
             if self.context.profile.venue=="binance_usdm" and expiry<=opening+600*10**9:
                 raise ValueError("Binance GTD requires more than 600 seconds after the actual opening")
-        digest=hashlib.sha256(canonical_json(dict(closing_ns=list(map(int,index.asi8)),
-            opening_ns=list(map(int,profile.opening_ns)))).encode()).hexdigest()
+        from ..core.venue_command import calendar_digest
+        digest = calendar_digest(index, profile)
         return dict(schema="quantbt.venue-modeled-execution-binding.v2",bar_index=row,
             command_timestamp_semantics="effective_bar_close_label",effective_opening_ns=opening,
-            closing_label_ns=int(index.asi8[row]),calendar_fingerprint=digest)
+            closing_label_ns=int(index.asi8[row]), calendar_fingerprint=digest,
+            **({"valid_until_ns": min(ends)} if ends else {}))
 
     def _validate_execution_config(self, config):
         from ..endpoint import EndpointConfig
@@ -461,5 +481,22 @@ class VenueOrderMappingV1:
             execution_policy_fingerprint=config.execution_contract.fingerprint)
 
 
-def mapping(context, order, route, payload, attached=()):
-    return VenueOrderMappingV1(context, order, route, canonical_json(payload), attached)
+@dataclass(frozen=True, slots=True, kw_only=True)
+class VenueConditionalOrderMappingV1(VenueOrderMappingV1):
+    """A mapping with direction evidence for a new independent conditional."""
+
+    placement_reference: VenuePlacementReferenceV1 = field()
+
+    def __post_init__(self):
+        VenueOrderMappingV1.__post_init__(self)
+        if self.context.profile.venue != "okx_swap":
+            raise ValueError("conditional placement references require the OKX SWAP adapter")
+        validate_okx_placement(self.context, self.order, self.placement_reference, self.attached)
+
+
+def mapping(context, order, route, payload, attached=(), *, placement_reference=None):
+    payload_json = canonical_json(payload)
+    if placement_reference is None:
+        return VenueOrderMappingV1(context, order, route, payload_json, attached)
+    return VenueConditionalOrderMappingV1(context, order, route, payload_json, attached,
+                                          placement_reference=placement_reference)

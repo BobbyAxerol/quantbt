@@ -1,0 +1,42 @@
+{
+  "attempt": "CL689-02",
+  "profile": "Synthetic offline. test_both_prints_on_one_ns_follow_the_source_sequence, test_minute_bars_give_the_same_table",
+  "receipt": ".maturin/claude-review-01/receipts/CL689-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "42de6601fa2f175aa0d9a5411899bdeb73a574bd6923ef27078d58c0b4233755",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 68,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_both_prints_on_one_ns_follow_the_source_sequence": 4,
+    "test_minute_bars_give_the_same_table": 6,
+    "test_one_ns_around_the_boundary": 8,
+    "test_opening_against_both_thresholds": 40,
+    "test_restore_between_boundary_and_opening": 8,
+    "test_watermark_received_after_the_opening": 2
+  },
+  "trace_kinds": {
+    "new": 50,
+    "control": 9,
+    "not-approved": 1,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "415910f321de7592ee71eb82130a078a73e866153fa327fa8756593793fe81f7",
+    "plan_copy.md": "fbca70a6ced8d508ee9f84bb128ede35c51dc060e69b1378b05dd43ffdc41700",
+    "direct.xml": "5c5d7d9fa4717551048322a7b28bc6272d71ddd394a18592e9b4223e4d9f4cc1",
+    "rebuilt.xml": "18787231f0a6086f9f0374d482d9a11c580abd1a1d0b7c399abdac24fae7de20",
+    "direct.trace.jsonl": "0cdda4400ea4bd8dbba85f6282f6f2027b7f7c093c3bf09872ac8f5a9e178f5a",
+    "rebuilt.trace.jsonl": "0cdda4400ea4bd8dbba85f6282f6f2027b7f7c093c3bf09872ac8f5a9e178f5a",
+    "report.md": "29b1e9fee85ceb5361d5765dd235cf3f34d67924cd245331d4415164cdcbdb7f",
+    "cleanup.json": "a8447b61642e2c64040fb42338648f313b5e5fc4e9ddc08c075b559d85265f6d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 68,
+  "assignment": "Trailing đổi watermark ở biên 1m, phút sau mở gap qua ngưỡng cũ nhưng chưa qua ngưỡng mới. Đối chiếu long và short.",
+  "pass_count_by_junit_per_role": 68,
+  "parent": "F17"
+}

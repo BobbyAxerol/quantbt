@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1527-01",
+  "profile": "Synthetic offline. test_available_after_the_reserve, test_control_the_newer_quote_alone",
+  "receipt": ".maturin/claude-review-01/receipts/CL1527-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e6978e853f14b69e510db363752616ae68aafedc94628bed2410edfe7dc2b5b9",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 10,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_available_after_the_reserve": 4,
+    "test_control_the_newer_quote_alone": 2,
+    "test_newer_quote_then_older_restatement_recorded": 2,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "new": 4,
+    "not-approved": 4,
+    "control": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "cc3ea41369f63dc8c663ab52c68c20a486a85e4ddf7ca0881cca241eebab45e6",
+    "plan_copy.md": "9e37312f2e7763a96a91f3e757bb9f32a58968259ed35744d26949b34e65bd44",
+    "direct.xml": "864908ad703741f9ac219af1f491486461457ebdaa6cc3bb0aa40ae847f29dff",
+    "rebuilt.xml": "08d53ba0ee96beb0e301a7a0d25683c55b31a2c4c7f57531969418a3dc00560c",
+    "direct.trace.jsonl": "2f05c40f4baa38c3fc5393e4f1852599c7a273f75d3541decffb909a5bc910f7",
+    "rebuilt.trace.jsonl": "2f05c40f4baa38c3fc5393e4f1852599c7a273f75d3541decffb909a5bc910f7",
+    "report.md": "9dffe5c8bae9bcbe6f7bde72d017ca8832662fb32c532dc05104c6f99836d020",
+    "cleanup.json": "11234eef429209fa257120157f0bd856456a4231d44fbe581e3ecf4cbafefa51"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "FX đổi giữa nhận lệnh và giữ IM. Kiểm đính chính cũ có clock nhận mới.",
+  "pass_count_by_junit_per_role": 10,
+  "parent": "F18"
+}

@@ -1,0 +1,37 @@
+{
+  "attempt": "CL765-02",
+  "profile": "Synthetic offline. test_future_nav_does_not_change_the_decided_lots, test_scheduled_nav_sizing_is_refused_by_the_published_rule",
+  "receipt": ".maturin/claude-review-01/receipts/CL765-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "571c986c2c9747963433131ee26c9140d20b15905b3169c64592e1544b25c56f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_future_nav_does_not_change_the_decided_lots": 10,
+    "test_scheduled_nav_sizing_is_refused_by_the_published_rule": 2
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 8,
+    "published-guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "a6a8cd800088f396092252af5fd5955c2ef522215937b98e5743cba4bf97b78f",
+    "plan_copy.md": "c02fc496b6884efb6975d2f7a063ad1f1f300bf1d4afc146bcf6c916f0aa8a70",
+    "direct.xml": "109f83b84498e496e543654804714e74ae5a826a1bb8fadec67fa97c0f4da555",
+    "rebuilt.xml": "6c65be038099f1dd7cb994aa54c14abaf767959f9bb4fa1c4d80770e63bd7f67",
+    "direct.trace.jsonl": "75b5b5f5b0b12c1bbb8e04815730e41e4e6feca8d208273084a4332d111e80d1",
+    "rebuilt.trace.jsonl": "75b5b5f5b0b12c1bbb8e04815730e41e4e6feca8d208273084a4332d111e80d1",
+    "report.md": "daf377648aa4fd0547e883830a02af98e21c3a0ec95fcf422b8d451652e0619e",
+    "cleanup.json": "774176330f6008e52ad732395febcb861ae987509f516dab458cd22b6f990463"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "NAV đến sau quyết định theo hạn mức phần trăm. Thay số NAV tương lai, giữ nguyên số lot đã quyết định.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F15"
+}

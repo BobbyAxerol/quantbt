@@ -1,0 +1,198 @@
+{
+  "control": {
+    "engine": "c26f9757495d5c32cb20b3af1ec367bb34b51d95586335df5a07dc524da190be",
+    "roster": "00fb9c8d30834c409463cb7c05b941b9e17ddc30b1595eed4830af9d16fdfa56",
+    "separate": 12
+  },
+  "core": "94e49ef0bb9f300965ff9d962821949e290286173a7542c06877fd7669d6884d",
+  "evidence": {
+    "wr-scaled-gross": {
+      "cleanup": {
+        "after": [
+          525035470848,
+          80817772
+        ],
+        "allocated_upper_bound": 1207701504,
+        "before": [
+          524017901568,
+          80814329
+        ],
+        "free_bytes_delta": 1017569280,
+        "free_inodes_delta": 3443,
+        "manifest": "b8023339dddb30db9a33482c8256dca62a0c6964ee2dda3789caea1b27da3441",
+        "removed": [
+          ".maturin/wr-scaled-gross/scratch/target",
+          ".maturin/wr-scaled-gross/scratch/tmp",
+          ".maturin/wr-scaled-gross/scratch/hypothesis",
+          ".maturin/wr-scaled-gross/scratch/numba",
+          ".maturin/wr-scaled-gross/scratch/matplotlib",
+          ".maturin/wr-scaled-gross/scratch/replica"
+        ],
+        "retained": 2242,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "b394b5270d30a4b8aca45b83b42eeaefefc88510c35da8a919725875692eb187",
+      "review": "4f6d4a824eda2cbc28f93d2b0c0d9e087d59e897556a2168d2a54bb6fbbf2054"
+    }
+  },
+  "focus": {
+    "ignored": 0,
+    "log": "3c887971c9451182762305c189cba18dbfaffe49d4ffcb891311822aae0fced3",
+    "passed": 7
+  },
+  "native": "f6bb28a80ca18d439190f766df2522822753f269ec5436be120544d31b1f36f6",
+  "roles": {
+    "direct": {
+      "alternative_A": "3 differences in original hypothesis A, confirmed independently under contract C",
+      "before": {
+        "count": 88,
+        "failed": 76,
+        "sha256": "33f98d2f42783bf9f489eb960adfd53759ff0e72ddfcf75005820ffcf9c2c95a"
+      },
+      "before_multiplier": {
+        "count": 40,
+        "failed": 34
+      },
+      "cases": {
+        "647b": {
+          "count": 46,
+          "failed": 0,
+          "xml": "e6a2e46e25848275f14c3d7ec5c734184e9ff6991e221381d7d985d7adaa77d6"
+        },
+        "647c": {
+          "count": 36,
+          "failed": 0,
+          "xml": "99f3b27065043fdce8908f9237e8778030a1acfbf148cf8c5ae2ccb5c127f9f2"
+        },
+        "648b": {
+          "count": 18,
+          "failed": 3,
+          "xml": "8c46a73f6c9c1775917255083b7e32cfaacec10cd447804b2dc2a8b1bb288ea2"
+        },
+        "648fixed": {
+          "count": 22,
+          "failed": 0,
+          "xml": "39e7b26de3e19878b89e87a83cc952b7b9ba1b2ab2562769a8cbb2b0d20cbe8d"
+        },
+        "651": {
+          "count": 15,
+          "failed": 0,
+          "xml": "cabb7ba3ac986869f7262e35d87fa621bea84f93069f67ce4e85eb09e81bf97a"
+        },
+        "between": {
+          "count": 64,
+          "failed": 0,
+          "xml": "809f427f77abd2202d65f9ededd0a5a5b7905bfbb1aa35be19921c0c1dccc129"
+        },
+        "cash": {
+          "count": 24,
+          "failed": 0,
+          "xml": "9f6375a39806ebd1b30156dd983d2d8b0a8fcb4112ebd55e528aa41c0bab9058"
+        },
+        "frontier": {
+          "count": 166,
+          "failed": 0,
+          "xml": "a50701d8b00376f9a3bad209149325b5fa4a4ba8303b3e4be0ef70fd5ef6bca0"
+        },
+        "multiplier": {
+          "count": 40,
+          "failed": 0,
+          "xml": "000ca68d4d67bde5e00bec3ab2bd0808a4d1d4980e75245b9a42e234c3d4b600"
+        },
+        "regression": {
+          "count": 997,
+          "failed": 0,
+          "xml": "5576259dda9a2785bfd23768cef325e047f81cd1dfa43ad8c4ea1d96385d8e63"
+        },
+        "zero": {
+          "count": 88,
+          "failed": 0,
+          "xml": "1c3eb90cf68e5c052788d1524514a368b94814f7e9b3a238fed74e36715b3aa0"
+        }
+      },
+      "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+      "files": 899,
+      "required": 1498
+    },
+    "rebuilt": {
+      "alternative_A": "3 differences in original hypothesis A, confirmed independently under contract C",
+      "before": {
+        "count": 88,
+        "failed": 76,
+        "sha256": "200e101b45197e2d099cd3af4f3543b8f72bac043991394dc08590a74f9c7572"
+      },
+      "before_multiplier": {
+        "count": 40,
+        "failed": 34
+      },
+      "cases": {
+        "647b": {
+          "count": 46,
+          "failed": 0,
+          "xml": "1a4d583269cab6ce88119ae0b9bf477cfbab68449fd6a9c6f24be51e3c477474"
+        },
+        "647c": {
+          "count": 36,
+          "failed": 0,
+          "xml": "4c92d38b2eff5630ead0faee22af10b7fb530e31af33a63dfef971fabe86b683"
+        },
+        "648b": {
+          "count": 18,
+          "failed": 3,
+          "xml": "f90f7083650ef24504d9e06b34b2d265e5066500606458c39fbd61737bf8c02b"
+        },
+        "648fixed": {
+          "count": 22,
+          "failed": 0,
+          "xml": "39c5a338ad4b70776c585db59838b4216626cb487b8428a9a3c46a0c133c1c6c"
+        },
+        "651": {
+          "count": 15,
+          "failed": 0,
+          "xml": "e528a5669f2f0c2b81045c8363537f959127c091650b0fdc24116146c3536639"
+        },
+        "between": {
+          "count": 64,
+          "failed": 0,
+          "xml": "123295b00e8eae7f4a8bd3693fafb671f455b56c95c53f90dbd94fce4cfb48fa"
+        },
+        "cash": {
+          "count": 24,
+          "failed": 0,
+          "xml": "ef6d8f9e97bfce5d1d786eb66a02d9a4059b1a83c5b65f060148340e66d4079d"
+        },
+        "frontier": {
+          "count": 166,
+          "failed": 0,
+          "xml": "3b5f8fccb505804d36149d77245c0e85d84dbaa262b216a0f05f47f90a84de73"
+        },
+        "multiplier": {
+          "count": 40,
+          "failed": 0,
+          "xml": "9c0ef60678cf2bbd2a1384dd38c06ced0c078080f80889af31c238b9e6fbd07a"
+        },
+        "regression": {
+          "count": 997,
+          "failed": 0,
+          "xml": "35f3faf83db153cab20e92d9a45765a1ffab1579606fbe9f79d179b6598d6656"
+        },
+        "zero": {
+          "count": 88,
+          "failed": 0,
+          "xml": "ea6760bbb227955fa07c2349722afb4770550e963773f9d4af681e7a2bca9a6e"
+        }
+      },
+      "elf": "a4da3cbefc3f955cf8374ed45932e556bc18b7c6124d10adc02a5599ba32ff51",
+      "files": 899,
+      "required": 1498
+    }
+  },
+  "rust": {
+    "ignored": 12,
+    "log": "eb47969b5c9f75834681fc50110f2658ef0b67eb7e3f4906f3155d6442498ad6",
+    "passed": 1956
+  },
+  "sdist": "f2d40b18bc7de199a4533b63458a7b2c1589fcbcb137b9df3222be8ae3d9cee2",
+  "source": "ab6e0c97eefbd3fb07353898ce7b49aedd5c760219349d921dc5321df62527e5",
+  "status": "PASS_INSTALLED_SCOPED"
+}

@@ -1,0 +1,36 @@
+{
+  "attempt": "CL334-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL334-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "4af24452b344dd56c89069da91095ce2782af8c053c8a3ead9bdf79e9c669cba",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 100,
+  "trace_rows_per_role": 100,
+  "distinct_trace_request_hashes": 100,
+  "test_groups": {
+    "test_pinned_today_not_approved_admission_counts_each_order_half_even": 16,
+    "test_posted_rebate_follows_half_even_per_fill": 84
+  },
+  "trace_kinds": {
+    "new": 84,
+    "floor": 16
+  },
+  "sha256": {
+    "test_copy.py": "7b427ac9d3a20f05b9bb4c9b0c4e77c14eaa3506f107800135e9b5059c4cf59b",
+    "plan_copy.md": "8b04701adb6d593cbb174c8aad854c24867e40dbcab8fd23db6db7e6f28bd01a",
+    "direct.xml": "87f804d33b316bf16c5c7fe6c775e099b72f958595c8a09693b65ce70138d1fb",
+    "rebuilt.xml": "bfd4f85f01064b9ac86a2e15fd4922886a53bdb170234d52bf77c4daceb4396b",
+    "direct.trace.jsonl": "1dfa5e28b9dc47f637c39225edd57b19764396141d11fec2c4b607170ccfd4b4",
+    "rebuilt.trace.jsonl": "1dfa5e28b9dc47f637c39225edd57b19764396141d11fec2c4b607170ccfd4b4",
+    "report.md": "74d43f2a9e80949727cc6f2ad3a1f43802388814bb654e678726ef1c520801b0",
+    "cleanup.json": "b3d770f63b9e8a9ff6abeb3b671ff167bf6ac1e911d5fd297f0ccc8c30e453e3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 100,
+  "assignment": "Phí âm sát nửa quantum, chia lượng 1+2 và 2+1. Đối chiếu từng quy tắc làm tròn hợp lệ.",
+  "pinned_behavior_cases": 16,
+  "pass_count_by_junit_per_role": 100
+}

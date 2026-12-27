@@ -1,0 +1,38 @@
+{
+  "attempt": "CL370-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL370-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "53c2b15db9e024271b025e4ff46c13744707867abd83a504bef9912ee69c55ea",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 70,
+  "trace_rows_per_role": 70,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_compression": 48,
+    "test_restore_between_the_two_minutes": 6,
+    "test_tick_path": 16
+  },
+  "trace_kinds": {
+    "new": 48,
+    "control": 16,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "7fa9c1beb1f1fd9d3081e07f6b2aafaa9842e19694e6aed34dcf1866b8b2fce3",
+    "plan_copy.md": "90944331987c7fb07489578f005ee6e29808a7f45c1090e8c63ba0fbb5e84e63",
+    "direct.xml": "4ec502375bd210e7d2603d8e5b857af374cd5c1448cefbd740ca483107b4c44f",
+    "rebuilt.xml": "489918e92e92fed0f0f3e67858dcef44b5f6dbfb595161840e3f5e38b2075c92",
+    "direct.trace.jsonl": "4f7f5ca5a9cd7fd517db255db1d299095198471b0ce37f539ba11a785948e8ae",
+    "rebuilt.trace.jsonl": "4f7f5ca5a9cd7fd517db255db1d299095198471b0ce37f539ba11a785948e8ae",
+    "report.md": "06096a788b148e84e6eb20b73f92ae61e849f1a398b9472a6b7a9d037924feb5",
+    "cleanup.json": "cbf2f0d38daaea19d4392420c13b3db5a5b1704248c5e9695eefcf95db13744c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Một đường tick có hai lần quay đầu trong phút. So hai cách nén bar và kết quả TP partial trước SL.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 70
+}

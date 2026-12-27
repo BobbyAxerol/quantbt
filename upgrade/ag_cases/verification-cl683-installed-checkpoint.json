@@ -1,0 +1,209 @@
+{
+  "old_pin": {
+    "status": {
+      "READY": 17,
+      "FINDING": 21,
+      "PARTIAL": 2
+    },
+    "count": 40,
+    "cases_per_role": 1915,
+    "failed_per_role": 186,
+    "supplement": "CL650-03, 36 additional, distinct minimum quantity control",
+    "review": "Original delivery labels only. CL652 reclassified to PARTIAL after cross-review. Retest CL646, 652, 655, 670, 682. CL677 four duplicate-id failures do not demonstrate cash errors."
+  },
+  "installed": {
+    "input_hash": "1a8172ab3f84a0064516fe341e738cd9b4fe170643404c4ef31570f06fda97db",
+    "native_elf": "f7bd097685f29fa04a1ac7f285a9843cb90764eeb7ed458951524b4c28d90d39",
+    "package_files": 899,
+    "build": "CPython 3.12, dev native, offline local check only",
+    "artifacts": {
+      "direct": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "rebuilt": "3914870498ad2845dfe00f8c0753b1d7fff8dec22103c9a504b213a5874d3780",
+      "sdist": "4cbbc2c3e2612e368196f20e6064509987ace7e45f770b1a861ffbda45a93681",
+      "native": "8a37a3c55df758500ca40ce545e4b6f84567b4cf04de26b4d8f143f28bceebba"
+    }
+  },
+  "verified_groups": {
+    "routes": {
+      "direct": {
+        "tests": 1537,
+        "passed": 1521,
+        "failed": 16,
+        "junit": "c0e816800c0bd47586e5dcc92c25add4e0bbd222530f7ca0051b66a3709315e8"
+      },
+      "historical_file_sha256": "3e0aa154531ce92e26cc8b0a2296149133c565ad2eaa064863ee569ee4c5df29",
+      "historical_failures": "All 16 exact V3 archive-only nodes; kept as raw failures",
+      "rebuilt": {
+        "tests": 1537,
+        "passed": 1521,
+        "failed": 16,
+        "junit": "d8844cf94ca8baa064d709c1b7b6604ec61356330f32c2fe8b2ba06e836a8f63"
+      }
+    },
+    "v3guard": {
+      "direct": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "junit": "3db14916d77defa2c637b97a03317add1535088441e393cc9d6aa1a1c79bbf68"
+      },
+      "rebuilt": {
+        "tests": 18,
+        "passed": 18,
+        "failed": 0,
+        "junit": "4d23f853d4d08bce3333860dbddd7132c77a5058907ee0d1193304aa1238c7c3"
+      }
+    },
+    "wave1": {
+      "direct": {
+        "tests": 205,
+        "passed": 197,
+        "failed": 8,
+        "junit": "439ca56b5350abea5ad3375eef8e7c35eb2b26b470217cf61f135f542c6474eb",
+        "trace": "325a7d3163e515bcb67e4079eadfb46874acfa061cba7be968315de032aa2aca"
+      },
+      "rebuilt": {
+        "tests": 205,
+        "passed": 197,
+        "failed": 8,
+        "junit": "52740eb566a9e7bc637058f6009d05e143e939b61218027d7671be7c97a8981f",
+        "trace": "325a7d3163e515bcb67e4079eadfb46874acfa061cba7be968315de032aa2aca"
+      },
+      "observations": "8 old-pin expectations changed; 52 alternate IDs rejected and 24 original controls readable."
+    },
+    "wave2": {
+      "direct": {
+        "tests": 183,
+        "passed": 183,
+        "failed": 0,
+        "junit": "d149f4f27a041aa0f66db7da600b5b5c102c8577fe8c953a7fd71b2d582a57c4",
+        "trace": "62dbd52c2f994f93b42b4b3bb6e4e1ab6266c9d9724e4162d8600d685a3248a0"
+      },
+      "rebuilt": {
+        "tests": 183,
+        "passed": 183,
+        "failed": 0,
+        "junit": "5d66010a762b3d099cdf9a8810220ebe795101de08d64671d556eb1447e1ad95",
+        "trace": "62dbd52c2f994f93b42b4b3bb6e4e1ab6266c9d9724e4162d8600d685a3248a0"
+      }
+    },
+    "wave3": {
+      "direct": {
+        "tests": 199,
+        "passed": 199,
+        "failed": 0,
+        "junit": "ce07dd572e525448c5a1c0e68be1d5bac5dd7a94f577498622f6067b4ef90714",
+        "trace": "988612799861b6297fba789bd55106ece1481df90e3786a6987132198c745ed2"
+      },
+      "rebuilt": {
+        "tests": 199,
+        "passed": 199,
+        "failed": 0,
+        "junit": "01dbe180432971f6ce082e83abe89e711b54e6525b6fdbf274f31159d4c732e3",
+        "trace": "988612799861b6297fba789bd55106ece1481df90e3786a6987132198c745ed2"
+      }
+    },
+    "wave16r": {
+      "direct": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "157d59a0ad1bc345094761da618cba658bfaebe209e90489e45c3246cf7fd799",
+        "trace": "7db1d226d74ebfe8775b64f876a6cebe8cf712e1438ea9bb971b4ea3d34f6658"
+      },
+      "rebuilt": {
+        "tests": 164,
+        "passed": 164,
+        "failed": 0,
+        "junit": "c0a96ad69889303d2c4eb36394ba8d793db0926012f22f708ba6ad5b1ea960b8",
+        "trace": "7db1d226d74ebfe8775b64f876a6cebe8cf712e1438ea9bb971b4ea3d34f6658"
+      }
+    },
+    "wave17": {
+      "direct": {
+        "tests": 172,
+        "passed": 172,
+        "failed": 0,
+        "junit": "9a0b920abf5655c86b54a727863cfc6039953448c3e02bd138434f9820ae10ca",
+        "trace": "f420b1a2e8bace5a10c18bdd5003b291437b6ce16a85f7373f01f9648e90b705"
+      },
+      "rebuilt": {
+        "tests": 172,
+        "passed": 172,
+        "failed": 0,
+        "junit": "7f6b9d28764e65793058b916302059bbbc479f241c426d0fac16fa9724613dfc",
+        "trace": "f420b1a2e8bace5a10c18bdd5003b291437b6ce16a85f7373f01f9648e90b705"
+      }
+    },
+    "wave18": {
+      "direct": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "a96d09b9a623d0159af34eab98deee8e75edf72b39e365fae1054c9ed26e4fb3",
+        "trace": "e4b691b7d0e769bae4b24a87810ebd930ca62c826578dce069df711bd80c5bb8"
+      },
+      "rebuilt": {
+        "tests": 36,
+        "passed": 36,
+        "failed": 0,
+        "junit": "1585f6fd16481bf78d6e4a48ba307c557e0572deeb6f5c5ca258a7f8a5b5292a",
+        "trace": "e4b691b7d0e769bae4b24a87810ebd930ca62c826578dce069df711bd80c5bb8"
+      }
+    },
+    "wave19": {
+      "direct": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "09635d38c8cc3862e06a5e83e0746ded6681a6acbbdb0dc14fa721c4e71b18ff",
+        "trace": "aa728755af42eadbb885e1f8ec0c9a52af64c476db31a9c9d1f9a52b20f4d8f7"
+      },
+      "rebuilt": {
+        "tests": 34,
+        "passed": 34,
+        "failed": 0,
+        "junit": "64d61f9228f94493c213851761e7faff1dad9749ac98fd43fb0035e7f62feba8",
+        "trace": "aa728755af42eadbb885e1f8ec0c9a52af64c476db31a9c9d1f9a52b20f4d8f7"
+      }
+    }
+  },
+  "cleanup": {
+    "free_bytes_before": 518840549376,
+    "free_bytes_after": 518590377984,
+    "inodes_after": 80736986,
+    "removed": 0,
+    "retained": "In use during installed run. Preserve artifacts, logs, fixture copies, scratch, old and new JUnit."
+  },
+  "runners": {
+    "lane": "check",
+    "native_wait_seconds": 222,
+    "packaging_retry_wait_seconds": 354,
+    "first_build": "native built; Python module build unavailable. Retained first failure; used cached build and hooks in isolated scratch for retry.",
+    "fixture_retry": "wave16 omitted helper CL647-01 at collection. Kept error and reran both roles as wave16r.",
+    "operator_review": "Kernel cgroup OOM in unrelated main scope. Confirmed empty slice, saved counters and kernel evidence, restarted only empty main with unchanged unit, launcher and helper. No process signalled by reviewer."
+  },
+  "run_hashes": {
+    "main-oom.before": "cf82b0eff87a17691afe5760eb1803cede2d35b5b397ae64af6f3be2ff861037",
+    "main-oom.kernel": "ac599157ccba3ddf439efbf1e1f78ba5292c30b2410f5054a0674e1f622e6394",
+    "main-oom.after": "c8ebc25700f30337df5813df5a780c0e9cce7850a021646cb8abd7af4d121819",
+    "build.log": "4fcd15bf32e3b1fa1305cccdaac21e56f7f24f60a4a6b07cf88b6887c857726f",
+    "retry-build.log": "f522cbb6ffbf688d7b1a229cb364c50ec91cd40c6d99fb395578071acfcda43f",
+    "extra678-tree.sha256": "14847e846171a55dc7ae36f27dad30eb50b514e35092cbbd47fc739db9cb8711",
+    "direct.xml": "fc470f35d5d73bded88974a81539b0a2794115a05cb3c77daa4f68680cd1b9f5",
+    "rebuilt.xml": "3fe7fae5647ba4854903fe42cd580ff79c7d70b96f2dc701c0c2e0d504ce299c"
+  },
+  "snapshot_per_role": {
+    "tests": 2548,
+    "passed": 2524,
+    "failed": 24
+  },
+  "limitations": "Checkpoint only. See listed completed groups, not the entire in-progress installed roster. No hosting, publication or release.",
+  "cross_review": {
+    "CL644_CL683_wording.md": "f613f5bd568b1474c47a3ff88ffc7088dbd493c1d72706a7d6c0b09eddaadb88",
+    "CL677-01.md": "cd3f97b597db9aaf2ad4e20469948e9345b15b3cbef970488db71294d34dfd9e",
+    "CL652-02.md": "080e72a528f30d74598e7e9a8326bdec7ed2ff2dae6811eb18120f85578abaf4",
+    "CL670-02.md": "0c5f5a718c9e0c8bf8e40643f450170167a2bdb67776bb80d7f33861ef2c9722",
+    "CL699-01.md": "501272f19244e1b7838c1617f1fd91bc607868b116a1d35e3124db64d884a66e"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "attempt": "CL422-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL422-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "294cb7540d62938cc7b036c4c644af308853e48b370e517f9777a404100af6b7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 33,
+  "trace_rows_per_role": 33,
+  "distinct_trace_request_hashes": 33,
+  "test_groups": {
+    "test_bar_path": 24,
+    "test_nautilus_second_opinion": 3,
+    "test_tape_as_one_bar_per_point": 6
+  },
+  "trace_kinds": {
+    "new": 30,
+    "peer": 3
+  },
+  "sha256": {
+    "test_copy.py": "fb3a31bac9fe0316fd92b467d93ea2ede145fc96d4b4fc8addef19d558776d96",
+    "plan_copy.md": "55fb3d31f750111509a5d76a29a00c6ff12e91f5187b3b5f4dc27b25d6eaa8e8",
+    "direct.xml": "c0641c2e7595242373c4465a4d918e6a09e4cd230e919a9d4137cadb2b77422c",
+    "rebuilt.xml": "6be40e30a073dbdea44c76a9483b52d352f83e300fd32210d99976b649673bfc",
+    "direct.trace.jsonl": "2e2cfcff4413d6f6f5c39b156b81e5aca86b7b22c027163648c516499dcbac2c",
+    "rebuilt.trace.jsonl": "2e2cfcff4413d6f6f5c39b156b81e5aca86b7b22c027163648c516499dcbac2c",
+    "report.md": "bb18bcd401305ea4a7936b35c3a676e3cd9dc40c96893cdd3d12b81c26db7bd4",
+    "cleanup.json": "37b973a0a88df8817e7a7cb80d72413a1aec566c7becbea2b88cd56733fd2fc5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 33,
+  "assignment": "So V4/V5 và event theo tape có entry limit, entry lần chạm thứ hai.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 33
+}

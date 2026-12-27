@@ -1,0 +1,40 @@
+{
+  "attempt": "CL800-01",
+  "profile": "Synthetic offline. test_control_more_depth_or_fok, test_one_lot_two_takers",
+  "receipt": ".maturin/claude-review-01/receipts/CL800-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "98d725487b0053022f387bb08e2e1856da8fc5c9f88661f2e848b3b5a47b85cf",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 34,
+  "trace_rows_per_role": 34,
+  "distinct_trace_request_hashes": 34,
+  "test_groups": {
+    "test_control_more_depth_or_fok": 8,
+    "test_one_lot_two_takers": 20,
+    "test_pinned_today_not_approved_later_order_has_a_better_limit": 2,
+    "test_restore_before_both": 4
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 8,
+    "restore": 4,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "b770767b38389f9c7d3cd1f50d3cd7b524c2c3c2afbd77ab9e97dec30ca67173",
+    "plan_copy.md": "ededab9f62403845df2a60a7640889153edd81c7e8b1bff0b9907b97ae6faaec",
+    "direct.xml": "d0e28c1fcb7aec9bd50d044229b9897c907805abbc242b26ec5c451d6a286e5f",
+    "rebuilt.xml": "43f0f5d1a1d33ae6213989d2b7f78a52d414b2988f7267ef70763b37571fdd7c",
+    "direct.trace.jsonl": "75fc2663c7b149d05471c087231524ca89be9e5fbae4a1625186949e0224e371",
+    "rebuilt.trace.jsonl": "75fc2663c7b149d05471c087231524ca89be9e5fbae4a1625186949e0224e371",
+    "report.md": "ddab4c2e726944d08cf85f5677214f8eb5db6e9225cb94d7a4f9c2ae669ebe27",
+    "cleanup.json": "d2bc49431edea74da509551934d59d04c376172bec469780a9ab1e1d2f6cc121"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 34,
+  "assignment": "Hai lệnh IOC cùng một giá đến cùng ns, cùng một lot thanh khoản. Đảo nguồn theo quy tắc phân xử và kiểm người thắng.",
+  "pass_count_by_junit_per_role": 34,
+  "parent": "F16"
+}

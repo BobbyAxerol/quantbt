@@ -1,0 +1,43 @@
+{
+  "review": {
+    "test": "tests/q12116/test_trailing_suffix_ack.py",
+    "source": "04da149238864cf7fca879515b0ad992c52bb42938d776814563714c665ee4ec",
+    "roles": {
+      "direct": {
+        "passed": 24,
+        "junit": "a802c5c5179664263c50374496904d7a2d090f5e7209c2c30a595ea9d863015b",
+        "log": "24fecbf78f4748ff53d638bbd105c83264ed6bfafddef2cafddc55f451e6b950",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      },
+      "rebuilt": {
+        "passed": 24,
+        "junit": "8e892ebd3515ae6980dd77c1d7fe4d6c31eec48eb5e24c5a0578c24ea854d1c0",
+        "log": "f18aa41a9e5fcc686282cda81b16da43f82c95a4670bcb371bf73b55b96b0247",
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "nodes": "36d161c7e3ef6be5be29c2377048fb1402c24d166aea5783eefc69cb7520a9b5"
+  },
+  "cleanup": {
+    "status": "PASS_CLEANUP",
+    "retained": 13,
+    "removed": [
+      ".maturin/codex-trailing-ack-499/scratch"
+    ],
+    "before": [
+      527921737728,
+      80860238
+    ],
+    "after": [
+      527921782784,
+      80860249
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "allocated_upper_bound": 208896,
+    "manifest": "1e23ca804401b35d9bdc7a9c1cd1bd28bd181f9aaa0822da987d164924d627fa"
+  }
+}

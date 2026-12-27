@@ -1,0 +1,60 @@
+{
+  "attempt": "CL538-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL538-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "49e3984ade39348b07bb7481e27a2d7c48e628826290c83843598676970e2191",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 26,
+  "trace_rows_per_role": 26,
+  "distinct_trace_request_hashes": 26,
+  "test_groups": {
+    "test_bar1m_on_the_known_path": 8,
+    "test_bar_cap_is_shared_but_print_lots_are_not": 2,
+    "test_later_prints_keep_the_book": 4,
+    "test_pinned_today_not_approved_tick_result_has_no_request_identity": 1,
+    "test_print_consumed_by_the_queue_ahead_does_not_fill": 2,
+    "test_public_identity_bar1m": 1,
+    "test_tick_tape_on_the_same_path": 8
+  },
+  "trace_kinds": {
+    "main": 17,
+    "control": 8,
+    "pinned_today_not_approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "f43cb4e492431624e40c4bee14a7e5366303baaf38212fd3782e5f52b87d1dc2",
+    "plan_copy.md": "91b6fc545303ca83c99ba733afc605325fffc958f3483941168b565112cc3752",
+    "direct.xml": "47b449271ef9e301f0a6d70a95e699627e098c0e9dffcf9a45b3264aa3fb89be",
+    "rebuilt.xml": "0da7fe0378fa446f4a47060bb374891c542358b192c9355c13c77a99a1ca0e09",
+    "direct.trace.jsonl": "2f1b7c6fd334395b8aeba3327dceb495e27ff16f9473e34ea0d3703f4da3aaf1",
+    "rebuilt.trace.jsonl": "2f1b7c6fd334395b8aeba3327dceb495e27ff16f9473e34ea0d3703f4da3aaf1",
+    "report.md": "19d1e1a1f237a2d51c95b99e6ab2667b09aef1b039cc7976dfce99ddddcb9935",
+    "cleanup.json": "325b1a554e1772cbb2ba7de1b63cd26679f497a8751736f613d5cd5a5c143236"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 26,
+  "assignment": "Kiểm xuyên endpoint và provenance, BAR1M so tick có path biết trước.",
+  "coverage_gap": "Kết quả đường tick không có identity của request",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_tick_result_has_no_request_identity",
+    "request_hash": "cde28dbd5607e25e1b363a3eaad0bf758083bd9a457ac4a351342a787e58ef62",
+    "expected": {
+      "fields": [
+        "backend",
+        "engine_id"
+      ]
+    },
+    "observed": {
+      "fields": [
+        "backend",
+        "engine_id"
+      ]
+    },
+    "proposed": "publish a request/result identity for native-currency order runs without market_inputs"
+  },
+  "pinned_behavior_cases": 1,
+  "pass_count_by_junit_per_role": 26
+}

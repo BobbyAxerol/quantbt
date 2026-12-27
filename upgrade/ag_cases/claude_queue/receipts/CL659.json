@@ -1,0 +1,62 @@
+{
+  "attempt": "CL659-01",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_guard_a_batch_needs_its_declared_slot",
+  "receipt": ".maturin/claude-review-01/receipts/CL659-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2375b9ff2c0010447d5e47197dc5db9cef6cfac551136e5d5c1368bf72f51ff4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 96,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 36,
+    "test_guard_a_batch_needs_its_declared_slot": 12,
+    "test_one_transfer_in_one_callback": 36,
+    "test_removing_only_the_extra_slot_removes_one_callback_and_nothing_else": 12
+  },
+  "trace_kinds": {
+    "control": 48,
+    "contract": 36,
+    "guard": 12
+  },
+  "sha256": {
+    "test_copy.py": "e7a3c0a8dde2dcac8f4f1ce6af78a22baa027dba31d2aa9ab95db1639c68c5b0",
+    "plan_copy.md": "4fbf5953315629a9d79b086f6d486d5ed9e801872cd8f65c8e914c2d839bf627",
+    "direct.xml": "3c289228e77f0ba8ba8ee696a8bcddbaa74cdfd65160dbf5278b00c9ac0b7291",
+    "rebuilt.xml": "b3b2f6f38495e7ccb887222cb1779be12f08cda65208486960b0a71f227428a9",
+    "direct.trace.jsonl": "9c16c7725c770a7d491fbf9608e2e246e9ea3085dc5dbe1150dbf43a5e6d0330",
+    "rebuilt.trace.jsonl": "9c16c7725c770a7d491fbf9608e2e246e9ea3085dc5dbe1150dbf43a5e6d0330",
+    "report.md": "cd9b90e4b930c5cefca52307ca20f8de07fa647fe82494e0e1a66a8ef48c6fcb",
+    "cleanup.json": "c67c0feec99b8e638d9495bc6f80e796323566f6e3c8b92f87839ce44b536889"
+  },
+  "failed_ids": [
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-one-fill-sequential-batch8-slot8]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-two-fill-sequential-batch8-slot8]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-one-fill-sequential-batch8-slot8]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-two-fill-sequential-batch8-slot8]"
+  ],
+  "reported_distinct_hashes": 96,
+  "assignment": "Report tự đánh thức và slot định kỳ cùng ns. Bỏ riêng slot, so số lượt transfer theo callback thật.",
+  "pass_count_by_junit_per_role": 92,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_belongs_to_the_holder_at_the_fixing[long-one-fill-sequential-batch8-slot8]",
+    "request_hash": "7805d67039c0b029a1229cdceef7f92fac4451d217181fa9183b69ce2ab39a24",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}

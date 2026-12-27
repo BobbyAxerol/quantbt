@@ -478,11 +478,11 @@ def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchan
     # The historical returns and every unrelated statement remain pinned.
     approved_guard = indent(dedent("""\
         projected_mm = max(0.0, close_mm + (abs(target) - abs(current_pos[s])) * c * cs * maint_ratio)
-        deficit_close = maint_ratio == 0.0 and equity <= 0.0 and reduction
+        deficit_close = maint_ratio == 0.0 and reduction and equity <= 0.0
         maintenance_breach = projected_mm > 0.0 and equity - fee_cost - slip_cost <= projected_mm
         increase_unfunded = not reduction and (equity <= 0.0 or required > avail or maintenance_breach)
         costs_unfunded = fee_cost + slip_cost > equity + 1e-12
-        if increase_unfunded or (costs_unfunded and not deficit_close):
+        if not package_prechecked and (increase_unfunded or (costs_unfunded and not deficit_close)):
     """).rstrip(), " " * 12)
     assert historical.count(previous_guard) == 1
     position_commit = "            current_pos[s] = target\n"
@@ -491,10 +491,13 @@ def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchan
         position_commit, position_commit + "            close_mm = projected_mm\n", 1,
     )
     expected = ast.parse(expected_source).body[0]
-    assert engine.args.args[-1].arg == "work" and engine.args.defaults[-1].value is None
+    # Atomic packages bypass this per-leg guard only by explicit request.
+    assert [(arg.arg, default.value) for arg, default in
+            zip(engine.args.args[-2:], engine.args.defaults[-2:], strict=True)] == [
+        ("work", None), ("package_prechecked", False)]
     stripped = RemoveProbes().visit(deepcopy(engine))
-    stripped.args.args.pop()
-    stripped.args.defaults.pop()
+    del stripped.args.args[-2:]
+    del stripped.args.defaults[-2:]
     binding, terminal = stripped.body[-2:]
     assert isinstance(binding, ast.Assign) and len(binding.targets) == 1
     assert dump(binding.targets[0]) == dump(ast.Name(id="_economic_result", ctx=ast.Store()))
@@ -511,6 +514,8 @@ def test_single_kernel_original_arguments_and_all_twelve_economic_returns_unchan
         "init_margin", "maint_margin", "rejected", "reject_code", "liq_flag", "liq_idx", "liq_reason",
     )
     assert not any(isinstance(node, ast.Name) and node.id == "work" for node in ast.walk(stripped))
+    assert sum(isinstance(node, ast.Name) and node.id == "package_prechecked"
+               for node in ast.walk(stripped)) == 1
 
 
 def test_all_eighteen_probe_sites_and_every_loop_exit_are_exactly_audited():

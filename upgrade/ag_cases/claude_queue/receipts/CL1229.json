@@ -1,0 +1,47 @@
+{
+  "attempt": "CL1229-01",
+  "profile": "Synthetic offline. test_empty_wallet_check, test_empty_wallet_opening",
+  "receipt": ".maturin/claude-review-01/receipts/CL1229-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "5651362a1dc9ddbc48362cfeb790f91b288939604be59e0642540ffefd24737e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 57,
+  "trace_rows_per_role": 57,
+  "distinct_trace_request_hashes": 57,
+  "test_groups": {
+    "test_empty_wallet_check": 4,
+    "test_empty_wallet_opening": 2,
+    "test_empty_wallet_reduction": 4,
+    "test_no_new_exposure": 5,
+    "test_reduction_accepted_before": 20,
+    "test_reduction_after_the_refresh": 8,
+    "test_reduction_sent_while_expired": 5,
+    "test_restore": 9
+  },
+  "trace_kinds": {
+    "empty-wallet": 10,
+    "other-wallet": 10,
+    "control": 10,
+    "no-new-exposure": 5,
+    "after-refresh": 8,
+    "not-approved": 5,
+    "restore": 9
+  },
+  "sha256": {
+    "test_copy.py": "660dc62b5d3b0d32945832806cd77b1c4bc132a71f98ed4dfc6d5a0fe0c90a34",
+    "plan_copy.md": "d120b12d07c33615d7ef21818a0eac21861ad2371903ddd583c1d49782208fbc",
+    "direct.xml": "5016897c930f8fe36c1a047fd6fa440a3f4739062d913faea511005a5698222b",
+    "rebuilt.xml": "22abdd3c3dc9a9ad2fd6ce833cd96f74aeb45ce513b220eab2bd3f9c021d4921",
+    "direct.trace.jsonl": "0766e2c68a373db4ca9b43d63f5b672d5dd09e4225e4581da2b8ba30c0bef029",
+    "rebuilt.trace.jsonl": "0766e2c68a373db4ca9b43d63f5b672d5dd09e4225e4581da2b8ba30c0bef029",
+    "report.md": "f693cef9a4f771e0854f58db99d7d9727c947441614312f4c6c50b45d06713b8",
+    "cleanup.json": "cd8c144e75687de5c570ecdb78a4705fa2029285b3795b5bf8746f0db8e9b58b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 57,
+  "assignment": "CL1064, FX cũ khi cần giảm rủi ro. Kiểm giảm mã khác không liên quan tới ví stale, so ví trống.",
+  "pass_count_by_junit_per_role": 57,
+  "parent": "F18"
+}

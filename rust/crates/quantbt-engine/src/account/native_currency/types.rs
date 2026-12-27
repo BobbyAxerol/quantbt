@@ -170,6 +170,16 @@ impl NativeBalanceV1 {
             - i128::from(self.payable)
     }
 
+    /// Other orders' holds and liabilities are simultaneous claims on
+    /// the base. A rebate from this sale is not yet a settled asset.
+    pub(crate) fn spot_sale_capacity(self, own_hold: i128) -> i128 {
+        if self.available < 0 {
+            return 0;
+        }
+        let other = (i128::from(self.reserved) - own_hold).max(0);
+        (self.settled_liquid_inventory() - other).max(0)
+    }
+
     pub fn owned(self) -> FinancialResult<i64> {
         self.available
             .checked_add(self.reserved)

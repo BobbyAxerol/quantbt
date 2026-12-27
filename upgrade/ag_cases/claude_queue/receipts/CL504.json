@@ -1,0 +1,73 @@
+{
+  "attempt": "CL504-09",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL504-09",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e8bcb15831c828e2da30382bc2cb3eeef396d2b87899ada4a6140c8c09838115",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 42,
+  "test_groups": {
+    "test_basket_against_legs": 36,
+    "test_depth_after_a_failed_fok": 4,
+    "test_peer_quirk_ioc_on_a_one_sided_book": 2
+  },
+  "trace_kinds": {
+    "main": 36,
+    "after_fok": 4,
+    "peer_quirk": 2
+  },
+  "sha256": {
+    "test_copy.py": "b061aadaecd62863b3ee1da44ca51d8ca1539d82f9a42c551b28ebed4f2ac5a2",
+    "plan_copy.md": "dbbe2c7dc4fdb824e08494715b685f06340f06c22cb00f74831cd70ec33d8d24",
+    "direct.xml": "4e61bb9ee89090caca392969d8239d3d35d41731e58ff1d944d2a0833a164f1c",
+    "rebuilt.xml": "dd2ba640f5b20160cc120e03a2b4b7597c2de5d55110a047b09375decf329373",
+    "direct.trace.jsonl": "a95831f6d02d5e451a83a77f6b9fc2efeac4bcecaaca5fb7384cecd0b8c8a23a",
+    "rebuilt.trace.jsonl": "a95831f6d02d5e451a83a77f6b9fc2efeac4bcecaaca5fb7384cecd0b8c8a23a",
+    "report.md": "bc9e20585fed31958f194efaa509e1c242b5aa1d46ac9657ba2dc9cfe4de1e90",
+    "cleanup.json": "798d89b4dbfb98306eb153475cc2e6cbb5e6fb8958edfc67621303470fe4562a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 42,
+  "assignment": "Basket nhiều chân so execution từng chân, một chân FOK thiếu một lot.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "sample_trace": {
+    "test_id": "test_depth_after_a_failed_fok[b-buy-nautilus]",
+    "request_hash": "988af9210a796dcb6cdb8411ca935bec049c149195dac9f9c779ea61715cf243",
+    "expected": {
+      "a": 25.0,
+      "b": 20.0,
+      "cash": 1499.0,
+      "fills": {
+        "0": [
+          [
+            100,
+            5
+          ]
+        ],
+        "1": [],
+        "2": []
+      }
+    },
+    "observed": {
+      "a": 25.0,
+      "b": 20.0,
+      "cash": 1499.0,
+      "fills": {
+        "0": [
+          [
+            100,
+            5
+          ]
+        ],
+        "1": [],
+        "2": []
+      }
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}

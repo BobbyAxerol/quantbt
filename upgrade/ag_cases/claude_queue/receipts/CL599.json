@@ -1,0 +1,71 @@
+{
+  "attempt": "CL599-02",
+  "profile": "Synthetic offline. test_bill_is_readable_for_the_owner_at_the_fixing, test_money_and_books",
+  "receipt": ".maturin/claude-review-01/receipts/CL599-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2b602d69cbed27036dc0712e9e3e62afff5ac7788a4362897fe0dcc33dfa57d2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_bill_is_readable_for_the_owner_at_the_fixing": 10,
+    "test_money_and_books": 10,
+    "test_stored_clock_maps_back_to_the_decision": 10
+  },
+  "trace_kinds": {
+    "report_wake": 18,
+    "control": 12
+  },
+  "sha256": {
+    "test_copy.py": "569e6dc01983dc52ee7832f8a571074f75f3f16fec104e5bbc173734aff082ad",
+    "plan_copy.md": "56116a3ca67e8951bb8c59e0b80a6bf559dd5e1b853391fa6db6661c7d1b9f99",
+    "direct.xml": "27c5488b27ae6244d683ccdf6373fb92c9344bd4d30244e858be421ac785edef",
+    "rebuilt.xml": "475a25d33734c7fee065e069f9a0827753269a48f4a03cc2368955ee37357387",
+    "direct.trace.jsonl": "4c83742bdd21f17e787e9f37b4b5f7d3431688f133350943e1e61188aba27a9f",
+    "rebuilt.trace.jsonl": "4c83742bdd21f17e787e9f37b4b5f7d3431688f133350943e1e61188aba27a9f",
+    "report.md": "edf3f1e4df025d59d29b0ed79f26f647fc784552051583ce5ce2c18781416c77",
+    "cleanup.json": "63f9f8b58d682a4456b6eb93aeb1d52cb00b3d81414449d3eee308b9c398b95a"
+  },
+  "failed_ids": [
+    "test_bill_is_readable_for_the_owner_at_the_fixing[long-fill-and-funding]",
+    "test_bill_is_readable_for_the_owner_at_the_fixing[long-fill-report-only]",
+    "test_bill_is_readable_for_the_owner_at_the_fixing[long-funding-only]",
+    "test_bill_is_readable_for_the_owner_at_the_fixing[short-fill-and-funding]",
+    "test_bill_is_readable_for_the_owner_at_the_fixing[short-fill-report-only]",
+    "test_bill_is_readable_for_the_owner_at_the_fixing[short-funding-only]",
+    "test_stored_clock_maps_back_to_the_decision[long-fill-and-funding]",
+    "test_stored_clock_maps_back_to_the_decision[long-fill-report-only]",
+    "test_stored_clock_maps_back_to_the_decision[long-funding-only]",
+    "test_stored_clock_maps_back_to_the_decision[short-fill-and-funding]",
+    "test_stored_clock_maps_back_to_the_decision[short-fill-report-only]",
+    "test_stored_clock_maps_back_to_the_decision[short-funding-only]"
+  ],
+  "reported_distinct_hashes": 30,
+  "assignment": "Transfer ở wake có hai loại report, same timestamp khác ordinal. Tách nguồn Decision thật khỏi event gây wake và kiểm mapping ngược.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_is_readable_for_the_owner_at_the_fixing[long-fill-report-only]",
+    "request_hash": "0e14fc975b2323f226147f3b14884aae278cbf043f95a03c5df4c0e32b705864",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": -10,
+          "b": 0,
+          "c": 0
+        },
+        "entitled": {
+          "a": 10,
+          "b": 0,
+          "c": 0
+        },
+        "received": 30,
+        "revision": 0
+      }
+    ]
+  }
+}

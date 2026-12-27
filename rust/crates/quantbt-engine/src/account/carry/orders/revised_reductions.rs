@@ -35,12 +35,17 @@ impl CarrySessionV1 {
     pub(super) fn validate_revised_reduce_only(
         &self,
         preview: &FinancialPreviewV1,
+        reduction: Option<u64>,
     ) -> FinancialResult<()> {
         let (fills, unfunded_spot) = self.account.restated_reduction_evidence(preview)?;
-        if fills.is_empty() && unfunded_spot.is_empty() {
+        if fills.is_empty()
+            && unfunded_spot.is_empty()
+            && !preview.revisits_inventory(&self.account)
+        {
             return Ok(());
         }
-        let roots = self.owned_reduction_roots();
+        let mut roots = self.owned_reduction_roots();
+        roots.extend(reduction);
         if unfunded_spot.iter().any(|id| roots.contains(id)) {
             return Err(FinancialErrorV1::InvalidInput(
                 "fill correction would invalidate an owned spot reduce-only execution",
@@ -56,7 +61,8 @@ impl CarrySessionV1 {
                 ));
             }
         }
-        Ok(())
+        self.account
+            .validate_reduction_history(Some(preview), &roots)
     }
 
     pub(super) fn validate_revised_reduce_only_checkpoint(&self) -> FinancialResult<()> {
@@ -125,14 +131,34 @@ pub(super) fn validate_spot_reduction_postings(
             )
         })
         .collect();
+    // Recover the actual token from retained postings. Requested leaves
+    // can exceed its funded remainder after a fee. Reconciliation installs
+    // a fresh token when it resizes a working hold.
+    let mut holds = BTreeMap::new();
+    for (&id, reservation) in &account.opening.reservations {
+        for row in &reservation.remaining {
+            holds.insert(
+                (id, (reservation.account, row.currency)),
+                i128::from(row.count),
+            );
+        }
+    }
     let mut seen = BTreeSet::new();
     for posting in &account.postings {
         let reduction = reductions.get(&posting.operation_id);
         if let Some(&(key, debit)) = reduction
             && seen.insert(posting.operation_id)
-            && (balances[&key].available < 0 || balances[&key].settled_liquid_inventory() < debit)
         {
-            return Err(FinancialErrorV1::InvalidInput(reason));
+            let own_hold = account
+                .applied
+                .get(&posting.operation_id)
+                .and_then(|op| op.reservation.as_ref())
+                .and_then(|token| holds.get(&(token.id, key)))
+                .copied()
+                .unwrap_or_default();
+            if balances[&key].spot_sale_capacity(own_hold) < debit {
+                return Err(FinancialErrorV1::InvalidInput(reason));
+            }
         }
         let key = (posting.account, posting.currency);
         let Some(balance) = balances.get_mut(&key) else {
@@ -140,7 +166,22 @@ pub(super) fn validate_spot_reduction_postings(
         };
         match posting.bucket {
             BalanceBucketV1::Available => balance.available = posting.after_count,
-            BalanceBucketV1::Reserved => balance.reserved = posting.after_count,
+            BalanceBucketV1::Reserved => {
+                balance.reserved = posting.after_count;
+                let op = account
+                    .applied
+                    .get(&posting.operation_id)
+                    .ok_or(FinancialErrorV1::InvalidInput(reason))?;
+                let token = match &op.kind {
+                    FinancialOperationKindV1::Reserve(r) => Some(r.id),
+                    FinancialOperationKindV1::Release { id } => Some(*id),
+                    _ => op.reservation.as_ref().map(|r| r.id),
+                };
+                if let Some(id) = token {
+                    *holds.entry((id, key)).or_default() +=
+                        i128::from(posting.after_count) - i128::from(posting.before_count);
+                }
+            }
             BalanceBucketV1::Principal => balance.principal = posting.after_count,
             BalanceBucketV1::Interest => balance.interest = posting.after_count,
             BalanceBucketV1::Payable => balance.payable = posting.after_count,

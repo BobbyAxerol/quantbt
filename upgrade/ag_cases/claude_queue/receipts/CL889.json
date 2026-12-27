@@ -1,0 +1,58 @@
+{
+  "attempt": "CL889-01",
+  "profile": "Synthetic offline. test_only_the_posting_clock_of_the_rebate_moves",
+  "receipt": ".maturin/claude-review-01/receipts/CL889-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "5bb7a946071cfefc619bc9b1074a07a987d6ba88d54b6815947d4e4068fa66cc",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 2,
+  "trace_rows_per_role": 2,
+  "distinct_trace_request_hashes": 2,
+  "test_groups": {
+    "test_only_the_posting_clock_of_the_rebate_moves": 2
+  },
+  "trace_kinds": {
+    "contract": 2
+  },
+  "sha256": {
+    "test_copy.py": "6cd7a06b44a051487e64c99a52651b9606b586183d88b01d4b10fbe9591496a2",
+    "plan_copy.md": "29db3d966e19047cba068776a1f90add4fca1078de8d9c1db35dbd86bc5daecd",
+    "direct.xml": "e8f354ea400d5a6a3387eccfc364ba69c18f17ec9059ce2ce2addc6d08ec5e0c",
+    "rebuilt.xml": "8b4ecb3b9f12fb8cf10b8adc7a7eb84225517f2fa41932775229e82d61ea198f",
+    "direct.trace.jsonl": "bf4e79f8c7384b70c979005d37b75b8a756e0186ffd0e87291dc866fb21c22d0",
+    "rebuilt.trace.jsonl": "bf4e79f8c7384b70c979005d37b75b8a756e0186ffd0e87291dc866fb21c22d0",
+    "report.md": "d2aa5d69e2f5b50053d4ec611d9f18994b15c48833b41fad4aaa9b1b5f4d41a8",
+    "cleanup.json": "453d78003e1f5886efe500bea8d378104078dc70bd84ded9a1d70d6a10d44c33"
+  },
+  "failed_ids": [
+    "test_only_the_posting_clock_of_the_rebate_moves[posted-one-tick-after]"
+  ],
+  "reported_distinct_hashes": 2,
+  "assignment": "Ví zero, rebate và debit cùng timestamp, thay duy nhất thứ tự bill",
+  "pass_count_by_junit_per_role": 1,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_only_the_posting_clock_of_the_rebate_moves[posted-one-tick-after]",
+    "request_hash": "ffa8a9c8b8ec86cdd2b576b9cff9ef2d20e7109224518faa6630d3295a94b2e4",
+    "observed": {
+      "a_working": 0,
+      "b_working": 0,
+      "cash": 7000,
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "a_working": 0,
+      "b_working": 0,
+      "cash": 7100,
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}

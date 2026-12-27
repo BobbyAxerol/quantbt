@@ -21,6 +21,9 @@ pub(super) struct MutableBarCheckpoint {
     owned_execution: Option<super::owned_execution::OwnedExecutionCheckpointV1>,
     positions: Vec<f64>,
     equity: f64,
+    // Optional extension on the cold wire, always present for rollback.
+    #[serde(skip)]
+    pub(super) equity_residual: f64,
     liquidated: bool,
     liquidation_bar: i64,
     liquidation_reason: i64,
@@ -74,6 +77,7 @@ impl MutableBarCheckpoint {
                 .map(|state| state.checkpoint()),
             positions: session.positions.clone(),
             equity: session.equity,
+            equity_residual: session.equity_residual,
             liquidated: session.liquidated,
             liquidation_bar: session.liquidation_bar,
             liquidation_reason: session.liquidation_reason,
@@ -119,6 +123,7 @@ impl MutableBarCheckpoint {
         }
         session.positions.clone_from(&self.positions);
         session.equity = self.equity;
+        session.equity_residual = self.equity_residual;
         session.liquidated = self.liquidated;
         session.liquidation_bar = self.liquidation_bar;
         session.liquidation_reason = self.liquidation_reason;
@@ -159,6 +164,9 @@ impl MutableBarCheckpoint {
             || self.positions.len() != symbols
             || self.positions.iter().any(|v| !v.is_finite())
             || !self.equity.is_finite()
+            || !self.equity_residual.is_finite()
+            || self.equity + self.equity_residual != self.equity
+            || (self.chronology.is_none() && self.equity_residual != 0.0)
             || self.orders.iter().any(|(_, o)| {
                 o.symbol as usize >= symbols
                     || ![-1, 1].contains(&o.side)

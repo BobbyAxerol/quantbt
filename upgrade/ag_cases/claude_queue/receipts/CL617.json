@@ -1,0 +1,68 @@
+{
+  "attempt": "CL617-01",
+  "profile": "Synthetic offline. test_bill_per_owner_at_the_latest_rate, test_cash_books_and_transfers",
+  "receipt": ".maturin/claude-review-01/receipts/CL617-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "7ae87972f0b02b272a6505a9fb447d831921344c589945becdcaa87ad62ebb7f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_bill_per_owner_at_the_latest_rate": 32,
+    "test_cash_books_and_transfers": 32,
+    "test_restored_run_equals_the_continuous_run": 16
+  },
+  "trace_kinds": {
+    "control": 48,
+    "contract": 32
+  },
+  "sha256": {
+    "test_copy.py": "5c32d6770bf950d63b29a05843280a2c151bceef4422240f98ed269f4a2ce584",
+    "plan_copy.md": "5a6a10bd2bb51d72d1d0f6208c60c8d8f1364bb87802cbb87f464ded15a61e0c",
+    "direct.xml": "176f55fd08626e8a5f7d12b73ac6e3043c349a06b115e30916b7dfd92aa4cc7a",
+    "rebuilt.xml": "f74dc2918a5c56ecefcfc0ad3e0d814dcfad37c90a848d842b58303d6a241d82",
+    "direct.trace.jsonl": "b65ea6c682efc63b79035f16fa913c616435e719b9bd6d9f140c82d5958c69fb",
+    "rebuilt.trace.jsonl": "b65ea6c682efc63b79035f16fa913c616435e719b9bd6d9f140c82d5958c69fb",
+    "report.md": "d447d2ce0670d60ea3e201af0a4050971ceb64d5c83fa84d2fbec5be06f9b7d3",
+    "cleanup.json": "1ce52c9a6bd2efa72e1e8085c6796e598f9d001175aa0909c2e53bb55eb31523"
+  },
+  "failed_ids": [
+    "test_bill_per_owner_at_the_latest_rate[long-odd-counts-every-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[long-odd-counts-none-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[long-whole-counts-every-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[long-whole-counts-none-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[short-odd-counts-every-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[short-odd-counts-none-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[short-whole-counts-every-sequential-on-report-ns]",
+    "test_bill_per_owner_at_the_latest_rate[short-whole-counts-none-sequential-on-report-ns]"
+  ],
+  "reported_distinct_hashes": 80,
+  "assignment": "Nhiều alpha nhận lô lẻ từ một người bán, correction đến sau restore.",
+  "pass_count_by_junit_per_role": 72,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_per_owner_at_the_latest_rate[long-whole-counts-none-sequential-on-report-ns]",
+    "request_hash": "e67fc2d62a78e153434fd5a95b6ce2c1ac0f48df1bfd0240eae0de4bf7c58fe4",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -6,
+          "c": -6,
+          "d": -8
+        },
+        "entitled": {
+          "a": 0,
+          "b": 3,
+          "c": 3,
+          "d": 4
+        },
+        "received": 31
+      }
+    ]
+  }
+}

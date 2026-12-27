@@ -1,0 +1,40 @@
+{
+  "attempt": "CL638-04",
+  "profile": "Synthetic offline. test_bracket_stop_cover, test_ordinary_cover",
+  "receipt": ".maturin/claude-review-01/receipts/CL638-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "62d7f037166f80544a46735daa01b6a510b2c3f2b844d251e960d33ea7714720",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_bracket_stop_cover": 12,
+    "test_ordinary_cover": 20,
+    "test_ordinary_cover_less_cash": 4,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "new": 26,
+    "control": 10,
+    "not-approved": 8,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "b4c1a0997a4c4f6dab523ffd29894af7240f08e3649042903818935a41be2524",
+    "plan_copy.md": "fe086f4b8ec9c444ed275076600f399a7f8f5092a3a7fa6e04b2fdfdbdb3e335",
+    "direct.xml": "ca300f4984deb027775962a3cf39e81c7f85753c8102153bb5ba1484341eda2a",
+    "rebuilt.xml": "af4b3813283c16095a9790dc011cf624b2a2bfbe8a8d5abef38ef55ca3cf9b07",
+    "direct.trace.jsonl": "c21858ac044a6d8a2c64988b3cb923aa8d6abdfa8df329cf634f315b94cefe3b",
+    "rebuilt.trace.jsonl": "c21858ac044a6d8a2c64988b3cb923aa8d6abdfa8df329cf634f315b94cefe3b",
+    "report.md": "3f37dd386be966659868504395be3925975c97e50b75ea847beff7c2b2485647",
+    "cleanup.json": "a53c4e56b38f9ef43bb338c4cf464c9377aba27858999a2cb9d5e11f034afa28"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Short cover với band rộng và fee một quantum, mark không đổi. Tách bảo thủ và lỗi.",
+  "pass_count_by_junit_per_role": 38,
+  "parent": "F17"
+}

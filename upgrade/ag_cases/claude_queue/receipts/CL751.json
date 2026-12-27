@@ -1,0 +1,40 @@
+{
+  "attempt": "CL751-01",
+  "profile": "Synthetic offline. test_control_the_same_wick_with_a_far_deadline, test_recorded_wick_on_the_same_ns_as_depth",
+  "receipt": ".maturin/claude-review-01/receipts/CL751-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "01789bca34d962a18e3818f9c913ea980647da0661d86b808c9fcf41cc23d937",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_control_the_same_wick_with_a_far_deadline": 12,
+    "test_recorded_wick_on_the_same_ns_as_depth": 2,
+    "test_restore_between_the_two_terminals": 12,
+    "test_stop_born_near_the_deadline": 20
+  },
+  "trace_kinds": {
+    "new": 20,
+    "control": 12,
+    "restore": 12,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "5e6b908e986bb55808431fa5a8fbdc4b0086b0cbdbb3bf1c18565a80cb5a5bb5",
+    "plan_copy.md": "fa3c7fc6878316e88e901b42a73efe6991b80232b0757f69892ee740ae9937a2",
+    "direct.xml": "a689591af5fa5b37d723e65ec984e6ce8ba05f4f546f85ef11b205a2b49d2ee4",
+    "rebuilt.xml": "b59fba5fc4cdd216fd7fa9965c016888bb3db7b18c4e784896a49a3d09c48a94",
+    "direct.trace.jsonl": "ad0d479cf44ebbd1e2606371a2a4e2fbb52f38ee0146dbd0eff5523548cb97da",
+    "rebuilt.trace.jsonl": "ad0d479cf44ebbd1e2606371a2a4e2fbb52f38ee0146dbd0eff5523548cb97da",
+    "report.md": "178f88ef056e3c13b025fd625ffa097e0c043b3828356825d459e9620c6f8d42",
+    "cleanup.json": "66f7541ff22c6c029175aa477bb391796781a07eb684cd8569c7166ee6da5a67"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Wick sát deadline làm phát sinh stop, report sau deadline. Tách terminal tại venue và terminal client, restore ở giữa.",
+  "pass_count_by_junit_per_role": 46,
+  "parent": "F17"
+}

@@ -34,6 +34,9 @@ Spot lot sizing uses a declared price bound and exact grid/fee arithmetic.
 
 Sequential, concurrent/best-effort and hedge-after-primary preserve independently
 committed fills. Retry is bounded; hedge/unwind branches must be declared nodes.
+Packages that share a start clock compete for cash and depth in `package_id`
+order; an earlier start clock goes first. The order of the `plans` tuple is
+kept as supplied and is not a priority key.
 Deadline cancels outstanding orders but is not a free close, repayment or sweep.
 Explicit external cancellation may target a package child using a nonreserved
 command ID; external placement/amendment cannot overwrite coordinator intent.

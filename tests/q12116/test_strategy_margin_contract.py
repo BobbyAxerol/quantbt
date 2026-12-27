@@ -100,7 +100,7 @@ def execution_double(quantity=2., equity=1019.8, basis=100., price=110.):
     book.fill(strategy_id='alpha', symbol=0, delta=quantity, price=basis, fee=0., bar=0, order_id='entry')
     events = []
     owner = NS(chronology=NS(fill_capacity=None), _bar_outcome_journal=journal,
-        current_pos=np.array([quantity]), equity=equity, contract_sizes=np.array([1.]),
+        current_pos=np.array([quantity]), equity=equity, _equity_residual=0., contract_sizes=np.array([1.]),
         constraints=NS(qty_step=np.array([.1])), strategy_inventory=book,
         fee_path=np.zeros(2), turnover_path=np.zeros(2), total_fee=0., total_turnover=0.,
         window=NS(local=lambda bar: bar), idx=pd.date_range('2026-01-01', periods=2, freq='h', tz='UTC'),

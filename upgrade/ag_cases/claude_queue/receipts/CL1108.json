@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1108-01",
+  "profile": "Synthetic offline. test_funding_belongs_to_the_side_that_was_held",
+  "receipt": ".maturin/claude-review-01/receipts/CL1108-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "468ee0fd781080dae4fe5e2244c4eaf5c22feb668959fe2d3079a333cc51ebe8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_funding_belongs_to_the_side_that_was_held": 36
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 24
+  },
+  "sha256": {
+    "test_copy.py": "abec486a943162431da79a856c61879b877cf618dab78e7ff4c40f1ade27ceae",
+    "plan_copy.md": "4cdfd1bd8d761dfb9c657a638cdba220e04cb3fd9248e76cfc2607ed6ab95c46",
+    "direct.xml": "2ac027078088a86615700868c73682d64da69ab5acc0514a325d1aebe6fc3cbe",
+    "rebuilt.xml": "726311cfc0bbe60dd0c2677f716d4d2212c7d77d612115947e6e24b53e507609",
+    "direct.trace.jsonl": "8c7770e17a0bdfaa41328c52355cedaab205ecdab9d3b458480f525e15313dea",
+    "rebuilt.trace.jsonl": "8c7770e17a0bdfaa41328c52355cedaab205ecdab9d3b458480f525e15313dea",
+    "report.md": "859eb4fa0b1495f022d328dea7903f4cb4558d73ab5fbc5cd8a2ede36c9d5caf",
+    "cleanup.json": "6636696b14a75c3f12594b5fe4e8224d873bfd2d0a1b7f37211a831787ee759d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Vòng đóng chính xác một quantum quanh hòa. Kiểm lãi một count sau funding.",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13"
+}

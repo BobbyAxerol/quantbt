@@ -1,0 +1,72 @@
+{
+  "attempt": "CL1405-01",
+  "profile": "Synthetic offline. test_two_handovers_then_the_other_side",
+  "receipt": ".maturin/claude-review-01/receipts/CL1405-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6e7c017979c148121f2851d9b2e2c86c38448d1602e36d26a2bf5966946f78c7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_two_handovers_then_the_other_side": 20
+  },
+  "trace_kinds": {
+    "control": 11,
+    "new": 7,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "1074ede771cc1f871f37840e428dbb98456eeebc70f52ba606a0ec3a05866c35",
+    "plan_copy.md": "4b5f64537dfe12000575362cf604cefd180745aa1b1ea403ac479e24e83ea811",
+    "direct.xml": "36c125043cd351e151e174c1669560d435c092557635e71a5a210802175576ad",
+    "rebuilt.xml": "9460aee67680f50e5f75658c481b71e9a657e68c451109ad7086264487cfb978",
+    "direct.trace.jsonl": "0a5ef05c47938405c55d0cc09a22cbdbd6e80f3f0054b2bc9373d36732091543",
+    "rebuilt.trace.jsonl": "0a5ef05c47938405c55d0cc09a22cbdbd6e80f3f0054b2bc9373d36732091543",
+    "report.md": "a5bd0f76700f80ebddeed1f4320ce3dbee6a0e5697145217558f32378dd6c54a",
+    "cleanup.json": "797742f1b2ce13a46c6c2a4dea4081d9d9ed5a2634a6029437bee6a2ded21452"
+  },
+  "failed_ids": [
+    "test_two_handovers_then_the_other_side[-1-cuts 6 10-source of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cut 6-source of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10, restored-operation of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10, restored-source of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10-operation of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10-operation of owner 2]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10-source of owner 1, second fill]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10-source of owner 1]",
+    "test_two_handovers_then_the_other_side[1-cuts 6 10-source of owner 2]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Nguồn đã dùng, operation mới. Kiểm sau hai lần đổi owner, fill khác side dùng nguồn đầu tiên.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_two_handovers_then_the_other_side[1-cuts 6 10-source of owner 1]",
+    "request_hash": "9edb03e91260b79980e06b5d34fbe5be98f455735fcf15922f17bdf3cf782222",
+    "observed": {
+      "cash": {
+        "0": 110,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1030,
+          0,
+          14
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "source is spent"
+    }
+  }
+}

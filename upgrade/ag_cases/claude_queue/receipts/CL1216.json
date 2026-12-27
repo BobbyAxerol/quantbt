@@ -1,0 +1,48 @@
+{
+  "attempt": "CL1216-01",
+  "profile": "Synthetic offline. test_client_report_of_a_waits_for_the_receipt, test_posted_money_counts_before_its_receipt",
+  "receipt": ".maturin/claude-review-01/receipts/CL1216-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "f0a22aaf41b8a40b0bc710d073b860b01702d61b1c0b39b0968ca1d8f4488cf5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 13,
+  "trace_rows_per_role": 13,
+  "distinct_trace_request_hashes": 13,
+  "test_groups": {
+    "test_client_report_of_a_waits_for_the_receipt": 3,
+    "test_posted_money_counts_before_its_receipt": 10
+  },
+  "trace_kinds": {
+    "new": 13
+  },
+  "sha256": {
+    "test_copy.py": "4a3c3b46a11da0e9242e66c4720845161602327c473767bdbfb8a1f020e704f6",
+    "plan_copy.md": "ef150dcc281497399b1583be4b4e6ccc1faa0e8a291c07f84359b0e3a35d0ba9",
+    "direct.xml": "f950a5742894d59abd66c7fc76d60d81076807cba0e3c8a7c78b60f05699f785",
+    "rebuilt.xml": "a710fa5488ae2bfac96dadbb9d4fae0f82ec1ccbe281b40e39463343f7d15151",
+    "direct.trace.jsonl": "f77fcf66abfb55e97099c313408e26b8f57b469426e656140d9b32f841b104a3",
+    "rebuilt.trace.jsonl": "f77fcf66abfb55e97099c313408e26b8f57b469426e656140d9b32f841b104a3",
+    "report.md": "25a9f21da9239b3ec49e06e6979d6644a712dd20c59de15a78ced4db4338eccf",
+    "cleanup.json": "6ac837bda1bbc2a40a04caa11ffb5bfab4faccbf58d10603001dac05f3c66e26"
+  },
+  "failed_ids": [
+    "test_client_report_of_a_waits_for_the_receipt[30]"
+  ],
+  "reported_distinct_hashes": 13,
+  "assignment": "F10, sự kiện đến muộn. Kiểm receipt trước thời điểm lấy snapshot nhưng sau posting B, kiểm client.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_client_report_of_a_waits_for_the_receipt[30]",
+    "request_hash": "0591e6039c2377ef24d953739807cf9ff8e0fb7f3f141d734daef5b56f0433ac",
+    "observed": [
+      [
+        18,
+        48
+      ]
+    ],
+    "expected": []
+  }
+}

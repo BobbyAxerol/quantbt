@@ -1,0 +1,40 @@
+{
+  "attempt": "CL497-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL497-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7541f495463a0a976bebe03b0355e6c2b21955ebbcc1d5155d076b6627e47a55",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_control_without_expiry": 4,
+    "test_expiry_between_the_two_frames": 10,
+    "test_restore_across_the_expiry": 4,
+    "test_second_frame_around_the_retirement": 14
+  },
+  "trace_kinds": {
+    "between": 10,
+    "around": 14,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "44c41c2ff0741ca28bfeffed95c970067595356d0d19cc051ee55144533eb6d3",
+    "plan_copy.md": "b97bcd05f933998a3d36d0012368ac00cd44bd6e5b77f9c386d0a7c73fa8916b",
+    "direct.xml": "954f762767a18ef3bf5a59f02227b8feb179239fcc33bbd5883f6730e3992343",
+    "rebuilt.xml": "d064f01b042e7738a3c3d7644b41db92b9c750793b405ae7da51a9f0ae30ed82",
+    "direct.trace.jsonl": "48ca0e9b6d6eab582c28ea5d520e0875f246d9ba7b13f0f9ae4cce5a6dbceea0",
+    "rebuilt.trace.jsonl": "48ca0e9b6d6eab582c28ea5d520e0875f246d9ba7b13f0f9ae4cce5a6dbceea0",
+    "report.md": "ac6ed4fba4fffb892aafc7f75f0191f9205c9bebc2e7e6e797419ef7a4afb0bc",
+    "cleanup.json": "6acba79fcaffe42dbf8c2ee4bcb38cf9662a2db3e53ba87ac6d315663315df71"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Stress portfolio theo dữ kiện khai báo, option hết hạn giữa hai kịch bản.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 32
+}

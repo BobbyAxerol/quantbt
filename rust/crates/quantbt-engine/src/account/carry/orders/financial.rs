@@ -236,10 +236,18 @@ impl CarrySessionV1 {
         &mut self,
         packet: PreparedOrderFinancialV1,
     ) -> FinancialResult<FinancialEffectsV1> {
+        self.commit_recorded_financial(packet, None)
+    }
+
+    pub(super) fn commit_recorded_financial(
+        &mut self,
+        packet: PreparedOrderFinancialV1,
+        reduction: Option<u64>,
+    ) -> FinancialResult<FinancialEffectsV1> {
         if packet.clock_dispatches != self.clock.dispatched_count() {
             return Err(FinancialErrorV1::StalePreview);
         }
-        self.validate_revised_reduce_only(&packet.preview)?;
+        self.validate_revised_reduce_only(&packet.preview, reduction)?;
         let (_, effects) = self
             .account
             .commit_observed(packet.preview, FinancialFaultV1::None)?;

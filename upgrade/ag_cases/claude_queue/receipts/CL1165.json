@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1165-01",
+  "profile": "Synthetic offline. test_budget_of_bar_0_already_spent, test_new_order_alone",
+  "receipt": ".maturin/claude-review-01/receipts/CL1165-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "454d95ac5a0efe2fb59e1377927b8a58133e9a9e70dcc5d1943a397570ba8240",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_budget_of_bar_0_already_spent": 24,
+    "test_new_order_alone": 16
+  },
+  "trace_kinds": {
+    "new": 20,
+    "not-approved": 20
+  },
+  "sha256": {
+    "test_copy.py": "efff47c548af30965c0c8f1ab234497f251e9ac591145d632d92e4ca6e4fa283",
+    "plan_copy.md": "e3df51395b8d42795843bba573c2d591f80150648aa649a4db011cf8eb1de772",
+    "direct.xml": "4c643b53f93d70eb63ba086773e248dc1973cfab494c58feb7f21d1f5652bd13",
+    "rebuilt.xml": "790de94644f5a46062317c84387743d0100734bdd4b3ba19ea52aaecc2c4bdb8",
+    "direct.trace.jsonl": "fea92739de2687d09a6b2ca825d8985ef8e3d507b2584cf763330ae7345bf12a",
+    "rebuilt.trace.jsonl": "fea92739de2687d09a6b2ca825d8985ef8e3d507b2584cf763330ae7345bf12a",
+    "report.md": "ce4e135bc9518db8e8eab241cc3d1eae7e3fe316d7ea102708c86328cc9abf87",
+    "cleanup.json": "b22a60fb2fcd51b37e7f2f962d77d2a861ff66dc618acf1ac892a44c4c1d0369"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "CL856, phân đoạn giá qua hai nến. Kiểm lệnh mới sinh từ Close ở cực trị, không dùng volume nến trước.",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F17"
+}

@@ -1,0 +1,83 @@
+{
+  "attempt": "CL611-03",
+  "profile": "Synthetic offline. test_before_mandate, test_control_gtc",
+  "receipt": ".maturin/claude-review-01/receipts/CL611-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "55ece75bfc9cc1c1ec9906602f5171614ee0c036ed514871ea103556f57cff5a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_before_mandate": 4,
+    "test_control_gtc": 2,
+    "test_end_then_mandate": 28,
+    "test_restore": 2
+  },
+  "trace_kinds": {
+    "end": 28,
+    "control": 2,
+    "mid": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "2eedf0e19747cb44a5b662556fe98ac0b1c7f981d174adceff2e8a62d5e8a259",
+    "plan_copy.md": "20a1b16bd785a16d1a6602be1689f714494cbad3fc3e82aeff2f1db6d0ee1305",
+    "direct.xml": "ecc3c01c84644bf48370856c9bf39fef131273cd452b7e9a3606f962c4d34ada",
+    "rebuilt.xml": "6d73bc76639f887d2c9f42c0bd4e1501361053a48a82816f1fa047f3121af763",
+    "direct.trace.jsonl": "0812cd5d7631b8adb6be07e6724903df61229dbcfcdd7d47243b9c54f35e0bfa",
+    "rebuilt.trace.jsonl": "0812cd5d7631b8adb6be07e6724903df61229dbcfcdd7d47243b9c54f35e0bfa",
+    "report.md": "5d1621306fdea8069ce1d46918ed13efd7edca5f249fc3c4e1181641dee84539",
+    "cleanup.json": "5e44c6f9de87897db42318b099c743a814f45c0502bf3209afe6bceef534ece8"
+  },
+  "failed_ids": [
+    "test_control_gtc[7]",
+    "test_end_then_mandate[7-cxl15-0]",
+    "test_end_then_mandate[7-cxl15-10]",
+    "test_end_then_mandate[7-cxl17-0]",
+    "test_end_then_mandate[7-cxl17-10]",
+    "test_end_then_mandate[7-gtd15-0]",
+    "test_end_then_mandate[7-gtd15-10]",
+    "test_restore[cxl15]"
+  ],
+  "reported_distinct_hashes": 36,
+  "assignment": "Thay GTD hết hạn ngay trước IOC cưỡng bức bằng hủy có receipt đến muộn.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F18",
+  "sample_trace": {
+    "test_id": "test_end_then_mandate[7-gtd15-0]",
+    "request_hash": "5b8e58ec6abd261c565b2c10951a5ee33882700d8c6e29aff71c7daed8cd832a",
+    "observed": {
+      "cash": 10800,
+      "ended": [
+        [
+          15,
+          15
+        ]
+      ],
+      "liquidated": 0,
+      "lots": {
+        "0": 10,
+        "1": -6
+      },
+      "tp_working": 0
+    },
+    "expected": {
+      "cash": 3700,
+      "ended": [
+        [
+          15,
+          15
+        ]
+      ],
+      "liquidated": 2,
+      "lots": {
+        "0": 8,
+        "1": -6
+      },
+      "tp_working": 0
+    }
+  }
+}

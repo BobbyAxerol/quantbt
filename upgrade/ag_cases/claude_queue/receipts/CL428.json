@@ -1,0 +1,77 @@
+{
+  "attempt": "CL428-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL428-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "684ae469b567f6aa71e9ac92abc2ecf4f17e6e1293aed907a5c3d411a25936c8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 80,
+  "trace_rows_per_role": 80,
+  "distinct_trace_request_hashes": 80,
+  "test_groups": {
+    "test_nautilus_open_beyond_the_trigger": 16,
+    "test_quantbt_open_beyond_the_trigger": 64
+  },
+  "trace_kinds": {
+    "new": 64,
+    "peer": 16
+  },
+  "sha256": {
+    "test_copy.py": "5aee0bb785c32c7bcaa9483e949bc0f64052bb88a739bd50932d2e493874b025",
+    "plan_copy.md": "9c4af5bc734dc4c5f20fa48c16c5717e21eb3dfd5ed9d8fd1e9e93a19bdb2f06",
+    "direct.xml": "129736ba19b2dd46ef57628b6bb560e5221c40d29b8b00818c14773228b20ae2",
+    "rebuilt.xml": "180ed66eef890d0dc6f17bc0a100e910ba9f739d43cd0f0401a219eac52c89cd",
+    "direct.trace.jsonl": "0726e565d9088c83f51c0212d80bc251be576c554e705ea04368320902b18156",
+    "rebuilt.trace.jsonl": "0726e565d9088c83f51c0212d80bc251be576c554e705ea04368320902b18156",
+    "report.md": "b62381d8aba8ae77457abb3d5a10315cf144d7c98f7f0aa62c6504b97e9b3acd",
+    "cleanup.json": "9d9087352eb84bc6a91ad725c162715a344976a76d812c6447fb1faa203c1e5e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 80,
+  "assignment": "Stop-limit qua gap hai phía, trigger tại Open ngoài limit.",
+  "peer": "NautilusTrader referenced in sealed trace. Scope limited to comparable semantics.",
+  "sample_trace": {
+    "test_id": "test_nautilus_open_beyond_the_trigger[1-88-reopens]",
+    "request_hash": "1200f639c84e5078771a8443c6caaff0d7ef5204aef36cad2c914a8b7ed1e52a",
+    "expected": {
+      "fills": [
+        [
+          "enter",
+          100.0,
+          4.0,
+          0
+        ],
+        [
+          "stop",
+          96.0,
+          4.0,
+          2
+        ]
+      ],
+      "left": 0.0,
+      "state": "FILLED"
+    },
+    "observed": {
+      "fills": [
+        [
+          "enter",
+          100.0,
+          4.0,
+          0
+        ],
+        [
+          "stop",
+          96.0,
+          4.0,
+          2
+        ]
+      ],
+      "left": 0.0,
+      "state": "FILLED"
+    }
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 80
+}

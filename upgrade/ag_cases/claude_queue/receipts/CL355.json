@@ -1,0 +1,37 @@
+{
+  "attempt": "CL355-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL355-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "27966e6055b364562aaf74a14c1133d5926d8cfef9d1704613041fb365c4b044",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_one_currency_report_needs_the_conversion_of_its_own_cash": 6,
+    "test_realized_native_stays_while_conversion_expires": 54
+  },
+  "trace_kinds": {
+    "new": 30,
+    "control": 24,
+    "guard": 6
+  },
+  "sha256": {
+    "test_copy.py": "562e7448be60416765dcdbcb88431e941d5d2392eab77b819e40c335ba1d7dbc",
+    "plan_copy.md": "df2da84c9f7f30959acf54f5cdc46d873774de901a30e0a78508f5b3b248188c",
+    "direct.xml": "db9cfda7f096c55d3ec049b662fc1d0d4a0f694d7ed306bd2c1009fc4a3e22d5",
+    "rebuilt.xml": "891ed9544a57c81d8830e537f9ab106e71eec03c920fd1988bf1496516545f56",
+    "direct.trace.jsonl": "17cf572ce16a2a3c9748620c70533635aaafb0c8f1db68188243a1c6e56054ff",
+    "rebuilt.trace.jsonl": "17cf572ce16a2a3c9748620c70533635aaafb0c8f1db68188243a1c6e56054ff",
+    "report.md": "61de8007a1796dca12a5e6129a262a29d8420931ac29c99fe2cf1fc97a7e37d5",
+    "cleanup.json": "8f02057a92befee7ca4a8545a915db9ef0e3d9c23e5cce3a80456d8f61168784"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Hai settlement khác precision, chỉ một FX còn hạn khi đóng. So realized native với tính khả dụng quy đổi.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 60
+}

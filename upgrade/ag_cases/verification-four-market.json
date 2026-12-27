@@ -1,0 +1,22 @@
+{
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "status": "PASS_LOCAL_SCOPED",
+  "test_sha256": "c47c3445a0e1bfd0efd9224028066a6fff659ec3ba222ea94098cf7ead7a78d6",
+  "roles": {
+    "direct": {
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "junit": "ff12bb2062ce7f675406a35612597b7ef3b27562a8128bff4499e4223c74a815",
+      "log": "00b42f8c70510851ac921c49f0117504a65141c5513458ff96923112b833aa09",
+      "passed": 384
+    },
+    "rebuilt": {
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "junit": "4ac8afef326e20cb27439685ae925c445126c6e52ae833cef6c00c83df544a4f",
+      "log": "b38887f50520f73eb4c3361027106ac2b85accee87e40079d21e832e8aee3d29",
+      "passed": 384
+    }
+  },
+  "scope": "128 permutations for each pair of earlier commitments at 12, 30 and 40 lots per symbol. The initial 128 are included. No exchange or real tick-path parity."
+}

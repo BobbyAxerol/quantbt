@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1030-01",
+  "profile": "Synthetic offline. test_control_one_part, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL1030-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "f007f947d6083482604c5de0d809489b226c39389f29d9cd9fcc6f001cf6aed6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 28,
+  "distinct_trace_request_hashes": 28,
+  "test_groups": {
+    "test_control_one_part": 2,
+    "test_restore_after_every_callback": 4,
+    "test_the_same_event_number_twice_is_no_second_fill": 4,
+    "test_two_parts_of_one_source_event": 18
+  },
+  "trace_kinds": {
+    "new": 18,
+    "restore": 4,
+    "control": 2,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "9f280239008226663640da4117d1c081778072bead7c5255ceca73a60cd9e896",
+    "plan_copy.md": "70c42dc577fcf451a28d3a5897534dbe9a365aeb81a21dd3fc646f975a9a03c5",
+    "direct.xml": "947fc3cb51708af02df8b742db7975d500bb76477967b5eec7d32be615bbec64",
+    "rebuilt.xml": "20dc55fab7ac97b6c404644ab9989714d1d87514666b6751619255b305f08e60",
+    "direct.trace.jsonl": "c8a63208a49b60f04987067b1dc8d366d033ac35ac595511e7e7f28ee2ac1781",
+    "rebuilt.trace.jsonl": "c8a63208a49b60f04987067b1dc8d366d033ac35ac595511e7e7f28ee2ac1781",
+    "report.md": "dd2d122823f022bab1f6dd4c3df019759568e36aa96440cef4d6990e344b58e6",
+    "cleanup.json": "0b7b2842599e97c72dcba49ecfefe89a6e225f79b3de6d0ff41dc1c20b333650"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 28,
+  "assignment": "Phân bổ phí giữa ba chủ lẻ lot. Kiểm chia fill thành hai phần có cùng execution ID.",
+  "pass_count_by_junit_per_role": 28,
+  "parent": "F15"
+}

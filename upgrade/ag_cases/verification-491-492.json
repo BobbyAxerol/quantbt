@@ -1,0 +1,118 @@
+{
+  "491": {
+    "packet": {
+      "attempt": 1,
+      "calls": {
+        "backtest": 58,
+        "event_driven": 58,
+        "event_driven_chronological": 58,
+        "simulate": 58
+      },
+      "count": 56,
+      "entries": 16,
+      "kinds": {
+        "new": 54,
+        "regression": 2
+      },
+      "manifest": "e48b9ef8e2ac1cd33f22699e6a0c3b5f45a6e9d1062a7cf90021d3076bd7934d",
+      "round": "AG491",
+      "source": "test_ag_r491_gap_owner_liquidation_swap_owners_1ulp_fee_boundary.py",
+      "source_sha256": "6133d6e366266eddd634035b8f4146e404a969c8f8c86bf6e42d2e064427fcab",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag491-a535-direct-v1",
+        "ag491-a535-rebuilt-v1"
+      ],
+      "workload": "c32182f55277b0a95f028cac7b1e8dfb7fdd20f131d931cee93f577346f71bd7"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 56,
+        "junit": "0a68bc6bc2a1326ed5807c52d1dde7dba29bb7f4b377f78a4327b7ec0bfa33d3",
+        "log": "aa913e425df633e97bb88b846c4cc7c597540d5a5afd141900e6c66fa6a9bb92",
+        "passed": 56,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "a644cf84a8244053636300a2fbcea183d8c0b372b946b8fa31a5e36cb9a7d850"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 56,
+        "junit": "893d11cb58f3094ca78f869cbdd15b28f25438d9393685222ba74f07ea017496",
+        "log": "ed1a1765a1146f8d887a1b6f7e018498609f1c4ae1462a265a2e61fb8f4c553d",
+        "passed": 56,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "a644cf84a8244053636300a2fbcea183d8c0b372b946b8fa31a5e36cb9a7d850"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "6133d6e366266eddd634035b8f4146e404a969c8f8c86bf6e42d2e064427fcab"
+  },
+  "492": {
+    "packet": {
+      "attempt": 1,
+      "calls": {
+        "backtest": 18,
+        "event_driven": 18,
+        "simulate": 18
+      },
+      "count": 22,
+      "entries": 23,
+      "kinds": {
+        "new": 20,
+        "regression": 2
+      },
+      "manifest": "21a8fc0dd01b4d7e5abdc3c4ae877fd9deb94cb3c88b74a31784466701f2cdc0",
+      "round": "AG492",
+      "source": "test_ag_r492_oma_bar1m_cross_pool_funding_entitlement_flip_restore.py",
+      "source_sha256": "a8b7c2cdacd34d22f7eb05d3f96dc16fbfc7712434e45d98487a6f07bee6863e",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag492-a535-direct-v2",
+        "ag492-a535-rebuilt-v1"
+      ],
+      "workload": "ae5ecf990d37df824a86702fe5a1f058c87a954419145bb2e1045f322c7e4841"
+    },
+    "roles": {
+      "direct": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 22,
+        "junit": "691ab3f80082818994050164d462de4ba2c1426577beeee503a6ca47951f72fb",
+        "log": "f29597eb963033f930f327611538d229dafbfabc80fb6d5a1c9940825e14fa81",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "9916bf1affceabbef6a74251c2f6ff0b5083583daefd08df197dbb0e47c7d27d"
+      },
+      "rebuilt": {
+        "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074",
+        "independent_mutations": 22,
+        "junit": "51fcaa50714a41b5b9e51225032eae8cd5a0b17ed595b086bc5a2b7baf2ca232",
+        "log": "6ed352b48f0905e43c1b1b7ac05a725d8fec6f14d604d036f5f159327d6214a1",
+        "passed": 22,
+        "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+        "workload": "9916bf1affceabbef6a74251c2f6ff0b5083583daefd08df197dbb0e47c7d27d"
+      }
+    },
+    "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+    "source": "a8b7c2cdacd34d22f7eb05d3f96dc16fbfc7712434e45d98487a6f07bee6863e"
+  },
+  "codex-ag491-492": {
+    "after": [
+      528075177984,
+      80862605
+    ],
+    "allocated_upper_bound": 634880,
+    "before": [
+      528075132928,
+      80862594
+    ],
+    "free_bytes_delta": 45056,
+    "free_inodes_delta": 11,
+    "manifest": "9e10d6adebf2052ea7f3ab840486ddb20d09346831618e684decbab2cb8d3f38",
+    "removed": [
+      ".maturin/codex-ag491-492/scratch"
+    ],
+    "retained": 30,
+    "status": "PASS_CLEANUP"
+  }
+}

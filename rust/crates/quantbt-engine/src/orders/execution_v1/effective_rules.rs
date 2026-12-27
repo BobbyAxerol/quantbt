@@ -131,6 +131,29 @@ impl EffectiveFeeRulesV1 {
             .find(|schedule| schedule.stamp.eligible(frontier))
     }
 
+    /// Between two dispatches no fill can change the fee volume. A
+    /// revision starts only once both its clocks have passed. A later
+    /// effective revision already known at that instant takes precedence.
+    pub(crate) fn schedule_changes(
+        &self,
+        after: i64,
+        through: i64,
+    ) -> impl Iterator<Item = i64> + '_ {
+        self.schedules.iter().skip(1).filter_map(move |schedule| {
+            let at = schedule.stamp.effective_at.max(schedule.stamp.available_at);
+            if at <= after || at > through {
+                return None;
+            }
+            let frontier = RuleFrontierV1 {
+                effective_at: at,
+                available_at: at,
+            };
+            self.eligible_schedule(frontier)
+                .filter(|active| active.stamp.revision == schedule.stamp.revision)
+                .map(|_| at)
+        })
+    }
+
     pub(crate) fn fees_vary_by_volume(&self, frontier: RuleFrontierV1) -> bool {
         self.eligible_schedule(frontier).is_some_and(|schedule| {
             schedule.tiers.windows(2).any(|tiers| {

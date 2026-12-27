@@ -1,0 +1,35 @@
+{
+  "attempt": "CL850-03",
+  "profile": "Synthetic offline. test_touch_of_the_old_level_after_the_gap",
+  "receipt": ".maturin/claude-review-01/receipts/CL850-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "80dceae0bbd49fab1d2cac70daba4a2be97e9214c70355a261dc9fd081806790",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_touch_of_the_old_level_after_the_gap": 64
+  },
+  "trace_kinds": {
+    "new": 32,
+    "control": 32
+  },
+  "sha256": {
+    "test_copy.py": "717c5decfb8dc87b992a64e79b75fee33f2eb060d161a8f5980c36b0615e8072",
+    "plan_copy.md": "b157e55dadcb609cb4c5db8ba328aaaacf7f281eebdd9c1085e3123cadfefc26",
+    "direct.xml": "072a9887477a521b2dad94dba8d241895e54b2da212fda282169e336ff48ebf8",
+    "rebuilt.xml": "3e19d34587f89aa2e88bc9344f12f6b0f03e172f9d95cc7210c7f5b4ac8b9a1e",
+    "direct.trace.jsonl": "24b5fcfd53ede115ba588ee76060db4439cf179784e4a9e32a1e98702f3ee8da",
+    "rebuilt.trace.jsonl": "24b5fcfd53ede115ba588ee76060db4439cf179784e4a9e32a1e98702f3ee8da",
+    "report.md": "2e0980940dea1922406cfe08ee2a59fb253a0c40681007721928c5bc352e067a",
+    "cleanup.json": "8522ed3f931c077ce9551bde3f1a9f33719c7e8537d279ea0dcf53599f3d830f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Đổi stop ở Close trước lỗ lịch, giá chỉ chạm mức cũ",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F17"
+}

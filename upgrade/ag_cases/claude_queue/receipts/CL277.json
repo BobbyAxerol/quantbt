@@ -1,0 +1,36 @@
+{
+  "attempt": "CL277-02",
+  "profile": "Offline synthetic. Spot and cash-budget rebate controls",
+  "receipt": ".maturin/claude-review-01/receipts/CL277-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "dff01edf6ca95f4a081dc9e26ae37d011cc821c19022d2613b095be00649d7b7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 76,
+  "trace_rows_per_role": 76,
+  "distinct_trace_request_hashes": 74,
+  "test_groups": {
+    "test_budget_sizing_never_grows_with_a_rebate": 18,
+    "test_pinned_today_not_approved_cash_threshold": 54,
+    "test_restore_after_the_maker_fill": 4
+  },
+  "trace_kinds": {
+    "new": 54,
+    "guard": 22
+  },
+  "sha256": {
+    "test_copy.py": "3631d3b7e6ca224bc7fd4bb7be7fbc141c7e246dff4b1991cb0252e9263a8933",
+    "plan_copy.md": "3145a1058774817ae698acb7d88f5ef3905b50d04296e4f84db7dc952542baed",
+    "direct.xml": "63d57e8770afa57c02e36c5a04ae76a62868079c2bff17c7e5662a432382b02a",
+    "rebuilt.xml": "8a580f4a3072344882ab16454d04c61fcb99021f8bb71aa8500b768938b94611",
+    "direct.trace.jsonl": "9edbf9fa5ea56f90f8e30c16b1ee17d9d74daa1f046e0392fec8d41c83188829",
+    "rebuilt.trace.jsonl": "9edbf9fa5ea56f90f8e30c16b1ee17d9d74daa1f046e0392fec8d41c83188829",
+    "report.md": "471be2e98c96255203a9c3ffe784974501426319e0caf77868f23f46fa4f4104",
+    "cleanup.json": "c683072787d52785d3cfe06a2c7182b20b8095e3fd44d501c4b605f969254322"
+  },
+  "reviewer_reported": {
+    "requests": "74",
+    "comparisons": "maker 0, hai vai âm"
+  }
+}

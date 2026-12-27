@@ -1,0 +1,40 @@
+{
+  "attempt": "CL930-02",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_fee_later_than_the_last_free_cent",
+  "receipt": ".maturin/claude-review-01/receipts/CL930-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e043eedaf057890070d00d0fca4d70b2bd95f063b12b98423922d0cb2f60b851",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_each_clock": 18,
+    "test_recorded_fee_later_than_the_last_free_cent": 1,
+    "test_restore_between_the_cancel_and_the_fee": 12,
+    "test_the_released_money_is_spent_once": 5
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 19,
+    "not-approved": 1,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "279bdaa9413be303005dc15bec17ae113448702efb7da54a21e8450a22c29372",
+    "plan_copy.md": "033f05a039de51737753bd6c032026abe98febf2d7a252d9441a67dbab38d478",
+    "direct.xml": "600d6e0627dba64529f6f474f6e1db445336af339e27fd36e84e1e6a72b368eb",
+    "rebuilt.xml": "23efcd98ede58a980fa66d37ab28d59e552d03828c0b93ee85092a7d9ff31935",
+    "direct.trace.jsonl": "0287e4011ed9a217b956335e20c4e0cc05374b16bb4bfa4ac76a2678626950fd",
+    "rebuilt.trace.jsonl": "0287e4011ed9a217b956335e20c4e0cc05374b16bb4bfa4ac76a2678626950fd",
+    "report.md": "4a721a6d78456b5c6902de092199e3b8a70efd0a09df24011b8a3732dfb61664",
+    "cleanup.json": "50e18a518223469a6ea41d0523a33b9ce9f5608d44d3fe5280187606eb16bf8c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Cancel toàn dư sau fill maker rồi phí taker tới muộn, kiểm release",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F16"
+}

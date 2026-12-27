@@ -1,0 +1,34 @@
+{
+  "attempt": "CL851-01",
+  "profile": "Synthetic offline. test_staggered_bar_clocks_are_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL851-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "89e143a2e9ddb350e4eddc58cc82340ce22e263a800378e1929ba47b2c457e06",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_staggered_bar_clocks_are_refused": 16
+  },
+  "trace_kinds": {
+    "guard": 16
+  },
+  "sha256": {
+    "test_copy.py": "eb4a8826ab8ca0c05dde7239e86d0b5c006a57f7d8c7daed22fdde1254e3abc3",
+    "plan_copy.md": "a08bf97ad46c4982586283792993d83cc746fd161bd65bd2629379214f9c3453",
+    "direct.xml": "6c6820ca683e5c65ea4105aa49adc0bf0a5b40e68740a39b424b6e1725110b4d",
+    "rebuilt.xml": "8987516fc4b66588be1b17380826beb78af94dacffdc1fa6fba9a4c657b37068",
+    "direct.trace.jsonl": "92302fb2380ba978b7381b571c556f9951007f307288ab2f7db5beee78cd6888",
+    "rebuilt.trace.jsonl": "92302fb2380ba978b7381b571c556f9951007f307288ab2f7db5beee78cd6888",
+    "report.md": "eb0c72efea3a62638ee7f18fdd833956abf5680f6bc38eb2e7e8f2aab9ab0ca3",
+    "cleanup.json": "8a5dab09295381ad0f82b629d3fc7604c9f0fe5aa194e6b99fb446e8172fc161"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Hai mã mở khác giờ, AMEND lọt giữa hai Open",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F17"
+}

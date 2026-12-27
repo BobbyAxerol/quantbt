@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1027-01",
+  "profile": "Synthetic offline. test_a_second_payment_of_one_entitlement_is_refused, test_counts_of_both_bills_ignore_fx",
+  "receipt": ".maturin/claude-review-01/receipts/CL1027-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bc8b435d062df2c7ffb2eae7e3dc548b331247d199ff0e75c16437dd7edac215",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_a_second_payment_of_one_entitlement_is_refused": 2,
+    "test_counts_of_both_bills_ignore_fx": 20,
+    "test_restore_between_the_two_bills": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 16,
+    "restore": 8,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "8d200507e737bd076fd356f27dddcae433f75b8e35cee02c52042d81cd3063ca",
+    "plan_copy.md": "53ad81cf516a934703dcfa6e061865835d5aa8601288484d72495557e0032693",
+    "direct.xml": "671732fd43e8a10c01731459e8a02e9b2f59a7d7e778a304d48f94ac59ee9a8a",
+    "rebuilt.xml": "fb88c08ca01e78749528b8957489dbbb20d21ed1e77be7e63bf736a14f8d7783",
+    "direct.trace.jsonl": "9eb0678d2719f9c86352304c6c8377b7835808d42965201572a6842f3cd0ec68",
+    "rebuilt.trace.jsonl": "9eb0678d2719f9c86352304c6c8377b7835808d42965201572a6842f3cd0ec68",
+    "report.md": "966ae7ffd911101b54813b71b238beb967ea0d2a858ceb5ce346eb7fee697063",
+    "cleanup.json": "82cf08beb03687ca98e752a30ee1ea0d4a22ea0c2c63e35153bb0e2a749b4062"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Chuyển lô cạnh tranh với funding. Kiểm hai bill cùng entitlement nhưng FX khác thời điểm.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F15"
+}

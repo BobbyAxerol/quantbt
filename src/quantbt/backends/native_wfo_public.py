@@ -27,6 +27,7 @@ from ..core.wfo_evaluation import WFO_TERMINAL_SCORE_CACHE_CONTRACT_V1
 from ..core.preprocessor import make_funding_mask, prepare_funding
 from ..preparation.native_execution import CachePolicy, NativeExecutionPreparationCache
 from ..sizing.fast import scale_signal_notional_matrix
+from ..sizing.fractions import pct_equity_fraction
 from ..sizing.modes import compute_target_units
 from .native_prepared_evaluation import (
     NativeEvaluationMetricContractV1,
@@ -645,7 +646,7 @@ class NativePreparedPublicWfoScorerV1:
         allocation = self._symbol_value(self.config.alloc_per_trade, symbol, 1.0)
         if allocation < 0.0:
             raise NativePreparedPublicWfoUnsupported("pct_equity alloc_per_trade must be >= 0")
-        return allocation / 100.0 if allocation > 1.0 else allocation
+        return pct_equity_fraction(allocation)
 
     def _pct_equity_execution_config(self):
         """Translate legacy pct-equity fractional slippage exactly once."""

@@ -1,0 +1,226 @@
+{
+  "status": "PASS_LOCAL_SCOPED",
+  "source_baseline": "fbc3ea5",
+  "ag_baseline": "a535935",
+  "ag": {
+    "AG336": {
+      "count": 22,
+      "manifest": "83c69d5b03d9c7452fca01ed448c38a7533f2fcd7344df0653f450d8635f0ba0",
+      "calls": {
+        "simulate": 22,
+        "backtest": 22,
+        "event_driven": 22
+      },
+      "source_sha256": "483583807796975936bdfa7b6a97a5b92b5130183ab577bd24084b1996632f17",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag336-a535-direct-v2",
+        "ag336-a535-rebuilt-v2"
+      ]
+    },
+    "AG337": {
+      "count": 38,
+      "manifest": "d0750f91f79824a209b8a97c822db60401a010f001bf2babbf428eebc259c86b",
+      "calls": {
+        "simulate": 38,
+        "backtest": 38,
+        "event_driven": 38
+      },
+      "source_sha256": "32ec3f260619bc3a2f083ce840d322bd0f62b8a49ecdf96a6405bd0d4a40d9ad",
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "stems": [
+        "ag337-a535-direct-v1",
+        "ag337-a535-rebuilt-v1"
+      ]
+    },
+    "AG338": {
+      "count": 22,
+      "manifest": "7b27fb272cedc029b8540e6d9210d9e744d45074d245c4ab664f228f93474621",
+      "calls": {
+        "simulate": 20,
+        "backtest": 20,
+        "event_driven": 20
+      },
+      "source_sha256": "2fd413b80039b46e9ec40561b041bf02ca69e893426809e355294548369fca9c",
+      "kinds": {
+        "new": 18,
+        "regression": 4
+      },
+      "stems": [
+        "ag338-a535-direct-v1",
+        "ag338-a535-rebuilt-v1"
+      ]
+    },
+    "AG339": {
+      "count": 30,
+      "manifest": "a8440d89f1a2c4ab8d90028ef4c13a0c5a37a10d8a5df2adba4b71f5d3cdd378",
+      "calls": {
+        "simulate": 56,
+        "backtest": 56,
+        "event_driven": 56
+      },
+      "source_sha256": "6424be0d85eb2ca859be25ce70f3a75cc70553e3ce27a36651e352ceae2d1e09",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag339-a535-direct-v2",
+        "ag339-a535-rebuilt-v2"
+      ]
+    },
+    "AG340": {
+      "count": 38,
+      "manifest": "2bd2cc79a56bf1dbe0498d0ea82d5c16cb017dbb86955d70112b4b6af198c89a",
+      "calls": {
+        "simulate": 38,
+        "backtest": 38,
+        "event_driven": 38
+      },
+      "source_sha256": "f78560c78bcd7df8da1157015d0511d0c367e9b94be09436442bb89ef7ba61be",
+      "kinds": {
+        "new": 34,
+        "regression": 4
+      },
+      "stems": [
+        "ag340-a535-direct-v2",
+        "ag340-a535-rebuilt-v2"
+      ]
+    },
+    "AG341": {
+      "count": 30,
+      "manifest": "9ac6e82f8bd78487bec3dd0c2909cf47cd15c2ad82460af232446a125bbae7c0",
+      "calls": {
+        "simulate": 30,
+        "backtest": 30,
+        "event_driven": 30
+      },
+      "source_sha256": "716183b7bedf4024ca40e32aaf1a8c78d91875c5eeee3d1640f8794033a43fdf",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag341-a535-direct-v1",
+        "ag341-a535-rebuilt-v1"
+      ]
+    },
+    "AG342": {
+      "count": 29,
+      "manifest": "9a9e92914caa7b36f4e93340f917b756fa0605093bf7ccadf0295f3e522920ba",
+      "calls": {
+        "simulate": 27,
+        "backtest": 27,
+        "event_driven": 27
+      },
+      "source_sha256": "85f7ec5f9c0e7e534000498d76c56515432877086135d0e52f83de30021b6104",
+      "kinds": {
+        "new": 26,
+        "regression": 3
+      },
+      "stems": [
+        "ag342-a535-direct-v3",
+        "ag342-a535-rebuilt-v3"
+      ]
+    },
+    "AG343": {
+      "count": 30,
+      "manifest": "b1ff2e54eaf01b477e66cffb34172e9cd2a49fe55d6a85352c6d1ff0cc0735ad",
+      "calls": {
+        "simulate": 32,
+        "backtest": 32,
+        "event_driven": 32
+      },
+      "source_sha256": "8f92bde46a9a1ec2690b4db92a2b27d0b725dd6cad6053976cad978e23bf036a",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag343-a535-direct-v1",
+        "ag343-a535-rebuilt-v1"
+      ]
+    },
+    "AG344": {
+      "count": 30,
+      "manifest": "f128ba1b6693397b88086e77274fca6c78afa93ccf57738786307e8def39f95a",
+      "calls": {
+        "simulate": 60,
+        "backtest": 60,
+        "event_driven": 60
+      },
+      "source_sha256": "6e6b6665cd53ca2ee7db0450282fc02946bf4247523d082a164bdb29d2d1c169",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag344-a535-direct-v2",
+        "ag344-a535-rebuilt-v2"
+      ]
+    },
+    "AG345": {
+      "count": 30,
+      "manifest": "802218b07669ad88f814fe143f3611de62f7f8ddf69466d77736d259f0eebf7d",
+      "calls": {
+        "simulate": 36,
+        "backtest": 36,
+        "event_driven": 36
+      },
+      "source_sha256": "08b90c95784b33d898fac92fab554dedfa7ac79e98f4b04e4d9984e9b1d2fbab",
+      "kinds": {
+        "new": 26,
+        "regression": 4
+      },
+      "stems": [
+        "ag345-a535-direct-v3",
+        "ag345-a535-rebuilt-v3"
+      ]
+    }
+  },
+  "groups": {
+    "AG336-340": {
+      "coverage": "a86f77ee9db05481106319ea881cfb26b82865abb08217e1cef21fcecb0be837",
+      "cleanup": "22745fb703a9d2b75a6eaf2be15fa07dc9bce170da053b48abe278d89a5dec03",
+      "location": "r340"
+    },
+    "AG341-345": {
+      "coverage": "42c8c11002d6af41f7f0fd83995f6d54ff80a2ec2649143c94f3fd4d7bb21bdb",
+      "cleanup": "7d1b5e4196ac42136010b594bff40166f1b4fa443b549f4ec218a1f532032a59",
+      "location": "r345"
+    }
+  },
+  "per_role": {
+    "agprior": 150,
+    "agpriorB": 149
+  },
+  "artifacts": {},
+  "roles": {
+    "direct": {
+      "total": 299,
+      "source_members": 899,
+      "wheel": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+      "elf": "36235bfa479db2d5bc090c350564232f1fa7f3eafa9ade44ce14df2558896c74",
+      "junit": {
+        "agprior": "65ce7cd2da34b89c87abaf794f38372c5534bbd2b0ab52a2706632d68376a5d0",
+        "agpriorB": "d7aadc79159e811fdd7f3ca6d94a0d20d68f7a81d173d6b66c6032a1d7b4a437"
+      }
+    },
+    "rebuilt": {
+      "total": 299,
+      "source_members": 899,
+      "wheel": "069970150eb721fe950f515c3398821487ffb75fd60c693297a5b46dc720727b",
+      "elf": "36235bfa479db2d5bc090c350564232f1fa7f3eafa9ade44ce14df2558896c74",
+      "junit": {
+        "agprior": "c4809a4ff19eb842205c0c67e6e306f16b0281858bbdac2a5873d78d79a25b51",
+        "agpriorB": "1fee4a6a5b649033af8793808d8117eafa8be733cdc5bc294701249dc0cff585"
+      }
+    }
+  }
+}

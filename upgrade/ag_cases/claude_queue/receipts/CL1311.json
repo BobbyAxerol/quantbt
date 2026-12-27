@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1311-01",
+  "profile": "Synthetic offline. test_late_reject_report_never_sells_twice, test_restore_after_the_owner_sale",
+  "receipt": ".maturin/claude-review-01/receipts/CL1311-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "af3f87220d018aae9de4a964e8b9ddabccd6bb521e088a2c8e2c315715c4f49a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_late_reject_report_never_sells_twice": 12,
+    "test_restore_after_the_owner_sale": 12,
+    "test_without_the_owner_sale_is_recorded": 12
+  },
+  "trace_kinds": {
+    "new": 12,
+    "recorded": 12,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "0cb02a8e2bb46b46c9065d01f83f8c3ef25efea2d90db18b7b0395ece9922585",
+    "plan_copy.md": "9ffcba70126557347e96809ac675c4a927c9e6b869a0bbf04d56e35f23e71830",
+    "direct.xml": "3e16c2d1a8aaf2cf771844503a1d04ab20390b71b8bec3ffbd05c15fac5465e5",
+    "rebuilt.xml": "31c92ad2d77c316377965056935c47d33cc02254a1f1627ed8166a2616424cfd",
+    "direct.trace.jsonl": "1051f82509d9b271bf35b4186b958b4506d019ab222e380ca502663b6c1cc744",
+    "rebuilt.trace.jsonl": "1051f82509d9b271bf35b4186b958b4506d019ab222e380ca502663b6c1cc744",
+    "report.md": "d4fb331e524cccc41928d994a961b82b695b820b9d91881da96326994a46cb8a",
+    "cleanup.json": "4cc246ca16a1431cbe6f0f2152cb356e03b71da756b8939df372ce97e2f40c25"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "CL868, STP làm stop phải đợi. Kiểm báo cáo reject STP tới client sau khi vị thế đã flat.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F17"
+}

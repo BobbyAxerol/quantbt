@@ -1,6 +1,17 @@
 # QuantBT Endpoint Contract
 
-For the unreleased 1.2.1 candidate, read the
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
+[Choose a route by strategy and review its evidence](execution_capabilities.md) before using the factory table. A backend default is not an execution qualification.
+
+**RETIRED for new work** — unordered candle matching, legacy DCA including
+`static_legacy`, and legacy or `native_vectorized` portfolio rebalancing.
+Read [active replacements and the fail-fast guard](ohlcv_execution.md#retired-execution-profiles).
+Examples using these profiles are historical compatibility examples.
+
+
+Read the
 [conditional execution guide](conditional_execution.md) before choosing an
 OHLCV route. Target/portfolio routes execute at close and have no conditional
 order matcher. Unsupported order inputs and ignored execution clocks now reject
@@ -138,6 +149,14 @@ Use `backend="auto"` when service code wants QuantBT to choose the safest route:
 - `nautilus_validation` routes to Nautilus;
 - other signal modes route to native vectorized.
 
+All routes that execute through the legacy `BacktestEngine` (`pct_equity`,
+`dca_ladder`, `backend="legacy"`, and `walk_forward` targeting those routes)
+honor canonical one-way `fee_rate` and `slippage_bps` / `ExecutionConfig`
+uniformly. When omitted, legacy defaults (`fee=0.0004` round-trip / `0.0002`
+one-way, `slippage=0.0001` = 1 bps) remain unchanged. Passing conflicting
+legacy and canonical cost arguments (`fee` vs `2 * fee_rate`, or `slippage`
+vs `slippage_bps` / `ExecutionConfig.slippage_bps`) raises `ValueError`.
+
 ## Stable Event-Driven Facade
 
 `QuantBTEndpoint.event_driven()` is the recommended public entry point for new
@@ -146,13 +165,15 @@ the existing lifecycle engine, matching rules, accounting, and audit artifacts
 unchanged underneath.
 
 ```python
-from quantbt import QuantBTEndpoint
+from quantbt import QuantBTEndpoint, ChronologicalOHLCV1
 
+# Use verified UTC opening times aligned with the close-labelled input.
+clock = ChronologicalOHLCV1(tuple(map(int, opening_times.as_unit("ns").asi8)), "OLHC")
 bt = QuantBTEndpoint.event_driven(
     input_mode="strategy",
     profile="research",
-    backend="auto",
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    backend="python",
+    execution_contract=clock,
     initial_capital=20_000,
     leverage=5,
     fee_rate=0.0005,       # canonical one-way fee
@@ -168,14 +189,17 @@ result = bt.simulate(
 bt.show_metrics()
 ```
 
-This example uses the V2 next-bar-close clock. For chronological next-open
-execution on a supported route, pass `ChronologicalOHLCV1` explicitly to
-`event_driven_chronological(..., chronology=...)`. The typed request requires
-verified `opening_ns` and an explicit OHLC or OLHC path.
+The example uses V4 next-open execution with a modeled OLHC path.
+Keep the verified opening times aligned to the close labels. You can also
+pass this clock as `chronology=clock` to `event_driven_chronological()`.
+For close ingress use the supported V5 clock. Omitting the clock on the
+candle facade selects the RETIRED V2 compatibility default.
 See [OHLCV execution](ohlcv_execution.md).
 
 ### Profiles
 
+For explicit V4, audit uses single-pass matching with a native trace.
+The table shows the base profile options before clock-specific overrides.
 The profile is an explicit retention and execution policy. It does not change
 fill or accounting semantics:
 
@@ -204,6 +228,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     profile="audit",
     backend="auto",
+    execution_contract=clock,
     runtime_budget=RuntimeBudgetV1(
         max_bars=100_000,
         max_commands=200_000,
@@ -240,7 +265,7 @@ class MyStrategy:
     def finalize(self, context):
         return ()
 
-bt = QuantBTEndpoint.event_driven(profile="audit", backend="python")
+bt = QuantBTEndpoint.event_driven_chronological(chronology=clock, profile="audit", backend="python")
 result = bt.simulate(data=df, strategy=MyStrategy(), symbols=["BTCUSDT"])
 ```
 
@@ -262,6 +287,7 @@ bt = QuantBTEndpoint.event_driven(
     input_mode="orders",
     profile="audit",
     backend="python",
+    execution_contract=clock,
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -312,6 +338,7 @@ instruments = QuantBTEndpoint.prepare_instruments(
     leverage={"BTCUSDT": 3.0, "ETHUSDT": 2.0},
     fee_rate=0.0005,
 )
+# RETIRED V2 clock for reproducing archived results only.
 plan = QuantBTEndpoint.prepare_execution_plan(
     market=market,
     instruments=instruments,
@@ -347,7 +374,7 @@ the full policy and rounding rules.
 
 ### Event clock contracts
 
-The compatibility default is `event_lifecycle_v2_next_bar_close`. A market
+The RETIRED compatibility default is `event_lifecycle_v2_next_bar_close`. A market
 order effective on bar `t` executes at `close[t]`. Execution and planning
 requests for `event_lifecycle_v3_next_open`, its aliases `event_v3` and
 `lifecycle_v3`, or numeric code `3` raise `EVENT_V3_RETIRED`. Historical
@@ -363,6 +390,102 @@ Bar zero is the immutable initial snapshot and is reported as outside tape;
 the final explicit bar remains executable. For reactive strategies, commands
 emitted after observing close `t` are retimed to the next bar, while finalize
 commands after the last bar are retained only as outside-tape audit intent.
+
+### Fee tiers while a GTC order is working
+
+For native order replay with an explicit `OrderExecutionFeeProfile`,
+the current fill uses committed volume before that fill. Its unfilled
+quantity uses the resulting volume tier when reserving cash for possible
+future fills. For example, buying two lots at 100 in a single fill with
+a minimum fee of 3 costs 203. If that fill changes the minimum to 1,
+three remaining lots at 100 can require 303 in reserve. A later maker
+rebate becomes spendable only after it posts.
+
+A failed financial preview earns no volume and leaves depth available
+for the next eligible order. Recheck available and reserved balances
+when replaying older results that crossed a tier during a partial fill.
+A schedule change must be both effective and available at execution.
+See the [effective rule contract](upgrades/q121-08/effective-rule-contract.md#fees-and-committed-volume)
+for account scope and the definition change policy.
+
+For a resting `quote_fee_inclusive` buy on the depth route, a fill on
+another symbol can change its affordable size if both share the same
+account and quote currency. An increase puts the order behind existing
+makers at its price. A print already qualified keeps its original size
+allocation. See [maker priority](upgrades/q121-09/queue_latency_limits.md#maker-priority-across-fee-tiers)
+when comparing fills across engine revisions.
+
+### Spot sales after fees on the native order route
+
+For a modeled spot sale with `reduce_only=True`, size the exit from
+settled, spendable base. Include this order's own hold and exclude other
+orders' holds. Base debt and positive fees in base reduce the amount
+available to sell. For example, buying seven lots and paying one lot of
+base leaves six. With another one-lot fee on sale, a single fill can
+sell five. IOC can take that slice. FOK for six cannot. A sweep across
+two prices can incur two minimum fees. A regular fixed sale still needs
+enough funds for the split-fill reserve.
+
+On a depth book, a standing reduction can grow after a sibling purchase,
+even before the next snapshot. Growth loses time priority. Account for
+the fee currency and use posted balances when reconciling fills. See
+[queue and replay rules](upgrades/q121-09/queue_latency_limits.md#spot-inventory-and-queue-size).
+
+When two symbols share a base wallet, canceling or reducing a working
+order can make more units eligible for sale on the other symbol. A GTD
+expiry can do the same. Use the exchange effect time for matching and
+the report receipt time for a strategy decision. A larger maker estimate
+joins the tail even when the only change was a released hold. See
+[reserve changes and FIFO](upgrades/q121-09/queue_latency_limits.md#reserve-changes-without-a-fill).
+
+For simultaneous IOC and FOK attempts on different symbols, a temporary
+hold alone leaves the standing spot seller's priority intact. Compare
+fills by account and order even when total NAV matches. See the
+[two-symbol example](upgrades/q121-09/queue_latency_limits.md#simultaneous-orders-against-one-wallet).
+
+If a trade arrives late while another instrument holds inventory, inspect
+the amount available at the matching step. A partial maker fill may
+leave working lots even when free inventory is momentarily zero. Follow
+the [print and hold example](upgrades/q121-09/queue_latency_limits.md#late-print-during-an-immediate-hold)
+to reconcile the next fill and any intervening amendment.
+
+A posted spot rebate in base can fund a later reduce-only maker fill.
+Count the next minimum fee and liabilities before treating a remaining
+lot as executable. Shared turnover can change the fee even if the sale
+itself has no fills yet. See [base rebates and the next sale](upgrades/q121-09/queue_latency_limits.md#base-rebates-and-the-next-spot-sale).
+
+For working native spot reductions, recheck the actual hold after
+interest accrues or a payable changes. Repaying debt reduces both the
+available balance and the liability. Compare the exchange effect
+and the client receipt separately. See [liabilities between spot fills](upgrades/q121-09/queue_latency_limits.md#liabilities-between-spot-fills).
+
+For spot reductions sharing one base wallet across two quote currencies,
+subtract both outstanding base liabilities and other orders' holds.
+Borrowing alone cannot expand the combined sale. Reconcile fills and
+fees in each quote wallet before converting to NAV. See the
+[two-book example](upgrades/q121-09/queue_latency_limits.md#one-base-wallet-and-two-quote-currencies).
+
+On the native spot order route, check whether another market spends
+the asset you plan to sell. For example, a working ETH/BTC bid
+reserves BTC that a BTC/USDT sale cannot use. Reconcile the exchange
+balance after settlement and the later client receipt separately.
+See [one asset used as both base and quote](upgrades/q121-09/queue_latency_limits.md#one-asset-used-as-both-base-and-quote).
+
+When multiple markets charge the same fee token, size orders against
+its unreserved units. Count a maker rebate only once the fill posts.
+For funding and its corrections, inspect the settlement wallet and
+every fee currency. See [shared fee collateral](upgrades/q121-09/queue_latency_limits.md#shared-fee-currency-across-spot-books).
+
+For orders outstanding during a lock or transfer, track the source,
+in-transit claim and destination separately. Check eligible size at
+exchange availability and strategy visibility at client receipt.
+Reconcile opposing transfers by request ID before aggregating wallets.
+See [working orders during locks and transfers](upgrades/q121-09/queue_latency_limits.md#working-orders-during-locks-and-transfers)
+and [same-time credits and retries](upgrades/q121-09/queue_latency_limits.md#opposing-transfers-and-retries).
+
+For a spot bid with a fee-inclusive quote budget, positive working
+demand can buy zero lots after a partial fill. Check the actual hold
+before reusing cash. See [how to amend or cancel that remainder](upgrades/q121-09/queue_latency_limits.md#fee-inclusive-spot-bids-after-partial-fills).
 
 ### Optional BAR1M execution for higher-timeframe signals
 
@@ -393,7 +516,7 @@ bt = QuantBTEndpoint.event_driven(
     profile="audit",
     backend="rust",
     native_static_abi="0.5",  # default
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
     initial_capital=20_000,
 )
 result = bt.simulate(data=df, order_commands=commands, symbols=["BTCUSDT"])
@@ -497,6 +620,15 @@ For the full contract taxonomy and certification workflow, read
 
 ## Nautilus Support Matrix
 
+Use unit contracts on the Nautilus signal, orders, DCA, bracket, portfolio,
+basket and basis/stat-arb adapters, including supported Candle routes.
+A non-unit multiplier for a traded symbol in either the request or the
+instrument declaration raises an error before matching. Fractional quantities
+use the lot step. A multiplier changes PnL and cannot substitute for a lot step.
+These routes do not guarantee forced liquidation.
+Do not use their returns to certify a leveraged account. See the
+[profile checks](upgrades/p0/other.md) and verify the native account separately.
+
 Services can inspect current Nautilus adapter coverage before constructing a
 run:
 
@@ -542,10 +674,8 @@ bt = QuantBTEndpoint.signal_notional(
     leverage=5,                    # buying power = equity * leverage
     maintenance_ratio=0.005,
     alloc_per_trade=10_000,        # notional for notional modes
-    fee_rate=0.0002,               # V2 one-way fee
-    fee=0.0004,                    # legacy round-trip fee
-    slippage_bps=1.0,              # V2 bps
-    slippage=0.0001,               # legacy fraction
+    fee_rate=0.0002,               # canonical one-way fee (preferred over legacy fee=0.0004)
+    slippage_bps=1.0,              # canonical bps (do not combine with legacy slippage=)
     use_funding=False,
     funding_rate=0.0001,
     contract_size=1.0,             # PnL/notional multiplier, not lot size
@@ -568,7 +698,16 @@ Important conventions:
 - `fee_rate` is canonical one-way everywhere. If both are present,
   explicit `fee_rate` is the source of truth for native endpoints;
 - legacy `slippage` is a decimal fraction, e.g. `0.0001` for 1 bp;
-- V2 `slippage_bps` is basis points, e.g. `1.0` for 1 bp.
+- V2 `slippage_bps` is basis points, e.g. `1.0` for 1 bp;
+- native endpoints that do not convert legacy `slippage` (`signal_notional`,
+  `orders`, `basket`, `arbitrage`, `options`, and native `walk_forward`)
+  emit a `UserWarning` when a nonzero legacy `slippage` is supplied and do
+  not apply it — pass `slippage_bps` or `ExecutionConfig(slippage_bps=...)`
+  instead. Passing both `slippage` and `slippage_bps` raises `ValueError`.
+- `options`, `fill_replay` and Nautilus routes take their prices from the option
+  chain, the supplied fills or the Nautilus matcher. They apply neither
+  spelling: `options` refuses `slippage_bps`, the other two emit a `UserWarning`
+  and report an applied `slippage_bps` of 0 in `metadata["run_config"]`.
 - exchange quantity constraints are shared across native legacy, native
   vectorized, native event/order, native portfolio, and Nautilus validation
   routes. Use `qty_step` or `lot_size` for the venue step, `slot_size` as a
@@ -601,6 +740,13 @@ Volume -> volume
 Date/Datetime/Timestamp -> timestamp
 ```
 
+When a bar has both a timestamp index and a timestamp column, they
+must identify the same instant on each row. This also applies to V4/V5,
+the Nautilus adapter and canonical market preparation. A timestamp column
+can bind observations that have a positional row index. Equivalent ISO
+timestamps with different offsets or fractional precision bind to the
+same UTC clock on the compatibility routes.
+
 Signal can be supplied as a series:
 
 ```python
@@ -630,7 +776,19 @@ highs = {"BTCUSDT": btc_high, "ETHUSDT": eth_high}
 lows = {"BTCUSDT": btc_low, "ETHUSDT": eth_low}
 ```
 
-All time indexes are normalized to UTC and aligned to the run index.
+Time indexes are normalized to UTC. Compatibility routes keep each OHLCV
+row bound to its timestamp when sorting. An explicit `datetime_index`
+must agree with the time labels already carried by the frame.
+A frame can carry one timestamp column, using `timestamp`, `datetime`,
+or `date` regardless of case. Competing columns are rejected. Separate
+price and target series normalize their labeled clocks before alignment.
+
+When a route carries a sparse signal, target, or hedge ratio forward, it
+uses the latest observation at or before the eligible timestamp. This
+also applies when the same observations arrive in descending row order.
+Supply availability-based timestamps for inputs learned after their
+economic period and choose the execution contract for the actual decision
+clock. [Execution validation](execution_validation.md#check-the-clocks-and-path).
 
 ## Helper Methods
 
@@ -1521,7 +1679,13 @@ result = bt.simulate(data=df)
 result.metadata["command_report"]
 result.metadata["order_events"]
 
-grid_bt = QuantBTEndpoint.native_event_dca_grid(spec=dca_grid_spec)
+# Bind the actual owner, base size, safety sizes and price reference in advance.
+# Use a DcaGridSpec with cycle_policy="owned_actual_fill_v2" and a strategy_id.
+grid_bt = QuantBTEndpoint.native_event_dca_grid(
+    spec=dca_grid_spec,
+    execution_contract=ChronologicalOHLCV1(tuple(opening_ns), path="OHLC"),
+    native_backend="python",
+)
 grid_result = grid_bt.simulate(data=df)
 ```
 
@@ -1727,7 +1891,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     initial_capital=20_000,
     leverage=4,
     fee_rate=0.0004,
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
 )
 result = bt.simulate(data=df, strategy=NumericGridR1(), symbols=["BTCUSDT"])
 ```
@@ -1894,7 +2058,7 @@ bt = QuantBTEndpoint.native_event_strategy(
     reactive_runtime="numeric_sparse_wake_v1",
     reactive_kernel_mode="single_pass",
     audit_sink="memory",
-    execution_contract="event_lifecycle_v2_next_bar_close",
+    execution_contract="event_lifecycle_v2_next_bar_close",  # RETIRED reproduction only
 )
 result = bt.simulate(data=df, strategy=CertifiedSparseStrategy(), symbols=["BTCUSDT"])
 ```
@@ -1987,12 +2151,12 @@ for a particular implementation language:
 
 | Need | Public route | Current execution authority |
 |---|---|---|
-| Default arbitrary per-bar Python logic or dynamic reactive state | `QuantBTEndpoint.event_driven(input_mode="strategy", ...)` | Python |
+| Default arbitrary per-bar Python logic or dynamic reactive state | `QuantBTEndpoint.event_driven_chronological(input_mode="strategy", chronology=clock)` | Python |
 | Explicit numeric every-bar callback | `native_event_strategy(..., reactive_runtime="numeric_every_bar_v1")` | Rust simulation/accounting; Python strategy decision |
 | Certified sparse numeric callback | `native_event_strategy(..., reactive_runtime="numeric_sparse_wake_v1", native_backend="rust")` | Rust simulation/accounting; Python decision only at declared wakes |
 | Certified bounded block intents | `native_event_strategy(..., reactive_runtime="numeric_block_intent_v1", native_backend="rust")` | Rust simulation/accounting; Python supplies bounded future commands |
 | Prepared candidate-batch reactive workload | `RustReactiveCandidateBatchCoRuntime` | Rust shared tape/session state; Python batch decision callback |
-| Pre-built deterministic order timeline | `QuantBTEndpoint.event_driven(input_mode="orders", ...)` | Python auto; explicit Rust remains capability-gated |
+| Pre-built deterministic order timeline | `QuantBTEndpoint.event_driven_chronological(input_mode="orders", chronology=clock)` | Python default; explicit Rust remains capability-gated |
 | Signal target, structural grid level, periodic DCA, or fixed bracket template | `NativeEventBackend.prepare_native_strategy_ir(...)` | Rust auto only for matching one-symbol `score` at >= 2,000 bars; otherwise Python |
 | Generic portfolio, basket, or arbitrage plan | Existing portfolio/arbitrage endpoint | Python/native-portfolio contract |
 | Legacy all-or-none `target_units` market target or one same-bar all-or-none package | `run_portfolio_target_market(...)` or `run_atomic_package_market(...)` | Explicit bounded Rust helper |
@@ -2398,6 +2562,11 @@ Routing:
 
 ## Arbitrage
 
+Use [custom atomic linear packages](upgrades/p0/arbitrage.md) for signed multi-leg spreads with explicit sizing, timing and admission rules.
+Choose `freeze_on_entry=False` for ratio-driven decisions. Use `min_free_equity`
+to keep a quote buffer and `max_gross_notional` to cap the final gross book.
+Only close-based MARKET IOC packages are supported by this profile.
+
 Use this for package-style arbitrage where one scalar signal expands into
 multiple legs that should be sized together.
 
@@ -2460,6 +2629,7 @@ validation is controlled backtest validation, not live venue execution.
 
 | Spec | Native event | Native vectorized | Nautilus | Notes |
 |---|---:|---:|---:|---|
+| `LinearPackageArbSpec` | yes | yes | no | atomic MARKET IOC, one quote, observed closes |
 | `BasisArbitrageSpec` | yes | yes | package validation | linear USDM-style legs only today |
 | `StatArbPairSpec` | yes | yes | package validation | frozen or rebalance-threshold hedge-ratio pair; dynamic `hedge_ratios` supported |
 | `CalendarSpreadSpec` | yes | yes | no | package-style futures spread |
@@ -2598,6 +2768,9 @@ Package execution policy:
 - `PackageExecutionKind.BEST_EFFORT`: legs are preflighted sequentially. Legs
   with enough margin can open, rejected legs are recorded as
   `insufficient_margin_best_effort`, and only actual open legs are later closed.
+  A refused leg leaves the filled legs unhedged. `arbitrage` tries the missing
+  leg again on later bars while the signal holds and margin allows it. `basket`
+  does not try again until the signal changes. Check the positions of each leg.
 
 Stat-arb reporting:
 
@@ -2663,6 +2836,14 @@ result.metadata["spread_report"]
 result.metadata["package_rejection_report"]
 ```
 
+Linear package orders and positions are in contracts. With `base_qty_equal`,
+the leg weights apply to base exposure. A leg that represents two base units
+per contract uses one contract for two base units. The effective multiplier
+comes from the leg specification unless `contract_size` explicitly overrides
+it. `target_notional_to_base_qty` sizes the reference leg at its observed close
+and rounds down to a quantity all active legs can trade on their lot grids.
+Gross notional uses `abs(contracts) * contract_size * close` for each leg.
+
 Routing:
 
 - `native_vectorized`: fastest path for supported package specs;
@@ -2702,8 +2883,200 @@ A payment consumes that entitlement into the shared cash ledger. Payments
 available at the same ledger clock must cite one source and its ordered
 sequence. Each bill posts in that order. A debit that exceeds spendable cash
 fails under the existing account policy.
-`maintenance_by_side` scopes an immediate maintenance IOC to a declared leg
-and uses the existing live gross-risk and executable-quote authority.
+`maintenance_by_side` binds a maintenance IOC to a declared leg. For
+scheduled linear orders on one gross account, set `submit_latency_ns` on
+the order profile to model time in flight. This applies to entry orders
+too. Positive latency with a side mandate requires
+`financial_physical_hedge_maintenance_latency_v1`. Rebuild the typed
+financial envelope after changing the profile to refresh the handshake.
+An older native wheel without this capability refuses the request.
+
+The exchange rechecks the breach, working orders, direction and authorized
+quantity at arrival. If the mandate has changed, expect
+`MAINTENANCE_MANDATE_CHANGED`. For example, if an IOC was sent to buy
+four lots against Short 6 and an earlier buy leaves Short 3, it cannot
+close three under the stale mandate or consume Long inventory. A valid
+four-lot mandate may still fill only one lot against one lot of current
+depth. An expired dispatch quote cannot fund that fill. Receipt latency
+affects when the client sees the result. With streamed mark revisions use
+the committed risk report and append mark events under a fixed report policy.
+
+Two scheduled linear traders can share one CrossGross pool with delayed
+side-specific maintenance. Declare one hedge binding per account, each on
+one instrument with at least one order ID bound to Long or Short. Require
+`financial_cross_pool_hedge_maintenance_latency_v1`
+in addition to the physical latency capability. An older native reader
+will refuse this profile. A collateral-only second account does not qualify.
+
+Give checks at the same availability time distinct positive `microstep`
+values. The earliest eligible check submits one IOC. While that IOC is
+pending, competing checks expire. Schedule another check to retry after
+the IOC terminates, even if the client report is still in flight. Each
+attempt revalues the pool and can use only eligible remaining depth.
+Cash and fees stay in the executing owner's settlement wallet. A reduction
+can be refused if fees make the pooled maintenance shortfall worse. For
+example, paying 1 to release 0.60 of maintenance at the mark would increase
+an existing shortfall by 0.40.
+
+For two traders competing on one symbol, a GTC reduction can fill after
+the IOC is accepted but before its turn to match. The engine checks the
+mandate again against committed positions and collateral at that turn.
+If the pool has recovered, the IOC ends with `MAINTENANCE_MANDATE_CHANGED`.
+Only actual fills consume depth and incur fill fees. A voluntary IOC
+does not inherit that cancellation rule. Cancel and amend change the
+working order at their effective clock. An amendment specifies the new
+total, including lots already filled.
+
+For example, at NAV 10 and maintenance 13.20, one lot closed four ticks
+better than mark with a fee of 1 brings NAV to 13 and maintenance to
+12.60. A forced close must stop even if two lots of depth remain. With
+one tick of improvement NAV stays at 10 and the IOC may consume residual
+depth within its original authority.
+
+For a repriced pending SELL in a deficient pool, an authorized delayed
+liquidation IOC can coexist with a fixed-lot reduce-only GTC sale on
+the same symbol in the other wallet. Multiple such GTCs from either
+or both wallets can coexist, with or without that IOC, for two hedge traders
+in a delayed linear CrossGross pool with one currency and a single
+100% collateral tier. An ordinary IOC has no liquidation authority.
+The engine checks every subset of up to eight commitments, including
+the candidate. Each reduction must respect the position and wallet.
+In each deficient projection it must preserve or improve eligible
+collateral without increasing IM or MM. Other repriced pending sales
+still require deficit-free baselines.
+
+For a [two-wallet example](../tests/q12116/test_hedge_pool_arrival_fee_bound.py),
+take a mark of 60 and a one-lot reduce-only SELL at 61. In this profile
+the minimum price improvement of 1 and the maintenance release of 0.60
+offset a projected fee of up to 1.60. At 1% of notional, a price band
+ceiling of 160 permits that order. At 161 the fee bound rises to 1.61
+and the order would deepen the pool deficit. If the accepted order
+arrives against a bid at 62, the ledger charges 0.62 for the fill.
+An earlier resting GTC on the same depth route needs an eligible trade
+print. A new snapshot alone cannot fill it as a taker.
+
+For this two-trader profile, each accepted reduce-only limit GTC
+holds its unfilled lots on its own account, instrument and position side.
+At dispatch, cap the IOC at the remaining free lots and the authored
+limit. For example, Long 4 with three lots held can dispatch at most
+one lot. If that GTC fills one lot, Long 3 with two held still has
+one free. A later cancel cannot enlarge the dispatched IOC. An effective
+increase leaving fewer lots than requested invalidates it. A fully
+filled GTC holds zero even while a late edit awaits resolution.
+If one wallet has no free lots, a separately authorized check may
+still act on the other wallet.
+
+On the quote route, an IOC without a full cash reserve can attempt
+an executable slice. If the whole IOC is already unaffordable on
+its own, that projection cannot displace a funded GTC. Every actual
+fill still has to pay for its own realized loss and fees. At 61 with
+a 100 entry and a fee of 1 per fill, closing one lot costs 40 and a
+separate two-lot close costs 79. A wallet holding 118 can cover the
+first fill and a one-lot IOC slice. It cannot cover the full second
+fill using another trader's cash.
+See [wallet and position examples](../tests/q12116/test_hedge_pool_close_rights.py).
+
+On an explicit depth book in the same delayed two-trader profile, an
+authorized side liquidation IOC can also proceed to matching if its
+worst-case cash reserve would exceed the wallet. Recheck the mandate
+and margin, then price the executable levels remaining after earlier
+orders. The wallet must cover the entire resulting packet, including
+each level's fee. Insufficient cash rejects the packet atomically and
+preserves depth. A partial fill can result from limited eligible depth.
+This exception grants no credit or reserve waiver to voluntary orders.
+
+For example, two one-lot GTC sales from different wallets both execute
+on arrival at 63. The second wallet pays 38 including its fee. Its
+two-lot IOC at a limit of 61 may then execute at 62 for 77, or once
+at 63 and once at 61 for 78. Both books trade four lots for 250. The
+second wallet needs 115 or 116 respectively.
+
+A GTC already resting on the book needs an eligible opposing trade
+print to fill. A later bid update alone leaves its reserve intact.
+With 40 reserved out of 115, the IOC can still close two at 63 for 75.
+With only 114, it cannot spend the missing unit from the GTC reserve.
+See the [depth and fee tests](../tests/q12116/test_hedge_pool_depth_cost.py).
+
+For a fixed-lot reduce-only GTC in this hedge pool, charge a partial
+sweep on arrival as taker. Once the taker pass finishes, a later fill
+of that same resting revision requires an eligible opposing trade and
+pays the maker fee. The reserve recalculated after a partial fill uses
+the maker schedule for the resting lots. A size decrease at the same
+price keeps that role. A reprice or size increase gets a new arrival
+and can take liquidity again. The authorized liquidation IOC is a taker.
+A quote without book state cannot establish this sequence.
+
+For example, a wallet has 156.25 after accounting for funding. Selling
+one lot at 61 against a basis of 100 costs 40 including a taker fee of 1.
+One resting lot holds 39.25 with a maker fee of 0.25. That leaves exactly
+77 to sell two other lots at 62 in one IOC fill. With 156.24 the IOC
+cannot spend the resting order's reserve. A higher maker fee must still
+pass the pool's deficit checks. Replay the original event tape to
+recompute older runs that reported an ambiguous fee role or held a
+taker fee for these resting lots.
+See the [partial fill and print tests](../tests/q12116/test_hedge_pool_maker_transition.py).
+
+When a price first appears in the book as another GTC arrives, the
+older resting remainder has priority over that arrival at the same
+price. For example, two sellers have two and three lots left at 61.
+With one external lot ahead, a five-lot buy print grants two lots to
+each seller. Only the second seller retains a one-lot reserve. Check
+fills and cash per wallet because aggregate NAV can hide a priority
+inversion. An increase effective on the print loses its old slot and
+cannot use that already qualified print. Replay affected tapes from
+before the level appeared. See the [shared print tests](../tests/q12116/test_hedge_pool_shared_print.py).
+
+For a [synthetic execution opportunity](upgrades/q121-08/compatibility_notes.md),
+`maximum_age_ns` starts at `available_at`. An opportunity observed at
+8 and first eligible at 13 can supply a modeled match at 13 for an
+order triggered at 9. Never backdate the fill to 8. Use the native
+depth route for age limits on observed book levels.
+
+For native depth, measure each price's age from its own `economic_at`.
+A bid observed at 20 and available at 23 with `maximum_age_ns=3` is
+eligible at 23 and expires at 24. A new ask or trade cannot renew
+that bid. This also applies to the depth used for liquidation.
+[Order examples and replay guidance](upgrades/q121-09/usage.md#depth-age).
+
+For a BBO, chase or reference-priced slice on the native event-driven
+route, set `BboReference.maximum_age_ns` to the longest observation
+delay the policy accepts. A price can still be eligible for matching
+while too old for a new chase decision. See
+[reference age and cancel latency](upgrades/q121-10/policy_examples.md#reference-age-and-cancel-latency).
+
+For client chase and TWAP, a partial fill can arrive before an amend
+or cancel response. Keep the latest cumulative fill and wait for the
+matching command response before reusing the outstanding quantity.
+Check [feedback ordering](upgrades/q121-10/policy_examples.md#feedback-ordering)
+and actual working orders even after the strategy deadline.
+
+For quote-sized orders, `maximum_lots` caps cumulative gross lots per
+order ID across fills and price amendments. A new TWAP child has its own
+lot cap and shares the remaining parent budget. Use the [quote budget
+example](upgrades/q121-10/policy_examples.md#quote-budgets-and-lot-caps)
+to reconcile fee-inclusive and notional demand before reusing cash.
+
+After a depth gap, keep the live orders and their holds. Supply an
+explicit reset snapshot in a new epoch. A delayed trade whose
+`economic_at` precedes the new queue estimate cannot consume even one
+lot ahead of your orders. Within a price level, only orders already
+queued when the trade occurred may participate. Execution still waits
+for `available_at`, and a cancellation effective by execution can
+remove a previously eligible order. See [recovery examples](upgrades/q121-09/queue_latency_limits.md#delayed-trades-after-a-depth-gap).
+
+A size decrease keeps priority. Increasing the total or changing the
+price gives the amendment new priority at its effective time. At mark
+60, NAV 10 and maintenance 13.20, two resting one-lot sales at 61 each
+pay a fee of 1. NAV stays at 10 and maintenance falls to 12. A two-lot
+liquidation can use the remaining depth. A funding credit of 2 posted
+before that match brings NAV to 12 and stops liquidation, even if the
+client receives the credit later. See the [single GTC](../tests/q12116/test_hedge_pool_manual_frontier.py)
+and [multiple GTC tests](../tests/q12116/test_hedge_pool_gtc_ladder.py).
+
+BAR1M models its own linked detection and arrival clocks. Separate authored
+business responses and portfolio stress are outside this delayed hedge
+profile. See the [single-account cases](../tests/q12116/test_delayed_physical_maintenance.py)
+and [two-trader examples](../tests/q12116/test_delayed_hedge_pool_race.py).
 
 Read `position_side` in native position, posting and funding-entitlement audit
 rows. Terminal native position arrays expose `position_sides` (1 for Long,
@@ -2754,6 +3127,14 @@ For two brackets, bind a native Long task and a native Short task, including
 their disjoint parent, child and command namespaces. The two tasks share the
 same modeled path and depth budget. Each protection fill retains its own
 parent activation receipt. This requires `bar1m_physical_hedge_dual_bracket_v1`.
+This binding covers opposite physical sides. Two strategies on the same
+side cannot obtain independent protection rights by assigning distinct IDs.
+When replaying a thin minute, count entries and exits against one volume
+budget. A stop can trigger after the budget is exhausted. Its unfilled
+limit can execute on a later eligible visit, at that visit's price. Check
+the [two-minute examples](../tests/q12116/test_dual_bracket_rebound_capacity.py)
+for a rebound with two outstanding exits. Reconcile the settlement wallet
+first, then convert cash and unrealized PnL at the reporting FX rate.
 
 For an isolated hedge delayed across closes, declare a quote-free
 `bar1m_maintenance_detection` followed by a `maintenance_by_side` IOC in a
@@ -3938,6 +4319,25 @@ execution routing, but an arbitrary batch Python strategy must still build its
 own indicators without intra-fold look-ahead. The legacy Series adapter is
 recorded as timing-unverified. Global schedules remain retrospective unless
 explicitly marked as a trusted strategy-global workflow.
+
+WFO binds every timestamped market frame or series to the calendar
+before passing it to a strategy. This includes ISO labels and UTC
+timestamps stored at a different resolution. A timestamp column and
+a labeled index must agree per row. Frames with positional row IDs
+need a timestamp column or an explicit `datetime_index` covering
+every row. For a fold-local schedule, every market member must have a
+row clock. QuantBT rejects bare arrays and slices timestamped features
+at the callback cutoff. Put per-bar strategy features in a timestamped
+Series or DataFrame, and keep static inputs in the strategy parameters. An
+Intersection study uses the common clock for both scoring and final
+account replay. With split price inputs, only observations on that
+clock can contribute to marks or fills.
+
+With `scoring_backend="endpoint"`, arbitrage scoring uses the same leg
+universe, contract multipliers and as-of `hedge_ratios` as deployment.
+Basket and arbitrage runs infer their instrument list from the declared
+package when symbols are omitted. WFO accepts external `hedge_ratios`
+for the arbitrage target.
 
 ### Prepared WFO performance lifecycle
 

@@ -525,7 +525,12 @@ impl CarrySessionV1 {
         let terminal_correction_orders = detached_receipts
             .filter(|_| {
                 working_order_handoff.is_none()
-                    && (self.dormant_product_claims().is_some()
+                    // The last working fill can become terminal in the middle
+                    // segment. Keep its imported correction book available to
+                    // a later fee revision even without an expiry claim.
+                    && ((recorded_stream
+                        && self.imported_correction().is_some_and(|prior| !prior.links.is_empty()))
+                        || self.dormant_product_claims().is_some()
                         || self.state.products.claims.values().any(|claim| {
                             self.state
                                 .products

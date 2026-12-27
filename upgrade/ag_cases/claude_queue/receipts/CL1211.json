@@ -1,0 +1,84 @@
+{
+  "attempt": "CL1211-02",
+  "profile": "Synthetic offline. test_only_the_filled_part_has_a_rebate, test_restore_one_short",
+  "receipt": ".maturin/claude-review-01/receipts/CL1211-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "b203c107db7c28b9dbef42d799f89b77309a48d8551cd0c4507f121cd7cd5f18",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 11,
+  "trace_rows_per_role": 11,
+  "distinct_trace_request_hashes": 11,
+  "test_groups": {
+    "test_only_the_filled_part_has_a_rebate": 8,
+    "test_restore_one_short": 3
+  },
+  "trace_kinds": {
+    "new": 8,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "148bcb08a7d79d80d076d1694ce1ef3dd5177dc0e1e4435ceacb1323c655fbb8",
+    "plan_copy.md": "45336cadc065c52758313c8caa09527e3292a54f0726e8113bc2f5565d648a08",
+    "direct.xml": "00bb2ca9923947a36e4d3502ff481e6e265d1fff92bb380279aaa5b56b9025a6",
+    "rebuilt.xml": "8cf053f30502704a05cb51a0bea93e2b9d652f386a5c1b7c8d50ad2d209c7afd",
+    "direct.trace.jsonl": "5a8eec4e41ca0464ed570c11470dab77225ca2c7e31e64142f15c4b0341abd52",
+    "rebuilt.trace.jsonl": "5a8eec4e41ca0464ed570c11470dab77225ca2c7e31e64142f15c4b0341abd52",
+    "report.md": "27ecb1b96e97b97fce7bc43ba812f1c8b51bd058118f545fbe24831329356bad",
+    "cleanup.json": "e53fc0d8e3cc70a54eeedaf07c87e1bbbdde0246d28d78245b933b1aecfd0dc9"
+  },
+  "failed_ids": [
+    "test_only_the_filled_part_has_a_rebate[cancelled-needs-the-unposted]",
+    "test_only_the_filled_part_has_a_rebate[cancelled-one-short]",
+    "test_only_the_filled_part_has_a_rebate[resting-needs-the-unposted]",
+    "test_only_the_filled_part_has_a_rebate[resting-one-short]",
+    "test_restore_one_short[13]",
+    "test_restore_one_short[16]",
+    "test_restore_one_short[17]"
+  ],
+  "reported_distinct_hashes": 11,
+  "assignment": "CL890, rebate của lệnh đang xét. Kiểm lệnh có khả năng chỉ khớp một phần trước khi tính rebate, kiểm cận.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_only_the_filled_part_has_a_rebate[resting-needs-the-unposted]",
+    "request_hash": "6518d0cfedc22a9e2b7fbf5398fb6f6a840c1c2394f92efdde239aae6bc2b555",
+    "observed": {
+      "cash": 310,
+      "fills": [
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          5
+        ]
+      ],
+      "lots": [
+        15
+      ]
+    },
+    "expected": {
+      "cash": 300,
+      "fills": [
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ]
+      ],
+      "lots": [
+        10
+      ]
+    }
+  }
+}

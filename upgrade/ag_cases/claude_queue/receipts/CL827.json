@@ -1,0 +1,71 @@
+{
+  "attempt": "CL827-01",
+  "profile": "Synthetic offline. test_exact_repeat_above_2_53, test_neighbour_ids_stay_distinct",
+  "receipt": ".maturin/claude-review-01/receipts/CL827-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "aa02ae5f2d873a1829c0182de6419aacdaefc44e90ea2df02cae8136e909e493",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_exact_repeat_above_2_53": 4,
+    "test_neighbour_ids_stay_distinct": 12,
+    "test_one_run_repeat_and_neighbour": 2
+  },
+  "trace_kinds": {
+    "new": 12,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "9e0605d5b2aaaff51c95743713a94de2a4e898845523a34e2fe32a04767207b5",
+    "plan_copy.md": "010fe5813cd965524d935f4a08d14e001bbec0037ee5ceebc193b4498dcc73d7",
+    "direct.xml": "8eeba9c4a3c5254c080d553db040302e1a9691aa92d2a3fd8aea17bed4bd7d86",
+    "rebuilt.xml": "8cec89d713342ede73f52d9e7c9e9b3af53af0b3e1fb3327c04815ad4d3b6437",
+    "direct.trace.jsonl": "fc15ce0600283f62f7968c13c88cac5c03b67be73f1bcf8bd5ffd27350c28367",
+    "rebuilt.trace.jsonl": "fc15ce0600283f62f7968c13c88cac5c03b67be73f1bcf8bd5ffd27350c28367",
+    "report.md": "ee1379ead66a6a9b24ba3f10496e6c08de193a45e77f1de928a60d55c632e192",
+    "cleanup.json": "b3ead448e52e0006a3208862650f44b61a8f5b6189514027e8a8b7cf0726a055"
+  },
+  "failed_ids": [
+    "test_exact_repeat_above_2_53[-1-v1]",
+    "test_exact_repeat_above_2_53[1-v1]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Kiểm source ID đủ lớn qua ranh 2^53 trong lịch sử nhiều đoạn. Phát hiện alias khi qua JSON hay DataFrame.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F13",
+  "sample_trace": {
+    "test_id": "test_exact_repeat_above_2_53[1-v1]",
+    "request_hash": "69f2fbf3aea3e26b8d96677db902de650cd24a342d9afb4438aff17c495c0d89",
+    "observed": {
+      "counts": [
+        2,
+        1,
+        1,
+        0
+      ],
+      "fee_cents": 0.0,
+      "held": [
+        [
+          1,
+          3
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "net_cents": 0.0,
+      "segments": 2,
+      "status": "available",
+      "win_rate": 0.5
+    },
+    "expected": {
+      "status": "refused",
+      "why": "identity"
+    }
+  }
+}

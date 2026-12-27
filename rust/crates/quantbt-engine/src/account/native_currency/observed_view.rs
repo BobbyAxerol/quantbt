@@ -56,6 +56,10 @@ impl FinancialObservedViewV1 {
             account,
         )
     }
+    pub(crate) fn nav(&self, frame: &FinancialValuationFrameV1) -> FinancialResult<Option<f64>> {
+        Ok(self.account.full_valuation(frame)?.nav)
+    }
+
     pub(crate) fn actual_risk(
         &self,
         request: &crate::account::risk::RiskRequestV1,

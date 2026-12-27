@@ -1,0 +1,102 @@
+{
+  "attempt": "CL550-02",
+  "profile": "Synthetic offline. test_control_amend_that_leaves_exactly_the_minimum_is_accepted, test_control_minimum_of_two_lots_accepts_the_same_amend",
+  "receipt": ".maturin/claude-review-01/receipts/CL550-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "566dc2f09bc665b0ef58c1b8f5342124972b672951dba4c6147c1bfa66b364b7",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_control_amend_that_leaves_exactly_the_minimum_is_accepted": 1,
+    "test_control_minimum_of_two_lots_accepts_the_same_amend": 2,
+    "test_control_restore_of_the_accepted_amend": 1,
+    "test_control_without_amend_the_three_leaves_fill": 1,
+    "test_pinned_today_not_approved_buy_amend_is_judged_on_leaves": 2,
+    "test_pinned_today_not_approved_price_only_amend_of_a_small_remainder": 2,
+    "test_pinned_today_not_approved_restore_between_the_partial_and_the_amend": 1,
+    "test_pinned_today_not_approved_sell_amend_depends_on_the_band": 2
+  },
+  "trace_kinds": {
+    "pinned": 6,
+    "control": 4,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "c44038e79d5f5e7b4293da060cdda0e461891446597670f6af9ad1e84ac46885",
+    "plan_copy.md": "94975d339f85929e1b00ce886c56fb3c77de342e128f83d82da5f970ab8cc079",
+    "direct.xml": "bd6627cdded44a6ced1b437124deb628938ff0c5a7379c1e0b414b5dee45aede",
+    "rebuilt.xml": "8fa89cbadd8f2cc60490bd0940834ddbf2b4d8e1a1e8c8755db14a2fa3d5dc99",
+    "direct.trace.jsonl": "80c01b0e59c1565dc6802379ae2c30fab0567b114aea242ef049a7a3fe95d1c7",
+    "rebuilt.trace.jsonl": "80c01b0e59c1565dc6802379ae2c30fab0567b114aea242ef049a7a3fe95d1c7",
+    "report.md": "882667a6acaf1cca6b0e1a397208c83d1879d391192fa9758f5cff93b77e8fa8",
+    "cleanup.json": "12972a96823b25168e97b8b72398e498347d75bfe32b3959c2abaa62fd0cf565"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Amend giảm size qua ngưỡng sau partial. Kiểm notional xét total hay leaves đúng hợp đồng.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_buy_amend_is_judged_on_leaves[middle]",
+    "request_hash": "4e23b08408ac22cc1dd03b0f2e701a1b2c5d0dad4d17b94f4c53d6b3e37b211b",
+    "observed": {
+      "base": 52,
+      "cents": 1980100,
+      "fills": {
+        "10": [
+          [
+            1990,
+            2
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 29850,
+      "reasons": {
+        "10": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    },
+    "expected": {
+      "base": 52,
+      "cents": 1980100,
+      "fills": {
+        "10": [
+          [
+            1990,
+            2
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 29850,
+      "reasons": {
+        "10": [
+          "NOTIONAL_MINIMUM"
+        ]
+      }
+    },
+    "proposed": {
+      "base": 52,
+      "cents": 1980100,
+      "fills": {
+        "10": [
+          [
+            1990,
+            2
+          ]
+        ]
+      },
+      "held_base": 0,
+      "held_cents": 19900,
+      "reasons": {
+        "10": []
+      }
+    }
+  }
+}

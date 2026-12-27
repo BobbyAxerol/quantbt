@@ -1,0 +1,39 @@
+{
+  "attempt": "CL1236-02",
+  "profile": "Synthetic offline. test_each_clock, test_recorded_failed_fok_at_the_clock_of_the_print",
+  "receipt": ".maturin/claude-review-01/receipts/CL1236-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "791f9ce56b6d274ece86e835b65f6e44179329e166cc374b8e5a02358aa6a987",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_each_clock": 17,
+    "test_recorded_failed_fok_at_the_clock_of_the_print": 1,
+    "test_restore": 18
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 15,
+    "restore": 18,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "8d9ae319cb00ccfc22ef99a2cdbbb40d385869fdf24d93208b0492b71198b143",
+    "plan_copy.md": "e40315429cfca01f160e6ccdf37d5e323090f9ed3af6b8bee9b1b040729c764e",
+    "direct.xml": "342175f72510b93bb0f4299ccf1a4d3640832f2418468daaccfb4e91bdd0969c",
+    "rebuilt.xml": "8ac59227aea7faa12fae1ea9b622b79890a3173316294f88ce1b72eb4941d797",
+    "direct.trace.jsonl": "c422dd9ad82851b854bde0c5c70bfa840f8943cac4febf4caf3f99bbdd3d2617",
+    "rebuilt.trace.jsonl": "c422dd9ad82851b854bde0c5c70bfa840f8943cac4febf4caf3f99bbdd3d2617",
+    "report.md": "7850c483c3634040ed3b3315775ada1c92c19031f4326e5249658b3bebae81eb",
+    "cleanup.json": "1d06d6997392e8a3ba680da229c88188cc7e7ed249e3e1394ee2eee4f5735e96"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "CL933, quyền dùng reserve của lệnh reduce đã clip. Kiểm lệnh trước nhả chỗ nhưng vốn bị lệnh khác tiêu trước lần khớp.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F16"
+}

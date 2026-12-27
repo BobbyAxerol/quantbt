@@ -1,0 +1,61 @@
+{
+  "checker": "9cc40214a9bf2cb4b2d38100b600f848cab637e68e7253b2abcabe83d115c1d3",
+  "checks": {
+    "control.json": "7d054b442c9d1f9a2e52e80d569a848f8e1a769778c761d6a57c6e8932a67519",
+    "review1.json": "52132eba7e555ab4d1bf375aad8fa27523cf9ef1986fd32138f976c185fe0c26",
+    "revised.json": "c69e20697f2f8d1f766fc3634283f18905927951485e97e448437caf5f374af8"
+  },
+  "controls": 7,
+  "engine_cases": 0,
+  "evidence": {
+    "codex-preflight-611-625": {
+      "cleanup": {
+        "after": [
+          527359713280,
+          80850971
+        ],
+        "allocated_upper_bound": 454656,
+        "before": [
+          527359713280,
+          80850971
+        ],
+        "free_bytes_delta": 0,
+        "free_inodes_delta": 0,
+        "manifest": "d552554f24301bb9e578baab741e2d5b1a3f5576e406968053feae43be238d09",
+        "removed": [],
+        "retained": 40,
+        "status": "PASS_CLEANUP"
+      },
+      "receipt": "3e8faa134b9b4192ddcc92e488ca1b8fc5b5a6f0fd082d0d0b06cca96a478063",
+      "review": "a8586c054bb1dd56c6cf00e8519b220d28af1ad2114f38bd234d22dc3bf5c133"
+    }
+  },
+  "grid": "04e834aa5e5762cc32361360ed63481d08efec5657b352dab5001c9d9a846022",
+  "prior_files": 62,
+  "quote_551_vectors": 24,
+  "sources": {
+    "test_ag_r551_depth_quote_fok_1lot_shift_and_ioc.py": "be0c1a62b32cb527ea7140cef5c50708a0a7d616a4feff5809a530c1bf430098",
+    "test_ag_r606_seeded_bracket_walks.py": "3f647b714b0baf14c7a4e95655563c9459c6383041c00215c98db311ef10d8b5",
+    "test_ag_r607_owner_exit_add_contention.py": "d1fb41eac98058cc6f6923afab5e576e3e8335fc848b264cf1fad8f6092af49a",
+    "test_ag_r608_owned_partial_priority.py": "0a626d9804c14fa512173d35e1a4bc7c8b16dfd2ba3b34228f241ece2e955729",
+    "test_ag_r609_owned_stop_gap_recovery.py": "5ab0e36bdf899c0b65f63ada4b1566e1234351a89d33e2d898bc33ddf679a841",
+    "test_ag_r610_contingent_bracket_contract.py": "84bd2c392e033bcfe579698d6ba84080516eda5925fb779dae7197ea99c7c574",
+    "test_ag_r611_algorithm_depth_age.py": "64260cdbc414426717ec4655c1d6bb9814175535cbc7255430e69a0af64cd1b0",
+    "test_ag_r612_algorithm_feedback_budget.py": "302210a86f738ef609d235c9f5793ac2b12038a75e3a000b01ce7b8422da4ad2",
+    "test_ag_r613_algorithm_quote_commitments.py": "674883063f3d91c8f8cd09435bf7bede227000f3d943b0b8d3fe7ba333f89553",
+    "test_ag_r614_chase_reopen_priority.py": "301b3f8d2187aef5149f1079ea85211253702dc072331170c48968f080773251",
+    "test_ag_r615_chase_revision_races.py": "b7b5f01991ee24f24997f3d4975925ae4529a76f606bffb1b1b92f87aa173b98",
+    "test_ag_r616_protection_cash_partition.py": "de9ee857017f2499a02bc1120c69abcc7cc65f9507b9dbad403f11e18fb1a597",
+    "test_ag_r617_protection_book_recovery.py": "3c439fded17058e5be21ab5018b38210eb64cf674169f4a8e95a45d7c6cec8bf",
+    "test_ag_r618_protection_maintenance_race.py": "56bfd12f2dc61b2c6017880677f71495eb23e97e9f5282fab0a7b17b70abb230",
+    "test_ag_r619_spot_liquid_owned_reduction.py": "880e0b3f427c62ca22304d25edb3ca9f98cbd41d47e26ff3d7e877bcc5c603eb",
+    "test_ag_r620_netted_risk_attribution.py": "2312235676a7d5cd2e0572c5a5b9f405f2011fd1a84cc2c5a0ff9667a57016e1",
+    "test_ag_r621_physical_imported_foreign_debt_restore.py": "2fa535c39b26ae93d22c521a9ecaffb45d1d157f457bd321470a7f0070d8a15d",
+    "test_ag_r622_imported_position_receipts.py": "d08a0a95d30483c917ffcf8c66e6b11869665ec3aeb968d2c66d0b90ca6f1c04",
+    "test_ag_r623_imported_cash_receipt_fx.py": "dee8b946883e153ef178544afe1cf7239c8b34df8d68ea15ef830a6a57bf277a",
+    "test_ag_r624_financial_revision_zero_inventory.py": "968b804468f04116c49207b89dd45faa79269f1a23595c54b73be0f56b5a93d6",
+    "test_ag_r625_financial_funded_revision_clock.py": "f1288ed30ceae72253d48fea8f6198937747487b5f4cea7894f68621ba6ebe95"
+  },
+  "status": "DRAFT_CHECK_ONLY",
+  "trace_only": 15
+}

@@ -54,6 +54,7 @@ _LAZY_EXPORTS = {
     "StrategyCapitalV1": (".core.strategy_margin_plan", "StrategyCapitalV1"),
     "StrategyMarginPlanV1": (".core.strategy_margin_plan", "StrategyMarginPlanV1"),
     "StrategyMarginResultV1": (".core.strategy_margin_result", "StrategyMarginResultV1"),
+    "RetiredExecutionWarning": (".core.ohlcv_sequence_notice", "RetiredExecutionWarning"),
     "ConditionalProtectionWarning": (".core.ohlcv_sequence_notice", "ConditionalProtectionWarning"),
     "UnorderedOHLCVWarning": (".core.ohlcv_sequence_notice", "UnorderedOHLCVWarning"),
     "FinancialActionPlanV1": (".core.financial_action", "FinancialActionPlanV1"),
@@ -561,6 +562,7 @@ from .core.arbitrage import (
     HedgePolicy,
     HedgePolicyKind,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     LifecycleModel,
     LifecycleModelKind,
     MarginModel,
@@ -749,7 +751,7 @@ from .metrics import (
 )
 
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"
 __author__  = "quantbt"
 
 __all__ = [
@@ -1105,6 +1107,7 @@ __all__ = [
     "HedgePolicy",
     "HedgePolicyKind",
     "IndexBasketArbSpec",
+    "LinearPackageArbSpec",
     "InstrumentSpec",
     "IntrabarEventFlag",
     "IntrabarFill",

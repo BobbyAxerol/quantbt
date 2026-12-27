@@ -1,0 +1,42 @@
+{
+  "attempt": "CL1365-01",
+  "profile": "Synthetic offline. test_client_order_after_the_loan, test_control_rate_in_time",
+  "receipt": ".maturin/claude-review-01/receipts/CL1365-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "e381432f7406482cd1868537497203533e8d99fef8f48d4bd6056f1711e74b13",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_client_order_after_the_loan": 8,
+    "test_control_rate_in_time": 4,
+    "test_least_cash_with_the_fee_debt": 32,
+    "test_one_cent_of_fee_debt_blocks": 4,
+    "test_restore": 12
+  },
+  "trace_kinds": {
+    "threshold": 32,
+    "blocked": 4,
+    "control": 4,
+    "order": 8,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "0ac42273895e29a96efdcf7d32d4c68d0e928b61ef8e441f2479f01a729583bf",
+    "plan_copy.md": "301dc1bfa0468405b4e72d85e5f21cc7453ff3768ffd86c5830e2e171ee87fd4",
+    "direct.xml": "ce6ee92f6124cb34ebe7d88fc36b2293761c3a446eb4ce3f0713b12c4cfe680d",
+    "rebuilt.xml": "8fc2a2774ea24cce36605774114ba9fe793d82f4ce2a5d6c385a25a621f8b94d",
+    "direct.trace.jsonl": "98e26e9834e7d4cab7393d1cf5def62175d63b5e729b2b9da0b234cdcc431125",
+    "rebuilt.trace.jsonl": "98e26e9834e7d4cab7393d1cf5def62175d63b5e729b2b9da0b234cdcc431125",
+    "report.md": "3caed5caa1512ace66dbbe462d1d3238c3a053a0484857ed613a2abcff71be81",
+    "cleanup.json": "f63bd2cdaee6cd57178215850287126a57c62e062b866051b1f6e128d6a190c3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Dư nợ ít hơn một đơn vị thanh toán. Kiểm nợ bị đóng trong khi nợ phí ở currency khác còn mở.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}

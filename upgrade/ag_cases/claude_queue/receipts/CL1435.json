@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1435-01",
+  "profile": "Synthetic offline. test_control_one_currency, test_the_rate_keeps_the_win_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1435-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "97786f59e656fb4c092905c2e149d527f6efb26f4bcd76926f53c21f06fdd59c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 6,
+  "trace_rows_per_role": 6,
+  "distinct_trace_request_hashes": 6,
+  "test_groups": {
+    "test_control_one_currency": 2,
+    "test_the_rate_keeps_the_win_rate": 4
+  },
+  "trace_kinds": {
+    "guard": 4,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "bbadaf3b0d9527b8c5834da6d953c1f82fb4e7364e6bf37472f9751a43d25eff",
+    "plan_copy.md": "66b6bba31c75281afca131df9fa9429025a6b7ca18ca7196c24a4fec0f861100",
+    "direct.xml": "f7e7af2bc637523f8d2bf8fdf60299a68b33b6133a05a5e45617d74c71add1de",
+    "rebuilt.xml": "e86913bacce4bf1a16cb73b1648a60d13585d98f65ea4c6b3fbb14739f77935b",
+    "direct.trace.jsonl": "6e0c13e36e5d3c6cd916abe2ffc8a3c2ec53b2f59cef5e5a7b3056749f6afca8",
+    "rebuilt.trace.jsonl": "6e0c13e36e5d3c6cd916abe2ffc8a3c2ec53b2f59cef5e5a7b3056749f6afca8",
+    "report.md": "4bbd84f98dc304646fd05e960763f29a3fef6b29f6cc481c2893488d555cb928",
+    "cleanup.json": "a6b8aa703bb6b49516ee6d442c3c5d948f43ba1a7bef081408fbb486848b4ade"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 6,
+  "assignment": "Phân loại thắng giữa hai account. Kiểm một bên đổi đồng báo cáo, so tỷ lệ trước và sau quy đổi.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F13"
+}

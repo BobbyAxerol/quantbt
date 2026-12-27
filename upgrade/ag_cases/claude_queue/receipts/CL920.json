@@ -1,0 +1,98 @@
+{
+  "attempt": "CL920-01",
+  "profile": "Synthetic offline. test_nothing_is_held_after_a_refusal, test_restore_after_the_refusal",
+  "receipt": ".maturin/claude-review-01/receipts/CL920-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "12110ab435964ada8e3ba7a13fa3a7be90276133d15a2c08058e1b44b9a3980d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 47,
+  "trace_rows_per_role": 47,
+  "distinct_trace_request_hashes": 46,
+  "test_groups": {
+    "test_nothing_is_held_after_a_refusal": 15,
+    "test_restore_after_the_refusal": 8,
+    "test_sell_is_the_known_f16": 6,
+    "test_the_whole_schedule": 18
+  },
+  "trace_kinds": {
+    "control": 3,
+    "new": 15,
+    "mid": 15,
+    "known-F16": 6,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "92cc7c701f3b9faa610aa82bc1c1eeb5e68b5b9fb86141819caad459255fa865",
+    "plan_copy.md": "d52b446d65b279cf53e82b5de09c1cb7ef7f9de0b3e9284b0ab17cb5d3471aaa",
+    "direct.xml": "32f7aa4a771d047636065eb49103205ed648325d0bcfce20d1eb62002e68d1f4",
+    "rebuilt.xml": "9130e08ca793e538d779fcb0c04ba9d0da284c4c169b8404263bc8a8df830c78",
+    "direct.trace.jsonl": "0a53f37d4ea833f6f1f12c0b0900fa9027937ce3746363bf45e50d318a11e450",
+    "rebuilt.trace.jsonl": "0a53f37d4ea833f6f1f12c0b0900fa9027937ce3746363bf45e50d318a11e450",
+    "report.md": "9949cb80941ef90e835dc472b16361a6e0e7646597e47458d71144e7766e846c",
+    "cleanup.json": "9dae376d4e3dcd28a3934500f3bc32e1f4f701ae9d12ced402700dd8561303ac"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 46,
+  "assignment": "Slice đủ lot nhưng thiếu min notional một tick sau đổi giá",
+  "pass_count_by_junit_per_role": 47,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_sell_is_the_known_f16[from-99-upper-1000]",
+    "request_hash": "08654d255fd7734c981eb0f2b2f568f42327fffb1dd50d60c7ba23897e71f28a",
+    "observed": {
+      "fills": [
+        [
+          2,
+          99,
+          4
+        ],
+        [
+          12,
+          99,
+          4
+        ]
+      ],
+      "left": 0,
+      "money": [
+        [
+          20790,
+          0
+        ],
+        [
+          22,
+          0
+        ]
+      ],
+      "refused": [],
+      "status": "Complete"
+    },
+    "expected": {
+      "fills": [],
+      "left": 8,
+      "money": [
+        [
+          20000,
+          0
+        ],
+        [
+          30,
+          0
+        ]
+      ],
+      "refused": [
+        2,
+        12,
+        22,
+        32,
+        42,
+        52,
+        62,
+        72,
+        82
+      ],
+      "status": "Incomplete"
+    }
+  }
+}

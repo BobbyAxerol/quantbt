@@ -1,0 +1,39 @@
+{
+  "attempt": "CL511-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL511-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "567bd7acfe740946b6dabbeea0326031a10e8285820f4c37f88be2b0a073433c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_append_cannot_edit_a_declared_future_book": 2,
+    "test_changed_future_book_after_two_failures": 4,
+    "test_restore_between_attempts": 8,
+    "test_two_attempts_are_not_enough": 4
+  },
+  "trace_kinds": {
+    "main": 8,
+    "control": 8,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "1abd06c44bc21f6604f0a4a478f05c32cd493dcc88cbad23b765787a2a8a6c40",
+    "plan_copy.md": "ba36c9337c65fbfdc290a7a82f446388c11f028d9076b33f257909721a3b2566",
+    "direct.xml": "5b403d0285090d85e4ae366f5c6aea080de382aa7674a7e235bb1fac072d2508",
+    "rebuilt.xml": "b2ca910a8e7f74427ec31173b42215f0cd79f69fb66636f549f7d263c8cd4901",
+    "direct.trace.jsonl": "fb2714f1a673afbbb1e9408c3380a003b82cde07a4d129a8f8e83ba5fe322971",
+    "rebuilt.trace.jsonl": "fb2714f1a673afbbb1e9408c3380a003b82cde07a4d129a8f8e83ba5fe322971",
+    "report.md": "f1f0bb674b3e0bef79e07c8eaaf24219e74530ec9dd6e0ed9704ef4414f0f61f",
+    "cleanup.json": "d0cffaa8488d3f4f4777a388a46097653af086acd287837315de1bf00d66c44a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Atomic triangle và rollback, khôi phục sau hai lần thử thất bại.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 18
+}

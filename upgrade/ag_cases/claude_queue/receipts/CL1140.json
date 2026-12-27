@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1140-01",
+  "profile": "Synthetic offline. test_missing_trough",
+  "receipt": ".maturin/claude-review-01/receipts/CL1140-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "24c93a9832ddd5529046caee548d2673a81ab3b0c770292b31a517a2a11d0b3c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 16,
+  "trace_rows_per_role": 16,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_missing_trough": 16
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 12
+  },
+  "sha256": {
+    "test_copy.py": "9897f79c87c467572f7cfc0bb8c5ca95b13e7d0f44db46e112d627285197a351",
+    "plan_copy.md": "5a80f5bd4fcc6b9de9bbc7577fe97ccd307cc38afc6caaf733d180cfb01ee229",
+    "direct.xml": "4426253aacaddb9ced840cb5bca81c66cd188c0d4ba1f8b7551c27e017731dc0",
+    "rebuilt.xml": "6dcfbbf1d8ca00474d749334908144f5ad8c4af96ce105a1d9980905cd560453",
+    "direct.trace.jsonl": "6cc911f786dd35389c41353f6ad4728f5c50c8e15d50fd221b6ca8491d609e79",
+    "rebuilt.trace.jsonl": "6cc911f786dd35389c41353f6ad4728f5c50c8e15d50fd221b6ca8491d609e79",
+    "report.md": "06dde8aa0404a211d186e20e3c5c86f65b108440c80431001a339155cdb44984",
+    "cleanup.json": "f77154b17021e71317010f33542db05511e07789c426a8bf3bd13718963653ce"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "APF và RI với khoảng trống định giá. Kiểm thiếu mốc duy nhất tại drawdown lớn nhất.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F13"
+}

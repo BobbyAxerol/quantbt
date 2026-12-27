@@ -1,4 +1,8 @@
-use super::{immediate::is_immediate, metadata::*, quantities::price_eligible};
+use super::{
+    immediate::is_immediate,
+    metadata::*,
+    quantities::{eligible_at_price, price_eligible},
+};
 use crate::{
     account::{carry::*, native_currency::*},
     orders::execution_v1::*,
@@ -156,6 +160,10 @@ impl CarrySessionV1 {
             {
                 continue;
             }
+            if self.pooled_mandate_changed(&order, event.available_at)? {
+                self.terminate_order(event, order.place.order_id, "MAINTENANCE_MANDATE_CHANGED")?;
+                continue;
+            }
             if !opportunity.is_fresh_at(event.available_at)
                 || (order.place.post_only
                     && opportunity.opportunity.role == OrderLiquidityRoleV1::Taker)
@@ -230,30 +238,80 @@ impl CarrySessionV1 {
     }
 
     pub(super) fn would_self_trade(&self, order: &NativeOrderV1) -> FinancialResult<bool> {
+        self.would_self_trade_at(order, None)
+    }
+
+    // A modeled path supplies an external execution price. An older own
+    // order behind it cannot be the counterparty at this touch. At equality
+    // we retain the conservative cancel-taker rule (no modeled queue).
+    pub(super) fn would_self_trade_at(
+        &self,
+        order: &NativeOrderV1,
+        external: Option<(i64, i64)>,
+    ) -> FinancialResult<bool> {
         let state = self.order_execution.as_ref().expect("order owner");
-        Ok(state
+        for other in state
             .indexes
             .active_priority_iter()
             .filter_map(|handle| state.orders.get(handle))
-            .any(|other| {
-                other.place.order_id != order.place.order_id
-                    && other.place.symbol == order.place.symbol
-                    && other.place.account == order.place.account
-                    && other.place.side == -order.place.side
-                    && other.sequence < order.sequence
-                    && match (order.place.style, other.place.style) {
-                        (_, OrderStyleV1::Market) | (OrderStyleV1::Market, _) => true,
-                        (
-                            OrderStyleV1::Limit { price_ticks: a },
-                            OrderStyleV1::Limit { price_ticks: b },
-                        ) => {
-                            if order.place.side == 1 {
-                                a >= b
-                            } else {
-                                a <= b
-                            }
-                        }
+        {
+            if other.place.order_id == order.place.order_id
+                || other.place.symbol != order.place.symbol
+                || other.place.account != order.place.account
+                || other.place.side != -order.place.side
+                || other.sequence >= order.sequence
+            {
+                continue;
+            }
+            if let Some((ticks, remaining)) = external {
+                // Both sides must admit a payable lot at this touch. Lattice
+                // dust stays live for a later price, but cannot self-trade here.
+                let executable = |candidate: &NativeOrderV1| -> FinancialResult<bool> {
+                    Ok(
+                        eligible_at_price(candidate.place.style, candidate.place.side, ticks)
+                            && self.demand_lots(
+                                candidate,
+                                ticks,
+                                OrderLiquidityRoleV1::Taker,
+                                remaining,
+                            )? > 0,
+                    )
+                };
+                if executable(other)? && executable(order)? {
+                    return Ok(true);
+                }
+            } else if match (order.place.style, other.place.style) {
+                (_, OrderStyleV1::Market) | (OrderStyleV1::Market, _) => true,
+                (
+                    OrderStyleV1::Limit { price_ticks: a },
+                    OrderStyleV1::Limit { price_ticks: b },
+                ) => {
+                    if order.place.side == 1 {
+                        a >= b
+                    } else {
+                        a <= b
                     }
-            }))
+                }
+            } {
+                return Ok(true);
+            }
+        }
+        Ok(false)
+    }
+}
+
+#[cfg(test)]
+mod touch_priority_tests {
+    use super::*;
+
+    #[test]
+    fn own_order_cannot_block_a_better_external_price() {
+        for side in [-1, 1] {
+            let limit = OrderStyleV1::Limit { price_ticks: 92 };
+            assert!(eligible_at_price(OrderStyleV1::Market, side, 92));
+            assert!(eligible_at_price(limit, side, 92));
+            assert!(eligible_at_price(limit, side, 92 - i64::from(side)));
+            assert!(!eligible_at_price(limit, side, 92 + i64::from(side)));
+        }
     }
 }

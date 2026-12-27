@@ -1,0 +1,34 @@
+{
+  "attempt": "CL332-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL332-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "34cb2ef28b983ebc60cf4d39fb47918f44f4a71d68cb1a10c433ccc9c5c98f90",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 96,
+  "trace_rows_per_role": 96,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_pinned_today_restore_posts_the_credit_once": 96
+  },
+  "trace_kinds": {
+    "restore": 96
+  },
+  "sha256": {
+    "test_copy.py": "d0675c64b134b7c47a318bb552dc8a5e14fe2b55ea2a6534eef01129d90076a4",
+    "plan_copy.md": "490342d5dfc15ebe44d84905f058553c0f24e005a7fb233bbac8648cfa6c54cc",
+    "direct.xml": "b2c3312b5bdfe939126c819e77ad3362a48d01a055e895bf7edb90dfd640c855",
+    "rebuilt.xml": "b345961ca177290278a866c88a43f48f9ae4d102fff5f8f1c0f65b342424850b",
+    "direct.trace.jsonl": "bdc72df68c06926c26f403c775ef744ea71979d8db87dd6697b6399dbb3d14dc",
+    "rebuilt.trace.jsonl": "bdc72df68c06926c26f403c775ef744ea71979d8db87dd6697b6399dbb3d14dc",
+    "report.md": "50b3f38e8bf1560a305f972dd6a79b3fa7ed4dcf87889f758eb96a07005eff7b",
+    "cleanup.json": "ad2fd1ce1e13b294761882b7ee0a3ee23be28af20df1541630f714f800bf6e33"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Restore trước payment và sau khi maker fill cùng tick. Kiểm không nhân đôi credit.",
+  "pinned_behavior_cases": 96,
+  "pass_count_by_junit_per_role": 96
+}

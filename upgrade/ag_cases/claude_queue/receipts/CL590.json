@@ -1,0 +1,36 @@
+{
+  "attempt": "CL590-03",
+  "profile": "Synthetic offline. test_turn_between_the_extremes",
+  "receipt": ".maturin/claude-review-01/receipts/CL590-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d6a8f3c8059ee97bf0c7ba127723059e2317ba924081bb3d2e3d793859e8b2a6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 84,
+  "trace_rows_per_role": 84,
+  "distinct_trace_request_hashes": 84,
+  "test_groups": {
+    "test_turn_between_the_extremes": 84
+  },
+  "trace_kinds": {
+    "new": 44,
+    "control": 36,
+    "different-rule": 4
+  },
+  "sha256": {
+    "test_copy.py": "03dca637d99cfccf6fe95a640571894b144a0c2cfc5f9ae0b719d5f83e0f661a",
+    "plan_copy.md": "485d0eda7df4a6893aef2ff5bd2f1534e17c813538f5cba43aabfdfca204beaf",
+    "direct.xml": "9e704d555d82c807ac3f34fa0b04733e36ddc90e2702de79cbc58afaacc8683c",
+    "rebuilt.xml": "8e6b2fff2a227ea263bbe28698e6e53de21ba35bb2447c6094ad4a67695c9abe",
+    "direct.trace.jsonl": "6d7d1de3dc04cc5f5758dfe3356e9f90687b9c25d24577462d34b96961be1ae6",
+    "rebuilt.trace.jsonl": "6d7d1de3dc04cc5f5758dfe3356e9f90687b9c25d24577462d34b96961be1ae6",
+    "report.md": "aa5fc9b8434fa98ff64798115f0c737866558b7b4418de2a57d8eb02ff957720",
+    "cleanup.json": "eb0b13038389a24ba8892519dad72141ed7b4f20355f6391dba4485fbc42ce2a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 84,
+  "assignment": "Đường OHLC và OLHC cùng nến nhưng có quay đầu giữa hai cực trị. Dùng tick và Nautilus khi cùng rule, ghi đường nào có bằng chứng, tránh suy biên PnL.",
+  "pass_count_by_junit_per_role": 84,
+  "parent": "F17"
+}

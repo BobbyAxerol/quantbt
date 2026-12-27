@@ -1,0 +1,38 @@
+{
+  "attempt": "CL587-04",
+  "profile": "Synthetic offline. test_replaced_future_keeps_the_past, test_restore",
+  "receipt": ".maturin/claude-review-01/receipts/CL587-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "610017389a4bcf5c644e04490339aca895f8024715ae5fd4a5a6260e1fb8cde3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 76,
+  "distinct_trace_request_hashes": 76,
+  "test_groups": {
+    "test_replaced_future_keeps_the_past": 4,
+    "test_restore": 24,
+    "test_two_alphas": 32
+  },
+  "trace_kinds": {
+    "control": 44,
+    "not-approved": 16,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "f98faccda773f8db3936209c6d67a24fc9faa01554114ef907f943c90b3260a7",
+    "plan_copy.md": "f67c83c4b5490cb706670fecf553b53b6b8b3bf3f8362dca465ac85ba9359f31",
+    "direct.xml": "90d5ff1cae171c8dd7a86da913c8cca42de649d3bb36a7fa4138317b3e08944c",
+    "rebuilt.xml": "1f2b1ed3fb021794fc70629ffdb9107f2519013dd9d88c8a3e0dd0da97c2af05",
+    "direct.trace.jsonl": "178561b118f7033418172785772a5206a9057da0f6e31b7b195e98f10b0adf90",
+    "rebuilt.trace.jsonl": "178561b118f7033418172785772a5206a9057da0f6e31b7b195e98f10b0adf90",
+    "report.md": "9708299403cb8382fd269ad92d686639d9a1a90a3d9cbfc9659632785288c742",
+    "cleanup.json": "1ae8a8f53c68dcf6af7b5283fb1f9a0caa2da95a0d60ea8a8dda16a534dbb7fa"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 76,
+  "assignment": "Hai alpha cùng mã khác bracket, một nhánh tự bác vì grid. Kiểm OCO không hủy sibling thuộc alpha khác và giữ queue của lệnh thường.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F17"
+}

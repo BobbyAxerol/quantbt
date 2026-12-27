@@ -1,0 +1,320 @@
+{
+  "scope": "CL540–563 on original pinned candidate",
+  "intake": {
+    "CL540-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 5,
+        "failed": 5
+      },
+      "manifest": "51c996cf1e7ba9c05b6aefa6582ef61d83ade3b0969ef25636faae6560a43f25",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL540.json",
+      "commit": "12e806d3819d8c044de3eb9208db245810ea6f37"
+    },
+    "CL541-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 21,
+        "failed": 12
+      },
+      "manifest": "557740548dc51653cf550a4ed4b4ac7ec3395c31271e69c2805b615644d601c6",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL541.json",
+      "commit": "6aeea29cb0d2dfd85b633b4c18ae307ec2b113b6"
+    },
+    "CL542-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 31,
+        "failed": 9
+      },
+      "manifest": "c873be8def3ff073c3e08d717d6e437da72fadcb988a03614a4ee53d7e00b0cd",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL542.json",
+      "commit": "17f3412b32bab38d0bcd82d648375107cb7d08c8"
+    },
+    "CL543-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 42
+      },
+      "manifest": "ba24c8305731cde06a1149f4ce0da927c454054e79b864f453102704efa948b9",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL543.json",
+      "commit": "4269a6b7008b75da402d90ae5131c5b9c9c6de3f"
+    },
+    "CL543-04": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 17,
+        "failed": 12
+      },
+      "manifest": "a412df9e02854af2d4a267b385fde8df1652ae1ebf5bb6cf59f5e024f17b4865",
+      "kind": "supplement",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL543-04.json",
+      "commit": "cb77896a1510ccee6cd26e1531267851e97bbed5"
+    },
+    "CL544-02": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 32,
+        "passed": 18
+      },
+      "manifest": "b12509e58f408258a44112ad758247f6b2683a16dba1e11b2b6b8bf09d9509bb",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL544.json",
+      "commit": "de5bdcfe43ddcece174723ab17c674a6abd3bbae"
+    },
+    "CL544-04": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 58,
+        "failed": 8
+      },
+      "manifest": "51fca36663f0879c3a1d8584206981a3d37b08860389d1217bd498d46fa9a8ed",
+      "kind": "supplement",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL544-04.json",
+      "commit": "471b9c3b2530a53529dea0bb077b1a19f6802f49"
+    },
+    "CL545-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 10,
+        "failed": 2
+      },
+      "manifest": "ca85eb668b26c3dcd4c4191dd05b1439b72e98da70ec6c16722c8676ee4e18fd",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL545.json",
+      "commit": "8f8d2e35a25b2485b1f706f4573174f3c744380b"
+    },
+    "CL546-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 15,
+        "failed": 3
+      },
+      "manifest": "bc7ca7e0bd452ccc1817a11d5209f8be159d83bc2a453d1feaea4e76c1a23082",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL546.json",
+      "commit": "c29fd0caf35be3c703f039b67cbcb79ad5db89fe"
+    },
+    "CL546-03": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 26,
+        "failed": 6
+      },
+      "manifest": "7d2d1ada600eec190be7aef095c4219767b8c6da62710b4d84a6d8996866edae",
+      "kind": "supplement",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL546-03.json",
+      "commit": "f3a0082cc35a3c1d87197621b7e4cfb03c02c669"
+    },
+    "CL547-01": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 4,
+        "passed": 12
+      },
+      "manifest": "67311de5ebc2bd062c144fb2251cf5f60fd055db5dc944d8e7e502af651735ac",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL547.json",
+      "commit": "5c40dec58be8c21a68656179af4ba92c480cce44"
+    },
+    "CL548-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 15,
+        "failed": 5
+      },
+      "manifest": "d6dac9fd813c81b7a2b3a11a20aa6e8aa240bef51fa333f4988835e770c6520b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL548.json",
+      "commit": "7d1de2ac88b4acff6cb8de5d1f8726a40abb2620"
+    },
+    "CL549-01": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 1,
+        "passed": 13
+      },
+      "manifest": "d38d8638cef3a46bed9a671b3f58241fe78e2e28c1f784016ba179d5c7df4018",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL549.json",
+      "commit": "bbfc54ca4e91b413005679ad8b0c6bfb5d5e0201"
+    },
+    "CL550-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 12
+      },
+      "manifest": "566dc2f09bc665b0ef58c1b8f5342124972b672951dba4c6147c1bfa66b364b7",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL550.json",
+      "commit": "a2d03ad983bcd30efbec684a21b6c53efbb50279"
+    },
+    "CL551-03": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 24,
+        "failed": 3
+      },
+      "manifest": "38fa824bba7fc78dfbe284843e1b74688696020e1d3ceb7174ac6a54773db96b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL551.json",
+      "commit": "2d17f626127b5808c9c5e3e7bb5993e30bf25a55"
+    },
+    "CL552-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 23
+      },
+      "manifest": "622c6d532cad47833ce868eb476b177509b17af572eac12d565164586e062dd4",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL552.json",
+      "commit": "6774415858f121fef395f7a0196ef2d480c64c40"
+    },
+    "CL553-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 12,
+        "failed": 2
+      },
+      "manifest": "70fd4fa3ae3b99ac962fd3020f0da544e2ffe41148042d31b8471dbcc2a90092",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL553.json",
+      "commit": "6ca61b8ad0a2a39edaeed80b6751302265ef9398"
+    },
+    "CL554-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 7,
+        "failed": 2
+      },
+      "manifest": "91237b0508411289d06cf23feef884a24cdf9110a3e05469f79ec2edf8db4ee7",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL554.json",
+      "commit": "fe86c7c80bc221896202524416e22ddffd9a9d52"
+    },
+    "CL555-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 12,
+        "failed": 4
+      },
+      "manifest": "922c32ed9ebea4e7885f1ed4ce478220935f617fcdcefa03fb9381d2115fcebc",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL555.json",
+      "commit": "36d7bdb6b24fb434ac12a6de2b45ef3b0755709b"
+    },
+    "CL556-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 38,
+        "failed": 10
+      },
+      "manifest": "b688b1a659e078e2732a8b9ef40adc6803edc0817f901b90102acd7b09d6b630",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL556.json",
+      "commit": "fce20f6735eb02d577d2cd6694f281a912d8d964"
+    },
+    "CL557-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 36,
+        "failed": 8
+      },
+      "manifest": "fa51628a1acce3b6cebc47337b7636e3ac030e0f49ec1b10da85d982caa43cfa",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL557.json",
+      "commit": "02a26f15ac01e345abac784cf8ff9e8d04b8d0cd"
+    },
+    "CL558-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 24,
+        "failed": 12
+      },
+      "manifest": "ef247430982e897f6245d23a5f2aa5759e1e46b231e3e1da76e113ff50d80a73",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL558.json",
+      "commit": "e213acc8873220f2df2fecba31d3d1df996cda53"
+    },
+    "CL559-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 30,
+        "failed": 6
+      },
+      "manifest": "274aca885045f6cc08083e637fa242c8401394f632e5a4e172344ef30840264b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL559.json",
+      "commit": "8abc8863dfdfee57439838bdfec308742e497066"
+    },
+    "CL560-03": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 36,
+        "failed": 8
+      },
+      "manifest": "c2ecf8f687d3a538d7ecc41a9984688058676ec2ca850c79e3486205ee06f6e1",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL560.json",
+      "commit": "45a1408525011b402b4f5f89cfbfc1c5d0304b80"
+    },
+    "CL561-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 32,
+        "failed": 8
+      },
+      "manifest": "2d7f6f24d2662dbd9d3f17ac4ddf51c12af6fa64e446425b67ea761f0be6b29d",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL561.json",
+      "commit": "6da33c888bed0f55178bfbc9369753f57ccd481f"
+    },
+    "CL562-03": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 20,
+        "passed": 68
+      },
+      "manifest": "6edcc6f5d94438e188406545ff0bdc3acbbe0a4801a4a0c373d1bb1a7ad9e701",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL562.json",
+      "commit": "1226dfe39b5efa8379d2b6dbd65cdb0eeb7decad"
+    },
+    "CL563-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 52,
+        "failed": 20
+      },
+      "manifest": "286356572f0ac745155da5ad91e14715a4a00d8f8644c55828e2f97ae5013c51",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL563.json",
+      "commit": "8d8a0f4f535a536340f61d9483495bfaba5ebfca"
+    }
+  },
+  "ticket": "18631f9f1f2227b1fad475b52f7915cd69f2bd978318ef55d3679104546d9ee5",
+  "producer_reports": {
+    "FINAL_CL540_CL563_VI.md": "c9818a757897f2cbc5b9ab7129844a657637d049cc11f5c534572269faf5df90",
+    "F14_STATIC_REVIEW_VI.md": "182fecf6a0580ab56270e5ebba993ac980e20c40e95f1d0cdf1c980c072795bd",
+    "F18_STATIC_REVIEW_VI.md": "282fed7c750304537c186db46e4011be314c52f45a4e56e75d60ee4f74747134"
+  },
+  "artifacts": {
+    "core_prefix": "b0da76d4",
+    "elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49"
+  },
+  "records_per_role": {
+    "attempts": 24,
+    "pytest": 764,
+    "failed": 176
+  },
+  "supplement_per_role": {
+    "attempts": 3,
+    "pytest": 127,
+    "failed": 26
+  },
+  "limits": "Evidence verified independently from sealed inputs, JUnit and traces. Counts per role, not unique bugs. CL544-03 discarded oracle excluded. F13–18 unresolved on original pin. No installed claim for new source."
+}

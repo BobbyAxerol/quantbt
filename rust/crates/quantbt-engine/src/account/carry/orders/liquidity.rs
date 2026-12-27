@@ -65,7 +65,28 @@ impl CarrySessionV1 {
             .liquidity
             .clone()
             .ok_or(FinancialErrorV1::InvalidInput("liquidity not configured"))?;
-        let applied = book.apply(row, event.available_at)?;
+        let generation = book.generation();
+        let mut applied = book.apply_observed(row, event.economic_at, event.available_at)?;
+        // An exact retransmission of depth has no second match or client
+        // publication. Otherwise a retry can overtake the original receipt
+        // and refresh a stale price. Bar publication owns its own lifecycle.
+        // A repeated trade ID on a *new* sequence still advances the
+        // source chain. Never drop its predecessor link.
+        if applied == LiquidityApplyV1::Duplicate
+            && book.generation() == generation
+            && !book.spec().fidelity.is_bar_model()
+        {
+            return Ok(());
+        }
+        if applied == LiquidityApplyV1::Applied
+            && state.depth_predates_rules(row, event.economic_at)
+        {
+            // Retain the source sequence, but never offer its displayed
+            // quantity under a different price regime. Recovery needs
+            // another explicit reset in a higher epoch.
+            book.invalidate_symbol_at(row.symbol, event.available_at)?;
+            applied = LiquidityApplyV1::Gap;
+        }
         if applied == LiquidityApplyV1::Applied {
             DepthPriceRules::new(binding, state.price_tick_multiples[&row.symbol])
                 .validate_source(row)?;
@@ -77,7 +98,13 @@ impl CarrySessionV1 {
         if applied == LiquidityApplyV1::Applied
             && matches!(row.kind, LiquidityEventKindV1::Snapshot { reset: true })
         {
-            let estimates = row.levels.clone();
+            // A delayed reset may restore continuity without proving any
+            // executable size. Do not seed a queue from an expired estimate.
+            let estimates = if book.fresh(event.economic_at, event.available_at)? {
+                row.levels.as_slice()
+            } else {
+                &[]
+            };
             // A reset may not manufacture zero ahead at a truncated/unknown
             // working price. Such orders remain invalid until supported.
             for order in queue
@@ -93,12 +120,12 @@ impl CarrySessionV1 {
                     queue.cancel(order.order_id, event.available_at)?;
                 }
             }
-            queue.reset_symbol(row.symbol, row.epoch, &estimates, event.available_at)?;
+            queue.reset_symbol(row.symbol, row.epoch, estimates, event.available_at)?;
         }
         let print = if applied == LiquidityApplyV1::Applied
             && matches!(row.kind, LiquidityEventKindV1::Trade { .. })
         {
-            Some(queue.qualify_trade(&book, row, event.available_at)?)
+            Some(queue.qualify_trade_at(&book, row, event.economic_at, event.available_at)?)
         } else {
             None
         };
@@ -180,13 +207,25 @@ impl CarrySessionV1 {
         {
             return Err(FinancialErrorV1::DuplicateConflict);
         }
+        let source_dispatch = self
+            .clock
+            .registered_dispatch_v1(source_event_id)
+            .and_then(|(_, ordinal)| ordinal)
+            .ok_or(FinancialErrorV1::InvalidInput(
+                "undispatched liquidity source",
+            ))?;
         self.order_execution
             .as_mut()
             .expect("orders")
             .received_liquidity
             .as_mut()
             .expect("book projection")
-            .receive(row, source.available_at)
+            .receive(
+                row,
+                source.economic_at,
+                source.available_at,
+                source_dispatch,
+            )
     }
 
     pub(super) fn book_would_take(&self, order: &NativeOrderV1, at: i64) -> FinancialResult<bool> {
@@ -217,6 +256,8 @@ impl CarrySessionV1 {
             .order_execution
             .as_ref()
             .ok_or(FinancialErrorV1::InvalidInput("orders not configured"))?;
+        let before = self.maker_backing()?;
+        let holds = self.immediate_holds(symbol);
         let handles = state.indexes.active_priority_handles();
         let synthetic_stp = self.synthetic_stp_accounts().is_some();
         for handle in handles {
@@ -233,15 +274,20 @@ impl CarrySessionV1 {
             if order.place.symbol != symbol {
                 continue;
             }
+            let changed = self.pooled_mandate_changed(&order, event.available_at)?;
             let state = self.order_execution.as_mut().expect("orders");
             let arrival = state.liquidity_arrivals.remove(&order.place.order_id);
+            if changed {
+                self.terminate_order(event, order.place.order_id, "MAINTENANCE_MANDATE_CHANGED")?;
+                continue;
+            }
             let bar = state
                 .liquidity
                 .as_ref()
                 .expect("book")
                 .symbol_view(symbol)
                 .and_then(|source| source.bar);
-            if let Some(bar) = bar {
+            if let Some(bar) = &bar {
                 if state
                     .liquidity_arrived_at
                     .get(&order.place.order_id)
@@ -260,7 +306,9 @@ impl CarrySessionV1 {
                     continue;
                 }
             } else if matches!(order.place.style, OrderStyleV1::Limit { .. }) && !arrival {
-                self.rest_liquidity_order(event, &order)?;
+                if !self.deferred_spot_maker(&order, &holds)? {
+                    self.rest_liquidity_order(event, &order)?;
+                }
                 continue;
             }
             let levels = self
@@ -289,6 +337,18 @@ impl CarrySessionV1 {
                 order.place.tif,
                 OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
             );
+            // An arriving taker meets its own resting order whether or not
+            // anyone else quotes. A limit is not checked again once it rests.
+            if arrival
+                && bar.is_none()
+                && levels.is_empty()
+                && !order.place.post_only
+                && !synthetic_stp
+                && self.would_self_trade(&order)?
+            {
+                self.terminate_order(event, order.place.order_id, "STP_CANCEL_TAKER")?;
+                continue;
+            }
             if order.place.post_only || levels.is_empty() {
                 if immediate {
                     self.terminate_order(
@@ -316,7 +376,7 @@ impl CarrySessionV1 {
             let (_, next) = self.order_snapshot(order.place.order_id)?;
             self.rest_liquidity_order(event, &next)?;
         }
-        Ok(())
+        self.refresh_maker_queues(event, before, &holds)
     }
 }
 

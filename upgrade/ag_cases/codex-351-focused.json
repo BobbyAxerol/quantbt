@@ -1,0 +1,29 @@
+{
+  "status": "PASS_SCOPED_EXISTING_AG_TARGETS",
+  "baseline": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+  "source": "test_retry_after_empty_maintenance.py",
+  "sha256": "7d132d121abe7f5c288dd2ef9c60a3b1f87da1f79801cbc361b3b18b1e07a342",
+  "roles": {
+    "direct": {
+      "cases": 6,
+      "receipt": "89c1fdcd67e772a593cdd56dcedbf2828c5c745ee554c2b0f7efe97359ee6a99",
+      "peak_rss_kib": 271160,
+      "cpu_seconds": 6.225915368,
+      "core_members": 899,
+      "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+      "native_members": 2,
+      "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782"
+    },
+    "rebuilt": {
+      "cases": 6,
+      "receipt": "d9bb6145c2efbb3a469649ede7b0ca7063afc254e04c97988aa999581000d50c",
+      "peak_rss_kib": 269624,
+      "cpu_seconds": 6.432393446,
+      "core_members": 899,
+      "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+      "native_members": 2,
+      "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782"
+    }
+  }
+}

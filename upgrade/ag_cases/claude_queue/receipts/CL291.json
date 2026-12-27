@@ -1,0 +1,37 @@
+{
+  "attempt": "CL291-01",
+  "profile": "Offline synthetic. FOK depth and take-profit cancellation timing",
+  "receipt": ".maturin/claude-review-01/receipts/CL291-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2f93ffa450225978478aca565f04410c0ef1c704f5e0c66861baa66424f4e6b5",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_cancel_of_the_take_profit_around_the_touch": 16,
+    "test_pinned_today_not_approved_other_order_then_touch": 16,
+    "test_restore_during_the_cancel_race": 4
+  },
+  "trace_kinds": {
+    "main": 16,
+    "cancel": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "d01a491df3edc2494c4c03aa7602e13c6bdaf051275c075e1c13be793f01912b",
+    "plan_copy.md": "aaa7a54c5d6fa8f04526a56679e854db691d77f463bc4a3f958adc9c41c60e09",
+    "direct.xml": "31d703a9a282128d871da770d25242e97ed86d5f98b4ad120a76735c58334633",
+    "rebuilt.xml": "0526306051e7480c95afc9a9215d3840b3f57a00b042ab68eecd93e1887aa69d",
+    "direct.trace.jsonl": "106e863c0b5686a558b42ba4236e427431f1fc06860a8ebd616f0ed0c2956841",
+    "rebuilt.trace.jsonl": "106e863c0b5686a558b42ba4236e427431f1fc06860a8ebd616f0ed0c2956841",
+    "report.md": "28dfe0b56ca0f120e4111113762efadbe083155bbc471979544b0a3b02a3c56b",
+    "cleanup.json": "ae9d1ad2a2724905d7c3d5e7e74185a5ec4cc309d069fd5bd23f90fb31d94d8b"
+  },
+  "reviewer_reported": {
+    "requests": "32",
+    "comparisons": "16"
+  }
+}

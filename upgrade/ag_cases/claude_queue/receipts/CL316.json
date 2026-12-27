@@ -1,0 +1,89 @@
+{
+  "attempt": "CL316-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL316-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bf3c6d4557dd03c40b9bdc2fbf8a08b9fb8422009d0810aedf6a9df41a20dcbd",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 46,
+  "trace_rows_per_role": 46,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_budget_exhausted_cancels_and_keeps_the_last_accepted_revision": 4,
+    "test_outside_amend_is_refused_before_the_run": 24,
+    "test_outside_cancel_after_the_owner_amend_ends_the_new_revision": 2,
+    "test_owner_amend_accepted": 2,
+    "test_owner_amend_rejected_keeps_the_old_revision": 2,
+    "test_owner_second_attempt_after_the_rejection": 2,
+    "test_pinned_today_not_approved_outside_cancel_while_the_owner_amend_is_pending": 2,
+    "test_state_before_and_after_the_amend_takes_effect": 8
+  },
+  "trace_kinds": {
+    "owner": 6,
+    "budget": 4,
+    "outside_cancel": 4,
+    "frontier": 8,
+    "guard": 24
+  },
+  "sha256": {
+    "test_copy.py": "6885a5b0c689218850b54160e474f93ca032a29705d46e62f224cb78c298a5da",
+    "plan_copy.md": "564396aa1ca6e0acd012168364c85b6b8629022c53fcdff2f51b8766977edbc0",
+    "direct.xml": "cbc7d4e658505b492eec10d0ed8cd5dfdc15fd552084b5025a141925ca5e7e4c",
+    "rebuilt.xml": "27c899b4a1a3a11e5d14a96826f11b642bf7bc10c1f3256b3a60141a753d2a55",
+    "direct.trace.jsonl": "2aad84a035f24d9a2b3faf459f52db9241323616b44edd50376848988225990c",
+    "rebuilt.trace.jsonl": "2aad84a035f24d9a2b3faf459f52db9241323616b44edd50376848988225990c",
+    "report.md": "4343cd38a7f4d4d48e60272feaef940af1c07bf4287425100d640229b14509a2",
+    "cleanup.json": "1c3c05d64830f4af8f96ed1e72360a3a6d187e87393140e89b85008432b49c91"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "Chủ task tự sửa nếu được hỗ trợ, so sửa từ ngoài bị chặn. Xác minh revision con cũ còn nguyên.",
+  "sample_trace": {
+    "test_id": "test_pinned_today_not_approved_outside_cancel_while_the_owner_amend_is_pending[buy]",
+    "request_hash": "44127749662cf3face09dac4584e1b9dfbdbb38847a51e6b41a0a5e9dca0c7a6",
+    "expected": {
+      "amends_sent": [
+        100
+      ],
+      "cash": 20000,
+      "hold": 500,
+      "lots": 0,
+      "price": 100,
+      "refused": [
+        "ORDER_ACTION_ALREADY_PENDING"
+      ],
+      "revision": 3,
+      "working": true
+    },
+    "observed": {
+      "amends_sent": [
+        100
+      ],
+      "cash": 20000,
+      "hold": 500,
+      "lots": 0,
+      "price": 100,
+      "refused": [
+        "ORDER_ACTION_ALREADY_PENDING"
+      ],
+      "revision": 3,
+      "working": true
+    },
+    "proposed": {
+      "amends_sent": [
+        100
+      ],
+      "cash": 20000,
+      "hold": 0,
+      "lots": 0,
+      "price": 99,
+      "refused": [],
+      "revision": 1,
+      "working": false
+    }
+  },
+  "pinned_behavior_cases": 2,
+  "pass_count_by_junit_per_role": 46
+}

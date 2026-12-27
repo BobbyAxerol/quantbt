@@ -1,0 +1,67 @@
+{
+  "attempt": "CL527-04",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL527-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "58012c8e47ff52d6c6f35ffc27d811b21a6a35b37ab80be16040aa724f6fd248",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_opposite_sides_with_their_own_ids": 2,
+    "test_shared_source_event_across_segments_is_refused": 8,
+    "test_shared_source_event_is_refused_in_one_run": 2,
+    "test_trade_id_is_scoped_to_the_symbol": 8
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 2,
+    "guard": 10
+  },
+  "sha256": {
+    "test_copy.py": "e30d143bc3fe83c583433a17c3a97dc5f94ed387e81a7a0f74b9d89d62eae65e",
+    "plan_copy.md": "c96aaaee2434ec2592054aaebcdc78092e64e5a2c33d163c2198833440a93ad7",
+    "direct.xml": "3059cffbeb56ad27debb88ae6ab588a3548ee8429f7c00079cd7fcfc3fcbf465",
+    "rebuilt.xml": "2f37a02a0ae4be744ed6d9ccebd0dbc5229c60264346920dfb782ec9cdc4f14e",
+    "direct.trace.jsonl": "f8716449c40b629cfcd64e545a5da82169b1b771a704249fe26c04ee0f11b31e",
+    "rebuilt.trace.jsonl": "f8716449c40b629cfcd64e545a5da82169b1b771a704249fe26c04ee0f11b31e",
+    "report.md": "136627aa34a4e6fccd3bad1702f77719b93b12be18688aa2be583216e5f5b0f8",
+    "cleanup.json": "e43ca560f00d46211b5e804d75c45ca8df3d26bcab31d9005b9116a7cc9ef0e7"
+  },
+  "failed_ids": [
+    "test_shared_source_event_across_segments_is_refused[-1-v1-list]",
+    "test_shared_source_event_across_segments_is_refused[-1-v1-nested]",
+    "test_shared_source_event_across_segments_is_refused[1-v1-list]",
+    "test_shared_source_event_across_segments_is_refused[1-v1-nested]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Ledger, APF và RI theo receipt, hai mã trùng trade ID khác side.",
+  "finding": "F13",
+  "sample_trace": {
+    "test_id": "test_shared_source_event_across_segments_is_refused[1-v1-list]",
+    "request_hash": "a272cc3c69a5c36408130e00c6a9d119cd985e8bc9e5a3bc3d88c32f7276fecb",
+    "expected": [
+      "REFUSED",
+      null
+    ],
+    "observed": [
+      {
+        "counts": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "fee_cents": 12,
+        "net_cents": 88,
+        "win_rate": 0.5
+      },
+      null
+    ]
+  },
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 16
+}

@@ -489,6 +489,32 @@ impl CarrySessionV1 {
         })
     }
 
+    // The continuation runs after all local commands from one path visit.
+    // Only a confirmed sibling cancellation can free committed exit lots.
+    // Match the dispatch cause, since many visits share a minute close.
+    fn released_protection_lots(&self, continuation: &CarryEventV1) -> bool {
+        let [visit] = continuation.causes.as_slice() else {
+            return false;
+        };
+        let Some(state) = self.order_execution.as_ref() else {
+            return false;
+        };
+        state.reports.values().rev().any(|row| {
+            row.report.kind == OrderReportKindV1::Canceled
+                && row.report.terminal_unfilled_count > 0
+                && self.economic.get(&row.cause).is_some_and(|command| {
+                    command.causes.as_slice() == [*visit]
+                        && matches!(&command.action, CarryActionV1::Order(
+                            OrderActionV1::ModeledBarProtectionVisitV1 {
+                                action: ModeledBarProtectionActionV1::Command(OrderCommandV1 {
+                                    kind: OrderCommandKindV1::Cancel { order_id }, ..
+                                }), ..
+                            }
+                        ) if *order_id == row.report.order_id)
+                })
+        })
+    }
+
     pub(super) fn validate_modeled_protection_history(&self) -> FinancialResult<()> {
         use ModeledBarProtectionActionV1::*;
         let mut cursors = Vec::new();
@@ -616,9 +642,10 @@ impl CarrySessionV1 {
                     };
                     let parent = self.economic.get(cause).ok_or(SCOPE)?;
                     if !matches!(&parent.action, CarryActionV1::Order(OrderActionV1::ModeledBarProtectionVisitV1 {
-                        agenda: old, next: index, cursor: at, action: Plain(_) | Observe { .. } | ChildTouch { .. },
-                        ..
-                    }) if old == agenda && index == next && at == cursor)
+                        agenda: old, next: index, cursor: at, action: previous, ..
+                    }) if old == agenda && index == next && at == cursor
+                        && (matches!(previous, Plain(_) | Observe { .. } | ChildTouch { .. })
+                            || (matches!(previous, Continue) && self.released_protection_lots(parent))))
                     {
                         return Err(SCOPE);
                     }
@@ -749,9 +776,12 @@ impl CarrySessionV1 {
                 }
                 return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));
             }
-            Continue => {
+            Continue if !self.released_protection_lots(event) => {
                 return self.advance_modeled_protection(event, symbol, agenda, next, Some(cursor));
             }
+            // Reconcile the released amount at this cursor. Any new child
+            // still has to wait for a strictly later touch after its birth.
+            Continue => {}
             ChildTouch {
                 order_id,
                 price_ticks,

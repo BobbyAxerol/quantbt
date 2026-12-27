@@ -1,0 +1,43 @@
+{
+  "attempt": "CL667-02",
+  "profile": "Synthetic offline. test_between_fill_and_mandate, test_filled_before_mandate",
+  "receipt": ".maturin/claude-review-01/receipts/CL667-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "9b194fa62f6b27f3fbb11fd3e0d83d18eec2c0db51c0d3a60f3d17e6f1dac21c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 35,
+  "trace_rows_per_role": 35,
+  "distinct_trace_request_hashes": 35,
+  "test_groups": {
+    "test_between_fill_and_mandate": 4,
+    "test_filled_before_mandate": 20,
+    "test_no_tp": 2,
+    "test_pinned_today_not_approved_shared_depth": 2,
+    "test_restore": 3,
+    "test_still_resting_at_mandate": 4
+  },
+  "trace_kinds": {
+    "end": 20,
+    "control": 6,
+    "mid": 4,
+    "restore": 3,
+    "not-approved": 2
+  },
+  "sha256": {
+    "test_copy.py": "1e11c57bc117030350b74cb28c44b768e99f7bd981b12e59dce001210e85218e",
+    "plan_copy.md": "c03cb85d774878b2fb296b5c822fb72ccae7d6f5cb206c801a209ae3e898d611",
+    "direct.xml": "f752b18be0fb55ee9ae167833efb95795b791cd4ddb39200caee84c723a036f1",
+    "rebuilt.xml": "2407fd5ffefdbed2285c082ef22a87e8fb7ada7b7a2dd966c4c3e414e5ef3b19",
+    "direct.trace.jsonl": "1a8f087a5b2bf7a3940ae59b7d31f43fbbae6089a911a9da290d77e0b2b0bc47",
+    "rebuilt.trace.jsonl": "1a8f087a5b2bf7a3940ae59b7d31f43fbbae6089a911a9da290d77e0b2b0bc47",
+    "report.md": "ddc7d01ec367b63afa0dbc9e66d081465fb56b39c36c360c46539359c191ccfe",
+    "cleanup.json": "0b707c324895584c4f7934ddad90fec9ac878d495cdd801d01cc9ab8b8abf5c0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 35,
+  "assignment": "Thay GTD hết hạn bằng khớp hết trước cùng mandate. Tách quyền dùng depth và release margin.",
+  "pass_count_by_junit_per_role": 35,
+  "parent": "F18"
+}

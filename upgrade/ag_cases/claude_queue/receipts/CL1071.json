@@ -1,0 +1,50 @@
+{
+  "attempt": "CL1071-02",
+  "profile": "Synthetic offline. test_control_rate_stays_zero, test_control_zero_rate_after_a_loss",
+  "receipt": ".maturin/claude-review-01/receipts/CL1071-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "025c34adbf90f93af70ce31982bdefc362b819e057ee8daf2598aecd9eb769ec",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 44,
+  "test_groups": {
+    "test_control_rate_stays_zero": 4,
+    "test_control_zero_rate_after_a_loss": 4,
+    "test_mid_state": 4,
+    "test_nav_one_cent_against_a_fraction": 2,
+    "test_negative_nav_with_a_zero_rate": 2,
+    "test_one_quantum_at_nav_zero": 12,
+    "test_quantum_after_an_unrealized_loss": 4,
+    "test_rate_changes_during_the_run": 3,
+    "test_restore": 6,
+    "test_the_client_closes_after_it_hears": 3
+  },
+  "trace_kinds": {
+    "quantum": 12,
+    "loss": 4,
+    "not-approved": 4,
+    "control": 8,
+    "mid": 4,
+    "restore": 6,
+    "update": 3,
+    "clock": 3
+  },
+  "sha256": {
+    "test_copy.py": "ee0a81699dbaafe4a04fbb31c8ee1386e747f4e797f5cf3a65b8d6a536174235",
+    "plan_copy.md": "c760bb561d1fac438c231d9438d86fba5d1dd1a215a532316c76c8e27f2dba3b",
+    "direct.xml": "b0f0125a4d409c61cd48ab5e442fa0bed662a5ac5c87ca37547a24b4a6f8325d",
+    "rebuilt.xml": "6c0cc6b7de195edd5ce29749e150df89c5338e93872c5825ad42a30db3dfff2b",
+    "direct.trace.jsonl": "d7cf5e9ce9a884f5265158622f40c0a652abad1f2fc858ac2d75a4c6ca6ec1ed",
+    "rebuilt.trace.jsonl": "d7cf5e9ce9a884f5265158622f40c0a652abad1f2fc858ac2d75a4c6ca6ec1ed",
+    "report.md": "0e8eafd039497765bd1af9d06fa329e6d6207179f1246acbe2737d259a42792d",
+    "cleanup.json": "e7874ffd54e24665d660b334e5dc90f0b60dde0ca398e8b3428ca0659b3c404e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 44,
+  "assignment": "NAV quá sát phí đóng. Kiểm đổi MMR từ zero sang một quantum.",
+  "pass_count_by_junit_per_role": 44,
+  "parent": "F18"
+}

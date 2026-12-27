@@ -1,0 +1,92 @@
+{
+  "attempt": "CL1360-02",
+  "profile": "Synthetic offline. test_a_new_order_after_the_deposit_and_before_the_receipt, test_control_the_same_fill_without_a_rebate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1360-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "0474a660bfd43d6e43e5b0facec11ba9f9ac1ece015b49b55069e0228cf13521",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_a_new_order_after_the_deposit_and_before_the_receipt": 4,
+    "test_control_the_same_fill_without_a_rebate": 4,
+    "test_control_without_the_deposit": 4,
+    "test_rebate_posted_after_the_admission": 6,
+    "test_rebate_posted_before_the_admission_and_heard_after_the_deposit": 4,
+    "test_record_the_deposit_on_the_admission_clock": 2,
+    "test_restore_around_the_deposit": 6,
+    "test_the_deposit_one_clock_before_the_admission": 4,
+    "test_the_rebate_of_the_order_itself": 4
+  },
+  "trace_kinds": {
+    "new": 22,
+    "control": 8,
+    "not-approved": 2,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "3bc47e80bef9776e6ecb005b7658a76865437372833fc77979a367a3b96acbe6",
+    "plan_copy.md": "d3d8df416c5bcd24e721c1ad77fba3fbeb181b52e4e3f6a116a74928de58cad5",
+    "direct.xml": "bbed9ba3f2a561489402014bdb7e09525ef1850c1c3d3089dc0cb368fb89620e",
+    "rebuilt.xml": "350bf665fcd71c865ad10e0b1725905a04592703e2404cc0c90c13968ce84cd1",
+    "direct.trace.jsonl": "6b6a7080eba3593f6778342445e896fa2987d544f00af620c3e7a228afda7af6",
+    "rebuilt.trace.jsonl": "6b6a7080eba3593f6778342445e896fa2987d544f00af620c3e7a228afda7af6",
+    "report.md": "35b074c50f991aad21874f6151887f73acc0ec03aa79178a76154807a1e684f0",
+    "cleanup.json": "04f249267af546ffe6aad424dcbf3f630eb4d3138660232edf2ecf87d4c2877e"
+  },
+  "failed_ids": [
+    "test_rebate_posted_after_the_admission[799-buy]",
+    "test_rebate_posted_after_the_admission[799-sell]",
+    "test_restore_around_the_deposit[799-22-20]",
+    "test_restore_around_the_deposit[799-22-21]",
+    "test_the_deposit_one_clock_before_the_admission[299-buy]",
+    "test_the_deposit_one_clock_before_the_admission[299-sell]",
+    "test_the_rebate_of_the_order_itself[699-buy]",
+    "test_the_rebate_of_the_order_itself[699-sell]"
+  ],
+  "reported_distinct_hashes": 38,
+  "assignment": "Tiền nạp, khoản vay và hoàn phí. Kiểm deposit tới trước receipt rebate nhưng sau admission.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_rebate_posted_after_the_admission[799-buy]",
+    "request_hash": "482cc366ef5641822a0e4eb05787ef32d93e29ec2ad66648d624ce4c3c894ac6",
+    "observed": {
+      "cash": 8299,
+      "filled": {
+        "302": 8,
+        "403": 0
+      },
+      "heard": [
+        [
+          22,
+          29
+        ]
+      ],
+      "lots": [
+        5,
+        9
+      ]
+    },
+    "expected": {
+      "cash": 8399,
+      "filled": {
+        "302": 0,
+        "403": 0
+      },
+      "heard": [
+        [
+          22,
+          29
+        ]
+      ],
+      "lots": [
+        5,
+        1
+      ]
+    }
+  }
+}

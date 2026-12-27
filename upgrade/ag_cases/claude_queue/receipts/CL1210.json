@@ -1,0 +1,64 @@
+{
+  "attempt": "CL1210-01",
+  "profile": "Synthetic offline. test_budget_and_actual_fee, test_restore_post_only_one_short",
+  "receipt": ".maturin/claude-review-01/receipts/CL1210-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "69a02dea97ef43e0b3b8559d75c573aaf5b4f5c87720d9fa7230e9512ad1e220",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_budget_and_actual_fee": 12,
+    "test_restore_post_only_one_short": 3
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "edc60ad80e778075f8787c4cc313cb501bc9a8326eeeec72aefbb2eb4784b462",
+    "plan_copy.md": "99faa1c9862baa803a02607bd2a717b613e451de5b2ce18c2eeb53842e0cc08c",
+    "direct.xml": "812c1e34603f18aa2d44a193ad93be439be305e98be6eaf74b1904088cbb657a",
+    "rebuilt.xml": "00577feede79f81625cf0cd2a1581ca09ce664df3991cf7dfaf2664c13bbfaad",
+    "direct.trace.jsonl": "0b7568395b0fa9f393e8735ae0b204c3f022504243da957147c082b1d7a5f3e9",
+    "rebuilt.trace.jsonl": "0b7568395b0fa9f393e8735ae0b204c3f022504243da957147c082b1d7a5f3e9",
+    "report.md": "e231eda4fafd2e01040bc8e64c58f5ec296c03a4cf6bc3ade1142237beb33211",
+    "cleanup.json": "a9f2b6e9368dc5ef051ab81807fb8fbdb782d17241091999e0548090b6cd9dc5"
+  },
+  "failed_ids": [
+    "test_budget_and_actual_fee[post-only-199]",
+    "test_restore_post_only_one_short[10]",
+    "test_restore_post_only_one_short[8]",
+    "test_restore_post_only_one_short[9]"
+  ],
+  "reported_distinct_hashes": 15,
+  "assignment": "CL890, rebate của lệnh đang xét. Kiểm đổi post-only thành taker không đổi lot, so dự phòng và actual.",
+  "pass_count_by_junit_per_role": 11,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_budget_and_actual_fee[post-only-199]",
+    "request_hash": "73dde7fe678a95cbdda4249b5bc713bab7c52c539b11875b949a1aeca63331e1",
+    "observed": {
+      "cash": 204,
+      "fills": [
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        10
+      ]
+    },
+    "expected": {
+      "cash": 199,
+      "fills": [],
+      "lots": [
+        5
+      ]
+    }
+  }
+}

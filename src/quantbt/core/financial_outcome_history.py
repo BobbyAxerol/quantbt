@@ -122,7 +122,7 @@ def _states(pages, side):
 def _projection(source):
     from .financial_outcome_projection import _recorded_context, _fills, _cash
     from .financial_position_episodes import project_financial_position_episodes
-    fills, contexts, ids = [], [], set()
+    fills, contexts, ids, events = [], [], set(), set()
     previous = None
     for segment in source.segments:
         segment.validate()
@@ -141,7 +141,10 @@ def _projection(source):
         operations, actual = _fills(segment.pages, metadata, account, currency, instruments)
         if any(row.operation_id in ids for row in actual):
             raise OutcomeInvalid("stable unique operation identities required across linked economic history")
+        if any(row.source_event_id in events for row in actual):
+            raise OutcomeInvalid("stable unique source event identities required across linked economic history")
         ids.update(row.operation_id for row in actual)
+        events.update(row.source_event_id for row in actual)
         net = sum((Fraction(row.after_realized_count-row.before_realized_count)-row.fee_count for row in actual), Fraction())
         _cash(segment.pages, operations, actual, opening, terminal, SimpleNamespace(currency=currency, net_count=net))
         fills.extend(actual)

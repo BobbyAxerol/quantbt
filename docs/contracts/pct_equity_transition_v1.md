@@ -38,7 +38,9 @@ $$
 u^*_{t,s} = \frac{E_t a_s w_{t,s}}{C_{t,s} q_s}.
 $$
 
-`alloc_per_trade=0.50` and `alloc_per_trade=50` both resolve to $a_s=0.50$.
+`alloc_per_trade=0.50` and `alloc_per_trade=50` both resolve to $a_s=0.50$,
+on the Numba and the Rust route, for a named-symbol mapping and for the final
+walk-forward account.
 When `use_pyramiding=False`, the input weight is first reduced to its sign;
 when it is true, the raw magnitude is retained.
 

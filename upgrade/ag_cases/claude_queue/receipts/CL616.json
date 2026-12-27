@@ -1,0 +1,65 @@
+{
+  "attempt": "CL616-01",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_money_books_and_the_moving_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL616-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "feb4324e82c38c44b68c049fb55a3704f8e09e93182fcf4a25a5d1ca3fd62a15",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 56,
+  "trace_rows_per_role": 56,
+  "distinct_trace_request_hashes": 56,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 24,
+    "test_money_books_and_the_moving_callback": 24,
+    "test_pinned_today_not_approved_every_other_id_in_a_copy": 8
+  },
+  "trace_kinds": {
+    "control": 24,
+    "contract": 24,
+    "not-approved": 8
+  },
+  "sha256": {
+    "test_copy.py": "7e4088ecb7f68730382f64a47838aa68e075ba9f7e6a00668f0b6f2a37f471c6",
+    "plan_copy.md": "ae1ee3050d3514695913ef8555241d2cf8f8d67b2e909941dc22aef378a10091",
+    "direct.xml": "d7f886094de64672f8f5c2c58ca9a1d7437d8044a4bd1b58ac1fed59be7eb37e",
+    "rebuilt.xml": "a8c1210ded542ecc1e1ddc37eea74a1127993dd4328083007003597b73f012f4",
+    "direct.trace.jsonl": "abb4fedf6bd77e896d38e7e101e50b2ff4e77bbcd2ee54ea7cd2c02d0c3d2fbc",
+    "rebuilt.trace.jsonl": "abb4fedf6bd77e896d38e7e101e50b2ff4e77bbcd2ee54ea7cd2c02d0c3d2fbc",
+    "report.md": "d00d782d1809457a7a5997d05e2d02df89b763becbcc31d966421def351cd8dc",
+    "cleanup.json": "db83d9cf1a4e488959a500830775b310bad1f07ca176f87accf9b723669f7b4b"
+  },
+  "failed_ids": [
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-fix10-pay12-move-at-report]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-fix7-pay9-move-at-pay]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-fix7-pay9-move-at-report]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-fix8-pay9-move-at-fixing]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-fix10-pay12-move-at-report]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-fix7-pay9-move-at-pay]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-fix7-pay9-move-at-report]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-fix8-pay9-move-at-fixing]"
+  ],
+  "reported_distinct_hashes": 56,
+  "assignment": "Chuyển khi nhận phí sau fill, thanh toán funding ở ns kế. So chủ tại fixing.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-fix7-pay9-move-at-report]",
+    "request_hash": "9ff2cfbf47a9513fc2548a4f9e9e84b4a703db8eec6c0b47812a599f6952e027",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": -10,
+          "b": 0
+        },
+        "entitled": {
+          "a": 10,
+          "b": 0
+        },
+        "received": 9
+      }
+    ]
+  }
+}

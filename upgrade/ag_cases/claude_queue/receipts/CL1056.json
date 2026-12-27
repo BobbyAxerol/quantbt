@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1056-01",
+  "profile": "Synthetic offline. test_a_quote_on_the_expiry_clock, test_expiry_next_to_the_payment",
+  "receipt": ".maturin/claude-review-01/receipts/CL1056-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2582a3b15b8807afc4a02ab6c34dd7697e89c11d369ac0568bbbe8620880ea5e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_a_quote_on_the_expiry_clock": 8,
+    "test_expiry_next_to_the_payment": 6
+  },
+  "trace_kinds": {
+    "new": 14
+  },
+  "sha256": {
+    "test_copy.py": "e78ce049c05db38b392451d1734612b3f6edc3ac4c65f15061bc1ecf41198358",
+    "plan_copy.md": "3b2c548cc89d2d4e3d69f67fafa5cce1aec52773afa30392fe5ab5e156a024fd",
+    "direct.xml": "caa6ff6738b25115bd7a0f4e4e9dd494ab30ea331c71728f4123ffb5949ba954",
+    "rebuilt.xml": "46a2f74c9022c5bb5f9b47a0fa30b49095bfe0023b46c377ae5b1bfa2702ab72",
+    "direct.trace.jsonl": "55a5aa5dbcdc41950b4efb7be4baaebabdcd6bc211fb7284cc18f9669043a204",
+    "rebuilt.trace.jsonl": "55a5aa5dbcdc41950b4efb7be4baaebabdcd6bc211fb7284cc18f9669043a204",
+    "report.md": "679dc1a79bc11179af8ea572206f500600c632aa49a3895abd04ab2ccc65bd7b",
+    "cleanup.json": "db4eb8890511153230dd9e549fadf333546c046994c560ea4683010362317f3e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Thanh toán và hủy cùng tick. Kiểm GTD và phí settlement trùng clock.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F15"
+}

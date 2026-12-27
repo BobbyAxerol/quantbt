@@ -2,25 +2,23 @@
 from dataclasses import dataclass, field
 from enum import Enum
 import json
-from pathlib import Path
 from types import MappingProxyType, SimpleNamespace as NS
 import weakref
 
 import numpy as np
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
-isolated_packages(Path(__file__).resolve().parents[2])
-
-from quantbt.core.research_audit import ColumnarResearchTableV1
-from tools.q121_runtime import campaign164_store as store
-from tools.q121_runtime import carry167_native_reference as ref
-from tools.q121_runtime import carry167_packed_archive as packed
-from tools.q121_runtime import carry167_score_supplement as codec
-from tools.q121_runtime import carry167_study_archive as archive
-from .test_carry167_study_archive import account, read, writer
-from .test_joint166_archive import replace_file
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1
+    from tools.q121_runtime import campaign164_store as store
+    from tools.q121_runtime import carry167_native_reference as ref
+    from tools.q121_runtime import carry167_packed_archive as packed
+    from tools.q121_runtime import carry167_score_supplement as codec
+    from tools.q121_runtime import carry167_study_archive as archive
+    from .test_carry167_study_archive import account, read, writer
+    from .test_joint166_archive import replace_file
 
 
 BINDING = dict(account=0, native_manifest_sha256="a" * 64,

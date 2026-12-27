@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1110-01",
+  "profile": "Synthetic offline. test_both_on_one_fill, test_fee_and_rebate_at_one_tick",
+  "receipt": ".maturin/claude-review-01/receipts/CL1110-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "584453e0e5122bb70cb0dc869e225809591ed646fae656b679facdfc25e957f3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_both_on_one_fill": 8,
+    "test_fee_and_rebate_at_one_tick": 56
+  },
+  "trace_kinds": {
+    "new": 56,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "dfdf15963825361e4a4f22bc0eaee733f072d948e805f889a994e23b792aaeb8",
+    "plan_copy.md": "ca1aa5c18efe88b9db54f1e6a571f39aa0599153d8fb93152a39a07fc73cfe20",
+    "direct.xml": "32d20b3c61ff85ce3c12aff59f5a8323c220fbb33ec50f83ab3d8974a099f129",
+    "rebuilt.xml": "a1681c647a660ca5094c687e64732ce7c7b88943536013dd0ce8d1c9fd3e7a17",
+    "direct.trace.jsonl": "d962e7329c75a4bb82b341633e3114546df498abe7a0af6832e2750d64922a08",
+    "rebuilt.trace.jsonl": "d962e7329c75a4bb82b341633e3114546df498abe7a0af6832e2750d64922a08",
+    "report.md": "c032ae92f0bb500b6e3a045fe85bf90fdd747779a54983d9db74d06c5280c86a",
+    "cleanup.json": "a85bcaf2406bc7505b5493d99a7a97db813a62b570540d8d11f7ad841cd301c7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 64,
+  "assignment": "Vòng đóng chính xác một quantum quanh hòa. Kiểm hòa đúng sau rebate và fee cùng tick.",
+  "workload_sidecars": "Absent on both roles. One classified trace per JUnit ID, matching on both roles.",
+  "pass_count_by_junit_per_role": 64,
+  "parent": "F13"
+}

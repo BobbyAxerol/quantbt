@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1007-03",
+  "profile": "Synthetic offline. test_guard_no_bracket_beside_maintenance, test_record_a_larger_order_for_the_last_lot",
+  "receipt": ".maturin/claude-review-01/receipts/CL1007-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2a195ff139e70242f6370ef426ffedde97412e2133ebfcb076218667d637dd8f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 12,
+  "trace_rows_per_role": 12,
+  "distinct_trace_request_hashes": 8,
+  "test_groups": {
+    "test_guard_no_bracket_beside_maintenance": 2,
+    "test_record_a_larger_order_for_the_last_lot": 2,
+    "test_restore_after_the_partial_liquidation": 2,
+    "test_the_rest_after_a_partial_liquidation": 6
+  },
+  "trace_kinds": {
+    "new": 2,
+    "control": 4,
+    "recorded": 2,
+    "guard": 2,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "094544c00780c57f73484c62d57a9f7bab3d20967db45964d67a17255360c8e1",
+    "plan_copy.md": "58a0191349383c2e9c11f92cf2c6e4b91649152508135294e0e11acc677f0436",
+    "direct.xml": "270ceb85076449069c704ea3881956449bf1ee11a8fe3f87055763b3a5ad9cda",
+    "rebuilt.xml": "9372798b788122398f72cd4cd4cb53ed51eb7be0efd6afe0eeac800e52d25c11",
+    "direct.trace.jsonl": "7456c8651216c9efb59fc39bfa6e1f27c19d0d5f6ea0fe4fa0e430407b4c3f72",
+    "rebuilt.trace.jsonl": "7456c8651216c9efb59fc39bfa6e1f27c19d0d5f6ea0fe4fa0e430407b4c3f72",
+    "report.md": "05d351942bbfb03a4ebafe4a4472a9b794a9566c45577dc2dde471f49f425dac",
+    "cleanup.json": "756940407b9af60064ef8b709a6596bece412995b7e4fb6ff562a31eff830adf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 8,
+  "assignment": "Giảm lot bảo vệ sát mức tối thiểu. Kiểm thanh lý một phần làm dư dưới mức sàn.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F17"
+}

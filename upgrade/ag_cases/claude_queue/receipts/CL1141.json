@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1141-02",
+  "profile": "Synthetic offline. test_late_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1141-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "dd55433e28f1d0f370e43402031d00c492f900a59915afe7db8cf884990262a3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_late_rate": 36
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 24
+  },
+  "sha256": {
+    "test_copy.py": "326a08aceabb213e7435180a5c6a9dcf36210b48e070d38cce7ad73c4021b660",
+    "plan_copy.md": "3ca0dbe54ed420489fc3893ccda80b28e7c9ffc0e97220340d3107294232e0ee",
+    "direct.xml": "bdf3531f5d5ee1114082d4018ab6bfc2465525abf81cfa3d26e0102d51e2ae80",
+    "rebuilt.xml": "4dcb1244eb8385955cfe3ea88140ac99b2ca545aa0ea5f6b9d5400ef03a36026",
+    "direct.trace.jsonl": "cbf502a98c5115c43f4ffb5c88e57c586745c8bb9e136265f2bb1c022417b40e",
+    "rebuilt.trace.jsonl": "cbf502a98c5115c43f4ffb5c88e57c586745c8bb9e136265f2bb1c022417b40e",
+    "report.md": "5416f5e02d85f8e5b8efe435d3ba690a10a00029a38fd4732175b982e5932347",
+    "cleanup.json": "d9f82712f050b168198701596b680ae3dbff29697b8620ff2ce159fd30830882"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "APF và RI với khoảng trống định giá. Kiểm FX đến sau NAV nhưng trước exposure.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13"
+}

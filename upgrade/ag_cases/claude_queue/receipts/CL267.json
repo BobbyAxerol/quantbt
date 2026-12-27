@@ -1,0 +1,36 @@
+{
+  "attempt": "CL267-02",
+  "profile": "Offline synthetic. First price tick at the reserve boundary",
+  "receipt": ".maturin/claude-review-01/receipts/CL267-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bb7c1b44a76c7458cc8f88f56e29057f6eeaed462617d3185838adc9425ca316",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 68,
+  "trace_rows_per_role": 72,
+  "distinct_trace_request_hashes": 68,
+  "test_groups": {
+    "test_guard_quantum_where_the_lower_bound_is_worth_nothing": 4,
+    "test_pinned_today_not_approved_first_price_that_moves_the_bound": 64
+  },
+  "trace_kinds": {
+    "pinned_today": 64,
+    "error": 4,
+    "guard": 4
+  },
+  "sha256": {
+    "test_copy.py": "a2289a828a1b1bf3dcdad2992dbe1a73fbf75c5e2a1947b149036f2c730e606e",
+    "plan_copy.md": "f125194d74aae2cf4954d74f989071625f6475ac4353b1b9f12924e67db18e3b",
+    "direct.xml": "1e41852cc300376c2c0195247e7b721db27b6819af3e9675319b06bcf2b39690",
+    "rebuilt.xml": "49208ef2106b089b27bc52ceace7e86b86cf2350de2339790f72eddb04048893",
+    "direct.trace.jsonl": "b105319a1cc6992e0024d94342cbc34173bb3010078ffa5b4d6c1037ea41557a",
+    "rebuilt.trace.jsonl": "b105319a1cc6992e0024d94342cbc34173bb3010078ffa5b4d6c1037ea41557a",
+    "report.md": "c2a6454e9d999012fcf93e2942e05834aa66b54f2d4eb9ae83a4e7df1743dc9d",
+    "cleanup.json": "119b843b90547fde57f5cd241f77df17c452f820052b580502e03651bbcf1779"
+  },
+  "reviewer_reported": {
+    "requests": "68",
+    "comparisons": "32"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "attempt": "CL1225-02",
+  "profile": "Synthetic offline. test_earned_earlier_paid_later, test_one_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL1225-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "75df049df4ca8e6e7139598cbc36f9484b7167c7d4b3488cfba1f3c9e0d81750",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 41,
+  "trace_rows_per_role": 41,
+  "distinct_trace_request_hashes": 41,
+  "test_groups": {
+    "test_earned_earlier_paid_later": 1,
+    "test_one_clock": 1,
+    "test_rebate_as_a_negative_fee": 4,
+    "test_restore": 12,
+    "test_state": 3,
+    "test_who_may_use_the_rebate": 20
+  },
+  "trace_kinds": {
+    "rebate": 20,
+    "mid": 3,
+    "restore": 12,
+    "not-approved": 2,
+    "fee-form": 4
+  },
+  "sha256": {
+    "test_copy.py": "1015273e4694a506a133765679e24ad0b341d4d2be36ba63d170a949b0d580e0",
+    "plan_copy.md": "c09eba0a4589a2a2842aa99b19dabad81e142311baea1609472308baaef10931",
+    "direct.xml": "02c29f1af2144c7cd9a98642c5f892ad823284e4f37ccb7897d554e30b689c43",
+    "rebuilt.xml": "8045bdf87c3315210a38d1d10a310744d371e060a021d8f65dde785fa19518d0",
+    "direct.trace.jsonl": "32e361eb87ac5ebca3c50288ef69a6c9a4b9966cc88e56a0cfcf446bf29c4d03",
+    "rebuilt.trace.jsonl": "32e361eb87ac5ebca3c50288ef69a6c9a4b9966cc88e56a0cfcf446bf29c4d03",
+    "report.md": "77d26d77903ad008a5b752035ed36f9d0e68a0a70dccf694c11a5dbeb7f79187",
+    "cleanup.json": "7b84959ca47d85448b86af318f6b205067d7a0a65a3c8e2c5728367c9530fbc3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 41,
+  "assignment": "CL794/904, NAV quanh zero. Kiểm đóng hết kèm rebate trả sau một tick, kiểm quyền dùng rebate.",
+  "pass_count_by_junit_per_role": 41,
+  "parent": "F18"
+}

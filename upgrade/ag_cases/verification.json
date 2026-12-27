@@ -1,0 +1,170 @@
+{
+  "candidate": {
+    "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+    "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+    "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+    "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+    "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+    "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+    "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+    "tools_base": "4d060b0",
+    "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+  },
+  "verdict": "PASS_LOCAL_SCOPED",
+  "manifest": "41a18a768ea41c04b3b123eeda61a898631a13d8f54a357946017c7c7742ddaf",
+  "files": 234,
+  "discovered": 2548,
+  "replayed_per_role": 390,
+  "round_ids": {
+    "AG276": 81,
+    "AG277": 48,
+    "AG278": 25,
+    "AG279": 61,
+    "AG280": 41,
+    "AG281": 66,
+    "AG282": 30,
+    "AG283": 21,
+    "AG284": 9,
+    "AG285": 8
+  },
+  "ag281_285_new": 57,
+  "ag281_285_regression": 77,
+  "history": "1508dc1c087bc4c0d9465afd7ee45dd320e560d077ff21ca76efa455db4d09e5",
+  "roles": {
+    "direct": {
+      "first": "7b20c1b4c3bef1618a20f7d9da946d1d4297bf93ca819cb5203d350461749619",
+      "second": "2347765cfc60f4b429b6a0d3ece79188913818fc715a12ab0fad00813c04963c",
+      "stream": {
+        "AG281": {},
+        "AG282": {},
+        "AG283": {
+          "stream.__init__": 32
+        },
+        "AG284": {
+          "stream.__init__": 32,
+          "stream.result": 15,
+          "stream.append": 16
+        },
+        "AG285": {
+          "stream.__init__": 31,
+          "stream.result": 29,
+          "stream.append": 11
+        }
+      },
+      "installed_hashes": {
+        "core": "5df98eb60cd565a115f35ac7ff329dc474b7ad952195e4b49cb01b89408cef5a",
+        "elf": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b"
+      },
+      "codex_junit": "8b0a77cb46cd36b97ac101651d526c6f582e37057557ffc843f45179c0923bae",
+      "negative_junit": "77304a83c0f5996511ce2cc8f81b0d3e1f649120df9180389f4b626be6532b54"
+    },
+    "rebuilt": {
+      "first": "871458558232321c019983aba7718e00579e523f2baa85d82ad4151ceb8e3951",
+      "second": "7cb1ccf853204876d92acd44a0661e27765525db1c19894befe981412ac96fce",
+      "stream": {
+        "AG281": {},
+        "AG282": {},
+        "AG283": {
+          "stream.__init__": 32
+        },
+        "AG284": {
+          "stream.__init__": 32,
+          "stream.result": 15,
+          "stream.append": 16
+        },
+        "AG285": {
+          "stream.__init__": 31,
+          "stream.result": 29,
+          "stream.append": 11
+        }
+      },
+      "installed_hashes": {
+        "core": "5df98eb60cd565a115f35ac7ff329dc474b7ad952195e4b49cb01b89408cef5a",
+        "elf": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b"
+      },
+      "codex_junit": "fbb735047f2a32e5b2c7bb1ab2efea9d40d6970dd1274f1ad732cd9385bf8794",
+      "negative_junit": "748720a48c413614ad6713e51145780b837629bd791dc86df30e1836d3d45df3"
+    }
+  },
+  "limits": [
+    "Discovery is not execution. Prior historical failures retained.",
+    "AG283 local position expectation and negative control added after intake.",
+    "No hosted CI, release or venue parity."
+  ],
+  "history_counts": {
+    "entries": 7446,
+    "verified_unchanged_entries": 7445,
+    "historical_exceptions": [
+      {
+        "manifest": "r79/attempt-001/sha256sums.txt",
+        "file": ".maturin/ag-audit/r79/attempt-001/run_ag.py",
+        "sha_actual": "b7417c5f2ceeb63a46b7630d781c54d51f03b63731fc638e47ceda73b2ea1f7c",
+        "sha_expected": "be09d1952fbabf6c17c7636ad137180998bc253555be6e5c4caa69aa71bc68fc",
+        "reason": "known extra terminal LF, unchanged"
+      }
+    ],
+    "checked_manifests": 247,
+    "exact_manifests": 246
+  },
+  "collected_without_replay_in_this_batch": 2158,
+  "review_sha256": "f123a1b3cda4c57f4a3a512a5290864d136053b323d3105a828149e550694970",
+  "codex": {
+    "codex_new": 328,
+    "regression": 204,
+    "files_by_count": {
+      "test_halt_trailing_settlement": 108,
+      "test_hedge_pool_queue_resync": 84,
+      "test_oma_bar1m_active_maintenance": 12,
+      "test_partial_profit_maintenance_retry": 64,
+      "test_queue_reveal_split_print": 96,
+      "test_stop_leaves_or_cancel": 96,
+      "test_trailing_quote_lifetime_fix": 72
+    },
+    "commit": "d1db06c43ace57c2243845a0364069e2efc2f3fd",
+    "negative_per_role": 8,
+    "review_sha256": "7cceb20b11f9d37767aa60360d33803a11f4a4daed15a0621e47a25b16e57835"
+  },
+  "combined_per_role": 930,
+  "codex_alias_extension": {
+    "status": "PASS_LOCAL_SCOPED",
+    "candidate": {
+      "commit": "a535935052fe936a25c5f3919a95e93abe332eeb",
+      "tree": "27dcb993f907d6bd9f4946db35a3416c1ebba722",
+      "core_wheel_sha256": "c5c996e32e1ec5de02341c59893840042fc8098780f9a9cf230ba0408eb92ee9",
+      "sdist_sha256": "b2e78c53e75274bcfbe09e94e19d2e4b5df48677a3e432ee42471b939f0b0a1e",
+      "native_wheel_sha256": "0aa183ea6c5c1d8abf68cf1f848d3cb90650fa8784a978b860d7212cc7f86782",
+      "elf_sha256": "c5c9d6373d88e35134208ba7648b154e69a62324b0c69bf4d1f03c0dc1643c5b",
+      "rust_manifest_sha256": "f0841619562c1bcdfdb21943e87c50b6ee2ccb6801417483ff078e93f536ffd5",
+      "tools_base": "4d060b0",
+      "tools_commit": "43fbdf6e5d57fd61cc44fc1e142a3f5a3deb7f7a"
+    },
+    "test": "354cf97ee5d2e4cf153936eb6117992fc172e75195e7f2965bcca0d04f9b9b64",
+    "direct": {
+      "junit": "513d587eea30d13d234ad42659b175b6fa1e9f89db98a8083ed5a3b6c3f6c06f",
+      "ids": 424,
+      "files": {
+        "test_triggered_replace_contention": 192,
+        "test_stop_leaves_or_cancel": 96,
+        "test_partial_stop_alias_chain": 128,
+        "test_reopen_stop_checkpoint": 8
+      },
+      "log": "b9604519e12fbfe9cfe2b4b28e1d0a3fa0fcf6591ea023c50502982557a6f6fc"
+    },
+    "rebuilt": {
+      "junit": "df86794dd54ac7b3239a616c9d522102946240456f225ff1614ff35dddd648de",
+      "ids": 424,
+      "files": {
+        "test_triggered_replace_contention": 192,
+        "test_stop_leaves_or_cancel": 96,
+        "test_partial_stop_alias_chain": 128,
+        "test_reopen_stop_checkpoint": 8
+      },
+      "log": "99fd65caa6332fc26d92e304a8b78b7cc4712e2efb800a6c2fba6468e23f9567"
+    },
+    "overlap_previous": 96,
+    "combined": 1258,
+    "combined_ids_sha256_sorted_lf": "20fe18c0201f1791547a619b250d265f5a4193359535977df47a9e807f88fced"
+  },
+  "including_alias_extension_per_role": 1258,
+  "combined_ids_sha256_sorted_lf": "01e64028ef833417202ab97438ee90aa93b964576761ba303274869d87b267a6"
+}

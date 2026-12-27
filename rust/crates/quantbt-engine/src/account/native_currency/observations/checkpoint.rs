@@ -97,7 +97,11 @@ impl<'de> Deserialize<'de> for FinancialObservationHistoryV1 {
             ));
         }
         let mut tail = None;
-        for row in data.rows {
+        for mut row in data.rows {
+            // Older checkpoints could retain the terminal frame in early rows.
+            row.prices.retain(|(_, _, p)| {
+                p.available_at <= row.clock.sampled_at && p.economic_at <= row.clock.sampled_at
+            });
             tail = Some(Arc::new(HistoryNode {
                 row,
                 previous: tail,

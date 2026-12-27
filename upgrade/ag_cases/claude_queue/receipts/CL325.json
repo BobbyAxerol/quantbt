@@ -1,0 +1,74 @@
+{
+  "id": "CL325",
+  "attempts": [
+    {
+      "attempt": "CL325-02",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL325-02",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "READY",
+      "manifest_sha256": "bac0ede85ec15276eb2f7010c95a57fa78f2e1791c3b6cc5a840ff6c7fb2af3d",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 80,
+      "trace_rows_per_role": 80,
+      "distinct_trace_request_hashes": 80,
+      "test_groups": {
+        "test_pinned_today_not_approved_minimum_fee": 80
+      },
+      "trace_kinds": {
+        "pinned_today": 80
+      },
+      "sha256": {
+        "test_copy.py": "29d9a4b093a2dfafbd37ab228d4c48f06c615a5c32e2897e6a6f1cf9d606b0ae",
+        "plan_copy.md": "37ceddb2d4d8911c81ab3b65cf37a82b710eebf0c1a8a20166ba29a3cb60958d",
+        "direct.xml": "56e9539b955240790e94a64797f5b9e3e8c33cd117416c31175cfea9e516394d",
+        "rebuilt.xml": "7aeb837c3909244d245ad70546a2c2fe3ac64e50311619715058df6edb383f6a",
+        "direct.trace.jsonl": "8ffd09c51b85d4df8408124a9b39072b5a6c9c3d537c9a0d0e5831cfa0fb9208",
+        "rebuilt.trace.jsonl": "8ffd09c51b85d4df8408124a9b39072b5a6c9c3d537c9a0d0e5831cfa0fb9208",
+        "report.md": "5da77e0201c7dddb26758281ac5c1dd1d8c4d7bef4587208d30c48d86739e080",
+        "cleanup.json": "58e9490c1aabb5398bf37a410a1f18001991db95b96bd41ea19b3fcb9a689626"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 80,
+      "assignment": "Chia close thành các lot không đều, thay duy nhất minimum fee per fill. Tách thiếu tiền và thiếu cận lỗ.",
+      "pinned_behavior_cases": 80,
+      "pass_count_by_junit_per_role": 80
+    },
+    {
+      "attempt": "CL325-05",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL325-05",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "READY",
+      "manifest_sha256": "81eaab0a6b53abf95898b83c68475a18fd8a3a7267c7ef078aeaf2b481b944fb",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 20,
+      "trace_rows_per_role": 92,
+      "distinct_trace_request_hashes": 81,
+      "test_groups": {
+        "test_pinned_cover_piece_by_piece": 20
+      },
+      "trace_kinds": {
+        "pinned_today": 92
+      },
+      "sha256": {
+        "test_copy.py": "94a899a58f470b6645665f8e50e225cd30fa731601fac564d74ef639c660c81c",
+        "plan_copy.md": "04fb8643ceae78701b5667a1d6f6f5946ca15062f555ea10705c2187f16600a6",
+        "direct.xml": "0993b28ba82b78f9299e0aea0379fb3040726b1a44bd6f7ebc55fdcd69ef8714",
+        "rebuilt.xml": "cc22a5f9a31584a8ca490630737c512f30f602c07abd4defd20e5bae5fc58cf1",
+        "direct.trace.jsonl": "aa46e2f881a84271d3f987a9dede693ef1dd74e756ab025317279dd1cf3dd0f3",
+        "rebuilt.trace.jsonl": "aa46e2f881a84271d3f987a9dede693ef1dd74e756ab025317279dd1cf3dd0f3",
+        "report.md": "5b4cc462b11ee8f2d5bc929347cf1aa644b96ff2b05bff6e3577f32f1afe25e7",
+        "cleanup.json": "09b55079864f5d10d76c99e92c88a5ecf8642b623498cba3005acdf2d47ed122"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 81,
+      "assignment": "Chia close thành các lot không đều, thay duy nhất minimum fee per fill. Tách thiếu tiền và thiếu cận lỗ.",
+      "pinned_behavior_cases": 20,
+      "pass_count_by_junit_per_role": 20
+    }
+  ],
+  "review": "Complementary matrices. Both kept under a single ID."
+}

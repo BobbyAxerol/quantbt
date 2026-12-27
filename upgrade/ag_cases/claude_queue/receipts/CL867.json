@@ -1,0 +1,36 @@
+{
+  "attempt": "CL867-01",
+  "profile": "Synthetic offline. test_one_tick_touch_and_fee_per_fill, test_restore_between_the_two_fills",
+  "receipt": ".maturin/claude-review-01/receipts/CL867-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "def89bb1a215f0d4ae9ac3b3ce27adb81a1da90c656e05cbac4837a483442072",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_one_tick_touch_and_fee_per_fill": 24,
+    "test_restore_between_the_two_fills": 8
+  },
+  "trace_kinds": {
+    "new": 24,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "fa2eebd2b37c94f675834a508504c1b3157ea95c3a5469e00b6aa5d5ad1802f0",
+    "plan_copy.md": "f45718424b0ce917d83bd55656d78994e4c8161cb3140e28b30f08b144276206",
+    "direct.xml": "e06e189e087c810c84c84fc0e2b9e061ad0b6e6008fd6a1b262561be4b2b76e9",
+    "rebuilt.xml": "b781463c0ecf9f6a03af66a5b23a15b1b8298481b2d9a2f55d71e5d5c71766d6",
+    "direct.trace.jsonl": "82f5514f7f9c2230c73a053e93fa42fd5690d832974fc1f93821d9f253b0c981",
+    "rebuilt.trace.jsonl": "82f5514f7f9c2230c73a053e93fa42fd5690d832974fc1f93821d9f253b0c981",
+    "report.md": "527af9ff30922f956836911db434346ffa28976e67fc9f3f0865b833e1b631b7",
+    "cleanup.json": "c3b047c3775ab9f817edae84e8b739044ff6f2a50d0870dda24af3cd0ae622da"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Trailing chạm đúng một tick sau partial TP, commission mỗi con",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F17"
+}

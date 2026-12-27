@@ -1,0 +1,37 @@
+{
+  "attempt": "CL773-02",
+  "profile": "Synthetic offline. test_refund_does_not_go_to_the_owner_who_opens_on_its_wake, test_refund_on_a_flat_account",
+  "receipt": ".maturin/claude-review-01/receipts/CL773-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "6f5d943372b3e0ba91358f3356bc468b000a78d5eaeda94e982df860c239d082",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 32,
+  "trace_rows_per_role": 32,
+  "distinct_trace_request_hashes": 32,
+  "test_groups": {
+    "test_refund_does_not_go_to_the_owner_who_opens_on_its_wake": 8,
+    "test_refund_on_a_flat_account": 16,
+    "test_restore_while_flat_between_the_close_and_the_refund": 8
+  },
+  "trace_kinds": {
+    "new": 24,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "06e1dd46a8d7c62149bd0f6a39be3ce783a2a97676798b726386065b83e10aa7",
+    "plan_copy.md": "547900db8f4407cc0422ef89c159585aa79680cb3d76630bfdb1383b198f5c70",
+    "direct.xml": "272e6b82fface451fc3662e1e556d6fad6c12465efc36939d1c7c4e4024976df",
+    "rebuilt.xml": "1a709bf3c59fbe717d73ada1c62d8841be5d6e5b162aeff70f02bc4123b05836",
+    "direct.trace.jsonl": "fa98be2e2f6d59c2f4856e4ae6a48c274582249b07e54b1b1cae2e024389becd",
+    "rebuilt.trace.jsonl": "fa98be2e2f6d59c2f4856e4ae6a48c274582249b07e54b1b1cae2e024389becd",
+    "report.md": "0f1842df99243e098d6a7429624b760db2935bd38b33e42af98861cd7f216b1d",
+    "cleanup.json": "45d38ed3e41c1c394f3510bb883f57b2efeac31402f16c3cc8495c54d1b3c886"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 32,
+  "assignment": "Sửa rate từ số khác zero về zero sau thanh lý. Theo dõi hoàn tiền cho owner cũ khi tài khoản phẳng.",
+  "pass_count_by_junit_per_role": 32,
+  "parent": "F15"
+}

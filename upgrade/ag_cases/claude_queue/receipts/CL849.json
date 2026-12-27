@@ -1,0 +1,36 @@
+{
+  "attempt": "CL849-03",
+  "profile": "Synthetic offline. test_deadline_around_the_gap_open, test_deadline_inside_the_gap_is_refused",
+  "receipt": ".maturin/claude-review-01/receipts/CL849-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "c67b3b09da83504b959c026ad8ffb5d9f69ebc10ddfef79f711f82d4a48ebbf2",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_deadline_around_the_gap_open": 32,
+    "test_deadline_inside_the_gap_is_refused": 8
+  },
+  "trace_kinds": {
+    "new": 32,
+    "guard": 8
+  },
+  "sha256": {
+    "test_copy.py": "9a8ebbf03ccc090498283bf32fe79b3060226e5e1b1bf8418e74a9ecedc2097d",
+    "plan_copy.md": "33d760c22d0f59ebc201554af50fbaa6bd25119ea44dfe4c691a9665bcd37117",
+    "direct.xml": "c8c69bc23df100fb46387846cc9eaf06b61e26cd75dbda86eb35e399dd54c8ec",
+    "rebuilt.xml": "aa24a3049e89bf463aa1f087a21ad05a6755a94814ab7626fac12485cd8bb88c",
+    "direct.trace.jsonl": "10d74ee85670b42e1463c7ed4377b0fdffa4643abe7a62bfc79a31b13b644abb",
+    "rebuilt.trace.jsonl": "10d74ee85670b42e1463c7ed4377b0fdffa4643abe7a62bfc79a31b13b644abb",
+    "report.md": "0f597ff330359ce1ba2f3074e1546cd956ec51da7b4a38f5050c497db4f31e1d",
+    "cleanup.json": "58c2f128406f95f63ac94545f94664a5e3757b7a2af18c8f4b410fb7108ddfed"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Hết hạn ở Open có gap, chỉ dời expiry một đơn vị clock",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F17"
+}

@@ -6,7 +6,7 @@ Native event-driven backend using a Numba matching kernel.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import InitVar, asdict, dataclass, field, replace
 import hashlib
 import math
 import os
@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 import numpy as np
 import pandas as pd
 
+from ..core.quantity_lattice import below_grid_minimum, signed_grid_value
 from ..core.event import (
     FILL_REASON_LIMIT_OPEN_IMPROVEMENT,
     FILL_REASON_LIMIT_TRIGGER,
@@ -51,6 +52,7 @@ from ..core.event import (
     ORDER_TYPE_MARKET,
     ORDER_TYPE_STOP_LIMIT,
     ORDER_TYPE_STOP_MARKET,
+    REJECT_EXPIRED_REPLACEMENT,
     REJECT_FOK_INSUFFICIENT_QUANTITY,
     REJECT_INSUFFICIENT_MARGIN,
     REJECT_INVALID_AMEND,
@@ -81,12 +83,13 @@ from ..core.event_contracts import (
     decide_bar_fill,
 )
 from ..core.constraints import QuantityConstraints, build_quantity_constraints, quantize_signed_quantity
-from .linear_package_preflight import apply_package_margin_policy
+from .linear_package_preflight import _ATOMIC_ADMISSION, apply_package_margin_policy
 from ..core.quantity_request import quantize_requested_quantity_v2,REQUESTED_QUANTITY_RULE_V2,deferred_target_quantity
 from .native_event_parent_outcomes import ParentOutcomeFacts, ParentOutcomeStore
 from .native_event_chronological import (
-    ChronologicalOHLCV1, apply_ingress_command, check_risk, margin_allows_fill, point_fill,
-    process_bar as process_chronological_bar, replacement_is_due, replacement_reject_reason,
+    ChronologicalOHLCV1, apply_ingress_command, check_risk, chronological_margins, margin_allows_fill, point_fill,
+    process_bar as process_chronological_bar, replacement_expired_at_ingress,
+    replacement_is_due, replacement_reject_reason,
 )
 from ..core.event_chronology_contract import (
     CHRONOLOGICAL_CONTRACT_IDS,
@@ -105,6 +108,7 @@ from ..core.arbitrage import (
     CrossExchangeArbSpec,
     FundingArbitrageSpec,
     IndexBasketArbSpec,
+    LinearPackageArbSpec,
     OptionsVolArbSpec,
     SizingPolicyKind,
     SpotPerpCashCarrySpec,
@@ -122,6 +126,7 @@ from ..core.order_compiler import (
     compile_order_intents,
 )
 from ..core.orders import Fill, OrderAction, OrderActivationPolicy, OrderCommand, OrderIntent
+from ..core.bankruptcy import disclose_funding_floor
 from ..core.capital_returns import retain_capital_prefix_on_deficit
 from ..core.preprocessor import (
     PreparedMarketArrays,
@@ -255,7 +260,11 @@ class NativeEventConfig:
     shadow_evidence_dir: Optional[str] = None
     _require_explicit_linked_oco: bool = field(default=False, repr=False)
 
-    def __post_init__(self) -> None:
+    # Package targets use observed closes, never the unordered wick matcher.
+    # Constructor-only context must not enter serialized config or cache keys.
+    _close_package: InitVar[Optional[LinearPackageArbSpec]] = None
+
+    def __post_init__(self, _close_package=None) -> None:
         clock = require_active_event_clock_contract(self.execution_contract)
         from ..core.order_ambiguity import validate_native_order_ambiguity_limit
         validate_native_order_ambiguity_limit(self.native_order_ambiguity_capture_limit)
@@ -324,7 +333,8 @@ class NativeEventConfig:
         if self.prepared_cache_max_bytes < 0 or self.prepared_cache_max_entries < 0:
             raise ValueError("prepared cache budgets must be >= 0")
         from ..core.ohlcv_sequence_notice import warn_legacy_sequence
-        warn_legacy_sequence(clock.contract_id)
+        if not isinstance(_close_package, LinearPackageArbSpec):
+            warn_legacy_sequence(clock.contract_id)
 
     @property
     def chronology(self) -> Optional[ChronologicalOHLCV1]:
@@ -1137,6 +1147,7 @@ class _NativeEventReactiveSession:
 
         self.current_pos = np.zeros(len(symbols), dtype=np.float64)
         self.equity = float(initial_capital)
+        self._equity_residual = 0.0
         self.liquidated = False
         self.liquidation_bar = -1
         self.liquidation_reason = LIQ_NONE
@@ -1165,7 +1176,7 @@ class _NativeEventReactiveSession:
         self.actual_fill_groups = {}
         from ..core.strategy_inventory import StrategyInventoryBook
         self.strategy_inventory = (None if chronology is None else StrategyInventoryBook(
-            symbols,contract_sizes,retain_details=self.retain_fill_ledger,quantity_steps=constraints.qty_step))
+            symbols,contract_sizes,retain_details=self.retain_fill_ledger,quantity_steps=constraints.qty_step,carry_cost=True))
         self.inventory_order_owners = {}
         self.owned_protection_groups = {}
         self._capacity_bar=-1
@@ -1321,7 +1332,7 @@ class _NativeEventReactiveSession:
             strategy_positions=(self.strategy_inventory.positions() if self.strategy_inventory is not None
                                 and self.strategy_inventory.enabled else {}),
             strategy_inventory=(self.strategy_inventory.context_view(prices=self._chronology_prices,
-                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                account_positions=self.current_pos,account_pnl=(self.equity-self.initial_capital)+self._equity_residual)
                 if self.strategy_inventory is not None and self.strategy_inventory.enabled else {}),
             _timestamp_is_ns=True,
         )
@@ -1397,7 +1408,7 @@ class _NativeEventReactiveSession:
     def _record_bar(self, bar: int) -> None:
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             self.strategy_inventory.record(bar=bar,prices=self._chronology_prices,
-                account_positions=self.current_pos,account_pnl=self.equity-self.initial_capital)
+                account_positions=self.current_pos,account_pnl=(self.equity-self.initial_capital)+self._equity_residual)
         local_bar = self.window.local(bar)
         init_margin, maint_margin = self._refresh_close_margin(bar)
         if self.equity_path is not None:
@@ -1588,6 +1599,10 @@ class _NativeEventReactiveSession:
         if self.strategy_inventory is not None and self.strategy_inventory.enabled:
             if len(self.inventory_order_owners)+len(aliases)>self.strategy_inventory.limit:
                 raise ValueError('strategy inventory order owner capacity exceeded before placement')
+        if replacing is not None and replacement_expired_at_ingress(self, bar, command):
+            self._event(bar, command, "reject", ORDER_STATUS_REJECTED,
+                        target_order_id=command.target_order_id, reject_code=REJECT_EXPIRED_REPLACEMENT)
+            return None
         if self._parent_attachment_rejected(command, aliases):
             self._event(bar, command, 'reject', ORDER_STATUS_REJECTED,
                         reject_code=REJECT_PARENT_OUTCOME_NOT_ELIGIBLE)
@@ -1753,7 +1768,7 @@ class _NativeEventReactiveSession:
                 self._cancel_state(bar, state, "cancel", ORDER_STATUS_CANCELED, command)
                 continue
             if (capacity_configured(self) and not reducing
-                    and qty<self.constraints.min_qty[state.symbol_col]):
+                    and below_grid_minimum(qty, step, 1., 1., self.constraints.min_qty[state.symbol_col])):
                 state.status=ORDER_STATUS_REJECTED;state.reject_code=13
                 self._event(bar,command,'reject',state.status,reject_code=13);self._terminalize_state(state)
                 continue
@@ -1764,9 +1779,10 @@ class _NativeEventReactiveSession:
             cs = float(self.contract_sizes[state.symbol_col])
             close = float(self.market_arrays.closes[bar, state.symbol_col] if self._chronology_prices is None
                           else self._chronology_prices[state.symbol_col])
-            trade_notional = abs(delta) * float(exec_price) * cs
+            trade_notional = signed_grid_value(abs(delta), float(exec_price), cs, step if self.chronology is not None else 0.)
             if (self.chronology is not None and not reducing
-                and trade_notional < self.constraints.min_notional[state.symbol_col]):
+                and below_grid_minimum(qty, step, float(exec_price), cs,
+                                           self.constraints.min_notional[state.symbol_col])):
                 state.status = ORDER_STATUS_REJECTED
                 state.reject_code = REJECT_MIN_NOTIONAL_AT_FILL
                 self._event(bar, command, "reject", state.status, reject_code=state.reject_code)
@@ -1838,6 +1854,11 @@ class _NativeEventReactiveSession:
                         and parent_fully_filled
                     )
                 ):
+                    # The parent's first execution may only offset other owners.
+                    # A managed exit needs actual inventory for this owner.
+                    if (child.command.owned_protection is not None and child.command.reduce_only
+                            and self.strategy_inventory.quantity(child.command.strategy_id, child.symbol_col) == 0):
+                        continue
                     child.waiting_parent = False
                     child.active = True
                     matching_queue.append(child)
@@ -1906,6 +1927,7 @@ class _NativeEventReactiveSession:
             event_status,
             target_order_id=state.command.order_id,
             related_order_id=state.command.order_id,
+            reject_code=state.reject_code,
         )
         self._terminalize_state(state)
 
@@ -1964,6 +1986,8 @@ class _NativeEventReactiveSession:
                 chronology_detail['reject_reason']='CAPACITY_FILL_BELOW_MINIMUM_QUANTITY'
             if reject_code == 14:
                 chronology_detail['reject_reason']='LIQUIDATION_LATCHED_ORDINARY_EXECUTION_DISABLED'
+            if reject_code == REJECT_EXPIRED_REPLACEMENT:
+                chronology_detail["reject_reason"] = "REPLACEMENT_EXPIRED_AT_INGRESS"
             if reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY:
                 chronology_detail["reject_reason"] = "FOK_INSUFFICIENT_ELIGIBLE_QUANTITY"
             if reject_code == REJECT_INVALID_AMEND:
@@ -2019,6 +2043,11 @@ class _NativeEventReactiveSession:
                                                          or getattr(state,'policy_disabled',False))
 
     def _terminalize_state(self, state: _ReactiveOrderState) -> None:
+        if (state.status == ORDER_STATUS_REJECTED and self.chronology is not None
+                and self.chronology.fill_capacity is not None):
+            # A match-time rejection retires the leaves without a cancel.
+            # Preserve the original command and any earlier partial fills.
+            state.working_qty = 0.0
         state.active = False
         state.waiting_parent = False
         state.policy_disabled = False
@@ -2098,15 +2127,15 @@ class _NativeEventReactiveSession:
         bar = int(bar)
         if not self.margin_dirty and self.margin_bar == bar:
             return self.last_initial_margin, self.last_maintenance_margin
-        init_margin = 0.0
-        maint_margin = 0.0
-        for s in range(len(self.symbols)):
-            p = self.current_pos[s]
-            if p != 0.0:
-                mark = self.market_arrays.closes[bar, s] if self._chronology_prices is None else self._chronology_prices[s]
-                notional = abs(p) * mark * self.contract_sizes[s]
-                init_margin += notional / self.leverages[s]
-                maint_margin += notional * self.maintenance_ratio
+        if self.chronology is not None and self._chronology_prices is not None:
+            init_margin, maint_margin = chronological_margins(self)
+        else:
+            init_margin = maint_margin = 0.0
+            for s, p in enumerate(self.current_pos):
+                if p != 0.0:
+                    notional = abs(p) * self.market_arrays.closes[bar, s] * self.contract_sizes[s]
+                    init_margin += notional / self.leverages[s]
+                    maint_margin += notional * self.maintenance_ratio
         self.last_initial_margin = float(init_margin)
         self.last_maintenance_margin = float(maint_margin)
         self.margin_bar = bar
@@ -2166,6 +2195,7 @@ class _NativeEventReactiveSession:
         self.liquidation_bar = int(bar)
         self.liquidation_reason = int(reason)
         self.equity = 0.0
+        self._equity_residual = 0.0
         self.current_pos[:] = 0.0
         self.actual_fill_groups.clear()
         self.owned_protection_groups.clear()
@@ -3557,6 +3587,7 @@ class NativeEventBackend:
         opens: Optional[Dict[str, pd.Series]] = None,
         _prepared_opens_arr: Optional[np.ndarray] = None,
         _prepared_contract_sizes: Optional[np.ndarray] = None,
+        _prepared_tick_sizes: Optional[np.ndarray] = None,
         _prepared_leverages: Optional[np.ndarray] = None,
         _prepared_fee_rates: Optional[np.ndarray] = None,
         _prepared_quantity_constraints=None,
@@ -3735,6 +3766,10 @@ class NativeEventBackend:
             for values in (constraints.qty_step, constraints.min_qty, constraints.min_notional):
                 if np.shape(values) != (len(symbol_list),) or not np.isfinite(values).all() or np.any(values < 0):
                     raise ValueError("chronological quantity constraints require aligned finite nonnegative values")
+        from ..core.venue_command import VenueExecutionCheck
+        VenueExecutionCheck(idx, chronology, self.config.account, self.config.execution,
+                            symbol_list, contract_sizes, constraints, ticks=_prepared_tick_sizes,
+                            instruments=instruments).validate(command_rows)
         if bind_raw_market:
             self._bind_raw_prepared_market(market_arrays, idx, symbol_list, closes, highs, lows, funding_rate)
 
@@ -3991,6 +4026,7 @@ class NativeEventBackend:
 
                 attach_native_accounting_audit(result, contract_sizes=contract_sizes)
                 attach_canonical_execution_trace(result)
+            disclose_funding_floor(result, contract_sizes)
             return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
         ambiguity_evaluated = np.zeros(compiled_commands.n_commands, dtype=bool) if plan.keep_command_terminal_state else None
@@ -4305,6 +4341,7 @@ class NativeEventBackend:
 
             attach_native_accounting_audit(result, contract_sizes=contract_sizes)
             attach_canonical_execution_trace(result)
+        disclose_funding_floor(result, contract_sizes)
         return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     def run_strategy(
@@ -4840,6 +4877,11 @@ class NativeEventBackend:
             scope_context = context if context is not None else session.context(int(bar))
             return self._expand_scoped_cancel_all_commands(rows, scope_context)
 
+        from ..core.venue_command import VenueExecutionCheck
+        venue_check = VenueExecutionCheck(idx, self.config.chronology, self.config.account,
+                                         self.config.execution, symbol_list, contract_sizes,
+                                         constraints, instruments=instruments)
+
         def quantize_reactive_schedule(commands: Sequence[OrderCommand]) -> tuple[OrderCommand, ...]:
             if not commands:
                 if execution_counters:
@@ -4952,6 +4994,7 @@ class NativeEventBackend:
             if effective_bar >= score_end_bar:
                 command_compile_ns += perf_counter_ns() - compile_started_ns
                 return (), len(commands)
+            venue_check.validate(commands, effective_bar=effective_bar)
             scheduled, ignored = self._retime_reactive_commands(
                 commands=commands,
                 effective_bar=effective_bar,
@@ -4959,6 +5002,8 @@ class NativeEventBackend:
                 emitted_order_ids=emitted_order_ids,
             )
             if scheduled:
+                # Generated IDs are only known after retiming the validated commands.
+                venue_check.validate_revisions(scheduled)
                 from ..core.order_group_policy import require_explicit_linked_oco_model, validate_fill_group_commands
                 if self.config._require_explicit_linked_oco:
                     require_explicit_linked_oco_model(scheduled)
@@ -5419,11 +5464,18 @@ class NativeEventBackend:
             from .native_event_chronological_score import run_score
             constraints=self._quantity_constraints(symbol_list,instruments=instruments,
                 qty_step=qty_step,lot_size=lot_size,slot_size=slot_size,min_qty=min_qty,min_notional=min_notional)
+            from ..core.venue_command import VenueExecutionCheck
+            VenueExecutionCheck(idx, self.config.chronology, self.config.account, self.config.execution,
+                                symbol_list, contract_sizes, constraints, instruments=instruments).validate(
+                command for _, command in compiled_commands.sorted_commands)
             return run_score(self, idx=idx, symbols=symbol_list, compiled=compiled_commands,
                 market_arrays=market_arrays, opens_arr=opens_arr, contract_sizes=contract_sizes,
                 leverages=leverages, fee_rates=fee_rates, initial=initial, maint=maint, slip=slip,
                 funding_enabled=funding_enabled, trading_days=trading_days,constraints=constraints)
 
+        from ..core.venue_command import bound
+        if any(bound(command) for _, command in compiled_commands.sorted_commands):
+            raise ValueError("venue execution requires the original V4 clock")
         if instruments is not None or any(v is not None for v in (qty_step,lot_size,slot_size,min_qty,min_notional)):
             raise NotImplementedError('compiled legacy score does not transport quantity constraints; use an explicit chronological profile')
 
@@ -5630,6 +5682,7 @@ class NativeEventBackend:
         min_notional: Optional[Union[float, Dict[str, float]]] = None,
         _retain_account_attribution: bool = False,
         _market_target_units: Optional[Sequence[float]] = None,
+        _package_prechecked: object = None,
     ) -> BacktestResultV2:
         self._reject_ambiguity_route("legacy OrderIntent execution")
         if require_active_event_clock_contract(self.config.execution_contract).contract_id != EVENT_LIFECYCLE_V2_NEXT_BAR_CLOSE:
@@ -5776,6 +5829,7 @@ class NativeEventBackend:
             attribution=attribution,
             order_reduce_only=np.asarray([item[1].reduce_only for item in compiled_orders.sorted_orders], dtype=np.bool_),
             market_target_units=market_targets,
+            package_prechecked=_package_prechecked is _ATOMIC_ADMISSION,
             resolved_order_delta=resolved_delta,
             target_min_qty=constraints.min_qty,
             target_min_notional=constraints.min_notional,
@@ -5853,6 +5907,7 @@ class NativeEventBackend:
                 "liquidation_reason": int(liq_reason),
             },
         )
+        disclose_funding_floor(result, contract_sizes)
         return retain_capital_prefix_on_deficit(result, self.config.account.maintenance_ratio)
 
     @staticmethod
@@ -6329,6 +6384,8 @@ class NativeEventBackend:
             except BaseException as error:
                 error.quantbt_partial_owner = session
                 raise
+        disclose_funding_floor(result, session.contract_sizes)
+        if getattr(session, 'chronology', None) is not None:
             return result
         return retain_capital_prefix_on_deficit(result, session.maintenance_ratio)
 
@@ -6829,7 +6886,16 @@ class NativeEventBackend:
                 if order_id in emitted_order_ids:
                     raise ValueError(f"duplicate reactive order_id={order_id!r}")
                 emitted_order_ids.add(order_id)
-            out.append(replace(command, timestamp=effective_ts, order_id=order_id))
+            scheduled = replace(command, timestamp=effective_ts, order_id=order_id)
+            if command.venue_digest is not None and command.order_id is None and order_id is not None:
+                # Only the generated local ID may change after venue preflight.
+                from ..core.venue_command import check_identity, venue_digest
+                check_identity(replace(scheduled, order_id=None))
+                scheduled = replace(scheduled, venue_digest=venue_digest(scheduled))
+            if command.venue_digest is not None:
+                from ..core.venue_command import snapshot_metadata
+                scheduled = replace(scheduled, metadata=snapshot_metadata(scheduled))
+            out.append(scheduled)
         return tuple(out), ignored
 
     @staticmethod
@@ -7950,6 +8016,7 @@ class NativeEventBackend:
             hedge_ratios=hedge_ratios,
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
         plan = self._apply_atomic_package_margin_policy(
             idx, plan, close_dict, contract_sizes, fee_rates, leverage,
@@ -8029,12 +8096,16 @@ class NativeEventBackend:
                 "do not route it through generic package execution. "
                 "Use QuantBTEndpoint.arbitrage_support_matrix() to inspect supported routes."
             )
-        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec)
+        supported = (CalendarSpreadSpec, FundingArbitrageSpec, SpotPerpCashCarrySpec, IndexBasketArbSpec, LinearPackageArbSpec)
         if not isinstance(spec, supported):
             raise TypeError("run_package_arbitrage requires a Phase G package-style arbitrage spec")
 
         idx = validate_datetime(datetime_index)
         symbols = [leg.symbol for leg in spec.legs]
+        if isinstance(spec, LinearPackageArbSpec):
+            from .linear_arbitrage_validation import validate_direct_package
+
+            spec = validate_direct_package(spec, self.config, closes, contract_size, leverage, funding_rate)
         close_dict, _, _, observed = align_portfolio_prices(closes, highs, lows, symbols, idx)
         contract_sizes = self._contract_size_for_spec(spec, contract_size)
         fee_rates = self._fee_rate_for_spec(spec)
@@ -8046,8 +8117,10 @@ class NativeEventBackend:
             signal=signal,
             closes=observed,
             hedge_ratios=hedge_ratios,
+            _defer_account_delta=isinstance(spec, LinearPackageArbSpec),
             defer_missing_closes=True,
             first_executable_bar=1,
+            contract_sizes=contract_sizes,
         )
         plan = self._apply_atomic_package_margin_policy(
             idx, plan, close_dict, contract_sizes, fee_rates, leverage,
@@ -8095,6 +8168,9 @@ class NativeEventBackend:
                 "contract_size": contract_sizes,
             }
         )
+        if isinstance(spec, LinearPackageArbSpec):
+            from .linear_arbitrage_validation import reconcile_linear_package
+            reconcile_linear_package(result, plan, close_dict, contract_sizes)
         return result
 
     @staticmethod
@@ -8131,6 +8207,7 @@ class NativeEventBackend:
             market_arrays=market_arrays,
             _retain_account_attribution=True,
             _market_target_units=targets,
+            _package_prechecked=_ATOMIC_ADMISSION if isinstance(plan.spec, LinearPackageArbSpec) else None,
         )
 
     def _apply_atomic_package_margin_policy(

@@ -1,0 +1,985 @@
+{
+  "scope": "CL564–603 on original pinned candidate",
+  "intake": {
+    "CL564-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 28,
+        "failed": 6
+      },
+      "manifest": "fd1e070f386a78434a52574af9bdaed8e43d2bf2a40aff2d175f6459ad64d5e2",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL564.json",
+      "commit": "adb3a641374ede984e93e6e80e22ef91e8055088",
+      "parent": "F18",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 34,
+        "failed": 6,
+        "trace_file_sha256": "d36f0c8c110046787d7919945a9b7e574a8250c6aced4a6b8aab2984fac9d68f"
+      }
+    },
+    "CL565-03": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 11,
+        "failed": 6
+      },
+      "manifest": "ebbc9869dc81e9c6391874f4f404939c66119ccf341d7a029724fcd1779878c8",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL565.json",
+      "commit": "efb5911eb03b565916bdf52b88c9bb01e7599062",
+      "parent": "F18",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 17,
+        "failed": 6,
+        "trace_file_sha256": "d1d0ba312b884e229ab0bdf5ba3e1e09e5c8951b13322053ab0c02037f0e7a8e"
+      }
+    },
+    "CL566-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 6,
+        "failed": 16
+      },
+      "manifest": "844e7fa042db548e479a26f8242cef720b00c30f6eb92d10e36d794578a428d4",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL566.json",
+      "commit": "a469f46ce512244fe4b6f81688d0a7f1b54b5d32",
+      "parent": "F18",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 22,
+        "failed": 16,
+        "trace_file_sha256": "7cabfa8470964e54022d3d84d48f711bbc6e862ca15eb9bb3f7e1e4f156474af"
+      }
+    },
+    "CL567-03": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 13,
+        "failed": 9
+      },
+      "manifest": "86260c2ce8d27ed59763d4e91598465ee71dbcecd06096a010fae057ecbb06b7",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL567.json",
+      "commit": "0ed43d29e73c7069f5a4c09bac462c61c39d1243",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 22,
+        "failed": 9,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL568-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 23
+      },
+      "manifest": "2a8f436a39e244afb04dca4d6f910a180a7a3a4989d946c59262d79d600eef1b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL568.json",
+      "commit": "4a97856d9bad983114654b43c1af390265aeee14",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b2/review.json",
+        "tests": 23,
+        "failed": 0,
+        "trace_file_sha256": "cfbf347aa67545e76e14f3563ceca7c29fd0d92d077be219ca593aad2c7136a5"
+      }
+    },
+    "CL569-04": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 12,
+        "failed": 4
+      },
+      "manifest": "d0fba808eefdd2ba817127091c5f87b911cfaecc78e35975b6525b1f64610ce5",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL569.json",
+      "commit": "776c6ba2d37c6dd84ab4a49ea6c0a6ed20cc1c56",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b3/review.json",
+        "tests": 16,
+        "failed": 4,
+        "trace_file_sha256": "56358658176c00d6820c4a613aa03cf4ac4c73eeda51a74fe42027a198b78563"
+      }
+    },
+    "CL570-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 10,
+        "failed": 3
+      },
+      "manifest": "a3b6306b285587751d3ccb756186c28bc797888544f61df1e953d169a710b67c",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL570.json",
+      "commit": "04adcc23c8bdd3f88afe9c5bb31ccb48b137ea3d",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b3/review.json",
+        "tests": 13,
+        "failed": 3,
+        "trace_file_sha256": "56358658176c00d6820c4a613aa03cf4ac4c73eeda51a74fe42027a198b78563"
+      }
+    },
+    "CL571-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 14,
+        "failed": 2
+      },
+      "manifest": "5d1e5a737db45e0d23282a4ee8c52956e56c3f76717dc5148981b20085eee662",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL571.json",
+      "commit": "4d4642441084cfb9986b10417db150f4a0cd50da",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b4/review.json",
+        "tests": 16,
+        "failed": 2,
+        "trace_file_sha256": "ec47bfaf3c995ad131738c0d724b3b3ebd7ba359ee50cedbaf8820c891009f7c"
+      }
+    },
+    "CL572-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 14,
+        "failed": 6
+      },
+      "manifest": "a23540ead1e3aa291194a13ace7f2e2d7da74484b4984c7b38ad92edeb8658ce",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL572.json",
+      "commit": "978e678d02a239b42b5983c601061faa56dd078c",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b5/review.json",
+        "tests": 20,
+        "failed": 6,
+        "trace_file_sha256": "5ba78a49235dac194f0f4c893f19629fc2acf29bb73aba5bd6f36627c73f68ff"
+      }
+    },
+    "CL573-04": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 16,
+        "failed": 2
+      },
+      "manifest": "d4bf47fa1c69116ebc5cee99ecd0cbf13410b570dbf56861827f438509c839ea",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL573.json",
+      "commit": "3d7fedd4c73303c32946d3cea33a098db02b5672",
+      "parent": "F18",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b6/review.json",
+        "tests": 18,
+        "failed": 2,
+        "trace_file_sha256": "29768d011a04ca7ab7129e339f1b2c2fda36817c01e01d039025a7189fcda477"
+      }
+    },
+    "CL574-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 48,
+        "failed": 8
+      },
+      "manifest": "0762d5fb249864a39da94115fc2d9101a650189913e9c3f7e044ed0bfc7c17dc",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL574.json",
+      "commit": "4bb346559d5b17b520bce828680116ee4dd675f1",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 56,
+        "failed": 0,
+        "trace_file_sha256": "dbcbd90775eb75ed9dd8e5b3060acb8676c07476fecd4a0bc52e2376099ada04"
+      }
+    },
+    "CL575-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 30,
+        "failed": 10
+      },
+      "manifest": "10ac774f6f0d93287a4343087f964e347ec8f742d4feded1fec3c3105aae8331",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL575.json",
+      "commit": "42bd51a2ad3ed92e74638260db0b47898c69860f",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 40,
+        "failed": 0,
+        "trace_file_sha256": "d03e70f3898f29e631b9c85396f436ad778fb5982cac869fb4b3eadb78225868"
+      }
+    },
+    "CL576-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 16,
+        "failed": 4
+      },
+      "manifest": "5b0a89fcb87b3dbb2c695ca1e8ca93b8079b4293aa9b37a71d8f511761ce8c9d",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL576.json",
+      "commit": "6373be8acaf46f5e1da7b3e76d36cbb77c7e5e7b",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 20,
+        "failed": 0,
+        "trace_file_sha256": "02fd41fb8e579682a6164edc5740770a5b4f0d7958acb8f31568442d297f90ba"
+      }
+    },
+    "CL577-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 24,
+        "failed": 4
+      },
+      "manifest": "e62cc3d329c7c337448bb1b63a76c90c8730a1e6e82cb936ae8071d414c57731",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL577.json",
+      "commit": "38e4a1bfb751e96ebb5f94fc1c06c3810231be88",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 28,
+        "failed": 0,
+        "trace_file_sha256": "5fdca0882e32e7794d4ba91c3ef239dd0b4b7475567e512586afffbd6b5365b5"
+      }
+    },
+    "CL578-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 34,
+        "failed": 8
+      },
+      "manifest": "06d15924a69dfaa1371621ef4ba683dfa9588c4f3ef9043594f40a62cc520826",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL578.json",
+      "commit": "17b6d6811f7fb3f8a480a06c22b54ab23c766856",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 42,
+        "failed": 0,
+        "trace_file_sha256": "761de4485b22ef2c54d6a1997b9e2efb120548495a2bae5446d8e918f84777ef"
+      }
+    },
+    "CL579-01": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 10,
+        "passed": 20
+      },
+      "manifest": "395af13cc44874bfd2ba15f33a43daddec94a1c79c7461d5bf2721e5724c00ab",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL579.json",
+      "commit": "c8a65c035b1cb2fc744c6fa44f3d8e2b8bb4b302",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 30,
+        "failed": 0,
+        "trace_file_sha256": "ea4eb1e21d65e0979ada797844a2eb5746545eb60d702f99f7c1d14163cddd2e"
+      }
+    },
+    "CL580-02": {
+      "status": "FINDING",
+      "counts": {
+        "failed": 4,
+        "passed": 16
+      },
+      "manifest": "55cfbc279cb487dbc8d28c031ab07543e81e5155a7f9ed0cd428c60cd181d8fc",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL580.json",
+      "commit": "289b0b472fd804be4f20deada6568debddfebcf8",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 20,
+        "failed": 0,
+        "trace_file_sha256": "8c1cb5142d4510905a5f2dd549da52d58b4450d162489cb6953a95d4b25d6267"
+      }
+    },
+    "CL581-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "eecf8df631b09da4832109a21cad11115db5707640fbfdfc6949ea5d981dd31f",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL581.json",
+      "commit": "eb45af22a1f5a0b033dbf555aaa1d0a5923fdea4",
+      "parent": "F14",
+      "replay": {
+        "evidence": "upgrade/ag_cases/verification-f14-arrival.json",
+        "tests": 60,
+        "failed": 0,
+        "trace_file_sha256": "5a72d307a91f9c50c299927df801e0e261cba49b9a89b538cef8812a0508e4ec"
+      }
+    },
+    "CL582-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 22,
+        "failed": 6
+      },
+      "manifest": "dd24e9b328fe9c3c2d58353cd622a94536e2cb72ec7d8a89c099e79d7abbc113",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL582.json",
+      "commit": "0925c1483510c1a565388a9e47766c25010bef62",
+      "parent": "F16",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 28,
+        "failed": 6,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL583-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 24,
+        "failed": 16
+      },
+      "manifest": "7070dd786771676ed6a5e2199a7c928367e4fdcbd537b44524c9aef2ff116c2b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL583.json",
+      "commit": "621b1113dbfc1176829cb6fa33208d63dcd77677",
+      "parent": "F16",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b2/review.json",
+        "tests": 40,
+        "failed": 16,
+        "trace_file_sha256": "cfbf347aa67545e76e14f3563ceca7c29fd0d92d077be219ca593aad2c7136a5"
+      }
+    },
+    "CL584-06": {
+      "status": "READY",
+      "counts": {
+        "passed": 52
+      },
+      "manifest": "657d2a250ec0eeb171c862b6e472bc88d7059d6f1f70e0fa3327f65df011ac1a",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL584.json",
+      "commit": "05ad1d93d9bc2cdbcada57b9945bc6e08d38d765",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 52,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL584-08": {
+      "status": "READY",
+      "counts": {
+        "passed": 34
+      },
+      "manifest": "5f107e1ec48b01b317d8f8112981703096b68df0bad9e46cff6ecd07213dbe53",
+      "kind": "supplement",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL584-08.json",
+      "commit": "8ca8b6cf5b86a6d5e8d7fe695e3504071a5692a3",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b9/review.json",
+        "tests": 34,
+        "failed": 0,
+        "trace_file_sha256": "7d2590ad4f70499fc7b3f6ed103388cd9ce50b21875bd27977f9aae18898e387"
+      }
+    },
+    "CL585-01": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 88
+      },
+      "manifest": "2b329e2cdfba7641214d5a2b552a6ff23b65aab1b55dddbc61709457e875f539",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL585.json",
+      "commit": "ba91412ba72275ad707c247861c13191b614edae",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 88,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL586-04": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 94
+      },
+      "manifest": "5c40b01b277b460f8fa953c326bad20c93b5800f465f7542c9ba4fe3dce06662",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL586.json",
+      "commit": "367c2bae21c4b0b4f88660bf1dfe47f10ae87049",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b4/review.json",
+        "tests": 94,
+        "failed": 0,
+        "trace_file_sha256": "ec47bfaf3c995ad131738c0d724b3b3ebd7ba359ee50cedbaf8820c891009f7c"
+      }
+    },
+    "CL587-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "610017389a4bcf5c644e04490339aca895f8024715ae5fd4a5a6260e1fb8cde3",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL587.json",
+      "commit": "07e25f24826b8f90e9b921242dbed95a496b54ae",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b7/review.json",
+        "tests": 60,
+        "failed": 0,
+        "trace_file_sha256": "985c87c39d0c2523c8f72555cde017e1de2f0805254e65b8a70f9b1ddf5f94f4"
+      },
+      "limits": "Green for owner separation and internal queue, not a retry guarantee. Protective coverage after child rejection needs its own ruling."
+    },
+    "CL588-04": {
+      "status": "READY",
+      "counts": {
+        "passed": 48
+      },
+      "manifest": "036812e2d6caf0916abd91710b78665a3b0e6713a05f06fd2bcd8b4f80c8335e",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL588.json",
+      "commit": "8fbed0678353c5203ef811dafa789d38501247d6",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b8/review.json",
+        "tests": 48,
+        "failed": 0,
+        "trace_file_sha256": "69e706fdca7f23f574fdb91cf903dd5f085ecb84021fec7fa6cea01a1d49924c"
+      },
+      "report_correction": {
+        "sealed_original": ".maturin/claude-review-01/restored/CL588-04.report.original.md",
+        "sealed_sha256": "146179d68470af53c74da3c4d5803a64767bacd4184886eaafc418ad3012c2c0",
+        "current_report_sha256": "9910d6d2b77bcc18bf07a7e6f5b7e6a8bfe74dbb1b1eeddb6be01fdc278518a7",
+        "only_change": "liquidity_replenishment_contract.md line citation 40-44 corrected to 34-38 after sealing. Verify the original via the separate file."
+      }
+    },
+    "CL589-05": {
+      "status": "READY",
+      "counts": {
+        "passed": 63
+      },
+      "manifest": "bc4255bbe4dae8cd1a6df96d40361c225cb813e3e606601d707f96ec04faf68a",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL589.json",
+      "commit": "b8b8f901c52bde42df17daea677e7e0a8802597e",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b8/review.json",
+        "tests": 63,
+        "failed": 0,
+        "trace_file_sha256": "69e706fdca7f23f574fdb91cf903dd5f085ecb84021fec7fa6cea01a1d49924c"
+      }
+    },
+    "CL590-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 84
+      },
+      "manifest": "d6a8f3c8059ee97bf0c7ba127723059e2317ba924081bb3d2e3d793859e8b2a6",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL590.json",
+      "commit": "215b40f19a9599e78d7b28a25e8da706b6db373a",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b9/review.json",
+        "tests": 84,
+        "failed": 0,
+        "trace_file_sha256": "7d2590ad4f70499fc7b3f6ed103388cd9ce50b21875bd27977f9aae18898e387"
+      }
+    },
+    "CL591-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 128
+      },
+      "manifest": "337577ec24cb9ebcdef02fc88a603555dd95c0c7e6293d48de01b178f10c4a79",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL591.json",
+      "commit": "a9e0ff8a114ee346370104c10f35040cf263b61a",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b2/review.json",
+        "tests": 128,
+        "failed": 0,
+        "trace_file_sha256": "cfbf347aa67545e76e14f3563ceca7c29fd0d92d077be219ca593aad2c7136a5"
+      }
+    },
+    "CL592-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 80
+      },
+      "manifest": "e2847da7b0e5d100a2208f5693a958df32ab8a869d2dac11b381cfb889bfc6af",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL592.json",
+      "commit": "631ad548c007730f9add0dcd860bdceef6897c50",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b3/review.json",
+        "tests": 80,
+        "failed": 0,
+        "trace_file_sha256": "56358658176c00d6820c4a613aa03cf4ac4c73eeda51a74fe42027a198b78563"
+      }
+    },
+    "CL593-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 32
+      },
+      "manifest": "0d8c3d0a1814d7f031055216a85580f40e8e28f1ec3637230cdabad365beb357",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL593.json",
+      "commit": "f9c3c3a9b6aa23b2ff40581f7be0ba2917246ed1",
+      "parent": "F17",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b5/review.json",
+        "tests": 32,
+        "failed": 0,
+        "trace_file_sha256": "5ba78a49235dac194f0f4c893f19629fc2acf29bb73aba5bd6f36627c73f68ff"
+      }
+    },
+    "CL594-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 18
+      },
+      "manifest": "b1cf315b58e17f6f0323f0340dec1340c4022ba3784364561b51996e2395d230",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL594.json",
+      "commit": "d76a5e9c65706641b8e3af748347cf6ac5bb4b0b",
+      "parent": "F13",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 18,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL595-01": {
+      "status": "READY",
+      "counts": {
+        "passed": 18
+      },
+      "manifest": "f50767bfaffa28496ae9d6602d567ff0ca9e715e67325a89fe6ff8a34c59a320",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL595.json",
+      "commit": "78f0593024768cf35e1625fe2fccac75935ad1e5",
+      "parent": "F13",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 18,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL596-02": {
+      "status": "READY",
+      "counts": {
+        "passed": 60
+      },
+      "manifest": "98b3108fd8ff3ade9bacf9a88e23b1af457b3538461591fbc7d9c6e9e3ee9d0b",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL596.json",
+      "commit": "885d2fed7c700f3c10a2228ec86897a2b2e037f7",
+      "parent": "F13",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 60,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL597-03": {
+      "status": "READY",
+      "counts": {
+        "passed": 34
+      },
+      "manifest": "2055ab06f86cf3e3c3ba293002b7f9b46f08a487e64a4f719d9fca0f1f5f436e",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL597.json",
+      "commit": "e50199a06f673ce0f17b1d25afef4b88d5f57f47",
+      "parent": "F13",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b1/review.json",
+        "tests": 34,
+        "failed": 0,
+        "trace_file_sha256": "920b8eb51c9580464777c5ad92062dbc0604622389ab06e3883972563eed1cf9"
+      }
+    },
+    "CL598-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 18,
+        "failed": 2
+      },
+      "manifest": "22443f6a7ec703f3085ba6eb9eb640aae40022ba2368ba271a3f4f8e0c25d507",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL598.json",
+      "commit": "5951404d0559239272f2d72b2e1e95920b68dfd8",
+      "parent": "F13",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b2/review.json",
+        "tests": 20,
+        "failed": 2,
+        "trace_file_sha256": "cfbf347aa67545e76e14f3563ceca7c29fd0d92d077be219ca593aad2c7136a5"
+      }
+    },
+    "CL599-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 18,
+        "failed": 12
+      },
+      "manifest": "2b602d69cbed27036dc0712e9e3e62afff5ac7788a4362897fe0dcc33dfa57d2",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL599.json",
+      "commit": "4e91be37d1015e38e8913442dd87b1705443b9df",
+      "parent": "F15",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b2/review.json",
+        "tests": 30,
+        "failed": 12,
+        "trace_file_sha256": "cfbf347aa67545e76e14f3563ceca7c29fd0d92d077be219ca593aad2c7136a5"
+      },
+      "correction": "The six stored-clock assertions assume a separate Decision event. Exclude them from defect claims. Six distinct readback failures remain."
+    },
+    "CL600-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 26,
+        "failed": 2
+      },
+      "manifest": "dcefe0dd1e0bd4826d70a8dba31d6ff46e94b7474da4eb8d8ac661423b10ff8f",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL600.json",
+      "commit": "18ca9f409b79e634fd466e7647997505d2d428a3",
+      "parent": "F15",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b3/review.json",
+        "tests": 28,
+        "failed": 2,
+        "trace_file_sha256": "56358658176c00d6820c4a613aa03cf4ac4c73eeda51a74fe42027a198b78563"
+      }
+    },
+    "CL601-02": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 12,
+        "failed": 4
+      },
+      "manifest": "e50c8b4133f3cf0ed50a710e7dfbab69bcc9ccf1bab75ca8cdcb2de42aac3ff8",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL601.json",
+      "commit": "a2b040bbac0dd454e62ad41018d71f6bba8d31ed",
+      "parent": "F15",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b5/review.json",
+        "tests": 16,
+        "failed": 4,
+        "trace_file_sha256": "5ba78a49235dac194f0f4c893f19629fc2acf29bb73aba5bd6f36627c73f68ff"
+      }
+    },
+    "CL602-01": {
+      "status": "FINDING",
+      "counts": {
+        "passed": 80,
+        "failed": 8
+      },
+      "manifest": "3841a834bfa70866249779806a2db6b11c0f088032881ed91d34d53c0b45cb02",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL602.json",
+      "commit": "e07723375a32995e3cbd3ee1b910894ba5c08ddd",
+      "parent": "F15",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b6/review.json",
+        "tests": 88,
+        "failed": 8,
+        "trace_file_sha256": "29768d011a04ca7ab7129e339f1b2c2fda36817c01e01d039025a7189fcda477"
+      }
+    },
+    "CL603-02": {
+      "status": "PARTIAL",
+      "counts": {
+        "passed": 28
+      },
+      "manifest": "a72c753ba150a9a4548eb53007df9abe2bbf0dabaaf0e05200071ca45b0e1e85",
+      "kind": "records",
+      "ledger": "upgrade/ag_cases/claude_queue/receipts/CL603.json",
+      "commit": "4350631ce3a4afddf01f4901f915613d7dd20c07",
+      "parent": "F15",
+      "replay": {
+        "evidence": ".maturin/codex-cl603-intake/b7/review.json",
+        "tests": 28,
+        "failed": 0,
+        "trace_file_sha256": "985c87c39d0c2523c8f72555cde017e1de2f0805254e65b8a70f9b1ddf5f94f4"
+      }
+    }
+  },
+  "ticket": "67c65f81a7630d263a996ec01f0d03adf0aaddd88df58b434d2c28c4142d1308",
+  "per_role": {
+    "records": {
+      "attempts": 40,
+      "pytest": 1634,
+      "failed": 152,
+      "failed_f14": 104
+    },
+    "records-F18": {
+      "attempts": 10,
+      "pytest": 201,
+      "failed": 54,
+      "failed_f14": 54
+    },
+    "records-F14": {
+      "attempts": 8,
+      "pytest": 296,
+      "failed": 48,
+      "failed_f14": 0
+    },
+    "records-F16": {
+      "attempts": 2,
+      "pytest": 68,
+      "failed": 22,
+      "failed_f14": 22
+    },
+    "records-F17": {
+      "attempts": 10,
+      "pytest": 729,
+      "failed": 0,
+      "failed_f14": 0
+    },
+    "records-F13": {
+      "attempts": 5,
+      "pytest": 150,
+      "failed": 2,
+      "failed_f14": 2
+    },
+    "records-F15": {
+      "attempts": 5,
+      "pytest": 190,
+      "failed": 26,
+      "failed_f14": 26
+    },
+    "supplement": {
+      "attempts": 1,
+      "pytest": 34,
+      "failed": 0,
+      "failed_f14": 0
+    },
+    "supplement-F17": {
+      "attempts": 1,
+      "pytest": 34,
+      "failed": 0,
+      "failed_f14": 0
+    }
+  },
+  "artifacts": {
+    "core": "b0da76d4553cc067ae6f098fcef16202d1fb19e73a35f0b31cbc965ce7e90333",
+    "original_elf": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+    "replay_elf": "7f25113e6345e20dcc4494a8de5ca237364a685a32a44abaa000ad32ee5a0251",
+    "source_f14": "0cf36d262cf1a7cec874d2aef01c5d3e497e1f71",
+    "f14_evidence": "744425e78a8be2628b0df48f968a53d7549f5b7a2571e8f3f1f653a1196da9a4"
+  },
+  "batches": {
+    "b1": "ece45080534183f9688c1e32ee9adc4d200b435bb07f46780b8954ff5ccf4080",
+    "b2": "3d0f5d8af7732f49bcd18830bec9b23fa8dbd8cbf3029949de5e3e0ab42a9fe6",
+    "b3": "636ca496c1c3c8fb2a728689d4c1e8e6c1941cb199195dc9299d0e0a38b7b468",
+    "b4": "343eac5a954edecaa42bf641ed14a25255c353242c2bee6b3f373c2376c2f6bb",
+    "b5": "70db0cac2b4457bb5dbfe566114e6c48f41657a71659b15028191cc47aeef533",
+    "b6": "ed3f29d810ff1edef1133e3e75e818b84142d6bc7da3ee8ef7ebb27fcb9905b4",
+    "b7": "418746078977f2ca37f0b04ba8bc8c689b0fba7cc2380f5ca42d7fc5950c8e1a",
+    "b8": "d1e47da8a0a7e9bece6c57d580450de59e6c79a80c99132adb99445ae1fffc6e",
+    "b9": "9cd8752a2627457412bffda18d0d0b27ee616f2e3c975dbf0ff71cd50f8a7484"
+  },
+  "producer_reports": {
+    "FINAL_CL564_CL603_VI.md": "98ba6ae51a62f04110deff9f4b4488a486c9404d4179e98f379c3cbb715f5842",
+    "F18_STATIC_REVIEW_VI.md": "282fed7c750304537c186db46e4011be314c52f45a4e56e75d60ee4f74747134",
+    "F18_CALLS_VI.md": "62995cc3211a1e6723a9e5d2912569965d9ba2a359c2c52d6f418fa35ef67037"
+  },
+  "limits": "Each role counted once. Includes controls, observations and diagnostic assertions. Red cells may share one underlying cause. F14 is a scoped native change. Other families remain open. Offline simulation only.",
+  "cleanup": [
+    {
+      "groups": [
+        "b9"
+      ],
+      "removed_empty_dirs": 7,
+      "preserved": 25,
+      "hashes": "8b940aa6e445fd6b265b9949b5eb236140770670c5add6469e31d6b331760171",
+      "free_bytes_delta": -45056,
+      "free_inodes_delta": -11,
+      "before": [
+        520217669632,
+        80752293
+      ],
+      "after": [
+        520217624576,
+        80752282
+      ]
+    },
+    {
+      "groups": [
+        "band",
+        "b7",
+        "b8"
+      ],
+      "removed_empty_dirs": 21,
+      "preserved": 67,
+      "hashes": "d4774f7028a179b8e4a7ba4df2e08eb157c812e4e1074f2edaaa28fba75a7046",
+      "free_bytes_delta": 12288,
+      "free_inodes_delta": 15,
+      "before": [
+        520221614080,
+        80752410
+      ],
+      "after": [
+        520221626368,
+        80752425
+      ]
+    },
+    {
+      "groups": [
+        "clock",
+        "depth",
+        "mark",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "removed_empty_dirs": 63,
+      "preserved": 236,
+      "hashes": "cb1dacd3291c254712b2bbe00861a1d86ceb4b1fa6d8f49bcf202d58b05e2eaa",
+      "free_bytes_delta": 131072,
+      "free_inodes_delta": 69,
+      "before": [
+        520230318080,
+        80752747
+      ],
+      "after": [
+        520230449152,
+        80752816
+      ]
+    }
+  ],
+  "all_attempt_manifests": {
+    "CL564-01": "87493a69393c3ab4dec2ed26fbc33b3884c72fce1c63cb403939d19b2e833074",
+    "CL564-02": "fd1e070f386a78434a52574af9bdaed8e43d2bf2a40aff2d175f6459ad64d5e2",
+    "CL565-01": "ff24e872a482f299511e886be3849f06f5f53eafd4480e94c0227749d557a237",
+    "CL565-02": "badc0b539ebdb009b8a995cb6f464381f7a0dd8933a228504e02358b4613f1f3",
+    "CL565-03": "ebbc9869dc81e9c6391874f4f404939c66119ccf341d7a029724fcd1779878c8",
+    "CL566-01": "844e7fa042db548e479a26f8242cef720b00c30f6eb92d10e36d794578a428d4",
+    "CL567-01": "0243b29ebbfc14a3aa992b7a79b164b664fe2e47283f23fdab8f698ff6e0ac49",
+    "CL567-02": "cb89aa5a305f82d81175ed855800d4486a4310d8b7ca019c8908efec8845a4e0",
+    "CL567-03": "86260c2ce8d27ed59763d4e91598465ee71dbcecd06096a010fae057ecbb06b7",
+    "CL568-01": "2a8f436a39e244afb04dca4d6f910a180a7a3a4989d946c59262d79d600eef1b",
+    "CL569-01": "e7ae628c90e5bee4e27bbaceee17fe89e98ddd3b2aa77c4747e6b136e1b97309",
+    "CL569-02": "230279efac447cf86a739e1c7fc3ff7693999935f3874cdedbbd48227d1bdedc",
+    "CL569-03": "fad42549ae807c72613d5cd0255a65ed844b3d52414c3d5b52a20e9ea0b58b5f",
+    "CL569-04": "d0fba808eefdd2ba817127091c5f87b911cfaecc78e35975b6525b1f64610ce5",
+    "CL570-01": "a3b6306b285587751d3ccb756186c28bc797888544f61df1e953d169a710b67c",
+    "CL571-01": "5d1e5a737db45e0d23282a4ee8c52956e56c3f76717dc5148981b20085eee662",
+    "CL572-01": "a23540ead1e3aa291194a13ace7f2e2d7da74484b4984c7b38ad92edeb8658ce",
+    "CL573-01": "ebbcfbe873db691abee7fa68cc81b1383fb8be6568b881d26569c35e3566c0a1",
+    "CL573-02": "9a83bf62bf1c513270f44fb536a63e78f23fb7dc8d6b9c37934e440b29061a54",
+    "CL573-03": "7d9f5939aaf0043d545cfd400de26519cd5133cceceea2ea7f3cb2050d1a3a8b",
+    "CL573-04": "d4bf47fa1c69116ebc5cee99ecd0cbf13410b570dbf56861827f438509c839ea",
+    "CL574-01": "0762d5fb249864a39da94115fc2d9101a650189913e9c3f7e044ed0bfc7c17dc",
+    "CL575-01": "e0c48dfa18aa35887c37545da4ded1e33391876edd849bb0e9c66454e85948d5",
+    "CL575-02": "10ac774f6f0d93287a4343087f964e347ec8f742d4feded1fec3c3105aae8331",
+    "CL576-01": "471305b52c1c95f512bb8238dd8392da0206deb8a87d164d2580dcbac7847ee7",
+    "CL576-02": "5b0a89fcb87b3dbb2c695ca1e8ca93b8079b4293aa9b37a71d8f511761ce8c9d",
+    "CL577-01": "e62cc3d329c7c337448bb1b63a76c90c8730a1e6e82cb936ae8071d414c57731",
+    "CL578-01": "06d15924a69dfaa1371621ef4ba683dfa9588c4f3ef9043594f40a62cc520826",
+    "CL579-01": "395af13cc44874bfd2ba15f33a43daddec94a1c79c7461d5bf2721e5724c00ab",
+    "CL580-01": "8dacf9705b4e95d10425e6c38237be175ebd107ee4bc72220b0f9aee490201c5",
+    "CL580-02": "55cfbc279cb487dbc8d28c031ab07543e81e5155a7f9ed0cd428c60cd181d8fc",
+    "CL581-01": "eecf8df631b09da4832109a21cad11115db5707640fbfdfc6949ea5d981dd31f",
+    "CL582-01": "5f227fff5b5df9d443df75755b73486de26a20c8ccc08dfc43880a72a3247e59",
+    "CL582-02": "dd24e9b328fe9c3c2d58353cd622a94536e2cb72ec7d8a89c099e79d7abbc113",
+    "CL583-01": "7070dd786771676ed6a5e2199a7c928367e4fdcbd537b44524c9aef2ff116c2b",
+    "CL584-01": "51f4fc1d4ae056cf9a35d809d62c36c69f19d06ef8244148315101710fcc3869",
+    "CL584-02": "8054aa66d2b061b04364b577d4d328261f24be7e3f9d204950bb04105f02ae85",
+    "CL584-03": "c694066a7e84c8979571c76c03d9146fba28d0c1883a2988c4d17e544cb2ba25",
+    "CL584-04": "a3121bba0d56ef380cc4163f591969a61f9422a1392081ed1a6fe1ab057204f2",
+    "CL584-05": "382c759a0d7fcf7e7e78bab45e04f5da7fb2fa21f65fa123ea599614369cfcc7",
+    "CL584-06": "657d2a250ec0eeb171c862b6e472bc88d7059d6f1f70e0fa3327f65df011ac1a",
+    "CL584-07": "f966890ed26fc9af6f29c2525cfa5d8d97c3bef62abe912ab0d4003eb8824a04",
+    "CL584-08": "5f107e1ec48b01b317d8f8112981703096b68df0bad9e46cff6ecd07213dbe53",
+    "CL585-01": "2b329e2cdfba7641214d5a2b552a6ff23b65aab1b55dddbc61709457e875f539",
+    "CL586-01": "b7e8c6344415ee0a38ccd61dd3d6cbdf90e77b778b8976f5b24fdbfb26bdff2b",
+    "CL586-02": "1ed5d984572ae0da2c7b381d3a1a7bc904041d1021ca1568245d91afb410545e",
+    "CL586-03": "bbfcb2066d51114cc1153f55bca56411271eb97a1db850aeca4f5c7e5c6900d6",
+    "CL586-04": "5c40b01b277b460f8fa953c326bad20c93b5800f465f7542c9ba4fe3dce06662",
+    "CL587-01": "8d15e2f9cf433d8de5dbe1547debd915fa47d2bbea39136f3b656940232325dc",
+    "CL587-02": "118734fd4449fcfe56604747ba8ff7e085d486240c08d2564a779babb6b2dcf2",
+    "CL587-03": "32be358f835625b2e9ca934e20c4ac4abee72086b7fa76b00194ea4c985a43fb",
+    "CL587-04": "610017389a4bcf5c644e04490339aca895f8024715ae5fd4a5a6260e1fb8cde3",
+    "CL588-01": "c4e9d9e8bc92f16729db76880ccd47cc523308db313d59441fb684fd19cbe906",
+    "CL588-02": "12b08afe924f79ef57cd314dc36cdec28dcc500094a695e72451d41f7298cd67",
+    "CL588-03": "f88cc52be28334cc08cc5c122733d038d8926db22ebe051bc06bde9c9ecf4588",
+    "CL588-04": "036812e2d6caf0916abd91710b78665a3b0e6713a05f06fd2bcd8b4f80c8335e",
+    "CL589-01": "d958670cbacf7272c0cfcbce2ab6e6b033a53b347106fe918e62643836600163",
+    "CL589-02": "665ff565acac0cf974c8a384bf1f3695fa93b4d062519e7e2f79444ad3d1c374",
+    "CL589-03": "8216d82248f51d8e7822b865c26a8c083e3252cc1c90002b2316c39f8fddd183",
+    "CL589-04": "4a84176f4834ae5fe3fdb73a51931f3b48b950add0d022e8d464f7ff4a8bd737",
+    "CL589-05": "bc4255bbe4dae8cd1a6df96d40361c225cb813e3e606601d707f96ec04faf68a",
+    "CL590-01": "70fe889bfdcca5fd620f436b62c339ecab78c089d045ecdaf5de50ce594fcb4a",
+    "CL590-02": "a755dd744f81f3f03236d39ab11ad266e7325ce53b7681d829bd696735e989f6",
+    "CL590-03": "d6a8f3c8059ee97bf0c7ba127723059e2317ba924081bb3d2e3d793859e8b2a6",
+    "CL591-01": "337577ec24cb9ebcdef02fc88a603555dd95c0c7e6293d48de01b178f10c4a79",
+    "CL592-01": "e2847da7b0e5d100a2208f5693a958df32ab8a869d2dac11b381cfb889bfc6af",
+    "CL593-01": "d25edc054d45c76146814551f6473d1008e664ab92cf0b3e2a015d2ce3a47bd6",
+    "CL593-02": "0d8c3d0a1814d7f031055216a85580f40e8e28f1ec3637230cdabad365beb357",
+    "CL594-01": "1ab82be3d493dde18b2086c59997b202be2083cf33dada23c55a0120d3d247ca",
+    "CL594-02": "6296f873ef7c08c604ba1aaec3100bf6ea26ac49dedd1da43d2311d78d900a24",
+    "CL594-03": "b1cf315b58e17f6f0323f0340dec1340c4022ba3784364561b51996e2395d230",
+    "CL595-01": "f50767bfaffa28496ae9d6602d567ff0ca9e715e67325a89fe6ff8a34c59a320",
+    "CL596-01": "26457ed62997dc9f63884781dcc8c3074ffd1769db1e4cb45bd2b1ca8fc34769",
+    "CL596-02": "98b3108fd8ff3ade9bacf9a88e23b1af457b3538461591fbc7d9c6e9e3ee9d0b",
+    "CL597-01": "ecf74f3acfe9d4fd346eb858374db5d8717c25cdf8fc55addc08dde2d7d4fb0d",
+    "CL597-02": "dc6652bd24112898b8a2128401b871ad989cfc51f1073cb4093d694f61e32ecc",
+    "CL597-03": "2055ab06f86cf3e3c3ba293002b7f9b46f08a487e64a4f719d9fca0f1f5f436e",
+    "CL598-01": "22443f6a7ec703f3085ba6eb9eb640aae40022ba2368ba271a3f4f8e0c25d507",
+    "CL599-01": "ab1989e7eaefb84c454b5cc58d069b6e2eb0dacb6827b9e54bd9cc78f323fab9",
+    "CL599-02": "2b602d69cbed27036dc0712e9e3e62afff5ac7788a4362897fe0dcc33dfa57d2",
+    "CL600-01": "dcefe0dd1e0bd4826d70a8dba31d6ff46e94b7474da4eb8d8ac661423b10ff8f",
+    "CL601-01": "20902527362661ec7f0223366859c3d76b93d3a6f16a3bd339d3ce95fe91036e",
+    "CL601-02": "e50c8b4133f3cf0ed50a710e7dfbab69bcc9ccf1bab75ca8cdcb2de42aac3ff8",
+    "CL602-01": "3841a834bfa70866249779806a2db6b11c0f088032881ed91d34d53c0b45cb02",
+    "CL603-01": "0c5deddd07d3549186d44495a2b7f5a02433c1275bc8678c1b84611f26e57483",
+    "CL603-02": "a72c753ba150a9a4548eb53007df9abe2bbf0dabaaf0e05200071ca45b0e1e85"
+  },
+  "supplementary_codex": {
+    "571": {
+      "receipt": "upgrade/ag_cases/verification-cl571-independent.json",
+      "tests": 26,
+      "failed": 11
+    },
+    "599": {
+      "receipt": "upgrade/ag_cases/verification-cl599-independent.json",
+      "tests": 20,
+      "failed": 12
+    }
+  },
+  "diagnostic_589": {
+    "tests": 20,
+    "receipt": "upgrade/ag_cases/verification-cl589-band.json",
+    "scope": "observed, no ruling on eligibility"
+  }
+}

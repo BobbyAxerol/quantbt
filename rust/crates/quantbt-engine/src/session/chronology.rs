@@ -1,10 +1,11 @@
 //! Explicit modeled OHLC phases on the existing account and lifecycle owner.
 
 use super::*;
-use crate::chronology::{first_passage_fraction, mark_boundary, risk_crossing_fraction};
+use crate::chronology::{first_passage_fraction, mark_with_residual, risk_crossing_with_residual};
 mod capacity_closeout;
 mod forced_closeout;
 mod input_extension;
+mod passage;
 mod replacement;
 pub use capacity_closeout::{
     CAPACITY_CLOSEOUT_SCHEMA_V2, CapacityCloseoutOrderV2, CapacityCloseoutProgressV2,
@@ -838,7 +839,11 @@ impl FullSession {
             return Ok(());
         };
         let valid_reject = (1..=max_reject).contains(&reject_code)
-            || (code[0] == ACTION_REPLACE && reject_code == REJECT_FOK_INSUFFICIENT_QUANTITY);
+            || (code[0] == ACTION_REPLACE
+                && matches!(
+                    reject_code,
+                    REJECT_FOK_INSUFFICIENT_QUANTITY | REJECT_EXPIRED_REPLACEMENT
+                ));
         if legacy_event_start < 0
             || legacy_event_end <= legacy_event_start
             || canceled_count < 0
@@ -997,29 +1002,65 @@ impl FullSession {
         }
     }
 
+    // Revalue the proposed book before rounding. Adding a delta to an
+    // already rounded basket loses the contribution of other symbols.
+    pub(super) fn chronological_margins(&self, proposed: Option<(usize, f64)>) -> (f64, f64) {
+        let prices = &self
+            .chronology
+            .as_ref()
+            .expect("chronological owner")
+            .prices;
+        let mut initial = crate::chronology::SimultaneousSum::default();
+        let mut maintenance = crate::chronology::SimultaneousSum::default();
+        for (symbol, &price) in prices.iter().enumerate() {
+            let qty = match proposed {
+                Some((leg, qty)) if leg == symbol => qty,
+                _ => self.positions[symbol],
+            };
+            if qty == 0.0 {
+                continue;
+            }
+            let value = self.margin_notional(symbol, qty, price);
+            initial.add(value / self.leverages[symbol]);
+            maintenance.add(value * self.maintenance_ratio);
+        }
+        (initial.total(), maintenance.total())
+    }
+
     pub(super) fn chronological_fill_reject(
         &self,
         order: &OrderState,
         delta: f64,
         execution: f64,
         fee: f64,
-        initial: f64,
-        maintenance: f64,
     ) -> Result<i64, String> {
         let state = self.chronology.as_ref().expect("chronological owner");
         let symbol = order.symbol as usize;
         let multiplier = self.contract_sizes[symbol];
         if !order.reduce_only()
-            && delta.abs() * execution * multiplier < state.identity.minimum_notionals[symbol]
+            && owned_execution::below_grid_minimum(
+                delta.abs(),
+                self.owned_execution
+                    .as_ref()
+                    .map_or(0.0, |s| s.quantity_steps()[symbol]),
+                execution,
+                multiplier,
+                state.identity.minimum_notionals[symbol],
+            )
         {
             return Ok(8);
         }
         let current = self.positions[symbol];
         let point = state.prices[symbol];
-        let equity = self.equity + delta * (point - execution) * multiplier - fee;
-        let notional_change = ((current + delta).abs() - current.abs()) * point * multiplier;
-        let projected_im = initial + notional_change / self.leverages[symbol];
-        let projected_maintenance = maintenance + notional_change * self.maintenance_ratio;
+        let mut residual = self.equity_residual;
+        let marked = crate::chronology::post_equity(
+            self.equity,
+            &mut residual,
+            self.signed_exposure(symbol, delta, point - execution),
+        );
+        let equity = crate::chronology::post_equity(marked, &mut residual, -fee);
+        let (projected_im, projected_maintenance) =
+            self.chronological_margins(Some((symbol, current + delta)));
         if !equity.is_finite() || !projected_im.is_finite() || !projected_maintenance.is_finite() {
             return Err("chronological post-fill equity/margin arithmetic overflow".to_owned());
         }
@@ -1061,7 +1102,7 @@ impl FullSession {
 
     fn chronological_mark(&mut self, prices: &[f64]) -> Result<(), String> {
         let state = self.chronology.as_ref().expect("chronological owner");
-        let result = mark_boundary(
+        let result = mark_with_residual(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1070,6 +1111,8 @@ impl FullSession {
             &self.contract_sizes,
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
+            self.owned_execution.as_ref().map(|o| o.quantity_steps()),
+            &mut self.equity_residual,
         )?;
         self.equity = result.equity;
         self.chronology
@@ -1244,7 +1287,8 @@ impl FullSession {
         let prices: Vec<_> = (0..self.market.n_symbols)
             .map(|symbol| self.open(bar, symbol))
             .collect();
-        let row = mark_boundary(
+        let mut residual = self.equity_residual;
+        let row = mark_with_residual(
             self.equity,
             &self.positions,
             &state.prices,
@@ -1253,13 +1297,15 @@ impl FullSession {
             &self.contract_sizes,
             &self.leverages,
             &vec![self.maintenance_ratio; self.market.n_symbols],
+            self.owned_execution.as_ref().map(|o| o.quantity_steps()),
+            &mut residual,
         )?;
         let liquidated = self.positions.iter().any(|quantity| *quantity != 0.0)
             && row.equity <= row.maintenance_margin;
         Ok(PreCommandAccountProjectionV1 {
             equity: if liquidated {
                 if self.forced_closeout_fee_v1().is_some() {
-                    self.project_closeout_equity_v1(row.equity, &prices)?
+                    self.project_closeout_equity_v1(row.equity, residual, &prices)?
                 } else {
                     0.0
                 }
@@ -1314,8 +1360,9 @@ impl FullSession {
             }
         }
         let risk = if self.positions.iter().any(|quantity| *quantity != 0.0) {
-            risk_crossing_fraction(
+            risk_crossing_with_residual(
                 self.equity,
+                self.equity_residual,
                 &self.positions,
                 &state.prices,
                 end,
@@ -1323,6 +1370,7 @@ impl FullSession {
                 end,
                 &self.contract_sizes,
                 &vec![self.maintenance_ratio; self.market.n_symbols],
+                self.owned_execution.as_ref().map(|o| o.quantity_steps()),
             )?
         } else {
             None
@@ -1368,6 +1416,8 @@ impl FullSession {
         sink: &mut DetailSink<'_>,
         totals: &mut (f64, f64, i64, i64),
     ) -> Result<(), String> {
+        // Subsequent fills must not rebase the path on rounded intermediate marks.
+        let mut origin = None;
         let mut progress = 0.0;
         while !self.liquidated {
             if self.capacity_closeout_pending_v2() {
@@ -1389,19 +1439,21 @@ impl FullSession {
                 (None, None) => 1.0,
             };
             let state = self.chronology.as_ref().expect("chronological owner");
-            let mut prices: Vec<_> = state
-                .prices
-                .iter()
-                .zip(end)
-                .map(|(start, end)| start + (end - start) * fraction)
-                .collect();
-            if fraction == 1.0 {
-                prices.copy_from_slice(end);
-            } else if fraction > 0.0 {
-                for &(crossing, symbol, threshold) in &crossings {
-                    if crossing == fraction {
-                        prices[symbol] = threshold;
-                    }
+            let mut prices = end.to_vec();
+            if fraction < 1.0 {
+                for (i, price) in prices.iter_mut().enumerate() {
+                    let start = state.prices[i];
+                    *price = start + (end[i] - start) * fraction;
+                }
+                if fraction > 0.0 && order == Some(fraction) {
+                    let anchor = if end.len() > 1 {
+                        origin
+                            .get_or_insert_with(|| state.prices.clone())
+                            .as_slice()
+                    } else {
+                        &state.prices
+                    };
+                    passage::constrain(&mut prices, anchor, end, &crossings);
                 }
             }
             self.chronological_mark(&prices)?;
@@ -1639,25 +1691,30 @@ impl FullSession {
                 self.chronological_expire(bar, self.timestamp_ns(bar), &mut sink, &mut totals.3)?;
                 if self.use_funding && self.has_funding_event(bar) {
                     let mut costs = Vec::with_capacity(self.market.n_symbols);
+                    let mut net = crate::chronology::SimultaneousSum::default();
                     for symbol in 0..self.market.n_symbols {
                         let position = self.positions[symbol];
-                        let cost = position
-                            * self.valuation_price(bar, symbol)
-                            * self.contract_sizes[symbol]
-                            * self.funding(bar, symbol);
-                        funding += cost;
+                        let cost = self.signed_exposure(
+                            symbol,
+                            position,
+                            self.valuation_price(bar, symbol),
+                        ) * self.funding(bar, symbol);
+                        net.add(cost);
                         costs.push(cost);
                     }
+                    funding = net.total();
                     if !funding.is_finite() || !(self.equity - funding).is_finite() {
                         return Err("chronological funding arithmetic overflow".to_owned());
                     }
                     for (symbol, &cost) in costs.iter().enumerate() {
                         self.owned_observe_funding(symbol, cost)?;
                     }
-                    for (symbol, cost) in costs.into_iter().enumerate() {
-                        self.observe_executed_funding(bar, symbol, self.positions[symbol], cost);
-                    }
-                    self.equity -= funding;
+                    self.observe_executed_funding(bar, &costs, funding);
+                    self.equity = crate::chronology::post_equity(
+                        self.equity,
+                        &mut self.equity_residual,
+                        -funding,
+                    );
                     let state = self.chronology.as_mut().unwrap();
                     state.records.push(ChronologyRecordV1::Funding {
                         point: state.point,

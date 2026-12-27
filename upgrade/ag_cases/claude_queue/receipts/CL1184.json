@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1184-01",
+  "profile": "Synthetic offline. test_cancel_against_expiry, test_restore_at_the_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL1184-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "599b752023434e4fc66072258da13305bd669ec25b82357f96bbc9a048215805",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_cancel_against_expiry": 20,
+    "test_restore_at_the_cancel": 2
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 12,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "8d19e378a1c821ded839f92cf55db2389e313ab59a79bc817bbeb8b5b3f76e1f",
+    "plan_copy.md": "9a4328641cf7e462167b161a82f26c1a72dac79bc1240372fbde4b7e95c74722",
+    "direct.xml": "114e6017f7d8d826633cc0d1a63c7e211ba0334c6f3a12e1061ebbddcf80f9fa",
+    "rebuilt.xml": "ab7777dd7c0499d36f2b183def53e46d76ddad37ea3f5f7b5ace47667cdb3ced",
+    "direct.trace.jsonl": "a8bf4a2ee736cabb4af83a8fb7a4db0a618a685db4ec67ba8c2e3a898c86a3e6",
+    "rebuilt.trace.jsonl": "a8bf4a2ee736cabb4af83a8fb7a4db0a618a685db4ec67ba8c2e3a898c86a3e6",
+    "report.md": "7e7ffd43d0a52fab4d0097d3e366d1ba0c4e14d902619384a686c75a8d946411",
+    "cleanup.json": "903c28a619f501137eeccfec0edc5cdafae2e9677532c05e5103240b3a9e7763"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "CL859, hủy child khi task còn sống. Kiểm hủy TP và hết hạn mandate cùng clock, so dời riêng expiry.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F17"
+}

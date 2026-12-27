@@ -492,7 +492,7 @@ impl CarrySessionV1 {
                 {
                     return Ok((0, 0));
                 }
-                let Some(native_pnl) = valuation
+                let Some(_validated_pnl) = valuation
                     .positions
                     .iter()
                     .find(|row| row.key == (candidate.account, mandate.instrument))
@@ -500,7 +500,10 @@ impl CarrySessionV1 {
                 else {
                     return Ok((0, 0));
                 };
-                let pnl = book_float(spec, native_pnl)?;
+                let pnl = self
+                    .account
+                    .marked_pnl_counts((candidate.account, mandate.instrument), mandate.mark.value)?
+                    .count(spec.rounding)?;
                 let equity = add(custody.available, pnl)?;
                 if pnl != candidate.pnl_count || equity != candidate.equity_count {
                     return Ok((0, 0));

@@ -48,6 +48,7 @@ def owner(start, end, *, legacy=False, liquidation_local=-1):
         liquidated=liquidation_local >= 0,
         liquidation_bar=start + liquidation_local if liquidation_local >= 0 else -1,
         liquidation_reason=0, fills=(), events=(), fee_rates=np.zeros(1),
+        contract_sizes=np.ones(1),
         constraints=SimpleNamespace(as_dict=lambda: {}),
     )
     if not legacy:

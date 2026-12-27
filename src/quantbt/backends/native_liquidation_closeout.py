@@ -1,6 +1,7 @@
 """Forced close-out orchestration; the account's shared fill commit is authority."""
 import math
 
+from ..core.quantity_lattice import signed_grid_value
 from ..core.event import ORDER_STATUS_CANCELED
 from ..core.orders import OrderCommand
 from ..core.schema import OrderSide, OrderType, TimeInForce
@@ -34,7 +35,7 @@ def execute_closeout(owner, bar, reason):
             strategy = None if strategy == ACCOUNT_OWNER else strategy
             side = OrderSide.SELL if quantity > 0 else OrderSide.BUY
             price = prices[column] * (1. + side.sign * owner.slippage)
-            notional = abs(quantity) * price * float(owner.contract_sizes[column])
+            notional = float(signed_grid_value(abs(quantity), price, owner.contract_sizes[column], owner.constraints.qty_step[column]))
             ordinary_fee = notional * float(owner.fee_rates[column])
             liquidation_fee = notional * policy.additional_fee_rate
             total_fee = ordinary_fee + liquidation_fee
@@ -68,6 +69,7 @@ def execute_closeout(owner, bar, reason):
         if book is not None:
             book.terminate(prices, pre_writeoff)
         owner.equity += writeoff
+        owner._equity_residual = 0.0
     owner.liquidated = True
     owner.liquidation_bar = int(bar)
     owner.liquidation_reason = int(reason)

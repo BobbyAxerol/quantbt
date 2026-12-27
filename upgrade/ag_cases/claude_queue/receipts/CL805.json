@@ -1,0 +1,37 @@
+{
+  "attempt": "CL805-01",
+  "profile": "Synthetic offline. test_increase_by_amend_or_by_replacement, test_restore_around_the_refused_increase",
+  "receipt": ".maturin/claude-review-01/receipts/CL805-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "56eb1c610ecc5907f0caf71408cfb73c6580cdf7c2de1d780b02200f94e9f746",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 30,
+  "trace_rows_per_role": 30,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_increase_by_amend_or_by_replacement": 24,
+    "test_restore_around_the_refused_increase": 6
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 16,
+    "restore": 6
+  },
+  "sha256": {
+    "test_copy.py": "faa651d57a8b8212e5ad76d9fbd2b60601d3f4a8ce38563b8d5b9a1e3ef0d6ce",
+    "plan_copy.md": "f85232c3d8f33d57e6c0288b1bb76cb64f896e0b240c333db1b8c564dcb26945",
+    "direct.xml": "73546bfc75bfc83d8e3c4e2b3559839cbfefda1bb0449a7bc476b1e01e6db626",
+    "rebuilt.xml": "ccd9745bd3664b212b85c85f9ca3b801ac5f3bf1a248d3f68bf8d4f5545aa87d",
+    "direct.trace.jsonl": "70e3c5705db7fc17f37c152328179c4e63ada651a20de7b59f32266a9e30a6c6",
+    "rebuilt.trace.jsonl": "70e3c5705db7fc17f37c152328179c4e63ada651a20de7b59f32266a9e30a6c6",
+    "report.md": "723bdaaa2693b66a1a13a34e0560a8ebaffc543eeeb571438b5fbf7e0550a009",
+    "cleanup.json": "b73bcef55cd489b66e2ddb25d7dfe8e3d92438e8759fc5fe84d2e114b5018022"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Replace tăng lot vượt vốn một đơn vị. Đảm bảo trạng thái lệnh cũ đúng theo contract atomic hoặc cancel-first.",
+  "pass_count_by_junit_per_role": 30,
+  "parent": "F16"
+}

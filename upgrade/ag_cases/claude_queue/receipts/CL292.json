@@ -1,0 +1,39 @@
+{
+  "attempt": "CL292-03",
+  "profile": "Offline synthetic. Ordinary amend and bracket child guard",
+  "receipt": ".maturin/claude-review-01/receipts/CL292-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "eeb837a785ecee71864fc96432833a1c23b35d05470d1d43f662eb6cd662a206",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 85,
+  "trace_rows_per_role": 85,
+  "distinct_trace_request_hashes": 85,
+  "test_groups": {
+    "test_control_bracket_child_can_be_canceled_from_outside": 3,
+    "test_guard_bracket_child_cannot_be_amended_from_outside": 12,
+    "test_ordinary_orders_amend_around_the_filled_amount": 66,
+    "test_restore_while_the_amend_is_pending": 4
+  },
+  "trace_kinds": {
+    "main": 66,
+    "guard": 12,
+    "control": 3,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "18e98848d834b66fb8842c18d5857b58f9650ae8b9b50bcbc0fc15c11d8b048c",
+    "plan_copy.md": "a98246653c52af9e786b2eaa11826802aa192655815a2b306f9556b21faa512a",
+    "direct.xml": "b1f97756082d3c9c3594297b5cb3d223f61a513fcf703873057a508db177763c",
+    "rebuilt.xml": "e1357a942a6e7f4e0b6e081cd02fdced777b55ac8834a1fa4a375a6eea449d60",
+    "direct.trace.jsonl": "0d2aca5142f3404be79588b0058b2ab5919c74183ac1aa0315be21f1e03871b7",
+    "rebuilt.trace.jsonl": "0d2aca5142f3404be79588b0058b2ab5919c74183ac1aa0315be21f1e03871b7",
+    "report.md": "054453a9ced43ee9062181c769b42b25a10da8fe05438ea9f62120df0f193f65",
+    "cleanup.json": "8fde6b0be06405a3042bb41988441c56835aae59936cba6f0d0ff5a299686030"
+  },
+  "reviewer_reported": {
+    "requests": "81",
+    "comparisons": "36"
+  }
+}

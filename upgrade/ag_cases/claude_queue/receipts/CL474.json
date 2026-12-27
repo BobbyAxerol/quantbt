@@ -1,0 +1,42 @@
+{
+  "attempt": "CL474-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL474-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "27c2fb32afb019181ad27df1b8e54567d34af10232070860acf81e6111e249b4",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 38,
+  "trace_rows_per_role": 38,
+  "distinct_trace_request_hashes": 38,
+  "test_groups": {
+    "test_refused_post_only_leaves_the_whole_wallet": 24,
+    "test_refused_sell_locks_no_base": 6,
+    "test_restore_after_the_refusal": 4,
+    "test_the_book_at_arrival_decides_not_at_send": 2,
+    "test_three_refusals_then_one_full_order": 2
+  },
+  "trace_kinds": {
+    "buy": 24,
+    "thrice": 2,
+    "sell": 6,
+    "arrival": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "5e574c1c2b6f68ffad8f55e86472021aa4f79e07dcec0a65ea97aa7b81b836b4",
+    "plan_copy.md": "e3043b9742359ea5cdfc1c9e6bbce4d1524873c3c4b545a112e12b682fa4e747",
+    "direct.xml": "77b0ae41dd8b9bbd37f3c66892d4127c762fe4d4d79de61714b0fdf803d86d25",
+    "rebuilt.xml": "4c84d1ee5dd7055a5bb38e62f76e7efea6a4b21fedb43c0144f74f72867d16f7",
+    "direct.trace.jsonl": "9e36aad34d5236763f8769a3c2bd29fa3ee9dc21e5c22f95975abc499f7624da",
+    "rebuilt.trace.jsonl": "9e36aad34d5236763f8769a3c2bd29fa3ee9dc21e5c22f95975abc499f7624da",
+    "report.md": "2289058009bdb6b3f06d72b6359d87bc2d8af0ef86a9ae5bad373b1748fa9ff1",
+    "cleanup.json": "df7d555cb64eeb5a528ddac883e052031200981182b749ff2458f23bffd61e8a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 38,
+  "assignment": "Reserve và quyền dùng tiền, post-only bị từ chối sau hold.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 38
+}

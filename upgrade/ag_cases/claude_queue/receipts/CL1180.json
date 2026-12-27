@@ -1,0 +1,68 @@
+{
+  "attempt": "CL1180-01",
+  "profile": "Synthetic offline. test_restore_between_the_refusal_and_the_second_fill, test_the_leg_grows_past_the_minimum",
+  "receipt": ".maturin/claude-review-01/receipts/CL1180-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "6875f8aacdafc9f7e3772483291db3b6fea28f1070dc9380e52d13a710738547",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_restore_between_the_refusal_and_the_second_fill": 2,
+    "test_the_leg_grows_past_the_minimum": 16
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "bff0a721a6dfabe9ff4707b9f2ec0eff29d212f3221778c5c0f2a5a8e656eec2",
+    "plan_copy.md": "6de564ed2ad8037eec407109a0f451932313c6232ee1518cad54a0df122238d4",
+    "direct.xml": "d4f66e0085fd6ce031988acec735b806921911ff02756a34fb795a091cdb7003",
+    "rebuilt.xml": "81f808c9b7a4c3bf2e4c7a5633cedcaa8defced26cee384d7b6e1bc35fc36747",
+    "direct.trace.jsonl": "ee6a2c274c60d9547cd40ad8e3a3015e48d31135beb074cf6ac151acc9d7376e",
+    "rebuilt.trace.jsonl": "ee6a2c274c60d9547cd40ad8e3a3015e48d31135beb074cf6ac151acc9d7376e",
+    "report.md": "5b9ec52868726ddd8662e44d1ee2199a09ba6d70c955a2ee56f6a08c9cab5ae0",
+    "cleanup.json": "f5a0530ff909db36cf2e3d956e9e0688ff19f8de6d32cb3603b8eced32e2b614"
+  },
+  "failed_ids": [
+    "test_the_leg_grows_past_the_minimum[-1-client-fill-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[-1-client-fill-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[-1-client-trigger-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[-1-client-trigger-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[-1-native-fill-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[-1-native-fill-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[-1-native-trigger-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[-1-native-trigger-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[1-client-fill-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[1-client-fill-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[1-client-trigger-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[1-client-trigger-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[1-native-fill-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[1-native-fill-entry-stays-2]",
+    "test_the_leg_grows_past_the_minimum[1-native-trigger-entry-completes]",
+    "test_the_leg_grows_past_the_minimum[1-native-trigger-entry-stays-2]"
+  ],
+  "reported_distinct_hashes": 16,
+  "assignment": "CL861/862, TP không đủ minimum. Kiểm sau reject TP nhỏ có thêm entry làm đủ minimum.",
+  "pass_count_by_junit_per_role": 2,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_the_leg_grows_past_the_minimum[1-native-trigger-entry-completes]",
+    "request_hash": "313835fe3cc740be2a71f2b7f6c857d4908fdd47f6bba72a2ad83898d71de832",
+    "observed": {
+      "held": 2,
+      "refused": 13,
+      "tp_sold": 0
+    },
+    "expected": {
+      "held": 2,
+      "refused": 1,
+      "tp_sold": 3
+    }
+  }
+}

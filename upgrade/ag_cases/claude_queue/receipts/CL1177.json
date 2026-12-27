@@ -1,0 +1,37 @@
+{
+  "attempt": "CL1177-01",
+  "profile": "Synthetic offline. test_partial_fill_of_the_own_order_first, test_restore_after_the_partial_fill",
+  "receipt": ".maturin/claude-review-01/receipts/CL1177-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "4a29b2e768ffb996f795c8d7c538adaac88b5293233e09cea2a03ae4b04be774",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_partial_fill_of_the_own_order_first": 16,
+    "test_restore_after_the_partial_fill": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "fae9f54abf2463f5230a494b8f4ec5b7d01d75bec9f48bf2211f547d166b88c4",
+    "plan_copy.md": "d95868bf57465d76bd14c65209b6f8b1a80067cff3ea55fe3c59140b13cabdef",
+    "direct.xml": "c3594eae1ccc6ca5e967c0f27cadde9e487404eae6e997a4025ea3db5b891f97",
+    "rebuilt.xml": "ff17eb2d6e4d2b0541f9dc7a9f8c6a03ffaf74cfea3bc2d16edab1d0eae574b7",
+    "direct.trace.jsonl": "c7411b032efa76cfd3e2f0231a5611d41cb2b7ca21930e3b1fa357a06728fa6d",
+    "rebuilt.trace.jsonl": "c7411b032efa76cfd3e2f0231a5611d41cb2b7ca21930e3b1fa357a06728fa6d",
+    "report.md": "d1c5c60c66b68347b593c29420e88634df177275ea1b3d0689fc7596ec9c785d",
+    "cleanup.json": "70615ab962435c915c7983635498975820a75a7b3ad9ca52e3a3abe2b3f7945a"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "CL868, stop bị STP_CANCEL_TAKER. Kiểm lệnh tự đối ứng khớp ngoài một phần rồi stop quay lại.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F17"
+}

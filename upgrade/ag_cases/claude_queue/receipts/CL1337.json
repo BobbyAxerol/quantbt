@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1337-01",
+  "profile": "Synthetic offline. test_control_b_holds_at_both_clocks, test_no_lots_at_the_fixing_no_bill",
+  "receipt": ".maturin/claude-review-01/receipts/CL1337-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bbc5d0356755244d392685161ea3b601436a76bb97c6117ea92fc8792fd12e88",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_control_b_holds_at_both_clocks": 4,
+    "test_no_lots_at_the_fixing_no_bill": 12,
+    "test_restore_after_every_callback": 6
+  },
+  "trace_kinds": {
+    "new": 12,
+    "restore": 6,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "50cf22ceac1522430e854c1d0a1dcbdf6b3c2919d45f64b9aebf39d6c736330d",
+    "plan_copy.md": "9438fbf1a53f634c633052870eaffa0c50ab1e1dc969e520afa0ca3d8e205046",
+    "direct.xml": "b5de9bbde168555db79e4eb0b0e7cec54f1aa3f567a59c0bd95115d6cf20c775",
+    "rebuilt.xml": "2260f99b09ee848269b119e7a7aa31ab0bfbf35ce985613311f05f1c631a164d",
+    "direct.trace.jsonl": "26510d3dd8e3b752348b86060240091cb62409e62fc4f6f207bf402a60a463e9",
+    "rebuilt.trace.jsonl": "26510d3dd8e3b752348b86060240091cb62409e62fc4f6f207bf402a60a463e9",
+    "report.md": "489ad97b38979a05cca94358600f0479ab46fef57277207aa712f8bc2870da4f",
+    "cleanup.json": "95543190bcf2d5e66a65956926c471b1d04b85e9b133b93ec2c5d4e1ce6255cf"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Funding và phần dư của nhiều chủ. Kiểm một chủ net zero tại fixing nhưng có lot lúc trả.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F15"
+}

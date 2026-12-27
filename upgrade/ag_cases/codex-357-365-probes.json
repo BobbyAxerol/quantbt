@@ -1,0 +1,55 @@
+{
+  "status": "PROBES_ONLY",
+  "runtime": "e2d27fcd44b7cbf1e451070121125d804e368820",
+  "sources": {
+    "test_fok_after_depth_replenishment.py": {
+      "sha256": "43c3de189449855261bb9012f0468d51223a2809b146b77c5fe4e89e1f438fe3",
+      "defined": 110
+    },
+    "test_maker_amend_ioc_microstep.py": {
+      "sha256": "b46a16d1a038a85c9d99300b0f3fca73702e58cc60dea652496337484f53186b",
+      "defined": 36
+    },
+    "test_zero_net_receipt_partition.py": {
+      "sha256": "e3f0115b7feaf12780583a5741d6a47bd6aec901a5a7c73068612c2a4a70019f",
+      "defined": 19
+    }
+  },
+  "common_probes": [
+    "equal NAV and unequal fill fees (buy)",
+    "equal NAV and unequal fill fees (sell)",
+    "microstep tie with competing order 9",
+    "zero net checkpoint at last receipt",
+    "one-way closed control"
+  ],
+  "direct_calls": 11,
+  "rebuilt_calls": 5,
+  "roles": {
+    "direct": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    },
+    "rebuilt": {
+      "wheel": "e82c6c13144cfca1f95fec7407463be254e1908e461a7c69fdcbc915165b354c",
+      "elf": "96d246d84d0b81f394a1e84a390d1751f022c8a58c519de407aff25658348074"
+    }
+  },
+  "witness": "629382137f89b18c14ac3dbb475233ff75e7d8e1a0ef7b6e84d93e1bd69a792b",
+  "cleanup": {
+    "status": "DIAGNOSTIC_ONLY",
+    "removed": [],
+    "reason": "Scratch retained for the queued suite",
+    "before": [
+      529677766656,
+      80887473
+    ],
+    "after": [
+      529677762560,
+      80887472
+    ],
+    "free_bytes_change": -4096,
+    "free_inode_change": -1,
+    "hashes_verified": 14
+  },
+  "scope": "Targeted calls on frozen installs. Full suites must use their own JUnit reports."
+}

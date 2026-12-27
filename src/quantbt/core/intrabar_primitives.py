@@ -25,6 +25,32 @@ def _quantize_price(price: float, side: int, tick_size: float) -> float:
     tick = float(tick_size)
     if tick <= 0.0 or not np.isfinite(price):
         return float(price)
+    units = price / tick
+    nearest = _tick_value(round(units, 0), tick)
+    if _snap_protective_touch(price, nearest, tick) == nearest:
+        return nearest
+    ticks = np.ceil(units) if side > 0 else np.floor(units)
+    return float(_tick_value(ticks, tick))
+
+
+def _tick_value(units, tick):
+    """Round a compact decimal tick count once, without widening touch tolerance."""
+    scale = 1.0
+    while scale <= 1e22:
+        digits = round(tick * scale, 0)
+        if digits / scale == tick:
+            numerator = units * digits
+            if abs(numerator) <= 9_007_199_254_740_991.0:
+                return numerator / scale
+            break
+        scale *= 10.0
+    return units * tick
+
+
+def _legacy_tp_price(price: float, side: int, tick: float) -> float:
+    """Historical second rounding of the legacy TP exit only."""
+    if tick <= 0.0 or not np.isfinite(price):
+        return float(price)
     if side > 0:
         return float(np.ceil((float(price) / tick) - 1e-12) * tick)
     return float(np.floor((float(price) / tick) + 1e-12) * tick)

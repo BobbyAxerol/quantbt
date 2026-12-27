@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1005-02",
+  "profile": "Synthetic offline. test_control_fixed_fee, test_guard_tiers_refuse_every_sell",
+  "receipt": ".maturin/claude-review-01/receipts/CL1005-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "bf7fd942966eb2036bab26592ec66633e0591a9fc540cd4204802ba11d7a7f22",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_control_fixed_fee": 4,
+    "test_guard_tiers_refuse_every_sell": 12,
+    "test_restore_with_tiers": 4
+  },
+  "trace_kinds": {
+    "guard": 12,
+    "control": 4,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "1cffb9047ea3f99bf46ceb5fc647e99f647dff428f68d89ffdff508ea01e9bea",
+    "plan_copy.md": "66e09b714a820c1d687adc4e4988243f500cc28613906089ee55b23493c67b7f",
+    "direct.xml": "e9fa429a1f75b9e6d1e5eec0cafba748d85d419153a2b72e0371ca0a9156f5ae",
+    "rebuilt.xml": "574b2d4a6a5cccdbe78f5a6ea739d2f61323bd11fb6b5bdf3fdbe77da05f080a",
+    "direct.trace.jsonl": "8d0c43b286c86cd9337ddf1918995eece281dee9fd8a7df1d15dbf7ca90e5df4",
+    "rebuilt.trace.jsonl": "8d0c43b286c86cd9337ddf1918995eece281dee9fd8a7df1d15dbf7ca90e5df4",
+    "report.md": "ec251314694091af588c8bdf648ba8dee9893a0ac9e73474a847d6584b223933",
+    "cleanup.json": "92626f36a39e71ae0b3cf4c4126890b83d30365baa5f943092a50689d109b823"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Giảm lot bảo vệ sát mức tối thiểu. Kiểm phí đổi sau lần reduce đầu tiên.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F17"
+}

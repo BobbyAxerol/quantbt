@@ -1,0 +1,39 @@
+{
+  "attempt": "CL780-01",
+  "profile": "Synthetic offline. test_nothing_is_known_before_the_correction, test_the_owner_of_the_fill_carries_the_corrected_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL780-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "bb627369b3a4bcaefe977108a5be9e685a354bac768bdad351c8a7b43f37cd49",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_nothing_is_known_before_the_correction": 4,
+    "test_the_owner_of_the_fill_carries_the_corrected_fee": 40,
+    "test_the_same_correction_sent_twice_counts_once": 2,
+    "test_virtual_owner_a_keeps_the_fee_after_handing_every_lot_to_b": 2
+  },
+  "trace_kinds": {
+    "contract": 42,
+    "future": 4,
+    "new": 2
+  },
+  "sha256": {
+    "test_copy.py": "aa4bd9e545497f350b615e840fcf4e2cbff6c98e0dd2660321c5b6a176add17f",
+    "plan_copy.md": "340aea34baa5d4d26254c445fbff9ab484f395fc86aabd679b516e85abdaa476",
+    "direct.xml": "b58941444db8cc26bab0b67fcb7e0866fbdf36d5e5cc7bf46dd30fc0ccdde3ab",
+    "rebuilt.xml": "ed43b263fd9c4441db6f1e740455e4159a00bc8cb8fd9c5698a52788fa3b5987",
+    "direct.trace.jsonl": "a5b9cce5e7fc32c61aa350e76b2928c1888def8b47290fdd12b26ada07a4f1bd",
+    "rebuilt.trace.jsonl": "a5b9cce5e7fc32c61aa350e76b2928c1888def8b47290fdd12b26ada07a4f1bd",
+    "report.md": "2f927b47b0f8339208dae3a1560a34512d11eae2d220122d7d131a8dfc67205d",
+    "cleanup.json": "97399d3eb2538645b01c18dca7bd2f58d74852e740bb378864f01221ba360665"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Sửa commission sau transfer nội bộ, theo dõi chi phí của owner nhận fill thay vì chủ đang giữ hàng.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F15"
+}

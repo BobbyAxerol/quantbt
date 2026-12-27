@@ -1,0 +1,39 @@
+{
+  "attempt": "CL522-02",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL522-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "166d4b02c2e4a203e43129738957aa762cfcb2717d43f217cf0cddd405c33764",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_correction_turns_the_win_into_breakeven": 4,
+    "test_duplicate_before_posting": 8,
+    "test_join_after_the_entry_was_booked_twice": 4,
+    "test_join_of_funded_segments_without_duplicate": 4
+  },
+  "trace_kinds": {
+    "new": 8,
+    "guard": 12,
+    "control": 4
+  },
+  "sha256": {
+    "test_copy.py": "2ac285c2735254bdd066683e0a03b1fa81cbe4d6128aa491bff1f40ff3e22617",
+    "plan_copy.md": "4a12c5b71380aec523f1ad88dc7254b9b4466b0cce3a8144fa0ca44d3086970a",
+    "direct.xml": "be4a897ea61a5078a50747896042c1cf3f6fa92175473e635c67cee7bb45d8b7",
+    "rebuilt.xml": "95a54195f98f279f95ffc6b1b096d6bd8568cea562bd318e88f0f1d967f8f19f",
+    "direct.trace.jsonl": "ae3680dac5653b2404a575d5ac724bbdc58fcf7e6c065df772dd308946fc160c",
+    "rebuilt.trace.jsonl": "ae3680dac5653b2404a575d5ac724bbdc58fcf7e6c065df772dd308946fc160c",
+    "report.md": "8736c0b13d31390cbe26d0b3401a9fa3e844923f2c7934ce35ae294b6d63b949",
+    "cleanup.json": "4c1bd7a0917c11de5516fa35167e3716557d1c444d7fc734542490c0c51ddbe1"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "Win rate theo giao dịch đã đóng, funding correction đổi thắng thành hòa.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 20
+}

@@ -1,0 +1,77 @@
+{
+  "attempt": "CL1208-01",
+  "profile": "Synthetic offline. test_observe_a_positive_fee_on_the_flip, test_restore_one_short",
+  "receipt": ".maturin/claude-review-01/receipts/CL1208-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "501d838b064ba96ca3c7b51e03d57e248b068cddc6dbe3f18034bbe811254f82",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 15,
+  "trace_rows_per_role": 15,
+  "distinct_trace_request_hashes": 15,
+  "test_groups": {
+    "test_observe_a_positive_fee_on_the_flip": 4,
+    "test_restore_one_short": 3,
+    "test_the_rebate_does_not_lower_the_limit": 8
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 4,
+    "restore": 3,
+    "observe": 4
+  },
+  "sha256": {
+    "test_copy.py": "48c9f7bbd69d9da30b9f6208378adebcc311de354d8d64c128c1a70c8c59ead5",
+    "plan_copy.md": "3be5a7159846253ecb4fdca5ba0d2540d3fe9c49800a0c28865c334c6af143b0",
+    "direct.xml": "71eb7c7ec1e86ededf46111dae4fd3b0f22549064040785a00534a416486f89a",
+    "rebuilt.xml": "677e933263f44c559323d154c6f4de9b470e79c7f79c4a6bb63056485ba11920",
+    "direct.trace.jsonl": "c4b4edaf930f02158dc207ba03391de417ae1c97ec8721f85df23984f50570d8",
+    "rebuilt.trace.jsonl": "c4b4edaf930f02158dc207ba03391de417ae1c97ec8721f85df23984f50570d8",
+    "report.md": "3e218ebc93de218f4745396a022ccdd96bdeae58c8f29e45e4f0a600ac32c285",
+    "cleanup.json": "e27e572b3f4ee91004f1befa2d6cac8c1ae2d2aad792402c4ca78b7c6bab9d19"
+  },
+  "failed_ids": [
+    "test_restore_one_short[10]",
+    "test_restore_one_short[8]",
+    "test_restore_one_short[9]",
+    "test_the_rebate_does_not_lower_the_limit[no-fee-140]",
+    "test_the_rebate_does_not_lower_the_limit[no-fee-141]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-128]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-139]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-140]",
+    "test_the_rebate_does_not_lower_the_limit[rebate-12-141]"
+  ],
+  "reported_distinct_hashes": 15,
+  "assignment": "CL890, rebate của lệnh đang xét. Kiểm đặt maker giảm vị thế rồi mở ngược, chỉ phần mở thiếu phí.",
+  "pass_count_by_junit_per_role": 6,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_the_rebate_does_not_lower_the_limit[no-fee-140]",
+    "request_hash": "c9dfa02b7170187da2108bda73b93d1c0013f8d4b9b81516d402af73ca913d42",
+    "observed": {
+      "cash": 140,
+      "fills": [
+        [
+          10,
+          12
+        ]
+      ],
+      "lots": [
+        -7
+      ]
+    },
+    "expected": {
+      "cash": 140,
+      "fills": [
+        [
+          10,
+          -12
+        ]
+      ],
+      "lots": [
+        -7
+      ]
+    }
+  }
+}

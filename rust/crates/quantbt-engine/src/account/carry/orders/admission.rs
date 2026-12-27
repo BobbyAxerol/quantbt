@@ -49,12 +49,12 @@ impl CarrySessionV1 {
         };
         let known = self.order_snapshot(id).ok();
         if let Some(reason) = submitted.early_rejection {
-            return self.emit_command_rejection(
-                event,
-                command,
-                known.as_ref().map(|(_, order)| order),
-                reason,
-            );
+            // A failed place never acquired an order. An unknown target
+            // cannot acquire one retroactively during the latency window.
+            let bound =
+                !matches!(command.kind, OrderCommandKindV1::Place(_)) && reason != "UNKNOWN_ORDER";
+            let target = known.as_ref().filter(|_| bound).map(|(_, order)| order);
+            return self.emit_command_rejection(event, command, target, reason);
         }
         let (handle, old) = known.ok_or(FinancialErrorV1::InvalidInput(
             "admitted command lost order",
@@ -68,11 +68,15 @@ impl CarrySessionV1 {
         );
         // Maintenance can attempt the executable slice when the whole-close
         // cash bound cannot fit. Actual risk and fees are checked at matching.
-        let maintenance_quote_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
+        let maintenance_ioc = matches!(&command.kind, OrderCommandKindV1::Place(place)
             if place.reduce_only && place.tif == OrderTimeInForceV1::Ioc)
             && old.reservation_id.is_none()
-            && (state.liquidity.is_none() || modeled_maintenance_order)
-            && self.maintenance_source(event, command.command_id).is_some();
+            && self.maintenance_source(event, command.command_id).is_some()
+            // Depth may improve the limit and charge one minimum per level.
+            // The actual sweep still has to pass its atomic financial preview.
+            && (state.liquidity.is_none()
+                || modeled_maintenance_order
+                || self.pooled_depth_maintenance(&old));
         let mut next = old.clone();
         let resolution = CommandResolutionV1 {
             command: CommandIdV1(command.command_id),
@@ -122,9 +126,10 @@ impl CarrySessionV1 {
                 let role = if next.place.post_only || retained_maker {
                     OrderLiquidityRoleV1::Maker
                 } else {
-                    OrderLiquidityRoleV1::Taker
+                    self.modeled_immediate_fee_role(&next, event.available_at)
+                        .unwrap_or(OrderLiquidityRoleV1::Taker)
                 };
-                reason = self.validate_working_order(&mut next, event, role)?;
+                reason = self.validate_working_order(&mut next, event, role, retained_maker)?;
                 if reason.is_none() {
                     let risk = match self.order_quota_base(&next) {
                         Err(error) => Err(error),
@@ -135,7 +140,7 @@ impl CarrySessionV1 {
                                 Some(base) => {
                                     self.preview_order_quota(operations, &next, base, event)
                                 }
-                                None if maintenance_quote_ioc && modeled_maintenance_order => self
+                                None if maintenance_ioc && modeled_maintenance_order => self
                                     .check_modeled_maintenance_risk(
                                         &next,
                                         &operations,
@@ -165,7 +170,7 @@ impl CarrySessionV1 {
                         },
                     };
                     if let Err(error) = risk
-                        && !(maintenance_quote_ioc
+                        && !(maintenance_ioc
                             && matches!(error, FinancialErrorV1::InsufficientSpendable))
                     {
                         reason = match error {
@@ -181,18 +186,18 @@ impl CarrySessionV1 {
         }
         let mut prepared = None;
         if reason.is_none() {
-            match self.prepare_order_reservation(&old, &mut next, event) {
-                Ok((packet, count)) => {
+            match self.prepare_admission_reservation(&old, &mut next, event) {
+                Ok((packet, count, raised)) => {
                     reason = self.package_cash_budget_refusal(&next, &packet.preview)?;
                     if reason.is_none() {
-                        prepared = Some((packet, count));
+                        prepared = Some((packet, count, raised));
                     }
                 }
-                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_quote_ioc => {
+                Err(FinancialErrorV1::InsufficientSpendable) if maintenance_ioc => {
                     next.reservation_id = None;
                     let packet =
                         self.prepare_order_financial(&[], FinancialAdmissionV1::ModelProposal)?;
-                    prepared = Some((packet, 0));
+                    prepared = Some((packet, 0, Vec::new()));
                 }
                 Err(FinancialErrorV1::InvalidInput(message @ "ORDER_QUOTA_UNSUPPORTED_DEBIT")) => {
                     reason = Some(message);
@@ -221,7 +226,7 @@ impl CarrySessionV1 {
         if self.defer_business_response(event, command)? {
             return Ok(());
         }
-        let (packet, count) = prepared.expect("preflighted order reservation");
+        let (packet, count, raised) = prepared.expect("preflighted order reservation");
         let new_priority = matches!(
             effect.priority,
             PriorityEffectV1::Acquired(_) | PriorityEffectV1::Lost { .. }
@@ -232,13 +237,13 @@ impl CarrySessionV1 {
                 .checked_add(1)
                 .ok_or(FinancialErrorV1::Overflow)?;
         }
-        self.preflight_order_install(1, count)?;
+        self.preflight_order_install(1 + raised.len(), count)?;
         let queue = if self
             .order_execution
             .as_ref()
             .is_some_and(|state| state.liquidity.is_some())
         {
-            Some(self.queue_for_order(event, &next, new_priority)?)
+            Some(self.queue_at_reservation(event, &next, new_priority, &packet.preview)?)
         } else {
             None
         };
@@ -256,6 +261,9 @@ impl CarrySessionV1 {
                 .next_priority
                 .checked_add(1)
                 .ok_or(FinancialErrorV1::Overflow)?;
+        }
+        for (peer, close) in raised {
+            self.install_order(peer, close)?;
         }
         self.install_order(handle, next.clone())?;
         self.publish_order_report(event.event_id, acceptance, effects)?;
@@ -348,6 +356,7 @@ impl CarrySessionV1 {
         order: &mut NativeOrderV1,
         event: &CarryEventV1,
         role: OrderLiquidityRoleV1,
+        retained_maker: bool,
     ) -> FinancialResult<Option<&'static str>> {
         if !self.account.plan.accounts.contains(&order.place.account) {
             return Ok(Some("UNKNOWN_ACCOUNT"));
@@ -462,20 +471,43 @@ impl CarrySessionV1 {
             order.place.side,
             &self.account.plan,
         )?;
+        // Admission precedes matching, including for FOK. The fee/risk
+        // ceiling is not the submitted SELL limit. Market orders retain
+        // their bounded reference, and amendments check remaining lots.
+        let minimum_ticks = match order.place.style {
+            OrderStyleV1::Limit { price_ticks } if binding.minimum_quote_notional_count > 0 => {
+                price_ticks
+            }
+            _ => order.reserve_price_ticks,
+        };
         if math
-            .amounts(
-                lots,
-                binding.price_quantum.amount(order.reserve_price_ticks)?,
-            )?
+            .amounts(lots, binding.price_quantum.amount(minimum_ticks)?)?
             .notional_count
             < binding.minimum_quote_notional_count
         {
             return Ok(Some("NOTIONAL_MINIMUM"));
         }
-        if order.place.reduce_only && self.reducible_order_lots(order)? == 0 {
-            return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
+        if order.place.reduce_only {
+            let cap = self.reducible_order_lots(order)?;
+            if cap == 0 {
+                // Its own lots are gone for good. A later position of another
+                // owner cannot make the same order acceptable.
+                if self.protection_right(order) == Some(0) {
+                    return Ok(Some("PROTECTED_LOTS_CLOSED"));
+                }
+                return Ok(Some("REDUCE_ONLY_NO_INVENTORY"));
+            }
+            if self.mode == FinancialAdmissionV1::ModelProposal
+                && matches!(binding.kind, OrderInstrumentKindV1::Spot { .. })
+                && self.funded_demand_lots(order, order.reserve_price_ticks, role, cap)? == 0
+            {
+                return Ok(Some("INSUFFICIENT_NATIVE_CURRENCY"));
+            }
         }
+        // Shrinking a resting maker leaves it in place. A newer quote
+        // alone cannot turn that revision into an arriving taker.
         if order.place.post_only
+            && !retained_maker
             && (self.book_would_take(order, event.available_at)?
                 || self.synthetic_stp_crosses_maker(order)
                 || self
@@ -554,7 +586,14 @@ impl CarrySessionV1 {
         } else {
             binding.maximum_lots
         };
-        let lots = self.demand_lots(order, order.reserve_price_ticks, role, cap)?;
+        // A modeled reduction spends the fee from the same settled units
+        // as the principal. Keep the requested leaves intact for FOK and
+        // recheck each actual fill (including split minimums) at matching.
+        let lots = if self.mode == FinancialAdmissionV1::ModelProposal {
+            self.funded_demand_lots(order, order.reserve_price_ticks, role, cap)?
+        } else {
+            self.demand_lots(order, order.reserve_price_ticks, role, cap)?
+        };
         let witness = self.order_risk_completion_witness(order, &binding, role, lots)?;
         let mut operation = witness.preview_operation(
             &binding,

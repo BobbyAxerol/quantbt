@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1142-02",
+  "profile": "Synthetic offline. test_leave_and_refund",
+  "receipt": ".maturin/claude-review-01/receipts/CL1142-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "f3eb157c449ac282d2313994a21ef69040d11b99620db830bf843c00d70560f3",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_leave_and_refund": 24
+  },
+  "trace_kinds": {
+    "control": 8,
+    "new": 16
+  },
+  "sha256": {
+    "test_copy.py": "989bd56d25dd4f5ff3e4569b365d00729311f86bc0f75e4ae42de4293a73d999",
+    "plan_copy.md": "e8b7408fe83258b8b871d1363468ca705646c20613358e70267a1f93865b2dbf",
+    "direct.xml": "ed40271be768a8d97193e14dd2a2deefaf218412a5a6e734c40e26e905d0db41",
+    "rebuilt.xml": "a403dfa3295dbf70200108646af8aa7e9ed1feccf46d4368c5305b01e6ce501f",
+    "direct.trace.jsonl": "43baefc052fd78ee53f8c567c47bf78953d4141acba54ebdd066b40e2c97612b",
+    "rebuilt.trace.jsonl": "43baefc052fd78ee53f8c567c47bf78953d4141acba54ebdd066b40e2c97612b",
+    "report.md": "8b3ea3e35d845e81b217e26bddf4612d1950c7eb42ddf5e9191f8f68ac9b717e",
+    "cleanup.json": "447e5fc0f94d1a9f43751f53076d7e848f1f5e8ebd7f062777bcc563556dacc8"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "APF và RI với khoảng trống định giá. Kiểm membership rời nhóm cùng tick hoàn phí.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}

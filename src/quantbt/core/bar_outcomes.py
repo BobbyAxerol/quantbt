@@ -1,8 +1,10 @@
 """Validate every committed bar fact and account path, then reduce episodes."""
 from decimal import Decimal
 import json
+import math
 from ..metrics.report_contracts import ReportingContractV1, ReportingCoverageV1
 from ..metrics.reporting.ledger_inputs import LedgerObservations
+from .entry_basis import COST_POLICY
 from .bar_outcome_journal import BarOutcomeJournalV1
 from .bar_outcome_source import BarOutcomeSourceV1, bar_closes_identity, bar_fills_identity, digest
 from .event_outcome_source import event_calendar, fill_timestamp_ns
@@ -118,6 +120,7 @@ def produce_bar_outcomes(result, source):
         raise OutcomeInvalid("committed bar complete fill population mismatch")
     episodes = PositionEpisodesV1(source)
     basis = BarOutcomeJournalV1(source.symbols, source.multipliers,
+        carry_cost=metadata.get("bar_outcome_policy_v1", {}).get("basis_arithmetic") == COST_POLICY,
         quantity_steps=metadata.get('bar_outcome_policy_v1',{}).get('native_quantity_steps')
         if source.backend=='nautilus' else metadata.get('bar_outcome_policy_v1',{}).get('quantity_steps'))
     cursor = fill_cursor = 0
@@ -129,7 +132,8 @@ def produce_bar_outcomes(result, source):
             raise OutcomeInvalid("committed bar fact chronology is not monotone")
         previous_bar = row[0]
     for bar in range(source.bar_count):
-        bar_fee = bar_funding = 0.
+        bar_fee = 0.
+        funding_legs = []
         while cursor < len(source.rows) and source.rows[cursor][0] == bar:
             row = source.rows[cursor]
             _, kind, symbol, before, after, quantity, price, gross, fee, cost, writeoff, index, reason = row
@@ -156,7 +160,8 @@ def produce_bar_outcomes(result, source):
                            recorded_money_precision=precision if native_cash else None)
                 episodes.fill(symbol=symbol, before=before, after=after, quantity=quantity,
                     realized=gross, fee=fee, sequence=cursor, bar=bar, timestamp=source.calendar_ns[bar],
-                    reason=reason, exact_opening_clock=False)
+                    reason=reason, exact_opening_clock=False,
+                    running_total=basis.carry_cost and not native_cash)
                 near(after, basis.positions[symbol], "bar actual after inventory", quantity=True)
                 gross_total += gross
                 bar_fee += fee
@@ -169,15 +174,15 @@ def produce_bar_outcomes(result, source):
                 near(after, before, "bar funding preserves inventory", quantity=True)
                 basis.funding(bar=bar, symbol=symbol, position=before, cost=cost)
                 episodes.funding(symbol=symbol, position=before, cost=cost)
-                bar_funding += cost
+                funding_legs.append(cost)
             elif kind == "termination":
                 if not source.liquidated or not 0 <= symbol < len(source.symbols) or not before or index != -1:
                     raise OutcomeInvalid("actual non-fill liquidation authority required")
                 near(before, basis.positions[symbol], "bar terminated inventory", quantity=True)
                 for value in (after, quantity, gross, fee, cost, writeoff):
                     near(value, 0., "bar termination cannot invent a fill")
-                terminated_unrealized += before * (price - basis.basis[symbol]) * source.multipliers[symbol]
-                basis.positions[symbol] = 0.
+                terminated_unrealized += basis.mark(symbol, price)
+                basis.positions[symbol] = basis.remainders[symbol] = 0.
                 terminations += 1
             else:
                 if (not source.liquidated or adjustments or symbol != -1 or index != -1
@@ -190,6 +195,7 @@ def produce_bar_outcomes(result, source):
                 adjustments += 1
             cursor += 1
         fee_total += bar_fee
+        bar_funding = math.fsum(funding_legs)
         funding_total += bar_funding
         near(bar_fee, float(result.fees.iloc[bar]), "bar complete fee path")
         near(bar_funding, float(result.funding.iloc[bar]), "bar complete funding path")
@@ -234,7 +240,7 @@ def produce_bar_outcomes(result, source):
     if terminations:
         raise OutcomeUnavailable("non-fill liquidation reconciled; no invented closed trade")
     records = episodes.finish(final_sequence=len(source.rows), terminal_unrealized=dict(zip(source.symbols, source.terminal_unrealized)))
-    near(sum(row.net_pnl for row in records), gross_total-fee_total-funding_total, "bar episode net allocation")
+    near(math.fsum(row.net_pnl for row in records), gross_total-fee_total-funding_total, "bar episode net allocation")
     coverage = ReportingCoverageV1(result_identity=source.result_identity, producer=source.producer,
         profile="committed-bar-episodes-v1", ledger="complete", retained_rows=len(records), dropped_rows=0)
     ledger = LedgerObservations(records=records, coverage=coverage, matching="position_episode", valuation_time_ns=source.closing_ns)

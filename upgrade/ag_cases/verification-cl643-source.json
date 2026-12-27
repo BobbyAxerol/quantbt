@@ -1,0 +1,102 @@
+{
+  "candidate": "541e2f8f462ef132c63feb5aabb69c07d8dabfec",
+  "tree": "c0fa466a92f9e7383a49a9ce8d606e592723f9ea",
+  "status": "SOURCE_REVIEWED_INSTALLED_PENDING",
+  "scope": "CL604–643 rolling checkpoint 1",
+  "source_pins": "53d236822d4363cbc317f6cd8f348b857acf23e8e5a442c477c1ae24f6ca047d",
+  "repairs": {
+    "F18": "70fe320a4f24635983ec90bcd2ab604805d892a2",
+    "F15": "8947f50e6a92f9b09ead625d0b1558a4b3889b80",
+    "F16": "af5d81e150d8df6a196aaddb4289df6aeae9edae",
+    "F13": "556028a5379eafee97713ebf058121f5cdeb154e",
+    "F17": "541e2f8f462ef132c63feb5aabb69c07d8dabfec"
+  },
+  "old_pin": {
+    "core": "b0da76d4",
+    "elf": "078bb6e2",
+    "roles": [
+      "direct",
+      "rebuilt"
+    ],
+    "ids": 18,
+    "attempts": [
+      "CL604-01",
+      "CL605-01",
+      "CL606-01",
+      "CL607-01",
+      "CL608-01",
+      "CL609-03",
+      "CL614-03",
+      "CL615-01",
+      "CL616-01",
+      "CL617-01",
+      "CL624-01",
+      "CL625-04",
+      "CL626-02",
+      "CL627-01",
+      "CL628-01",
+      "CL639-01",
+      "CL639-03",
+      "CL640-01",
+      "CL641-01"
+    ],
+    "tests_per_role": 780,
+    "failed_per_role": 91,
+    "manifest": "7bccd72d86c58d2a9792c92c0e9267106de5c49fd55a1529eb306355097ce569"
+  },
+  "workspace": {
+    "passed": 1960,
+    "failed": 0,
+    "ignored": 12,
+    "log": "a8565e38cf5c34dc66edcfb7b3cd569481842790bc7bfb2f2062aa4f2a80ee7f"
+  },
+  "partial_python_check": {
+    "native": "7f25113e",
+    "core": "source",
+    "junit": {
+      "receipts/py.xml": {
+        "sha256": "2e7dda4f62535b9ce45a0c635c0a260a56f79d5531a8f7c35c118b85c4876cab",
+        "tests": 40,
+        "failures": {}
+      },
+      "money/py.xml": {
+        "sha256": "c79f3a5520eab92ee6ed615a2f58b223b951826df0310f69e2e5f42815ef987d",
+        "tests": 302,
+        "failures": {
+          "test_stored_clock_maps_back_to_the_decision": 6,
+          "test_pinned_today_not_approved_other_report_id_in_a_copy": 8
+        }
+      },
+      "wave2/py.xml": {
+        "sha256": "b8d59974762c3d38756f0a7e098ba79db06df55bfb039e64ad7e28d69540a09e",
+        "tests": 94,
+        "failures": {}
+      },
+      "wave3/second.xml": {
+        "sha256": "2ed5c98f592aceeaa8c80ae7450e45927a471ba135152fde7489d5911266f7c7",
+        "tests": 168,
+        "failures": {}
+      },
+      "paths/py.xml": {
+        "sha256": "9e2ecd2a0bf9078fab0187f9277f74540107c1c5dac8772758f873c846567861",
+        "tests": 96,
+        "failures": {}
+      },
+      "owned/py.xml": {
+        "sha256": "37c3bc15a66f5737476d78eb4398e9723e22689557cf59556dc90d5f8938ac4a",
+        "tests": 64,
+        "failures": {}
+      }
+    }
+  },
+  "caveat": "No installed claim on the new ELF. Old CL599 phase expectation is wrong for receipt callbacks. CL614 pins the unsafe reader on purpose. Recheck 23 observation cells separately. Raw JUnit unchanged. First wave3 selector matched no files. Only its explicit retry is counted.",
+  "cleanup": {
+    "free_bytes_before": 520215699456,
+    "free_bytes_after": 519047680000,
+    "free_inodes_before": 80752248,
+    "free_inodes_after": 80748850,
+    "removed_bytes": 0,
+    "retained": "Active build target, temp, pinned installs, all logs and sealed evidence. Host-wide free space changes include concurrent jobs.",
+    "host_delta_bytes": -1168019456
+  }
+}

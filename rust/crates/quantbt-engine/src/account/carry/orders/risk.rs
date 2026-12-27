@@ -266,8 +266,57 @@ impl CarrySessionV1 {
             Some(0),
             posting_at,
         )?;
+        let immediate_pair = request.commitments.len() == 2
+            && orders.profile.submit_latency_ns == 0
+            && orders.liquidity.is_none();
+        let same_side_closes = (repriced_pending || immediate_pair)
+            && pool.is_some()
+            && request.commitments.len() == reductions.len()
+            && self.pooled_close_group(candidate, &request);
+        let bounded_sales = repriced_pending && candidate.place.side == -1 && same_side_closes;
+        // An immediate liquidation may attempt a smaller executable slice
+        // without a full reserve. Its hypothetical full fill must not evict
+        // an earlier funded GTC. Only skip already-unfundable projections.
+        // Buy-to-cover uses the limit directly. Its pending mandate can
+        // exceed the trader's wallet even without a SELL price adjustment.
+        let unreserved_ioc = if same_side_closes
+            && (bounded_sales || immediate_pair)
+            && candidate.place.tif == OrderTimeInForceV1::Gtc
+            && candidate.reservation_id.is_some()
+            && self.shared_close_rights()
+        {
+            self.unreserved_mandate_bit(&request)
+        } else {
+            None
+        };
         let unavailable_baseline = |mask: usize| {
             let baseline = mask & (candidate_bit - 1);
+            let unfunded = |idx: usize| {
+                matches!(
+                    report.completion_paths[idx].rejection,
+                    Some(FinancialErrorV1::InsufficientSpendable)
+                )
+            };
+            if let Some(bit) = unreserved_ioc
+                && baseline & bit != 0
+                && unfunded(bit)
+                && unfunded(baseline)
+                && unfunded(mask)
+                && report.completion_paths[baseline ^ bit].snapshot.is_some()
+            {
+                return true;
+            }
+            // A peer whose own reserve cannot pay for this hypothetical path
+            // stops there at its own fill. The candidate comes last in the
+            // path, so it neither caused the lack nor may be cancelled for it.
+            if baseline != 0
+                && matches!(
+                    report.completion_paths[baseline].rejection,
+                    Some(FinancialErrorV1::InvalidReservation)
+                )
+            {
+                return true;
+            }
             unavailable_credit.contains(&baseline)
                 && report.completion_paths.get(mask).is_some_and(|path| {
                     matches!(path.rejection, Some(FinancialErrorV1::BorrowCapacity))
@@ -276,6 +325,7 @@ impl CarrySessionV1 {
         check_reduce_only_completions(&report, &reductions, unavailable_baseline)?;
         // Q121-07 enumerates masks in ascending order, with the candidate last
         // in each packet sequence. No extra account-fork loop is needed here.
+        let money = MoneyUnitsV1::new(&self.account.plan, &request.frame)?;
         for mask in 0..candidate_bit {
             // A prior terms update can make a pending subset unexecutable.
             // The candidate still passes the empty and every executable mask.
@@ -294,7 +344,7 @@ impl CarrySessionV1 {
                 return invalid("venue Binance uniMMR requires reduce-only");
             }
             if spot_candidate || new_potential_debit {
-                check_transition(before, working, account_scope)?;
+                check_transition(before, working, account_scope, &money)?;
             }
             if repriced_pending {
                 let standalone = pool.is_none();
@@ -303,15 +353,13 @@ impl CarrySessionV1 {
                     .iter()
                     .filter(|unit| in_scope(unit.account))
                     .any(|unit| {
-                        (standalone
-                            && (unit.initial_shortfall != Some(0.0)
-                                || unit.maintenance_shortfall != Some(0.0)))
+                        (standalone && money.has_deficit(unit))
                             || unit.liquidity.iter().any(|row| row.shortfall_count != 0)
                     });
                 if let Some(id) = pool {
-                    let pooled = pool_admission::find_pool(before, id)?;
-                    deficit |= pooled.initial_shortfall != Some(0.0)
-                        || pooled.maintenance_shortfall != Some(0.0);
+                    deficit |= pool_admission::has_deficit(before, id, &money)?
+                        && !(bounded_sales
+                            && pool_admission::nonworsening_close(before, after, id, &money)?);
                 }
                 // A better pending price can remove a pre-existing deficit,
                 // changing whether the transition predicate admits a candidate.
@@ -320,13 +368,134 @@ impl CarrySessionV1 {
                 }
             }
             if let Some(id) = pool {
-                pool_admission::check_pool_transition(before, after, id)?;
+                pool_admission::check_pool_transition(before, after, id, &money)?;
             } else {
-                check_transition(before, after, account_scope)?;
+                check_transition(before, after, account_scope, &money)?;
             }
         }
         Ok(())
     }
+
+    pub(super) fn unreserved_mandate_slice(&self, order: &NativeOrderV1) -> bool {
+        order.reservation_id.is_none() && self.pooled_side_mandate(order).is_some()
+    }
+
+    fn unreserved_mandate_bit(&self, request: &RiskRequestV1) -> Option<usize> {
+        let orders = self.order_execution.as_ref()?;
+        let ioc = orders
+            .indexes
+            .active_priority_iter()
+            .filter_map(|handle| orders.orders.get(handle))
+            .find(|order| self.unreserved_mandate_slice(order))?;
+        request
+            .commitments
+            .iter()
+            .position(|packet| packet.commitment_id == ioc.place.order_id)
+            .map(|index| 1 << index)
+    }
+
+    // Separate authority from execution order. Siblings may already be
+    // working before detection or after the IOC terminates. Never look ahead
+    // for a mandate to authorize two manual closes.
+    fn pooled_close_group(&self, candidate: &NativeOrderV1, request: &RiskRequestV1) -> bool {
+        let Some(state) = &self.order_execution else {
+            return false;
+        };
+        let mut manual = None;
+        let mut forced = None;
+        let mut count = 0;
+        let others = state
+            .indexes
+            .active_priority_iter()
+            .filter_map(|h| state.orders.get(h))
+            .filter(|p| p.place.order_id != candidate.place.order_id);
+        for order in std::iter::once(candidate).chain(others) {
+            let place = &order.place;
+            if place.symbol != candidate.place.symbol
+                || !place.reduce_only
+                || place.side != candidate.place.side
+                || !matches!(place.demand, OrderDemandV1::Lots(_))
+            {
+                return false;
+            }
+            match place.tif {
+                OrderTimeInForceV1::Gtc => {
+                    manual = Some(place.account);
+                }
+                OrderTimeInForceV1::Ioc
+                    if forced.is_none() && self.pooled_side_mandate(order).is_some() =>
+                {
+                    forced = Some(place.account);
+                }
+                _ => return false,
+            }
+            count += 1;
+        }
+        if count != request.commitments.len() || count < 2 || manual.is_none() {
+            return false;
+        }
+        // One manual and one forced close use independent physical books.
+        if count == 2 && forced.is_some() && manual != forced {
+            return true;
+        }
+        // The caller checks each position and raw collateral on every mask,
+        // including several orders reducing the same physical position.
+        self.shared_close_rights()
+    }
+
+    pub(super) fn pooled_depth_maintenance(&self, order: &NativeOrderV1) -> bool {
+        self.shared_close_rights() && self.pooled_side_mandate(order).is_some()
+    }
+
+    // Only the explicit book identifies the taker pass. A quote can
+    // still name either role and modeled bars have separate fee clocks.
+    pub(super) fn pooled_depth_gtc(&self, order: &NativeOrderV1) -> bool {
+        order.place.reduce_only
+            && order.place.tif == OrderTimeInForceV1::Gtc
+            && matches!(order.place.style, OrderStyleV1::Limit { .. })
+            && matches!(order.place.demand, OrderDemandV1::Lots(_))
+            && self
+                .order_execution
+                .as_ref()
+                .is_some_and(|s| s.liquidity.is_some())
+            && self.shared_close_rights()
+    }
+
+    // Same-position and multi-wallet reductions require a linear hedge
+    // pool with no tier or haircut discontinuity. Keep bar models separate.
+    fn shared_close_rights(&self) -> bool {
+        let Some(state) = &self.order_execution else {
+            return false;
+        };
+        let Some(request) = state.risk.as_deref() else {
+            return false;
+        };
+        let scopes = self.hedge_scopes().count();
+        let accounts = self.account.plan.accounts.len();
+        let delayed_pair = state.profile.submit_latency_ns > 0 && accounts == 2 && scopes == 2;
+        // A single trader can share the quote pool with cash donors.
+        // Their collateral never creates additional executable lots.
+        let immediate = state.profile.submit_latency_ns == 0
+            && (2..=3).contains(&accounts)
+            && scopes == 1
+            && state.liquidity.is_none()
+            && state
+                .business_plan
+                .as_ref()
+                .is_none_or(|plan| plan.responses.is_empty());
+        (delayed_pair || immediate)
+            && self.account.plan.currencies.len() == 1
+            && state
+                .liquidity
+                .as_ref()
+                .is_none_or(|book| !book.spec().fidelity.is_bar_model())
+            && request.profiles.iter().all(|profile| {
+                matches!(profile.method, RiskMethodV1::CrossGross(_))
+                    && matches!(profile.collateral.as_slice(), [schedule]
+                        if matches!(schedule.tiers.as_slice(), [tier] if tier.factor == 1.0))
+            })
+    }
+
     fn pending_order_risk(
         &self,
         request: &mut RiskRequestV1,
@@ -357,6 +526,7 @@ impl CarrySessionV1 {
         let mut reductions = Vec::new();
         let mut repriced_pending = false;
         // Logical no-ops still consume slots, although they have no mask bit.
+        let mut clipped = Vec::new();
         let mut logical_commitments = usize::from(excluded_order_id.is_some());
         for handle in orders.indexes.active_priority_iter() {
             let pending = orders
@@ -401,11 +571,19 @@ impl CarrySessionV1 {
                 None
             };
             let credit_book = orders.liquidity.is_some() && derivative_credit.is_some();
+            // An arriving revision can still take. A retained GTC, including
+            // the remainder after a partial sweep, can only fill on a print.
+            let gtc_book = credit_book || self.pooled_depth_gtc(pending);
             let resting_book =
-                credit_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
+                gtc_book && !orders.liquidity_arrivals.contains(&pending.place.order_id);
             let role = if pending.place.post_only || resting_book {
                 OrderLiquidityRoleV1::Maker
-            } else if credit_book || binding.maker_fees == binding.taker_fees {
+            } else if let Some(role) = self.modeled_immediate_fee_role(pending, at) {
+                role
+            } else if gtc_book
+                || binding.maker_fees == binding.taker_fees
+                || (orders.liquidity.is_some() && self.pooled_depth_maintenance(pending))
+            {
                 OrderLiquidityRoleV1::Taker
             } else {
                 return invalid("pending order risk completion has ambiguous fee role");
@@ -423,20 +601,29 @@ impl CarrySessionV1 {
                     role,
                     self.reducible_order_lots(pending)?,
                 )?;
-                if capped != requested_lots {
+                if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
+                    let position = position_key_v1(
+                        pending.place.account,
+                        instrument,
+                        self.hedge_order_side(pending.place.order_id)?,
+                    )?;
+                    if capped != requested_lots {
+                        // The real order keeps its leaves. Only the preview is clipped.
+                        // A zero cap consumes a logical slot but has no mask bit.
+                        clipped.push((position, pending.place.order_id));
+                        if capped == 0 {
+                            continue;
+                        }
+                    }
+                    reductions.push(ReduceOnlyCompletion {
+                        bit: 1 << request.commitments.len(),
+                        position,
+                    });
+                } else if capped != requested_lots {
+                    // Spot symbols may spend the same base wallet.
                     return invalid(
                         "pending reduce-only completion requires path-dependent sizing",
                     );
-                }
-                if let OrderInstrumentKindV1::Position { instrument } = binding.kind {
-                    reductions.push(ReduceOnlyCompletion {
-                        bit: 1 << request.commitments.len(),
-                        position: position_key_v1(
-                            pending.place.account,
-                            instrument,
-                            self.hedge_order_side(pending.place.order_id)?,
-                        )?,
-                    });
                 }
                 capped
             } else {
@@ -559,6 +746,25 @@ impl CarrySessionV1 {
                 maintenance_charge: 0.0,
             });
         }
+        // A cap is invariant across all subsets only if no other packet
+        // can alter this position. Include later siblings and the candidate,
+        // which is not yet in commitments. Check even an initially zero cap.
+        for (position, id) in clipped {
+            let others = request
+                .commitments
+                .iter()
+                .filter(|packet| packet.commitment_id != id)
+                .flat_map(|packet| &packet.operations);
+            for op in operations.iter().chain(others) {
+                if let Some((account, instrument, side, ..)) = op.kind.position_fill()
+                    && position_key_v1(account, instrument, side)? == position
+                {
+                    return invalid(
+                        "pending reduce-only completion requires path-dependent sizing",
+                    );
+                }
+            }
+        }
         Ok((reductions, repriced_pending))
     }
 
@@ -605,6 +811,7 @@ impl CarrySessionV1 {
         if check_reduce_only_completions(&report, &reductions, |_| false).is_err() {
             return Ok(false);
         }
+        let money = MoneyUnitsV1::new(&self.account.plan, &request.frame)?;
         Ok(report.completion_paths.iter().all(|path| {
             path.snapshot.as_ref().is_some_and(|value| {
                 value
@@ -614,8 +821,7 @@ impl CarrySessionV1 {
                     .all(|unit| {
                         !unit.flags.unavailable
                             && !unit.flags.currency_shortfall
-                            && unit.initial_shortfall == Some(0.0)
-                            && unit.maintenance_shortfall == Some(0.0)
+                            && !money.has_deficit(unit)
                             && !binance_reduce_only(unit)
                     })
             })
@@ -645,6 +851,7 @@ mod completion;
 mod live_v2;
 mod maintenance;
 mod maintenance_ingress;
+mod money_units;
 mod observations;
 mod okx_liquidation;
 mod okx_liquidation_ingress;
@@ -657,6 +864,7 @@ mod witness;
 
 use completion::{ReduceOnlyCompletion, check_reduce_only_completions, completion};
 pub(in crate::account::carry) use maintenance_ingress::validate_maintenance_ingress;
+pub(super) use money_units::MoneyUnitsV1;
 use pending::PendingCompletion;
 use policy::{check_transition, strict_close};
 pub(super) use price::risk_price_rejection;

@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1078-01",
+  "profile": "Synthetic offline. test_both_legs_of_one_owner, test_control_offer_for_the_other_leg",
+  "receipt": ".maturin/claude-review-01/receipts/CL1078-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "20cdb6fafd47f706c9cebfcfb87978d19dfe6ccc3f2ebe87bf4f799badfb4007",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_both_legs_of_one_owner": 8,
+    "test_control_offer_for_the_other_leg": 8,
+    "test_restore": 16,
+    "test_same_notional_on_either_leg": 16
+  },
+  "trace_kinds": {
+    "legs": 16,
+    "one-owner": 8,
+    "control": 8,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "ddff2fb9395775c5bc31a7c700fb4dd8994ccb97fd66b3ac85d00146abe640ca",
+    "plan_copy.md": "9cdf5f6c371f2ec68e51fca0308c54d9f2f30ed00964b7e99ca685ee0b3b48f5",
+    "direct.xml": "6791872ab8e7c2a28a0dd5f548f8a9b9d42912bf2ec4c5b03ca36b08c2988bb3",
+    "rebuilt.xml": "7c14163cd0fbb119652af0ff1a20c10154fe92839b791418c472b2e04089c42c",
+    "direct.trace.jsonl": "fcca25a5e67b8048cd186b740ecf7c19b3bffb9b1b87e5bc2938caab811c069c",
+    "rebuilt.trace.jsonl": "fcca25a5e67b8048cd186b740ecf7c19b3bffb9b1b87e5bc2938caab811c069c",
+    "report.md": "d6696fc88adfd9a45a913774e4e7db595f6d56e08b812cc99e0ea0e59fe2368e",
+    "cleanup.json": "746ec1bf47c45ca829110fca63c91ff5dd808ce116ff34d2564cdcbd1f92d841"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Thanh lý hai mandate trong cùng pool. Kiểm cùng notional nhưng hedge side khác nhau.",
+  "pass_count_by_junit_per_role": 48,
+  "parent": "F18"
+}

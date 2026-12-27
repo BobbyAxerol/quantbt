@@ -5,16 +5,19 @@ from numbers import Real
 from .outcome_source import OutcomeInvalid
 from .position_episodes import near
 from .quantity_lattice import normalize_lot_quantity
-from .entry_basis import updated_entry_basis
+from .entry_basis import entry_remainder, mark_cost, release_cost, updated_entry_basis
 
 
 class BarOutcomeJournalV1:
     """No commands, price discovery or equity mutation; bounded attribution only."""
 
-    def __init__(self, symbols, multipliers, *, limit=16384, quantity_steps=None):
+    def __init__(self, symbols, multipliers, *, limit=16384, quantity_steps=None, carry_cost=False):
+        self.carry_cost = carry_cost
         self.symbols = tuple(symbols)
         self.multipliers = tuple(map(float, multipliers))
         self.positions = [0.] * len(self.symbols)
+        self.open_realized = [0.] * len(self.symbols)
+        self.remainders = [0.] * len(self.symbols)
         self.basis = [0.] * len(self.symbols)
         self.rows = []
         self.fill_count = 0
@@ -54,6 +57,9 @@ class BarOutcomeJournalV1:
         reducing = before != 0 and (quantity > 0) != (before > 0)
         closed = min(abs(before), abs(quantity)) if reducing else 0.
         gross = closed * (price - basis) * (1 if before > 0 else -1) * self.multipliers[symbol]
+        remainder = self.remainders[symbol]
+        if self.carry_cost and reducing:
+            gross, remainder = release_cost(before, basis, remainder, closed, price, self.multipliers[symbol], self.open_realized[symbol])
         ideal_gross = gross
         if recorded_gross is not None:
             if recorded_money_precision is None:
@@ -66,10 +72,17 @@ class BarOutcomeJournalV1:
             raise OutcomeInvalid("native precision requires an actual recorded gross witness")
         if before == 0 or not reducing:
             self.basis[symbol]=updated_entry_basis(before,basis,quantity,price,after)
+            if self.carry_cost:
+                remainder = entry_remainder(before, basis, remainder, quantity, price, self.basis[symbol])
         elif after == 0:
             self.basis[symbol] = 0.
         elif (after > 0) != (before > 0):
             self.basis[symbol] = price
+        if reducing and (after == 0. or (before > 0) != (after > 0)):
+            remainder = self.open_realized[symbol] = 0.
+        elif self.carry_cost:
+            self.open_realized[symbol] += gross
+        self.remainders[symbol] = remainder
         self.append(bar, "fill", symbol, before, after, quantity, price, gross, fee,
                     fill_index=self.fill_count, reason=reason)
         self.positions[symbol] = after
@@ -89,9 +102,12 @@ class BarOutcomeJournalV1:
             if position:
                 self.append(bar, "termination", symbol, position, 0., price=price,
                     reason="non_fill_liquidation")
-                self.positions[symbol] = 0.
+                self.positions[symbol] = self.remainders[symbol] = 0.
         self.adjustment(bar=bar, amount=-pre_equity)
 
+    def mark(self, symbol, price):
+        return mark_cost(self.positions[symbol], self.basis[symbol], self.remainders[symbol],
+                         float(price), self.multipliers[symbol])
+
     def unrealized(self, closes):
-        return tuple(float(p * (float(price) - basis) * multiplier)
-            for p, price, basis, multiplier in zip(self.positions, closes, self.basis, self.multipliers))
+        return tuple(float(self.mark(i, price)) for i, price in enumerate(closes))

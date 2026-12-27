@@ -21,6 +21,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from .core.market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
 from .core.preprocessor import validate_datetime
 from .core.performance_contracts import (
     ExclusiveWorkProfilerV1,
@@ -1135,10 +1136,12 @@ class WalkForwardEngine:
         prepare_started = time.perf_counter()
         with self._perf01_profiler.stage("prepare_validate_ingest"):
             requested_index = _infer_datetime_index(data, datetime_index)
+            positional_clock = requested_index if datetime_index is not None else None
             calendar_plan = _prepare_walkforward_calendar_plan(
                 data,
                 requested_index=requested_index,
                 config=self.config,
+                positional_clock=positional_clock,
             )
             idx = requested_index if calendar_plan is None else calendar_plan.datetime_index
             if datetime_index is not None and not requested_index.equals(idx):
@@ -1151,6 +1154,8 @@ class WalkForwardEngine:
                 idx,
                 calendar_contract=self.config.calendar_contract,
                 calendar_plan=calendar_plan,
+                positional_clock=positional_clock,
+                require_clock=self.config.optimization_schedule != "global",
             )
             account_index = idx
             if self.config.mode5_calibration is not None:
@@ -1202,9 +1207,10 @@ class WalkForwardEngine:
                 if use_prepared_context
                 else None
             )
-        plan_validator = getattr(self.scorer, "validate_walkforward_plan", None)
-        if callable(plan_validator):
-            plan_validator(idx, folds)
+        for scorer in (self.scorer, self.native_scorer):
+            plan_validator = getattr(scorer, "validate_walkforward_plan", None)
+            if callable(plan_validator):
+                plan_validator(idx, folds)
         if profile_enabled:
             self._performance_profile["data_alignment_fold_prepare_seconds"] = time.perf_counter() - prepare_started
         self._prepared_context = prepared_context
@@ -5131,20 +5137,20 @@ def _infer_datetime_index(data, datetime_index) -> pd.DatetimeIndex:
     if datetime_index is not None:
         return _strict_wfo_datetime_index(datetime_index, label="datetime_index")
     if isinstance(data, pd.DataFrame):
-        return _strict_wfo_datetime_index(data.index, label="data")
+        return _walkforward_market_index(data, label="data")
     if isinstance(data, dict):
         if not data:
             raise ValueError("walk-forward data dict is empty")
         first_key = sorted(data, key=str)[0]
         first = data[first_key]
         if isinstance(first, pd.DataFrame) or isinstance(first, pd.Series):
-            return _strict_wfo_datetime_index(first.index, label=f"data[{first_key!r}]")
+            return _walkforward_market_index(first, label=f"data[{first_key!r}]")
     raise ValueError("datetime_index is required when data has no DatetimeIndex")
 
 
 def _strict_wfo_datetime_index(values, *, label: str) -> pd.DatetimeIndex:
     """Normalize timezone without sorting, deduplicating, or relabeling rows."""
-    index = pd.DatetimeIndex(pd.to_datetime(values, utc=True, errors="raise"))
+    index = market_utc_index(values)
     if len(index) == 0:
         raise ValueError(f"walk-forward {label} calendar is empty")
     if index.has_duplicates:
@@ -5153,6 +5159,25 @@ def _strict_wfo_datetime_index(values, *, label: str) -> pd.DatetimeIndex:
     if not index.is_monotonic_increasing:
         raise ValueError(f"walk-forward {label} calendar must be strictly increasing")
     return index
+
+
+def _walkforward_market_index(
+    data, *, label: str, positional_clock: Optional[pd.DatetimeIndex] = None,
+) -> pd.DatetimeIndex:
+    """Resolve the row clock shared by calendar validation and strategy slicing."""
+    labeled = labeled_market_index(data.index)
+    if isinstance(data, pd.DataFrame):
+        column = market_clock_column(data.columns)
+        if column is not None:
+            clock = _strict_wfo_datetime_index(data[column], label=label)
+            if labeled is not None:
+                require_same_market_clock(labeled, clock)
+            return clock
+    if labeled is not None:
+        return _strict_wfo_datetime_index(labeled, label=label)
+    if positional_clock is None or len(data) != len(positional_clock):
+        raise ValueError(f"walk-forward {label} requires a timestamp per row or an exact explicit datetime_index")
+    return positional_clock
 
 
 def _first_wfo_calendar_divergence(reference: pd.DatetimeIndex, candidate: pd.DatetimeIndex):
@@ -5183,18 +5208,21 @@ def _prepare_walkforward_calendar_plan(
     *,
     requested_index: pd.DatetimeIndex,
     config: WalkForwardConfig,
+    positional_clock: Optional[pd.DatetimeIndex] = None,
 ) -> Optional[CalendarPlanV2]:
     """Build the WFO canonical clock before any fold or strategy work."""
 
     if config.calendar_contract == "legacy_v1":
         return None
     if isinstance(data, (pd.DataFrame, pd.Series)):
-        sources = {"DEFAULT": data.index}
+        sources = {"DEFAULT": _walkforward_market_index(data, label="data", positional_clock=positional_clock)}
     elif isinstance(data, Mapping):
         sources = {
-            str(symbol): value.index
+            str(symbol): _walkforward_market_index(
+                value, label=f"data[{symbol!r}]", positional_clock=positional_clock,
+            )
             for symbol, value in data.items()
-            if isinstance(value, (pd.DataFrame, pd.Series)) and isinstance(value.index, pd.DatetimeIndex)
+            if isinstance(value, (pd.DataFrame, pd.Series))
         }
         if not sources:
             raise TypeError("walk-forward CalendarPlanV2 requires timestamp-indexed DataFrame/Series input")
@@ -5220,24 +5248,32 @@ def _align_data_to_datetime_index(
     *,
     calendar_contract: str = "exact_v2",
     calendar_plan: Optional[CalendarPlanV2] = None,
+    positional_clock: Optional[pd.DatetimeIndex] = None,
+    require_clock: bool = False,
 ):
     """
     Return a data view/copy whose timestamp index matches WFO fold indices.
 
     Real research frames are often tz-naive; passing them unchanged into a
     strategy makes common code like ``series.reindex(test_index)`` silently
-    return all NaN.  The V2 contract normalizes only timezone representation,
-    then requires exact timestamps.  It never changes labels merely because a
-    source happens to have the same number of rows.
+    return all NaN. The V2 contract first normalizes the source clock, then
+    compares or intersects instants. It never changes source instants merely
+    because a source happens to have the same number of rows.
     """
     contract = str(calendar_contract).lower().strip()
     legacy = contract == "legacy_v1"
     intersection = contract == "intersection_v2"
 
     def normalize_item(value, label: str):
-        if not isinstance(value, (pd.DataFrame, pd.Series)) or not isinstance(value.index, pd.DatetimeIndex):
+        if not isinstance(value, (pd.DataFrame, pd.Series)):
+            if require_clock and value is not None:
+                raise ValueError(f"walk-forward {label} requires a timestamped DataFrame or Series for fold-local evaluation")
             return value
-        source_index = _strict_wfo_datetime_index(value.index, label=label)
+        if legacy and not require_clock and not isinstance(value.index, pd.DatetimeIndex):
+            return value
+        source_index = _walkforward_market_index(value, label=label, positional_clock=positional_clock)
+        out = value.copy(deep=False)
+        out.index = source_index
         divergence = _first_wfo_calendar_divergence(idx, source_index)
         if divergence is not None:
             if intersection:
@@ -5246,33 +5282,23 @@ def _align_data_to_datetime_index(
                         "walk-forward CalendarPlanV2 Intersection alignment lost an observation; "
                         f"{label} does not fully cover the canonical clock"
                     )
-                out = value.reindex(idx).copy(deep=False)
-                out.index = idx
-                return out
+                return out.reindex(idx)
             row, expected, actual = divergence
-            if not legacy:
+            if not legacy or require_clock:
                 raise ValueError(
                     "walk-forward CalendarPlanV2 Exact mismatch: "
                     f"{label} diverges from canonical clock at row {row}: {expected} != {actual}"
                 )
             if len(value) != len(idx):
-                return value
+                return out
         # A shallow copy replaces only index metadata. Strategy isolation still
         # occurs at the prepared-context slice boundary.
-        out = value.copy(deep=False)
         out.index = idx
         return out
 
-    if isinstance(data, pd.DataFrame):
-        return normalize_item(data, "data")
-    if isinstance(data, pd.Series):
-        return normalize_item(data, "data")
-    if isinstance(data, dict):
-        out = {}
-        for key, value in data.items():
-            out[key] = normalize_item(value, f"data[{key!r}]")
-        return out
-    return data
+    if isinstance(data, Mapping):
+        return {key: normalize_item(value, f"data[{key!r}]") for key, value in data.items()}
+    return normalize_item(data, "data")
 
 
 def _slice_strategy_data_through(data, end: pd.Timestamp):

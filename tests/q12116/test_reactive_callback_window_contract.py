@@ -263,7 +263,8 @@ def test_shared_chronological_funding_uses_local_buffer_not_absolute_source_bar(
         market_arrays=NS(highs=prices, lows=prices, closes=prices,
             funding=np.full((8, 1), 0.001), is_funding_bar=np.ones(8, dtype=bool)),
         current_pos=np.array([2.0]), contract_sizes=np.ones(1), _chronology_prices=prices[4],
-        equity=1000.0, total_funding=0.0, funding_path=np.zeros(3), use_funding=True,
+        constraints=NS(qty_step=np.zeros(1)),
+        equity=1000.0, _equity_residual=0.0, total_funding=0.0, funding_path=np.zeros(3), use_funding=True,
         scheduled={}, _match_orders=match_orders, _compact_pending=lambda: None,
         _record_bar=lambda bar: None, _chronology_account_event=lambda *row: records.append(row))
     monkeypatch.setattr(shared, "_mark", lambda *args: None)

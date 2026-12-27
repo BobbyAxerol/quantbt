@@ -1,0 +1,35 @@
+{
+  "attempt": "CL347-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL347-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d76e97f70baf1e529e309d12babdf132f540cb6e885682cfcae1c047c40abfc8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_one_cent_in_the_previous_round": 48
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 42
+  },
+  "sha256": {
+    "test_copy.py": "ad2ed3b19064d9d5520207f301dab3b7160a05acd608021479f5274e08d2e932",
+    "plan_copy.md": "c8e49c56d6db11e035403be3ef32ee1a029a3e2a72e4b6e0cf066fe41832fb7e",
+    "direct.xml": "156ed50d39061bf21d7bcf697684ab2d48102689712b9c0c279877e9c0629446",
+    "rebuilt.xml": "1f9b13addee22db8df44ade6beb5f75cda27516800be19f723ea74c8e4eb285b",
+    "direct.trace.jsonl": "14366476e91f1400a3a1b3253cda12ccf806596333564a6bf1289837c4c08194",
+    "rebuilt.trace.jsonl": "14366476e91f1400a3a1b3253cda12ccf806596333564a6bf1289837c4c08194",
+    "report.md": "09d53d1017deda16d3e2bb687d75cb7d59bd78c298361ebcc5c576fa4359908e",
+    "cleanup.json": "f83acf6488a8c3edb39a847991927bab77959aa26080c09e01cd306e0f47b162"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 48,
+  "assignment": "Đổi phần phí của vòng trước đúng một cent khi episode cuối partial qua cut. So số thắng và tiền toàn kỳ.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 48
+}

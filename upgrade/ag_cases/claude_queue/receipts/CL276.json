@@ -1,0 +1,38 @@
+{
+  "attempt": "CL276-01",
+  "profile": "Offline synthetic. Rebate availability across shared wallets",
+  "receipt": ".maturin/claude-review-01/receipts/CL276-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "ceecf0614ae3f0019badfd38c9514449c3351191dc0256ec28e32bbd0318e11d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 44,
+  "trace_rows_per_role": 44,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_a_on_another_account": 8,
+    "test_control_a_without_rebate": 16,
+    "test_pinned_today_not_approved_rebate_on_a_admits_b": 16,
+    "test_restore_between_admission_and_the_prints": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "guard": 28
+  },
+  "sha256": {
+    "test_copy.py": "26ae149ee8ee3d40ae8edcd97a69023c3fb4cbd4414634a0948010fdc0e1a5d7",
+    "plan_copy.md": "95cc43b2ae73e0f05ef7b3a3957bf1324215056d899dacf769adac5313c0fc54",
+    "direct.xml": "03b75d9322a1bb8ada212a7c90b0153160f573433e27c15971a51fc851cf0286",
+    "rebuilt.xml": "38970f5efa16e42443775ea1192afcb06f615d38df0aca92c7773901d58d622f",
+    "direct.trace.jsonl": "9f63ecf809335deeaf40e4f647bf6ef6734524608606a1deae573a9aa1c551bb",
+    "rebuilt.trace.jsonl": "9f63ecf809335deeaf40e4f647bf6ef6734524608606a1deae573a9aa1c551bb",
+    "report.md": "3797bd1ebcfff70f55b986f1dffa31da092073e14e9606214fe4e01f39d8100e",
+    "cleanup.json": "c93a98a6a0c92e7ff18ef697a01c706af4381513a4c546260c65f43f8f51d93d"
+  },
+  "reviewer_reported": {
+    "requests": "36",
+    "comparisons": "16; 8 ca"
+  },
+  "rows_with_differs": 16
+}

@@ -1,0 +1,99 @@
+{
+  "scope": "CL02-09 receipt checks, not runtime acceptance",
+  "queue": "CL10-CL39",
+  "ticket_sha256": "9471250efe9f9ad8f6743971f5d77004e73eab6e20cca7b55faf31821bb1db93",
+  "attempts": {
+    "CL02-02": {
+      "cases": 72,
+      "failed": 0,
+      "kinds": {
+        "new": 57,
+        "guard": 15
+      },
+      "trace_sha256": "f8da0be47ae0560a9635ed5e8255d9bfc600149c9f67f517fce1745118d1c0c7"
+    },
+    "CL03-02": {
+      "cases": 89,
+      "failed": 10,
+      "kinds": {
+        "new": 88,
+        "guard": 1
+      },
+      "trace_sha256": "b7e26500df215fa72cff42cb84bf0d13abb5f11bdc807c60083c62ce97c9d946"
+    },
+    "CL04-01": {
+      "cases": 33,
+      "failed": 0,
+      "kinds": {
+        "new": 32,
+        "guard": 1
+      },
+      "trace_sha256": "73ef9327cbd227c19e3cea0a4d91a4762c3eecc1bf9860f48227abf2be562b4f"
+    },
+    "CL05-02": {
+      "cases": 61,
+      "failed": 0,
+      "kinds": {
+        "new": 59,
+        "guard": 2
+      },
+      "trace_sha256": "9a5ce1c06f5162efa386473d57941415e255ba647758fe7f6336009e9b43896d"
+    },
+    "CL06-01": {
+      "cases": 80,
+      "failed": 0,
+      "kinds": {
+        "new": 80
+      },
+      "trace_sha256": "92530235dfc206fa9476273b56325250076534bbd3d2d5040cce60f5ddd355f8"
+    },
+    "CL07-01": {
+      "cases": 77,
+      "failed": 14,
+      "kinds": {
+        "new": 77
+      },
+      "trace_sha256": "cb2edcf978dba0bc7a303cb9bc5f17e778857f1dd92340b544173e2bbd4e0b83"
+    },
+    "CL08-02": {
+      "cases": 24,
+      "failed": 0,
+      "kinds": {
+        "new": 24
+      },
+      "trace_sha256": "c79b7e5fb75f8de433d1368092d570e7cb7b2a8603e4dc407bc27ec441f9a2ec"
+    },
+    "CL09-02": {
+      "cases": 244,
+      "failed": 8,
+      "kinds": {
+        "new": 240,
+        "guard": 4
+      },
+      "trace_sha256": "83ccbe813125b42bdb322c72f387800a84db2759a3baad05a756749f0102208e"
+    }
+  },
+  "sealed": {
+    "CL02-01": "2e35e77b279ca72019821e95c7ef7adcc8e1fa2b065d980f3ee6575af7f5aab5",
+    "CL02-02": "6444712cdc8bc3a63c5eeed53df865f7ef9882895f2d174340283ba314ee8e90",
+    "CL03-01": "d3e3f88cb7319d87fbe94a789cd4f4972c008491110970939d66a8be5ccd62cc",
+    "CL03-02": "29d909bffdff669b5da26d0bc89d5c09517c5a9ec2712c71f12df0430f8f4107",
+    "CL04-01": "b308dc1b97a196974ebbb3633f3f4b582abaddf5b07c0a9a9a581e4c5319a1f1",
+    "CL05-01": "0d79ef6359e4d06586faac94b33190a62b1673b64217d20cbb961d36229a18a6",
+    "CL05-02": "5535e789d420c76ac88a4d1b502db26caeda6774f1610e31081475bf87fa78b0",
+    "CL06-01": "45c3ce0cf85a095785287204b5611bf06db2c74b314e317288d37f3257e43488",
+    "CL07-01": "dbe38dde10b39b4f2041d05c2fb31891baef81479042fa07bf3dcf9c09a546c8",
+    "CL08-01": "6836c8dabce6fa8d3a7247e17cd1cbb22816a830196dd5e8a53e9b71b0863ce8",
+    "CL08-02": "d59a806fbcc2aa008755c31a8c52e073bf7260f0531551e0df15ae5da04c49e4",
+    "CL09-01": "9bb0a354650bdb3928b2ec3ba7be28d63c2bb6dd1cd235933f0438d6eb17391d",
+    "CL09-02": "7fa2b10c07eb9927c2ad63fc2b617ecd5755c4bd632ca7ff686929f730ef652e"
+  },
+  "per_role": {
+    "cases": 680,
+    "failed": 32
+  },
+  "findings": {
+    "CL07": "Rebuilt NAV minus IM exactly for 45 observations. 8 mismatches, all at zero. Pool: 6 mismatches, all long at neutral fee 100. CL03 overlaps this probe.",
+    "CL09": "After averaging to 101, four one-lot closes at 103 each need 3-2=1. In 8 red observations the hypothetical final wallet is negative. Exclude this expectation as a pass oracle. Assess earlier admission separately."
+  }
+}

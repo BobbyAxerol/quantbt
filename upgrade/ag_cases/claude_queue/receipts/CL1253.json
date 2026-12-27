@@ -1,0 +1,38 @@
+{
+  "attempt": "CL1253-02",
+  "profile": "Synthetic offline. test_a_cancel_costs_nothing, test_a_recorded_report_cannot_carry_a_cancel_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL1253-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "00b2b77c66e35a6242df178db7525ab865a3115d6ae059cb0bab8bbb1577d19b",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_a_cancel_costs_nothing": 16,
+    "test_a_recorded_report_cannot_carry_a_cancel_fee": 1,
+    "test_no_public_field_for_a_cancel_fee": 1
+  },
+  "trace_kinds": {
+    "new": 12,
+    "control": 4,
+    "guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "0210abed7a12092b6538fd5e971ef49da3f191a28e670e3c70bde8feebc1a411",
+    "plan_copy.md": "2d2577a74bba216ae5df94989b0ed92bcdb0f54e40c6c2b9301429987cebdfd9",
+    "direct.xml": "abe7025274ba1720b8216f3e17d7689fc653c08afd1d87ed24fb60133552a703",
+    "rebuilt.xml": "f9f0762c6c1a8a91589e435f11b16deb70f4d00106ae1a37f65fe8b388ec524a",
+    "direct.trace.jsonl": "cb997879ecbcc3a8d4b52ef1dcc1b2aa6adc936de36a3a9b52f9295048a8fca8",
+    "rebuilt.trace.jsonl": "cb997879ecbcc3a8d4b52ef1dcc1b2aa6adc936de36a3a9b52f9295048a8fca8",
+    "report.md": "bd78e6da9907539b5ae1806b719abacbac3e5c278ce441db6eab7e868b6aeb53",
+    "cleanup.json": "3a6fb767c377894487842f9ad88c8360b517cb1d5dbfc71b33d15bb16553ceb2"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "CL817, nối đoạn không có fill. Kiểm đoạn trung tính có phí hủy thật nếu route hỗ trợ.",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F13"
+}

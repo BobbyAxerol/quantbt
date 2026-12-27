@@ -1,0 +1,63 @@
+{
+  "attempt": "CL622-02",
+  "profile": "Synthetic offline. test_bill_belongs_to_the_holder_at_the_fixing, test_restored_run_equals_hand_ledger_and_uncut_run",
+  "receipt": ".maturin/claude-review-01/receipts/CL622-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "e1bf42d9b36ee3693485184f6c7284f68dd413cab63a5c73b91a3a7752e3d41d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 64,
+  "trace_rows_per_role": 64,
+  "distinct_trace_request_hashes": 64,
+  "test_groups": {
+    "test_bill_belongs_to_the_holder_at_the_fixing": 32,
+    "test_restored_run_equals_hand_ledger_and_uncut_run": 32
+  },
+  "trace_kinds": {
+    "control": 32,
+    "contract": 32
+  },
+  "sha256": {
+    "test_copy.py": "441e4b65ca32260be89b2156a9ca1133d530bf55a44e620d0c1be6ee819d226a",
+    "plan_copy.md": "a4804aa91bfab336567024083d929dc0752f69762b070e54c1d91f237f8e62f1",
+    "direct.xml": "c7d5be1ae8073154fa5fc899b2579820e6b21b75960a72a0976b59e1ed15416a",
+    "rebuilt.xml": "4e87c2c2b7f1a003a0c7a30c2a5cb9312ecf5fa69443fd60a6a7b72b3b479712",
+    "direct.trace.jsonl": "43c6c05b5769753f1ddc835f0cf93e075af18f48ccb7d087aaab60e9c510c351",
+    "rebuilt.trace.jsonl": "43c6c05b5769753f1ddc835f0cf93e075af18f48ccb7d087aaab60e9c510c351",
+    "report.md": "b2f6ac0ca16d09b728540e5a654ccb50220efc325973ff5def12ee309e378c7e",
+    "cleanup.json": "ab8ca58a6405e094b62836d3e3e173102df3146cc4d5d3aba48b6cb70bd04a9b"
+  },
+  "failed_ids": [
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-on-report-ns-after-first]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-on-report-ns-after-second]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-on-report-ns-before-first]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-on-report-ns-before-second]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-on-report-ns-after-first]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-on-report-ns-after-second]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-on-report-ns-before-first]",
+    "test_bill_belongs_to_the_holder_at_the_fixing[short-sequential-on-report-ns-before-second]"
+  ],
+  "reported_distinct_hashes": 64,
+  "assignment": "Cắt checkpoint ngay trước và sau chuyển không có lệnh ngoài, một ns nhiều wake.",
+  "pass_count_by_junit_per_role": 56,
+  "parent": "F15",
+  "sample_trace": {
+    "test_id": "test_bill_belongs_to_the_holder_at_the_fixing[long-sequential-on-report-ns-before-first]",
+    "request_hash": "bc8eb67f8f0fea3846c84260e6d4a573ff529d920c23897ddcdabfc93de4b7b4",
+    "observed": "OutcomeInvalid: internal transfer lacks its native decision clock",
+    "expected": [
+      {
+        "amounts": {
+          "a": 0,
+          "b": -10
+        },
+        "entitled": {
+          "a": 0,
+          "b": 10
+        },
+        "received": 30
+      }
+    ]
+  }
+}

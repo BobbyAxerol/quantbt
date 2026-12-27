@@ -251,6 +251,31 @@ def _lifecycle_config() -> WalkForwardConfig:
     )
 
 
+@pytest.mark.parametrize("calendar", ["exact_v2", "legacy_v1"])
+@pytest.mark.parametrize("feature_kind", ["array", "positional_series"])
+def test_fold_local_rejects_a_market_member_without_a_timestamp(calendar, feature_kind):
+    market = _bars(end="2021-06-30")
+    future = np.zeros(len(market))
+    future[-1] = 1.0
+    if feature_kind == "positional_series":
+        future = pd.Series(future)
+    calls = []
+
+    def strategy(data, params, train_index, test_index, fold):
+        calls.append(fold.fold_id)
+        return pd.DataFrame({"BTC": np.asarray(data["feature"])[-1]}, index=test_index)
+
+    config = _base_config(
+        target_mode="portfolio", calendar_contract=calendar, optuna_trials=2,
+        optimization_mode="mode_4_is_only_robust", optimization_schedule="per_fold_causal",
+        candidate_selection_metric="is_only_robust", is_subperiods=1,
+    )
+    engine = WalkForwardEngine(strategy=strategy, scorer=_neutral_scorer, config=config)
+    with pytest.raises(ValueError, match="feature.*timestamp"):
+        engine.run(data={"BTC": market, "feature": future}, param_ranges={"side": [1.]})
+    assert calls == []
+
+
 def test_causal_lifecycle_seed_and_market_fingerprint_ignore_appended_future_funding():
     short_data = _bars(end="2021-06-30")
     extended_data = _bars(end="2021-09-30")

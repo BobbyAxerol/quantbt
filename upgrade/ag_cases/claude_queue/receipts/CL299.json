@@ -1,0 +1,37 @@
+{
+  "attempt": "CL299-02",
+  "profile": "Offline synthetic. Two stops competing for a single wallet",
+  "receipt": ".maturin/claude-review-01/receipts/CL299-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b0f46c26aac1c2929925a9b0e94d1e2ccc57272b3959edc987b53c95bca6ff19",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 86,
+  "trace_rows_per_role": 86,
+  "distinct_trace_request_hashes": 86,
+  "test_groups": {
+    "test_control_both_have_depth": 6,
+    "test_one_symbol_without_depth": 72,
+    "test_restore_with_a_short_symbol": 8
+  },
+  "trace_kinds": {
+    "main": 72,
+    "control": 6,
+    "restore": 8
+  },
+  "sha256": {
+    "test_copy.py": "e3206ceac46d1ef7fd7c2fb07dbac61762abba5809a41d4449eb84f87af2841c",
+    "plan_copy.md": "4b3ffd4fd15093ecd552257c781f5ee04a74ee1134d2dd22531a8fec7438131b",
+    "direct.xml": "8e7e4874487901e24bb516479f3a8ebf6779d885909085ed2748328aca66e256",
+    "rebuilt.xml": "dae7b213c262a1f361b7c6753a2ee4c3e223c3224c2cd02c8c617952c01fcf34",
+    "direct.trace.jsonl": "d8ff8adb35a130159c8d7ae83e74b5330c1cf3da91af4ff107004d9c513748e8",
+    "rebuilt.trace.jsonl": "d8ff8adb35a130159c8d7ae83e74b5330c1cf3da91af4ff107004d9c513748e8",
+    "report.md": "0f77a2ead2cac815467313c755de13ffdcbe782b8026c9629a11ae60d25f7f4e",
+    "cleanup.json": "1a3077c561c8638130705ec9431ba7c7ea73233994fa8a9b8d4f56105378a7c7"
+  },
+  "reviewer_reported": {
+    "requests": "78",
+    "comparisons": "36"
+  }
+}

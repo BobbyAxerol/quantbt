@@ -1,0 +1,33 @@
+{
+  "attempt": "CL269-06",
+  "profile": "Offline synthetic. Restored holds on resting NET limits",
+  "receipt": ".maturin/claude-review-01/receipts/CL269-06",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "206e5f085eee8cd7a9c8a6a3162eb83dad1e944599f7f11f46be065ce3434c0c",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_pinned_today_not_approved_restore_rebuilds_reserves_and_cash": 48
+  },
+  "trace_kinds": {
+    "pinned_today": 48
+  },
+  "sha256": {
+    "test_copy.py": "1b0eb47e1a018c70b5725b2c25704bf9d9a20240ce7383154e76f071a00a1df5",
+    "plan_copy.md": "8850d386bd101b53e32aaa167e049383150574169bb1892e553715c1bb40774f",
+    "direct.xml": "24bb806f277df7c4229f8decb0dfd869ccbdf8c823ea31cf3abb0b22dd1198e4",
+    "rebuilt.xml": "641924b9cd528d6fec5654dd0083c347c12c8ecb9cbe598ae53dc589bd97973a",
+    "direct.trace.jsonl": "714ad7fef9b448866e08102c1cb2642b40aae73a5168e4b3f975f61e3a6f8bbd",
+    "rebuilt.trace.jsonl": "714ad7fef9b448866e08102c1cb2642b40aae73a5168e4b3f975f61e3a6f8bbd",
+    "report.md": "b3b8c7688e78ae19360dbf2f4e394498528c44a15fb54b8784b4cffd4a038c51",
+    "cleanup.json": "7d77f70558a6ce09f1cfb4b747b133a7ef83e114af87d0095d84068f7ee8f5c0"
+  },
+  "reviewer_reported": {
+    "requests": "48",
+    "comparisons": "24"
+  }
+}

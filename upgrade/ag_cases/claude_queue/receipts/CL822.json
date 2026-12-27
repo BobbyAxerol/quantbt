@@ -1,0 +1,34 @@
+{
+  "attempt": "CL822-01",
+  "profile": "Synthetic offline. test_rebate_and_fee",
+  "receipt": ".maturin/claude-review-01/receipts/CL822-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "bbbcadea8cf73ffb33ad209a8c76dae74331ac492afa0a48cec380eecd88dbcf",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_rebate_and_fee": 36
+  },
+  "trace_kinds": {
+    "new": 36
+  },
+  "sha256": {
+    "test_copy.py": "69c8320d2c27b190a5814cb7ac3b91233259d435ed9533731e394298ee4c6a2d",
+    "plan_copy.md": "3ccaa2eda742d8bb772624b883fef3027d4100f28fe74ca2d39a108fffac7e2c",
+    "direct.xml": "3181050a84f9c106ce9ed23c1d951dee6b6e10612d5f216e01ebc5eb771d08d0",
+    "rebuilt.xml": "f5c2c5e72cf188c171ab358c3906ff415c4705f110e289c32aac444f485a316e",
+    "direct.trace.jsonl": "26cc9beb903bf449e92efee289a92b66fc46a50dee0238c0be859d523ed6d790",
+    "rebuilt.trace.jsonl": "26cc9beb903bf449e92efee289a92b66fc46a50dee0238c0be859d523ed6d790",
+    "report.md": "e017d07beb6531a1619024123590a66b1da97e3fc1ac0d262ad44721f868b603",
+    "cleanup.json": "5fd8be525c6ff6be8ab0b1e00c6eee77f71d673b8ff7160fbd474be0200d783f"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Maker rebate biến hòa thành thắng và maker fee biến hòa thành thua trên cùng tape. Kiểm đối xứng long và short.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F13"
+}

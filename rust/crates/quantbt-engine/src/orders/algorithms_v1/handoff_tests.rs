@@ -146,3 +146,35 @@ fn legacy_parallel_market_entry_behavior_is_preserved() {
     assert_eq!(placed(&exit, 0).demand, OrderDemandV1::Lots(3));
     assert!(state.children[0].cancel.is_none());
 }
+
+#[test]
+fn stop_denied_by_stp_waits_for_entry_cancel_and_uses_updated_lots() {
+    for oco in [OcoCancelV1::Fill, OcoCancelV1::Trigger] {
+        let mut value = bracket(oco, ProtectionActivationV1::PartialFill);
+        value.locus = AlgorithmLocusV1::Client;
+        let mut state = partial(value);
+        state.on_observation(TriggerSourceV1::Last, 90, 2).unwrap();
+        let stop = decide(&mut state, 2, 100);
+        assert_eq!(placed(&stop, 0).demand, OrderDemandV1::Lots(3));
+        let mut stp = notice(&state, 1, 2, OrderReportKindV1::Canceled, [0, 0, 0, 3], 3);
+        stp.reason = Some("STP_CANCEL_TAKER");
+        state.on_report(&stp).unwrap();
+        for _ in 0..40 {
+            assert!(decide(&mut state, 3, 100).commands.is_empty());
+        }
+        report(&mut state, 0, 3, OrderReportKindV1::Filled, [5, 5, 5, 0], 4);
+        assert!(decide(&mut state, 4, 100).commands.is_empty());
+        report(
+            &mut state,
+            0,
+            4,
+            OrderReportKindV1::Canceled,
+            [5, 5, 0, 5],
+            5,
+        );
+        let retry = decide(&mut state, 5, 100);
+        assert_eq!(retry.commands.len(), 1);
+        assert_eq!(placed(&retry, 0).demand, OrderDemandV1::Lots(5));
+        assert!(placed(&retry, 0).reduce_only);
+    }
+}

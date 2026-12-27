@@ -1,0 +1,395 @@
+{
+  "attempt": "CL647-02",
+  "profile": "Synthetic offline. test_restore, test_stop_first",
+  "receipt": ".maturin/claude-review-01/receipts/CL647-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "0a14dc0a979987b03cefd0d60e655e603fc1904ff996dde65c05e6c1c8b85454",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 28,
+  "trace_rows_per_role": 52,
+  "distinct_trace_request_hashes": 52,
+  "test_groups": {
+    "test_restore": 4,
+    "test_stop_first": 8,
+    "test_target_first": 16
+  },
+  "trace_kinds": {
+    "not-approved": 24,
+    "new": 24,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "4c9f7f10247c9b49f3d30dd22f8b905e6ace67727d650f074f57b8f46b1fa11a",
+    "plan_copy.md": "a79accbc9040498d1e5b5a5bb7b25f9e5bf7e584e34d439b05c61070b8b8dfc3",
+    "direct.xml": "fe82b67e02b53fdcb2a2172bfd4c4034c7ba6fe85a6f32602c609480853b9384",
+    "rebuilt.xml": "dbf98daef91e7f5d9d18a76e0489b090169886cdea7e316e2668eb9a59e7ee2c",
+    "direct.trace.jsonl": "661c2b48b4d8e6d1fca5223cd1859ad224bbb9276909249737ad053eb33c1bf8",
+    "rebuilt.trace.jsonl": "661c2b48b4d8e6d1fca5223cd1859ad224bbb9276909249737ad053eb33c1bf8",
+    "report.md": "0890a370b966933288c51093af64744fbf1c963160f6a1e3704704bb4e4babaa",
+    "cleanup.json": "495d4667d7a00082f90c2361d27e74934102e81b7272c74f38d6abce7b2dd388"
+  },
+  "failed_ids": [
+    "test_target_first[-1-client-trigger-2]",
+    "test_target_first[-1-native-trigger-2]",
+    "test_target_first[1-client-trigger-2]",
+    "test_target_first[1-native-trigger-2]"
+  ],
+  "reported_distinct_hashes": 52,
+  "assignment": "Phần dư OCO nhỏ hơn minimum sau hai giá khớp. So hủy sibling với resize khi có quyền.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17",
+  "sample_trace": {
+    "test_id": "test_target_first[1-native-trigger-2]",
+    "request_hash": "11075fa66a73748d2d9fb7c61d1704eecdcaeef39a9edc80a90b3a0916a6b8a6",
+    "observed": {
+      "end": {
+        "exit_commands": [
+          [
+            14,
+            0,
+            5,
+            101
+          ],
+          [
+            30,
+            1,
+            0,
+            101
+          ],
+          [
+            30,
+            0,
+            1,
+            102
+          ],
+          [
+            30,
+            0,
+            1,
+            103
+          ],
+          [
+            30,
+            0,
+            1,
+            104
+          ],
+          [
+            30,
+            0,
+            1,
+            105
+          ]
+        ],
+        "exit_orders": [
+          [
+            101,
+            0
+          ],
+          [
+            102,
+            0
+          ],
+          [
+            103,
+            0
+          ],
+          [
+            104,
+            0
+          ],
+          [
+            105,
+            0
+          ]
+        ],
+        "exits": [
+          [
+            18,
+            2,
+            110
+          ],
+          [
+            22,
+            2,
+            112
+          ]
+        ],
+        "heard_entry": 5,
+        "heard_exit": 4,
+        "in_flight": false,
+        "known_entry": 5,
+        "known_exit": 4,
+        "known_open": 1,
+        "known_working": 0,
+        "lots_needing": 1,
+        "lots_working": 0,
+        "rejects": {
+          "QUANTITY_MINIMUM@33": 4
+        },
+        "rejects_at": [
+          33,
+          33,
+          33,
+          33
+        ],
+        "state": [
+          "Incomplete",
+          "MAXIMUM_ACTIONS"
+        ],
+        "virtual_lots": 1,
+        "working_orders": 0
+      },
+      "reads": [
+        {
+          "books_agree": true,
+          "ns": 36,
+          "tasks": {
+            "1": {
+              "exit_commands": [
+                [
+                  14,
+                  0,
+                  5,
+                  101
+                ],
+                [
+                  30,
+                  1,
+                  0,
+                  101
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  102
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  103
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  104
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  105
+                ]
+              ],
+              "exit_orders": [
+                [
+                  101,
+                  0
+                ],
+                [
+                  102,
+                  0
+                ],
+                [
+                  103,
+                  0
+                ],
+                [
+                  104,
+                  0
+                ],
+                [
+                  105,
+                  0
+                ]
+              ],
+              "exits": [
+                [
+                  18,
+                  2,
+                  110
+                ],
+                [
+                  22,
+                  2,
+                  112
+                ]
+              ],
+              "heard_entry": 5,
+              "heard_exit": 4,
+              "in_flight": false,
+              "known_entry": 5,
+              "known_exit": 4,
+              "known_open": 1,
+              "known_working": 0,
+              "lots_needing": 1,
+              "lots_working": 0,
+              "rejects": {
+                "QUANTITY_MINIMUM@33": 4
+              },
+              "rejects_at": [
+                33,
+                33,
+                33,
+                33
+              ],
+              "state": [
+                "Incomplete",
+                "MAXIMUM_ACTIONS"
+              ],
+              "virtual_lots": 1,
+              "working_orders": 0
+            }
+          }
+        },
+        {
+          "books_agree": true,
+          "ns": 45,
+          "tasks": {
+            "1": {
+              "exit_commands": [
+                [
+                  14,
+                  0,
+                  5,
+                  101
+                ],
+                [
+                  30,
+                  1,
+                  0,
+                  101
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  102
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  103
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  104
+                ],
+                [
+                  30,
+                  0,
+                  1,
+                  105
+                ]
+              ],
+              "exit_orders": [
+                [
+                  101,
+                  0
+                ],
+                [
+                  102,
+                  0
+                ],
+                [
+                  103,
+                  0
+                ],
+                [
+                  104,
+                  0
+                ],
+                [
+                  105,
+                  0
+                ]
+              ],
+              "exits": [
+                [
+                  18,
+                  2,
+                  110
+                ],
+                [
+                  22,
+                  2,
+                  112
+                ]
+              ],
+              "heard_entry": 5,
+              "heard_exit": 4,
+              "in_flight": false,
+              "known_entry": 5,
+              "known_exit": 4,
+              "known_open": 1,
+              "known_working": 0,
+              "lots_needing": 1,
+              "lots_working": 0,
+              "rejects": {
+                "QUANTITY_MINIMUM@33": 4
+              },
+              "rejects_at": [
+                33,
+                33,
+                33,
+                33
+              ],
+              "state": [
+                "Incomplete",
+                "MAXIMUM_ACTIONS"
+              ],
+              "virtual_lots": 1,
+              "working_orders": 0
+            }
+          }
+        }
+      ],
+      "rule": [
+        {
+          "groups": {
+            "(0, None, 1)": 4
+          },
+          "refused": 4,
+          "state": [
+            "Incomplete",
+            "MAXIMUM_ACTIONS"
+          ],
+          "working": 0
+        },
+        {
+          "groups": {
+            "(0, None, 1)": 4
+          },
+          "ns": 36,
+          "refused": 4,
+          "state": [
+            "Incomplete",
+            "MAXIMUM_ACTIONS"
+          ],
+          "working": 0
+        },
+        {
+          "groups": {
+            "(0, None, 1)": 4
+          },
+          "ns": 45,
+          "refused": 4,
+          "state": [
+            "Incomplete",
+            "MAXIMUM_ACTIONS"
+          ],
+          "working": 0
+        }
+      ]
+    },
+    "expected": null
+  }
+}

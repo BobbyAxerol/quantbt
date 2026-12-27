@@ -10,6 +10,9 @@ use std::collections::BTreeMap;
 pub(super) const FUNDING_CAUSAL_HISTORY: FinancialErrorV1 =
     FinancialErrorV1::InvalidInput("late funding fixing requires proved same-clock causal history");
 
+const LATE_PRIOR_FILL: FinancialErrorV1 =
+    FinancialErrorV1::InvalidInput("late prior fill conflicts with funding fixing prefix");
+
 pub(super) fn validate_funding_correction_clock(
     economic_at: i64,
     bill_at: i64,
@@ -298,6 +301,40 @@ impl CarrySessionV1 {
         Ok(through)
     }
 
+    // A new trade from before a sealed fixing would require an explicit
+    // entitlement restatement. Do not rewind a payment or reject a genuine
+    // later trade, a duplicate report, or an authorized correction here.
+    pub(super) fn validate_recorded_fill_cutoff(
+        &self,
+        op: &FinancialOperationV1,
+    ) -> FinancialResult<()> {
+        if op.economic_at >= op.available_at || self.state.entitlements.is_empty() {
+            return Ok(());
+        }
+        let Some((account, instrument, side, _, _)) = op.kind.position_fill() else {
+            return Ok(());
+        };
+        let key = position_key_v1(account, instrument, side)?;
+        for (&id, entitlement) in &self.state.entitlements {
+            if (entitlement.account, entitlement.instrument) != key {
+                continue;
+            }
+            match self
+                .funding_fixing_clock(id)
+                .ok_or(FUNDING_CAUSAL_HISTORY)?
+            {
+                FundingFixingClock::Exact(at) if op.economic_at < at => {
+                    return Err(LATE_PRIOR_FILL);
+                }
+                FundingFixingClock::AtOrBefore(at) if op.economic_at < at => {
+                    return Err(FUNDING_CAUSAL_HISTORY);
+                }
+                _ => {}
+            }
+        }
+        Ok(())
+    }
+
     pub(super) fn funding_position_lots(
         &self,
         event: &CarryEventV1,
@@ -333,6 +370,13 @@ impl CarrySessionV1 {
             (event.economic_at, event.available_at),
             history,
             Some(&|operation| {
+                // A delayed prior fill is outside the certified exchange
+                // prefix. Neither dropping it nor backfilling it is justified.
+                let prior_fill = operation.economic_at < event.economic_at
+                    && operation.kind.position_fill().is_some();
+                if prior_fill && operation.available_at > event.economic_at {
+                    return Err(LATE_PRIOR_FILL);
+                }
                 if operation.available_at != event.economic_at {
                     return Ok(operation.available_at < event.economic_at);
                 }
@@ -350,6 +394,10 @@ impl CarrySessionV1 {
                     || source.times.available.0 != operation.available_at
                 {
                     return Err(FUNDING_CAUSAL_HISTORY);
+                }
+                // A report at the fixing tick may still follow its anchor.
+                if prior_fill && ordinal > through {
+                    return Err(LATE_PRIOR_FILL);
                 }
                 Ok(ordinal <= through)
             }),

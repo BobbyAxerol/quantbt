@@ -1,0 +1,138 @@
+{
+  "attempt": "CL625-04",
+  "profile": "Synthetic offline. test_amend_down_at_the_threshold, test_pinned_today_not_approved_total_or_remainder",
+  "receipt": ".maturin/claude-review-01/receipts/CL625-04",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "771b1a91c40ec6fe15c40b84097840b6f2928e6a3e0eab66f49c7c009989c567",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_amend_down_at_the_threshold": 8,
+    "test_pinned_today_not_approved_total_or_remainder": 8,
+    "test_restore_between_the_fill_and_the_amend": 4
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 2,
+    "not-approved": 8,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "ae3562f74bdbceb2a6804b7a04603a13adf9b2192e64ec06efbddf27c9ec9b70",
+    "plan_copy.md": "c674fc521e624cdf241cc7421a36f1cd90f8f8ab5470656dfcd860a9063cef93",
+    "direct.xml": "b613fa0e9351504d831be21993c88a6ddd0efb6a68cf48238f2a083813efe415",
+    "rebuilt.xml": "646f5d2a5a39a5954294e9a3eb45edc2e3fcd947714c567a50d59dfa4a2a2b0a",
+    "direct.trace.jsonl": "9a6d0957f742f653dd01ec2128ec01c79126d645a70626ab2b39f4e01324d202",
+    "rebuilt.trace.jsonl": "9a6d0957f742f653dd01ec2128ec01c79126d645a70626ab2b39f4e01324d202",
+    "report.md": "ba71ae66c1289f6a97b7d7fb2bd3827bd510105fd5203d92e90519fc31a9e2d3",
+    "cleanup.json": "e33115be3c3f1bd7346cd5a83e7c269ae807b79a6b8f099d079e6841a94dcb0f"
+  },
+  "failed_ids": [
+    "test_amend_down_at_the_threshold[-1-position-T+1]",
+    "test_amend_down_at_the_threshold[-1-spot-T+1]",
+    "test_restore_between_the_fill_and_the_amend[position-T+1]",
+    "test_restore_between_the_fill_and_the_amend[spot-T+1]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "SELL amend giảm khối lượng đúng ngưỡng, giữ queue và phí trên phần đã khớp.",
+  "pass_count_by_junit_per_role": 16,
+  "parent": "F16",
+  "sample_trace": {
+    "test_id": "test_amend_down_at_the_threshold[-1-spot-T+1]",
+    "request_hash": "247c12f736eb7e51d82af0f74b53140c431704899b9659598f94f68a9155a413",
+    "observed": {
+      "100": {
+        "base_hold": 4,
+        "cash_cents": 2050275,
+        "fills": {
+          "10": [
+            2,
+            2
+          ],
+          "11": [
+            1
+          ]
+        },
+        "inventory": 45,
+        "quote_hold": 0,
+        "reasons": []
+      },
+      "25": {
+        "base_hold": 8,
+        "cash_cents": 2020110,
+        "fills": {
+          "10": [
+            2
+          ],
+          "11": []
+        },
+        "inventory": 48,
+        "quote_hold": 0,
+        "reasons": []
+      },
+      "40": {
+        "base_hold": 7,
+        "cash_cents": 2020110,
+        "fills": {
+          "10": [
+            2
+          ],
+          "11": []
+        },
+        "inventory": 48,
+        "quote_hold": 0,
+        "reasons": []
+      }
+    },
+    "expected": {
+      "100": {
+        "base_hold": 5,
+        "cash_cents": 2050275,
+        "fills": {
+          "10": [
+            2,
+            3
+          ],
+          "11": []
+        },
+        "inventory": 45,
+        "quote_hold": 0,
+        "reasons": [
+          "10:NOTIONAL_MINIMUM"
+        ]
+      },
+      "25": {
+        "base_hold": 8,
+        "cash_cents": 2020110,
+        "fills": {
+          "10": [
+            2
+          ],
+          "11": []
+        },
+        "inventory": 48,
+        "quote_hold": 0,
+        "reasons": []
+      },
+      "40": {
+        "base_hold": 8,
+        "cash_cents": 2020110,
+        "fills": {
+          "10": [
+            2
+          ],
+          "11": []
+        },
+        "inventory": 48,
+        "quote_hold": 0,
+        "reasons": [
+          "10:NOTIONAL_MINIMUM"
+        ]
+      }
+    }
+  }
+}

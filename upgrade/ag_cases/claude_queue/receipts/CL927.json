@@ -1,0 +1,39 @@
+{
+  "attempt": "CL927-01",
+  "profile": "Synthetic offline. test_a_snapshot_cannot_carry_one_price_twice, test_each_clock",
+  "receipt": ".maturin/claude-review-01/receipts/CL927-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "0cf976c9dd0fe6e99226385184bdf088427f6d075b538bd93cf9998c7e68fa0a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 43,
+  "trace_rows_per_role": 43,
+  "distinct_trace_request_hashes": 43,
+  "test_groups": {
+    "test_a_snapshot_cannot_carry_one_price_twice": 1,
+    "test_each_clock": 32,
+    "test_restore_between_the_update_and_its_replay": 10
+  },
+  "trace_kinds": {
+    "control": 10,
+    "new": 22,
+    "guard": 1,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "58342faa5322b10d0929178fa0a73cbb7aaf02c82a401ef20ad4b48f7ac87ca4",
+    "plan_copy.md": "9958f5312fba04d68aec287082b9fa85f1dca588f858c4b61814567478c88158",
+    "direct.xml": "d6dd1f5c4517f2f36c181a430e78edfd8a950a447794d83e48fed2a3370c9a27",
+    "rebuilt.xml": "494e45abc99f2e70e76905e7bcf18943dfe0c1fd23d7c93960b34c99a411d791",
+    "direct.trace.jsonl": "6a6b63df68220101d5b9b9c22ea71114062718d8c175d9c83e22fac6c8514a39",
+    "rebuilt.trace.jsonl": "6a6b63df68220101d5b9b9c22ea71114062718d8c175d9c83e22fac6c8514a39",
+    "report.md": "cbd57df6aeb40a61d822b91ae8e5dc7270db3e1033373dfa986d5d2ff8b29b15",
+    "cleanup.json": "106864d535f52c99acc4ab68b18f2a1f135e81b1cf186bc48b4d280af918b96e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 43,
+  "assignment": "IOC xuyên hai tầng có cùng giá khác ID, replay một update trùng",
+  "pass_count_by_junit_per_role": 43,
+  "parent": "F16"
+}

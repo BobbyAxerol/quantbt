@@ -8,7 +8,11 @@ from .financial_replay import FinancialOperation
 
 CAPABILITY = "financial_physical_hedge_v1"
 READBACK_CAPABILITY = "financial_physical_hedge_readback_v1"
+MAINTENANCE_LATENCY_CAPABILITY = "financial_physical_hedge_maintenance_latency_v1"
 CROSS_POOL_CAPABILITY = "financial_cross_pool_hedge_v1"
+POOL_LATENCY_CAPABILITY = "financial_cross_pool_hedge_maintenance_latency_v1"
+BAR_JOINT_CAPABILITY = "bar1m_joint_hedge_margin_v1"
+JOINT_HEDGE_CAPABILITY = "financial_joint_hedge_margin_v1"
 POOL_ROSTER_CAPABILITY = "financial_cross_pool_hedge_roster_v1"
 COIN_M_HEDGE_CAPABILITY = "financial_binance_coin_m_hedge_v1"
 MAX_HEDGE_SCOPES = 64
@@ -66,9 +70,9 @@ def funding_entitlement_by_side(event: CarryEvent, position_side: HedgeSide) -> 
 
 
 def maintenance_by_side(event: CarryEvent, position_side: HedgeSide) -> CarryEvent:
-    """Bind an immediate maintenance IOC to one side."""
+    """Bind a maintenance IOC to one side through dispatch and arrival."""
     if type(event) is not CarryEvent or event.kind != "order_maintenance_ioc_v1":
-        raise TypeError("expected an immediate order_maintenance_ioc_v1 CarryEvent")
+        raise TypeError("expected an order_maintenance_ioc_v1 CarryEvent")
     return replace(event, kind=MAINTENANCE, payload=(*event.payload, _side(position_side)))
 
 
@@ -97,12 +101,14 @@ def _ordinary_liquidity(bundle) -> bool:
     return type(bundle) is LiquidityExecutionBundle and not modeled_bar_path_capabilities(bundle)
 
 
-def _cross_pool(request, accounts):
-    from .risk import CrossMarginRiskProfileV1
+def _cross_pool(request, accounts, *, joint=False):
+    from .risk import CrossMarginRiskProfileV1, PortfolioMarginRiskProfileV1
 
-    if (request is None or request.scenarios or request.planner is not None or request.factor_bands
+    policy = PortfolioMarginRiskProfileV1 if joint else CrossMarginRiskProfileV1
+
+    if (request is None or bool(request.scenarios) != joint or request.planner is not None or request.factor_bands
             or len(request.profiles) != len(accounts)
-            or any(type(profile) is not CrossMarginRiskProfileV1 for profile in request.profiles)
+            or any(type(profile) is not policy for profile in request.profiles)
             or {profile.account for profile in request.profiles} != set(accounts)):
         raise ContractError("UNSUPPORTED_FINANCIAL_HEDGE", "financial",
                             "cross-pool hedge requires a shared gross profile for every declared account")
@@ -219,6 +225,17 @@ def required_capabilities(financial) -> tuple[str, ...]:
     if orders is not None and initial_risk is None:
         raise invalid("hedge orders require an initial single-account gross profile")
     capabilities = [CAPABILITY, READBACK_CAPABILITY]
+    if orders is not None and orders.profile.submit_latency_ns and any(row.kind == MAINTENANCE for row in events):
+        if bar1m:
+            raise invalid("delayed hedge IOC requires scheduled orders outside BAR1M")
+        if len(financial.accounts) > 1:
+            if (len(financial.accounts) != 2 or len(scope) != 2
+                    or any(len(row.payload) == 2 for row in setup)
+                    or {owner for owner, _ in scope} != set(financial.accounts)):
+                raise invalid("delayed hedge IOC requires one side binding per trader in a two-trader gross pool")
+            _cross_pool(initial_risk, financial.accounts)
+            capabilities.append(POOL_LATENCY_CAPABILITY)
+        capabilities.append(MAINTENANCE_LATENCY_CAPABILITY)
     if coin:
         if orders.liquidity_bundle is not None:
             raise invalid("COIN-M hedge requires ordinary scheduled execution")
@@ -263,9 +280,21 @@ def required_capabilities(financial) -> tuple[str, ...]:
                 capabilities.append(BAR1M_POOL_MULTI_DELAY_CAPABILITY)
     # The BAR1M planner converts the preflight gross profiles to CrossGross.
     if len(financial.accounts) > 1 and (not bar1m or orders.liquidity_bundle is not None):
+        from .risk import uses_portfolio_margin
+
+        stress = uses_portfolio_margin(initial_risk)
+        if stress:
+            if bar1m:
+                if len(financial.accounts) != 2 or len(orders.instruments) != 1:
+                    raise invalid("joint BAR1M hedge requires two accounts and one instrument")
+                capabilities.append(BAR_JOINT_CAPABILITY)
+            if financial.risk_request is None:
+                raise invalid("joint hedge requires matching terminal stress")
+            capabilities.extend((JOINT_HEDGE_CAPABILITY, "financial_stream_committed_risk_report_v1"))
         owner_pool = _cross_pool(initial_risk if orders is not None else financial.risk_request,
-                                 financial.accounts)
-        if financial.risk_request is not None and _cross_pool(financial.risk_request, financial.accounts) != owner_pool:
+                                 financial.accounts, joint=stress)
+        if (financial.risk_request is not None and
+                _cross_pool(financial.risk_request, financial.accounts, joint=stress) != owner_pool):
             raise invalid("terminal hedge risk must retain the settlement pool identity")
         capabilities.append(CROSS_POOL_CAPABILITY)
     elif len(financial.accounts) == 1:

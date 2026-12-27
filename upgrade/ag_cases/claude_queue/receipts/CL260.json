@@ -1,0 +1,35 @@
+{
+  "attempt": "CL260-03",
+  "profile": "Offline synthetic. NET reserve with a reduce-only close",
+  "receipt": ".maturin/claude-review-01/receipts/CL260-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "040941c41bc4c474dc5e737caae9823e8ffedded6d165d2533eece174f35b663",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 48,
+  "trace_rows_per_role": 48,
+  "distinct_trace_request_hashes": 48,
+  "test_groups": {
+    "test_control_one_ns_apart": 16,
+    "test_pinned_today_not_approved_one_close_reduce_only": 32
+  },
+  "trace_kinds": {
+    "pinned_today": 32,
+    "control": 16
+  },
+  "sha256": {
+    "test_copy.py": "26d601f247af74611be1a787553b570b130ada87bc16240b442b5aef1ffd3b3e",
+    "plan_copy.md": "01b3e18d067b09e9e550ff617e7d9f78ea3d194a0549450d7f1d2ee37663ead6",
+    "direct.xml": "3e4b7335021d29c25c11db7bc79c590832e5cee5918cfd94cc61ac751dfb0aa7",
+    "rebuilt.xml": "15dc6ff5ebd5416042f13478bddbe3c3d8856ff1dd0664b2dfb88d86cd5cff3b",
+    "direct.trace.jsonl": "5ae1e7b8d89013419cae465beea8c80de344339a04500dca2482c96934875f94",
+    "rebuilt.trace.jsonl": "5ae1e7b8d89013419cae465beea8c80de344339a04500dca2482c96934875f94",
+    "report.md": "dc6f57aa0fcdd51a74c7d8cbbc503508595389a25580c3c2660475079000296c",
+    "cleanup.json": "2fa805681ea67574091f09546b7509b4a51c2a72af3712590d5ada40cb7f4b4e"
+  },
+  "reviewer_reported": {
+    "requests": "48",
+    "comparisons": "24; 16"
+  }
+}

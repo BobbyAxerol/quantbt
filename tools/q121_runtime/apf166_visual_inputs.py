@@ -108,6 +108,24 @@ def _member(root, value):
     return root / path.name
 
 
+def _retained_member(manifest_pin, value):
+    """Resolve a relocated, already authenticated archive without opening its former path."""
+    manifest = Path(manifest_pin.path)
+    if type(value) is str and Path(value).is_absolute():
+        for relative, expected in ACTUAL_SOURCES.values():
+            if manifest_pin.sha256 != expected:
+                continue
+            # Only the workspace prefix may change. Keep the full packet directory,
+            # the original manifest name and the sibling-only read and digest checks.
+            member = Path(value)
+            packet = Path(relative)
+            if (manifest.parts[-len(packet.parts):] == packet.parts
+                    and member.parent.parts[-len(packet.parent.parts):] == packet.parent.parts
+                    and ".." not in member.parts and str(member) == value and "\\" not in value):
+                return _member(manifest.parent, member.name)
+    return _member(manifest.parent, value)
+
+
 def _freeze(value):
     if type(value) is dict:
         return MappingProxyType({key: _freeze(item) for key, item in value.items()})
@@ -290,7 +308,7 @@ def read_field_input(path, *, manifest_sha256):
     pins, retained, names, total = [pin], {}, set(), len(raw)
     for name, ref in manifest["fields"].items():
         require(type(ref) is dict and set(ref) == {"path", "sha256"}, "field reference schema")
-        member = _member(path.parent, ref["path"])
+        member = _retained_member(pin, ref["path"])
         require(member.name not in names and member != path, "duplicate/self manifest member")
         names.add(member.name)
         data, member_pin = _read(member, min(MAX_MEMBER, MAX_TOTAL - total), ref["sha256"])
@@ -458,7 +476,7 @@ def read_wfo_input(path, *, manifest_sha256):
             and manifest["readback_bytes_verified"] is True, "WFO manifest schema/status")
     for key in ("raw_bytes", "packed_bytes"):
         require(type(manifest[key]) is int and 0 < manifest[key] <= MAX_WFO_RAW, "WFO byte bound")
-    packed, member_pin = _read(_member(path.parent, manifest["path"]), manifest["packed_bytes"], manifest["sha256"])
+    packed, member_pin = _read(_retained_member(pin, manifest["path"]), manifest["packed_bytes"], manifest["sha256"])
     require(len(packed) == manifest["packed_bytes"], "WFO packed size mismatch")
     decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
     try:

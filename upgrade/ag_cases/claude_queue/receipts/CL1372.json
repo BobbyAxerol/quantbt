@@ -1,0 +1,40 @@
+{
+  "attempt": "CL1372-02",
+  "profile": "Synthetic offline. test_control_mark_in_time, test_mark_expires_while_the_order_travels",
+  "receipt": ".maturin/claude-review-01/receipts/CL1372-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "975b725fa89743ae21ad4d0e4545ae64f602817c3cd3022de1cca868c38495cf",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 36,
+  "trace_rows_per_role": 36,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_control_mark_in_time": 2,
+    "test_mark_expires_while_the_order_travels": 4,
+    "test_one_clock_for_both_sides": 20,
+    "test_restore": 10
+  },
+  "trace_kinds": {
+    "one-clock": 20,
+    "in-flight": 4,
+    "control": 2,
+    "restore": 10
+  },
+  "sha256": {
+    "test_copy.py": "643a2969bf289bb054a95fc1d147e8a84fded27d2532cf2f8c80b5d0a43aecda",
+    "plan_copy.md": "f53cf5f4a3ba9615ae851b35ac10fef8f879fff0e67303d1f2fd3e0807859adc",
+    "direct.xml": "0703109e22cc6a6e62cf6f69d13af66eed8cba0dedd173595443a9b6f9658e25",
+    "rebuilt.xml": "5e0f07ef0137f9a6992be3f40e4adbf143792027a3f759b11ff469fef94cd714",
+    "direct.trace.jsonl": "1c400a460990d0fed130306ea2649122eeeb5c60a083cce6f6f43a235ac63749",
+    "rebuilt.trace.jsonl": "1c400a460990d0fed130306ea2649122eeeb5c60a083cce6f6f43a235ac63749",
+    "report.md": "a24dd745049f7fe7088a6568e57f701eac8673389167a13b4296dfbd4e61b416",
+    "cleanup.json": "825db7c48ec7d4ca1229c93dcfd5d9a7d4cb3692fa7e31f3949fa1f8e519eb73"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Tài khoản hedge mất một nguồn giá. Kiểm mark cùng mã nhưng khác side dùng chung clock.",
+  "pass_count_by_junit_per_role": 36,
+  "parent": "F18"
+}

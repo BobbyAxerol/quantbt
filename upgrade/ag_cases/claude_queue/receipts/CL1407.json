@@ -1,0 +1,69 @@
+{
+  "attempt": "CL1407-01",
+  "profile": "Synthetic offline. test_ids_spent_by_the_other_symbol",
+  "receipt": ".maturin/claude-review-01/receipts/CL1407-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "cb83417aa98a660f83cdf47bfe74148e773311963279c499d3740c0117e924ff",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_ids_spent_by_the_other_symbol": 18
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 6
+  },
+  "sha256": {
+    "test_copy.py": "6814d45c34b0a5e6cebd94018e178eb8a7ebcf075f8417743b361d2405fc19bb",
+    "plan_copy.md": "c82ba8214f90c48d705a698fac0a3969af53d832821d44b49f1edd5bace0e11a",
+    "direct.xml": "7f57f0801fc1284952f3d0e902aed840cf194107943cdddfe7198e512bcd3282",
+    "rebuilt.xml": "6c772f00544f77a17deb9d5d35d5199599b37e8522df50aecc0d4f3dae1d37f5",
+    "direct.trace.jsonl": "7a6424d46d8d547c6a7c7d6c3eeed22e33f70f7c2efee5d655b7658c47772840",
+    "rebuilt.trace.jsonl": "7a6424d46d8d547c6a7c7d6c3eeed22e33f70f7c2efee5d655b7658c47772840",
+    "report.md": "1a873f365026df98848190e649f78c9489980c4df444acd4d6606c479adabc70",
+    "cleanup.json": "6b5dca8bc5279ba0a74bfb91d48f178274be85db3350cab82c74dd70a338137b"
+  },
+  "failed_ids": [
+    "test_ids_spent_by_the_other_symbol[-1-cut 8-Y, exit source of X]",
+    "test_ids_spent_by_the_other_symbol[1-cut 8-X, operation of Y]",
+    "test_ids_spent_by_the_other_symbol[1-cut 8-X, source of Y]",
+    "test_ids_spent_by_the_other_symbol[1-cut 8-Y first trade, exit source of X]",
+    "test_ids_spent_by_the_other_symbol[1-cut 8-Y, exit source of X]",
+    "test_ids_spent_by_the_other_symbol[1-cut 8-Y, operation of X]"
+  ],
+  "reported_distinct_hashes": 18,
+  "assignment": "Nguồn đã dùng, operation mới. Kiểm đổi mã của fill mới nhưng journal giữ nguyên nguồn.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_ids_spent_by_the_other_symbol[1-cut 8-Y, exit source of X]",
+    "request_hash": "0fb347fcce93d2dc9ef7f4a9b2e34da49e6099b0c96cd75c39127272fa792f6f",
+    "observed": {
+      "cash": {
+        "0": 115,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1032,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "0/1": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}

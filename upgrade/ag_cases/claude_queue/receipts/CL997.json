@@ -1,0 +1,36 @@
+{
+  "attempt": "CL997-01",
+  "profile": "Synthetic offline. test_one_child_expires_in_the_quiet_time, test_restore_before_the_expiry",
+  "receipt": ".maturin/claude-review-01/receipts/CL997-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "d524668ca73ebd29f85cc1cf6008f52ac273db8b451537c991b2a6881c5ceb0d",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 16,
+  "test_groups": {
+    "test_one_child_expires_in_the_quiet_time": 16,
+    "test_restore_before_the_expiry": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "89d7173d0e9cd1879f8359d24cd6cfdc764577fc61c4a0e81b238d8e461fa89e",
+    "plan_copy.md": "94f0b69414ce7c1ad12e00d609b2652e95a9ebe0d1848111a296f01879ada9f4",
+    "direct.xml": "fed52250b0bba893fc3b79f6f4e797a1ae950c7309c31659731d2204a43e9d12",
+    "rebuilt.xml": "aa72c1543d50f9ce0357264bb6a0c31bbee65093752cd0e0592b86c85efb4b6b",
+    "direct.trace.jsonl": "c671ad7055a8e802dc272fc2fd83ed7eb862f1e9db6e0568f32eedaa5dbc4f50",
+    "rebuilt.trace.jsonl": "c671ad7055a8e802dc272fc2fd83ed7eb862f1e9db6e0568f32eedaa5dbc4f50",
+    "report.md": "1259e4b56e04087ae55a5419b69e69da251c7831afa8b87ff1951f911c59a6bc",
+    "cleanup.json": "cc109e3d7a2eb32461a28463acda6e113e59f0121e8c96368b899a903aebbc1c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 16,
+  "assignment": "Hai trailing trên một instrument. Kiểm một con hết hạn trong phút vắng quote.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F17"
+}

@@ -1,0 +1,51 @@
+{
+  "attempt": "CL495-08",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL495-08",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "73b0094e651d5e99d668c5326c3b7cc3f2ad05b0a45d6e77d65c5cbe43d7d84a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 29,
+  "trace_rows_per_role": 29,
+  "distinct_trace_request_hashes": 29,
+  "test_groups": {
+    "test_after_a_losing_close": 4,
+    "test_borrow_after_the_payment_is_too_late": 2,
+    "test_borrow_capacity": 2,
+    "test_charge_against_the_settled_cash": 7,
+    "test_explicit_borrow_covers_the_gap": 4,
+    "test_one_interest_period": 2,
+    "test_payment_in_the_same_ns_as_the_closing_fill": 3,
+    "test_restore": 4,
+    "test_the_auto_borrow_profile_refuses_funding": 1
+  },
+  "trace_kinds": {
+    "cash": 7,
+    "borrow": 4,
+    "late": 2,
+    "capacity": 2,
+    "loss": 4,
+    "interest": 2,
+    "restore": 4,
+    "guard": 1,
+    "same-ns": 3
+  },
+  "sha256": {
+    "test_copy.py": "5aaa35d284fd6a38e2f78059364a42f28568158612263b039721bad5a9b80cab",
+    "plan_copy.md": "9cfc8bba4c4b669f11e2b46384a11985a89f9a670cc026dad31810ad669bb63e",
+    "direct.xml": "e1b982ae523ace1a1bfa63e3c9f01c90ccd22a35abf699fe7d02898c839f7acc",
+    "rebuilt.xml": "4ed6833f04c3d5b1417633b0ff6d6e62f929731688c9bfc7b898d088c50894f9",
+    "direct.trace.jsonl": "abb3164f4469e3c9efec080c559a851896ca579f3d2d44b1b9745848bf0baff6",
+    "rebuilt.trace.jsonl": "abb3164f4469e3c9efec080c559a851896ca579f3d2d44b1b9745848bf0baff6",
+    "report.md": "5a86b73701c64c7fc61ee95a83032bfcb7ee2465a8aa5e5957c47767d77cabd8",
+    "cleanup.json": "597cde965c8005c40499f3ebadf0baf5212a891a1c59c41dc777ecd293fddae6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 29,
+  "assignment": "Vay và lãi trên margin, vay do phí phát sinh sau settlement.",
+  "coverage_gap": "Auto-borrow và funding không khai cùng nhau được",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 29
+}

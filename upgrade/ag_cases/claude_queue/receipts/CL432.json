@@ -1,0 +1,88 @@
+{
+  "id": "CL432",
+  "attempts": [
+    {
+      "attempt": "CL432-06",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL432-06",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "READY",
+      "manifest_sha256": "15413e62d581de0e89585db850ff784acb1977f8851683b5c25f81650e5f63fa",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 36,
+      "trace_rows_per_role": 36,
+      "distinct_trace_request_hashes": 24,
+      "test_groups": {
+        "test_activation_and_peak_on_one_tick": 24,
+        "test_client_locus": 4,
+        "test_future_observation_keeps_the_prefix": 2,
+        "test_guard_short_protection_needs_a_position_instrument": 2,
+        "test_restore_after_the_peak_and_after_the_trigger": 4
+      },
+      "trace_kinds": {
+        "new": 28,
+        "restore": 4,
+        "prefix": 2,
+        "guard": 2
+      },
+      "sha256": {
+        "test_copy.py": "cd23761e658045cd9614d2a502e5fb977bd193b22f7ace1ff2d7e83738d51cbb",
+        "plan_copy.md": "6524fdaf89c14d99dfbd7e6121a46016cdf1f299e573c50e739b2bfff89b488e",
+        "direct.xml": "3ae61ecb1a1dba537bf040eade475bba6412917218973de75a30981fa6d36f71",
+        "rebuilt.xml": "d5eb9f8cd69400fc5ceedc18cf4a1facfb5cd1d42c1c3c3a9a8cce9008abe168",
+        "direct.trace.jsonl": "25a339bcf6a0a4f6ceea9ffa1a612c588d6f31b75bab8b142b9c8ef088c36542",
+        "rebuilt.trace.jsonl": "25a339bcf6a0a4f6ceea9ffa1a612c588d6f31b75bab8b142b9c8ef088c36542",
+        "report.md": "01340e1eaa4414779bc7a388e24761e9a4dc85fb542655a5156f40aab2105f51",
+        "cleanup.json": "b7fb393b2b8f1297ebe37d36e71275b684f2df92fd97ffe5d7416e78e61e653b"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 24,
+      "assignment": "Trailing theo bước giá lẻ, kích hoạt và đỉnh trùng tick.",
+      "pinned_behavior_cases": 0,
+      "pass_count_by_junit_per_role": 36
+    },
+    {
+      "attempt": "CL432-09",
+      "profile": "Installed offline synthetic",
+      "receipt": ".maturin/claude-review-01/receipts/CL432-09",
+      "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+      "delivery": "READY",
+      "manifest_sha256": "ef0d2cbf79f117754221fd1817dbea83fcda2e0da1714f2c5ab9133932733b81",
+      "core_wheel_prefix": "b0da76d4",
+      "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+      "tests_per_role": 32,
+      "trace_rows_per_role": 32,
+      "distinct_trace_request_hashes": 30,
+      "test_groups": {
+        "test_long_control_activation": 4,
+        "test_long_control_gap_stop_limit": 2,
+        "test_short_activation": 8,
+        "test_short_gap_before_the_new_extreme": 8,
+        "test_short_one_count_short": 8,
+        "test_short_restore_while_the_limit_rests": 2
+      },
+      "trace_kinds": {
+        "new": 24,
+        "control": 6,
+        "restore": 2
+      },
+      "sha256": {
+        "test_copy.py": "c7a6aa6933fbfb04a6058412947d4a1397ca17632a407bb27f1e70535ff53a1a",
+        "plan_copy.md": "5f203d5fe4f052449c06faaa5053e237f38eae9de7fa28862c4e5ffd1c80adc6",
+        "direct.xml": "6745a57cc32437f4dd639275a156995be368c2d57dcf083df6d39a294db938da",
+        "rebuilt.xml": "d516374215d24590d59e71517c1e7ceaa3534a373228c24e310c06f66278ee39",
+        "direct.trace.jsonl": "50b218de2cac14cb453a2c2f710557228cff0967929755c15cd7683f9f450068",
+        "rebuilt.trace.jsonl": "50b218de2cac14cb453a2c2f710557228cff0967929755c15cd7683f9f450068",
+        "report.md": "c20fa5b857233ebb845d2a3cfe2ec3e315cf9e94a383fdc488aeacf3b16d0f50",
+        "cleanup.json": "2189046986e1a07231e5dbc48cfde8f99025367fedd37153cf7ea1eaaa14154e"
+      },
+      "failed_ids": [],
+      "reported_distinct_hashes": 30,
+      "assignment": "Trailing theo bước giá lẻ, kích hoạt và đỉnh trùng tick.",
+      "pinned_behavior_cases": 0,
+      "pass_count_by_junit_per_role": 32
+    }
+  ],
+  "review": "Complementary matrices. Both kept under a single ID."
+}

@@ -1,0 +1,41 @@
+{
+  "attempt": "CL1076-02",
+  "profile": "Synthetic offline. test_charge_after_the_first_sale, test_credit_while_the_second_is_in_flight",
+  "receipt": ".maturin/claude-review-01/receipts/CL1076-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "0356939a4fc04f7b3ca338198879c5497e928396521e8a594ccbc69d3470728e",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 60,
+  "trace_rows_per_role": 60,
+  "distinct_trace_request_hashes": 60,
+  "test_groups": {
+    "test_charge_after_the_first_sale": 20,
+    "test_credit_while_the_second_is_in_flight": 8,
+    "test_fee_of_the_first_sale": 16,
+    "test_restore_late_charge": 8,
+    "test_restore_own_fee": 8
+  },
+  "trace_kinds": {
+    "own-fee": 16,
+    "late-charge": 20,
+    "credit": 8,
+    "restore": 16
+  },
+  "sha256": {
+    "test_copy.py": "7834e99af30156aa5b1a8068692603b7c2acfb64e9fd8b927dbce7a089254c0e",
+    "plan_copy.md": "88b3e9c76c104e29d63acba3000935d233800d93db02db9a6b7f76b8661247ec",
+    "direct.xml": "b424817244620ef0cb6527a0741d5c7cde779facd50753ef61745979ece59709",
+    "rebuilt.xml": "83af6ad39ae812ddc985c842b953411cbb45a8dd94a13598092efae907c2c600",
+    "direct.trace.jsonl": "32ef00eb9992ef221affeea6632ae6f45b9ee51330276c4eafeff9854fa8b063",
+    "rebuilt.trace.jsonl": "32ef00eb9992ef221affeea6632ae6f45b9ee51330276c4eafeff9854fa8b063",
+    "report.md": "2496da30e49203f4826953c5c99153f8a02790f79bcebb1413fea1cd091ec32e",
+    "cleanup.json": "f870093cd55f605392c5920f3d5682c76167fc95beaadc1cf2cd2afa73aad091"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 60,
+  "assignment": "Thanh lý hai mandate trong cùng pool. Kiểm đã hồi phục sau IOC đầu nhưng fee trễ.",
+  "pass_count_by_junit_per_role": 60,
+  "parent": "F18"
+}

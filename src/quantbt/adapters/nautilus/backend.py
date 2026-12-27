@@ -13,6 +13,7 @@ from typing import Dict, List, Optional, Sequence
 import pandas as pd
 
 from ...core.orders import OrderIntent
+from ...core.preprocessor import reindex_series_asof
 from ...core.results import BacktestResultV2
 from ...core.schema import OrderSide, OrderType, TimeInForce
 from ...core.structured_orders import oco_scope, validate_structured_oco_entries
@@ -446,12 +447,7 @@ class NautilusBacktestEngine:
 
     @staticmethod
     def _align_signal(signal: pd.Series, idx: pd.DatetimeIndex) -> pd.Series:
-        sig = signal.copy()
-        if sig.index.tz is None:
-            sig.index = sig.index.tz_localize("UTC")
-        else:
-            sig.index = sig.index.tz_convert("UTC")
-        return sig.reindex(idx, method="ffill").fillna(0.0)
+        return reindex_series_asof(signal, idx).fillna(0.0)
 
     @staticmethod
     def _make_signal_strategy_classes(nt):

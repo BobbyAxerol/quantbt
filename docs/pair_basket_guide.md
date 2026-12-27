@@ -51,7 +51,8 @@ Behavior:
 Current package behavior:
 
 - Signal baskets support `BEST_EFFORT`. Individual legs can be rejected or
-  partially filled. The compatibility `native_event` basket uses the Numba
+  partially filled. A rejected leg is not tried again while the signal is
+  unchanged, so the other legs stay unhedged. The compatibility `native_event` basket uses the Numba
   event-v1 owner and records it in `basket_execution_authority`.
 - The Nautilus bar route uses each instrument's observed OHLCV and its native
   instrument quantities. Where input has only price series, volume defaults

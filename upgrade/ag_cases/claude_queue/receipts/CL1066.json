@@ -1,0 +1,43 @@
+{
+  "attempt": "CL1066-02",
+  "profile": "Synthetic offline. test_forced_sale_in_flight_when_the_rate_comes_back, test_forced_sale_that_arrives_without_a_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1066-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "a3e988f2df710e047692a10b685fa5b3842b582492fae95e01dfc9f9644c078a",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 47,
+  "trace_rows_per_role": 47,
+  "distinct_trace_request_hashes": 47,
+  "test_groups": {
+    "test_forced_sale_in_flight_when_the_rate_comes_back": 12,
+    "test_forced_sale_that_arrives_without_a_rate": 3,
+    "test_resting_order_is_judged_at_the_recovered_rate": 4,
+    "test_resting_order_needs_a_live_rate_at_its_quote": 14,
+    "test_restore_in_flight": 4,
+    "test_restore_resting_order": 9,
+    "test_second_quote_after_a_missed_one": 1
+  },
+  "trace_kinds": {
+    "rest": 18,
+    "flight": 12,
+    "not-approved": 4,
+    "restore": 13
+  },
+  "sha256": {
+    "test_copy.py": "3c908aeddb1596b5da89bc5e324fe72703ac7110e02239136d77a432463168ac",
+    "plan_copy.md": "246a048d62150ce60132412085f2994ee55f9412f072bd9c361dd7409643a5ca",
+    "direct.xml": "8f34f5db6b87c93ad48e2a26c2488cfdef3495259fd8aa15805646fbbff4c1bb",
+    "rebuilt.xml": "d4339ffe8f6841a136b98547f125ae39e5bc9fdc5b6af63f5e93cc2620fd0f17",
+    "direct.trace.jsonl": "a8e48f03327aec89127e0aeb014a449ec6ccaee904bc189572332fb1244217a3",
+    "rebuilt.trace.jsonl": "a8e48f03327aec89127e0aeb014a449ec6ccaee904bc189572332fb1244217a3",
+    "report.md": "bc0dbbdfb9db4d1b771cab455ffc397025a7bca712be1c939d228d26c51e2693",
+    "cleanup.json": "e416eb85674b084e85b2b7b571e7f81162f3e0938345325d26a4298876c8a10b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 47,
+  "assignment": "Mark và FX hết hạn khác nhau. Kiểm FX hồi phục trước quote thi hành.",
+  "pass_count_by_junit_per_role": 47,
+  "parent": "F18"
+}

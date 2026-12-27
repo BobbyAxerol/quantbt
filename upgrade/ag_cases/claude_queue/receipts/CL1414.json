@@ -1,0 +1,71 @@
+{
+  "attempt": "CL1414-01",
+  "profile": "Synthetic offline. test_same_money_other_form",
+  "receipt": ".maturin/claude-review-01/receipts/CL1414-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "c0afe2f97204f74d52251e5ab02e8a4ad35082486d27914909cc0955a7011109",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_same_money_other_form": 20
+  },
+  "trace_kinds": {
+    "control": 12,
+    "new": 6,
+    "restore": 2
+  },
+  "sha256": {
+    "test_copy.py": "568302b191bf73239e4a24b3ffbf667b27752e75e3379569468645b1957cfdfb",
+    "plan_copy.md": "b35f49e008f1210f5eedf259b7735944f61f69a762cfb946898dfa5fa4430c9c",
+    "direct.xml": "91f1e9321c83dfc0c088a9e975d452ebb68a38a13478e555ba265b7a3e8f8bc5",
+    "rebuilt.xml": "4c7062b027e07aa366a9261d912cd32575f31c3d4390f0f6c100376b4397311f",
+    "direct.trace.jsonl": "dcb9a792f6d8e7a3d39c5a249363a866ecdd7707bebab99e05b32ed4ce362d1c",
+    "rebuilt.trace.jsonl": "dcb9a792f6d8e7a3d39c5a249363a866ecdd7707bebab99e05b32ed4ce362d1c",
+    "report.md": "8001a010367c836712c3933e83db9c266def16c8ca29c618bc795741a7080383",
+    "cleanup.json": "5360ef7ad4d45e4f47e2b2b06cfdf66af9add3c346360d0b7f4cf08f17b7790d"
+  },
+  "failed_ids": [
+    "test_same_money_other_form[fill, operation it would correct-cut 8 short]",
+    "test_same_money_other_form[fill, operation it would correct-cut 8]",
+    "test_same_money_other_form[fill, operation it would correct-cuts 5 8]",
+    "test_same_money_other_form[fill, operation it would correct-restored after 8]",
+    "test_same_money_other_form[fill, source of the correction-cut 8 short]",
+    "test_same_money_other_form[fill, source of the correction-cut 8]",
+    "test_same_money_other_form[fill, source of the correction-cuts 5 8]",
+    "test_same_money_other_form[fill, source of the correction-restored after 8]"
+  ],
+  "reported_distinct_hashes": 20,
+  "assignment": "Ranh giữa correction hợp lệ và fill mới. Kiểm gửi fill thường thay correction cùng số tiền và nguồn.",
+  "pass_count_by_junit_per_role": 12,
+  "parent": "F19",
+  "sample_trace": {
+    "test_id": "test_same_money_other_form[fill, source of the correction-cut 8]",
+    "request_hash": "cc2e68a9f080371cb11c19849198e679d421bfe087de0e9ef29bc306ed1e17b6",
+    "observed": {
+      "cash": {
+        "0": 97,
+        "1": 100
+      },
+      "late": [
+        [
+          "PositionFill",
+          40,
+          1030,
+          0,
+          12
+        ]
+      ],
+      "lots": {
+        "0/0": 2,
+        "1/0": 1
+      }
+    },
+    "expected": {
+      "refused": "a spent id"
+    }
+  }
+}

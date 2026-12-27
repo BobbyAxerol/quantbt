@@ -1,0 +1,39 @@
+{
+  "attempt": "CL759-02",
+  "profile": "Synthetic offline. test_observed_receipt_on_the_decision_ns, test_only_the_received_correction_sizes_the_decision",
+  "receipt": ".maturin/claude-review-01/receipts/CL759-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "f7a90c4e83602d99579245631802396300b86bff229948a27ae38abcc5243196",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 14,
+  "trace_rows_per_role": 14,
+  "distinct_trace_request_hashes": 14,
+  "test_groups": {
+    "test_observed_receipt_on_the_decision_ns": 2,
+    "test_only_the_received_correction_sizes_the_decision": 10,
+    "test_scheduled_nav_sizing_is_refused_by_the_published_rule": 2
+  },
+  "trace_kinds": {
+    "control": 2,
+    "new": 8,
+    "not-approved": 2,
+    "published-guard": 2
+  },
+  "sha256": {
+    "test_copy.py": "86f7283a3edfb815cf746299eacd7df3b730f8206726511c6d6c314319178e73",
+    "plan_copy.md": "927ef4642686fc03f2dcee2b017004674cd7ffc231ca6c5a60db86ec108b514b",
+    "direct.xml": "8d955af423944a9448a0cc2904b55c55c9797b7524cef494a0e3622220283b59",
+    "rebuilt.xml": "88b9d0cdc6e2789c2e501b5106429a9f499ef4b359af9284feccc8479e903685",
+    "direct.trace.jsonl": "5c10ba6885c492654ba82b7c6e09b6f0a0c5e028323fdc5bd9733ef4a2ca9e1f",
+    "rebuilt.trace.jsonl": "5c10ba6885c492654ba82b7c6e09b6f0a0c5e028323fdc5bd9733ef4a2ca9e1f",
+    "report.md": "4b081809f704333aff7a6dff165f70b1f8043df822f810e3eef67b1f04319899",
+    "cleanup.json": "3f1f5e0a2049ebf5b6ef815ab017513ac3e1dc5ece5f7291bda1cf18d3b13c4c"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 14,
+  "assignment": "Dời thời điểm nhận sửa phí xuyên qua quyết định phân bổ lại. Chỉ phí đã nhận được vào thông tin quyết định.",
+  "pass_count_by_junit_per_role": 14,
+  "parent": "F15"
+}

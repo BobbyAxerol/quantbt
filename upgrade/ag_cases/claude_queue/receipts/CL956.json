@@ -1,0 +1,41 @@
+{
+  "attempt": "CL956-02",
+  "profile": "Synthetic offline. test_directory_archive_copied_in_reverse, test_openings_are_an_ordered_journal",
+  "receipt": ".maturin/claude-review-01/receipts/CL956-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b633dcc5e7569ed6ea432979d52df20a2a5ac2ede256440377e3a525c94dc572",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 45,
+  "trace_rows_per_role": 45,
+  "distinct_trace_request_hashes": 45,
+  "test_groups": {
+    "test_directory_archive_copied_in_reverse": 1,
+    "test_openings_are_an_ordered_journal": 2,
+    "test_read_order_of_the_files": 28,
+    "test_restore_then_append_from_the_permuted_files": 12,
+    "test_swapped_sequence_numbers": 2
+  },
+  "trace_kinds": {
+    "control": 6,
+    "new": 25,
+    "guard": 2,
+    "restore": 12
+  },
+  "sha256": {
+    "test_copy.py": "ecfb41f120398da5c77b1df91a40567557af9b69a18f0b8c81e90911ddc01146",
+    "plan_copy.md": "03fd8b3e1d672cc8e39d555c3e6a2ae055b18235f54f617ac9899f589c19bc9a",
+    "direct.xml": "670feca4dcfe4fa4acccef53236a8f04d312fdf03b66a8cd2110e509976fcfae",
+    "rebuilt.xml": "5ba3259bf6288e256201da2a133ca3cee3930cfd7f133adab2f8fac67a046b0e",
+    "direct.trace.jsonl": "e34db4fff2381823913e6c9ff0b19708ed4fa5a0917a85d4bb8bbda0062dc088",
+    "rebuilt.trace.jsonl": "e34db4fff2381823913e6c9ff0b19708ed4fa5a0917a85d4bb8bbda0062dc088",
+    "report.md": "c4f1069da6bba35d13a31de0058bd61732f2d42740284872122fd49df7069324",
+    "cleanup.json": "56b33c5f8f82050cb3a366b6ea483d16d5001fe9e9ab4e82eb02cdca0d3a15f3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 45,
+  "assignment": "Archive account nhiều mã đảo thứ tự file nhưng giữ sequence receipt",
+  "pass_count_by_junit_per_role": 45,
+  "parent": "F13"
+}

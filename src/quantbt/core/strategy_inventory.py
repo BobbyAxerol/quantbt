@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import math
 from .quantity_lattice import normalize_lot_quantity
-from .entry_basis import updated_entry_basis
+from .entry_basis import entry_remainder, mark_cost, release_cost, updated_entry_basis
 
 ACCOUNT_OWNER = '__account__'
 STRATEGY_LOTS_V1 = 'strategy_lots_v1'
@@ -12,6 +12,7 @@ STRATEGY_LOTS_V1 = 'strategy_lots_v1'
 class _OwnedInventory:
     quantity: float = 0.0
     basis: float = 0.0
+    remainder: float = 0.0
     realized: float = 0.0
     fees: float = 0.0
     funding: float = 0.0
@@ -27,7 +28,8 @@ class StrategyInventoryBook:
     offsets it. Total owner PnL must reconcile to the one account NAV.
     """
 
-    def __init__(self, symbols, multipliers, *, retain_details=True, limit=16384, quantity_steps=None):
+    def __init__(self, symbols, multipliers, *, retain_details=True, limit=16384, quantity_steps=None, carry_cost=False):
+        self.carry_cost = carry_cost
         self.symbols = tuple(symbols)
         self.multipliers = tuple(map(float, multipliers))
         self.lots = {}
@@ -90,16 +92,22 @@ class StrategyInventoryBook:
                 continue
             closed = min(abs(remaining), abs(lot.quantity))
             signed = math.copysign(closed, remaining)
-            gross = closed * (price - lot.basis) * math.copysign(1., lot.quantity) * self.multipliers[symbol]
+            gross, lot.remainder = release_cost(lot.quantity, lot.basis, lot.remainder,
+                                                closed, price, self.multipliers[symbol], lot.realized)
+            if not self.carry_cost:
+                lot.remainder = 0.
             lot.realized += gross
             lot.quantity = self._quantity(lot.quantity+signed,symbol)
             remaining = self._quantity(remaining-signed,symbol)
             if lot.quantity == 0.:
-                lot.basis = 0.
+                lot.basis = lot.remainder = 0.
             allocations.append((k[0], signed, gross))
         if remaining:
             combined=self._quantity(own.quantity+remaining,symbol)
-            own.basis=updated_entry_basis(own.quantity,own.basis,remaining,price,combined)
+            new_basis = updated_entry_basis(own.quantity, own.basis, remaining, price, combined)
+            if self.carry_cost:
+                own.remainder = entry_remainder(own.quantity, own.basis, own.remainder, remaining, price, new_basis)
+            own.basis = new_basis
             own.quantity=combined
             allocations.append((owner, remaining, 0.))
         if self.enabled and self.retain_details:
@@ -138,11 +146,11 @@ class StrategyInventoryBook:
             return
         assigned = 0.
         for index, ((key,lot), weight) in enumerate(zip(active,weights)):
-            lot.terminated_mtm += lot.quantity * (prices[key[1]]-lot.basis) * self.multipliers[key[1]]
+            lot.terminated_mtm += mark_cost(lot.quantity, lot.basis, lot.remainder, prices[key[1]], self.multipliers[key[1]])
             amount = -pre_equity-assigned if index == len(active)-1 else -pre_equity*weight/total
             lot.adjustment += amount
             assigned += amount
-            lot.quantity = lot.basis = 0.
+            lot.quantity = lot.basis = lot.remainder = 0.
 
     def positions(self):
         result = {}
@@ -181,7 +189,7 @@ class StrategyInventoryBook:
     def snapshot(self, *, prices, account_positions, account_pnl, include_details=True, include_marks=True):
         rows = []
         for (owner,symbol),lot in self.lots.items():
-            unrealized = lot.quantity * (prices[symbol]-lot.basis) * self.multipliers[symbol]
+            unrealized = mark_cost(lot.quantity, lot.basis, lot.remainder, prices[symbol], self.multipliers[symbol])
             pnl = lot.realized+unrealized+lot.terminated_mtm-lot.fees-lot.funding+lot.adjustment
             rows.append(dict(strategy_id=owner,symbol=self.symbols[symbol],quantity=lot.quantity,
                 average_entry_price=lot.basis,realized_pnl=lot.realized,unrealized_pnl=unrealized,
@@ -194,7 +202,7 @@ class StrategyInventoryBook:
             tolerance=max(8*math.ulp(scale) if scale else 0.0,step*1e-8)
             if not math.isclose(actual,expected,rel_tol=0.0,abs_tol=tolerance):
                 raise ValueError('owned strategy quantity does not reconcile to account')
-        pnl = sum(row['net_pnl'] for row in rows)
+        pnl = math.fsum(row['net_pnl'] for row in rows)
         if not math.isclose(pnl,account_pnl,rel_tol=1e-10,abs_tol=1e-9):
             raise ValueError('owned strategy PnL does not reconcile to account NAV')
         return dict(schema='strategy-inventory-result-v1',account_model='NETTING',

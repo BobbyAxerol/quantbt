@@ -1,0 +1,29 @@
+{
+  "attempt": "CL323-03",
+  "profile": "Offline synthetic. NET reservation across quote microsteps",
+  "receipt": ".maturin/claude-review-01/receipts/CL323-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "8c267500eade28c3842144c26115219bbf38fb8c09494e870e49f2eb426d49ae",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 72,
+  "trace_rows_per_role": 144,
+  "distinct_trace_request_hashes": 144,
+  "test_groups": {
+    "test_pinned_today_not_approved_third_order_around_the_print": 72
+  },
+  "trace_kinds": {
+    "pinned_today": 144
+  },
+  "sha256": {
+    "test_copy.py": "e5a4cd03d507b990392782d74af417039e864d3bcb89f068ae5949304cea5103",
+    "plan_copy.md": "724c1f98f292af7f39c3d7a7e8c86fe5b077143488db54eb55307b86b1b4b9a5",
+    "direct.xml": "71d35c12bf96f9a4d119482590ef4cd07538c95c2dd3a556b11e0c50e38a3ce2",
+    "rebuilt.xml": "e451fd8bfe2d379f2ee78f8c559cf25e5814d1ad0b849a1a3844c71544e585f7",
+    "direct.trace.jsonl": "11d1004bf26743e34a97a972d4632a40bd3288a7834ab4b25d2b822401bac7a0",
+    "rebuilt.trace.jsonl": "11d1004bf26743e34a97a972d4632a40bd3288a7834ab4b25d2b822401bac7a0",
+    "report.md": "83e43455cf18abfaaa3bd2af79d2a2409b2dcc8e13d3b970bcbd171f9e549026",
+    "cleanup.json": "0389049872648640090027d32ae318a19351bb9620b6ba0295e6cdd2806cd35d"
+  }
+}

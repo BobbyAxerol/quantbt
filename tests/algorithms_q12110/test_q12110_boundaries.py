@@ -22,7 +22,7 @@ from quantbt.core.order_algorithms import (
 )
 from test_q12110_public import (
     assert_finances, book, commands, fills, observation, reference, request, run, task, template,
-    market_slicing, opportunity, scheduled,
+    market_slicing, opportunity, reports, scheduled,
 )
 
 
@@ -240,7 +240,13 @@ def test_external_cancel_identity_accepts_a_real_fill_before_cancel_effective(lo
         commands=(scheduled(control,10),),opportunities=(opportunity(1,3,1),opportunity(2,12,1)))
     result = run(value)
     assert [(row["economic_at"],row["fill_delta_lots"]) for row in fills(result)] == [(3,1),(12,1)]
-    assert fills(result)[1]["command_id"] == 9000
+    # The child trades under its accepted PLACE both times. Only the
+    # response at t15 belongs to the external cancel requested at t10.
+    assert [(r["order_id"], r["command_id"], r["revision_id"]) for r in fills(result)] == [
+        (100, 1000, 1), (100, 1000, 1)]
+    ack, = [r for r in reports(result) if r["command_id"] == control.command_id]
+    assert (ack["order_id"], ack["report_kind"], ack["economic_at"], ack["received_at"]) == (100, 7, 15, 17)
+    assert (ack["filled_count"], ack["working_count"]) == (2, 0)
     assert_finances(result,quote=19800,base=2)
     assert task_rows(result)[0]["counts"]["known_filled_count"] == 2
 

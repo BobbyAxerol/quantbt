@@ -192,15 +192,24 @@ def test_feedback_public_adapter_rejects_before_registered_execution_stub():
 
 def test_public_adapter_uses_native_snapshot_not_python_opening_quantity():
     from types import SimpleNamespace
-    from tests.q12116.test_venue_attached_route import adapter
-    log = []; run = adapter(log)
+    from unittest.mock import patch
+    from quantbt.backends import financial_order_adapter as module
+    log = []
     recorded = dict(schema="registered-source-stub-not-account", tasks=[dict(latched_lots=5)])
     raw = SimpleNamespace(order_execution=SimpleNamespace(close_all_states=lambda: recorded))
+
     def execute_stub(r):
-        log.append(r); return raw
-    run.__globals__["run_financial_replay"] = execute_stub
+        log.append(r)
+        return raw
+
+    def adapt_stub(request, native, *, extra_metadata, execution_binding):
+        return dict(raw=native, metadata=extra_metadata, execution_binding=execution_binding)
+
     r = request()  # Opening inventory2 is not an authority for trigger quantity5.
-    result = run(r, strategy=None, input_mode="orders", report_level="score")
+    with patch.object(module, "run_financial_replay", execute_stub), patch.object(
+        module, "adapt_native_financial_result", adapt_stub
+    ):
+        result = module.run_native_financial_orders(r, strategy=None, input_mode="orders", report_level="score")
     assert log == [r] and result["raw"] is raw
     assert result["metadata"]["account_position_close_all_v1"] is recorded
     assert result["metadata"]["close_all_quantity_authority"] == "COMMITTED_NATIVE_POSITION_AT_TRIGGER"

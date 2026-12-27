@@ -1,0 +1,36 @@
+{
+  "attempt": "CL1156-01",
+  "profile": "Synthetic offline. test_market_stamp_around_the_close",
+  "receipt": ".maturin/claude-review-01/receipts/CL1156-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "2ddd1c7fb9125c1562a8a09d5999883b87110ab4cf4b6bf25474b71b293c05f6",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 24,
+  "test_groups": {
+    "test_market_stamp_around_the_close": 24
+  },
+  "trace_kinds": {
+    "guard": 8,
+    "not-approved": 8,
+    "control": 8
+  },
+  "sha256": {
+    "test_copy.py": "3c72c417f622398c955245a3ec1fa22da635f221474fdf1465fe1155af7d2ecc",
+    "plan_copy.md": "16faa21d907be9d7a420b037cf342814442294a01fa2183ff1483e8a9979fbb4",
+    "direct.xml": "97c0231b2f9c9a0b7c97770f2be8e5222e52f6794fc86ed33b8a3a191f21204c",
+    "rebuilt.xml": "bdd19959fcae3fd14ec4782e89c37a7a80769b520194995cb7a91ff2e55b48b4",
+    "direct.trace.jsonl": "17f7ed697ddde2aa948283c54c293f962974feabac9eac3e0c84539931ae7c42",
+    "rebuilt.trace.jsonl": "17f7ed697ddde2aa948283c54c293f962974feabac9eac3e0c84539931ae7c42",
+    "report.md": "68a6dc774f5d037d9cbffba0a3f397e8ad9caef4215136a51423f6b49ed0d38d",
+    "cleanup.json": "6ca3d0ab7fd6988426f016388271faa3aa56b03309a26d7d366808e213338a7b"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 24,
+  "assignment": "CL855, tín hiệu mang nhãn lệch Close một ns. Kiểm V5 MARKET trên lịch nghỉ qua đêm, đối chiếu Open hợp lệ đầu tiên.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F17"
+}

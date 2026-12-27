@@ -1,0 +1,35 @@
+{
+  "attempt": "CL1126-01",
+  "profile": "Synthetic offline. test_common_rate",
+  "receipt": ".maturin/claude-review-01/receipts/CL1126-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "7c69fe4d7c8c270f9e39e7c6393c0d33071c67fbadb9d825e5a394e6f016144f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 24,
+  "trace_rows_per_role": 24,
+  "distinct_trace_request_hashes": 12,
+  "test_groups": {
+    "test_common_rate": 24
+  },
+  "trace_kinds": {
+    "control": 4,
+    "new": 20
+  },
+  "sha256": {
+    "test_copy.py": "097df676e0be2643fea50ae376445bc9302cbd172987ee1afc015d505a298705",
+    "plan_copy.md": "931535883038a88ee991d6699f3068c6115b33553f80734929ed84c23cb7d74e",
+    "direct.xml": "0166dfbbb5fa8de5f6f50707e17f3f1acfdf23a5a1204e56d533bc5140b56265",
+    "rebuilt.xml": "bb542ce13b253f702ef9414e1195dc23699b07b56d8c2183353413415ad97111",
+    "direct.trace.jsonl": "50a3186b5830c40f174c64812ae2d4ff3519b5899d6995a51566f63bffae57be",
+    "rebuilt.trace.jsonl": "50a3186b5830c40f174c64812ae2d4ff3519b5899d6995a51566f63bffae57be",
+    "report.md": "fe198748835a2e3a7b66167b4024cfd3c25ea747c5b5fc0057abcc87f408e075",
+    "cleanup.json": "9513b62ab8d30e57b733fe3536fc2351f6071c53038ce22a6cfe9e68b552218d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 12,
+  "assignment": "Báo cáo account so với alpha. Kiểm PnL hai chủ trái dấu sau FX chung.",
+  "pass_count_by_junit_per_role": 24,
+  "parent": "F13"
+}

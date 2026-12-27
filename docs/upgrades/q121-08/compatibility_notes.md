@@ -59,7 +59,10 @@ or hidden queue calibration. Eligible-opportunity age is not a calibrated L2 age
 Quote-notional and total quote debit budgets differ. Base/third-currency fees
 remain in their native currencies; rebates do not finance accepted size.
 Reservations conservatively bound possible split-fill fees AND spot-buy principal
-rounding. Actual per-fill money equations remain unchanged. A later unfunded fee
+rounding. The bound takes the larger of the maker and taker fee for every order,
+including post-only, so a post-only order can be refused while its cash covers the
+maker fee alone. Only the OKX working-credit and pooled depth routes reserve a
+standing GTC order at the maker fee. Actual per-fill money equations remain unchanged. A later unfunded fee
 increase can cancel an accepted remainder; acceptance is not future-fill assurance.
 
 Fee tiers count only committed modeled order flow in their declared account/

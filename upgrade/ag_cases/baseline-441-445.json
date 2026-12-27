@@ -1,0 +1,140 @@
+{
+  "cleanup": {
+    "cleaned_at": "2026-12-21T10:59:44Z",
+    "free_bytes_after": 528593653760,
+    "free_bytes_before": 528589393920,
+    "free_bytes_delta": 4259840,
+    "free_inodes_after": 80878714,
+    "free_inodes_before": 80878488,
+    "pack": "AG441-445+REVIEW-431-433-435",
+    "removed_paths": [
+      ".maturin/ag-audit/batch-r441-r445"
+    ],
+    "scratch_bytes_removed": 94939489,
+    "status": "PASS_CLEANUP"
+  },
+  "cleanup_sha256": "5859edae48d9ba5e877e8a288fb71445596c8eb9fb3b70bda5bb3088c60fa139",
+  "core": "a535935052fe936a25c5f3919a95e93abe332eeb",
+  "coverage_sha256": "488c6312409590e878a8312ea62cb12458b035478e2140c45471a3eefe3dd5b3",
+  "rounds": {
+    "441": {
+      "calls": {
+        "backtest": 100,
+        "event_driven": 100,
+        "event_driven_chronological": 100,
+        "simulate": 100
+      },
+      "count": 54,
+      "entries": 23,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 50,
+        "regression": 4
+      },
+      "manifest": "45efb926ec55ade2767aa9f6e059705d8290f8892979b08bc1ea87a5cbb592e1",
+      "observations_per_role_sha256": "651d0fb20289e1aadba93386d4bebde9b112585ab07e518d1fbd1bef9aa1525d",
+      "round": "AG441",
+      "source": "test_ag_r441_gap_stop_limit_fok_ioc_competition.py",
+      "source_sha256": "e090a4b1c0ea92caebc0bfd58a20d23d054365a257403318c54ddfc8cc0d0774",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag441-a535-direct-v2",
+        "ag441-a535-rebuilt-v1"
+      ]
+    },
+    "442": {
+      "calls": {
+        "backtest": 74,
+        "event_driven": 74,
+        "event_driven_chronological": 74,
+        "simulate": 74
+      },
+      "count": 62,
+      "entries": 16,
+      "guard_subset": 0,
+      "kinds": {
+        "new": 60,
+        "regression": 2
+      },
+      "manifest": "811edfc4ba02f5cdc98f06c29da7fa549feddec99c0d36672fcd9cd3dac1532b",
+      "observations_per_role_sha256": "22234c9432b5cb73aa435a4d13510ac98f6937d6309cdbe03e0ee611270e45be",
+      "round": "AG442",
+      "source": "test_ag_r442_gap_owner_liquidation_3_7_subtick.py",
+      "source_sha256": "86086620fa85119d5e90a6684344b27305837835c54f789def74428329b95cbd",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag442-a535-direct-v1",
+        "ag442-a535-rebuilt-v1"
+      ]
+    },
+    "443": {
+      "calls": {
+        "backtest": 98,
+        "intrabar_bracket_chronological": 98,
+        "simulate": 98
+      },
+      "count": 51,
+      "entries": 22,
+      "guard_subset": 1,
+      "kinds": {
+        "new": 49,
+        "regression": 2
+      },
+      "manifest": "b977d646a2ceca6fad5aaa9773425066eeef98b3f37a33c5da6785063aa94f71",
+      "observations_per_role_sha256": "4ddfe2d8e706e9ffe8bd24c47a58f6d5374bc3231abc55f8f7ce013757af98f4",
+      "round": "AG443",
+      "source": "test_ag_r443_trailing_reversal_anchor102_dist4.py",
+      "source_sha256": "046431609d707b4bfd4cdec592604b792d2fff8f620e7d3c6486a5d814991e6e",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag443-a535-direct-v2",
+        "ag443-a535-rebuilt-v1"
+      ]
+    },
+    "444": {
+      "calls": {},
+      "count": 28,
+      "entries": 44,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 26,
+        "regression": 2
+      },
+      "manifest": "ef58f5369390a7d3f456a3e700d9d1aff581c09bda1257fcf4e77f48eea88182",
+      "observations_per_role_sha256": "f4df1fb174a70a91c7159849a0271703c4df82ff3103bac99fe9bb2f18f9aa40",
+      "round": "AG444",
+      "source": "test_ag_r444_reopen_stop_limit_ckpt_cap0_1_cancel.py",
+      "source_sha256": "4c0fb26f1e2dd61a04dd975ff8f368b9fc72030dec6ff7e51fc60b6dcd0d4397",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag444-a535-direct-v4",
+        "ag444-a535-rebuilt-v2"
+      ]
+    },
+    "445": {
+      "calls": {
+        "backtest": 30,
+        "event_driven": 30,
+        "simulate": 30
+      },
+      "count": 32,
+      "entries": 25,
+      "guard_subset": 2,
+      "kinds": {
+        "new": 26,
+        "regression": 6
+      },
+      "manifest": "d7fa5f48ee8c9601a8a668fbf55cd762748d176314d5254da317ad1ac3c19018",
+      "observations_per_role_sha256": "9db1a081cec0bfd99426d9edf96c39c537d862a3e1636e6d04890d7c41d510a0",
+      "round": "AG445",
+      "source": "test_ag_r445_bar1m_later_placement_1ns_retry_split.py",
+      "source_sha256": "bd4a2bf5cd80e360582df9488e46168e153704fbcc9e0195392805727f352429",
+      "status": "PRELIMINARY",
+      "stems": [
+        "ag445-a535-direct-v2",
+        "ag445-a535-rebuilt-v1"
+      ]
+    }
+  },
+  "status": "AG_BASELINE_ONLY"
+}

@@ -102,7 +102,7 @@ impl FullSession {
             bar,
             &prices,
             &self.positions,
-            self.equity - self.initial_capital,
+            (self.equity - self.initial_capital) + self.equity_residual,
         )?))
     }
 
@@ -186,7 +186,9 @@ impl FullSession {
             )
         });
         let quantity = capacity_quantity_floor_v2(requested, step)?;
-        if quantity <= 0.0 || (!order.reduce_only() && quantity < minimum) {
+        if quantity <= 0.0
+            || (!order.reduce_only() && below_grid_minimum(quantity, step, 1.0, 1.0, minimum))
+        {
             return Err("invalid requested quantity amendment".to_owned());
         }
         Ok(quantity)
@@ -198,10 +200,15 @@ impl FullSession {
         quantity: f64,
     ) -> bool {
         !order.reduce_only()
-            && self
-                .owned_execution
-                .as_ref()
-                .is_some_and(|s| quantity < s.minimum_quantities[order.symbol as usize])
+            && self.owned_execution.as_ref().is_some_and(|s| {
+                below_grid_minimum(
+                    quantity,
+                    s.quantity_steps()[order.symbol as usize],
+                    1.0,
+                    1.0,
+                    s.minimum_quantities[order.symbol as usize],
+                )
+            })
     }
 
     pub(in crate::session) fn owned_has_capacity(&self) -> bool {
@@ -293,7 +300,7 @@ impl FullSession {
                 bar,
                 &prices,
                 &self.positions,
-                self.equity - self.initial_capital,
+                (self.equity - self.initial_capital) + self.equity_residual,
             )?;
         }
         Ok(())

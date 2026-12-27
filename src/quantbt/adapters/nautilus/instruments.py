@@ -10,6 +10,42 @@ from typing import Sequence
 
 import pandas as pd
 
+from ...core.constraints import NumberOrMap, resolve_contract_multipliers
+from ...core.schema import InstrumentSpec
+from ...core.market_tape import labeled_market_index, market_clock_column, market_utc_index, require_same_market_clock
+from ...core.ohlcv_observations import require_executable_candles
+
+
+def require_unit_contracts(
+    symbols: Sequence[str],
+    contract_size: NumberOrMap,
+    instruments: dict[str, InstrumentSpec] | Sequence[InstrumentSpec] | None,
+) -> None:
+    """Reject non-unit economics before dispatch to a unit-only matching route."""
+    # An explicit or default scalar 1.0 must not hide a conflicting instrument.
+    # Resolve all configured spellings of a traded instrument. Looking up
+    # only the tape's spelling would silently default the other alias to 1.
+    def canonical(name: str) -> str:
+        try:
+            return normalize_binance_perp_symbol(name)
+        except ValueError:
+            return name  # Preserve exact matching for placeholders such as DEFAULT.
+
+    traded = {canonical(symbol) for symbol in symbols}
+    names = dict.fromkeys(symbols)
+    configured = list(contract_size) if isinstance(contract_size, dict) else []
+    if isinstance(instruments, dict):
+        configured.extend(instruments)
+    elif instruments is not None:
+        configured.extend(spec.symbol for spec in instruments)
+    for name in configured:
+        if canonical(name) in traded:
+            names[name] = None
+    for size, specs in ((contract_size, None), (None, instruments)):
+        for symbol, multiplier in resolve_contract_multipliers(tuple(names), size, specs, default=1.0).items():
+            if multiplier != 1.0:
+                raise ValueError(f"Nautilus requires contract_size=1 for {symbol}, got {multiplier!r}")
+
 
 @dataclass(frozen=True)
 class BinancePerpSpec:
@@ -261,10 +297,12 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
     Required output columns are lowercase: open, high, low, close, volume.
     Index is a UTC DatetimeIndex.
     """
+    require_executable_candles(data, source="Nautilus candles")
     df = data.copy()
     rename = {
         "Date": "timestamp",
         "Datetime": "timestamp",
+        "Timestamp": "timestamp",
         "Open": "open",
         "High": "high",
         "Low": "low",
@@ -272,15 +310,17 @@ def ensure_utc_ohlcv(data: pd.DataFrame) -> pd.DataFrame:
         "Volume": "volume",
     }
     df = df.rename(columns=rename)
-    if "timestamp" in df.columns:
-        df["timestamp"] = pd.to_datetime(df["timestamp"], utc=True)
-        df = df.set_index("timestamp")
-    if not isinstance(df.index, pd.DatetimeIndex):
+    labeled = labeled_market_index(df.index)
+    clock_column = market_clock_column(df.columns)
+    if clock_column is not None:
+        clock = market_utc_index(df[clock_column])
+        if labeled is not None:
+            require_same_market_clock(labeled, clock)
+        df.index = clock
+    elif labeled is None:
         raise ValueError("data must have a DatetimeIndex or timestamp column")
-    if df.index.tz is None:
-        df.index = df.index.tz_localize("UTC")
     else:
-        df.index = df.index.tz_convert("UTC")
+        df.index = labeled
 
     required = ["open", "high", "low", "close", "volume"]
     missing = [c for c in required if c not in df.columns]

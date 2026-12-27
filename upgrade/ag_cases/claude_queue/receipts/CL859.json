@@ -1,0 +1,42 @@
+{
+  "attempt": "CL859-06",
+  "profile": "Synthetic offline. test_bar1m_restore_between_tp_trigger_and_stop, test_bar1m_tp_working_control_for_the_cancel",
+  "receipt": ".maturin/claude-review-01/receipts/CL859-06",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "e17d26b6007d6947582b5441f575a9c26b299b46560b4ffeeac3094d285fcd2f",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 54,
+  "trace_rows_per_role": 54,
+  "distinct_trace_request_hashes": 27,
+  "test_groups": {
+    "test_bar1m_restore_between_tp_trigger_and_stop": 4,
+    "test_bar1m_tp_working_control_for_the_cancel": 4,
+    "test_guard_bar1m_refuses_a_client_cancel_of_the_tp_child": 4,
+    "test_guard_bar1m_refuses_trigger_oco": 2,
+    "test_orders_route_restore_between_tp_trigger_and_stop": 16,
+    "test_orders_route_stop_after_tp_trigger": 24
+  },
+  "trace_kinds": {
+    "control": 16,
+    "guard": 6,
+    "new": 12,
+    "restore": 20
+  },
+  "sha256": {
+    "test_copy.py": "f4b973ecb7b56a190e7f74b46a7fd5a8d9ac4b7d0878c972775c1c89abab2a16",
+    "plan_copy.md": "28831e89180111d99bb230d058c0d014539a8b1088eb076b8e273d2455d20a9c",
+    "direct.xml": "17a2465530169b6a2d75df04741b67536b13f507066a96bfe42a261de78b6b41",
+    "rebuilt.xml": "2e00324a658cb148f428689cfad7a8f44d438707e9c2edf6444cce38d472848a",
+    "direct.trace.jsonl": "8a79c9c45bc5dfe2bfbd8046422e268a6806efe5bfe2c3f60839a5276b93ed28",
+    "rebuilt.trace.jsonl": "8a79c9c45bc5dfe2bfbd8046422e268a6806efe5bfe2c3f60839a5276b93ed28",
+    "report.md": "61abf2c35d9280116670b16939747f575c2f6859c83e97653c41b972a84ec55e",
+    "cleanup.json": "b1d2b7314c6ccf27575f1a123711aee531a5213a8b772f1d02b2a6015500dd9d"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 27,
+  "assignment": "TP trigger không fill còn working khi stop xuyên, so với hủy TP trước xuyên",
+  "pass_count_by_junit_per_role": 54,
+  "parent": "F17"
+}

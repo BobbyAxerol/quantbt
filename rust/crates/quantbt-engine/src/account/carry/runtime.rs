@@ -126,6 +126,7 @@ impl CarrySessionV1 {
             .seal_through(TimestampNs(cutoff))
             .map_err(|_| FinancialErrorV1::InvalidInput("carry horizon"))?;
         loop {
+            let previous = self.clock.frontier().map(|at| at.ts);
             let node = self
                 .clock
                 .pop_next()
@@ -133,7 +134,7 @@ impl CarrySessionV1 {
             let Some(node) = node else {
                 break;
             };
-            self.dispatch_node(&node)?;
+            self.dispatch_node_with_feedback(&node, OrderFeedbackDeliveryV1::Legacy, previous)?;
         }
         self.frontier = Some(cutoff);
         self.frame.as_of = cutoff;
@@ -143,14 +144,20 @@ impl CarrySessionV1 {
     }
     /// One existing economic dispatch boundary, shared by whole-run execution
     /// and actor-paused session adapters. Neither owner replays prior finance.
+    #[cfg(test)]
     pub(super) fn dispatch_node(&mut self, node: &ClockEventV1) -> FinancialResult<()> {
-        self.dispatch_node_with_feedback(node, OrderFeedbackDeliveryV1::Legacy)
+        self.dispatch_node_with_feedback(
+            node,
+            OrderFeedbackDeliveryV1::Legacy,
+            self.frontier.map(TimestampNs),
+        )
     }
 
     pub(super) fn dispatch_node_with_feedback(
         &mut self,
         node: &ClockEventV1,
         delivery: OrderFeedbackDeliveryV1,
+        previous: Option<TimestampNs>,
     ) -> FinancialResult<()> {
         if self.economic.get(&node.id.0).is_some_and(|event| {
             matches!(
@@ -162,22 +169,39 @@ impl CarrySessionV1 {
         }
         let external_flow = self.observation_dispatch_start(node)?;
         self.dispatch_times = Some(node.times);
-        // The clock has dispatched this real cause. A failed order handler
+        // The clock has dispatched this real cause. A failed handler
         // poisons the session, so no dependent operation can continue from it.
-        if self
-            .economic
-            .get(&node.id.0)
-            .is_some_and(|event| matches!(event.action, CarryActionV1::Order(_)))
-        {
+        if self.economic.get(&node.id.0).is_some_and(|event| {
+            matches!(
+                event.action,
+                CarryActionV1::Order(_)
+                    // A funding debit can release a modeled hold in the same
+                    // atomic batch, before the payment itself is posted.
+                    | CarryActionV1::FundingPayment { .. }
+                    | CarryActionV1::FundingCorrection { .. }
+            )
+        }) {
             self.account.complete_external_cause(node.id.0);
         }
         let result = self.guarded_dispatch(node.id.0, |session| {
+            // Use the last dispatched clock, not a possibly empty stream
+            // seal. This also reconstructs silent transitions after restore.
+            if let Some(previous) = previous
+                && previous < node.at.ts
+            {
+                session.refresh_scheduled_makers(previous.0, node.at.ts.0)?;
+            }
+            let posted = session.account.operation_count();
             if let Some(operation) = session.financial.get(&node.id.0).cloned() {
-                session.process_financial(operation)
+                session.process_financial(operation)?;
             } else {
                 let event = session.economic[&node.id.0].clone();
-                session.process_with_feedback(&event, delivery)
+                session.process_with_feedback(&event, delivery)?;
             }
+            if session.account.operation_count() != posted {
+                session.release_closed_protection()?;
+            }
+            Ok(())
         });
         if let Err(error) = result {
             self.failed_event = Some(node.id.0);
@@ -664,7 +688,14 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput("unsupported carry action"));
         }
         let package_delta = self.package_frame_delta(&frame)?;
-        if !event.fees.is_empty() {
+        // An order session has its own live wallet hold authority.
+        // Explicit request charges there survive a denied principal.
+        let proposed_transfer = self.order_execution.is_none()
+            && self.mode == FinancialAdmissionV1::ModelProposal
+            && matches!(event.action, CarryActionV1::TransferRequest { .. });
+        let rejected_proposal =
+            proposed_transfer && trace.disposition == CarryDispositionV1::Rejected;
+        if !event.fees.is_empty() && !rejected_proposal {
             let mut fee = Self::operation(
                 event,
                 14,
@@ -677,7 +708,28 @@ impl CarrySessionV1 {
             fee.fees = event.fees.clone();
             operations.push(fee);
         }
-        if let CarryActionV1::Product(
+        // Use the ordinary financial journal for the complete transfer
+        // and every attached fee. A failed proposal creates no claim or fee.
+        if proposed_transfer && !operations.is_empty() {
+            match self
+                .account
+                .preview_batch(&operations, self.mode, FinancialFaultV1::None)
+            {
+                Err(FinancialErrorV1::InsufficientSpendable) => {
+                    trace.disposition = CarryDispositionV1::Rejected;
+                    trace.amount_count = 0;
+                }
+                Err(error) => return Err(error),
+                Ok(preview) => self.commit_prepared_account_effects_v3(
+                    event.event_id,
+                    event.economic_at,
+                    event.available_at,
+                    Some(event.received_at),
+                    &operations,
+                    preview,
+                )?,
+            }
+        } else if let CarryActionV1::Product(
             crate::account::products::ProductActionV1::ExpiryRetireOrdersV1 {
                 account,
                 instrument,

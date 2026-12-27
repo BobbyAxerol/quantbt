@@ -1,0 +1,42 @@
+{
+  "attempt": "CL809-01",
+  "profile": "Synthetic offline. test_basket_around_the_minimum_fee, test_first_leg_pays_for_the_second",
+  "receipt": ".maturin/claude-review-01/receipts/CL809-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "3118d408e0c9bd9c9537ab84667ceefc6122fc7b49fa21300ba99f279ebd62e0",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 25,
+  "trace_rows_per_role": 25,
+  "distinct_trace_request_hashes": 25,
+  "test_groups": {
+    "test_basket_around_the_minimum_fee": 10,
+    "test_first_leg_pays_for_the_second": 2,
+    "test_pinned_today_not_approved_two_lots_with_a_minimum": 2,
+    "test_restore_around_the_attempt": 4,
+    "test_the_same_legs_without_a_basket": 5,
+    "test_without_the_minimum": 2
+  },
+  "trace_kinds": {
+    "new": 8,
+    "control": 11,
+    "not-approved": 2,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "2c5d9579a394ef87aef342ceb12d2ec859e4ba60b622dfa9762a1b2bd81be4cb",
+    "plan_copy.md": "c91e0eb388bfc1d094b6fe1374ea5b13ba18ea7ce5db421cd9913628cda51e29",
+    "direct.xml": "7c31ac6d4871ffb2191cf509be654e7a5d9287de096c12e420744847b5612c57",
+    "rebuilt.xml": "c138f793be06ef920cf85f1f84b9cf1f35509f5e431bf3bb78b034cd4e7084c2",
+    "direct.trace.jsonl": "9b2b1c7bcab7af0b438f9ead85dd8fdfb112f0359c87eb52f6f162b0154a196f",
+    "rebuilt.trace.jsonl": "9b2b1c7bcab7af0b438f9ead85dd8fdfb112f0359c87eb52f6f162b0154a196f",
+    "report.md": "f46b6d685a848b13d539a95fbb143b93614daf053a7c4d61741e131d3162a70c",
+    "cleanup.json": "0f7e452f4d255ca386393621c0d8829f8100a2cbb2ed450aed1af63a8076f6a6"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 25,
+  "assignment": "Basket hai chân có leg sau thiếu đúng phí minimum. Kiểm rollback depth, reserve và posting từng tài sản trong profile atomic.",
+  "pass_count_by_junit_per_role": 25,
+  "parent": "F16"
+}

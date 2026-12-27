@@ -1,0 +1,41 @@
+{
+  "attempt": "CL896-01",
+  "profile": "Synthetic offline. test_a_later_rate_moves_the_value_not_the_counts, test_a_proposal_does_not_borrow_from_the_full_wallet",
+  "receipt": ".maturin/claude-review-01/receipts/CL896-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "23641ec81a89c65604dd9a6e293533ec1e3ec7b21074893b8245992e30ceff58",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 18,
+  "trace_rows_per_role": 18,
+  "distinct_trace_request_hashes": 18,
+  "test_groups": {
+    "test_a_later_rate_moves_the_value_not_the_counts": 2,
+    "test_a_proposal_does_not_borrow_from_the_full_wallet": 6,
+    "test_control_the_same_debit_as_a_credit": 1,
+    "test_recorded_debit_stays_in_its_own_account": 3,
+    "test_recorded_debit_stays_in_its_own_currency": 3,
+    "test_the_second_wallet_is_negative_before_the_rebate_exists": 3
+  },
+  "trace_kinds": {
+    "contract": 14,
+    "control": 1,
+    "future": 3
+  },
+  "sha256": {
+    "test_copy.py": "4161a567376450fc9c4433004382c91262f61ef5394c8432c468110de0a7834a",
+    "plan_copy.md": "9a404048790b57cf5ae0da7f8ed410851f834f06fb8d63d104b26216667e1725",
+    "direct.xml": "78ed8ad82e330e1c2c5bc98949b4bb4eb40525889f2f896a01515827477023ca",
+    "rebuilt.xml": "d44bf4ae9b2a2fe695367fe9750c55c99645039640b841b048dbe9705f60c187",
+    "direct.trace.jsonl": "c0389c67a7c2755f57512fc6e5207b9d20604ec244d03d3b6bf225739ec7817e",
+    "rebuilt.trace.jsonl": "c0389c67a7c2755f57512fc6e5207b9d20604ec244d03d3b6bf225739ec7817e",
+    "report.md": "c03c0306666d653b487478ceb5da16dc82bdbd59501b68730df8cca053c4abe2",
+    "cleanup.json": "bfd468a1b8d7b65beb137dba49977442e2da917f3f05f01256314876580edbd5"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 18,
+  "assignment": "Thanh toán âm trên ví phụ và hoàn phí ví chính, không bù FX ngầm",
+  "pass_count_by_junit_per_role": 18,
+  "parent": "F15"
+}

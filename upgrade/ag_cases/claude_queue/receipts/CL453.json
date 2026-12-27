@@ -1,0 +1,38 @@
+{
+  "attempt": "CL453-03",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL453-03",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b1a39289d01aa1c1838d0b231e5b89669631cc55b11437acfc2f2eaace2e9413",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 42,
+  "trace_rows_per_role": 42,
+  "distinct_trace_request_hashes": 30,
+  "test_groups": {
+    "test_cancel_against_the_trigger": 28,
+    "test_control_an_ordinary_order_binds_the_cancel_the_same_way": 2,
+    "test_reconnect_while_the_cancel_is_in_flight": 12
+  },
+  "trace_kinds": {
+    "cancel-race": 28,
+    "restore": 12,
+    "control": 2
+  },
+  "sha256": {
+    "test_copy.py": "79c053b332cd73915260c78c116c1f77171e73614192e69074193aaf679b2a83",
+    "plan_copy.md": "81aba044f3f0ca00e0ad8a817909db1418a0a600a80471ca13bb9e78d29911c2",
+    "direct.xml": "b736c821e16ab714e99ff44ff487cdfae2c37ae854cf7228ec7950ef81cc5daf",
+    "rebuilt.xml": "1db3a55f3be8097b04c4f58609f68f26526be68aa54dc403271854abb2fa8040",
+    "direct.trace.jsonl": "3197ceef203a880f1df0a2c5169f5a13f7e42559a5bb391dde0f9f0d3b3fbc0f",
+    "rebuilt.trace.jsonl": "3197ceef203a880f1df0a2c5169f5a13f7e42559a5bb391dde0f9f0d3b3fbc0f",
+    "report.md": "011a4d484f686da4794d2db4a693cfae90ea06ce37735f8d3214751b92d70866",
+    "cleanup.json": "9fe2452fb45e73325e6056127ac5a6c105158b53cd6ef002fe348b8509f150b7"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 30,
+  "assignment": "Lệnh algo sau reconnect, cancel đang bay qua trigger.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 42
+}

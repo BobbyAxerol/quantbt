@@ -1,0 +1,73 @@
+{
+  "attempt": "CL1512-01",
+  "profile": "Synthetic offline. test_one_more_lot, test_restore_around_the_amend",
+  "receipt": ".maturin/claude-review-01/receipts/CL1512-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "FINDING",
+  "manifest_sha256": "2b36d0194a92744a240d500d2045314e68a2a5fba6f4809c0888a6beee930699",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 9,
+  "trace_rows_per_role": 9,
+  "distinct_trace_request_hashes": 9,
+  "test_groups": {
+    "test_one_more_lot": 6,
+    "test_restore_around_the_amend": 3
+  },
+  "trace_kinds": {
+    "new": 3,
+    "control": 3,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "52f55f53777a2d87db643961ce04896c20e9b9d7cfcb9d71b19dfb30f58b9c4a",
+    "plan_copy.md": "a21ff46e5b5fb95f75c094b9cf2d2beba7e10ca7bb17d05b88461fda52245147",
+    "direct.xml": "fb1150dab1de4bd87134ad27da7c59659ec67f1a236e2ce958c10e46987dc1d6",
+    "rebuilt.xml": "82886da0a73cbed861a9d8d9d1bc12ae43f96d71b577bfc003f85b686b301b7e",
+    "direct.trace.jsonl": "f4f6b02dbb6ffc8defd9eafac523f9bf1951144174585b512b5c855806e4767e",
+    "rebuilt.trace.jsonl": "f4f6b02dbb6ffc8defd9eafac523f9bf1951144174585b512b5c855806e4767e",
+    "report.md": "882ebc92f2fe038422c20f8fe4e67508f0647d3714dd4bb8f8e4422d76b64ba6",
+    "cleanup.json": "e0937b809b72302484dc89ba0de99602cd1025ddf6b83010b89d4cf341832147"
+  },
+  "failed_ids": [
+    "test_one_more_lot[rebate-214]",
+    "test_one_more_lot[rebate-219]",
+    "test_restore_around_the_amend[13]",
+    "test_restore_around_the_amend[14]",
+    "test_restore_around_the_amend[15]"
+  ],
+  "reported_distinct_hashes": 9,
+  "assignment": "Amend khi dự kiến nhận rebate. Kiểm tăng một lot sát biên.",
+  "pass_count_by_junit_per_role": 4,
+  "parent": "F10",
+  "sample_trace": {
+    "test_id": "test_one_more_lot[rebate-214]",
+    "request_hash": "a9f318dda8befe215c5788843824bd48dfd6b122535bff6fadaa8734d42547b8",
+    "observed": {
+      "cash": 220,
+      "fills": [
+        [
+          10,
+          6
+        ]
+      ],
+      "lots": [
+        11
+      ],
+      "rejected": []
+    },
+    "expected": {
+      "cash": 219,
+      "fills": [
+        [
+          10,
+          5
+        ]
+      ],
+      "lots": [
+        10
+      ],
+      "rejected": []
+    }
+  }
+}

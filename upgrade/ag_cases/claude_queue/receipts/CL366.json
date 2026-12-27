@@ -1,0 +1,36 @@
+{
+  "attempt": "CL366-01",
+  "profile": "Installed offline synthetic",
+  "receipt": ".maturin/claude-review-01/receipts/CL366-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "2d576e972834e8b9edbf94e6d59aee6b7d2241ee1ebd2f2060ac3365fabd1dda",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 39,
+  "trace_rows_per_role": 39,
+  "distinct_trace_request_hashes": 36,
+  "test_groups": {
+    "test_partial_stops_at_one_tick": 36,
+    "test_restore_between_the_partial_fills": 3
+  },
+  "trace_kinds": {
+    "new": 36,
+    "restore": 3
+  },
+  "sha256": {
+    "test_copy.py": "9fb399335c35300a755793f6eb5b0db11c96d996361141f35b26217f8a156f71",
+    "plan_copy.md": "fd71e5f427ec8a5cf1466a0c07dce95f43b8fd4cb4205288615ba5cfdf8c93ee",
+    "direct.xml": "9175a7e227f291226244ed222a1c6990c0479a11b057b9631de641d2f6a005c5",
+    "rebuilt.xml": "f900f6d280f48e4c0edb8d291abdbe2e51ebdb4731b74bfddd922357b8231126",
+    "direct.trace.jsonl": "2aa9737a335d25a467bbafbd360e27e4bb55434c936965f44189a53fe3e03e96",
+    "rebuilt.trace.jsonl": "2aa9737a335d25a467bbafbd360e27e4bb55434c936965f44189a53fe3e03e96",
+    "report.md": "d70c5f9d10a3b71e28ee1d9f62185a018c3fb5d7142c5769c392dc421768fc45",
+    "cleanup.json": "d38a7ee1c38b5d42dabfbb1e4fb779559bd13d0c355f9f6966d46bd6dff21ee3"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 36,
+  "assignment": "Cả hai mã partial tại cùng tick nhưng giá lỗ khác nhau. So NAV và reserve theo từng thứ tự hợp lệ.",
+  "pinned_behavior_cases": 0,
+  "pass_count_by_junit_per_role": 39
+}

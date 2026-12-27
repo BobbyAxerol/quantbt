@@ -11,13 +11,12 @@ from types import SimpleNamespace as NS
 import pandas as pd
 import pytest
 
-from tools.q121_runtime.joint166_full_inputs import isolated_packages
+from tests.q12116.carry_imports import carry_imports, carry_import_scope as carry_import_scope
 
 ROOT = Path(__file__).resolve().parents[2]
-isolated_packages(ROOT)
-
-from quantbt.core.research_audit import ColumnarResearchTableV1
-from tools.q121_runtime import carry167_study_capture as capture
+with carry_imports():
+    from quantbt.core.research_audit import ColumnarResearchTableV1
+    from tools.q121_runtime import carry167_study_capture as capture
 
 
 @dataclass

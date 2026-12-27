@@ -1,0 +1,42 @@
+{
+  "attempt": "CL918-02",
+  "profile": "Synthetic offline. test_cold_restore, test_next_forced_sale_after_the_release",
+  "receipt": ".maturin/claude-review-01/receipts/CL918-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "80ee3ffcf8f07ba24e85f02dbff7d457d381e254614787672cb56b30db6c9ae8",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 40,
+  "trace_rows_per_role": 40,
+  "distinct_trace_request_hashes": 40,
+  "test_groups": {
+    "test_cold_restore": 20,
+    "test_next_forced_sale_after_the_release": 2,
+    "test_next_forced_sale_before_the_release": 2,
+    "test_restore_then_next_forced_sale": 4,
+    "test_short_book_with_a_resting_sell": 2,
+    "test_state": 10
+  },
+  "trace_kinds": {
+    "state": 10,
+    "restore": 24,
+    "after-release": 2,
+    "not-approved": 4
+  },
+  "sha256": {
+    "test_copy.py": "88ad3c29b84f78893ca12aa99f91955a96b5e1b9a63840660fbadfd60a5adff6",
+    "plan_copy.md": "40f28a7afc30d25457fa90c75a8e00038e083196271b3be0e39ddafd72d94a75",
+    "direct.xml": "f535f700a67150252f53c71c2bc30babd1a256d745f1d20829e0466fb82b0d98",
+    "rebuilt.xml": "4c7a5d01df987ccc53246c73ae746bb8034ba0bffa34a7b3fd3ffa31f8f2ff39",
+    "direct.trace.jsonl": "82615a048d79a076ed05b986c00aefd8b76dc75f06c01ea366682856d01481cd",
+    "rebuilt.trace.jsonl": "82615a048d79a076ed05b986c00aefd8b76dc75f06c01ea366682856d01481cd",
+    "report.md": "24a0479261942990530caf595452707d8969b0b433ba1cc65b939cf5a4338560",
+    "cleanup.json": "fb30bff3501f73ee899d61cc36bf2fec386a1941263c0114d2f401183842196e"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 40,
+  "assignment": "Cold restore sau closeout trước release reserve, so NAV và deficit theo ví",
+  "pass_count_by_junit_per_role": 40,
+  "parent": "F18"
+}

@@ -1,5 +1,6 @@
 //! Account groups and cancellations for explicitly synthetic depth. Own
 //! orders stay in the order arena, separate from the external book.
+use super::algorithm_guards::{PROTECTION_UNDER_STP, protective};
 use super::depth_fills::{DepthDebit, DepthFillPolicy};
 use crate::{
     account::{carry::*, native_currency::*},
@@ -55,6 +56,13 @@ impl CarrySessionV1 {
             return Err(FinancialErrorV1::InvalidInput(
                 "synthetic depth STP account scope",
             ));
+        }
+        if self
+            .order_execution
+            .as_ref()
+            .is_some_and(|owner| owner.algorithms.values().any(|s| protective(s.spec())))
+        {
+            return Err(FinancialErrorV1::InvalidInput(PROTECTION_UNDER_STP));
         }
         for row in self.economic.values() {
             match &row.action {
@@ -114,7 +122,10 @@ impl CarrySessionV1 {
         let Some(scope) = account_mode(accounts, order.place.account) else {
             return false;
         };
-        self.crossing_synthetic_stp_makers(order, accounts, scope.group)
+        // Admission precedes assignment of the new priority. The current
+        // sequence can still refer to submission or the pre-amend revision.
+        // Check the opposite resting orders at the actual arrival.
+        self.crossing_synthetic_stp_makers(order, accounts, scope.group, None)
             .next()
             .is_some()
     }
@@ -124,6 +135,7 @@ impl CarrySessionV1 {
         order: &'a NativeOrderV1,
         accounts: &'a [SyntheticStpAccountV1],
         group: u64,
+        before_sequence: Option<u64>,
     ) -> impl Iterator<Item = (i64, u64, u64)> + 'a {
         let state = self.order_execution.as_ref().expect("orders");
         state
@@ -131,9 +143,18 @@ impl CarrySessionV1 {
             .active_priority_iter()
             .filter_map(move |handle| {
                 let maker = state.orders.get(handle)?;
+                let outside_priority = match before_sequence {
+                    Some(limit) => maker.sequence >= limit,
+                    // A pending immediate order cannot rest, even if its
+                    // matching event is still queued at this timestamp.
+                    None => matches!(
+                        maker.place.tif,
+                        OrderTimeInForceV1::Ioc | OrderTimeInForceV1::Fok
+                    ),
+                };
                 if maker.place.symbol != order.place.symbol
                     || maker.place.side != -order.place.side
-                    || maker.sequence >= order.sequence
+                    || outside_priority
                     || !maker.lifecycle.lifecycle().is_working()
                     || account_mode(accounts, maker.place.account)?.group != group
                 {
@@ -167,7 +188,7 @@ impl CarrySessionV1 {
             FinancialErrorV1::InvalidInput("synthetic STP taker account"),
         )?;
         let mut makers: Vec<_> = self
-            .crossing_synthetic_stp_makers(order, accounts, scope.group)
+            .crossing_synthetic_stp_makers(order, accounts, scope.group, Some(order.sequence))
             .collect();
         if makers.is_empty() {
             return Ok(false);

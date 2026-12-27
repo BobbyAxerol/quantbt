@@ -17,7 +17,7 @@ import pytest
 from quantbt.optimization.work_capture import capture_actual_work, CaptureCapacityError, _safe_note
 from quantbt.optimization.financial_work_capture import NativeWorkBinding, financial_execution_work
 from quantbt.backends._financial_callback import FinancialCallbackPolicy, dispatch_callback
-from quantbt.backends.financial_order_adapter import require_feedback_delivery
+from quantbt.backends.financial_order_adapter import RequestBoundOrders, require_feedback_delivery
 from quantbt.contracts.compatibility import BoundaryHandshakeV1
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -181,8 +181,8 @@ def test_static_exact_method_counts_actual_call_and_failed_partial(setup):
 def feedback_method():
     return exact("src/quantbt/backends/financial_order_adapter.py", {"_feedback_execution"}, dict(
         dispatch_callback=dispatch_callback, _safe_note=_safe_note,
-        functools=functools, require_feedback_delivery=require_feedback_delivery,
-        FinancialOrderContext=lambda observation, maximum: NS(received_at=observation.received_at,
+        functools=functools, require_feedback_delivery=require_feedback_delivery, RequestBoundOrders=RequestBoundOrders,
+        FinancialOrderContext=lambda observation, maximum, **information: NS(received_at=observation.received_at,
             _finished_commands=lambda returned: tuple(returned or ()))))["_feedback_execution"]
 
 

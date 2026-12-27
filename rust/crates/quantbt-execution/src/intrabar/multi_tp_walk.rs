@@ -1,6 +1,6 @@
 //! Ordered multi-target exits that post only through IntrabarStateV1.
 
-use quantbt_engine::chronology::risk_crossing_fraction;
+use quantbt_engine::chronology::risk_crossing_with_residual;
 
 use super::multi_tp::{MultiTpCampaignV1, grid_value};
 use super::*;
@@ -73,9 +73,7 @@ impl IntrabarRequestV1 {
             let mut close_boundary = false;
             while state.position != 0.0 {
                 // Negative indices establish risk, stop, then stable target tie order.
-                let mut event = self
-                    .multi_tp_risk_fraction(state, *last_ref, end)?
-                    .map(|fraction| (fraction, -2_i16));
+                let mut event = None;
                 choose_event(
                     &mut event,
                     protective_crossing(
@@ -101,12 +99,19 @@ impl IntrabarRequestV1 {
                         );
                     }
                 }
+                let event = self.risk_before_protection(
+                    state,
+                    *last_ref,
+                    end,
+                    event,
+                    &campaign.target_prices,
+                )?;
                 // Ordered risk checks price arrival before settlement; legacy keeps
                 // its funding-first endpoint. Protection follows settlement in both.
                 if segment == 3
                     && !close_boundary
                     && (event.is_none()
-                        || event.is_some_and(|(fraction, _)| fraction == 1.0)
+                        || event.is_some_and(|(fraction, _, _)| fraction == 1.0)
                         || *last_ref == end)
                 {
                     self.multi_tp_mark(state, last_ref, end)?;
@@ -130,16 +135,9 @@ impl IntrabarRequestV1 {
                     }
                     continue;
                 }
-                let Some((fraction, index)) = event else {
+                let Some((_, index, reference)) = event else {
                     self.multi_tp_mark(state, last_ref, end)?;
                     break;
-                };
-                let reference = if fraction == 0.0 {
-                    *last_ref
-                } else if fraction == 1.0 {
-                    end
-                } else {
-                    *last_ref + (end - *last_ref) * fraction
                 };
                 self.multi_tp_mark(state, last_ref, reference)?;
                 if index == -2 {
@@ -267,14 +265,46 @@ impl IntrabarRequestV1 {
         Ok(true)
     }
 
+    // Stop the linear risk calculation at the first executable threshold.
+    // Comparing two fractions over a longer segment can reverse an exact
+    // maintenance tie by one ULP when only the later extreme moves.
+    pub(super) fn risk_before_protection(
+        &self,
+        state: &IntrabarStateV1,
+        start: f64,
+        end: f64,
+        protection: Option<(f64, i16)>,
+        targets: &[f64],
+    ) -> Result<Option<(f64, i16, f64)>, String> {
+        let (span, boundary) = match protection {
+            None => (1.0, end),
+            Some((0.0, _)) => (0.0, start),
+            Some((1.0, _)) => (1.0, end),
+            Some((span, -1)) => (span, state.active_stop),
+            Some((span, index)) => (span, targets[index as usize]),
+        };
+        if let Some(fraction) = self.multi_tp_risk_fraction(state, start, boundary)? {
+            let reference = if fraction == 0.0 {
+                start
+            } else if fraction == 1.0 {
+                boundary
+            } else {
+                start + (boundary - start) * fraction
+            };
+            return Ok(Some((span * fraction, -2, reference)));
+        }
+        Ok(protection.map(|(fraction, index)| (fraction, index, boundary)))
+    }
+
     pub(super) fn multi_tp_risk_fraction(
         &self,
         state: &IntrabarStateV1,
         start: f64,
         end: f64,
     ) -> Result<Option<f64>, String> {
-        risk_crossing_fraction(
+        risk_crossing_with_residual(
             state.equity,
+            state.residual,
             &[state.position],
             &[start],
             &[end],
@@ -282,6 +312,7 @@ impl IntrabarRequestV1 {
             &[end],
             &[self.account.contract_size],
             &[self.account.maintenance_ratio],
+            Some(&[self.account.qty_step]),
         )
     }
 
@@ -291,8 +322,8 @@ impl IntrabarRequestV1 {
         reference: &mut f64,
         price: f64,
     ) -> Result<(), String> {
-        let equity =
-            state.equity + state.position * (price - *reference) * self.account.contract_size;
+        let next = state.projected(self.signed_exposure(state.position, price - *reference), 0.);
+        let equity = next.equity;
         if !price.is_finite()
             || price <= 0.0
             || !reference.is_finite()
@@ -301,7 +332,7 @@ impl IntrabarRequestV1 {
         {
             return Err("multi-TP mark produced a nonfinite or invalid price/equity".to_owned());
         }
-        state.equity = equity;
+        *state = next;
         *reference = price;
         Ok(())
     }
@@ -321,14 +352,15 @@ impl IntrabarRequestV1 {
         {
             return Ok(());
         }
-        let cost = state.position * reference * self.account.contract_size * self.market.funding[t];
-        let equity = state.equity - cost;
+        let cost = self.signed_exposure(state.position, reference) * self.market.funding[t];
+        let next = state.projected(0., cost);
+        let equity = next.equity;
         let funding = *bar_funding + cost;
         let total = result.total_funding + cost;
         if !cost.is_finite() || !equity.is_finite() || !funding.is_finite() || !total.is_finite() {
             return Err("multi-TP close funding produced nonfinite accounting".to_owned());
         }
-        state.equity = equity;
+        *state = next;
         *bar_funding = funding;
         result.total_funding = total;
         if let Some(outcomes) = result.executed_outcomes.as_mut() {
@@ -368,20 +400,16 @@ impl IntrabarRequestV1 {
         let fee = self.fee(qty, price);
         let pre_fill_equity = state.equity;
         let maintenance_margin = if reason == INTRABAR_FILL_LIQUIDATION {
-            state.position.abs()
-                * reference
-                * self.account.contract_size
-                * self.account.maintenance_ratio
+            self.margin_at(state.position, reference).1
         } else {
             0.0
         };
         // Only the closed quantity sees execution slippage; residual stays at reference.
-        let equity = state.equity
-            + f64::from(sign(state.position))
-                * qty
-                * (price - reference)
-                * self.account.contract_size
-            - fee;
+        let next = state.projected(
+            self.signed_exposure(f64::from(sign(state.position)) * qty, price - reference),
+            fee,
+        );
+        let equity = next.equity;
         let next_sequence = sequence
             .checked_add(1)
             .ok_or_else(|| "multi-TP sequence overflow".to_owned())?;
@@ -422,7 +450,7 @@ impl IntrabarRequestV1 {
             fill.target_index = target_index;
         }
         let position_before = state.position;
-        state.equity = equity;
+        *state = next;
         state.position = residual;
         *bar_fee = next_bar_fee;
         result.total_fee = total_fee;
@@ -460,6 +488,7 @@ impl IntrabarRequestV1 {
                     outcomes.record_zero_equity_adjustment(t, state.equity);
                 }
                 state.equity = 0.0;
+                state.residual = 0.;
             }
             _ => unreachable!("multi-TP emits only protective exits and liquidation"),
         }

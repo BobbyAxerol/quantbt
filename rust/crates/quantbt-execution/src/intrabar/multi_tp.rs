@@ -271,8 +271,14 @@ impl IntrabarRequestV1 {
         let qty = grid_value(lots, self.account.qty_step)?;
         let notional = qty * price * self.account.contract_size;
         if !notional.is_finite()
-            || qty < self.account.min_qty
-            || notional < self.account.min_notional
+            || super::below_grid_minimum(qty, self.account.qty_step, 1.0, 1.0, self.account.min_qty)
+            || super::below_grid_minimum(
+                qty,
+                self.account.qty_step,
+                price,
+                self.account.contract_size,
+                self.account.min_notional,
+            )
         {
             return Err(
                 "multi-TP allocation violates the native quantity/notional minimum".to_owned(),

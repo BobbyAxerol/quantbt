@@ -1,0 +1,36 @@
+{
+  "attempt": "CL768-02",
+  "profile": "Synthetic offline. test_closed_symbol_gets_no_new_order, test_restore_after_every_callback",
+  "receipt": ".maturin/claude-review-01/receipts/CL768-02",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "PARTIAL",
+  "manifest_sha256": "28fb7c71efe7beac7fad4b03b0d23e40c20302dbd861b5ad3c0a72bb066b7268",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 20,
+  "trace_rows_per_role": 20,
+  "distinct_trace_request_hashes": 20,
+  "test_groups": {
+    "test_closed_symbol_gets_no_new_order": 16,
+    "test_restore_after_every_callback": 4
+  },
+  "trace_kinds": {
+    "new": 16,
+    "restore": 4
+  },
+  "sha256": {
+    "test_copy.py": "7547e18eac8a462d388c0fb1ca8594efa82763653a8d45122fd47e8e970fe314",
+    "plan_copy.md": "30762cbe7fea55714b69c49cce856d267a40fac3dec2198d959896aee879fb54",
+    "direct.xml": "3071450822285423b586ceedfcca4945dd2bc544e247d226deffa3ca9bc13dcc",
+    "rebuilt.xml": "03472da0236a01186d35a62de22b58ba8698a024a02c5aed34426db994ba835b",
+    "direct.trace.jsonl": "e37405487166b12dea24d7e579b88ccd6de61be4bac864d4307c56ce54635432",
+    "rebuilt.trace.jsonl": "e37405487166b12dea24d7e579b88ccd6de61be4bac864d4307c56ce54635432",
+    "report.md": "5f4247078081fc49f00654f30ac8792e006640084566667a0efaf2eb1dfff554",
+    "cleanup.json": "4ecfc90bc13acda7d418bd911d52d5d43d5cff422d920473c4088fb520a22ca0"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 20,
+  "assignment": "Chuyển quyền trong khi hai mã kết thúc phiên lệch nhau một ns. Không cấp quyền mới cho mã đã đóng.",
+  "pass_count_by_junit_per_role": 20,
+  "parent": "F15"
+}

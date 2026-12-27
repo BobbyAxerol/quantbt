@@ -1,0 +1,38 @@
+{
+  "attempt": "CL839-01",
+  "profile": "Synthetic offline. test_late_correction_of_an_older_quote_after_a_newer_one, test_nav_and_lineage_at_every_cutoff",
+  "receipt": ".maturin/claude-review-01/receipts/CL839-01",
+  "review": "Verified installed evidence only. Pinned behavior and proposed economics are distinct.",
+  "delivery": "READY",
+  "manifest_sha256": "b7c7750d10b19d411fed48c06b1ee5c9903c79e4fe013f90ba74943cea53d6e1",
+  "core_wheel_prefix": "b0da76d4",
+  "native_elf_sha256": "078bb6e2979a64cdfa6b62ce8536ff8d0c99fd800a12dcf459d6d006234e0b49",
+  "tests_per_role": 22,
+  "trace_rows_per_role": 22,
+  "distinct_trace_request_hashes": 22,
+  "test_groups": {
+    "test_late_correction_of_an_older_quote_after_a_newer_one": 2,
+    "test_nav_and_lineage_at_every_cutoff": 18,
+    "test_the_correction_leaves_the_earlier_rows_alone": 2
+  },
+  "trace_kinds": {
+    "control": 9,
+    "new": 12,
+    "not-approved": 1
+  },
+  "sha256": {
+    "test_copy.py": "3919bb32e951eb9ffa1173bfd338e8f82732a7c26b54eaa482995fb43ccf7340",
+    "plan_copy.md": "7fd82185c2e798c722a57045b01126973902a50c50d093e04b96050ed8850783",
+    "direct.xml": "2cf79375b585c258a36acf0b6d185557fcdac860b255c663b9fe1e02ab02452e",
+    "rebuilt.xml": "1faf2e6fb634b5e304817424eea6e37824a4fef45916c92107d80614640ddc17",
+    "direct.trace.jsonl": "2b25931545de6db488eba577d81c7921e0244ebb8f0aeb9254f99ebd698be91b",
+    "rebuilt.trace.jsonl": "2b25931545de6db488eba577d81c7921e0244ebb8f0aeb9254f99ebd698be91b",
+    "report.md": "e146383c186334c959678e7daea810cf93d7c8a92a1f3cb36f619f134e539005",
+    "cleanup.json": "a5754d7df79a1c277542072c0c96685db186da9f2107cae1c8fdac0a5e2d0543"
+  },
+  "failed_ids": [],
+  "reported_distinct_hashes": 22,
+  "assignment": "Cash có ba đồng với FX đến lệch nhau, một nguồn bị sửa trễ. Kiểm reporting cutoff và lineage từng tỷ giá.",
+  "pass_count_by_junit_per_role": 22,
+  "parent": "F13"
+}
