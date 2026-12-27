@@ -24,6 +24,7 @@ def validate_entries(order, request, fills):
     _require(len(counts) == len(valid) == len(_array(order, "command_ids", 4)), "incomplete command quantities")
     for symbol in (0, 1):
         _entry(order, request, fills, ids, columns, counts, valid, symbol)
+    return ids, columns
 
 
 def _entry(order, request, fills, ids, cols, counts, valid, symbol):

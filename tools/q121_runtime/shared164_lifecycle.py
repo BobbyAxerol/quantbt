@@ -4,6 +4,7 @@ from collections import defaultdict
 from .family164_oracle import _array,_require
 from .stage3164_shared_actual import reports
 from .shared164_entry_reports import validate_entries
+from .shared164_exit_reports import validate_exits
 
 
 def source_order(pilot):
@@ -30,7 +31,8 @@ def audit(result,pilot):
     codes=_array(order,'report_codes',2,kind='iu');times=_array(order,'report_times',3,kind='i')
     code_masks=_array(order,'report_codes_valid',2,kind='b')
     _, fills = reports(result.native, request)
-    validate_entries(order, request, fills)
+    report_ids, columns = validate_entries(order, request, fills)
+    validate_exits(order, request, fills, report_ids, columns)
     cancel=[]
     for symbol in (0,1):
         command=301+symbol
