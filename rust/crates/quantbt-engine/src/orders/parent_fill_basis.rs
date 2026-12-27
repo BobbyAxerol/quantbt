@@ -11,7 +11,11 @@ pub struct ParentFillBasisV1 {
 impl ParentFillBasisV1 {
     #[must_use]
     pub fn average_fill_price(self) -> Option<f64> {
-        (self.fill_count != 0).then(|| self.price_quantity_sum / self.quantity)
+        if self.fill_count == 0 {
+            None
+        } else {
+            Some(self.price_quantity_sum / self.quantity)
+        }
     }
 }
 

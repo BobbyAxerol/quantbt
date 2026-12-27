@@ -24,7 +24,6 @@ impl CarrySessionV1 {
         let venue = source == OrderRiskObservationSourceV1::CommittedCarryPricesV2
             && risk
                 .profiles
-                .as_slice()
                 .first()
                 .is_some_and(|p| p.method.is_venue_admission())
             && risk.profiles.len() == 1;
