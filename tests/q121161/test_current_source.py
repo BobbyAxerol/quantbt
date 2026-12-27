@@ -182,11 +182,13 @@ def test_47_historical_failures_have_exact_nonempty_successor_inventory():
 def test_release_150_delta_rejects_unrelated_runtime_edits():
     data = json.loads((guard.ROOT / guard.RELEASE_150_DELTA).read_text())
     changes = data["approved_delta"]
-    assert len(changes) == 12
+    assert len(changes) == 14
     assert {k for k in changes if k.endswith((".py", ".rs"))} == {
         "src/quantbt/__init__.py",
         "src/quantbt/core/generated_product_contracts.py",
         "rust/crates/quantbt-domain/src/generated_product_contracts.rs",
+        "rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs",
+        "rust/crates/quantbt-engine/src/orders/parent_fill_basis.rs",
     }
     before = {k: v[0] for k, v in changes.items()}
     after = {k: v[1] for k, v in changes.items()}

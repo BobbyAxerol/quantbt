@@ -24,6 +24,14 @@
       "6bf217edf838555b6dd791c30788a39335f1827624c2638187198eb0bbcdce98",
       "60bfa2b10a27c03ff6fd59756b819366e10573952a0625bc8a2f836787b97e3f"
     ],
+    "rust/crates/quantbt-engine/src/account/carry/orders/risk/observations.rs": [
+      "8f80cea30eb31031483e68b6d97960108376cd38d72374a3ca7e22778838e457",
+      "79306e37d4cd6f826ce7f8aaf0471415ae93ac176c7b6f214915beb4037641ca"
+    ],
+    "rust/crates/quantbt-engine/src/orders/parent_fill_basis.rs": [
+      "aa490b54c92f28b046877ecbcab6e37cd43c6fab629cdea4099e68d0d6a34d74",
+      "91dd13ef29e24c5127407749f577fdab2fea2edcd3dee4a571e6c81c476338b9"
+    ],
     "rust/native_event/Cargo.toml": [
       "a01fda4b417dc0a0adc3da294346b2d05d621607f9321d7abafb57a20c0e6526",
       "9bc3f1def10ab12439907dd3f9afb92c4fde2d5bc3ba07b35d03d4b463bd0ea7"
@@ -59,5 +67,5 @@
     "uv.lock",
     "MANIFEST.in"
   ],
-  "source_commit": "b2cfd628b95eef48a06f8ae184b5b393a43812e9"
+  "source_commit": "e42d37b27d8275283d8db2e972d9ed533b20fba4"
 }
