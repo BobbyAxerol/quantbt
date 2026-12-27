@@ -1,5 +1,8 @@
 # Native Release Handoff
 
+[Staged pair and migration](quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 This guide is the release-facing contract for the governed
 `quantbt-native` companion. It supplements the generated
 [compatibility table](../contracts/generated_product_compatibility.md); the
@@ -10,7 +13,7 @@ generated registry remains the executable source of truth.
 The GitHub MAC release paired `quantbt-engine==1.4.0` with
 `quantbt-native==0.4.6`, native API 0.4 and core ABI 0.5. These
 distribution labels are reserved. Check [distribution status](../release_packaging.md)
-and select new versions before packaging post-MAC changes.
+before promoting the staged pair.
 See the [MAC release plan](../upgrades/mac-v0.5/p14/pre_release_audit.md)
 for historical gates.
 

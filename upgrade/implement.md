@@ -99022,3 +99022,15 @@ READMEs. Native metadata only. No native build or upload. Keep these
 non-publishable artifacts local. No deletion. Host free bytes
 454290513920 → 454170255360. Verified .maturin/doc-p0/retained.sha
 35bc6e60b15f24f9a06ca8802e44ddf5727c97ba6a787080c2ae3e674179c450.
+
+#### Release preparation · 1.5.0 and 0.4.7
+
+Bobby approved the new pair on 2026-12-27. Codex works on
+feat/quantbt-1.5.0-preci after docs 6ec2716. AG retains W 13f799e.
+[Packaging](../docs/release_packaging.md), [gates](../docs/testpypi_release_checklist.md)
+and [reviewed limits](../docs/execution_capabilities.md) apply. No
+financial rule changes. Pin package and generated contracts, verify the
+exact source delta, local native build, direct and sdist installations,
+ABI, paired affected cases, archive and rollback. Retain prior receipts
+as historical only. Budget 12 GiB, reserve 10 GiB. Keep artifacts, logs
+and evidence. No hosted CI, remote writes, tag or publication.

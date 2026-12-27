@@ -1,5 +1,8 @@
 # QuantBT Documentation Map
 
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 Use this page as the first stop when deciding which QuantBT document to read.
 
 Start with [Choosing a QuantBT backtest](execution_capabilities.md) for

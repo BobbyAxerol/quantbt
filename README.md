@@ -235,12 +235,11 @@ Release pair declared by this source revision:
 
 | Distribution | Version | Meaning |
 |---|---|---|
-| `quantbt-engine` | `1.4.0` candidate | Local core metadata inherited from the MAC release |
-| `quantbt-native` | `0.4.6` candidate | Local native build required for the reviewed code |
+| `quantbt-engine` | `1.5.0` candidate | Python API, simulation and reporting |
+| `quantbt-native` | `0.4.7` candidate | Matching native execution companion |
 
-The candidate labels describe the source registry. Both numbers were
-already used for the GitHub release. Post-MAC code requires new release
-numbers before publication. Check your installed distributions with
+See [upgrading from PyPI 1.3.0 or GitHub v1.4.0](docs/migration/quantbt_1_5_0.md).
+This pair is staged for qualification. Check your installed distributions with
 
 ```bash
 python -m pip show quantbt-engine quantbt-native

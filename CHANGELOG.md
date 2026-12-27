@@ -2,7 +2,13 @@
 
 All notable changes to `quantbt-engine` are documented here.
 
-## Unreleased
+## [Unreleased]
+
+### Candidate Core 1.5.0 / Native 0.4.7
+
+Read the [migration guide](docs/migration/quantbt_1_5_0.md) for upgrades
+from PyPI 1.3.0 and GitHub v1.4.0. The package versions have changed.
+Native Event API 0.4 and core ABI 0.5 remain unchanged.
 
 ### Execution and account behavior
 

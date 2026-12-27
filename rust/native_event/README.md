@@ -1,5 +1,8 @@
 # quantbt-native
 
+Version 0.4.7 accompanies `quantbt-engine==1.5.0`. Wait for the matching
+core release before updating an existing environment.
+
 This wheel provides the internal PyO3 extension used by
 [`quantbt-engine`](https://pypi.org/project/quantbt-engine/). Install the
 core package in a clean environment and import `quantbt` in Python.

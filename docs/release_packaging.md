@@ -1,5 +1,8 @@
 # QuantBT Packaging And Release
 
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 ## Publication status checked 2026-12-27
 
 | Channel | Verified state |

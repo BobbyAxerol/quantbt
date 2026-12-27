@@ -1,5 +1,8 @@
 # QuantBT Public Core/Native Release Checklist
 
+[Staged pair and migration](migration/quantbt_1_5_0.md) · `quantbt-engine==1.5.0` and
+`quantbt-native==0.4.7` on supported Linux. Public installation is pending.
+
 Check [publication status](release_packaging.md) before preparing either
 artifact. The GitHub pair `quantbt-engine==1.4.0` and `quantbt-native==0.4.6`
 is historical. Never reuse that tag or the published native version.
