@@ -99057,3 +99057,16 @@ directly. The exact source delta adds only those two Rust paths. Local
 1.100.1 passed 1179 with 12 ignored. Source guards passed 76. Rebuild
 native and rerun installed roles, archive, restore and hosted matrices
 before promotion. Discard the interrupted quick lint as evidence.
+
+#### Publication review · QuantBT 1.5.0
+
+Bobby requested a final documentation and evidence review during main CI.
+On docs/quantbt-150-public-evidence from dev, publish a versioned
+[capability and evidence index](../docs/qualification_1_5_0.md), clarify
+the frozen registry labels, link migration, changelog, test identities and
+public proof. Preserve historical receipts. No runtime, profile, ABI or
+registry changes. Codex verifies links, release tests, installed metadata
+and source equality on wheel and sdist. AG checks public notes separately.
+Use Primus, reserve 10 GiB, add at most 2 GiB. Keep builds and logs in
+.maturin/release150/docs150. Review cleanup before promotion. Require
+hosted checks on the new tree and public proofs in release order.

@@ -1,10 +1,9 @@
 # Upgrading to QuantBT 1.5.0
 
-**Release preparation only.** The candidate pairs `quantbt-engine==1.5.0`
+This version pairs `quantbt-engine==1.5.0`
 with `quantbt-native==0.4.7` on supported Linux. Native Event API 0.4
-and core ABI 0.5 remain separate from distribution versions. Wait for
-[public installation verification](../testpypi_release_checklist.md)
-before using the new pair from PyPI.
+and core ABI 0.5 remain separate from distribution versions. Check
+[public installation evidence](../qualification_1_5_0.md) before upgrading.
 
 ## Select the correct baseline
 
